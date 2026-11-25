@@ -419,6 +419,16 @@ def scratch_spill_records(register: int, register_name: str) -> tuple[ScratchSpi
     return ScratchSpill(register, False, slot), ScratchSpill(register, True, slot)
 
 
+def region_spill_exclusions(operands: Collection[int], aliases: Mapping[int, frozenset[int]],
+                            widths: tuple[int, ...], frame_register: int) -> frozenset[int]:
+    touched = set().union(*(aliases[register] for register in operands))
+    excluded = {frame_register}
+    for register in touched - {0}:
+        widest = max(sorted(aliases[register]), key=widths.__getitem__)
+        excluded.add(widest if widths[widest] else register)
+    return frozenset(excluded)
+
+
 def region_decision(ready: bool, regions_seen: int,
                     options: MispredictOptions = DEFAULT_OPTIONS) -> RegionDecision:
     if not ready:

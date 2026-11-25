@@ -1,0 +1,77 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "register_class_table_setup": {
+      "start_rva": 2996197,
+      "end_rva": 2996255,
+      "sha256": "44602bd9c940cfcdc9678d66fd0fbb118f83ccec4742e11fe4487e007dec6291",
+      "instructions": 12
+    },
+    "initialize_register_widths": {
+      "start_rva": 3208160,
+      "end_rva": 3208603,
+      "sha256": "0570ca34882e6dd71bd347de71d0d696148d839ad616aad0a338af1500c7bce0",
+      "instructions": 108
+    },
+    "collect_explicit_and_implicit_register_aliases": {
+      "start_rva": 3210016,
+      "end_rva": 3211188,
+      "sha256": "053382d4e5d2750dada8e2f24a9e276f3f9a7388b5c32c35149ca726e024a011",
+      "instructions": 325
+    },
+    "build_exclusions_from_used_register_mask": {
+      "start_rva": 3208640,
+      "end_rva": 3209177,
+      "sha256": "1efb5065713d7b9a901cc19dd0f3da3a4dde67064de0ba3277910575c7e5284b",
+      "instructions": 153
+    },
+    "choose_widest_register_alias": {
+      "start_rva": 3801536,
+      "end_rva": 3801783,
+      "sha256": "5bad24a76e26e6d824870122c349ed0f8a0874baef8d1980ee9ab0fb072d0238",
+      "instructions": 68
+    },
+    "is_x86_prefix": {
+      "start_rva": 3793200,
+      "end_rva": 3793229,
+      "sha256": "3dde9ed5b37fd785a9f40919ba101cf4347634a76201c13481bf2dbb831d6df0",
+      "instructions": 10
+    },
+    "is_cfi_record": {
+      "start_rva": 3777344,
+      "end_rva": 3777351,
+      "sha256": "fb2f6fc2222a799f821561c7ffafb734a76798b02e376c40110ffe86269f3b62",
+      "instructions": 3
+    },
+    "probe_normalized_register_set": {
+      "start_rva": 3217248,
+      "end_rva": 3217444,
+      "sha256": "184310886c6904c4696b6ccc9282787dc2bb2eace3a784a28c91f9a7409d8070",
+      "instructions": 56
+    },
+    "initialize_cold_spill_exclusions": {
+      "start_rva": 8754456,
+      "end_rva": 8754967,
+      "sha256": "8e562c5c1e1dd3b8bca9ac329a43d871791b43ecc28a4086c9f2cc8c9dea3a12",
+      "instructions": 132
+    }
+  },
+  "register_classes": 134,
+  "class_members_and_widths_sha256": "ef5fbb9cf3d81531178f82817d54490ba24f1a73d83db03f3144ff677efaac75",
+  "synthetic_inputs": [
+    "decoded region and live masks",
+    "candidate register pool and standard runtime services"
+  ],
+  "comparison": {
+    "register_width_entries": 388,
+    "cold_regions": 384,
+    "inspected_instructions": 1152,
+    "exclusions": 1602,
+    "cached_replays": 384,
+    "fresh_spills": 222,
+    "unavailable": 162,
+    "integrated_sanitize_regions": 32,
+    "gep_pairs": 40,
+    "result_sha256": "75b50be6622c7b9c80b2d35e561e7041a544246fc3a29cc2bef4d8b8c30b48fd"
+  }
+}

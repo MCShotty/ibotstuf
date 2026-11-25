@@ -1917,6 +1917,23 @@ fixtures supply the cached live masks, candidate register pool, and
 runtime allocation services.
 [Scratch spill model](../reference/mispredict.py) · [Spill creation audit receipt](../evidence/intel-1.0.10072.1125/mispredict-spills.json)
 
+## Reconstruction 80 · Cold spill exclusions and memory pass handoff
+
+When the spill-exclusion cache is empty, Intel reads the original
+instructions of the interior blocks. It collects implicit and explicit
+register aliases and skips CFI and standalone x86 prefix records. It
+normalizes each register to its widest alias and adds the frame pointer.
+The original register-class initializer produced all 388 cached widths
+from 134 register classes. Later spill requests reuse the exclusion set.
+
+The native replay matched 384 cold regions, 1,152 inspected instructions,
+1,602 exclusions, and all 384 repeated requests. The memory sanitizer,
+scratch chooser, exclusion scan, and spill insertion also ran together
+on 32 regions. They produced 40 address and instruction pairs, with a
+shared spill slot for the two memory operations in each accepted region.
+The fixtures supply decoded code, live masks, and the candidate pool.
+[Spill exclusion model](../reference/mispredict.py) · [Native composition receipt](../evidence/intel-1.0.10072.1125/mispredict-spill-exclusions.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the
