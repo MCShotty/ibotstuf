@@ -1219,10 +1219,33 @@ instructions to continuations and preserved 48 tail pseudos in the source
 blocks. The fixture supplies the builder output and selected removals.
 [Source rewrite audit receipt](../evidence/intel-1.0.10072.1125/icp-source-rewrite.json)
 
+## Reconstruction 45 · Function data lowering
+
+The post-pass image writer reads each function's vector of data records and
+creates one labeled block per record, in order. A promotion target slot
+uses kind 1. The writer resolves its symbol through the function's symbol
+map and lowers it to data opcode `0x4d75`. The interleaved-load path uses
+kind 2. It emits one `0x4d76` immediate per 64-bit word and can produce an
+empty block. Kind 3 carries a symbol into `0x4d77`.
+
+The writer adds the block to its function block list and its data block
+list. It associates the supplied label with the new block and records an
+eight-byte unit in the block's layout descriptor. A repeated label maps
+to the last block while both blocks stay in the output lists. The symbol
+expressions keep the assembler's variant setting.
+
+The replay matched 48 fixtures and 96 lowered instructions. It covered
+24 promotion slots, 24 immediate records, and 16 other symbol records,
+including duplicate labels and block-list growth. The fixture supplies
+the records, symbol map, and initial writer state. The output at this
+stage is the labeled blocks and their data instructions.
+[Function data audit receipt](../evidence/intel-1.0.10072.1125/function-data.json)
+
 ## Rebuild order
 
-1. **Recover CALL traversal.** Trace emission of the function data records.
-   Check branch displacement resolution after final layout.
+1. **Recover CALL traversal.** Verify emitted bytes and fixups for the
+   lowered function data. Check branch displacement resolution after
+   final layout.
    Combine the emitted blocks with the verified CFG repair, heap, and
    clone cursor rules. Vary NOP path
    length, edge order, and profile counts independently. The surviving

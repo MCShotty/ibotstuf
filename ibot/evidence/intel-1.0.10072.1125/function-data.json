@@ -1,0 +1,91 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "dispatch_function_data_records": {
+      "start_rva": 1389838,
+      "end_rva": 1392528,
+      "sha256": "5fa7f8bf5df308b919f6d3480ff1566b6a84b36ea82ec1d87723f794b8ec2a90",
+      "instructions": 557
+    },
+    "construct_data_block": {
+      "start_rva": 1317232,
+      "end_rva": 1317583,
+      "sha256": "bae3b3dbd3a4d05caee361d6bc1e691271e69a25e1a3f2036a9220b1416eaf8a",
+      "instructions": 68
+    },
+    "append_data_instruction": {
+      "start_rva": 1317808,
+      "end_rva": 1318324,
+      "sha256": "ea1e896af73288f19211c95b87d57946dad16d13a8e4b18915e2ec76a500111f",
+      "instructions": 152
+    },
+    "move_data_instruction": {
+      "start_rva": 1159648,
+      "end_rva": 1159850,
+      "sha256": "4fc66ee7526785bd50bbed96bf84c7679e7418bfb797089d2754712a9680e934",
+      "instructions": 61
+    },
+    "find_or_insert_block_descriptor": {
+      "start_rva": 1315088,
+      "end_rva": 1315911,
+      "sha256": "548231a016f510870f1969d5c96bee24af3d711a73820112b247e2f63612e4e3",
+      "instructions": 259
+    },
+    "find_or_insert_data_symbol": {
+      "start_rva": 1318656,
+      "end_rva": 1318933,
+      "sha256": "2bfb335631e7e8f7fec56673de751ceab0c35d70f1cc18b0925e71244f058935",
+      "instructions": 81
+    },
+    "rebalance_data_symbol_tree": {
+      "start_rva": 1316704,
+      "end_rva": 1317220,
+      "sha256": "90c9fee56db06264c73a6d3edbecae4577fe3c2be1946b0d96d5f4cd2e91c699",
+      "instructions": 152
+    },
+    "append_block_pointer": {
+      "start_rva": 658624,
+      "end_rva": 659067,
+      "sha256": "cdb3cbcb539deb4099376333a7bff8b3e4e1b2c782c88db13d14ae695511c71c",
+      "instructions": 128
+    },
+    "create_symbol_expression": {
+      "start_rva": 2854736,
+      "end_rva": 2854968,
+      "sha256": "018300054fccf43497b4892eeaac0d268b781dcb901dc2035f33e01c354bc83f",
+      "instructions": 64
+    },
+    "move_instruction_storage": {
+      "start_rva": 1279408,
+      "end_rva": 1280315,
+      "sha256": "d417eeacd5277414bbca80d018b6e8112729af4f8b7a4987384d21bb0294f45e",
+      "instructions": 309
+    },
+    "release_instruction_range": {
+      "start_rva": 1160352,
+      "end_rva": 1160767,
+      "sha256": "2e7c876488f782ecc9a7ebb3af58e81fdd02b5edc4d6efdd30b20d140fc5c71e",
+      "instructions": 150
+    },
+    "post_pass_writer_call": {
+      "start_rva": 1629006,
+      "end_rva": 1629018,
+      "sha256": "ded69de32f377588e93e3c7a34c15a180e2c9f01ce4a9eb4cdd641887ed87f3f",
+      "instructions": 2
+    }
+  },
+  "block_initializer_sha256": "787979ee6a78d79a5c6cf1f3ede7cb1d40a6ae9e410062d0b57f848ca083edd6",
+  "synthetic_inputs": [
+    "function-data records",
+    "symbol map",
+    "writer state and allocator arena",
+    "runtime memory allocation and movement"
+  ],
+  "comparison": {
+    "cases": 48,
+    "pointer_records": 24,
+    "constant_records": 24,
+    "other_pointer_records": 16,
+    "data_instructions": 96
+  }
+}
