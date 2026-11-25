@@ -1689,6 +1689,24 @@ It supplies decoded instructions and hypothetical profiles and follows
 the native logic through the call to the rewrite worker.
 [Misprediction pass model](../reference/mispredict.py) · [Misprediction admission audit receipt](../evidence/intel-1.0.10072.1125/mispredict-admission.json)
 
+## Reconstruction 67 · TPAUSE replacement and emitted bytes
+
+The enabled-by-default TPAUSE pass schedules one worker per supplied
+function. The worker walks its block vector and replaces the first
+`TPAUSE` in each block with a fresh `PAUSE` at the same position.
+The replacement has no operands or original source location. A
+later `TPAUSE` in the same block survives that invocation. The worker
+preserves the other instruction records, including existing `PAUSE`,
+`UMWAIT`, and pseudo instructions.
+
+All 560 native worker invocations matched the offline model across
+2,904 block visits. The native encoder confirmed 1,896 replacements
+from four-byte `TPAUSE` to two-byte `PAUSE` without fixups. The
+fixtures supply the function blocks and initial counter. Intel's
+worker, instruction vector mutation, and byte encoder run in the
+replay.
+[TPAUSE model](../reference/wait_instructions.py) · [TPAUSE audit receipt](../evidence/intel-1.0.10072.1125/tpause.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the
