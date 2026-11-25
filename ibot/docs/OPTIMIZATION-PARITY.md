@@ -1609,10 +1609,27 @@ diagnostic paths. The fixtures allocate the record vectors and supply
 the secondary writer settings.
 [Function emission order model](../reference/function_order.py) · [Function emission order audit receipt](../evidence/intel-1.0.10072.1125/function-emission-order.json)
 
+## Reconstruction 63 · Finalized translation metadata buffer
+
+Intel builds three vectors of relocation-table offsets and stores them
+in one FlatBuffers root. The layout, trampoline, and third relocation
+vectors occupy vtable slots at byte offsets 12, 10, and 8. Each vector
+preserves its input order and has an explicit empty representation.
+Slot 14 holds a vector of 32-bit words copied from the writer. Slots 4
+and 6 carry the earlier metadata references when supplied.
+
+The native parent serializer and vector builders produced 56 finished
+buffers. The offline reader recovered all 776 relocation rows and 312
+words. Intel's row decoder independently agreed on the relocations and
+56 supplied tables. The input included 48 layout and trampoline rows
+from the native data writer. The fixtures supply the earlier metadata,
+the third relocation rows, and the word vector.
+[Translation metadata reader](../reference/translation_metadata.py) · [Translation metadata audit receipt](../evidence/intel-1.0.10072.1125/translation-metadata.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Check the outer image's relocation
-   handoff and follow writer metadata into the translated image file.
+   handoff and trace the third relocation vector's producer.
    Combine the emitted blocks with the verified CFG repair, heap, and
    clone cursor rules. Vary NOP path
    length, edge order, and profile counts independently. The surviving
