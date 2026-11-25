@@ -72,13 +72,14 @@ def observe(path, image):
 
 class MaterializationProbe(ProfileAttachmentProbe):
     code_ranges = {**ProfileAttachmentProbe.code_ranges, **RANGES}
+    builder_methods = METHODS
 
     def __init__(self, image):
         super().__init__(image)
         self.machine.mem_map(DATA, 0x4000, UC_PROT_READ | UC_PROT_WRITE)
-        tables = tuple((table + slot, table + slot + 8) for table, slot, _ in METHODS)
+        tables = tuple((table + slot, table + slot + 8) for table, slot, _ in self.builder_methods)
         map_ranges(self.machine, image, (*tables, READ_ONLY["instruction_descriptors"]), UC_PROT_READ)
-        for table, slot, expected in METHODS:
+        for table, slot, expected in self.builder_methods:
             self.put(table + slot, "Q", expected)
         self.put(BUILDER, "Q", VTABLE)
         self.put(BUILDER + 0x50, "QQ", MC_ANALYSIS, MC_INFO)

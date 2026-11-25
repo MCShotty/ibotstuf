@@ -1170,11 +1170,34 @@ blocks, both vector growth paths, and a profile owner produced by
 Reconstruction 41. The fixture supplies the labeled builder records.
 [Block materialization audit receipt](../evidence/intel-1.0.10072.1125/icp-block-materialization.json)
 
+## Reconstruction 43 · Matching hardware records to decoded branches
+
+The worker adds the instruction's 32-bit original-offset annotation to the
+source function's recorded profile base. A missing annotation contributes
+zero. The hardware branch map must contain that exact PC. An indirect
+transfer also requires a nonzero successor count before the worker takes
+the `CallProfile` attachment path from Reconstruction 41.
+
+Intel sends register and memory indirect calls and indirect jumps to
+that vector path. A direct call or an unconditional-tail annotation takes
+the scalar `Count` path. A conditional-tail annotation uses `CTCTakenCount`
+and `CTCMispredCount`. Both scalar paths accumulate the record's counts
+with 64-bit addition. The conditional-tail path contributes zero misses
+for each hardware count. Ordinary conditional branches and nontransfers
+skip these attachments.
+
+The replay matched 128 instruction cases and eight end-of-block exits. It
+checked adjacent records, empty exact records, missing offsets, and
+truncation of the tagged offset to 32 bits. The native matcher and writers
+attached 12 vector profiles, eight scalar call counts, and four pairs of
+conditional-tail counts. The fixture supplies decoded blocks and hardware
+branch records.
+[Branch profile matching audit receipt](../evidence/intel-1.0.10072.1125/icp-profile-matching.json)
+
 ## Rebuild order
 
-1. **Recover CALL traversal.** Trace upstream branch-profile matching,
-   the remaining source-block edits, and emission of the function data
-   records.
+1. **Recover CALL traversal.** Trace the remaining source-block edits and
+   emission of the function data records.
    Check branch displacement resolution after final layout.
    Combine the emitted blocks with the verified CFG repair, heap, and
    clone cursor rules. Vary NOP path
