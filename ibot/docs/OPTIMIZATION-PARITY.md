@@ -812,10 +812,33 @@ comparison builder, and operand copies executed in the replay. The
 fixture supplies the already selected targets and ordered fetch list.
 [Index handoff audit receipt](../evidence/intel-1.0.10072.1125/icp-index-handoff.json)
 
+## Reconstruction 28 · Live-register lookup at promotion sites
+
+The promotion pass gets the cached liveness analysis for the function
+and looks up the current jump's position. When another instruction
+follows in the block, the jump's live-out state comes from that
+instruction's `LivenessAnalysis` annotation. For the final instruction,
+the pass reads the block's live-out vector from the block map.
+
+The lookup preserves the distinction between an empty live-register
+set and an unavailable state. A missing annotation, missing block
+entry, or unknown instruction leaves the state pointer null. An
+unknown instruction also inserts an empty position entry. The pass
+reads `JTIndexReg` independently of the state lookup. The flags gate
+allows promotion only when the state is available and EFLAGS is dead.
+
+The replay covered 96 known-state cases and 144 unavailable-state
+cases. Half of the known-state cases passed the flags gate. It
+executed the original position and block searches, annotation reader,
+and EFLAGS check using a cached analysis with synthetic masks. The
+solver at RVA `0x35dab0` constructs those records when analysis is
+first requested.
+[Live-register lookup audit receipt](../evidence/intel-1.0.10072.1125/icp-live-state.json)
+
 ## Rebuild order
 
-1. **Recover CALL traversal.** Trace register state, the handoff of
-   profile annotations, and emission of the function data records.
+1. **Recover CALL traversal.** Trace the liveness solver, the handoff
+   of profile annotations, and emission of the function data records.
    Check branch displacement resolution after final layout.
    Combine the emitted blocks with the verified CFG repair, heap, and
    clone cursor rules. Vary NOP path
