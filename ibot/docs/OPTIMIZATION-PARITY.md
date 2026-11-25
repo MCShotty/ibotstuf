@@ -1044,14 +1044,35 @@ whether its mask changed.
 The replay covered 24 admission cases, 12 local instruction cases,
 and 36 call cases with native register aliases. Four cases changed
 after insertion of the first primary entry. The fixture supplies
-decoded functions and symbol associations. The ordering and
-convergence of the interprocedural driver remain open.
+decoded functions and symbol associations.
 [Alternate callee summary audit receipt](../evidence/intel-1.0.10072.1125/icp-alternate-summary.json)
+
+## Reconstruction 38 · Interprocedural summary scheduling
+
+The `RegAnalysis` constructor installs two callbacks and seeds a FIFO
+queue with call-graph postorder. Intel starts traversal from the layout
+vector in reverse storage order and explores successors from last to
+first. It records a function once, when its traversal frame closes.
+An active traversal mark prevents recursion around a cycle.
+
+Each queue visit removes the function from the pending set and runs the
+primary callback followed by the alternate callback. A change in either
+mask queues callers in predecessor order, deduplicating against the
+pending set. A recursive function can queue itself for another visit.
+In the mutual recursion case a change to the alternate mask alone
+queues its caller again.
+
+The replay ran the original constructor, traversal, pending set, queue,
+and both summary workers with the native register aliases. An independent
+scheduler matched every callback result and both final maps across 30
+cases, including empty graphs, chains, duplicate edges, and cycles,
+under both ABI settings. The fixture supplies decoded functions, call
+graphs, symbol associations, allocation, and lock services.
+[Summary scheduling audit receipt](../evidence/intel-1.0.10072.1125/icp-summary-scheduler.json)
 
 ## Rebuild order
 
-1. **Recover CALL traversal.** Trace interprocedural scheduling,
-   the handoff of profile annotations,
+1. **Recover CALL traversal.** Trace the handoff of profile annotations
    and emission of the function data records.
    Check branch displacement resolution after final layout.
    Combine the emitted blocks with the verified CFG repair, heap, and

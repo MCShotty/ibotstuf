@@ -96,7 +96,7 @@ def decode_aliases(image):
 
 
 class RegisterAliasProbe(SolverProbe):
-    heap_size = 0x80000
+    heap_size = 0x50000
 
     def __init__(self, image):
         super().__init__(image)

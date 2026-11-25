@@ -109,12 +109,15 @@ class PrimarySummaryProbe(RegisterAliasProbe):
         self.locked = False
 
     def setup_summary(self, abi, connected=True, variant=False):
+        self.prepare_summary(abi, connected, variant)
+        assert self.invoke(CONSTRUCT, ANALYSIS, BC, BC + 0xB0, 0) == ANALYSIS
+        assert self.get(ANALYSIS + 0x40, "I") == (int(abi),)
+
+    def prepare_summary(self, abi, connected=True, variant=False):
         self.setup_analysis(abi)
         self.machine.mem_write(FIXTURES, bytes(0x7000))
         self.put(BC + 0x3F0, "Q", MRI)
         self.put(CAPTURE + 8, "Q", ANALYSIS)
-        assert self.invoke(CONSTRUCT, ANALYSIS, BC, BC + 0xB0, 0) == ANALYSIS
-        assert self.get(ANALYSIS + 0x40, "I") == (int(abi),)
         self.put(SYMBOL_EXPR, "B3xIQQ", 2, int(variant), 0, TARGET)
         self.put(BC + 0x2F0, "Q", MAP)
         self.put(BC + 0x300, "Q", MAP + 0x20)
