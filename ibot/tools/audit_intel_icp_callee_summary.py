@@ -22,7 +22,6 @@ from .audit_intel_icp_live_transfer import PRESERVED_ROOTS, REGISTER_COUNT
 from .audit_intel_icp_target_vector import R11, TAIL_CALL
 from .audit_intel_pass_dispatch import REFERENCE_SHA256, observe_instruction_ranges, read_rva
 from .audit_intel_x86_register_aliases import MRI, RegisterAliasProbe
-from .audit_intel_x86_shortening import BUILDER
 
 
 WORKER, CALLBACK, GET_SUMMARY = 0x822990, 0x822E60, 0x8226A0
@@ -141,12 +140,13 @@ class PrimarySummaryProbe(RegisterAliasProbe):
                 self.prepare_instruction(start + step * 0x20, OPERANDS + 0x1000 * number + 0x400 * index + 0x100 * step,
                                          opcode, operands)
 
-    def predict(self, program, simple, state, shape, connected, variant, abi):
+    def predict(self, program, simple, state, shape, connected, variant, abi, *, alternate=None):
         fallback = ALL_REGISTERS
         if abi:
             fallback = fallback - set().union(*(self.use_aliases[reg] for reg in PRESERVED_ROOTS))
         if not simple or state not in (2, 3, 4):
             return fallback, 0
+        summaries = self.expected if alternate is None else alternate
         result = set()
         visited = 0
         for block in program:
@@ -157,9 +157,15 @@ class PrimarySummaryProbe(RegisterAliasProbe):
                     if not self.expected or not connected or variant or shape == "indirect":
                         result.update(fallback)
                     else:
-                        result.update(self.expected.get(CALLEE, ()))
+                        result.update(summaries.get(CALLEE, ()))
                 else:
-                    result.update(set().union(*(self.use_aliases[reg] for reg in LOCAL_OPS[name][2])))
+                    _, operands, defined, used = LOCAL_OPS[name]
+                    if alternate is None:
+                        result.update(set().union(*(self.use_aliases[reg] for reg in defined)))
+                    else:
+                        registers = set(used)
+                        registers.update(value for kind, value in operands if kind == REGISTER)
+                        result.update(set().union(*(self.def_aliases[reg] for reg in registers)))
                 if result == ALL_REGISTERS:
                     return result, visited
         return result, visited

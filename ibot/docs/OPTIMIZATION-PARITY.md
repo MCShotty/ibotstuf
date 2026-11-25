@@ -1026,10 +1026,32 @@ The alternate summary producer and interprocedural scheduling
 remain open.
 [Primary callee summary audit receipt](../evidence/intel-1.0.10072.1125/icp-callee-summary.json)
 
+## Reconstruction 37 · Alternate callee summary construction
+
+The alternate worker applies the same function admission check.
+For ordinary instructions it scans every explicit register operand,
+including destinations, and the descriptor's implicit reads. Both
+sources use the definition alias table. An EAX destination adds EAX
+and its subregisters. A conditional branch adds EFLAGS.
+
+Calls merge the resolved callee's alternate mask. The lookup is gated
+by the primary map's entry count. With an empty primary map, the worker
+uses the unknown-call mask even when an alternate callee mask already
+exists. Inserting the first primary entry can therefore change a
+later alternate result. The worker stores the result and reports
+whether its mask changed.
+
+The replay covered 24 admission cases, 12 local instruction cases,
+and 36 call cases with native register aliases. Four cases changed
+after insertion of the first primary entry. The fixture supplies
+decoded functions and symbol associations. The ordering and
+convergence of the interprocedural driver remain open.
+[Alternate callee summary audit receipt](../evidence/intel-1.0.10072.1125/icp-alternate-summary.json)
+
 ## Rebuild order
 
-1. **Recover CALL traversal.** Trace the alternate callee summary and
-   interprocedural scheduling, the handoff of profile annotations,
+1. **Recover CALL traversal.** Trace interprocedural scheduling,
+   the handoff of profile annotations,
    and emission of the function data records.
    Check branch displacement resolution after final layout.
    Combine the emitted blocks with the verified CFG repair, heap, and
