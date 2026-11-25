@@ -548,11 +548,40 @@ construction, builder, and result transfer. Emission and relocation
 of the function data records remain open.
 [Memory-slot construction audit receipt](../evidence/intel-1.0.10072.1125/icp-jump-memory.json)
 
+## Reconstruction 19 · Aggressive jump-table index qualification
+
+The selector permits at most one instruction marked `PICJumpTableLEA`.
+It looks for two consecutive instructions marked
+`PICJumpTableRelatedInstr` immediately before the jump. The native scan
+also reaches the qualification check if its input range ends on the
+second marked instruction. It clears both local mode flags if the
+scan fails.
+
+The pinned DLL initializes
+`icp-jump-tables-always-aggressively-by-index` to true. A qualifying
+pair gets the `AggressivePromotionByIndex` byte annotation with value
+1. With the option disabled, the selector checks whether the second
+instruction defines the first result register. It uses the original
+x86 superregister metadata for that query. If the second instruction
+leaves the first result intact, the first result must be dead. The
+second result must also be dead. A conflict leaves the aggressive
+annotation absent and clears both local mode flags when the jump has
+the `MovIndexIsSelfDefined` marker.
+
+The replay matched 96 shape cases, 104 register-state cases, and four
+cases without a jump table. It executes the original scans, register
+definition and superregister checks, and typed annotation writer.
+The instruction marks, live masks, and annotation allocator are
+synthetic inputs. The downstream fetch removal remains to be checked
+with the same instruction and register states.
+[Aggressive index qualification audit receipt](../evidence/intel-1.0.10072.1125/icp-aggressive-index.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Trace construction of the paired method
    targets, the initial jump-table index and register state, the handoff
-   of profile annotations, and emission of the function data records.
+   of profile annotations, aggressive index fetch removal, and emission
+   of the function data records.
    Check branch displacement resolution after final layout.
    Combine the emitted blocks with the verified CFG repair, heap, and
    clone cursor rules. Vary NOP path

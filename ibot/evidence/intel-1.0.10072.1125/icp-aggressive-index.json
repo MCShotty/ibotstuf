@@ -1,0 +1,87 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "mode_and_lea_scan": {
+      "start_rva": 3488185,
+      "end_rva": 3488406,
+      "sha256": "a919875f8c8825fe4003221be3328e991f9da17f346c143dcdca9f8c09ab344e",
+      "instructions": 56
+    },
+    "marked_pair_scan_and_gate": {
+      "start_rva": 3488578,
+      "end_rva": 3489331,
+      "sha256": "0c005acf0f98dc371f13a80cac9e74837b9f765b99fdedf156d795fa37bee325",
+      "instructions": 177
+    },
+    "register_descriptor_method": {
+      "start_rva": 3213584,
+      "end_rva": 3213613,
+      "sha256": "1881ea4107c8cd8fe9f59a608d8770ffe6fb9682dd70135f4bbe34cea830a963",
+      "instructions": 8
+    },
+    "register_definitions": {
+      "start_rva": 5733792,
+      "end_rva": 5734121,
+      "sha256": "2433c1792e3097f9b5380b80235199d91653bb16fc2ca01efc28a25087bb010c",
+      "instructions": 99
+    },
+    "super_register_query": {
+      "start_rva": 3203616,
+      "end_rva": 3203786,
+      "sha256": "67625e09c8e38dd547ae13813a8a4c5cb702f18bb1c6c19bcfd92367d0fa0aa4",
+      "instructions": 51
+    },
+    "lookup_named_annotation": {
+      "start_rva": 1320400,
+      "end_rva": 1320470,
+      "sha256": "b585e0a13a1b399fbdd992a13379204a5d3a851f3cb72545dde16194199b0fd2",
+      "instructions": 22
+    },
+    "has_typed_annotation": {
+      "start_rva": 3213840,
+      "end_rva": 3213933,
+      "sha256": "2302a2c020ad640a8de28ac9bbc5cdf282cfb25d4f2442e8cf83e597139203ed",
+      "instructions": 34
+    },
+    "get_or_create_bool_annotation": {
+      "start_rva": 2794800,
+      "end_rva": 2795142,
+      "sha256": "9bc19ebd7be2f9b0d98dd023ac37fbe0bc7aebdffa8272462f7d4b24f76555ac",
+      "instructions": 96
+    },
+    "append_typed_annotation": {
+      "start_rva": 1518592,
+      "end_rva": 1519408,
+      "sha256": "6dd6f78f9ac6a11c05efb0d414d057ac6b5febd9d0512f27eda1074336c34074",
+      "instructions": 218
+    },
+    "always_aggressive_initializer": {
+      "start_rva": 2169760,
+      "end_rva": 2170027,
+      "sha256": "340809e99eea7560d62f987fa32c189a949e542d62c1baf75f3c07c91a9c237d",
+      "instructions": 43
+    },
+    "register_metadata_initializer": {
+      "start_rva": 2996211,
+      "end_rva": 2996276,
+      "sha256": "de2566db6fa59ffdd3780d650a3e51586c14ca14b4b57ad1bf8f870cef6f1924",
+      "instructions": 14
+    }
+  },
+  "default_always_aggressive": true,
+  "register_data": {
+    "0x1800ed0": "2f3f4befeee146703567185c9ee4c466fe7779d9e61178cd161bd87a13f37226",
+    "0x1800510": "2f6f8415bdc39a26369977aeb305dc67ecfa5ecf8cf853a1c4f5c09fae3a9f70"
+  },
+  "callbacks": {
+    "find_name": 1320176,
+    "intern_name": 1497504,
+    "get_annotation_allocator": 1517904,
+    "allocate_annotation": 2629616
+  },
+  "comparison": {
+    "shape": 96,
+    "register_state": 104,
+    "no_jump_table": 4
+  }
+}
