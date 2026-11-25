@@ -95,6 +95,12 @@ class AddressComputation(NamedTuple):
     address: MemoryAddress
 
 
+class ScratchSpill(NamedTuple):
+    register: int
+    restore: bool
+    slot: str
+
+
 def function_is_eligible(translatable: bool, state: int, excluded: bool, converted_functions: int,
                          options: MispredictOptions = DEFAULT_OPTIONS) -> bool:
     return bool(translatable and state == 2 and not excluded
@@ -406,6 +412,11 @@ def select_region_scratch_register(
             return min(unused), False
     available = spill_candidates - spill_exclusions - exclusions
     return (min(available), True) if available else (None, False)
+
+
+def scratch_spill_records(register: int, register_name: str) -> tuple[ScratchSpill, ScratchSpill]:
+    slot = "scav." + register_name
+    return ScratchSpill(register, False, slot), ScratchSpill(register, True, slot)
 
 
 def region_decision(ready: bool, regions_seen: int,

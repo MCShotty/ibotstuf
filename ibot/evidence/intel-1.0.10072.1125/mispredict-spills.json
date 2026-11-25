@@ -1,0 +1,118 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "create_spill_and_save_restore_records": {
+      "start_rva": 8755480,
+      "end_rva": 8756050,
+      "sha256": "2cb8292c3e54c913707b846619c1816377b647699bc812c950d16bdd0a51f187",
+      "instructions": 145
+    },
+    "append_new_named_stack_slot": {
+      "start_rva": 8771552,
+      "end_rva": 8771856,
+      "sha256": "2e3d59d855767c078c0a8c5e00cb4cabdd645c4098641dad58342541fea7e07e",
+      "instructions": 76
+    },
+    "append_owned_stack_slot": {
+      "start_rva": 8773456,
+      "end_rva": 8773766,
+      "sha256": "b28e54ab505ee28239d76ff5726f9ccc68d56ec2f8d02872518d7553cb1ebab2",
+      "instructions": 93
+    },
+    "probe_spill_cache": {
+      "start_rva": 8762208,
+      "end_rva": 8762394,
+      "sha256": "2e83cbf6bcf760a0728f26cb3986f06e9e6827f1f84560022c027cd0b577d231",
+      "instructions": 57
+    },
+    "grow_spill_cache": {
+      "start_rva": 8748880,
+      "end_rva": 8749248,
+      "sha256": "f2d519ab3103e58b9011adc0aff33fd38a9d1968d026a4454b2d155e43a12ebe",
+      "instructions": 113
+    },
+    "compose_slot_name_fragments": {
+      "start_rva": 2577280,
+      "end_rva": 2577498,
+      "sha256": "7cdcb4466cf403dffd945c6f15885f65ba272842573a6243d22ee54eb3c86fda",
+      "instructions": 61
+    },
+    "materialize_slot_name": {
+      "start_rva": 2893792,
+      "end_rva": 2894481,
+      "sha256": "754aacac960e221b706f8ce062b227e00794286fd8aa572a05d94ccb7e0c6837",
+      "instructions": 171
+    },
+    "append_name_fragment": {
+      "start_rva": 2893360,
+      "end_rva": 2893725,
+      "sha256": "6e841fb0d798e150c5550b19f7cb1ed0399447ac0e10207da9918a4b1be4aa3f",
+      "instructions": 114
+    },
+    "append_c_string_fragment": {
+      "start_rva": 2894816,
+      "end_rva": 2894941,
+      "sha256": "444517c2882bb44c31db3201293f4e162013adc22ac2be628ad9cb5d1bc0b519",
+      "instructions": 38
+    },
+    "prepare_name_output_buffer": {
+      "start_rva": 2887792,
+      "end_rva": 2887891,
+      "sha256": "192e7d87ac344ceee7c495c4d73d5db05b4e3ca69b052297b5748b654ac3ee2f",
+      "instructions": 26
+    },
+    "release_name_output_buffer": {
+      "start_rva": 2883648,
+      "end_rva": 2883674,
+      "sha256": "6d97ad891cfc314fa51dd776419d2ee851af96cadb4140c2557514f47b908321",
+      "instructions": 7
+    },
+    "write_name_output": {
+      "start_rva": 2885008,
+      "end_rva": 2885267,
+      "sha256": "f811b9c4b3f027e4288b2adab6ad0566c493f51da8e0985cf7c4e06f4b98c0a9",
+      "instructions": 78
+    },
+    "append_to_name_vector": {
+      "start_rva": 2891280,
+      "end_rva": 2891383,
+      "sha256": "fcb2f28da507543b0ce2529424af61cdd2a891229299336b57ac89e1b36e0c73",
+      "instructions": 29
+    },
+    "create_short_string": {
+      "start_rva": 2571472,
+      "end_rva": 2571650,
+      "sha256": "7460798f4a19be7aa393fa5828906af1cea277600743446105f838a5527c3bfe",
+      "instructions": 45
+    },
+    "move_short_string": {
+      "start_rva": 2572336,
+      "end_rva": 2572469,
+      "sha256": "c4630982c1c4781941938515d3bd645d95b3e1eb589c8a49baa343fad07f0be7",
+      "instructions": 38
+    },
+    "destroy_short_string": {
+      "start_rva": 2571344,
+      "end_rva": 2571432,
+      "sha256": "6abef307d3d8b9288adc9c17bf2a915514384eeaa7d46d8fdbe39fe3cdb50efb",
+      "instructions": 24
+    }
+  },
+  "record_vtable": 31059960,
+  "name_prefix": "scav.",
+  "synthetic_inputs": [
+    "decoded graph, live masks and spill pool",
+    "runtime allocation, copying and string length"
+  ],
+  "comparison": {
+    "regions": 72,
+    "requests": 856,
+    "fresh_slots": 336,
+    "reuses": 448,
+    "list_records": 672,
+    "remap_vector_growth": 48,
+    "liveness_fallbacks": 392,
+    "exhausted_pool": 72,
+    "result_sha256": "9e4b208cdea4aefcf2eba28ab3a5259798a2410f81583422cff7e129e78563d1"
+  }
+}

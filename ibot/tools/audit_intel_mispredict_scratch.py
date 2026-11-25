@@ -168,15 +168,20 @@ class ScratchProbe(MemoryGepProbe):
         self.seed_register_set(REGION, spill_excluded, 2)
         self.seed_register_set(REGION + 0x18, pool, 16)
         self.seed_register_set(EXCLUSIONS, excluded, 2)
+        previous_allocations = self.allocations.copy()
+        result = self.request(label, ordinal)
+        assert self.allocations == previous_allocations
+        return result
+
+    def request(self, label, ordinal):
         self.put(RSP + 0x28, "Q", EXCLUSIONS)
         self.put(RESULT, "HB", 0xFFFF, 0)
         self.checks, self.return_sites = [], []
-        previous_allocations = self.allocations.copy()
         first, = self.get(block(label), "Q")
         pc = first + ordinal * 32 if ordinal >= 0 else 0
         result = self.call(SCRATCH, ((UC_X86_REG_RCX, REGION), (UC_X86_REG_RDX, RESULT),
                                      (UC_X86_REG_R8, node(label)), (UC_X86_REG_R9, pc)), count=120_000)
-        assert result == RESULT and self.allocations == previous_allocations
+        assert result == RESULT
         register, found = self.get(RESULT, "HB")
         assert len(self.return_sites) == found
         used_spill = found == 1 and self.return_sites[0] != 0x8594D7

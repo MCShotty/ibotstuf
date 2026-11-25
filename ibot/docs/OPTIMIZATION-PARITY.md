@@ -1901,6 +1901,22 @@ spill slot, and 594 unavailable results. The fixtures supply cached
 live masks, the spill-candidate mask, and preexisting spill slots.
 [Scratch register model](../reference/mispredict.py) · [Scratch register audit receipt](../evidence/intel-1.0.10072.1125/mispredict-scratch.json)
 
+## Reconstruction 79 · Scratch spill slots and save order
+
+When a scratch register requires a new spill, Intel creates a stack slot
+named `scav.` followed by its decoded register name. It caches the slot
+by register, appends the save in the region prologue, and prepends the
+restore in its epilogue. This restores multiple registers in reverse save
+order. Another request for the same register reuses the existing slot.
+
+The original chooser, string construction, spill cache, and list
+insertion ran together on 856 requests across 72 regions. The replay
+matched 336 named slots, 672 save and restore records, and 448 reuses.
+Every exhausted-pool request preserved the existing records. The
+fixtures supply the cached live masks, candidate register pool, and
+runtime allocation services.
+[Scratch spill model](../reference/mispredict.py) · [Spill creation audit receipt](../evidence/intel-1.0.10072.1125/mispredict-spills.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the
