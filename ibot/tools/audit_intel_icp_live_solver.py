@@ -50,6 +50,16 @@ OPCODES = {
     "jcc": (0x797, ((SYMBOL, 0), (IMMEDIATE, 4)), (), (EFLAGS,)),
     "jmp": (0x7A7, ((REGISTER, RDX),), (), (RDX,)),
 }
+GRAPHS = {
+    "empty_function": (),
+    "one_empty_exit": (((), ()),),
+    "single_block": ((("mov", "add"), ()),),
+    "straight_line": ((("mov",), (1,)), ((), (2,)), (("add", "jcc"), ())),
+    "diamond": ((("jcc",), (1, 2)), (("mov",), (3,)), ((), (3,)), (("add",), ())),
+    "closed_cycle": ((("mov",), (1,)), (("add", "jcc"), (2,)), (("jmp",), (0,))),
+    "empty_loop_body": ((("jcc",), (1, 2)), ((), (0,)), (("mov",), ())),
+    "duplicate_edges": ((("nop",), (1, 1, 2)), (("jmp",), (0,)), ((), ())),
+}
 
 
 def observe(path, image):
@@ -193,21 +203,11 @@ def solve_reference(graph, definitions, uses):
 
 
 def compare(probe):
-    graphs = {
-        "empty_function": (),
-        "one_empty_exit": (((), ()),),
-        "single_block": ((("mov", "add"), ()),),
-        "straight_line": ((("mov",), (1,)), ((), (2,)), (("add", "jcc"), ())),
-        "diamond": ((("jcc",), (1, 2)), (("mov",), (3,)), ((), (3,)), (("add",), ())),
-        "closed_cycle": ((("mov",), (1,)), (("add", "jcc"), (2,)), (("jmp",), (0,))),
-        "empty_loop_body": ((("jcc",), (1, 2)), ((), (0,)), (("mov",), ())),
-        "duplicate_edges": ((("nop",), (1, 1, 2)), (("jmp",), (0,)), ((), ())),
-    }
     cases = {}
     for mode, expand in (("identity", False), ("wide_and_narrow", True)):
         probe.seed_aliases(expand)
         cases[mode] = {}
-        for name, graph in graphs.items():
+        for name, graph in GRAPHS.items():
             order = tuple(range(len(graph)))
             layouts = tuple(dict.fromkeys((order, order[::-1], order[::2] + order[1::2])))
             results = [probe.solve(graph, layout) for layout in layouts]

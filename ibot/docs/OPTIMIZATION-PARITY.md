@@ -974,11 +974,33 @@ map insertion, annotation creation, position insertion, mask
 traversal, and worklist cleanup.
 [Whole liveness solver audit receipt](../evidence/intel-1.0.10072.1125/icp-live-solver.json)
 
+## Reconstruction 35 · Native x86 register alias caches
+
+The builder starts both masks with the register itself. For the
+overlap mask, the native helper walks the register's units and their
+root and superregister lists. It sorts and deduplicates the other
+registers before appending the queried register. For the definition
+mask, the builder unions the masks of the register's subregisters.
+
+The EAX overlap mask includes RAX. The EAX definition mask contains
+AH, AL, AX, EAX, and HAX. AH and AL each overlap AX, EAX, and RAX and
+have distinct byte-register entries. XMM0 overlaps YMM0 and ZMM0,
+and its definition mask contains XMM0 alone. The tables also cover
+the APX registers through R31. EFLAGS has a single-bit mask in both
+tables.
+
+The replay matched all 776 native bitvectors and 387 cached alias
+lists against an independent decode of the DLL's metadata. It used
+those same native tables in 18 whole-solver graph and layout cases.
+The fixture provides storage for the two cache vectors and CRT
+services.
+[x86 register alias audit receipt](../evidence/intel-1.0.10072.1125/x86-register-aliases.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Trace callee summary construction,
-   register alias cache construction, the handoff of profile annotations, and
-   emission of the function data records.
+   the handoff of profile annotations, and emission of the function data
+   records.
    Check branch displacement resolution after final layout.
    Combine the emitted blocks with the verified CFG repair, heap, and
    clone cursor rules. Vary NOP path
