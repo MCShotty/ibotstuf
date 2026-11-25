@@ -369,13 +369,43 @@ individual instructions. Whole-image layout and emitted PE relocations
 remain to be compared.
 [Displacement model](../reference/x86_relaxation.py) · [Emission audit receipt](../evidence/intel-1.0.10072.1125/x86-emission.json) · [Earlier Linux/ELF trace](../evidence/historical-chapters/COMPETING-INLINE-FRONTIER-20261030.md)
 
+## Reconstruction 13 · Complete jump-table index builder
+
+The original builder at `0x3b18a0` returns one compare and equality
+branch per case, in the input order, followed by a fallback block.
+It preserves repeated case indices and repeated destinations. The first
+block has a null label. Each guard creates the label for the following
+block. Its equality branch uses a symbol reference to the case destination.
+
+The fallback copies the fetch list in order, excluding entries whose
+address is the source jump's address. An instruction with a separate
+address and identical contents is copied. The builder appends a copy
+of the source jump with its flags, location, and operands. An empty
+case vector still produces the fallback when the index register is
+present.
+
+The audit called the original builder through return across 40 accepted
+inputs, 18 out-of-range inputs, and two inputs with no index register.
+It stepped the original shortener, vector helpers, and symbol reference
+constructor. Annotation lookup, temporary label creation, and the
+allocator and byte-copy calls use synthetic fixtures. Every accepted
+result owned all of the tracked vector allocations. An out-of-range
+case returned an empty vector and released the partial result's
+storage even when earlier guards had been constructed.
+
+Only the generated `CMP64ri32` reached the shortening call in this
+builder. A `CCMP64ri32` in the fetch list retained its opcode and
+operands in the fallback. This bounds the CCMP finding from
+Reconstruction 12 for the jump-table index path.
+[Index promotion model](../reference/promotion.py) · [Complete builder audit receipt](../evidence/intel-1.0.10072.1125/icp-index-vector.json)
+
 ## Rebuild order
 
-1. **Recover CALL traversal.** Complete the emitted guard and fallback
-   sequences, including register and memory forms and profile annotations.
-   Check branch displacement resolution after final layout. Combine the
-   emitted guard and fallback blocks with the verified CFG repair, heap,
-   and clone cursor rules. Vary NOP path
+1. **Recover CALL traversal.** Complete the target-address guard and
+   fallback sequences, including register and memory forms and profile
+   annotations. Check branch displacement resolution after final layout.
+   Combine the emitted blocks with the verified CFG repair, heap, and
+   clone cursor rules. Vary NOP path
    length, edge order, and profile counts independently. The surviving
    checkpoint 380 vector provides a historical constraint. Its raw input
    graph is missing.

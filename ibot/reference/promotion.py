@@ -5,6 +5,7 @@ from dataclasses import dataclass, replace
 from itertools import islice
 
 from .control_flow import UNKNOWN_COUNT
+from .x86_shortening import shorten_opcode
 
 
 @dataclass(frozen=True, slots=True)
@@ -51,6 +52,36 @@ class JumpTablePromotionLayout:
     block_counts: tuple[int, ...]
     guard_edges: tuple[ProfiledEdge, ...]
     fallback_edges: tuple[ProfiledEdge, ...]
+
+
+@dataclass(frozen=True, slots=True)
+class IndexGuard:
+    destination: int
+    index: int
+    compare_opcode: str
+
+
+@dataclass(frozen=True, slots=True)
+class IndexPromotion:
+    guards: tuple[IndexGuard, ...]
+    fallback_instructions: tuple[int, ...]
+
+
+def plan_index_promotion(
+    register: int,
+    targets: Sequence[tuple[int, int]],
+    fetch_instructions: Sequence[int],
+    source_jump: int,
+) -> IndexPromotion | None:
+    if not register or any(not -(1 << 31) <= index < 1 << 31 for _, index in targets):
+        return None
+    short_forms = {"CMP64ri32": "CMP64ri8"}
+    guards = tuple(
+        IndexGuard(destination, index, shorten_opcode("CMP64ri32", ((1, register), (2, index)), short_forms))
+        for destination, index in targets
+    )
+    fallback = tuple(instruction for instruction in fetch_instructions if instruction != source_jump)
+    return IndexPromotion(guards, (*fallback, source_jump))
 
 
 def block_admits_promotion(count: int | None, minimum: int = 100) -> bool:

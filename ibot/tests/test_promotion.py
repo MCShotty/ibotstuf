@@ -2,10 +2,32 @@ import unittest
 
 from ibot.reference.control_flow import UNKNOWN_COUNT
 from ibot.reference.promotion import (
-    ProfiledEdge, TargetPrefix, TargetProfile, TargetWeights, block_admits_promotion,
+    IndexGuard, IndexPromotion, ProfiledEdge, TargetPrefix, TargetProfile, TargetWeights, block_admits_promotion,
     fix_call_promotion_layout, fix_jump_table_promotion_layout, frequency_prefix, mispredict_prefix,
-    scale_target_profiles, trial_target_count,
+    plan_index_promotion, scale_target_profiles, trial_target_count,
 )
+
+
+class IndexPromotionTests(unittest.TestCase):
+    def test_preserves_case_order_and_filters_fetches_by_source_identity(self):
+        targets = ((20, -128), (20, -128), (30, 128))
+        self.assertEqual(
+            plan_index_promotion(121, targets, (2, 1, 3, 1, 2), 1),
+            IndexPromotion(
+                (IndexGuard(20, -128, "CMP64ri8"), IndexGuard(20, -128, "CMP64ri8"),
+                 IndexGuard(30, 128, "CMP64ri32")),
+                (2, 3, 2, 1),
+            ),
+        )
+
+    def test_an_invalid_case_discards_the_whole_plan(self):
+        for value in (-((1 << 31) + 1), 1 << 31):
+            with self.subTest(value=value):
+                self.assertIsNone(plan_index_promotion(121, ((20, 0), (30, value)), (2,), 1))
+
+    def test_empty_index_vector_builds_the_fallback_when_the_register_is_present(self):
+        self.assertEqual(plan_index_promotion(121, (), (2, 1), 1), IndexPromotion((), (2, 1)))
+        self.assertIsNone(plan_index_promotion(0, (), (2, 1), 1))
 
 
 class PromotionTargetTests(unittest.TestCase):

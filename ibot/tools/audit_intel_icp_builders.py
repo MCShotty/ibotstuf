@@ -147,6 +147,7 @@ class BuilderProbe:
     def __init__(self, image):
         self.machine = Uc(UC_ARCH_X86, UC_MODE_64)
         self.expected_symbol = None
+        self.stop = None
         self.machine.mem_map(DATA, 0x2000, UC_PROT_READ | UC_PROT_WRITE)
         for page, length in ((0x35C000, 0x1000), (0x3B0000, 0x2000)):
             self.machine.mem_map(page, length)
@@ -158,7 +159,9 @@ class BuilderProbe:
         self.machine.mem_map(0x2B8000, 0x1000)
         self.machine.mem_write(EXPRESSION_HELPER, b"\xc3")
         self.machine.mem_protect(0x2B8000, 0x1000, UC_PROT_READ | UC_PROT_EXEC)
-        self.machine.hook_add(UC_HOOK_CODE, self.expression, begin=EXPRESSION_HELPER, end=EXPRESSION_HELPER)
+        self.expression_hook = self.machine.hook_add(
+            UC_HOOK_CODE, self.expression, begin=EXPRESSION_HELPER, end=EXPRESSION_HELPER,
+        )
         for address in (
             0x35C2AB, 0x35C2F4, 0x3B048F, 0x3B0688, 0x3B06B3, 0x3B0650, 0x3B0675,
             0x3B07DD, 0x3B0902, 0x3B13C0, 0x3B144C, 0x3B1910, 0x3B1920,
