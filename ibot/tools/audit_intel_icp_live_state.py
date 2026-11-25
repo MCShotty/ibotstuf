@@ -11,6 +11,7 @@ import pefile
 from unicorn import UC_HOOK_CODE, UC_PROT_EXEC, UC_PROT_READ, UC_PROT_WRITE
 from unicorn.x86_const import UC_X86_REG_R8, UC_X86_REG_RAX, UC_X86_REG_RCX, UC_X86_REG_RDI, UC_X86_REG_RDX, UC_X86_REG_RSP
 
+from .audit_intel_icp_aggressive_index import REGISTER_COUNT
 from .audit_intel_icp_index_vector import FETCH_LOAD, IMMEDIATE, LOCATION, MARKER, OPERANDS, REGISTER, SOURCE
 from .audit_intel_icp_jump_registers import BC, EFLAGS, JUMP_TABLE, PROCEED, RBP, REJECT_FLAGS, SP, JumpRegisterProbe
 from .audit_intel_pass_dispatch import REFERENCE_SHA256, observe_instruction_ranges, read_rva, rip_target
@@ -33,6 +34,8 @@ ANALYSIS, POSITIONS, BLOCKS, SENTINEL, NODES, BLOCK, INDEX_OWNER, LIVE_OWNER = (
     0x1500000 + offset for offset in (0, 0x100, 0x200, 0x300, 0x400, 0x800, 0xA00, 0xA20)
 )
 ANALYSIS_SLOT = RBP + 0x3F0 + 0x30
+WORDS = ANALYSIS + 0xC00
+WORD_COUNT = (REGISTER_COUNT + 63) // 64
 BUCKET_COUNT = 8
 EMPTY, TOMBSTONE = -0x1000, -0x2000
 INDEX_TAG, STATE_TAG = 0x74, 0x75
@@ -83,10 +86,12 @@ class LiveStateProbe(JumpRegisterProbe):
         self.put(uc.reg_read(UC_X86_REG_RDX), "IB", INDEX_TAG, 1)
 
     def put_state(self, state, live):
-        words = [0] * 6
+        words = [0] * WORD_COUNT
         for register in live:
             words[register // 64] |= 1 << (register % 64)
-        self.put(state, "QII6QI", state + 0x10, 6, 6, *words, 0x184)
+        self.put(state, "QII", WORDS, WORD_COUNT, WORD_COUNT)
+        self.put(state + 0x40, "I", REGISTER_COUNT)
+        self.put(WORDS, f"{WORD_COUNT}Q", *words)
         return tuple(words)
 
     def seed_blocks(self, keys):
@@ -157,7 +162,7 @@ class LiveStateProbe(JumpRegisterProbe):
             assert self.get(ANALYSIS + 0x70, "II") == (1, 0)
         if expected:
             assert self.get(RBP + 0xD8, "Q") == (expected,)
-            assert self.get(expected + 0x10, "6Q") == words
+            assert self.get(self.get(expected, "Q")[0], f"{WORD_COUNT}Q") == words
         else:
             assert self.get(RBP + 0xD8, "I") == (0x22,)
         stop = PROCEED if expected and EFLAGS not in live else REJECT_FLAGS
@@ -168,7 +173,7 @@ class LiveStateProbe(JumpRegisterProbe):
 def compare(probe):
     counts = dict(known_state=0, unavailable_state=0, allowed=0, flags_live=0)
     kinds = ("instruction", "block", "missing_annotation", "missing_block", "unknown_instruction")
-    live_sets = ((), (EFLAGS,), (1, 65, 129, 381), (EFLAGS, 64, 130))
+    live_sets = ((), (EFLAGS,), (1, 65, 129, REGISTER_COUNT - 1), (EFLAGS, 64, 130))
     cases = product(kinds, live_sets, (0, 0x79, 0x124), (False, True), (False, True))
     for kind, live, index, tombstone, cached_name in cases:
         known = kind in ("instruction", "block")

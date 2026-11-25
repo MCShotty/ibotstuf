@@ -835,10 +835,37 @@ solver at RVA `0x35dab0` constructs those records when analysis is
 first requested.
 [Live-register lookup audit receipt](../evidence/intel-1.0.10072.1125/icp-live-state.json)
 
+## Reconstruction 29 · Live-register initialization and transfer
+
+The liveness solver starts a block with successors with an empty
+live-out mask. For an exit block, the default sets all 388 register
+bits and clears EFLAGS. The `assume-abi` option defaults to false.
+With it enabled, an exit block starts with the aliases of RAX, RDX,
+RCX, XMM0, XMM1, RBX, RBP, and R12 through R15.
+
+For ordinary x86 instructions, the backward transfer copies the
+live-out mask, clears registers defined by the instruction, and
+adds the registers it reads. The instruction descriptors supply
+both explicit and implicit operand counts and implicit registers.
+The transfer looks up the corresponding definition alias set for
+register writes and the full alias set for register reads. ADD
+kills EFLAGS. ADC kills and then regenerates EFLAGS through its
+implicit read. A conditional branch reads EFLAGS, and a CFI
+instruction passes the mask through.
+
+The replay exercised 16 block seeds, 192 ordinary transfers, and
+24 CFI transfers. It uses synthetic alias caches with the original
+x86 descriptor data and native bit-vector operations. The
+availability replay in Reconstruction 28 now also uses the full
+seven-word register mask. Call-specific transfer, alias cache
+construction, and solver convergence remain open.
+[Liveness transfer audit receipt](../evidence/intel-1.0.10072.1125/icp-live-transfer.json)
+
 ## Rebuild order
 
-1. **Recover CALL traversal.** Trace the liveness solver, the handoff
-   of profile annotations, and emission of the function data records.
+1. **Recover CALL traversal.** Trace call-specific liveness transfer,
+   solver convergence, the handoff of profile annotations, and
+   emission of the function data records.
    Check branch displacement resolution after final layout.
    Combine the emitted blocks with the verified CFG repair, heap, and
    clone cursor rules. Vary NOP path
