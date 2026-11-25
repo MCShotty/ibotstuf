@@ -1486,10 +1486,33 @@ and jump words. The public LLVM 18.1.8 source describes the same
 initialization rules.
 [ExtTSP graph model](../reference/ext_tsp.py) · [ExtTSP graph audit receipt](../evidence/intel-1.0.10072.1125/ext-tsp-graph.json) · [LLVM graph initialization](https://github.com/llvm/llvm-project/blob/llvmorg-18.1.8/llvm/lib/Transforms/Utils/CodeLayout.cpp#L613-L688)
 
+## Reconstruction 57 · ExtTSP scoring and default tuning
+
+Intel measures displacement from the end of the source block. A
+fallthrough multiplies the count by 1.0 for a conditional jump or 1.05
+for an unconditional jump. The other four direction and condition
+weights default to 0.1. Their score falls linearly to zero at 1,024
+bytes forward and 640 bytes backward. The chain evaluator places up to
+three node segments back to back and accumulates each jump in the order
+of the supplied lists.
+
+The initializer stores a maximum chain size of 512 blocks, a split
+threshold of 128 blocks, and a density ratio limit of 100. The recovered
+gate uses a strict maximum on combined chain size. It allows equality
+at the density ratio limit and at the splitting threshold. The gain
+comparison uses `1e-8`.
+
+All 11 default option stores matched. The native scorer and offline
+model agreed bit for bit on 6,480 jump scores and 492 chain scores.
+The fixtures included overridden weights, both distance boundaries,
+64-bit counts, and different segment and jump orders. The gain replay
+still needs to establish which candidate merges the worker chooses.
+[ExtTSP scoring model](../reference/ext_tsp.py) · [ExtTSP scoring audit receipt](../evidence/intel-1.0.10072.1125/ext-tsp-score.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Check the outer image's relocation
-   handoff and trace ExtTSP scoring and chain selection.
+   handoff and trace ExtTSP chain selection and final block order.
    Combine the emitted blocks with the verified CFG repair, heap, and
    clone cursor rules. Vary NOP path
    length, edge order, and profile counts independently. The surviving
