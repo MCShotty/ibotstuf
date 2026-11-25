@@ -18,3 +18,9 @@ def widened_branch(opcode: str, *, mode_bits: int) -> str:
 
 def pc_relative_displacement(target: int, field_address: int, field_width: int) -> int:
     return target - field_address - field_width
+
+
+def layout_uses_short_branch(block_start: int, block_size: int, target: int) -> bool:
+    if target > block_start:
+        return target - block_start <= 127
+    return block_start + block_size - target <= 128

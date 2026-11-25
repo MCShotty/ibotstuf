@@ -1293,10 +1293,33 @@ the two native vectors. The outer image format and patch application
 remain separate verification points.
 [Relocation metadata audit receipt](../evidence/intel-1.0.10072.1125/relocation-serialization.json)
 
+## Reconstruction 48 · Branch widths after layout
+
+The image writer selects short or near forms for direct conditional and
+unconditional branches. A forward target can use the short form when it
+is within 127 bytes of the block start. A target at or behind the start
+can use it when it is within 128 bytes of the current block end. The
+layout rule acts before the final instruction-relative displacement is
+written.
+
+For a local target later in the block order, the lookup adds the source
+block's movement to the target's previous offset. A target already
+visited uses the updated offset directly. A width change re-encodes the
+instruction, updates the block size, and requests another pass.
+
+The native loop and x86 encoder matched 123 fixtures, with 17 widenings
+and 26 shortenings across 166 layout iterations. In the cascading case,
+an unconditional jump widened on the first pass and moved a later
+target. The earlier conditional branch widened on the second pass, and
+the third pass confirmed the final offsets. The fixture supplies the
+block order, starting encodings, and sizes of other instructions, with
+zero block alignment.
+[Branch layout audit receipt](../evidence/intel-1.0.10072.1125/branch-layout.json)
+
 ## Rebuild order
 
-1. **Recover CALL traversal.** Check branch displacement resolution after
-   final layout and the outer image's relocation handoff.
+1. **Recover CALL traversal.** Check writes of branch displacements from
+   the final layout and the outer image's relocation handoff.
    Combine the emitted blocks with the verified CFG repair, heap, and
    clone cursor rules. Vary NOP path
    length, edge order, and profile counts independently. The surviving
