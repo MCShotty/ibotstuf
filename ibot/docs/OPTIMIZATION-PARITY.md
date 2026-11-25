@@ -399,11 +399,48 @@ operands in the fallback. This bounds the CCMP finding from
 Reconstruction 12 for the jump-table index path.
 [Index promotion model](../reference/promotion.py) · [Complete builder audit receipt](../evidence/intel-1.0.10072.1125/icp-index-vector.json)
 
+## Reconstruction 14 · Legacy target-address guards and fallback
+
+The legacy target-address path at `0x3b03e0` pairs each address guard
+with a promoted transfer block. The guard loads its candidate into R10
+or R11 through `MOV64ri`, or uses a RIP-relative `LEA64r` when the
+relativizer is enabled. A register source produces `CMP64rr`. A memory
+source produces `CMP64rm` with the scratch register followed by the
+original five address operands. The following `JCC_1` condition 5
+bypasses the promoted transfer when the target does not match.
+
+The input's symbol field determines the promoted transfer. A symbol
+becomes `CALL64pcrel32` or `JMP_4` for a tail call. A numeric address
+uses `CALL64r` or `JMP64r` through the scratch register. An absolute
+symbolic load requests the `NeedOriginalAddress` annotation. The
+relativizer path places the symbol expression or numeric operand in
+the displacement slot of the LEA. Promoted tail transfers carry
+annotation kind 4 with value 1.
+
+For an ordinary call, the first promoted transfer falls through to
+the merge. Later transfers and the cold fallback explicitly jump to
+its label. The builder appends an empty block for this label.
+Reconstruction 8 follows the separate CFG repair that moves it after
+the first promoted call. A tail-call vector ends with the fallback.
+The fallback preserves fetch order and appends the original indirect
+transfer after filtering fetch entries by source identity.
+
+The replay reached the original return for 48 ordinary call and 48
+tail-call cases with an empty method-target list, both address-load
+modes, and both register and memory sources. It also checked four
+rejections with R10 and R11 occupied. The labels, allocator, and
+`NeedOriginalAddress` annotation storage are synthetic. The original
+builder constructs the symbol expressions, selects the typed operands,
+and writes the requested annotation value. Alternate builder paths,
+profile annotation propagation, and final PE relocation remain open.
+[Legacy target-address builder audit receipt](../evidence/intel-1.0.10072.1125/icp-target-vector.json)
+
 ## Rebuild order
 
-1. **Recover CALL traversal.** Complete the target-address guard and
-   fallback sequences, including register and memory forms and profile
-   annotations. Check branch displacement resolution after final layout.
+1. **Recover CALL traversal.** Complete the target-address paths for
+   jump tables and method-target load elimination. Trace the nonlegacy
+   sequence and profile annotations. Check branch displacement resolution
+   after final layout.
    Combine the emitted blocks with the verified CFG repair, heap, and
    clone cursor rules. Vary NOP path
    length, edge order, and profile counts independently. The surviving

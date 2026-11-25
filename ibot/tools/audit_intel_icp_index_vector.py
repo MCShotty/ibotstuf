@@ -166,7 +166,7 @@ class IndexVectorProbe(ShorteningProbe):
         operands = tuple(self.get(data + i * 16, "B7xq") for i in range(length))
         return self.opcode_name(opcode), flags, location, operands
 
-    def run_builder(self, register, targets, fetch):
+    def prepare_inputs(self, register, targets, fetch):
         self.heap_cursor = HEAP
         self.allocations = {}
         self.labels = []
@@ -183,6 +183,9 @@ class IndexVectorProbe(ShorteningProbe):
         self.put(CONTEXT + 0xD0, "Q", SUBTARGET)
         self.put(CONTEXT + 0xE8, "QQ", EXPRESSIONS, EXPRESSIONS + 0x800)
         self.put(CONTEXT + 0x138, "Q", 0)
+
+    def run_builder(self, register, targets, fetch):
+        self.prepare_inputs(register, targets, fetch)
         self.put(RSP + 0x28, "QQ", FETCH, CONTEXT)
         original = {address: self.instruction(address) for address in (SOURCE, *fetch)}
         start, = self.get(VTABLE + INDEX_SLOT, "Q")
@@ -190,7 +193,9 @@ class IndexVectorProbe(ShorteningProbe):
             (UC_X86_REG_RCX, BUILDER), (UC_X86_REG_RDX, RESULT), (UC_X86_REG_R8, SOURCE), (UC_X86_REG_R9, TARGETS),
         ), count=30000) == RESULT
         assert {address: self.instruction(address) for address in original} == original
+        return self.result_blocks()
 
+    def result_blocks(self):
         first, end, capacity = self.get(RESULT, "QQQ")
         assert first <= end <= capacity and (end - first) % 32 == 0
         if not first:
@@ -200,8 +205,11 @@ class IndexVectorProbe(ShorteningProbe):
         blocks = []
         for address in range(first, end, 32):
             label, begin, stop, limit = self.get(address, "QQQQ")
-            assert begin < stop <= limit and (stop - begin) % 32 == 0
-            owned.add(begin)
+            assert begin <= stop <= limit and (stop - begin) % 32 == 0
+            if begin:
+                owned.add(begin)
+            else:
+                assert stop == limit == 0
             for instruction in range(begin, stop, 32):
                 operand_data, = self.get(instruction + 0x10, "Q")
                 if operand_data != instruction + 0x20:
