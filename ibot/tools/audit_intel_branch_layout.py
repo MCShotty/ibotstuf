@@ -128,7 +128,6 @@ class BranchLayoutProbe(FunctionDataEmissionProbe):
         self.put(CONTROLLER + 0x2B0, "2Q", LAYOUT_BASE, IMAGE_BASE)
         self.put(CONTROLLER + 0x328, "3Q", FIRST_SYMBOL_MAP, 0, SECOND_SYMBOL_MAP)
         self.put(CONTROLLER + 0x358, "4Q", BY_INSTRUCTION, 0, META_HEAD, 0)
-        self.put(FRAME + 0x298, "Q", METADATA)
         self.put(BINARY_CONTEXT + 0x3B0, "Q", ENCODER)
         self.put(BINARY_CONTEXT + 0x3D0, "Q", SUBTARGET)
         self.put(BINARY_CONTEXT + 0x3E8, "Q", BUILDER)
@@ -175,6 +174,7 @@ class BranchLayoutProbe(FunctionDataEmissionProbe):
     def layout(self, blocks):
         self.cursor, self.allocations = HEAP, {}
         self.changes, self.coordinates, self.diagnostics, self.iterations = [], {}, [], 0
+        self.put(FRAME + 0x298, "Q", METADATA)
         self.put(MC_CONTEXT + 0xE8, "2Q", EXPRESSIONS, EXPRESSIONS + 0x1000)
         labels = tuple(self.reserve(32) for _ in blocks)
         block_addresses = tuple(self.reserve(0xA0) for _ in blocks)
@@ -255,10 +255,14 @@ def model_layout(blocks):
     return [(size, offset, tuple(forms)) for size, offset, forms in zip(sizes, offsets, short)], iterations, changes
 
 
-def compare(image):
-    probe = BranchLayoutProbe(image)
+CASCADE = (
+    Block(0, (Branch(0, 3, True),)), Block(0, (Branch(1, 4, True),)), Block(123), Block(20), Block(1),
+)
+
+
+def layout_cases():
     examples = (
-        (Block(0, (Branch(0, 3, True),)), Block(0, (Branch(1, 4, True),)), Block(123), Block(20), Block(1)),
+        CASCADE,
         (Block(10, (Branch(1, 2, False), Branch(0, 1, False))), Block(123), Block(2)),
         (Block(10, (Branch(0, 2, True),)), Block(112, (Branch(1, 0, False),)), Block(3)),
     )
@@ -269,8 +273,13 @@ def compare(image):
             (Block(padding), Block(0, (Branch(kind, 0, short),))),
             (Block(padding, (Branch(kind, 0, short),)),),
         ))
+    return (*cases, *examples)
+
+
+def compare(image):
+    probe = BranchLayoutProbe(image)
     counts = dict(cases=0, branches=0, layout_iterations=0, widened=0, shortened=0, cascades=0)
-    for blocks in (*cases, *examples):
+    for blocks in layout_cases():
         expected = model_layout(blocks)
         actual = probe.layout(blocks)
         assert actual == expected, (blocks, actual, expected)
@@ -281,7 +290,7 @@ def compare(image):
         counts["widened"] += sum(opcode in (JCC[1], JMP[1]) for _, _, opcode in changes)
         counts["shortened"] += sum(opcode in (JCC[0], JMP[0]) for _, _, opcode in changes)
         counts["cascades"] += iterations > 2
-        if blocks == examples[0]:
+        if blocks == CASCADE:
             assert iterations == 3 and changes == [(1, 0, JMP[1]), (0, 0, JCC[1])]
             counts["cascade_final_offsets"] = [offset for _, offset, _ in layout]
     return counts

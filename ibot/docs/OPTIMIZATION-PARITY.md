@@ -1316,10 +1316,35 @@ block order, starting encodings, and sizes of other instructions, with
 zero block alignment.
 [Branch layout audit receipt](../evidence/intel-1.0.10072.1125/branch-layout.json)
 
+## Reconstruction 49 · Final branch displacement writes
+
+After layout, the writer sets each queued branch fixup's location to
+the instruction address plus the displacement field offset. The
+assembler reads the target symbol and the encoded addend, then
+subtracts the field address. The writer puts the result in the
+instruction's one-byte or four-byte displacement field.
+
+For the local targets tested, the writer also emits a relocation row
+with the target, instruction, and field offsets relative to the image
+base. It records kind 3 with an addend of one for the short branch and
+kind 1 with an addend of four for the near branch. Shifting the whole
+layout changes those image-relative offsets. Applying the same section
+offset to the target and field leaves their displacement equal.
+
+The audit fed the original width loop's output directly into the
+binding and resolution routines. All 504 patched instructions
+disassembled to their intended targets across 492 cases, including
+288 short and 216 near forms. All 504 relocation rows matched. The
+fixture supplies the laid-out fragment and the object writer's
+same-fragment resolution callback. The bytes are read from the
+instruction buffers.
+[Branch fixup audit receipt](../evidence/intel-1.0.10072.1125/branch-fixup.json)
+
 ## Rebuild order
 
-1. **Recover CALL traversal.** Check writes of branch displacements from
-   the final layout and the outer image's relocation handoff.
+1. **Recover CALL traversal.** Check the outer image's relocation
+   handoff and the effects of block alignment on the verified layout
+   loop.
    Combine the emitted blocks with the verified CFG repair, heap, and
    clone cursor rules. Vary NOP path
    length, edge order, and profile counts independently. The surviving

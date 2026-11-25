@@ -1,0 +1,116 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "bind_branch_fixup_address": {
+      "start_rva": 1405970,
+      "end_rva": 1406017,
+      "sha256": "7fdeab210ca53d15764a2216bf276a5323968f9f497babed1c4314656d8d231b",
+      "instructions": 9
+    },
+    "evaluate_and_write_branch_fixups": {
+      "start_rva": 1410060,
+      "end_rva": 1410687,
+      "sha256": "604d267abe023af808f646c6f0dc190791687a64b1ea15a32b9b332f6d387fc4",
+      "instructions": 123
+    },
+    "write_near_branch_and_check_target_maps": {
+      "start_rva": 1410711,
+      "end_rva": 1411199,
+      "sha256": "2711777e5ca2d3bfd3cc4a09a58397fa19655e7438f422f78150a337d5044b0e",
+      "instructions": 102
+    },
+    "record_near_branch_relocation": {
+      "start_rva": 1411538,
+      "end_rva": 1411640,
+      "sha256": "e9a1ab7cf1c76eedc57d187ed8989d7f846830c4381d9e43aff4cf652da8bd9d",
+      "instructions": 23
+    },
+    "branch_relocation_handoff": {
+      "start_rva": 1412257,
+      "end_rva": 1412262,
+      "sha256": "ef48a918c236978f15e4e8785ade73fa6e5e8ac6b1a95ac1251a5322c9f44c8d",
+      "instructions": 1
+    },
+    "evaluate_fixup": {
+      "start_rva": 3189552,
+      "end_rva": 3190323,
+      "sha256": "bb66c64b20c16eef016df93976adf04ea6bf7ccd68ae6141caeb7b326cc77e05",
+      "instructions": 205
+    },
+    "evaluate_assembler_expression": {
+      "start_rva": 2849632,
+      "end_rva": 2851422,
+      "sha256": "b0b7abe934ba3362bc535175a39b35d49145e2aac1c6e0556f10e29dc95534e9",
+      "instructions": 484
+    },
+    "evaluate_expression_for_fixup": {
+      "start_rva": 2854224,
+      "end_rva": 2854252,
+      "sha256": "5072df99e252226a00f4f7e94787806482e0e14fd14a87761020d4744050d720",
+      "instructions": 6
+    },
+    "combine_symbol_arithmetic": {
+      "start_rva": 2869120,
+      "end_rva": 2869484,
+      "sha256": "424f59046dc8434f72938e4e248359752d3de4f2a2aff19b7ed8c43272bbb5e2",
+      "instructions": 101
+    },
+    "try_to_fold_symbol_difference": {
+      "start_rva": 2868128,
+      "end_rva": 2869120,
+      "sha256": "32e2427e44349d08c73707e53c5584b3612531be54e9371def8d64911d67e4ad",
+      "instructions": 281
+    },
+    "check_symbol_definition": {
+      "start_rva": 2867792,
+      "end_rva": 2867881,
+      "sha256": "8c723f0607bdfdcc4b68541d9e4eab7073863eb1cbb29f9d612bd1445b366745",
+      "instructions": 31
+    },
+    "get_symbol_fragment": {
+      "start_rva": 2670432,
+      "end_rva": 2670508,
+      "sha256": "7f1d8e822de057b3b2d6f917888860c0730aa39b52d064ee3b701e7ea37a40e7",
+      "instructions": 26
+    },
+    "symbol_layout_address": {
+      "start_rva": 3199296,
+      "end_rva": 3199754,
+      "sha256": "c09804ee766a03ccd4fb054f661dd48f361c646e9139bb92df54555ad06473bf",
+      "instructions": 114
+    },
+    "ensure_section_layout": {
+      "start_rva": 3194960,
+      "end_rva": 3195229,
+      "sha256": "34f4c398d2ec705d76389edaf34da0012248fb3ec4e1cbc919d7edb55a592229",
+      "instructions": 77
+    },
+    "get_fixup_kind": {
+      "start_rva": 7796832,
+      "end_rva": 7796878,
+      "sha256": "74cc95c2ce4202159e4f66df15c5d8ae9463be8a78ed0d278496a6b18b0054a5",
+      "instructions": 12
+    },
+    "should_force_relocation": {
+      "start_rva": 7796880,
+      "end_rva": 7796892,
+      "sha256": "8fb63980833d817374a38b8c37422b0c38ecca7208386cfd1a4a0ccecbd15b4c",
+      "instructions": 3
+    }
+  },
+  "synthetic_inputs": [
+    "mapped local branch labels",
+    "already laid-out section and fragment",
+    "object-writer callback for same-fragment targets"
+  ],
+  "comparison": {
+    "layout_cases": 492,
+    "short_fixups": 288,
+    "near_fixups": 216,
+    "relocation_rows": 504,
+    "cascade_final_branches": [
+      "0f8480000000",
+      "e98f000000"
+    ]
+  }
+}
