@@ -759,11 +759,41 @@ objects. The two name-service callbacks supply a generated symbol
 when that path is selected.
 [Jump-table registry audit receipt](../evidence/intel-1.0.10072.1125/icp-jump-registry.json)
 
+## Reconstruction 26 · Operand and index annotations after registration
+
+Intel records the indexed load's displacement and the LEA destination
+register on the registered table. A nonzero displacement also records
+the symbol underlying the old base expression, including when that
+expression contains a constant addend.
+
+For a PIC load with a nonzero displacement, Intel leaves the LEA's operand
+intact and replaces the load's displacement with the new table label
+minus the complete old base expression. It marks the LEA with
+`Mov32PICJumpTable` and the load with `Mov32PICJumpTableMov`. It also
+converts `MOV32rm` to `MOVSX64rm32`, keeping the operand register IDs.
+For a zero-displacement PIC table or an absolute table, it replaces the
+displacement on the LEA or memory jump with the new label directly.
+
+The base instruction receives `JumpTableAddress` with the table address
+plus the load displacement. The indirect jump receives the table address
+and the original 16-bit register ID as `JTIndexReg`. The function also
+appends an instruction-offset and table-address pair. The native index
+setter checks the indirect-branch flag before writing either annotation.
+
+The replay covered 56 registration-to-annotation cases and six
+index-setter cases. It exercised validation of newly discovered tables,
+reuse of existing tables, both PIC load opcodes, both displacement
+signs, and function-vector growth. Image data and annotation name
+and allocation services were supplied by the fixture. The operand
+edits, descriptor checks, and typed annotation writes executed in the
+original code.
+[Jump-table annotation audit receipt](../evidence/intel-1.0.10072.1125/icp-jump-annotations.json)
+
 ## Rebuild order
 
-1. **Recover CALL traversal.** Trace operand and index annotations after
-   jump-table registration, register state, the handoff of profile
-   annotations, and emission of the function data records.
+1. **Recover CALL traversal.** Trace the annotation handoff into the
+   index builder, register state, the handoff of profile annotations,
+   and emission of the function data records.
    Check branch displacement resolution after final layout.
    Combine the emitted blocks with the verified CFG repair, heap, and
    clone cursor rules. Vary NOP path
