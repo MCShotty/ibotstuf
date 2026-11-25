@@ -1,0 +1,42 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "construct_primary_summary": {
+      "start_rva": 8530320,
+      "end_rva": 8531086,
+      "sha256": "39c1f17994969da4f7ca6c09f709988409bb87558d5da293907610b2480035c6",
+      "instructions": 203
+    },
+    "primary_summary_callback": {
+      "start_rva": 8531552,
+      "end_rva": 8531564,
+      "sha256": "1ef1ede8d8bfa9ced49b5b8934777870c3e66bbfbb2fee881baf5438f67854e4",
+      "instructions": 3
+    },
+    "get_or_insert_summary": {
+      "start_rva": 8529568,
+      "end_rva": 8529847,
+      "sha256": "e1730be7f125c37e1e57dd984d5389283d3d8c9d3503e349cda21f60e13659b5",
+      "instructions": 69
+    },
+    "modified_registers_with_overlap": {
+      "start_rva": 3209184,
+      "end_rva": 3210002,
+      "sha256": "463303cb4c1121ccc2d409e453aa14585363d7e7ef318c05cc29b58e5ecd6960",
+      "instructions": 230
+    }
+  },
+  "callback_table": 31059272,
+  "modified_register_slot": 1664,
+  "synthetic_inputs": [
+    "decoded functions",
+    "symbol associations",
+    "CRT and shared lock services"
+  ],
+  "comparison": {
+    "function_state": 24,
+    "local_registers": 10,
+    "call_summary": 30,
+    "empty_map_transition": 4
+  }
+}

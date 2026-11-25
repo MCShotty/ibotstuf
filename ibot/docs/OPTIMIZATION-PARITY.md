@@ -996,11 +996,41 @@ The fixture provides storage for the two cache vectors and CRT
 services.
 [x86 register alias audit receipt](../evidence/intel-1.0.10072.1125/x86-register-aliases.json)
 
+## Reconstruction 36 · Primary callee summary construction
+
+The primary worker scans a function when its analysis flag at
+`+0xf8` is set and its state is 2, 3, or 4. For an ordinary
+instruction it collects the full overlap mask of each explicit and
+implicit definition. For example, a write to EAX adds RAX to this
+summary. The worker uses the unknown-function mask when the flag
+or state rejects the function.
+
+A call merges the primary mask of a resolved callee. A callee that
+resolves without a summary entry contributes zero when the map
+already contains entries. With an empty map or unresolved target,
+the worker applies the unknown-call rule. Under the default policy,
+that rule fills the mask and ends the scan. With `assume-abi`
+enabled, it adds the complement of the preserved-register mask.
+
+The replay covered 24 admission cases, 10 local instruction cases,
+and 30 call cases with native alias tables. Four cases changed on
+the second visit because the map had acquired its first entry. A
+resolved callee with a missing entry then contributed zero. The
+native worker reported a change when it inserted or replaced the
+mask and reported stability on an equal repeat.
+
+The original worker, map insertion, and symbol lookup execute on
+synthetic decoded functions and associations. The Reconstruction
+31 fixture now stores the actual entry counts in both summary maps.
+The alternate summary producer and interprocedural scheduling
+remain open.
+[Primary callee summary audit receipt](../evidence/intel-1.0.10072.1125/icp-callee-summary.json)
+
 ## Rebuild order
 
-1. **Recover CALL traversal.** Trace callee summary construction,
-   the handoff of profile annotations, and emission of the function data
-   records.
+1. **Recover CALL traversal.** Trace the alternate callee summary and
+   interprocedural scheduling, the handoff of profile annotations,
+   and emission of the function data records.
    Check branch displacement resolution after final layout.
    Combine the emitted blocks with the verified CFG repair, heap, and
    clone cursor rules. Vary NOP path

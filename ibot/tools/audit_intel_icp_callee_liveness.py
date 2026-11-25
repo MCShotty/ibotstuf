@@ -105,15 +105,14 @@ class CalleeLivenessProbe(LiveCallProbe):
         self.put_mask(nodes[CALLEE + 8], buffer + 0x40, ALL_REGISTERS)
         if mask is not None:
             self.put_mask(nodes[CALLEE], buffer, mask)
+        return len(keys)
 
     def check_summary(self, opcode, abi, resolution, primary, alternate, live):
         self.setup_call_analysis(abi)
-        self.put(CALL_ANALYSIS + 0x10, "Q", CALL_ANALYSIS)
-        self.put(CALL_ANALYSIS + 8, "Q", PRIMARY)
-        self.put(CALL_ANALYSIS + 0x18, "Q", ALTERNATE)
         self.seed_function_map(resolution != "no_function")
-        self.seed_summary(PRIMARY, MASKS, primary)
-        self.seed_summary(ALTERNATE, MASKS + 0x80, alternate)
+        primary_count = self.seed_summary(PRIMARY, MASKS, primary)
+        alternate_count = self.seed_summary(ALTERNATE, MASKS + 0x80, alternate)
+        self.put(CALL_ANALYSIS + 8, "4Q", PRIMARY, primary_count, ALTERNATE, alternate_count)
         self.put(SYMBOL_EXPR, "B3xIQQ", 2, int(resolution == "variant"), 0, TARGET)
         operands = ((SYMBOL, SYMBOL_EXPR),)
         if opcode == 0x797:
