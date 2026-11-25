@@ -1626,10 +1626,27 @@ from the native data writer. The fixtures supply the earlier metadata,
 the third relocation rows, and the word vector.
 [Translation metadata reader](../reference/translation_metadata.py) · [Translation metadata audit receipt](../evidence/intel-1.0.10072.1125/translation-metadata.json)
 
+## Reconstruction 64 · Original callsite relocation metadata
+
+The producer groups callsite evidence by original destination and walks
+the function translation map in its stored order. It checks the decoded
+destination for each callsite in the first list. For the second list, it
+checks the destination's eligibility in function metadata. Within each
+function, it emits decoded matches followed by admitted recorded sites,
+preserving each list's order and any repeated entries.
+
+The model matched 682 relocation rows from 62 native replays. A further
+51 comparisons matched the native distance check on either side of its
+signed range. The writer supplied the first two vectors for 16 mixed
+buffers. Intel's serializer and both readers preserved 698 native rows
+across the complete set. The fixtures supply callsite evidence and the
+original and translated address maps.
+[Callsite relocation model](../reference/translation_metadata.py) · [Callsite relocation audit receipt](../evidence/intel-1.0.10072.1125/callsite-relocation.json)
+
 ## Rebuild order
 
-1. **Recover CALL traversal.** Check the outer image's relocation
-   handoff and trace the third relocation vector's producer.
+1. **Recover CALL traversal.** Follow the finalized metadata into the
+   outer image's section table and verify the relocation handoff.
    Combine the emitted blocks with the verified CFG repair, heap, and
    clone cursor rules. Vary NOP path
    length, edge order, and profile counts independently. The surviving

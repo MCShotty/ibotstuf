@@ -1,5 +1,7 @@
 """Read relocation data from Intel's translation metadata FlatBuffer."""
 
+from collections import defaultdict
+from collections.abc import Collection, Iterable
 import struct
 from typing import NamedTuple
 
@@ -70,3 +72,27 @@ def read_translation_relocations(data: bytes) -> RelocationMetadata:
     words = tuple(struct.unpack_from("<I", data, field)[0] for field in _vector(data, slots[5]))
     remaining, trampolines, layout = vectors
     return RelocationMetadata(slots[:2], layout, trampolines, remaining, words)
+
+
+def callsite_span_fits(original: int, translated: int) -> bool:
+    """Check the signed range used before Intel collects callsite rows."""
+    if translated > original:
+        return translated - original < 1 << 31
+    return original - translated + 5 < 1 << 31
+
+
+def callsite_relocations(functions: Iterable[tuple[int, int]], decoded_calls: Iterable[tuple[int, int, int]],
+                         recorded_calls: Iterable[tuple[int, int]],
+                         eligible_targets: Collection[int]) -> tuple[tuple[int, ...], ...]:
+    """Build metadata rows from ordered function RVAs and resolved callsite evidence."""
+    decoded = defaultdict(list)
+    recorded = defaultdict(list)
+    for source, associated_target, decoded_target in decoded_calls:
+        if associated_target == decoded_target:
+            decoded[decoded_target].append(source)
+    for source, target in recorded_calls:
+        if target in eligible_targets:
+            recorded[target].append(source)
+    return tuple((1, 1, 0, new_address, site, site + 1, 4)
+                 for address, new_address in functions
+                 for site in (*decoded.get(address, ()), *recorded.get(address, ())))
