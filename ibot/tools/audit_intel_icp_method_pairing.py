@@ -48,6 +48,30 @@ OBJECTS = (
 )
 
 
+def put_address_tree(probe, header, entries, *, stride=NODE_SIZE):
+    entries = tuple(sorted(entries))
+
+    def node_address(index):
+        return header + (index + 1) * stride
+
+    def make_tree(first, last, parent):
+        if first == last:
+            return header
+        middle = (first + last) // 2
+        node = node_address(middle)
+        left = make_tree(first, middle, node)
+        right = make_tree(middle + 1, last, node)
+        key, value = entries[middle]
+        probe.put(node, "QQQH6xQQ", left, parent, right, 0, key, value)
+        return node
+
+    root = make_tree(0, len(entries), header)
+    first = node_address(0) if entries else header
+    last = node_address(len(entries) - 1) if entries else header
+    probe.put(header, "QQQH", first, root, last, 0x101)
+    return {key: node_address(i) + 0x28 for i, (key, _) in enumerate(entries)}
+
+
 def observe(path, image):
     instructions, ranges = observe_instruction_ranges(path, image, RANGES)
     assert rip_target(instructions[0x357A0C], 1) == CONSTANT
@@ -105,24 +129,7 @@ class MethodPairingProbe(MethodFetchProbe):
             self.put(body + 8, "QQ", addresses.get(parent, 0), name)
             self.put(body + 0x30, "QQ", start, size)
 
-        def node_address(index):
-            return DATA_TREE + (index + 1) * NODE_SIZE
-
-        def make_tree(first, last, parent):
-            if first == last:
-                return DATA_TREE
-            middle = (first + last) // 2
-            node = node_address(middle)
-            left = make_tree(first, middle, node)
-            right = make_tree(middle + 1, last, node)
-            key = ordered[middle][0]
-            self.put(node, "QQQH6xQQ", left, parent, right, 0, key, addresses[key])
-            return node
-
-        root = make_tree(0, len(ordered), DATA_TREE)
-        first = node_address(0) if ordered else DATA_TREE
-        last = node_address(len(ordered) - 1) if ordered else DATA_TREE
-        self.put(DATA_TREE, "QQQH", first, root, last, 0x101)
+        put_address_tree(self, DATA_TREE, addresses.items())
         return addresses
 
     def pair_methods(self, instructions, samples, pointers, targets, objects=OBJECTS):

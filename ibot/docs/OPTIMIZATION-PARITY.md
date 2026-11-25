@@ -696,9 +696,39 @@ The sampled addresses, data catalog, and PE pointer reads were
 synthetic inputs.
 [Virtual-method pairing audit receipt](../evidence/intel-1.0.10072.1125/icp-method-pairing.json)
 
+## Reconstruction 24 · Jump-table validation
+
+The memory classifier tries a PIC table first and then an absolute
+table. It skips absent, virtual, and code sections. The PIC scanner
+reads signed four-byte entries using the table address minus the
+indexed load's displacement as the base. The absolute scanner reads
+pointers at the configured width, with eight bytes in the replay.
+
+The scan respects the section end, the size of a data object found at
+the exact table address, and an optional next-table boundary. With
+relocations present, a PIC entry requires its address in the
+PC-relative relocation map. An absolute entry requires a relocation
+at its section offset. The first failed entry ends the scan.
+
+A candidate qualifies with two interior entries or one interior
+entry plus a special target. Repeated interior destinations count
+separately. Function-start and function-end targets contribute at
+most one credit between them. A zero raw entry becomes the function
+end address. The scanner checks the destination's instruction map
+when the function is disassembled, and recognizes entries in a
+related fragment. For an absolute table, it trims trailing end
+markers when the end address names a function. The verified
+one-interior-entry case still qualifies after that trim.
+
+The 184-case replay executed the original section and function
+lookups, data readers, relocation gates, and destination-vector
+construction with synthetic sections and metadata. Registration and
+the annotations written after validation remain separate paths.
+[Jump-table validation audit receipt](../evidence/intel-1.0.10072.1125/icp-jump-validation.json)
+
 ## Rebuild order
 
-1. **Recover CALL traversal.** Trace jump-table validation and register
+1. **Recover CALL traversal.** Trace jump-table registration and register
    state, the handoff of profile annotations, and emission of the function
    data records.
    Check branch displacement resolution after final layout.
