@@ -103,9 +103,11 @@ def observe(path, image):
 
 
 class CallCandidateProbe:
+    code_ranges = RANGES
+
     def __init__(self, image):
         self.machine = Uc(UC_ARCH_X86, UC_MODE_64)
-        map_ranges(self.machine, image, RANGES.values(), UC_PROT_READ | UC_PROT_EXEC)
+        map_ranges(self.machine, image, self.code_ranges.values(), UC_PROT_READ | UC_PROT_EXEC)
         map_ranges(self.machine, image, READ_ONLY, UC_PROT_READ)
         for address, size in ((DATA, 0x4000), (STACK, 0x4000), (HEAP, HEAP_CAPACITY), (ORIGINAL_CALLS & -0x1000, 0x1000)):
             self.machine.mem_map(address, size, UC_PROT_READ | UC_PROT_WRITE)
@@ -169,12 +171,14 @@ class CallCandidateProbe:
         assert self.locked and uc.reg_read(UC_X86_REG_RCX) == BUILDER + 0x198
         self.locked = False
 
-    def candidates(self):
+    def candidate_records(self):
         begin, end, limit = self.get(VECTOR, "3Q")
         assert begin <= end <= limit and (end - begin) % CANDIDATE_SIZE == 0
+        return tuple(self.get(target, "9Q") for target in range(begin, end, CANDIDATE_SIZE))
+
+    def candidates(self):
         result = []
-        for target in range(begin, end, CANDIDATE_SIZE):
-            caller, unused, symbol, address, misses, count, lo, hi, cap = self.get(target, "9Q")
+        for caller, unused, symbol, address, misses, count, lo, hi, cap in self.candidate_records():
             assert (caller, unused, lo, hi, cap) == (CALLER_SYMBOL, 0, 0, 0, 0)
             result.append(CallProfileEntry(symbol, address, count, misses))
         return tuple(result)
@@ -184,8 +188,6 @@ class CallCandidateProbe:
         self.sorted_candidates = self.candidates()
 
     def collect(self, entries, annotation, original_calls, *, caller_symbol=True):
-        self.cursor, self.allocations = HEAP, {}
-        self.sorted_candidates, self.locked = None, False
         self.put(ORIGINAL_CALLS, "B", original_calls)
         self.put(SYMBOL, "Q", CALLER_SYMBOL if caller_symbol else 0)
         registered = annotation != "unregistered"
@@ -200,14 +202,20 @@ class CallCandidateProbe:
             self.put(OPERANDS + 16 * i, "B7xQ", *operand)
         for i, row in enumerate(entries):
             self.put(PROFILE_ROWS + 32 * i, "4Q", *astuple(row))
-        assert self.invoke(COLLECT, 0, VECTOR, BLOCK, SOURCE) == VECTOR
-        assert not self.locked and self.sorted_candidates is not None
+        self.run_collection()
+        assert self.sorted_candidates is not None
         begin, = self.get(VECTOR, "Q")
         expected_count = int(bool(self.sorted_candidates))
         assert len(self.allocations) == expected_count
         if begin and begin not in self.allocations:
             assert self.get(begin - 8, "Q")[0] in self.allocations
         return self.candidates(), self.sorted_candidates
+
+    def run_collection(self):
+        self.cursor, self.allocations = HEAP, {}
+        self.sorted_candidates, self.locked = None, False
+        assert self.invoke(COLLECT, 0, VECTOR, BLOCK, SOURCE) == VECTOR
+        assert not self.locked
 
 
 def compare(image):

@@ -1095,11 +1095,39 @@ the original frequency selector. The fixture supplies the decoded call,
 annotation payload, function and symbol records, and runtime services.
 [Call candidate model](../reference/promotion.py) · [Call candidate audit receipt](../evidence/intel-1.0.10072.1125/icp-call-candidates.json)
 
+## Reconstruction 40 · Jump-table candidate collection
+
+The collector resolves the instruction's table address in its function's
+jump-table registry. The `icp-jump-tables-targets` setting defaults to
+enabled. Turning it off skips this path for PIC tables. The table's label
+offsets define half-open subtable ranges. Each index is relative to the
+selected range, including gaps where the collector skips either function
+end symbol.
+
+For each destination label Intel looks up its CFG block and reads the
+first matching successor's Count and Miss. It sorts the rows by target
+symbol and combines repeated labels by appending their indices. A group
+keeps one copy of the edge profile. Two labels for the same block retain
+separate groups and each contributes to the site total.
+
+Insertion sort preserves equal-label entry order through 32 rows. Larger
+ranges can reorder equal labels during partitioning. The grouping step
+carries that order into the index vector. The final stable sort uses
+descending Count, ascending index-vector length, then descending Miss.
+Jump-table candidates all have a zero numeric target field.
+
+The replay matched 32 option and subtable cases, all candidate and index
+orders in 207 grouping cases, and nine forced heap-fallback sorts. It
+also passed the original frequency selector the resulting groups. In the
+example, by-target selection accepts four groups and the single-index
+path rejects the first group because it holds two indices. The replay
+supplies registered tables and valid successor profiles.
+[Jump-table candidate audit receipt](../evidence/intel-1.0.10072.1125/icp-jump-candidates.json)
+
 ## Rebuild order
 
-1. **Recover CALL traversal.** Trace the jump-table candidate collector,
-   the creation and handoff of profile annotations, and emission of the
-   function data records.
+1. **Recover CALL traversal.** Trace the creation and handoff of profile
+   annotations and emission of the function data records.
    Check branch displacement resolution after final layout.
    Combine the emitted blocks with the verified CFG repair, heap, and
    clone cursor rules. Vary NOP path
