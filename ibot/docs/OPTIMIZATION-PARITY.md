@@ -2023,6 +2023,23 @@ missing definitions and 55 for unavailable reload registers. The fixtures
 supply decoded records, staged record variants, and cached liveness.
 [Flag preservation model](../reference/mispredict.py) · [Native flag preservation audit receipt](../evidence/intel-1.0.10072.1125/mispredict-flags-preserve.json)
 
+## Reconstruction 86 · Stack reference rebasing and frame movement
+
+Intel reserves eight bytes per register spill slot, one byte per flag
+slot rounded up to an eight-byte group, and eight bytes for a top slot
+when present. `OffsetStackRef` scans original and copied instructions in
+the interior blocks. For memory with RSP as its base, it converts original
+records to owned copies and updates copied records in place. It adds the
+frame size to immediate displacements and preserves symbolic operands.
+
+For a nonzero frame, `MoveStackPointer` prepends `LEA RSP, [RSP - size]`
+to the synthetic prologue and appends the inverse to the epilogue. Both
+instructions preserve flags. The native replay matched 252 regions,
+1,344 copied originals, 672 updates to already copied records, and 246
+prologue and epilogue adjustment pairs. It checked the scalar and SSE4.1
+rounding paths, zero-size frames, and preserved non-RSP references.
+[Stack frame model](../reference/mispredict.py) · [Native stack frame audit receipt](../evidence/intel-1.0.10072.1125/mispredict-stack-frame.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the

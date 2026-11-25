@@ -469,6 +469,31 @@ def flag_record_placement(effects: tuple[str, ...], conditional: bool) -> tuple[
     return (last_definition if conditional else None), tuple(reloads)
 
 
+def conversion_frame_size(spill_slots: int, flag_slots: int, top_slot: bool) -> int:
+    return (8 * (spill_slots + (flag_slots + 7) // 8 + int(top_slot))) & MASK32
+
+
+def offset_stack_reference(row: Instruction, memory_start: int | None, stack_pointer: int,
+                           frame_size: int) -> Instruction | None:
+    """Copy a stack-based memory operand with its displacement rebased."""
+    if memory_start is None or row.operands[memory_start][1] != stack_pointer:
+        return None
+    displacement = memory_start + 3
+    kind, value = row.operands[displacement]
+    if kind == 5:
+        return row
+    signed = (value + frame_size + (1 << 63)) % (1 << 64) - (1 << 63)
+    return row._replace(operands=(*row.operands[:displacement], (kind, signed), *row.operands[displacement + 1:]))
+
+
+def conversion_stack_moves(frame_size: int, stack_pointer: int) -> tuple[Instruction, ...]:
+    if not frame_size:
+        return ()
+    return tuple(Instruction("LEA64r", 0, 0, ((1, stack_pointer), (1, stack_pointer), (2, 1), (1, 0),
+                                               (2, (offset + (1 << 31)) % (1 << 32) - (1 << 31)), (1, 0)))
+                 for offset in (-frame_size, frame_size))
+
+
 def widest_register_alias(register: int, aliases: Mapping[int, frozenset[int]], widths: tuple[int, ...]) -> int:
     widest = max(sorted(aliases[register]), key=widths.__getitem__)
     return widest if widths[widest] else register
