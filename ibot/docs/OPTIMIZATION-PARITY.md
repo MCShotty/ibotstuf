@@ -1509,10 +1509,33 @@ The fixtures included overridden weights, both distance boundaries,
 still needs to establish which candidate merges the worker chooses.
 [ExtTSP scoring model](../reference/ext_tsp.py) · [ExtTSP scoring audit receipt](../evidence/intel-1.0.10072.1125/ext-tsp-score.json)
 
+## Reconstruction 58 · ExtTSP chain selection and final layout
+
+Intel first joins blocks with a mutually unique successor and
+predecessor. It breaks a forced cycle at its smallest ordinal. The
+scored phase tries concatenation, splits that can create a fallthrough
+at either end of the second chain, and other eligible cuts in smaller
+chains. It preserves the original entry and uses chain-head ordinals
+to resolve tied gains.
+
+The final adjacency phase visits successors in reverse order. It can
+join chain ends with equal hot or cold status when the entry stays
+first. The writer concatenates the surviving chains in decreasing
+execution density, with the entry chain first and head ordinal as
+the density tie breaker.
+
+The full solver matched the model on 737 graphs, including 323 forced
+merges, 1,892 scored merges, 118 scored splits, and 1,218 adjacency
+merges. Boundary cases changed the chosen order at the split limit
+and the scored decision at the chain-size, density, and gain limits.
+For 70 graphs, the original wrapper produced the inputs and looked
+up the solver's final ordinals in its native block vector.
+[ExtTSP layout model](../reference/ext_tsp.py) · [ExtTSP layout audit receipt](../evidence/intel-1.0.10072.1125/ext-tsp-layout.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Check the outer image's relocation
-   handoff and trace ExtTSP chain selection and final block order.
+   handoff and trace the default HFSort function ordering.
    Combine the emitted blocks with the verified CFG repair, heap, and
    clone cursor rules. Vary NOP path
    length, edge order, and profile counts independently. The surviving

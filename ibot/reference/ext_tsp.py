@@ -1,7 +1,7 @@
-"""Offline ExtTSP graph preparation and scoring."""
+"""Offline ExtTSP block ordering."""
 
-from collections.abc import Sequence
-from dataclasses import dataclass
+from collections.abc import Iterator, Sequence
+from dataclasses import dataclass, field
 from typing import NamedTuple
 
 from .block_order import ExtTSPInputs
@@ -124,3 +124,194 @@ def initialize_ext_tsp(inputs: ExtTSPInputs) -> SolverGraph:
     hot = tuple(index for index, count in enumerate(counts) if count)
     return SolverGraph(sizes, tuple(counts), tuple(map(tuple, successors)), tuple(map(tuple, predecessors)),
                        tuple(jumps), tuple(map(tuple, outgoing)), tuple(map(tuple, incoming)), hot, edges)
+
+
+class ChainMerge(NamedTuple):
+    into: int
+    source: int
+    order: tuple[int, ...]
+
+
+class ExtTSPLayout(NamedTuple):
+    order: tuple[int, ...]
+    forced_merges: tuple[ChainMerge, ...]
+    scored_merges: tuple[ChainMerge, ...]
+    adjacent_merges: tuple[ChainMerge, ...]
+
+
+@dataclass(eq=False, slots=True)
+class _Chain:
+    nodes: tuple[int, ...]
+    size: int
+    execution_count: float
+    score: float = 0.0
+    edges: dict["_Chain", list[Jump]] = field(default_factory=dict)
+
+    @property
+    def head(self) -> int:
+        return self.nodes[0]
+
+    @property
+    def density(self) -> float:
+        return self.execution_count / self.size
+
+
+def _forced_links(graph: SolverGraph) -> tuple[list[int | None], list[int | None]]:
+    following: list[int | None] = [None] * len(graph.sizes)
+    preceding: list[int | None] = [None] * len(graph.sizes)
+    for source, successors in enumerate(graph.successors):
+        if len(successors) != 1:
+            continue
+        target, = successors
+        if target and len(graph.predecessors[target]) == 1:
+            following[source], preceding[target] = target, source
+    for node, successor in enumerate(following):
+        predecessor = preceding[node]
+        if predecessor is None:
+            continue
+        while successor is not None and successor != node:
+            successor = following[successor]
+        if successor == node:
+            following[predecessor], preceding[node] = None, None
+    return following, preceding
+
+
+class _Solver:
+    def __init__(self, graph: SolverGraph, parameters: ExtTSPParameters):
+        self.graph = graph
+        self.parameters = parameters
+        self.chains = [_Chain((node,), size, float(count))
+                       for node, (size, count) in enumerate(zip(graph.sizes, graph.counts, strict=True))]
+        self.owners = self.chains.copy()
+        self.positions = [0] * len(self.chains)
+        self.active = [self.chains[node] for node in graph.hot_chains]
+        self.following, self.preceding = _forced_links(graph)
+        for source, target, indices in graph.chain_edges:
+            jumps = [graph.jumps[index] for index in indices]
+            left, right = self.chains[source], self.chains[target]
+            left.edges[right] = right.edges[left] = jumps
+
+    def merge(self, into: _Chain, source: _Chain, order: tuple[int, ...]) -> ChainMerge:
+        merge = ChainMerge(into.head, source.head, order)
+        into.nodes = order
+        into.size = (into.size + source.size) & UNKNOWN_COUNT
+        into.execution_count += source.execution_count
+        for index, node in enumerate(order):
+            self.owners[node], self.positions[node] = into, index
+        for adjacent, jumps in source.edges.items():
+            target = into if adjacent is source else adjacent
+            existing = into.edges.get(target)
+            if existing is not None:
+                existing.extend(jumps)
+            else:
+                into.edges[target] = jumps
+                if adjacent is not into and adjacent is not source:
+                    adjacent.edges[into] = jumps
+            if adjacent is not source:
+                del adjacent.edges[source]
+        source.nodes = ()
+        source.edges.clear()
+        internal = into.edges.get(into)
+        if internal:
+            into.score = chain_score(order, self.graph.sizes, internal, self.parameters)
+        if source in self.active:
+            self.active.remove(source)
+        return merge
+
+    def merge_forced(self) -> tuple[ChainMerge, ...]:
+        merges = []
+        for node, predecessor in enumerate(self.preceding):
+            if predecessor is not None:
+                continue
+            into, successor = self.owners[node], self.following[node]
+            while successor is not None:
+                source = self.owners[successor]
+                merges.append(self.merge(into, source, into.nodes + source.nodes))
+                successor = self.following[successor]
+        return tuple(merges)
+
+    def candidate_orders(self, into: _Chain, source: _Chain) -> Iterator[tuple[int, ...]]:
+        x, y = into.nodes, source.nodes
+        yield x + y
+        for index in self.graph.incoming_jumps[y[0]]:
+            node = self.graph.jumps[index].source
+            if self.owners[node] is not into or self.following[node] is not None:
+                continue
+            cut = self.positions[node] + 1
+            if cut < len(x):
+                yield x[:cut] + y + x[cut:]
+                yield x[cut:] + x[:cut] + y
+        for index in self.graph.outgoing_jumps[y[-1]]:
+            node = self.graph.jumps[index].target
+            cut = self.positions[node]
+            if self.owners[node] is into and cut and self.following[x[cut - 1]] is None:
+                yield x[:cut] + y + x[cut:]
+                yield y + x[cut:] + x[:cut]
+        if len(x) <= self.parameters.chain_split_threshold:
+            for cut in range(1, len(x)):
+                preceding, following = x[cut - 1], x[cut]
+                if self.following[preceding] is not None or any(
+                    self.graph.jumps[index].target == following for index in self.graph.outgoing_jumps[preceding]
+                ):
+                    continue
+                yield x[:cut] + y + x[cut:]
+                yield y + x[cut:] + x[:cut]
+                yield x[cut:] + x[:cut] + y
+
+    def best_pair_order(self, into: _Chain, source: _Chain, jumps: list[Jump]) -> tuple[float, tuple[int, ...]]:
+        best_gain, best_order = -1.0, ()
+        # The source-chain jumps retain their order and score inside the source chain.
+        score_jumps = jumps + into.edges.get(into, [])
+        entry = into.head == 0 or source.head == 0
+        for order in self.candidate_orders(into, source):
+            if entry and order[0] != 0:
+                continue
+            gain = chain_score(order, self.graph.sizes, score_jumps, self.parameters) - into.score
+            if gain > SCORE_EPSILON and gain > best_gain + SCORE_EPSILON:
+                best_gain, best_order = gain, order
+        return best_gain, best_order
+
+    def merge_profitable(self) -> tuple[ChainMerge, ...]:
+        merges = []
+        while len(self.active) > 1:
+            best_gain, best_merge, best_pair = -1.0, None, ()
+            for into in self.active:
+                for source, jumps in into.edges.items():
+                    if into is source or len(into.nodes) + len(source.nodes) >= self.parameters.max_chain_size:
+                        continue
+                    low, high = sorted((into.density, source.density))
+                    if high / low > self.parameters.max_merge_density_ratio:
+                        continue
+                    gain, order = self.best_pair_order(into, source, jumps)
+                    if gain <= SCORE_EPSILON:
+                        continue
+                    pair = into.head, source.head
+                    if gain > best_gain + SCORE_EPSILON or (abs(gain - best_gain) < SCORE_EPSILON and pair < best_pair):
+                        best_gain, best_pair, best_merge = gain, pair, (into, source, order)
+            if best_merge is None:
+                break
+            merges.append(self.merge(*best_merge))
+        return tuple(merges)
+
+    def merge_adjacent(self) -> tuple[ChainMerge, ...]:
+        merges = []
+        for source, successors in enumerate(self.graph.successors):
+            for target in reversed(successors):
+                into, following = self.owners[source], self.owners[target]
+                if (into is not following and following.head != 0 and into.nodes[-1] == source
+                        and following.head == target and bool(into.execution_count) == bool(following.execution_count)):
+                    merges.append(self.merge(into, following, into.nodes + following.nodes))
+        return tuple(merges)
+
+    def run(self) -> ExtTSPLayout:
+        forced = self.merge_forced()
+        scored = self.merge_profitable()
+        adjacent = self.merge_adjacent()
+        final = sorted((chain for chain in self.chains if chain.nodes),
+                       key=lambda chain: (chain.head != 0, -chain.density, chain.head))
+        return ExtTSPLayout(tuple(node for chain in final for node in chain.nodes), forced, scored, adjacent)
+
+
+def solve_ext_tsp(inputs: ExtTSPInputs, parameters: ExtTSPParameters = DEFAULT_PARAMETERS) -> ExtTSPLayout:
+    """Order the blocks with forced, profitable, and final adjacency merges."""
+    return _Solver(initialize_ext_tsp(inputs), parameters).run()
