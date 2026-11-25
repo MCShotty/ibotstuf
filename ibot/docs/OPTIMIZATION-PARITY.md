@@ -667,11 +667,40 @@ resolution of memory-profile addresses into paired comparison symbols
 and addends remains open.
 [Virtual-method fetch audit receipt](../evidence/intel-1.0.10072.1125/icp-method-fetch.json)
 
+## Reconstruction 23 · Pairing virtual-method guards with vtable symbols
+
+The worker adds a sample's displacement to its memory object's base,
+or uses the displacement itself for an absolute sample. It skips zero
+addresses. The pointer read at each remaining address must resolve to
+an exact method-data symbol. The worker subtracts the method offset
+from the sampled address to obtain the vtable address and stores it
+under the method symbol. Later samples replace earlier entries for
+the same method regardless of sample count.
+
+The worker walks the selected targets in their existing order. For
+each one it finds the data object containing the recorded vtable
+address and emits its symbol and the offset from the object's start.
+The lookup can fall back to a containing parent, and accepts a
+zero-size object at its start. A missing method or vtable mapping
+discards the complete pair and fetch vectors.
+
+When the method and vtable use different registers, the worker checks
+for definitions of the vtable register from the first fetch up to the
+transfer. A definition discards both vectors. This includes the earlier
+ADD that the zero-displacement classifier can put first in the fetch
+vector. The same-register path accepts the verified ADD sequences.
+
+The replay covered 36 cases. It used the existing classifier's fetch
+vector, original mapping and lookup code, and original result handling.
+The sampled addresses, data catalog, and PE pointer reads were
+synthetic inputs.
+[Virtual-method pairing audit receipt](../evidence/intel-1.0.10072.1125/icp-method-pairing.json)
+
 ## Rebuild order
 
-1. **Recover CALL traversal.** Trace memory-profile resolution into paired
-   method targets, jump-table validation and register state, the handoff of
-   profile annotations, and emission of the function data records.
+1. **Recover CALL traversal.** Trace jump-table validation and register
+   state, the handoff of profile annotations, and emission of the function
+   data records.
    Check branch displacement resolution after final layout.
    Combine the emitted blocks with the verified CFG repair, heap, and
    clone cursor rules. Vary NOP path
