@@ -276,6 +276,27 @@ def region_flags_are_legal(head: int, exit_block: int, links: tuple[tuple[int, i
     return True, tuple(checked)
 
 
+def linear_region_order(head: int, exit_block: int, links: tuple[tuple[int, int, int], ...],
+                        members: Collection[int]) -> tuple[int, ...]:
+    """Order an accepted acyclic region after visiting each in-region predecessor."""
+    successors: dict[int, dict[int, int]] = {}
+    predecessors: dict[int, set[int]] = {}
+    for parent, slot, target in links:
+        successors.setdefault(parent, {})[slot] = target
+        if parent in members:
+            predecessors.setdefault(target, set()).add(parent)
+    pending, visited, order = [head], set(), []
+    while pending:
+        current = pending.pop()
+        visited.add(current)
+        if current != head:
+            order.append(current)
+        for _, target in sorted(successors.get(current, {}).items(), reverse=True):
+            if target != exit_block and predecessors.get(target, set()) <= visited:
+                pending.append(target)
+    return tuple(order)
+
+
 def region_decision(ready: bool, regions_seen: int,
                     options: MispredictOptions = DEFAULT_OPTIONS) -> RegionDecision:
     if not ready:

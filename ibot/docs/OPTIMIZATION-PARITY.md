@@ -1812,6 +1812,25 @@ The fixtures seed the cached live-register masks. The checker preserves
 those masks and releases its temporary storage.
 [Legality model](../reference/mispredict.py) · [Live EFLAGS audit receipt](../evidence/intel-1.0.10072.1125/mispredict-legality.json)
 
+## Reconstruction 74 · Region ordering and linear chain
+
+Intel's `LinearizeRegion` visits the first eligible branch arm before the
+second. It waits for every in-region predecessor before queueing a join.
+Predecessors outside the membership vector are ignored. The output
+vector contains the interior nodes in visit order.
+
+When predicate synthesis succeeds, Intel links the original head, a
+synthetic prologue, the ordered interior, a synthetic epilogue, and the
+original exit. It writes both directions and clears the conditional
+marker on each node before the exit. A failed predicate stage leaves the
+linear links unset.
+
+The native replay matched 160 cases, 592 ordered nodes, and 536 final
+links. It covered shared joins, nested arms, and vectors that grew beyond
+inline capacity. The fixtures supply the synthetic boundary nodes,
+membership vector, and predicate-stage return value.
+[Linear order model](../reference/mispredict.py) · [Linear order audit receipt](../evidence/intel-1.0.10072.1125/mispredict-linear-order.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the
