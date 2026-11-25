@@ -334,11 +334,47 @@ and rejected 12 before shortening. The guard replay uses synthetic
 context objects and a substitute symbol-expression result.
 [Opcode model](../reference/x86_shortening.py) · [Shortening audit receipt](../evidence/intel-1.0.10072.1125/x86-shortening.json)
 
+## Reconstruction 12 · Guard bytes and branch fixups
+
+This PE build constructs its optimization context from
+`x86_64-pc-linux-gnu`. The registered x86 encoder is at `0x768a20`.
+It emitted 16 index compares from the original builder and shortener
+probes, with four bytes for `cmp r10, -128` and seven bytes for
+`cmp r10, 128`. The paired equality branch emits a one-byte
+PC-relative fixup at byte 1. The symbol expression carries an addend
+of −1, making the displacement relative to the end of that field.
+
+The backend keeps a resolved one-byte fixup for values from −128
+through +127. An unresolved value or a displacement outside that range widens a
+relaxable branch. The widened forms use two displacement bytes in
+16-bit mode and four in 32- and 64-bit mode. In 64-bit mode the widened
+symbolic equality branch carries `reloc_branch_4byte_pcrel` at byte 2
+with an addend of −4. The audit replayed the encoder, relaxation
+methods, and fixup writer, then disassembled all 90 resolved results
+to check their target addresses. It also checked nine unresolved cases
+through re-encoding with the widened fixup.
+
+The backend's 219 arithmetic widening entries are the exact inverse of
+the signed-byte lookup. It considers widening a short arithmetic form
+when the operand is symbolic. For CCMP the gate skips two trailing
+condition operands to find the immediate. The shortener uses the last prime
+operand even for CCMP. The isolated replay of `CCMP64ri32 r10, 128`
+with a trailing equality condition produced `CCMP64ri8` and emitted
+−128. GNU objdump decoded both original encoder outputs. This identifies
+a semantic change in the helper replay. Reachability from the active
+optimizer passes remains under investigation.
+
+The replay uses synthetic targets and verifies fixup application to
+individual instructions. Whole-image layout and emitted PE relocations
+remain to be compared.
+[Displacement model](../reference/x86_relaxation.py) · [Emission audit receipt](../evidence/intel-1.0.10072.1125/x86-emission.json) · [Earlier Linux/ELF trace](../evidence/historical-chapters/COMPETING-INLINE-FRONTIER-20261030.md)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Complete the emitted guard and fallback
-   sequences, including register and memory forms, branch displacement resolution, and profile
-   annotations. Combine their outputs with the verified CFG repair, heap,
+   sequences, including register and memory forms and profile annotations.
+   Check branch displacement resolution after final layout. Combine the
+   emitted guard and fallback blocks with the verified CFG repair, heap,
    and clone cursor rules. Vary NOP path
    length, edge order, and profile counts independently. The surviving
    checkpoint 380 vector provides a historical constraint. Its raw input

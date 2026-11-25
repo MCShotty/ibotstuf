@@ -161,12 +161,12 @@ class ShorteningProbe(BuilderProbe):
         self.put(RBP + 0x40, "Q", BUILDER)
         self.machine.hook_add(UC_HOOK_CODE, self.stop_at_end, begin=INDEX_RESUME, end=INDEX_RESUME)
 
-    def call(self, start, registers):
+    def call(self, start, registers, *, count=512):
         self.put(RSP, "Q", RETURN)
         self.machine.reg_write(UC_X86_REG_RSP, RSP)
         for register, value in registers:
             self.machine.reg_write(register, value)
-        self.machine.emu_start(start, RETURN, count=512)
+        self.machine.emu_start(start, RETURN, count=count)
         assert self.machine.reg_read(UC_X86_REG_RIP) == RETURN, hex(start)
         return self.machine.reg_read(UC_X86_REG_RAX) & 0xFFFFFFFF
 
