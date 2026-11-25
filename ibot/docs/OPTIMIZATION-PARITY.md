@@ -1665,6 +1665,30 @@ fixtures replace Cabinet calls and disk writes with deterministic
 in-memory services and stop at the final buffered file flush.
 [Translation file reader](../reference/translation_metadata.py) · [Translation file audit receipt](../evidence/intel-1.0.10072.1125/translation-file.json)
 
+## Reconstruction 66 · Misprediction pass admission and region limits
+
+The pass visits eligible functions in state 2. Its optional function
+limit defaults to zero, which permits every eligible function. A
+candidate block needs two successors and a conditional branch as its
+last non-pseudo instruction. The profile gates require at least 1,000
+block executions, 10,000 known mispredictions, and a 5% misprediction
+rate. Intel divides the miss count by the 32-bit sum of the edge
+counts. The unknown-miss sentinel is rejected before that division.
+
+The proposed region can have up to two intermediate blocks and ten
+instructions in their instruction vectors. The region builder passes
+a flag that excludes the entry and exit from both counts. A later
+check permits up to five stack instruction records before numbering
+the region's temporaries. The default region start is zero. Dry run
+counts selected regions and functions while skipping the rewrite call.
+
+The nine option stores matched. The replay also matched 720 function
+admission decisions, 4,800 branch decisions, 720 region limits, 72
+sets of region counts, 180 stack checks, and 96 execution decisions.
+It supplies decoded instructions and hypothetical profiles and follows
+the native logic through the call to the rewrite worker.
+[Misprediction pass model](../reference/mispredict.py) · [Misprediction admission audit receipt](../evidence/intel-1.0.10072.1125/mispredict-admission.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the
