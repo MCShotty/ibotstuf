@@ -1,6 +1,6 @@
 """Admission rules for Intel's profile-guided conditional branch conversion."""
 
-from collections.abc import Mapping
+from collections.abc import Collection, Mapping
 from dataclasses import dataclass
 from typing import NamedTuple
 
@@ -23,6 +23,10 @@ class MispredictOptions:
 
 DEFAULT_OPTIONS = MispredictOptions()
 MASK32 = (1 << 32) - 1
+CONVERSION_STAGES = (
+    "LegalityCheck", "LinearizeRegion", "ConvertSimpleMOV", "SanitizeLoadStore", "RestoreRegisters",
+    "AddComputeEFLAGS", "SpillAndRestoreEFLAGS", "OffsetStackRef", "MoveStackPointer",
+)
 
 
 class RegionDecision(NamedTuple):
@@ -233,6 +237,20 @@ def build_nested_regions(head: int, graph: Mapping[int, tuple[int, ...]], postdo
 
 def stack_fits(stack_instructions: int, options: MispredictOptions = DEFAULT_OPTIONS) -> bool:
     return stack_instructions <= options.max_stack_instructions
+
+
+def instruction_prefix(instructions: tuple[Instruction, ...], branch_opcodes: Collection[str]) -> tuple[Instruction, ...]:
+    limit = next((i for i, row in enumerate(instructions) if row.opcode in branch_opcodes), len(instructions))
+    return instructions[:limit]
+
+
+def conversion_stage_order(results: tuple[bool, ...], previously_ready: bool = False) -> tuple[tuple[str, ...], bool]:
+    if len(results) != len(CONVERSION_STAGES):
+        raise ValueError("Expected one result for each conversion stage")
+    failure = next((i for i, result in enumerate(results) if not result), None)
+    if failure is None:
+        return CONVERSION_STAGES, True
+    return CONVERSION_STAGES[:failure + 1], previously_ready
 
 
 def region_decision(ready: bool, regions_seen: int,

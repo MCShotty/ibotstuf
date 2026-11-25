@@ -1777,6 +1777,24 @@ Intel's region entry, recursive traversal, and set allocation
 logic run together in the replay.
 [Nested region model](../reference/mispredict.py) · [Nested region audit receipt](../evidence/intel-1.0.10072.1125/mispredict-nested-regions.json)
 
+## Reconstruction 72 · If-conversion stage order and instruction staging
+
+Intel constructs the region passes in this order. `LegalityCheck`,
+`LinearizeRegion`, `ConvertSimpleMOV`, `SanitizeLoadStore`,
+`RestoreRegisters`, `AddComputeEFLAGS`, `SpillAndRestoreEFLAGS`,
+`OffsetStackRef`, and `MoveStackPointer`. The driver stops invoking
+passes at the first zero return. A complete sequence marks the region
+ready for later checks.
+
+The native block preparer wraps source instructions in their original
+order through the first instruction that the x86 builder classifies
+as a branch. The branch ends the scan. Each preceding record keeps a
+pointer to its original instruction. The replay matched 272 records
+across 45 blocks. Intel's constructors, stage-name methods, and
+dispatch loop also matched all 1,024 stage-return fixtures. The
+fixtures supply the individual pass return values.
+[Conversion stage model](../reference/mispredict.py) · [Conversion stage audit receipt](../evidence/intel-1.0.10072.1125/mispredict-stages.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the
