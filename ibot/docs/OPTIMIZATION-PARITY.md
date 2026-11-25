@@ -2103,6 +2103,26 @@ including 48 that emitted a prefix and then failed. It verified the
 flag records, expression trees, and numbered slots.
 [Flag emission model](../reference/mispredict.py) · [Native flag emission audit receipt](../evidence/intel-1.0.10072.1125/mispredict-flags-lowering.json)
 
+## Reconstruction 90 · Complete default branch conversion replay
+
+The replay ran Intel's nine stages in the original dispatcher, then
+numbered slots, lowered the records, and applied successful results to
+the native CFG. For the tested two-way shapes, a sole interior on the
+second arm received a `NOT(Jcc)` group and could lower. A sole first-arm
+interior and a two-arm diamond reached lowering with a direct Jcc leaf
+and were rejected there. An eight-bit move on the second arm also
+rejected during lowering. In every rejected fixture, the original head
+instructions and successor edges were preserved.
+
+Across 240 fixtures, 120 stopped at the live-EFLAGS check, 88 stopped
+during lowering, and 32 installed the lowered instructions and a
+single exit edge carrying the head count. The successful cases included
+eight predicated loads and eight block-local register restores. The
+fixtures provide the conditional CFG, postdominators, branch counts,
+dominance, and cached liveness. The replay starts with an admitted
+region and uses Intel's default memory-address conversion.
+[Integrated native conversion audit receipt](../evidence/intel-1.0.10072.1125/mispredict-integrated.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the

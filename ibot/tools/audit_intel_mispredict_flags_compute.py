@@ -108,6 +108,10 @@ class FlagsComputationProbe(ColdSpillProbe):
         self.prepare_ordering(0, postdom[0], (0, *dict(region.members)[0], postdom[0]), False)
         accepted, order, _, _ = self.synthesize()
         assert accepted
+        self.prepare_stage_data(blocks, masks, pool, excluded, use_live)
+        return region.links, order
+
+    def prepare_stage_data(self, blocks, masks, pool, excluded, use_live):
         self.stage_blocks(blocks)
         self.instruction_ids = self.move_ids
         sizes = {label: len(rows) for label, rows in blocks.items()}
@@ -130,7 +134,6 @@ class FlagsComputationProbe(ColdSpillProbe):
             self.put(sentinel, "2Q", sentinel, sentinel)
         self.fresh = 0
         self.visits, self.requests, self.choices, self.checks, self.collected = [], [], [], [], []
-        return region.links, order
 
     def flag_slots(self):
         vector, count, capacity = self.get(REMAP + 0x28, "QII")
