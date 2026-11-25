@@ -466,10 +466,37 @@ instructions. The replay supplies synthetic operands, labels, and
 allocation callbacks.
 [Immediate guard model](../reference/promotion.py) · [Immediate guard audit receipt](../evidence/intel-1.0.10072.1125/icp-immediate-guards.json)
 
+## Reconstruction 16 · Target-address jump-table builder
+
+The builder recognizes the jump-table annotation and reads
+`JTIndexRegByTarget`. Each candidate gets a guard ending in `JCC_1`
+condition 4 with the case destination as a symbol or numeric operand.
+An equality match branches directly to the destination. The returned
+vector contains the guards in input order and ends with a fallback
+that copies the fetch list by identity and appends the original jump.
+
+The legacy path with a nonzero annotation uses the named register for
+the candidate load and compare. The load is `MOV64ri` or `LEA64r`
+according to the relativizer, and the builder requests
+`Mov64ImmToReg` for both forms. For the verified legacy register-jump
+form with a zero annotation, the guard uses `CMP64rm` against RIP-relative
+memory. The displacement is a symbol from the separate memory-target
+vector. The branch still takes its destination from the promoted
+target pair.
+
+The immediate path uses the same typed operands and paired method
+expressions as Reconstruction 15. The audit matched 16 annotated
+register cases, eight memory-slot cases, 32 immediate cases, 32 paired
+method cases, and 12 signed-range rejections. It verifies the original
+memory-displacement rewrite, case branches, and complete fallback
+with synthetic annotation storage, input vectors, and allocator calls.
+[Target-address jump-table audit receipt](../evidence/intel-1.0.10072.1125/icp-jump-targets.json)
+
 ## Rebuild order
 
-1. **Recover CALL traversal.** Complete the target-address jump-table
-   path and trace method-target derivation and profile annotations.
+1. **Recover CALL traversal.** Trace construction of the paired method
+   and memory targets, the jump-table register annotations, and the
+   handoff of profile annotations.
    Check branch displacement resolution after final layout.
    Combine the emitted blocks with the verified CFG repair, heap, and
    clone cursor rules. Vary NOP path

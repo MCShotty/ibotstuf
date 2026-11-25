@@ -25,10 +25,11 @@ from .audit_intel_x86_shortening import ANALYSIS_VTABLE, BUILDER, map_ranges
 TARGET_BUILDER = 0x3B03E0
 TARGET_SLOT = 0x9A8
 ANNOTATE = 0x2AA530
-EMPTY_TARGETS = INPUT + 0x1920
 ANNOTATION_VALUES = INPUT + 0x1950
 METHOD_TARGETS = INPUT + 0xC00
 METHOD_ENTRIES = INPUT + 0xC20
+MEMORY_TARGETS = INPUT + 0xE00
+MEMORY_ENTRIES = INPUT + 0xE20
 TAIL_CALL = 4 << 56
 R10, R11 = 0x79, 0x7A
 METHODS = {
@@ -117,15 +118,21 @@ class TargetVectorProbe(IndexVectorProbe):
         self.annotation_values.append(value)
         uc.reg_write(UC_X86_REG_RAX, value)
 
-    def run_targets(self, targets, fetch, relative, *, old_sequence=True, method_targets=()):
-        self.prepare_inputs(0, targets, fetch)
+    def run_targets(
+        self, targets, fetch, relative, *, old_sequence=True, method_targets=(),
+        index_register=0, memory_targets=(),
+    ):
+        self.prepare_inputs(index_register, targets, fetch)
         self.annotation_values = []
-        self.put(EMPTY_TARGETS, "QQQ", 0, 0, 0)
         end = METHOD_ENTRIES + 16 * len(method_targets)
         self.put(METHOD_TARGETS, "QQQ", METHOD_ENTRIES, end, end)
         for index, (symbol, addend) in enumerate(method_targets):
             self.put(METHOD_ENTRIES + 16 * index, "Qq", symbol, addend)
-        self.put(RSP + 0x28, "QQQQQ", METHOD_TARGETS, EMPTY_TARGETS, FETCH, int(old_sequence), CONTEXT)
+        end = MEMORY_ENTRIES + 8 * len(memory_targets)
+        self.put(MEMORY_TARGETS, "QQQ", MEMORY_ENTRIES, end, end)
+        for index, symbol in enumerate(memory_targets):
+            self.put(MEMORY_ENTRIES + 8 * index, "Q", symbol)
+        self.put(RSP + 0x28, "QQQQQ", METHOD_TARGETS, MEMORY_TARGETS, FETCH, int(old_sequence), CONTEXT)
         self.put(RELATIVIZER, "B", int(relative))
         original = {address: self.instruction(address) for address in (SOURCE, *fetch)}
         start, = self.get(VTABLE + TARGET_SLOT, "Q")
@@ -191,6 +198,23 @@ def check_transfers(probe, blocks, targets, fetch, *, tail, scratch=None):
     return [[inst[0] for inst in code] for _, code in blocks]
 
 
+def check_address_load(probe, instruction, target, scratch, relative):
+    symbol, address = target
+    assert instruction[:3] == ("LEA64r" if relative else "MOV64ri", 0, LOCATION)
+    operands = instruction[3]
+    if relative:
+        assert operands[:4] == (scratch, (REGISTER, 0x3A), (IMMEDIATE, 1), (REGISTER, 0))
+        assert operands[5:] == ((REGISTER, 0),)
+        value = operands[4]
+    else:
+        assert len(operands) == 2 and operands[0] == scratch
+        value = operands[1]
+    if symbol:
+        assert probe.symbol_value(value) == symbol
+    else:
+        assert value == (IMMEDIATE, address)
+
+
 def compare_blocks(probe, blocks, targets, operands, fetch, *, tail, relative):
     registers = {value for kind, value in operands if kind == REGISTER}
     scratch = (REGISTER, R11 if R10 in registers else R10)
@@ -198,21 +222,9 @@ def compare_blocks(probe, blocks, targets, operands, fetch, *, tail, relative):
     assert len(probe.annotation_values) == sum(bool(symbol) and not relative for symbol, _ in targets)
     compare_opcode = "CMP64rr" if len(operands) == 1 else "CMP64rm"
 
-    for index, (symbol, address) in enumerate(targets):
+    for index, target in enumerate(targets):
         _, (load, comparison, _) = blocks[index * 2]
-        assert load[:3] == ("LEA64r" if relative else "MOV64ri", 0, LOCATION)
-        loaded = load[3]
-        if relative:
-            assert loaded[:4] == (scratch, (REGISTER, 0x3A), (IMMEDIATE, 1), (REGISTER, 0))
-            assert loaded[5:] == ((REGISTER, 0),)
-            value = loaded[4]
-        else:
-            assert len(loaded) == 2 and loaded[0] == scratch
-            value = loaded[1]
-        if symbol:
-            assert probe.symbol_value(value) == symbol
-        else:
-            assert value == (IMMEDIATE, address)
+        check_address_load(probe, load, target, scratch, relative)
         assert comparison == (compare_opcode, 0, LOCATION, (scratch, *operands))
     return dict(scratch=scratch[1], blocks=opcodes)
 
