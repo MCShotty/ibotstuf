@@ -1070,10 +1070,36 @@ under both ABI settings. The fixture supplies decoded functions, call
 graphs, symbol associations, allocation, and lock services.
 [Summary scheduling audit receipt](../evidence/intel-1.0.10072.1125/icp-summary-scheduler.json)
 
+## Reconstruction 39 · Call-profile candidate collection
+
+The collector reads `CallProfile` by its registered annotation name and
+requires a source function symbol. Each accepted row becomes a 72-byte
+candidate with the source symbol, target symbol or address, and the original
+Count and Miss. A row with both a symbol and an address becomes a symbolic
+target with a zero numeric field. Rows with neither target are skipped.
+Identical target symbols can appear in multiple candidate rows.
+
+Call candidates have empty index vectors. Intel sorts them by descending
+unsigned Count, descending unsigned Miss, then ascending unsigned numeric
+address. Equal keys retain their input order. After sorting, the default
+`icp-for-original-call=false` removes numeric-only candidates. The enabled
+option keeps them, so it can change both the threshold denominator and
+which targets are promoted.
+
+The replay ran the original annotation lookup, vector append and growth,
+sort, and filter. It matched 12 admission cases and 2,056 rows across 18
+small and 20 large sort cases. With one profile, the default leaves a total
+Count of 100 and admits two symbolic targets. Enabling the option raises
+the total to 250 and admits just the numeric target. Both results matched
+the original frequency selector. The fixture supplies the decoded call,
+annotation payload, function and symbol records, and runtime services.
+[Call candidate model](../reference/promotion.py) · [Call candidate audit receipt](../evidence/intel-1.0.10072.1125/icp-call-candidates.json)
+
 ## Rebuild order
 
-1. **Recover CALL traversal.** Trace the handoff of profile annotations
-   and emission of the function data records.
+1. **Recover CALL traversal.** Trace the jump-table candidate collector,
+   the creation and handoff of profile annotations, and emission of the
+   function data records.
    Check branch displacement resolution after final layout.
    Combine the emitted blocks with the verified CFG repair, heap, and
    clone cursor rules. Vary NOP path

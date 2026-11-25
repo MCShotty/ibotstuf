@@ -16,6 +16,14 @@ class TargetProfile:
 
 
 @dataclass(frozen=True, slots=True)
+class CallProfileEntry:
+    symbol: int
+    address: int
+    count: int
+    misses: int
+
+
+@dataclass(frozen=True, slots=True)
 class TargetPrefix:
     length: int
     misses: int
@@ -119,6 +127,17 @@ def select_jump_table_register(
         return index_register, by_target
     register = next((candidate for candidate in register_order if candidate not in blocked), 0)
     return register, bool(register)
+
+
+def call_promotion_candidates(
+    entries: Sequence[CallProfileEntry], *, original_calls: bool = False,
+) -> tuple[CallProfileEntry, ...]:
+    """Build the ranked targets for an indirect call with a source symbol."""
+    candidates = (
+        replace(entry, address=0) if entry.symbol else entry
+        for entry in entries if entry.symbol or (original_calls and entry.address)
+    )
+    return tuple(sorted(candidates, key=lambda entry: (-entry.count, -entry.misses, entry.address)))
 
 
 def block_admits_promotion(count: int | None, minimum: int = 100) -> bool:
