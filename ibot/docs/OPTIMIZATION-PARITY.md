@@ -1241,11 +1241,40 @@ the records, symbol map, and initial writer state. The output at this
 stage is the labeled blocks and their data instructions.
 [Function data audit receipt](../evidence/intel-1.0.10072.1125/function-data.json)
 
+## Reconstruction 46 · Data words and symbolic fixups
+
+The sizing walk assigns eight bytes to each of the three lowered data
+opcodes. It writes the immediate word to the staging buffer for
+`0x4d76`. The two symbolic forms stage eight zero bytes and enqueue a
+fixup carrying the instruction. The append walk copies the staged bytes
+to the writer's byte vector and records the laid-out address of each
+queued fixup.
+
+The late resolver handles `0x4d75` as a normal jump-table item. It writes
+the symbol's absolute address to the instruction's data buffer. With the
+relocation byte clear, it calls the diagnostic reporter, then checks two
+symbol maps. An exact match in either map yields a 40-byte row in the
+second fixup vector. The row records target and site offsets relative
+to the original image base in the replay. The initializer clears the
+relocation byte.
+
+The `0x4d77` path handles an exception trampoline. It writes the
+absolute symbol address to the recorded layout address and appends a row
+to the first fixup vector. That row uses a separate base for its target.
+
+The native replay matched 160 cases and 416 staged words. It verified
+128 normal-item address writes, 96 trampoline address writes, and all
+160 fixup rows, including vector growth. It supplied resolved symbol
+addresses and the initial writer state. The diagnostic reporter was
+substituted with a recorder, and the byte vector and layout addresses
+were distinct fixture regions. The next boundary is the consumer of
+these fixup rows.
+[Data emission audit receipt](../evidence/intel-1.0.10072.1125/function-data-emission.json)
+
 ## Rebuild order
 
-1. **Recover CALL traversal.** Verify emitted bytes and fixups for the
-   lowered function data. Check branch displacement resolution after
-   final layout.
+1. **Recover CALL traversal.** Trace the consumers of the emitted fixup
+   rows and check branch displacement resolution after final layout.
    Combine the emitted blocks with the verified CFG repair, heap, and
    clone cursor rules. Vary NOP path
    length, edge order, and profile counts independently. The surviving
