@@ -110,7 +110,8 @@ class FlagsComputationProbe(ColdSpillProbe):
         assert accepted
         self.stage_blocks(blocks)
         self.instruction_ids = self.move_ids
-        self.seed_liveness(tuple(blocks), masks, {label for label, rows in blocks.items() if not rows})
+        sizes = {label: len(rows) for label, rows in blocks.items()}
+        self.seed_liveness(tuple(blocks), masks, {label for label, size in sizes.items() if not size}, sizes)
         self.write_mask(OWNER + 0x180, POOL_BITS, words(pool))
         self.put(LIVE, "B", use_live)
         self.put(TEMP_LIVE, "B", use_live)

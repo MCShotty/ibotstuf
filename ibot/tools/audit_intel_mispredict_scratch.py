@@ -134,7 +134,7 @@ class ScratchProbe(MemoryGepProbe):
                 step += 1
             self.put(pointer + width * i, "H", register)
 
-    def seed_liveness(self, labels, masks, empty):
+    def seed_liveness(self, labels, masks, empty, row_counts=None):
         block_states = self.seed_block_state_cells(labels)
         rows = []
         for label in labels:
@@ -149,7 +149,7 @@ class ScratchProbe(MemoryGepProbe):
             rows.append((buffer, mask))
             if label in empty:
                 continue
-            for ordinal in range(2):
+            for ordinal in range(2 if row_counts is None else row_counts[label]):
                 pointer = first + ordinal * 32
                 owner = self.reserve(0x50)
                 buffer = self.reserve(WORD_COUNT * 8)

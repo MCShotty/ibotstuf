@@ -1999,6 +1999,30 @@ and reuse of existing spills. The fixtures provide decoded instructions,
 cached liveness, and the spill pool and exclusions.
 [Flag computation model](../reference/mispredict.py) · [Native flag computation audit receipt](../evidence/intel-1.0.10072.1125/mispredict-flags-compute.json)
 
+## Reconstruction 85 · Condition capture and EFLAGS reloads
+
+`SpillAndRestoreEFLAGS` creates a `<head>.jcc` slot and appends its
+capture record to the synthetic prologue. For an interior conditional
+block, it searches backward for the last staged original or copied
+instruction whose descriptor implicitly defines EFLAGS. It places the
+block's condition capture immediately after that instruction. A
+conditional block without such an instruction rejects the region.
+
+The forward scan marks flags dirty at each implicit definition. When
+the next predicated operation needs the incoming flags, Intel inserts a
+reload immediately before it, clears the dirty marker, and uses the
+block's `.eflags` slot. It requests one temporary register at the most
+recent original instruction position. It checks the low mode byte for
+staged memory, address, and spill records. A failed reload stops the
+walk and keeps the captures and reloads already created.
+
+The native replay ran the preceding `AddComputeEFLAGS` stage and verified
+319 condition captures and 609 reloads across 224 regions, including
+342 reloads that used a spill register. It also verified 7 rejections for
+missing definitions and 55 for unavailable reload registers. The fixtures
+supply decoded records, staged record variants, and cached liveness.
+[Flag preservation model](../reference/mispredict.py) · [Native flag preservation audit receipt](../evidence/intel-1.0.10072.1125/mispredict-flags-preserve.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the

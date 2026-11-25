@@ -112,6 +112,16 @@ class FlagsComputation(NamedTuple):
     slot: str
 
 
+class FlagCapture(NamedTuple):
+    slot: str
+    source_block: int
+
+
+class FlagReload(NamedTuple):
+    scratch: int
+    slot: str
+
+
 def function_is_eligible(translatable: bool, state: int, excluded: bool, converted_functions: int,
                          options: MispredictOptions = DEFAULT_OPTIONS) -> bool:
     return bool(translatable and state == 2 and not excluded
@@ -440,6 +450,23 @@ def choose_flags_scratch_registers(
     second = select_region_scratch_register(position_live, region_live, spill_candidates, excluded,
                                             spill_exclusions, frame_aliases, use_liveness=use_liveness)
     return first, second
+
+
+def flag_record_placement(effects: tuple[str, ...], conditional: bool) -> tuple[int | None, tuple[int, ...]] | None:
+    """Plan capture after the last definition and reload before predicated operations."""
+    last_definition = None
+    reloads = []
+    dirty = False
+    for index, effect in enumerate(effects):
+        if effect == "define":
+            last_definition = index
+            dirty = True
+        elif effect == "predicate" and dirty:
+            reloads.append(index)
+            dirty = False
+    if conditional and last_definition is None:
+        return None
+    return (last_definition if conditional else None), tuple(reloads)
 
 
 def widest_register_alias(register: int, aliases: Mapping[int, frozenset[int]], widths: tuple[int, ...]) -> int:
