@@ -726,11 +726,44 @@ construction with synthetic sections and metadata. Registration and
 the annotations written after validation remain separate paths.
 [Jump-table validation audit receipt](../evidence/intel-1.0.10072.1125/icp-jump-validation.json)
 
+## Reconstruction 25 · Jump-table registration and reuse
+
+The registry finds the nearest table that starts at or below the queried
+address. Its coverage is the greater of the raw-address and symbol-entry
+counts, multiplied by the entry width. An empty table matches its start,
+and a populated table covers the half-open interval up to its end.
+
+The caller checks the registered kind before trying to classify new
+bytes. A PIC fetch requires a PIC table. An ordinary fetch rejects a
+PIC table and returns its unclassified result when neither table
+format qualifies.
+
+Reuse returns the table's offset-zero label, including for an interior
+reference. If the table has one owner and a second function refers to
+it, the worker adds the second owner, inserts that referring address
+in its local registry, and marks both functions as sharing indirect
+targets across fragments. A repeated reference from an existing owner
+leaves the owner list intact.
+
+Creation uses an existing data symbol when available. Names starting
+with `SYMBOLat`, `DATAat`, and `HOLEat` trigger the generated-name path.
+The constructor initializes the entry width, kind, and offset-zero
+label, appends the first owner, and inserts the same table into both
+registries. Four bytes are used for PIC and the configured pointer
+width for absolute tables.
+
+The replay covered 54 containment probes, 16 reuse cases, 12 creations
+with repeat references, and 10 dispatch cases. It executes the original
+registry search, constructor, and insertion with synthetic image
+objects. The two name-service callbacks supply a generated symbol
+when that path is selected.
+[Jump-table registry audit receipt](../evidence/intel-1.0.10072.1125/icp-jump-registry.json)
+
 ## Rebuild order
 
-1. **Recover CALL traversal.** Trace jump-table registration and register
-   state, the handoff of profile annotations, and emission of the function
-   data records.
+1. **Recover CALL traversal.** Trace operand and index annotations after
+   jump-table registration, register state, the handoff of profile
+   annotations, and emission of the function data records.
    Check branch displacement resolution after final layout.
    Combine the emitted blocks with the verified CFG repair, heap, and
    clone cursor rules. Vary NOP path
