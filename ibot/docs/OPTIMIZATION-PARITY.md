@@ -59,8 +59,8 @@ option. Each reads the pointer at RVA `0x22502b0`, follows the field at
 `+0x1f8`, and skips its call when the value at `+0x30` is zero. NOP removal
 has its own earlier call site. Future test cases should therefore capture
 NOP removal, early normalization, and indirect call promotion separately
-before comparing the inliner's CALL visits. The default option values and
-the inliner's internal visitation order remain open.
+before comparing the inliner's CALL visits. The normalization option's
+default remains open.
 
 ## Reconstruction 3 · Historical audit and branch repair
 
@@ -124,11 +124,11 @@ code establishes scheduling given the layout, counts, and inserted blocks.
 The `inline-cascade` option initializer stores `1` at the same RVA the
 inliner reads before reinsertion. The clone worker registers its first
 block, any continuation it creates by splitting after the CALL, and the
-remaining eligible copies in callee physical order. An entry with
-predecessors can cause a split at the CALL before the first registration.
+remaining eligible copies in callee physical order. A callee entry block
+with predecessors can cause a split at the CALL before the first registration.
 For a multiblock callee when the CALL is already at block end, the worker
 looks for a successor to reuse. That lookup takes a sole successor or
-scans for a successor with the requested label field.
+scans for a successor with a zero label field.
 
 | Clone result | Instruction where the caller resumes |
 | --- | --- |
@@ -153,13 +153,38 @@ Full clone construction, profile transfer to copies, and the original
 checkpoint 380 CALL sequence still need a combined replay.
 [Clone audit receipt](../evidence/intel-1.0.10072.1125/inline-clone.json) · [Checkpoint 246](../evidence/historical-chapters/COMPETING-INLINE-FRONTIER-20261030.md)
 
+## Reconstruction 6 · Indirect promotion site selection
+
+The `indirect-call-promotion` initializer sets `all`, enabling both the
+profiled call and jump-table paths. The two modes can also run separately.
+The scan uses the `CallProfile` annotation for the call path and gives a
+recognized jump table its own gate. It skips a CALL when the builder
+can already resolve its target.
+
+The `icp-top-callsites` initializer sets `99`. A zero value bypasses this
+preselection pass. The pass sums the target weights returned for each site
+and sorts the 24-byte site records. The verified small-range sort orders
+records by descending unsigned weight, then instruction and function
+pointer values. The selection budget uses single-precision multiplication
+and truncation to an integer. Selection continues through sites tied with
+the last admitted weight after the budget runs out. The pass writes `DoICP`
+to mark each chosen site. The rewrite worker checks the marker when the
+percentage setting is nonzero.
+
+Isolated DLL runs checked all four mode values, 12 site gates, 720 input
+orders for the six-record sort, and five budget cases. These establish the
+site preselection rules. Per-target thresholds and the shape and profile
+words of the rewritten blocks are still open.
+[Promotion selection audit receipt](../evidence/intel-1.0.10072.1125/icp-selection.json)
+
 ## Rebuild order
 
-1. **Recover CALL traversal.** Follow indirect call promotion to the block
-   layouts and counts it hands to the inliner. Combine those inputs with
-   the clone queue and returned cursors. Vary NOP path length, edge order,
-   and profile counts independently. The surviving checkpoint 380 vector
-   provides a historical constraint. Its raw input graph is missing.
+1. **Recover CALL traversal.** Follow the per-site promotion choices at
+   `0x3533a0` into the block layout and counts handed to the inliner. Combine
+   those inputs with the clone queue and returned cursors. Vary NOP path
+   length, edge order, and profile counts independently. The surviving
+   checkpoint 380 vector provides a historical constraint. Its raw input
+   graph is missing.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
