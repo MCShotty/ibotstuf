@@ -518,11 +518,41 @@ writes, and gates. The upstream state solver and downstream construction
 of the memory-target vector remain open.
 [Register selection model](../reference/promotion.py) · [Register selection audit receipt](../evidence/intel-1.0.10072.1125/icp-jump-registers.json)
 
+## Reconstruction 18 · Jump-table memory slots and builder handoff
+
+The scratchless by-target path visits the promoted target pairs in
+order. The original COFF symbol interner formats each target symbol
+pointer as lowercase hexadecimal after `FunctionDataOfSymbol0x`.
+Repeated target symbols reuse the same slot symbol even when their
+numeric fields differ.
+
+The caller appends a 48-byte function data record for every candidate.
+The record has kind 1, the original target symbol, an empty payload
+vector, and the slot symbol. It also appends the slot symbol to a
+parallel vector for the guard builder. Existing data records and their
+payloads survive growth. An empty target vector skips the append loop.
+
+The caller passes the resulting vector to the target-address builder.
+With the legacy sequence enabled, each guard compares the jump register
+with its slot through RIP-relative memory. With it disabled, the caller
+still constructs the records and the guard uses the target symbol in an
+immediate comparison. Both paths branch to the original target on
+equality and retain the indirect fallback.
+
+The replay verified three empty cases, 24 legacy memory constructions,
+and 24 immediate constructions. It checked 276 appended records and 12
+cases that grew the native symbol table. The replay uses synthetic
+target symbols, a COFF context, and runtime allocation callbacks.
+It executes the original name formatting, symbol lookup, record
+construction, builder, and result transfer. Emission and relocation
+of the function data records remain open.
+[Memory-slot construction audit receipt](../evidence/intel-1.0.10072.1125/icp-jump-memory.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Trace construction of the paired method
-   and memory targets, the initial jump-table index and register state,
-   and the handoff of profile annotations.
+   targets, the initial jump-table index and register state, the handoff
+   of profile annotations, and emission of the function data records.
    Check branch displacement resolution after final layout.
    Combine the emitted blocks with the verified CFG repair, heap, and
    clone cursor rules. Vary NOP path
