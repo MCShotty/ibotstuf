@@ -173,18 +173,51 @@ percentage setting is nonzero.
 
 Isolated DLL runs checked all four mode values, 12 site gates, 720 input
 orders for the six-record sort, and five budget cases. These establish the
-site preselection rules. Per-target thresholds and the shape and profile
-words of the rewritten blocks are still open.
+site preselection rules.
 [Promotion selection audit receipt](../evidence/intel-1.0.10072.1125/icp-selection.json)
+
+## Reconstruction 7 · Indirect promotion target thresholds
+
+The selector at `0x3533a0` checks the containing block's known Count against
+`execution-count-threshold-for-icp`, initialized to 100. The site total
+comes separately from the sum of the candidate records' Count words.
+An empty record list or zero site total exits without selecting a target.
+The general trial limit initializes to three. The call and jump-table
+overrides initialize to zero, which keeps the general limit. A zero general
+limit with no override uses the entire candidate list.
+
+| Frequency path | Minimum fraction of site total | Minimum fraction of remaining Count |
+| --- | ---: | ---: |
+| Calls | 30% | 50% |
+| Jump tables | 5% | 30% |
+
+The selector takes a prefix in candidate order and subtracts each admitted
+target's Count before checking the next target. Both comparisons admit
+equality and use unsigned 64-bit products. The verified index loop accepts
+records with a single index. The surrounding worker can change the jump-table
+mode. The `icp-jump-tables-targets` initializer sets its setting to `1`.
+
+The optional mispredict selector accumulates a prefix until its double-precision
+miss rate reaches the requested threshold, then checks that the sum gives a
+positive rate at or above the threshold. Its mode byte and percentage both
+initialize to zero. The frequency path can also check the selected prefix's
+miss rate after target selection.
+
+The offline model matched 14 block gates, 60 trial limits, eight mispredict
+mode gates, 4,653 frequency prefixes, and 864 mispredict prefixes against
+isolated DLL instructions. These comparisons start with synthetic candidate
+records. Candidate collection, mode switching, and CFG reconstruction have
+separate paths in the worker.
+[Target model](../reference/promotion.py) · [Target audit receipt](../evidence/intel-1.0.10072.1125/icp-targets.json)
 
 ## Rebuild order
 
-1. **Recover CALL traversal.** Follow the per-site promotion choices at
-   `0x3533a0` into the block layout and counts handed to the inliner. Combine
-   those inputs with the clone queue and returned cursors. Vary NOP path
-   length, edge order, and profile counts independently. The surviving
-   checkpoint 380 vector provides a historical constraint. Its raw input
-   graph is missing.
+1. **Recover CALL traversal.** Follow the chosen promotion targets into
+   guard, direct-call, fallback, and continuation blocks. Recover the layout
+   and Count and Miss handed to the inliner, then combine those inputs with
+   the clone queue and returned cursors. Vary NOP path length, edge order,
+   and profile counts independently. The surviving checkpoint 380 vector
+   provides a historical constraint. Its raw input graph is missing.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

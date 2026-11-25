@@ -1,7 +1,8 @@
 # iBOT reconstruction
 
 The recovery starts from the surviving task evidence and offline models
-for graph normalization and inliner scheduling. [Optimization parity](docs/OPTIMIZATION-PARITY.md)
+for graph normalization, inliner scheduling, and indirect promotion.
+[Optimization parity](docs/OPTIMIZATION-PARITY.md)
 tracks the reconstructions and the remaining comparisons with Intel.
 
 The model uses the Python 3.12 standard library. From the Git checkout root,

@@ -1,0 +1,200 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "block_count_gate": {
+      "start_rva": 3486681,
+      "end_rva": 3486736,
+      "sha256": "8c0f8d83bc127ae527ec1501c59e310e02c996884c71a1df61d17a19c3b99793",
+      "instructions": 12
+    },
+    "record_count_words": {
+      "start_rva": 3486208,
+      "end_rva": 3486235,
+      "sha256": "cb05ebcd4e031fdf08ab609fee71ec53a803fb87db7cbe75a7d88062f1817320",
+      "instructions": 7
+    },
+    "trial_count": {
+      "start_rva": 3486762,
+      "end_rva": 3486887,
+      "sha256": "c1663bdefa9398feaee08b1bb07033793cf8870ffe0ac7c21d49de423bac4a19",
+      "instructions": 31
+    },
+    "miss_mode_gate": {
+      "start_rva": 3486951,
+      "end_rva": 3486988,
+      "sha256": "6cab31f478651c5acf15124a36a0a4526dfc58f22fff10bd561985af43166202",
+      "instructions": 8
+    },
+    "miss_prefix": {
+      "start_rva": 3486988,
+      "end_rva": 3487376,
+      "sha256": "c66df1d1942c6956241c003e3017004a888210cf85ab3534f6a8cb1805b2b9ae",
+      "instructions": 104
+    },
+    "load_percentages": {
+      "start_rva": 3488026,
+      "end_rva": 3488073,
+      "sha256": "9f00544850faf3120fb85464d32aa12229d6c07044c6171ca81cf80b88a229e4",
+      "instructions": 9
+    },
+    "frequency_prefix": {
+      "start_rva": 3488406,
+      "end_rva": 3488578,
+      "sha256": "f7c6c098315944cd794f0f36910a02896044e33273ae0a1abd86dacf539d5126",
+      "instructions": 41
+    },
+    "index_prefix": {
+      "start_rva": 3489331,
+      "end_rva": 3489443,
+      "sha256": "987a443db0c6b93464249102b3c30516b83fb9549f72fc2fc0c3fcb582859130",
+      "instructions": 32
+    },
+    "frequency_miss_gate": {
+      "start_rva": 3490029,
+      "end_rva": 3490175,
+      "sha256": "71830bcae99363eb065b17369f7c7901f3f90bb31be30ec42306bfe7ce746aaa",
+      "instructions": 37
+    },
+    "site_count_sum": {
+      "start_rva": 3516354,
+      "end_rva": 3516385,
+      "sha256": "e6a85afa35abf4333f1c679a2f9e73451365297aba727e4d2609a8492079bf1e",
+      "instructions": 9
+    },
+    "selector_call": {
+      "start_rva": 3519538,
+      "end_rva": 3519572,
+      "sha256": "0cbd5d45c989eccf0d9c98ec58c71fc7fde56ec1a3d6a4eb765133eb8fc503a3",
+      "instructions": 8
+    },
+    "default_execution-count-threshold-for-icp": {
+      "start_rva": 2169339,
+      "end_rva": 2169413,
+      "sha256": "73abac99663ad167c300aacc418c5ccd488d7dacab1197585a037704f808dcf6",
+      "instructions": 11
+    },
+    "default_indirect-call-promotion-topn": {
+      "start_rva": 2165419,
+      "end_rva": 2165485,
+      "sha256": "699e7d1e955543ab642a62f1bdd2ea3e03e732b19c2651e2eb34d89d2d3af5d1",
+      "instructions": 9
+    },
+    "default_indirect-call-promotion-calls-topn": {
+      "start_rva": 2165915,
+      "end_rva": 2165981,
+      "sha256": "fc4ce1d63b41040b0c187550e9cce2a3cb9049a113259930d484751df9020af3",
+      "instructions": 9
+    },
+    "default_indirect-call-promotion-jump-tables-topn": {
+      "start_rva": 2166411,
+      "end_rva": 2166477,
+      "sha256": "2ba7f09a9b01239961f61b66586758db4b9990eb661893472af11fc05d45dc8f",
+      "instructions": 9
+    },
+    "default_icp-calls-total-percent-threshold": {
+      "start_rva": 2164155,
+      "end_rva": 2164229,
+      "sha256": "1acc2afd3bfa9b9778c52159d059716d25c55b8b8bb73893e11d42ed079ad04d",
+      "instructions": 11
+    },
+    "default_icp-calls-remaining-percent-threshold": {
+      "start_rva": 2163867,
+      "end_rva": 2163941,
+      "sha256": "e736916e90918b56e67349f49a2b2785fef360a355b3b84f800ff414f8451565",
+      "instructions": 11
+    },
+    "default_icp-jt-total-percent-threshold": {
+      "start_rva": 2163579,
+      "end_rva": 2163653,
+      "sha256": "0838cc8a139e32b1be5a60a107c132ba40ac7a89e599fee3d623a025dbe280e1",
+      "instructions": 11
+    },
+    "default_icp-jt-remaining-percent-threshold": {
+      "start_rva": 2163291,
+      "end_rva": 2163365,
+      "sha256": "82a1ec799c2ace7238c9d899c9435506d7eda4f81f467bfebb0a30964ae77327",
+      "instructions": 11
+    },
+    "default_indirect-call-promotion-mispredict-threshold": {
+      "start_rva": 2164443,
+      "end_rva": 2164509,
+      "sha256": "9251b44377c3af4762013499a4ac5b914e274f8f0d8839511413a1973582935b",
+      "instructions": 9
+    },
+    "default_indirect-call-promotion-use-mispredicts": {
+      "start_rva": 2164824,
+      "end_rva": 2164953,
+      "sha256": "d7b2cc6f6aa53ce4185081dc01e73114977b6da3f1e377f4e8db23d1db48758c",
+      "instructions": 19
+    },
+    "default_icp-jump-tables-targets": {
+      "start_rva": 2168024,
+      "end_rva": 2168095,
+      "sha256": "6ac0fff1d0192d839d43bc41639a3aec8900894952d97093531c5cb9b58e3792",
+      "instructions": 11
+    },
+    "default_icp-inline": {
+      "start_rva": 2168424,
+      "end_rva": 2168553,
+      "sha256": "d5b6d8d29155aba68edb08c98b5f7d683f927cff66bc5eaf82f7a3183595f36e",
+      "instructions": 19
+    }
+  },
+  "defaults": {
+    "execution-count-threshold-for-icp": {
+      "value": 100,
+      "value_rva": 35684016
+    },
+    "indirect-call-promotion-topn": {
+      "value": 3,
+      "value_rva": 35684240
+    },
+    "indirect-call-promotion-calls-topn": {
+      "value": 0,
+      "value_rva": 35685632
+    },
+    "indirect-call-promotion-jump-tables-topn": {
+      "value": 0,
+      "value_rva": 35682536
+    },
+    "icp-calls-total-percent-threshold": {
+      "value": 30,
+      "value_rva": 35686720
+    },
+    "icp-calls-remaining-percent-threshold": {
+      "value": 50,
+      "value_rva": 35685856
+    },
+    "icp-jt-total-percent-threshold": {
+      "value": 5,
+      "value_rva": 35685408
+    },
+    "icp-jt-remaining-percent-threshold": {
+      "value": 30,
+      "value_rva": 35684960
+    },
+    "indirect-call-promotion-mispredict-threshold": {
+      "value": 0,
+      "value_rva": 35684600
+    },
+    "indirect-call-promotion-use-mispredicts": {
+      "value": 0,
+      "value_rva": 35682088
+    },
+    "icp-jump-tables-targets": {
+      "value": 1,
+      "value_rva": 35685184
+    },
+    "icp-inline": {
+      "value": 0,
+      "value_rva": 35682312
+    }
+  },
+  "comparisons": {
+    "block_gates": 14,
+    "trial_limits": 60,
+    "miss_mode_gates": 8,
+    "frequency_prefixes": 4653,
+    "miss_prefixes": 864
+  }
+}
