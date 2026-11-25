@@ -111,21 +111,36 @@ class LegalityProbe(NestedRegionProbe):
         self.put(state + 0x40, "I", REGISTER_COUNT)
         self.put(buffer, f"{WORD_COUNT}Q", *values)
 
-    def seed_states(self, live, empty):
+    def seed_block_state_cells(self, labels):
         buckets = {}
+        states = {}
+        for label in labels:
+            key = block(label)
+            entry = self.reserve(0x60)
+            digest = 0xCBF29CE484222325
+            for byte in struct.pack("<Q", key):
+                digest = ((digest ^ byte) * 0x100000001B3) & ((1 << 64) - 1)
+            buckets.setdefault(digest & (BUCKET_COUNT - 1), []).append((entry, key))
+            states[label] = entry + 0x18
+        for bucket in range(BUCKET_COUNT):
+            entries = buckets.get(bucket, ())
+            following = SENTINEL
+            for entry, key in reversed(entries):
+                self.put(entry + 8, "2Q", following, key)
+                following = entry
+            last = entries[-1][0] if entries else SENTINEL
+            self.put(BUCKETS + 16 * bucket, "2Q", last, following)
+        return states
+
+    def seed_states(self, live, empty):
+        block_states = self.seed_block_state_cells(label for label in live if label in empty)
         masks = []
         for label, registers in live.items():
             self.put(node(label) + 0x40, "Q", OWNER)
             first, = self.get(block(label), "Q")
             if label in empty:
                 self.put(block(label) + 8, "Q", first)
-                entry = self.reserve(0x60)
-                key = block(label)
-                digest = 0xCBF29CE484222325
-                for byte in struct.pack("<Q", key):
-                    digest = ((digest ^ byte) * 0x100000001B3) & ((1 << 64) - 1)
-                buckets.setdefault(digest & (BUCKET_COUNT - 1), []).append((entry, key))
-                state = entry + 0x18
+                state = block_states[label]
             else:
                 owner = self.reserve(0x50)
                 opcode, flags, location = self.get(first, "IIQ")
@@ -136,14 +151,6 @@ class LegalityProbe(NestedRegionProbe):
             buffer = self.reserve(8 * WORD_COUNT)
             self.write_mask(state, buffer, values)
             masks.append((buffer, values))
-        for bucket in range(BUCKET_COUNT):
-            entries = buckets.get(bucket, ())
-            following = SENTINEL
-            for entry, key in reversed(entries):
-                self.put(entry + 8, "2Q", following, key)
-                following = entry
-            last = entries[-1][0] if entries else SENTINEL
-            self.put(BUCKETS + 16 * bucket, "2Q", last, following)
         return masks
 
     def legality(self, head, exit_block, live, empty, include_endpoints):

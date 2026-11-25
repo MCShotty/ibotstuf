@@ -125,7 +125,7 @@ class MemoryGepProbe(SimpleMovesProbe):
         self.machine.emu_start(OPTION_DEFAULT, OPTION_DEFAULT + 7, count=2)
         assert self.get(USE_GEP, "B") == (1,)
         self.machine.mem_write(SCRATCH, b"\xc3")
-        self.machine.hook_add(UC_HOOK_CODE, self.choose_register, begin=SCRATCH, end=SCRATCH)
+        self.scratch_hook = self.machine.hook_add(UC_HOOK_CODE, self.choose_register, begin=SCRATCH, end=SCRATCH)
 
     def choose_register(self, uc, address, size, data):
         region, result, owner, inst = self.arguments()

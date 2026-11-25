@@ -28,6 +28,7 @@ CONVERSION_STAGES = (
     "AddComputeEFLAGS", "SpillAndRestoreEFLAGS", "OffsetStackRef", "MoveStackPointer",
 )
 SIMPLE_REGISTER_MOVES = frozenset(("MOV8rr", "MOV16rr", "MOV32rr", "MOV64rr"))
+TEMPORARY_GPR_CANDIDATES = frozenset((51, 52, 53, 54, 55, 56, 60, *range(119, 127)))
 
 
 class RegionDecision(NamedTuple):
@@ -390,6 +391,21 @@ def sanitize_memory_address(row: Instruction, start: int, register: int) -> tupl
     return AddressComputation(register, address), row._replace(
         operands=(*row.operands[:start], *replacement, *row.operands[start + 5:]),
     )
+
+
+def select_region_scratch_register(
+    position_live: frozenset[int], region_live: frozenset[int], spill_candidates: frozenset[int],
+    exclusions: frozenset[int], spill_exclusions: frozenset[int], frame_aliases: frozenset[int],
+    *, use_liveness: bool = True,
+) -> tuple[int | None, bool]:
+    """Return the selected register and whether it needs a spill slot."""
+    if use_liveness:
+        unavailable = position_live | frame_aliases | exclusions | (region_live & spill_candidates)
+        unused = TEMPORARY_GPR_CANDIDATES - unavailable
+        if unused:
+            return min(unused), False
+    available = spill_candidates - spill_exclusions - exclusions
+    return (min(available), True) if available else (None, False)
 
 
 def region_decision(ready: bool, regions_seen: int,

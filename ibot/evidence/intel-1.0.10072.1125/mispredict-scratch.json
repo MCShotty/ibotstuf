@@ -1,0 +1,143 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "select_scratch_with_liveness_and_spill_fallback": {
+      "start_rva": 8753568,
+      "end_rva": 8756050,
+      "sha256": "2f12721a52ac9414b9f47832c877335fd2dc312c5dbe85b1133b992c9473d461",
+      "instructions": 637
+    },
+    "choose_lowest_dead_general_register": {
+      "start_rva": 8757600,
+      "end_rva": 8759000,
+      "sha256": "32612f48abf008d1ee5286fcc7179beb01ec9eba361c9c29f9d6a9e653477d45",
+      "instructions": 359
+    },
+    "x86_64_general_register_mask": {
+      "start_rva": 3800288,
+      "end_rva": 3801014,
+      "sha256": "1e299f76a0645c1bd5a45ccf442f50295af00f3fa43c42fe427cfc934835d81d",
+      "instructions": 175
+    },
+    "resize_register_mask": {
+      "start_rva": 3202688,
+      "end_rva": 3202822,
+      "sha256": "f1dd84fbffa70499a3c3d35020f5faeda0b7fa1da3319f333247c451efcd14d1",
+      "instructions": 39
+    },
+    "combine_live_masks": {
+      "start_rva": 3203248,
+      "end_rva": 3203613,
+      "sha256": "9dd42db7450445348ea805c5a794aaa6a1d46d48d30d8f712b31329c3adb5eaa",
+      "instructions": 104
+    },
+    "negate_live_mask": {
+      "start_rva": 3483248,
+      "end_rva": 3483417,
+      "sha256": "8daae7c98997e619bbb7d22e0a720ea4b012fd81d7dd3de0eac1eef6c5f28eb9",
+      "instructions": 48
+    },
+    "scan_register_mask": {
+      "start_rva": 3203040,
+      "end_rva": 3203235,
+      "sha256": "0f8ca638d5fb453679140a441618076d52c7f2460de5dd1f5cfc4e43891554af",
+      "instructions": 59
+    },
+    "init_register_set": {
+      "start_rva": 8748608,
+      "end_rva": 8748808,
+      "sha256": "16fce8c3ccd793fe816f777b80ef5b62bc922653b95c0821c7d8d3b2cbde2112",
+      "instructions": 64
+    },
+    "allocate_register_set": {
+      "start_rva": 8748816,
+      "end_rva": 8748873,
+      "sha256": "23ce082311e46e9d4f11f26c14a782479536bd993ead06dde5eba9a8178d2e8a",
+      "instructions": 20
+    },
+    "probe_register_set": {
+      "start_rva": 3644128,
+      "end_rva": 3644310,
+      "sha256": "d742c6b8645e9ddb869a5b7a27365c023a744deb1267877a2128eccb52650302",
+      "instructions": 53
+    },
+    "insert_excluded_register": {
+      "start_rva": 8762576,
+      "end_rva": 8762745,
+      "sha256": "1a643e2e1f75d31741cc9d1708008aa9aaa6b731d55352da0ae5bcb6b65ada9f",
+      "instructions": 48
+    },
+    "grow_register_set": {
+      "start_rva": 3215728,
+      "end_rva": 3216193,
+      "sha256": "54bf532614e9580b0543c6029baf6a5b24eb856e4c7a4041ecb403b3cfb65b50",
+      "instructions": 141
+    },
+    "initialize_liveness_option": {
+      "start_rva": 2307920,
+      "end_rva": 2308187,
+      "sha256": "e48ca99be68f1d2334cc1f5b3b3aaa606d0007c08db37d37c62ed749b6dfe994",
+      "instructions": 43
+    },
+    "initialize_temporary_liveness_option": {
+      "start_rva": 2305936,
+      "end_rva": 2306203,
+      "sha256": "2f2d906353b49a246352b95c9417abbaace81870036c79e6de9c5866b46161af",
+      "instructions": 43
+    }
+  },
+  "options": [
+    {
+      "name": "ibt-mispredict-opt-use-reg-liveness",
+      "default": true,
+      "value_rva": 35824584
+    },
+    {
+      "name": "ibt-mispredict-opt-use-reg-liveness-for-temps",
+      "default": true,
+      "value_rva": 35822792
+    }
+  ],
+  "gpr_candidates": [
+    "RAX",
+    "RBP",
+    "RBX",
+    "RCX",
+    "RDI",
+    "RDX",
+    "RSI",
+    "R8",
+    "R9",
+    "R10",
+    "R11",
+    "R12",
+    "R13",
+    "R14",
+    "R15"
+  ],
+  "frame_aliases": [
+    "BP",
+    "BPH",
+    "BPL",
+    "EBP",
+    "HBP",
+    "RBP"
+  ],
+  "synthetic_inputs": [
+    "decoded region and cached live-register masks",
+    "spill candidates and existing spill slots",
+    "per-request excluded registers and runtime allocation"
+  ],
+  "comparison": {
+    "choices": 2430,
+    "liveness_choices": 528,
+    "cached_spill_choices": 1308,
+    "unavailable": 594,
+    "liveness_lookups": 4860,
+    "block_positions": 810,
+    "region_boundaries": 3240,
+    "caller_exclusions": 1620,
+    "second_word_choices": 268,
+    "result_sha256": "6e7358be743208f25b3379b9429bb347f11544134af1918fc60029e53d8fdef6"
+  }
+}

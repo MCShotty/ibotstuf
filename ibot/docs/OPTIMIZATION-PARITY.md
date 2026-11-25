@@ -1883,6 +1883,24 @@ Intel's address decoder, opcode lookup, instruction copy, and list
 rewrites ran in the replay.
 [Memory address model](../reference/mispredict.py) · [Memory stage audit receipt](../evidence/intel-1.0.10072.1125/mispredict-memory-gep.json)
 
+## Reconstruction 78 · Scratch-register selection
+
+Intel enables both register-liveness options by default. The scratch
+chooser reads liveness at each interior block's first instruction and
+block boundary, then at the requested position. It adds region-live
+registers from the spill-candidate mask to the caller's exclusions.
+It chooses the lowest-numbered general-purpose register that is dead
+at the requested position and outside those exclusions and the frame
+pointer aliases.
+
+If that search finds no register, Intel scans the spill-candidate mask
+in register order, skipping cached regional exclusions and per-call
+exclusions. The replay matched 2,430 choices and 4,860 live-mask reads.
+It reproduced 528 dead-register choices, 1,308 choices that reused a
+spill slot, and 594 unavailable results. The fixtures supply cached
+live masks, the spill-candidate mask, and preexisting spill slots.
+[Scratch register model](../reference/mispredict.py) · [Scratch register audit receipt](../evidence/intel-1.0.10072.1125/mispredict-scratch.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the
