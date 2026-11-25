@@ -1271,10 +1271,32 @@ were distinct fixture regions. The next boundary is the consumer of
 these fixup rows.
 [Data emission audit receipt](../evidence/intel-1.0.10072.1125/function-data-emission.json)
 
+## Reconstruction 47 · Relocation metadata
+
+The normal-item and exception-trampoline fixup vectors feed separate
+callbacks in `SerializeTranslationImageInformation`. Each callback
+indexes its vector in 40-byte steps and passes the selected row to
+the `Relocation` serializer. A third callback reads a separate vector
+and uses the same serializer.
+
+The FlatBuffers table carries three one-byte fields, three 32-bit words,
+and a 64-bit addend. The default builder omits zero fields, and the
+original reader restores them as zero. The replay checked all seven
+relocation kinds and both values of the other two byte fields. The
+native reader recovered every field in 112 standalone round trips.
+
+The metadata callbacks also serialized 48 native rows from the data
+emission replay and 16 supplied rows for the third vector. An independent
+reader and Intel's reader agreed on all 64 rows across 16 shared buffers,
+including builder growth. This verifies the data-to-metadata handoff for
+the two native vectors. The outer image format and patch application
+remain separate verification points.
+[Relocation metadata audit receipt](../evidence/intel-1.0.10072.1125/relocation-serialization.json)
+
 ## Rebuild order
 
-1. **Recover CALL traversal.** Trace the consumers of the emitted fixup
-   rows and check branch displacement resolution after final layout.
+1. **Recover CALL traversal.** Check branch displacement resolution after
+   final layout and the outer image's relocation handoff.
    Combine the emitted blocks with the verified CFG repair, heap, and
    clone cursor rules. Vary NOP path
    length, edge order, and profile counts independently. The surviving

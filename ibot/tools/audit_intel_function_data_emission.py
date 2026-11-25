@@ -98,7 +98,7 @@ class FunctionDataEmissionProbe(FunctionDataProbe):
         for address in (FIXUP_VTABLE, RELOCATION_FLAG, TLS_SLOT_INDEX):
             self.machine.mem_map(address & -0x1000, 0x1000, UC_PROT_READ | UC_PROT_WRITE)
         for name, address in SHIMS.items():
-            if name != "zero":
+            if not any(start <= address <= end for start, end, _ in self.machine.mem_regions()):
                 self.machine.mem_map(address & -0x1000, 0x1000, UC_PROT_READ | UC_PROT_EXEC)
             self.machine.mem_write(address, b"\xc3")
             self.machine.hook_add(UC_HOOK_CODE, getattr(self, name), begin=address, end=address)
@@ -114,7 +114,7 @@ class FunctionDataEmissionProbe(FunctionDataProbe):
 
     def zero(self, uc, address, size, data):
         dest, fill, count = (uc.reg_read(reg) for reg in (UC_X86_REG_RCX, UC_X86_REG_RDX, UC_X86_REG_R8))
-        assert fill == 0 and count <= 8
+        assert fill == 0 and count <= 32
         uc.mem_write(dest, bytes(count))
         uc.reg_write(UC_X86_REG_RAX, dest)
 
