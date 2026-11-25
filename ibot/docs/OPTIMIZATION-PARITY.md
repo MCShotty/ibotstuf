@@ -1795,6 +1795,23 @@ dispatch loop also matched all 1,024 stage-return fixtures. The
 fixtures supply the individual pass return values.
 [Conversion stage model](../reference/mispredict.py) · [Conversion stage audit receipt](../evidence/intel-1.0.10072.1125/mispredict-stages.json)
 
+## Reconstruction 73 · Live EFLAGS legality
+
+Intel's `LegalityCheck` starts at the region head and follows the first
+arm before the second. The stage skips live-register checks at its head
+and exit, and the traversal stops following edges at the exit. Intel
+marks a node when it removes it from the worklist. Two paths can queue
+the same node before that first visit, so it can be checked twice.
+
+Intel looks up the live-register mask through the first instruction's
+annotation or the block's cached entry when the block is empty. The
+first intersection with the decoded x86 `EFLAGS` alias mask rejects the
+region. Native region construction and the legality worker matched 792
+cases and 2,130 lookups, with 21 repeated lookups across shared paths.
+The fixtures seed the cached live-register masks. The checker preserves
+those masks and releases its temporary storage.
+[Legality model](../reference/mispredict.py) · [Live EFLAGS audit receipt](../evidence/intel-1.0.10072.1125/mispredict-legality.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the

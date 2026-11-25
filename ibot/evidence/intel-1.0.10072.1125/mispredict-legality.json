@@ -1,0 +1,103 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "legality_stage": {
+      "start_rva": 8790768,
+      "end_rva": 8790834,
+      "sha256": "ebf46ed1184a3c43eb1e007ab3626d7d2be6bb2525b8182167d08e6699b12b3a",
+      "instructions": 17
+    },
+    "walk_region_and_check_live_flags": {
+      "start_rva": 8795232,
+      "end_rva": 8796989,
+      "sha256": "25ecaed1f8f79b3d65d3f58f93908140951f4c868e445c9ef5fd2b1c22097b18",
+      "instructions": 458
+    },
+    "get_region_context": {
+      "start_rva": 8756640,
+      "end_rva": 8756652,
+      "sha256": "57c1e383c8e07628d89d1253f7c3baac2316588666a1b6755b52503b6c27c877",
+      "instructions": 3
+    },
+    "push_pending_node": {
+      "start_rva": 8590784,
+      "end_rva": 8590989,
+      "sha256": "ec711b56fdb588dfa5a5cf4d33011390eb3f23402cbfb467ae7501d6d6d30efd",
+      "instructions": 53
+    },
+    "grow_pending_storage": {
+      "start_rva": 2793616,
+      "end_rva": 2794030,
+      "sha256": "8b941527969cbe1af09a8c7d324b1021addf89602463262a8faebaab4a446887",
+      "instructions": 109
+    },
+    "destroy_pending_storage": {
+      "start_rva": 2793360,
+      "end_rva": 2793560,
+      "sha256": "f4708e402790c11b4fda1133c28ffbdf474aa0702cf89bd04e5a97f3faadab0f",
+      "instructions": 54
+    },
+    "copy_mask_words": {
+      "start_rva": 2586368,
+      "end_rva": 2586558,
+      "sha256": "49c2a087ed8977a00615b7ebeaf2fd940c411a37d5290149aa76aedac897981c",
+      "instructions": 54
+    },
+    "intersect_live_and_alias_masks": {
+      "start_rva": 3738576,
+      "end_rva": 3738802,
+      "sha256": "15b9621974e75426def36946fe6eb023590fc36ea12a36c8c3d5d869cc60a006",
+      "instructions": 75
+    },
+    "flags_register": {
+      "start_rva": 3805296,
+      "end_rva": 3805302,
+      "sha256": "4d4c462c721ae87e2773cd7550c58b636d7e181b0ba46cbb4edf1e9a68866939",
+      "instructions": 2
+    },
+    "aliases": {
+      "start_rva": 3206928,
+      "end_rva": 3206966,
+      "sha256": "831354da17ee409ce4726781107b50fa7198e8de3e937c3701ba026b8a5d1e13",
+      "instructions": 11
+    },
+    "get_or_initialize_liveness_analysis": {
+      "start_rva": 8533056,
+      "end_rva": 8533287,
+      "sha256": "c26b206d60b6be0a297b96eabdb953d42de157bd519ebf5dc3eb71c55ed0dd4e",
+      "instructions": 55
+    },
+    "read_live_out_state": {
+      "start_rva": 3528928,
+      "end_rva": 3529385,
+      "sha256": "0f3b016ba45c1360355c42bd7e3634d1c94211ff082acea02c735f15f82653fa",
+      "instructions": 122
+    },
+    "get_live_in_annotation": {
+      "start_rva": 3363408,
+      "end_rva": 3363649,
+      "sha256": "9049b7899cf6a146b6c244c82dc68406b64d29f0c45db1aea5bb9cd39358bf4f",
+      "instructions": 71
+    }
+  },
+  "flags_register": 28,
+  "aliases": [
+    "EFLAGS"
+  ],
+  "synthetic_inputs": [
+    "decoded blocks, postdominators and cached live-in masks",
+    "instruction suitability and runtime allocation and byte fill"
+  ],
+  "comparison": {
+    "cases": 792,
+    "admitted": 234,
+    "rejected": 558,
+    "instruction_lookups": 1031,
+    "empty_block_lookups": 1099,
+    "skipped_endpoint_cases": 396,
+    "checked_endpoint_cases": 396,
+    "nested_cases": 396,
+    "repeated_lookups": 21,
+    "result_sha256": "9d017d572bc61a453957329d6b7009cd88308bb65d87edff6dd0b1f30e8cb4d0"
+  }
+}

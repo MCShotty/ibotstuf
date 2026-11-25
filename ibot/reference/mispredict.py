@@ -253,6 +253,29 @@ def conversion_stage_order(results: tuple[bool, ...], previously_ready: bool = F
     return CONVERSION_STAGES[:failure + 1], previously_ready
 
 
+def region_flags_are_legal(head: int, exit_block: int, links: tuple[tuple[int, int, int], ...],
+                           live_registers: Mapping[int, frozenset[int]], flags_aliases: frozenset[int],
+                           *, include_endpoints: bool = False) -> tuple[bool, tuple[int, ...]]:
+    """Check live-in flags in first-arm-first depth order."""
+    first = {parent: target for parent, slot, target in links if slot == 0}
+    second = {parent: target for parent, slot, target in links if slot == 1}
+    pending, visited, checked = [head], set(), []
+    while pending:
+        current = pending.pop()
+        visited.add(current)
+        if include_endpoints or current not in (head, exit_block):
+            checked.append(current)
+            if flags_aliases & live_registers[current]:
+                return False, tuple(checked)
+        if current == exit_block:
+            continue
+        if current in second and second[current] not in visited:
+            pending.append(second[current])
+        if current in first and first[current] not in visited:
+            pending.append(first[current])
+    return True, tuple(checked)
+
+
 def region_decision(ready: bool, regions_seen: int,
                     options: MispredictOptions = DEFAULT_OPTIONS) -> RegionDecision:
     if not ready:
