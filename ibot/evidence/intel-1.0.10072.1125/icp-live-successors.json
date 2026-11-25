@@ -1,0 +1,73 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "select_and_merge_successors": {
+      "start_rva": 3530692,
+      "end_rva": 3530869,
+      "sha256": "e744896cced915ed4937c2fb01c2e5ff9d71e265fc1bd05d597791825791253d",
+      "instructions": 45
+    },
+    "visit_active_successors": {
+      "start_rva": 8526528,
+      "end_rva": 8526749,
+      "sha256": "e3dcfdb2bab71d47ced869205fc53c34a7b927c6a8e42b10d92419486f4a5aec",
+      "instructions": 59
+    },
+    "clone_and_call_plain_visitor": {
+      "start_rva": 3545776,
+      "end_rva": 3545862,
+      "sha256": "01547fb89df5e84d891adf211cb632b56f4ea148fa9a1ce86824e10d9d96417d",
+      "instructions": 31
+    },
+    "clone_and_call_eh_visitor": {
+      "start_rva": 3545616,
+      "end_rva": 3545759,
+      "sha256": "c7db4ccc2c0e67979d4958283733af75aa6f1fc9ef8ca544b7af5d3e596ad4ca",
+      "instructions": 44
+    },
+    "destroy_inline_visitor": {
+      "start_rva": 2675888,
+      "end_rva": 2675903,
+      "sha256": "dbdd72e6ca669a5869e52814367518545fdcdef01b7dcafd48400697d970ad60",
+      "instructions": 5
+    },
+    "has_exception_handler": {
+      "start_rva": 3776992,
+      "end_rva": 3777069,
+      "sha256": "1b914c3c2fe772d5a6f3a8e78b2f57cab197d3984a3623e48233867286c8301c",
+      "instructions": 25
+    },
+    "read_live_out_state": {
+      "start_rva": 3528928,
+      "end_rva": 3529385,
+      "sha256": "0f3b016ba45c1360355c42bd7e3634d1c94211ff082acea02c735f15f82653fa",
+      "instructions": 122
+    },
+    "get_live_in_annotation": {
+      "start_rva": 3363408,
+      "end_rva": 3363649,
+      "sha256": "9049b7899cf6a146b6c244c82dc68406b64d29f0c45db1aea5bb9cd39358bf4f",
+      "instructions": 71
+    }
+  },
+  "callbacks": {
+    "28764512": [
+      3545776,
+      3545808
+    ],
+    "28764464": [
+      3545616,
+      3545648
+    ]
+  },
+  "synthetic_inputs": [
+    "CFG block objects",
+    "successor states",
+    "initial live-out mask",
+    "CRT services"
+  ],
+  "comparison": {
+    "plain_visitor": 90,
+    "eh_visitor": 270
+  }
+}

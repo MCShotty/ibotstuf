@@ -910,6 +910,27 @@ summary contents are fixture inputs. The pass that builds those
 summaries and the CFG solver's convergence remain open.
 [Callee liveness audit receipt](../evidence/intel-1.0.10072.1125/icp-callee-liveness.json)
 
+## Reconstruction 32 · Successor liveness merge
+
+The solver visits successors in stored edge order. It skips a successor
+whose byte at `+0xc1` is zero. For a successor with instructions, it
+reads live-in from the first instruction's `LivenessAnalysis`
+annotation. For an empty successor, it reads the block's live-out
+vector. Each visit ORs that vector into the current mask. Repeated
+edges repeat the visit and leave the union unchanged.
+
+The solver selects a second visitor when the current block has
+either of the fields at `+0x50` and `+0xb0` set. That visitor queries
+the exception-handler predicate on the first instruction of a
+nonempty successor before the same merge.
+
+The replay matched 90 ordinary visitor cases and 270 cases using
+the exception-handler visitor. It executed the original visitor
+selection, traversal, state queries, and bit-vector union. The
+fixture supplies the successor blocks and their masks. The worklist
+and convergence across multiple solver iterations remain open.
+[Successor liveness audit receipt](../evidence/intel-1.0.10072.1125/icp-live-successors.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Trace callee summary construction,
