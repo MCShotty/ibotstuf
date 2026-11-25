@@ -7,7 +7,6 @@ import json
 from pathlib import Path
 import struct
 
-import capstone
 import pefile
 from unicorn import UC_ARCH_X86, UC_MODE_64, UC_PROT_EXEC, UC_PROT_READ, UC_PROT_WRITE, Uc
 from unicorn.x86_const import (
@@ -19,7 +18,7 @@ from unicorn.x86_const import (
 from ibot.reference.control_flow import UNKNOWN_COUNT
 from ibot.reference.inline_heap import InlineBlockHeap
 from .audit_intel_pass_dispatch import (
-    REFERENCE_SHA256, original_instruction_check, read_rva, rip_target,
+    REFERENCE_SHA256, observe_instruction_ranges, read_rva, rip_target,
 )
 
 
@@ -42,19 +41,7 @@ RANGES = {
 
 def observe_sites(path, image):
     base = image.OPTIONAL_HEADER.ImageBase
-    decoder = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
-    decoder.detail = True
-    indexed = {}
-    evidence = {}
-    for role, (start, end) in RANGES.items():
-        code = read_rva(image, start, end - start)
-        instructions = list(decoder.disasm(code, start))
-        assert b"".join(bytes(i.bytes) for i in instructions) == code, role
-        indexed.update((i.address, i) for i in instructions)
-        evidence[role] = dict(
-            start_rva=start, end_rva=end, sha256=hashlib.sha256(code).hexdigest(),
-            instructions=original_instruction_check(path, base, instructions),
-        )
+    indexed, evidence = observe_instruction_ranges(path, image, RANGES)
 
     def expect(address, mnemonic, operands=None):
         insn = indexed[address]

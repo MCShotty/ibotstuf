@@ -117,17 +117,49 @@ pops, and 10,920 pushes against isolated instruction spans from the exact
 DLL. The cases included 5,456 live Count updates. GNU objdump and Capstone
 agreed on instruction boundaries across the ten audited spans. The queue
 code establishes scheduling given the layout, counts, and inserted blocks.
-Reconstructing how promotion and cloning produce those inputs remains open.
 [Queue model](../reference/inline_heap.py) · [Audit receipt](../evidence/intel-1.0.10072.1125/inline-heap.json)
+
+## Reconstruction 5 · Clone continuation and callee profile
+
+The `inline-cascade` option initializer stores `1` at the same RVA the
+inliner reads before reinsertion. The clone worker registers its first
+block, any continuation it creates by splitting after the CALL, and the
+remaining eligible copies in callee physical order. An entry with
+predecessors can cause a split at the CALL before the first registration.
+For a multiblock callee when the CALL is already at block end, the worker
+looks for a successor to reuse. That lookup takes a sole successor or
+scans for a successor with the requested label field.
+
+| Clone result | Instruction where the caller resumes |
+| --- | --- |
+| Continuation present | First slot in the continuation, for both a split and a reuse |
+| Single-block callee | Cursor advanced through the copied instructions, at the caller suffix |
+| Multiblock callee without a continuation | End slot of the returned block, which finishes the scan |
+
+The caller charges the **returned block's** effective Count to the callee
+profile. A reused continuation can supply a different Count from the original
+CALL block. The statistic accumulates the requested amount before the callee
+update clamps it to the available entry Count. The update scales block Count
+and edge Count and Miss by the fraction of the entry Count that remains.
+During scaling an unknown block Count becomes zero and unknown edge words
+keep the sentinel. A zero request or zero or unknown callee entry Count
+bypasses the update.
+
+Isolated DLL runs reproduced three cursor returns, four successor lookups,
+and seven profile updates. A request of nine against an entry Count of five
+left an entry Count of zero. The audited cursor and clamp paths agree with
+the corresponding observations in the surviving checkpoint 246 report.
+Full clone construction, profile transfer to copies, and the original
+checkpoint 380 CALL sequence still need a combined replay.
+[Clone audit receipt](../evidence/intel-1.0.10072.1125/inline-clone.json) · [Checkpoint 246](../evidence/historical-chapters/COMPETING-INLINE-FRONTIER-20261030.md)
 
 ## Rebuild order
 
-1. **Recover CALL traversal.** Trace the clone worker's returned cursor,
-   block list, and Count updates. Then recover the input state produced by
-   NOP removal, early normalization, and indirect call promotion. Vary NOP
-   path length, edge order, and profile counts independently. The surviving
-   checkpoint 380 vector provides a historical constraint. Its raw input
-   graph is missing.
+1. **Recover CALL traversal.** Follow indirect call promotion to the block
+   layouts and counts it hands to the inliner. Combine those inputs with
+   the clone queue and returned cursors. Vary NOP path length, edge order,
+   and profile counts independently. The surviving checkpoint 380 vector
+   provides a historical constraint. Its raw input graph is missing.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

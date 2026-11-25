@@ -84,6 +84,26 @@ def original_instruction_check(path, image_base, instructions):
     return len(observed)
 
 
+def observe_instruction_ranges(path, image, ranges):
+    decoder = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
+    decoder.detail = True
+    indexed = {}
+    evidence = {}
+    for role, (start, end) in ranges.items():
+        code = read_rva(image, start, end - start)
+        instructions = list(decoder.disasm(code, start))
+        if b"".join(bytes(i.bytes) for i in instructions) != code:
+            raise ValueError(f"Incomplete Capstone instruction range {role} at {start:#x}")
+        indexed.update((i.address, i) for i in instructions)
+        evidence[role] = dict(
+            start_rva=start, end_rva=end, sha256=hashlib.sha256(code).hexdigest(),
+            instructions=original_instruction_check(
+                path, image.OPTIONAL_HEADER.ImageBase, instructions,
+            ),
+        )
+    return indexed, evidence
+
+
 def virtual_invocation(instructions, construction, limit):
     """Match a reload of the same pass object and its virtual run slot."""
     object_load = instructions[construction - 2]
