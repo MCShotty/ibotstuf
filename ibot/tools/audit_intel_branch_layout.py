@@ -70,6 +70,8 @@ class Branch(NamedTuple):
 class Block(NamedTuple):
     preceding_bytes: int
     branches: tuple[Branch, ...] = ()
+    alignment: int = 0
+    optional_alignment: bool = False
 
 
 def branch_encoding(kind, short):
@@ -188,6 +190,10 @@ class BranchLayoutProbe(FunctionDataEmissionProbe):
         for i, block in enumerate(blocks):
             meta, head = self.reserve(0x40), self.reserve((len(block.branches) + 1) * 0x30)
             size = block.preceding_bytes + sum(code_size(b.kind, b.short) for b in block.branches)
+            padding = (-offset) % block.alignment if block.alignment else 0
+            offset += padding
+            self.put(meta + 4, "2I", block.alignment, padding)
+            self.put(block_addresses[i] + 0x90, "2I", block.alignment, int(block.optional_alignment))
             branches = []
             for j, branch in enumerate(block.branches):
                 instruction, descriptor = self.prepare_branch(branch, labels[branch.target])

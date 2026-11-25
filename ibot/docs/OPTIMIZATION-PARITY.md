@@ -1362,10 +1362,26 @@ default threshold the jump first appears at 33 bytes. The fixture
 supplies the requested alignment and prior layout state.
 [Block alignment audit receipt](../evidence/intel-1.0.10072.1125/block-alignment.json)
 
+## Reconstruction 51 · Aligned branch layout through emission
+
+The combined replay passes the stabilized block positions to the
+displacement writer and the padding counts to the padding writer.
+The original loop made 145 branch-width changes across 241 aligned
+layouts. In one case shortening a backward jump moved the next
+eight-byte-aligned block from its estimated offset 16 to offset 8.
+
+Every final padding count covered the exact gap before its block.
+Intel emitted 8,900 padding bytes, including 75 jumps. Each jump
+landed at the aligned block. All 321 patched branches disassembled
+to their selected targets. The fixture supplies the requested
+alignment, block order, and initial size estimates.
+[Aligned branch layout audit receipt](../evidence/intel-1.0.10072.1125/aligned-branch-layout.json)
+
 ## Rebuild order
 
-1. **Recover CALL traversal.** Combine block alignment with the verified
-   layout loop and check the outer image's relocation handoff.
+1. **Recover CALL traversal.** Check the outer image's relocation
+   handoff and the conditions that enable the other CFG-changing
+   passes before the inliner.
    Combine the emitted blocks with the verified CFG repair, heap, and
    clone cursor rules. Vary NOP path
    length, edge order, and profile counts independently. The surviving

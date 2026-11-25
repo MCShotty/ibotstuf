@@ -137,7 +137,7 @@ class BranchFixupProbe(BranchLayoutProbe):
             actual = bytes(self.machine.mem_read(output, length))
             assert actual == expected
             fixed.append((actual, start, target, short, branch.kind))
-        return fixed, changes
+        return fixed, changes, layout
 
 
 def compare(image):
@@ -145,7 +145,7 @@ def compare(image):
     decoder = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
     counts = dict(layout_cases=0, short_fixups=0, near_fixups=0, relocation_rows=0)
     for blocks, prefix, fragment in product(layout_cases(), (0, 49), (0, 0x711)):
-        fixed, changes = probe.fix_branches(blocks, prefix=prefix, fragment_offset=fragment)
+        fixed, changes, _ = probe.fix_branches(blocks, prefix=prefix, fragment_offset=fragment)
         for encoded, address, target, short, kind in fixed:
             branch, = decoder.disasm(encoded, address)
             assert branch.size == len(encoded) and branch.mnemonic == ("je" if kind == 0 else "jmp")

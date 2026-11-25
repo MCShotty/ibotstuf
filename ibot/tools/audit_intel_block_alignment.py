@@ -102,18 +102,20 @@ class BlockAlignmentProbe(FunctionDataEmissionProbe):
         return bytes(self.machine.mem_read(begin, end - begin)) if end > begin else b""
 
 
-def expected_position(running, previous, size, align, optional, shortened):
+def expected_position(running, previous, size, align, optional, shortened, effective_alignment=None):
+    if effective_alignment is None:
+        effective_alignment = align
     if align == 0:
-        return running, 0, 0
+        return running, 0, effective_alignment
     padding = (-running) % align
     if optional and padding > size:
         if running < previous and not shortened:
-            return previous, padding, align
+            return previous, padding, effective_alignment
         return running, 0, 1
     aligned = running + padding
     if aligned < previous and not shortened:
         return previous, 0, 1
-    return aligned, padding, align
+    return aligned, padding, align if optional else effective_alignment
 
 
 def compare(image):
