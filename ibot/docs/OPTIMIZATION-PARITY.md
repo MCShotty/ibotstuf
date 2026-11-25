@@ -1194,10 +1194,34 @@ conditional-tail counts. The fixture supplies decoded blocks and hardware
 branch records.
 [Branch profile matching audit receipt](../evidence/intel-1.0.10072.1125/icp-profile-matching.json)
 
+## Reconstruction 44 · Rewriting the source and continuation
+
+The rewrite worker first reads the original offset annotation. If present,
+it copies that offset to every instruction in the builder's output and
+uses it for the new blocks. With no annotation it uses the source block's
+recorded offset for the new blocks.
+
+For an ordinary call, the worker removes the instructions after the call,
+restores their original order in a temporary vector, and appends them to
+the final continuation block. A tail call retains the consecutive pseudos
+after the transfer in the source block after the first builder record.
+A registered jump table follows the terminating path and skips the
+ordinary continuation append.
+
+The worker applies the requested instruction removals from the end of the
+list. If that list ends with the original transfer, it appends the first
+builder instruction range to the source block. Otherwise it replaces the
+transfer. Pseudo counts are updated through the native descriptor checks.
+
+The full native rewrite matched 36 ordinary calls, 36 tails, 12 registered
+jump tables, and nine cases with explicit removals. It moved 60 suffix
+instructions to continuations and preserved 48 tail pseudos in the source
+blocks. The fixture supplies the builder output and selected removals.
+[Source rewrite audit receipt](../evidence/intel-1.0.10072.1125/icp-source-rewrite.json)
+
 ## Rebuild order
 
-1. **Recover CALL traversal.** Trace the remaining source-block edits and
-   emission of the function data records.
+1. **Recover CALL traversal.** Trace emission of the function data records.
    Check branch displacement resolution after final layout.
    Combine the emitted blocks with the verified CFG repair, heap, and
    clone cursor rules. Vary NOP path

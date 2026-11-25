@@ -1,0 +1,103 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "rewrite_promotion_site": {
+      "start_rva": 3507744,
+      "end_rva": 3511181,
+      "sha256": "815bc7bf78c78f83c26040d09cbee5665a2081df4f12baa2e97d93ae5728e29e",
+      "instructions": 815
+    },
+    "read_optional_offset": {
+      "start_rva": 3205920,
+      "end_rva": 3206076,
+      "sha256": "b418ece81df271ce80e9dbbf98c4c7c5d3cbb0038a165792c233889aa7261ca1",
+      "instructions": 55
+    },
+    "write_instruction_offset": {
+      "start_rva": 3206192,
+      "end_rva": 3206217,
+      "sha256": "3c8f0721d3f47f90b7647e1e7786e2e3812286dcbfcce08fa2a2ac79b3272f9e",
+      "instructions": 7
+    },
+    "has_named_annotation": {
+      "start_rva": 1320400,
+      "end_rva": 1320470,
+      "sha256": "b585e0a13a1b399fbdd992a13379204a5d3a851f3cb72545dde16194199b0fd2",
+      "instructions": 22
+    },
+    "find_annotation_tag": {
+      "start_rva": 1320176,
+      "end_rva": 1320340,
+      "sha256": "77fdc517ffc2268d5e630a868734340d79672c69b333129627926e387f91a6e5",
+      "instructions": 56
+    },
+    "move_following_instructions": {
+      "start_rva": 2814496,
+      "end_rva": 2814723,
+      "sha256": "0f498809d7d2d287a27939c7e0bc117180a6d04ee0e2e9bf5bbf26beaa66a986",
+      "instructions": 65
+    },
+    "append_instruction_range": {
+      "start_rva": 3536896,
+      "end_rva": 3537075,
+      "sha256": "305c2defb11c3c81a66c6c70e92d49cb6724e8b406672669915c395bdd83ba89",
+      "instructions": 53
+    },
+    "insert_instruction_range": {
+      "start_rva": 3351600,
+      "end_rva": 3352152,
+      "sha256": "b965d38bb6ac3f9db6009ac4caadc406babeb3958a6f963202be171b8a795a9f",
+      "instructions": 151
+    },
+    "replace_instruction_range_storage": {
+      "start_rva": 3352800,
+      "end_rva": 3352947,
+      "sha256": "e5a72b43e548b8dd0dbe13f1e73000fa91696ae129e876a403c24c0ad4b919fe",
+      "instructions": 42
+    },
+    "copy_into_opened_slots": {
+      "start_rva": 3351520,
+      "end_rva": 3351593,
+      "sha256": "0ab8fcd29f8061cec4a8b061bfe3a234ed5833ba8b18acdad935c77fc8231e37",
+      "instructions": 21
+    },
+    "move_range_to_new_slots": {
+      "start_rva": 2806464,
+      "end_rva": 2806701,
+      "sha256": "5db1e6526db558e1d84ff69235758a6143085f332124f1333336c46d8887933f",
+      "instructions": 68
+    },
+    "reverse_instruction_range": {
+      "start_rva": 3483616,
+      "end_rva": 3483919,
+      "sha256": "19820a69cac2c2ca7a6eeb7013abe51ba8e5cf3d693b3a9c333ae8a520666d9b",
+      "instructions": 79
+    },
+    "swap_instruction_operands": {
+      "start_rva": 2683568,
+      "end_rva": 2684002,
+      "sha256": "8a97b7c7f17517255a1baa1c57184a0278a437c7d41106fba250ef6acbcd6c8b",
+      "instructions": 133
+    },
+    "free_temporary_instructions": {
+      "start_rva": 2684384,
+      "end_rva": 2684562,
+      "sha256": "452f34aa7b64016322f81a302ce6f70445769d49a352b6839a02b80c7b7055ae",
+      "instructions": 52
+    }
+  },
+  "synthetic_inputs": [
+    "source instruction stream",
+    "labeled builder output",
+    "jump-table registry",
+    "runtime allocation and synchronization"
+  ],
+  "comparison": {
+    "calls": 36,
+    "tails": 36,
+    "jump_tables": 12,
+    "moved_suffix_instructions": 60,
+    "preserved_tail_pseudos": 48,
+    "explicit_removal_cases": 9
+  }
+}
