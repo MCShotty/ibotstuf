@@ -1441,10 +1441,33 @@ four-block fixture produced order `0, 2, 1, 3`. The replay supplies
 the graph and allocated table storage.
 [Precise TSP model](../reference/block_order.py) · [Precise TSP audit receipt](../evidence/intel-1.0.10072.1125/precise-tsp.json)
 
+## Reconstruction 55 · ExtTSP graph construction and instruction sizing
+
+The ExtTSP wrapper assigns consecutive block ordinals and copies the
+fragment IDs before collecting three solver vectors. Block sizes come
+from summing instruction sizes with a minimum of one byte per block.
+The native size loop skips pseudo instructions, consults the original
+size annotation, and encodes the remaining instructions to measure
+them. The default `no-threads` option uses the shared encoder from the
+binary context. The alternate path requests a worker-local encoder.
+
+The wrapper converts missing block execution counts to zero and
+preserves raw edge counts in physical block and successor order.
+Repeated edges remain separate. An empty layout returns immediately.
+Layouts with at most two blocks, a missing function count, or partial
+profile quality keep their physical order.
+
+The replay matched 70 solver input graphs and 20 fallback layouts. It
+verified 840 block sizes, 820 native encoder calls, 1,764 edge rows and
+1,014 output block pointers. The fixture supplies a solver permutation
+and the worker-local encoder's lifetime on the alternate path. Both
+encoder paths run the original instruction emitter.
+[ExtTSP input model](../reference/block_order.py) · [ExtTSP input audit receipt](../evidence/intel-1.0.10072.1125/ext-tsp-inputs.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Check the outer image's relocation
-   handoff and trace the ExtTSP worker for larger control-flow graphs.
+   handoff and trace ExtTSP scoring and chain selection.
    Combine the emitted blocks with the verified CFG repair, heap, and
    clone cursor rules. Vary NOP path
    length, edge order, and profile counts independently. The surviving

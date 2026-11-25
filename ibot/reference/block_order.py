@@ -1,6 +1,32 @@
-"""Profile-directed block ordering for functions that use the precise TSP path."""
+"""Profile-directed block ordering and inputs to the ExtTSP worker."""
+
+from collections.abc import Sequence
+from typing import NamedTuple
 
 from .control_flow import Graph, UNKNOWN_COUNT
+
+
+class ExtTSPInputs(NamedTuple):
+    sizes: tuple[int, ...]
+    counts: tuple[int, ...]
+    jumps: tuple[tuple[int, int, int], ...]
+
+
+def ext_tsp_inputs(graph: Graph, measured_sizes: Sequence[int], block_counts: Sequence[int | None]) -> ExtTSPInputs:
+    """Build the solver vectors in physical block and successor order."""
+    if len(measured_sizes) != len(graph.blocks) or len(block_counts) != len(graph.blocks):
+        raise ValueError("ExtTSP requires one size and execution count per block")
+    if any(not 0 <= size <= UNKNOWN_COUNT for size in measured_sizes):
+        raise ValueError("ExtTSP size outside uint64")
+    if any(count is not None and not 0 <= count <= UNKNOWN_COUNT for count in block_counts):
+        raise ValueError("ExtTSP execution count outside uint64")
+    indices = {block.label: ordinal for ordinal, block in enumerate(graph.blocks)}
+    return ExtTSPInputs(
+        tuple(max(1, size) for size in measured_sizes),
+        tuple(0 if count is None or count == UNKNOWN_COUNT else count for count in block_counts),
+        tuple((ordinal, indices[edge.target], UNKNOWN_COUNT if edge.samples is None else edge.samples)
+              for ordinal, block in enumerate(graph.blocks) for edge in block.successors),
+    )
 
 
 def tsp_edge_weights(graph: Graph) -> list[list[int]]:
