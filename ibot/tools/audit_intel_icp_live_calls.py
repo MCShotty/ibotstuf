@@ -19,6 +19,7 @@ from .audit_intel_icp_live_transfer import (
     ABI_OPTION, ANALYSIS, ENTRY, EXIT, EXIT_WORDS, FIXTURES, PRESERVED_ROOTS, REGISTER_COUNT, RETURN_ROOTS,
     TRANSFER, LiveTransferProbe,
 )
+from .audit_intel_icp_target_vector import TAIL_CALL
 from .audit_intel_pass_dispatch import REFERENCE_SHA256, observe_instruction_ranges, read_rva, rip_target
 from .audit_intel_x86_shortening import ANALYSIS_VTABLE, BUILDER
 
@@ -27,7 +28,6 @@ CONSTRUCT = 0x821E80
 CALL_ANALYSIS, MRI = FIXTURES + 0x500, FIXTURES + 0x600
 ARGUMENT_ROOTS = (0x3C, 0x37, RDX, RCX, 0x77, 0x78)
 RSP, SSP = 0x3D, 0x45
-TAIL_CALL = (4 << 56)
 METHODS = {
     "use_argument_registers": (VTABLE, 0x610, 0x39F910),
     "is_conditional_branch": (VTABLE, 0x20, 0x39A080),
@@ -97,7 +97,7 @@ class LiveCallProbe(LiveTransferProbe):
     def note_path(self, uc, address, size, data):
         self.paths.append(PATHS[address])
 
-    def call_transfer(self, opcode, name, abi, tail, indirect, live):
+    def setup_call_analysis(self, abi):
         self.setup_analysis(abi)
         self.put(MRI + 8, "I", REGISTER_COUNT)
         self.put(BC + 0x3F0, "Q", MRI)
@@ -106,6 +106,9 @@ class LiveCallProbe(LiveTransferProbe):
         assert self.get(CALL_ANALYSIS + 0x40, "I") == (int(abi),)
         assert self.get(CALL_ANALYSIS + 0x10, "Q") == (0,)
         self.put(ANALYSIS + 0x80, "Q", CALL_ANALYSIS)
+
+    def call_transfer(self, opcode, name, abi, tail, indirect, live):
+        self.setup_call_analysis(abi)
         target = (REGISTER, 0x7A) if indirect else (SYMBOL, 0)
         conditional = name == "JCC_1"
         operands = (target, (IMMEDIATE, 4)) if conditional else (target,)

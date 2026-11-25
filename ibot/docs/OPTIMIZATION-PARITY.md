@@ -886,10 +886,34 @@ to exercise the unknown-callee path. The handling of available
 callee summaries remains open.
 [Call liveness audit receipt](../evidence/intel-1.0.10072.1125/icp-live-calls.json)
 
+## Reconstruction 31 · Call liveness with a callee summary
+
+The original liveness transfer selects the same callee-summary map for
+its clobber query and its use query. Both calls pass selector 1, which
+reads the map at register-analysis offset `+0x08`. The lookup helper's
+selector 0 reads the alternate map at `+0x18`.
+
+A plain symbol reference resolves through the symbol-to-function map.
+An unresolved symbol or one with a variant falls back to the
+unknown-call policy. A resolved function with no summary entry
+leaves the supplied mask alone. That mask starts empty in the
+liveness transfer. A summary with every register bit set triggers
+the unknown-mask replacement. With `assume-abi` enabled, the check
+also counts the preserved-register aliases when testing for a
+full mask.
+
+The replay checked 504 transfers and a selector-0 lookup for each
+one. It exercised the original symbol and function lookups, both
+summary maps, missing entries, and the full-mask check on direct
+calls and conditional tail calls. The association tables and
+summary contents are fixture inputs. The pass that builds those
+summaries and the CFG solver's convergence remain open.
+[Callee liveness audit receipt](../evidence/intel-1.0.10072.1125/icp-callee-liveness.json)
+
 ## Rebuild order
 
-1. **Recover CALL traversal.** Trace liveness with available callee
-   summaries, solver convergence, the handoff of profile annotations, and
+1. **Recover CALL traversal.** Trace callee summary construction,
+   solver convergence, the handoff of profile annotations, and
    emission of the function data records.
    Check branch displacement resolution after final layout.
    Combine the emitted blocks with the verified CFG repair, heap, and

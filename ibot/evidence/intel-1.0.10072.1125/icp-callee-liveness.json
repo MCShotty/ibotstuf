@@ -1,0 +1,85 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "read_plain_symbol_reference": {
+      "start_rva": 3812128,
+      "end_rva": 3812244,
+      "sha256": "966f188e6d43161e95eef1780ce317c3e84a07abf0c4df525079261e1ca5af0d",
+      "instructions": 38
+    },
+    "find_function_for_symbol": {
+      "start_rva": 3144704,
+      "end_rva": 3145000,
+      "sha256": "fdfc6eb5ae10a67492fcf3f029c71bfbaa5c06d805aa0decf877dbecebef6a6b",
+      "instructions": 76
+    },
+    "select_summary_map": {
+      "start_rva": 8528832,
+      "end_rva": 8529191,
+      "sha256": "f8959de3c7048667d4052f34ae218a5d744705d78cc0d262b7795923ea7fe81d",
+      "instructions": 101
+    },
+    "select_map_for_clobbers": {
+      "start_rva": 8529200,
+      "end_rva": 8529208,
+      "sha256": "250e02e41eed9f1526d2abbed5842db00900656f4e30ef619a9d1e3e18e4647a",
+      "instructions": 2
+    },
+    "select_map_for_uses": {
+      "start_rva": 3533994,
+      "end_rva": 3534005,
+      "sha256": "0438a5d57d0c442e94b503200085675c38c11ce335a50362a82313652bed83f2",
+      "instructions": 3
+    }
+  },
+  "target_reference_method": [
+    28986768,
+    1496,
+    3812128
+  ],
+  "synthetic_inputs": [
+    "symbol-to-function associations",
+    "two callee summary maps",
+    "register alias caches",
+    "shared locks and CRT services"
+  ],
+  "comparison": {
+    "cases": {
+      "known": 168,
+      "no_function": 168,
+      "variant": 168
+    },
+    "no_summary_entry_example": {
+      "known": [
+        61,
+        69
+      ],
+      "no_function": [
+        51,
+        54,
+        55,
+        56,
+        60,
+        61,
+        69,
+        119,
+        120,
+        135,
+        136
+      ],
+      "variant": [
+        51,
+        54,
+        55,
+        56,
+        60,
+        61,
+        69,
+        119,
+        120,
+        135,
+        136
+      ]
+    }
+  }
+}
