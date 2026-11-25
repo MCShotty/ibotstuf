@@ -1532,10 +1532,29 @@ For 70 graphs, the original wrapper produced the inputs and looked
 up the solver's final ordinals in its native block vector.
 [ExtTSP layout model](../reference/ext_tsp.py) · [ExtTSP layout audit receipt](../evidence/intel-1.0.10072.1125/ext-tsp-layout.json)
 
+## Reconstruction 59 · HFSort call graph aggregation
+
+The function reordering pass builds a directed call graph and normalizes
+its arcs before selecting HFSort. The constructor retains the order in
+which each function's distinct callers and callees appear. Repeated calls
+add their weights and their weighted callsite offsets to the existing arc.
+
+Normalization divides each accumulated weight by the callee's sample
+count. It divides the weighted offset by the arc weight when that weight
+is positive. The native probability field can exceed one. A zero callee
+count produces the floating-point result of dividing by zero.
+
+The original constructor, node and arc insertion, hash growth, and
+normalization matched 115 graphs and 4,646 arcs from 5,457 call records.
+The fixtures supplied the function sizes, sample counts, call weights,
+and offsets. The comparison also checked the order of every predecessor
+and successor vector.
+[HFSort call graph model](../reference/function_order.py) · [HFSort call graph audit receipt](../evidence/intel-1.0.10072.1125/hfsort-graph.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Check the outer image's relocation
-   handoff and trace the default HFSort function ordering.
+   handoff and finish HFSort clustering and function placement.
    Combine the emitted blocks with the verified CFG repair, heap, and
    clone cursor rules. Vary NOP path
    length, edge order, and profile counts independently. The surviving
