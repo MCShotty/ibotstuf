@@ -232,20 +232,44 @@ keeps a guard and fallback chain with terminal direct-call blocks.
 The audit ran the original repair, successor append, successor transfer,
 and successor clearing instructions on synthetic blocks. The probe supplies
 allocation and memory movement and records the final insertion request.
-The model matched 36 profile
-vector cases, 42 ordinary-call CFGs, and 42 tail-call CFGs. Feeding all 84
+The model matched 36 profile vector cases, 42 ordinary-call CFGs, and 42
+tail-call CFGs. Feeding all 84
 repaired layouts and their Count words into the inliner's original heap
 routines reproduced the model's pop order. In the two-target example the
 continuation and source both hold Count 101, and the continuation pops first.
-The builder's full instruction sequences and the jump-table CFG path remain
-open.
 [Profile and layout model](../reference/promotion.py) · [Call CFG audit receipt](../evidence/intel-1.0.10072.1125/icp-call-cfg.json)
+
+## Reconstruction 9 · Jump-table guards and fallback profile
+
+The jump-table branch of the repair worker moves the original successors
+to the indirect fallback at the end of the generated block list. Each guard
+takes the remaining Count, adds its existing jump-table destination with
+the scaled Count and Miss, then adds the bypass edge with the new remaining
+Count and zero Miss. The fallback receives the final remaining Count and
+the generated blocks retain their input order. The worker writes the source
+guard's known Count back to the block, so an unknown source Count becomes zero.
+
+For each promoted comparison, the worker locates the first matching edge
+in the fallback and subtracts the corresponding raw Count and Miss. The
+two subtractions clamp independently at zero. An index group can lower
+several comparisons targeting the same block, so that fallback edge can
+be debited several times. In the verified three-index case, each direct
+edge receives Count 8 and Miss 4. The fallback's matching edge changes
+from Count 11 and Miss 7 to Count 0 and Miss 1.
+
+The model matched 42 by-target cases and 70 by-index cases against the
+original repair instructions, including repeated destinations, duplicate
+fallback edges, and independently exhausted profile words. The audit executed
+the original edge lookup and successor helpers on synthetic blocks, using
+the same allocation and layout insertion probes as Reconstruction 8. All
+112 repaired layouts reproduced the inliner heap's pop order.
+[Jump-table layout model](../reference/promotion.py) · [Jump-table CFG audit receipt](../evidence/intel-1.0.10072.1125/icp-jump-cfg.json)
 
 ## Rebuild order
 
 1. **Recover CALL traversal.** Trace the call builder's emitted guards and
-   the jump-table target and index paths. Combine their outputs with the
-   verified call CFG repair, heap, and clone cursor rules. Vary NOP path
+   its jump-table target and index forms. Combine their outputs with the
+   verified CFG repair, heap, and clone cursor rules. Vary NOP path
    length, edge order, and profile counts independently. The surviving
    checkpoint 380 vector provides a historical constraint. Its raw input
    graph is missing.

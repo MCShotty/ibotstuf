@@ -14,13 +14,12 @@ from unicorn.x86_const import (
 )
 
 from ibot.reference.control_flow import UNKNOWN_COUNT
-from ibot.reference.inline_heap import InlineBlockHeap
 from ibot.reference.promotion import (
     CallPromotionLayout, ProfiledEdge, TargetProfile, TargetWeights,
     fix_call_promotion_layout, scale_target_profiles,
 )
 from .audit_intel_pass_dispatch import REFERENCE_SHA256, observe_instruction_ranges, read_rva
-from .audit_intel_inline_heap import IntelHeap
+from .audit_intel_inline_heap import IntelHeap, compare_pop_order
 
 
 FIX_CFG = 0x359390
@@ -126,8 +125,7 @@ class CallCfgProbe:
                 start, stop = RANGES[role]
                 self.machine.mem_write(start, read_rva(image, start, stop - start))
             for address, handler in stubs.items():
-                self.machine.mem_write(address, b"\xc3")
-                self.machine.hook_add(UC_HOOK_CODE, handler, begin=address, end=address)
+                self.install_stub(address, handler)
             self.machine.mem_protect(page, 0x1000, UC_PROT_READ | UC_PROT_EXEC)
         self.machine.hook_add(UC_HOOK_CODE, self.record_edge, begin=ADD_SUCCESSOR, end=ADD_SUCCESSOR)
         self.machine.hook_add(UC_HOOK_CODE, self.stop_after_scaling, begin=AFTER_SCALING, end=AFTER_SCALING)
@@ -135,6 +133,10 @@ class CallCfgProbe:
         self.output_order = ()
         self.additions = []
         self.allocated = []
+
+    def install_stub(self, address, handler):
+        self.machine.mem_write(address, b"\xc3")
+        self.machine.hook_add(UC_HOOK_CODE, handler, begin=address, end=address)
 
     def put(self, address, fmt, *values):
         self.machine.mem_write(address, struct.pack("<" + fmt, *values))
@@ -189,6 +191,13 @@ class CallCfgProbe:
         start, end = self.get(uc.reg_read(UC_X86_REG_R8), "QQ")
         self.output_order = tuple(label(pointer) for pointer in self.get(start, f"{(end - start)//8}Q"))
 
+    def seed_block(self, index, count):
+        address = block(index)
+        self.put(address + 0x18, "QIIQIIQII", address + 0x100, 0, 16,
+                 address + 0x180, 0, 16, address + 0x200, 0, 16)
+        self.put(address + 0x68, "Q", FUNCTION)
+        self.put(address + 0x98, "Q", count)
+
     def seed(self, block_count, targets, generated, tail, by_target):
         self.output_order = ()
         self.additions.clear()
@@ -199,11 +208,7 @@ class CallCfgProbe:
         self.put(POINTERS, f"{len(generated)}Q", *(block(index) for index in generated))
         self.put(GENERATED, "QQQ", POINTERS, POINTERS + len(generated) * 8, POINTERS + 0x80)
         for index in (0, *generated, EXISTING_TARGET):
-            address = block(index)
-            self.put(address + 0x18, "QIIQIIQII", address + 0x100, 0, 16,
-                     address + 0x180, 0, 16, address + 0x200, 0, 16)
-            self.put(address + 0x68, "Q", FUNCTION)
-            self.put(address + 0x98, "Q", block_count if index == 0 else UNKNOWN_COUNT)
+            self.seed_block(index, block_count if index == 0 else UNKNOWN_COUNT)
         if not tail:
             self.put(block(0) + 0x180, "Q", block(EXISTING_TARGET))
             self.put(block(0) + 0x200, "QQ", 17, 4)
@@ -289,17 +294,9 @@ def compare(image):
                         additions = additions[1:]
                     assert additions == expected.added_edges, (block_count, targets, generated, tail)
                     counts["tail_calls" if tail else "ordinary_calls"] += 1
-                    actual_counts = dict(zip(actual.inserted_blocks, actual.block_counts))
-                    expected_counts = dict(zip(expected.inserted_blocks, expected.block_counts))
-                    actual_counts[0] = expected_counts[0] = block_count
-                    original_heap.seed((0, *actual.inserted_blocks), actual_counts)
-                    heap = InlineBlockHeap((0, *expected.inserted_blocks), expected_counts)
-                    pop_order = []
-                    while heap:
-                        assert heap.slots == original_heap.slots()
-                        original_pop = original_heap.pop()
-                        assert heap.pop() == original_pop
-                        pop_order.append(original_pop)
+                    profile = dict(zip(actual.inserted_blocks, actual.block_counts))
+                    profile[0] = block_count
+                    pop_order = compare_pop_order(original_heap, (0, *actual.inserted_blocks), profile)
                     counts["heap_handoffs"] += 1
                     if block_count == 101 and targets is distributions[0] and chosen == 2 and not tail:
                         example = dict(inserted=actual.inserted_blocks, block_counts=actual.block_counts,

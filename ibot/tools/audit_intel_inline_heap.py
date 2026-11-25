@@ -171,6 +171,19 @@ class IntelHeap:
         self.size += 1
 
 
+def compare_pop_order(original, layout, counts):
+    """Drain the original and model queues from an observed layout."""
+    original.seed(layout, counts)
+    model = InlineBlockHeap(layout, counts)
+    observed_order = []
+    while model:
+        assert original.slots() == model.slots
+        observed = original.pop()
+        assert observed == model.pop()
+        observed_order.append(observed)
+    return observed_order
+
+
 def compare_heap(image):
     original = IntelHeap(image)
     cases = dict(layouts=0, pops=0, pushes=0, live_count_updates=0)

@@ -1,7 +1,7 @@
 """Offline target selection for indirect promotion in Intel 1.0.10072.1125."""
 
 from collections.abc import Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from itertools import islice
 
 from .control_flow import UNKNOWN_COUNT
@@ -42,6 +42,15 @@ class CallPromotionLayout:
     block_counts: tuple[int, ...]
     added_edges: tuple[ProfiledEdge, ...]
     continuation: int | None
+
+
+@dataclass(frozen=True, slots=True)
+class JumpTablePromotionLayout:
+    source_count: int
+    inserted_blocks: tuple[int, ...]
+    block_counts: tuple[int, ...]
+    guard_edges: tuple[ProfiledEdge, ...]
+    fallback_edges: tuple[ProfiledEdge, ...]
 
 
 def block_admits_promotion(count: int | None, minimum: int = 100) -> bool:
@@ -173,3 +182,58 @@ def fix_call_promotion_layout(
     else:
         inserted = pairs
     return CallPromotionLayout(inserted, tuple(counts[i] for i in inserted), tuple(edges), continuation)
+
+
+def fix_jump_table_promotion_layout(
+    source: int,
+    block_count: int,
+    targets: Sequence[TargetProfile],
+    target_blocks: Sequence[int],
+    generated_blocks: Sequence[int],
+    previous_edges: Sequence[ProfiledEdge],
+    *,
+    by_target: bool = True,
+) -> JumpTablePromotionLayout:
+    """Repair a jump-table guard chain with the builder's fallback at its end."""
+    generated = tuple(generated_blocks)
+    if not generated or len(targets) != len(target_blocks):
+        raise ValueError("unexpected jump-table promotion input")
+
+    weights = scale_target_profiles(block_count, targets, by_target=by_target)
+    destinations = target_blocks if by_target else tuple(
+        destination
+        for profile, destination in zip(targets, target_blocks)
+        for _ in range(max(1, profile.indices))
+    )
+    if len(generated) > len(destinations):
+        raise ValueError("jump-table guard has no profiled target")
+
+    fallback = generated[-1]
+    fallback_edges = [replace(edge, source=fallback) for edge in previous_edges]
+    fallback_slots = {}
+    for index, edge in enumerate(fallback_edges):
+        fallback_slots.setdefault(edge.target, index)
+
+    source_count = 0 if block_count == UNKNOWN_COUNT else block_count
+    remaining = source_count
+    counts = []
+    guard_edges = []
+    guard = source
+    for next_block, destination, weight in zip(generated, destinations, weights):
+        guard_edges.append(ProfiledEdge(guard, destination, weight.count, weight.misses))
+        remaining = (remaining - weight.count) & UNKNOWN_COUNT
+        guard_edges.append(ProfiledEdge(guard, next_block, remaining, 0))
+        counts.append(remaining)
+        if destination not in fallback_slots:
+            raise ValueError(f"missing fallback edge to jump-table target {destination}")
+        slot = fallback_slots[destination]
+        edge = fallback_edges[slot]
+        fallback_edges[slot] = replace(
+            edge, count=max(0, edge.count - weight.raw_count),
+            misses=max(0, edge.misses - weight.raw_misses),
+        )
+        guard = next_block
+
+    return JumpTablePromotionLayout(
+        source_count, generated, tuple(counts), tuple(guard_edges), tuple(fallback_edges),
+    )

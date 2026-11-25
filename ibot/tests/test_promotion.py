@@ -3,7 +3,7 @@ import unittest
 from ibot.reference.control_flow import UNKNOWN_COUNT
 from ibot.reference.promotion import (
     ProfiledEdge, TargetPrefix, TargetProfile, TargetWeights, block_admits_promotion,
-    fix_call_promotion_layout, frequency_prefix, mispredict_prefix,
+    fix_call_promotion_layout, fix_jump_table_promotion_layout, frequency_prefix, mispredict_prefix,
     scale_target_profiles, trial_target_count,
 )
 
@@ -66,3 +66,26 @@ class PromotionTargetTests(unittest.TestCase):
         self.assertEqual(result.block_counts, (40, 10))
         self.assertIsNone(result.continuation)
         self.assertEqual(result.added_edges, (ProfiledEdge(0, 2, 10, 0), ProfiledEdge(0, 1, 40, 3)))
+
+    def test_jump_table_subtracts_repeated_raw_shares_from_first_matching_edge(self):
+        targets = (TargetProfile(10, 5, 3), TargetProfile(21, 2))
+        previous = (ProfiledEdge(0, 10, 11, 7), ProfiledEdge(0, 10, 40, 9))
+        observed = fix_jump_table_promotion_layout(
+            0, 80, targets, (10, 10), (1, 2, 3), previous, by_target=False,
+        )
+        self.assertEqual(observed.block_counts, (72, 64, 56))
+        self.assertEqual(observed.guard_edges[:2], (
+            ProfiledEdge(0, 10, 8, 4), ProfiledEdge(0, 1, 72, 0),
+        ))
+        self.assertEqual(observed.fallback_edges, (
+            ProfiledEdge(3, 10, 0, 1), ProfiledEdge(3, 10, 40, 9),
+        ))
+
+    def test_jump_table_replaces_unknown_block_count_with_known_zero(self):
+        observed = fix_jump_table_promotion_layout(
+            0, UNKNOWN_COUNT, (TargetProfile(4, 2),), (10,), (1,),
+            (ProfiledEdge(0, 10, 4, 2),),
+        )
+        self.assertEqual(observed.source_count, 0)
+        self.assertEqual(observed.block_counts, (0,))
+        self.assertEqual(observed.fallback_edges, (ProfiledEdge(1, 10, 0, 0),))
