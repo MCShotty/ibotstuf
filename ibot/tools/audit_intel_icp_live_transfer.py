@@ -14,11 +14,11 @@ from unicorn.x86_const import UC_X86_REG_R8, UC_X86_REG_RAX, UC_X86_REG_RCX, UC_
 from .audit_intel_icp_aggressive_index import ADD64rr, EAX, ECX, RAX, RCX, RDX, REGISTER_COUNT
 from .audit_intel_icp_builders import REGISTER_DESCS, REGISTER_TEXT, VTABLE
 from .audit_intel_icp_index_handoff import IndexHandoffProbe
-from .audit_intel_icp_index_vector import IMMEDIATE, LOCATION, MARKER, OPERANDS, REGISTER, SOURCE, SYMBOL
+from .audit_intel_icp_index_vector import IMMEDIATE, MARKER, OPERANDS, REGISTER, SOURCE, SYMBOL
 from .audit_intel_icp_jump_registers import EFLAGS
 from .audit_intel_icp_jump_validation import BC
 from .audit_intel_pass_dispatch import REFERENCE_SHA256, observe_instruction_ranges, read_rva, rip_target
-from .audit_intel_x86_shortening import ANALYSIS_VTABLE, BUILDER, MC_INFO, map_ranges
+from .audit_intel_x86_shortening import ANALYSIS_VTABLE, BUILDER, MC_INFO
 
 
 EXIT_MASK, TRANSFER = 0x35E6C0, 0x35E8B0

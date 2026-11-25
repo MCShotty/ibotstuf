@@ -13,7 +13,7 @@ from unicorn.x86_const import UC_X86_REG_RCX
 
 from .audit_intel_icp_aggressive_index import EAX, RAX, RCX, RDX
 from .audit_intel_icp_builders import VTABLE
-from .audit_intel_icp_index_vector import IMMEDIATE, LOCATION, MARKER, OPERANDS, SOURCE, SYMBOL
+from .audit_intel_icp_index_vector import IMMEDIATE, MARKER, OPERANDS, SOURCE, SYMBOL
 from .audit_intel_icp_jump_registers import EFLAGS
 from .audit_intel_icp_jump_validation import BC
 from .audit_intel_icp_live_calls import ARGUMENT_ROOTS, CALL_ANALYSIS, RSP, SSP, TAIL_CALL, LiveCallProbe

@@ -15,7 +15,7 @@ from unicorn.x86_const import (
 )
 
 from .audit_intel_icp_jump_validation import (
-    BC, DATA, DATA_TREE, ENTRY_SP, FUNCTION, RETURN, SECTION, STACK, TABLE, JumpTableValidationProbe, encode,
+    BC, DATA, ENTRY_SP, FUNCTION, RETURN, SECTION, STACK, TABLE, JumpTableValidationProbe, encode,
 )
 from .audit_intel_icp_method_pairing import put_address_tree
 from .audit_intel_pass_dispatch import REFERENCE_SHA256, observe_instruction_ranges, read_rva, rip_target
