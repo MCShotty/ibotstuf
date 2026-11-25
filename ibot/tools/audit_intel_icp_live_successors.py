@@ -15,7 +15,7 @@ from unicorn.x86_const import (
 )
 
 from .audit_intel_icp_builders import VTABLE
-from .audit_intel_icp_index_vector import IMMEDIATE, LOCATION, MARKER
+from .audit_intel_icp_index_vector import IMMEDIATE, MARKER
 from .audit_intel_icp_jump_registers import EFLAGS
 from .audit_intel_icp_jump_validation import ENTRY_SP
 from .audit_intel_icp_live_state import RANGES as LOOKUP_RANGES, STATE_TAG
