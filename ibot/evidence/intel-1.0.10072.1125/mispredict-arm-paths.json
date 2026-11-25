@@ -1,0 +1,62 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "walk_conditional_region_arm": {
+      "start_rva": 8765408,
+      "end_rva": 8766881,
+      "sha256": "36c99d8a8ead0c57c12dc463f559465d54af1833a0ea65421edd137d8c0bd68c",
+      "instructions": 384
+    },
+    "lookup_current_region_node": {
+      "start_rva": 8757168,
+      "end_rva": 8757300,
+      "sha256": "60a1966a0de5f24690a00f8f3aee7c57a23f6b0a1d36cffcbecd3ef779e28108",
+      "instructions": 43
+    },
+    "insert_region_member": {
+      "start_rva": 8769568,
+      "end_rva": 8769711,
+      "sha256": "5d1a5972471754715ebcaa864dc50a5e96e21f94d440be491b59d9fda405c4ed",
+      "instructions": 41
+    },
+    "remove_last_active_path_block": {
+      "start_rva": 8771472,
+      "end_rva": 8771537,
+      "sha256": "98cc2631b01d6697a418bbca3ebe0062ae1b0890be04f5f348bf68ac99a8938d",
+      "instructions": 19
+    },
+    "probe_pointer_set": {
+      "start_rva": 2624176,
+      "end_rva": 2624350,
+      "sha256": "2597c60e14ea3741ad7e4ffbdb2d1fffab6f82041056302eb8d67e1cf4c4bafb",
+      "instructions": 54
+    },
+    "insert_active_path_block": {
+      "start_rva": 3537424,
+      "end_rva": 3537691,
+      "sha256": "0931b4722813849eeb6c6d2679a3c796bc08abc43a6caebb975efd7e37202d81",
+      "instructions": 75
+    },
+    "reserve_and_update_set_bucket": {
+      "start_rva": 3482000,
+      "end_rva": 3482171,
+      "sha256": "83d1d7efc75806bbb362fd3ef058a19d3ccc85081acc2c581eb5368daf2ef725",
+      "instructions": 48
+    }
+  },
+  "synthetic_inputs": [
+    "decoded head, linear paths, and chosen exit",
+    "per-instruction suitability, initial active path and membership"
+  ],
+  "comparison": {
+    "graphs": 1440,
+    "visits": 3456,
+    "block_checks": 1993,
+    "successful_paths": 1047,
+    "rejected_paths": 1054,
+    "saved_links": 2526,
+    "member_records": 2895,
+    "active_after_rejection": 808,
+    "result_sha256": "b8780d52df4df478eb421c5cdb04e5a90e0d1d6e839566efbcde2e205678b471"
+  }
+}

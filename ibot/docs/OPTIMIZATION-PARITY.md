@@ -1742,6 +1742,24 @@ The replay supplies the postdominator records and the outcomes of
 instruction suitability and recursive path workers.
 [Misprediction region model](../reference/mispredict.py) · [Region entry audit receipt](../evidence/intel-1.0.10072.1125/mispredict-region-entry.json)
 
+## Reconstruction 70 · Native traversal of conditional-region arms
+
+The path worker rejects a return to the region head or a block on the
+active path. A block already in the region, or the selected exit,
+attaches directly to the current parent. For a new suitable block with
+one successor, Intel adds the block to the region and follows its
+successor. A successful return removes that block from the active
+path. A failed return leaves the partial path and links in the
+working state while rejecting the candidate.
+
+The native worker matched 1,440 graph replays, 3,456 visits, and
+2,526 region links. They included shared tails, repeated targets,
+cycles, incomplete paths, and both successor orders. The fixture
+supplies the block graph and instruction suitability. Intel's
+recursive worker, membership tables, and predecessor attachment
+run in the replay.
+[Misprediction path model](../reference/mispredict.py) · [Arm traversal audit receipt](../evidence/intel-1.0.10072.1125/mispredict-arm-paths.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the

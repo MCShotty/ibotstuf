@@ -84,10 +84,11 @@ class MispredictRegionProbe(MispredictRewriteProbe):
         self.put(DOM_NODE + 8, "Q", DOM_PARENT)
         if not any(start <= FREE_VECTOR <= end for start, end, _ in self.machine.mem_regions()):
             self.machine.mem_map(FREE_VECTOR & -0x1000, 0x1000, UC_PROT_READ | UC_PROT_EXEC)
+        self.callback_hooks = {}
         for site, handler in ((INSTRUCTION_CHECK, self.instruction_check), (PATH_SCAN, self.path_check),
                               (FREE_VECTOR, self.free_vector), (0x3BAB10, self.check_cookie)):
             self.machine.mem_write(site, b"\xc3")
-            self.machine.hook_add(UC_HOOK_CODE, handler, begin=site, end=site)
+            self.callback_hooks[site] = self.machine.hook_add(UC_HOOK_CODE, handler, begin=site, end=site)
         self.machine.hook_add(UC_HOOK_CODE, self.note_arm, begin=ARM_SCAN, end=ARM_SCAN)
 
     def seed_map(self, address, rows, width):

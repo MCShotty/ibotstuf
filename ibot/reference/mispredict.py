@@ -1,5 +1,6 @@
 """Admission rules for Intel's profile-guided conditional branch conversion."""
 
+from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import NamedTuple
 
@@ -42,6 +43,15 @@ class RegionEntry(NamedTuple):
     block_checks: tuple[int, ...]
     path_checks: tuple[int, ...]
     direct_edges: tuple[bool, ...]
+
+
+class RegionPaths(NamedTuple):
+    outcomes: tuple[bool, ...]
+    visits: tuple[int, ...]
+    checks: tuple[int, ...]
+    members: frozenset[int]
+    active: tuple[int, ...]
+    links: tuple[tuple[int, int, int], ...]
 
 
 def function_is_eligible(translatable: bool, state: int, excluded: bool, converted_functions: int,
@@ -89,6 +99,53 @@ def assess_region_entry(conditional: bool, successors: tuple[int, ...], exit_blo
             return RegionEntry(False, True, tuple(block_checks), tuple(path_checks), ())
     return RegionEntry(True, True, tuple(block_checks), tuple(path_checks),
                        tuple(successor == exit_block for successor in successors))
+
+
+def follow_linear_region_arms(head: int, successors: tuple[int, int], exit_block: int,
+                              following: Mapping[int, int | None], unsuitable: frozenset[int],
+                              initial_members: frozenset[int], initial_active: tuple[int, ...]) -> RegionPaths:
+    """Follow single-successor blocks in the conditional region's native arm order."""
+    members = set(initial_members)
+    active = list(initial_active)
+    checks, outcomes, visits = [], [], []
+    links = {}
+
+    def attach(parent, current):
+        if parent == head:
+            for index, successor in enumerate(successors):
+                if successor == current:
+                    links.setdefault((parent, index), current)
+        else:
+            links.setdefault((parent, 1), current)
+
+    def visit(parent, current):
+        visits.append(current)
+        if current == head or current in active:
+            return False
+        if current in members or current == exit_block:
+            attach(parent, current)
+            return True
+        checks.append(current)
+        if current in unsuitable:
+            return False
+        members.add(current)
+        active.append(current)
+        successor = following[current]
+        if successor is None:
+            return False
+        attach(parent, current)
+        if not visit(current, successor):
+            return False
+        active.pop()
+        return True
+
+    for start in reversed(successors):
+        accepted = visit(head, start)
+        outcomes.append(accepted)
+        if not accepted:
+            break
+    return RegionPaths(tuple(outcomes), tuple(visits), tuple(checks), frozenset(members), tuple(active),
+                       tuple((parent, slot, target) for (parent, slot), target in sorted(links.items())))
 
 
 def stack_fits(stack_instructions: int, options: MispredictOptions = DEFAULT_OPTIONS) -> bool:
