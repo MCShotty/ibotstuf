@@ -1571,10 +1571,27 @@ native normalized graphs to the worker and exercised all three merge
 thresholds, predecessor ties, zero-size freezing, and the large sorts.
 [HFSort clustering model](../reference/function_order.py) · [HFSort clustering audit receipt](../evidence/intel-1.0.10072.1125/hfsort-layout.json) · [LLVM HFSort implementation](https://github.com/llvm/llvm-project/blob/llvmorg-18.1.8/bolt/lib/Passes/HFSort.cpp#L131-L239)
 
+## Reconstruction 61 · Function order indices and clustered offsets
+
+The worker traverses the ordered clusters and assigns indices in the
+order of their function vectors. It also records cumulative byte
+offsets using the call graph's size for each function. It then traverses
+the original function map in address order and assigns the remaining
+indices to functions with a recorded count and profile quality exactly
+1.0. That second traversal honors previously assigned indices.
+
+The original clustering worker fed 195 native index assignments.
+The model matched 7,237 function records, including 5,676 clustered
+indices and 251 assigned by the address-ordered traversal. All 195
+replays reached the original store that marks the function order
+finalized. The replay supplies function records and the node-to-function
+mapping.
+[Function placement model](../reference/function_order.py) · [Function placement audit receipt](../evidence/intel-1.0.10072.1125/hfsort-placement.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Check the outer image's relocation
-   handoff and trace HFSort cluster order into function placement.
+   handoff and follow function order indices into image emission.
    Combine the emitted blocks with the verified CFG repair, heap, and
    clone cursor rules. Vary NOP path
    length, edge order, and profile counts independently. The surviving

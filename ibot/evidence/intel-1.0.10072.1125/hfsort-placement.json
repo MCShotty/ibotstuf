@@ -1,0 +1,39 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "apply_function_order_and_finalize": {
+      "start_rva": 3685661,
+      "end_rva": 3685691,
+      "sha256": "24d188287d5ca9c0f17cc612bd06439a3aaca5b5e3447887f75fb8bb56c376d6",
+      "instructions": 6
+    },
+    "write_function_indices": {
+      "start_rva": 3675088,
+      "end_rva": 3675649,
+      "sha256": "e74fb0161b8f341b95eb829133f887c0c9a0f3e2464ccad1455b5688cdba3021",
+      "instructions": 148
+    },
+    "skip_disabled_statistics": {
+      "start_rva": 3675680,
+      "end_rva": 3675758,
+      "sha256": "c7b4a163ab47e0e7f0d0d7d93734ca10ecba7fddbc5a4fbca6f140a41ad919a7",
+      "instructions": 20
+    }
+  },
+  "synthetic_inputs": [
+    "function address tree, profile flags, and existing indices",
+    "call graph node mapping and default logging state",
+    "runtime allocation and copying"
+  ],
+  "comparison": {
+    "graphs": 195,
+    "function_records": 7237,
+    "clustered_indices": 5676,
+    "appended_profiled_indices": 251,
+    "existing_indices_preserved": 771,
+    "missing_profile_count": 303,
+    "inexact_profile_quality": 163,
+    "unordered_profile_quality": 73,
+    "finalized_function_orders": 195
+  }
+}

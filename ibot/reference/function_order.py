@@ -268,3 +268,41 @@ def hfsort_layout(graph: CallGraph) -> HFSortLayout:
         FunctionCluster(tuple(cluster.functions), cluster.samples, cluster.size, cluster.density, cluster.frozen)
         for cluster in remaining
     ))
+
+
+class ProfiledFunction(NamedTuple):
+    address: int
+    index: int | None
+    count: int | None
+    profile_quality: float
+
+
+class FunctionPlacement(NamedTuple):
+    indices: dict[int, int | None]
+    offsets: tuple[int, ...]
+    clustered_size: int
+    next_index: int
+
+
+def assign_function_indices(graph: CallGraph, clusters: Sequence[FunctionCluster], node_addresses: Sequence[int],
+                            functions: Sequence[ProfiledFunction]) -> FunctionPlacement:
+    """Assign cluster ranks, then append profiled functions in address order."""
+    if len(node_addresses) != len(graph.nodes):
+        raise ValueError("one function address is required per call graph node")
+    indices = {function.address: function.index for function in functions}
+    offsets = [0] * len(graph.nodes)
+    index = offset = 0
+    for cluster in clusters:
+        for node in cluster.functions:
+            address = node_addresses[node]
+            if address not in indices:
+                raise ValueError("call graph node is missing from the function map")
+            indices[address] = index
+            offsets[node] = offset
+            index += 1
+            offset = (offset + graph.nodes[node].size) & UNKNOWN_COUNT
+    for function in sorted(functions, key=lambda entry: entry.address):
+        if indices[function.address] is None and function.count not in (None, UNKNOWN_COUNT) and function.profile_quality == 1.0:
+            indices[function.address] = index
+            index += 1
+    return FunctionPlacement(indices, tuple(offsets), offset, index)
