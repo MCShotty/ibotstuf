@@ -1464,6 +1464,28 @@ and the worker-local encoder's lifetime on the alternate path. Both
 encoder paths run the original instruction emitter.
 [ExtTSP input model](../reference/block_order.py) · [ExtTSP input audit receipt](../evidence/intel-1.0.10072.1125/ext-tsp-inputs.json)
 
+## Reconstruction 56 · ExtTSP solver graph and edge weights
+
+The solver clamps each node size to one byte and raises the entry count
+to at least one. It counts all outgoing rows when deciding whether a
+weighted jump is conditional. Self-edges contribute to that degree.
+The successor and predecessor arrays skip self-edges and retain zeros
+and repeated rows. Only nonzero counts between different nodes enter
+the weighted jump graph. Each such count raises either endpoint's
+execution count if it is greater than the current value.
+
+Each node starts in its own chain. The hot list contains chains whose
+adjusted count is positive, in node order. An undirected chain edge
+groups all positive jumps between a pair, preserving their native
+insertion order for later scoring.
+
+The replay matched the graph initializer on 164 inputs, with 1,430
+nodes, 2,919 topological edges, 2,429 weighted jumps, and 1,952 chain
+edges. The original code built every vector from synthetic size, count,
+and jump words. The public LLVM 18.1.8 source describes the same
+initialization rules.
+[ExtTSP graph model](../reference/ext_tsp.py) · [ExtTSP graph audit receipt](../evidence/intel-1.0.10072.1125/ext-tsp-graph.json) · [LLVM graph initialization](https://github.com/llvm/llvm-project/blob/llvmorg-18.1.8/llvm/lib/Transforms/Utils/CodeLayout.cpp#L613-L688)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Check the outer image's relocation
