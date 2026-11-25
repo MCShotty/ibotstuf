@@ -19,7 +19,7 @@ from .audit_intel_icp_jump_registers import EFLAGS
 from .audit_intel_icp_jump_validation import BC, ENTRY_SP, RETURN
 from .audit_intel_icp_live_state import RANGES as STATE_RANGES, STATE_TAG
 from .audit_intel_icp_live_successors import LiveSuccessorProbe
-from .audit_intel_icp_live_transfer import ANALYSIS, REGISTER_COUNT, WORD_COUNT
+from .audit_intel_icp_live_transfer import ANALYSIS, REGISTER_COUNT
 from .audit_intel_icp_live_worklist import RANGES as WORKLIST_RANGES
 from .audit_intel_pass_dispatch import REFERENCE_SHA256, observe_instruction_ranges, read_rva
 
