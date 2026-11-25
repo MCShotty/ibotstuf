@@ -543,6 +543,52 @@ def lower_predicated_address(computation: AddressComputation, frame_size: int, s
     return (True, (lea, fallback)) if fallback else (False, (lea,))
 
 
+def flag_slot_address(stack_pointer: int, offset: int) -> tuple[tuple[int, int], ...]:
+    return ((1, stack_pointer), (IMMEDIATE, 1), (1, 0), (IMMEDIATE, offset), (1, 0))
+
+
+def lower_flag_capture(stack_pointer: int, offset: int, condition: int) -> Instruction:
+    return Instruction("SETCCm", 0, 0, (*flag_slot_address(stack_pointer, offset), (IMMEDIATE, condition)))
+
+
+def lower_flag_reload(stack_pointer: int, offset: int) -> Instruction:
+    return Instruction("CMP8mi", 0, 0, (*flag_slot_address(stack_pointer, offset), (IMMEDIATE, 1)))
+
+
+def lower_flag_computation(predicate: BranchPredicate, stack_pointer: int, offset: int,
+                           first_byte: int, second_byte: int, conditions: Mapping[int, int],
+                           parent_flags: Mapping[int, int]) -> tuple[bool, tuple[Instruction, ...]]:
+    if predicate.operator == "not" and predicate.terms[0].operator == "jcc":
+        source = flag_slot_address(stack_pointer, conditions[predicate.terms[0].source])
+        return True, (Instruction("ADD8mi", 0, 0, (*source, (IMMEDIATE, 0))),
+                      lower_flag_capture(stack_pointer, offset, 4))
+    if predicate.operator != "and":
+        return False, ()
+    rows = []
+
+    def invert(register):
+        return Instruction("XOR8ri", 0, 0, ((1, register), (1, register), (IMMEDIATE, 1)))
+
+    def load_term(term, register):
+        if term.operator in ("jcc", "predicate"):
+            slots = conditions if term.operator == "jcc" else parent_flags
+            address = flag_slot_address(stack_pointer, slots[term.source])
+            rows.append(Instruction("MOV8rm", 0, 0, ((1, register), *address)))
+            return True
+        if term.operator == "not" and load_term(term.terms[0], register):
+            rows.append(invert(register))
+            return True
+        return False
+
+    for index, term in enumerate(predicate.terms):
+        if not load_term(term, second_byte if index else first_byte):
+            return False, tuple(rows)
+        if index:
+            rows.append(Instruction("AND8rr", 0, 0, ((1, first_byte), (1, first_byte), (1, second_byte))))
+    rows.extend((invert(first_byte), lower_flag_capture(stack_pointer, offset, 4)))
+    return True, tuple(rows)
+
+
 def widest_register_alias(register: int, aliases: Mapping[int, frozenset[int]], widths: tuple[int, ...]) -> int:
     widest = max(sorted(aliases[register]), key=widths.__getitem__)
     return widest if widths[widest] else register

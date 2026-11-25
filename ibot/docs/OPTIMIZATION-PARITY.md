@@ -2081,6 +2081,28 @@ both predicate directions, rejected widths and memory bases, and cases
 where the address emitter retained its LEA after the second step failed.
 [Conditional emission model](../reference/mispredict.py) · [Native conditional emission audit receipt](../evidence/intel-1.0.10072.1125/mispredict-conditional-lowering.json)
 
+## Reconstruction 89 · Condition bytes and predicate formula emission
+
+Intel captures the original branch condition with `SETcc` into the
+numbered `.jcc` byte. A reload compares the saved `.eflags` byte with
+1. Lowering an `AND` formula loads `.jcc` and parent `.eflags` bytes into
+the low-byte aliases of the two scratch registers. It XORs negated
+terms with 1, combines successive terms with AND, and XORs the result
+with 1 before `SETE` writes the new flag byte.
+
+Top-level `NOT(Jcc)` adds zero to the source byte to set flags, then
+writes the result with `SETE`. The formula emitter requires a group at
+the root. It rejects direct Jcc or parent-predicate leaves at the root,
+and rejects an `AND` nested inside another formula term. If a later
+term fails, it leaves the instructions emitted for earlier terms in
+the temporary vector.
+
+The native replay matched 112 captures, 112 reloads, and 288 formulas,
+including 48 that emitted a prefix and then failed. It verified the
+16 x86-64 general-purpose low-byte aliases. The fixtures supply staged
+flag records, expression trees, and numbered slots.
+[Flag emission model](../reference/mispredict.py) · [Native flag emission audit receipt](../evidence/intel-1.0.10072.1125/mispredict-flags-lowering.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the

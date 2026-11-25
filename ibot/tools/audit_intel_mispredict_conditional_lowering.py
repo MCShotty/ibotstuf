@@ -120,6 +120,9 @@ class ConditionalLoweringProbe(LowerListProbe):
         self.put(REMAP, "Q", TOP if top else 0)
         self.put(REMAP + 0x10, "I", spills)
         self.put(REMAP + 0x30, "I", flags)
+        return self.emit_record(table, record)
+
+    def emit_record(self, table, record):
         self.input_addresses, self.lowered = {record: (1, 0)}, []
         function, = self.get(table + 0x18, "Q")
         result = self.call(function, ((UC_X86_REG_RCX, record), (UC_X86_REG_RDX, OUTPUT), (UC_X86_REG_R8, REGION)),
