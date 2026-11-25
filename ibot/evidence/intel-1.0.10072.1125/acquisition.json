@@ -1,0 +1,48 @@
+{
+  "installer": {
+    "size_bytes": 103793648,
+    "sha256": "33a77d76cde1923e153098cbe56d85504741c5430ec6449ae7dbd41be599b786",
+    "matches_intel_published_sha256": true,
+    "version": "26.08.100.3",
+    "name": "PlatformPerformancePackageInstaller.exe",
+    "published_at": "https://www.intel.com/content/www/us/en/download/869519/intel-platform-performance-package.html"
+  },
+  "burn_containers": [
+    {
+      "name": "ux.cab",
+      "offset": "0x1a0c00",
+      "size_bytes": 215282,
+      "sha256": "10212b7feb2984c6c0dae42d78efbb8d2ffaacd82dd6f1952a6da6a4c85b13ad"
+    },
+    {
+      "name": "attached.cab",
+      "offset": "0x1d8378",
+      "size_bytes": 101847544,
+      "sha256": "1e10f2d305a116d9713e086dda61ec06d476e0edf0d15addf7981bc7fc5b9701"
+    }
+  ],
+  "attached_cabinet_sha512": "13f331efa38f50c8b99cd05ad7e4d4e9ebda8658bef5a0defb81bdcd34a7588ae9a1ccce42788b76128adde6a7c2c047727c31ffa0218a6e5e19e2897695a551",
+  "attached_cabinet_matches_burn_manifest": true,
+  "kpe_installer": {
+    "payload_id": "APOKPEDriver",
+    "cabinet_member": "a7",
+    "name": "KPEInstallerPackage.msi",
+    "size_bytes": 55812096,
+    "sha256": "5a51948d8675bd890a8852ee2d349919b98ef957ae10abca5e284309b699a53a",
+    "sha512": "f178b0fd83978a8e50bd75c11bb395a5168638ee142a1c48213b99fab897dcac6b2ce2bb988fabfb35656d8145dba807829ac52eec288e9dca4087c05d7986dc",
+    "verified_manifest_sha512": true
+  },
+  "kpe_artifacts_cabinet_sha256": "571eddebd61ed67128174f824030f52ece7caa04baac989d55c87d4c998d4c04",
+  "reference_dll": {
+    "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+    "size_bytes": 36988664,
+    "file_version": "1.0.10072.1125",
+    "fixed_file_version": "1.1.0.0",
+    "msi_file_key": "flsNzemJErRMisGAAgI8B2G2xMe2oQ",
+    "msi_sequence": 4,
+    "path_relative_to_ibot": "inputs/vendor/a76bf4c8f8bdce1c/ibtpgo64.dll",
+    "checkpoint_380_sha256": "450c09e3a7268dd6ccffdb0afed69c36af42ad650daee8777e8adfca9182a454",
+    "matches_checkpoint_380_sha256": false
+  },
+  "executable_code_run": false
+}
