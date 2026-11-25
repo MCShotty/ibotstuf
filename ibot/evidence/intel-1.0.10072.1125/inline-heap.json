@@ -1,0 +1,79 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "nop_wrapper": {
+      "start_rva": 3347808,
+      "end_rva": 3348050,
+      "sha256": "60b6416f1fe77486bcd7ec7171e4e651045b851d1bedab0938af7d4b09977b19",
+      "instructions": 56
+    },
+    "nop_worker": {
+      "start_rva": 3352464,
+      "end_rva": 3352730,
+      "sha256": "a812a6de4efb4d31fb32d3897536a3a1db0ef0b372db59ce21dba656ae0324ae",
+      "instructions": 71
+    },
+    "nop_skip_callback": {
+      "start_rva": 3352768,
+      "end_rva": 3352776,
+      "sha256": "5dcecfa02b63e85d565e5a0eae33192d985b9cd772a59ac07717ec6e364c7a3f",
+      "instructions": 2
+    },
+    "scheduler_skip": {
+      "start_rva": 3280944,
+      "end_rva": 3280998,
+      "sha256": "7c524931d2b90a407eb33c5fad96e3e184ff407a3125276bc62842db120fba62",
+      "instructions": 16
+    },
+    "branch_repair_layout_call": {
+      "start_rva": 2781886,
+      "end_rva": 2781901,
+      "sha256": "eae7a3b0208c2fa3537a4dfd5c5ad9d7aeb4318dc0bd5cf26a02435fcc3d08bf",
+      "instructions": 3
+    },
+    "find_layout_neighbor": {
+      "start_rva": 2897877,
+      "end_rva": 2897917,
+      "sha256": "37012cf8d62287e159dbea9664ab7a42ab521731f719a620d2ee25174927ee89",
+      "instructions": 11
+    },
+    "per_function_inliner": {
+      "start_rva": 3567840,
+      "end_rva": 3569700,
+      "sha256": "436499700bfc476e707645a75502f250fe232fa98da221b9ef908b717508c312",
+      "instructions": 457
+    },
+    "heapify": {
+      "start_rva": 3576010,
+      "end_rva": 3576251,
+      "sha256": "eaa8ff5912551d5721c2fd4f3aae05497f8ee0a0336e9d02a80d12b00891a825",
+      "instructions": 67
+    },
+    "pop_adjust": {
+      "start_rva": 3577360,
+      "end_rva": 3577625,
+      "sha256": "cba4000b610ce50e689696511a7232794d8f0f7baae011852069cfd31de2e678",
+      "instructions": 73
+    },
+    "push_sift": {
+      "start_rva": 3569088,
+      "end_rva": 3569154,
+      "sha256": "2cb8412a67c29d0ab3188b36faeeb804aa14f715f5cc2d62a41126e7f4a419d9",
+      "instructions": 18
+    }
+  },
+  "cascade_flag_rva": 35688112,
+  "comparator": {
+    "count_offset": 152,
+    "unknown_as_zero": 18446744073709551615,
+    "bits": 64,
+    "unsigned": true,
+    "equal_children": "right"
+  },
+  "synthetic_comparisons": {
+    "layouts": 5461,
+    "pops": 41868,
+    "pushes": 10920,
+    "live_count_updates": 5456
+  }
+}

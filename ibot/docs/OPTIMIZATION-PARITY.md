@@ -15,11 +15,9 @@ in order `15, 4, 22`. The NOP input dropped block 13 and visited calls in order
 normalization. Deleting an empty block from a fixed ordered list preserves
 the order of the remaining call sites.
 
-The [offline normalization model](../reference/control_flow.py) forwards
-acyclic chains of empty or NOP-only blocks in a decoded CFG. It preserves
-the order and counts of the original incoming edges and records each
-removed block and its destination. It keeps cycles and protects the
-function entry, declared anchors, exception handlers, and indirect targets.
+The first [offline normalization model](../reference/control_flow.py)
+forwarded acyclic chains of empty or NOP-only blocks in a decoded CFG.
+It protected the function entry, declared anchors, and exception handlers.
 
 Four [regression checks](../tests/test_control_flow.py) passed. A separate
 enumeration of 4,000 small graphs also preserved observable operations,
@@ -83,19 +81,53 @@ the merged miss count to zero. The dynamic-branch guard can retain a
 duplicate. GNU objdump and Capstone agreed on all 388 instructions across
 the six selected ranges. [CFG repair audit](../evidence/intel-1.0.10072.1125/cfg-repair.json)
 
-The offline model still handles NOP blocks in its forwarding pass and
-preserves duplicate edges. Reproducing Intel's behavior requires a
-separate NOP removal stage and guarded branch repair with both profile words.
+This audit identified the need for separate NOP removal and guarded
+duplicate-successor repair in the offline model.
+
+## Reconstruction 4 · Graph passes and inliner queue
+
+The NOP dispatcher passes a worker and a function skip predicate to the
+shared scheduler. The predicate reads the function byte at `+0xfe`.
+The worker visits decoded instructions in 32-byte slots from the end of
+each block and erases a slot when the builder method at virtual offset
+`+0xf8` accepts it. The offline model exposes this as `remove_nops` with a
+function preserve flag and handles instructions already decoded as `nop`.
+The builder's full opcode eligibility rules are still open.
+
+`normalize` works on empty instruction vectors and retains the Count and
+Miss of each forwarded incoming edge. It stops when a guarded predecessor
+is encountered and keeps still-referenced blocks. Its ordinary conditional
+repair uses 64-bit Count addition, the unknown-count sentinel, and a merged
+Miss of zero. The model uses logical edges and derives predecessor order
+from the supplied block and successor order. Nine graph tests and 6,912
+constructed graph cases checked the model's forwarding and protections.
+[Graph model](../reference/control_flow.py)
+
+The per-function inliner at `0x3670e0` seeds its heap from the block layout
+array at function offsets `+0x410` and `+0x418`. The same fields are used by
+branch repair to find a neighbor in the layout. The inliner pops a block
+and then scans its 32-byte instruction slots. The queue compares live block
+Count words at `+0x98` as unsigned values, with all-ones treated as zero.
+During descent it favors the right child on a tie. During ascent an equal
+parent holds its place. When the cascade byte at RVA `0x2208eb0` is set,
+the caller pushes the clone worker's returned block list in list order.
+
+The offline queue matched all slots after 5,461 initial layouts, 41,868
+pops, and 10,920 pushes against isolated instruction spans from the exact
+DLL. The cases included 5,456 live Count updates. GNU objdump and Capstone
+agreed on instruction boundaries across the ten audited spans. The queue
+code establishes scheduling given the layout, counts, and inserted blocks.
+Reconstructing how promotion and cloning produce those inputs remains open.
+[Queue model](../reference/inline_heap.py) · [Audit receipt](../evidence/intel-1.0.10072.1125/inline-heap.json)
 
 ## Rebuild order
 
-1. **Recover CALL traversal.** Use the verified reference at the invocation
-   sites above. Compare the graphs and branch counts after NOP removal,
-   early normalization, and indirect call promotion, then record where
-   the inliner enumerates calls. Vary NOP path length, edge order, and
-   profile counts independently to distinguish traversal from scheduling.
-   The surviving checkpoint 380 vector provides a historical constraint.
-   Its raw input graph is missing.
+1. **Recover CALL traversal.** Trace the clone worker's returned cursor,
+   block list, and Count updates. Then recover the input state produced by
+   NOP removal, early normalization, and indirect call promotion. Vary NOP
+   path length, edge order, and profile counts independently. The surviving
+   checkpoint 380 vector provides a historical constraint. Its raw input
+   graph is missing.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
