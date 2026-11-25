@@ -265,11 +265,49 @@ the same allocation and layout insertion probes as Reconstruction 8. All
 112 repaired layouts reproduced the inliner heap's pop order.
 [Jump-table layout model](../reference/promotion.py) · [Jump-table CFG audit receipt](../evidence/intel-1.0.10072.1125/icp-jump-cfg.json)
 
+## Reconstruction 10 · x86 promotion guard builders
+
+The context stores the builder returned by the factory at offset `+0x3e8`.
+The x86 constructor sets its vtable to `0x1ba4d90`. The driver's two slots
+resolve to the target-address builder at `0x3b03e0` and the index builder at
+`0x3b18a0`. The index slot is used for a recognized jump table when target
+mode is disabled. The opcode and register names below are from the DLL's
+own x86 catalogs.
+
+The DLL initializes `icp-old-code-sequence` to enabled and
+`icp-address-relativizer` to disabled. The old sequence's scratch-register
+path applies to calls outside recognized jump tables with an empty
+method-target list. It uses R10 when available, uses R11 when R10 is
+occupied, and returns an empty rewrite when the operand set contains
+both registers. It selects `MOV64ri` for the
+default address load and `LEA64r` with the relativizer enabled. In the
+verified legacy transfer path a symbolic destination uses `CALL64pcrel32`
+or `JMP_4` for a tail call. The scratch-register form uses `CALL64r` or
+`JMP64r`.
+
+The ordinary target guard uses `JCC_1` with condition 5 to bypass a
+nonmatching address. Target-address jump-table guards use condition 4 to
+branch to a matching destination. The index builder reads `JTIndexReg`,
+requires a nonzero register, and builds a `CMP64ri32` with the original
+instruction's location and a sign-extended 32-bit case value. It calls the
+shortening method before building `JCC_1` with condition 4 and the case
+destination. An out-of-range case clears the generated result.
+
+The audit matched four builder dispatch cases, eight scratch gates, four
+register availability cases, both address loads, four transfer opcodes,
+and three target guard branches. The index probe checked both register
+choices and two destination slots across 36 accepted and 12 rejected case
+values. It checked operands before shortening and used a synthetic symbol
+expression for the destination. Whole builder sequences, shortening,
+and instruction emission still need a combined replay.
+[Guard builder audit receipt](../evidence/intel-1.0.10072.1125/icp-builders.json)
+
 ## Rebuild order
 
-1. **Recover CALL traversal.** Trace the call builder's emitted guards and
-   its jump-table target and index forms. Combine their outputs with the
-   verified CFG repair, heap, and clone cursor rules. Vary NOP path
+1. **Recover CALL traversal.** Complete the emitted guard and fallback
+   sequences, including shortening, register and memory forms, and profile
+   annotations. Combine their outputs with the verified CFG repair, heap,
+   and clone cursor rules. Vary NOP path
    length, edge order, and profile counts independently. The surviving
    checkpoint 380 vector provides a historical constraint. Its raw input
    graph is missing.

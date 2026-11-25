@@ -1,0 +1,183 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "attach_builder": {
+      "start_rva": 1282821,
+      "end_rva": 1282861,
+      "sha256": "7a0faa8e20d1bb544df35726b3d9935584019adc5a4b59983aa367b11bee13a7",
+      "instructions": 6
+    },
+    "builder_adapter": {
+      "start_rva": 3079040,
+      "end_rva": 3079065,
+      "sha256": "11d616cc57c1ab530cca3a77c78136cda7168b522735ba9c79b0b4f6cf81df3d",
+      "instructions": 7
+    },
+    "builder_factory": {
+      "start_rva": 3779616,
+      "end_rva": 3779706,
+      "sha256": "7cc5d1c3bbe18ff5ebe4d3e2828ad767894b27874b49c51e7abfb0a2f2c7b2b6",
+      "instructions": 25
+    },
+    "assign_x86_vtable": {
+      "start_rva": 3780734,
+      "end_rva": 3780753,
+      "sha256": "2d7e51744a4bda3a4065162d9119056d63c2a92e456c3fbb47e6fa70f5f12970",
+      "instructions": 4
+    },
+    "x86_opcode_catalog": {
+      "start_rva": 3006331,
+      "end_rva": 3006369,
+      "sha256": "b01536fef6ed66802e4bc3590da195d1e15d0940ba40273435786154d121f929",
+      "instructions": 8
+    },
+    "x86_register_catalog": {
+      "start_rva": 2996211,
+      "end_rva": 2996315,
+      "sha256": "d3295faefff0930046f688b43115d1ab070b5a790a8daa44d74a8714d8a8565a",
+      "instructions": 20
+    },
+    "old_sequence_default": {
+      "start_rva": 2167752,
+      "end_rva": 2167823,
+      "sha256": "b21155f1f7b0bd2fda0367a418a7dc5ace46ae86565e9dde6feddf0519ee92e9",
+      "instructions": 11
+    },
+    "relativizer_default": {
+      "start_rva": 2190312,
+      "end_rva": 2190383,
+      "sha256": "3c371a601260b71edaaa5d38b55b23dac73144ca47b24867cb129df64f493d1a",
+      "instructions": 11
+    },
+    "dispatch_to_builder": {
+      "start_rva": 3523229,
+      "end_rva": 3523419,
+      "sha256": "ebbcc5975ed953d8fa3c157a31036ab929f2a51e0d700308aab2b8e730b8d308",
+      "instructions": 41
+    },
+    "scratch_gate": {
+      "start_rva": 3867761,
+      "end_rva": 3867791,
+      "sha256": "061173b56b904d7cff739379dae442526dde0df6bd279c453bd5d75aad0cfa0d",
+      "instructions": 6
+    },
+    "scratch_tree_selection": {
+      "start_rva": 3868097,
+      "end_rva": 3868282,
+      "sha256": "a3e8248d8cf6d3e832bae0da9544934d8c7265425e50b77e347facb3190be97c",
+      "instructions": 53
+    },
+    "by_target_index_annotation": {
+      "start_rva": 3868291,
+      "end_rva": 3868339,
+      "sha256": "19710acc4c1122ef5620e322d6bc993aae8d94e871df642c4fc1fb7628c8fba0",
+      "instructions": 11
+    },
+    "legacy_load_relativized": {
+      "start_rva": 3868617,
+      "end_rva": 3868637,
+      "sha256": "e253f1187ed543c98053a5b39dc05fb908ebd757c892243acd517b655d69d891",
+      "instructions": 3
+    },
+    "legacy_load_absolute": {
+      "start_rva": 3868894,
+      "end_rva": 3868930,
+      "sha256": "4bb85a4edc36b2b7f8c6acca4a19c653be8136d06150023f965f7c94c0b418c3",
+      "instructions": 8
+    },
+    "target_branch": {
+      "start_rva": 3870996,
+      "end_rva": 3871454,
+      "sha256": "406d735f267c5c808ead34314735b28df4e470e0ba3b92116c1517ac6be0293c",
+      "instructions": 107
+    },
+    "legacy_symbol_transfer": {
+      "start_rva": 3871651,
+      "end_rva": 3871680,
+      "sha256": "a672ca50d2bbc65c87be893f1a786d45e8235dd6b79620e964f6dd6c70bc7823",
+      "instructions": 7
+    },
+    "legacy_register_transfer": {
+      "start_rva": 3871749,
+      "end_rva": 3871820,
+      "sha256": "90db3cd2bb33f3dfa2ed6ef6bcd05cfcaf2f608dd3934eb44ca4282eb9da55f1",
+      "instructions": 19
+    },
+    "index_register": {
+      "start_rva": 3872983,
+      "end_rva": 3873040,
+      "sha256": "ce92d2ee315b7e6fd97bf2d605361597a3df7355b8629636f3b48e387ed40f55",
+      "instructions": 15
+    },
+    "index_compare": {
+      "start_rva": 3873392,
+      "end_rva": 3873633,
+      "sha256": "f0dbe10ae44b1323423cdaf10970a30cc0463c8878bbf8b1655bebe2c8b06d0c",
+      "instructions": 56
+    },
+    "index_branch": {
+      "start_rva": 3873758,
+      "end_rva": 3873947,
+      "sha256": "c9ce0d6e264cd586db926f3d2ccc4b838a9f3c04e2fbd3402512d02480cac617",
+      "instructions": 50
+    },
+    "index_reject": {
+      "start_rva": 3874230,
+      "end_rva": 3874250,
+      "sha256": "92faa82912940a1ac763874cffdde79dcb40c8d5cae9bbf4ce27fbe52eb9a890",
+      "instructions": 5
+    }
+  },
+  "vtable_rva": 28986768,
+  "methods": {
+    "target": {
+      "slot": 2472,
+      "rva": 3867616
+    },
+    "index": {
+      "slot": 2480,
+      "rva": 3872928
+    },
+    "shorten": {
+      "slot": 1768,
+      "rva": 3810928
+    }
+  },
+  "opcodes": {
+    "1108": "CALL64pcrel32",
+    "1109": "CALL64r",
+    "1276": "CMP64ri32",
+    "1943": "JCC_1",
+    "1959": "JMP64r",
+    "1965": "JMP_4",
+    "2095": "LEA64r",
+    "2542": "MOV64ri"
+  },
+  "registers": {
+    "58": "RIP",
+    "121": "R10",
+    "122": "R11"
+  },
+  "defaults": {
+    "icp-old-code-sequence": true,
+    "icp-address-relativizer": false
+  },
+  "comparisons": {
+    "dispatch_modes": 4,
+    "scratch_gates": 8,
+    "scratch_choices": {
+      "r10_used=0,r11_used=0": 121,
+      "r10_used=0,r11_used=1": 121,
+      "r10_used=1,r11_used=0": 122,
+      "r10_used=1,r11_used=1": null
+    },
+    "address_load_modes": 2,
+    "legacy_transfer_modes": 4,
+    "target_branch_cases": 3,
+    "index_annotation_cases": 3,
+    "index_immediate_cases": {
+      "accepted": 36,
+      "rejected": 12
+    }
+  }
+}
