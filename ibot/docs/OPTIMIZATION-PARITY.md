@@ -1124,10 +1124,34 @@ path rejects the first group because it holds two indices. The replay
 supplies registered tables and valid successor profiles.
 [Jump-table candidate audit receipt](../evidence/intel-1.0.10072.1125/icp-jump-candidates.json)
 
+## Reconstruction 41 · Hardware branch profile attachment
+
+The attachment worker takes an already matched hardware branch record and
+appends its successors to the instruction's `CallProfile` annotation in
+record order. On first use it allocates a 152-byte annotation owner, with
+inline storage for four rows. A later visit reuses that owner and appends
+rows, growing the vector when needed.
+
+For each successor address, Intel requires an exact entry in the binary
+data map and walks the entry's symbol aliases in order. It skips an alias
+when function lookup fails or the resolved function has its exclusion byte
+set. A resolved target is written using the function's primary symbol and
+a zero address. Otherwise the worker stores the raw address and a zero
+symbol. It copies Count as an unsigned 64-bit word and sets Miss to zero
+in both paths. Duplicate rows, zero counts, and all-ones Count words are
+preserved in the annotation.
+
+The replay matched 20 first attachments and 15 appends to existing owners.
+It compared 366 rows, including 17 cases that grew past inline storage. The
+original collector consumed each resulting annotation directly in 40
+handoffs with both values of `icp-for-original-call`. The fixture supplies
+the matched branch record, lookup maps, annotation name, and prepared arena.
+[Hardware profile attachment audit receipt](../evidence/intel-1.0.10072.1125/icp-profile-attachment.json)
+
 ## Rebuild order
 
-1. **Recover CALL traversal.** Trace the creation and handoff of profile
-   annotations and emission of the function data records.
+1. **Recover CALL traversal.** Trace upstream branch-profile matching,
+   promotion's annotation edits, and emission of the function data records.
    Check branch displacement resolution after final layout.
    Combine the emitted blocks with the verified CFG repair, heap, and
    clone cursor rules. Vary NOP path

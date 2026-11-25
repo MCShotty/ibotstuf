@@ -12,7 +12,6 @@ from typing import NamedTuple
 
 import pefile
 from unicorn import UC_HOOK_CODE, UC_PROT_READ, UC_PROT_WRITE
-from unicorn.x86_const import UC_X86_REG_R8, UC_X86_REG_RAX, UC_X86_REG_RCX, UC_X86_REG_RDX
 
 from ibot.reference.promotion import TargetProfile, frequency_prefix
 from .audit_intel_icp_call_candidates import (
@@ -135,13 +134,6 @@ class JumpCandidateProbe(CallCandidateProbe):
         for i, (block, count, misses) in enumerate(EDGE_PROFILES):
             self.put(SUCCESSORS + 8 * i, "Q", block)
             self.put(PROFILES + 16 * i, "2Q", count, misses)
-
-    def copy_bytes(self, uc, address, size, data):
-        destination, source, count = (uc.reg_read(reg) for reg in (UC_X86_REG_RCX, UC_X86_REG_RDX, UC_X86_REG_R8))
-        assert count < 0x800
-        if count:
-            uc.mem_write(destination, bytes(uc.mem_read(source, count)))
-        uc.reg_write(UC_X86_REG_RAX, destination)
 
     def candidates(self):
         result = []

@@ -151,17 +151,27 @@ class CallCandidateProbe:
 
     def allocate(self, uc, address, size, data):
         length = uc.reg_read(UC_X86_REG_RCX)
+        uc.reg_write(UC_X86_REG_RAX, self.reserve(length))
+
+    def reserve(self, length):
         pointer = self.cursor
         assert 0 < length < 0x8000 and pointer + length < HEAP + HEAP_CAPACITY
         self.cursor = (pointer + length + 15) & -16
         self.allocations[pointer] = length
-        uc.mem_write(pointer, bytes(length))
-        uc.reg_write(UC_X86_REG_RAX, pointer)
+        self.machine.mem_write(pointer, bytes(length))
+        return pointer
 
     def release(self, uc, address, size, data):
         address = uc.reg_read(UC_X86_REG_RCX)
         if address:
             del self.allocations[address]
+
+    def copy_bytes(self, uc, address, size, data):
+        destination, source, count = (uc.reg_read(reg) for reg in (UC_X86_REG_RCX, UC_X86_REG_RDX, UC_X86_REG_R8))
+        assert count < 0x8000
+        if count:
+            uc.mem_write(destination, bytes(uc.mem_read(source, count)))
+        uc.reg_write(UC_X86_REG_RAX, destination)
 
     def lock(self, uc, address, size, data):
         assert not self.locked and uc.reg_read(UC_X86_REG_RCX) == BUILDER + 0x198
