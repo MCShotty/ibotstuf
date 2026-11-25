@@ -1,6 +1,7 @@
 """Opcode selection for the Intel x86 instruction shortener."""
 
 from collections.abc import Mapping, Sequence
+from typing import NamedTuple
 
 
 SHORT_BRANCH_OPCODES = {
@@ -11,6 +12,13 @@ SHORT_BRANCH_OPCODES = {
 }
 IMMEDIATE = 2
 ANNOTATION_MARKER = 6
+
+
+class Instruction(NamedTuple):
+    opcode: str
+    flags: int
+    location: int
+    operands: tuple[tuple[int, int], ...]
 
 
 def last_prime_operand(operands: Sequence[tuple[int, int]]) -> tuple[int, int] | None:

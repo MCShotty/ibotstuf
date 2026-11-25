@@ -13,7 +13,8 @@ import pefile
 from unicorn import UC_PROT_EXEC, UC_PROT_READ, UC_PROT_WRITE
 from unicorn.x86_const import UC_X86_REG_RCX, UC_X86_REG_RDX
 
-from ibot.reference.wait_instructions import Instruction, replace_first_tpause
+from ibot.reference.wait_instructions import replace_first_tpause
+from ibot.reference.x86_shortening import Instruction
 from .audit_intel_icp_aggressive_index import ADD64rr, EAX, ECX, RAX, RCX, RDX
 from .audit_intel_icp_index_fetch import IndexFetchProbe, RANGES as VECTOR_RANGES
 from .audit_intel_icp_index_vector import HEAP, IMMEDIATE, MARKER, REGISTER

@@ -1,13 +1,6 @@
 """The original TPAUSE replacement on decoded x86 basic blocks."""
 
-from typing import NamedTuple
-
-
-class Instruction(NamedTuple):
-    opcode: str
-    flags: int
-    location: int
-    operands: tuple[tuple[int, int], ...]
+from .x86_shortening import Instruction
 
 
 def replace_first_tpause(block: tuple[Instruction, ...]) -> tuple[Instruction, ...]:

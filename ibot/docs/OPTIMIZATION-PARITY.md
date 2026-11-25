@@ -1707,6 +1707,24 @@ worker, instruction vector mutation, and byte encoder run in the
 replay.
 [TPAUSE model](../reference/wait_instructions.py) · [TPAUSE audit receipt](../evidence/intel-1.0.10072.1125/tpause.json)
 
+## Reconstruction 68 · Applying a lowered misprediction region
+
+The rewrite worker removes the region head's old outgoing edges and
+the corresponding predecessor entries. It removes the last non-pseudo
+instruction when the x86 descriptor identifies a conditional branch.
+It then appends the lowered instructions in order and preserves their
+operands, flags, and source locations. It leaves one edge to the
+region exit. The edge carries the head's execution count and zero
+misses. An unknown head count becomes zero on that edge.
+
+All 2,400 native replays matched the model. They included 960 branch
+removals, 6,000 copied instructions, and 480 unknown-count cases.
+The replay checked both sides of the predecessor and successor
+updates, including an exit that was also an old successor. The
+fixtures supply the region boundaries and the lowered instruction
+sequence.
+[Misprediction rewrite model](../reference/mispredict.py) · [Misprediction rewrite audit receipt](../evidence/intel-1.0.10072.1125/mispredict-rewrite.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the

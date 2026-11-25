@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from typing import NamedTuple
 
 from .control_flow import UNKNOWN_COUNT
+from .x86_shortening import Instruction
 
 
 @dataclass(frozen=True)
@@ -27,6 +28,12 @@ class RegionDecision(NamedTuple):
     next_region: int
     mark_function: bool
     rewrite: bool
+
+
+class RegionRewrite(NamedTuple):
+    instructions: tuple[Instruction, ...]
+    count: int
+    misses: int
 
 
 def function_is_eligible(translatable: bool, state: int, excluded: bool, converted_functions: int,
@@ -61,3 +68,11 @@ def region_decision(ready: bool, regions_seen: int,
         return RegionDecision(regions_seen, False, False)
     selected = regions_seen >= options.region_start
     return RegionDecision((regions_seen + 1) & MASK32, selected, selected and not options.dry_run)
+
+
+def rewrite_region_head(instructions: tuple[Instruction, ...], lowered: tuple[Instruction, ...],
+                        terminal_branch: int | None, count: int) -> RegionRewrite:
+    """Install an already lowered region and carry its head count onto the exit edge."""
+    if terminal_branch is not None:
+        instructions = instructions[:terminal_branch] + instructions[terminal_branch + 1:]
+    return RegionRewrite(instructions + lowered, 0 if count == UNKNOWN_COUNT else count, 0)
