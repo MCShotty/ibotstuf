@@ -861,10 +861,35 @@ seven-word register mask. Call-specific transfer, alias cache
 construction, and solver convergence remain open.
 [Liveness transfer audit receipt](../evidence/intel-1.0.10072.1125/icp-live-transfer.json)
 
+## Reconstruction 30 · Call liveness without a callee summary
+
+The register-analysis constructor derives its unknown-call policy from
+`assume-abi`. With the default setting, a call without a callee summary
+removes the return-register aliases from its live-out set. With
+`assume-abi` enabled, it keeps only the preserved-register aliases
+that survive that removal.
+
+Both settings then add the return-register aliases and the aliases of
+RSI, RDI, RDX, RCX, R8, and R9 as call inputs. The instruction's own
+operands and implicit uses are added as well. `CALL64` reads RSP and
+SSP, and a register-indirect call or tail call reads its target
+register. An ordinary call or unconditional tail call clears EFLAGS
+from the generated uses. A conditional tail call keeps the flags
+read by its branch. In the ordinary-call example, EFLAGS from
+live-out survives with the default setting and is killed with
+`assume-abi` enabled.
+
+The replay executed the original constructor and transfer in 120
+cases covering direct, indirect, and conditional forms. It supplied
+synthetic alias caches and live-out masks and omitted the call graph
+to exercise the unknown-callee path. The handling of available
+callee summaries remains open.
+[Call liveness audit receipt](../evidence/intel-1.0.10072.1125/icp-live-calls.json)
+
 ## Rebuild order
 
-1. **Recover CALL traversal.** Trace call-specific liveness transfer,
-   solver convergence, the handoff of profile annotations, and
+1. **Recover CALL traversal.** Trace liveness with available callee
+   summaries, solver convergence, the handoff of profile annotations, and
    emission of the function data records.
    Check branch displacement resolution after final layout.
    Combine the emitted blocks with the verified CFG repair, heap, and

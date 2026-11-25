@@ -145,8 +145,8 @@ class LiveTransferProbe(IndexHandoffProbe):
         self.put(address + 0x40, "I", REGISTER_COUNT)
         self.put(buffer, f"{WORD_COUNT}Q", *words(mask))
 
-    def seed_aliases(self, expand):
-        registers = sorted({EAX, ECX, EFLAGS, 0x3D, *RETURN_ROOTS, *PRESERVED_ROOTS})
+    def seed_aliases(self, expand, extra_registers=()):
+        registers = sorted({EAX, ECX, EFLAGS, 0x3D, *RETURN_ROOTS, *PRESERVED_ROOTS, *extra_registers})
         self.use_aliases = {reg: {reg} for reg in registers}
         self.def_aliases = {reg: {reg} for reg in registers}
         if expand:
