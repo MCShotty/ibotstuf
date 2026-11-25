@@ -1725,6 +1725,23 @@ fixtures supply the region boundaries and the lowered instruction
 sequence.
 [Misprediction rewrite model](../reference/mispredict.py) · [Misprediction rewrite audit receipt](../evidence/intel-1.0.10072.1125/mispredict-rewrite.json)
 
+## Reconstruction 69 · Conditional-region entry and arm order
+
+Intel takes the region exit from the branch head's immediate
+postdominator. A successor already at that exit becomes a direct
+edge. Intel checks the other successor blocks in second-to-first order,
+then follows each accepted path in the same order. A failed check
+records a negative result for the head. A successful result also
+records the original x86 branch condition.
+
+The original entry, block scan, and cache code matched 3,072 replays.
+The fixtures included cached decisions, already-seen heads, absent
+exits, and both branch orientations. Intel attached 40 direct exit
+edges, including two links when both successors target the exit.
+The replay supplies the postdominator records and the outcomes of
+instruction suitability and recursive path workers.
+[Misprediction region model](../reference/mispredict.py) · [Region entry audit receipt](../evidence/intel-1.0.10072.1125/mispredict-region-entry.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the

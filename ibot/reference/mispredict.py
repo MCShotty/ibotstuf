@@ -36,6 +36,14 @@ class RegionRewrite(NamedTuple):
     misses: int
 
 
+class RegionEntry(NamedTuple):
+    admitted: bool
+    assessed: bool
+    block_checks: tuple[int, ...]
+    path_checks: tuple[int, ...]
+    direct_edges: tuple[bool, ...]
+
+
 def function_is_eligible(translatable: bool, state: int, excluded: bool, converted_functions: int,
                          options: MispredictOptions = DEFAULT_OPTIONS) -> bool:
     return bool(translatable and state == 2 and not excluded
@@ -56,6 +64,31 @@ def branch_is_eligible(successors: int, conditional: bool, execution_count: int,
 
 def region_fits(instructions: int, blocks: int, options: MispredictOptions = DEFAULT_OPTIONS) -> bool:
     return instructions <= options.max_region_instructions and blocks <= options.max_region_blocks
+
+
+def assess_region_entry(conditional: bool, successors: tuple[int, ...], exit_block: int | None,
+                        cached: bool | None, seen: bool, unsuitable_blocks: frozenset[int],
+                        failed_paths: frozenset[int]) -> RegionEntry:
+    if cached is False or not conditional or len(successors) != 2 or exit_block is None:
+        return RegionEntry(False, False, (), (), ())
+    if cached is True:
+        return RegionEntry(True, False, (), (), ())
+    if seen:
+        return RegionEntry(False, False, (), (), ())
+    block_checks = []
+    for successor in reversed(successors):
+        if successor == exit_block:
+            continue
+        block_checks.append(successor)
+        if successor in unsuitable_blocks:
+            return RegionEntry(False, True, tuple(block_checks), (), ())
+    path_checks = []
+    for successor in block_checks:
+        path_checks.append(successor)
+        if successor in failed_paths:
+            return RegionEntry(False, True, tuple(block_checks), tuple(path_checks), ())
+    return RegionEntry(True, True, tuple(block_checks), tuple(path_checks),
+                       tuple(successor == exit_block for successor in successors))
 
 
 def stack_fits(stack_instructions: int, options: MispredictOptions = DEFAULT_OPTIONS) -> bool:
