@@ -1,6 +1,6 @@
 """Admission rules for Intel's profile-guided conditional branch conversion."""
 
-from collections.abc import Collection, Mapping
+from collections.abc import Collection, Iterator, Mapping
 from dataclasses import dataclass
 from typing import NamedTuple
 
@@ -27,6 +27,7 @@ CONVERSION_STAGES = (
     "LegalityCheck", "LinearizeRegion", "ConvertSimpleMOV", "SanitizeLoadStore", "RestoreRegisters",
     "AddComputeEFLAGS", "SpillAndRestoreEFLAGS", "OffsetStackRef", "MoveStackPointer",
 )
+SIMPLE_REGISTER_MOVES = frozenset(("MOV8rr", "MOV16rr", "MOV32rr", "MOV64rr"))
 
 
 class RegionDecision(NamedTuple):
@@ -72,6 +73,11 @@ class BranchPredicate(NamedTuple):
     operator: str
     source: int | None = None
     terms: tuple["BranchPredicate", ...] = ()
+
+
+class RegisterMove(NamedTuple):
+    source: int
+    destination: int
 
 
 def function_is_eligible(translatable: bool, state: int, excluded: bool, converted_functions: int,
@@ -259,26 +265,33 @@ def conversion_stage_order(results: tuple[bool, ...], previously_ready: bool = F
     return CONVERSION_STAGES[:failure + 1], previously_ready
 
 
-def region_flags_are_legal(head: int, exit_block: int, links: tuple[tuple[int, int, int], ...],
-                           live_registers: Mapping[int, frozenset[int]], flags_aliases: frozenset[int],
-                           *, include_endpoints: bool = False) -> tuple[bool, tuple[int, ...]]:
-    """Check live-in flags in first-arm-first depth order."""
+def walk_region(head: int, exit_block: int, links: tuple[tuple[int, int, int], ...]) -> Iterator[int]:
+    """Visit a region in first-arm-first depth order without following its exit."""
     first = {parent: target for parent, slot, target in links if slot == 0}
     second = {parent: target for parent, slot, target in links if slot == 1}
-    pending, visited, checked = [head], set(), []
+    pending, visited = [head], set()
     while pending:
         current = pending.pop()
         visited.add(current)
-        if include_endpoints or current not in (head, exit_block):
-            checked.append(current)
-            if flags_aliases & live_registers[current]:
-                return False, tuple(checked)
+        yield current
         if current == exit_block:
             continue
         if current in second and second[current] not in visited:
             pending.append(second[current])
         if current in first and first[current] not in visited:
             pending.append(first[current])
+
+
+def region_flags_are_legal(head: int, exit_block: int, links: tuple[tuple[int, int, int], ...],
+                           live_registers: Mapping[int, frozenset[int]], flags_aliases: frozenset[int],
+                           *, include_endpoints: bool = False) -> tuple[bool, tuple[int, ...]]:
+    """Check live-in flags in first-arm-first depth order."""
+    checked = []
+    for current in walk_region(head, exit_block, links):
+        if include_endpoints or current not in (head, exit_block):
+            checked.append(current)
+            if flags_aliases & live_registers[current]:
+                return False, tuple(checked)
     return True, tuple(checked)
 
 
@@ -342,6 +355,14 @@ def linear_region_predicates(
         else:
             predicates[current] = previous
     return True, tuple(predicates.items())
+
+
+def simple_register_move(row: Instruction) -> RegisterMove | None:
+    if row.opcode in SIMPLE_REGISTER_MOVES:
+        return RegisterMove(row.operands[1][1] & 0xFFFF, row.operands[0][1] & 0xFFFF)
+    if row.opcode in ("LEAVE", "LEAVE64"):
+        return RegisterMove(0x34, 0x3D)  # RBP to RSP in Intel's register table.
+    return None
 
 
 def region_decision(ready: bool, regions_seen: int,

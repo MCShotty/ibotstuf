@@ -77,14 +77,7 @@ class PredicateProbe(LinearizationProbe):
     def __init__(self, image):
         super().__init__(image)
         self.machine.hook_del(self.predicate_hook)
-        inherited = {"synthesize_ordered_node_predicates", "synthesize_single_node_predicate",
-                     "combine_with_conjunction", "append_flattened_clones", "move_expression_vector",
-                     "destroy_owned_vector_tail", "append_owned_entry", "move_owned_entries", "allocate_vector_storage"}
-        new_code = tuple(span for name, span in RANGES.items() if name not in inherited)
-        map_ranges(self.machine, image, new_code, UC_PROT_READ | UC_PROT_EXEC)
-        for name in inherited:
-            start, end = RANGES[name]
-            self.machine.mem_write(start, read_rva(image, start, end - start))
+        map_ranges(self.machine, image, tuple(RANGES.values()), UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
         map_ranges(self.machine, image, tuple((table, table + 24) for table, _ in VTABLES.values()), UC_PROT_READ)
         for table, methods in VTABLES.values():
             self.put(table, "3Q", *methods)

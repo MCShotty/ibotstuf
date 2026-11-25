@@ -1849,6 +1849,22 @@ storage growth. The fixtures supply the region members, boundary nodes,
 and operands for the standalone conjunction cases.
 [Branch predicate model](../reference/mispredict.py) · [Branch predicate audit receipt](../evidence/intel-1.0.10072.1125/mispredict-predicates.json)
 
+## Reconstruction 76 · Simple register-move conversion
+
+`ConvertSimpleMOV` replaces the staged records for `MOV8rr`, `MOV16rr`,
+`MOV32rr`, and `MOV64rr` with source and destination register records.
+It also records `LEAVE` and `LEAVE64` as `RBP` to `RSP` at this stage.
+The original instruction bytes and operand data remain available in the
+decoded block. The default wrapper skips the region head and exit.
+
+The native classifier matched all 19,817 opcode entries and 96 additional
+operand cases. Intel's region builder, linearizer, block preparer, and
+move conversion ran together on 200 graphs. The replay matched 1,848
+replacements among 3,584 staged records. A second pass preserved the
+existing move records. The fixtures supply decoded instructions and
+region inputs. Subsequent stages consume the register records.
+[Simple move model](../reference/mispredict.py) · [Register-move audit receipt](../evidence/intel-1.0.10072.1125/mispredict-simple-moves.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the

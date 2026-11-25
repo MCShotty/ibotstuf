@@ -133,8 +133,11 @@ def observe_sites(path, image):
     return dict(ranges=ranges, data=data, methods=methods, option=dict(name=option, default=True))
 
 
-def map_ranges(machine, image, ranges, protection):
+def map_ranges(machine, image, ranges, protection, *, reuse_pages=False):
     pages = {page for start, end in ranges for page in range(start & -0x1000, end, 0x1000)}
+    if reuse_pages:
+        mapped = {page for start, end, _ in machine.mem_regions() for page in range(start, end + 1, 0x1000)}
+        pages.difference_update(mapped)
     for page in sorted(pages):
         machine.mem_map(page, 0x1000, protection)
     for start, end in ranges:

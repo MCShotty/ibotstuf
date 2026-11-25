@@ -21,7 +21,7 @@ from .audit_intel_mispredict_region_entry import OWNER, block, node
 from .audit_intel_mispredict_rewrite import CONTEXT
 from .audit_intel_pass_dispatch import REFERENCE_SHA256, observe_instruction_ranges, read_rva
 from .audit_intel_x86_register_aliases import decode_aliases
-from .audit_intel_x86_shortening import BUILDER, VTABLE
+from .audit_intel_x86_shortening import BUILDER, VTABLE, map_ranges
 
 
 LEGALITY, CHECK, LOOKUP, FILL = 0x8622F0, 0x863460, 0x35D8E0, 0x172CE00
@@ -72,13 +72,7 @@ def observe(path, image):
 class LegalityProbe(NestedRegionProbe):
     def __init__(self, image):
         super().__init__(image)
-        mapped = {page for start, end, _ in self.machine.mem_regions() for page in range(start, end + 1, 0x1000)}
-        for start, end in RANGES.values():
-            for page in range(start & -0x1000, end, 0x1000):
-                if page not in mapped:
-                    self.machine.mem_map(page, 0x1000, UC_PROT_READ | UC_PROT_EXEC)
-                    mapped.add(page)
-            self.machine.mem_write(start, read_rva(image, start, end - start))
+        map_ranges(self.machine, image, tuple(RANGES.values()), UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
         self.machine.mem_map(REGION, 0x2000, UC_PROT_READ | UC_PROT_WRITE)
         self.machine.mem_write(FILL, b"\xc3")
         self.machine.hook_add(UC_HOOK_CODE, self.fill, begin=FILL, end=FILL)
