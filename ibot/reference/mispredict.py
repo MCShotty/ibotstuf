@@ -419,14 +419,29 @@ def scratch_spill_records(register: int, register_name: str) -> tuple[ScratchSpi
     return ScratchSpill(register, False, slot), ScratchSpill(register, True, slot)
 
 
+def widest_register_alias(register: int, aliases: Mapping[int, frozenset[int]], widths: tuple[int, ...]) -> int:
+    widest = max(sorted(aliases[register]), key=widths.__getitem__)
+    return widest if widths[widest] else register
+
+
 def region_spill_exclusions(operands: Collection[int], aliases: Mapping[int, frozenset[int]],
                             widths: tuple[int, ...], frame_register: int) -> frozenset[int]:
     touched = set().union(*(aliases[register] for register in operands))
-    excluded = {frame_register}
-    for register in touched - {0}:
-        widest = max(sorted(aliases[register]), key=widths.__getitem__)
-        excluded.add(widest if widths[widest] else register)
-    return frozenset(excluded)
+    return frozenset((frame_register, *(widest_register_alias(register, aliases, widths) for register in touched - {0})))
+
+
+def region_restore_candidates(
+    defined: Collection[int], spill_candidates: frozenset[int], aliases: Mapping[int, frozenset[int]],
+    widths: tuple[int, ...], successor_liveness: Collection[frozenset[int]] | None,
+) -> tuple[tuple[int, int], ...]:
+    candidates = set().union(*(aliases[register] for register in spill_candidates))
+    dead = TEMPORARY_GPR_CANDIDATES - set().union(*successor_liveness) if successor_liveness is not None else set()
+    result = []
+    for register in sorted(candidates.intersection(defined)):
+        widest = widest_register_alias(register, aliases, widths)
+        if widest not in dead:
+            result.append((register, widest))
+    return tuple(result)
 
 
 def region_decision(ready: bool, regions_seen: int,

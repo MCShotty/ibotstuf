@@ -1934,6 +1934,22 @@ shared spill slot for the two memory operations in each accepted region.
 The fixtures supply decoded code, live masks, and the candidate pool.
 [Spill exclusion model](../reference/mispredict.py) · [Native composition receipt](../evidence/intel-1.0.10072.1125/mispredict-spill-exclusions.json)
 
+## Reconstruction 81 · Register-restore candidates
+
+`RestoreRegisters` reads explicit and implicit register writes from the
+original and copied instruction records. It intersects those writes with
+the spill candidates' aliases, then resolves each surviving register to
+its widest alias. The liveness check omits registers that are dead at
+the relevant successors. It skips that successor check when the source
+block dominates the successor. Typed simple-move records go through a
+different part of the pipeline.
+
+The native scan matched 4,860 fixtures, 8,640 instruction records,
+4,766 selected writes, and 6,912 successor liveness reads. The fixtures
+supply the dominance tree and cached live masks. The replay captures
+the original decisions at the handoff to restore-record construction.
+[Restore candidate model](../reference/mispredict.py) · [Candidate selection audit receipt](../evidence/intel-1.0.10072.1125/mispredict-restore-candidates.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the
