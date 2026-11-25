@@ -1,0 +1,55 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "normalizer_entry": {
+      "start_rva": 3342416,
+      "end_rva": 3342636,
+      "sha256": "9d5e3b7b7fed28fb999124ce75bdfd3c074a46d4084b323e4fc674458df33957",
+      "instructions": 48
+    },
+    "worker_callback": {
+      "start_rva": 3352192,
+      "end_rva": 3352201,
+      "sha256": "ecc5851339cce1f6ac9cf7838e6003c5163de79d5e3187864c7b9319fbafe974",
+      "instructions": 2
+    },
+    "worker": {
+      "start_rva": 3341952,
+      "end_rva": 3342403,
+      "sha256": "852e3ad9e6ed3e096ddb740e59a451818d9c7cc721a2eae9c6880f8d3b53a061",
+      "instructions": 123
+    },
+    "successor_replacement": {
+      "start_rva": 2902016,
+      "end_rva": 2902246,
+      "sha256": "986c23d7432c95afe8d0eeb20050f3c12bbf87af1961af50fd5d5c15bc5d72d3",
+      "instructions": 65
+    },
+    "repair_duplicate_gate": {
+      "start_rva": 2782071,
+      "end_rva": 2782326,
+      "sha256": "d98774cfb59f94e6d3580ad46c501aaf70e14868c767d4cccceed2d3858c9beb",
+      "instructions": 57
+    },
+    "collapse_duplicate_successors": {
+      "start_rva": 2903088,
+      "end_rva": 2903442,
+      "sha256": "437caf1e60fdb603ad9384004c4fc52976fbdda8d6f63e130dd4c79f514ef1e6",
+      "instructions": 93
+    }
+  },
+  "normalizer": {
+    "callback_vtable_rva": 28762976,
+    "instruction_vector_emptiness_check_rva": 3342039,
+    "preserves_forwarded_profile_pair": true,
+    "duplicates_branch_repair_call_rva": 3342364
+  },
+  "repair": {
+    "dynamic_guard_rva": 2782120,
+    "dynamic_branch_log": "IBOT-INFO: unable to remove redundant dynamic branch in ",
+    "ordinary_collapse_rva": 2903088,
+    "unknown_count": 18446744073709551615,
+    "known_count_addition_bits": 64,
+    "merged_miss": 0
+  }
+}

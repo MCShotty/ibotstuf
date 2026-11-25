@@ -9,11 +9,11 @@ series of local reconstruction milestones.
 ## Reconstruction 1 · Control flow
 
 Checkpoint 380 recorded 28 late empty-block removals and 28 edge forwards.
-It also recorded a case in which normalizing NOP-only block 13 changed
-CALL visitation from `15, 4, 22` to `22, 4, 15`. Deleting a NOP-only block
-from a fixed ordered list leaves the remaining CALL sites in the same order.
-The recorded change therefore requires an explanation in traversal, scheduling,
-or another ordering step.
+Its MOV control retained block 13 through early normalization and visited calls
+in order `15, 4, 22`. The NOP input dropped block 13 and visited calls in order
+`22, 4, 15`. The two orders are observations on separate inputs after early
+normalization. Deleting an empty block from a fixed ordered list preserves
+the order of the remaining call sites.
 
 The [offline normalization model](../reference/control_flow.py) forwards
 acyclic chains of empty or NOP-only blocks in a decoded CFG. It preserves
@@ -63,6 +63,29 @@ has its own earlier call site. Future test cases should therefore capture
 NOP removal, early normalization, and indirect call promotion separately
 before comparing the inliner's CALL visits. The default option values and
 the inliner's internal visitation order remain open.
+
+## Reconstruction 3 · Historical audit and branch repair
+
+The review indexed 240 task turns and recovered eight original research
+chapters covering competing-call scheduling, exception metadata, layout,
+branch repair, vector lowering, LBR integration, and prefetch.
+Checkpoint 380's original report and verifier receipts are preserved.
+The earlier summary's before and after labels now reflect the MOV and NOP
+input controls. [Historical review](HISTORICAL-REVIEW.md)
+
+On Intel build `1.0.10072.1125`, the normalizer checks for an empty
+instruction vector and preserves both profile words when forwarding an
+edge. When it finds two equal successors or rewires an incoming edge,
+it invokes branch repair. The ordinary duplicate-collapse path stores
+one successor, adds known counts as 64-bit words, carries forward the
+all-ones unknown-count sentinel if either count is unknown, and sets
+the merged miss count to zero. The dynamic-branch guard can retain a
+duplicate. GNU objdump and Capstone agreed on all 388 instructions across
+the six selected ranges. [CFG repair audit](../evidence/intel-1.0.10072.1125/cfg-repair.json)
+
+The offline model still handles NOP blocks in its forwarding pass and
+preserves duplicate edges. Reproducing Intel's behavior requires a
+separate NOP removal stage and guarded branch repair with both profile words.
 
 ## Rebuild order
 

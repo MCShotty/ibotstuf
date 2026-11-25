@@ -68,17 +68,19 @@ def pass_table(pe, relocations, rva):
 
 
 def original_instruction_check(path, image_base, instructions):
+    first = instructions[0].address
+    last = instructions[-1].address + instructions[-1].size
     args = [
         "objdump", "-d", "--insn-width=16",
-        f"--start-address={image_base + DISPATCH_START:#x}",
-        f"--stop-address={image_base + DISPATCH_END:#x}", str(path),
+        f"--start-address={image_base + first:#x}",
+        f"--stop-address={image_base + last:#x}", str(path),
     ]
     listing = subprocess.check_output(args, text=True)
     fields = re.findall(r"(?m)^\s*([0-9a-f]+):\s*((?:[a-f0-9]{2} )+)", listing)
     observed = [(int(address, 16) - image_base, bytes.fromhex(raw)) for address, raw in fields]
     expected = [(inst.address, bytes(inst.bytes)) for inst in instructions]
     if observed != expected:
-        raise ValueError("GNU objdump and Capstone disagree on dispatcher instruction spans")
+        raise ValueError(f"GNU objdump and Capstone disagree at RVA {first:#x}")
     return len(observed)
 
 

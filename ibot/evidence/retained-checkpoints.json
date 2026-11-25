@@ -29,11 +29,20 @@
       "original_audit_sha256": "8c31fb2e61072bd7892d38011f7d71d1633606274e6f420191d0497a26113ee2",
       "complete_original_main_emitter_observations": 8,
       "nop_only_block": 13,
-      "call_visit_order_before": [15, 4, 22],
-      "call_visit_order_after": [22, 4, 15],
+      "mov_control": {
+        "blocks_after_early_normalization": [0, 13, 15, 22],
+        "call_visit_order": [15, 4, 22]
+      },
+      "nop_input": {
+        "blocks_after_early_normalization": [0, 15, 22],
+        "call_visit_order": [22, 4, 15]
+      },
+      "original_order_predictions_matched": 8,
+      "initial_numeric_call_vectors_mismatched": 12,
+      "later_frozen_numeric_call_vectors_matched": 12,
       "late_empty_block_removals": 28,
       "late_edge_forwards": 28,
-      "source_graph_available": false
+      "complete_native_stage_graphs_available": false
     }
   ],
   "last_original_root_manifest_sha256": "f798e3023078e68bccfe98e6630986d593cd7b8cc7a7b4f1d67582b64a571bff"

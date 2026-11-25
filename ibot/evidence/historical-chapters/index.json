@@ -1,0 +1,80 @@
+{
+  "source": "Recorded complete chapter additions and selected original verifier receipts",
+  "indexed_thread_turns": 240,
+  "previous_era_turns": 234,
+  "observed_historical_chapter_paths": 78,
+  "earlier_history_incomplete": true,
+  "chapters": {
+    "BRANCH-EDGES-20261031.md": {
+      "source_turn": "01a191b3-882a-73a5-a4ca-dd86ac76c71a",
+      "source_item": "exec-6a56e7cd-bbc3-42f5-b6a8-9338fd703e7d",
+      "original_path": "/workspace/ibot/docs/BRANCH-EDGES-20261031.md",
+      "recorded_text_sha256": "38c66fed20cdd0652b34fb191abbb9ef7dcf5b7a4790b34d5ecd85854a77e776",
+      "bytes": 5403
+    },
+    "CDSORT-20261031.md": {
+      "source_turn": "01a190bf-ffc1-76a9-8673-45069fb32507",
+      "source_item": "exec-48d1fbbd-3b37-49c8-9d96-ee1f42f4c302",
+      "original_path": "/workspace/ibot/docs/CDSORT-20261031.md",
+      "recorded_text_sha256": "5e058929dd3ea416355cd7253e754650387f8262bdef8c5bc25eb8b1c72ccba5",
+      "bytes": 10002
+    },
+    "COMPETING-INLINE-FRONTIER-20261030.md": {
+      "source_turn": "01a18c1d-1b24-7299-a28a-e4b08679e4f3",
+      "source_item": "exec-8422e857-0e46-4ed9-aa3b-9b82686c6566",
+      "original_path": "/workspace/ibot/docs/COMPETING-INLINE-FRONTIER-20261030.md",
+      "recorded_text_sha256": "68d7f6f56ac3ba75959e23bdc3113ce0b4be4600019c7862aa959c602150d918",
+      "bytes": 6352
+    },
+    "NATIVE-LBR-V3-20261108.md": {
+      "source_turn": "01a1ba39-fcfd-7542-aaf8-499dc2021555",
+      "source_item": "exec-1656da46-0e43-43d1-8e5f-c0f94055aca0",
+      "original_path": "/workspace/ibot/docs/NATIVE-LBR-V3-20261108.md",
+      "recorded_text_sha256": "c24f48b660dc5fefa54530b84ccd6ec48ab79013619b20f783f21b3bbf7f3f02",
+      "bytes": 7458
+    },
+    "PREFETCH-SCHEDULING-20261108.md": {
+      "source_turn": "01a1ba94-28bd-7291-b002-ac0c14944d2e",
+      "source_item": "exec-80db466a-44aa-4e21-9210-44964d6f5271",
+      "original_path": "/workspace/ibot/docs/PREFETCH-SCHEDULING-20261108.md",
+      "recorded_text_sha256": "7c24af1315977dacd439a02e21f059b69d92bfcb1b2e8c74de4823d865c5f618",
+      "bytes": 5208
+    },
+    "TYPED-FH4-EMISSION-20261030.md": {
+      "source_turn": "01a18c84-de1b-7640-8fa3-d754ad53fde4",
+      "source_item": "exec-74a6ebe6-35f1-4eb0-95ad-3cc245b1dc9e",
+      "original_path": "/workspace/ibot/docs/TYPED-FH4-EMISSION-20261030.md",
+      "recorded_text_sha256": "390b91133c32b3939635df153b29cd728da5298d53bb3a87d49a689c10168b48",
+      "bytes": 3903
+    },
+    "VECTOR-FINAL-BRANCHES-20261107.md": {
+      "source_turn": "01a1b5ff-edd4-7073-9c9f-9006ef9fa9a0",
+      "source_item": "exec-2088c5ba-07e4-414e-ac1a-52ad320f2c61",
+      "original_path": "/workspace/ibot/docs/VECTOR-FINAL-BRANCHES-20261107.md",
+      "recorded_text_sha256": "9579b0d664d9e0d999cc56a71c093c784a9c762f4234666e4b6dd2950d1fe348",
+      "bytes": 6347
+    },
+    "NORMALIZED-INLINE-STAGES-20261108.md": {
+      "source_turn": "01a1baaa-9d7c-768c-820a-5b8e4e365361",
+      "source_item": "exec-d6bbcfe2-195c-4cde-879a-23615cfc6a51",
+      "original_path": "/workspace/ibot/docs/NORMALIZED-INLINE-STAGES-20261108.md",
+      "recorded_text_sha256": "25976f24656e961ee086a668882ed2a9bd25ec9dd2da0f05ae8e1f4104fcb0af",
+      "bytes": 5463
+    }
+  },
+  "checkpoint_380": {
+    "source_turn": "01a1baaa-9d7c-768c-820a-5b8e4e365361",
+    "canonical_audit_receipt": {
+      "source_item": "exec-e71ce94e-8a26-40cc-8ad3-6d8632d2747d",
+      "reported_sha256": "8c31fb2e61072bd7892d38011f7d71d1633606274e6f420191d0497a26113ee2"
+    },
+    "root_manifest_receipt": {
+      "status": "passed",
+      "manifest_sha256": "f798e3023078e68bccfe98e6630986d593cd7b8cc7a7b4f1d67582b64a571bff",
+      "checked_entries": 196141,
+      "unique_file_identities": 132751,
+      "elapsed_seconds": 39.01209776200267,
+      "source_item": "exec-6404586c-70e0-4032-9772-0e131ae267e3"
+    }
+  }
+}
