@@ -1148,10 +1148,33 @@ handoffs with both values of `icp-for-original-call`. The fixture supplies
 the matched branch record, lookup maps, annotation name, and prepared arena.
 [Hardware profile attachment audit receipt](../evidence/intel-1.0.10072.1125/icp-profile-attachment.json)
 
+## Reconstruction 42 · New promotion blocks and annotation cleanup
+
+After placing the first builder record into the source block, Intel
+allocates one CFG block for each subsequent record in builder order. It
+registers the block label in the function, records the supplied source
+offset, and initializes its Count to unknown. As it copies instructions,
+it counts pseudos using the x86 instruction descriptors.
+
+Before copying, the worker erases the `CallProfile` operand from each
+instruction classified as a call or annotated tail call. This includes
+the indirect fallback when it is a call. A plain indirect jump retains
+its annotations. The removal leaves the annotation marker, other typed
+operands, and the shared profile payload intact. It looks up the name
+first and skips removal when the name is absent.
+
+The replay ran the native block allocation, label insertion, call and
+pseudo classification, annotation removal, and vector copy. It matched
+64 blocks and 40 removed annotations across 32 cases, including empty
+blocks, both vector growth paths, and a profile owner produced by
+Reconstruction 41. The fixture supplies the labeled builder records.
+[Block materialization audit receipt](../evidence/intel-1.0.10072.1125/icp-block-materialization.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Trace upstream branch-profile matching,
-   promotion's annotation edits, and emission of the function data records.
+   the remaining source-block edits, and emission of the function data
+   records.
    Check branch displacement resolution after final layout.
    Combine the emitted blocks with the verified CFG repair, heap, and
    clone cursor rules. Vary NOP path
