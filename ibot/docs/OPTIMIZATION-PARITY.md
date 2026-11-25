@@ -789,11 +789,33 @@ edits, descriptor checks, and typed annotation writes executed in the
 original code.
 [Jump-table annotation audit receipt](../evidence/intel-1.0.10072.1125/icp-jump-annotations.json)
 
+## Reconstruction 27 · Register annotation handoff to index guards
+
+The original index builder resolves `JTIndexReg` through the builder's
+string map, scans the jump's annotation operands for that ID, and reads
+the 16-bit register from the typed annotation. The same value written
+during table registration becomes the register operand of each
+`CMP64ri8` or `CMP64ri32` guard. An attached zero value returns an empty
+result before guard construction.
+
+The replay carried the registered index through both `JMP64m` and
+`JMP64r` with RDX and R11 as indexes. It checked 64 accepted cases,
+32 out-of-range cases, and two zero-register cases. Guards preserve
+the input target order and the builder discards the result if any
+index exceeds the signed 32-bit range. In the biased PIC example,
+the fallback contains the LEA, the rewritten sign-extending load,
+the add, and the indirect jump, in that order.
+
+The Windows lock operations and temporary label service use fixture
+callbacks. The original name hash, string lookup, annotation read,
+comparison builder, and operand copies executed in the replay. The
+fixture supplies the already selected targets and ordered fetch list.
+[Index handoff audit receipt](../evidence/intel-1.0.10072.1125/icp-index-handoff.json)
+
 ## Rebuild order
 
-1. **Recover CALL traversal.** Trace the annotation handoff into the
-   index builder, register state, the handoff of profile annotations,
-   and emission of the function data records.
+1. **Recover CALL traversal.** Trace register state, the handoff of
+   profile annotations, and emission of the function data records.
    Check branch displacement resolution after final layout.
    Combine the emitted blocks with the verified CFG repair, heap, and
    clone cursor rules. Vary NOP path

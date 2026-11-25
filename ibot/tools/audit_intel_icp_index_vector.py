@@ -92,6 +92,7 @@ class IndexVectorProbe(ShorteningProbe):
             self.machine.mem_write(start, read_rva(image, start, end - start))
         map_ranges(self.machine, image, (*VECTOR_CODE.values(), (0x2B9000, 0x2B9038)), UC_PROT_READ | UC_PROT_EXEC)
         pages = set()
+        self.service_hooks = {}
         for name, addresses in SHIMS.items():
             handler = getattr(self, name)
             for address in addresses:
@@ -100,7 +101,7 @@ class IndexVectorProbe(ShorteningProbe):
                     self.machine.mem_map(page, 0x1000, UC_PROT_READ | UC_PROT_EXEC)
                     pages.add(page)
                 self.machine.mem_write(address, b"\xc3")
-                self.machine.hook_add(UC_HOOK_CODE, handler, begin=address, end=address)
+                self.service_hooks[address] = self.machine.hook_add(UC_HOOK_CODE, handler, begin=address, end=address)
         self.machine.hook_add(UC_HOOK_CODE, self.observe_shortening, begin=SHORTEN, end=SHORTEN)
         self.put(VTABLE + INDEX_SLOT, "Q", INDEX_BUILDER)
 
@@ -172,6 +173,13 @@ class IndexVectorProbe(ShorteningProbe):
         self.labels = []
         self.shortening_inputs = []
         self.put(ANNOTATION, "H", register)
+        self.prepare_target_vectors(targets, fetch)
+        self.put(CONTEXT + 0xB8, "Q", ASM_INFO)
+        self.put(CONTEXT + 0xD0, "Q", SUBTARGET)
+        self.put(CONTEXT + 0xE8, "QQ", EXPRESSIONS, EXPRESSIONS + 0x800)
+        self.put(CONTEXT + 0x138, "Q", 0)
+
+    def prepare_target_vectors(self, targets, fetch):
         self.put(RESULT, "QQQ", 1, 2, 3)
         self.put(TARGETS, "QQQ", TARGET_ENTRIES, TARGET_ENTRIES + 16 * len(targets), TARGET_ENTRIES + 16 * len(targets))
         self.put(FETCH, "QQQ", FETCH_ENTRIES, FETCH_ENTRIES + 8 * len(fetch), FETCH_ENTRIES + 8 * len(fetch))
@@ -179,13 +187,13 @@ class IndexVectorProbe(ShorteningProbe):
             self.put(TARGET_ENTRIES + i * 16, "QQ", symbol, index & MASK64)
         for i, address in enumerate(fetch):
             self.put(FETCH_ENTRIES + i * 8, "Q", address)
-        self.put(CONTEXT + 0xB8, "Q", ASM_INFO)
-        self.put(CONTEXT + 0xD0, "Q", SUBTARGET)
-        self.put(CONTEXT + 0xE8, "QQ", EXPRESSIONS, EXPRESSIONS + 0x800)
-        self.put(CONTEXT + 0x138, "Q", 0)
 
     def run_builder(self, register, targets, fetch):
         self.prepare_inputs(register, targets, fetch)
+        return self.run_prepared_builder(fetch)
+
+    def run_prepared_builder(self, fetch):
+        retained = self.allocations.copy()
         self.put(RSP + 0x28, "QQ", FETCH, CONTEXT)
         original = {address: self.instruction(address) for address in (SOURCE, *fetch)}
         start, = self.get(VTABLE + INDEX_SLOT, "Q")
@@ -193,13 +201,15 @@ class IndexVectorProbe(ShorteningProbe):
             (UC_X86_REG_RCX, BUILDER), (UC_X86_REG_RDX, RESULT), (UC_X86_REG_R8, SOURCE), (UC_X86_REG_R9, TARGETS),
         ), count=30000) == RESULT
         assert {address: self.instruction(address) for address in original} == original
-        return self.result_blocks()
+        return self.result_blocks(retained)
 
-    def result_blocks(self):
+    def result_blocks(self, retained=None):
+        if retained is None:
+            retained = {}
         first, end, capacity = self.get(RESULT, "QQQ")
         assert first <= end <= capacity and (end - first) % 32 == 0
         if not first:
-            assert end == capacity == 0 and not self.allocations
+            assert end == capacity == 0 and self.allocations == retained
             return ()
         owned = {first}
         blocks = []
@@ -215,7 +225,9 @@ class IndexVectorProbe(ShorteningProbe):
                 if operand_data != instruction + 0x20:
                     owned.add(operand_data)
             blocks.append((label, tuple(self.instruction(instruction) for instruction in range(begin, stop, 32))))
-        assert owned == set(self.allocations)
+        assert not owned.intersection(retained)
+        assert owned.union(retained) == self.allocations.keys()
+        assert all(self.allocations[address] == size for address, size in retained.items())
         return tuple(blocks)
 
 

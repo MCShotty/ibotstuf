@@ -109,7 +109,9 @@ class JumpAnnotationProbe(JumpRegistryProbe):
         map_ranges(self.machine, image, ((0x16D9A0, 0x16D9A1),), UC_PROT_READ | UC_PROT_EXEC)
         for role, address in CALLBACKS.items():
             self.machine.mem_write(address, b"\xc3")
-            self.machine.hook_add(UC_HOOK_CODE, getattr(self, role), begin=address, end=address)
+            self.service_hooks[address] = self.machine.hook_add(
+                UC_HOOK_CODE, getattr(self, role), begin=address, end=address,
+            )
         for slot, body in BUILDER_METHODS.values():
             self.put(VTABLE + slot, "Q", body)
         self.put(ANALYSIS_VTABLE + 0x30, "Q", 0x2DB690)
@@ -175,7 +177,7 @@ class JumpAnnotationProbe(JumpRegistryProbe):
         self.put(DRIVER_FRAME - 0x60, "Q", bias & MASK64)
         return base
 
-    def table_edits(self, opcode, bias, addend, existing, full):
+    def table_edits(self, opcode, bias, addend, existing, full, *, index=RDX):
         pic = opcode != JMP64m
         raw = b"".join(struct.pack("<i" if pic else "<Q", value)
                        for value in encode((FUNCTION + 8, FUNCTION + 16), pic, bias))
@@ -188,7 +190,7 @@ class JumpAnnotationProbe(JumpRegistryProbe):
         base_instruction = SOURCE_COPY if pic else SOURCE
         indexed_load = FETCH_LOAD if pic else 0
         width = 4 if pic else 8
-        memory = ((REGISTER, RCX if pic else RAX), (IMMEDIATE, width), (REGISTER, RDX),
+        memory = ((REGISTER, RCX if pic else RAX), (IMMEDIATE, width), (REGISTER, index),
                   (SYMBOL, base), (REGISTER, 0))
         lea = ((REGISTER, RCX), (REGISTER, RIP), (IMMEDIATE, 1), (REGISTER, 0), (SYMBOL, base), (REGISTER, 0))
         load = ((REGISTER, EAX if opcode == MOV32rm else RAX), *memory[:3],
@@ -199,7 +201,6 @@ class JumpAnnotationProbe(JumpRegistryProbe):
             self.prepare_instruction(indexed_load, OPERANDS + 0x100, opcode, load)
         else:
             self.prepare_instruction(SOURCE, OPERANDS, JMP64m, memory)
-        index = RDX
         self.put(DRIVER_FRAME - 0x78, "H", index)
         self.put(DRIVER_FRAME - 0x70, "Q", base_instruction)
         self.put(DRIVER_FRAME + 0xC8, "Q", SOURCE)

@@ -1,0 +1,108 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "read_register_annotation": {
+      "start_rva": 3878368,
+      "end_rva": 3878650,
+      "sha256": "0c31825201a14ff11f3dfbece6714198ca521c5db2a0d947088327c197fd2aa3",
+      "instructions": 84
+    },
+    "intern_existing_annotation_name": {
+      "start_rva": 1497504,
+      "end_rva": 1498169,
+      "sha256": "95fa8966a88ab27782aa2830bfeef7d5dbe29ddc3ddb2f28d415f7ce3a3d97a7",
+      "instructions": 180
+    },
+    "find_annotation_name": {
+      "start_rva": 1320176,
+      "end_rva": 1320340,
+      "sha256": "77fdc517ffc2268d5e630a868734340d79672c69b333129627926e387f91a6e5",
+      "instructions": 56
+    },
+    "find_string_bucket": {
+      "start_rva": 3336928,
+      "end_rva": 3337109,
+      "sha256": "9d99f9be5657f32a0e841fb44546d1187f2bf63d99d4743a0511d701ef0ed8b5",
+      "instructions": 61
+    },
+    "hash_string": {
+      "start_rva": 3337504,
+      "end_rva": 3337540,
+      "sha256": "e99aa36f9fa8012b7fe7e2f234ccdebce0848d49e7ddaaaf92a17794c3124956",
+      "instructions": 9
+    },
+    "hash_bytes": {
+      "start_rva": 5698768,
+      "end_rva": 5700326,
+      "sha256": "2fb72d4512ced590016af56ef42149a2fa26a707bcb13ffc5fdf68d983966d89",
+      "instructions": 399
+    },
+    "compare_string_bytes": {
+      "start_rva": 24299104,
+      "end_rva": 24299303,
+      "sha256": "bb25b7df06bab2dbc8b2d54fb1df15e7b5cb1e9edcb553b06a82dde63998f27d",
+      "instructions": 69
+    },
+    "acquire_shared_lock": {
+      "start_rva": 3890872,
+      "end_rva": 3890879,
+      "sha256": "d3b6c2e3f002b5dfb902226b5267cd4a806a3641d361c0a0a75b27bdc512aa15",
+      "instructions": 1
+    },
+    "release_shared_lock": {
+      "start_rva": 3890888,
+      "end_rva": 3890895,
+      "sha256": "bab57091a5d38fa1bf693a42a36f8b9171444e812f953b08afd03a5ee0eb664a",
+      "instructions": 1
+    }
+  },
+  "names": {
+    "JTIndexReg": 32762888,
+    "JumpTableAddress": 32505648,
+    "Mov32PICJumpTable": 32821552,
+    "Mov32PICJumpTableMov": 32442416
+  },
+  "hash_data": {
+    "start_rva": 29325744,
+    "end_rva": 29325872,
+    "sha256": "babb32f01e23041472d9d74147329512de56170e61a06e0fd5e4ed390b319abc"
+  },
+  "synthetic_locks": {
+    "0x3b5eb8": "AcquireSRWLockShared",
+    "0x3b5ec8": "ReleaseSRWLockShared"
+  },
+  "comparison": {
+    "cases": {
+      "registered_index": 64,
+      "signed_immediate_overflow": 32,
+      "zero_register": 2
+    },
+    "example": {
+      "index_register": "R11",
+      "indices": [
+        -2147483648,
+        -129,
+        -128,
+        0,
+        127,
+        128,
+        2147483647
+      ],
+      "guard_opcodes": [
+        "CMP64ri32",
+        "CMP64ri32",
+        "CMP64ri8",
+        "CMP64ri8",
+        "CMP64ri8",
+        "CMP64ri32",
+        "CMP64ri32"
+      ],
+      "fallback": [
+        "LEA64r",
+        "MOVSX64rm32",
+        "ADD64rr",
+        "JMP64r"
+      ]
+    }
+  }
+}
