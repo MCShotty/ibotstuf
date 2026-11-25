@@ -1399,11 +1399,33 @@ This comparison uses constructor values. Configuration overrides and
 checks inside the passes can affect which transformations run.
 [Pass gate audit receipt](../evidence/intel-1.0.10072.1125/pass-gates.json)
 
+## Reconstruction 53 · Default layout strategy selection
+
+The command-line initializer selects ExtTSP for block reordering.
+The block worker checks the function's block count, profile count
+sentinel, and exact profile quality of 1.0 before choosing a
+profile-based strategy. With the default `tsp-threshold` of ten,
+it selects the precise TSP worker through ten blocks and the ExtTSP
+worker above ten. Mode 1 has its own path ahead of the profile checks.
+
+Function reordering initializes to HFSort, mode 2. Its jump table
+routes that mode to the HFSort entry. A separate compatibility path
+sets CDSort, mode 4, for the deprecated HFSort+ selection. The
+`split-functions` flag is enabled by default and its worker also
+checks the supplied profile state and split strategy.
+
+The native replay matched 768 block admission cases, eight block
+strategy constructions, seven function strategy destinations, and
+48 split admission cases. The fixture supplies function profile
+fields and the selected option values. The strategy checks end
+at the selected algorithm entry.
+[Layout strategy audit receipt](../evidence/intel-1.0.10072.1125/layout-modes.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Check the outer image's relocation
-   handoff and the worker-level modes selected by the default
-   configuration.
+   handoff and validate the score and tie rules of the default
+   block-ordering workers.
    Combine the emitted blocks with the verified CFG repair, heap, and
    clone cursor rules. Vary NOP path
    length, edge order, and profile counts independently. The surviving
