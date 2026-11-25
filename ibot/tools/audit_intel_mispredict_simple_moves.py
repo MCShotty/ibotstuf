@@ -66,6 +66,8 @@ def observe(path, image):
 
 
 class SimpleMovesProbe(PredicateProbe):
+    opcodes = OPCODES
+
     def __init__(self, image):
         super().__init__(image)
         map_ranges(self.machine, image, tuple(RANGES.values()), UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
@@ -73,7 +75,7 @@ class SimpleMovesProbe(PredicateProbe):
             self.put(VTABLE + slot, "Q", method)
         self.classifier_calls = None
         self.machine.hook_add(UC_HOOK_CODE, self.note_classifier, begin=CLASSIFIER, end=CLASSIFIER)
-        assert all(self.opcode_name(code) == name for name, code in OPCODES.items())
+        assert all(self.opcode_name(code) == name for name, code in self.opcodes.items())
 
     def note_classifier(self, uc, address, size, data):
         if self.classifier_calls is not None:
@@ -100,7 +102,7 @@ class SimpleMovesProbe(PredicateProbe):
             for index, row in enumerate(rows):
                 address = start + index * 32
                 operand_data = self.reserve(16 * len(row.operands)) if row.operands else 0
-                self.put_instruction(address, operand_data, OPCODES[row.opcode], row.flags, row.location, row.operands)
+                self.put_instruction(address, operand_data, self.opcodes[row.opcode], row.flags, row.location, row.operands)
                 self.move_ids[address] = label, index
             self.put(block(label), "2Q", start, start + 32 * len(rows))
             self.put(node(label) + 0x40, "Q", OWNER)
@@ -118,24 +120,26 @@ class SimpleMovesProbe(PredicateProbe):
             records = []
             while cursor != sentinel:
                 address = cursor - 8
-                assert self.get(cursor, "Q") == (previous,) and self.allocations[address] == 0x38
+                assert self.get(cursor, "Q") == (previous,)
                 table, kind, owner = self.get(address, "Q24xI4xQ")
                 assert owner == node(label)
-                if kind == 0:
-                    assert table == RECORD_VTABLE
-                    pointer, = self.get(address + 0x30, "Q")
-                    assert self.move_ids[pointer] == (label, len(records))
-                    row = Instruction(*self.instruction(pointer))
-                else:
-                    assert (kind, table) == (2, MOVE_VTABLE)
-                    source, destination, mode = self.get(address + 0x30, "2HB")
-                    assert mode == 0
-                    row = RegisterMove(source, destination)
-                records.append((address, row))
+                records.append((address, self.read_record(address, kind, table, label)))
                 previous, cursor = cursor, self.get(cursor + 8, "Q")[0]
             assert self.get(sentinel, "Q") == (previous,)
             result[label] = tuple(records)
         return result
+
+    def read_record(self, address, kind, table, label):
+        assert self.allocations[address] == 0x38
+        if kind == 0:
+            assert table == RECORD_VTABLE
+            pointer, = self.get(address + 0x30, "Q")
+            assert self.move_ids[pointer][0] == label
+            return Instruction(*self.instruction(pointer))
+        assert (kind, table) == (2, MOVE_VTABLE)
+        source, destination, mode = self.get(address + 0x30, "2HB")
+        assert mode == 0
+        return RegisterMove(source, destination)
 
     def convert(self, blocks, exit_block, endpoints):
         self.classifier_calls = []

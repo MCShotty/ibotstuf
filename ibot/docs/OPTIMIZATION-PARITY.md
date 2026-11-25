@@ -1865,6 +1865,24 @@ existing move records. The fixtures supply decoded instructions and
 region inputs. Subsequent stages consume the register records.
 [Simple move model](../reference/mispredict.py) · [Register-move audit receipt](../evidence/intel-1.0.10072.1125/mispredict-simple-moves.json)
 
+## Reconstruction 77 · Default memory address sanitization
+
+The original option initializer enables `ibt-mispredict-opt-use-gep`.
+For a staged load or store with a scratch register and fold metadata,
+Intel inserts a GEP record holding the original address. It copies the
+instruction and changes its address to the scratch register with unit
+scale and zero index, displacement, and segment. Opcode, flags, source
+location, and the other operands survive the copy. A missing scratch
+register or fold entry stops the stage and preserves earlier rewrites.
+
+The native lookup matched all 8,367 recovered fold entries and 11,450
+absent entries. The native memory stage matched 352 region cases and
+628 GEP and instruction pairs, including 314 symbolic addresses. The
+fixtures supply scratch-register results and the initialized remap slot.
+Intel's address decoder, opcode lookup, instruction copy, and list
+rewrites ran in the replay.
+[Memory address model](../reference/mispredict.py) · [Memory stage audit receipt](../evidence/intel-1.0.10072.1125/mispredict-memory-gep.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the

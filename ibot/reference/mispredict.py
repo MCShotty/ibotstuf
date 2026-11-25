@@ -80,6 +80,20 @@ class RegisterMove(NamedTuple):
     destination: int
 
 
+class MemoryAddress(NamedTuple):
+    base: int
+    scale: int
+    index: int
+    displacement: int
+    segment: int
+    expression: int
+
+
+class AddressComputation(NamedTuple):
+    register: int
+    address: MemoryAddress
+
+
 def function_is_eligible(translatable: bool, state: int, excluded: bool, converted_functions: int,
                          options: MispredictOptions = DEFAULT_OPTIONS) -> bool:
     return bool(translatable and state == 2 and not excluded
@@ -363,6 +377,19 @@ def simple_register_move(row: Instruction) -> RegisterMove | None:
     if row.opcode in ("LEAVE", "LEAVE64"):
         return RegisterMove(0x34, 0x3D)  # RBP to RSP in Intel's register table.
     return None
+
+
+def sanitize_memory_address(row: Instruction, start: int, register: int) -> tuple[AddressComputation, Instruction]:
+    """Build the default address-computation and memory-instruction records."""
+    operand_slice = row.operands[start:start + 5]
+    base, scale, index, displacement, segment = (value for _, value in operand_slice)
+    symbolic = operand_slice[3][0] == 5
+    address = MemoryAddress(base, scale, index, 0 if symbolic else displacement, segment,
+                            displacement if symbolic else 0)
+    replacement = tuple((kind, value) for (kind, _), value in zip(operand_slice, (register, 1, 0, 0, 0), strict=True))
+    return AddressComputation(register, address), row._replace(
+        operands=(*row.operands[:start], *replacement, *row.operands[start + 5:]),
+    )
 
 
 def region_decision(ready: bool, regions_seen: int,
