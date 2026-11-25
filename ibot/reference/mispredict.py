@@ -54,6 +54,16 @@ class RegionPaths(NamedTuple):
     links: tuple[tuple[int, int, int], ...]
 
 
+class NestedRegions(NamedTuple):
+    admitted: bool
+    entries: tuple[int, ...]
+    visits: tuple[tuple[int, int], ...]
+    decisions: tuple[tuple[int, bool], ...]
+    members: tuple[tuple[int, tuple[int, ...]], ...]
+    conditions: tuple[tuple[int, int], ...]
+    links: tuple[tuple[int, int, int], ...]
+
+
 def function_is_eligible(translatable: bool, state: int, excluded: bool, converted_functions: int,
                          options: MispredictOptions = DEFAULT_OPTIONS) -> bool:
     return bool(translatable and state == 2 and not excluded
@@ -146,6 +156,79 @@ def follow_linear_region_arms(head: int, successors: tuple[int, int], exit_block
             break
     return RegionPaths(tuple(outcomes), tuple(visits), tuple(checks), frozenset(members), tuple(active),
                        tuple((parent, slot, target) for (parent, slot), target in sorted(links.items())))
+
+
+def build_nested_regions(head: int, graph: Mapping[int, tuple[int, ...]], postdominators: Mapping[int, int],
+                         branch_conditions: Mapping[int, int], unsuitable: frozenset[int]) -> NestedRegions:
+    entries, visits = [], []
+    decisions, members, conditions, links = {}, {}, {}, {}
+
+    def attach(parent, target):
+        if parent is None:
+            return
+        if parent in branch_conditions:
+            for slot, successor in enumerate(graph[parent]):
+                if successor == target:
+                    links.setdefault((parent, slot), target)
+        else:
+            links.setdefault((parent, 1), target)
+
+    def follow(owner, current, parent, active):
+        visits.append((owner, current))
+        if current == owner or current in active:
+            return False
+        region = members[owner]
+        if current == postdominators[owner] or current in region:
+            attach(parent, current)
+            return True
+        if current in unsuitable:
+            return False
+        region.add(current)
+        active.add(current)
+        successors = graph[current]
+        if len(successors) == 1:
+            attach(parent, current)
+            success = follow(owner, successors[0], current, active)
+        elif build(current):
+            nested = members[current]
+            region.update(nested)
+            added = nested - active
+            active.update(added)
+            attach(parent, current)
+            success = follow(owner, postdominators[current], None, active)
+            if success:
+                active.difference_update(added)
+        else:
+            return False
+        if success:
+            active.remove(current)
+        return success
+
+    def build(entry):
+        entries.append(entry)
+        if entry in decisions:
+            return decisions[entry]
+        if len(graph[entry]) != 2 or entry not in branch_conditions or entry not in postdominators or entry in members:
+            decisions[entry] = False
+            return False
+        members[entry] = set()
+        exit_block = postdominators[entry]
+        paths = tuple(block for block in reversed(graph[entry]) if block != exit_block)
+        active = set()
+        valid = not any(block in unsuitable for block in paths) and all(
+            follow(entry, block, entry, active) for block in paths
+        )
+        if valid:
+            attach(entry, exit_block)
+            conditions[entry] = branch_conditions[entry]
+        decisions[entry] = valid
+        return valid
+
+    admitted = build(head)
+    return NestedRegions(admitted, tuple(entries), tuple(visits), tuple(sorted(decisions.items())),
+                         tuple((entry, tuple(sorted(nodes))) for entry, nodes in sorted(members.items())),
+                         tuple(sorted(conditions.items())),
+                         tuple((parent, slot, target) for (parent, slot), target in sorted(links.items())))
 
 
 def stack_fits(stack_instructions: int, options: MispredictOptions = DEFAULT_OPTIONS) -> bool:

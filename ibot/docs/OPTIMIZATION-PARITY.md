@@ -1760,6 +1760,23 @@ recursive worker, membership tables, and predecessor attachment
 run in the replay.
 [Misprediction path model](../reference/mispredict.py) · [Arm traversal audit receipt](../evidence/intel-1.0.10072.1125/mispredict-arm-paths.json)
 
+## Reconstruction 71 · Nested conditional regions and exit continuation
+
+When an arm contains another conditional, Intel builds the inner
+region, merges its members into the enclosing region, and links the
+inner head to the preceding node. The enclosing traversal then
+continues from the inner region's exit. The inner region keeps its
+own membership and branch condition, including when both regions
+share the same exit.
+
+The native replay matched 288 graphs, 196 nested entry visits,
+1,008 path visits, and 812 links. It checked the saved conditions and
+membership of both accepted and partially built regions. The
+fixtures supply the postdominators and instruction suitability.
+Intel's region entry, recursive traversal, and set allocation
+logic run together in the replay.
+[Nested region model](../reference/mispredict.py) · [Nested region audit receipt](../evidence/intel-1.0.10072.1125/mispredict-nested-regions.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the
