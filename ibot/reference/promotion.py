@@ -84,6 +84,27 @@ def plan_index_promotion(
     return IndexPromotion(guards, (*fallback, source_jump))
 
 
+def immediate_promotion_operands(
+    targets: Sequence[tuple[int, int]],
+    method_targets: Sequence[tuple[int, int]] = (),
+) -> tuple[tuple[int, int], ...] | None:
+    """Return the symbol and addend or the numeric immediate for each guard."""
+    if method_targets:
+        if len(method_targets) != len(targets):
+            raise ValueError("Method targets must be paired with the promoted targets")
+        return tuple(method_targets)
+
+    operands = []
+    for symbol, address in targets:
+        if symbol:
+            operands.append((symbol, 0))
+        elif -(1 << 31) <= address < 1 << 31:
+            operands.append((0, address))
+        else:
+            return None
+    return tuple(operands)
+
+
 def block_admits_promotion(count: int | None, minimum: int = 100) -> bool:
     known = 0 if count is None or count == UNKNOWN_COUNT else count
     return known >= minimum

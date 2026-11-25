@@ -27,6 +27,8 @@ TARGET_SLOT = 0x9A8
 ANNOTATE = 0x2AA530
 EMPTY_TARGETS = INPUT + 0x1920
 ANNOTATION_VALUES = INPUT + 0x1950
+METHOD_TARGETS = INPUT + 0xC00
+METHOD_ENTRIES = INPUT + 0xC20
 TAIL_CALL = 4 << 56
 R10, R11 = 0x79, 0x7A
 METHODS = {
@@ -115,11 +117,15 @@ class TargetVectorProbe(IndexVectorProbe):
         self.annotation_values.append(value)
         uc.reg_write(UC_X86_REG_RAX, value)
 
-    def run_targets(self, targets, fetch, relative):
+    def run_targets(self, targets, fetch, relative, *, old_sequence=True, method_targets=()):
         self.prepare_inputs(0, targets, fetch)
         self.annotation_values = []
         self.put(EMPTY_TARGETS, "QQQ", 0, 0, 0)
-        self.put(RSP + 0x28, "QQQQQ", EMPTY_TARGETS, EMPTY_TARGETS, FETCH, 1, CONTEXT)
+        end = METHOD_ENTRIES + 16 * len(method_targets)
+        self.put(METHOD_TARGETS, "QQQ", METHOD_ENTRIES, end, end)
+        for index, (symbol, addend) in enumerate(method_targets):
+            self.put(METHOD_ENTRIES + 16 * index, "Qq", symbol, addend)
+        self.put(RSP + 0x28, "QQQQQ", METHOD_TARGETS, EMPTY_TARGETS, FETCH, int(old_sequence), CONTEXT)
         self.put(RELATIVIZER, "B", int(relative))
         original = {address: self.instruction(address) for address in (SOURCE, *fetch)}
         start, = self.get(VTABLE + TARGET_SLOT, "Q")
@@ -139,40 +145,27 @@ class TargetVectorProbe(IndexVectorProbe):
         return symbol
 
 
-def compare_blocks(probe, blocks, targets, operands, fetch, *, tail, relative):
+def check_transfers(probe, blocks, targets, fetch, *, tail, scratch=None):
     assert len(blocks) == 2 * len(targets) + (1 if tail else 2)
     assert blocks[0][0] == 0 and set(label for label, _ in blocks[1:]) == set(probe.labels)
     assert len(probe.labels) == len(blocks) - 1
-    assert len(probe.annotation_values) == sum(bool(symbol) and not relative for symbol, _ in targets)
-    registers = {value for kind, value in operands if kind == REGISTER}
-    scratch = (REGISTER, R11 if R10 in registers else R10)
-    compare_opcode = "CMP64rr" if len(operands) == 1 else "CMP64rm"
     merge_label = blocks[-1][0] if not tail else None
 
     for index, (symbol, address) in enumerate(targets):
-        _, (load, comparison, branch) = blocks[index * 2]
+        branch = blocks[index * 2][1][-1]
         _, hot = blocks[index * 2 + 1]
-        assert load[:3] == ("LEA64r" if relative else "MOV64ri", 0, LOCATION)
-        loaded = load[3]
-        if relative:
-            assert loaded[:4] == (scratch, (REGISTER, 0x3A), (IMMEDIATE, 1), (REGISTER, 0))
-            assert loaded[5:] == ((REGISTER, 0),)
-            value = loaded[4]
-        else:
-            assert len(loaded) == 2 and loaded[0] == scratch
-            value = loaded[1]
-        if symbol:
-            assert probe.symbol_value(value) == symbol
-        else:
-            assert value == (IMMEDIATE, address)
-        assert comparison == (compare_opcode, 0, LOCATION, (scratch, *operands))
         assert branch[:3] == ("JCC_1", 0, LOCATION) and branch[3][1:] == ((IMMEDIATE, 5),)
         assert probe.symbol_value(branch[3][0]) == blocks[index * 2 + 2][0]
 
-        transfer = ("JMP_4" if tail else "CALL64pcrel32") if symbol else ("JMP64r" if tail else "CALL64r")
+        if scratch is None or symbol:
+            transfer = "JMP_4" if tail else "CALL64pcrel32"
+        else:
+            transfer = "JMP64r" if tail else "CALL64r"
         assert hot[0][:3] == (transfer, 0, LOCATION)
         if symbol:
             assert probe.symbol_value(hot[0][3][0]) == symbol
+        elif scratch is None:
+            assert hot[0][3][0] == (IMMEDIATE, address)
         else:
             assert hot[0][3][0] == scratch
         if tail:
@@ -195,7 +188,33 @@ def compare_blocks(probe, blocks, targets, operands, fetch, *, tail, relative):
         assert observed_fallback[:-1] == fallback
         assert observed_fallback[-1][:3] == ("JMP_1", 0, LOCATION)
         assert probe.symbol_value(observed_fallback[-1][3][0]) == merge_label
-    return dict(scratch=scratch[1], blocks=[[inst[0] for inst in code] for _, code in blocks])
+    return [[inst[0] for inst in code] for _, code in blocks]
+
+
+def compare_blocks(probe, blocks, targets, operands, fetch, *, tail, relative):
+    registers = {value for kind, value in operands if kind == REGISTER}
+    scratch = (REGISTER, R11 if R10 in registers else R10)
+    opcodes = check_transfers(probe, blocks, targets, fetch, tail=tail, scratch=scratch)
+    assert len(probe.annotation_values) == sum(bool(symbol) and not relative for symbol, _ in targets)
+    compare_opcode = "CMP64rr" if len(operands) == 1 else "CMP64rm"
+
+    for index, (symbol, address) in enumerate(targets):
+        _, (load, comparison, _) = blocks[index * 2]
+        assert load[:3] == ("LEA64r" if relative else "MOV64ri", 0, LOCATION)
+        loaded = load[3]
+        if relative:
+            assert loaded[:4] == (scratch, (REGISTER, 0x3A), (IMMEDIATE, 1), (REGISTER, 0))
+            assert loaded[5:] == ((REGISTER, 0),)
+            value = loaded[4]
+        else:
+            assert len(loaded) == 2 and loaded[0] == scratch
+            value = loaded[1]
+        if symbol:
+            assert probe.symbol_value(value) == symbol
+        else:
+            assert value == (IMMEDIATE, address)
+        assert comparison == (compare_opcode, 0, LOCATION, (scratch, *operands))
+    return dict(scratch=scratch[1], blocks=opcodes)
 
 
 def compare(probe):

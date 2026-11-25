@@ -3,7 +3,7 @@ import unittest
 from ibot.reference.control_flow import UNKNOWN_COUNT
 from ibot.reference.promotion import (
     IndexGuard, IndexPromotion, ProfiledEdge, TargetPrefix, TargetProfile, TargetWeights, block_admits_promotion,
-    fix_call_promotion_layout, fix_jump_table_promotion_layout, frequency_prefix, mispredict_prefix,
+    fix_call_promotion_layout, fix_jump_table_promotion_layout, frequency_prefix, immediate_promotion_operands, mispredict_prefix,
     plan_index_promotion, scale_target_profiles, trial_target_count,
 )
 
@@ -28,6 +28,23 @@ class IndexPromotionTests(unittest.TestCase):
     def test_empty_index_vector_builds_the_fallback_when_the_register_is_present(self):
         self.assertEqual(plan_index_promotion(121, (), (2, 1), 1), IndexPromotion((), (2, 1)))
         self.assertIsNone(plan_index_promotion(0, (), (2, 1), 1))
+
+
+class ImmediatePromotionTests(unittest.TestCase):
+    def test_numeric_comparisons_require_a_sign_extended_32_bit_value(self):
+        endpoints = ((0, -(1 << 31)), (0, (1 << 31) - 1))
+        self.assertEqual(immediate_promotion_operands(endpoints), endpoints)
+        for value in (-(1 << 31) - 1, 1 << 31, (1 << 32) - 1):
+            with self.subTest(value=value):
+                self.assertIsNone(immediate_promotion_operands((*endpoints, (0, value))))
+
+    def test_symbolic_operand_ignores_the_numeric_transfer_address(self):
+        self.assertEqual(immediate_promotion_operands(((20, 1 << 35),)), ((20, 0),))
+
+    def test_paired_method_targets_supply_the_comparison_expression(self):
+        targets = ((20, 1 << 34), (0, -(1 << 34)))
+        methods = ((30, -4096), (40, 1 << 32))
+        self.assertEqual(immediate_promotion_operands(targets, methods), methods)
 
 
 class PromotionTargetTests(unittest.TestCase):

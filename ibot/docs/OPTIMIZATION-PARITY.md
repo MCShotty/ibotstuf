@@ -435,12 +435,42 @@ and writes the requested annotation value. Alternate builder paths,
 profile annotation propagation, and final PE relocation remain open.
 [Legacy target-address builder audit receipt](../evidence/intel-1.0.10072.1125/icp-target-vector.json)
 
+## Reconstruction 15 · Immediate target guards and paired method targets
+
+Disabling the legacy sequence selects the immediate guard. A nonempty
+method-target list selects the same sequence with either legacy setting.
+The guard copies the source register or five memory address operands,
+then appends the comparison operand to `CMP64ri32` or `CMP64mi32`.
+The replay covered a memory source using both R10 and R11.
+
+With an empty method-target list, a named target supplies a symbol
+reference. A numeric target must equal its sign-extended 32-bit value.
+Failure clears the result and releases the vector storage, including
+storage for earlier guards. Numeric values such as −128 and 127 retain
+the imm32 opcode in this path.
+
+A paired method target supplies the comparison symbol and its signed
+addend. Zero produces a plain symbol reference. A nonzero addend
+produces an expression adding that constant to the symbol. The promoted
+`CALL64pcrel32` or `JMP_4` takes its operand from the original target
+pair. In a verified memory-call example, the guard compares a method
+symbol minus 4096 and the transfer retains the numeric target
+`0x400000000`. Final relocation of that operand is a separate stage.
+
+The original builder matched 48 immediate-guard cases, 64 paired
+method-target cases, and 48 numeric rejections. They cover register
+and memory sources, ordinary and tail transfers, both relativizer
+settings, and rejection at the first, middle, and last case. The
+symbol expressions, signed addends, and vector cleanup use original
+instructions. The replay supplies synthetic operands, labels, and
+allocation callbacks.
+[Immediate guard model](../reference/promotion.py) · [Immediate guard audit receipt](../evidence/intel-1.0.10072.1125/icp-immediate-guards.json)
+
 ## Rebuild order
 
-1. **Recover CALL traversal.** Complete the target-address paths for
-   jump tables and method-target load elimination. Trace the nonlegacy
-   sequence and profile annotations. Check branch displacement resolution
-   after final layout.
+1. **Recover CALL traversal.** Complete the target-address jump-table
+   path and trace method-target derivation and profile annotations.
+   Check branch displacement resolution after final layout.
    Combine the emitted blocks with the verified CFG repair, heap, and
    clone cursor rules. Vary NOP path
    length, edge order, and profile counts independently. The surviving
