@@ -2040,6 +2040,26 @@ prologue and epilogue adjustment pairs. It checked the scalar and SSE4.1
 rounding paths, zero-size frames, and preserved non-RSP references.
 [Stack frame model](../reference/mispredict.py) · [Native stack frame audit receipt](../evidence/intel-1.0.10072.1125/mispredict-stack-frame.json)
 
+## Reconstruction 87 · Slot numbering and linear instruction emission
+
+The final stack check counts kind-5 records in the member vector. After
+it passes, Intel numbers the optional top slot first, then the register
+spill slots. Flag slots receive consecutive byte offsets after the
+eight-byte register slots.
+
+Lowering walks from the head's linear successor to the exit boundary.
+It emits the prologue, ordered interior blocks, and epilogue. Borrowed
+and owned instructions both become independent copies in the output.
+Unconditional register saves and restores become eight-byte stack moves.
+A failed record stops the walk and leaves the prefix already emitted in
+the temporary output vector.
+
+The native replay matched 360 regions, 1,348 numbered slots, and 1,980
+emitted instructions. It checked 120 rejections before slot numbering
+and 60 rejections during emission using a staged save with a nonzero
+predicate mode. The fixtures supply the staged records and slot groups.
+[Slot numbering and spill emission model](../reference/mispredict.py) · [Native lowering audit receipt](../evidence/intel-1.0.10072.1125/mispredict-lower-list.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the

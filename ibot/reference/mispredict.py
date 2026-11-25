@@ -494,6 +494,18 @@ def conversion_stack_moves(frame_size: int, stack_pointer: int) -> tuple[Instruc
                  for offset in (-frame_size, frame_size))
 
 
+def number_conversion_slots(spill_slots: int, flag_slots: int, top_slot: bool) -> tuple[tuple[int, ...], tuple[int, ...]]:
+    register_slots = spill_slots + int(top_slot)
+    flag_base = 8 * register_slots
+    return tuple(range(register_slots)), tuple(range(flag_base, flag_base + flag_slots))
+
+
+def lower_unconditional_spill(register: int, restore: bool, slot: int, stack_pointer: int) -> Instruction:
+    address = ((1, stack_pointer), (2, 1), (1, 0), (2, 8 * slot), (1, 0))
+    operands = ((1, register), *address) if restore else (*address, (1, register))
+    return Instruction("MOV64rm" if restore else "MOV64mr", 0, 0, operands)
+
+
 def widest_register_alias(register: int, aliases: Mapping[int, frozenset[int]], widths: tuple[int, ...]) -> int:
     widest = max(sorted(aliases[register]), key=widths.__getitem__)
     return widest if widths[widest] else register
