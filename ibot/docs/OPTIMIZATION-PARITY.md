@@ -1421,11 +1421,30 @@ fields and the selected option values. The strategy checks end
 at the selected algorithm entry.
 [Layout strategy audit receipt](../evidence/intel-1.0.10072.1125/layout-modes.json)
 
+## Reconstruction 54 · Precise TSP block ordering
+
+The small-function worker assigns block ordinals in current layout
+order and creates a directed matrix from successor Count words.
+Unknown counts leave the matrix cell as it was. Repeated known edges
+to a destination overwrite that cell in successor order.
+
+The solver starts at the first physical block and maximizes the sum of
+counts on consecutive edges. It keeps the first highest-scoring
+prefix it encounters. When two predecessors give the same score
+during reconstruction, it takes the lower ordinal. It then appends
+blocks outside the selected prefix in their original layout order.
+
+The offline model matched Intel's matrix and final block vector for
+131 control-flow graphs up to ten blocks. In 88 cases exhaustive
+enumeration independently confirmed the optimal score. The tied
+four-block fixture produced order `0, 2, 1, 3`. The replay supplies
+the graph and allocated table storage.
+[Precise TSP model](../reference/block_order.py) · [Precise TSP audit receipt](../evidence/intel-1.0.10072.1125/precise-tsp.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Check the outer image's relocation
-   handoff and validate the score and tie rules of the default
-   block-ordering workers.
+   handoff and trace the ExtTSP worker for larger control-flow graphs.
    Combine the emitted blocks with the verified CFG repair, heap, and
    clone cursor rules. Vary NOP path
    length, edge order, and profile counts independently. The surviving

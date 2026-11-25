@@ -126,12 +126,12 @@ class FunctionDataEmissionProbe(FunctionDataProbe):
     def end_diagnostic(self, uc, address, size, data):
         assert uc.reg_read(UC_X86_REG_RCX) == FRAME + 0x2A0
 
-    def run_span(self, entry, exit_address, registers=()):
+    def run_span(self, entry, exit_address, registers=(), *, instruction_limit=400_000):
         self.machine.reg_write(UC_X86_REG_RSP, SP)
         self.machine.reg_write(UC_X86_REG_RBP, FRAME)
         for register, value in registers:
             self.machine.reg_write(register, value)
-        self.machine.emu_start(entry, exit_address, count=400_000)
+        self.machine.emu_start(entry, exit_address, count=instruction_limit)
         assert self.machine.reg_read(UC_X86_REG_RIP) == exit_address, hex(entry)
 
     def data_rows(self, vector):

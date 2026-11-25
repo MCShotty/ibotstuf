@@ -1,0 +1,58 @@
+"""Profile-directed block ordering for functions that use the precise TSP path."""
+
+from .control_flow import Graph, UNKNOWN_COUNT
+
+
+def tsp_edge_weights(graph: Graph) -> list[list[int]]:
+    indices = {block.label: i for i, block in enumerate(graph.blocks)}
+    weights = [[0] * len(indices) for _ in indices]
+    for source, block in enumerate(graph.blocks):
+        for edge in block.successors:
+            if edge.samples is not None and edge.samples != UNKNOWN_COUNT:
+                weights[source][indices[edge.target]] = edge.samples
+    return weights
+
+
+def _score_add(left: int, right: int) -> int:
+    result = (left + right) & UNKNOWN_COUNT
+    return result - (1 << 64) if result >= (1 << 63) else result
+
+
+def precise_tsp_order(graph: Graph) -> tuple[int, ...]:
+    """Maximize consecutive edge counts starting at the first physical block."""
+    weights = tsp_edge_weights(graph)
+    count = len(weights)
+    scores = [[-1] * count for _ in range(1 << count)]
+    scores[1][0] = 0
+    best_score, best_mask, last_block = 0, 1, 0
+    for mask in range(1, len(scores)):
+        for source, preceding in enumerate(scores[mask]):
+            if preceding == -1:
+                continue
+            for target in range(1, count):
+                bit = 1 << target
+                if mask & bit:
+                    continue
+                next_mask = mask | bit
+                candidate = _score_add(preceding, weights[source][target])
+                current = scores[next_mask][target]
+                if current == -1 or candidate > current:
+                    current = candidate
+                    scores[next_mask][target] = current
+                if current > best_score:
+                    best_score, best_mask, last_block = current, next_mask, target
+
+    selected = best_mask
+    route = [last_block]
+    remaining = selected ^ (1 << last_block)
+    while remaining:
+        candidates = (
+            (source, _score_add(preceding, weights[source][last_block]))
+            for source, preceding in enumerate(scores[remaining]) if preceding != -1
+        )
+        last_block, _ = max(candidates, key=lambda candidate: candidate[1])
+        route.append(last_block)
+        remaining ^= 1 << last_block
+    route.reverse()
+    route.extend(i for i in range(count) if not selected & (1 << i))
+    return tuple(graph.blocks[i].label for i in route)
