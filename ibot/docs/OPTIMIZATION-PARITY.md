@@ -298,14 +298,46 @@ register availability cases, both address loads, four transfer opcodes,
 and three target guard branches. The index probe checked both register
 choices and two destination slots across 36 accepted and 12 rejected case
 values. It checked operands before shortening and used a synthetic symbol
-expression for the destination. Whole builder sequences, shortening,
-and instruction emission still need a combined replay.
+expression for the destination. Reconstruction 11 follows the index
+builder's shortening call.
 [Guard builder audit receipt](../evidence/intel-1.0.10072.1125/icp-builders.json)
+
+## Reconstruction 11 · x86 instruction shortening
+
+The original shortener at `0x3a2670` narrows `CMP64ri32` and `CMP64mi32`
+when the last prime operand is an immediate in the signed interval
+`[-128, 127]`. It narrows `MOV64ri` to `MOV64ri32` for a signed 32-bit
+immediate. The operand scan treats a marker followed by immediate
+annotations as metadata. Symbol operands keep their original opcode.
+The original signed-byte lookup maps 219 of the 19,817 catalog opcodes
+to short immediate forms.
+
+The x86 analysis classifier comes from the registered target factory.
+For eligible branches the shortener selects `JCC_1` or `JMP_1` from the
+two- and four-byte displacement forms. The builder's classifier excludes
+tail calls. These are opcode choices before branch displacement
+resolution.
+
+The DLL enables `x86-strip-redundant-address-size` by default. In the
+verified 64-bit forms, it removes the address-size override when the
+address already uses the default width. It replaces the EIZ and RIZ
+pseudo-index registers with NoRegister independently of that option.
+The return value reports an opcode change, so a prefix or index edit
+alone returns false.
+
+Synthetic MC instructions exercised the complete original shortener
+and its original helpers across 54 immediate, 21 branch, and 12
+address-size and index cases. The index builder replay reached the
+original virtual call with both index registers and both destination
+slots. It narrowed 16 guards to `CMP64ri8`, kept 20 as `CMP64ri32`,
+and rejected 12 before shortening. The guard replay uses synthetic
+context objects and a substitute symbol-expression result.
+[Opcode model](../reference/x86_shortening.py) · [Shortening audit receipt](../evidence/intel-1.0.10072.1125/x86-shortening.json)
 
 ## Rebuild order
 
 1. **Recover CALL traversal.** Complete the emitted guard and fallback
-   sequences, including shortening, register and memory forms, and profile
+   sequences, including register and memory forms, branch displacement resolution, and profile
    annotations. Combine their outputs with the verified CFG repair, heap,
    and clone cursor rules. Vary NOP path
    length, edge order, and profile counts independently. The surviving

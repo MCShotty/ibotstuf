@@ -197,7 +197,7 @@ class BuilderProbe:
         self.put(INST_VECTOR + 8, "Q", INST + 0x20)
         self.put(SOURCE + 8, "Q", 0x2468)
 
-    def index_guard(self, register, immediate, index):
+    def index_guard(self, register, immediate, index, *, check_shortening=None):
         self.initialize_instruction()
         self.put(RSP + 0x30, "HHI", register, 0, index)
         self.put(TARGET_VECTOR, "QQ", TARGETS, TARGETS + 32)
@@ -217,6 +217,8 @@ class BuilderProbe:
         assert self.get(INST + 8, "Q") == (0x2468,)
         assert self.get(INST + 0x18, "I") == (2,)
         assert self.get(OPERANDS, "B7xQB7xq") == (1, register, 2, immediate)
+        if check_shortening is not None:
+            check_shortening(immediate)
 
         self.put(INST + 0x18, "I", 0)
         self.run(0x3B1BDE, 0x3B1C9B, [
