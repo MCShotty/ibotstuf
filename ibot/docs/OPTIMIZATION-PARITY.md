@@ -210,14 +210,45 @@ records. Candidate collection, mode switching, and CFG reconstruction have
 separate paths in the worker.
 [Target model](../reference/promotion.py) · [Target audit receipt](../evidence/intel-1.0.10072.1125/icp-targets.json)
 
+## Reconstruction 8 · Promoted call layout and profile handoff
+
+The promotion driver passes the builder's generated blocks through
+instruction rewriting at `0x358620` and then profile and CFG repair at
+`0x359390`. The repair uses the sum of Count across the supplied candidate
+records as its denominator, with a zero sum replaced by one. It multiplies
+each target Count and Miss by the source block's known Count and truncates
+the division. In the by-index arithmetic each target may supply several
+copies. It divides both words across those copies, rounding the raw words
+up and the scaled words down.
+
+For an ordinary call, the worker moves the source block's old successors
+and full Count to the continuation, then positions that continuation just
+after the first direct-call block. Each guard gets the Count still in play.
+Its bypass edge gets the residual Count and zero Miss, and its direct edge
+gets the target's scaled Count and Miss. Promoted calls and the indirect
+fallback connect to the continuation with zero Miss. Tail-call promotion
+keeps a guard and fallback chain with terminal direct-call blocks.
+
+The audit ran the original repair, successor append, successor transfer,
+and successor clearing instructions on synthetic blocks. The probe supplies
+allocation and memory movement and records the final insertion request.
+The model matched 36 profile
+vector cases, 42 ordinary-call CFGs, and 42 tail-call CFGs. Feeding all 84
+repaired layouts and their Count words into the inliner's original heap
+routines reproduced the model's pop order. In the two-target example the
+continuation and source both hold Count 101, and the continuation pops first.
+The builder's full instruction sequences and the jump-table CFG path remain
+open.
+[Profile and layout model](../reference/promotion.py) · [Call CFG audit receipt](../evidence/intel-1.0.10072.1125/icp-call-cfg.json)
+
 ## Rebuild order
 
-1. **Recover CALL traversal.** Follow the chosen promotion targets into
-   guard, direct-call, fallback, and continuation blocks. Recover the layout
-   and Count and Miss handed to the inliner, then combine those inputs with
-   the clone queue and returned cursors. Vary NOP path length, edge order,
-   and profile counts independently. The surviving checkpoint 380 vector
-   provides a historical constraint. Its raw input graph is missing.
+1. **Recover CALL traversal.** Trace the call builder's emitted guards and
+   the jump-table target and index paths. Combine their outputs with the
+   verified call CFG repair, heap, and clone cursor rules. Vary NOP path
+   length, edge order, and profile counts independently. The surviving
+   checkpoint 380 vector provides a historical constraint. Its raw input
+   graph is missing.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

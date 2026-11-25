@@ -2,8 +2,9 @@ import unittest
 
 from ibot.reference.control_flow import UNKNOWN_COUNT
 from ibot.reference.promotion import (
-    TargetPrefix, TargetProfile, block_admits_promotion, frequency_prefix,
-    mispredict_prefix, trial_target_count,
+    ProfiledEdge, TargetPrefix, TargetProfile, TargetWeights, block_admits_promotion,
+    fix_call_promotion_layout, frequency_prefix, mispredict_prefix,
+    scale_target_profiles, trial_target_count,
 )
 
 
@@ -37,3 +38,31 @@ class PromotionTargetTests(unittest.TestCase):
         self.assertEqual(mispredict_prefix(targets, 100, 3, 10), TargetPrefix(2, 10))
         self.assertEqual(mispredict_prefix(targets, 100, 1, 10), TargetPrefix(0, 0))
         self.assertEqual(mispredict_prefix(targets, 100, 3, 0), TargetPrefix(0, 0))
+
+    def test_index_weights_round_raw_up_and_scaled_down(self):
+        targets = (TargetProfile(10, 5, 3), TargetProfile(21, 2))
+        self.assertEqual(scale_target_profiles(80, targets, by_target=False), (
+            TargetWeights(4, 2, 8, 4), TargetWeights(4, 2, 8, 4),
+            TargetWeights(4, 2, 8, 4), TargetWeights(21, 2, 54, 5),
+        ))
+
+    def test_call_continuation_gets_full_source_count_and_moves_after_first_direct_call(self):
+        targets = (TargetProfile(60, 20), TargetProfile(30, 10), TargetProfile(10, 2))
+        result = fix_call_promotion_layout(0, 101, targets, (1, 2, 3, 4, 5))
+        self.assertEqual(result.inserted_blocks, (1, 5, 2, 3, 4))
+        self.assertEqual(result.block_counts, (60, 101, 41, 30, 11))
+        self.assertEqual(result.continuation, 5)
+        self.assertEqual(result.added_edges, (
+            ProfiledEdge(0, 2, 41, 0), ProfiledEdge(0, 1, 60, 20),
+            ProfiledEdge(1, 5, 60, 0), ProfiledEdge(2, 4, 11, 0),
+            ProfiledEdge(2, 3, 30, 10), ProfiledEdge(3, 5, 30, 0),
+            ProfiledEdge(4, 5, 11, 0),
+        ))
+
+    def test_tail_call_has_only_guards_direct_calls_and_indirect_fallback(self):
+        targets = (TargetProfile(80, 6), TargetProfile(20, 1))
+        result = fix_call_promotion_layout(0, 50, targets, (1, 2), tail=True)
+        self.assertEqual(result.inserted_blocks, (1, 2))
+        self.assertEqual(result.block_counts, (40, 10))
+        self.assertIsNone(result.continuation)
+        self.assertEqual(result.added_edges, (ProfiledEdge(0, 2, 10, 0), ProfiledEdge(0, 1, 40, 3)))

@@ -20,6 +20,30 @@ class TargetPrefix:
     misses: int
 
 
+@dataclass(frozen=True, slots=True)
+class TargetWeights:
+    raw_count: int
+    raw_misses: int
+    count: int
+    misses: int
+
+
+@dataclass(frozen=True, slots=True)
+class ProfiledEdge:
+    source: int
+    target: int
+    count: int
+    misses: int
+
+
+@dataclass(frozen=True, slots=True)
+class CallPromotionLayout:
+    inserted_blocks: tuple[int, ...]
+    block_counts: tuple[int, ...]
+    added_edges: tuple[ProfiledEdge, ...]
+    continuation: int | None
+
+
 def block_admits_promotion(count: int | None, minimum: int = 100) -> bool:
     known = 0 if count is None or count == UNKNOWN_COUNT else count
     return known >= minimum
@@ -80,3 +104,72 @@ def mispredict_prefix(
     if rate > 0 and rate >= threshold:
         return TargetPrefix(length, misses)
     return TargetPrefix(0, 0)
+
+
+def scale_target_profiles(
+    block_count: int, targets: Sequence[TargetProfile], *, by_target: bool = True,
+) -> tuple[TargetWeights, ...]:
+    """Produce both branch profile vectors from the full candidate distribution."""
+    site_count = (sum(profile.count for profile in targets) & UNKNOWN_COUNT) or 1
+    known = 0 if block_count == UNKNOWN_COUNT else block_count
+    weights = []
+    for target in targets:
+        entries = 1 if by_target else max(1, target.indices)
+        denominator = (entries * site_count) & UNKNOWN_COUNT
+        profile = TargetWeights(
+            ((target.count + entries - 1) & UNKNOWN_COUNT) // entries,
+            ((target.misses + entries - 1) & UNKNOWN_COUNT) // entries,
+            ((known * target.count) & UNKNOWN_COUNT) // denominator,
+            ((known * target.misses) & UNKNOWN_COUNT) // denominator,
+        )
+        weights.extend((profile,) * entries)
+    return tuple(weights)
+
+
+def fix_call_promotion_layout(
+    source: int,
+    block_count: int,
+    targets: Sequence[TargetProfile],
+    generated_blocks: Sequence[int],
+    *,
+    tail: bool = False,
+) -> CallPromotionLayout:
+    """Model the profile and layout changes after Intel's call builder runs.
+
+    The builder supplies alternating direct-call and guard blocks, ending in
+    the indirect fallback and, for an ordinary call, a continuation. Move the
+    source's previous successors to the returned continuation if present.
+    """
+    generated = tuple(generated_blocks)
+    body_length = len(generated) - int(not tail)
+    if body_length < 2 or body_length % 2 or body_length // 2 > len(targets):
+        raise ValueError("unexpected promoted call block sequence")
+    pairs = generated[:body_length]
+    continuation = None if tail else generated[-1]
+
+    weights = scale_target_profiles(block_count, targets)
+    remaining = 0 if block_count == UNKNOWN_COUNT else block_count
+    counts = {}
+    edges = []
+    guard = source
+    for index in range(0, len(pairs), 2):
+        direct, next_block = pairs[index:index + 2]
+        profile = weights[index // 2]
+        if index:
+            counts[guard] = remaining
+        counts[direct] = profile.count
+        remaining = (remaining - profile.count) & UNKNOWN_COUNT
+        edges.append(ProfiledEdge(guard, next_block, remaining, 0))
+        edges.append(ProfiledEdge(guard, direct, profile.count, profile.misses))
+        if continuation is not None:
+            edges.append(ProfiledEdge(direct, continuation, profile.count, 0))
+        guard = next_block
+
+    counts[guard] = remaining
+    if continuation is not None:
+        counts[continuation] = block_count
+        edges.append(ProfiledEdge(guard, continuation, remaining, 0))
+        inserted = (pairs[0], continuation, *pairs[1:])
+    else:
+        inserted = pairs
+    return CallPromotionLayout(inserted, tuple(counts[i] for i in inserted), tuple(edges), continuation)
