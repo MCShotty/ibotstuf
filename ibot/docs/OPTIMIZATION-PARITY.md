@@ -1831,6 +1831,24 @@ inline capacity. The fixtures supply the synthetic boundary nodes,
 membership vector, and predicate-stage return value.
 [Linear order model](../reference/mispredict.py) · [Linear order audit receipt](../evidence/intel-1.0.10072.1125/mispredict-linear-order.json)
 
+## Reconstruction 75 · Branch predicate synthesis
+
+Each interior block must have exactly one in-region predecessor.
+Intel copies the predicate of a non-conditional predecessor. For a
+conditional predecessor, it uses the predecessor's `Jcc` on the first
+arm and its negation on the second. When that predecessor already has
+a nontrivial predicate, Intel adds a reference to it before the branch
+term. Conjunction construction flattens nested `AND` groups in order
+and unwraps a single surviving term.
+
+The replay ran Intel's linearization stage through predicate synthesis
+and final link construction on 144 graphs. It matched 348 stored
+predicates, including the partial assignments left by rejected graphs.
+Another 49 native conjunction cases confirmed term order, cloning, and
+storage growth. The fixtures supply the region members, boundary nodes,
+and operands for the standalone conjunction cases.
+[Branch predicate model](../reference/mispredict.py) · [Branch predicate audit receipt](../evidence/intel-1.0.10072.1125/mispredict-predicates.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the

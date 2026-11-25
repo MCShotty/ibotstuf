@@ -60,7 +60,8 @@ class LinearizationProbe(LegalityProbe):
             start, end = RANGES[name]
             self.machine.mem_write(start, read_rva(image, start, end - start))
         self.machine.mem_write(CONDITIONS, b"\xc3")
-        self.machine.hook_add(UC_HOOK_CODE, self.supply_predicate_stage, begin=CONDITIONS, end=CONDITIONS)
+        self.predicate_hook = self.machine.hook_add(UC_HOOK_CODE, self.supply_predicate_stage,
+                                                    begin=CONDITIONS, end=CONDITIONS)
 
     def prepare_ordering(self, head, exit_block, members, external):
         self.machine.mem_write(REGION, bytes(0x80))

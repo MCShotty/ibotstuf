@@ -68,6 +68,12 @@ class NestedRegions(NamedTuple):
     links: tuple[tuple[int, int, int], ...]
 
 
+class BranchPredicate(NamedTuple):
+    operator: str
+    source: int | None = None
+    terms: tuple["BranchPredicate", ...] = ()
+
+
 def function_is_eligible(translatable: bool, state: int, excluded: bool, converted_functions: int,
                          options: MispredictOptions = DEFAULT_OPTIONS) -> bool:
     return bool(translatable and state == 2 and not excluded
@@ -295,6 +301,47 @@ def linear_region_order(head: int, exit_block: int, links: tuple[tuple[int, int,
             if target != exit_block and predecessors.get(target, set()) <= visited:
                 pending.append(target)
     return tuple(order)
+
+
+def conjoin_region_predicates(left: BranchPredicate, right: BranchPredicate) -> BranchPredicate:
+    def flatten(predicate):
+        if predicate.operator == "and":
+            for term in predicate.terms:
+                yield from flatten(term)
+        else:
+            yield predicate
+
+    terms = (*flatten(left), *flatten(right))
+    return terms[0] if len(terms) == 1 else BranchPredicate("and", terms=terms)
+
+
+def linear_region_predicates(
+    head: int, order: tuple[int, ...], links: tuple[tuple[int, int, int], ...],
+    members: Collection[int], conditional: Collection[int],
+) -> tuple[bool, tuple[tuple[int, BranchPredicate], ...]]:
+    """Assign each interior node a predicate from its sole in-region predecessor."""
+    incoming: dict[int, list[tuple[int, int]]] = {}
+    for parent, slot, target in links:
+        if parent in members:
+            incoming.setdefault(target, []).append((parent, slot))
+
+    always = BranchPredicate("and")
+    predicates = {head: always}
+    for current in order:
+        parents = incoming.get(current, ())
+        if len(parents) != 1:
+            return False, tuple(predicates.items())
+        (parent, slot), = parents
+        previous = predicates[parent]
+        if parent in conditional:
+            edge = BranchPredicate("jcc", parent)
+            if slot == 1:
+                edge = BranchPredicate("not", terms=(edge,))
+            inherited = always if previous == always else BranchPredicate("predicate", parent)
+            predicates[current] = conjoin_region_predicates(inherited, edge)
+        else:
+            predicates[current] = previous
+    return True, tuple(predicates.items())
 
 
 def region_decision(ready: bool, regions_seen: int,
