@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from typing import NamedTuple
 
 from .control_flow import UNKNOWN_COUNT
-from .x86_shortening import Instruction
+from .x86_shortening import ANNOTATION_MARKER, IMMEDIATE, Instruction
 
 
 @dataclass(frozen=True)
@@ -28,6 +28,7 @@ CONVERSION_STAGES = (
     "AddComputeEFLAGS", "SpillAndRestoreEFLAGS", "OffsetStackRef", "MoveStackPointer",
 )
 SIMPLE_REGISTER_MOVES = frozenset(("MOV8rr", "MOV16rr", "MOV32rr", "MOV64rr"))
+CONDITIONAL_MOVE_OPCODES = {f"MOV{width}{form}": f"CMOV{width}{form}" for width in (16, 32, 64) for form in ("rm", "rr")}
 TEMPORARY_GPR_CANDIDATES = frozenset((51, 52, 53, 54, 55, 56, 60, *range(119, 127)))
 
 
@@ -504,6 +505,42 @@ def lower_unconditional_spill(register: int, restore: bool, slot: int, stack_poi
     address = ((1, stack_pointer), (2, 1), (1, 0), (2, 8 * slot), (1, 0))
     operands = ((1, register), *address) if restore else (*address, (1, register))
     return Instruction("MOV64rm" if restore else "MOV64mr", 0, 0, operands)
+
+
+def conditional_move_instruction(row: Instruction, condition: int) -> Instruction | None:
+    opcode = CONDITIONAL_MOVE_OPCODES.get(row.opcode)
+    if opcode is None:
+        return None
+    boundary = len(row.operands)
+    for index in range(boundary - 1, -1, -1):
+        kind, _ = row.operands[index]
+        if kind == ANNOTATION_MARKER:
+            boundary = index
+            break
+        if kind != IMMEDIATE:
+            break
+    return row._replace(opcode=opcode, operands=(row.operands[0], *row.operands[:boundary],
+                                                (IMMEDIATE, condition), *row.operands[boundary:]))
+
+
+def lower_predicated_register_move(source: int, destination: int, widths: tuple[int, ...], negate: bool) -> Instruction | None:
+    width = widths[source]
+    if width != widths[destination] or width not in (2, 4, 8):
+        return None
+    row = Instruction(f"MOV{8 * width}rr", 0, 0, ((1, destination), (1, source)))
+    return conditional_move_instruction(row, 4 + int(negate))
+
+
+def lower_predicated_address(computation: AddressComputation, frame_size: int, stack_pointer: int,
+                             widths: tuple[int, ...], mode: int) -> tuple[bool, tuple[Instruction, ...]]:
+    if not mode & 0xFF:
+        return False, ()
+    base, scale, index, displacement, segment, _ = computation.address
+    offset = displacement + (frame_size if base == stack_pointer else 0)
+    address = ((1, base), (IMMEDIATE, scale), (1, index), (IMMEDIATE, offset), (1, segment))
+    lea = Instruction("LEA64r", 0, 0, ((1, computation.register), *address))
+    fallback = lower_predicated_register_move(stack_pointer, computation.register, widths, not bool(mode >> 8))
+    return (True, (lea, fallback)) if fallback else (False, (lea,))
 
 
 def widest_register_alias(register: int, aliases: Mapping[int, frozenset[int]], widths: tuple[int, ...]) -> int:

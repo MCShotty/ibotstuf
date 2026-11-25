@@ -2060,6 +2060,27 @@ and 60 rejections during emission using a staged save with a nonzero
 predicate mode. The fixtures supply the staged records and slot groups.
 [Slot numbering and spill emission model](../reference/mispredict.py) · [Native lowering audit receipt](../evidence/intel-1.0.10072.1125/mispredict-lower-list.json)
 
+## Reconstruction 88 · Conditional moves and address emission
+
+Intel lowers 16-, 32-, and 64-bit register moves to conditional moves
+with a tied destination and an explicit condition operand. The x86
+converter also accepts the three equivalent memory-source forms when
+the call allows a load and the base is RSP or RBP. It inserts the
+condition before trailing annotations. The native default is condition
+4, `E`, and inversion changes it to `NE`.
+
+A staged address record emits an LEA and a conditional move from RSP
+into the address register. The LEA adds the region frame size for an
+RSP base. It emits an immediate displacement even when the staged record
+contains an expression pointer. A predicated register restore uses a
+memory-source conditional move from its assigned spill slot.
+
+The native replay matched 256 direct conversions, 32 staged register
+moves, 120 address records, and 72 save or restore records. It checked
+both predicate directions, rejected widths and memory bases, and cases
+where the address emitter retained its LEA after the second step failed.
+[Conditional emission model](../reference/mispredict.py) · [Native conditional emission audit receipt](../evidence/intel-1.0.10072.1125/mispredict-conditional-lowering.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the
