@@ -106,6 +106,12 @@ class SpillRecord(NamedTuple):
     flags: int
 
 
+class FlagsComputation(NamedTuple):
+    first: int
+    second: int
+    slot: str
+
+
 def function_is_eligible(translatable: bool, state: int, excluded: bool, converted_functions: int,
                          options: MispredictOptions = DEFAULT_OPTIONS) -> bool:
     return bool(translatable and state == 2 and not excluded
@@ -422,6 +428,18 @@ def select_region_scratch_register(
 def scratch_spill_records(register: int, register_name: str) -> tuple[ScratchSpill, ScratchSpill]:
     slot = "scav." + register_name
     return ScratchSpill(register, False, slot), ScratchSpill(register, True, slot)
+
+
+def choose_flags_scratch_registers(
+    position_live: frozenset[int], region_live: frozenset[int], spill_candidates: frozenset[int],
+    spill_exclusions: frozenset[int], frame_aliases: frozenset[int], *, use_liveness: bool = True,
+) -> tuple[tuple[int | None, bool], tuple[int | None, bool]]:
+    first = select_region_scratch_register(position_live, region_live, spill_candidates, frozenset(),
+                                           spill_exclusions, frame_aliases, use_liveness=use_liveness)
+    excluded = frozenset((0 if first[0] is None else first[0],))
+    second = select_region_scratch_register(position_live, region_live, spill_candidates, excluded,
+                                            spill_exclusions, frame_aliases, use_liveness=use_liveness)
+    return first, second
 
 
 def widest_register_alias(register: int, aliases: Mapping[int, frozenset[int]], widths: tuple[int, ...]) -> int:

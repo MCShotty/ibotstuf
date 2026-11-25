@@ -1981,6 +1981,24 @@ order and record placement. The fixtures provide decoded blocks, liveness,
 dominance, and the spill candidate pool.
 [Spill-slot model](../reference/mispredict.py) · [Native restore-slot audit receipt](../evidence/intel-1.0.10072.1125/mispredict-restore-slots.json)
 
+## Reconstruction 84 · EFLAGS computation records
+
+`AddComputeEFLAGS` visits the interior blocks in first-arm-first depth
+order. It requests two scratch registers at the first original
+instruction of each block, using block state for an empty block. The
+second request excludes the first register. If either request fails,
+the stage stops and keeps records and scratch spills already created.
+
+When both succeed, Intel allocates a `<block>.eflags` slot in the
+dedicated flag-slot vector. It prepends a kind-6 record with mode 1,
+both registers, and the slot, then records the slot on the block.
+The native replay matched all 480 regions, 2,204 scratch requests,
+914 flag records, and 32 failures after earlier flag records had
+already been inserted. It exercised native scratch selection, new spills,
+and reuse of existing spills. The fixtures provide decoded instructions,
+cached liveness, and the spill pool and exclusions.
+[Flag computation model](../reference/mispredict.py) · [Native flag computation audit receipt](../evidence/intel-1.0.10072.1125/mispredict-flags-compute.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the
