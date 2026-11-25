@@ -1551,10 +1551,30 @@ and offsets. The comparison also checked the order of every predecessor
 and successor vector.
 [HFSort call graph model](../reference/function_order.py) · [HFSort call graph audit receipt](../evidence/intel-1.0.10072.1125/hfsort-graph.json)
 
+## Reconstruction 60 · HFSort clustering and tie order
+
+HFSort processes functions with nonzero sample counts. It ranks them by
+unsigned 64-bit cross-products of samples and size and tries each
+function's strongest predecessor. Equal arc weights preserve the first
+predecessor. A merge needs probability at least 0.1, combined size at most
+1 MiB, and a caller density within eight times the combined density.
+The chosen predecessor must belong to a different, unfrozen cluster.
+
+The original worker appends the callee cluster's functions to the caller
+cluster. It sorts the resulting clusters by density. The model reproduces
+the small insertion sort and the partition path used above 32 entries.
+Many equal-density rankings change tie order on the partition path.
+
+The complete clustering worker matched 204 graphs, 5,695 ranked
+functions, 1,414 merges, and 4,281 output clusters. The fixtures passed
+native normalized graphs to the worker and exercised all three merge
+thresholds, predecessor ties, zero-size freezing, and the large sorts.
+[HFSort clustering model](../reference/function_order.py) · [HFSort clustering audit receipt](../evidence/intel-1.0.10072.1125/hfsort-layout.json) · [LLVM HFSort implementation](https://github.com/llvm/llvm-project/blob/llvmorg-18.1.8/bolt/lib/Passes/HFSort.cpp#L131-L239)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Check the outer image's relocation
-   handoff and finish HFSort clustering and function placement.
+   handoff and trace HFSort cluster order into function placement.
    Combine the emitted blocks with the verified CFG repair, heap, and
    clone cursor rules. Vary NOP path
    length, edge order, and profile counts independently. The surviving

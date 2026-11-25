@@ -1,0 +1,360 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "hfsort_dispatch": {
+      "start_rva": 3680033,
+      "end_rva": 3680079,
+      "sha256": "a2f9891ec50e1a67d0a94e6ec5c952c2f1e59df330040bcd801b98e92aa003c3",
+      "instructions": 9
+    },
+    "hfsort_clusterization": {
+      "start_rva": 8803664,
+      "end_rva": 8806410,
+      "sha256": "d375971d90c9f9bc3055be7689a6fa8c2a6d39eb0058115106369cdbb92cc929",
+      "instructions": 687
+    },
+    "cluster_density_comparator": {
+      "start_rva": 8803648,
+      "end_rva": 8803662,
+      "sha256": "25b5436cc0e04dff7ab9dc03c77fe40b5d6b9b0da2601e28535e0810525c3f37",
+      "instructions": 4
+    },
+    "sort_cluster_partitions": {
+      "start_rva": 8808352,
+      "end_rva": 8808994,
+      "sha256": "d9f10fcf9912f3f5f20d13c47e9b15e7a1031c49438888e42d0c7041a13993f5",
+      "instructions": 162
+    },
+    "sort_function_ordinals": {
+      "start_rva": 8809296,
+      "end_rva": 8810065,
+      "sha256": "ea59f0bc3a9ba234e5e80777ba4e1ec6e8fb53554d336caa937e422cd59ae443",
+      "instructions": 212
+    }
+  },
+  "support": {
+    "cluster_and_sort_helpers": {
+      "start_rva": 8803408,
+      "end_rva": 8824400,
+      "sha256": "00be1b11fe2195e4ac86313df1fae069a27a7e4d814b1d13a1a005cc0f9d6120"
+    },
+    "append_cluster_member_range": {
+      "start_rva": 3537856,
+      "end_rva": 3538463,
+      "sha256": "62e7b8a41b5d68b4319060208ee28eb5b57c90b3397f1c97267dffbdccf92a05"
+    },
+    "grow_output_cluster_storage": {
+      "start_rva": 3692000,
+      "end_rva": 3692479,
+      "sha256": "75c48134821ac4fb32992529b81ff0fd4e6550c3a4dd9591ed0310c1862532fb"
+    },
+    "move_cluster_entries": {
+      "start_rva": 3694240,
+      "end_rva": 3694384,
+      "sha256": "0562fc27110680c2669d709421126d402ee73780726f842446abcda49b43d74a"
+    },
+    "mark_output_cluster_seen": {
+      "start_rva": 3167760,
+      "end_rva": 3168436,
+      "sha256": "3d73c8171ec6a3a7bef1c2f17546248a2de393de5fd068f52d07a08041fd1f05"
+    },
+    "rehash_seen_clusters": {
+      "start_rva": 3111792,
+      "end_rva": 3112320,
+      "sha256": "5cecef99f4682eeef86f060bd27a07d5ec0dfc783a5bc2062e14c27c49963fd6"
+    },
+    "grow_seen_cluster_buckets": {
+      "start_rva": 3084400,
+      "end_rva": 3084604,
+      "sha256": "e012c40013bf5a51ff52c2b508f511e52bda75ef9c7dd08bb729751224000897"
+    },
+    "free_bucket_storage": {
+      "start_rva": 2631520,
+      "end_rva": 2631605,
+      "sha256": "cc18f6f7a36c1d0fca904e56502c973b74706513959ffc84f940909318be7faf"
+    }
+  },
+  "min_probability": 0.1,
+  "max_cluster_size": 1048576,
+  "max_density_degradation": 8.0,
+  "synthetic_inputs": [
+    "function sizes and profile records",
+    "runtime allocation, zeroing, and copying"
+  ],
+  "comparison": {
+    "graphs": 204,
+    "ranked_functions": 5695,
+    "clusters": 4281,
+    "merges": 1414,
+    "ranking_partition_cases": 64,
+    "cluster_partition_cases": 42,
+    "ranking_ties_reordered": 64,
+    "boundary_cases": {
+      "below_probability": {
+        "processing_order": [
+          0,
+          1
+        ],
+        "merges": [],
+        "clusters": [
+          {
+            "functions": [
+              0
+            ],
+            "samples": 10,
+            "size": 20,
+            "density": "0x1.0000000000000p-1",
+            "frozen": false
+          },
+          {
+            "functions": [
+              1
+            ],
+            "samples": 10,
+            "size": 20,
+            "density": "0x1.0000000000000p-1",
+            "frozen": false
+          }
+        ]
+      },
+      "at_probability": {
+        "processing_order": [
+          0,
+          1
+        ],
+        "merges": [
+          [
+            0,
+            1,
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ]
+        ],
+        "clusters": [
+          {
+            "functions": [
+              0,
+              1
+            ],
+            "samples": 20,
+            "size": 40,
+            "density": "0x1.0000000000000p-1",
+            "frozen": false
+          }
+        ]
+      },
+      "at_size_limit": {
+        "processing_order": [
+          0,
+          1
+        ],
+        "merges": [
+          [
+            0,
+            1,
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ]
+        ],
+        "clusters": [
+          {
+            "functions": [
+              0,
+              1
+            ],
+            "samples": 20,
+            "size": 1048576,
+            "density": "0x1.4000000000000p-16",
+            "frozen": false
+          }
+        ]
+      },
+      "above_size_limit": {
+        "processing_order": [
+          0,
+          1
+        ],
+        "merges": [],
+        "clusters": [
+          {
+            "functions": [
+              0
+            ],
+            "samples": 10,
+            "size": 524288,
+            "density": "0x1.4000000000000p-16",
+            "frozen": false
+          },
+          {
+            "functions": [
+              1
+            ],
+            "samples": 10,
+            "size": 524289,
+            "density": "0x1.3fffd80005000p-16",
+            "frozen": false
+          }
+        ]
+      },
+      "at_density_limit": {
+        "processing_order": [
+          0,
+          1
+        ],
+        "merges": [
+          [
+            0,
+            1,
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ]
+        ],
+        "clusters": [
+          {
+            "functions": [
+              0,
+              1
+            ],
+            "samples": 90,
+            "size": 9,
+            "density": "0x1.4000000000000p+3",
+            "frozen": false
+          }
+        ]
+      },
+      "above_density_limit": {
+        "processing_order": [
+          0,
+          1
+        ],
+        "merges": [],
+        "clusters": [
+          {
+            "functions": [
+              0
+            ],
+            "samples": 80,
+            "size": 1,
+            "density": "0x1.4000000000000p+6",
+            "frozen": false
+          },
+          {
+            "functions": [
+              1
+            ],
+            "samples": 10,
+            "size": 9,
+            "density": "0x1.1c71c71c71c72p+0",
+            "frozen": false
+          }
+        ]
+      },
+      "frozen_zero_size_caller": {
+        "processing_order": [
+          0,
+          1
+        ],
+        "merges": [],
+        "clusters": [
+          {
+            "functions": [
+              0
+            ],
+            "samples": 80,
+            "size": 0,
+            "density": "inf",
+            "frozen": true
+          },
+          {
+            "functions": [
+              1
+            ],
+            "samples": 10,
+            "size": 9,
+            "density": "0x1.1c71c71c71c72p+0",
+            "frozen": false
+          }
+        ]
+      },
+      "tied_predecessors": {
+        "processing_order": [
+          0,
+          1,
+          2
+        ],
+        "merges": [
+          [
+            2,
+            0,
+            [
+              2
+            ],
+            [
+              0
+            ]
+          ]
+        ],
+        "clusters": [
+          {
+            "functions": [
+              1
+            ],
+            "samples": 10,
+            "size": 20,
+            "density": "0x1.0000000000000p-1",
+            "frozen": false
+          },
+          {
+            "functions": [
+              2,
+              0
+            ],
+            "samples": 20,
+            "size": 40,
+            "density": "0x1.0000000000000p-1",
+            "frozen": false
+          }
+        ]
+      },
+      "strongest_predecessor_cold": {
+        "processing_order": [
+          1,
+          2
+        ],
+        "merges": [],
+        "clusters": [
+          {
+            "functions": [
+              1
+            ],
+            "samples": 10,
+            "size": 20,
+            "density": "0x1.0000000000000p-1",
+            "frozen": false
+          },
+          {
+            "functions": [
+              2
+            ],
+            "samples": 10,
+            "size": 20,
+            "density": "0x1.0000000000000p-1",
+            "frozen": false
+          }
+        ]
+      }
+    }
+  }
+}
