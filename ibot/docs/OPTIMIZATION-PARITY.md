@@ -951,10 +951,33 @@ masks and the current queue. A complete solver run over a cyclic
 CFG remains open.
 [Liveness worklist audit receipt](../evidence/intel-1.0.10072.1125/icp-live-worklist.json)
 
+## Reconstruction 34 · Whole liveness solver on small CFGs
+
+The original solver starts with blocks in reverse layout order. It
+constructs a live-out vector for each block, attaches a live-in vector
+to each instruction, and records where to read live-out at each
+instruction position. The worklist revisits predecessors as masks
+change and drains when the graph converges.
+
+The complete native routine matched a fixed-point calculation in 36
+cases across eight graphs. These include a diamond, a closed cycle,
+a loop with an empty block, and duplicate edges. Reversing and
+interleaving the layout changed visitation order while the final
+masks matched the calculation. The replay checked every block's
+live-out mask, every instruction's live-in mask, and the position
+used to look up each instruction's live-out state.
+
+The CFGs use ordinary x86 instructions and synthetic register alias
+caches. The fixture supplies a pre-interned annotation ID and
+allocation bookkeeping. The original routine performs its own block
+map insertion, annotation creation, position insertion, mask
+traversal, and worklist cleanup.
+[Whole liveness solver audit receipt](../evidence/intel-1.0.10072.1125/icp-live-solver.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Trace callee summary construction,
-   solver convergence, the handoff of profile annotations, and
+   register alias cache construction, the handoff of profile annotations, and
    emission of the function data records.
    Check branch displacement resolution after final layout.
    Combine the emitted blocks with the verified CFG repair, heap, and
