@@ -76,9 +76,7 @@ class HFSortPlacementProbe(HFSortLayoutProbe):
         offsets = self.get(vector, f"{count}Q") if count else ()
         self.observed = offsets, uc.reg_read(UC_X86_REG_RBX), uc.reg_read(UC_X86_REG_R11)
 
-    def place(self, node_addresses, functions):
-        self.node_count = len(node_addresses)
-        self.observed = None
+    def seed_functions(self, functions):
         assert len(functions) <= MAX_FIXTURES
         addresses = put_address_tree(self, FUNCTION_TREE, ((rec.address, 0) for rec in functions), stride=FUNCTION_DATA_SIZE)
         for function in functions:
@@ -88,6 +86,12 @@ class HFSortPlacementProbe(HFSortLayoutProbe):
                      function.profile_quality)
             self.put(record + 0x290, "I", INVALID_INDEX if function.index is None else function.index)
         self.put(CONTEXT + 0xB0, "2Q", FUNCTION_TREE, len(functions))
+        return addresses
+
+    def place(self, node_addresses, functions):
+        self.node_count = len(node_addresses)
+        self.observed = None
+        self.function_records = addresses = self.seed_functions(functions)
         self.put(CONTEXT + 0x424, "B", 0)
         self.put(PASS + 0x10, "3Q", *self.get(CALL_GRAPH, "3Q"))
         self.put(PASS + 0xA8, "Q", FUNCTION_POINTERS)

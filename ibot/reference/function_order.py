@@ -1,6 +1,6 @@
 """Offline call graph preparation and HFSort function clustering."""
 
-from collections.abc import Callable, Iterable, Sequence
+from collections.abc import Callable, Collection, Iterable, Mapping, Sequence
 from dataclasses import dataclass
 import math
 from typing import NamedTuple, TypeVar
@@ -306,3 +306,34 @@ def assign_function_indices(graph: CallGraph, clusters: Sequence[FunctionCluster
             indices[function.address] = index
             index += 1
     return FunctionPlacement(indices, tuple(offsets), offset, index)
+
+
+class FunctionEmissionOrder(NamedTuple):
+    entries: tuple[tuple[int, int], ...]
+    emitted: tuple[int, ...]
+    duplicate_indices: int
+    missing_entries: int
+
+
+def function_emission_order(indices: Mapping[int, int | None], excluded: Collection[int], *,
+                            reorder: bool = True) -> FunctionEmissionOrder:
+    """Arrange the writer's function table and select records to emit."""
+    addresses = sorted(indices)
+    duplicates = 0
+    if reorder:
+        entries = {}
+        indexed_count = 0
+        for address in addresses:
+            index = indices[address]
+            if index is None:
+                continue
+            duplicates += index in entries
+            entries[index] = address
+            indexed_count += 1
+        unindexed = (address for address in addresses if indices[address] is None)
+        entries.update(enumerate(unindexed, indexed_count))
+    else:
+        entries = dict(enumerate(addresses))
+    ordered = tuple(sorted(entries.items()))
+    emitted = tuple(address for _, address in ordered if address not in excluded)
+    return FunctionEmissionOrder(ordered, emitted, duplicates, len(addresses) - len(ordered))

@@ -1588,10 +1588,31 @@ finalized. The replay supplies function records and the node-to-function
 mapping.
 [Function placement model](../reference/function_order.py) · [Function placement audit receipt](../evidence/intel-1.0.10072.1125/hfsort-placement.json)
 
+## Reconstruction 62 · Function order in the image writer
+
+The image writer reads `Settings::FunctionReorder`. With the default
+value, it inserts indexed functions by unsigned index and assigns keys
+to unindexed functions in original address order. The unindexed keys
+begin at the number of indexed functions. A repeated indexed key reports
+a duplicate and the later record takes that key. A cardinality mismatch
+reports a second diagnostic and the writer walks the resulting tree.
+
+The disabled setting uses original address order for every function.
+The writer skips excluded functions as it traverses either tree. Its
+function records and original-address metadata rows follow the selected
+order.
+
+The native replay consumed 195 sets of indices from the earlier HFSort
+replays. Across 408 writer runs, the model matched 13,358 order entries,
+10,658 emitted function records and their metadata RVAs, and both
+diagnostic paths. The fixtures allocate the record vectors and supply
+the secondary writer settings.
+[Function emission order model](../reference/function_order.py) · [Function emission order audit receipt](../evidence/intel-1.0.10072.1125/function-emission-order.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Check the outer image's relocation
-   handoff and follow function order indices into image emission.
+   handoff and follow writer metadata into the translated image file.
    Combine the emitted blocks with the verified CFG repair, heap, and
    clone cursor rules. Vary NOP path
    length, edge order, and profile counts independently. The surviving
