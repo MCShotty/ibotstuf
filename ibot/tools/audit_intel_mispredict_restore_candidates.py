@@ -61,7 +61,7 @@ class RestoreCandidateProbe(ColdSpillProbe):
         map_ranges(self.machine, image, tuple(RANGES.values()), UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
         self.put(CONTEXT_DATA, "4Q", REGION, CONTEXT, BUILDER, 0)
         self.machine.hook_add(UC_HOOK_CODE, self.note_source, begin=SOURCE_ROW, end=SOURCE_ROW)
-        self.machine.hook_add(UC_HOOK_CODE, self.note_candidate, begin=CANDIDATE, end=CANDIDATE)
+        self.candidate_hook = self.machine.hook_add(UC_HOOK_CODE, self.note_candidate, begin=CANDIDATE, end=CANDIDATE)
 
     def note_source(self, uc, address, size, data):
         pointer = uc.reg_read(UC_X86_REG_RDI)

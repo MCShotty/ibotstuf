@@ -455,6 +455,19 @@ def block_spill_records(slots: tuple[tuple[int, str], ...]) -> tuple[tuple[Spill
     return saves, restores
 
 
+def plan_block_restore_slots(candidates: Collection[tuple[int, int]], block_name: str,
+                             register_names: tuple[str, ...]) -> dict[int, tuple[int, str]]:
+    slots = {}
+    for written, widest in candidates:
+        if widest not in slots:
+            slots[widest] = written, f"{block_name}.{register_names[written]}"
+        else:
+            previous, name = slots[widest]
+            if previous != written:
+                slots[widest] = widest, name
+    return slots
+
+
 def region_decision(ready: bool, regions_seen: int,
                     options: MispredictOptions = DEFAULT_OPTIONS) -> RegionDecision:
     if not ready:

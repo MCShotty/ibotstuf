@@ -53,6 +53,13 @@ def observe(path, image):
                                   "named spill-slot objects and runtime allocation"])
 
 
+def decode_spill_record(probe, address, table):
+    assert probe.allocations[address] == 0x48 and table == SPILL_RECORD
+    restore, register, slot, mode = probe.get(address + 0x30, "BxH4xQH")
+    assert restore in (0, 1)
+    return SpillRecord(ScratchSpill(register, bool(restore), probe.slot_name(slot)), mode)
+
+
 class RestoreRecordsProbe(SpillProbe):
     def __init__(self, image):
         super().__init__(image)
@@ -111,10 +118,7 @@ class RestoreRecordsProbe(SpillProbe):
 
     def read_record(self, address, kind, table, label):
         if kind == 5:
-            assert self.allocations[address] == 0x48 and table == SPILL_RECORD
-            restore, register, slot, mode = self.get(address + 0x30, "BxH4xQH")
-            assert restore in (0, 1)
-            return SpillRecord(ScratchSpill(register, bool(restore), self.slot_name(slot)), mode)
+            return decode_spill_record(self, address, table)
         return super().read_record(address, kind, table, label)
 
     def restore(self, blocks, assignments, failure, empty_row):

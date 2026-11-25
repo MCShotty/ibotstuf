@@ -1965,6 +1965,22 @@ including 108 that had already collected spill rows. The fixtures
 supply the worker results, spill-map rows, and named stack-slot objects.
 [Restore placement model](../reference/mispredict.py) · [Restore placement audit receipt](../evidence/intel-1.0.10072.1125/mispredict-restore-records.json)
 
+## Reconstruction 83 · Block-local register spill slots
+
+The complete `RestoreRegisters` stage allocates one slot per block and
+widest register alias. It names the slot after the first written register.
+A later write through a different alias widens the map entry and keeps the
+original name and slot. The stage emits the save and restore for the widest
+register, using the same slot for both.
+
+The native replay matched all 1,764 regions, including 814 that allocated
+no spill slots. It verified 3,010 named slots and their paired records,
+560 entries widened after a narrow write, and 1,050 repeated writes through
+the same alias. The model and the native stage matched slot allocation
+order and record placement. The fixtures provide decoded blocks, liveness,
+dominance, and the spill candidate pool.
+[Spill-slot model](../reference/mispredict.py) · [Native restore-slot audit receipt](../evidence/intel-1.0.10072.1125/mispredict-restore-slots.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the
