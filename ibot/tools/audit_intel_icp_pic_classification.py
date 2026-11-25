@@ -155,7 +155,7 @@ class PicClassifierProbe(AggressiveIndexProbe):
         self.iterators.pop(iterator)
         self.allocations.pop(iterator)
 
-    def classify(self, instructions, *, pointer_width=8):
+    def prepare_range(self, instructions, end):
         self.heap_cursor = HEAP
         self.allocations = {}
         self.iterators = {}
@@ -165,11 +165,12 @@ class PicClassifierProbe(AggressiveIndexProbe):
             address = INSTRUCTIONS + 32 * i
             self.put_instruction(address, operand_storage + 0x80 * i, opcode, 0, i, operands)
             self.put(address + 0x1C, "I", 8)
-        jump = INSTRUCTIONS + 32 * len(instructions)
-        self.put_instruction(jump, operand_storage + 0x80 * len(instructions), JMP64r, 0, len(instructions), ((REGISTER, RAX),))
-        self.put(jump + 0x1C, "I", 8)
         self.put(BEGIN, "Q", self.iterator(0))
-        self.put(END, "Q", self.iterator(len(instructions)))
+        self.put(END, "Q", self.iterator(end))
+
+    def classify(self, instructions, *, pointer_width=8):
+        jump = INSTRUCTIONS + 32 * len(instructions)
+        self.prepare_range((*instructions, (JMP64r, ((REGISTER, RAX),))), len(instructions))
         self.put(OUTPUT, "7Q", *([0] * 7))
         self.put(ENTRY_SP, "Q", RETURN)
         self.put(ENTRY_SP + 0x28, "8Q", pointer_width, *(OUTPUT + 8 * i for i in range(7)))
@@ -185,7 +186,7 @@ class PicClassifierProbe(AggressiveIndexProbe):
 
     def mark_pic(self, kind, values, *, index, lea_register, table_displacement, self_defined):
         lea, _, _, _, _, add, load = values
-        jump = INSTRUCTIONS + 32 * self.instruction_count
+        jump = INSTRUCTIONS + 32 * (self.instruction_count - 1)
         start_address = 0x140012000
         original = {address: self.instruction(address) for address in (lea, add, load, jump)}
         self.owner_allocations = 0

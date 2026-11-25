@@ -637,10 +637,40 @@ Table discovery and validation before the final register setter remain
 open.
 [PIC classification and annotation audit receipt](../evidence/intel-1.0.10072.1125/icp-pic-classification.json)
 
+## Reconstruction 22 · Virtual-method fetch classification
+
+The virtual-method path requires the function's memory-profile flag
+and `icp-eliminate-loads`, which initializes to true in this DLL.
+The caller requests `MemoryAccessProfile` from the last instruction
+in the fetch vector produced by the classifier.
+
+For a memory-indirect call or jump, the classifier accepts a numeric
+offset from a general-purpose base, unit scale, and no index or
+segment override. It excludes RBP and RIP as bases. The transfer
+itself is the fetch, and the method and vtable register outputs
+both take its base register.
+
+For a register transfer, the classifier scans backward to the first
+definition of the method register. The definition must read memory
+through the same addressing form. Its base becomes the vtable
+register and its displacement becomes the method offset. When the
+displacement is zero, the classifier also searches for an earlier
+`ADD64ri8` or `ADD64ri32` defining the vtable register. It uses that
+instruction's immediate and inserts the ADD before the load in the
+fetch vector. A zero-displacement load also qualifies on its own.
+
+The native replay matched all four precondition combinations, 18
+memory transfers, 114 register transfers, and 19 rejections. It
+checked the fetch order with both buffer growth and spare capacity.
+Instruction iterators and inputs are synthetic. The subsequent
+resolution of memory-profile addresses into paired comparison symbols
+and addends remains open.
+[Virtual-method fetch audit receipt](../evidence/intel-1.0.10072.1125/icp-method-fetch.json)
+
 ## Rebuild order
 
-1. **Recover CALL traversal.** Trace construction of the paired method
-   targets, jump-table validation and register state, the handoff of
+1. **Recover CALL traversal.** Trace memory-profile resolution into paired
+   method targets, jump-table validation and register state, the handoff of
    profile annotations, and emission of the function data records.
    Check branch displacement resolution after final layout.
    Combine the emitted blocks with the verified CFG repair, heap, and
