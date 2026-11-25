@@ -1340,11 +1340,32 @@ same-fragment resolution callback. The bytes are read from the
 instruction buffers.
 [Branch fixup audit receipt](../evidence/intel-1.0.10072.1125/branch-fixup.json)
 
+## Reconstruction 50 · Block alignment and padding bytes
+
+The writer rounds a block's position up to its requested boundary.
+For an optional alignment, it can drop the padding when the gap exceeds
+the block's encoded size. A prior position can hold a block in place
+when moving it would bring it earlier and the current pass has yet to
+shorten a branch. A branch shortening permits an earlier placement
+later in the same pass.
+
+`Settings::AlignerJmpNopSize` defaults to 32. Padding through that
+size uses NOPs in chunks of up to ten bytes. Above the threshold,
+the writer emits a two-byte jump past the padding and fills the
+remainder from the same NOP table.
+
+The placement replay matched 2,560 cases, including 64-bit offsets,
+optional alignment, and retention of the previous position. The byte
+writer matched all 1,300 cases for padding lengths zero through 129.
+Disassembly confirmed every NOP and every jump destination. At the
+default threshold the jump first appears at 33 bytes. The fixture
+supplies the requested alignment and prior layout state.
+[Block alignment audit receipt](../evidence/intel-1.0.10072.1125/block-alignment.json)
+
 ## Rebuild order
 
-1. **Recover CALL traversal.** Check the outer image's relocation
-   handoff and the effects of block alignment on the verified layout
-   loop.
+1. **Recover CALL traversal.** Combine block alignment with the verified
+   layout loop and check the outer image's relocation handoff.
    Combine the emitted blocks with the verified CFG repair, heap, and
    clone cursor rules. Vary NOP path
    length, edge order, and profile counts independently. The surviving
