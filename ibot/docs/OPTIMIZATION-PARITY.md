@@ -1643,11 +1643,32 @@ across the complete set. The fixtures supply callsite evidence and the
 original and translated address maps.
 [Callsite relocation model](../reference/translation_metadata.py) · [Callsite relocation audit receipt](../evidence/intel-1.0.10072.1125/callsite-relocation.json)
 
+## Reconstruction 65 · Translation file header and compression framing
+
+Intel writes the compressed metadata immediately after a version 4
+`AGLF` header. The first 64 bytes carry the original and framed lengths,
+Intel's compression ID 3, and the build identifiers. An eight-byte
+extension length precedes the header flags, padded image identity and
+two string records, and a zero terminator. The image identity uses a
+FlatBuffer with either a 20-byte field set or a 64-byte payload.
+
+The compression wrapper requests `COMPRESS_ALGORITHM_XPRESS_HUFF` from
+Windows Cabinet and sets compression level 0. It prefixes the Cabinet
+output with two 32-bit lengths, compressed then original. The native
+reader checks the compressed length before calling Cabinet and requires
+the returned decompressed length to match the original. [Windows Compression API](https://learn.microsoft.com/en-us/windows/win32/api/compressapi/nf-compressapi-createcompressor)
+
+The native writer and both header readers matched 120 files, including
+114 full 4 KiB writes and 160 payload length rejection cases. The
+uncompressed bytes came from Intel's original metadata writer. The
+fixtures replace Cabinet calls and disk writes with deterministic
+in-memory services and stop at the final buffered file flush.
+[Translation file reader](../reference/translation_metadata.py) · [Translation file audit receipt](../evidence/intel-1.0.10072.1125/translation-file.json)
+
 ## Rebuild order
 
-1. **Recover CALL traversal.** Follow the finalized metadata into the
-   outer image's section table and verify the relocation handoff.
-   Combine the emitted blocks with the verified CFG repair, heap, and
+1. **Recover CALL traversal.** Combine the emitted blocks with the
+   verified CFG repair, heap, and
    clone cursor rules. Vary NOP path
    length, edge order, and profile counts independently. The surviving
    checkpoint 380 vector provides a historical constraint. Its raw input

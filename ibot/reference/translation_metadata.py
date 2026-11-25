@@ -14,6 +14,19 @@ class RelocationMetadata(NamedTuple):
     words: tuple[int, ...]
 
 
+class TranslationFile(NamedTuple):
+    header_size: int
+    uncompressed_size: int
+    compression: int
+    build: bytes
+    build_id: bytes
+    header_flags: int
+    identity_type: int
+    identity: bytes
+    strings: tuple[bytes, bytes]
+    compressed: bytes
+
+
 def _fields(data: bytes, table: int, widths: tuple[int, ...]) -> tuple[int | None, ...]:
     if not 4 <= table <= len(data) - 4:
         raise ValueError("FlatBuffer table is outside the metadata buffer")
@@ -72,6 +85,63 @@ def read_translation_relocations(data: bytes) -> RelocationMetadata:
     words = tuple(struct.unpack_from("<I", data, field)[0] for field in _vector(data, slots[5]))
     remaining, trampolines, layout = vectors
     return RelocationMetadata(slots[:2], layout, trampolines, remaining, words)
+
+
+def _image_identity(data: bytes) -> tuple[int, bytes]:
+    if len(data) < 4:
+        raise ValueError("Truncated image identity")
+    root, = struct.unpack_from("<I", data)
+    kind_field, payload_field = _fields(data, root, (1, 4))
+    kind = data[kind_field] if kind_field is not None else 0
+    target = _target(data, payload_field)
+    if kind == 1 and target is not None:
+        prefix, tail = _fields(data, target, (16, 4))
+        if prefix is not None:
+            return kind, data[prefix:prefix + 16] + (data[tail:tail + 4] if tail is not None else bytes(4))
+    if kind == 2 and target is not None and target + 64 <= len(data):
+        return kind, data[target:target + 64]
+    raise ValueError("Unrecognized image identity payload")
+
+
+def _header_string(data: bytes) -> bytes:
+    if len(data) < 8:
+        raise ValueError("Truncated header string")
+    size, = struct.unpack_from("<Q", data)
+    if ((size + 15) & -8) != len(data):
+        raise ValueError("Invalid header string length")
+    return data[8:8 + size]
+
+
+def read_translation_file(data: bytes) -> TranslationFile:
+    """Read an original AGLF v4 image header and its framed compressed bytes."""
+    if len(data) < 96 or data[:8] != b"AGLF\x04\0\0\0":
+        raise ValueError("Expected an AGLF version 4 image")
+    uncompressed, framed_size, compression, build, build_id, extension_size, flags = struct.unpack_from(
+        "<3Q8s16sQH", data, 16,
+    )
+    end = 72 + extension_size
+    if extension_size < 16 or extension_size % 8 or framed_size < 8 or end + framed_size != len(data):
+        raise ValueError("Invalid AGLF header or payload length")
+    sections = []
+    offset = 80
+    for _ in range(3):
+        if offset > end - 16:
+            raise ValueError("Truncated AGLF extension record")
+        length, = struct.unpack_from("<Q", data, offset)
+        offset += 8
+        if not 0 < length <= end - offset - 8 or length % 8:
+            raise ValueError("Invalid AGLF extension record length")
+        sections.append(data[offset:offset + length])
+        offset += length
+    if offset != end - 8 or data[offset:end] != bytes(8):
+        raise ValueError("Invalid AGLF extension terminator")
+    compressed_size, original_size = struct.unpack_from("<2I", data, end)
+    if compressed_size != framed_size - 8 or original_size != uncompressed:
+        raise ValueError("Inconsistent AGLF compressed lengths")
+    kind, identity = _image_identity(sections[0])
+    strings = (_header_string(sections[1]), _header_string(sections[2]))
+    return TranslationFile(end, uncompressed, compression, build, build_id, flags, kind, identity,
+                           strings, data[end + 8:])
 
 
 def callsite_span_fits(original: int, translated: int) -> bool:
