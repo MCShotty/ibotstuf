@@ -114,6 +114,8 @@ def words(registers):
 
 
 class LiveTransferProbe(IndexHandoffProbe):
+    max_fill = WORD_COUNT * 8
+
     def __init__(self, image):
         super().__init__(image)
         for page in NEW_PAGES:
@@ -136,7 +138,7 @@ class LiveTransferProbe(IndexHandoffProbe):
         target = uc.reg_read(UC_X86_REG_RCX)
         length = uc.reg_read(UC_X86_REG_R8)
         value = uc.reg_read(UC_X86_REG_RDX) & 0xFF
-        assert length <= WORD_COUNT * 8
+        assert length <= self.max_fill
         uc.mem_write(target, bytes((value,)) * length)
         uc.reg_write(UC_X86_REG_RAX, target)
 

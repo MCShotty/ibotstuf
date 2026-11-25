@@ -931,6 +931,26 @@ fixture supplies the successor blocks and their masks. The worklist
 and convergence across multiple solver iterations remain open.
 [Successor liveness audit receipt](../evidence/intel-1.0.10072.1125/icp-live-successors.json)
 
+## Reconstruction 33 · Liveness change detection and worklist
+
+A changed block live-out vector sets the predecessor scheduling flag.
+For a nonempty block, a change to the first instruction's live-in
+vector also sets the flag. Changes to later instructions write their
+new annotations. Those changes alone leave the scheduling flag clear.
+
+The solver appends ordinary predecessors first, then exception
+predecessors, in their stored order. Duplicate pointers are appended
+for each occurrence, including a pointer that appears in both
+vectors. Pending entries retain their order through ring wraparound
+and growth of the pointer map.
+
+The original comparison, mask writes, predecessor loops, and deque
+growth matched 96 empty-block and 384 nonempty-block cases. The
+pointer map grew in 28 cases. The fixture supplies the old and new
+masks and the current queue. A complete solver run over a cyclic
+CFG remains open.
+[Liveness worklist audit receipt](../evidence/intel-1.0.10072.1125/icp-live-worklist.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Trace callee summary construction,
