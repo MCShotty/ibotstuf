@@ -576,12 +576,39 @@ synthetic inputs. The downstream fetch removal remains to be checked
 with the same instruction and register states.
 [Aggressive index qualification audit receipt](../evidence/intel-1.0.10072.1125/icp-aggressive-index.json)
 
+## Reconstruction 20 · Aggressive index fetches move to the fallback
+
+The instruction rewrite enters fetch extraction for a jump table in
+index mode with the `AggressivePromotionByIndex` annotation present.
+It copies out instructions marked `PICJumpTableRelatedInstr` and erases
+them from the source block. It restarts the scan after each erase.
+
+For an instruction marked `PICJumpTableLEA`, the scan checks all operands
+until the next marked related instruction or the end of the block.
+An operand naming the LEA's exact result register keeps it in the source
+block. The replay covered a destination operand, a subregister, and an
+immediate with the same numeric value as the register ID. The latter
+two allow removal. With the aggressive option disabled, removing the
+LEA also requires known live-out state with its result register dead.
+
+The worker reverses the extracted list and inserts each instruction at
+the front of the last generated block. The fallback therefore starts
+with the extracted fetches in their original order, before its existing
+instructions and indirect jump. The verified earlier guard block retains
+its original instructions.
+
+The replay exercised 64 mode-gate cases, 104 fetch and LEA cases, and
+14 fallback insertions, including spare capacity and buffer growth.
+It executes the original annotation lookup, operand scan, erasure,
+reversal, and insertion with synthetic blocks and profile state.
+[Aggressive index fetch audit receipt](../evidence/intel-1.0.10072.1125/icp-index-fetch.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Trace construction of the paired method
    targets, the initial jump-table index and register state, the handoff
-   of profile annotations, aggressive index fetch removal, and emission
-   of the function data records.
+   of profile annotations, production of the jump-table fetch marks, and
+   emission of the function data records.
    Check branch displacement resolution after final layout.
    Combine the emitted blocks with the verified CFG repair, heap, and
    clone cursor rules. Vary NOP path
