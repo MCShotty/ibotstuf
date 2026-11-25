@@ -101,6 +101,11 @@ class ScratchSpill(NamedTuple):
     slot: str
 
 
+class SpillRecord(NamedTuple):
+    spill: ScratchSpill
+    flags: int
+
+
 def function_is_eligible(translatable: bool, state: int, excluded: bool, converted_functions: int,
                          options: MispredictOptions = DEFAULT_OPTIONS) -> bool:
     return bool(translatable and state == 2 and not excluded
@@ -442,6 +447,12 @@ def region_restore_candidates(
         if widest not in dead:
             result.append((register, widest))
     return tuple(result)
+
+
+def block_spill_records(slots: tuple[tuple[int, str], ...]) -> tuple[tuple[SpillRecord, ...], tuple[SpillRecord, ...]]:
+    saves = tuple(SpillRecord(ScratchSpill(register, False, slot), 0) for register, slot in reversed(slots))
+    restores = tuple(SpillRecord(ScratchSpill(register, True, slot), 0x101) for register, slot in slots)
+    return saves, restores
 
 
 def region_decision(ready: bool, regions_seen: int,

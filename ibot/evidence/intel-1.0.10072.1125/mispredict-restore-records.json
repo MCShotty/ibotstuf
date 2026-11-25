@@ -1,0 +1,40 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "restore_registers_stage": {
+      "start_rva": 8776864,
+      "end_rva": 8777762,
+      "sha256": "cd0f7cab2c73a5ef48358f2a1da5ea9df4258ab3cb6c9f41c88e82120fbf6f5d",
+      "instructions": 220
+    },
+    "visit_interior_nodes_for_restores": {
+      "start_rva": 8786864,
+      "end_rva": 8788232,
+      "sha256": "fd0ef59727d268dd7e6e361dc4076053f88993a513d7da6f720f9b24def33ebe",
+      "instructions": 383
+    },
+    "collect_slot_decisions_boundary": {
+      "start_rva": 8778416,
+      "end_rva": 8778421,
+      "sha256": "098c8ddc676bc41f03074b3bea5caff2965136092c3121f156e5327b69aff44d",
+      "instructions": 1
+    }
+  },
+  "spill_record_vtable": 31059960,
+  "synthetic_inputs": [
+    "decoded region and staged code",
+    "per-block spill-map entries and worker results",
+    "named spill-slot objects and runtime allocation"
+  ],
+  "comparison": {
+    "regions": 320,
+    "accepted": 200,
+    "rejected": 120,
+    "visits": 440,
+    "collected_spill_rows": 880,
+    "emitted_pairs": 440,
+    "rejected_regions_with_collected_rows": 108,
+    "empty_inner_tables": 44,
+    "result_sha256": "4424c9ec100da7863bb931ad821ea1a9cebf1c442edb87ba57eecd1d501ebc2d"
+  }
+}

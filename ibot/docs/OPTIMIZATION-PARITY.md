@@ -1950,6 +1950,21 @@ supply the dominance tree and cached live masks. The replay captures
 the original decisions at the handoff to restore-record construction.
 [Restore candidate model](../reference/mispredict.py) · [Candidate selection audit receipt](../evidence/intel-1.0.10072.1125/mispredict-restore-candidates.json)
 
+## Reconstruction 82 · Save and restore placement around a block
+
+After the interior walk succeeds, `RestoreRegisters` uses each block's
+spill map to place saves before its staged instructions and restores
+after them. The saves appear in reverse bucket order and the restores
+in forward bucket order. Both records reference the same slot and the
+restore carries mode `0x0101`. An unsuccessful walk skips placement and
+releases the temporary tables.
+
+The native stage matched 320 regions and emitted 440 save and restore
+pairs. It preserved the instruction lists in all 120 rejected regions,
+including 108 that had already collected spill rows. The fixtures
+supply the worker results, spill-map rows, and named stack-slot objects.
+[Restore placement model](../reference/mispredict.py) · [Restore placement audit receipt](../evidence/intel-1.0.10072.1125/mispredict-restore-records.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the
