@@ -603,12 +603,45 @@ It executes the original annotation lookup, operand scan, erasure,
 reversal, and insertion with synthetic blocks and profile state.
 [Aggressive index fetch audit receipt](../evidence/intel-1.0.10072.1125/icp-index-fetch.json)
 
+## Reconstruction 21 · PIC jump-table classifier and annotation producer
+
+The x86 classifier finds the ADD that defines the jump register and
+scans backward for an indexed load and a RIP-relative LEA. It skips
+instructions that leave the relevant registers intact. The verified PIC
+form uses scale four and a nonzero index in the load, and scale one,
+no index, and no segment override in the LEA. A segment override also
+disqualifies the load.
+
+The original matcher accepted both register arrangements for
+`MOVSX64rm32`. It accepted `MOV32rm` in the tested arrangement where
+the load defines EAX and the subsequent ADD supplies the RAX jump
+target. The opposite arrangement with EDX was rejected. The replay
+accepted both numeric and symbolic LEA displacements, and a signed
+nonzero displacement on the indexed load. A fixed-entry RIP-relative
+load before the LEA takes a separate classification.
+
+The PIC annotation producer adds the indexed load's displacement to
+the resolved table address and records its index register. It marks
+the LEA as `PICJumpTableLEA` and the load and ADD as
+`PICJumpTableRelatedInstr`. If the load defines its own index,
+including the tested EAX-to-RAX case, it marks the jump
+`MovIndexIsSelfDefined`. The marked instruction operands are preserved.
+The later call at `0x2983f0` passes the recovered index to the original
+`JTIndexReg` word setter.
+
+The replay covered 72 PIC candidates with 54 accepted, nine malformed
+addressing cases, three fixed-entry sequences, and 18 PIC annotation
+writes. It executes the original classifier and writer with decoded
+synthetic instructions, iterator callbacks, and a supplied table address.
+Table discovery and validation before the final register setter remain
+open.
+[PIC classification and annotation audit receipt](../evidence/intel-1.0.10072.1125/icp-pic-classification.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Trace construction of the paired method
-   targets, the initial jump-table index and register state, the handoff
-   of profile annotations, production of the jump-table fetch marks, and
-   emission of the function data records.
+   targets, jump-table validation and register state, the handoff of
+   profile annotations, and emission of the function data records.
    Check branch displacement resolution after final layout.
    Combine the emitted blocks with the verified CFG repair, heap, and
    clone cursor rules. Vary NOP path
