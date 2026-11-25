@@ -4,7 +4,7 @@ from ibot.reference.control_flow import UNKNOWN_COUNT
 from ibot.reference.promotion import (
     IndexGuard, IndexPromotion, ProfiledEdge, TargetPrefix, TargetProfile, TargetWeights, block_admits_promotion,
     fix_call_promotion_layout, fix_jump_table_promotion_layout, frequency_prefix, immediate_promotion_operands, mispredict_prefix,
-    plan_index_promotion, scale_target_profiles, trial_target_count,
+    plan_index_promotion, scale_target_profiles, select_jump_table_register, trial_target_count,
 )
 
 
@@ -45,6 +45,21 @@ class ImmediatePromotionTests(unittest.TestCase):
         targets = ((20, 1 << 34), (0, -(1 << 34)))
         methods = ((30, -4096), (40, 1 << 32))
         self.assertEqual(immediate_promotion_operands(targets, methods), methods)
+
+
+class JumpTableRegisterTests(unittest.TestCase):
+    def test_reuses_the_original_index_and_retains_the_mode(self):
+        for mode in (False, True):
+            self.assertEqual(select_jump_table_register(121, (), (), (51, 121), by_target=mode), (121, mode))
+
+    def test_skips_operand_and_live_registers_in_class_order(self):
+        self.assertEqual(
+            select_jump_table_register(121, (51, 121), (54,), (51, 54, 292, 53), by_target=False),
+            (292, True),
+        )
+
+    def test_exhaustion_clears_the_mode_and_register(self):
+        self.assertEqual(select_jump_table_register(121, (51,), (54, 121), (51, 54, 121), by_target=True), (0, False))
 
 
 class PromotionTargetTests(unittest.TestCase):

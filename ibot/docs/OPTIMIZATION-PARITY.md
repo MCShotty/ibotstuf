@@ -492,11 +492,37 @@ memory-displacement rewrite, case branches, and complete fallback
 with synthetic annotation storage, input vectors, and allocator calls.
 [Target-address jump-table audit receipt](../evidence/intel-1.0.10072.1125/icp-jump-targets.json)
 
+## Reconstruction 17 · Jump-table register selection and option gates
+
+The caller gathers register operands before the annotation marker. It
+reuses a nonzero `JTIndexReg` when the jump operands and live-register
+mask leave it free. Reuse writes `JTIndexRegByTarget` and preserves the
+incoming `ByTargetOrIndex` annotation, including its absence.
+
+The fallback walks the original 31-member x86 register class in its
+recorded order and skips registers used by the jump or live at the
+instruction. The first eligible register sets `ByTargetOrIndex` to 1.
+Exhaustion writes a zero register and clears the mode. The class puts
+R16–R31 between R11 and RBX. Profile selection requires known register
+state with EFLAGS dead. The missing-state replay followed the path
+that had already reused an index before reaching this check.
+
+The caller tests `icp-for-jumptable-by-target` when `ByTargetOrIndex` is
+set. Its scratchless path also requires a jump table, a zero register
+annotation, and `icp-for-jumptable-by-memory`. Both options initialize
+to false in the pinned DLL. The replay exercised 222 register cases,
+all four target-gate conditions, and all 16 memory-gate conditions
+with synthetic operands, state masks, and annotation allocation. It
+executed the original operand scan, register-class lookup, annotation
+writes, and gates. The upstream state solver and downstream construction
+of the memory-target vector remain open.
+[Register selection model](../reference/promotion.py) · [Register selection audit receipt](../evidence/intel-1.0.10072.1125/icp-jump-registers.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Trace construction of the paired method
-   and memory targets, the jump-table register annotations, and the
-   handoff of profile annotations.
+   and memory targets, the initial jump-table index and register state,
+   and the handoff of profile annotations.
    Check branch displacement resolution after final layout.
    Combine the emitted blocks with the verified CFG repair, heap, and
    clone cursor rules. Vary NOP path

@@ -1,6 +1,6 @@
 """Offline target selection for indirect promotion in Intel 1.0.10072.1125."""
 
-from collections.abc import Sequence
+from collections.abc import Collection, Sequence
 from dataclasses import dataclass, replace
 from itertools import islice
 
@@ -103,6 +103,22 @@ def immediate_promotion_operands(
         else:
             return None
     return tuple(operands)
+
+
+def select_jump_table_register(
+    index_register: int,
+    used_registers: Collection[int],
+    live_registers: Collection[int],
+    register_order: Sequence[int],
+    *,
+    by_target: bool,
+) -> tuple[int, bool]:
+    """Return the register and mode annotations before the flags check."""
+    blocked = set(used_registers).union(live_registers)
+    if index_register and index_register not in blocked:
+        return index_register, by_target
+    register = next((candidate for candidate in register_order if candidate not in blocked), 0)
+    return register, bool(register)
 
 
 def block_admits_promotion(count: int | None, minimum: int = 100) -> bool:

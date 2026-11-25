@@ -1,0 +1,131 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "register_class_initialization": {
+      "start_rva": 2996244,
+      "end_rva": 2996255,
+      "sha256": "f16f546d718e69ec4ca1b377583912d6edd49dcfa9a97327ef429440338fb8f9",
+      "instructions": 2
+    },
+    "flags_register": {
+      "start_rva": 3805296,
+      "end_rva": 3805302,
+      "sha256": "4d4c462c721ae87e2773cd7550c58b636d7e181b0ba46cbb4edf1e9a68866939",
+      "instructions": 2
+    },
+    "register_class": {
+      "start_rva": 3805312,
+      "end_rva": 3805323,
+      "sha256": "5b7787b3d5e11dd80a150d8708f572dec893d93ffe779446cc38c944728896ca",
+      "instructions": 3
+    },
+    "choose_register_and_write_annotations": {
+      "start_rva": 3516587,
+      "end_rva": 3518592,
+      "sha256": "19c613dc3dae5cae1ea0852e8901e88353c182fadd547ad01847f2a222d3b61a",
+      "instructions": 468
+    },
+    "flags_diagnostic": {
+      "start_rva": 3519231,
+      "end_rva": 3519238,
+      "sha256": "1fda3320d84ef940ff591b8d7322658d0b18e2d6c4c90514c93bfe3cf6f034ff",
+      "instructions": 1
+    },
+    "target_option_initialization": {
+      "start_rva": 2169064,
+      "end_rva": 2169135,
+      "sha256": "10e0f454b10c866081a2e2bee53b0ba1c2640a00083ae0565ef1757901ab7533",
+      "instructions": 11
+    },
+    "memory_option_initialization": {
+      "start_rva": 2168792,
+      "end_rva": 2168863,
+      "sha256": "f9daa6e966a2b4607ede54dff6af708457acc9ea224b7bd1ec91b60563ab6116",
+      "instructions": 11
+    },
+    "target_gate": {
+      "start_rva": 3521118,
+      "end_rva": 3521146,
+      "sha256": "6617271b65b074bbc861c5c6476b743d5a2f4f6df8616da316194e72845cc4aa",
+      "instructions": 6
+    },
+    "memory_gate": {
+      "start_rva": 3521578,
+      "end_rva": 3521631,
+      "sha256": "48e71dfeff9bfc77e8c1c30525db52e644a267301978911e218e5d9f913fd976",
+      "instructions": 11
+    },
+    "has_annotation": {
+      "start_rva": 3213840,
+      "end_rva": 3213933,
+      "sha256": "2302a2c020ad640a8de28ac9bbc5cdf282cfb25d4f2442e8cf83e597139203ed",
+      "instructions": 34
+    },
+    "read_annotation": {
+      "start_rva": 2807328,
+      "end_rva": 2807457,
+      "sha256": "a134d338ca4ff4a9fa21eb61fcc900022b6d0ac1c8b3e9920d18570b6ed7d0f8",
+      "instructions": 43
+    }
+  },
+  "methods": {
+    "flags_register": [
+      1352,
+      3805296
+    ],
+    "candidate_class": [
+      1360,
+      3805312
+    ]
+  },
+  "register_class_rva": 24482272,
+  "sequence_rva": 25183272,
+  "register_names": {
+    "28": "EFLAGS",
+    "51": "RAX",
+    "54": "RCX",
+    "56": "RDX",
+    "60": "RSI",
+    "55": "RDI",
+    "119": "R8",
+    "120": "R9",
+    "121": "R10",
+    "122": "R11",
+    "292": "R16",
+    "293": "R17",
+    "294": "R18",
+    "295": "R19",
+    "296": "R20",
+    "297": "R21",
+    "298": "R22",
+    "299": "R23",
+    "300": "R24",
+    "301": "R25",
+    "302": "R26",
+    "303": "R27",
+    "304": "R28",
+    "305": "R29",
+    "306": "R30",
+    "307": "R31",
+    "53": "RBX",
+    "125": "R14",
+    "126": "R15",
+    "123": "R12",
+    "124": "R13",
+    "52": "RBP"
+  },
+  "defaults": {
+    "icp-for-jumptable-by-target": false,
+    "icp-for-jumptable-by-memory": false
+  },
+  "comparison": {
+    "register_cases": {
+      "candidate_order": 186,
+      "index_reused_or_blocked": 27,
+      "exhausted": 6,
+      "missing_state": 3
+    },
+    "target_option_cases": 4,
+    "memory_option_cases": 16
+  }
+}
