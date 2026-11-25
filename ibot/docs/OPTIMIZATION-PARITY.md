@@ -1377,11 +1377,33 @@ to their selected targets. The fixture supplies the requested
 alignment, block order, and initial size estimates.
 [Aligned branch layout audit receipt](../evidence/intel-1.0.10072.1125/aligned-branch-layout.json)
 
+## Reconstruction 52 · Pass dispatch defaults
+
+The options constructor installs the named defaults used by 21 checks
+in the pass dispatcher. Both normalization calls read
+`Settings::DoNormalizeCFG`, which starts at one. The address-map
+pass and data reordering share `Settings::DoReorderData`, which starts
+at zero. Branch repair has no separate check in this part of the
+dispatcher.
+
+The constructor defaults admit 13 of the 23 invocation sites. They
+cover NOP removal, both normalizations, indirect promotion, inlining,
+misprediction optimization, block and function reordering, false
+dependency removal, hot/cold splitting, branch repair, TPAUSE, and
+alignment. The vector passes, prefetch removal, and non-temporal store
+optimization start disabled at these checks.
+
+All 168 native gate replays matched. The static translation flag is
+read as one byte and the other gate values are read as 32-bit words.
+This comparison uses constructor values. Configuration overrides and
+checks inside the passes can affect which transformations run.
+[Pass gate audit receipt](../evidence/intel-1.0.10072.1125/pass-gates.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Check the outer image's relocation
-   handoff and the conditions that enable the other CFG-changing
-   passes before the inliner.
+   handoff and the worker-level modes selected by the default
+   configuration.
    Combine the emitted blocks with the verified CFG repair, heap, and
    clone cursor rules. Vary NOP path
    length, edge order, and profile counts independently. The surviving
