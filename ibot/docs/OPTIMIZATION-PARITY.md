@@ -2698,6 +2698,27 @@ including three successive functions per seed. It leaves the unsigned
 sort of distinct cut positions to the fixture's CRT stand-in.
 [Random split model](../reference/function_splitting.py) · [Native split strategy audit receipt](../evidence/intel-1.0.10072.1125/split-random-strategies.json)
 
+## Reconstruction 124 · Choosing the profile-guided cut
+
+The `profile2` strategy searches through the block before the first
+existing cold fragment. It skips a cut when the next block is the sole
+successor or the higher-count successor of a two-way branch. A trial
+that grows the measured region receives zero. Other trials combine jump
+and call frequency scores weighted by the corresponding distances. The
+default jump power is 0.15, call power is 0.05, and call weight is 0.95.
+
+The first strictly highest positive score wins. With no positive score,
+the search keeps its last eligible boundary. The resulting fragment IDs
+are 0 through the cut, 1 for zero or unknown counts beyond it, and 2 for
+known nonzero counts beyond it. Layouts of at most two blocks retain
+their existing IDs.
+
+The original search matched 240 cases and 600 candidate scores, including
+180 trials with a measured size increase, 50 positive ties, and 56
+zero-score fallbacks. It uses supplied per-cut size and offset estimates,
+incoming calls, and initial call and jump scores.
+[Profile split model](../reference/function_splitting.py) · [Native profile cut audit receipt](../evidence/intel-1.0.10072.1125/split-profile-cut.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the

@@ -2,6 +2,8 @@
 
 from bisect import bisect_right
 from collections.abc import Sequence
+from math import pow
+from typing import NamedTuple
 
 from .control_flow import UNKNOWN_COUNT
 
@@ -103,6 +105,64 @@ def assign_random_fragments(strategy: str, existing: Sequence[int], seed: int) -
     else:
         raise ValueError(f"Unknown random splitting strategy {strategy!r}")
     return labels, engine.state
+
+
+class ProfileSplitEstimate(NamedTuple):
+    original_size: int
+    trial_size: int
+    block_ranges: tuple[tuple[int, int], ...]
+    outgoing_jump_score: float = 0.0
+    outgoing_call_score: float = 0.0
+
+
+def select_profile_split(
+    counts: Sequence[int], fragments: Sequence[int], successors: Sequence[Sequence[tuple[int, int]]],
+    estimates: Sequence[ProfileSplitEstimate], incoming_calls: Sequence[tuple[int, int]], *,
+    jump_power: float = 0.15, call_power: float = 0.05, call_weight: float = 0.95,
+) -> tuple[int | None, tuple[tuple[int, float], ...]]:
+    """Choose the last hot block using per-cut measured size and layout estimates."""
+    if len(counts) <= 2:
+        return None, ()
+    limit = next((index - 1 for index in range(1, len(fragments)) if fragments[index] == 1), len(counts) - 1)
+    selected, best_score = limit, 0.0
+    scores = []
+    for index in range(limit + 1):
+        edges = successors[index]
+        leading = None
+        if len(edges) == 1:
+            leading = edges[0][0]
+        elif len(edges) == 2 and edges[0][1] != edges[1][1]:
+            leading = max(edges, key=lambda edge: edge[1])[0]
+        if leading == index + 1:
+            continue
+        estimate = estimates[index]
+        score = 0.0
+        if estimate.original_size >= estimate.trial_size:
+            jump_score = estimate.outgoing_jump_score
+            for source, (count, outgoing) in enumerate(zip(counts, successors, strict=True)):
+                if count in (0, UNKNOWN_COUNT):
+                    continue
+                for target, edge_count in outgoing:
+                    if edge_count:
+                        distance = abs(estimate.block_ranges[source][1] - estimate.block_ranges[target][0])
+                        jump_score += float(edge_count) / pow(distance + 1, jump_power)
+            call_score = estimate.outgoing_call_score
+            if call_weight:
+                saved = estimate.original_size - estimate.trial_size
+                for offset, frequency in incoming_calls:
+                    distance = (offset - saved + 1) & UNKNOWN_COUNT
+                    call_score += float(frequency) * call_weight / pow(distance, call_power)
+            score = jump_score + call_score
+        scores.append((index, score))
+        if score > best_score:
+            selected, best_score = index, score
+    return selected, tuple(scores)
+
+
+def assign_profile_fragments(counts: Sequence[int], previous: Sequence[int], cut: int | None) -> tuple[int, ...]:
+    if cut is None:
+        return tuple(previous)
+    return tuple(0 if index <= cut else 1 + int(count not in (0, UNKNOWN_COUNT)) for index, count in enumerate(counts))
 
 
 def fragment_emission_offsets(
