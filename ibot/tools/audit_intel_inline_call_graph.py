@@ -95,13 +95,15 @@ class InlineCallGraphProbe(InlinePipelineProbe):
                                      (UC_X86_REG_R8, callback), (UC_X86_REG_R9, 0)), count=600_000)
         assert returned == output and self.get(callback + 0x38, "Q") == (0,) and not self.locked
 
-    def graph_for_program(self, layout, counts, *, all_fragments, weighted, omit_self_calls, profiled):
-        pass_state, _ = self.initialize_inliner((CALL_PROFILE_NAME,), True)
-        addresses = (0x400000, 0x401000, 0x402000)
-        tree = self.reserve(4 * 0x550)
+    def register_function_tree(self, addresses):
+        tree = self.reserve((len(addresses) + 1) * 0x550)
         nodes = put_address_tree(self, tree, tuple((address, 0) for address in addresses), stride=0x550)
         self.functions = tuple(nodes[address] for address in addresses)
         self.put(self.context + 0xB0, "2Q", tree, len(addresses))
+
+    def graph_for_program(self, layout, counts, *, all_fragments, weighted, omit_self_calls, profiled):
+        pass_state, _ = self.initialize_inliner((CALL_PROFILE_NAME,), True)
+        self.register_function_tree((0x400000, 0x401000, 0x402000))
         symbols = write_profile_call_symbols(self, self.context, self.functions, (0, 1, 2, None))
 
         def call(opcode, target, tail=False):

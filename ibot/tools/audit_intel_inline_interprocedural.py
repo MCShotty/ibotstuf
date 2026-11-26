@@ -30,6 +30,28 @@ TAIL_MARKER = (IMMEDIATE, (4 << 56) | 1)
 ENCODED_SIZES = {**WIDTHS, "JMP_4": 5}
 
 
+def write_call_chain(probe, symbols, tail, counts, leaf):
+    first = probe.make_call(22, symbols)
+    if tail:
+        first = first._replace(opcode="JMP_4", operands=(*first.operands, TAIL_MARKER))
+    second = probe.make_call(4, symbols)
+    source = ((MOV, first) if tail else (MOV, first, RET), (ADD, second, RET), leaf)
+    blocks = tuple(probe.reserve(0xD0) for _ in source)
+    probe.block_ids = {block: index for index, block in enumerate(blocks)}
+    for function, block, code, count, entry in zip(probe.functions, blocks, source, counts, ENTRY_COUNTS, strict=True):
+        probe.put(function + 0xA0, "Q", probe.context)
+        probe.put(function + 0xF8, "B", 1)
+        probe.put(function + 0x1A8, "Qf", entry, 1.0)
+        owned = probe.reserve(8)
+        probe.put(owned, "Q", block)
+        probe.put(function + 0x3E0, "Q2I", owned, 1, 1)
+        probe.put(function + 0x410, "Q2I", owned, 1, 1)
+        probe.put(block + 0x68, "Q", function)
+        probe.put(block + 0x98, "Q", count)
+        probe.write_block_code(block, code, 0)
+    return source, blocks
+
+
 class InlineInterproceduralProbe(NativeInlineScheduling, InlinePipelineProbe):
     def __init__(self, image):
         super().__init__(image)
@@ -44,24 +66,7 @@ class InlineInterproceduralProbe(NativeInlineScheduling, InlinePipelineProbe):
         pass_state, result, symbols = self.prepare_pipeline(NAMES, cascade)
         self.put(ALLOW_TAIL, "B", int(allow_tail))
         self.put(BUILDER + 0x88, "QI", 0, 0)
-        first = self.make_call(22, symbols)
-        if tail:
-            first = first._replace(opcode="JMP_4", operands=(*first.operands, TAIL_MARKER))
-        second = self.make_call(4, symbols)
-        source = ((MOV, first) if tail else (MOV, first, RET), (ADD, second, RET), leaf)
-        blocks = tuple(self.reserve(0xD0) for _ in source)
-        self.block_ids = {block: index for index, block in enumerate(blocks)}
-        for function, block, code, count, entry in zip(self.functions, blocks, source, counts, ENTRY_COUNTS, strict=True):
-            self.put(function + 0xA0, "Q", self.context)
-            self.put(function + 0xF8, "B", 1)
-            self.put(function + 0x1A8, "Qf", entry, 1.0)
-            owned = self.reserve(8)
-            self.put(owned, "Q", block)
-            self.put(function + 0x3E0, "Q2I", owned, 1, 1)
-            self.put(function + 0x410, "Q2I", owned, 1, 1)
-            self.put(block + 0x68, "Q", function)
-            self.put(block + 0x98, "Q", count)
-            self.write_block_code(block, code, 0)
+        source, blocks = write_call_chain(self, symbols, tail, counts, leaf)
         summaries = tuple(self.summarize_existing(function, result) for function in self.functions)
         nodes = self.write_candidates(pass_state, summaries, 7)
         self.prepare_seen_callees(pass_state)

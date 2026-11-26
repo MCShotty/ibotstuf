@@ -3218,11 +3218,27 @@ compared node discovery order, both adjacency lists, sizes, weights,
 and weighted offsets.
 [Native inliner call graph audit receipt](../evidence/intel-1.0.10072.1125/inline-call-graph.json)
 
+## Reconstruction 153 · Original inliner pass entry and cleanup
+
+The Intel pass entry ran with decoded functions and their address
+tree. It initialized the encoder-based call estimates, built its
+own call graph and candidate map, scheduled the functions, and
+refreshed candidates after cloning. The replay captured the native
+summary stream and verified that pass allocations were released
+apart from storage owned by the rewritten instruction vectors.
+
+All 128 runs matched, including 256 call arcs, 384 function visits,
+148 clone operations, and 24,772 summary bytes. Results agreed on
+each surviving instruction, candidate, profile count, and statistic.
+The cases varied the caller's transfer kind, Count, cascade, tail
+admission, and traversal order on a three-function chain.
+[Original inliner pass audit receipt](../evidence/intel-1.0.10072.1125/inline-pass.json)
+
 ## Rebuild order
 
-1. **Extend the inliner replay.** Check the remaining clone paths for
-   secondary entries and calls in cloned multiblock bodies. Replay the
-   original pass from call-graph construction through function scheduling.
+1. **Extend the inliner replay.** Check the clone paths for secondary
+   entries and calls in cloned multiblock bodies through the verified pass
+   entry.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
