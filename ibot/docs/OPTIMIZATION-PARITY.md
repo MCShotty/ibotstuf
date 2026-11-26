@@ -2375,6 +2375,23 @@ eight stack updates, and 316 cleared link sets. The fixtures supply
 prior links, stack references, and the admitted call map.
 [Definition update model](../reference/false_dependencies.py) · [Native definition update audit receipt](../evidence/intel-1.0.10072.1125/false-dep-resource-writes.json)
 
+## Reconstruction 105 · Merging definitions from predecessor paths
+
+For a single predecessor outside the region entry, Intel clones its
+state directly. A predecessor at the end of its block also supplies
+the block marker. At a general join, the last predecessor tied for
+the highest nonzero low 32 bits of the execution count supplies the
+direct definitions. Other executed paths contribute their definitions
+as links, and all links from zero-count paths enter the cold set.
+At the region entry, Intel adds a reference to the fixed starting
+instruction for every tracked register and stack offset.
+
+The native merge matched 208 cases, including 16 direct copies and
+104 entry merges. It compared both definition maps and 2,952 links.
+Fixtures vary the predecessor count, execution counts, prior links,
+and the presence of direct definitions.
+[Predecessor merge model](../reference/false_dependencies.py) · [Native predecessor merge audit receipt](../evidence/intel-1.0.10072.1125/false-dep-predecessor-merge.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the

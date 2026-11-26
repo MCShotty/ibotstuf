@@ -91,6 +91,25 @@ class StackReference(NamedTuple):
     value: int
 
 
+class DependencyDefinition(NamedTuple):
+    position: tuple[int, int] = (0, 0)
+    hot: frozenset[tuple[int, int]] = frozenset()
+    cold: frozenset[tuple[int, int]] = frozenset()
+
+
+class DependencyState(NamedTuple):
+    block: int
+    registers: Mapping[int, DependencyDefinition]
+    stack: Mapping[int, DependencyDefinition]
+
+
+class DependencyPredecessor(NamedTuple):
+    count: int
+    block: int
+    at_block_end: bool
+    state: DependencyState
+
+
 class CalleeExit(Enum):
     RETURN = "return"
     NON_RETURNING = "non_returning"
@@ -254,6 +273,52 @@ def false_dependency_resource_writes(
         return frozenset(), frozenset()
     stack_writes = frozenset({access.offset}) if access and access.store else frozenset()
     return registers.intersection(normalized_writes), stack_writes
+
+
+def merge_false_dependency_predecessors(
+    base: DependencyState, predecessors: Sequence[DependencyPredecessor], *, entry: bool,
+    initial_block: int, anchor: int,
+) -> DependencyState:
+    if len(predecessors) == 1 and not entry:
+        predecessor = predecessors[0]
+        state = predecessor.state
+        block = predecessor.block if predecessor.at_block_end else state.block
+        return DependencyState(block, dict(state.registers), dict(state.stack))
+
+    block = base.block
+    registers, stack = dict(base.registers), dict(base.stack)
+    primary = None
+    if predecessors:
+        primary = max(range(len(predecessors)), key=lambda i: (predecessors[i].count & MASK32, i))
+        if predecessors[primary].count & MASK32 == 0:
+            primary = None
+    for index, predecessor in enumerate(predecessors):
+        if index == primary:
+            block = predecessor.block
+        for target, sources in ((registers, predecessor.state.registers), (stack, predecessor.state.stack)):
+            for key, definition in sources.items():
+                position, hot, cold = target[key]
+                writer = frozenset({definition.position}) if definition.position[1] else frozenset()
+                if predecessor.count == 0:
+                    cold |= definition.hot | definition.cold | writer
+                else:
+                    cold |= definition.cold
+                    hot |= definition.hot
+                    if index == primary and writer:
+                        position = definition.position
+                    elif index != primary:
+                        hot |= writer
+                target[key] = DependencyDefinition(position, hot, cold)
+
+    if entry:
+        block = block or initial_block
+        for target in (registers, stack):
+            for key, definition in target.items():
+                if definition.position[1]:
+                    target[key] = definition._replace(hot=definition.hot | {(0, anchor)})
+                else:
+                    target[key] = definition._replace(position=(definition.position[0], anchor))
+    return DependencyState(block, registers, stack)
 
 
 def scalar_merge_source(opcode: str) -> LaneRange | None:
