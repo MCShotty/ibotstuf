@@ -71,7 +71,7 @@ class RegionGraphProbe(PipelineProbe):
         self.machine.mem_map(ADMISSION, 0x1000, UC_PROT_READ | UC_PROT_WRITE)
         self.put(OPTIONS["min_execution_count"].value, "I", DEFAULT_OPTIONS.min_execution_count)
 
-    def construct(self, graph, rows, counts, members, profile_count, no_recovery, spare):
+    def prepare_region(self, graph, rows, counts, members, profile_count, no_recovery, spare):
         self.prepare_input(graph, rows, counts, DEFAULT_OPTIONS.max_iterations, no_recovery, spare)
         self.machine.mem_write(ADMISSION, bytes(0x40))
         self.put(ADMISSION, "2Q", CONTEXT, OWNER_MAP)
@@ -84,6 +84,8 @@ class RegionGraphProbe(PipelineProbe):
         owner = self.seed_table(OWNER_MAP, 16, "Q", (EMPTY_KEY,), keys, pointer_hash, capacity=16)
         for address in owner.values():
             self.put(address + 8, "Q", REGION)
+
+    def cache_region(self):
         self.call(ENTRY, ((UC_X86_REG_RCX, ADMISSION), (UC_X86_REG_RDX, REGION)), count=400_000)
         start, count, deleted, size = self.get(ADMISSION + 0x10, "Q3I")
         entries = {key: row + 8 for i in range(size) if (key := self.get(row := start + i * 0x88, "Q")[0]) not in EMPTY_KEYS}
@@ -92,21 +94,33 @@ class RegionGraphProbe(PipelineProbe):
             return None
         state = entries[REGION]
         assert self.get(state, "Q") == (REGION,)
-        assert self.get(state + 0x38, "Q3I") == self.get(state + 0x50, "Q3I") == self.get(state + 0x68, "Q3I") == (0, 0, 0, 0)
-        owned, markers = (self.block_set(state + offset) for offset in (8, 0x20))
+        return state
+
+    def copy_and_index_region(self, state):
         self.call(COPY_STATE, ((UC_X86_REG_RCX, RUN), (UC_X86_REG_RDX, state)), count=80_000)
-        assert (self.block_set(RUN + 8), self.block_set(RUN + 0x20)) == (owned, markers)
         self.call(INDEX, ((UC_X86_REG_RCX, RUN),), count=80_000)
         start, length, deleted, capacity = self.get(RUN + 0x68, "Q3I")
         rows = (self.get(start + 16 * i, "QI") for i in range(capacity))
         indexes = {key: ordinal for key, ordinal in rows if key not in EMPTY_KEYS}
         assert deleted == 0 and len(indexes) == length
+        return indexes
+
+    def construct(self, graph, rows, counts, members, profile_count, no_recovery, spare):
+        self.prepare_region(graph, rows, counts, members, profile_count, no_recovery, spare)
+        state = self.cache_region()
+        if state is None:
+            return None
+        assert self.get(state + 0x38, "Q3I") == self.get(state + 0x50, "Q3I") == self.get(state + 0x68, "Q3I") == (0, 0, 0, 0)
+        owned, markers = (self.block_set(state + offset) for offset in (8, 0x20))
+        indexes = self.copy_and_index_region(state)
+        assert (self.block_set(RUN + 8), self.block_set(RUN + 0x20)) == (owned, markers)
         return owned, markers, indexes
 
     def block_set(self, header):
         start, count, deleted, size = self.get(header, "Q3I")
-        values = frozenset(value for i in range(size) if (value := self.get(start + 8 * i, "Q")[0]) not in EMPTY_KEYS)
-        assert len(values) == count and deleted == 0
+        buckets = tuple(self.get(start + 8 * i, "Q")[0] for i in range(size))
+        values = frozenset(value for value in buckets if value not in EMPTY_KEYS)
+        assert len(values) == count and buckets.count(EMPTY_KEYS[1]) == deleted
         return values
 
 

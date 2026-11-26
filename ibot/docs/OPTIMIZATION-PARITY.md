@@ -2528,6 +2528,22 @@ rewrote a conversion using Intel's generated markers. The fixtures
 supply the decoded region layout and loop membership.
 [Region graph model](../reference/false_dependencies.py) · [Native region graph audit receipt](../evidence/intel-1.0.10072.1125/false-dep-region-graph.json)
 
+## Reconstruction 114 · Pruning and indexing admitted callee blocks
+
+After resolving a hot call, Intel starts with every block in the callee
+layout. It removes a block when any recorded nonreturning exit
+postdominates that block's final instruction. A call in a retained
+callee block rejects the containing region. The cached graph records
+the original callsite and callee, with their return and nonreturning
+exit records. Instruction indexing still visits the full callee layout.
+
+The original graph builder matched 144 cases using cached
+instruction postdominator masks. It cached 95 regions, 23 with an
+admitted callee, and removed 45 blocks from those callee graphs. It
+rejected 13 regions because a retained callee block contained a call.
+The fixtures supply the masks and exercise bits in two words.
+[Callee graph model](../reference/false_dependencies.py) · [Native callee graph audit receipt](../evidence/intel-1.0.10072.1125/false-dep-callee-graph.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the

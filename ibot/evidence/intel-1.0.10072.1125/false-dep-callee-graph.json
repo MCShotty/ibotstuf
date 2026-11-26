@@ -1,0 +1,62 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "get_postdominator_analysis": {
+      "start_rva": 8533296,
+      "end_rva": 8533518,
+      "sha256": "15f89eb58626da61894565fba3ab926361be8d0924f18a2938a46893a6a63e92",
+      "instructions": 53
+    },
+    "read_postdominator_annotation": {
+      "start_rva": 3363408,
+      "end_rva": 3363649,
+      "sha256": "9049b7899cf6a146b6c244c82dc68406b64d29f0c45db1aea5bb9cd39358bf4f",
+      "instructions": 71
+    },
+    "find_annotation_tag": {
+      "start_rva": 3213840,
+      "end_rva": 3213933,
+      "sha256": "2302a2c020ad640a8de28ac9bbc5cdf282cfb25d4f2442e8cf83e597139203ed",
+      "instructions": 34
+    },
+    "find_callsite_index": {
+      "start_rva": 2621600,
+      "end_rva": 2621808,
+      "sha256": "ba19d1971f265aaba1ea387c82e0c80d3565efa14f388fc21d7fa940bd455719",
+      "instructions": 71
+    },
+    "grow_callsite_index": {
+      "start_rva": 2600960,
+      "end_rva": 2601440,
+      "sha256": "4bf76ce1742e0caaf0625d46371480ffb366651118d8bddb8822aaa77e88d291",
+      "instructions": 147
+    },
+    "postdominator_prune_and_scan_callee": {
+      "start_rva": 3633583,
+      "end_rva": 3634785,
+      "sha256": "0d530a5ff615b1db72d90cad35f27fba4c42184b74cdac626a0cbf863f98337f",
+      "instructions": 290
+    },
+    "index_admitted_call": {
+      "start_rva": 3635099,
+      "end_rva": 3635606,
+      "sha256": "696d2653c343dbbc5dd171c273991e0e17f16646c92f3751c95441eb293872d0",
+      "instructions": 137
+    }
+  },
+  "synthetic_inputs": [
+    "decoded caller and callee layouts with symbol resolution",
+    "cached postdominator masks",
+    "runtime allocation, synchronization and byte copy"
+  ],
+  "comparison": {
+    "cases": 144,
+    "cached_regions": 95,
+    "with_callee": 23,
+    "removed_blocks": 45,
+    "rejected_nested_call": 13,
+    "indexes": 270,
+    "postdominator_requests": 36,
+    "result_sha256": "a4a8de31c2b72d45c9df7749a8fee3fd979aa541bfefa01dd1426a4744dc604e"
+  }
+}

@@ -144,6 +144,14 @@ def false_dependency_region_blocks(
     return frozenset(blocks), frozenset(predecessor for predecessor in entry_predecessors if predecessor in loop_members)
 
 
+def false_dependency_callee_blocks(
+    blocks: Iterable[int], blocks_postdominated_by_exits: Iterable[Set[int]], call_blocks: Set[int],
+) -> tuple[bool, frozenset[int]]:
+    excluded = set().union(*blocks_postdominated_by_exits)
+    retained = frozenset(blocks).difference(excluded)
+    return retained.isdisjoint(call_blocks), retained
+
+
 def false_dependency_call_form(row: Instruction, block_count: int) -> tuple[bool, bool]:
     """Return whether the form is eligible and whether it needs symbol resolution."""
     if not block_count:
