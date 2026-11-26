@@ -1,0 +1,41 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "index_region_and_callee_instructions": {
+      "start_rva": 3595120,
+      "end_rva": 3595937,
+      "sha256": "726e233a3169b04a72bf30845932923344140a88bdd28301cb85a4b8f400600e",
+      "instructions": 215
+    },
+    "insert_anchor_ordinal": {
+      "start_rva": 3586832,
+      "end_rva": 3587145,
+      "sha256": "b062497ed4e0f16c4aa4f96e0ca9c58e051363ef2397195b549621e83d224571",
+      "instructions": 85
+    },
+    "find_instruction_ordinal": {
+      "start_rva": 2621600,
+      "end_rva": 2621796,
+      "sha256": "85dcbf790f51563b7defbec8b3db34d1e99c20a69ab1e374d61d90f0bbe68961",
+      "instructions": 59
+    },
+    "grow_instruction_map": {
+      "start_rva": 2837632,
+      "end_rva": 2838100,
+      "sha256": "278efaccc6385f1986b60faad25371272bc61b2808104dddfc7a1d3d3cb01101",
+      "instructions": 135
+    }
+  },
+  "anchor": 34978240,
+  "synthetic_inputs": [
+    "ordered region blocks and admitted callee records",
+    "decoded instruction storage and runtime allocation"
+  ],
+  "comparison": {
+    "cases": 48,
+    "indexed_instructions": 1924,
+    "duplicate_visits": 260,
+    "grown_tables": 16,
+    "result_sha256": "5c4786593b484297a5ddcf271dd88f07c9e62687f578ff9a3e74fa360fcf5131"
+  }
+}

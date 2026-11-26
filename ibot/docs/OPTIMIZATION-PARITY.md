@@ -2255,6 +2255,20 @@ sites and three recorded exits without a return. It exercised the
 original lookup, exit classifiers, map insertion, and rejection cleanup.
 [Callee admission model](../reference/false_dependencies.py) · [Native callee admission audit receipt](../evidence/intel-1.0.10072.1125/false-dep-callee-admission.json)
 
+## Reconstruction 98 · Instruction ordinals for dependency scoring
+
+Intel seeds the instruction map with ordinal 1 for a fixed reference
+instruction. Starting at 2, it visits the region's block list, then the
+admitted callees in map bucket order. Within each block it advances by
+one instruction record, including pseudo instructions. A repeated
+pointer keeps its first ordinal, and the counter still advances. Empty
+blocks and unused or deleted callee buckets consume no ordinals.
+
+The native replay matched 48 cases with 1,924 indexed instructions and
+260 duplicate visits. It exercised initial allocation, 16 cases of map
+growth, and changes to both block and callee order.
+[Instruction ordinal model](../reference/false_dependencies.py) · [Native instruction index audit receipt](../evidence/intel-1.0.10072.1125/false-dep-instruction-index.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the

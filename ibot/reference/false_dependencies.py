@@ -1,8 +1,9 @@
-"""Admission rules for Intel's false-dependency breaker."""
+"""Reference rules for Intel's false-dependency breaker."""
 
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from enum import Enum
+from itertools import chain
 from typing import NamedTuple
 
 from .x86_shortening import ANNOTATION_MARKER, IMMEDIATE, Instruction
@@ -81,6 +82,15 @@ def false_dependency_callee_exit(successors: int, *, has_instruction: bool, retu
     if tail_call or (indirect_branch and not jump_table_address):
         return CalleeExit.REJECT
     return CalleeExit.INTERNAL if successors else CalleeExit.NON_RETURNING
+
+
+def false_dependency_instruction_ordinals(anchor: int, region: Iterable[Iterable[int]],
+                                          callees: Iterable[Iterable[Iterable[int]]]) -> dict[int, int]:
+    indices = {anchor: 1}
+    blocks = chain(region, chain.from_iterable(callees))
+    for ordinal, instruction in enumerate(chain.from_iterable(blocks), start=2):
+        indices.setdefault(instruction, ordinal & MASK32)
+    return indices
 
 
 def scalar_merge_source(opcode: str) -> LaneRange | None:
