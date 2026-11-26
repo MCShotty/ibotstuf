@@ -1,0 +1,425 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "construct_prefetch_pass": {
+      "start_rva": 1532877,
+      "end_rva": 1532963,
+      "sha256": "6daed3663e02eb5aab4e3155424bfe14637593c07564f0a966229b726f186735",
+      "instructions": 17
+    },
+    "initialize_serial_scheduler": {
+      "start_rva": 2147000,
+      "end_rva": 2147063,
+      "sha256": "df960e390e9c5cb79e132554378950b608b4220272913268e23b462d2f6fc54d",
+      "instructions": 9
+    },
+    "initialize_scheduler_batch_count": {
+      "start_rva": 2147315,
+      "end_rva": 2147325,
+      "sha256": "83868fd897c4f9eb0cf2fadfd5cb9f3adea15c40eb383978598dcc2f224aabd6",
+      "instructions": 1
+    },
+    "remove-prefetch-bbs": {
+      "start_rva": 2161325,
+      "end_rva": 2161345,
+      "sha256": "d262f22bede2f8b9105ccfda9d28e3b85b08971787d40ae221ab8f790843d298",
+      "instructions": 3
+    },
+    "remove-prefetch-ones": {
+      "start_rva": 2161629,
+      "end_rva": 2161649,
+      "sha256": "832362c034ab13b9f631739ce14724554dcbcb62038a72cdaf7ae374b614169e",
+      "instructions": 3
+    },
+    "remove-prefetch-disps": {
+      "start_rva": 2161933,
+      "end_rva": 2161953,
+      "sha256": "1e13060195d288d5390bd44b0712ec79069330c56ec693ff41a82e68dc36cf15",
+      "instructions": 3
+    },
+    "fault-bbs": {
+      "start_rva": 2162237,
+      "end_rva": 2162257,
+      "sha256": "6f8caa7805e0ebd2eed22ab005b63f7bcd532bd77384b3f068ce2b9d09ba428c",
+      "instructions": 3
+    },
+    "run_prefetch_pass": {
+      "start_rva": 3370160,
+      "end_rva": 3370643,
+      "sha256": "fca3929da26ab023ac7c8179f405bc7b014f43e979dda567bfe522cf943d1db4",
+      "instructions": 119
+    },
+    "visit_function_blocks": {
+      "start_rva": 3365168,
+      "end_rva": 3370146,
+      "sha256": "f3fb817c3dcf8e07b3c4a122e424d48bfa0dd2f7bec451815758c1b95be67e52",
+      "instructions": 1095
+    },
+    "copy_scheduler_callable": {
+      "start_rva": 3371088,
+      "end_rva": 3371110,
+      "sha256": "ec93715486d5fc5b3178ccffb68aa40fbc09194cb33bb1db4c43b263e72f88c5",
+      "instructions": 6
+    },
+    "invoke_prefetch_worker": {
+      "start_rva": 3371120,
+      "end_rva": 3371129,
+      "sha256": "17070573397ff89fecf875eeca69b6d1f56764192a023b7a3b2188a6cc580996",
+      "instructions": 2
+    },
+    "destroy_scheduler_callable": {
+      "start_rva": 2675152,
+      "end_rva": 2675167,
+      "sha256": "ed809d08821d1d5ae20f7985001013ceb4e5ba702013a1aec49e0ca4a54132c3",
+      "instructions": 5
+    },
+    "create_address_set": {
+      "start_rva": 3370656,
+      "end_rva": 3370886,
+      "sha256": "8900682cc80fffba5d30b682cfc3b55347975a51d8aff3827a698b608ae99e12",
+      "instructions": 61
+    },
+    "insert_selected_addresses": {
+      "start_rva": 3088144,
+      "end_rva": 3088908,
+      "sha256": "5d847228e963a633d550ae202415a821a0e5009c5d67fbaba6ef668187a3da8c",
+      "instructions": 195
+    },
+    "lookup_string_in_bucket": {
+      "start_rva": 3087568,
+      "end_rva": 3087775,
+      "sha256": "9cdc18f915a6770ee99e62214783ef321163c4f8c34b588fc783b275900e2a86",
+      "instructions": 64
+    },
+    "destroy_address_set": {
+      "start_rva": 3083584,
+      "end_rva": 3083693,
+      "sha256": "0e04f3046577ef1aa98fbc6da0f54b69c496ca464342e4f138208f8441290715",
+      "instructions": 28
+    },
+    "copy_option_list": {
+      "start_rva": 3370896,
+      "end_rva": 3371073,
+      "sha256": "88e0ab4097f5c4ba9c2b088e044a529dd1c1c891493cc4431a6052d10d27bdd6",
+      "instructions": 49
+    },
+    "copy_string": {
+      "start_rva": 221424,
+      "end_rva": 221619,
+      "sha256": "5dd26fd4f2ddd6498d680b18d7f58e0dc8e4b64a70ef661e6a3933c819512420",
+      "instructions": 59
+    },
+    "assign_string": {
+      "start_rva": 259968,
+      "end_rva": 260284,
+      "sha256": "09c6f662a16abce50caf66a264beb7177378ba9c1a40e71c5b60cf410194c7b6",
+      "instructions": 93
+    },
+    "erase_prefetch_at_index": {
+      "start_rva": 3365072,
+      "end_rva": 3365158,
+      "sha256": "0498d0b612cc50ac8afe8697c2d91e73ab3be78d21efcdcfffce877a199c6682",
+      "instructions": 24
+    },
+    "classify_prefetch_opcode": {
+      "start_rva": 3783216,
+      "end_rva": 3783251,
+      "sha256": "51f475aaa932f9de75385205675c223ce5103bfd93510ff08b39c3458735b434",
+      "instructions": 12
+    },
+    "replace_displacement": {
+      "start_rva": 3783200,
+      "end_rva": 3783212,
+      "sha256": "77127abf22524628b0a858f57463f3a297fd293ef38545ba2f7bffb8a63329e2",
+      "instructions": 4
+    },
+    "append_prefetch_summary": {
+      "start_rva": 2885280,
+      "end_rva": 2885622,
+      "sha256": "aceae73157c7bc07cef56a51aff9aea50fe70087bbc05f2cd2818f619bfe2784",
+      "instructions": 97
+    },
+    "erase_original_call_instruction": {
+      "start_rva": 2814496,
+      "end_rva": 2814723,
+      "sha256": "0f498809d7d2d287a27939c7e0bc117180a6d04ee0e2e9bf5bbf26beaa66a986",
+      "instructions": 65
+    },
+    "account_for_pseudo_instruction": {
+      "start_rva": 2907424,
+      "end_rva": 2907485,
+      "sha256": "5cb0eb8348517072674cfc1ec7ca6d2dccb5419bc651b75e2d384fbadafd3335",
+      "instructions": 17
+    },
+    "x86_is_pseudo": {
+      "start_rva": 3776784,
+      "end_rva": 3776811,
+      "sha256": "23294d858363141215b458ed7968f6b560d3a2a46ffe06b9323f9b2ee0ea0523",
+      "instructions": 9
+    },
+    "destroy_vector": {
+      "start_rva": 2579024,
+      "end_rva": 2579132,
+      "sha256": "447042f7b43706373b063810c65f08437a8e85c36524897db632a609080dd4c7",
+      "instructions": 34
+    },
+    "calculate_and_dispatch_function_batches": {
+      "start_rva": 3279056,
+      "end_rva": 3280167,
+      "sha256": "b62d1b993b53f5a85814d05f1841b897d733f798731d904197a1bdc78c411b6b",
+      "instructions": 299
+    },
+    "run_function_range": {
+      "start_rva": 3280720,
+      "end_rva": 3281151,
+      "sha256": "2db57fc629decd2a363ad31f51b9e81fe83273451d9e326ce382b39b4c1a0ee3",
+      "instructions": 111
+    },
+    "release_event_name": {
+      "start_rva": 2571344,
+      "end_rva": 2571432,
+      "sha256": "6abef307d3d8b9288adc9c17bf2a915514384eeaa7d46d8fdbe39fe3cdb50efb",
+      "instructions": 24
+    },
+    "check_stack_cookie": {
+      "start_rva": 3910416,
+      "end_rva": 3910446,
+      "sha256": "95daa3808728ed13163a8a5a044dff4472916c65275f2b7c1e720b6a2eff2d3f",
+      "instructions": 8
+    }
+  },
+  "builder_methods": [
+    [
+      104,
+      3776784
+    ],
+    [
+      256,
+      3783200
+    ],
+    [
+      264,
+      3783216
+    ]
+  ],
+  "initialized_no_threads": true,
+  "initialized_batches": 20,
+  "fixtures": [
+    "decoded x86 functions, blocks, option strings and pass output stream",
+    "CRT allocation, decimal parsing and diagnostic formatting"
+  ],
+  "comparison": {
+    "opcodes": 19817,
+    "removed_hints": 344,
+    "blocks": 768,
+    "cases": 320,
+    "functions": 640,
+    "visited_hints": 2048,
+    "modified_blocks": 212,
+    "consumed_entries": 552,
+    "encoded_hints": 1268
+  },
+  "classified": [
+    [
+      3304,
+      "PREFETCHIT0"
+    ],
+    [
+      3305,
+      "PREFETCHIT1"
+    ],
+    [
+      3306,
+      "PREFETCHNTA"
+    ],
+    [
+      3307,
+      "PREFETCHT0"
+    ],
+    [
+      3308,
+      "PREFETCHT1"
+    ],
+    [
+      3309,
+      "PREFETCHT2"
+    ],
+    [
+      3310,
+      "PREFETCHW"
+    ],
+    [
+      3311,
+      "PREFETCHWT1"
+    ]
+  ],
+  "witnesses": [
+    {
+      "selected": [],
+      "order": [
+        [
+          5368717312,
+          0,
+          0
+        ],
+        [
+          5368753088,
+          2,
+          4
+        ]
+      ],
+      "statistics": [
+        4,
+        8
+      ],
+      "output": "IBOT-INFO: AngelFireRemovePrefetch modified 4 BB.",
+      "displacements": [
+        [
+          303,
+          -202,
+          101
+        ],
+        [],
+        [
+          -404
+        ],
+        [
+          0,
+          606,
+          505
+        ],
+        [],
+        [
+          -1
+        ]
+      ]
+    },
+    {
+      "selected": [
+        "14000abc0"
+      ],
+      "order": [
+        [
+          5368717312,
+          0,
+          0
+        ],
+        [
+          5368753088,
+          0,
+          0
+        ]
+      ],
+      "statistics": [
+        1,
+        3
+      ],
+      "output": "IBOT-INFO: AngelFireRemovePrefetch modified 1 BB.",
+      "displacements": [
+        [
+          -8,
+          0,
+          8
+        ],
+        [],
+        [
+          -4
+        ],
+        [
+          303,
+          -202,
+          101
+        ],
+        [],
+        [
+          -4
+        ]
+      ]
+    },
+    {
+      "selected": [
+        "140002080",
+        "14000abc0"
+      ],
+      "order": [
+        [
+          5368717312,
+          0,
+          0
+        ],
+        [
+          5368753088,
+          1,
+          1
+        ]
+      ],
+      "statistics": [
+        2,
+        4
+      ],
+      "output": "IBOT-INFO: AngelFireRemovePrefetch modified 2 BB.",
+      "displacements": [
+        [
+          -8,
+          0,
+          8
+        ],
+        [],
+        [
+          101
+        ],
+        [
+          -404,
+          303,
+          -202
+        ],
+        [],
+        [
+          -4
+        ]
+      ]
+    },
+    {
+      "selected": [
+        "14000ABC0"
+      ],
+      "order": [
+        [
+          5368717312,
+          0,
+          0
+        ],
+        [
+          5368753088,
+          0,
+          0
+        ]
+      ],
+      "statistics": [
+        0,
+        0
+      ],
+      "output": "IBOT-INFO: AngelFireRemovePrefetch modified 0 BB.",
+      "displacements": [
+        [
+          -8,
+          0,
+          8
+        ],
+        [],
+        [
+          -4
+        ],
+        [
+          -8,
+          0,
+          8
+        ],
+        [],
+        [
+          -4
+        ]
+      ]
+    }
+  ]
+}

@@ -3265,6 +3265,29 @@ callee backedge, profile quality, call and continuation forms, and
 the last instruction in the additional entry.
 [Native additional-entry audit receipt](../evidence/intel-1.0.10072.1125/inline-secondary-entry.json)
 
+## Reconstruction 156 · Prefetch policy and block selection
+
+The optional `AngelFireRemovePrefetch` pass uses the original serial
+scheduler. It visits functions in source-address order, owned blocks in
+vector order, and instructions from the end of each block. The same
+cursor spans every function. Reversing the function counts leaves the
+policy order unchanged, as recorded in checkpoint 378.
+
+An empty policy list deletes every matching hint in selected blocks
+without advancing the cursor. In a populated list, exact `true` deletes
+the hint and exact `false` writes a sign-extended 32-bit displacement.
+The operand kind stays intact. Other strings consume an entry and leave
+the instruction intact. Exhaustion stops further edits and increments.
+A nonempty `remove-prefetch-bbs` set restricts consumption and edits to
+addresses present in the set. The statistic counts edited blocks once.
+
+All 320 pass calls matched, including 2,048 hint visits and 212 edited
+blocks. The native classifier accepted eight of 19,817 decoded opcodes.
+Intel encoded 1,268 retained or retargeted cache hints with the expected
+displacements. The replay supplies CRT decimal parsing and hex formatting,
+with the diagnostic `fault-bbs` list empty. The pass gate starts disabled.
+[Native prefetch audit receipt](../evidence/intel-1.0.10072.1125/prefetch.json)
+
 ## Rebuild order
 
 1. **Extend the inliner replay.** Check cascade visits to calls inside
