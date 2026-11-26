@@ -62,6 +62,20 @@ def plan_split_exception_bridges(
     return tuple(bridges), tuple(redirects)
 
 
+def merge_split_exception_bridges(
+    layout: Sequence[int], bridge_targets: Sequence[tuple[int, int]],
+) -> tuple[int, ...]:
+    """Insert each bridge before its handler in the original block order."""
+    incoming: dict[int, list[int]] = {}
+    for bridge, handler in bridge_targets:
+        incoming.setdefault(handler, []).append(bridge)
+    merged = []
+    for block in layout:
+        merged.extend(incoming.get(block, ()))
+        merged.append(block)
+    return tuple(merged)
+
+
 def order_cold_split(
     counts: Sequence[int], splittable: Sequence[bool], existing: Sequence[int], *, sort_from: int | None = None,
 ) -> tuple[tuple[int, ...], tuple[int, ...]]:

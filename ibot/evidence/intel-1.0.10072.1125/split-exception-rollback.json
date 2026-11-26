@@ -1,0 +1,62 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "admit_cross_fragment_exception_bridges": {
+      "start_rva": 3647171,
+      "end_rva": 3647357,
+      "sha256": "8cb10b6d979925a14c149dc7b5a83c17c5ae630d52df195d2efb11e3b0012448",
+      "instructions": 44
+    },
+    "count_nonempty_fragments": {
+      "start_rva": 2898016,
+      "end_rva": 2898067,
+      "sha256": "0e2933af2a03e3dd0d13d8f9992847d689155e10527e2f444eb7861148a072a6",
+      "instructions": 17
+    },
+    "merge_exception_bridges_into_original_layout": {
+      "start_rva": 3649920,
+      "end_rva": 3651316,
+      "sha256": "b0d75612bbd437196a5de78e52c89f3eaad58ddd5d6fb7e316afde6412093464",
+      "instructions": 377
+    },
+    "grow_incoming_bridge_map": {
+      "start_rva": 3669200,
+      "end_rva": 3669436,
+      "sha256": "13b6f0e24a046863f9c1dcfa0a23a97071bbc29131ab4e641fddad71c8d9d12f",
+      "instructions": 70
+    },
+    "move_incoming_bridge_map_entries": {
+      "start_rva": 3668720,
+      "end_rva": 3669200,
+      "sha256": "ac7efcef4c4235f44a104b7f986f47dc1544bb702ac913676d0c91c496ae060e",
+      "instructions": 145
+    },
+    "find_incoming_bridge_map_entry": {
+      "start_rva": 3545888,
+      "end_rva": 3546071,
+      "sha256": "66e2ce6dc0ad1f99fbb7ac382ce4647af62aeb8fcb9cf1ac403d48e568ec01de",
+      "instructions": 55
+    }
+  },
+  "native_receipts": [
+    "cold-function-split.json",
+    "split-exception-bridges.json"
+  ],
+  "synthetic_inputs": [
+    "decoded x86 graph, fragment IDs and exception annotations",
+    "before and after emitted sizes",
+    "temporary label factory and runtime services"
+  ],
+  "comparison": {
+    "cases": 256,
+    "accepted": 108,
+    "rolled_back": 108,
+    "created_bridges": 68,
+    "merges": 12,
+    "shared_handlers": 8,
+    "attempts_without_layout_change": 8,
+    "redundant_jumps_removed": 11,
+    "fixed_load_exclusions": 64,
+    "result_sha256": "df522ebcd6abab4d70b2f4a0aab3467ee0563aefa20e5bb75fa9d11b883ded2d"
+  }
+}

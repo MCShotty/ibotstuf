@@ -158,6 +158,17 @@ class ExceptionBridgeProbe(BranchSplitProbe):
             assert end - begin == 32 and opcode == self.opcode_name(0x7AB) and operands[0][0] == SYMBOL
             assert self.get(operands[0][1] + 0x10, "Q") == (labels[target],)
             bridges.append((fragment, target))
+        redirects = self.read_redirects(blocks, calls, labels_index)
+        assert len(bridges) == count
+        if bridges:
+            assert tuple(self.get(block + 0xA0, "I")[0] for block in owned) == tuple(range(len(owned)))
+        for target in cfi_states:
+            predecessors = tuple(owned[len(blocks) + i] for i, (_, handler) in enumerate(bridges) if handler == target)
+            assert self.read_vector(owned[target] + 0x18) == predecessors
+        assert tuple(self.get(block + 0xA4, "I")[0] for block in ordered) == tuple(range(len(ordered)))
+        return tuple(bridges), redirects, tuple(pointers[block] for block in ordered)
+
+    def read_redirects(self, blocks, calls, labels_index):
         redirects = []
         for block, instructions in zip(blocks, calls, strict=True):
             code, = self.get(block, "Q")
@@ -173,14 +184,7 @@ class ExceptionBridgeProbe(BranchSplitProbe):
                     assert operands[3][0] == IMMEDIATE and operands[4] == (IMMEDIATE, (1 << 56) | (action & TAG_MASK))
                     row.append(labels_index[operands[3][1]] if operands[3][1] else None)
             redirects.append(tuple(row))
-        assert len(bridges) == count
-        if bridges:
-            assert tuple(self.get(block + 0xA0, "I")[0] for block in owned) == tuple(range(len(owned)))
-        for target in cfi_states:
-            predecessors = tuple(owned[len(blocks) + i] for i, (_, handler) in enumerate(bridges) if handler == target)
-            assert self.read_vector(owned[target] + 0x18) == predecessors
-        assert tuple(self.get(block + 0xA4, "I")[0] for block in ordered) == tuple(range(len(ordered)))
-        return tuple(bridges), tuple(redirects), tuple(pointers[block] for block in ordered)
+        return tuple(redirects)
 
 
 def compare(image):

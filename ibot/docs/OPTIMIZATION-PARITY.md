@@ -2883,6 +2883,25 @@ the previously measured code ranges and comparisons. The scheduler's
 result digest includes the corrected option names.
 [Registered Intel options and scheduler replay](../evidence/intel-1.0.10072.1125/split-scheduler.json) · [LLVM BOLT split strategy source](https://github.com/llvm/llvm-project/blob/llvmorg-18.1.8/bolt/lib/Passes/SplitFunctions.cpp#L715-L766)
 
+## Reconstruction 135 · Keeping exception bridges after rejecting a split
+
+Intel considers exception bridges when a function has exception ranges
+and landing-pad data, the image can move, and at least two fragments
+contain blocks. The bridge step also runs on an existing split when the
+proposed layout matches the input layout.
+
+When the x86 size check rejects a split, Intel restores original block
+order and inserts each new bridge immediately before its original
+landing pad. Bridges for the same handler follow the order in which the
+native bridge map enumerates them. Intel resets all fragment IDs to zero
+and retains the redirected handler labels. After function order is
+finalized, branch repair removes redundant jumps to adjacent handlers.
+
+All 256 cases matched, including 12 merges and 11 removed jumps. The
+replay runs the original bridge creation, layout merge, and branch repair
+with supplied size measurements.
+[Rollback layout model](../reference/function_splitting.py) · [Native exception rollback audit receipt](../evidence/intel-1.0.10072.1125/split-exception-rollback.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the
