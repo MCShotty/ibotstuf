@@ -2493,6 +2493,24 @@ native scorer released its temporary storage. The fixtures supply
 incoming definitions and the resources reported by the read collector.
 [Region scoring model](../reference/false_dependencies.py) · [Native region score audit receipt](../evidence/intel-1.0.10072.1125/false-dep-region-score.json)
 
+## Reconstruction 112 · False-dependency rewriting across the native pipeline
+
+The replay runs Intel's stack analysis, dependency worklist, read
+collector, region scorer, candidate trial, and x86 recovery worker from
+one admitted CFG. On the register-source and stack-source conversion
+loops, Intel scores the two-instruction cycle and removes the scalar
+merge edge in a trial. The resulting zero-length score qualifies the
+conversion for an XMM15 merge source. With recovery enabled, Intel
+inserts a `VMOVSSrr` at the block boundary or before the next writer of
+the old merge source.
+
+The native pipeline matched 84 cases. It rewrote 12 conversions and
+inserted six restores, including three instruction-vector relocations.
+The other cases cover iteration caps, a single-instruction cycle, an
+acyclic region, a missing eligible marker, and conflicting stack flow.
+The fixtures supply decoded CFGs, ownership, and eligible markers.
+[Native false-dependency pipeline audit receipt](../evidence/intel-1.0.10072.1125/false-dep-pipeline.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the
