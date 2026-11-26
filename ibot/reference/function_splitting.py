@@ -28,3 +28,13 @@ def cold_split_size_improves(original_hot: int, proposed_hot: int, alignment: in
     aligned_before = (before * alignment) & UNKNOWN_COUNT
     required = (after * alignment + threshold) & UNKNOWN_COUNT
     return aligned_before > required
+
+
+def measure_function_fragments(
+    labels: Sequence[tuple[int, int, Sequence[int]]],
+) -> tuple[int, int, tuple[tuple[tuple[int, int], ...], ...]]:
+    lengths = tuple((end - begin) & UNKNOWN_COUNT for begin, end, _ in labels)
+    mask32 = (1 << 32) - 1
+    blocks = tuple(tuple((start & mask32, end & mask32) for start, end in zip(offsets, (*offsets[1:], length)))
+                   for (_, _, offsets), length in zip(labels, lengths, strict=True))
+    return lengths[0], sum(lengths[1:]) & UNKNOWN_COUNT, blocks

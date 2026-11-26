@@ -2595,6 +2595,21 @@ fragment records, block ordinals, and retained byte counters. The
 fixtures supply the emitted byte counts at the size measurement call.
 [Cold splitting model](../reference/function_splitting.py) · [Native cold splitting audit receipt](../evidence/intel-1.0.10072.1125/cold-function-split.json)
 
+## Reconstruction 118 · Measuring emitted hot and cold fragments
+
+After section layout, Intel subtracts each fragment's start label from
+its end label. The first fragment supplies the hot byte count and the
+remaining fragment lengths sum to the cold count. Each block records
+its own label as the start and the next block's label as the end. The
+final block of each fragment takes the fragment length as its end.
+Block fields keep the low 32 bits and byte totals use 64-bit arithmetic.
+
+The original accounting stage matched 84 cases, with 252 fragments
+and 552 block ranges. It read the original assembler symbol structures
+and cleared their cached bindings at the end of measurement. The
+fixtures supply finalized section and symbol offsets.
+[Fragment measurement model](../reference/function_splitting.py) · [Native split measurement audit receipt](../evidence/intel-1.0.10072.1125/split-size-accounting.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the
