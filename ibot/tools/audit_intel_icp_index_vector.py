@@ -152,7 +152,7 @@ class IndexVectorProbe(ShorteningProbe):
         destination = uc.reg_read(UC_X86_REG_RCX)
         source = uc.reg_read(UC_X86_REG_RDX)
         length = uc.reg_read(UC_X86_REG_R8)
-        assert length < 0x1000
+        assert length < self.max_allocation_size
         if length:
             uc.mem_write(destination, bytes(uc.mem_read(source, length)))
         uc.reg_write(UC_X86_REG_RAX, destination)

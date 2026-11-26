@@ -2821,6 +2821,19 @@ associations, and baseline orders. In 40 cases with a sampled caller
 block missing from the cache, native indexing inserted order zero.
 [Call index model](../reference/function_splitting.py) · [Native call index audit receipt](../evidence/intel-1.0.10072.1125/split-profile-call-graph.json)
 
+## Reconstruction 131 · Ordering functions before profile-guided splitting
+
+The original enumerator walks the function tree in ascending input
+address order and then stably sorts by unsigned layout ordinal. Equal
+ordinals retain address order. Functions without an ordinal appear at
+the end, where the baseline and call-index workers apply their own gates.
+
+All 17,688 positions matched across 48 replay cases. Intel used insertion
+sort through 32 functions and merge sort above that. Once the merge
+needed more than 512 temporary pointers, Intel attempted heap allocation.
+The replay also matched the original stack-buffer fallback in six cases.
+[Function order model](../reference/function_splitting.py) · [Native function enumeration audit receipt](../evidence/intel-1.0.10072.1125/split-function-order.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the

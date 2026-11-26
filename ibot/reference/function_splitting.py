@@ -199,6 +199,11 @@ def profile_split_layout_eligible(ordinal: int, samples: int, quality: float, bl
     return ordinal != 0xFFFFFFFF and samples != UNKNOWN_COUNT and quality == 1.0 and block_count > 0
 
 
+def order_profile_split_functions(entries: Sequence[tuple[int, int]]) -> tuple[int, ...]:
+    """Order original function addresses by unsigned layout ordinal, then original address."""
+    return tuple(address for address, _ in sorted(entries, key=lambda entry: (entry[1], entry[0])))
+
+
 def profile_split_block_cache(
     blocks: Sequence[tuple[int, int, int]], *, first_order: int = 0, hot_base: int = 0,
 ) -> tuple[tuple[tuple[int, int, int], ...], int, int]:
