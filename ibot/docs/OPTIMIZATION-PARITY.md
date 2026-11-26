@@ -2576,6 +2576,25 @@ cases, with 16 native postdominator runs, 12 rewrites, and six restores.
 The fixtures supply the decoded CFG and the symbol mapping.
 [Native callee pipeline audit receipt](../evidence/intel-1.0.10072.1125/false-dep-callee-pipeline.json)
 
+## Reconstruction 117 · Default x86 hot and cold splitting
+
+The default strategy requires a function profile with quality 1.0,
+known counts for all blocks, and at least one executed block. It assigns
+zero-count blocks to a cold fragment, keeps the first and immovable
+blocks hot, and clamps fragment numbers backward to preserve contiguous
+fragments in the existing layout. It then compacts the fragment numbers.
+
+The x86 worker retains the proposed layout when its aligned hot size
+plus the size threshold is strictly smaller than the aligned original
+hot size. The defaults use two-byte alignment and a zero threshold.
+A rejected trial returns the function to a single hot fragment.
+
+The original worker matched 480 cases. It installed 90 candidate
+layouts, kept 24, and reverted 66. The replay compares the actual
+fragment records, block ordinals, and retained byte counters. The
+fixtures supply the emitted byte counts at the size measurement call.
+[Cold splitting model](../reference/function_splitting.py) · [Native cold splitting audit receipt](../evidence/intel-1.0.10072.1125/cold-function-split.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the

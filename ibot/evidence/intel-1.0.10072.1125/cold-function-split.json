@@ -1,0 +1,103 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "split_cold_function": {
+      "start_rva": 3645936,
+      "end_rva": 3648175,
+      "sha256": "aef8c19fdb89d86f110cfcd055f046894c2739616485bfcf09b27b2970d8f592",
+      "instructions": 530
+    },
+    "require_complete_profile": {
+      "start_rva": 3652816,
+      "end_rva": 3652940,
+      "sha256": "4dde93034de0fa2d2ed127fc500be86c2c54f5152b6c60daa7152b95908e0d59",
+      "instructions": 30
+    },
+    "assign_cold_fragment": {
+      "start_rva": 3652944,
+      "end_rva": 3652993,
+      "sha256": "7cf3ac419699801d085b9e8dca7e3ff52381d0c0663a2a50ee2223a46d8e50e6",
+      "instructions": 11
+    },
+    "compact_fragment_numbers": {
+      "start_rva": 2617376,
+      "end_rva": 2617379,
+      "sha256": "e18aacce29affcdddaa5f641ac1ec12552e0fe9d066e6408941b1792818b8619",
+      "instructions": 2
+    },
+    "install_fragment_layout": {
+      "start_rva": 2896928,
+      "end_rva": 2897583,
+      "sha256": "ef1a5edeca044f82132fa97bcc71ef7e3de3c01dbac25b8b4fa81a0b3fa4d79d",
+      "instructions": 178
+    },
+    "append_fragment": {
+      "start_rva": 2895328,
+      "end_rva": 2895489,
+      "sha256": "b75c74e4e3be81ce91f8cdf2814cc075c88ae09ab00109b9594933c74134a2ca",
+      "instructions": 50
+    },
+    "assign_layout_ordinals": {
+      "start_rva": 2896800,
+      "end_rva": 2896917,
+      "sha256": "243384a9b6fb96ac88a25690fa09bdd45ad3e544b15d0db2b1a666f993552487",
+      "instructions": 32
+    },
+    "probe_stack_pages": {
+      "start_rva": 5573104,
+      "end_rva": 5573182,
+      "sha256": "24ba2f8e6f97e3f8dec9771f775f11294b7da43ba09efabbb1bd3c079ac25b6e",
+      "instructions": 19
+    },
+    "compare_layout_rows": {
+      "start_rva": 24299104,
+      "end_rva": 24299303,
+      "sha256": "bb25b7df06bab2dbc8b2d54fb1df15e7b5cb1e9edcb553b06a82dde63998f27d",
+      "instructions": 69
+    },
+    "default_strategy": {
+      "start_rva": 2176643,
+      "end_rva": 2176650,
+      "sha256": "6f480bb8bc0b07f4c12711643b4c725c6430fbc428636e6ee6d41f4f34b61f1d",
+      "instructions": 1
+    },
+    "default_alignment": {
+      "start_rva": 2175195,
+      "end_rva": 2175205,
+      "sha256": "88447e642bc549caf10cb4322eff9ddb1df510c5d1770be44147f20e2c08d4f6",
+      "instructions": 1
+    },
+    "default_size_threshold": {
+      "start_rva": 2175755,
+      "end_rva": 2175765,
+      "sha256": "c2b0d89a61bf0825592ac9562991923755d9139aea88b7e4e691e4116f35d8f3",
+      "instructions": 1
+    },
+    "default_layout_reorder": {
+      "start_rva": 2174776,
+      "end_rva": 2174783,
+      "sha256": "6256e3fb3255897cefc70660f150c8f2a67d0e5396ade456c2170b9ffaccd8a8",
+      "instructions": 1
+    }
+  },
+  "defaults": {
+    "strategy": 0,
+    "alignment": 2,
+    "size_threshold": 0,
+    "reorder": false
+  },
+  "synthetic_inputs": [
+    "x86 function profiles and block layout",
+    "pre- and post-split emitted byte counts",
+    "runtime allocation and byte copy"
+  ],
+  "comparison": {
+    "cases": 480,
+    "admitted": 150,
+    "candidates": 90,
+    "retained": 24,
+    "reverted": 66,
+    "cold_blocks": 56,
+    "result_sha256": "97ac29d02fd597e31155e206e18b987534c17dd4d250bdc4a1353f6534afa892"
+  }
+}
