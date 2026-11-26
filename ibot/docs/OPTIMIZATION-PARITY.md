@@ -2999,6 +2999,30 @@ and rolled back 45 across three size thresholds. The replay supplies
 decoded x86 functions, CFG profiles, and assembler services.
 [Native cache-directed installation audit receipt](../evidence/intel-1.0.10072.1125/split-profile-installation.json)
 
+## Reconstruction 142 · Inliner call selection and traversal
+
+The original per-function worker admitted only call or annotated tail-call
+instructions with one prime operand that resolved to a plain symbol at the
+callee's primary entry. It required an existing candidate, a different
+caller and callee, and a known nonzero Count on the current block. The
+default `inline-functions-with-sp-at-tailcall` option permits a tail-only
+candidate at a tail site and propagates that restriction to an existing
+caller candidate. With `inline-ignore-trampolines` enabled, it skipped
+single-block, single-instruction callees classified as indirect branches.
+The same option admitted the direct-jump fixtures.
+
+The worker resumed at the clone's returned cursor immediately. With
+`inline-cascade` enabled, it also pushed the reported blocks into its
+queue and used their live Count words for later pops. It accumulated the
+returned block's Count for the callee update, preferred a present `Count`
+annotation including zero, and otherwise summed `CallProfile` row counts.
+The size statistic added the candidate estimate minus the call estimate.
+
+All 2,033 fixture cases matched, including 2,384 block pops, 2,768
+instruction visits, and 312 accepted calls. The replay supplied the
+candidate table, annotation and size results, and clone edits and cursor.
+[Call selection model](../reference/inline_traversal.py) · [Native traversal audit receipt](../evidence/intel-1.0.10072.1125/inline-traversal.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the
