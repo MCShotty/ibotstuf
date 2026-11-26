@@ -2193,6 +2193,23 @@ recovery option. It supplies the simulated scores and recovery worker
 results at their call boundaries.
 [Score and budget model](../reference/false_dependencies.py) · [Native score and budget audit receipt](../evidence/intel-1.0.10072.1125/false-dep-reduction.json)
 
+## Reconstruction 95 · Applying and restoring the scalar merge rewrite
+
+The recovery worker matches the requested source range against the
+original opcode's lane definitions. For the tested block-end and
+call-boundary cases, it builds the lane restore, changes the merge
+operand to XMM15, and inserts the restore at the boundary. If the
+restore builder rejects either register, Intel preserves the block.
+With `no-recover` set, it applies the merge-source edit without
+inserting a restore.
+
+The native worker matched 384 fixtures and completed 84 rewrites,
+including 36 restore insertions and 48 cases using `no-recover`. It
+also matched all 388 entries in the superregister normalization table.
+The fixtures supply the selected instruction and source range, and
+exercise both in-place vector insertion and reallocation.
+[Native merge recovery audit receipt](../evidence/intel-1.0.10072.1125/false-dep-recovery.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the

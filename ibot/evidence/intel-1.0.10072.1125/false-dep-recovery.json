@@ -1,0 +1,79 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "find_recovery_position_and_rewrite_scalar_conversion": {
+      "start_rva": 3592464,
+      "end_rva": 3595106,
+      "sha256": "94b2eb0cec35f2109f3643336410b0d77cd8f89ef6c7883a9089adc426b70987",
+      "instructions": 605
+    },
+    "normalize_register_to_last_superregister": {
+      "start_rva": 3588752,
+      "end_rva": 3588902,
+      "sha256": "7b59c59419d10d4286fab540bde3b44a453118e52d12ed50326a98fd1ddca7a2",
+      "instructions": 41
+    },
+    "x86_call_classifier": {
+      "start_rva": 3776816,
+      "end_rva": 3776885,
+      "sha256": "332f228cb5d3c818e6f2a4389c466a9a1cf86832f907afbd28601f70e36d8158",
+      "instructions": 24
+    },
+    "descriptor_call_test": {
+      "start_rva": 2995888,
+      "end_rva": 2995915,
+      "sha256": "70fa78203774273aa25e4d93c8a5f5ff32c3a8432ec4f26e540429951c094409",
+      "instructions": 9
+    },
+    "insert_instruction": {
+      "start_rva": 1157072,
+      "end_rva": 1158225,
+      "sha256": "97f01f50939dd0e71bea42f5e81cbbc674abf079c314be386ebde9cb1e061112",
+      "instructions": 324
+    },
+    "copy_instruction": {
+      "start_rva": 1159360,
+      "end_rva": 1159511,
+      "sha256": "6d2f9feb4526a3b8880ea7bffe90a63a6621be4507bdd64e135f442c7c56c178",
+      "instructions": 47
+    },
+    "move_instruction": {
+      "start_rva": 1159648,
+      "end_rva": 1159850,
+      "sha256": "4fc66ee7526785bd50bbed96bf84c7679e7418bfb797089d2754712a9680e934",
+      "instructions": 61
+    },
+    "update_instruction_count": {
+      "start_rva": 2907424,
+      "end_rva": 2907485,
+      "sha256": "5cb0eb8348517072674cfc1ec7ca6d2dccb5419bc651b75e2d384fbadafd3335",
+      "instructions": 17
+    },
+    "classify_pseudo_instruction": {
+      "start_rva": 3776784,
+      "end_rva": 3776811,
+      "sha256": "23294d858363141215b458ed7968f6b560d3a2a46ffe06b9323f9b2ee0ea0523",
+      "instructions": 9
+    }
+  },
+  "register_metadata_sha256": [
+    "2f3f4befeee146703567185c9ee4c466fe7779d9e61178cd161bd87a13f37226",
+    "2f6f8415bdc39a26369977aeb305dc67ecfa5ecf8cf853a1c4f5c09fae3a9f70"
+  ],
+  "synthetic_inputs": [
+    "selected scalar conversion, decoded block and lane range",
+    "runtime allocation"
+  ],
+  "comparison": {
+    "normalized_registers": 388,
+    "cases": 384,
+    "successful": 84,
+    "inserted_restores": 36,
+    "call_boundaries": 48,
+    "moved_vectors": 18,
+    "disabled_recovery": 48,
+    "rejected_unavailable_restore": 12,
+    "rejected_lane_ranges": 288,
+    "result_sha256": "df1beed558be0085fd2f45ca90ee4e40890318d38492f7145cc958adf40d5bb4"
+  }
+}
