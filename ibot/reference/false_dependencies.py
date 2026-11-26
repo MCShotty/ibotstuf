@@ -1,15 +1,17 @@
 """Reference rules for Intel's false-dependency breaker."""
 
-from collections.abc import Iterable, Sequence
+from collections.abc import Iterable, Mapping, Sequence, Set
 from dataclasses import dataclass
 from enum import Enum
 from itertools import chain
 from typing import NamedTuple
 
-from .x86_shortening import ANNOTATION_MARKER, IMMEDIATE, Instruction
+from .x86_shortening import Instruction, prime_operand_count
 
 
-SYMBOL = 5
+REGISTER, SYMBOL = 1, 5
+REPEAT_PREFIX = 8
+ZEROING_XOR_OPCODES = frozenset({"XOR16rr", "XOR32rr", "XOR64rr"})
 MASK32 = (1 << 32) - 1
 SCALAR_MERGE_WIDTHS = {
     f"VCVTSI2S{kind}{form}": width
@@ -57,14 +59,7 @@ def false_dependency_call_form(row: Instruction, block_count: int) -> tuple[bool
     """Return whether the form is eligible and whether it needs symbol resolution."""
     if not block_count:
         return True, False
-    count = len(row.operands)
-    for index in range(count - 1, -1, -1):
-        kind, _ = row.operands[index]
-        if kind == ANNOTATION_MARKER:
-            count = index
-            break
-        if kind != IMMEDIATE:
-            break
+    count = prime_operand_count(row.operands)
     direct = count == 1 and row.operands[0][0] == SYMBOL
     return direct, direct
 
@@ -91,6 +86,21 @@ def false_dependency_instruction_ordinals(anchor: int, region: Iterable[Iterable
     for ordinal, instruction in enumerate(chain.from_iterable(blocks), start=2):
         indices.setdefault(instruction, ordinal & MASK32)
     return indices
+
+
+def false_dependency_register_reads(row: Instruction, register_aliases: Mapping[int, Set[int]], *,
+                                    explicit_definitions: int, implicit_reads: Iterable[int],
+                                    repeat_register: int, prefix_or_cfi: bool) -> frozenset[int]:
+    if prefix_or_cfi:
+        return frozenset()
+    reads = set(implicit_reads)
+    if row.flags == REPEAT_PREFIX:
+        reads.add(repeat_register)
+    zeroing = row.opcode in ZEROING_XOR_OPCODES and row.operands[0][1] == row.operands[2][1]
+    if not zeroing:
+        operands = row.operands[explicit_definitions:prime_operand_count(row.operands)]
+        reads.update(value for kind, value in operands if kind == REGISTER)
+    return frozenset(alias for register in reads for alias in register_aliases[register])
 
 
 def scalar_merge_source(opcode: str) -> LaneRange | None:

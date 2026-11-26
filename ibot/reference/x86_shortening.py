@@ -21,15 +21,20 @@ class Instruction(NamedTuple):
     operands: tuple[tuple[int, int], ...]
 
 
-def last_prime_operand(operands: Sequence[tuple[int, int]]) -> tuple[int, int] | None:
-    """Return the last operand before a marker and its immediate annotations."""
+def prime_operand_count(operands: Sequence[tuple[int, int]]) -> int:
+    """Count the operands before a marker and its immediate annotations."""
     for index in range(len(operands) - 1, -1, -1):
         kind, _ = operands[index]
         if kind == ANNOTATION_MARKER:
-            return operands[index - 1] if index else None
+            return index
         if kind != IMMEDIATE:
             break
-    return operands[-1] if operands else None
+    return len(operands)
+
+
+def last_prime_operand(operands: Sequence[tuple[int, int]]) -> tuple[int, int] | None:
+    count = prime_operand_count(operands)
+    return operands[count - 1] if count else None
 
 
 def shorten_opcode(

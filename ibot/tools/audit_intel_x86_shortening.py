@@ -28,6 +28,7 @@ SHORTEN = 0x3A2670
 IMMEDIATE_MAP = 0x8760F0
 DESCRIPTORS = 0x18A3080
 OPCODE_COUNT = 0x4D69
+IMPLICIT_REGISTER_DATA = (0x18AB740, 0x18ABCFC)
 ANALYSIS_VTABLE = 0x1902508
 STRIP_ADDRESS_SIZE = 0x220C8C8
 INDEX_CALL, INDEX_RESUME = 0x3B1B4D, 0x3B1B61
@@ -151,7 +152,7 @@ class ShorteningProbe(BuilderProbe):
         self.opcode_indices = read_rva(image, OPCODE_INDEX, OPCODE_COUNT * 4)
         map_ranges(self.machine, image, (*CODE.values(), *TABLES.values()), UC_PROT_READ | UC_PROT_EXEC)
         slots = [(table + slot, table + slot + 8) for table, slot, _ in METHODS.values()]
-        map_ranges(self.machine, image, (*READ_ONLY.values(), *slots), UC_PROT_READ)
+        map_ranges(self.machine, image, (*READ_ONLY.values(), IMPLICIT_REGISTER_DATA, *slots), UC_PROT_READ)
         for table, slot, rva in METHODS.values():
             self.put(table + slot, "Q", rva)
         self.put(BUILDER, "Q", VTABLE)

@@ -2269,6 +2269,24 @@ The native replay matched 48 cases with 1,924 indexed instructions and
 growth, and changes to both block and callee order.
 [Instruction ordinal model](../reference/false_dependencies.py) · [Native instruction index audit receipt](../evidence/intel-1.0.10072.1125/false-dep-instruction-index.json)
 
+## Reconstruction 99 · Register inputs to the dependency chains
+
+The chain analysis builds a read mask from implicit x86 descriptor
+reads and the register operands after the explicit definition slots.
+It excludes instruction prefixes and CFI records. Exactly the `REP`
+flag value adds RCX, and same-register XOR16, XOR32, and XOR64 omit
+their explicit reads. Intel expands the reads through its alias masks,
+drops register zero, and deduplicates the widest aliases before
+searching the dependency chains.
+
+The register-read audit exposed an incomplete implicit-register table
+in the shared emulator fixture. The fixture now loads the full table
+referenced by the original opcode descriptors. The restore placement
+audit from reconstruction 96 produced the same receipt after the fix.
+The new native replay matched 168 instruction cases and four additional
+normalization cases.
+[Register input model](../reference/false_dependencies.py) · [Native register read audit receipt](../evidence/intel-1.0.10072.1125/false-dep-register-reads.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the
