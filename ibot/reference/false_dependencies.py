@@ -321,6 +321,10 @@ def merge_false_dependency_predecessors(
     return DependencyState(block, registers, stack)
 
 
+def false_dependency_states_equal(left: DependencyState, right: DependencyState) -> bool:
+    return left.registers == right.registers and left.stack == right.stack
+
+
 def scalar_merge_source(opcode: str) -> LaneRange | None:
     width = SCALAR_MERGE_WIDTHS.get(opcode)
     return LaneRange(1, width, 128) if width else None

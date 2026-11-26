@@ -2392,6 +2392,19 @@ Fixtures vary the predecessor count, execution counts, prior links,
 and the presence of direct definitions.
 [Predecessor merge model](../reference/false_dependencies.py) · [Native predecessor merge audit receipt](../evidence/intel-1.0.10072.1125/false-dep-predecessor-merge.json)
 
+## Reconstruction 106 · Detecting dependency state changes
+
+The worklist compares the register and stack definition maps for each
+instruction. It matches the two fields of every direct definition and
+compares both link sets by membership. A change in either the incoming
+or the outgoing definition maps takes the propagation path.
+
+The native replay matched 1,512 comparisons and an additional empty-map
+case. Definitions with equal content compared equal across different
+block markers, bucket orders, capacities, and deleted slots. A change
+to either part of a definition or link position broke equality.
+[Dependency equality model](../reference/false_dependencies.py) · [Native state comparison audit receipt](../evidence/intel-1.0.10072.1125/false-dep-state-change.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the

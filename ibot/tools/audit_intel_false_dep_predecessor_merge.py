@@ -65,35 +65,36 @@ class MergePredecessorProbe(ResourceWriteProbe):
         self.machine.mem_map(ARENA, 0x2000, UC_PROT_READ | UC_PROT_WRITE)
         self.put(INITIAL_BLOCK, "Q", INITIAL)
 
-    def seed_table(self, header, size, key_format, empty, contents, hash_key):
-        table = self.reserve(size * 8)
-        rows = tuple(table + index * size for index in range(8))
+    def seed_table(self, header, size, key_format, empty, contents, hash_key, *, capacity=8):
+        table = self.reserve(size * capacity)
+        rows = tuple(table + index * size for index in range(capacity))
         for row in rows:
             self.put(row, key_format, *empty)
         result = {}
         for values in contents:
-            index, step = hash_key(values) & 7, 1
+            index, step = hash_key(values) & (capacity - 1), 1
             while self.get(rows[index], key_format) != empty:
-                index = (index + step) & 7
+                index = (index + step) & (capacity - 1)
                 step += 1
             self.put(rows[index], key_format, *values)
             result[values] = rows[index]
-        self.put(header, "Q3I", table, len(result), 0, 8)
+        self.put(header, "Q3I", table, len(result), 0, capacity)
         return result
 
-    def seed_state(self, address, state):
+    def seed_state(self, address, state, *, capacity=8):
         self.put(address, "Q", state.block)
         for offset, fmt, empty, multiplier, resources in (
             (8, "H", (0xFFFF,), 37, state.registers), (0x20, "i", (0x7FFFFFFF,), 37, state.stack),
         ):
-            rows = self.seed_table(address + offset, 72, fmt, empty, ((key,) for key in resources), lambda key: key[0] * multiplier)
+            rows = self.seed_table(address + offset, 72, fmt, empty, ((key,) for key in resources),
+                                   lambda key: key[0] * multiplier, capacity=capacity)
             for (key,), row in rows.items():
                 definition = resources[key]
                 self.put(row + 8, "2Q", *definition.position)
                 for position, links in ((0x18, definition.hot), (0x30, definition.cold)):
                     if links:
                         self.seed_table(row + position, 16, "2Q", (EMPTY_KEY, EMPTY_KEY), sorted(links),
-                                        lambda pair: (pair[1] ^ (pair[1] >> 5)) >> 4)
+                                        lambda pair: (pair[1] ^ (pair[1] >> 5)) >> 4, capacity=capacity)
 
     def state(self, address):
         rows = tuple(self.resources(address, stack=stack) for stack in (False, True))
