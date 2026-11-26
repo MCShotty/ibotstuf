@@ -77,36 +77,42 @@ class PipelineProbe(RegionScoreProbe):
         path = tuple(self.ordinals[self.get(start + 16 * i, "2Q")] for i in range(length))
         self.scores.append(("baseline" if address == BASELINE else "trial", bool(uc.reg_read(UC_X86_REG_RAX) & 0xFF), path))
 
-    def optimize(self, graph, rows, counts, eligible, limit, no_recovery, spare):
+    def prepare_input(self, graph, rows, counts, limit, no_recovery, spare):
         self.heap_cursor, self.allocations = self.heap_base, {}
         self.actions, self.restore_operands, self.scores = [], [], []
         self.ordinals = {}
         self.machine.mem_write(RUN, bytes(0x208))
         self.write_graph(graph, {name: (row.opcode, row.operands) for name, row in rows.items()}, None)
-        self.machine.mem_write(RUN, bytes(self.machine.mem_read(STATE, 0x20)))
-        self.seed_table(RUN + 0x20, 8, "Q", (EMPTY_KEY,), ((block_pointer(i),) for i in eligible), pointer_hash)
         self.put(LIMIT, "I", limit)
         self.put(OPTIONS["min_chain_reduction"].value, "I", DEFAULT_OPTIONS.min_chain_reduction)
         self.put(OPTIONS["no_register_recovery"].value, "B", no_recovery)
-        storage = {}
+        self.storage = {}
         for i, (block, count) in enumerate(zip(graph, counts, strict=True)):
             address = block_pointer(i)
             length = len(block.instructions)
-            begin = self.reserve(32 * (length + spare))
+            begin = self.reserve(32 * max(1, length + spare))
             self.put(address, "3Q", begin, begin + 32 * length, begin + 32 * (length + spare))
             self.put(address + 0x98, "Q", count)
             self.put(address + 0xA8, "I", 0)
-            storage[address] = begin
+            self.storage[address] = begin
             for j, name in enumerate(block.instructions):
                 row = rows[name]
                 pc = begin + 32 * j
                 operand_data = self.reserve(16 * len(row.operands)) if row.operands else pc + 32
                 self.put_instruction(pc, operand_data, self.opcodes[row.opcode], row.flags, row.location, row.operands)
                 self.ordinals[address, pc] = i, j
+
+    def optimize(self, graph, rows, counts, eligible, limit, no_recovery, spare):
+        self.prepare_input(graph, rows, counts, limit, no_recovery, spare)
+        self.machine.mem_write(RUN, bytes(self.machine.mem_read(STATE, 0x20)))
+        self.seed_table(RUN + 0x20, 8, "Q", (EMPTY_KEY,), ((block_pointer(i),) for i in eligible), pointer_hash)
+        return self.run_optimization()
+
+    def run_optimization(self):
         changed = self.call(OPTIMIZE, ((UC_X86_REG_RCX, RUN),), count=12_000_000) & 0xFF
         assert changed in (0, 1)
         blocks, moved = [], []
-        for block, original in storage.items():
+        for block, original in self.storage.items():
             begin, end, capacity = self.get(block, "3Q")
             assert begin <= end <= capacity and (end - begin) % 32 == 0
             blocks.append(tuple(Instruction(*self.instruction(pc)) for pc in range(begin, end, 32)))

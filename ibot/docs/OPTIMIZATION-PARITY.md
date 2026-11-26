@@ -2511,6 +2511,23 @@ acyclic region, a missing eligible marker, and conflicting stack flow.
 The fixtures supply decoded CFGs, ownership, and eligible markers.
 [Native false-dependency pipeline audit receipt](../evidence/intel-1.0.10072.1125/false-dep-pipeline.json)
 
+## Reconstruction 113 · Constructing the region graph before rewriting
+
+For regions without an admitted callee, Intel puts every listed block
+in the graph it caches for analysis. The earlier instruction scan
+still checks ownership and rejects an empty owned block. The eligible
+markers are the entry block's predecessors that belong to the loop
+membership set. Intel copies the cached graph and assigns instruction
+ordinals before it starts the rewrite worker.
+
+The original graph builder matched 216 cases, including the execution
+threshold, empty owned blocks, returns, unknown counts, and indirect
+calls in cold blocks. It cached 80 regions and indexed 176 instructions.
+Thirty-two graphs went through the original rewrite worker and 20
+rewrote a conversion using Intel's generated markers. The fixtures
+supply the decoded region layout and loop membership.
+[Region graph model](../reference/false_dependencies.py) · [Native region graph audit receipt](../evidence/intel-1.0.10072.1125/false-dep-region-graph.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the

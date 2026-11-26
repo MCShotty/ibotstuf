@@ -138,6 +138,12 @@ def false_dependency_profile_eligible(count: int, child_entry_counts: Iterable[i
     return count >= options.min_execution_count and all(value == 0 for value in child_entry_counts)
 
 
+def false_dependency_region_blocks(
+    blocks: Iterable[int], entry_predecessors: Iterable[int], loop_members: Set[int],
+) -> tuple[frozenset[int], frozenset[int]]:
+    return frozenset(blocks), frozenset(predecessor for predecessor in entry_predecessors if predecessor in loop_members)
+
+
 def false_dependency_call_form(row: Instruction, block_count: int) -> tuple[bool, bool]:
     """Return whether the form is eligible and whether it needs symbol resolution."""
     if not block_count:

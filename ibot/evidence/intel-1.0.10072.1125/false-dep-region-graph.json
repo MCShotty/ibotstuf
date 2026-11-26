@@ -1,0 +1,129 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "build_region_graph": {
+      "start_rva": 3632864,
+      "end_rva": 3636956,
+      "sha256": "50ef9bfb126bdd5a6c264f051704f6fa30f166a4138d0754c8102e0b17adb229",
+      "instructions": 1037
+    },
+    "initialize_empty_block_set": {
+      "start_rva": 2637728,
+      "end_rva": 2637768,
+      "sha256": "485b6d0822f36b2ba677210d3246eba3575b07b441deede680a15da9a852bd40",
+      "instructions": 14
+    },
+    "initialize_empty_call_index": {
+      "start_rva": 2601440,
+      "end_rva": 2601480,
+      "sha256": "2adf50cca77ae96d70edba2d25645598e26ca23fff2e2e2d3357af396e0497f1",
+      "instructions": 14
+    },
+    "start_callee_iteration": {
+      "start_rva": 3585520,
+      "end_rva": 3585603,
+      "sha256": "5d5e1790d643be4e8f450f6449bd8a0c9d8807f38cea54c55c3b31b24942946b",
+      "instructions": 27
+    },
+    "release_callee_records": {
+      "start_rva": 3585776,
+      "end_rva": 3585900,
+      "sha256": "13760e4535ba5569bd29a6a8eb2ba8edfcb9aa411aaec48674d4d028d35743aa",
+      "instructions": 33
+    },
+    "locate_loop_member": {
+      "start_rva": 2693808,
+      "end_rva": 2693933,
+      "sha256": "150052f5a63cbde105dcfc29bccbdd6cb3e8c9c70df10e85f8cd961074d78624",
+      "instructions": 38
+    },
+    "locate_region_cache_entry": {
+      "start_rva": 3641856,
+      "end_rva": 3642064,
+      "sha256": "994f3de5e1bd608bed4de33681fe37c9d1b531ff6edb5bdb2621727c124b4e93",
+      "instructions": 70
+    },
+    "grow_region_cache": {
+      "start_rva": 3637600,
+      "end_rva": 3637849,
+      "sha256": "db640f2e7d71fc987ffaa0845bdd154a0c21faa77dd4b7bff17ec7d0c97a04f5",
+      "instructions": 70
+    },
+    "destroy_region_state": {
+      "start_rva": 3587152,
+      "end_rva": 3587312,
+      "sha256": "dd004b99f6c4d2d5ea43711c30926427c160ee35e2414a2dd25b1fee4677ad63",
+      "instructions": 49
+    },
+    "copy_region_state": {
+      "start_rva": 3587312,
+      "end_rva": 3587888,
+      "sha256": "7298e92500a2af35c9b6b9ea0ef9322c7f748002b58aa674781fb96a8223ef0f",
+      "instructions": 163
+    },
+    "move_region_state": {
+      "start_rva": 3587888,
+      "end_rva": 3588233,
+      "sha256": "f7c566dca10f4c2e217ec667d24ef7fe3440f5cc6bbc96a2e4adfdbfbc76c607",
+      "instructions": 96
+    },
+    "check_tail_call_annotations": {
+      "start_rva": 3204208,
+      "end_rva": 3204407,
+      "sha256": "346feb70e06c9ac2397bdc83ac85b40b395f31ae3959fd98366f06b8943dcc7a",
+      "instructions": 68
+    },
+    "initialize_empty_call_map": {
+      "start_rva": 3586624,
+      "end_rva": 3586664,
+      "sha256": "2adf50cca77ae96d70edba2d25645598e26ca23fff2e2e2d3357af396e0497f1",
+      "instructions": 14
+    },
+    "resolve_callee_and_record_exits": {
+      "start_rva": 3631776,
+      "end_rva": 3632860,
+      "sha256": "6c886fbdb567d1330655c8030e43611bedd44004304702f58612e8f6a2a738df",
+      "instructions": 263
+    },
+    "find_non_returning_block": {
+      "start_rva": 2624176,
+      "end_rva": 2624350,
+      "sha256": "2597c60e14ea3741ad7e4ffbdb2d1fffab6f82041056302eb8d67e1cf4c4bafb",
+      "instructions": 54
+    },
+    "insert_non_returning_block": {
+      "start_rva": 3482000,
+      "end_rva": 3482171,
+      "sha256": "83d1d7efc75806bbb362fd3ef058a19d3ccc85081acc2c581eb5368daf2ef725",
+      "instructions": 48
+    },
+    "grow_non_returning_set": {
+      "start_rva": 2616144,
+      "end_rva": 2616589,
+      "sha256": "a69576e8b134aff7507c966967537883832cfbd6bd421c6fbf5d6937adee3f70",
+      "instructions": 125
+    },
+    "copy_non_returning_set": {
+      "start_rva": 3585360,
+      "end_rva": 3585514,
+      "sha256": "4f72f66c53ae27b9779d6c6d06c5691522b6c0d4d51fc1c4e24e6c57ab5fb20d",
+      "instructions": 46
+    }
+  },
+  "synthetic_inputs": [
+    "decoded regions and loop membership",
+    "block ownership and profile counts",
+    "runtime allocation and byte copy"
+  ],
+  "graph_scope": "no admitted callees",
+  "comparison": {
+    "cases": 216,
+    "admitted": 80,
+    "graph_blocks": 160,
+    "eligible_predecessors": 48,
+    "indexed": 176,
+    "optimized": 32,
+    "rewrites": 20,
+    "result_sha256": "85b2b33114b1107a8bfb4beb383bf0df2fb524b76cb1261776d48ef17ae0309c"
+  }
+}
