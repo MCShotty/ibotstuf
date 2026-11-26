@@ -2682,6 +2682,22 @@ compared the candidate order and fragment IDs and checked 175
 rollbacks. It supplies exception fields and the measured byte totals.
 [Fragment ordering model](../reference/function_splitting.py) · [Native exception layout audit receipt](../evidence/intel-1.0.10072.1125/split-exception-layout.json)
 
+## Reconstruction 123 · Random and per-block split strategies
+
+The original `random2` strategy draws one cut after the entry and
+assigns fragment 1 from that cut onward. `randomN` draws the number of
+cuts, shuffles the non-entry positions, and sorts the selected cuts.
+The `all` strategy assigns a distinct fragment number to each block in
+layout order. Its strategy vtable disables fragment renumbering.
+
+The random strategies share a Park–Miller generator with default seed
+42. The DLL reduces the seed modulo `2^31 − 1` and replaces zero with
+one. It uses different bounded draws for the cut count and the shuffle.
+The replay matched 2,430 assignments and all final generator states,
+including three successive functions per seed. It leaves the unsigned
+sort of distinct cut positions to the fixture's CRT stand-in.
+[Random split model](../reference/function_splitting.py) · [Native split strategy audit receipt](../evidence/intel-1.0.10072.1125/split-random-strategies.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the

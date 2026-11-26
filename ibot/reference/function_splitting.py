@@ -1,5 +1,6 @@
 """Reference rules for Intel's x86 hot and cold function splitting."""
 
+from bisect import bisect_right
 from collections.abc import Sequence
 
 from .control_flow import UNKNOWN_COUNT
@@ -39,6 +40,69 @@ def cold_split_size_improves(original_hot: int, proposed_hot: int, alignment: in
     aligned_before = (before * alignment) & UNKNOWN_COUNT
     required = (after * alignment + threshold) & UNKNOWN_COUNT
     return aligned_before > required
+
+
+SPLIT_RANDOM_MODULUS = (1 << 31) - 1
+SPLIT_RANDOM_BITS = 30
+
+
+class _SplitRandom:
+    def __init__(self, seed: int):
+        self.state = (seed & 0xFFFFFFFF) % SPLIT_RANDOM_MODULUS or 1
+
+    def draw(self, bits: int) -> int:
+        sample = 0
+        for _ in range(0, bits, SPLIT_RANDOM_BITS):
+            while True:
+                self.state = (self.state * 16807) % SPLIT_RANDOM_MODULUS
+                if self.state <= 1 << SPLIT_RANDOM_BITS:
+                    break
+            sample = (sample << SPLIT_RANDOM_BITS) | (self.state - 1)
+        return sample
+
+    def interval(self, low: int, high: int) -> int:
+        count = high - low + 1
+        bits = SPLIT_RANDOM_BITS
+        while 1 << bits < count:
+            bits += SPLIT_RANDOM_BITS
+        mask = (1 << bits) - 1
+        threshold = (1 << bits) % count
+        while True:
+            product = self.draw(bits) * count
+            if product & mask >= threshold:
+                return low + (product >> bits)
+
+    def shuffle_index(self, count: int) -> int:
+        bits = SPLIT_RANDOM_BITS
+        while 1 << bits < count:
+            bits += SPLIT_RANDOM_BITS
+        limit = ((1 << bits) // count) * count
+        while True:
+            sample = self.draw(bits)
+            if sample < limit:
+                return sample % count
+
+
+def assign_random_fragments(strategy: str, existing: Sequence[int], seed: int) -> tuple[tuple[int, ...], int]:
+    """Assign the experimental x86 fragment labels and return the resulting engine state."""
+    engine = _SplitRandom(seed)
+    count = len(existing)
+    if not count:
+        return (), engine.state
+    if strategy == "random2":
+        cut = engine.interval(1, max(1, count - 1))
+        labels = tuple(existing[:cut]) + (1,) * (count - cut)
+    elif strategy == "randomN":
+        cuts = list(range(1, count))
+        cut_count = engine.interval(min(1, len(cuts)), len(cuts))
+        for i in range(1, len(cuts)):
+            j = engine.shuffle_index(i + 1)
+            cuts[i], cuts[j] = cuts[j], cuts[i]
+        selected = sorted(cuts[:cut_count])
+        labels = tuple(bisect_right(selected, i) for i in range(count))
+    else:
+        raise ValueError(f"Unknown random splitting strategy {strategy!r}")
+    return labels, engine.state
 
 
 def fragment_emission_offsets(
