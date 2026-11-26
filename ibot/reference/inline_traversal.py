@@ -1,6 +1,37 @@
 """Callsite admission and post-clone accounting for the Intel inliner."""
 
+from typing import NamedTuple
+
 from .control_flow import UNKNOWN_COUNT
+
+
+class InlineInstruction(NamedTuple):
+    size: int
+    pseudo: bool = False
+    returns: bool = False
+    tail: bool = False
+    calls: bool = False
+    push_or_pop: bool = False
+    accesses_stack_pointer: bool = False
+
+
+def inline_candidate_summary(blocks, *, admitted, inline_non_leaf):
+    """Summarize owned blocks using encoded sizes and instruction predicates."""
+    if not admitted:
+        return None
+    tail_only = any(
+        not row.tail and (
+            row.calls and not inline_non_leaf
+            or not row.push_or_pop and row.accesses_stack_pointer
+        )
+        for block in blocks for row in block
+    )
+    size = sum(row.size for block in blocks for row in block if not row.pseudo)
+    if len(blocks) == 1:
+        final = next((row for row in reversed(blocks[0]) if not row.pseudo), None)
+        if final and final.returns and not final.tail:
+            size -= final.size
+    return size & 0xFFFFFFFF, tail_only
 
 
 def inline_call_eligible(

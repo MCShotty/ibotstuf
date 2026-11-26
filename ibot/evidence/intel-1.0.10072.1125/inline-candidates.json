@@ -1,0 +1,415 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "summarize_inline_candidate": {
+      "start_rva": 3572112,
+      "end_rva": 3573112,
+      "sha256": "ab9678d13247c724b76f76dd38037f78112462a9ed086c002e30608d23b5c90c",
+      "instructions": 226
+    },
+    "representative_direct_call_size": {
+      "start_rva": 3563600,
+      "end_rva": 3563756,
+      "sha256": "9362fbf1c445d2ec02c5ba9d9d7589136e4018e6ddb2ba743634fc3accbec325",
+      "instructions": 41
+    },
+    "measure_single_instruction": {
+      "start_rva": 3561088,
+      "end_rva": 3561359,
+      "sha256": "6a640d0fcd04ef44153f1a798686555aab199a96514b68c8c5e2b393dbbbfe69",
+      "instructions": 59
+    },
+    "find_last_non_pseudo": {
+      "start_rva": 3561360,
+      "end_rva": 3561401,
+      "sha256": "83b9a05e6e4a62e0259886678ad076c6471517aebb01c66e53951c654e3a0517",
+      "instructions": 13
+    },
+    "read_encoded_length_annotation": {
+      "start_rva": 3206496,
+      "end_rva": 3206649,
+      "sha256": "c5de43e54eb14c27f759ea5df158678101d178a95bc827193f520a46bc467081",
+      "instructions": 52
+    },
+    "stack_pointer_register": {
+      "start_rva": 3805264,
+      "end_rva": 3805270,
+      "sha256": "bbbf292abb75f0c82f7e4dc9ed7e572ff4e94167e1041194cd3068169ee2d0fc",
+      "instructions": 2
+    },
+    "test_pop_opcode": {
+      "start_rva": 3793376,
+      "end_rva": 3793399,
+      "sha256": "ccc4e8745bbd52e792955d0a0f45c36b2f5be8d66d5a3f2750e4fb370e96abfe",
+      "instructions": 7
+    },
+    "pop_size_switch": {
+      "start_rva": 3793472,
+      "end_rva": 3793532,
+      "sha256": "de306c7a5f2873b7c53db82d5bd3bc4cea75259219d4c68c09b4c166dd2fa47a",
+      "instructions": 17
+    },
+    "test_push_opcode": {
+      "start_rva": 3793600,
+      "end_rva": 3793623,
+      "sha256": "6ea2f79df19976c0b4ffb9363f1a783638592c3faeec28fd732b66e6df3cf96e",
+      "instructions": 7
+    },
+    "push_size_switch": {
+      "start_rva": 3793632,
+      "end_rva": 3793692,
+      "sha256": "323edd31848e9076c199dbb08a719404bf8b596f4b9a9411e26abf889c8fcc53",
+      "instructions": 17
+    },
+    "instruction_modifies_register": {
+      "start_rva": 3213584,
+      "end_rva": 3213613,
+      "sha256": "1881ea4107c8cd8fe9f59a608d8770ffe6fb9682dd70135f4bbe34cea830a963",
+      "instructions": 8
+    },
+    "instruction_uses_register": {
+      "start_rva": 3213616,
+      "end_rva": 3213832,
+      "sha256": "c30aac0bf4142e37443e5816c58630230960a32a94004474e2653c8f092e5421",
+      "instructions": 68
+    },
+    "is_return": {
+      "start_rva": 3776896,
+      "end_rva": 3776907,
+      "sha256": "9f1ddbd2c83b74a3d56850a025b0d94922d8286769b5d3cecdb11f49266302c9",
+      "instructions": 3
+    },
+    "descriptor_is_return": {
+      "start_rva": 2995920,
+      "end_rva": 2995947,
+      "sha256": "52d7abc3130067d692b4fd63e973fab1e27f306dd77c2807681b96b2923117d3",
+      "instructions": 9
+    },
+    "make_direct_call": {
+      "start_rva": 3858192,
+      "end_rva": 3858305,
+      "sha256": "f705482dda7d09b9a41e52adb9b787b5f1828d6e0c2028aa31b8d83630b53cc8",
+      "instructions": 31
+    },
+    "non_leaf_option": {
+      "start_rva": 2170168,
+      "end_rva": 2170239,
+      "sha256": "d279ff67aa7d7f1ac6121b9c179cd421b9dfa9b3fc086c968e4f4707d9c1b626",
+      "instructions": 11
+    },
+    "is_call_or_tail_call": {
+      "start_rva": 3776816,
+      "end_rva": 3776885,
+      "sha256": "332f228cb5d3c818e6f2a4389c466a9a1cf86832f907afbd28601f70e36d8158",
+      "instructions": 24
+    },
+    "is_native_call": {
+      "start_rva": 2995888,
+      "end_rva": 2995915,
+      "sha256": "70fa78203774273aa25e4d93c8a5f5ff32c3a8432ec4f26e540429951c094409",
+      "instructions": 9
+    },
+    "has_tail_call_annotation": {
+      "start_rva": 3204208,
+      "end_rva": 3204407,
+      "sha256": "346feb70e06c9ac2397bdc83ac85b40b395f31ae3959fd98366f06b8943dcc7a",
+      "instructions": 68
+    },
+    "last_non_pseudo_instruction": {
+      "start_rva": 2901328,
+      "end_rva": 2901463,
+      "sha256": "5ad0df41260733e0eb44ad85e80eb237df4d2629e881ca4d09925775886e132d",
+      "instructions": 39
+    },
+    "x86_is_pseudo": {
+      "start_rva": 3776784,
+      "end_rva": 3776811,
+      "sha256": "23294d858363141215b458ed7968f6b560d3a2a46ffe06b9323f9b2ee0ea0523",
+      "instructions": 9
+    },
+    "register_definitions": {
+      "start_rva": 5733792,
+      "end_rva": 5734121,
+      "sha256": "2433c1792e3097f9b5380b80235199d91653bb16fc2ca01efc28a25087bb010c",
+      "instructions": 99
+    },
+    "super_register_query": {
+      "start_rva": 3203616,
+      "end_rva": 3203786,
+      "sha256": "67625e09c8e38dd547ae13813a8a4c5cb702f18bb1c6c19bcfd92367d0fa0aa4",
+      "instructions": 51
+    }
+  },
+  "data_hashes": {
+    "0x1800ed0": "2f3f4befeee146703567185c9ee4c466fe7779d9e61178cd161bd87a13f37226",
+    "0x1800510": "2f6f8415bdc39a26369977aeb305dc67ecfa5ecf8cf853a1c4f5c09fae3a9f70",
+    "0x39e27c": "9175511e3eee37bb379644cf5cbf69d9bc4db40bf09b5fcde2e47644dd136a6d",
+    "0x39e31c": "73019cedd603b8c8179745a8b0512d8040e44aaae7ffac060bd9d3468d84417c"
+  },
+  "builder_methods": [
+    [
+      28986768,
+      224,
+      3776816
+    ],
+    [
+      26223880,
+      56,
+      2995888
+    ],
+    [
+      28986768,
+      104,
+      3776784
+    ],
+    [
+      28986768,
+      232,
+      3776896
+    ],
+    [
+      26223880,
+      64,
+      2995920
+    ],
+    [
+      28986768,
+      1336,
+      3805264
+    ],
+    [
+      28986768,
+      976,
+      3793376
+    ],
+    [
+      28986768,
+      1016,
+      3793600
+    ],
+    [
+      28986768,
+      1008,
+      3793472
+    ],
+    [
+      28986768,
+      1024,
+      3793632
+    ],
+    [
+      28986768,
+      1704,
+      3213584
+    ],
+    [
+      28986768,
+      1712,
+      3213616
+    ],
+    [
+      28986768,
+      2064,
+      3858192
+    ]
+  ],
+  "inline_non_leaf": {
+    "name": "inline-non-leaf-functions",
+    "rva": 35688336,
+    "default": false
+  },
+  "fixtures": [
+    "owned instruction lists and raw function eligibility fields",
+    "x86-64 encoder and register metadata objects",
+    "temporary symbol and runtime services"
+  ],
+  "comparisons": {
+    "cases": 386,
+    "candidates": 338,
+    "tail_only": 156,
+    "encoded_instructions": 594
+  },
+  "candidate_witnesses": [
+    {
+      "opcode_case": "nop",
+      "inline_non_leaf": false,
+      "size": 1,
+      "tail_only": false
+    },
+    {
+      "opcode_case": "nop",
+      "inline_non_leaf": true,
+      "size": 1,
+      "tail_only": false
+    },
+    {
+      "opcode_case": "annotated_nop",
+      "inline_non_leaf": false,
+      "size": 17,
+      "tail_only": false
+    },
+    {
+      "opcode_case": "annotated_nop",
+      "inline_non_leaf": true,
+      "size": 17,
+      "tail_only": false
+    },
+    {
+      "opcode_case": "pseudo",
+      "inline_non_leaf": false,
+      "size": 0,
+      "tail_only": false
+    },
+    {
+      "opcode_case": "pseudo",
+      "inline_non_leaf": true,
+      "size": 0,
+      "tail_only": false
+    },
+    {
+      "opcode_case": "return",
+      "inline_non_leaf": false,
+      "size": 0,
+      "tail_only": false
+    },
+    {
+      "opcode_case": "return",
+      "inline_non_leaf": true,
+      "size": 0,
+      "tail_only": false
+    },
+    {
+      "opcode_case": "call",
+      "inline_non_leaf": false,
+      "size": 5,
+      "tail_only": true
+    },
+    {
+      "opcode_case": "call",
+      "inline_non_leaf": true,
+      "size": 5,
+      "tail_only": true
+    },
+    {
+      "opcode_case": "tail_jump",
+      "inline_non_leaf": false,
+      "size": 5,
+      "tail_only": false
+    },
+    {
+      "opcode_case": "tail_jump",
+      "inline_non_leaf": true,
+      "size": 5,
+      "tail_only": false
+    },
+    {
+      "opcode_case": "tail_marked_return",
+      "inline_non_leaf": false,
+      "size": 1,
+      "tail_only": false
+    },
+    {
+      "opcode_case": "tail_marked_return",
+      "inline_non_leaf": true,
+      "size": 1,
+      "tail_only": false
+    },
+    {
+      "opcode_case": "push",
+      "inline_non_leaf": false,
+      "size": 1,
+      "tail_only": false
+    },
+    {
+      "opcode_case": "push",
+      "inline_non_leaf": true,
+      "size": 1,
+      "tail_only": false
+    },
+    {
+      "opcode_case": "pop",
+      "inline_non_leaf": false,
+      "size": 1,
+      "tail_only": false
+    },
+    {
+      "opcode_case": "pop",
+      "inline_non_leaf": true,
+      "size": 1,
+      "tail_only": false
+    },
+    {
+      "opcode_case": "stack_read",
+      "inline_non_leaf": false,
+      "size": 3,
+      "tail_only": true
+    },
+    {
+      "opcode_case": "stack_read",
+      "inline_non_leaf": true,
+      "size": 3,
+      "tail_only": true
+    },
+    {
+      "opcode_case": "stack_write",
+      "inline_non_leaf": false,
+      "size": 3,
+      "tail_only": true
+    },
+    {
+      "opcode_case": "stack_write",
+      "inline_non_leaf": true,
+      "size": 3,
+      "tail_only": true
+    },
+    {
+      "opcode_case": "esp",
+      "inline_non_leaf": false,
+      "size": 2,
+      "tail_only": true
+    },
+    {
+      "opcode_case": "esp",
+      "inline_non_leaf": true,
+      "size": 2,
+      "tail_only": true
+    },
+    {
+      "opcode_case": "sp",
+      "inline_non_leaf": false,
+      "size": 3,
+      "tail_only": true
+    },
+    {
+      "opcode_case": "sp",
+      "inline_non_leaf": true,
+      "size": 3,
+      "tail_only": true
+    },
+    {
+      "opcode_case": "spl",
+      "inline_non_leaf": false,
+      "size": 3,
+      "tail_only": true
+    },
+    {
+      "opcode_case": "spl",
+      "inline_non_leaf": true,
+      "size": 3,
+      "tail_only": true
+    },
+    {
+      "opcode_case": "stack_memory",
+      "inline_non_leaf": false,
+      "size": 5,
+      "tail_only": true
+    },
+    {
+      "opcode_case": "stack_memory",
+      "inline_non_leaf": true,
+      "size": 5,
+      "tail_only": true
+    }
+  ],
+  "representative_direct_call_size": 5
+}

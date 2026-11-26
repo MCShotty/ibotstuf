@@ -3023,6 +3023,27 @@ instruction visits, and 312 accepted calls. The replay supplied the
 candidate table, annotation and size results, and clone edits and cursor.
 [Call selection model](../reference/inline_traversal.py) · [Native traversal audit receipt](../evidence/intel-1.0.10072.1125/inline-traversal.json)
 
+## Reconstruction 143 · Inliner candidate size and stack use
+
+The original candidate worker checked six function fields, then scanned
+owned blocks for instructions that restrict the candidate to tail sites.
+An annotated tail instruction bypassed that restriction scan for its
+slot. The default `inline-non-leaf-functions` setting restricted ordinary
+calls. Enabling it still left the tested x86 direct call tail-only because
+its descriptor accesses RSP. Explicit RSP and subregister accesses also
+restricted a candidate. The worker exempted recognized push and pop opcodes.
+
+Intel sized non-pseudo instructions with its x86 encoder or the decoded
+length annotation. For a function with one owned block, it deducted a
+regular return at the last non-pseudo slot. A tail-marked return and a
+return in a multiblock function retained their size. The same encoder
+measured Intel's representative direct call at five bytes.
+
+The replay matched all 386 summaries, including 48 structural rejections,
+156 tail-only candidates, and 594 native encoder visits. It supplied the
+decoded blocks, function state, assembler context, and temporary symbol.
+[Candidate model](../reference/inline_traversal.py) · [Native candidate audit receipt](../evidence/intel-1.0.10072.1125/inline-candidates.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the
