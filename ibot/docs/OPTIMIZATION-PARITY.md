@@ -3543,7 +3543,6 @@ instructions. The integrated replay ran the native loop worker
 through selection, widening, sibling edits, lane insertion, and its
 successful return. The worker incremented its processed-loop count.
 This replay supplies the dominator tree and per-instruction liveness.
-The function-level traversal and full image replay remain open.
 [Upper-lane initialization receipt](../evidence/intel-1.0.10072.1125/revector-lanes.json)
 
 ## Reconstruction 167 · Inverse mask and vector conversions
@@ -3568,12 +3567,31 @@ that scan. The original cleanup matched 288 blocks with terminal
 branches and removed 408 conversion instructions.
 [Inverse conversion audit receipt](../evidence/intel-1.0.10072.1125/revector-mask-pairs.json)
 
+## Reconstruction 168 · Complete serial re-vectorization pass
+
+The original `AngelFireReVectorizer` pass visited functions in
+source address order on its default serial path. In each function
+it clears the list of completed loops, visits each root before its
+children, and records a loop only after a successful rewrite.
+Repeated roots can still trigger visits to children. Previously
+completed loops skip their own rewrite attempt, and rejected loops
+are tried again.
+
+Across 72 pass runs, the scheduler visited 156 functions and called
+the native loop worker 732 times. The reference matched 84 successful
+loop and function edits, the resulting instructions, both counters,
+and the diagnostic summaries. Runs with preloaded counters added to
+those totals. The replay supplies the discovered loop tree, dominance,
+and instruction liveness, and runs the native scheduling, mutations,
+and accounting.
+[Serial re-vectorization pass receipt](../evidence/intel-1.0.10072.1125/revector-pass.json)
+
 ## Rebuild order
 
-1. **Trace the remaining optimizer passes.** Check vectorization,
-   de-vectorization, and re-vectorization through their native entries.
-   Compare loop discovery with the decoded loops used to verify the
-   non-temporal store rewrite.
+1. **Trace the remaining vector passes.** Follow native vectorization
+   and de-vectorization through lowering. Check native loop discovery
+   and analysis against the supplied inputs used for re-vectorization
+   and non-temporal stores.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
