@@ -23,6 +23,13 @@ from .audit_intel_x86_shortening import map_ranges
 
 
 MERGE_BRIDGES = 0x37B180
+FIXTURES = (
+    ((80, 35, 14, 0, 0), (0, 0, 0, 0, 0), (((3, 1), (4, 2)), ((3, 7),), ((4, -1),), (), ()), {3: 7, 4: 19}),
+    ((80, 0, 14, 21, 0), (0, 0, 0, 0, 0), (((3, 1), (4, 2)), ((3, -7),), ((4, -1),), (), ()), {3: 7, 4: 19}),
+    ((80, 35, 0, 0, 27), (0, 0, 1, 1, 1), (((3, 7), (4, 0)), ((4, 4),), ((4, -1),), (), ()), {3: 7, 4: 19}),
+    ((80, 0, 14, 0, 29, 30, 10, 11), (0, 0, 0, 0, 0, 0, 2, 2),
+     (((5, 1),), ((4, 2),), (), ((5, 7),), (), (), ((4, -1), (5, 9)), ((4, 11),)), {4: 3, 5: 4}),
+)
 RANGES = {
     "admit_cross_fragment_exception_bridges": (0x37A6C3, 0x37A77D),
     "count_nonempty_fragments": (0x2C3860, 0x2C3893),
@@ -123,18 +130,11 @@ class ExceptionRollbackProbe(ExceptionBridgeProbe):
 
 def compare(image):
     probe = ExceptionRollbackProbe(image)
-    fixtures = (
-        ((80, 35, 14, 0, 0), (0, 0, 0, 0, 0), (((3, 1), (4, 2)), ((3, 7),), ((4, -1),), (), ()), {3: 7, 4: 19}),
-        ((80, 0, 14, 21, 0), (0, 0, 0, 0, 0), (((3, 1), (4, 2)), ((3, -7),), ((4, -1),), (), ()), {3: 7, 4: 19}),
-        ((80, 35, 0, 0, 27), (0, 0, 1, 1, 1), (((3, 7), (4, 0)), ((4, 4),), ((4, -1),), (), ()), {3: 7, 4: 19}),
-        ((80, 0, 14, 0, 29, 30, 10, 11), (0, 0, 0, 0, 0, 0, 2, 2),
-         (((5, 1),), ((4, 2),), (), ((5, 7),), (), (), ((4, -1), (5, 9)), ((4, 11),)), {4: 3, 5: 4}),
-    )
     counts = Counter(cases=0, accepted=0, rolled_back=0, created_bridges=0, merges=0, shared_handlers=0,
                      attempts_without_layout_change=0, redundant_jumps_removed=0, fixed_load_exclusions=0)
     digest = hashlib.sha256()
     for (number, (samples, previous, calls, cfi_states)), sizes, split_eh, reorder, finalized, context in product(
-        enumerate(fixtures), (((70, 0), (20, 50)), ((50, 0), (50, 50))),
+        enumerate(FIXTURES), (((70, 0), (20, 50)), ((50, 0), (50, 50))),
         (False, True), (False, True), (False, True), ((True, True, False), (True, True, True), (True, False, False), (False, True, False)),
     ):
         samples, previous, calls = (*samples, 0), (*previous, previous[-1]), (*calls, ())

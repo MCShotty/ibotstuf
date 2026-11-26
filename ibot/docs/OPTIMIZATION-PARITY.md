@@ -2921,6 +2921,22 @@ All 288 native cases matched, including 320 signed state updates,
 replay supplies the function selector and the starting block state.
 [Exception refresh model](../reference/function_splitting.py) · [Native exception refresh audit receipt](../evidence/intel-1.0.10072.1125/split-exception-refresh.json)
 
+## Reconstruction 137 · Measuring exception bridges in the x86 assembler
+
+The split decision now runs with sizes measured by Intel's x86 assembler
+before and after creating exception bridges. The replay checks the byte
+ranges of direct calls, bridge jumps, alignment padding, and the trap
+prefixes at fragment starts. It also checks the warm section and counts
+the assembler's cross-section relocation requests.
+
+All 224 measurements and 1,664 block ranges matched. The size check kept
+88 layouts and rolled back eight. Four trial layouts grew the hot region.
+Across the replay, Intel requested 448 cross-section relocations, 320
+of them for direct calls. The fixture supplies the decoded graph, ELF
+section objects, and a relocation sink. This comparison covers the
+assembler's sizing path before final PE writing.
+[Native exception assembly audit receipt](../evidence/intel-1.0.10072.1125/split-exception-assembly.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the
