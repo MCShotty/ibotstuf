@@ -2708,7 +2708,8 @@ and call frequency scores weighted by the corresponding distances. The
 default jump power is 0.15, call power is 0.05, and call weight is 0.95.
 
 The first strictly highest positive score wins. With no positive score,
-the search keeps its last eligible boundary. The resulting fragment IDs
+the search uses the block before the first existing cold fragment, or
+the last block if no cold fragment exists. The resulting fragment IDs
 are 0 through the cut, 1 for zero or unknown counts beyond it, and 2 for
 known nonzero counts beyond it. Layouts of at most two blocks retain
 their existing IDs.
@@ -2718,6 +2719,24 @@ The original search matched 240 cases and 600 candidate scores, including
 zero-score fallbacks. It uses supplied per-cut size and offset estimates,
 incoming calls, and initial call and jump scores.
 [Profile split model](../reference/function_splitting.py) · [Native profile cut audit receipt](../evidence/intel-1.0.10072.1125/split-profile-cut.json)
+
+## Reconstruction 125 · Measuring and placing profile-guided trials
+
+For each trial cut, Intel tags the prefix hot and the following blocks
+warm up to the first existing cold block. It installs a trial layout
+and measures it with the x86 assembler. The scorer starts from the
+cached address of the first block, advances by the measured lengths,
+and switches to the estimated warm base after the cut. It stops when
+it reaches an existing cold tag. The block ranges keep the low 32 bits,
+while the old and trial hot end addresses retain 64 bits.
+
+The native replay matched 234 trials and 918 block ranges, including
+208 cases near or above the 32-bit address boundary. It observed 144
+empty cold sections and 108 existing cold blocks emitted after the
+warm blocks during trial measurement. Those existing cold blocks keep
+their emitter offsets during address adjustment. The fixtures supply
+original address and size caches and the estimated warm base.
+[Profile trial placement model](../reference/function_splitting.py) · [Native profile trial audit receipt](../evidence/intel-1.0.10072.1125/split-profile-measurement.json)
 
 ## Rebuild order
 

@@ -165,6 +165,30 @@ def assign_profile_fragments(counts: Sequence[int], previous: Sequence[int], cut
     return tuple(0 if index <= cut else 1 + int(count not in (0, UNKNOWN_COUNT)) for index, count in enumerate(counts))
 
 
+def rebase_profile_trial(
+    fragments: Sequence[int], block_ranges: Sequence[tuple[int, int]], original_addresses_and_sizes: Sequence[tuple[int, int]],
+    cut: int, warm_start: int,
+) -> tuple[tuple[int, int], tuple[tuple[int, int], ...]]:
+    """Place measured blocks at their estimated hot or warm addresses."""
+    mask32 = (1 << 32) - 1
+    running = original_addresses_and_sizes[0][0]
+    original_end, hot_end = 0, 0
+    ranges = list(block_ranges)
+    for index, (fragment, (first, last), (original, size)) in enumerate(
+        zip(fragments, block_ranges, original_addresses_and_sizes, strict=True),
+    ):
+        if fragment == 1:
+            break
+        end = (running + ((last - first) & mask32)) & UNKNOWN_COUNT
+        ranges[index] = running & mask32, end & mask32
+        original_end = (original + size) & UNKNOWN_COUNT
+        running = end
+        if index == cut:
+            hot_end = end
+            running = warm_start
+    return (original_end, hot_end), tuple(ranges)
+
+
 def fragment_emission_offsets(
     blocks: Sequence[tuple[int, int, int]], *, align: bool, prefix_size: int = 0,
 ) -> tuple[int, tuple[int, ...]]:

@@ -1,0 +1,41 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "measure_and_rebase_profile2_trial": {
+      "start_rva": 3658272,
+      "end_rva": 3659653,
+      "sha256": "0d5c3a65287a3a7db8aa83f7e53d42feb9ee90c097f86ec057f24e1d205058ce",
+      "instructions": 396
+    },
+    "lookup_cached_address": {
+      "start_rva": 2617392,
+      "end_rva": 2617632,
+      "sha256": "8c616d698272839318d8b10eae9d65b9e24585fcaa421913921d4e96f3ecaae5",
+      "instructions": 82
+    },
+    "select_warm_section_name": {
+      "start_rva": 3147256,
+      "end_rva": 3147348,
+      "sha256": "f4a32e6ec644595214ad227b0ef3a8da5e530894d694651422d0f1c5d37f78ec",
+      "instructions": 15
+    }
+  },
+  "native_pipeline": "split-pipeline.json",
+  "synthetic_inputs": [
+    "decoded x86 blocks and their original address and size caches",
+    "estimated warm region base",
+    "assembler context and section factories",
+    "runtime allocation and copying"
+  ],
+  "comparison": {
+    "cases": 234,
+    "emitted_block_ranges": 918,
+    "hot_ranges": 468,
+    "warm_ranges": 234,
+    "cold_ranges": 216,
+    "empty_cold_sections": 144,
+    "cold_blocks_emitted_in_warm_section": 108,
+    "wide_address_cases": 208,
+    "result_sha256": "cc237e10cee9d564da4804a429094832e1a2d6f3efd04a11879d51d7e553c330"
+  }
+}

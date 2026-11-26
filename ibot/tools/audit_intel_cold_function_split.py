@@ -19,7 +19,6 @@ from ibot.reference.function_splitting import cold_split_fragments, cold_split_p
 from .audit_intel_ext_tsp_inputs import RANGES as EXT_TSP_RANGES
 from .audit_intel_false_dep_lane_effects import LaneEffectsProbe
 from .audit_intel_icp_call_candidates import RANGES as ABI_RANGES
-from .audit_intel_icp_index_vector import HEAP
 from .audit_intel_layout_modes import QUALITY_ONE, SPLIT_STRATEGY
 from .audit_intel_pass_dispatch import REFERENCE_SHA256, observe_instruction_ranges, read_rva, rip_target
 from .audit_intel_x86_shortening import map_ranges
@@ -105,12 +104,7 @@ class ColdSplitProbe(LaneEffectsProbe):
         self.measurements += 1
         uc.reg_write(UC_X86_REG_RAX, output)
 
-    def split(self, counts, flags, previous, samples, quality, sizes, alignment, threshold, *, preserve_order=True):
-        self.heap_cursor, self.allocations = HEAP, {}
-        self.sizes, self.measurements = sizes, 0
-        self.put(METRICS, "4Q", 0, 0, 0, 0)
-        self.put(ALIGNMENT, "I", alignment)
-        self.put(THRESHOLD, "I", threshold)
+    def prepare_function(self, counts, flags, previous, samples, quality):
         self.put(FUNCTION + 0x1A8, "Qf", samples, quality)
         blocks = tuple(self.reserve(0x100) for _ in counts)
         for index, (block, count, splittable, fragment) in enumerate(zip(blocks, counts, flags, previous, strict=True)):
@@ -131,7 +125,17 @@ class ColdSplitProbe(LaneEffectsProbe):
             self.put(row, "Q3I", layout, fragment, offset, length)
             self.put(initial_table + 8 * index, "Q", row)
             offset += length
+        return blocks
+
+    def split(self, counts, flags, previous, samples, quality, sizes, alignment, threshold, *, preserve_order=True):
+        self.heap_cursor, self.allocations = self.heap_base, {}
+        self.sizes, self.measurements = sizes, 0
+        self.put(METRICS, "4Q", 0, 0, 0, 0)
+        self.put(ALIGNMENT, "I", alignment)
+        self.put(THRESHOLD, "I", threshold)
+        blocks = self.prepare_function(counts, flags, previous, samples, quality)
         self.call(SPLIT, ((UC_X86_REG_RCX, METRICS), (UC_X86_REG_RDX, FUNCTION), (UC_X86_REG_R8, STRATEGY)), count=160_000)
+        layout = FUNCTION + 0x400
         table, count, _, order, length, _ = self.get(layout, "Q2IQ2I")
         ordered = self.get(order, f"{length}Q") if length else ()
         assert length == len(blocks) and set(ordered) == set(blocks)
