@@ -26,6 +26,7 @@ from .audit_intel_x86_shortening import (
 
 ENCODER_VTABLE, BACKEND_VTABLE = 0x1D2B2A8, 0x1D2B700
 REGISTER_ENCODINGS = 0x1808070
+SIB_SCALE_ENCODINGS = 0x1D2B2E0
 LONG_IMMEDIATE_MAP = 0x876EF0
 METHODS = {
     "encode": (ENCODER_VTABLE, 0x10, 0x768A20),
@@ -46,6 +47,7 @@ RANGES = {
     "initialize_register_encodings": (0x2DB87C, 0x2DB887),
     "backend_vtable": (0x76CF10, 0x76CF2D),
     "encode_instruction": (0x768A20, 0x768A9C),
+    "indexed_address_scale_lookup": (0x76A230, 0x76A25A),
     "emit_symbol_fixup": (0x769B9E, 0x769C23),
     "fixup_byte_stores": (0x76FB40, 0x76FBAB),
     "may_need_relaxation": (0x76FC50, 0x76FCC3),
@@ -69,6 +71,7 @@ BACKEND_DATA = {
 }
 SHARED_PAGES = {
     "register_encodings": (REGISTER_ENCODINGS, REGISTER_ENCODINGS + 2 * 0x184),
+    "sib_scale_encodings": (SIB_SCALE_ENCODINGS, SIB_SCALE_ENCODINGS + 9 * 4),
     "constant_expression": (0x2B8E60, 0x2B8F48),
     "long_immediate_low_page": (LONG_IMMEDIATE_MAP, 0x877000),
     "generic_fixup_catalog": (0x1902D30, 0x1902E20),
@@ -117,11 +120,14 @@ def observe_sites(path, image):
         (0x2DFEF8, "mov", "qword ptr [rax + 0x68], rcx"),
         (0x2F93F2, "mov", "rax, qword ptr [rdi + 0x90]"),
         (0x2F9406, "call", "rax"),
+        (0x76A252, "mov", f"edi, dword ptr [r9 + rax*4 + {SIB_SCALE_ENCODINGS:#x}]"),
         (0x76FCD0, "movsx", "rax, r8b"),
         (0x76FD28, "call", "0x876ef0"),
     ):
         inst = instructions[site]
         assert (inst.mnemonic, inst.op_str) == (mnemonic, operands), hex(site)
+    sib_scales = struct.unpack("<9i", read_rva(image, SIB_SCALE_ENCODINGS, 9 * 4))
+    assert sib_scales == (-1, 0, 1, -1, 2, -1, -1, -1, 3)
 
     image.parse_data_directories(directories=[pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_BASERELOC"]])
     relocated = {e.rva for group in image.DIRECTORY_ENTRY_BASERELOC for e in group.entries if e.type == 10}

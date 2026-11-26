@@ -3406,6 +3406,39 @@ comparison covers the helper and encoder directly. Caller-side stride
 limits and the rest of the widening recipes remain under review.
 [Vector width and stride audit receipt](../evidence/intel-1.0.10072.1125/vector-widening.json)
 
+## Reconstruction 162 · Widening memory and shuffles
+
+The original helper doubles an immediate memory displacement after
+sign-extending its low 32 bits. For instructions with an explicit
+register definition, it emits one wide operation when the stride
+equals the original destination width, or when the low 32 bits of
+stride times index scale equal that width. A store with no explicit
+register definition only checks for a nonzero stride. A symbolic
+displacement retains its expression and bypasses the stride check.
+
+When a nonzero stride fails both width checks, Intel looks up the
+widened opcode in a 309-entry table. For the tested 256-bit inputs
+with a match, it emits the original-width operation at the doubled
+offset, then a 256-bit EVEX operation into YMM16 at that offset plus
+stride. It inserts YMM16 into the upper half of the wide destination.
+Zero stride and an absent split opcode can return an empty result
+after mutating the helper's input.
+
+Both tested 128-bit lane shuffles widen to `VSHUFI32X4Zrri`. Intel
+changes selector `1` to `0x88` for `VINSERTI128rr` and `0x31` to
+`0xdd` for `VPERM2I128rr`. Only those two selectors changed across
+all 512 shuffle cases. Both 32-bit compare forms with a signed-byte
+immediate double it and keep their opcode. The encoder truncates
+these results to one byte and wide memory displacements to four
+bytes when they exceed the respective signed ranges.
+
+The replay matched 1,638 inputs and disassembled 1,857 emitted
+instructions. This also corrected the encoder fixture to load Intel's
+SIB scale table, which restores encoded index scales 2, 4, and 8.
+The direct helper comparisons cover decoded operands and bytes.
+Caller-side reachability of the overflow inputs remains open.
+[Widening recipe audit receipt](../evidence/intel-1.0.10072.1125/vector-recipes.json) · [Corrected encoder receipt](../evidence/intel-1.0.10072.1125/x86-emission.json)
+
 ## Rebuild order
 
 1. **Trace the remaining optimizer passes.** Check vectorization,

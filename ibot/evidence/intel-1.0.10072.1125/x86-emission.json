@@ -55,6 +55,12 @@
       "sha256": "a95433d5dcb0962c2637e647fc0fdf7a5d15e06320f685f84c13ef4d3ae8d663",
       "instructions": 36
     },
+    "indexed_address_scale_lookup": {
+      "start_rva": 7774768,
+      "end_rva": 7774810,
+      "sha256": "9cd564c08e550688091157b0d0da5c4bf62a3c9eb35dddf2cbcc7172118c1e25",
+      "instructions": 8
+    },
     "emit_symbol_fixup": {
       "start_rva": 7773086,
       "end_rva": 7773219,
@@ -148,6 +154,11 @@
       "start_rva": 25198704,
       "end_rva": 25199480,
       "sha256": "8a7c50c1c285c2a171ca37b39a47c2701549deaf951923a39200b98c98ded3e6"
+    },
+    "sib_scale_encodings": {
+      "start_rva": 30585568,
+      "end_rva": 30585604,
+      "sha256": "923eb9db1b451b71f3b4144a6f642361e5533de6bfbd39586cc4e3e92a205fb7"
     },
     "constant_expression": {
       "start_rva": 2854496,

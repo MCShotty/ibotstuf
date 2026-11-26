@@ -118,11 +118,11 @@ class VectorWideningProbe(VectorPairProbe):
         assert sum(totals.values()) == OPCODE_COUNT
         return dict(totals)
 
-    def rewrite_one(self, source, expand_lanes):
+    def rewrite_one(self, source, expand_lanes, stride=0):
         self.heap_cursor, self.allocations = self.heap_base, {}
         result, original = self.reserve(24), self.reserve(0xD0)
         first = self.write_block_code(original, (source,), 0)
-        self.put(self.stack_pointer + 0x28, "2Q", int(expand_lanes), 0)
+        self.put(self.stack_pointer + 0x28, "Qq", int(expand_lanes), stride)
         returned = self.call(WIDEN, ((UC_X86_REG_RCX, BUILDER), (UC_X86_REG_RDX, result), (UC_X86_REG_R8, first)), count=30_000)
         assert returned == result
         output = self.read_block_code(result)
