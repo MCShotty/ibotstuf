@@ -2631,6 +2631,22 @@ decoded instructions and initialized assembler state and compares
 fixed-width instructions through their original x86 encoding.
 [Fragment offset model](../reference/function_splitting.py) · [Native fragment emission audit receipt](../evidence/intel-1.0.10072.1125/split-fragment-emission.json)
 
+## Reconstruction 120 · Driving split decisions with native byte sizes
+
+The original x86 splitter now runs with its own size calculator at
+both measurement calls. The calculator analyzes decoded terminators,
+emits each fragment, finalizes section layout, and records the block
+ranges before the splitter compares the aligned hot sizes. The
+fixtures supply profile counts, decoded blocks, and assembler context
+services. They cover fixed-width instructions without branch fixups.
+
+The 126-case replay matched 72 measurements and 228 block ranges.
+The original worker kept 20 of the 36 measured split candidates and
+rolled back 16. With two one-byte return blocks, a candidate reduced
+the hot size from two bytes to one. The default two-byte alignment
+rounded both hot sizes to two and the worker restored one fragment.
+[Native split pipeline audit receipt](../evidence/intel-1.0.10072.1125/split-pipeline.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the
