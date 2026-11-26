@@ -64,7 +64,7 @@
   "synthetic_inputs": [
     "decoded block layout, edges and profile counts",
     "caller distance and frequency rows",
-    "per-cut measured sizes, block ranges and outgoing score contributions",
+    "per-cut measured sizes, block ranges and initial score contributions",
     "runtime power, allocation and copying"
   ],
   "comparison": {

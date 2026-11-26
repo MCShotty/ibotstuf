@@ -2738,6 +2738,21 @@ their emitter offsets during address adjustment. The fixtures supply
 original address and size caches and the estimated warm base.
 [Profile trial placement model](../reference/function_splitting.py) · [Native profile trial audit receipt](../evidence/intel-1.0.10072.1125/split-profile-measurement.json)
 
+## Reconstruction 126 · Collecting call distances for a split
+
+The `profile2` call collector walks functions with a layout ordinal,
+complete profile quality, and a sampled entry. It reads each incoming
+caller's block order and skips callers owned by the function being split.
+For split entry order `T`, it keeps `caller < T < callee` and
+`callee ≤ T < caller`. The distance runs from the cached end of the
+caller block to the callee entry. An unknown caller count becomes zero.
+
+Native replays matched 280 cases and 576 incoming call rows. They
+preserved row order and duplicates, handled 148 distances above
+32 bits, and bypassed collection entirely when the call weight was
+zero. The fixtures supply the function list, incoming links, and caches.
+[Call distance model](../reference/function_splitting.py) · [Native incoming-call audit receipt](../evidence/intel-1.0.10072.1125/split-profile-callers.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the

@@ -111,8 +111,8 @@ class ProfileSplitEstimate(NamedTuple):
     original_size: int
     trial_size: int
     block_ranges: tuple[tuple[int, int], ...]
-    outgoing_jump_score: float = 0.0
-    outgoing_call_score: float = 0.0
+    initial_jump_score: float = 0.0
+    initial_call_score: float = 0.0
 
 
 def select_profile_split(
@@ -138,7 +138,7 @@ def select_profile_split(
         estimate = estimates[index]
         score = 0.0
         if estimate.original_size >= estimate.trial_size:
-            jump_score = estimate.outgoing_jump_score
+            jump_score = estimate.initial_jump_score
             for source, (count, outgoing) in enumerate(zip(counts, successors, strict=True)):
                 if count in (0, UNKNOWN_COUNT):
                     continue
@@ -146,7 +146,7 @@ def select_profile_split(
                     if edge_count:
                         distance = abs(estimate.block_ranges[source][1] - estimate.block_ranges[target][0])
                         jump_score += float(edge_count) / pow(distance + 1, jump_power)
-            call_score = estimate.outgoing_call_score
+            call_score = estimate.initial_call_score
             if call_weight:
                 saved = estimate.original_size - estimate.trial_size
                 for offset, frequency in incoming_calls:
@@ -163,6 +163,15 @@ def assign_profile_fragments(counts: Sequence[int], previous: Sequence[int], cut
     if cut is None:
         return tuple(previous)
     return tuple(0 if index <= cut else 1 + int(count not in (0, UNKNOWN_COUNT)) for index, count in enumerate(counts))
+
+
+def profile_caller_distance(
+    split_order: int, caller_order: int, callee_order: int, caller_end: int, callee_entry: int, caller_count: int,
+) -> tuple[int, int] | None:
+    if caller_order < split_order < callee_order or callee_order <= split_order < caller_order:
+        count = 0 if caller_count == UNKNOWN_COUNT else caller_count
+        return abs(caller_end - callee_entry), count
+    return None
 
 
 def rebase_profile_trial(

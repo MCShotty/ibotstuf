@@ -59,7 +59,7 @@ def observe(path, image):
         assert (row.mnemonic, row.op_str) == (mnemonic, operands), (hex(site), row.mnemonic, row.op_str)
     return dict(ranges=ranges, defaults=dict(jump_power=DEFAULTS[0], call_power=DEFAULTS[1], call_weight=DEFAULTS[2]),
                 synthetic_inputs=["decoded block layout, edges and profile counts", "caller distance and frequency rows",
-                                  "per-cut measured sizes, block ranges and outgoing score contributions",
+                                  "per-cut measured sizes, block ranges and initial score contributions",
                                   "runtime power, allocation and copying"])
 
 
@@ -100,7 +100,7 @@ class ProfileSplitProbe(IndexVectorProbe):
         estimate = self.estimates[self.candidate]
         output = uc.reg_read(UC_X86_REG_R9)
         assert self.get(output, "2Q") == (self.candidate, estimate.original_size - estimate.trial_size)
-        self.put(output + 0x10, "2d", estimate.outgoing_jump_score, estimate.outgoing_call_score)
+        self.put(output + 0x10, "2d", estimate.initial_jump_score, estimate.initial_call_score)
         for block, positions in zip(self.blocks, estimate.block_ranges, strict=True):
             self.put(block + 0x78, "2I", *positions)
 
@@ -167,9 +167,9 @@ def compare(image):
             gap = (0, 12 * (cut + 1), 61, 0, 0)[variant]
             starts = (7 * i + (gap if i > cut else 0) for i in range(len(counts)))
             ranges = tuple((start, start + 5) for start in starts)
-            outgoing_jump = float(cut) if variant == 4 and weights[2] else 0.0
-            outgoing_call = float((cut * 5) % 13) if variant == 4 and weights[2] else 0.0
-            estimates.append(ProfileSplitEstimate(96, 96 - shrink, ranges, outgoing_jump, outgoing_call))
+            initial_jump = float(cut) if variant == 4 and weights[2] else 0.0
+            initial_call = float((cut * 5) % 13) if variant == 4 and weights[2] else 0.0
+            estimates.append(ProfileSplitEstimate(96, 96 - shrink, ranges, initial_jump, initial_call))
         cut, predicted = select_profile_split(counts, previous, edges, estimates, callers,
                                               jump_power=weights[0], call_power=weights[1], call_weight=weights[2])
         labels = probe.run(counts, previous, edges, estimates, callers, weights)

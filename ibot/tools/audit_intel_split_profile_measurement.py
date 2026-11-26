@@ -48,6 +48,23 @@ def observe(path, image):
                                   "runtime allocation and copying"])
 
 
+def put_profile_split_cache(probe, pointer, blocks, values):
+    capacity = 32
+    assert len(blocks) < 3 * capacity // 4
+    empty = (0xFFFFFFFFFFFFF000, 0)
+    buckets = [empty] * capacity
+    for block, value in zip(blocks, values, strict=True):
+        index = ((block ^ (block >> 5)) >> 4) & (capacity - 1)
+        step = 1
+        while buckets[index] != empty:
+            index = (index + step) & (capacity - 1)
+            step += 1
+        buckets[index] = block, value
+    storage = probe.reserve(16 * capacity)
+    probe.put(storage, f"{2 * capacity}Q", *(word for bucket in buckets for word in bucket))
+    probe.put(pointer, "Q3I", storage, len(blocks), 0, capacity)
+
+
 class ProfileTrialProbe(SplitMeasurementProbe):
     def __init__(self, image):
         super().__init__(image)
@@ -64,21 +81,6 @@ class ProfileTrialProbe(SplitMeasurementProbe):
         self.section_names.append(section)
         uc.reg_write(UC_X86_REG_RAX, self.new_section())
 
-    def set_lookup(self, pointer, blocks, values):
-        capacity = 32
-        empty = (0xFFFFFFFFFFFFF000, 0)
-        buckets = [empty] * capacity
-        for block, value in zip(blocks, values, strict=True):
-            index = ((block ^ (block >> 5)) >> 4) & (capacity - 1)
-            step = 1
-            while buckets[index] != empty:
-                index = (index + step) & (capacity - 1)
-                step += 1
-            buckets[index] = block, value
-        storage = self.reserve(16 * capacity)
-        self.put(storage, f"{2 * capacity}Q", *(word for bucket in buckets for word in bucket))
-        self.put(pointer, "Q3I", storage, len(blocks), 0, capacity)
-
     def trial(self, decoded, previous, original, cut, warm_start, align):
         self.heap_cursor, self.allocations = self.heap_base, {}
         self.measurements, self.section_names = 0, []
@@ -88,8 +90,8 @@ class ProfileTrialProbe(SplitMeasurementProbe):
         blocks = self.prepare_function((80,) * len(decoded), (True,) * len(decoded), previous, 80, 1.0)
         for block in blocks:
             self.put(block + 0x68, "Q", FUNCTION)
-        self.set_lookup(STRATEGY + 0x38, blocks, (length for _, length in original))
-        self.set_lookup(STRATEGY + 0x50, blocks, (start for start, _ in original))
+        put_profile_split_cache(self, STRATEGY + 0x38, blocks, (length for _, length in original))
+        put_profile_split_cache(self, STRATEGY + 0x50, blocks, (start for start, _ in original))
         vector = self.reserve(0x10)
         storage, count = self.get(FUNCTION + 0x410, "QI")
         self.put(vector, "Q2I", storage, count, count)
