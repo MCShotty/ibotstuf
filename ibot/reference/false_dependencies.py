@@ -1,5 +1,6 @@
 """Reference rules for Intel's false-dependency breaker."""
 
+from collections import deque
 from collections.abc import Iterable, Mapping, Sequence, Set
 from dataclasses import dataclass
 from enum import Enum
@@ -62,6 +63,12 @@ class LaneDefinition(NamedTuple):
     target: LaneRange
     sources: tuple[LaneRange, ...]
     copy: bool
+
+
+class StackFlowPoint(NamedTuple):
+    sources: tuple[int, ...]
+    successors: tuple[int, ...]
+    adjustment: int | None
 
 
 class CalleeExit(Enum):
@@ -160,6 +167,23 @@ def false_dependency_stack_offset(offset: int, adjustment: int | None) -> int:
     if adjustment is None:
         return STACK_CONFLICT
     return ((offset + adjustment - STACK_UNREACHABLE) & MASK32) + STACK_UNREACHABLE
+
+
+def solve_false_dependency_stack_flow(points: Mapping[int, StackFlowPoint], entry: int,
+                                      max_iterations: int) -> tuple[bool, int, dict[int, tuple[int, int]]]:
+    offsets = dict.fromkeys(points, (STACK_UNREACHABLE, STACK_UNREACHABLE))
+    pending = deque([entry])
+    iterations = 0
+    while pending and iterations < max_iterations:
+        index = pending.popleft()
+        point = points[index]
+        incoming = false_dependency_stack_join((offsets[source][1] for source in point.sources), entry=index == entry)
+        outgoing = false_dependency_stack_offset(incoming, point.adjustment)
+        iterations += 1
+        if offsets[index] != (incoming, outgoing):
+            offsets[index] = incoming, outgoing
+            pending.extend(point.successors)
+    return not pending, iterations, offsets
 
 
 def scalar_merge_source(opcode: str) -> LaneRange | None:

@@ -2308,6 +2308,23 @@ width queries across all 19,817 opcodes and found 34 push opcodes and
 associations.
 [Stack offset model](../reference/false_dependencies.py) · [Native stack offset audit receipt](../evidence/intel-1.0.10072.1125/false-dep-stack-offsets.json)
 
+## Reconstruction 101 · Propagating stack offsets across calls and CFG edges
+
+Intel initializes before and after offsets for every owned instruction.
+It starts a first-in, first-out worklist at the region entry. A changed
+offset pair queues the next instruction or the owned CFG successors.
+An admitted call queues the callee entry. The caller continues from
+the callee's recorded returns, and its continuation merges their
+outgoing offsets. A callee without a return leaves that continuation
+unreachable.
+
+The native solver matched 60 graph and budget combinations. It completed
+26 and stopped at the configured limit in 34. Cases cover loops back to
+the entry, disagreements at joins, duplicate edges, out-of-scope blocks,
+worklist growth, returning callees, and a callee without a return. The
+fixtures supply the decoded graphs and admitted call records.
+[Stack propagation model](../reference/false_dependencies.py) · [Native stack flow audit receipt](../evidence/intel-1.0.10072.1125/false-dep-stack-flow.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the
