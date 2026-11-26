@@ -3158,6 +3158,24 @@ and the NOP and cascade settings. It checked the forwarded edge
 profiles, native call sequence, rewritten function, and callee counts.
 [Combined CFG and inliner audit receipt](../evidence/intel-1.0.10072.1125/inline-early-cfg.json)
 
+## Reconstruction 150 · Nested tail transfers and copied annotations
+
+During cloning at a normal call, Intel converted supported nested tail
+jumps to calls. The original table mapped `JMP_4` to `CALL64pcrel32`,
+`JMP32r` to `CALL64r`, and `JMP32m` to `CALL64m`. At an outer tail
+site the worker kept the copied transfer. It preserved the original
+operands through each tested opcode substitution.
+
+The default clone path retained annotation tag 4 and the named
+`NeedOriginalAddress` and `InlineStack` records. The conversion to
+a normal call removed tag 4. The tested Count, other named records,
+and unsupported tags were stripped from the copy while the callee's
+instruction records stayed intact.
+
+All 170 cases matched, including 60 tail-to-call conversions and
+382 removed annotations.
+[Native nested tail clone audit receipt](../evidence/intel-1.0.10072.1125/inline-tail-clone.json)
+
 ## Rebuild order
 
 1. **Extend the inliner replay.** Check the remaining clone paths for
