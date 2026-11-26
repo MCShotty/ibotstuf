@@ -47,12 +47,16 @@ def observe(path, image):
                 clone_worker="inline-clone-worker.json")
 
 
+def install_native_tail_clone(probe, image):
+    map_ranges(probe.machine, image, tuple(RANGES.values()), UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
+    map_ranges(probe.machine, image, DATA, UC_PROT_READ, reuse_pages=True)
+    probe.put(VTABLE + CONVERT_SLOT, "Q", CONVERT_TAIL)
+
+
 class InlineTailCloneProbe(InlineCloneProbe):
     def __init__(self, image):
         super().__init__(image)
-        map_ranges(self.machine, image, tuple(RANGES.values()), UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
-        map_ranges(self.machine, image, DATA, UC_PROT_READ, reuse_pages=True)
-        self.put(VTABLE + CONVERT_SLOT, "Q", CONVERT_TAIL)
+        install_native_tail_clone(self, image)
         self.put(BUILDER + 0x88, "QI", NAMES, 4)
         self.put(NAMES, "Q8x2Q", ORIGINAL_ADDRESS_NAME, 19, 20)
         self.put(NAMES + 32, "11s5x2Q", b"InlineStack", 11, 15)

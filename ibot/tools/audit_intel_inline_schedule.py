@@ -56,32 +56,18 @@ def observe(path, image):
                           "allocator, copy and fill services"])
 
 
-class InlineScheduleProbe(NativeFunctionEnumeration, IndexVectorProbe):
-    heap_size = 0x40000
-    max_allocation_size = 0x20000
-
-    def __init__(self, image):
-        super().__init__(image)
+class NativeInlineScheduling(NativeFunctionEnumeration):
+    def install_inline_schedule(self, image):
         self.machine.mem_map(STACK, 0x9000, UC_PROT_READ | UC_PROT_WRITE)
         for page in {TOP_DOWN & -0x1000, TIMERS_ENABLED & -0x1000}:
-            self.machine.mem_map(page, 0x1000, UC_PROT_READ)
-        map_ranges(self.machine, image, (*RANGES.values(), (WORKER, WORKER + 1), (FILL, FILL + 1)),
+            if not any(start <= page <= end for start, end, _ in self.machine.mem_regions()):
+                self.machine.mem_map(page, 0x1000, UC_PROT_READ)
+        map_ranges(self.machine, image, (*RANGES.values(), (FILL, FILL + 1)),
                    UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
-        for address, callback in ((WORKER, self.worker), (FILL, self.fill)):
-            self.machine.mem_write(address, b"\xc3")
-            self.machine.hook_add(UC_HOOK_CODE, callback, begin=address, end=address)
+        self.machine.mem_write(FILL, b"\xc3")
+        self.machine.hook_add(UC_HOOK_CODE, self.fill, begin=FILL, end=FILL)
 
-    def worker(self, uc, address, size, data):
-        assert uc.reg_read(UC_X86_REG_RCX) == PASS_STATE
-        function = self.function_ids[uc.reg_read(UC_X86_REG_RDX)]
-        self.order.append(function)
-        uc.reg_write(UC_X86_REG_RAX, int(function in self.changed))
-
-    def seed_call_graph(self, graph, layout, calls, eligible):
-        functions = tuple(self.reserve(0x100) for _ in calls)
-        self.function_ids = {function: i for i, function in enumerate(functions)}
-        for index in eligible:
-            self.put(functions[index] + 0xF8, "B", 1)
+    def write_call_graph(self, graph, functions, layout, calls):
         count = len(calls)
         nodes = self.reserve(count * 0x40) if count else 0
         ordered = self.reserve(count * 8) if count else 0
@@ -103,24 +89,50 @@ class InlineScheduleProbe(NativeFunctionEnumeration, IndexVectorProbe):
                 self.put(storage, f"{len(successors)}Q", *successors)
             self.put(nodes + i * 0x40 + 0x28, "3Q", storage, storage + size, storage + size)
 
-    def schedule(self, layout, calls, eligible, changed, top_down):
-        self.heap_cursor, self.allocations = self.heap_base, {}
-        self.order, self.changed = [], changed
-        self.machine.mem_write(PASS_STATE, bytes(0x200))
-        self.seed_call_graph(PASS_STATE + 0x40, layout, calls, eligible)
-        allocations = self.allocations.copy()
+    def visit_in_schedule(self, pass_state, top_down):
         self.put(TOP_DOWN, "B", int(top_down))
         frame = STACK + 0x7900
         for register, value in (
             (UC_X86_REG_RSP, STACK + 0x7800), (UC_X86_REG_RBP, frame), (UC_X86_REG_R12, 0),
-            (UC_X86_REG_R13, PASS_STATE), (UC_X86_REG_R14, 0),
+            (UC_X86_REG_R13, pass_state), (UC_X86_REG_R14, 0),
         ):
             self.machine.reg_write(register, value)
         self.machine.emu_start(SCHEDULE, STOP, count=750_000)
         assert self.machine.reg_read(UC_X86_REG_RIP) == STOP
         self.machine.reg_write(UC_X86_REG_RCX, STACK + 0x7850)
         self.machine.emu_start(CLEANUP, CLEANED_UP, count=100_000)
-        assert self.machine.reg_read(UC_X86_REG_RIP) == CLEANED_UP and self.allocations == allocations
+        assert self.machine.reg_read(UC_X86_REG_RIP) == CLEANED_UP
+
+
+class InlineScheduleProbe(NativeInlineScheduling, IndexVectorProbe):
+    heap_size = 0x40000
+    max_allocation_size = 0x20000
+
+    def __init__(self, image):
+        super().__init__(image)
+        self.install_inline_schedule(image)
+        map_ranges(self.machine, image, ((WORKER, WORKER + 1),), UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
+        self.machine.mem_write(WORKER, b"\xc3")
+        self.machine.hook_add(UC_HOOK_CODE, self.worker, begin=WORKER, end=WORKER)
+
+    def worker(self, uc, address, size, data):
+        assert uc.reg_read(UC_X86_REG_RCX) == PASS_STATE
+        function = self.function_ids[uc.reg_read(UC_X86_REG_RDX)]
+        self.order.append(function)
+        uc.reg_write(UC_X86_REG_RAX, int(function in self.changed))
+
+    def schedule(self, layout, calls, eligible, changed, top_down):
+        self.heap_cursor, self.allocations = self.heap_base, {}
+        self.order, self.changed = [], changed
+        self.machine.mem_write(PASS_STATE, bytes(0x200))
+        functions = tuple(self.reserve(0x100) for _ in calls)
+        self.function_ids = {function: i for i, function in enumerate(functions)}
+        for index in eligible:
+            self.put(functions[index] + 0xF8, "B", 1)
+        self.write_call_graph(PASS_STATE + 0x40, functions, layout, calls)
+        allocations = self.allocations.copy()
+        self.visit_in_schedule(PASS_STATE, top_down)
+        assert self.allocations == allocations
         return tuple(self.order), self.get(PASS_STATE + 0x118, "Q")[0]
 
 

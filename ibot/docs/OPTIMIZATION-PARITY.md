@@ -3176,6 +3176,27 @@ All 170 cases matched, including 60 tail-to-call conversions and
 382 removed annotations.
 [Native nested tail clone audit receipt](../evidence/intel-1.0.10072.1125/inline-tail-clone.json)
 
+## Reconstruction 151 · Function order and cascading inlining
+
+The native scheduler and workers ran together on a three-function
+chain. A middle function with a call to the leaf started as tail-only.
+In the default caller-first schedule, the outer normal call was
+skipped. The middle function then inlined the leaf and refreshed its
+candidate. In the callee-first schedule, that refresh happened before
+the outer call, so the worker could clone the middle function there.
+
+An outer tail site allowed the default schedule to clone the middle
+function even while it was tail-only. Cascade mode revisited the
+cloned block and inlined the copied call to the leaf. The original
+middle function's later visit used the block Count remaining after the
+outer clone's profile charge.
+
+All 128 cases matched, including 384 function visits, 148 cloned
+calls, and eight nested clones in the outer function. The replay
+supplied a call graph and used the original size estimates, profile
+updates, candidate refresh, and scheduling.
+[Interprocedural inliner audit receipt](../evidence/intel-1.0.10072.1125/inline-interprocedural.json)
+
 ## Rebuild order
 
 1. **Extend the inliner replay.** Check the remaining clone paths for
