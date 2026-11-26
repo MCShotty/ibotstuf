@@ -2358,6 +2358,23 @@ entries and 336 stack entries. It exercised map growth and compared
 the empty dependency state after initialization.
 [Dependency initialization model](../reference/false_dependencies.py) · [Native dependency initialization audit receipt](../evidence/intel-1.0.10072.1125/false-dep-resource-seeds.json)
 
+## Reconstruction 104 · Updating register and stack definitions
+
+Intel expands each instruction's register writes through overlapping
+aliases, normalizes them to the widest registers, and updates the entries
+it tracks. A stack store updates the entry for the recorded starting
+offset. Each new definition records the instruction position and clears
+both sets of prior links for that entry.
+
+A call outside the admitted callee map becomes the definition of every
+tracked register. Admitted calls preserve the incoming definitions in
+this worker. `VZEROUPPER` also preserves the incoming definitions.
+
+The native transfer matched 68 cases, including 872 register updates,
+eight stack updates, and 316 cleared link sets. The fixtures supply
+prior links, stack references, and the admitted call map.
+[Definition update model](../reference/false_dependencies.py) · [Native definition update audit receipt](../evidence/intel-1.0.10072.1125/false-dep-resource-writes.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the

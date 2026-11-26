@@ -244,6 +244,18 @@ def false_dependency_resources(register_names: Sequence[str], aliases: Mapping[i
     return frozenset(registers), frozenset(offset for offset, _ in stack_slots)
 
 
+def false_dependency_resource_writes(
+    opcode: str, registers: frozenset[int], normalized_writes: Set[int], access: StackReference | None,
+    *, admitted_call: bool | None = None,
+) -> tuple[frozenset[int], frozenset[int]]:
+    if admitted_call is not None:
+        return (frozenset() if admitted_call else registers), frozenset()
+    if opcode == "VZEROUPPER":
+        return frozenset(), frozenset()
+    stack_writes = frozenset({access.offset}) if access and access.store else frozenset()
+    return registers.intersection(normalized_writes), stack_writes
+
+
 def scalar_merge_source(opcode: str) -> LaneRange | None:
     width = SCALAR_MERGE_WIDTHS.get(opcode)
     return LaneRange(1, width, 128) if width else None
