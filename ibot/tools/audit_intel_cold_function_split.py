@@ -105,7 +105,7 @@ class ColdSplitProbe(LaneEffectsProbe):
         self.measurements += 1
         uc.reg_write(UC_X86_REG_RAX, output)
 
-    def split(self, counts, flags, previous, samples, quality, sizes, alignment, threshold):
+    def split(self, counts, flags, previous, samples, quality, sizes, alignment, threshold, *, preserve_order=True):
         self.heap_cursor, self.allocations = HEAP, {}
         self.sizes, self.measurements = sizes, 0
         self.put(METRICS, "4Q", 0, 0, 0, 0)
@@ -133,13 +133,18 @@ class ColdSplitProbe(LaneEffectsProbe):
             offset += length
         self.call(SPLIT, ((UC_X86_REG_RCX, METRICS), (UC_X86_REG_RDX, FUNCTION), (UC_X86_REG_R8, STRATEGY)), count=160_000)
         table, count, _, order, length, _ = self.get(layout, "Q2IQ2I")
-        assert length == len(blocks) and (not blocks or self.get(order, f"{length}Q") == blocks)
+        ordered = self.get(order, f"{length}Q") if length else ()
+        assert length == len(blocks) and set(ordered) == set(blocks)
+        if preserve_order:
+            assert ordered == blocks
+        indices = {block: index for index, block in enumerate(blocks)}
+        self.block_order = tuple(indices[block] for block in ordered)
         fragments = tuple(self.get(block + 0xBC, "I")[0] for block in blocks)
         group_rows = tuple(self.get(self.get(table + i * 8, "Q")[0], "Q3I") for i in range(count))
-        ordinals = tuple(self.get(block + 0xA4, "I")[0] for block in blocks)
+        ordinals = tuple(self.get(block + 0xA4, "I")[0] for block in ordered)
         assert ordinals == tuple(range(len(blocks))) and all(owner == layout for owner, *_ in group_rows)
         expected_groups, offset = [], 0
-        for fragment, rows in groupby(fragments):
+        for fragment, rows in groupby(fragments[index] for index in self.block_order):
             length = len(tuple(rows))
             expected_groups.append((layout, fragment, offset, length))
             offset += length

@@ -2665,6 +2665,23 @@ relocation callback and compare the original emitted bytes, fixup
 kind, block ranges, and final fragment layout.
 [Native branch sizing audit receipt](../evidence/intel-1.0.10072.1125/split-branch-sizing.json)
 
+## Reconstruction 122 · Exception blocks and fragment order
+
+The `split-eh` option defaults to false. With exception information
+present, the splitter keeps blocks with exception successors, landing
+pads, and blocks with exception predecessors hot. It starts the stable
+fragment sort at the first block with neither an exception successor
+nor a landing pad flag. A block with an exception predecessor can
+therefore start the sorted suffix while remaining hot. The full reorder
+option sorts the entire layout. Both sorts preserve ties by original
+block order.
+
+Native trials matched 384 cases covering the pin rules, the insertion
+sort through 32 blocks, and buffered merging above 32. The replay
+compared the candidate order and fragment IDs and checked 175
+rollbacks. It supplies exception fields and the measured byte totals.
+[Fragment ordering model](../reference/function_splitting.py) · [Native exception layout audit receipt](../evidence/intel-1.0.10072.1125/split-exception-layout.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the
