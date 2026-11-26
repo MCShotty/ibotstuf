@@ -3546,6 +3546,28 @@ This replay supplies the dominator tree and per-instruction liveness.
 The function-level traversal and full image replay remain open.
 [Upper-lane initialization receipt](../evidence/intel-1.0.10072.1125/revector-lanes.json)
 
+## Reconstruction 167 · Inverse mask and vector conversions
+
+The copy cleanup recognizes six opcodes among the original 19,817.
+They are the 128-, 256-, and 512-bit forms of `VPMOVD2M` and
+`VPMOVM2D`. A candidate inverse must use the same two register IDs
+in reverse order. Intel records the latest matching inverse. A
+following instruction clears that choice when its operand set
+contains the initial destination or an alias covering it. The set
+includes register definitions.
+
+An instruction between the conversions can reference the initial
+destination and still allow the later inverse to be selected. A
+reference after that inverse cleared the selection in the tested
+cases. For a YMM destination, a later ZMM operand covered the
+destination, while its XMM alias did not.
+
+After removing a pair, Intel advances the index in the shortened
+instruction vector. An immediately following second pair survived
+that scan. The original cleanup matched 288 blocks with terminal
+branches and removed 408 conversion instructions.
+[Inverse conversion audit receipt](../evidence/intel-1.0.10072.1125/revector-mask-pairs.json)
+
 ## Rebuild order
 
 1. **Trace the remaining optimizer passes.** Check vectorization,

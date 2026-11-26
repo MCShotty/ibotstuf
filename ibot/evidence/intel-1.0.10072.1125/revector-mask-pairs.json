@@ -1,0 +1,341 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "remove_redundant_register_copies": {
+      "start_rva": 3759344,
+      "end_rva": 3760159,
+      "sha256": "c580e911340fff00ddc45271ad6f4c2c2e186b3a97d08e7329a7ebc7a607d203",
+      "instructions": 202
+    },
+    "read_copy_registers": {
+      "start_rva": 3832192,
+      "end_rva": 3832267,
+      "sha256": "a269cbc156efe85071171e092edf81b6c4f1f9701b19aebc50e5f54dc4b5fe11",
+      "instructions": 21
+    },
+    "collect_register_operands_and_implicit_reads": {
+      "start_rva": 3212032,
+      "end_rva": 3212833,
+      "sha256": "584ff7e51ec9f3d4b01fe0ea2fb56afcc0c8d43c2eabe2af56304e322fc13d85",
+      "instructions": 225
+    }
+  },
+  "opcode_selector_sha256": "e2f17e4ada4d1eaba86fcf43e8ef2fb83efa63780f309d488290ea612b2fc090",
+  "fixtures": [
+    "decoded blocks with terminal branch",
+    "register metadata and allocation"
+  ],
+  "totals": {
+    "checked_opcodes": 19817,
+    "recognized_forms": 6,
+    "blocks": 288,
+    "deleted_instructions": 408,
+    "preserved": 84
+  },
+  "removed_conversion_forms": [
+    "VPMOVD2MZ128rr",
+    "VPMOVD2MZ256rr",
+    "VPMOVD2MZrr",
+    "VPMOVM2DZ128rr",
+    "VPMOVM2DZ256rr",
+    "VPMOVM2DZrr"
+  ],
+  "samples": {
+    "vector/adjacent": [
+      [
+        "JMP_1",
+        2
+      ]
+    ],
+    "vector/separated": [
+      [
+        "NOOP",
+        1
+      ],
+      [
+        "JMP_1",
+        3
+      ]
+    ],
+    "vector/use_before_inverse": [
+      [
+        "VADDPSYrr",
+        1
+      ],
+      [
+        "JMP_1",
+        3
+      ]
+    ],
+    "vector/use_after_inverse": [
+      [
+        "VPMOVM2DZ256rr",
+        0
+      ],
+      [
+        "VPMOVD2MZ256rr",
+        1
+      ],
+      [
+        "VADDPSYrr",
+        2
+      ],
+      [
+        "JMP_1",
+        3
+      ]
+    ],
+    "vector/two_inverses": [
+      [
+        "VPMOVD2MZ256rr",
+        1
+      ],
+      [
+        "JMP_1",
+        3
+      ]
+    ],
+    "vector/wrong_inverse": [
+      [
+        "VPMOVM2DZ256rr",
+        0
+      ],
+      [
+        "VPMOVD2MZ256rr",
+        1
+      ],
+      [
+        "JMP_1",
+        2
+      ]
+    ],
+    "vector/later_inverse_reselects": [
+      [
+        "VPMOVD2MZ256rr",
+        1
+      ],
+      [
+        "VADDPSYrr",
+        2
+      ],
+      [
+        "JMP_1",
+        4
+      ]
+    ],
+    "vector/two_disjoint_pairs": [
+      [
+        "VPMOVD2MZ256rr",
+        2
+      ],
+      [
+        "VPMOVM2DZ256rr",
+        3
+      ],
+      [
+        "JMP_1",
+        4
+      ]
+    ],
+    "vector/definition_after_inverse": [
+      [
+        "KMOVWkk",
+        2
+      ],
+      [
+        "JMP_1",
+        3
+      ]
+    ],
+    "vector/xmm_after_inverse": [
+      [
+        "VADDPSrr",
+        2
+      ],
+      [
+        "JMP_1",
+        3
+      ]
+    ],
+    "vector/ymm_after_inverse": [
+      [
+        "VPMOVM2DZ256rr",
+        0
+      ],
+      [
+        "VPMOVD2MZ256rr",
+        1
+      ],
+      [
+        "VADDPSYrr",
+        2
+      ],
+      [
+        "JMP_1",
+        3
+      ]
+    ],
+    "vector/zmm_after_inverse": [
+      [
+        "VPMOVM2DZ256rr",
+        0
+      ],
+      [
+        "VPMOVD2MZ256rr",
+        1
+      ],
+      [
+        "VADDPSZrr",
+        2
+      ],
+      [
+        "JMP_1",
+        3
+      ]
+    ],
+    "mask/adjacent": [
+      [
+        "JMP_1",
+        2
+      ]
+    ],
+    "mask/separated": [
+      [
+        "NOOP",
+        1
+      ],
+      [
+        "JMP_1",
+        3
+      ]
+    ],
+    "mask/use_before_inverse": [
+      [
+        "KMOVWkk",
+        1
+      ],
+      [
+        "JMP_1",
+        3
+      ]
+    ],
+    "mask/use_after_inverse": [
+      [
+        "VPMOVD2MZ256rr",
+        0
+      ],
+      [
+        "VPMOVM2DZ256rr",
+        1
+      ],
+      [
+        "KMOVWkk",
+        2
+      ],
+      [
+        "JMP_1",
+        3
+      ]
+    ],
+    "mask/two_inverses": [
+      [
+        "VPMOVM2DZ256rr",
+        1
+      ],
+      [
+        "JMP_1",
+        3
+      ]
+    ],
+    "mask/wrong_inverse": [
+      [
+        "VPMOVD2MZ256rr",
+        0
+      ],
+      [
+        "VPMOVM2DZ256rr",
+        1
+      ],
+      [
+        "JMP_1",
+        2
+      ]
+    ],
+    "mask/later_inverse_reselects": [
+      [
+        "VPMOVM2DZ256rr",
+        1
+      ],
+      [
+        "KMOVWkk",
+        2
+      ],
+      [
+        "JMP_1",
+        4
+      ]
+    ],
+    "mask/two_disjoint_pairs": [
+      [
+        "VPMOVD2MZ256rr",
+        2
+      ],
+      [
+        "VPMOVM2DZ256rr",
+        3
+      ],
+      [
+        "JMP_1",
+        4
+      ]
+    ],
+    "mask/definition_after_inverse": [
+      [
+        "VPMOVD2MZ256rr",
+        0
+      ],
+      [
+        "VPMOVM2DZ256rr",
+        1
+      ],
+      [
+        "KMOVWkk",
+        2
+      ],
+      [
+        "JMP_1",
+        3
+      ]
+    ],
+    "mask/xmm_after_inverse": [
+      [
+        "VADDPSrr",
+        2
+      ],
+      [
+        "JMP_1",
+        3
+      ]
+    ],
+    "mask/ymm_after_inverse": [
+      [
+        "VADDPSYrr",
+        2
+      ],
+      [
+        "JMP_1",
+        3
+      ]
+    ],
+    "mask/zmm_after_inverse": [
+      [
+        "VADDPSZrr",
+        2
+      ],
+      [
+        "JMP_1",
+        3
+      ]
+    ]
+  }
+}
