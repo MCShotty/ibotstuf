@@ -3288,6 +3288,30 @@ displacements. The replay supplies CRT decimal parsing and hex formatting,
 with the diagnostic `fault-bbs` list empty. The pass gate starts disabled.
 [Native prefetch audit receipt](../evidence/intel-1.0.10072.1125/prefetch.json)
 
+## Reconstruction 157 · Non-temporal store admission
+
+The optional non-temporal store pass admits a one-block loop at or above
+`ntstore-ec-threshold`, initialized to 100,000. The comparison is unsigned,
+so the all-ones count also passes that gate. The loop may contain the
+accepted compare, test, add, subtract, and branch forms. It must contain
+at least two instructions from the eight `VMOVDQU` opcodes in the move
+classifier, which includes loads and register copies. Other opcodes can
+reject the loop.
+
+Intel copies the original instructions into a fallback block before
+editing the source block. The original worker converts `VMOVDQUmr`
+and `VMOVDQUYmr` to their non-temporal forms. The conversion helper
+also recognizes `MOVDQUmr`, which the tested loop gate rejects.
+The worker takes operand zero from the last classified move as its
+selector register. A trailing load or copy can supply a vector register.
+
+All 336 loop cases matched, with 60 admissions and 80 opcode rewrites.
+Ten accepted cases copied the loop without changing an opcode. The
+audit checked the classifiers and converter across all 19,817 decoded
+opcodes. It supplies the empty clone block and stops before edge wiring
+and selector emission.
+[Non-temporal store audit receipt](../evidence/intel-1.0.10072.1125/ntstore.json)
+
 ## Rebuild order
 
 1. **Extend the inliner replay.** Check cascade visits to calls inside
