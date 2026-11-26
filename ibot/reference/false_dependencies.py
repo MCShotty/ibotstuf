@@ -406,12 +406,7 @@ def collect_false_dependency_uses(
         if not block_counts[block] or instruction not in incoming:
             continue
         state = incoming[instruction]
-        inputs = [(0, register) for register in use.registers if register in state.registers]
-        stack_load = use.stack_load
-        if stack_load is not None and stack_load in state.stack:
-            inputs.append((1, stack_load))
-        for kind, resource in inputs:
-            definition = (state.stack if kind else state.registers)[resource]
+        for resource, definition in _false_dependency_read_definitions(use, state):
             complete, iterations, recorded = false_dependency_chain_use(
                 definition.position, use.position, state.block, exit_markers, entry_block,
                 initial_block, anchor, iterations, max_iterations,
@@ -419,8 +414,57 @@ def collect_false_dependency_uses(
             if not complete:
                 return False, iterations, chains
             if recorded:
-                chains.setdefault((kind, resource), set()).add(use.position)
+                chains.setdefault(resource, set()).add(use.position)
     return True, iterations, chains
+
+
+def _false_dependency_read_definitions(use: DependencyUse, state: DependencyState):
+    for register in use.registers:
+        if register in state.registers:
+            yield (0, register), state.registers[register]
+    offset = use.stack_load
+    if offset is not None and offset in state.stack:
+        yield (1, offset), state.stack[offset]
+
+
+def score_false_dependency_chain(
+    root: tuple[int, int], uses: Mapping[int, DependencyUse], incoming: Mapping[int, DependencyState],
+    members: Set[tuple[int, int]], cuts: Set[tuple[tuple[int, int], tuple[int, int]]], *,
+    anchor: int, max_iterations: int, iterations: int = 0,
+) -> tuple[bool, int, tuple[tuple[int, int], ...]]:
+    def writers(position):
+        instruction = position[1]
+        if instruction in incoming:
+            for resource, definition in _false_dependency_read_definitions(uses[instruction], incoming[instruction]):
+                if (position, resource) not in cuts:
+                    yield definition.position
+
+    best = ()
+    if root[1] in (0, anchor):
+        return True, iterations, best
+    if iterations >= max_iterations:
+        return False, iterations, best
+    iterations += 1
+    frames = [writers(root)]
+    path = []
+    active = set()
+    while frames:
+        writer = next(frames[-1], None)
+        if writer is None:
+            frames.pop()
+            if path:
+                active.remove(path.pop())
+        elif writer == root:
+            if len(path) > len(best):
+                best = tuple(path)
+        elif writer not in active and writer in members and writer[1] not in (0, anchor):
+            if iterations >= max_iterations:
+                return False, iterations, best
+            iterations += 1
+            path.append(writer)
+            active.add(writer)
+            frames.append(writers(writer))
+    return True, iterations, best
 
 
 def scalar_merge_source(opcode: str) -> LaneRange | None:

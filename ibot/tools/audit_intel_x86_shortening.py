@@ -146,6 +146,8 @@ def map_ranges(machine, image, ranges, protection, *, reuse_pages=False):
 
 
 class ShorteningProbe(BuilderProbe):
+    stack_pointer = RSP
+
     def __init__(self, image):
         super().__init__(image)
         self.image = image
@@ -166,8 +168,8 @@ class ShorteningProbe(BuilderProbe):
         self.machine.hook_add(UC_HOOK_CODE, self.stop_at_end, begin=INDEX_RESUME, end=INDEX_RESUME)
 
     def call(self, start, registers, *, count=512):
-        self.put(RSP, "Q", RETURN)
-        self.machine.reg_write(UC_X86_REG_RSP, RSP)
+        self.put(self.stack_pointer, "Q", RETURN)
+        self.machine.reg_write(UC_X86_REG_RSP, self.stack_pointer)
         for register, value in registers:
             self.machine.reg_write(register, value)
         self.machine.emu_start(start, RETURN, count=count)

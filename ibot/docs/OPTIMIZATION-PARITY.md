@@ -2443,6 +2443,24 @@ loads. The walks exercise cycles, repeated reads, and budget boundaries.
 The fixtures supply incoming definitions and outgoing block markers.
 [Chain read model](../reference/false_dependencies.py) · [Native chain read audit receipt](../evidence/intel-1.0.10072.1125/false-dep-chain-uses.json)
 
+## Reconstruction 109 · Scoring closed dependency paths
+
+Intel walks direct register and stack definitions from a candidate
+root in depth-first order. A path closes when a definition points back
+to that root. The score is the number of intermediate instructions
+on the longest closed path. Equal lengths keep the first path found.
+The walker follows candidate-set members and skips positions already
+on the active path. A simulated break suppresses the specific
+instruction and resource edge, so other inputs to that instruction
+remain available.
+
+The original scorer matched 720 cases and two initial-position
+checks. The replay found 122 nonempty scored paths and exercised
+edge suppression, partial results after budget exhaustion, and path
+storage growth. The longest tested score was eleven. The fixtures
+supply the reaching definitions and candidate sets for this stage.
+[Cycle scoring model](../reference/false_dependencies.py) · [Native cycle score audit receipt](../evidence/intel-1.0.10072.1125/false-dep-chain-score.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the

@@ -22,7 +22,7 @@ from .audit_intel_false_dep_stack_flow import LIMIT, BlockSpec, block_pointer, i
 from .audit_intel_false_dep_stack_offsets import STATE
 from .audit_intel_icp_index_vector import HEAP, IMMEDIATE, REGISTER
 from .audit_intel_pass_dispatch import REFERENCE_SHA256, observe_instruction_ranges, rip_target
-from .audit_intel_x86_shortening import RSP, map_ranges
+from .audit_intel_x86_shortening import map_ranges
 
 
 WALK, COLLECT = 0x373CD0, 0x374250
@@ -89,6 +89,12 @@ class ChainUseProbe(DependencyFlowProbe):
         terminals = {block_pointer(i): instruction_pointer(i, len(block.instructions) - 1) for i, block in enumerate(graph)}
         self.seed_instructions(0x60, {terminals[b]: DependencyState(marker, {}, {}) for b, marker in markers.items()})
 
+    def seed_stack_references(self, refs):
+        entries = self.seed_table(STACK_ANALYSIS + 0x18, 40, "Q", (EMPTY_KEY,), ((inst,) for inst in refs), pointer_hash)
+        for (inst,), address in entries.items():
+            offset, store = refs[inst]
+            self.put(address + 8, "IiI4xI4xQ", int(store), offset, 8, 0, 51)
+
     def chain_results(self, result):
         iterations, = self.get(CHAIN + 0x18, "I")
         table, count, deleted, capacity = self.get(CHAIN + 0x20, "Q3I")
@@ -109,7 +115,7 @@ class ChainUseProbe(DependencyFlowProbe):
     def walk(self, resource, writer, reader, marker):
         self.put(WRITER, "2Q", *writer)
         self.put(READER, "2Q", *reader)
-        self.put(RSP + 0x28, "Q", READER)
+        self.put(self.stack_pointer + 0x28, "Q", READER)
         kind, number = resource
         result = self.call(WALK, ((UC_X86_REG_RCX, CHAIN), (UC_X86_REG_RDX, kind | ((number & 0xFFFFFFFF) << 32)),
                                   (UC_X86_REG_R8, marker), (UC_X86_REG_R9, WRITER)), count=100_000)
@@ -123,10 +129,7 @@ class ChainUseProbe(DependencyFlowProbe):
         self.seed_instructions(0x48, incoming)
         self.seed_exits(markers, graph)
         self.seed_table(STATE + 0x20, 8, "Q", (EMPTY_KEY,), ((marker,) for marker in sorted(eligible)), pointer_hash)
-        entries = self.seed_table(STACK_ANALYSIS + 0x18, 40, "Q", (EMPTY_KEY,), ((inst,) for inst in refs), pointer_hash)
-        for (inst,), address in entries.items():
-            offset, store = refs[inst]
-            self.put(address + 8, "IiI4xI4xQ", int(store), offset, 8, 0, 51)
+        self.seed_stack_references(refs)
         owned, _, _, capacity = self.get(STATE + 8, "Q3I")
         physical_order = tuple(block for index in range(capacity) if (block := self.get(owned + index * 8, "Q")[0]) != EMPTY_KEY)
         self.initialize_chain(limit)
