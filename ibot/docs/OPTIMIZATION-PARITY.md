@@ -3436,8 +3436,38 @@ The replay matched 1,638 inputs and disassembled 1,857 emitted
 instructions. This also corrected the encoder fixture to load Intel's
 SIB scale table, which restores encoded index scales 2, 4, and 8.
 The direct helper comparisons cover decoded operands and bytes.
-Caller-side reachability of the overflow inputs remains open.
+The next checkpoint checks the block worker that supplies its strides.
 [Widening recipe audit receipt](../evidence/intel-1.0.10072.1125/vector-recipes.json) · [Corrected encoder receipt](../evidence/intel-1.0.10072.1125/x86-emission.json)
+
+## Reconstruction 163 · Stride discovery and block replacement
+
+The native block worker scans the entire instruction vector before
+replacing anything. For recognized ADD and SUB forms it records the
+first immediate against the first explicitly defined register.
+SUB negates the immediate. The last value for the same register ID
+overwrites earlier values. This scan can treat a memory source's
+index scale as the first immediate, as it did with `ADD64rm`.
+
+For an instruction with a memory operand, the worker scans register
+operands in order and passes the first matching stride to the widening
+helper. The tested base register took precedence over the index even
+when its recorded value was zero. An EAX update did not supply a stride
+for an RAX-based address.
+
+The worker works on a temporary copy of each instruction and installs
+each successful replacement immediately. If the helper later returns
+an empty vector, the worker leaves that instruction and the suffix in
+place and returns failure. In 92 of the 570 cases, a failed run kept
+an already rewritten prefix. The native map also grew from 64 to
+128 slots on the mixed-width register fixture.
+
+The block worker returned success for a fixture with a source
+`ADD64ri8` stride of 64 and a `CMP32mi8` bound of 64. Both doubled
+immediates encoded as `-128`. It also accepted a memory displacement
+of `0x40000000` that widened and encoded as `-0x80000000`. These are
+successful block-level replays. The enclosing loop admission and the
+later graph changes remain to be verified.
+[Block re-vectorization audit receipt](../evidence/intel-1.0.10072.1125/revector-block.json)
 
 ## Rebuild order
 
