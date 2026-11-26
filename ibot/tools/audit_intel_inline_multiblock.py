@@ -151,7 +151,8 @@ class InlineMultiblockProbe(NativeInlineBlocks, InlineCloneProbe):
         super().__init__(image)
         self.install_native_blocks(image)
 
-    def multiblock(self, *, mode, tail, host_quality, callee_quality, count, entry, entry_backedge=False):
+    def multiblock(self, *, mode, tail, host_quality, callee_quality, count, entry, entry_backedge=False,
+                   secondary=""):
         self.heap_cursor, self.allocations = self.heap_base, {}
         self.locked, self.new_labels = False, []
         self.context, self.mc_context, caller, callee, pass_state, result, registry, expressions, asm_info = (
@@ -184,7 +185,10 @@ class InlineMultiblockProbe(NativeInlineBlocks, InlineCloneProbe):
             true_code = (EXIT_BODY[0], Row("JMP_4", 0x308, ((SYMBOL, expression(callee_labels[0])),)))
         self.write_block_code(true_block, true_code, 0)
         self.write_block_code(false_block, (EXIT_BODY[-1],), 0)
-        self.write_block_code(callee_blocks[3], (CALLEE_NOP,), 0)
+        secondary_body = (CALLEE_NOP, Row("INT3", 0x309)) if secondary == "trap" else (CALLEE_NOP,)
+        self.write_block_code(callee_blocks[3], secondary_body, 0)
+        if secondary:
+            put_profile_split_cache(self, callee + 0xE0, (callee_labels[3],), (self.reserve(0x28),))
         self.add_edge(callee_first, true_block, 13, 3)
         self.add_edge(callee_first, false_block, UNKNOWN_COUNT, 2)
         if entry_backedge:

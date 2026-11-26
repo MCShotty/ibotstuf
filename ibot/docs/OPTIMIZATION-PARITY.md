@@ -3249,11 +3249,26 @@ and 36 separate continuation splits. The replay checked the returned
 cursor, remapped branch operands, registered blocks, and profile words.
 [Native entry-backedge clone audit receipt](../evidence/intel-1.0.10072.1125/inline-entry-backedge.json)
 
+## Reconstruction 155 · Additional callee entries and terminal traps
+
+A populated additional-entry map caused the original candidate worker
+to reject the function. The lower-level clone worker still recognized
+a mapped entry block when invoked directly with that function, and
+copied it even with an empty predecessor list. With an ordinary call
+and a continuation, a copied exit without successors could gain an
+edge to the continuation. A last instruction of `INT3` suppressed that
+edge.
+
+All 256 graphs matched, including 256 candidate rejections and 64
+continuation edges from an additional entry. The replay varied the
+callee backedge, profile quality, call and continuation forms, and
+the last instruction in the additional entry.
+[Native additional-entry audit receipt](../evidence/intel-1.0.10072.1125/inline-secondary-entry.json)
+
 ## Rebuild order
 
-1. **Extend the inliner replay.** Check the clone paths for secondary
-   entries and calls in cloned multiblock bodies through the verified pass
-   entry.
+1. **Extend the inliner replay.** Check cascade visits to calls inside
+   cloned multiblock bodies through the verified pass entry.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

@@ -1,0 +1,74 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "candidate_additional_entry_guard": {
+      "start_rva": 3572205,
+      "end_rva": 3572218,
+      "sha256": "590ed80cb6f733cd6680e923bc20b5fed1c43b861af174195773744d1fcd8d58",
+      "instructions": 2
+    },
+    "identify_extra_entry_block": {
+      "start_rva": 2904592,
+      "end_rva": 2904731,
+      "sha256": "39f4e5f7d60a33d58a58ccb87d56ad9e0b1016ca26545c73b6d29a7e51ef9dcb",
+      "instructions": 44
+    },
+    "test_terminal_trap": {
+      "start_rva": 3793184,
+      "end_rva": 3793194,
+      "sha256": "505418ca2c38acc89ec92cffa21c94d315810b121d3861b7dac4ce1ca35e9185",
+      "instructions": 3
+    }
+  },
+  "audited_components": [
+    "inline-multiblock.json",
+    "inline-entry-backedge.json",
+    "inline-candidates.json"
+  ],
+  "comparisons": {
+    "cases": 256,
+    "copied_extra_entries": 256,
+    "candidate_rejections": 256,
+    "added_continuation_edges": 64
+  },
+  "secondary_entry_witnesses": [
+    {
+      "secondary_end": "nop",
+      "exit_block": 5,
+      "cursor": [
+        2,
+        0
+      ],
+      "registered": [
+        0,
+        2,
+        3,
+        4,
+        5
+      ],
+      "extra_entry_edges": [
+        [
+          2,
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "secondary_end": "trap",
+      "exit_block": 5,
+      "cursor": [
+        2,
+        0
+      ],
+      "registered": [
+        0,
+        2,
+        3,
+        4,
+        5
+      ],
+      "extra_entry_edges": []
+    }
+  ]
+}
