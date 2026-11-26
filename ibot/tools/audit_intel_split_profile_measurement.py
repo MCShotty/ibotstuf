@@ -25,7 +25,7 @@ ARENA = 0x57D0000
 STRATEGY, RESULT = ARENA, ARENA + 0x100
 WARM_NAME_DATA = (0x1F25268, 0x1F25272)
 RANGES = {
-    "measure_and_rebase_profile2_trial": (TRIAL, 0x37D785),
+    "measure_and_rebase_cache_directed_trial": (TRIAL, 0x37D785),
     "lookup_cached_address": MAP_RANGES["lookup_block_symbol"],
     "select_warm_section_name": (0x3005F8, 0x300654),
 }

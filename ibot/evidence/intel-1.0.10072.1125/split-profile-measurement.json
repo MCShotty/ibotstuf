@@ -1,7 +1,7 @@
 {
   "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
   "ranges": {
-    "measure_and_rebase_profile2_trial": {
+    "measure_and_rebase_cache_directed_trial": {
       "start_rva": 3658272,
       "end_rva": 3659653,
       "sha256": "0d5c3a65287a3a7db8aa83f7e53d42feb9ee90c097f86ec057f24e1d205058ce",

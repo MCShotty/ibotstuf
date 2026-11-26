@@ -2700,7 +2700,7 @@ sort of distinct cut positions to the fixture's CRT stand-in.
 
 ## Reconstruction 124 · Choosing the profile-guided cut
 
-The `profile2` strategy searches through the block before the first
+The `cdsplit` strategy searches through the block before the first
 existing cold fragment. It skips a cut when the next block is the sole
 successor or the higher-count successor of a two-way branch. A trial
 that grows the measured region receives zero. Other trials combine jump
@@ -2740,7 +2740,7 @@ original address and size caches and the estimated warm base.
 
 ## Reconstruction 126 · Collecting call distances for a split
 
-The `profile2` call collector walks functions with a layout ordinal,
+The `cdsplit` call collector walks functions with a layout ordinal,
 complete profile quality, and a sampled entry. It reads each incoming
 caller's block order and skips callers owned by the function being split.
 For split entry order `T`, it keeps `caller < T < callee` and
@@ -2836,12 +2836,13 @@ The replay also matched the original stack-buffer fallback in six cases.
 
 ## Reconstruction 132 · Scheduling the split strategies
 
-The original scheduler selects among `cold`, `profile2`, `random2`,
-`randomN`, and `all`. Mode 1 runs baseline measurement before building
-the call index when the context enables profile-guided layout. Otherwise
-it selects the cold worker. Both mode 1 paths force full fragment sorting
-and enable the warm section. The two random modes force serial execution
-and initialize their generator from the configured seed.
+The original scheduler selects among `profile2`, `cdsplit`, `random2`,
+`randomN`, and `all`. Before function order is finalized, `cdsplit` uses
+the `profile2` worker for hot and cold blocks. After finalization,
+`cdsplit` measures the baseline and builds the call index before scoring
+hot, warm, and cold placements. Both `cdsplit` paths force full fragment
+sorting and enable the warm section. The two random modes force serial
+execution and initialize their generator from the configured seed.
 
 The native dispatcher runs eligible functions in address order. When
 threading is enabled, it partitions work by owned block count and uses
@@ -2867,6 +2868,20 @@ used the x86 branch repair to jump from each bridge to its handler. The
 replay supplies decoded instructions, the landing-pad map, and temporary
 labels. It verifies the decoded graph before PE exception table emission.
 [Bridge placement model](../reference/function_splitting.py) · [Native exception bridge audit receipt](../evidence/intel-1.0.10072.1125/split-exception-bridges.json) · [LLVM BOLT trampoline source](https://github.com/llvm/llvm-project/blob/llvmorg-18.1.8/bolt/lib/Passes/SplitFunctions.cpp#L928-L991)
+
+## Reconstruction 134 · Correcting the registered split strategy names
+
+Executing Intel's option initializer produced `profile2` at value 0,
+`cdsplit` at 1, `random2` at 2, `randomN` at 3, and `all` at 4. The DLL's
+descriptions identify `profile2` as hot and cold splitting and `cdsplit`
+as hot, warm, and cold splitting. The initializer and dispatcher agree
+with the two phases of `cdsplit` in the upstream BOLT implementation.
+
+The earlier cut and trial receipts called the cache-directed worker
+`profile2`. The updated receipts identify it as `cdsplit` and reproduce
+the previously measured code ranges and comparisons. The scheduler's
+result digest includes the corrected option names.
+[Registered Intel options and scheduler replay](../evidence/intel-1.0.10072.1125/split-scheduler.json) · [LLVM BOLT split strategy source](https://github.com/llvm/llvm-project/blob/llvmorg-18.1.8/bolt/lib/Passes/SplitFunctions.cpp#L715-L766)
 
 ## Rebuild order
 

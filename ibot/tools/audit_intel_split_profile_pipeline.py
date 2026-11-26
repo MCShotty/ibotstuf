@@ -1,4 +1,4 @@
-"""Replay the profile2 evaluator with original measurement and call scoring."""
+"""Replay the cdsplit evaluator with original measurement and call scoring."""
 
 import argparse
 from collections import Counter

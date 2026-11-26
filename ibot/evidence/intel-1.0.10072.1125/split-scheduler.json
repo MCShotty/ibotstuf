@@ -1,6 +1,12 @@
 {
   "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
   "ranges": {
+    "construct_split_option_values": {
+      "start_rva": 2175840,
+      "end_rva": 2176466,
+      "sha256": "cba6eace203af1ebff950b034a7d6f5dc82f6e3b28067be19d38d560380c2975",
+      "instructions": 96
+    },
     "split_scheduler": {
       "start_rva": 3651376,
       "end_rva": 3652801,
@@ -105,8 +111,8 @@
     }
   },
   "strategy_tables": {
-    "cold": 28764848,
-    "profile2": 28764880,
+    "profile2": 28764848,
+    "cdsplit": 28764880,
     "random2": 28764912,
     "randomN": 28764944,
     "all": 28764976
@@ -116,6 +122,33 @@
     "profile preparation and per-function split workers",
     "thread pool submissions replayed inline",
     "options, logging and runtime allocation"
+  ],
+  "registered_options": [
+    {
+      "value": 0,
+      "name": "profile2",
+      "description": "split each function into a hot and cold fragment using profiling information"
+    },
+    {
+      "value": 1,
+      "name": "cdsplit",
+      "description": "split each function into a hot, warm, and cold fragment using profiling information"
+    },
+    {
+      "value": 2,
+      "name": "random2",
+      "description": "split each function into a hot and cold fragment at a randomly chosen split point (ignoring any available profiling information)"
+    },
+    {
+      "value": 3,
+      "name": "randomN",
+      "description": "split each function into N fragments at a randomly chosen split points (ignoring any available profiling information)"
+    },
+    {
+      "value": 4,
+      "name": "all",
+      "description": "split all basic blocks of each function into fragments such that each fragment contains exactly a single basic block"
+    }
   ],
   "comparison": {
     "cases": 1440,
@@ -127,6 +160,6 @@
     "parallel_batches": 288,
     "warm_modes": 96,
     "scheduled_functions": 528,
-    "result_sha256": "e0e0f17d4e6d8c74d7954213f87d5860d28d0c99280e5e3cbc5493303c810c95"
+    "result_sha256": "0a053dacb3852488f57d88a69760033d9a4911344a49e306f6e475d85e042cca"
   }
 }

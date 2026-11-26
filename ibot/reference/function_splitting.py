@@ -15,12 +15,12 @@ def cold_split_profile_eligible(samples: int, quality: float, block_counts: Sequ
     return samples != UNKNOWN_COUNT and quality == 1.0 and UNKNOWN_COUNT not in block_counts and any(block_counts)
 
 
-def select_split_strategy(enabled: bool, mode: int, profile_layout: bool) -> str | None:
-    if not enabled or (profile_layout and mode != 1):
+def select_split_strategy(enabled: bool, mode: int, order_finalized: bool) -> str | None:
+    if not enabled or (order_finalized and mode != 1):
         return None
     if mode == 1:
-        return "profile2" if profile_layout else "cold"
-    return {0: "cold", 2: "random2", 3: "randomN", 4: "all"}[mode]
+        return "cdsplit" if order_finalized else "profile2"
+    return {0: "profile2", 2: "random2", 3: "randomN", 4: "all"}[mode]
 
 
 def partition_split_work(weights: Sequence[int], threads: int, batches_per_thread: int) -> tuple[tuple[int, int], ...]:

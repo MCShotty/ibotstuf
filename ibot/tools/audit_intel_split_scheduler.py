@@ -11,7 +11,8 @@ import struct
 import pefile
 from unicorn import UC_HOOK_CODE, UC_PROT_EXEC, UC_PROT_READ, UC_PROT_WRITE
 from unicorn.x86_const import (
-    UC_X86_REG_R8, UC_X86_REG_R9, UC_X86_REG_RAX, UC_X86_REG_RCX, UC_X86_REG_RDX, UC_X86_REG_RIP, UC_X86_REG_RSP,
+    UC_X86_REG_R8, UC_X86_REG_R9, UC_X86_REG_RAX, UC_X86_REG_RBP, UC_X86_REG_RCX, UC_X86_REG_RDX,
+    UC_X86_REG_RIP, UC_X86_REG_RSP,
 )
 
 from ibot.reference.function_splitting import SPLIT_RANDOM_MODULUS, partition_split_work, select_split_strategy
@@ -28,14 +29,16 @@ from .audit_intel_x86_shortening import RETURN, map_ranges
 
 
 SCHEDULE, RUN_JOB_RANGE, SUBMIT, DISPATCH = 0x37B730, 0x320F50, 0x321100, 0x3208D0
+OPTION_VALUES, OPTION_VALUES_READY = 0x213360, 0x2135D2
 THREADS, BATCHES, THREAD_POOL, REORDER_OPTION = 0x22048A8, 0x22047C8, 0x22049E8, 0x2209EB0
 RELEASE_ALIGNED, LOG_INIT, LOG_CLOSE, KERNEL_EXIT, WRITE_MESSAGE = 0x281290, 0x57D9E0, 0x57D9A0, 0x16FF5C4, 0x2C2BE0
 ARENA = 0x5B00000
 CONTEXT, PASS, RESULT, LOG, POOL, OPTION, SYNC_RANGE = (ARENA + i for i in (0, 0x800, 0x900, 0xA00, 0xB00, 0xC00, 0xD00))
 CALLBACKS = (ALLOW, WAIT, CONFIGURE) = (ARENA + 0x1000, ARENA + 0x1010, ARENA + 0x1020)
-STRATEGIES = {"cold": STRATEGY_TABLE, "profile2": 0x1B6EAD0, "random2": 0x1B6EAF0, "randomN": 0x1B6EB10, "all": 0x1B6EB30}
+STRATEGIES = {"profile2": STRATEGY_TABLE, "cdsplit": 0x1B6EAD0, "random2": 0x1B6EAF0, "randomN": 0x1B6EB10, "all": 0x1B6EB30}
 TABLES = {table: 4 for table in STRATEGIES.values()} | {0x1B6EB50: 6, 0x1B6EB80: 6}
 RANGES = {
+    "construct_split_option_values": (OPTION_VALUES, OPTION_VALUES_READY),
     "split_scheduler": (SCHEDULE, 0x37BCC1),
     "calculate_and_dispatch_function_batches": (DISPATCH, 0x320D27),
     "calculate_function_weight": (0x320D30, 0x320DC2),
@@ -60,7 +63,7 @@ DATA = ((0x1902A30, 0x1902A40), (0x1F042C0, 0x1F042CE), (0x1753750, 0x1753760), 
 def observe(path, image):
     instructions, ranges = observe_instruction_ranges(path, image, RANGES)
     for site, operand, target in (
-        (0x37B754, 0, SPLIT_ENABLED), (0x37B790, 1, SPLIT_STRATEGY), (0x37B8AB, 1, STRATEGIES["profile2"]),
+        (0x37B754, 0, SPLIT_ENABLED), (0x37B790, 1, SPLIT_STRATEGY), (0x37B8AB, 1, STRATEGIES["cdsplit"]),
         (0x37B97B, 0, REORDER), (0x37B9E2, 1, BATCHES), (0x320915, 0, NO_THREADS), (0x320962, 1, THREADS),
     ):
         assert rip_target(instructions[site], operand) == target
@@ -105,15 +108,28 @@ class SplitSchedulerProbe(FunctionOrderProbe):
         self.put(THREAD_POOL, "Q", POOL)
         self.put(REORDER_OPTION, "Q", OPTION)
 
+    def registered_options(self):
+        self.machine.reg_write(UC_X86_REG_RSP, self.stack_pointer)
+        self.machine.emu_start(OPTION_VALUES, OPTION_VALUES_READY, count=200)
+        assert self.machine.reg_read(UC_X86_REG_RIP) == OPTION_VALUES_READY
+        frame = self.machine.reg_read(UC_X86_REG_RBP)
+        entries = []
+        for offset in (-0x90, 0x20, 0xD0, 0x180, 0x230):
+            name, length, value, description, description_length = self.get(frame + offset, "QQI4xQQ")
+            entries.append((value, read_rva(self.image, name, length).decode("ascii"),
+                            read_rva(self.image, description, description_length).decode("ascii")))
+        assert tuple((value, name) for value, name, _ in entries) == tuple(enumerate(STRATEGIES))
+        return entries
+
     def prepare_baseline(self, uc, address, size, data):
         strategy = uc.reg_read(UC_X86_REG_RCX)
-        assert self.get(strategy, "2Q") == (STRATEGIES["profile2"], CONTEXT)
+        assert self.get(strategy, "2Q") == (STRATEGIES["cdsplit"], CONTEXT)
         assert self.get(strategy + 0x10, "17Q") == (0,) * 17
         self.preparation.append("baseline")
 
     def build_calls(self, uc, address, size, data):
         strategy = uc.reg_read(UC_X86_REG_RCX)
-        assert self.get(strategy, "2Q") == (STRATEGIES["profile2"], CONTEXT)
+        assert self.get(strategy, "2Q") == (STRATEGIES["cdsplit"], CONTEXT)
         self.preparation.append("calls")
 
     def configure(self, uc, address, size, data):
@@ -174,7 +190,7 @@ class SplitSchedulerProbe(FunctionOrderProbe):
         self.kernel_exit = True
         uc.reg_write(UC_X86_REG_RIP, RETURN)
 
-    def schedule(self, jobs, enabled, mode, profile_layout, kernel, reserved, no_threads, seed, threads, target):
+    def schedule(self, jobs, enabled, mode, order_finalized, kernel, reserved, no_threads, seed, threads, target):
         self.heap_cursor, self.allocations = self.heap_base, {}
         self.workers, self.preparation, self.dispatches, self.batches = [], [], [], []
         self.waits = self.reorder_writes = self.scopes = self.closed_scopes = 0
@@ -185,7 +201,7 @@ class SplitSchedulerProbe(FunctionOrderProbe):
         for function, (blocks, _) in zip(nodes.values(), jobs, strict=True):
             self.put(function + 0x3E8, "I", blocks)
         self.put(CONTEXT + 0xB0, "2Q", header, len(jobs))
-        self.put(CONTEXT + 0x420, "B3xBB", kernel, profile_layout, False)
+        self.put(CONTEXT + 0x420, "B3xBB", kernel, order_finalized, False)
         self.put(CONTEXT + 0x598, "2Q", ARENA, ARENA + (8 if reserved else 0))
         self.put(LOG + 0x18, "2Q", ARENA + 0x2000, ARENA + 0x1800)
         self.put(RESULT, "Q", 1)
@@ -202,29 +218,28 @@ class SplitSchedulerProbe(FunctionOrderProbe):
         return self.get(CONTEXT + 0x425, "B")[0], self.get(REORDER, "B")[0]
 
 
-def compare(image):
-    probe = SplitSchedulerProbe(image)
+def compare(probe):
     fixtures = ((), ((1, True),), ((0, True), (0, False), (0, True)),
                 ((3, False), (4, False)), ((12, True), (2, False), (1, True), (7, True), (4, False), (6, True)),
                 ((0xFFFFFFF0, True), (32, True), (0xFFFFFFE0, True), (16, True)))
     counts = Counter(cases=0, skipped=0, kernel_errors=0, prepared_profiles=0, forced_serial=0, serial_ranges=0,
                      parallel_batches=0, warm_modes=0, scheduled_functions=0)
     digest = hashlib.sha256()
-    for enabled, mode, profile_layout, (kernel, reserved), no_threads, (number, jobs), (seed, threads, target) in product(
+    for enabled, mode, order_finalized, (kernel, reserved), no_threads, (number, jobs), (seed, threads, target) in product(
         (False, True), range(5), (False, True), ((False, False), (True, False), (True, True)),
         (False, True), enumerate(fixtures), ((42, 2, 3), (0xFFFFFFFF, 3, 2)),
     ):
         error = enabled and kernel and not reserved
-        strategy = select_split_strategy(enabled and not error, mode, profile_layout)
+        strategy = select_split_strategy(enabled and not error, mode, order_finalized)
         serial = mode in (2, 3)
         executed = strategy is not None
         warm = executed and mode == 1
-        actual = probe.schedule(jobs, enabled, mode, profile_layout, kernel, reserved, no_threads, seed, threads, target)
+        actual = probe.schedule(jobs, enabled, mode, order_finalized, kernel, reserved, no_threads, seed, threads, target)
         assert probe.kernel_exit == error and actual == (warm, warm) and probe.reorder_writes == int(warm)
         if error:
             assert probe.message == "BOLT-ERROR: split functions require reserved space in the Linux kernel binary\n"
         assert probe.dispatches == ([(strategy, serial, target)] if executed else [])
-        assert probe.preparation == (["baseline", "calls"] if strategy == "profile2" else [])
+        assert probe.preparation == (["baseline", "calls"] if strategy == "cdsplit" else [])
         state = (seed % SPLIT_RANDOM_MODULUS or 1) if serial else None
         expected_workers = [(i, STRATEGIES[strategy], state) for i, (_, allowed) in enumerate(jobs) if allowed and executed]
         assert probe.workers == expected_workers, (mode, jobs, no_threads, strategy, probe.workers)
@@ -232,10 +247,10 @@ def compare(image):
         expected_batches = partition_split_work(tuple(length if allowed else 0 for length, allowed in jobs), threads, target) if parallel else ()
         assert tuple(probe.batches) == expected_batches and probe.waits == int(parallel)
         assert probe.scopes == (len(expected_batches) if parallel else int(bool(jobs and executed)))
-        counts.update(cases=1, skipped=not executed and not error, kernel_errors=error, prepared_profiles=strategy == "profile2",
+        counts.update(cases=1, skipped=not executed and not error, kernel_errors=error, prepared_profiles=strategy == "cdsplit",
                       forced_serial=executed and serial, serial_ranges=bool(jobs and executed and not parallel),
                       parallel_batches=len(probe.batches), warm_modes=warm, scheduled_functions=len(probe.workers))
-        digest.update(json.dumps((enabled, mode, profile_layout, kernel, reserved, no_threads, number, seed, threads, target,
+        digest.update(json.dumps((enabled, mode, order_finalized, kernel, reserved, no_threads, number, seed, threads, target,
                                   error, actual, probe.preparation, probe.dispatches, probe.batches, probe.workers)).encode())
     return dict(**counts, result_sha256=digest.hexdigest())
 
@@ -250,7 +265,10 @@ def main():
     if digest != REFERENCE_SHA256:
         raise ValueError(f"Unexpected Intel reference SHA-256 {digest}")
     image = pefile.PE(data=binary, fast_load=True)
-    result = dict(sha256=digest, **observe(args.dll, image), comparison=compare(image))
+    evidence = observe(args.dll, image)
+    probe = SplitSchedulerProbe(image)
+    options = [dict(value=value, name=name, description=description) for value, name, description in probe.registered_options()]
+    result = dict(sha256=digest, **evidence, registered_options=options, comparison=compare(probe))
     args.out.write_text(json.dumps(result, indent=2) + "\n")
 
 

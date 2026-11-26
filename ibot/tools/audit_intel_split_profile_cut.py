@@ -1,4 +1,4 @@
-"""Replay the original profile2 cut search and fragment assignment."""
+"""Replay the original cdsplit cut search and fragment assignment."""
 
 import argparse
 from collections import Counter
@@ -28,8 +28,8 @@ JUMP_POWER, CALL_POWER, CALL_WEIGHT = 0x2209F38, 0x2209D70, 0x2209A10
 ARENA = 0x57C0000
 STRATEGY, FUNCTION = ARENA, ARENA + 0x200
 RANGES = {
-    "assign_profile2_fragment_labels": (ASSIGN, 0x37BEAD),
-    "select_profile2_cut": (EVALUATE, 0x37F053),
+    "assign_cache_directed_fragment_labels": (ASSIGN, 0x37BEAD),
+    "select_cache_directed_cut": (EVALUATE, 0x37F053),
     "find_sole_or_labeled_successor": (0x2C42C0, 0x2C42FF),
     "load_jump_power_default": (0x213AA5, 0x213AAD),
     "store_jump_power_default": (0x213AD1, 0x213AD9),

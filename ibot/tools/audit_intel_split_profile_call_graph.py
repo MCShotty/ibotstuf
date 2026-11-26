@@ -1,4 +1,4 @@
-"""Replay Intel's call indexing for the profile2 splitter."""
+"""Replay Intel's call indexing for the cdsplit strategy."""
 
 import argparse
 from collections import Counter

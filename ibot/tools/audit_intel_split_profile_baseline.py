@@ -1,4 +1,4 @@
-"""Replay baseline layout measurement and caching for Intel's profile2 splitter."""
+"""Replay baseline layout measurement and caching for Intel's cdsplit strategy."""
 
 import argparse
 from collections import Counter

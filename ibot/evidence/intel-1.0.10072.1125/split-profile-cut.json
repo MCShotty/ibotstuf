@@ -1,13 +1,13 @@
 {
   "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
   "ranges": {
-    "assign_profile2_fragment_labels": {
+    "assign_cache_directed_fragment_labels": {
       "start_rva": 3653008,
       "end_rva": 3653293,
       "sha256": "32806a00417697e4c6ac54984721e6116dca607fdf5e033998c2dac8e5c3d4bf",
       "instructions": 78
     },
-    "select_profile2_cut": {
+    "select_cache_directed_cut": {
       "start_rva": 3664880,
       "end_rva": 3666003,
       "sha256": "c4be9722197892362dedc929da4a111ee03cd24d29bf43ef930c3d48b041d2dc",
