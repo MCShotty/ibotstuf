@@ -2647,6 +2647,24 @@ the hot size from two bytes to one. The default two-byte alignment
 rounded both hot sizes to two and the worker restored one fragment.
 [Native split pipeline audit receipt](../evidence/intel-1.0.10072.1125/split-pipeline.json)
 
+## Reconstruction 121 · Charging branches to the split candidate
+
+The size calculator repairs fallthroughs before it encodes a candidate.
+When a sole successor moves to a separate fragment, the original
+builder emits a short jump. The assembler widens unresolved jumps to
+five bytes and supplies a four-byte PC-relative fixup. It also widens
+resolved jumps outside the signed 8-bit displacement range. Those
+extra bytes count toward the split gate's measured hot size.
+
+The native replay matched 78 split trials and 30 cross-section branch
+fixups. It exercised same-section jumps on both sides of the short
+range and observed all 19 rollbacks preserve the decoded trial jump.
+Branch repair on the restored layout removed the redundant jump in
+11 of those cases. The fixtures supply local symbol resolution and a
+relocation callback and compare the original emitted bytes, fixup
+kind, block ranges, and final fragment layout.
+[Native branch sizing audit receipt](../evidence/intel-1.0.10072.1125/split-branch-sizing.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the
