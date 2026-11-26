@@ -14,6 +14,7 @@ from ibot.reference.false_dependencies import (
     DependencyDefinition, DependencyState, DependencyUse, collect_false_dependency_uses, false_dependency_chain_use,
 )
 from .audit_intel_false_dep_admission import EMPTY_KEY
+from .audit_intel_false_dep_state_change import TOMBSTONE
 from .audit_intel_false_dep_dependency_flow import DependencyFlowProbe
 from .audit_intel_false_dep_instruction_index import ANCHOR
 from .audit_intel_false_dep_predecessor_merge import INITIAL
@@ -110,8 +111,15 @@ class ChainUseProbe(DependencyFlowProbe):
 
     def read_position_set(self, header):
         start, count, deleted, capacity = self.get(header, "Q3I")
-        pairs = {pair for i in range(capacity) if (pair := self.get(start + 16 * i, "2Q"))[0] != EMPTY_KEY}
-        assert len(pairs) == count and deleted == 0
+        pairs = set()
+        removed = 0
+        for i in range(capacity):
+            pair = self.get(start + 16 * i, "2Q")
+            if pair == (TOMBSTONE, TOMBSTONE):
+                removed += 1
+            elif pair != (EMPTY_KEY, EMPTY_KEY):
+                pairs.add(pair)
+        assert len(pairs) == count and removed == deleted
         return pairs
 
     def owned_block_order(self):

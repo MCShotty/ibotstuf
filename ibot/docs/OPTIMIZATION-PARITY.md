@@ -2477,6 +2477,22 @@ states, and a growing group vector. The audit compared 698 reverse
 edges and 170 ordered groups containing 376 member positions.
 [Cycle grouping model](../reference/false_dependencies.py) · [Native cycle grouping audit receipt](../evidence/intel-1.0.10072.1125/false-dep-chain-components.json)
 
+## Reconstruction 111 · Scoring the whole region before and after a cut
+
+The region scorer takes each resource reported by the read collector
+and looks up its direct writer at the region entry. It starts a cycle
+search only when that writer belongs to a prepared group. The caller
+seeds each path with its root, so the region score includes that
+instruction. All root visits share one budget and one longest path.
+Simulated cuts affect both group construction and path traversal.
+
+The original region scorer matched 576 cases, with 161 nonempty paths
+and 27 partial paths retained on budget exhaustion. The audit compared
+the exact ordered path and its membership table and checked that the
+native scorer released its temporary storage. The fixtures supply
+incoming definitions and the resources reported by the read collector.
+[Region scoring model](../reference/false_dependencies.py) · [Native region score audit receipt](../evidence/intel-1.0.10072.1125/false-dep-region-score.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the

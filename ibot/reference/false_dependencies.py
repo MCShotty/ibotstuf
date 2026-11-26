@@ -438,7 +438,7 @@ def _uncut_false_dependency_writers(position, uses, incoming, cuts):
 def score_false_dependency_chain(
     root: tuple[int, int], uses: Mapping[int, DependencyUse], incoming: Mapping[int, DependencyState],
     members: Set[tuple[int, int]], cuts: Set[tuple[tuple[int, int], tuple[int, int]]], *,
-    anchor: int, max_iterations: int, iterations: int = 0,
+    anchor: int, max_iterations: int, iterations: int = 0, include_root: bool = False,
 ) -> tuple[bool, int, tuple[tuple[int, int], ...]]:
     best = ()
     if root[1] in (0, anchor):
@@ -447,8 +447,8 @@ def score_false_dependency_chain(
         return False, iterations, best
     iterations += 1
     frames = [_uncut_false_dependency_writers(root, uses, incoming, cuts)]
-    path = []
-    active = set()
+    path = [root] if include_root else []
+    active = set(path)
     while frames:
         writer = next(frames[-1], None)
         if writer is None:
@@ -513,6 +513,28 @@ def false_dependency_components(
         if len(component) > 1:
             components.append(frozenset(component))
     return reverse, tuple(components)
+
+
+def score_false_dependency_region(
+    entry: int, resources: Iterable[tuple[int, int]], roots: Iterable[tuple[int, int]],
+    uses: Mapping[int, DependencyUse], incoming: Mapping[int, DependencyState],
+    cuts: Set[tuple[tuple[int, int], tuple[int, int]]], *, anchor: int, max_iterations: int, iterations: int = 0,
+) -> tuple[bool, int, tuple[tuple[int, int], ...]]:
+    _, components = false_dependency_components(roots, uses, incoming, cuts, anchor=anchor)
+    state = incoming[entry]
+    best = ()
+    for kind, resource in resources:
+        root = (state.stack if kind else state.registers)[resource].position
+        for component in components:
+            if root in component:
+                complete, iterations, path = score_false_dependency_chain(root, uses, incoming, component, cuts,
+                                                                           anchor=anchor, max_iterations=max_iterations,
+                                                                           iterations=iterations, include_root=True)
+                if len(path) > len(best):
+                    best = path
+                if not complete:
+                    return False, iterations, best
+    return True, iterations, best
 
 
 def scalar_merge_source(opcode: str) -> LaneRange | None:
