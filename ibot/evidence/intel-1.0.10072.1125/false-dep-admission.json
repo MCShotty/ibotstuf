@@ -1,0 +1,123 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "function_profile_and_instruction_scan": {
+      "start_rva": 3632864,
+      "end_rva": 3633386,
+      "sha256": "b9cf849c4f8375f90d90fceeb63037bb86815067fda5a2f7efeb0df7bc491197",
+      "instructions": 134
+    },
+    "reject_owned_block_path": {
+      "start_rva": 3633824,
+      "end_rva": 3633837,
+      "sha256": "3f9c3ac8e1805f081c79a0473e63d96d7cf50c8d50278dcebcc5aea3b4f03cf5",
+      "instructions": 3
+    },
+    "release_provisional_call_map": {
+      "start_rva": 3636780,
+      "end_rva": 3636956,
+      "sha256": "75cc633a32d8ea7e06b6ec5248e9f928ef8b8c543cc7d58e15d95ec3e2c9455d",
+      "instructions": 47
+    },
+    "check_direct_call_form": {
+      "start_rva": 3631776,
+      "end_rva": 3631928,
+      "sha256": "13048aebff422ed2d5b814f59a6c68484b11827dd784a942528746ab6c706491",
+      "instructions": 43
+    },
+    "return_call_check": {
+      "start_rva": 3632830,
+      "end_rva": 3632860,
+      "sha256": "b97c5dafae686958eb9f0e2162ff1fd1400b796f7d99c9e9ed527bd0c13f0531",
+      "instructions": 8
+    },
+    "initialize_empty_call_map": {
+      "start_rva": 3586624,
+      "end_rva": 3586664,
+      "sha256": "2adf50cca77ae96d70edba2d25645598e26ca23fff2e2e2d3357af396e0497f1",
+      "instructions": 14
+    },
+    "check_pass_dispatch_call_site": {
+      "start_rva": 3582384,
+      "end_rva": 3582397,
+      "sha256": "2a52b7e562ed6a4f7967375a3c3acca71c569b9dff2ecb2bf37334620bed7339",
+      "instructions": 3
+    },
+    "x86_call_classifier": {
+      "start_rva": 3776816,
+      "end_rva": 3776885,
+      "sha256": "332f228cb5d3c818e6f2a4389c466a9a1cf86832f907afbd28601f70e36d8158",
+      "instructions": 24
+    },
+    "x86_return_classifier": {
+      "start_rva": 3776896,
+      "end_rva": 3776907,
+      "sha256": "9f1ddbd2c83b74a3d56850a025b0d94922d8286769b5d3cecdb11f49266302c9",
+      "instructions": 3
+    },
+    "descriptor_call_test": {
+      "start_rva": 2995888,
+      "end_rva": 2995915,
+      "sha256": "70fa78203774273aa25e4d93c8a5f5ff32c3a8432ec4f26e540429951c094409",
+      "instructions": 9
+    },
+    "descriptor_return_test": {
+      "start_rva": 2995920,
+      "end_rva": 2995947,
+      "sha256": "52d7abc3130067d692b4fd63e973fab1e27f306dd77c2807681b96b2923117d3",
+      "instructions": 9
+    },
+    "check_tail_call_annotations": {
+      "start_rva": 3204208,
+      "end_rva": 3204407,
+      "sha256": "346feb70e06c9ac2397bdc83ac85b40b395f31ae3959fd98366f06b8943dcc7a",
+      "instructions": 68
+    },
+    "min_execution_count_initializer": {
+      "start_rva": 2172923,
+      "end_rva": 2172997,
+      "sha256": "aa73b11291afc55a4abb862394f6eb8efec77057483dd7b28e20fa63f156e17b",
+      "instructions": 11
+    },
+    "min_chain_reduction_initializer": {
+      "start_rva": 2173211,
+      "end_rva": 2173285,
+      "sha256": "bf2ddb545cd51d40a576e46814d46aaae7bc579b4c1fdd1365b865b3ddfc3838",
+      "instructions": 11
+    },
+    "max_iterations_initializer": {
+      "start_rva": 2173771,
+      "end_rva": 2173845,
+      "sha256": "87e6e29d269f2d4c9065d1ad0fed6bad927524ea953390c46b14b79278abb1ad",
+      "instructions": 11
+    },
+    "no_register_recovery_initializer": {
+      "start_rva": 2174056,
+      "end_rva": 2174127,
+      "sha256": "8b3adacee47cb85811dac820fa8af2090f5b3389cd28b1bc86019a7e161bb0c1",
+      "instructions": 11
+    }
+  },
+  "options": {
+    "false-dep-break-min-exec-count-threshold": 10000,
+    "false-dep-break-min-chain-length-reduction threshold": 15,
+    "false-dep-break-max-iterations": 65536,
+    "false-dep-break-no-recover": false
+  },
+  "synthetic_inputs": [
+    "function nesting, block ownership and profile counts",
+    "decoded instructions and symbolic call outcomes",
+    "graph construction boundary and standard runtime services"
+  ],
+  "comparison": {
+    "trees": 1728,
+    "function_visits": 4608,
+    "passed_profile": 1776,
+    "admitted_to_graph": 1203,
+    "failed_code_scan": 573,
+    "native_instruction_checks": 2425,
+    "symbol_resolution_handoffs": 166,
+    "child_profile_failures": 1056,
+    "result_sha256": "d48cb23e8e874d40b92793c85371abe3387e86322123500d3d1d1de922b5f827"
+  }
+}

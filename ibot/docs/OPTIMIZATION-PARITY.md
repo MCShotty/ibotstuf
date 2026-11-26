@@ -2123,6 +2123,27 @@ dominance, and cached liveness. The replay starts with an admitted
 region and uses Intel's default memory-address conversion.
 [Integrated native conversion audit receipt](../evidence/intel-1.0.10072.1125/mispredict-integrated.json)
 
+## Reconstruction 91 · False-dependency admission
+
+The false-dependency breaker defaults to 10,000 function executions,
+15 for the minimum chain-length reduction, and 65,536 maximum
+iterations. Register recovery is enabled. The worker visits child
+functions first and considers the parent only when every child's first
+block has a count of zero and the parent meets its execution threshold.
+
+The instruction scan checks blocks assigned to the current function.
+It rejects an unknown block count, a return, a tail-call annotation, or
+a call that fails validation. In a nonzero-count block, a call needs
+exactly one symbol operand before annotations. A zero-count block skips
+that call-form check. The replay supplies the result at the later
+symbol-resolution boundary.
+
+The native replay matched 4,608 function visits over 1,728 trees. Of
+1,776 visits that passed the profile gate, 1,203 reached dependency graph
+construction. The fixtures supply block ownership, decoded instructions,
+and profile counts.
+[False-dependency admission model](../reference/false_dependencies.py) · [Native admission audit receipt](../evidence/intel-1.0.10072.1125/false-dep-admission.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the
