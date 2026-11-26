@@ -2234,6 +2234,27 @@ alias queries, read and write collectors, and lane tests. It checked
 and the call and fused-branch boundaries.
 [Recovery position model](../reference/false_dependencies.py) · [Native recovery scan audit receipt](../evidence/intel-1.0.10072.1125/false-dep-recovery-scan.json)
 
+## Reconstruction 97 · Resolving callees and collecting their exits
+
+On a block with a nonzero count, Intel resolves the call's plain symbol
+reference and requires the callee's primary entry. A missing symbol,
+secondary entry, or callee already recorded in the provisional map
+rejects the call. The worker also requires equal bounds at `+0x18`
+and `+0x20` in the object referenced by the callee's `+0xA8` field.
+The zero-count shortcut bypasses these checks and adds no record.
+
+The worker examines each callee block's last non-pseudo instruction.
+It records returns with their block and instruction, rejects an empty
+or pseudo-only block and a tail call, and requires a nonzero jump table
+annotation on an indirect branch. A block without a return and with
+zero successors enters a separate exit set. Intel stores both sets
+alongside the caller block and call instruction on success.
+
+The native replay matched 352 fixtures, including four recorded return
+sites and three recorded exits without a return. It exercised the
+original lookup, exit classifiers, map insertion, and rejection cleanup.
+[Callee admission model](../reference/false_dependencies.py) · [Native callee admission audit receipt](../evidence/intel-1.0.10072.1125/false-dep-callee-admission.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the

@@ -2,6 +2,7 @@
 
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
+from enum import Enum
 from typing import NamedTuple
 
 from .x86_shortening import ANNOTATION_MARKER, IMMEDIATE, Instruction
@@ -39,6 +40,13 @@ class LaneDefinition(NamedTuple):
     copy: bool
 
 
+class CalleeExit(Enum):
+    RETURN = "return"
+    NON_RETURNING = "non_returning"
+    INTERNAL = "internal"
+    REJECT = "reject"
+
+
 def false_dependency_profile_eligible(count: int, child_entry_counts: Iterable[int],
                                       options: FalseDependencyOptions = DEFAULT_OPTIONS) -> bool:
     return count >= options.min_execution_count and all(value == 0 for value in child_entry_counts)
@@ -58,6 +66,21 @@ def false_dependency_call_form(row: Instruction, block_count: int) -> tuple[bool
             break
     direct = count == 1 and row.operands[0][0] == SYMBOL
     return direct, direct
+
+
+def false_dependency_callee_entry(ordinal: int | None, already_known: bool, has_auxiliary_range: bool) -> bool:
+    return ordinal == 0 and not already_known and not has_auxiliary_range
+
+
+def false_dependency_callee_exit(successors: int, *, has_instruction: bool, returns: bool, tail_call: bool,
+                                 indirect_branch: bool, jump_table_address: int) -> CalleeExit:
+    if not has_instruction:
+        return CalleeExit.REJECT
+    if returns:
+        return CalleeExit.RETURN
+    if tail_call or (indirect_branch and not jump_table_address):
+        return CalleeExit.REJECT
+    return CalleeExit.INTERNAL if successors else CalleeExit.NON_RETURNING
 
 
 def scalar_merge_source(opcode: str) -> LaneRange | None:
