@@ -3518,9 +3518,33 @@ two paths. A source `ADD64ri8` with immediate 64 became an encoded
 
 Across 67 distinct instruction inputs, the replay compared 217
 sibling edits and 62 preheader edits. It disassembled all 31 distinct
-changed instructions plus the two integrated ADDs. The final
-register liveness stage remains open.
+changed instructions plus the two integrated ADDs.
 [Scalar path adjustment receipt](../evidence/intel-1.0.10072.1125/revector-scalar-path.json)
+
+## Reconstruction 166 · Upper lanes and the completed loop worker
+
+The final stage gathers registers read by the widened block, including
+aliases and implicit reads. It keeps only registers present in every
+instruction's live-in mask, then retains XMM0 through XMM15 and YMM0
+through YMM15. The two native register-class masks matched all 388
+register IDs.
+
+Intel collects definitions up the dominator chain, scanning backwards
+within each block and stopping before its first instruction. After
+finding a definition, it removes that register's aliases from the
+remaining search. It then looks for the closest dominator containing
+a call or an overlapping definition before its final instruction.
+It places the lane instructions after the last nonbranch instruction
+found in its backward scan. The tested jumps follow the inserted
+sequence.
+
+The 56 cases matched 30 selected definitions and 42 emitted lane
+instructions. The integrated replay ran the native loop worker
+through selection, widening, sibling edits, lane insertion, and its
+successful return. The worker incremented its processed-loop count.
+This replay supplies the dominator tree and per-instruction liveness.
+The function-level traversal and full image replay remain open.
+[Upper-lane initialization receipt](../evidence/intel-1.0.10072.1125/revector-lanes.json)
 
 ## Rebuild order
 

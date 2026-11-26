@@ -128,7 +128,7 @@ class RevectorAdmissionProbe(RevectorBlockProbe):
         self.heap_cursor, self.allocations = self.heap_base, {}
         self.stages, self.visits, self.selected_dominator = [], [], None
         self.parents = parents
-        context, self.owner, state = (self.reserve(size) for size in (0x480, 0x500, 0x48))
+        context, self.owner, self.state = (self.reserve(size) for size in (0x480, 0x500, 0x48))
         self.put(context + 0x3E8, "Q", BUILDER)
         self.put(self.owner + 0xA0, "Q", context)
         self.blocks = tuple(self.reserve(0xD0) for _ in bodies)
@@ -146,14 +146,13 @@ class RevectorAdmissionProbe(RevectorBlockProbe):
             self.put(rva, "B" if name.endswith("-alo") else "I", default)
 
         self.put(self.stack_pointer, "Q", RETURN)
-        for register, value in ((UC_X86_REG_RSP, self.stack_pointer), (UC_X86_REG_RCX, state),
+        for register, value in ((UC_X86_REG_RSP, self.stack_pointer), (UC_X86_REG_RCX, self.state),
                                 (UC_X86_REG_RDX, loop), (UC_X86_REG_R8, context)):
             self.machine.reg_write(register, value)
         self.machine.emu_start(REVECTOR, RETURN, count=300_000)
         stop = self.machine.reg_read(UC_X86_REG_RIP)
         assert stop in (RETURN, self.stop_stage)
-        if stop == RETURN:
-            assert self.machine.reg_read(UC_X86_REG_RAX) & 0xFF == 0
+        self.status = self.machine.reg_read(UC_X86_REG_RAX) & 0xFF if stop == RETURN else None
         return tuple(self.read_block_code(block) for block in self.blocks)
 
 
@@ -224,6 +223,7 @@ def compare(image):
                      for block, body in enumerate((*preheaders_by_block, vector, (scalar,))))
         expected, stages, visits, selected = expected_replay(probe, rows, common, has_store)
         output = probe.replay(rows, parents, spare)
+        assert probe.status == (None if LATE_REWRITE in stages else 0)
         assert (output, probe.stages, probe.visits, probe.selected_dominator) == (expected, stages, visits, selected), (
             relation, label, bounds, spare, probe.stages, stages, output, expected, probe.visits, visits)
         totals.update(loop_cases=1, reached_pairing=RE_PAIR in stages, block_rewrite_calls=WIDEN_VECTOR_BLOCK in stages,
