@@ -3312,6 +3312,29 @@ opcodes. It supplies the empty clone block and stops before edge wiring
 and selector emission.
 [Non-temporal store audit receipt](../evidence/intel-1.0.10072.1125/ntstore.json)
 
+## Reconstruction 158 · Non-temporal loop guard and fallback
+
+The original loop worker inserts the fallback after the loop, copies
+its instructions, and wires its self-edge and exit. It assigns ten
+percent of the recorded loop and backedge counts to the fallback. It
+splits the preheader edge 90/10 and clears the misses on the new or
+rescaled edges. The original loop keeps its block and outgoing counts.
+
+The emitted preheader uses `TEST reg, 31`. After branch repair, the
+tested layout falls through to the non-temporal loop on zero and jumps
+to the fallback otherwise. The encoder used `RAX` when the selected
+operand was `XMM0` and `RCX` when it was `YMM1`. The original stores
+keep their bases and displacements. In the two-base fixture, a
+32-byte-aligned `RCX` passes the guard and leaves the 256-bit store at
+`[RCX - 16]` misaligned.
+
+The 70 CFG replays include native fallback allocation, adoption, and
+branch repair. The encoder and fixup worker matched 100 non-temporal
+stores and 280 branches. Another 140 runs executed the emitted guard
+to the selected block. The fixtures supply the decoded loops and layout
+offsets. Loop discovery and Windows image emission remain open.
+[Non-temporal loop audit receipt](../evidence/intel-1.0.10072.1125/ntstore-loop.json)
+
 ## Rebuild order
 
 1. **Extend the inliner replay.** Check cascade visits to calls inside
