@@ -151,7 +151,7 @@ class InlineMultiblockProbe(NativeInlineBlocks, InlineCloneProbe):
         super().__init__(image)
         self.install_native_blocks(image)
 
-    def multiblock(self, *, mode, tail, host_quality, callee_quality, count, entry):
+    def multiblock(self, *, mode, tail, host_quality, callee_quality, count, entry, entry_backedge=False):
         self.heap_cursor, self.allocations = self.heap_base, {}
         self.locked, self.new_labels = False, []
         self.context, self.mc_context, caller, callee, pass_state, result, registry, expressions, asm_info = (
@@ -179,11 +179,16 @@ class InlineMultiblockProbe(NativeInlineBlocks, InlineCloneProbe):
 
         branch = Row("JCC_1", 0x301, ((SYMBOL, expression(callee_labels[1])), (IMMEDIATE, 5)))
         self.write_block_code(callee_first, (CALLEE_NOP, branch), 0)
-        self.write_block_code(true_block, EXIT_BODY, 0)
+        true_code = EXIT_BODY
+        if entry_backedge:
+            true_code = (EXIT_BODY[0], Row("JMP_4", 0x308, ((SYMBOL, expression(callee_labels[0])),)))
+        self.write_block_code(true_block, true_code, 0)
         self.write_block_code(false_block, (EXIT_BODY[-1],), 0)
         self.write_block_code(callee_blocks[3], (CALLEE_NOP,), 0)
         self.add_edge(callee_first, true_block, 13, 3)
         self.add_edge(callee_first, false_block, UNKNOWN_COUNT, 2)
+        if entry_backedge:
+            self.add_edge(true_block, callee_first, 16, 7)
         callee_before = self.describe_graph(callee_blocks, ())
         call = Row("JMP_4" if tail else "CALL64pcrel32", 0x200, ((SYMBOL, expression(callee_labels[0])),))
         if tail:

@@ -3234,6 +3234,21 @@ The cases varied the caller's transfer kind, Count, cascade, tail
 admission, and traversal order on a three-function chain.
 [Original inliner pass audit receipt](../evidence/intel-1.0.10072.1125/inline-pass.json)
 
+## Reconstruction 154 · Cloning a callee with an entry backedge
+
+When a callee edge returned to its entry and the call followed a
+caller instruction, the original worker split the caller at the
+call. The prefix kept its own block and flowed into the new entry
+clone. The copied loop branch and its CFG edge targeted that clone.
+When the call also had a suffix, Intel split again to create a
+separate continuation. The returning arm reached the continuation and
+the looping arm kept its backedge.
+
+All 144 graphs matched, including 468 new blocks, 684 final edges,
+and 36 separate continuation splits. The replay checked the returned
+cursor, remapped branch operands, registered blocks, and profile words.
+[Native entry-backedge clone audit receipt](../evidence/intel-1.0.10072.1125/inline-entry-backedge.json)
+
 ## Rebuild order
 
 1. **Extend the inliner replay.** Check the clone paths for secondary
