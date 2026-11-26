@@ -2852,6 +2852,22 @@ and supplied the function predicate, profile preparation, and split
 worker callbacks. It also verified the Linux kernel reserved-space error.
 [Scheduler model](../reference/function_splitting.py) · [Native scheduler audit receipt](../evidence/intel-1.0.10072.1125/split-scheduler.json)
 
+## Reconstruction 133 · Bridging exception handlers across fragments
+
+When a call and its landing pad occupy different fragments, Intel creates
+one bridge per calling fragment and landing-pad label. The bridge takes
+the caller's fragment and the landing pad's execution count and CFI state.
+It has one normal successor, the original landing pad. Intel
+redirects the call's handler label to the bridge and preserves its action
+value. Calls to the same handler from the same fragment share the bridge.
+
+The original worker matched 320 cases, 704 bridges, and 1,152 call
+redirects. It installed the fragment order, updated CFG predecessors, and
+used the x86 branch repair to jump from each bridge to its handler. The
+replay supplies decoded instructions, the landing-pad map, and temporary
+labels. It verifies the decoded graph before PE exception table emission.
+[Bridge placement model](../reference/function_splitting.py) · [Native exception bridge audit receipt](../evidence/intel-1.0.10072.1125/split-exception-bridges.json) · [LLVM BOLT trampoline source](https://github.com/llvm/llvm-project/blob/llvmorg-18.1.8/bolt/lib/Passes/SplitFunctions.cpp#L928-L991)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the

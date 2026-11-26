@@ -45,6 +45,23 @@ def cold_split_fragments(counts: Sequence[int], splittable: Sequence[bool], exis
     return order_cold_split(counts, splittable, existing)[1]
 
 
+def plan_split_exception_bridges(
+    fragments: Sequence[int], handlers: Sequence[Sequence[int | None]],
+) -> tuple[tuple[tuple[int, int], ...], tuple[tuple[int | None, ...], ...]]:
+    """Assign a bridge for each distinct (caller fragment, handler) pair that crosses a fragment."""
+    bridges: dict[tuple[int, int], int] = {}
+    redirects = []
+    for fragment, targets in zip(fragments, handlers, strict=True):
+        row = []
+        for handler in targets:
+            if handler is None or fragments[handler] == fragment:
+                row.append(handler)
+            else:
+                row.append(bridges.setdefault((fragment, handler), len(fragments) + len(bridges)))
+        redirects.append(tuple(row))
+    return tuple(bridges), tuple(redirects)
+
+
 def order_cold_split(
     counts: Sequence[int], splittable: Sequence[bool], existing: Sequence[int], *, sort_from: int | None = None,
 ) -> tuple[tuple[int, ...], tuple[int, ...]]:

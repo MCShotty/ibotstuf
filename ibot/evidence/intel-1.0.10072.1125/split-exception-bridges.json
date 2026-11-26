@@ -1,0 +1,168 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "build_cross_fragment_exception_bridges": {
+      "start_rva": 3648176,
+      "end_rva": 3649916,
+      "sha256": "9c5e5238b6526884e71289328212f333d91e097f894a418f715c67da21597e4e",
+      "instructions": 414
+    },
+    "initialize_exception_bridge_map": {
+      "start_rva": 3668496,
+      "end_rva": 3668711,
+      "sha256": "5887896f8fd7f349c9ee94252656b1b07a20bfb95e722b4e3357a08af320b8e0",
+      "instructions": 67
+    },
+    "find_exception_bridge": {
+      "start_rva": 3670112,
+      "end_rva": 3670456,
+      "sha256": "cba52d226dc1e65ba889560c80c9bcd71e748c050b2634b80195bcca7996e9c3",
+      "instructions": 81
+    },
+    "hash_exception_bridge_key": {
+      "start_rva": 2879952,
+      "end_rva": 2880154,
+      "sha256": "099d45421ce0f5e06d4528fcda209cd8d0d139e53073cf8379c594b3d127c2b7",
+      "instructions": 58
+    },
+    "grow_exception_bridge_map": {
+      "start_rva": 3668240,
+      "end_rva": 3668495,
+      "sha256": "c7c266a9a39eb1af760c56727f38bca2102cb11b472ebac585ebc99a4f8a4075",
+      "instructions": 73
+    },
+    "move_exception_bridge_entries": {
+      "start_rva": 3667712,
+      "end_rva": 3668235,
+      "sha256": "1004ce2471d47d98fc50d2d29ea618a5c7699af8a5655bfe07d9ebc99e57f940",
+      "instructions": 116
+    },
+    "read_exception_handler_annotation": {
+      "start_rva": 3204416,
+      "end_rva": 3204735,
+      "sha256": "6fe7d8dfd1589a74a1052e617c8e4d394ed1c9c518ab365f8830b51bc4aead36",
+      "instructions": 101
+    },
+    "write_exception_handler_annotation": {
+      "start_rva": 3204832,
+      "end_rva": 3204941,
+      "sha256": "9e0b46cb58ccf83be3d7ee55199011469451c785ad9fbe38a43ca98183950918",
+      "instructions": 32
+    },
+    "is_call_with_exception_handler": {
+      "start_rva": 3776992,
+      "end_rva": 3777069,
+      "sha256": "1b914c3c2fe772d5a6f3a8e78b2f57cab197d3984a3623e48233867286c8301c",
+      "instructions": 25
+    },
+    "set_typed_operand_annotation": {
+      "start_rva": 1518592,
+      "end_rva": 1519334,
+      "sha256": "0d1163fc2bdeb3152084799d422ef6b4ebf754c1e768395c9a50b1972177bd3e",
+      "instructions": 188
+    },
+    "find_or_insert_function_label": {
+      "start_rva": 2697936,
+      "end_rva": 2698157,
+      "sha256": "de2b8f577c8a7ea460aceaf07fb686a0c108b9b52a488d6a65cc169017692354",
+      "instructions": 63
+    },
+    "find_function_label_bucket": {
+      "start_rva": 2617392,
+      "end_rva": 2617632,
+      "sha256": "8c616d698272839318d8b10eae9d65b9e24585fcaa421913921d4e96f3ecaae5",
+      "instructions": 82
+    },
+    "push_owned_block": {
+      "start_rva": 3107904,
+      "end_rva": 3107974,
+      "sha256": "10549ea7087825c6ceb88228cce47400db3f8fd4055cfd69d3c970b674e9b697",
+      "instructions": 21
+    },
+    "append_block_to_layout": {
+      "start_rva": 2895520,
+      "end_rva": 2895633,
+      "sha256": "d979457c3ace8d985cbafb31732d328049e0d97d15ae963da2d15e21912daaa4",
+      "instructions": 32
+    },
+    "append_cfg_successor": {
+      "start_rva": 2901776,
+      "end_rva": 2902003,
+      "sha256": "2e7593bd221a15bd717731556cf5ceac14c6716be8d2a7b294cde85bfcca483a",
+      "instructions": 60
+    },
+    "update_owned_block_ordinals": {
+      "start_rva": 2723680,
+      "end_rva": 2723762,
+      "sha256": "b23bc6d68e3b3756aead4bdc7cbba6e69cbc2b6a080599f685e15627f5c8f9ce",
+      "instructions": 23
+    },
+    "stable_insertion_sort": {
+      "start_rva": 3669440,
+      "end_rva": 3669664,
+      "sha256": "cd8665e1c1419f933e331499618432e987cabbb37b2b6fc4e37367096f7dddc9",
+      "instructions": 62
+    },
+    "is_call_or_tail_call": {
+      "start_rva": 3776816,
+      "end_rva": 3776885,
+      "sha256": "332f228cb5d3c818e6f2a4389c466a9a1cf86832f907afbd28601f70e36d8158",
+      "instructions": 24
+    },
+    "has_tail_call_annotation": {
+      "start_rva": 3204208,
+      "end_rva": 3204407,
+      "sha256": "346feb70e06c9ac2397bdc83ac85b40b395f31ae3959fd98366f06b8943dcc7a",
+      "instructions": 68
+    },
+    "is_native_call": {
+      "start_rva": 2995888,
+      "end_rva": 2995915,
+      "sha256": "70fa78203774273aa25e4d93c8a5f5ff32c3a8432ec4f26e540429951c094409",
+      "instructions": 9
+    },
+    "check_stack_cookie": {
+      "start_rva": 3910416,
+      "end_rva": 3910446,
+      "sha256": "95daa3808728ed13163a8a5a044dff4472916c65275f2b7c1e720b6a2eff2d3f",
+      "instructions": 8
+    }
+  },
+  "methods": [
+    [
+      28986768,
+      224,
+      3776816
+    ],
+    [
+      28986768,
+      1472,
+      3776992
+    ],
+    [
+      26223880,
+      56,
+      2995888
+    ]
+  ],
+  "label_prefix": "BB",
+  "native_receipts": [
+    "split-exception-layout.json",
+    "split-branch-sizing.json"
+  ],
+  "synthetic_inputs": [
+    "decoded x86 graph, fragment IDs and exception annotations",
+    "temporary label factory",
+    "runtime allocation, uncontended locks and copying"
+  ],
+  "comparison": {
+    "cases": 320,
+    "created_bridges": 704,
+    "redirected_calls": 1152,
+    "reused_bridges": 448,
+    "same_fragment_calls": 608,
+    "null_handlers": 320,
+    "unknown_handler_counts": 176,
+    "result_sha256": "44bfffb231f9aca37174146f6876548f85841b4124800e8527349527167ff0cc"
+  }
+}
