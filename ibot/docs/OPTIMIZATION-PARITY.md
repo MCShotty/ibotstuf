@@ -2834,6 +2834,24 @@ needed more than 512 temporary pointers, Intel attempted heap allocation.
 The replay also matched the original stack-buffer fallback in six cases.
 [Function order model](../reference/function_splitting.py) · [Native function enumeration audit receipt](../evidence/intel-1.0.10072.1125/split-function-order.json)
 
+## Reconstruction 132 · Scheduling the split strategies
+
+The original scheduler selects among `cold`, `profile2`, `random2`,
+`randomN`, and `all`. Mode 1 runs baseline measurement before building
+the call index when the context enables profile-guided layout. Otherwise
+it selects the cold worker. Both mode 1 paths force full fragment sorting
+and enable the warm section. The two random modes force serial execution
+and initialize their generator from the configured seed.
+
+The native dispatcher runs eligible functions in address order. When
+threading is enabled, it partitions work by owned block count and uses
+one unit per function if the 32-bit total is zero. The replay matched
+1,440 strategy and context combinations, including 288 batch submissions
+and 528 calls to the split worker. It ran each submitted range inline
+and supplied the function predicate, profile preparation, and split
+worker callbacks. It also verified the Linux kernel reserved-space error.
+[Scheduler model](../reference/function_splitting.py) · [Native scheduler audit receipt](../evidence/intel-1.0.10072.1125/split-scheduler.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the

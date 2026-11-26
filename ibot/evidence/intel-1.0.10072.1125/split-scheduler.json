@@ -1,0 +1,132 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "split_scheduler": {
+      "start_rva": 3651376,
+      "end_rva": 3652801,
+      "sha256": "0d96405d20b4f1dd71b5b7ae1a1ba3cd448aeea7b127c1ecd3f3c45662f4a826",
+      "instructions": 356
+    },
+    "calculate_and_dispatch_function_batches": {
+      "start_rva": 3279056,
+      "end_rva": 3280167,
+      "sha256": "b62d1b993b53f5a85814d05f1841b897d733f798731d904197a1bdc78c411b6b",
+      "instructions": 299
+    },
+    "calculate_function_weight": {
+      "start_rva": 3280176,
+      "end_rva": 3280322,
+      "sha256": "8650369c083e8497046f1a0463b613171993c5f793d41c98b67d35ff01f0bdf2",
+      "instructions": 51
+    },
+    "sum_function_weights": {
+      "start_rva": 3280336,
+      "end_rva": 3280717,
+      "sha256": "6bab490c191d5e861cfef8a66bd5be9ed9e4e401e84058770360c6677ed5a7aa",
+      "instructions": 94
+    },
+    "run_function_range": {
+      "start_rva": 3280720,
+      "end_rva": 3281151,
+      "sha256": "2db57fc629decd2a363ad31f51b9e81fe83273451d9e326ce382b39b4c1a0ee3",
+      "instructions": 111
+    },
+    "initialize_split_callback": {
+      "start_rva": 3670688,
+      "end_rva": 3670710,
+      "sha256": "f3ae3e30297a90f7a72319c5d7a4e418b34c898c2d407f511f6ae9da0a48cb47",
+      "instructions": 6
+    },
+    "invoke_split_callback": {
+      "start_rva": 3670768,
+      "end_rva": 3670784,
+      "sha256": "6b050a560b2411ad2a70da83f4c93ed501fa812f58c587d25ce5561d70ad2fc8",
+      "instructions": 4
+    },
+    "split_skip_predicate": {
+      "start_rva": 3352256,
+      "end_rva": 3352279,
+      "sha256": "843a7268ec49ec603b0c47ad0e5528668b2d850ae33f8bfff639bc88d80e647f",
+      "instructions": 8
+    },
+    "release_skip_callback": {
+      "start_rva": 2675152,
+      "end_rva": 2675167,
+      "sha256": "ed809d08821d1d5ae20f7985001013ceb4e5ba702013a1aec49e0ca4a54132c3",
+      "instructions": 5
+    },
+    "release_split_callback": {
+      "start_rva": 2675888,
+      "end_rva": 2675903,
+      "sha256": "dbdd72e6ca669a5869e52814367518545fdcdef01b7dcafd48400697d970ad60",
+      "instructions": 5
+    },
+    "release_cold_or_all_strategy": {
+      "start_rva": 2682176,
+      "end_rva": 2682209,
+      "sha256": "5a7b37f500967e0ea199b22e1540e669ae55cadec9e485223836ed09e1260db4",
+      "instructions": 11
+    },
+    "release_random_strategy": {
+      "start_rva": 2789936,
+      "end_rva": 2789969,
+      "sha256": "f28b0b512761ff775bafbb664c4abad316f30954428c392a2f3e8fca05a54693",
+      "instructions": 11
+    },
+    "release_profile_strategy": {
+      "start_rva": 3666032,
+      "end_rva": 3666163,
+      "sha256": "9ee10cd6abe4cc93310af0d577823d2cbf66b543ce874c27cf2b29743421567b",
+      "instructions": 34
+    },
+    "release_partial_profile_strategy": {
+      "start_rva": 3667584,
+      "end_rva": 3667709,
+      "sha256": "a8a5a03420026348385cd75cd9f745b904d0ad98c33560f4c1d8e391f691b0df",
+      "instructions": 32
+    },
+    "release_call_index": {
+      "start_rva": 3653392,
+      "end_rva": 3653578,
+      "sha256": "1077cbf6fffef43ad27e9add7c78f6b5304d2037bf440cb88fd959298cb7c59b",
+      "instructions": 56
+    },
+    "release_event_name": {
+      "start_rva": 2571344,
+      "end_rva": 2571432,
+      "sha256": "6abef307d3d8b9288adc9c17bf2a915514384eeaa7d46d8fdbe39fe3cdb50efb",
+      "instructions": 24
+    },
+    "kernel_diagnostic_stream": {
+      "start_rva": 2960032,
+      "end_rva": 2960040,
+      "sha256": "ae4c23fb37ce181f11ef2e3eaf4bac498572cd06fa1783bb0bbcfe0fe93a1407",
+      "instructions": 2
+    }
+  },
+  "strategy_tables": {
+    "cold": 28764848,
+    "profile2": 28764880,
+    "random2": 28764912,
+    "randomN": 28764944,
+    "all": 28764976
+  },
+  "synthetic_inputs": [
+    "function tree and parent pass eligibility",
+    "profile preparation and per-function split workers",
+    "thread pool submissions replayed inline",
+    "options, logging and runtime allocation"
+  ],
+  "comparison": {
+    "cases": 1440,
+    "skipped": 912,
+    "kernel_errors": 240,
+    "prepared_profiles": 48,
+    "forced_serial": 96,
+    "serial_ranges": 160,
+    "parallel_batches": 288,
+    "warm_modes": 96,
+    "scheduled_functions": 528,
+    "result_sha256": "e0e0f17d4e6d8c74d7954213f87d5860d28d0c99280e5e3cbc5493303c810c95"
+  }
+}

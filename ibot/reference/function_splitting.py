@@ -15,6 +15,32 @@ def cold_split_profile_eligible(samples: int, quality: float, block_counts: Sequ
     return samples != UNKNOWN_COUNT and quality == 1.0 and UNKNOWN_COUNT not in block_counts and any(block_counts)
 
 
+def select_split_strategy(enabled: bool, mode: int, profile_layout: bool) -> str | None:
+    if not enabled or (profile_layout and mode != 1):
+        return None
+    if mode == 1:
+        return "profile2" if profile_layout else "cold"
+    return {0: "cold", 2: "random2", 3: "randomN", 4: "all"}[mode]
+
+
+def partition_split_work(weights: Sequence[int], threads: int, batches_per_thread: int) -> tuple[tuple[int, int], ...]:
+    """Return worker ranges in function address order, including the final submission."""
+    mask32 = 0xFFFFFFFF
+    total = sum(weights) & mask32
+    if total == 0:
+        weights = (1,) * len(weights)
+        total = len(weights)
+    target = max(1, total // ((threads * batches_per_thread) & mask32))
+    batches = []
+    start, weight = 0, 0
+    for end, function_weight in enumerate(weights, 1):
+        weight = (weight + function_weight) & mask32
+        if weight >= target:
+            batches.append((start, end))
+            start, weight = end, 0
+    return tuple(batches + [(start, len(weights))])
+
+
 def cold_split_fragments(counts: Sequence[int], splittable: Sequence[bool], existing: Sequence[int]) -> tuple[int, ...]:
     return order_cold_split(counts, splittable, existing)[1]
 
