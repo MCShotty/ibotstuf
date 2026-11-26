@@ -2422,6 +2422,27 @@ iteration limit. The fixtures supply decoded graphs, initial resource
 entries, admitted call records, and stack references.
 [Dependency worklist model](../reference/false_dependencies.py) · [Native dependency worklist audit receipt](../evidence/intel-1.0.10072.1125/false-dep-dependency-flow.json)
 
+## Reconstruction 108 · Finding reads that cross the region entry
+
+The chain collector checks the outgoing block marker at the region
+entry's last instruction. It then examines normalized register reads
+and recorded stack loads in owned blocks with a nonzero execution
+count. Each read is paired with its incoming direct definition. An
+absent definition, the initial anchor, or a strictly earlier writer
+in the same block ends the search for that read.
+
+Intel records a remaining read in the entry block directly. For a
+read elsewhere, it follows the outgoing markers at the ends of blocks
+until it reaches the entry, the writer's block, or a missing marker.
+Both the read and each marker visit consume the iteration budget.
+The result groups unique reader positions by register or stack offset.
+
+The original DLL matched 1,512 read walks and 60 full collector
+runs. The collector returned 63 reader positions, including 15 stack
+loads. The walks exercise cycles, repeated reads, and budget boundaries.
+The fixtures supply incoming definitions and outgoing block markers.
+[Chain read model](../reference/false_dependencies.py) · [Native chain read audit receipt](../evidence/intel-1.0.10072.1125/false-dep-chain-uses.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the

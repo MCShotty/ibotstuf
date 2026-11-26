@@ -120,6 +120,12 @@ class DependencyFlowPoint(NamedTuple):
     written_stack: frozenset[int]
 
 
+class DependencyUse(NamedTuple):
+    position: tuple[int, int]
+    registers: tuple[int, ...] = ()
+    stack_load: int | None = None
+
+
 class CalleeExit(Enum):
     RETURN = "return"
     NON_RETURNING = "non_returning"
@@ -362,6 +368,59 @@ def solve_false_dependency_dataflow(
             states[instruction] = incoming, outgoing
             pending.extend(point.successors)
     return not pending, iterations, states
+
+
+def false_dependency_chain_use(
+    writer: tuple[int, int], reader: tuple[int, int], marker: int,
+    exit_markers: Mapping[int, int], entry_block: int, initial_block: int, anchor: int,
+    iterations: int, limit: int,
+) -> tuple[bool, int, bool]:
+    if iterations >= limit:
+        return False, iterations, False
+    iterations += 1
+    if writer[1] in (0, anchor) or (writer[0] == reader[0] and writer[1] < reader[1]):
+        return True, iterations, False
+    if reader[0] == entry_block:
+        return True, iterations, True
+    while iterations < limit:
+        iterations += 1
+        if marker in (0, initial_block, writer[0]) or marker not in exit_markers:
+            return True, iterations, False
+        if marker == entry_block:
+            return True, iterations, True
+        marker = exit_markers[marker]
+    return False, iterations, False
+
+
+def collect_false_dependency_uses(
+    uses: Iterable[DependencyUse], incoming: Mapping[int, DependencyState], block_counts: Mapping[int, int],
+    exit_markers: Mapping[int, int], eligible_markers: Set[int], *, entry_block: int,
+    initial_block: int, anchor: int, max_iterations: int,
+) -> tuple[bool, int, dict[tuple[int, int], set[tuple[int, int]]]]:
+    chains: dict[tuple[int, int], set[tuple[int, int]]] = {}
+    if entry_block not in exit_markers or exit_markers[entry_block] not in eligible_markers:
+        return False, 0, chains
+    iterations = 0
+    for use in uses:
+        block, instruction = use.position
+        if not block_counts[block] or instruction not in incoming:
+            continue
+        state = incoming[instruction]
+        inputs = [(0, register) for register in use.registers if register in state.registers]
+        stack_load = use.stack_load
+        if stack_load is not None and stack_load in state.stack:
+            inputs.append((1, stack_load))
+        for kind, resource in inputs:
+            definition = (state.stack if kind else state.registers)[resource]
+            complete, iterations, recorded = false_dependency_chain_use(
+                definition.position, use.position, state.block, exit_markers, entry_block,
+                initial_block, anchor, iterations, max_iterations,
+            )
+            if not complete:
+                return False, iterations, chains
+            if recorded:
+                chains.setdefault((kind, resource), set()).add(use.position)
+    return True, iterations, chains
 
 
 def scalar_merge_source(opcode: str) -> LaneRange | None:
