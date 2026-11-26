@@ -20,7 +20,7 @@ from .audit_intel_false_dep_callee_admission import LOCK as LOCK_SYMBOLS, UNLOCK
 from .audit_intel_icp_index_vector import SYMBOL
 from .audit_intel_icp_method_pairing import put_address_tree
 from .audit_intel_pass_dispatch import REFERENCE_SHA256, observe_instruction_ranges
-from .audit_intel_split_branch_sizing import EMIT_CONTEXT, EXPRESSIONS, BranchSplitProbe
+from .audit_intel_split_branch_sizing import EMIT_CONTEXT, BranchSplitProbe
 from .audit_intel_split_fragment_emission import ALIGN_BLOCKS
 from .audit_intel_split_function_order import NativeFunctionEnumeration
 from .audit_intel_split_pipeline import CONTEXT, expected_measurement
@@ -99,7 +99,6 @@ class ProfilePreparationProbe(NativeFunctionEnumeration, BranchSplitProbe):
         assert uc.reg_read(UC_X86_REG_RCX) == CONTEXT and uc.reg_read(UC_X86_REG_R9) & 0xFF == 1
         self.measuring_function = uc.reg_read(UC_X86_REG_R8)
         self.pending_result = uc.reg_read(UC_X86_REG_RDX)
-        self.put(EMIT_CONTEXT + 0xE8, "2Q", EXPRESSIONS, EXPRESSIONS + 0x2000)
         self.relocations = []
 
     def record_measurement(self, uc, address, size, data):
@@ -137,6 +136,8 @@ class ProfilePreparationProbe(NativeFunctionEnumeration, BranchSplitProbe):
         self.machine.mem_write(STRATEGY, bytes(0x98))
         self.put(STRATEGY + 8, "Q", CONTEXT)
         self.put(ALIGN_BLOCKS, "B", align)
+        expressions = self.reserve(0x10000)
+        self.put(EMIT_CONTEXT + 0xE8, "2Q", expressions, expressions + 0x10000)
         indices = self.prepare_function_table(functions)
         args = ((UC_X86_REG_RCX, STRATEGY),)
         self.call(BASELINE, args, count=2_000_000)

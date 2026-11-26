@@ -2967,6 +2967,20 @@ supplies the original address tree, decoded instructions, symbol
 associations, profile fields, and assembler services.
 [Native cache-directed preparation audit receipt](../evidence/intel-1.0.10072.1125/split-profile-preparation.json)
 
+## Reconstruction 140 · Running cut selection on the native caches
+
+The cache-directed evaluator now uses baseline sizes, layout positions,
+and call links built by Intel from the decoded functions. The trials
+include real x86 fallthrough repair and branch widening. The scorer reads
+both the intra-function edge profiles and the decoded call index.
+
+All 684 trial measurements and scores matched across 180 cases. Intel
+skipped 72 cuts at edges favored by the sampled flow and assigned a score
+of zero to 36 layouts that grew the hot region. The selection produced
+warm blocks in 48 cases. The replay covers the selected fragment labels
+before the outer worker installs and checks the final layout.
+[Native cache-directed selection audit receipt](../evidence/intel-1.0.10072.1125/split-profile-selection.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the
