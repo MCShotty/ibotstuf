@@ -2560,6 +2560,22 @@ layout, and masks spanning multiple words. It runs the native analysis
 constructor, worklist, and annotation writer.
 [Postdominator model](../reference/false_dependencies.py) · [Native postdominator audit receipt](../evidence/intel-1.0.10072.1125/false-dep-postdominators.json)
 
+## Reconstruction 116 · Rewriting a dependency cycle through a callee
+
+The original DLL resolves the call and computes the instruction
+postdominators before constructing the region. A nested call on a
+path guaranteed to exit without returning can be pruned with that
+path. A nested call on a retained path rejects the region. The analysis
+removes its annotations after pruning and leaves the operand marker.
+
+In the admitted cases, the cycle crosses the caller conversion, the
+callee multiply, and the return path to the next iteration. Intel
+replaces the merge source with XMM15 and inserts the restore before
+the call when recovery is enabled. The integrated replay matched 32
+cases, with 16 native postdominator runs, 12 rewrites, and six restores.
+The fixtures supply the decoded CFG and the symbol mapping.
+[Native callee pipeline audit receipt](../evidence/intel-1.0.10072.1125/false-dep-callee-pipeline.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the

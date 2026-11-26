@@ -121,9 +121,9 @@ class CalleeGraphProbe(RegionGraphProbe):
             self.put_instruction(terminals[block], storage, self.opcodes[row.opcode], row.flags, row.location, operands)
         return terminals
 
-    def construct_callee(self, graph, rows, counts, masks, resolved):
+    def construct_callee(self, graph, rows, counts, masks, resolved, *, no_recovery=False, spare=2):
         root, callees = (0, 1), tuple(range(2, len(graph)))
-        self.prepare_region(graph, rows, counts, root, DEFAULT_OPTIONS.min_execution_count, False, 2)
+        self.prepare_region(graph, rows, counts, root, DEFAULT_OPTIONS.min_execution_count, no_recovery, spare)
         self.put(ADMISSION, "Q", SYMBOL_CONTEXT)
         self.put(REGION + 0x28, "Q", BLOCK_LIST + len(root) * 8)
         self.seed_symbols(resolved, False, False)
@@ -142,7 +142,8 @@ class CalleeGraphProbe(RegionGraphProbe):
             return None
         owned = self.block_set(state + 8)
         markers = self.block_set(state + 0x20)
-        callsite = self.storage[block_pointer(0)]
+        call_index = next(i for i, name in enumerate(graph[0].instructions) if rows[name].opcode == "CALL64pcrel32")
+        callsite = self.storage[block_pointer(0)] + 32 * call_index
         expected_callees = int(bool(counts[0]))
         table, length, deleted, capacity = self.get(state + 0x38, "Q3I")
         callee_rows = [row for i in range(capacity) if self.get(row := table + 72 * i, "Q")[0] not in EMPTY_KEYS]
