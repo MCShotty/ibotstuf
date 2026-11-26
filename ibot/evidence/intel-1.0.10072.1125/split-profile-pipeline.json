@@ -1,0 +1,26 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "comparison": {
+    "cases": 216,
+    "trials": 936,
+    "scored_cuts": 936,
+    "grown_trials": 396,
+    "winning_cuts_before_limit": 64,
+    "positive_winners": 96,
+    "assignments_with_warm_blocks": 28,
+    "weighted_calling_functions": 144,
+    "result_sha256": "ea35ae11db0ab663ce0031a72cce77b138c1935b4d129513c5b14cc980cb3070"
+  },
+  "native_receipts": [
+    "split-profile-cut.json",
+    "split-profile-measurement.json",
+    "split-profile-callers.json",
+    "split-profile-outgoing.json"
+  ],
+  "synthetic_inputs": [
+    "decoded block layout and per-block profile counts",
+    "caller and callee links and initial caches",
+    "assembler context and section factories",
+    "runtime power and allocation"
+  ]
+}

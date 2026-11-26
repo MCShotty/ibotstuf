@@ -2770,6 +2770,21 @@ range. It supplies the outgoing links, trial caller offsets, and cached
 callee addresses and orders.
 [Outgoing call score model](../reference/function_splitting.py) · [Native outgoing-call audit receipt](../evidence/intel-1.0.10072.1125/split-profile-outgoing.json)
 
+## Reconstruction 128 · Running the profile-guided selection pipeline
+
+The original evaluator now collects incoming calls, measures each
+trial through the x86 assembler, adjusts the resulting block ranges,
+scores the outgoing and incoming calls, and assigns fragment IDs.
+The replay supplies decoded blocks, the input call graph, and the
+original layout caches. It exercises fixed-width block contents.
+
+Across 216 cases, the original DLL matched all 936 measurements and
+candidate scores. The winning cut preceded the existing boundary in
+64 cases, and 28 assignments included blocks in the warm category.
+The replay also checked that all 396 measured size increases received
+a score of zero.
+[Native profile-guided pipeline audit receipt](../evidence/intel-1.0.10072.1125/split-profile-pipeline.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the

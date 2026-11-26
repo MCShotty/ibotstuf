@@ -90,6 +90,8 @@ def observe(path, image):
 
 
 class SplitMeasurementProbe(FragmentEmissionProbe, ColdSplitProbe):
+    maximum_measurements = 2
+
     def __init__(self, image):
         super().__init__(image)
         map_ranges(self.machine, image, tuple(RANGES.values()), UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
@@ -130,7 +132,7 @@ class SplitMeasurementProbe(FragmentEmissionProbe, ColdSplitProbe):
 
     def measure(self, uc, address, size, data):
         assert uc.reg_read(UC_X86_REG_RCX) == CONTEXT and uc.reg_read(UC_X86_REG_R8) == FUNCTION
-        assert uc.reg_read(UC_X86_REG_R9) & 0xFF == 1 and self.measurements < 2
+        assert uc.reg_read(UC_X86_REG_R9) & 0xFF == 1 and self.measurements < self.maximum_measurements
         if not self.measurements:
             self.emitted = []
             blocks, count = self.get(FUNCTION + 0x3E0, "QI")

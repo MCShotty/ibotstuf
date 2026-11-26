@@ -81,15 +81,19 @@ class ProfileTrialProbe(SplitMeasurementProbe):
         self.section_names.append(section)
         uc.reg_write(UC_X86_REG_RAX, self.new_section())
 
-    def trial(self, decoded, previous, original, cut, warm_start, align):
+    def prepare_trial_layout(self, decoded, counts, previous, warm_start, align):
         self.heap_cursor, self.allocations = self.heap_base, {}
         self.measurements, self.section_names = 0, []
         self.rows = decoded
         self.put(ALIGN_BLOCKS, "B", align)
         self.put(STRATEGY + 0x18, "Q", warm_start)
-        blocks = self.prepare_function((80,) * len(decoded), (True,) * len(decoded), previous, 80, 1.0)
+        blocks = self.prepare_function(counts, (True,) * len(decoded), previous, 80, 1.0)
         for block in blocks:
             self.put(block + 0x68, "Q", FUNCTION)
+        return blocks
+
+    def trial(self, decoded, previous, original, cut, warm_start, align):
+        blocks = self.prepare_trial_layout(decoded, (80,) * len(decoded), previous, warm_start, align)
         put_profile_split_cache(self, STRATEGY + 0x38, blocks, (length for _, length in original))
         put_profile_split_cache(self, STRATEGY + 0x50, blocks, (start for start, _ in original))
         vector = self.reserve(0x10)
