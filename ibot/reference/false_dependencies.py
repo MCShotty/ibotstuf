@@ -32,6 +32,12 @@ class LaneRange(NamedTuple):
     end: int
 
 
+class LaneDefinition(NamedTuple):
+    target: LaneRange
+    sources: tuple[LaneRange, ...]
+    copy: bool
+
+
 def false_dependency_profile_eligible(count: int, child_entry_counts: Iterable[int],
                                       options: FalseDependencyOptions = DEFAULT_OPTIONS) -> bool:
     return count >= options.min_execution_count and all(value == 0 for value in child_entry_counts)
@@ -71,3 +77,17 @@ def restore_vector_lanes(source: int, destination: int, begin: int, end: int,
         return None
     return Instruction("VMOVSSrr" if begin == 32 else "VMOVSDrr", 0, 0,
                        ((1, destination), (1, source), (1, destination)))
+
+
+def scalar_lane_definitions(opcode: str) -> tuple[LaneDefinition, ...] | None:
+    width = SCALAR_MERGE_WIDTHS.get(opcode)
+    if width:
+        inputs = (LaneRange(-1 if "rm" in opcode else 2, 0, 32),)
+    elif opcode in ("VMULSSrr", "VMULSSrr_Int"):
+        width, inputs = 32, (LaneRange(1, 0, 32), LaneRange(2, 0, 32))
+    elif opcode in ("VCVTTSS2SIrr", "VCVTTSS2SIrr_Int"):
+        return (LaneDefinition(LaneRange(0, 0, 32), (LaneRange(1, 0, 32),), False),)
+    else:
+        return None
+    return (LaneDefinition(LaneRange(0, 0, width), inputs, False),
+            LaneDefinition(LaneRange(0, width, 128), (LaneRange(1, width, 128),), True))

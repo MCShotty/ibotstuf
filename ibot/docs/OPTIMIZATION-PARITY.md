@@ -2161,6 +2161,21 @@ upper-lane source. The native replay checked all 19,817 opcodes,
 restores, including cases where the source and destination were equal.
 [Scalar merge model](../reference/false_dependencies.py) · [Native scalar merge audit receipt](../evidence/intel-1.0.10072.1125/false-dep-scalar-merge.json)
 
+## Reconstruction 93 · Lane dependencies used by register recovery
+
+The x86 recovery query supplies lane definitions for 12 opcodes. The
+eight scalar integer-to-float forms compute the low destination lane
+from a 32-bit register or memory source and copy the upper lane from
+operand 1. The two `VMULSS` forms use both scalar inputs for the low
+lane and copy the upper lane from operand 1. The two `VCVTTSS2SI` forms
+define only the low 32 bits from operand 1.
+
+The native replay matched all 19,817 opcode queries. It verified 22
+definitions, 24 source ranges, and 10 upper-lane copy ranges. This is
+the table the recovery worker uses when it decides how a subsequent
+instruction depends on a rewritten merge source.
+[Lane dependency model](../reference/false_dependencies.py) · [Native lane dependency audit receipt](../evidence/intel-1.0.10072.1125/false-dep-lane-effects.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the
