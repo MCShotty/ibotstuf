@@ -3197,6 +3197,27 @@ supplied a call graph and used the original size estimates, profile
 updates, candidate refresh, and scheduling.
 [Interprocedural inliner audit receipt](../evidence/intel-1.0.10072.1125/inline-interprocedural.json)
 
+## Reconstruction 152 · Building the inliner's call graph
+
+The original graph builder discovered functions from the address tree
+and appended a callee when its first resolved call appeared. It scanned
+the physical layout for calls and used owned instructions for the
+function's byte size. Direct calls supplied a symbol and the block
+Count. An indirect call could instead supply targets and counts from
+`CallProfile`. Repeated calls accumulated in one arc and kept the
+first adjacency position.
+
+The inliner selects all fragments, permits self arcs, and uses unit
+weights for eligible targets, including zero or unknown Counts. The
+weighted control used known Counts and assigned one to unknown
+Counts. Both paths accumulated call offsets using the native x86
+instruction sizes.
+
+All 144 graphs matched, including 432 nodes and 324 arcs. The replay
+compared node discovery order, both adjacency lists, sizes, weights,
+and weighted offsets.
+[Native inliner call graph audit receipt](../evidence/intel-1.0.10072.1125/inline-call-graph.json)
+
 ## Rebuild order
 
 1. **Extend the inliner replay.** Check the remaining clone paths for

@@ -145,7 +145,7 @@ class InlinePipelineProbe(NativeInlineClone, InlineTraversalProbe):
         assert returned == summary and eligible == 1
         return size, bool(tail_only)
 
-    def prepare_pipeline(self, names, cascade):
+    def initialize_inliner(self, names, cascade):
         self.heap_cursor, self.allocations = self.heap_base, {}
         self.locked, self.pops, self.visits, self.clones = False, [], [], []
         self.context, pass_state, summary, self.temp_label = (self.reserve(n) for n in (0x480, 0x170, 16, 0x28))
@@ -158,6 +158,10 @@ class InlinePipelineProbe(NativeInlineClone, InlineTraversalProbe):
         for flag, value in ((NON_LEAF, 0), (ALLOW_TAIL, 1), (IGNORE_TRAMPOLINES, 1), (CASCADE, int(cascade))):
             self.put(flag, "B", value)
         self.write_annotation_dictionary(names)
+        return pass_state, summary
+
+    def prepare_pipeline(self, names, cascade):
+        pass_state, summary = self.initialize_inliner(names, cascade)
         self.functions = tuple(self.reserve(0x500) for _ in range(3))
         symbols = write_profile_call_symbols(self, self.context, self.functions, (0, 1, 2))
         return pass_state, summary, symbols
