@@ -2804,6 +2804,23 @@ order, and empty preallocated caches. It exercised alignment, exception
 prefixes, and wraparound of the 64-bit counters.
 [Baseline layout model](../reference/function_splitting.py) · [Native baseline measurement audit receipt](../evidence/intel-1.0.10072.1125/split-profile-baseline.json)
 
+## Reconstruction 130 · Finding call edges for split scoring
+
+Intel visits sampled blocks in each eligible function's owned block
+order. The x86 classifier accepts direct calls and annotated tail calls.
+For each plain symbol operand that resolves to a function with a layout,
+the worker looks up the first owned block in its baseline order cache.
+It appends the caller block to that entry's incoming list and the entry
+to the caller's outgoing list. Each instruction appends its own row,
+including calls that resolve to the same entry through different symbols.
+
+The original worker matched all 240 cases and 1,756 call edges, including
+592 tail calls and 980 repeated edges. The replay exercised native list
+allocation and growth. It supplied the function enumeration, symbol
+associations, and baseline orders. In 40 cases with a sampled caller
+block missing from the cache, native indexing inserted order zero.
+[Call index model](../reference/function_splitting.py) · [Native call index audit receipt](../evidence/intel-1.0.10072.1125/split-profile-call-graph.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the

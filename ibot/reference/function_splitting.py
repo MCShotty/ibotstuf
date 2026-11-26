@@ -1,11 +1,14 @@
 """Reference rules for Intel's x86 hot and cold function splitting."""
 
 from bisect import bisect_right
-from collections.abc import Sequence
+from collections.abc import Hashable, Mapping, Sequence
 from math import pow
-from typing import NamedTuple
+from typing import NamedTuple, TypeVar
 
 from .control_flow import UNKNOWN_COUNT
+
+
+BlockId = TypeVar("BlockId", bound=Hashable)
 
 
 def cold_split_profile_eligible(samples: int, quality: float, block_counts: Sequence[int]) -> bool:
@@ -208,6 +211,23 @@ def profile_split_block_cache(
         if fragment == 0:
             hot_base = (hot_base + size) & UNKNOWN_COUNT
     return tuple(records), first_order, hot_base
+
+
+def index_profile_split_calls(
+    block_orders: Mapping[BlockId, int], block_count: int, calls: Sequence[tuple[BlockId, int, Sequence[BlockId]]],
+) -> tuple[tuple[tuple[BlockId, ...], ...], tuple[tuple[BlockId, ...], ...]]:
+    """Index resolved call entries by caller and callee block order."""
+    incoming: list[list[BlockId]] = [[] for _ in range(block_count)]
+    outgoing: list[list[BlockId]] = [[] for _ in range(block_count)]
+    orders = dict(block_orders)
+    for caller, count, entries in calls:
+        if count in (0, UNKNOWN_COUNT):
+            continue
+        for entry in entries:
+            if entry in orders:
+                incoming[orders[entry]].append(caller)
+                outgoing[orders.setdefault(caller, 0)].append(entry)
+    return tuple(map(tuple, incoming)), tuple(map(tuple, outgoing))
 
 
 def rebase_profile_trial(
