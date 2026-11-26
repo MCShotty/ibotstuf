@@ -1,4 +1,4 @@
-"""Reference rules for Intel's default cold-block splitting strategy."""
+"""Reference rules for Intel's x86 hot and cold function splitting."""
 
 from collections.abc import Sequence
 
@@ -28,6 +28,23 @@ def cold_split_size_improves(original_hot: int, proposed_hot: int, alignment: in
     aligned_before = (before * alignment) & UNKNOWN_COUNT
     required = (after * alignment + threshold) & UNKNOWN_COUNT
     return aligned_before > required
+
+
+def fragment_emission_offsets(
+    blocks: Sequence[tuple[int, int, int]], *, align: bool, prefix_size: int = 0,
+) -> tuple[int, tuple[int, ...]]:
+    """Return fragment size and label positions from encoded block sizes and alignment limits."""
+    positions = []
+    offset = prefix_size
+    for size, alignment, maximum_padding in blocks:
+        if align and alignment > 1:
+            boundary = 1 << (alignment.bit_length() - 1)
+            padding = (-offset) % boundary
+            if padding <= (maximum_padding or boundary):
+                offset += padding
+        positions.append(offset)
+        offset += size
+    return offset, tuple(positions)
 
 
 def measure_function_fragments(

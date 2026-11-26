@@ -2610,6 +2610,27 @@ and cleared their cached bindings at the end of measurement. The
 fixtures supply finalized section and symbol offsets.
 [Fragment measurement model](../reference/function_splitting.py) · [Native split measurement audit receipt](../evidence/intel-1.0.10072.1125/split-size-accounting.json)
 
+## Reconstruction 119 · Emitting x86 fragments for measurement
+
+The measurement path binds each block label after any requested
+alignment and skips instructions marked pseudo in the x86 descriptor.
+It streams ordinary instructions through the x86 ELF object streamer
+and Intel's original encoder. If a fragment's first block has an
+exception successor or is a landing pad, the emitter writes an `INT3`
+byte before the first block label. That byte contributes to fragment size.
+
+Either block-alignment option enables the alignment request. The
+streamer uses the highest set bit of the requested alignment and defaults
+a zero padding limit to that boundary. The assembler omits padding when
+the required gap exceeds the limit.
+
+The native emitter and section layout matched 84 cases with 132
+fragments, 264 block labels, and 1,836 emitted bytes. The replay covered
+72 exception prefixes and 18 suppressed alignment gaps. It supplies
+decoded instructions and initialized assembler state and compares
+fixed-width instructions through their original x86 encoding.
+[Fragment offset model](../reference/function_splitting.py) · [Native fragment emission audit receipt](../evidence/intel-1.0.10072.1125/split-fragment-emission.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the

@@ -137,23 +137,27 @@ def observe_sites(path, image):
     return dict(ranges=ranges, mapped=mapped, methods=sites, frontend_triple=triple)
 
 
+def initialize_encoder(probe, image):
+    probe.machine.mem_map(EMIT_DATA, 0x1000, UC_PROT_READ | UC_PROT_WRITE)
+    map_ranges(probe.machine, image, EMITTER_CODE.values(), UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
+    slots = [(table + slot, table + slot + 8) for table, slot, _ in METHODS.values()]
+    map_ranges(probe.machine, image, (*BACKEND_DATA.values(), *slots), UC_PROT_READ, reuse_pages=True)
+    for start, end in SHARED_PAGES.values():
+        probe.machine.mem_write(start, read_rva(image, start, end - start))
+    for table, slot, rva in METHODS.values():
+        probe.put(table + slot, "Q", rva)
+    probe.put(ENCODER, "QQQ", ENCODER_VTABLE, MC_INFO, EMIT_CONTEXT)
+    probe.put(EMIT_CONTEXT + 0xC0, "Q", REGISTER_INFO)
+    probe.put(REGISTER_INFO + 0x60, "Q", REGISTER_ENCODINGS)
+    probe.put(BACKEND, "Q", BACKEND_VTABLE)
+    probe.put(EXPRESSION, "B7xQQ", 2, STORE_LOCATION, SYMBOL_RECORD)
+    probe.put(TARGET_VALUE, "QQQ", SYMBOL_RECORD, 0, 0)
+
+
 class EmissionProbe(ShorteningProbe):
     def __init__(self, image):
         super().__init__(image)
-        self.machine.mem_map(EMIT_DATA, 0x1000, UC_PROT_READ | UC_PROT_WRITE)
-        map_ranges(self.machine, image, EMITTER_CODE.values(), UC_PROT_READ | UC_PROT_EXEC)
-        slots = [(table + slot, table + slot + 8) for table, slot, _ in METHODS.values()]
-        map_ranges(self.machine, image, (*BACKEND_DATA.values(), *slots), UC_PROT_READ)
-        for start, end in SHARED_PAGES.values():
-            self.machine.mem_write(start, read_rva(image, start, end - start))
-        for table, slot, rva in METHODS.values():
-            self.put(table + slot, "Q", rva)
-        self.put(ENCODER, "QQQ", ENCODER_VTABLE, MC_INFO, EMIT_CONTEXT)
-        self.put(EMIT_CONTEXT + 0xC0, "Q", REGISTER_INFO)
-        self.put(REGISTER_INFO + 0x60, "Q", REGISTER_ENCODINGS)
-        self.put(BACKEND, "Q", BACKEND_VTABLE)
-        self.put(EXPRESSION, "B7xQQ", 2, STORE_LOCATION, SYMBOL_RECORD)
-        self.put(TARGET_VALUE, "QQQ", SYMBOL_RECORD, 0, 0)
+        initialize_encoder(self, image)
 
     def invoke(self, method, receiver, registers=(), *, count=512):
         table, slot, _ = METHODS[method]
