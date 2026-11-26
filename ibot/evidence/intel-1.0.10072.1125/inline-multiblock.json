@@ -1,0 +1,314 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "create_block_in_function": {
+      "start_rva": 2907600,
+      "end_rva": 2908087,
+      "sha256": "2178d30320bef97964d92cb9b1cd714bfa99f601e397072b5db46a2aa52831b7",
+      "instructions": 104
+    },
+    "split_caller_block": {
+      "start_rva": 2904736,
+      "end_rva": 2905566,
+      "sha256": "d5d7bee8686a15f12f88ee53e20c9a6e8d26012d378ce93052e49146f5099fd8",
+      "instructions": 222
+    },
+    "take_continuation_edge": {
+      "start_rva": 2902400,
+      "end_rva": 2902591,
+      "sha256": "47a716148f0fd6d801a841c451910ae00db8a8311330db47a7a6a378533830ce",
+      "instructions": 55
+    },
+    "retarget_copied_branch": {
+      "start_rva": 3859392,
+      "end_rva": 3859448,
+      "sha256": "71b01b977ee07f7b1a45b0c4fde15b4e14024844510e2dbcf380b9486a75573b",
+      "instructions": 17
+    },
+    "test_cfi_instruction": {
+      "start_rva": 3777344,
+      "end_rva": 3777351,
+      "sha256": "fb2f6fc2222a799f821561c7ffafb734a76798b02e376c40110ffe86269f3b62",
+      "instructions": 3
+    },
+    "test_exit_without_return": {
+      "start_rva": 3793184,
+      "end_rva": 3793194,
+      "sha256": "505418ca2c38acc89ec92cffa21c94d315810b121d3861b7dac4ce1ca35e9185",
+      "instructions": 3
+    },
+    "find_or_insert_function_label": {
+      "start_rva": 2697936,
+      "end_rva": 2698157,
+      "sha256": "de2b8f577c8a7ea460aceaf07fb686a0c108b9b52a488d6a65cc169017692354",
+      "instructions": 63
+    },
+    "find_function_label_bucket": {
+      "start_rva": 2617392,
+      "end_rva": 2617632,
+      "sha256": "8c616d698272839318d8b10eae9d65b9e24585fcaa421913921d4e96f3ecaae5",
+      "instructions": 82
+    },
+    "append_block_to_layout": {
+      "start_rva": 2895520,
+      "end_rva": 2895633,
+      "sha256": "d979457c3ace8d985cbafb31732d328049e0d97d15ae963da2d15e21912daaa4",
+      "instructions": 32
+    },
+    "append_cfg_successor": {
+      "start_rva": 2901776,
+      "end_rva": 2902003,
+      "sha256": "2e7593bd221a15bd717731556cf5ceac14c6716be8d2a7b294cde85bfcca483a",
+      "instructions": 60
+    },
+    "push_owned_block": {
+      "start_rva": 3107904,
+      "end_rva": 3107974,
+      "sha256": "10549ea7087825c6ceb88228cce47400db3f8fd4055cfd69d3c970b674e9b697",
+      "instructions": 21
+    },
+    "move_successors": {
+      "start_rva": 2902256,
+      "end_rva": 2902400,
+      "sha256": "a8b5cb86b3cc4caf9ed2dbcaad08c41d0561fe459f2cb1c34933d87e5ffe4dd6",
+      "instructions": 36
+    },
+    "clear_successors": {
+      "start_rva": 2902592,
+      "end_rva": 2903088,
+      "sha256": "322b4019e6bd67d29ca5b0636f31075db54f1a003e06a3dca46161c40569eb53",
+      "instructions": 153
+    },
+    "successor_lookup": {
+      "start_rva": 2900672,
+      "end_rva": 2900735,
+      "sha256": "b436ab34c341b7daca9377530b5c1ad31c3fc2b344026657fe42742ab481c5a6",
+      "instructions": 23
+    },
+    "scale_block_profile": {
+      "start_rva": 2904176,
+      "end_rva": 2904581,
+      "sha256": "e700f7e6c077d039a06cc559331bf920869fa5b94b3d06926b3ce181c9381c96",
+      "instructions": 119
+    },
+    "last_non_pseudo": {
+      "start_rva": 2901328,
+      "end_rva": 2901463,
+      "sha256": "5ad0df41260733e0eb44ad85e80eb237df4d2629e881ca4d09925775886e132d",
+      "instructions": 39
+    },
+    "read_branch_label": {
+      "start_rva": 3812128,
+      "end_rva": 3812255,
+      "sha256": "73430e21c12ec6ef36241ec5976bea82c485528e2dc118abeff647ed5eed808e",
+      "instructions": 49
+    }
+  },
+  "builder_methods": [
+    [
+      1144,
+      3793184
+    ],
+    [
+      1496,
+      3812128
+    ],
+    [
+      2296,
+      3777344
+    ],
+    [
+      2384,
+      3859392
+    ]
+  ],
+  "clone_worker": "inline-clone-worker.json",
+  "fixtures": [
+    "decoded caller and callee CFGs, symbol expressions, and counts",
+    "temporary MC labels",
+    "assembler storage, uncontended locks, and allocation services"
+  ],
+  "comparisons": {
+    "cases": 144,
+    "rebuilt_edges": 468,
+    "new_blocks": 324,
+    "reused_continuations": 36,
+    "split_continuations": 36,
+    "remapped_branches": 144
+  },
+  "graph_witnesses": [
+    {
+      "mode": "end",
+      "tail_call": false,
+      "cursor": [
+        0,
+        3
+      ],
+      "registered": [
+        0,
+        1,
+        2
+      ],
+      "counts": [
+        20,
+        9,
+        0
+      ],
+      "edges": [
+        [
+          [
+            1,
+            6,
+            1
+          ],
+          [
+            2,
+            18446744073709551615,
+            1
+          ]
+        ],
+        [],
+        []
+      ]
+    },
+    {
+      "mode": "end",
+      "tail_call": true,
+      "cursor": [
+        0,
+        3
+      ],
+      "registered": [
+        0,
+        1,
+        2
+      ],
+      "counts": [
+        20,
+        9,
+        0
+      ],
+      "edges": [
+        [
+          [
+            1,
+            6,
+            1
+          ],
+          [
+            2,
+            18446744073709551615,
+            1
+          ]
+        ],
+        [],
+        []
+      ]
+    },
+    {
+      "mode": "reuse",
+      "tail_call": false,
+      "cursor": [
+        1,
+        0
+      ],
+      "registered": [
+        0,
+        2,
+        3
+      ],
+      "counts": [
+        20,
+        9,
+        9,
+        0
+      ],
+      "edges": [
+        [
+          [
+            2,
+            6,
+            1
+          ],
+          [
+            3,
+            18446744073709551615,
+            1
+          ]
+        ],
+        [],
+        [
+          [
+            1,
+            9,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "mode": "split",
+      "tail_call": false,
+      "cursor": [
+        2,
+        0
+      ],
+      "registered": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "counts": [
+        20,
+        9,
+        20,
+        9,
+        0
+      ],
+      "edges": [
+        [
+          [
+            3,
+            6,
+            1
+          ],
+          [
+            4,
+            18446744073709551615,
+            1
+          ]
+        ],
+        [],
+        [
+          [
+            1,
+            8,
+            2
+          ]
+        ],
+        [
+          [
+            2,
+            9,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            0,
+            0
+          ]
+        ]
+      ]
+    }
+  ]
+}

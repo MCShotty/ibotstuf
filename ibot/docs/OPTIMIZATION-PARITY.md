@@ -3060,6 +3060,29 @@ new ordinal, and the caller's effective Count. The fixtures supply
 decoded instruction and function objects plus runtime allocation services.
 [Native single-block clone audit receipt](../evidence/intel-1.0.10072.1125/inline-clone-worker.json)
 
+## Reconstruction 145 · Multiblock clone graph and profile
+
+The original clone worker installed a conditional callee in the caller,
+created owned blocks for its two reachable arms, remapped the copied
+branch to its new label, and skipped a detached non-entry block. It used
+an existing sole successor when the call ended its block and split the
+caller when instructions followed the call. In the latter case the new
+continuation kept the caller's old outgoing edge and its profile words.
+Both forms returned the first instruction of the continuation.
+
+The worker copied original edge profiles when both functions had the
+full-profile quality value and known entry counts. With a fully profiled
+caller it scaled copied Count and Miss words by the call block Count
+divided by the callee entry Count, using zero for an unknown or zero
+denominator. Unknown edge words remained unknown. The inlined entry
+block kept the call block Count after scaling.
+
+All 144 graphs matched, including 468 final edges, 324 allocated blocks,
+144 remapped branches, and 72 reused or newly split continuations. The
+replay exercised the original block allocator, CFG edits, expression
+retargeting, and profile scaling with supplied temporary labels.
+[Native multiblock clone audit receipt](../evidence/intel-1.0.10072.1125/inline-multiblock.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the
