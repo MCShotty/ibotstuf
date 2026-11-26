@@ -3335,10 +3335,34 @@ to the selected block. The fixtures supply the decoded loops and layout
 offsets. Loop discovery and Windows image emission remain open.
 [Non-temporal loop audit receipt](../evidence/intel-1.0.10072.1125/ntstore-loop.json)
 
+## Reconstruction 159 · Cascading through cloned branches
+
+The original inliner ran from pass entry through cleanup on a caller,
+a three-block callee with a nested call, and a leaf. With caller-first
+scheduling, a tail call could copy the callee and enqueue both cloned
+arms. With cascade enabled, the worker inlined the call in the copied
+arm using that arm's scaled block count. The copied call had lost its
+original `CallProfile` annotation. The original arm retained the
+annotation until its own inline decision.
+
+Callee-first scheduling could remove the nested call before cloning
+the body. This made the body eligible for an ordinary call, which
+received a separate continuation and an incoming edge from each cloned
+return arm. A copied arm whose samples rounded to zero retained its
+call even with cascade enabled.
+
+The 192 complete pass runs matched the model's graphs, candidate
+summaries, profile changes, and diagnostic output. They produced 270
+clones, including six inline calls inside copied arms and 32 separate
+continuations.
+[Multiblock inliner audit receipt](../evidence/intel-1.0.10072.1125/inline-pass-multiblock.json)
+
 ## Rebuild order
 
-1. **Extend the inliner replay.** Check cascade visits to calls inside
-   cloned multiblock bodies through the verified pass entry.
+1. **Trace the remaining optimizer passes.** Check vectorization,
+   de-vectorization, and re-vectorization through their native entries.
+   Compare loop discovery with the decoded loops used to verify the
+   non-temporal store rewrite.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
