@@ -2937,6 +2937,21 @@ section objects, and a relocation sink. This comparison covers the
 assembler's sizing path before final PE writing.
 [Native exception assembly audit receipt](../evidence/intel-1.0.10072.1125/split-exception-assembly.json)
 
+## Reconstruction 138 · Emitting the requested x86 NOP width
+
+For x86 NOPs with a type-8 length annotation, Intel emits the low 32 bits
+of the first matching value as a byte count. A zero count emits zero
+bytes. The original x86 backend selects a maximum instruction width of
+1, 4, 7, 10, 11, or 15 bytes from the subtarget features and fills the
+requested span with the largest available patterns. Widths above ten use
+extra `0x66` prefixes. The 16-bit mode uses its own four-entry table.
+
+All 672 cases matched, including 1,344 backend requests and 25,032
+explicit padding bytes. The replay compares the actual bytes and block
+label positions. It also covers the ordinary encoding path for
+instructions outside the annotated NOP gate.
+[NOP padding model](../reference/x86_relaxation.py) · [Native annotated padding audit receipt](../evidence/intel-1.0.10072.1125/split-nop-padding.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the

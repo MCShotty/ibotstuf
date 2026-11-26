@@ -1,0 +1,89 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "route_annotated_x86_nops": {
+      "start_rva": 8269921,
+      "end_rva": 8270221,
+      "sha256": "6e9e79c9ef912bda7c50dd1741936bf77dbd9732ba7b9db58890e02f29eb45fd",
+      "instructions": 69
+    },
+    "read_explicit_nop_length": {
+      "start_rva": 3206496,
+      "end_rva": 3206642,
+      "sha256": "eac0c8f14ee919eb1935e3a79510ea66bc1a85dd05939f92636859176aaa4254",
+      "instructions": 45
+    },
+    "max_x86_nop_width": {
+      "start_rva": 7800976,
+      "end_rva": 7801061,
+      "sha256": "5e0833f878edccf10138912d6c68b282fc183c46dfc2bde5cebc886e0b57f85c",
+      "instructions": 26
+    },
+    "write_target_nop_bytes": {
+      "start_rva": 7801072,
+      "end_rva": 7801315,
+      "sha256": "02c364c4a3445255e98ae7af96fda0a3cec9f856600718aa769fc931143b868f",
+      "instructions": 67
+    },
+    "initialize_nop_stream": {
+      "start_rva": 2887792,
+      "end_rva": 2887891,
+      "sha256": "192e7d87ac344ceee7c495c4d73d5db05b4e3ca69b052297b5748b654ac3ee2f",
+      "instructions": 26
+    },
+    "append_nop_pattern": {
+      "start_rva": 2885008,
+      "end_rva": 2885267,
+      "sha256": "f811b9c4b3f027e4288b2adab6ad0566c493f51da8e0985cf7c4e06f4b98c0a9",
+      "instructions": 78
+    },
+    "append_nop_prefix": {
+      "start_rva": 2884880,
+      "end_rva": 2885003,
+      "sha256": "4c4ecb21c727036fdd872e45c2868fcb36c9a865938c2688f4f25e47bddda42c",
+      "instructions": 39
+    },
+    "append_bytes_to_stream_buffer": {
+      "start_rva": 2887936,
+      "end_rva": 2888076,
+      "sha256": "97209b5cb3296bda409b7d87031aab972c77ceb816dc913e6877ae64a0919b6a",
+      "instructions": 44
+    },
+    "append_to_nop_vector": {
+      "start_rva": 2891280,
+      "end_rva": 2891383,
+      "sha256": "fcb2f28da507543b0ce2529424af61cdd2a891229299336b57ac89e1b36e0c73",
+      "instructions": 29
+    },
+    "finish_nop_stream": {
+      "start_rva": 2883648,
+      "end_rva": 2883674,
+      "sha256": "6d97ad891cfc314fa51dd776419d2ee851af96cadb4140c2557514f47b908321",
+      "instructions": 7
+    },
+    "grow_nop_byte_vector": {
+      "start_rva": 2627040,
+      "end_rva": 2627335,
+      "sha256": "2cb603a21d460265239d0c21c43ef711b877db1210a97a74b0a9dff10922ff23",
+      "instructions": 84
+    }
+  },
+  "length_annotation_tag": 8,
+  "native_emitter": "split-fragment-emission.json",
+  "synthetic_inputs": [
+    "decoded x86 instructions and layout",
+    "architecture and subtarget feature words",
+    "assembler context, section objects and runtime services"
+  ],
+  "comparison": {
+    "cases": 672,
+    "native_padding_requests": 1344,
+    "explicit_nop_bytes": 25032,
+    "unannotated_nops": 1344,
+    "zero_width_requests": 84,
+    "truncated_lengths": 448,
+    "multi_byte_prefixes": 40,
+    "blocked_by_architecture": 224,
+    "result_sha256": "59cb6b3baefae0579421a6e59528f8ff04b769829cb4560efdc4ba8137ac8041"
+  }
+}
