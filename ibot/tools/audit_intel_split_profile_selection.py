@@ -71,7 +71,7 @@ class NativeSplitSelectionProbe(ProfilePreparationProbe):
                 self.put(source + 8, "Q", end - 32)
         return indices
 
-    def select(self, functions, target, edges, weights, align):
+    def prepare_selection(self, functions, target, edges, weights, align):
         self.target_address, self.successors = target.address, edges
         self.section_names = []
         baseline = self.prepare(functions, align)
@@ -79,6 +79,10 @@ class NativeSplitSelectionProbe(ProfilePreparationProbe):
         self.cut, self.trials, self.scores = None, [], []
         for address, value in zip((JUMP_POWER, CALL_POWER, CALL_WEIGHT), weights, strict=True):
             self.put(address, "d", value)
+        return baseline
+
+    def select(self, functions, target, edges, weights, align):
+        baseline = self.prepare_selection(functions, target, edges, weights, align)
         begin, length = self.get(self.pointer + 0x410, "QI")
         self.call(ASSIGN, ((UC_X86_REG_RCX, STRATEGY), (UC_X86_REG_RDX, begin),
                            (UC_X86_REG_R8, begin + 8 * length)), count=1_000_000)

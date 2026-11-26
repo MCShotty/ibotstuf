@@ -2981,6 +2981,24 @@ warm blocks in 48 cases. The replay covers the selected fragment labels
 before the outer worker installs and checks the final layout.
 [Native cache-directed selection audit receipt](../evidence/intel-1.0.10072.1125/split-profile-selection.json)
 
+## Reconstruction 141 · Installing the cache-directed split
+
+The per-function worker now runs with the original `cdsplit` strategy
+table and native caches. It applies the complete-profile gate, evaluates
+the cuts, sorts the selected blocks by fragment, and measures the installed
+proposal. The original size threshold decides whether to keep it.
+
+The layout installer compares the proposal against the layout left by
+the most recent trial. When the flow gate skips the final cut, that trial
+can leave a different layout in place. The replay verified 18 cases where
+the worker measured a proposal again even though its order and fragment
+IDs matched the original layout.
+
+All 216 final layout measurements matched. The worker kept 57 proposals
+and rolled back 45 across three size thresholds. The replay supplies
+decoded x86 functions, CFG profiles, and assembler services.
+[Native cache-directed installation audit receipt](../evidence/intel-1.0.10072.1125/split-profile-installation.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the
