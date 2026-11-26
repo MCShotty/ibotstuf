@@ -2,11 +2,17 @@
 
 from collections.abc import Iterable
 from dataclasses import dataclass
+from typing import NamedTuple
 
 from .x86_shortening import ANNOTATION_MARKER, IMMEDIATE, Instruction
 
 
 SYMBOL = 5
+SCALAR_MERGE_WIDTHS = {
+    f"VCVTSI2S{kind}{form}": width
+    for kind, width in (("D", 64), ("S", 32))
+    for form in ("rm", "rm_Int", "rr", "rr_Int")
+}
 
 
 @dataclass(frozen=True)
@@ -18,6 +24,12 @@ class FalseDependencyOptions:
 
 
 DEFAULT_OPTIONS = FalseDependencyOptions()
+
+
+class LaneRange(NamedTuple):
+    operand: int
+    begin: int
+    end: int
 
 
 def false_dependency_profile_eligible(count: int, child_entry_counts: Iterable[int],
@@ -39,3 +51,23 @@ def false_dependency_call_form(row: Instruction, block_count: int) -> tuple[bool
             break
     direct = count == 1 and row.operands[0][0] == SYMBOL
     return direct, direct
+
+
+def scalar_merge_source(opcode: str) -> LaneRange | None:
+    width = SCALAR_MERGE_WIDTHS.get(opcode)
+    return LaneRange(1, width, 128) if width else None
+
+
+def replace_scalar_merge_source(row: Instruction, lanes: LaneRange, xmm15: int) -> Instruction | None:
+    if scalar_merge_source(row.opcode) != lanes:
+        return None
+    kind, _ = row.operands[1]
+    return row._replace(operands=(row.operands[0], (kind, xmm15), *row.operands[2:]))
+
+
+def restore_vector_lanes(source: int, destination: int, begin: int, end: int,
+                         legacy_xmm: frozenset[int]) -> Instruction | None:
+    if source not in legacy_xmm or destination not in legacy_xmm or begin not in (32, 64) or end != 128:
+        return None
+    return Instruction("VMOVSSrr" if begin == 32 else "VMOVSDrr", 0, 0,
+                       ((1, destination), (1, source), (1, destination)))

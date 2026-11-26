@@ -2144,6 +2144,23 @@ construction. The fixtures supply block ownership, decoded instructions,
 and profile counts.
 [False-dependency admission model](../reference/false_dependencies.py) · [Native admission audit receipt](../evidence/intel-1.0.10072.1125/false-dep-admission.json)
 
+## Reconstruction 92 · Scalar conversion merge source and lane restore
+
+Intel's x86 builder recognizes eight legacy-width `VCVTSI2SD` and
+`VCVTSI2SS` forms. It reports operand 1 and the range from bit 64 or
+32 through the end of the 128-bit register. When it receives that exact
+range, it replaces the merge source with XMM15 and keeps the rest of
+the instruction. The dependency analysis decides when to request the
+replacement.
+
+The restore builder accepts XMM0 through XMM15 for both registers. For
+the upper lane ranges it emits `VMOVSSrr` or `VMOVSDrr` with the
+destination as the low-lane source and the requested source as the
+upper-lane source. The native replay checked all 19,817 opcodes,
+136 replacements, and 2,645 restore requests. It matched 512 emitted
+restores, including cases where the source and destination were equal.
+[Scalar merge model](../reference/false_dependencies.py) · [Native scalar merge audit receipt](../evidence/intel-1.0.10072.1125/false-dep-scalar-merge.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the
