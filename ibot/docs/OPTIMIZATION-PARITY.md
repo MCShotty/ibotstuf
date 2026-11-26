@@ -3357,6 +3357,33 @@ clones, including six inline calls inside copied arms and 32 separate
 continuations.
 [Multiblock inliner audit receipt](../evidence/intel-1.0.10072.1125/inline-pass-multiblock.json)
 
+## Reconstruction 160 · Vector loop-pair selection
+
+Both late vector passes require two leaf loops and start with a 30,000
+sample threshold. De-vectorization allows up to 40 parent blocks by
+default and requires each child to contain one block. On the tested
+path it selects a vector block with zero samples and pairs it with a
+sampled sibling. Re-vectorization allows up to 11 parent blocks and
+100 instructions in its selected vector block. It requires exactly one
+vector candidate and checks that its count reaches the threshold and
+equals or exceeds the first other block's count.
+
+Both passes normally look for arithmetic in the same opcode family
+across the pair. Intel classified `VADDPSYrr` and `VADDSSrr` in the same
+family. Scalar `SS` and `SD` forms fail the vector instruction check.
+The re-vectorization filter separately excludes `VPXORYrr`.
+
+Both scans compare each full 64-bit count against a 32-bit running
+value and truncate the new value after a larger count. One replay
+admitted a re-vectorization pair when `2^32` preceded `30,000` in
+the parent block vector. Reversing those counts failed the threshold.
+
+All 3,963 cases matched, including 13 de-vectorization pairs, 81
+re-vectorization pairs, and one overlong vector block. The replay runs
+the original opcode classifiers and stops before dominance analysis
+and lowering.
+[Vector loop-pair audit receipt](../evidence/intel-1.0.10072.1125/vector-pairs.json)
+
 ## Rebuild order
 
 1. **Trace the remaining optimizer passes.** Check vectorization,
