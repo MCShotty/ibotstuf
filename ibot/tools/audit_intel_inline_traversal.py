@@ -143,7 +143,7 @@ class InlineTraversalProbe(IndexVectorProbe):
             if not any(start <= address <= end for start, end, _ in self.machine.mem_regions()):
                 self.machine.mem_map(address & -0x1000, 0x1000, UC_PROT_READ | UC_PROT_EXEC)
             self.machine.mem_write(address, b"\xc3")
-            self.machine.hook_add(UC_HOOK_CODE, callback, begin=address, end=address)
+            self.service_hooks[address] = self.machine.hook_add(UC_HOOK_CODE, callback, begin=address, end=address)
         for address, callback in ((POP, self.pop), (VISIT, self.visit)):
             self.machine.hook_add(UC_HOOK_CODE, callback, begin=address, end=address)
         self.opcodes = {self.opcode_name(i): i for i in range(OPCODE_COUNT)}

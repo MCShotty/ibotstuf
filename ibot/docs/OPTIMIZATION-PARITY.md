@@ -3083,14 +3083,30 @@ replay exercised the original block allocator, CFG edits, expression
 retargeting, and profile scaling with supplied temporary labels.
 [Native multiblock clone audit receipt](../evidence/intel-1.0.10072.1125/inline-multiblock.json)
 
+## Reconstruction 146 · Original inliner with live clones and annotations
+
+The per-function worker ran with its original call-size estimator,
+annotation name lookup, clone constructor, heap, and candidate refresh.
+Each candidate started with the summary produced by the original DLL.
+After visiting the caller, the worker recomputed its size and tail-only
+status from the modified instructions. A present zero Count took
+precedence over a nonzero CallProfile. When Count was absent, the worker
+summed the CallProfile entries it resolved through the annotation table.
+
+All 448 cases matched, including 784 clone operations and 5,844
+instruction visits. A tied block layout could change the clone sequence
+from 4, 15, 22 to 22, 4, 15 on these fixtures. The replay checked the
+whole caller, each callee's remaining Count, the refreshed candidate, and
+the four inliner statistics. It used single-block callees and fixture
+symbol, annotation, and candidate tables.
+[Native inliner pipeline audit receipt](../evidence/intel-1.0.10072.1125/inline-pipeline.json)
+
 ## Rebuild order
 
-1. **Recover CALL traversal.** Combine the emitted blocks with the
-   verified CFG repair, heap, and
-   clone cursor rules. Vary NOP path
-   length, edge order, and profile counts independently. The surviving
-   checkpoint 380 vector provides a historical constraint. Its raw input
-   graph is missing.
+1. **Connect early CFG changes to inlining.** Replay the NOP pass and early
+   normalization before inliner scheduling. Vary NOP path length, edge
+   order, and profile counts independently. The checkpoint 380 sequence
+   remains a historical constraint while its raw input graph is missing.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

@@ -89,21 +89,27 @@ class Code(NamedTuple):
     expected: InlineInstruction
 
 
+def install_native_candidate_worker(probe, image):
+    page = NON_LEAF & -0x1000
+    if not any(start <= page <= end for start, end, _ in probe.machine.mem_regions()):
+        probe.machine.mem_map(page, 0x1000, UC_PROT_READ)
+    initialize_encoder(probe, image)
+    map_ranges(probe.machine, image, tuple(RANGES.values()), UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
+    map_ranges(probe.machine, image, DATA, UC_PROT_READ, reuse_pages=True)
+    for table, slot, method in METHODS:
+        probe.put(table + slot, "Q", method)
+    probe.put(BUILDER + 0x60, "Q", MRI)
+    probe.put(MRI, "Q", REGISTER_DATA[0][0])
+    probe.put(MRI + 0x30, "Q", SUPER_REGISTERS)
+
+
 class InlineCandidateProbe(IndexVectorProbe):
     stack_pointer = STACK + 0x7808
 
     def __init__(self, image):
         super().__init__(image)
         self.machine.mem_map(STACK, 0x9000, UC_PROT_READ | UC_PROT_WRITE)
-        self.machine.mem_map(NON_LEAF & -0x1000, 0x1000, UC_PROT_READ)
-        initialize_encoder(self, image)
-        map_ranges(self.machine, image, tuple(RANGES.values()), UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
-        map_ranges(self.machine, image, DATA, UC_PROT_READ, reuse_pages=True)
-        for table, slot, method in METHODS:
-            self.put(table + slot, "Q", method)
-        self.put(BUILDER + 0x60, "Q", MRI)
-        self.put(MRI, "Q", REGISTER_DATA[0][0])
-        self.put(MRI + 0x30, "Q", SUPER_REGISTERS)
+        install_native_candidate_worker(self, image)
         self.put(CONTEXT + 0x3B0, "Q", ENCODER)
         self.put(CONTEXT + 0x3D0, "Q", SUBTARGET)
         self.put(CONTEXT + 0x360, "Q", EMIT_CONTEXT)
