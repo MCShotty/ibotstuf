@@ -1,0 +1,155 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "scan_and_recover": {
+      "start_rva": 3592464,
+      "end_rva": 3595106,
+      "sha256": "94b2eb0cec35f2109f3643336410b0d77cd8f89ef6c7883a9089adc426b70987",
+      "instructions": 605
+    },
+    "may_fuse_with_branch": {
+      "start_rva": 3813664,
+      "end_rva": 3813671,
+      "sha256": "1597e03f2840b0ed7a58d2777f6cf042f37f7c64b7e36f9b66b0595837327246",
+      "instructions": 2
+    },
+    "fusion_opcodes": {
+      "start_rva": 3185840,
+      "end_rva": 3185884,
+      "sha256": "a77a696632f454eb68b08cc8dd291ab13becf12ee05cc6c6ca78b76514a98965",
+      "instructions": 12
+    },
+    "conditional_branch": {
+      "start_rva": 3776640,
+      "end_rva": 3776651,
+      "sha256": "f5906f1270c4338287b3754fb436b55be8b4569ae59b0973517d33b62465a9d4",
+      "instructions": 3
+    },
+    "descriptor_conditional_branch": {
+      "start_rva": 2995760,
+      "end_rva": 2995795,
+      "sha256": "e2b4cfcf2dd39d5b01dd7c49207e59b206447c2265b974e1d94cf311ff9dc263",
+      "instructions": 10
+    },
+    "normalize_mask": {
+      "start_rva": 3588912,
+      "end_rva": 3589724,
+      "sha256": "38395fe1349325be80122b4dfb2eb2d2d91b784601c6d9b9b6366dda0063059d",
+      "instructions": 230
+    },
+    "mask_next_bit": {
+      "start_rva": 3203040,
+      "end_rva": 3203235,
+      "sha256": "0f8ca638d5fb453679140a441618076d52c7f2460de5dd1f5cfc4e43891554af",
+      "instructions": 59
+    },
+    "grow_normalized_set": {
+      "start_rva": 3215728,
+      "end_rva": 3216193,
+      "sha256": "54bf532614e9580b0543c6029baf6a5b24eb856e4c7a4041ecb403b3cfb65b50",
+      "instructions": 141
+    },
+    "lookup_normalized_register": {
+      "start_rva": 3644128,
+      "end_rva": 3644310,
+      "sha256": "d742c6b8645e9ddb869a5b7a27365c023a744deb1267877a2128eccb52650302",
+      "instructions": 53
+    },
+    "destroy_lane_definitions": {
+      "start_rva": 3581968,
+      "end_rva": 3582081,
+      "sha256": "a5f2c07850636ab6a950a21c99b422e7bf69520535b8f81756ab8eb9c1f9068e",
+      "instructions": 34
+    },
+    "aliases": {
+      "start_rva": 3206928,
+      "end_rva": 3206966,
+      "sha256": "831354da17ee409ce4726781107b50fa7198e8de3e937c3701ba026b8a5d1e13",
+      "instructions": 11
+    },
+    "is_pseudo": {
+      "start_rva": 3793200,
+      "end_rva": 3793229,
+      "sha256": "3dde9ed5b37fd785a9f40919ba101cf4347634a76201c13481bf2dbb831d6df0",
+      "instructions": 10
+    },
+    "is_cfi": {
+      "start_rva": 3777344,
+      "end_rva": 3777351,
+      "sha256": "fb2f6fc2222a799f821561c7ffafb734a76798b02e376c40110ffe86269f3b62",
+      "instructions": 3
+    },
+    "read_registers": {
+      "start_rva": 3212032,
+      "end_rva": 3212833,
+      "sha256": "584ff7e51ec9f3d4b01fe0ea2fb56afcc0c8d43c2eabe2af56304e322fc13d85",
+      "instructions": 225
+    },
+    "written_registers": {
+      "start_rva": 3209184,
+      "end_rva": 3210002,
+      "sha256": "463303cb4c1121ccc2d409e453aa14585363d7e7ef318c05cc29b58e5ecd6960",
+      "instructions": 230
+    }
+  },
+  "dispatch": [
+    [
+      28986768,
+      1904,
+      3813664
+    ],
+    [
+      28986768,
+      32,
+      3776640
+    ],
+    [
+      26223880,
+      32,
+      2995760
+    ],
+    [
+      28986768,
+      1688,
+      3212032
+    ],
+    [
+      28986768,
+      1664,
+      3209184
+    ],
+    [
+      28986768,
+      1544,
+      3206928
+    ],
+    [
+      28986768,
+      952,
+      3793200
+    ],
+    [
+      28986768,
+      2296,
+      3777344
+    ]
+  ],
+  "fusion_table_sha256": "fa8e818df34498a026780e6b0a8ba117fc888dda694f8ad707cb44ea54dc51db",
+  "synthetic_inputs": [
+    "selected scalar conversion and decoded block",
+    "decoded register alias caches",
+    "runtime allocation and byte fill"
+  ],
+  "comparison": {
+    "cases": 480,
+    "advanced_instructions": 960,
+    "reached_end": 176,
+    "read_overlap_barriers": 64,
+    "write_overlap_barriers": 64,
+    "unknown_opcode_barriers": 128,
+    "fused_compare_barriers": 32,
+    "call_barriers": 32,
+    "insertions": 240,
+    "result_sha256": "10e133c1d956a0c92454d12e0c166b69562ca5b7c36d266ce08fb47854f0a894"
+  }
+}

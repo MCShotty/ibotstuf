@@ -1,6 +1,6 @@
 """Admission rules for Intel's false-dependency breaker."""
 
-from collections.abc import Iterable
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from typing import NamedTuple
 
@@ -92,6 +92,26 @@ def scalar_lane_definitions(opcode: str) -> tuple[LaneDefinition, ...] | None:
         return None
     return (LaneDefinition(LaneRange(0, 0, width), inputs, False),
             LaneDefinition(LaneRange(0, width, 128), (LaneRange(1, width, 128),), True))
+
+
+def can_delay_scalar_restore(row: Instruction, lanes: LaneRange, source: int, destination: int,
+                             superregisters: Sequence[int]) -> bool:
+    definitions = scalar_lane_definitions(row.opcode)
+    if definitions is None:
+        return False
+    source_parent, destination_parent = superregisters[source], superregisters[destination]
+
+    def overlaps(span: LaneRange, parent: int) -> bool:
+        return (span.operand >= 0 and span.begin < lanes.end and span.end > lanes.begin
+                and superregisters[row.operands[span.operand][1]] == parent)
+
+    for target, inputs, copy in definitions:
+        same_lane_copy = copy and target[1:] == lanes[1:] and overlaps(target, destination_parent)
+        if not same_lane_copy and any(overlaps(span, destination_parent) for span in inputs):
+            return False
+        if overlaps(target, source_parent):
+            return False
+    return True
 
 
 def false_dependency_score_eligible(baseline: int, candidate_score: int,

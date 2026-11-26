@@ -2210,6 +2210,30 @@ The fixtures supply the selected instruction and source range, and
 exercise both in-place vector insertion and reallocation.
 [Native merge recovery audit receipt](../evidence/intel-1.0.10072.1125/false-dep-recovery.json)
 
+## Reconstruction 96 · Moving scalar restores past following instructions
+
+The worker scans forward from the selected conversion within its block.
+A call or a fusion-eligible compare followed by a conditional branch
+ends the scan before that instruction. For other instructions, Intel
+collects register masks and checks the opcode's lane definitions. An
+instruction outside the lane catalog also ends the scan.
+
+An overlapping read of the conversion's destination can pass only
+when the same lane group copies the exact range back to that register.
+An overlapping write to the original merge source ends the scan.
+Both comparisons use the widest register alias. The replay also
+observed that a write to the destination can pass if the instruction
+doesn't read that lane and the original merge source uses a different
+register. This establishes the recovery worker's behavior on a supplied
+candidate. Candidate selection and its dependency constraints still
+need to be recovered.
+
+The audit matched 480 fixtures and 960 advances using the original
+alias queries, read and write collectors, and lane tests. It checked
+240 restore insertions, block-end placement, both recovery settings,
+and the call and fused-branch boundaries.
+[Recovery position model](../reference/false_dependencies.py) · [Native recovery scan audit receipt](../evidence/intel-1.0.10072.1125/false-dep-recovery-scan.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the
