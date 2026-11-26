@@ -110,6 +110,16 @@ class DependencyPredecessor(NamedTuple):
     state: DependencyState
 
 
+class DependencyFlowPoint(NamedTuple):
+    block: int
+    count: int
+    at_block_end: bool
+    predecessors: tuple[int, ...]
+    successors: tuple[int, ...]
+    written_registers: frozenset[int]
+    written_stack: frozenset[int]
+
+
 class CalleeExit(Enum):
     RETURN = "return"
     NON_RETURNING = "non_returning"
@@ -323,6 +333,35 @@ def merge_false_dependency_predecessors(
 
 def false_dependency_states_equal(left: DependencyState, right: DependencyState) -> bool:
     return left.registers == right.registers and left.stack == right.stack
+
+
+def solve_false_dependency_dataflow(
+    base: DependencyState, points: Mapping[int, DependencyFlowPoint], entry: int, *,
+    initial_block: int, anchor: int, max_iterations: int,
+) -> tuple[bool, int, dict[int, tuple[DependencyState, DependencyState]]]:
+    states = dict.fromkeys(points, (base, base))
+    pending = deque([entry])
+    iterations = 0
+    while pending and iterations < max_iterations:
+        instruction = pending.popleft()
+        point = points[instruction]
+        predecessors = tuple(DependencyPredecessor(points[src].count, points[src].block,
+                                                   points[src].at_block_end, states[src][1])
+                             for src in point.predecessors)
+        incoming = merge_false_dependency_predecessors(base, predecessors, entry=instruction == entry,
+                                                       initial_block=initial_block, anchor=anchor)
+        definition = DependencyDefinition((point.block, instruction))
+        written_registers = incoming.registers.keys() & point.written_registers
+        written_stack = incoming.stack.keys() & point.written_stack
+        outgoing = DependencyState(incoming.block,
+                                   {**incoming.registers, **dict.fromkeys(written_registers, definition)},
+                                   {**incoming.stack, **dict.fromkeys(written_stack, definition)})
+        iterations += 1
+        old_incoming, old_outgoing = states[instruction]
+        if not (false_dependency_states_equal(old_incoming, incoming) and false_dependency_states_equal(old_outgoing, outgoing)):
+            states[instruction] = incoming, outgoing
+            pending.extend(point.successors)
+    return not pending, iterations, states
 
 
 def scalar_merge_source(opcode: str) -> LaneRange | None:

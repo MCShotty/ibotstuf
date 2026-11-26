@@ -144,6 +144,9 @@ class StackFlowProbe(StackOffsetProbe):
         self.put(TRACKER + 8, "Q", STATE)
         self.put(LIMIT, "I", limit)
         self.seed_call(link)
+        self.write_graph(graph, rows, link)
+
+    def write_graph(self, graph, rows, link):
         callee_blocks = frozenset(link.callee_blocks) if link else frozenset()
         self.seed_hash(STATE + 8, OWNED, 8, tuple((block_pointer(index),) for index, item in enumerate(graph) if item.owned))
         order = tuple(block_pointer(index) for index in range(len(graph)) if index not in callee_blocks)

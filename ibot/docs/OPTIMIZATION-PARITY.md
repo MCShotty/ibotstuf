@@ -2405,6 +2405,23 @@ block markers, bucket orders, capacities, and deleted slots. A change
 to either part of a definition or link position broke equality.
 [Dependency equality model](../reference/false_dependencies.py) · [Native state comparison audit receipt](../evidence/intel-1.0.10072.1125/false-dep-state-change.json)
 
+## Reconstruction 107 · Dependency worklist across blocks and calls
+
+Intel seeds incoming and outgoing maps for every owned instruction. A
+FIFO starts at the region entry and propagates definitions when either
+map changes. It visits the admitted callee entry from a call and uses
+the admitted return positions as predecessors of the continuation. Its
+iteration budget counts worklist visits and retains partial results if
+it runs out of visits.
+
+The original worklist, predecessor collection, state transfer, and
+requeue logic matched 35 cases across linear blocks, joins, a loop,
+and admitted calls with single or multiple returns. The replay compared
+350 instruction states. Fifteen cases completed and 20 reached the
+iteration limit. The fixtures supply decoded graphs, initial resource
+entries, admitted call records, and stack references.
+[Dependency worklist model](../reference/false_dependencies.py) · [Native dependency worklist audit receipt](../evidence/intel-1.0.10072.1125/false-dep-dependency-flow.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the
