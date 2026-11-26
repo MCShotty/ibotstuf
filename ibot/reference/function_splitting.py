@@ -192,6 +192,24 @@ def score_profile_outgoing_calls(
     return score
 
 
+def profile_split_layout_eligible(ordinal: int, samples: int, quality: float, block_count: int) -> bool:
+    return ordinal != 0xFFFFFFFF and samples != UNKNOWN_COUNT and quality == 1.0 and block_count > 0
+
+
+def profile_split_block_cache(
+    blocks: Sequence[tuple[int, int, int]], *, first_order: int = 0, hot_base: int = 0,
+) -> tuple[tuple[tuple[int, int, int], ...], int, int]:
+    """Return the order, size, and estimated packed hot position of each block."""
+    records = []
+    for fragment, start, end in blocks:
+        size = (end - start) & 0xFFFFFFFF
+        records.append((first_order, size, hot_base))
+        first_order = (first_order + 1) & UNKNOWN_COUNT
+        if fragment == 0:
+            hot_base = (hot_base + size) & UNKNOWN_COUNT
+    return tuple(records), first_order, hot_base
+
+
 def rebase_profile_trial(
     fragments: Sequence[int], block_ranges: Sequence[tuple[int, int]], original_addresses_and_sizes: Sequence[tuple[int, int]],
     cut: int, warm_start: int,

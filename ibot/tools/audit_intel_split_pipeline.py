@@ -135,14 +135,17 @@ class SplitMeasurementProbe(FragmentEmissionProbe, ColdSplitProbe):
         assert uc.reg_read(UC_X86_REG_R9) & 0xFF == 1 and self.measurements < self.maximum_measurements
         if not self.measurements:
             self.emitted = []
-            blocks, count = self.get(FUNCTION + 0x3E0, "QI")
-            for block, row in zip(self.get(blocks, f"{count}Q"), self.rows, strict=True):
-                self.put(block + 0x68, "Q", FUNCTION)
-                self.prepare_block(block, row)
-            self.machine.mem_write(FUNCTION + 0x130, b".text.cold\0")
-            self.put(FUNCTION + 0x140, "2Q", 10, 15)
+            self.prepare_decoded_blocks(FUNCTION, self.rows)
         self.measurements += 1
         self.pending_result = uc.reg_read(UC_X86_REG_RDX)
+
+    def prepare_decoded_blocks(self, function, rows):
+        storage, count = self.get(function + 0x3E0, "QI")
+        for block, row in zip(self.get(storage, f"{count}Q"), rows, strict=True):
+            self.put(block + 0x68, "Q", function)
+            self.prepare_block(block, row)
+        self.machine.mem_write(function + 0x130, b".text.cold\0")
+        self.put(function + 0x140, "2Q", 10, 15)
 
     def initialize_mc_context(self, uc, address, size, data):
         self.mc_context = uc.reg_read(UC_X86_REG_RCX)
@@ -212,12 +215,15 @@ class SplitMeasurementProbe(FragmentEmissionProbe, ColdSplitProbe):
         assert uc.reg_read(UC_X86_REG_RCX) == self.mc_context
 
     def record_measurement(self, uc, address, size, data):
-        blocks, count = self.get(FUNCTION + 0x410, "QI")
+        self.emitted.append(self.read_measurement(FUNCTION))
+
+    def read_measurement(self, function):
+        blocks, count = self.get(function + 0x410, "QI")
         layout = self.get(blocks, f"{count}Q")
         fragments = tuple(self.get(block + 0xBC, "I")[0] for block in layout)
         ranges = tuple(self.get(block + 0x78, "2I") for block in layout)
         assert all(self.get(self.get(block + 0x70, "Q")[0], "Q")[0] == 0 for block in layout)
-        self.emitted.append((fragments, self.get(self.pending_result, "2Q"), ranges))
+        return fragments, self.get(self.pending_result, "2Q"), ranges
 
 
 def expected_measurement(fragments, blocks, align):

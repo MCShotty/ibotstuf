@@ -2785,6 +2785,25 @@ The replay also checked that all 396 measured size increases received
 a score of zero.
 [Native profile-guided pipeline audit receipt](../evidence/intel-1.0.10072.1125/split-profile-pipeline.json)
 
+## Reconstruction 129 · Measuring the profile-guided baseline
+
+Intel measures each function in enumeration order before scoring split
+trials. It requires a layout ordinal, a known function sample total, exact
+profile quality of 1.0, and at least one owned block. A zero sample total
+or a zero or unknown entry count still qualifies for baseline measurement.
+
+The original x86 assembler measures the blocks in their current layout.
+The splitter caches a global ordinal, measured width, and estimated
+address for each block. Every block advances the ordinal. Only blocks in
+fragment zero advance the address, so existing cold blocks share the
+preceding hot endpoint. The final address is the estimated warm base.
+
+All 180 replay cases matched, including 252 measurements and 684 cache
+rows. The replay supplies the decoded functions, their enumeration
+order, and empty preallocated caches. It exercised alignment, exception
+prefixes, and wraparound of the 64-bit counters.
+[Baseline layout model](../reference/function_splitting.py) · [Native baseline measurement audit receipt](../evidence/intel-1.0.10072.1125/split-profile-baseline.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the

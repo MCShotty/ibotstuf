@@ -23,7 +23,7 @@ from ibot.reference.function_splitting import (
 )
 from .audit_intel_icp_index_vector import IMMEDIATE, REGISTER
 from .audit_intel_pass_dispatch import REFERENCE_SHA256
-from .audit_intel_split_profile_callers import ENUMERATE, QUALITY_ONE, RANGES as CALLER_RANGES
+from .audit_intel_split_profile_callers import ENUMERATE, QUALITY_ONE, RANGES as CALLER_RANGES, write_function_list
 from .audit_intel_split_profile_cut import (
     ASSIGN, CALL_POWER, CALL_WEIGHT, DEFAULTS, JUMP_POWER, POWER, RANGES as CUT_RANGES, emulate_pow,
 )
@@ -57,11 +57,8 @@ class ProfilePipelineProbe(ProfileTrialProbe):
     def enumerate_functions(self, uc, address, size, data):
         assert uc.reg_read(UC_X86_REG_RCX) == CONTEXT
         self.enumerations += 1
-        storage = self.reserve(8 * len(self.functions))
-        self.put(storage, f"{len(self.functions)}Q", *self.functions)
-        end = storage + 8 * len(self.functions)
         result = uc.reg_read(UC_X86_REG_RDX)
-        self.put(result, "3Q", storage, end, end)
+        write_function_list(self, result, self.functions)
         uc.reg_write(UC_X86_REG_RAX, result)
 
     def start_trial(self, uc, address, size, data):

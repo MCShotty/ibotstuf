@@ -104,8 +104,8 @@ class ColdSplitProbe(LaneEffectsProbe):
         self.measurements += 1
         uc.reg_write(UC_X86_REG_RAX, output)
 
-    def prepare_function(self, counts, flags, previous, samples, quality):
-        self.put(FUNCTION + 0x1A8, "Qf", samples, quality)
+    def prepare_function(self, counts, flags, previous, samples, quality, *, function=FUNCTION):
+        self.put(function + 0x1A8, "Qf", samples, quality)
         blocks = tuple(self.reserve(0x100) for _ in counts)
         for index, (block, count, splittable, fragment) in enumerate(zip(blocks, counts, flags, previous, strict=True)):
             self.put(block + 0x98, "Q", count)
@@ -114,8 +114,8 @@ class ColdSplitProbe(LaneEffectsProbe):
         storage = self.reserve(8 * len(blocks)) if blocks else 0
         if blocks:
             self.put(storage, f"{len(blocks)}Q", *blocks)
-        self.put(FUNCTION + 0x3E0, "Q2I", storage, len(blocks), len(blocks))
-        layout = FUNCTION + 0x400
+        self.put(function + 0x3E0, "Q2I", storage, len(blocks), len(blocks))
+        layout = function + 0x400
         ranges = [(fragment, len(tuple(rows))) for fragment, rows in groupby(previous)] or [(0, 0)]
         initial_table = self.reserve(8 * len(ranges))
         self.put(layout, "Q2IQ2I", initial_table, len(ranges), len(ranges), storage, len(blocks), len(blocks))

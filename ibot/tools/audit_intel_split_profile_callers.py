@@ -67,6 +67,14 @@ def observe(path, image):
                 "incoming call lists and cached orders, addresses and lengths", "runtime allocation and byte copy"])
 
 
+def write_function_list(probe, output, functions):
+    size = 8 * len(functions)
+    begin = probe.reserve(size) if size else 0
+    if begin:
+        probe.put(begin, f"{len(functions)}Q", *functions)
+    probe.put(output, "3Q", begin, begin + size, begin + size)
+
+
 class IncomingCallProbe(IndexVectorProbe):
     def __init__(self, image):
         super().__init__(image)
@@ -82,12 +90,8 @@ class IncomingCallProbe(IndexVectorProbe):
     def enumerate_functions(self, uc, address, size, data):
         assert uc.reg_read(UC_X86_REG_RCX) == CONTEXT
         self.enumerations += 1
-        count = len(self.function_list)
-        begin = self.reserve(8 * count) if count else 0
-        if begin:
-            self.put(begin, f"{count}Q", *self.function_list)
         output = uc.reg_read(UC_X86_REG_RDX)
-        self.put(output, "3Q", begin, begin + 8 * count, begin + 8 * count)
+        write_function_list(self, output, self.function_list)
         uc.reg_write(UC_X86_REG_RAX, output)
 
     def collect(self, functions, callers, function_order, weight):
