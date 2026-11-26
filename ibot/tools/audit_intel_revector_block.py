@@ -111,7 +111,7 @@ def model_strides(rows):
 
 
 def replacement(probe, row, stride):
-    if row.opcode in ("ADD64ri8", "CMP32mi8"):
+    if row.opcode in ("ADD64ri8", "CMP32mi8", "CMP32ri8"):
         value = row.operands[-1][1] * 2
         return (row._replace(operands=(*row.operands[:-1], (IMMEDIATE, value))),)
     if row.opcode == "VADDPSYrr":

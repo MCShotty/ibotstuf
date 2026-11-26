@@ -3464,10 +3464,35 @@ an already rewritten prefix. The native map also grew from 64 to
 The block worker returned success for a fixture with a source
 `ADD64ri8` stride of 64 and a `CMP32mi8` bound of 64. Both doubled
 immediates encoded as `-128`. It also accepted a memory displacement
-of `0x40000000` that widened and encoded as `-0x80000000`. These are
-successful block-level replays. The enclosing loop admission and the
-later graph changes remain to be verified.
+of `0x40000000` that widened and encoded as `-0x80000000`. These
+block-level replays establish the behavior of the immediate caller.
 [Block re-vectorization audit receipt](../evidence/intel-1.0.10072.1125/revector-block.json)
+
+## Reconstruction 164 · Loop admission and the common dominator
+
+The original loop worker looks for a common dominator of the vector
+and scalar candidates and rejects either candidate as that dominator.
+It walks up the deeper node until it finds a shared parent. Before
+rewriting, it requires a vector instruction that passes the store or
+push predicate. A vector load, vector arithmetic, or a scalar store
+alone failed that gate. A vector store passed in either position
+relative to the vector arithmetic.
+
+After rewriting the vector block, the worker invokes its register-copy
+cleanup and processes the common dominator. Zero or one compare or
+test can reach the next stage. The tested 32-bit signed-byte compares
+double their immediates, and `TEST64ri32` retains its operands. A
+second compare or test stops the loop worker after the earlier edits.
+When the vector block itself failed, the caller requested a block
+dump and returned with the rewritten prefix still present.
+
+All 480 loop cases matched, including 72 that reached the next
+stage, 72 diagnostic calls, and 36 failures in the common dominator.
+One admitted loop reached the next stage with its ADD, vector-loop
+CMP, and dominator CMP doubled from 64 to 128. All three encoded as
+`-128`. The fixture supplies the dominator tree and captures the
+diagnostic call. The replay stops before the later loop edits.
+[Loop re-vectorization admission receipt](../evidence/intel-1.0.10072.1125/revector-admission.json)
 
 ## Rebuild order
 
