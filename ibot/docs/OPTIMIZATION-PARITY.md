@@ -2461,6 +2461,22 @@ storage growth. The longest tested score was eleven. The fixtures
 supply the reaching definitions and candidate sets for this stage.
 [Cycle scoring model](../reference/false_dependencies.py) · [Native cycle score audit receipt](../evidence/intel-1.0.10072.1125/false-dep-chain-score.json)
 
+## Reconstruction 110 · Grouping instructions for cycle scoring
+
+The preparation pass starts at owned instructions in blocks with a
+nonzero execution count. It adds reverse edges from each reaching
+writer to its readers and records the finish order of a forward walk.
+The forward walk can reach writers outside the starting blocks. Both
+walks use direct definitions and omit the anchor and any simulated cut
+for the exact reader and resource.
+
+Intel visits the reverse graph in reverse finish order and keeps
+groups of two or more instructions. The original DLL matched 192
+cases, including profiles with zero-count blocks, missing incoming
+states, and a growing group vector. The audit compared 698 reverse
+edges and 170 ordered groups containing 376 member positions.
+[Cycle grouping model](../reference/false_dependencies.py) · [Native cycle grouping audit receipt](../evidence/intel-1.0.10072.1125/false-dep-chain-components.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the

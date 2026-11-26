@@ -427,25 +427,26 @@ def _false_dependency_read_definitions(use: DependencyUse, state: DependencyStat
         yield (1, offset), state.stack[offset]
 
 
+def _uncut_false_dependency_writers(position, uses, incoming, cuts):
+    instruction = position[1]
+    if instruction in incoming:
+        for resource, definition in _false_dependency_read_definitions(uses[instruction], incoming[instruction]):
+            if (position, resource) not in cuts:
+                yield definition.position
+
+
 def score_false_dependency_chain(
     root: tuple[int, int], uses: Mapping[int, DependencyUse], incoming: Mapping[int, DependencyState],
     members: Set[tuple[int, int]], cuts: Set[tuple[tuple[int, int], tuple[int, int]]], *,
     anchor: int, max_iterations: int, iterations: int = 0,
 ) -> tuple[bool, int, tuple[tuple[int, int], ...]]:
-    def writers(position):
-        instruction = position[1]
-        if instruction in incoming:
-            for resource, definition in _false_dependency_read_definitions(uses[instruction], incoming[instruction]):
-                if (position, resource) not in cuts:
-                    yield definition.position
-
     best = ()
     if root[1] in (0, anchor):
         return True, iterations, best
     if iterations >= max_iterations:
         return False, iterations, best
     iterations += 1
-    frames = [writers(root)]
+    frames = [_uncut_false_dependency_writers(root, uses, incoming, cuts)]
     path = []
     active = set()
     while frames:
@@ -463,8 +464,55 @@ def score_false_dependency_chain(
             iterations += 1
             path.append(writer)
             active.add(writer)
-            frames.append(writers(writer))
+            frames.append(_uncut_false_dependency_writers(writer, uses, incoming, cuts))
     return True, iterations, best
+
+
+def false_dependency_components(
+    roots: Iterable[tuple[int, int]], uses: Mapping[int, DependencyUse], incoming: Mapping[int, DependencyState],
+    cuts: Set[tuple[tuple[int, int], tuple[int, int]]], *, anchor: int,
+) -> tuple[dict[tuple[int, int], set[tuple[int, int]]], tuple[frozenset[tuple[int, int]], ...]]:
+    def predecessors(position):
+        return (writer for writer in _uncut_false_dependency_writers(position, uses, incoming, cuts)
+                if writer[1] not in (0, anchor))
+
+    reverse: dict[tuple[int, int], set[tuple[int, int]]] = {}
+    finished = []
+    visited = set()
+    for root in roots:
+        for writer in predecessors(root):
+            reverse.setdefault(writer, set()).add(root)
+        if root in visited:
+            continue
+        visited.add(root)
+        frames = [(root, predecessors(root))]
+        while frames:
+            position, edges = frames[-1]
+            writer = next(edges, None)
+            if writer is None:
+                finished.append(position)
+                frames.pop()
+            elif writer not in visited:
+                visited.add(writer)
+                frames.append((writer, predecessors(writer)))
+
+    visited.clear()
+    components = []
+    for root in reversed(finished):
+        if root in visited:
+            continue
+        component = {root}
+        visited.add(root)
+        pending = [root]
+        while pending:
+            for reader in reverse.setdefault(pending.pop(), set()):
+                if reader not in visited:
+                    visited.add(reader)
+                    component.add(reader)
+                    pending.append(reader)
+        if len(component) > 1:
+            components.append(frozenset(component))
+    return reverse, tuple(components)
 
 
 def scalar_merge_source(opcode: str) -> LaneRange | None:

@@ -104,13 +104,19 @@ class ChainUseProbe(DependencyFlowProbe):
             kind, resource = self.get(row, "Ii")
             if kind >= 2:
                 continue
-            start, size, deleted_pairs, pair_capacity = self.get(row + 8, "Q3I")
-            assert deleted_pairs == 0
-            pairs = {pair for i in range(pair_capacity) if (pair := self.get(start + i * 16, "2Q"))[0] != EMPTY_KEY}
-            assert len(pairs) == size
-            chains[kind, resource] = pairs
+            chains[kind, resource] = self.read_position_set(row + 8)
         assert result in (0, 1) and len(chains) == count and deleted == 0
         return bool(result), iterations, chains
+
+    def read_position_set(self, header):
+        start, count, deleted, capacity = self.get(header, "Q3I")
+        pairs = {pair for i in range(capacity) if (pair := self.get(start + 16 * i, "2Q"))[0] != EMPTY_KEY}
+        assert len(pairs) == count and deleted == 0
+        return pairs
+
+    def owned_block_order(self):
+        owned, _, _, capacity = self.get(STATE + 8, "Q3I")
+        return tuple(block for index in range(capacity) if (block := self.get(owned + index * 8, "Q")[0]) != EMPTY_KEY)
 
     def walk(self, resource, writer, reader, marker):
         self.put(WRITER, "2Q", *writer)
@@ -130,11 +136,9 @@ class ChainUseProbe(DependencyFlowProbe):
         self.seed_exits(markers, graph)
         self.seed_table(STATE + 0x20, 8, "Q", (EMPTY_KEY,), ((marker,) for marker in sorted(eligible)), pointer_hash)
         self.seed_stack_references(refs)
-        owned, _, _, capacity = self.get(STATE + 8, "Q3I")
-        physical_order = tuple(block for index in range(capacity) if (block := self.get(owned + index * 8, "Q")[0]) != EMPTY_KEY)
         self.initialize_chain(limit)
         result = self.call(COLLECT, ((UC_X86_REG_RCX, CHAIN),), count=600_000)
-        return self.chain_results(result & 0xFF), physical_order
+        return self.chain_results(result & 0xFF), self.owned_block_order()
 
 
 def compare(image):

@@ -64,6 +64,14 @@ class ChainScoreProbe(ChainUseProbe):
         self.machine.mem_map(STACK, 0x20000, UC_PROT_READ | UC_PROT_WRITE)
         self.put(STATE + 0x80, "QQ", STACK_ANALYSIS, ANALYSIS)
 
+    def seed_cuts(self, header, cuts):
+        self.put(header, "Q3I", 0, 0, 0, 0)
+        for position, (kind, resource) in sorted(cuts):
+            self.put(CUT, "2QIi", *position, kind, resource)
+            result = self.call(INSERT_CUT, ((UC_X86_REG_RCX, header), (UC_X86_REG_RDX, INSERT_RESULT), (UC_X86_REG_R8, CUT)),
+                               count=60_000)
+            assert result == INSERT_RESULT and self.get(INSERT_RESULT + 0x10, "B") == (1,)
+
     def score(self, root, graph, rows, incoming, refs, members, cuts, limit, initial):
         self.heap_cursor, self.allocations = HEAP, {}
         self.machine.mem_write(EVAL, bytes(0xD0))
@@ -79,11 +87,7 @@ class ChainScoreProbe(ChainUseProbe):
         capacity = max(8, 1 << (len(members) * 2).bit_length())
         self.seed_table(MEMBERS, 16, "2Q", (EMPTY_KEY, EMPTY_KEY), sorted(members), lambda pair: pointer_hash(pair[1:]),
                         capacity=capacity)
-        for position, (kind, resource) in sorted(cuts):
-            self.put(CUT, "2QIi", *position, kind, resource)
-            result = self.call(INSERT_CUT, ((UC_X86_REG_RCX, EVAL + 0xB8), (UC_X86_REG_RDX, INSERT_RESULT), (UC_X86_REG_R8, CUT)),
-                               count=60_000)
-            assert result == INSERT_RESULT and self.get(INSERT_RESULT + 0x10, "B") == (1,)
+        self.seed_cuts(EVAL + 0xB8, cuts)
         self.put(self.stack_pointer + 0x28, "Q", MEMBERS)
         result = self.call(SCORE, ((UC_X86_REG_RCX, EVAL), (UC_X86_REG_RDX, ROOT), (UC_X86_REG_R8, PATH), (UC_X86_REG_R9, ROOT)),
                            count=2_000_000) & 0xFF
@@ -93,10 +97,7 @@ class ChainScoreProbe(ChainUseProbe):
         return bool(result), self.get(EVAL + 0xB0, "I")[0], path
 
 
-def compare(image):
-    probe = ChainScoreProbe(image)
-    digest = hashlib.sha256()
-    totals = Counter(cases=0, completed=0, cycles=0, cut_cases=0, partial_results=0, long_paths=0, maximum_length=0)
+def chain_operations(probe):
     rax, rdx, rsp, eax, xmm1, xmm2, zmm2 = (probe.names.index(n) for n in ("RAX", "RDX", "RSP", "EAX", "XMM1", "XMM2", "ZMM2"))
     memory = ((REGISTER, rsp), (IMMEDIATE, 1), (REGISTER, 0), (IMMEDIATE, -8), (REGISTER, 0))
     rows = {
@@ -107,6 +108,15 @@ def compare(image):
     }
     ordered = sorted((rax, zmm2), key=lambda reg: (37 * reg) & 63)
     reads = {"ax": (rax,), "dx": (rdx,), "both": tuple(ordered), "store": (rax,)}
+    return rows, reads
+
+
+def compare(image):
+    probe = ChainScoreProbe(image)
+    digest = hashlib.sha256()
+    totals = Counter(cases=0, completed=0, cycles=0, cut_cases=0, partial_results=0, long_paths=0, maximum_length=0)
+    rows, reads = chain_operations(probe)
+    rax, rdx, zmm2 = (probe.names.index(n) for n in ("RAX", "RDX", "ZMM2"))
     # Each edge names the resource read and the ordinal of its reaching definition.
     ax, dx, vec, slot = (0, rax), (0, rdx), (0, zmm2), (1, -8)
     fixtures = (
