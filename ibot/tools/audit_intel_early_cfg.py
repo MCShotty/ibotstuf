@@ -112,7 +112,6 @@ class EarlyCFGProbe(NativeEarlyCFG, InlineMultiblockProbe):
         put_address_tree(self, jump_tables, ())
         self.put(function + 0x3A8, "Q", jump_tables)
         fragment, = self.pointer_vector(function + 0x400)
-        self.put(fragment, "Q", function + 0x400)
         instructions = (
             (MOV,), *((MOV._replace(location=100 + i),) if i == move else (NOOP._replace(location=100 + i),) * (i + 1)
                       for i in range(padding)),

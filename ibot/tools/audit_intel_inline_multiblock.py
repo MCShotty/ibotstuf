@@ -62,9 +62,8 @@ def observe(path, image):
                           "assembler storage, uncontended locks, and allocation services"])
 
 
-class InlineMultiblockProbe(InlineCloneProbe):
-    def __init__(self, image):
-        super().__init__(image)
+class NativeInlineBlocks:
+    def install_native_blocks(self, image):
         map_ranges(self.machine, image, (*RANGES.values(), (LOCK, LOCK + 1), (UNLOCK, UNLOCK + 1), (MAKE_LABEL, MAKE_LABEL + 1)),
                    UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
         map_ranges(self.machine, image, ((0x1754140, 0x1754150), (ISA_FEATURES, ISA_FEATURES + 4)),
@@ -72,7 +71,7 @@ class InlineMultiblockProbe(InlineCloneProbe):
         self.put(ISA_FEATURES, "I", 0)
         for slot, method in METHODS:
             self.put(VTABLE + slot, "Q", method)
-        for address, callback in ((MAKE_LABEL, self.make_label), (LOCK, self.lock), (UNLOCK, self.unlock), (FILL, self.fill)):
+        for address, callback in ((MAKE_LABEL, self.make_label), (LOCK, self.lock_mc), (UNLOCK, self.unlock_mc), (FILL, self.fill)):
             self.machine.mem_write(address, b"\xc3")
             self.machine.hook_add(UC_HOOK_CODE, callback, begin=address, end=address)
 
@@ -90,12 +89,12 @@ class InlineMultiblockProbe(InlineCloneProbe):
         self.new_labels.append(label)
         uc.reg_write(UC_X86_REG_RAX, label)
 
-    def lock(self, uc, address, size, data):
+    def lock_mc(self, uc, address, size, data):
         assert not self.locked and uc.reg_read(UC_X86_REG_RCX) == self.context + 0x368
         self.locked = True
         uc.reg_write(UC_X86_REG_RAX, 0)
 
-    def unlock(self, uc, address, size, data):
+    def unlock_mc(self, uc, address, size, data):
         assert self.locked and uc.reg_read(UC_X86_REG_RCX) == self.context + 0x368
         self.locked = False
 
@@ -105,6 +104,7 @@ class InlineMultiblockProbe(InlineCloneProbe):
         blocks = tuple(self.reserve(0xD0) for _ in labels)
         owned, layout, fragments, fragment = (self.reserve(size) for size in (64, 64, 8, 0x20))
         self.put(fragments, "Q", fragment)
+        self.put(fragment, "Q", function + 0x400)
         self.put(fragment + 0x10, "I", len(labels))
         for vector, storage in ((0x3E0, owned), (0x410, layout)):
             self.put(function + vector, "Q2I", storage, len(labels), 8)
@@ -144,6 +144,12 @@ class InlineMultiblockProbe(InlineCloneProbe):
                 rows.append(row._replace(operands=operands))
             graph.append((self.get(block + 0x98, "Q")[0], tuple(rows), edges, incoming))
         return tuple(graph)
+
+
+class InlineMultiblockProbe(NativeInlineBlocks, InlineCloneProbe):
+    def __init__(self, image):
+        super().__init__(image)
+        self.install_native_blocks(image)
 
     def multiblock(self, *, mode, tail, host_quality, callee_quality, count, entry):
         self.heap_cursor, self.allocations = self.heap_base, {}

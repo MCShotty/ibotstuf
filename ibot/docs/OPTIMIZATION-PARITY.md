@@ -3133,12 +3133,36 @@ the NOP worker ran. It used linear CFGs and checked reciprocal edges
 and their profile words after repair.
 [Native early CFG audit receipt](../evidence/intel-1.0.10072.1125/early-cfg.json)
 
+## Reconstruction 149 · Early CFG changes reach inliner traversal
+
+NOP removal, CFG normalization, and inlining now ran on the same native
+function objects. A five-block fixture used starting layout
+`[0, 1, 4, 2, 3]` and block counts `[19, 19, 38, 38, 38]`. The two
+inputs differed by the MOV in the padding block. The original workers
+produced these layouts and clone sequences.
+
+| Padding | Layout after normalization | Call sites cloned in order |
+| --- | --- | --- |
+| NOP | `[0, 4, 2, 3]` | `22, 4, 15` |
+| MOV | `[0, 1, 4, 2, 3]` | `15, 4, 22` |
+
+The surviving counts were equal between the two runs. Removing the
+padding block changed the heap's starting slots and therefore its tie
+order. The constructed fixture reproduces the checkpoint 380 sequences
+on Intel build 1.0.10072.1125. Exact checkpoint 380 verification
+requires its archived input graph and DLL.
+
+All 384 cases matched, with 1,024 clone operations and 2,384 heap pops.
+The replay varied layout, block counts, padding length, protection,
+and the NOP and cascade settings. It checked the forwarded edge
+profiles, native call sequence, rewritten function, and callee counts.
+[Combined CFG and inliner audit receipt](../evidence/intel-1.0.10072.1125/inline-early-cfg.json)
+
 ## Rebuild order
 
-1. **Connect early CFG changes to inlining.** Replay the NOP pass and early
-   normalization before inliner scheduling. Vary NOP path length, edge
-   order, and profile counts independently. The checkpoint 380 sequence
-   remains a historical constraint while its raw input graph is missing.
+1. **Extend the inliner replay.** Check the remaining clone paths for
+   secondary entries and calls in cloned multiblock bodies. Replay the
+   original pass from call-graph construction through function scheduling.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

@@ -145,7 +145,7 @@ class InlinePipelineProbe(NativeInlineClone, InlineTraversalProbe):
         assert returned == summary and eligible == 1
         return size, bool(tail_only)
 
-    def run_pipeline(self, layout, counts, bodies, names, cascade):
+    def prepare_pipeline(self, names, cascade):
         self.heap_cursor, self.allocations = self.heap_base, {}
         self.locked, self.pops, self.visits, self.clones = False, [], [], []
         self.context, pass_state, summary, self.temp_label = (self.reserve(n) for n in (0x480, 0x170, 16, 0x28))
@@ -160,6 +160,10 @@ class InlinePipelineProbe(NativeInlineClone, InlineTraversalProbe):
         self.write_annotation_dictionary(names)
         self.functions = tuple(self.reserve(0x500) for _ in range(3))
         symbols = write_profile_call_symbols(self, self.context, self.functions, (0, 1, 2))
+        return pass_state, summary, symbols
+
+    def run_pipeline(self, layout, counts, bodies, names, cascade):
+        pass_state, summary, symbols = self.prepare_pipeline(names, cascade)
         caller_program = (
             (NOOP, self.make_call(22, symbols), RET),
             (MOV, self.make_call(4, symbols), NOOP, self.make_call(15, symbols), RET),
@@ -183,6 +187,9 @@ class InlinePipelineProbe(NativeInlineClone, InlineTraversalProbe):
                 ordered = self.reserve(len(layout) * 8)
                 self.put(ordered, f"{len(layout)}Q", *(blocks[i] for i in layout))
                 self.put(function + 0x410, "Q2I", ordered, len(layout), len(layout))
+        return caller_program, self.execute_inliner(pass_state, summary)
+
+    def execute_inliner(self, pass_state, summary):
         summaries = tuple(self.summarize_existing(function, summary) for function in self.functions)
         candidates = self.write_candidates(pass_state, summaries, 7)
         caller = self.functions[0]
@@ -195,8 +202,8 @@ class InlinePipelineProbe(NativeInlineClone, InlineTraversalProbe):
         stats = tuple(self.get(pass_state + off, "Q")[0] for off in (0x100, 0x108, 0x110, 0x120))
         seen_count, = self.get(pass_state + 0x138, "Q")
         assert seen_count == len({callee for _, _, callee in self.clones})
-        return caller_program, (changed, rows, self.pops, self.visits, self.clones, counts_after, summaries,
-                                (refreshed_size, bool(refreshed_tail_only)), stats)
+        return (changed, rows, self.pops, self.visits, self.clones, counts_after, summaries,
+                (refreshed_size, bool(refreshed_tail_only)), stats)
 
 
 def summary_for_fixture(blocks):
