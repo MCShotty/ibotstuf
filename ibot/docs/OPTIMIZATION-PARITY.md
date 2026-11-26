@@ -2753,6 +2753,23 @@ preserved row order and duplicates, handled 148 distances above
 zero. The fixtures supply the function list, incoming links, and caches.
 [Call distance model](../reference/function_splitting.py) · [Native incoming-call audit receipt](../evidence/intel-1.0.10072.1125/split-profile-callers.json)
 
+## Reconstruction 127 · Scoring outgoing calls in a trial
+
+Intel uses each sampled caller block's trial end offset and the
+callee's cached entry address. When the callee follows the last block
+of the function being split, the scorer subtracts the saved bytes from
+that entry address. Each recorded target contributes its caller count
+times the call weight, divided by `(distance + 1)` raised to the call
+power. A zero or unknown caller count contributes nothing. The result
+seeds the same accumulator that later receives intra-function jumps.
+
+The original worker matched 288 cases and 1,152 contributions. The
+replay checked 320 adjusted callee addresses, equality at the last
+block's order, duplicate targets, and counts above the signed 64-bit
+range. It supplies the outgoing links, trial caller offsets, and cached
+callee addresses and orders.
+[Outgoing call score model](../reference/function_splitting.py) · [Native outgoing-call audit receipt](../evidence/intel-1.0.10072.1125/split-profile-outgoing.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the

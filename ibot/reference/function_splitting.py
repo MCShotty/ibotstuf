@@ -174,6 +174,24 @@ def profile_caller_distance(
     return None
 
 
+def score_profile_outgoing_calls(
+    callers: Sequence[tuple[int, int, Sequence[tuple[int, int]]]], last_block_order: int, saved_bytes: int,
+    *, call_weight: float = 0.95, call_power: float = 0.05, initial_score: float = 0.0,
+) -> float:
+    score = initial_score
+    if not call_weight:
+        return score
+    for caller_end, count, callees in callers:
+        if count in (0, UNKNOWN_COUNT):
+            continue
+        for callee_order, callee_entry in callees:
+            if callee_order > last_block_order:
+                callee_entry = (callee_entry - saved_bytes) & UNKNOWN_COUNT
+            distance = abs(callee_entry - caller_end)
+            score += float(count) * call_weight / pow(distance + 1, call_power)
+    return score
+
+
 def rebase_profile_trial(
     fragments: Sequence[int], block_ranges: Sequence[tuple[int, int]], original_addresses_and_sizes: Sequence[tuple[int, int]],
     cut: int, warm_start: int,

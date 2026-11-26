@@ -63,13 +63,20 @@ def observe(path, image):
                                   "runtime power, allocation and copying"])
 
 
+def emulate_pow(uc, address, size, data):
+    value, exponent = (struct.unpack("<d", (uc.reg_read(register) & UNKNOWN_COUNT).to_bytes(8, "little"))[0]
+                       for register in (UC_X86_REG_XMM0, UC_X86_REG_XMM1))
+    result, = struct.unpack("<Q", struct.pack("<d", pow(value, exponent)))
+    uc.reg_write(UC_X86_REG_XMM0, result)
+
+
 class ProfileSplitProbe(IndexVectorProbe):
     def __init__(self, image):
         super().__init__(image)
         map_ranges(self.machine, image, tuple(RANGES.values()), UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
         self.machine.mem_map(ARENA, 0x1000, UC_PROT_READ | UC_PROT_WRITE)
         self.machine.mem_map(JUMP_POWER & -0x1000, 0x1000, UC_PROT_READ | UC_PROT_WRITE)
-        for address, callback in ((CALLERS, self.incoming), (SIZES, self.sizes), (OFFSETS, self.offsets), (POWER, self.power)):
+        for address, callback in ((CALLERS, self.incoming), (SIZES, self.sizes), (OFFSETS, self.offsets), (POWER, emulate_pow)):
             map_ranges(self.machine, image, ((address, address + 1),), UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
             self.machine.mem_write(address, b"\xc3")
             self.machine.hook_add(UC_HOOK_CODE, callback, begin=address, end=address)
@@ -103,12 +110,6 @@ class ProfileSplitProbe(IndexVectorProbe):
         self.put(output + 0x10, "2d", estimate.initial_jump_score, estimate.initial_call_score)
         for block, positions in zip(self.blocks, estimate.block_ranges, strict=True):
             self.put(block + 0x78, "2I", *positions)
-
-    def power(self, uc, address, size, data):
-        value, exponent = (struct.unpack("<d", (uc.reg_read(register) & UNKNOWN_COUNT).to_bytes(8, "little"))[0]
-                           for register in (UC_X86_REG_XMM0, UC_X86_REG_XMM1))
-        result, = struct.unpack("<Q", struct.pack("<d", pow(value, exponent)))
-        uc.reg_write(UC_X86_REG_XMM0, result)
 
     def record_score(self, uc, address, size, data):
         bits = uc.reg_read(UC_X86_REG_XMM7) & UNKNOWN_COUNT
