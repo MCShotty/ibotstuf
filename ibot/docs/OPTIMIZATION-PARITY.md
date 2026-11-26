@@ -3101,6 +3101,21 @@ the four inliner statistics. It used single-block callees and fixture
 symbol, annotation, and candidate tables.
 [Native inliner pipeline audit receipt](../evidence/intel-1.0.10072.1125/inline-pipeline.json)
 
+## Reconstruction 147 · Inliner function scheduling
+
+The inliner uses the same call-graph postorder routine as the register
+summary pass. Its default path reverses the resulting queue. On the
+chain 0 to 1 to 2, the default visited 0, 1, 2. Setting
+`use-top-down-order` kept the postorder and visited 2, 1, 0. The worker
+applied the function eligibility byte after building the order, so a
+skipped function could still connect two nodes in the traversal.
+
+All 824 schedules matched, with 2,644 worker visits and 528 skipped
+functions. The replay covered cycles, duplicate edges, 32-node graphs,
+and the count of functions whose worker reported an edit. It supplied
+the decoded call graph and the per-function worker return values.
+[Native inliner scheduling audit receipt](../evidence/intel-1.0.10072.1125/inline-schedule.json)
+
 ## Rebuild order
 
 1. **Connect early CFG changes to inlining.** Replay the NOP pass and early
