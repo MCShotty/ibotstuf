@@ -3044,6 +3044,22 @@ The replay matched all 386 summaries, including 48 structural rejections,
 decoded blocks, function state, assembler context, and temporary symbol.
 [Candidate model](../reference/inline_traversal.py) · [Native candidate audit receipt](../evidence/intel-1.0.10072.1125/inline-candidates.json)
 
+## Reconstruction 144 · Native cloning of a single-block callee
+
+The original clone worker erased the caller's transfer, copied the
+callee's instructions into its place, and returned the slot at the caller
+suffix. It skipped copied pseudo-instructions and removed ordinary
+returns when inlining at a normal call. At an annotated tail site, it
+kept the callee's return. The native instruction vector grew when needed
+and preserved the caller's suffix, including existing pseudo-instructions.
+
+The replay matched all 320 graphs, including 512 copied instructions,
+192 removed returns, and 80 vector growth cases. It also checked copied
+operands and source locations, the callee and block registrations, the
+new ordinal, and the caller's effective Count. The fixtures supply
+decoded instruction and function objects plus runtime allocation services.
+[Native single-block clone audit receipt](../evidence/intel-1.0.10072.1125/inline-clone-worker.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the
