@@ -2544,6 +2544,22 @@ rejected 13 regions because a retained callee block contained a call.
 The fixtures supply the masks and exercise bits in two words.
 [Callee graph model](../reference/false_dependencies.py) · [Native callee graph audit receipt](../evidence/intel-1.0.10072.1125/false-dep-callee-graph.json)
 
+## Reconstruction 115 · Computing instruction postdominators
+
+Intel numbers every decoded instruction in layout order. It starts
+with all bits set for instructions and blocks with successors and an
+empty mask at exits. It intersects the active successor masks, then
+walks backward through the block and adds each instruction's bit.
+CFI pseudo-instructions get an ordinal and an annotation while the
+transfer adds no bit for the CFI itself.
+
+The original solver matched 54 ordinary CFG cases with 522 instruction
+annotations and 29,256 compared bits across block and instruction masks.
+The replay covers loops, empty blocks, inactive successors, reversed
+layout, and masks spanning multiple words. It runs the native analysis
+constructor, worklist, and annotation writer.
+[Postdominator model](../reference/false_dependencies.py) · [Native postdominator audit receipt](../evidence/intel-1.0.10072.1125/false-dep-postdominators.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the

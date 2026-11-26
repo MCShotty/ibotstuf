@@ -152,6 +152,28 @@ def false_dependency_callee_blocks(
     return retained.isdisjoint(call_blocks), retained
 
 
+def false_dependency_postdominators(
+    blocks: Sequence[Sequence[int]], successors: Sequence[Sequence[int]], active: Set[int], cfi: Set[int],
+) -> tuple[tuple[int, ...], dict[int, int]]:
+    universe = (1 << sum(map(len, blocks))) - 1
+    boundaries = [universe if edges else 0 for edges in successors]
+    before = dict.fromkeys(chain.from_iterable(blocks), universe)
+    while True:
+        previous = tuple(before[block[0]] if block else boundaries[i] for i, block in enumerate(blocks))
+        for i, (block, edges) in enumerate(zip(blocks, successors, strict=True)):
+            mask = universe if edges else 0
+            for target in edges:
+                if target in active:
+                    mask &= previous[target]
+            boundaries[i] = mask
+            for ordinal in reversed(block):
+                if ordinal not in cfi:
+                    mask |= 1 << ordinal
+                before[ordinal] = mask
+        if previous == tuple(before[block[0]] if block else boundaries[i] for i, block in enumerate(blocks)):
+            return tuple(boundaries), before
+
+
 def false_dependency_call_form(row: Instruction, block_count: int) -> tuple[bool, bool]:
     """Return whether the form is eligible and whether it needs symbol resolution."""
     if not block_count:
