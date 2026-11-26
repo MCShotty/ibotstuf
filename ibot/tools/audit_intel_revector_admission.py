@@ -76,6 +76,8 @@ def observe(path, image):
 
 
 class RevectorAdmissionProbe(RevectorBlockProbe):
+    stop_stage = LATE_REWRITE
+
     def __init__(self, image):
         super().__init__(image)
         code = tuple(span for name, span in RANGES.items() if not name.startswith("diagnostic_"))
@@ -110,7 +112,7 @@ class RevectorAdmissionProbe(RevectorBlockProbe):
         self.stages.append(address)
         if address == SCALE_DOMINATING_COMPARE:
             self.selected_dominator = self.blocks.index(uc.reg_read(UC_X86_REG_RCX))
-        if address == LATE_REWRITE:
+        if address == self.stop_stage:
             uc.emu_stop()
 
     def error_stream(self, uc, address, size, data):
@@ -149,7 +151,7 @@ class RevectorAdmissionProbe(RevectorBlockProbe):
             self.machine.reg_write(register, value)
         self.machine.emu_start(REVECTOR, RETURN, count=300_000)
         stop = self.machine.reg_read(UC_X86_REG_RIP)
-        assert stop in (RETURN, LATE_REWRITE)
+        assert stop in (RETURN, self.stop_stage)
         if stop == RETURN:
             assert self.machine.reg_read(UC_X86_REG_RAX) & 0xFF == 0
         return tuple(self.read_block_code(block) for block in self.blocks)

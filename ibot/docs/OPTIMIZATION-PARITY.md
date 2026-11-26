@@ -3494,6 +3494,34 @@ CMP, and dominator CMP doubled from 64 to 128. All three encoded as
 diagnostic call. The replay stops before the later loop edits.
 [Loop re-vectorization admission receipt](../evidence/intel-1.0.10072.1125/revector-admission.json)
 
+## Reconstruction 165 · Scalar sibling and preheader adjustments
+
+The next re-vectorization stage scans the other blocks in the loop
+and may append its preheader. The native preheader check allows
+repeated edges from the same external predecessor when that block has
+one successor. It rejects two distinct external predecessors and a
+candidate with zero or multiple successors. The replay checked these
+seven graph cases against the original helper.
+
+The stage changes AND masks such as `31` to `63` and `-8` to `-16`.
+It doubles positive ADD immediates divisible by 32 for register
+destinations outside the stack pointer's alias set. The compare and
+test rule changes exactly `32` to `64`. It skips the x86 memory
+operand fields, including displacements with the same value.
+
+The original helper selected longer encodings for the tested 32-
+and 64-bit ADD forms whose new values exceeded the signed byte.
+`ADD16ri8` kept its opcode, and a doubled 64 encoded as `-128`.
+The integrated loop replay also gave a direct comparison of the
+two paths. A source `ADD64ri8` with immediate 64 became an encoded
+`-128` in the vector block and `128` in the scalar sibling.
+
+Across 67 distinct instruction inputs, the replay compared 217
+sibling edits and 62 preheader edits. It disassembled all 31 distinct
+changed instructions plus the two integrated ADDs. The final
+register liveness stage remains open.
+[Scalar path adjustment receipt](../evidence/intel-1.0.10072.1125/revector-scalar-path.json)
+
 ## Rebuild order
 
 1. **Trace the remaining optimizer passes.** Check vectorization,
