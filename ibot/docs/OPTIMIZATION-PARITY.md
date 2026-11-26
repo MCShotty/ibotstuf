@@ -2287,6 +2287,27 @@ The new native replay matched 168 instruction cases and four additional
 normalization cases.
 [Register input model](../reference/false_dependencies.py) · [Native register read audit receipt](../evidence/intel-1.0.10072.1125/false-dep-register-reads.json)
 
+## Reconstruction 100 · Stack offsets for dependency analysis
+
+Intel combines predecessor stack offsets using separate unreachable and
+conflict values. A known offset survives when all reachable incoming
+paths agree. The region entry contributes zero, so a nonzero offset
+flowing back to that entry produces a conflict.
+
+The native transfer uses the push or pop width, subtracts eight at
+calls to a resolved callee in the map, and adds eight at returns. A
+return immediate doesn't change that adjustment. For other writes to
+the stack pointer or its aliases, the replay verified immediate ADD
+and SUB and LEA with just an RSP base and an immediate displacement.
+An unrecognized stack-pointer write makes a known offset conflicting.
+The worker preserves the two status values across these operations.
+
+The audit matched 2,160 transfers and 312 joins. It checked both native
+width queries across all 19,817 opcodes and found 34 push opcodes and
+26 pop opcodes. The replay supplies the predecessor offsets and callee
+associations.
+[Stack offset model](../reference/false_dependencies.py) · [Native stack offset audit receipt](../evidence/intel-1.0.10072.1125/false-dep-stack-offsets.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the

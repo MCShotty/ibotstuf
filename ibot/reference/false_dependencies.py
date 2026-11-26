@@ -6,12 +6,33 @@ from enum import Enum
 from itertools import chain
 from typing import NamedTuple
 
-from .x86_shortening import Instruction, prime_operand_count
+from .x86_shortening import IMMEDIATE, Instruction, prime_operand_count
 
 
 REGISTER, SYMBOL = 1, 5
 REPEAT_PREFIX = 8
 ZEROING_XOR_OPCODES = frozenset({"XOR16rr", "XOR32rr", "XOR64rr"})
+STACK_UNREACHABLE, STACK_CONFLICT = -(1 << 31), (1 << 31) - 1
+STACK_OPCODE_ADJUSTMENTS = {
+    **{opcode: -2 for opcode in (
+        "PUSH16i", "PUSH16i8", "PUSH16r", "PUSH16rmm", "PUSH16rmr", "PUSHA16", "PUSHCS16", "PUSHDS16",
+        "PUSHES16", "PUSHF16", "PUSHFS16", "PUSHGS16", "PUSHSS16",
+    )},
+    **{opcode: -4 for opcode in (
+        "PUSH32i", "PUSH32i8", "PUSH32r", "PUSH32rmm", "PUSH32rmr", "PUSHA32", "PUSHCS32", "PUSHDS32",
+        "PUSHES32", "PUSHF32", "PUSHFS32", "PUSHGS32", "PUSHSS32",
+    )},
+    **{opcode: -8 for opcode in (
+        "PUSH64i32", "PUSH64i8", "PUSH64r", "PUSH64rmm", "PUSH64rmr", "PUSHF64", "PUSHFS64", "PUSHGS64",
+    )},
+    **{opcode: 2 for opcode in (
+        "POP16r", "POP16rmm", "POP16rmr", "POPA16", "POPDS16", "POPES16", "POPF16", "POPFS16", "POPGS16", "POPSS16",
+    )},
+    **{opcode: 4 for opcode in (
+        "POP32r", "POP32rmm", "POP32rmr", "POPA32", "POPDS32", "POPES32", "POPF32", "POPFS32", "POPGS32", "POPSS32",
+    )},
+    **{opcode: 8 for opcode in ("POP64r", "POP64rmm", "POP64rmr", "POPF64", "POPFS64", "POPGS64")},
+}
 MASK32 = (1 << 32) - 1
 SCALAR_MERGE_WIDTHS = {
     f"VCVTSI2S{kind}{form}": width
@@ -101,6 +122,44 @@ def false_dependency_register_reads(row: Instruction, register_aliases: Mapping[
         operands = row.operands[explicit_definitions:prime_operand_count(row.operands)]
         reads.update(value for kind, value in operands if kind == REGISTER)
     return frozenset(alias for register in reads for alias in register_aliases[register])
+
+
+def false_dependency_stack_join(offsets: Iterable[int], *, entry: bool) -> int:
+    known = set(offsets) - {STACK_UNREACHABLE}
+    if entry:
+        known.add(0)
+    if len(known) > 1:
+        return STACK_CONFLICT
+    return next(iter(known), STACK_UNREACHABLE)
+
+
+def false_dependency_stack_adjustment(row: Instruction, rsp: int, *, admitted_callee: bool | None = None,
+                                      returns: bool = False, writes_rsp: bool = False) -> int | None:
+    stack_delta = STACK_OPCODE_ADJUSTMENTS.get(row.opcode)
+    if stack_delta is not None:
+        return stack_delta
+    if admitted_callee is not None:
+        return -8 if admitted_callee else 0
+    if returns:
+        return 8
+    if not writes_rsp:
+        return 0
+    operands = row.operands
+    if row.opcode in ("ADD64ri8", "ADD64ri32", "SUB64ri8", "SUB64ri32"):
+        if operands[1] == (REGISTER, rsp) and operands[2][0] == IMMEDIATE:
+            return -operands[2][1] if row.opcode.startswith("SUB") else operands[2][1]
+    if row.opcode == "LEA64r" and operands[1] == (REGISTER, rsp):
+        if operands[3] == (REGISTER, 0) and operands[4][0] == IMMEDIATE and operands[5] == (REGISTER, 0):
+            return operands[4][1]
+    return None
+
+
+def false_dependency_stack_offset(offset: int, adjustment: int | None) -> int:
+    if offset in (STACK_UNREACHABLE, STACK_CONFLICT):
+        return offset
+    if adjustment is None:
+        return STACK_CONFLICT
+    return ((offset + adjustment - STACK_UNREACHABLE) & MASK32) + STACK_UNREACHABLE
 
 
 def scalar_merge_source(opcode: str) -> LaneRange | None:
