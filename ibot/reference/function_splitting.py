@@ -76,6 +76,64 @@ def merge_split_exception_bridges(
     return tuple(merged)
 
 
+def propagate_split_block_states(
+    order: Sequence[int], predecessors: Sequence[Sequence[int]], states: Sequence[int],
+) -> tuple[int, ...]:
+    """Fill uninitialized signed block states from the last initialized predecessor."""
+    updated = list(states)
+
+    def visit(block: int, seen: set[int]) -> None:
+        if block in seen or updated[block] >= -1:
+            return
+        seen.add(block)
+        inherited = None
+        for predecessor in predecessors[block]:
+            visit(predecessor, seen)
+            if updated[predecessor] >= -1:
+                inherited = updated[predecessor]
+        if inherited is not None:
+            updated[block] = inherited
+
+    if order and updated[order[0]] >= -1:
+        for block in order:
+            visit(block, set())
+    return tuple(updated)
+
+
+def refresh_split_exception_links(
+    order: Sequence[int], predecessors: Sequence[Sequence[int]], valid: Sequence[bool], initialized: Sequence[bool],
+    landing_pads: Sequence[Sequence[int]], throwers: Sequence[Sequence[int]],
+) -> tuple[tuple[bool, ...], tuple[tuple[int, ...], ...], tuple[tuple[int, ...], ...]]:
+    """Refresh landing-pad links for inserted blocks and preserve their original link order."""
+    ready = list(initialized)
+    pads = [list(row) for row in landing_pads]
+    callers = [list(row) for row in throwers]
+
+    def visit(block: int, seen: set[int]) -> None:
+        if block in seen or ready[block]:
+            return
+        seen.add(block)
+        inherited = None
+        for predecessor in predecessors[block]:
+            visit(predecessor, seen)
+            if ready[predecessor]:
+                inherited = predecessor
+        if inherited is not None:
+            for caller in callers[inherited]:
+                if block not in pads[caller]:
+                    pads[caller].append(block)
+                if caller not in callers[block]:
+                    callers[block].append(caller)
+            ready[block] = True
+
+    if order and ready[order[0]]:
+        for block in order:
+            pads[block] = [pad for pad in pads[block] if valid[pad]]
+        for block in order:
+            visit(block, set())
+    return tuple(ready), tuple(map(tuple, pads)), tuple(map(tuple, callers))
+
+
 def order_cold_split(
     counts: Sequence[int], splittable: Sequence[bool], existing: Sequence[int], *, sort_from: int | None = None,
 ) -> tuple[tuple[int, ...], tuple[int, ...]]:

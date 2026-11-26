@@ -2902,6 +2902,25 @@ replay runs the original bridge creation, layout merge, and branch repair
 with supplied size measurements.
 [Rollback layout model](../reference/function_splitting.py) · [Native exception rollback audit receipt](../evidence/intel-1.0.10072.1125/split-exception-rollback.json)
 
+## Reconstruction 136 · Refreshing exception state after inserting blocks
+
+The helper called after bridge insertion updates each block's owned
+ordinal. It then reads the function's selector byte at `+0x2a`. Selector 1
+filters invalid landing pads from outgoing exception lists and fills an
+uninitialized block's incoming throwers from its last initialized normal
+predecessor. Each new link updates both blocks and suppresses duplicates.
+The entry block's initialization flag gates this work.
+
+Selectors 2 and 3 propagate the signed block field at `+0xb4` into blocks
+whose value is below −1. They select the last initialized predecessor,
+using depth-first search with a visited set for cycles. An initialized
+entry is required for propagation.
+
+All 288 native cases matched, including 320 signed state updates,
+348 inserted exception links, and 24 removed landing-pad links. The
+replay supplies the function selector and the starting block state.
+[Exception refresh model](../reference/function_splitting.py) · [Native exception refresh audit receipt](../evidence/intel-1.0.10072.1125/split-exception-refresh.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the
