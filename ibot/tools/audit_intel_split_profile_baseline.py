@@ -46,6 +46,14 @@ def observe(path, image):
                                   "assembler context and section factories", "runtime allocation and byte copy"])
 
 
+def read_profile_split_cache(probe, pointer):
+    storage, count, removed, capacity = probe.get(pointer, "Q3I")
+    rows = (probe.get(storage + 16 * slot, "2Q") for slot in range(capacity))
+    cache = {block: value for block, value in rows if block != EMPTY_KEY}
+    assert not removed and len(cache) == count
+    return cache, capacity
+
+
 class ProfileBaselineProbe(SplitMeasurementProbe):
     maximum_measurements = 8
 
@@ -77,10 +85,8 @@ class ProfileBaselineProbe(SplitMeasurementProbe):
         self.emitted.append((self.measuring_function, self.read_measurement(self.measuring_function)))
 
     def read_cache(self, offset):
-        storage, count, removed, capacity = self.get(STRATEGY + offset, "Q3I")
-        rows = (self.get(storage + 16 * slot, "2Q") for slot in range(capacity))
-        cache = {block: value for block, value in rows if block != EMPTY_KEY}
-        assert capacity == 32 and not removed and len(cache) == count
+        cache, capacity = read_profile_split_cache(self, STRATEGY + offset)
+        assert capacity == 32
         return cache
 
     def baseline(self, functions, order, align, first_order, hot_base):

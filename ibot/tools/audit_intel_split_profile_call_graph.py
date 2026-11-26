@@ -72,6 +72,33 @@ def observe(path, image):
                                   "baseline block orders", "runtime synchronization, allocation and byte copy"])
 
 
+def write_profile_call_symbols(probe, context, functions, associations):
+    sentinel, bucket = probe.reserve(0x20), probe.reserve(0x10)
+    symbols = tuple(probe.reserve(0x28) for _ in associations)
+    linked = tuple((symbol, functions[fn]) for symbol, fn in zip(symbols, associations, strict=True) if fn is not None)
+    nodes = tuple(probe.reserve(0x20) for _ in linked)
+    probe.put(context + 0x2F0, "Q", sentinel)
+    probe.put(context + 0x300, "Q", bucket)
+    probe.put(context + 0x318, "Q", 0)
+    probe.put(bucket, "2Q", nodes[-1] if nodes else sentinel, nodes[0] if nodes else sentinel)
+    if nodes:
+        for node, following, (symbol, function) in zip(nodes, (*nodes[1:], sentinel), linked, strict=True):
+            probe.put(node + 8, "3Q", following, symbol, function)
+    return symbols
+
+
+def read_profile_call_index(probe, vector, blocks, block_count):
+    start, end, limit = probe.get(vector, "3Q")
+    assert end - start == 16 * block_count and end <= limit
+    rows = []
+    for row in range(start, end, 16):
+        storage, count, capacity = probe.get(row, "Q2I")
+        assert count <= capacity
+        assert storage in probe.allocations if count else storage == row + 16 and capacity == 0
+        rows.append(tuple(blocks[pointer] for pointer in probe.get(storage, f"{count}Q")))
+    return tuple(rows)
+
+
 class ProfileCallIndexProbe(IndexVectorProbe):
     def __init__(self, image):
         super().__init__(image)
@@ -104,19 +131,6 @@ class ProfileCallIndexProbe(IndexVectorProbe):
         assert self.locked and uc.reg_read(UC_X86_REG_RCX) == CONTEXT + 0x328
         self.locked = False
 
-    def make_symbols(self, functions, associations):
-        sentinel, bucket = self.reserve(0x20), self.reserve(0x10)
-        symbols = tuple(self.reserve(0x20) for _ in associations)
-        nodes = tuple(self.reserve(0x20) for function in associations if function is not None)
-        self.put(CONTEXT + 0x2F0, "Q", sentinel)
-        self.put(CONTEXT + 0x300, "Q", bucket)
-        self.put(CONTEXT + 0x318, "Q", 0)
-        self.put(bucket, "2Q", nodes[-1] if nodes else sentinel, nodes[0] if nodes else sentinel)
-        linked = tuple((symbol, functions[fn]) for symbol, fn in zip(symbols, associations, strict=True) if fn is not None)
-        for node, following, (symbol, function) in zip(nodes, (*nodes[1:], sentinel) if nodes else (), linked, strict=True):
-            self.put(node + 8, "3Q", following, symbol, function)
-        return symbols
-
     def prepare_instructions(self, block, instructions, symbols):
         code = self.reserve(32 * len(instructions)) if instructions else 0
         for i, (kind, symbol) in enumerate(instructions):
@@ -137,17 +151,6 @@ class ProfileCallIndexProbe(IndexVectorProbe):
             self.put_instruction(code + 32 * i, storage, self.opcodes[opcode], 0, 0, operands)
         self.put(block, "3Q", code, code + 32 * len(instructions), code + 32 * len(instructions))
 
-    def read_index(self, offset, blocks, block_count):
-        start, end, limit = self.get(STRATEGY + offset, "3Q")
-        assert end - start == 16 * block_count and end <= limit
-        rows = []
-        for row in range(start, end, 16):
-            storage, count, capacity = self.get(row, "Q2I")
-            assert count <= capacity
-            assert storage in self.allocations if count else storage == row + 16 and capacity == 0
-            rows.append(tuple(blocks[pointer] for pointer in self.get(storage, f"{count}Q")))
-        return tuple(rows)
-
     def build_index(self, functions, scan_order, associations, orders):
         self.heap_cursor, self.allocations = self.heap_base, {}
         self.locked, self.lookups, self.enumerations = False, 0, 0
@@ -155,7 +158,7 @@ class ProfileCallIndexProbe(IndexVectorProbe):
         self.put(STRATEGY + 0x10, "Q", len(orders))
         addresses = tuple(self.reserve(0x500) for _ in functions)
         self.function_list = tuple(addresses[index] for index in scan_order)
-        symbols = self.make_symbols(addresses, associations)
+        symbols = write_profile_call_symbols(self, CONTEXT, addresses, associations)
         blocks = {}
         for index, (address, function) in enumerate(zip(addresses, functions, strict=True)):
             self.put(address + 0x290, "I", function.ordinal)
@@ -174,7 +177,7 @@ class ProfileCallIndexProbe(IndexVectorProbe):
         self.call(BUILD_CALL_INDEX, ((UC_X86_REG_RCX, STRATEGY),), count=450_000)
         assert not self.locked and self.enumerations == 1
         inverted = {pointer: index for index, pointer in blocks.items()}
-        return tuple(self.read_index(offset, inverted, len(orders)) for offset in (0x68, 0x80))
+        return tuple(read_profile_call_index(self, STRATEGY + offset, inverted, len(orders)) for offset in (0x68, 0x80))
 
 
 def compare(image):

@@ -2952,6 +2952,21 @@ label positions. It also covers the ordinary encoding path for
 instructions outside the annotated NOP gate.
 [NOP padding model](../reference/x86_relaxation.py) · [Native annotated padding audit receipt](../evidence/intel-1.0.10072.1125/split-nop-padding.json)
 
+## Reconstruction 139 · Building the cache-directed splitter's inputs
+
+The `cdsplit` preparation now runs from the original function address
+tree through Intel's layout sort, x86 baseline sizing, and call indexing.
+Intel allocates the three caches from empty state, starting at 64 buckets.
+It grows them before an insertion would reach three-quarters occupancy
+and rehashes existing entries into the larger table.
+
+All 48 cases matched, including 628 function measurements, 2,180 block
+cache rows, and 2,116 call edges. The replay exercised cache growth,
+duplicate calls, missing targets, and rejected function profiles. It
+supplies the original address tree, decoded instructions, symbol
+associations, profile fields, and assembler services.
+[Native cache-directed preparation audit receipt](../evidence/intel-1.0.10072.1125/split-profile-preparation.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the

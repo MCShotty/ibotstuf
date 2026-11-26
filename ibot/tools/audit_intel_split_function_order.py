@@ -59,22 +59,12 @@ def observe(path, image):
                 "thread stack and scalar CPU features", "runtime allocation, fill and byte copy"])
 
 
-class FunctionOrderProbe(IndexVectorProbe):
-    stack_pointer = STACK + 0x7808
-    heap_base = 0x5810000
-    heap_size = 0x200000
-    max_allocation_size = 0x180000
-
-    def __init__(self, image):
-        super().__init__(image)
+class NativeFunctionEnumeration:
+    def install_function_enumerator(self, image):
         map_ranges(self.machine, image, (*RANGES.values(), (FILL, FILL + 1), (TEMP_ALLOCATE, TEMP_FREE + 1)),
                    UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
         map_ranges(self.machine, image, ((COOKIE, COOKIE + 8), (ISA_FEATURES, ISA_FEATURES + 1)),
                    UC_PROT_READ, reuse_pages=True)
-        self.machine.mem_map(ARENA, 0x2000, UC_PROT_READ | UC_PROT_WRITE)
-        self.machine.mem_map(STACK, 0x8000, UC_PROT_READ | UC_PROT_WRITE)
-        self.put(TLS + 0x10, "Q", STACK)
-        self.machine.reg_write(UC_X86_REG_GS_BASE, TLS)
         self.put(ISA_FEATURES, "B", 0)
         for address, callback in ((FILL, self.fill), (TEMP_ALLOCATE, self.allocate_buffer), (TEMP_FREE, self.release)):
             self.machine.mem_write(address, b"\xc3")
@@ -92,6 +82,21 @@ class FunctionOrderProbe(IndexVectorProbe):
         requested = uc.reg_read(UC_X86_REG_RCX)
         self.requests.append(requested)
         uc.reg_write(UC_X86_REG_RAX, self.reserve(requested) if self.heap_buffer else 0)
+
+
+class FunctionOrderProbe(NativeFunctionEnumeration, IndexVectorProbe):
+    stack_pointer = STACK + 0x7808
+    heap_base = 0x5810000
+    heap_size = 0x200000
+    max_allocation_size = 0x180000
+
+    def __init__(self, image):
+        super().__init__(image)
+        self.install_function_enumerator(image)
+        self.machine.mem_map(ARENA, 0x2000, UC_PROT_READ | UC_PROT_WRITE)
+        self.machine.mem_map(STACK, 0x8000, UC_PROT_READ | UC_PROT_WRITE)
+        self.put(TLS + 0x10, "Q", STACK)
+        self.machine.reg_write(UC_X86_REG_GS_BASE, TLS)
 
     def enumerate(self, entries, heap_buffer):
         self.heap_cursor, self.allocations = self.heap_base, {}
