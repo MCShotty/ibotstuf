@@ -3116,6 +3116,23 @@ and the count of functions whose worker reported an edit. It supplied
 the decoded call graph and the per-function worker return values.
 [Native inliner scheduling audit receipt](../evidence/intel-1.0.10072.1125/inline-schedule.json)
 
+## Reconstruction 148 · Native NOP removal and early CFG normalization
+
+The native workers first erased x86 NOP instruction slots and then
+forwarded the empty blocks through their successors. The normalizer
+preserved the incoming edge's Count and Miss words during each forward.
+It kept the entry, blocks with retained instructions, and the empty
+blocks with the tested protection byte. It then compacted the owned and
+physical layout vectors, updated ordinals, and retained removed objects
+in the function's retired block vector.
+
+All 216 graphs matched the offline model, including 200 forwarded
+blocks, 108 detached blocks, and 1,128 surviving layout slots. The
+replay varied NOP count, MOV placement, protected blocks, and whether
+the NOP worker ran. It used linear CFGs and checked reciprocal edges
+and their profile words after repair.
+[Native early CFG audit receipt](../evidence/intel-1.0.10072.1125/early-cfg.json)
+
 ## Rebuild order
 
 1. **Connect early CFG changes to inlining.** Replay the NOP pass and early
