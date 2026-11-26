@@ -3384,6 +3384,28 @@ the original opcode classifiers and stops before dominance analysis
 and lowering.
 [Vector loop-pair audit receipt](../evidence/intel-1.0.10072.1125/vector-pairs.json)
 
+## Reconstruction 161 · Vector width maps and stride emission
+
+Intel's re-vectorization helper searches two sorted opcode maps. The
+first maps 324 forms from 256 to 512 bits. The second maps 377 forms
+from 128 to 256 bits. The replay matched the result of the lookup or
+early check for each of the 19,817 source opcodes. The receipt records
+every mapping by mnemonic.
+
+The lane-insertion path returned `VINSERTI128` followed by
+`VINSERTI32x8` for a 128-bit register and only `VINSERTI32x8` for a
+256-bit register. The selector is one in both instructions, copying
+the lower half into the upper half. All nine generated instructions
+encoded with the expected register aliases and lane selectors.
+
+The stride recipe doubles the immediate in `ADD64ri8` in place and
+keeps the same opcode. For 128 of its 256 signed-byte inputs, the
+doubled value falls outside the encoding. The original encoder
+emitted `-128` when the requested doubled value was `128`. This
+comparison covers the helper and encoder directly. Caller-side stride
+limits and the rest of the widening recipes remain under review.
+[Vector width and stride audit receipt](../evidence/intel-1.0.10072.1125/vector-widening.json)
+
 ## Rebuild order
 
 1. **Trace the remaining optimizer passes.** Check vectorization,
