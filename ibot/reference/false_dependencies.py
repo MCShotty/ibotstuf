@@ -44,6 +44,8 @@ STACK_STORE_WIDTHS = {
     **{f"MOV{8 * width}mi": width for width in (1, 2, 4)},
     **{f"{prefix}MOV{kind}mr": 16 for prefix in ("", "V") for kind in ("APS", "UPS")},
 }
+DEPENDENCY_GPRS = ("RAX", "RBX", "RBP", "RSI", "RDI", "RDX", "RCX", *(f"R{i}" for i in range(8, 16)))
+DEPENDENCY_VECTOR_REGISTERS = tuple(f"ZMM{i}" for i in range(16))
 MASK32 = (1 << 32) - 1
 SCALAR_MERGE_WIDTHS = {
     f"VCVTSI2S{kind}{form}": width
@@ -233,6 +235,13 @@ def false_dependency_stack_reference(row: Instruction, incoming: int, rsp: int,
         return True, StackReference(offset, STACK_STORE_WIDTHS[row.opcode], True, kind == IMMEDIATE,
                                     _signed32(value) if kind == IMMEDIATE else value)
     return False, None
+
+
+def false_dependency_resources(register_names: Sequence[str], aliases: Mapping[int, Set[int]],
+                               stack_slots: Iterable[tuple[int, int]]) -> tuple[frozenset[int], frozenset[int]]:
+    registers = set().union(*(aliases[register_names.index(name)] for name in DEPENDENCY_GPRS))
+    registers.update(register_names.index(name) for name in DEPENDENCY_VECTOR_REGISTERS)
+    return frozenset(registers), frozenset(offset for offset, _ in stack_slots)
 
 
 def scalar_merge_source(opcode: str) -> LaneRange | None:

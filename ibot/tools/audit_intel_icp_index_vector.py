@@ -84,6 +84,7 @@ def observe(path, image):
 
 class IndexVectorProbe(ShorteningProbe):
     heap_size = HEAP_SIZE
+    max_allocation_size = 0x1000
 
     def __init__(self, image):
         super().__init__(image)
@@ -122,7 +123,7 @@ class IndexVectorProbe(ShorteningProbe):
 
     def reserve(self, size):
         address = self.heap_cursor
-        assert 0 < size < 0x1000 and address + size < HEAP + self.heap_size
+        assert 0 < size < self.max_allocation_size and address + size < HEAP + self.heap_size
         self.heap_cursor = (address + size + 15) & -16
         self.allocations[address] = size
         self.machine.mem_write(address, bytes(size))

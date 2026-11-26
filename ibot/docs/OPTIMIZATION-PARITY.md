@@ -2345,6 +2345,19 @@ unreachable-block check. It compared 606 instruction references and
 384 slot entries, including references retained before a rejection.
 [Stack reference model](../reference/false_dependencies.py) · [Native stack reference audit receipt](../evidence/intel-1.0.10072.1125/false-dep-stack-references.json)
 
+## Reconstruction 103 · Register and stack entries for dependency analysis
+
+Intel starts the dependency state with 90 aliases of 15 general-purpose
+register roots and the 16 registers ZMM0 through ZMM15. The x86 builder
+supplies both masks. Each entry starts with empty dependency links.
+
+The initializer also visits the stack slot tree. References with the
+same starting offset share one dependency entry even when their access
+widths differ. The native replay matched 64 cases with 6,784 register
+entries and 336 stack entries. It exercised map growth and compared
+the empty dependency state after initialization.
+[Dependency initialization model](../reference/false_dependencies.py) · [Native dependency initialization audit receipt](../evidence/intel-1.0.10072.1125/false-dep-resource-seeds.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the
