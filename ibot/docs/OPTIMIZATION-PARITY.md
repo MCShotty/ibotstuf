@@ -2176,6 +2176,23 @@ the table the recovery worker uses when it decides how a subsequent
 instruction depends on a rewritten merge source.
 [Lane dependency model](../reference/false_dependencies.py) · [Native lane dependency audit receipt](../evidence/intel-1.0.10072.1125/false-dep-lane-effects.json)
 
+## Reconstruction 94 · Chain score and iteration gates
+
+The score gate compares the simulated score with the baseline count
+multiplied by `100 - min_chain_reduction`. Both sides use 32-bit values
+and the comparison is unsigned. The default multiplier is 85 and
+equality passes. Intel records the selected block and lane range before
+calling the recovery worker. If recovery rejects the candidate, the
+pass resumes its candidate scan.
+
+Six native iteration checks stop at the configured limit of 65,536.
+The `no-recover` option controls two branches, one before construction
+of a restore instruction and one before its insertion. The replay
+matched 1,728 score cases, 120 iteration checks, and both reads of the
+recovery option. It supplies the simulated scores and recovery worker
+results at their call boundaries.
+[Score and budget model](../reference/false_dependencies.py) · [Native score and budget audit receipt](../evidence/intel-1.0.10072.1125/false-dep-reduction.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the

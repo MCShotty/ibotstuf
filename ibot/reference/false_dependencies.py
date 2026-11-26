@@ -8,6 +8,7 @@ from .x86_shortening import ANNOTATION_MARKER, IMMEDIATE, Instruction
 
 
 SYMBOL = 5
+MASK32 = (1 << 32) - 1
 SCALAR_MERGE_WIDTHS = {
     f"VCVTSI2S{kind}{form}": width
     for kind, width in (("D", 64), ("S", 32))
@@ -91,3 +92,14 @@ def scalar_lane_definitions(opcode: str) -> tuple[LaneDefinition, ...] | None:
         return None
     return (LaneDefinition(LaneRange(0, 0, width), inputs, False),
             LaneDefinition(LaneRange(0, width, 128), (LaneRange(1, width, 128),), True))
+
+
+def false_dependency_score_eligible(baseline: int, candidate_score: int,
+                                    options: FalseDependencyOptions = DEFAULT_OPTIONS) -> bool:
+    """Compare the simulated score with the original count scaled by the allowed percentage."""
+    bound = (baseline * (100 - options.min_chain_reduction)) & MASK32
+    return candidate_score <= bound
+
+
+def false_dependency_iteration_allowed(iterations: int, options: FalseDependencyOptions = DEFAULT_OPTIONS) -> bool:
+    return iterations < options.max_iterations
