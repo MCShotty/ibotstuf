@@ -3586,6 +3586,25 @@ and instruction liveness, and runs the native scheduling, mutations,
 and accounting.
 [Serial re-vectorization pass receipt](../evidence/intel-1.0.10072.1125/revector-pass.json)
 
+## Reconstruction 169 · De-vectorization candidate collection
+
+The original function worker clears its loop and dominator vectors,
+then scans the function's owned-block order. It queries loop membership
+for blocks with instructions. A successful loop is added once, and
+another block in a rejected loop can trigger a new attempt.
+
+Intel records one common dominator for each selected loop, in that
+same order. Multiple loops can record the same block. The worker also
+accepts a candidate block as the common dominator when it dominates
+the other candidate.
+
+Across 108 function fixtures, the worker made 378 selection attempts
+and collected 198 loops with their dominators. Eighteen fixtures
+produced no candidates. The replay supplies loop membership and the
+dominator tree, then stops at the gate for the later analysis and
+lowering.
+[De-vectorization candidate receipt](../evidence/intel-1.0.10072.1125/devector-candidates.json)
+
 ## Rebuild order
 
 1. **Trace the remaining vector passes.** Follow native vectorization
