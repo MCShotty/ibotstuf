@@ -34,6 +34,16 @@ STACK_OPCODE_ADJUSTMENTS = {
     )},
     **{opcode: 8 for opcode in ("POP64r", "POP64rmm", "POP64rmr", "POPF64", "POPFS64", "POPGS64")},
 }
+STACK_LOAD_WIDTHS = {
+    **{f"MOV{8 * width}rm": width for width in (1, 2, 4, 8)},
+    **{f"{prefix}MOV{kind}rm": 16 for prefix in ("", "V") for kind in ("APS", "UPS")},
+    **{f"VCVTSI2S{kind}rm{suffix}": 4 for kind in ("D", "S") for suffix in ("", "_Int")},
+}
+STACK_STORE_WIDTHS = {
+    **{f"MOV{8 * width}mr": width for width in (1, 2, 4, 8)},
+    **{f"MOV{8 * width}mi": width for width in (1, 2, 4)},
+    **{f"{prefix}MOV{kind}mr": 16 for prefix in ("", "V") for kind in ("APS", "UPS")},
+}
 MASK32 = (1 << 32) - 1
 SCALAR_MERGE_WIDTHS = {
     f"VCVTSI2S{kind}{form}": width
@@ -69,6 +79,14 @@ class StackFlowPoint(NamedTuple):
     sources: tuple[int, ...]
     successors: tuple[int, ...]
     adjustment: int | None
+
+
+class StackReference(NamedTuple):
+    offset: int
+    width: int
+    store: bool
+    immediate: bool
+    value: int
 
 
 class CalleeExit(Enum):
@@ -166,7 +184,11 @@ def false_dependency_stack_offset(offset: int, adjustment: int | None) -> int:
         return offset
     if adjustment is None:
         return STACK_CONFLICT
-    return ((offset + adjustment - STACK_UNREACHABLE) & MASK32) + STACK_UNREACHABLE
+    return _signed32(offset + adjustment)
+
+
+def _signed32(value: int) -> int:
+    return ((value - STACK_UNREACHABLE) & MASK32) + STACK_UNREACHABLE
 
 
 def solve_false_dependency_stack_flow(points: Mapping[int, StackFlowPoint], entry: int,
@@ -184,6 +206,33 @@ def solve_false_dependency_stack_flow(points: Mapping[int, StackFlowPoint], entr
             offsets[index] = incoming, outgoing
             pending.extend(point.successors)
     return not pending, iterations, offsets
+
+
+def false_dependency_stack_reference(row: Instruction, incoming: int, rsp: int,
+                                     memory_operand: int | None) -> tuple[bool, StackReference | None]:
+    if incoming in (STACK_UNREACHABLE, STACK_CONFLICT):
+        return False, None
+    operands = row.operands
+    width = STACK_OPCODE_ADJUSTMENTS.get(row.opcode)
+    if width is not None:
+        kind, value = operands[0] if operands else (0, 0)
+        if width < 0 and kind in (REGISTER, IMMEDIATE):
+            offset = false_dependency_stack_offset(incoming, width)
+            return True, StackReference(offset, -width, True, False, value if kind == REGISTER else 0)
+        if width > 0 and kind == REGISTER:
+            return True, StackReference(incoming, width, False, False, value)
+        return False, None
+    if memory_operand is None or operands[memory_operand] != (REGISTER, rsp):
+        return True, None
+    displacement_kind, displacement = operands[memory_operand + 3]
+    offset = false_dependency_stack_offset(incoming, displacement if displacement_kind == IMMEDIATE else 0)
+    if row.opcode in STACK_LOAD_WIDTHS:
+        return True, StackReference(offset, STACK_LOAD_WIDTHS[row.opcode], False, False, operands[0][1])
+    if row.opcode in STACK_STORE_WIDTHS:
+        kind, value = operands[memory_operand + 5]
+        return True, StackReference(offset, STACK_STORE_WIDTHS[row.opcode], True, kind == IMMEDIATE,
+                                    _signed32(value) if kind == IMMEDIATE else value)
+    return False, None
 
 
 def scalar_merge_source(opcode: str) -> LaneRange | None:

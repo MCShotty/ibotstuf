@@ -2325,6 +2325,26 @@ worklist growth, returning callees, and a callee without a return. The
 fixtures supply the decoded graphs and admitted call records.
 [Stack propagation model](../reference/false_dependencies.py) · [Native stack flow audit receipt](../evidence/intel-1.0.10072.1125/false-dep-stack-flow.json)
 
+## Reconstruction 102 · Stack slots in the dependency graph
+
+The stack-reference worker first runs the stack solver. It rejects an
+incomplete solve, an owned instruction with an unreachable or conflicting
+incoming offset, and a recognized RSP access that lacks a simple load or
+store form. RBP and other non-RSP bases are skipped.
+
+Intel records simple integer and vector moves, scalar conversion loads,
+and the tested push and pop forms. The slot key is the 32-bit sum of
+the incoming stack offset and displacement, paired with the access
+width. Loads and stores with the same key share a slot. In the tested
+simple forms, an index or segment does not change the key and a symbolic
+displacement contributes zero. The native record distinguishes a register
+from a sign-extended immediate. A push-immediate records register zero.
+
+The native collection replay matched 468 cases and an additional
+unreachable-block check. It compared 606 instruction references and
+384 slot entries, including references retained before a rejection.
+[Stack reference model](../reference/false_dependencies.py) · [Native stack reference audit receipt](../evidence/intel-1.0.10072.1125/false-dep-stack-references.json)
+
 ## Rebuild order
 
 1. **Recover CALL traversal.** Combine the emitted blocks with the

@@ -95,7 +95,7 @@ class StackFlowProbe(StackOffsetProbe):
     def __init__(self, image):
         super().__init__(image)
         map_ranges(self.machine, image, tuple(RANGES.values()), UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
-        self.machine.mem_map(ARENA, 0x9000, UC_PROT_READ | UC_PROT_WRITE)
+        self.machine.mem_map(ARENA, 0xB000, UC_PROT_READ | UC_PROT_WRITE)
         self.machine.mem_map(LIMIT & -0x1000, 0x1000, UC_PROT_READ | UC_PROT_WRITE)
         self.machine.mem_map(COOKIE & -0x1000, 0x1000, UC_PROT_READ | UC_PROT_WRITE)
         self.put(COOKIE, "Q", 0x1B2CD3)
@@ -137,7 +137,7 @@ class StackFlowProbe(StackOffsetProbe):
         for index, (b, i) in enumerate(link.returns):
             self.put(RETURN_PAIRS + 16 * index, "2Q", block_pointer(b), instruction_pointer(b, i))
 
-    def solve(self, graph, rows, link, limit):
+    def prepare_graph(self, graph, rows, link, limit):
         self.heap_cursor, self.allocations = HEAP, {}
         self.locked, self.lookups = False, 0
         self.machine.mem_write(TRACKER, bytes(0x50))
@@ -161,8 +161,11 @@ class StackFlowProbe(StackOffsetProbe):
             self.put(block + 0x68, "Q", CALLEE if index in callee_blocks else FUNCTION)
             for ordinal, name in enumerate(item.instructions):
                 opcode, operands = rows[name]
-                self.put_instruction(instruction_pointer(index, ordinal), OPERANDS + index * 0x200 + ordinal * 0x50,
+                self.put_instruction(instruction_pointer(index, ordinal), OPERANDS + index * 0x600 + ordinal * 0xA0,
                                      self.opcodes[opcode], 0, 0, operands)
+
+    def solve(self, graph, rows, link, limit):
+        self.prepare_graph(graph, rows, link, limit)
         self.call(SOLVE, ((UC_X86_REG_RCX, TRACKER),), count=400_000)
         iterations, complete = self.get(TRACKER, "IB")
         assert complete in (0, 1) and not self.locked
