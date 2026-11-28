@@ -3907,6 +3907,26 @@ and opcode check run on decoded CFGs. The upstream abstract analysis
 and callee eligibility decisions are supplied.
 [Forward vectorizer candidate receipt](../evidence/intel-1.0.10072.1125/vectorizer-candidates.json)
 
+## Reconstruction 185 · Forward vectorizer callee gate
+
+Intel rejects a callee containing a call or tail call before clearing
+its shared address list. After that screening, each supplied
+abstract block group must contain one block with no self predecessor.
+The next scan rejects stores and loads without an instruction-pointer
+base. Each exit block must contain a return.
+
+The scan appends resolved data addresses plus their signed addends
+in instruction order. Duplicate addresses remain in the list. The
+callee qualifies when the list contains exactly sixteen entries
+and the other gates pass. A rejection during the scan can leave
+the addresses already collected in the list.
+
+The native replay matched 220 cases, including 36 admissions,
+and checked named data lookup, displacements, and vector growth.
+It supplies decoded CFGs and the abstract block groups that the
+earlier analysis would produce.
+[Forward vectorizer callee receipt](../evidence/intel-1.0.10072.1125/vectorizer-callee.json)
+
 ## Rebuild order
 
 1. **Trace native vectorization through lowering.** Follow the original
