@@ -75,7 +75,7 @@ class DevectorCleanupProbe(DevectorMergeProbe):
     def __init__(self, image):
         super().__init__(image)
         map_ranges(self.machine, image, (
-            *RANGES.values(), (self.stop_site, self.stop_site + 5),
+            *RANGES.values(), (BEFORE_REANALYSIS, BEFORE_REANALYSIS + 5),
             *(LOG_RANGES[name] for name in ("write_unsigned_number", "format_unsigned_number", "format_short_unsigned_number",
                                            "write_summary_text", "append_summary_data")),
             *(COMPARE_RANGES[name] for name in ("skip_compare_or_test", "compare_predicate", "test_predicate")),

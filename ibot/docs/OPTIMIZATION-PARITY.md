@@ -3758,6 +3758,27 @@ pairs. The check used supplied loop membership and verified the
 instruction vectors, block counts, and successor profiles.
 [Optional hoist receipt](../evidence/intel-1.0.10072.1125/devector-hoist.json)
 
+## Reconstruction 177 · Complete de-vectorization function replay
+
+The original function worker ran from candidate collection to its
+return. After pruning and cleanup, it clears the old loop list,
+requests loop discovery, and refreshes register liveness. It scans
+owned blocks with instructions and collects each fresh loop once
+when a recorded dominator belongs to that loop. A surviving
+dominator without fresh loop membership leaves the new list empty
+even when other blocks belong to a loop.
+
+Across 192 function runs, 128 selected an initial loop pair and 64
+cut an edge. The changed functions retired 160 blocks. The refreshed
+membership fixtures produced 32 selected loops, 16 spill removals,
+and 24 hoisted pairs. The replay checked the final CFGs, counter,
+diagnostics, and 11,816 bytes emitted with supplied layout offsets.
+
+The replay supplies the initial and refreshed loop-analysis results
+and the register liveness masks. Intel's own function worker runs
+the mutations, scheduling, and return path on those inputs.
+[Complete de-vectorization function receipt](../evidence/intel-1.0.10072.1125/devector-function.json)
+
 ## Rebuild order
 
 1. **Trace the remaining vector passes.** Follow native vectorization

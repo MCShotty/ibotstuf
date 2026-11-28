@@ -231,7 +231,7 @@ class DevectorPruningProbe(ZeroMotionProbe):
                 self.add_edge(block, blocks[destination], count, miss)
         return blocks, stream, log
 
-    def replay(self, fixture, named_symbols):
+    def prepare_loop_fixture(self, fixture, named_symbols):
         blocks, stream, log = self.prepare_graph(fixture.counts, fixture.rows, fixture.edges, named_symbols=named_symbols)
         self.put(blocks[4] + 0xB0, "B", fixture.anchor)
         self.loop_info, self.tree = (self.reserve(n) for n in (0x40, 0x80))
@@ -247,6 +247,10 @@ class DevectorPruningProbe(ZeroMotionProbe):
         for name, (rva, _, _, default) in OPTIONS.items():
             self.put(rva, "B" if name.endswith("-alo") else "I", default)
         self.put(PRINT_ABSTRACT, "B", 0)
+        return blocks, main_loop, stream, log
+
+    def replay(self, fixture, named_symbols):
+        blocks, main_loop, stream, log = self.prepare_loop_fixture(fixture, named_symbols)
         self.put(self.stack_pointer, "Q", RETURN)
         for register, value in ((UC_X86_REG_RSP, self.stack_pointer), (UC_X86_REG_RCX, self.state),
                                 (UC_X86_REG_RDX, self.function)):

@@ -69,16 +69,18 @@ class DevectorHoistProbe(DevectorSpillProbe):
     def read_insertion(self, uc, address, size, data):
         self.insertion, = self.get(uc.reg_read(UC_X86_REG_RSP) + 0x70, "I")
 
+    def make_member_loop(self, members):
+        size = len(members)
+        loop, storage = self.reserve(0x58), self.reserve(8 * size)
+        self.put(storage, f"{size}Q", *members)
+        self.put(loop + 0x20, "3Q", storage, storage + 8 * size, storage + 8 * size)
+        self.put(loop + 0x38, "2Q2I", storage, storage, size, size)
+        return loop
+
     def hoist(self, rows, edges, counts, loops, enabled, spare):
         self.outside, self.insertion = (), None
         blocks, _, _ = self.prepare_graph(counts, rows, edges, spare=spare)
-        loop_ptrs = []
-        for members in loops:
-            loop, storage = self.reserve(0x58), self.reserve(8 * len(members))
-            self.put(storage, f"{len(members)}Q", *(blocks[i] for i in members))
-            self.put(loop + 0x20, "3Q", storage, storage + 8 * len(members), storage + 8 * len(members))
-            self.put(loop + 0x38, "2Q2I", storage, storage, len(members), len(members))
-            loop_ptrs.append(loop)
+        loop_ptrs = tuple(self.make_member_loop(tuple(blocks[i] for i in members)) for members in loops)
         start = self.reserve(8 * len(loops)) if loops else 0
         end = start + 8 * len(loops)
         if loops:

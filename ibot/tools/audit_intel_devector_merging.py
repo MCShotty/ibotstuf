@@ -59,7 +59,8 @@ class DevectorMergeProbe(DevectorPruningProbe):
     def __init__(self, image):
         super().__init__(image)
         map_ranges(self.machine, image, (
-            RANGES["scan_blocks_for_merge"], RANGES["append_and_forward_block"], (self.stop_site, self.stop_site + 3),
+            RANGES["scan_blocks_for_merge"], RANGES["append_and_forward_block"],
+            (BEFORE_ZERO_COMBINATION, BEFORE_ZERO_COMBINATION + 3),
             *(STORAGE_RANGES[name] for name in ("insert_instruction_range", "copy_into_opened_slots")),
         ), UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
         for site, callback in ((MERGE_BLOCK, self.observe_merge), (BEFORE_MERGE, self.observe_retirement)):
