@@ -3736,6 +3736,28 @@ EAX. The replay supplies the selected loops, cached live-in masks,
 and liveness refresh callbacks.
 [Spill removal receipt](../evidence/intel-1.0.10072.1125/devector-spills.json)
 
+## Reconstruction 176 · Optional reload and spill hoisting
+
+The `de-vector-do-hoist` option defaults to off. When enabled, Intel
+collects outside predecessor occurrences across the selected loops.
+Both the predecessor and the loop block must have nonzero Count.
+It proceeds only with one occurrence. Two edges from the same
+outside predecessor can therefore prevent the hoist.
+
+Intel moves adjacent load and store pairs when the store uses the
+register loaded by the first instruction. It inserts each pair
+before the first branch in the predecessor, or at index zero when
+there is no branch. The load stays before its store. Later pairs
+go before earlier pairs at the fixed insertion index. The source
+cursor advances after deleting a pair, which can skip another pair
+that immediately followed it.
+
+The replay checked 840 functions, including 420 with the option
+enabled. It matched 160 accepted predecessor lists and 248 moved
+pairs. The check used supplied loop membership and verified the
+instruction vectors, block counts, and successor profiles.
+[Optional hoist receipt](../evidence/intel-1.0.10072.1125/devector-hoist.json)
+
 ## Rebuild order
 
 1. **Trace the remaining vector passes.** Follow native vectorization

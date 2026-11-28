@@ -139,3 +139,13 @@ def spill_register_candidates(
     live = set().union(*live_masks)
     return tuple(register for register, width in enumerate(widths)
                  if register and register != flags_register and width == widths[spilled_register] and register not in live)
+
+
+def hoist_predecessors(
+    loops: Sequence[Sequence[int]],
+    counts: Sequence[int],
+    predecessors: Sequence[Sequence[int]],
+) -> tuple[int, ...]:
+    """Collect warm outside predecessor occurrences across the selected loops."""
+    return tuple(predecessor for loop in loops for block in loop if counts[block]
+                 for predecessor in predecessors[block] if counts[predecessor] and predecessor not in loop)
