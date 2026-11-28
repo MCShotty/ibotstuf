@@ -4302,6 +4302,26 @@ unrelated comparison rejected the loop. The original matched
 published both the selected counter and its update.
 [Vectorizer induction uses receipt](../evidence/intel-1.0.10072.1125/vectorizer-induction-uses.json)
 
+## Reconstruction 207 · Uses of loop results and call outputs
+
+The next loop check examines uses of register values written
+inside the loop. Ordinary definitions can be used by other
+loop instructions. An outside consumer rejects the loop.
+Updates in the set published by the induction check are exempt.
+
+For a call, Intel checks the callee's output definitions and
+counts distinct return registers with attached consumers. It
+allows at most two. It also rejects an attached use of a
+non-return register output and a return value used outside the
+loop in the calling function. A use inside the callee can
+contribute to the two-register limit.
+
+The original matched 30 call cases and 12 ordinary-definition
+cases. Twelve calls reached the count check, with 25 counted
+registers across them. The replay used complete native lifts
+and the original induction classifier's output set.
+[Vectorizer loop outputs receipt](../evidence/intel-1.0.10072.1125/vectorizer-loop-outputs.json)
+
 ## Rebuild order
 
 1. **Trace native vectorization through lowering.** Follow the original
