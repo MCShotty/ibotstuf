@@ -4504,6 +4504,26 @@ placeholder. These observations come from the decoded graph before the
 separate branch-repair and image-emission stages.
 [Vectorizer register assignment receipt](../evidence/intel-1.0.10072.1125/vectorizer-lowering-registers.json)
 
+## Reconstruction 217 · Branch repair on the lowered CFG
+
+The original branch worker repaired the preheader, remainder check, and
+generated backedge according to the successor order and block layout.
+The remainder check inverted its condition, swapped its successor profile
+pairs, and let the restore-to-exit block follow by fallthrough. The scalar
+latch did the same inversion when its original taken edge led to the exit.
+The worker added five unconditional jumps per fixture.
+
+Across eight fixtures it redirected 28 conditional branches, including
+12 inversions. The original x86 encoder produced 36 branches for the
+four packed-load graphs. Their decoded destinations matched their CFG
+targets using the supplied block alignment.
+
+The width compare encoded as `cmp rax, 8`. The fixture zeroes `RAX`
+before that compare, so its guard takes the scalar bypass if executed.
+The replay supplied the register count after the guard was built. The
+receipt covers the repaired CFG and isolated instruction encoding.
+[Vectorizer branch repair receipt](../evidence/intel-1.0.10072.1125/vectorizer-lowering-branches.json)
+
 ## Rebuild order
 
 1. **Trace native vectorization through lowering.** Follow the original
