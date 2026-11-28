@@ -4148,6 +4148,26 @@ ordinary x86 register IDs and predecessors already lifted when
 the join is visited.
 [Vectorizer register joins receipt](../evidence/intel-1.0.10072.1125/vectorizer-register-joins.json)
 
+## Reconstruction 199 · Deferred joins and register use repair
+
+After the first lift sweep, Intel revisits deferred joins and
+scans the other non-entry blocks for changed inputs. A new merge
+redirects existing register uses in its block. If the block
+passes that register through, the new value also reaches
+downstream consumers. When the block writes the register itself,
+its local definition continues to reach the successors. Intel
+repeats the scan while the pending mask has any bits set.
+
+The replay matched 72 diamond and self-edge cases through the
+original recovery call. It verified 39 new merges, 39 join
+relinks, 18 downstream relinks, and 90 recovery sweeps. It also
+checked that redirected uses leave the old value's use list.
+For a self edge, a definition in the entry block and a later
+definition on the loop edge supplied the two distinct inputs
+required to create a merge. The entry-seed case produced no
+merge during this recovery.
+[Vectorizer deferred joins receipt](../evidence/intel-1.0.10072.1125/vectorizer-deferred-joins.json)
+
 ## Rebuild order
 
 1. **Trace native vectorization through lowering.** Follow the original
