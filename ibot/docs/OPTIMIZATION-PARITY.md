@@ -4040,6 +4040,23 @@ all four analyses. Fixtures supply the decoded caller, selected
 loop membership, and lifted callee nodes.
 [Vectorizer callee cache receipt](../evidence/intel-1.0.10072.1125/vectorizer-callee-cache.json)
 
+## Reconstruction 193 · Block order at the start of lifting
+
+Intel starts with the first owned block and registered alternate
+entries. It stably sorts these roots by the unsigned field at
+`+0x80`, then walks the graph with a stack and emits each block
+once. In the replayed path, it pushes exception targets before
+ordinary successors. Ordinary successors are therefore visited
+first, in reverse stored order.
+
+The replay matched 24,696 traversals, including 12,348 calls
+through the opening of the original lifting routine. That
+routine copies the block order, associates the function and module,
+and initializes the register mask to empty. The fixtures use empty
+instruction vectors, so the separate conditional-branch ordering
+path and the actual lifting of machine instructions remain open.
+[Vectorizer block order receipt](../evidence/intel-1.0.10072.1125/vectorizer-lift-order.json)
+
 ## Rebuild order
 
 1. **Trace native vectorization through lowering.** Follow the original
