@@ -1,9 +1,18 @@
 """Models for profile-driven de-vectorization of decoded control flow."""
 
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence, Set
+
+from .x86_shortening import Instruction
 
 
 DEFAULT_BLOCK_THRESHOLD = 10_000
+ZERO_MOVES = frozenset(("MOV32ri", "MOV64ri32"))
+ZERO_XORS = frozenset((
+    "PXORrr", "VPXORDZ128rr", "VPXORDZ256rr", "VPXORDZrr", "VPXORQZ128rr", "VPXORQZ256rr", "VPXORQZrr",
+    "VXORPDYrr", "VXORPDZ128rr", "VXORPDZ256rr", "VXORPDZrr",
+    "VXORPSYrr", "VXORPSZ128rr", "VXORPSZ256rr", "VXORPSZrr", "XOR32rr", "XOR32rr_REV", "XORPDrr", "XORPSrr",
+))
+REGISTER_OPERAND = 1
 
 
 def one_sided_branch_index(
@@ -17,3 +26,27 @@ def one_sided_branch_index(
     if samples < threshold or bool(first) == bool(second):
         return None
     return next((index for index, conditional in enumerate(conditional_instructions) if conditional), None)
+
+
+def zero_definition(opcode: str, operands: Sequence[tuple[int, int]]) -> tuple[bool, int]:
+    """Return the native classification and the register it records for motion."""
+    if opcode in ZERO_MOVES:
+        return operands[1][1] == 0, operands[0][1]
+    if opcode in ZERO_XORS:
+        return operands[1][1] == operands[2][1], operands[1][1]
+    return False, 0
+
+
+def deferred_zero_indices(instructions: Sequence[Instruction], aliases: Mapping[int, Set[int]]) -> tuple[int, ...]:
+    """Select zero definitions whose recorded register is absent from later explicit operands."""
+    live: set[int] = set()
+    deferred = []
+    for index in range(len(instructions) - 1, -1, -1):
+        row = instructions[index]
+        matched, register = zero_definition(row.opcode, row.operands)
+        if matched and register not in live:
+            deferred.append(index)
+        for kind, value in row.operands:
+            if kind == REGISTER_OPERAND and value:
+                live.update(aliases[value])
+    return tuple(reversed(deferred))

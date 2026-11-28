@@ -3620,6 +3620,29 @@ The function uses the same gate before zero-definition motion and
 before considering a dominator branch with a zero-count successor.
 [Branch gate audit receipt](../evidence/intel-1.0.10072.1125/devector-branch-gate.json)
 
+## Reconstruction 171 · Moving zero definitions onto both paths
+
+The original worker recognizes two zero-immediate MOV forms and
+19 XOR forms with equal inputs. It scans later explicit register
+operands for aliases of the register returned by the classifier.
+That classifier records the MOV destination and the common XOR
+source. A constructed `VXORPSYrr` into YMM0 with both inputs in
+YMM2 moved even with a later YMM0 read. A later XMM2 operand kept
+the zero definition in place.
+
+For blocks that pass the branch gate, Intel removes the selected
+instructions from the source, prepends them one at a time to the
+counted successor, and places a copy in a new zero-count block on
+the other edge. The repeated prepends reverse their order on the
+counted path. The new block retains source order and jumps to the
+old successor. Intel repairs the branches and reciprocal edges.
+
+The replay matched 390 CFG cases, including 60 new blocks and 72
+moved definitions, and checked 470 emitted branch fixups. The
+opcode classifier matched all 39,634 calls across both operand
+variants. The replay uses decoded blocks and supplied layout offsets.
+[Zero-definition motion receipt](../evidence/intel-1.0.10072.1125/devector-zero-motion.json)
+
 ## Rebuild order
 
 1. **Trace the remaining vector passes.** Follow native vectorization
