@@ -63,6 +63,7 @@ def observe(path, image):
 
 class VectorizerCalleeAddressProbe(VectorizerLiftCallProbe):
     discover_loop = VectorizerLoopAddressProbe.discover_loop
+    discover_loops = VectorizerLoopAddressProbe.discover_loops
 
     def __init__(self, image):
         super().__init__(image)
