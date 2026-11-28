@@ -4228,6 +4228,23 @@ updated state. Fixtures supply decoded instructions and the
 module's symbol and function indexes.
 [Vectorizer call lift receipt](../evidence/intel-1.0.10072.1125/vectorizer-lift-calls.json)
 
+## Reconstruction 203 · Loop admission checks memory base definitions
+
+Intel checks the base value of each lifted load and store in the
+selected loop. For a merged value, it follows the merge inputs
+to their defining values. Entry seeds and instruction-pointer
+bases pass this check. Other definitions must come from blocks
+outside the loop. A merge with one definition inside the loop
+causes rejection. A loop-defined index passed this specific
+base check in the replay.
+
+The original built the natural loops, lifted the decoded
+instructions, and ran the memory-base gate in 96 cases. It
+checked 144 addresses and admitted 60 cases. The replay used
+one-, two-, and nine-block loops and exercised both the inline
+and hashed loop membership tables.
+[Vectorizer loop address receipt](../evidence/intel-1.0.10072.1125/vectorizer-loop-addresses.json)
+
 ## Rebuild order
 
 1. **Trace native vectorization through lowering.** Follow the original

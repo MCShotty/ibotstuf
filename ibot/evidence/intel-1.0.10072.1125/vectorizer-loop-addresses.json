@@ -1,0 +1,125 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "admit_loop_with_invariant_memory_base": {
+      "start_rva": 3408240,
+      "end_rva": 3410377,
+      "sha256": "2908f1a317c029b682ad5f0c9e7f6d4b33ddc2c6d2c511f30dac8b96d39092d7",
+      "instructions": 542
+    },
+    "collect_memory_base_values": {
+      "start_rva": 8584288,
+      "end_rva": 8584643,
+      "sha256": "dd34a042c77ce0092c8bbd169e82e9dd04658a033f3a7f271c32cdfa244fb469",
+      "instructions": 81
+    },
+    "expand_phi_input_values": {
+      "start_rva": 8583728,
+      "end_rva": 8584288,
+      "sha256": "d54525c3ab9b539f0234347951df90f34b3b008cc255cfc7f604a9dcfad6e6c0",
+      "instructions": 153
+    },
+    "read_loop_member_table": {
+      "start_rva": 2693808,
+      "end_rva": 2693933,
+      "sha256": "150052f5a63cbde105dcfc29bccbdd6cb3e8c9c70df10e85f8cd961074d78624",
+      "instructions": 38
+    }
+  },
+  "fixtures": [
+    "decoded loop CFG and register definitions",
+    "native natural-loop analysis and full native lift",
+    "compiler constant and type caches",
+    "memory-base path of loop admission"
+  ],
+  "totals": {
+    "cases": 96,
+    "admitted": 60,
+    "checked_addresses": 144,
+    "hashed_membership": 32
+  },
+  "witnesses": {
+    "entry_seed": {
+      "admitted": true,
+      "base_leaves": [
+        "entry"
+      ],
+      "loop_blocks": [
+        1,
+        2
+      ]
+    },
+    "external_definition": {
+      "admitted": true,
+      "base_leaves": [
+        0
+      ],
+      "loop_blocks": [
+        1,
+        2
+      ]
+    },
+    "local_base": {
+      "admitted": false,
+      "base_leaves": [
+        1
+      ],
+      "loop_blocks": [
+        1,
+        2
+      ]
+    },
+    "earlier_loop_definition": {
+      "admitted": false,
+      "base_leaves": [
+        1
+      ],
+      "loop_blocks": [
+        1,
+        2
+      ]
+    },
+    "loop_phi": {
+      "admitted": false,
+      "base_leaves": [
+        0,
+        2
+      ],
+      "loop_blocks": [
+        1,
+        2
+      ]
+    },
+    "external_phi": {
+      "admitted": true,
+      "base_leaves": [
+        1,
+        2
+      ],
+      "loop_blocks": [
+        4,
+        5
+      ]
+    },
+    "local_index": {
+      "admitted": true,
+      "base_leaves": [
+        "entry"
+      ],
+      "loop_blocks": [
+        1,
+        2
+      ]
+    },
+    "rip": {
+      "admitted": true,
+      "base_leaves": [
+        "entry"
+      ],
+      "loop_blocks": [
+        1,
+        2
+      ]
+    }
+  }
+}
