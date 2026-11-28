@@ -4563,6 +4563,25 @@ admitted the additional positive control. Its count retained two
 explicit negations of the bound. The replay ends at plan admission.
 [Vectorizer symbolic count receipt](../evidence/intel-1.0.10072.1125/vectorizer-symbolic-counts.json)
 
+## Reconstruction 220 · Native trip count and indexed packed load
+
+For a header-tested loop that increments by one, the original planner
+derived its backedge count from the outside bound register. The lowering
+worker copied that bound into a virtual register, added one, and used
+the result for the width guard and count rounding. The remainder check
+compared the original trip count with the rounded count.
+
+The original worker lowered the indexed `VMOVSSrm` to `VMOVDQUYrm`.
+It retained the base and scale and used the new induction register as
+the index. The generated loop advanced that index by eight. All four
+fixtures reached the scaffold return with this recipe, using `R10` or
+`R8` as the bound and both header branch polarities.
+
+The replay entered the per-loop lowering worker with a decoded loop and
+used the original expressions and emitted count throughout. Its capture
+ends before register assignment and branch repair for this loop shape.
+[Vectorizer native count lowering receipt](../evidence/intel-1.0.10072.1125/vectorizer-native-count-lowering.json)
+
 ## Rebuild order
 
 1. **Trace native vectorization through lowering.** Follow the original

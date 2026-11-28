@@ -98,7 +98,7 @@ class VectorizerLoweringRoundingProbe(VectorizerLoweringScaffoldProbe):
 
     def rounding_rows(self, register, width, first):
         rax, rdx = ((REGISTER, self.register_ids[name]) for name in ("RAX", "RDX"))
-        count = (REGISTER, self.register_ids[register])
+        count = (REGISTER, register)
         divisor, remainder, rounded = ((REGISTER, first + i) for i in (0, 4, 8))
         return (
             Row("PUSH64r", 0, (rax,)), Row("PUSH64r", 0, (rdx,)), Row("MOV32ri", 0, (rdx, (IMMEDIATE, 0))),
@@ -140,7 +140,7 @@ class VectorizerLoweringRoundingProbe(VectorizerLoweringScaffoldProbe):
         cached, = self.get(self.recipe + 0x28, "Q")
         assert cached and self.cache_states == [0, cached] and self.machine.reg_read(UC_X86_REG_RAX) == cached
         assert self.get(emitter + 0x28, "2Q") == (first, 4)
-        rows = self.rounding_rows(register, width, first)
+        rows = self.rounding_rows(self.register_ids[register], width, first)
         assert self.emissions == [rows]
         scaled = (REGISTER, first + 12)
         adjustment = Row("IMUL64rri32", 0, (scaled, (REGISTER, first + 8), (IMMEDIATE, step)))
