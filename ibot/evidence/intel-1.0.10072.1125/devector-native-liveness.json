@@ -1,0 +1,126 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "get_or_initialize_liveness": {
+      "start_rva": 8533056,
+      "end_rva": 8533287,
+      "sha256": "c26b206d60b6be0a297b96eabdb953d42de157bd519ebf5dc3eb71c55ed0dd4e",
+      "instructions": 55
+    },
+    "destroy_liveness_analysis": {
+      "start_rva": 8532992,
+      "end_rva": 8533044,
+      "sha256": "098e10647fcb8c0e7fd567e7375cca3696898d48508943595c0ab500fe90bcd1",
+      "instructions": 16
+    },
+    "destroy_liveness_state": {
+      "start_rva": 18210976,
+      "end_rva": 18210991,
+      "sha256": "b5b24417936ad2192ad4182614dcdc147dd55840cdee7b587a8c564657fe06bf",
+      "instructions": 3
+    },
+    "release_masks_and_erase_tags": {
+      "start_rva": 8532656,
+      "end_rva": 8532926,
+      "sha256": "1dd23e9b0b916394ba43c7e2ca144a615e42c4d6a53677c105e3941b28a82768",
+      "instructions": 68
+    },
+    "destroy_block_state_list": {
+      "start_rva": 8532320,
+      "end_rva": 8532446,
+      "sha256": "0d1274e9b53e8a9196a75a4d18f76ccd1f823318bd8e78ee371aaaab5413ded1",
+      "instructions": 39
+    },
+    "erase_instruction_annotation": {
+      "start_rva": 3215264,
+      "end_rva": 3215414,
+      "sha256": "918b0ec16591cc9c1d0285ac15e34c23665b20b94b09d1606881b9909012e9dc",
+      "instructions": 53
+    },
+    "refresh_after_spill_removal": {
+      "start_rva": 3743821,
+      "end_rva": 3743855,
+      "sha256": "80fbc3f4b624a758775bee0e06cd616088fc2e940f3af8c6de8a8a368cc7219c",
+      "instructions": 8
+    }
+  },
+  "native_dependencies": [
+    "loop-analysis.json",
+    "icp-live-solver.json",
+    "liveness-refinement.json",
+    "x86-register-aliases.json"
+  ],
+  "fixtures": [
+    "decoded CFGs with raw profile words",
+    "abstract analyses outside register liveness",
+    "annotation namespace and owner allocation",
+    "runtime memory and assembler services"
+  ],
+  "totals": {
+    "functions": 128,
+    "cuts": 32,
+    "solver_calls": 80,
+    "refinements": 48,
+    "frees": 32,
+    "spill_rewrites": 16,
+    "spill_skips": 16,
+    "native_masks_used": 64,
+    "annotation_owners": 544,
+    "block_masks_checked": 240,
+    "instruction_masks_checked": 768
+  },
+  "witnesses": [
+    {
+      "width": 32,
+      "reload_result_live": false,
+      "candidates": [
+        [
+          "EAX"
+        ]
+      ],
+      "live_register_count": [
+        381,
+        381
+      ],
+      "diagnostics": "IBOT-INFO: DeVector removed edge from bb1 to bb3\nIBOT-INFO: DeVector removed spill in bb2's 1th inst \n"
+    },
+    {
+      "width": 32,
+      "reload_result_live": true,
+      "candidates": [
+        []
+      ],
+      "live_register_count": [
+        387,
+        387
+      ],
+      "diagnostics": "IBOT-INFO: DeVector removed edge from bb1 to bb3\n"
+    },
+    {
+      "width": 64,
+      "reload_result_live": false,
+      "candidates": [
+        [
+          "RAX"
+        ]
+      ],
+      "live_register_count": [
+        381,
+        381
+      ],
+      "diagnostics": "IBOT-INFO: DeVector removed edge from bb1 to bb3\nIBOT-INFO: DeVector removed spill in bb2's 1th inst \n"
+    },
+    {
+      "width": 64,
+      "reload_result_live": true,
+      "candidates": [
+        []
+      ],
+      "live_register_count": [
+        387,
+        387
+      ],
+      "diagnostics": "IBOT-INFO: DeVector removed edge from bb1 to bb3\n"
+    }
+  ]
+}

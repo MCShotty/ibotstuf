@@ -12,6 +12,7 @@ from unicorn.x86_const import (
     UC_X86_REG_RSP,
 )
 
+from ibot.reference.liveness import solve_liveness
 from .audit_intel_icp_aggressive_index import ADD64rr, RAX, RCX, RDX
 from .audit_intel_icp_index_vector import IMMEDIATE, LOCATION, MARKER, REGISTER, SYMBOL
 from .audit_intel_icp_jump_annotations import ALLOCATOR
@@ -185,21 +186,13 @@ class SolverProbe(LiveSuccessorProbe):
 
 
 def solve_reference(graph, definitions, uses):
-    outputs = [set() for _ in graph]
-    before = [[set() for _ in opcodes] for opcodes, _ in graph]
-    while True:
-        previous = [set(instructions[0] if instructions else outputs[i]) for i, instructions in enumerate(before)]
-        for i, (opcodes, successors) in enumerate(graph):
-            live = set().union(*(previous[successor] for successor in successors)) if successors else set(EXIT_REGISTERS)
-            outputs[i] = live
-            for offset in reversed(range(len(opcodes))):
-                _, _, defined, used = OPCODES[opcodes[offset]]
-                killed = set().union(*(definitions[register] for register in defined))
-                generated = set().union(*(uses[register] for register in used))
-                live = live.difference(killed).union(generated)
-                before[i][offset] = live
-        if previous == [instructions[0] if instructions else outputs[i] for i, instructions in enumerate(before)]:
-            return outputs, before
+    masks = {
+        opcode: (set().union(*(definitions[register] for register in defined)),
+                 set().union(*(uses[register] for register in used)))
+        for opcode, (_, _, defined, used) in OPCODES.items()
+    }
+    return solve_liveness(tuple((tuple(masks[opcode] for opcode in opcodes), successors) for opcodes, successors in graph),
+                          EXIT_REGISTERS)
 
 
 def compare(probe):

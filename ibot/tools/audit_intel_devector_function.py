@@ -57,6 +57,7 @@ def observe(path, image):
 
 class DevectorFunctionProbe(DevectorHoistProbe, DevectorCleanupProbe):
     stop_site = RETURN
+    emulation_budget = 700_000
 
     def __init__(self, image):
         super().__init__(image)
@@ -123,7 +124,7 @@ class DevectorFunctionProbe(DevectorHoistProbe, DevectorCleanupProbe):
             self.masks[location] = state
         self.put(self.context + 0x3F0, "Q", REGISTER_INFO)
         self.put(OPTION, "B", hoist)
-        self.call(COLLECT, ((UC_X86_REG_RCX, self.state), (UC_X86_REG_RDX, self.function)), count=700_000)
+        self.call(COLLECT, ((UC_X86_REG_RCX, self.state), (UC_X86_REG_RDX, self.function)), count=self.emulation_budget)
         assert not self.locked
         self.log = bytes(self.machine.mem_read(log, self.get(stream + 0x20, "Q")[0] - log))
         self.retired = tuple(map(self.block_id, self.pointer_vector(self.function + 0x3F0)))

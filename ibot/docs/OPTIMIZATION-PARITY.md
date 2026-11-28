@@ -3851,11 +3851,30 @@ others use supplied masks to exercise the removal and expansion
 rules. This replay uses decoded CFGs and emulated memory services.
 [Liveness refinement receipt](../evidence/intel-1.0.10072.1125/liveness-refinement.json)
 
+## Reconstruction 182 · Native liveness in de-vectorization
+
+The original worker now creates register liveness from the CFG it
+just pruned. The first access constructs the analysis and solves it.
+The worker then solves again and refines the block and instruction
+masks. Spill selection reads those stored masks. After a spill
+rewrite, the worker solves and refines the same analysis again, then
+its destructor removes the liveness tags and releases the analysis.
+
+The replay matched 128 function results and checked 240 block masks
+and 768 instruction masks against an independent solver. The 32
+functions that pruned a path all reached spill selection. In 16
+cases the original reused EAX or RAX and removed the store. An
+added read after the subtract kept the register live in the other
+16 cases, so the original retained the spill. The replay starts
+with decoded graphs and profiles and supplies the other abstract
+analyses, annotation allocation, and runtime services.
+[De-vectorization with native liveness receipt](../evidence/intel-1.0.10072.1125/devector-native-liveness.json)
+
 ## Rebuild order
 
-1. **Trace native vectorization and integrate loop analysis.** Follow the
-   original vectorizer through lowering. Run native loop discovery and
-   register analysis inside the optimization passes.
+1. **Trace native vectorization through lowering.** Follow the original
+   vectorizer from function and loop selection through the generated
+   graph, register rewrite, and branch repair.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

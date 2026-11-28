@@ -97,6 +97,7 @@ def decode_aliases(image):
 
 class RegisterAliasProbe(SolverProbe):
     heap_size = 0x50000
+    register_cache_heap = HEAP + HEAP_SIZE
 
     def __init__(self, image):
         super().__init__(image)
@@ -109,7 +110,7 @@ class RegisterAliasProbe(SolverProbe):
         self.machine.mem_map(MRI, 0x4000, UC_PROT_READ | UC_PROT_WRITE)
 
     def build(self):
-        self.heap_cursor = HEAP + HEAP_SIZE
+        self.heap_cursor = self.register_cache_heap
         self.allocations = {}
         raw_end = RAW_ALIASES + LIST_ROW_SIZE * REGISTER_COUNT
         self.put(MRI + 0xC8, "QQQ", RAW_ALIASES, raw_end, raw_end)
@@ -134,7 +135,7 @@ class RegisterAliasProbe(SolverProbe):
                 result = self.invoke(GET_ALIASES, BUILDER, register, int(offset == 0x1C0))
                 assert result == base + ALIAS_ROW_SIZE * register
                 self.check_mask(result, mask)
-                assert self.get(result, "Q")[0] >= HEAP + HEAP_SIZE
+                assert self.get(result, "Q")[0] >= self.register_cache_heap
 
         before = self.allocations.copy()
         for register in range(1, REGISTER_COUNT):
