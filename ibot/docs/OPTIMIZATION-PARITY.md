@@ -3889,6 +3889,24 @@ with an argument of exactly eight, and all ones otherwise.
 [Forward vectorizer signature receipt](../evidence/intel-1.0.10072.1125/vectorizer-signature.json)
 [Pass settings receipt](../evidence/intel-1.0.10072.1125/pass-gates.json)
 
+## Reconstruction 184 · Forward vectorizer candidate collection
+
+The collector adds one entry for every self-predecessor occurrence
+in owned block order. It resolves direct calls and accumulates the
+opcode histogram, distinct callees, and call count across those
+entries. Contributions gathered before a rejection remain available
+to later entries. If two blocks split the opcode groups and three
+calls, their order determines which block first completes the
+signature. An empty self-loop can also inherit a completed signature.
+
+A second scan rechecks the calls in the retained entries. Success
+replaces the caller's output vector. Rejection preserves an existing
+output vector. The replay matched 2,688 cases, including 296 returned
+block entries and 736 signature checks. Intel's symbol resolution
+and opcode check run on decoded CFGs. The upstream abstract analysis
+and callee eligibility decisions are supplied.
+[Forward vectorizer candidate receipt](../evidence/intel-1.0.10072.1125/vectorizer-candidates.json)
+
 ## Rebuild order
 
 1. **Trace native vectorization through lowering.** Follow the original

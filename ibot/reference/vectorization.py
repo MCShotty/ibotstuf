@@ -1,6 +1,8 @@
 """Opcode rules for the Intel AngelFire forward vectorizer."""
 
+from collections import Counter
 from collections.abc import Set
+from typing import NamedTuple
 
 
 SIGNATURE_OPCODES = (
@@ -13,6 +15,18 @@ PACKED_OPCODES = frozenset({
 WIDTH_SENSITIVE_STORE = 0x2EC4
 
 
+class CandidateInstruction(NamedTuple):
+    opcode: int
+    is_call: bool = False
+    callee: int | None = None
+
+
+class LoopSelection(NamedTuple):
+    blocks: tuple[int, ...]
+    histograms: tuple[tuple[tuple[int, int], ...], ...]
+    callee_checks: tuple[tuple[bool, int], ...]
+
+
 def matches_loop_opcode_signature(opcodes: Set[int]) -> bool:
     return all(opcode in opcodes or opcode - 1 in opcodes for opcode in SIGNATURE_OPCODES)
 
@@ -23,3 +37,39 @@ def classify_packed_opcode(opcode: int, width: int) -> int:
     if opcode == WIDTH_SENSITIVE_STORE and width == 8:
         return 1
     return -1
+
+
+def select_loop_candidates(bodies, predecessors, owned_order, eligible, recheck_eligible):
+    """Screen self-predecessor occurrences in owned block order."""
+    candidates = [block for block in owned_order for pred in predecessors[block] if pred == block]
+    histogram, callees = Counter(), set()
+    call_count = 0
+    screened, histograms, callee_checks = [], [], []
+    for block in candidates:
+        completed = True
+        for opcode, is_call, callee in bodies[block]:
+            if is_call:
+                if callee is None or callee == 0:
+                    completed = False
+                    break
+                callees.add(callee)
+                call_count += 1
+                callee_checks.append((False, callee))
+                if callee not in eligible:
+                    completed = False
+                    break
+            histogram[opcode] += 1
+        if len(callees) == 1 and call_count == 3:
+            histograms.append(tuple(sorted(histogram.items())))
+            if completed and matches_loop_opcode_signature(histogram.keys()):
+                screened.append(block)
+    admitted = []
+    for block in screened:
+        for _, is_call, callee in bodies[block]:
+            if is_call:
+                callee_checks.append((True, callee))
+                if callee not in recheck_eligible:
+                    break
+        else:
+            admitted.append(block)
+    return LoopSelection(tuple(admitted), tuple(histograms), tuple(callee_checks))
