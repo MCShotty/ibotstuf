@@ -3834,6 +3834,23 @@ from the earlier replay with supplied loop maps. The instruction
 liveness masks and abstract-analysis inputs are still fixtures.
 [De-vectorization with native loop analysis receipt](../evidence/intel-1.0.10072.1125/devector-native-loops.json)
 
+## Reconstruction 181 · Register liveness refinement
+
+After the liveness solver runs, Intel refines the stored masks at
+block exits and before each instruction. It clears a marked member
+of its full-width GPR class when none of that register's subregisters
+are marked. It then expands the aliases of the surviving registers.
+The class excludes RSP. An isolated RAX mark disappears, an EAX mark
+restores the RAX alias group, and an XMM0 mark expands to XMM0, YMM0,
+and ZMM0.
+
+The reference matched 776 single-register cases across the two
+position types and 80 whole-function replays. Sixteen of the
+whole-function runs refine masks produced by Intel's solver. The
+others use supplied masks to exercise the removal and expansion
+rules. This replay uses decoded CFGs and emulated memory services.
+[Liveness refinement receipt](../evidence/intel-1.0.10072.1125/liveness-refinement.json)
+
 ## Rebuild order
 
 1. **Trace native vectorization and integrate loop analysis.** Follow the
