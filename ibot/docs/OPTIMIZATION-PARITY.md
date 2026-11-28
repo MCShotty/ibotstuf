@@ -4524,6 +4524,24 @@ The replay supplied the register count after the guard was built. The
 receipt covers the repaired CFG and isolated instruction encoding.
 [Vectorizer branch repair receipt](../evidence/intel-1.0.10072.1125/vectorizer-lowering-branches.json)
 
+## Reconstruction 218 · Register count binding and guard execution
+
+The replay supplied a lifted register in the plan's direct-value recipe
+before guard construction. The original resolver returned that value to
+the lowering worker. The guard compared the same register against eight,
+and the following count materialization received that register value.
+
+All 12 guards bound the expected register across `RBX`, `R8`, and `R15`,
+two loop shapes, and both branch polarities. The native encoder produced
+a 64-bit compare followed by `jbe`. Running those two instructions in
+isolation took the scalar bypass for counts of zero through eight among
+the tested samples. Counts of nine and both high-bit samples entered the
+setup path. All 84 count samples matched unsigned comparison.
+
+The plan input came from the replay fixture. Recovering that register
+count directly from the original exit analysis is a separate open step.
+[Vectorizer count binding receipt](../evidence/intel-1.0.10072.1125/vectorizer-count-binding.json)
+
 ## Rebuild order
 
 1. **Trace native vectorization through lowering.** Follow the original
