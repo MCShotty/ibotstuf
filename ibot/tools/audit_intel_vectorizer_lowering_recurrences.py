@@ -117,11 +117,11 @@ class VectorizerLoweringRecurrenceProbe(VectorizerLoopOutputProbe):
         self.put(backend + 0x5A0, "2Q", *self.get(self.empty_set(), "2Q"))
         return backend
 
-    def initialize_loop_state(self, backend, loop, lifted_header):
+    def initialize_loop_state(self, backend, loop, lifted):
         state = self.reserve(0x98)
         assert self.call(LOOP_STATE, ((UC_X86_REG_RCX, state), (UC_X86_REG_RDX, backend),
                                      (UC_X86_REG_R8, loop)), count=200_000) == state
-        self.put(state + 0x88, "2Q", backend, lifted_header)
+        self.put(state + 0x88, "2Q", backend, lifted)
         return state
 
     def prepare_recurrence(self, initial, update, step, size, use, *, initial_addend=0):
@@ -160,7 +160,7 @@ class VectorizerLoweringRecurrenceProbe(VectorizerLoopOutputProbe):
         last_value = self.read_vector(by_block[blocks[size]] + 0x10)[-1]
         phi, = (node for node in self.read_vector(lifted + 0xD0) if self.get(node + 0x110, "I") == (rax[1],))
         backend = self.initialize_backend(module, compiler_state, context, lifted, constants[0])
-        state = self.initialize_loop_state(backend, loop, by_block[blocks[1]])
+        state = self.initialize_loop_state(backend, loop, lifted)
         return module, loop, state, phi, first_value, last_value
 
     def replay(self, initial, update, step, size, alternate, use):

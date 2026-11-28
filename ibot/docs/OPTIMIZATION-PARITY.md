@@ -4381,6 +4381,26 @@ returned `0x7ffffffffffffffe` for `3 + 2n`, which cannot reach zero
 at this width. The replay exercised the arithmetic helper directly.
 [Vectorizer lowering count receipt](../evidence/intel-1.0.10072.1125/vectorizer-lowering-counts.json)
 
+## Reconstruction 211 · Exit conditions and cached lowering plans
+
+The backend prepares recurrences before looking up a plan by loop identity.
+Plan construction checks for child loops and counts the in-loop
+predecessors of the header. A plan with two latches stopped before count
+analysis. The control with two outside predecessors and one latch reached
+the count analysis.
+
+The exit analysis finds the lifted flag producer of the conditional
+branch. It complements the predicate when the branch targets the exit.
+For the identical-operand comparison, JNE back to the header and JE to
+the exit both gave a known zero backedge count and passed the lowering
+gate. The literal and invariant-load operands exercised unknown count
+results. A rejected recurrence skipped plan construction entirely.
+
+The original built and reused 76 plans across 77 fixtures. It calculated
+a count for 75 plans and admitted nine. Each repeated eligibility call
+used fresh loop expression state and the same native plan cache.
+[Vectorizer lowering plan receipt](../evidence/intel-1.0.10072.1125/vectorizer-lowering-plan.json)
+
 ## Rebuild order
 
 1. **Trace native vectorization through lowering.** Follow the original
