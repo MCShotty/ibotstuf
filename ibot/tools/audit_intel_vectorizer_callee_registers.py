@@ -106,11 +106,11 @@ class AbstractRegisterProbe(LivenessRefinementProbe):
     def make_instruction(self, row, split):
         count = len(row.inputs)
         if split:
-            pointer = self.reserve(0x178) + 8
+            pointer = self.reserve(0x1A8) + 8
             uses = self.reserve(max(32, 32 * count))
             self.put(pointer - 8, "Q", uses)
         else:
-            uses = self.reserve(0x170 + 32 * count)
+            uses = self.reserve(0x1A0 + 32 * count)
             pointer = uses + 32 * count
         self.put(pointer + 4, "I", (1 << 30) if split else count)
         self.put(pointer + 0x160, "Q", count)
@@ -126,16 +126,17 @@ class AbstractRegisterProbe(LivenessRefinementProbe):
             self.put(pointer + 0xD8, "Q", self.make_value(RegisterValue(row.output)))
         return pointer
 
-    def replay(self, bodies, split):
+    def prepare_abstract(self, bodies, split):
         self.heap_cursor, self.allocations = HEAP, {}
         context, function, abstract = (self.reserve(n) for n in (0x480, 0x500, 0x1A0))
         self.put(context + 0x3E8, "2Q", BUILDER, MRI)
         self.put(function + 0xA0, "Q", context)
         self.put(abstract + 0x190, "Q", function)
-        members = []
+        members, instructions = [], []
         for body in bodies:
             block = self.reserve(0x20)
             rows = tuple(self.make_instruction(row, split) for row in body)
+            instructions.extend(rows)
             begin = self.reserve(max(8, 8 * len(rows)))
             self.put(begin, f"{len(rows)}Q", *rows)
             self.put(block + 0x10, "2Q", begin, begin + 8 * len(rows))
@@ -143,11 +144,16 @@ class AbstractRegisterProbe(LivenessRefinementProbe):
         tree = self.reserve(0x30 * (1 + len(members)))
         put_address_tree(self, tree, enumerate(members), stride=0x30)
         self.put(abstract, "Q", tree)
+        return abstract, tuple(instructions)
+
+    def make_register_set(self):
         output, head = self.reserve(16), self.reserve(32)
         self.put(output, "2Q", head, 0)
         self.put(head, "3QH", head, head, head, 0x101)
-        before = self.allocations.copy()
-        self.call(INPUTS, ((UC_X86_REG_RDX, abstract), (UC_X86_REG_R8, output)), count=120_000)
+        return output
+
+    def read_register_set(self, output):
+        head, count = self.get(output, "2Q")
 
         def walk(node):
             if node != head:
@@ -156,8 +162,16 @@ class AbstractRegisterProbe(LivenessRefinementProbe):
                 yield self.get(node + 0x1C, "I")[0]
                 yield from walk(right)
 
-        inputs = tuple(walk(self.get(head + 8, "Q")[0]))
-        assert self.get(output + 8, "Q") == (len(inputs),)
+        registers = tuple(walk(self.get(head + 8, "Q")[0]))
+        assert count == len(registers)
+        return registers
+
+    def replay(self, bodies, split):
+        abstract, _ = self.prepare_abstract(bodies, split)
+        output = self.make_register_set()
+        before = self.allocations.copy()
+        self.call(INPUTS, ((UC_X86_REG_RDX, abstract), (UC_X86_REG_R8, output)), count=120_000)
+        inputs = self.read_register_set(output)
         assert {key: size for key, size in self.allocations.items() if key in before} == before
         assert tuple(size for key, size in self.allocations.items() if key not in before) == (32,) * len(inputs)
         changes_frame = self.call(STACK_PREDICATE, ((UC_X86_REG_RDX, abstract),), count=30_000) & 255

@@ -4010,6 +4010,22 @@ abstract nodes are supplied. The register alias tables and the
 two passes over the nodes run in the original binary.
 [Vectorizer callee register receipt](../evidence/intel-1.0.10072.1125/vectorizer-callee-registers.json)
 
+## Reconstruction 191 · Vectorizer callee outputs and write list
+
+Intel collects eligible register definitions that have no attached
+consumer counted by the use walk. The walk follows flagged forwarding
+values and tracks them to terminate cycles. An unattached use or an
+ignored terminal use leaves the definition eligible. A counted use
+reached through forwarding prevents its selection. The output is a
+set of register IDs.
+
+The companion write collector appends each marked instruction's
+value in block and instruction order, including duplicate and null
+values. The replay matched 3,128 register cases and 144 use-graph
+cases on supplied abstract values and links. Intel runs both the
+recursive use walk and the output collection.
+[Vectorizer callee output receipt](../evidence/intel-1.0.10072.1125/vectorizer-callee-outputs.json)
+
 ## Rebuild order
 
 1. **Trace native vectorization through lowering.** Follow the original

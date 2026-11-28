@@ -1,0 +1,154 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "collect_register_outputs": {
+      "start_rva": 8592560,
+      "end_rva": 8593316,
+      "sha256": "c0c73e21798028dcf73ed5583dde5a4cd112c9173afdbb13419da513845f7a60",
+      "instructions": 164
+    },
+    "is_virtual_register": {
+      "start_rva": 3830096,
+      "end_rva": 3830107,
+      "sha256": "5031d22383d63066dca1de0c5de0d41f9731e1cf704ce30ded4d465e4af35ab3",
+      "instructions": 3
+    },
+    "collect_attached_uses": {
+      "start_rva": 8585056,
+      "end_rva": 8585240,
+      "sha256": "66f9ee881f5c17bdba18b38b0f99472cf7332e46bb3cc438f44ea067e6b8e970",
+      "instructions": 45
+    },
+    "follow_forwarding_values_to_uses": {
+      "start_rva": 8584656,
+      "end_rva": 8585056,
+      "sha256": "4b9c6219f0e39ceefc5ae30c41953d4c5c9b3353b697b6eec6eb7baf5395b953",
+      "instructions": 106
+    },
+    "collect_write_values_in_order": {
+      "start_rva": 8593632,
+      "end_rva": 8593867,
+      "sha256": "98aaffd77b12aefe48fc293dbea152daecec1f11c3159988354df8309f799071",
+      "instructions": 67
+    }
+  },
+  "fixtures": [
+    "abstract definitions and use lists",
+    "block and instruction order",
+    "runtime allocation and copy"
+  ],
+  "totals": {
+    "register_cases": 3128,
+    "exported_registers": 808,
+    "write_values": 1996,
+    "use_graph_cases": 144
+  },
+  "witnesses": [
+    {
+      "case": "direct_use",
+      "exported": [
+        "EAX",
+        "XMM0"
+      ],
+      "writes": [
+        100,
+        100,
+        33
+      ]
+    },
+    {
+      "case": "ignored_use",
+      "exported": [
+        "EAX",
+        "RAX",
+        "XMM0"
+      ],
+      "writes": [
+        100,
+        100,
+        33
+      ]
+    },
+    {
+      "case": "unattached_use",
+      "exported": [
+        "EAX",
+        "RAX",
+        "XMM0"
+      ],
+      "writes": [
+        100,
+        100,
+        33
+      ]
+    },
+    {
+      "case": "forwarded_use",
+      "exported": [
+        "XMM0"
+      ],
+      "writes": [
+        100,
+        0,
+        33
+      ]
+    },
+    {
+      "case": "forwarded_ignored_use",
+      "exported": [
+        "RAX",
+        "XMM0"
+      ],
+      "writes": [
+        100,
+        0,
+        33
+      ]
+    },
+    {
+      "case": "forwarding_cycle_with_leaf",
+      "exported": [
+        "XMM0"
+      ],
+      "writes": [
+        100,
+        0,
+        33
+      ]
+    },
+    {
+      "case": "forwarding_cycle_without_leaf",
+      "exported": [
+        "RAX"
+      ],
+      "writes": [
+        100,
+        0,
+        0
+      ]
+    },
+    {
+      "case": "duplicate_uses_and_writes",
+      "exported": [
+        "XMM0"
+      ],
+      "writes": [
+        100,
+        33,
+        33
+      ]
+    },
+    {
+      "case": "duplicates_without_uses",
+      "exported": [
+        "EAX",
+        "RAX"
+      ],
+      "writes": [
+        100,
+        100,
+        100
+      ]
+    }
+  ]
+}
