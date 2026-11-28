@@ -90,6 +90,7 @@ class VectorizerLiftMemoryProbe(VectorizerLiftExitProbe):
         constants = {}
         for value in sorted({*immediates, 0, 1}):
             constants[value] = self.reserve(0x28)
+            self.put(constants[value], "B", 0x11)
             self.put(constants[value] + 8, "Q", integer_type)
             self.put(constants[value] + 0x18, "QI", value & MASK64, 64)
         for value, offset in enumerate((0xC0, 0xD8)):

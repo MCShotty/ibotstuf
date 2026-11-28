@@ -4268,6 +4268,23 @@ callers and callees, including store cases for the address
 metadata check.
 [Vectorizer callee address receipt](../evidence/intel-1.0.10072.1125/vectorizer-callee-addresses.json)
 
+## Reconstruction 205 · Loop-header induction recognition
+
+Intel requires a merge at the loop header with two defining
+values. The outside definition must be an integer XOR with
+equal sources. The inside definition must consume the merge
+and be an increment or an ADD with an integer constant operand.
+The replayed ADDs included negative, zero, and positive
+immediates. Memory-source ADDs also passed this classifier
+because their address operands include integer constants.
+
+The native classifier matched 192 full-lift cases and selected
+30 updates. These include six memory-source ADDs. The audit
+also ran the native ADD and increment opcode tests across
+19,817 opcodes. It found 156 accepted ADD opcodes and 44 names
+with the INC prefix.
+[Vectorizer induction receipt](../evidence/intel-1.0.10072.1125/vectorizer-induction.json)
+
 ## Rebuild order
 
 1. **Trace native vectorization through lowering.** Follow the original

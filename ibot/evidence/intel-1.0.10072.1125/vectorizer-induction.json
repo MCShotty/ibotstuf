@@ -1,0 +1,124 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "recognize_loop_header_recurrence": {
+      "start_rva": 3412960,
+      "end_rva": 3413824,
+      "sha256": "62403a9635fe37a24782257861774debd2ff99ecbe3fff66278189fe25f8ef84",
+      "instructions": 226
+    },
+    "classify_add_opcode": {
+      "start_rva": 3182176,
+      "end_rva": 3182223,
+      "sha256": "adf5a39fbc9d0f6c8d63abc4adf2ebfbfc6dd36e7ae6d792cb12f42928eee839",
+      "instructions": 12
+    },
+    "classify_zeroing_xor": {
+      "start_rva": 3813296,
+      "end_rva": 3813533,
+      "sha256": "588b829dd02e559fca06ac6b1ba372fc3159221c13eef6a57e38b6c274272fe5",
+      "instructions": 71
+    },
+    "classify_recurrence_instruction": {
+      "start_rva": 3813536,
+      "end_rva": 3813655,
+      "sha256": "1ccb550004e6701c418d56bf48a943757b85ee7c4258a6584571a22a9e377c55",
+      "instructions": 54
+    }
+  },
+  "fixtures": [
+    "decoded initialization and loop update instructions",
+    "native register propagation, use relinking, and loop analysis",
+    "preinitialized compiler constant and type caches",
+    "individual induction classifier before the remaining loop checks"
+  ],
+  "totals": {
+    "cases": 192,
+    "admitted": 30,
+    "memory_updates": 6
+  },
+  "opcode_scan": {
+    "opcodes": 19817,
+    "add_opcodes": 156,
+    "inc_prefix_opcodes": 44
+  },
+  "witnesses": {
+    "zero_xor_increment": {
+      "admitted": true,
+      "initial": "XOR64rr",
+      "update": "INC64r",
+      "recurrence": "Inst4_phi_RAX",
+      "selected": "Inst2_RAX_EFLAGS"
+    },
+    "zero_xor_add_negative": {
+      "admitted": true,
+      "initial": "XOR64rr",
+      "update": "ADD64ri8",
+      "recurrence": "Inst4_phi_RAX",
+      "selected": "Inst2_RAX_EFLAGS"
+    },
+    "zero_xor_add_zero": {
+      "admitted": true,
+      "initial": "XOR64rr",
+      "update": "ADD64ri8",
+      "recurrence": "Inst4_phi_RAX",
+      "selected": "Inst2_RAX_EFLAGS"
+    },
+    "zero_xor_add_positive": {
+      "admitted": true,
+      "initial": "XOR64rr",
+      "update": "ADD64ri8",
+      "recurrence": "Inst4_phi_RAX",
+      "selected": "Inst2_RAX_EFLAGS"
+    },
+    "zero_xor_add_register": {
+      "admitted": false,
+      "initial": "XOR64rr",
+      "update": "ADD64rr",
+      "recurrence": "Inst4_phi_RAX",
+      "selected": null
+    },
+    "zero_xor_subtract": {
+      "admitted": false,
+      "initial": "XOR64rr",
+      "update": "SUB64ri8",
+      "recurrence": "Inst4_phi_RAX",
+      "selected": null
+    },
+    "zero_xor_overwritten": {
+      "admitted": false,
+      "initial": "XOR64rr",
+      "update": "ADD64ri8",
+      "recurrence": "Inst5_phi_RAX",
+      "selected": null
+    },
+    "zero_xor_add_memory": {
+      "admitted": true,
+      "initial": "XOR64rr",
+      "update": "ADD64rm",
+      "recurrence": "Inst4_phi_RAX",
+      "selected": "Inst2_RAX_EFLAGS_load"
+    },
+    "nonzero_xor_increment": {
+      "admitted": false,
+      "initial": "XOR64rr",
+      "update": "INC64r",
+      "recurrence": "Inst4_phi_RAX",
+      "selected": null
+    },
+    "move_zero_increment": {
+      "admitted": false,
+      "initial": "MOV64ri32",
+      "update": "INC64r",
+      "recurrence": "Inst3_phi_RAX",
+      "selected": null
+    },
+    "move_register_increment": {
+      "admitted": false,
+      "initial": "MOV64rr",
+      "update": "INC64r",
+      "recurrence": "Inst3_phi_RAX",
+      "selected": null
+    }
+  }
+}
