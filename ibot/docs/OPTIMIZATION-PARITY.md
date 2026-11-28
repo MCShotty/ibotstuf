@@ -4401,6 +4401,27 @@ a count for 75 plans and admitted nine. Each repeated eligibility call
 used fresh loop expression state and the same native plan cache.
 [Vectorizer lowering plan receipt](../evidence/intel-1.0.10072.1125/vectorizer-lowering-plan.json)
 
+## Reconstruction 212 · Initial CFG rewrite and width guard
+
+The replay ran Intel's module constructor and parsed its embedded Windows
+data layout before calling the original lowering worker. Eight controls
+with a known zero backedge count reached the first value materialization.
+Another eight returned from the worker with the original graph intact.
+
+The staged cases appended three blocks to the owned and layout vectors.
+The original preheader gained a 64-bit compare against the selected
+width of eight and an unsigned below-or-equal branch to the scalar
+continuation. The other edge entered the new setup path. The preheader
+edges initially carried zero counts. The edges among the added blocks
+and into the original header carried the prior preheader count.
+
+The original loop instructions and exit edges remained at the captured
+boundary. The inserted compare still had a register placeholder. The
+next native call received the 64-bit constant one, derived from the zero
+backedge count. The replay stopped at that call before emitting further
+instructions.
+[Vectorizer lowering scaffold receipt](../evidence/intel-1.0.10072.1125/vectorizer-lowering-scaffold.json)
+
 ## Rebuild order
 
 1. **Trace native vectorization through lowering.** Follow the original

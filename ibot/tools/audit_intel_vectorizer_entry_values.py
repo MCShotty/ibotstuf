@@ -58,6 +58,7 @@ def observe(path, image):
 class VectorizerEntryValueProbe(VectorizerLiftOrderProbe):
     heap_base = 0x7100000
     heap_size = 0x100000
+    module_size = 0x1D8
     compiler_state_size = 0x900
 
     def __init__(self, image):
@@ -112,7 +113,7 @@ class VectorizerEntryValueProbe(VectorizerLiftOrderProbe):
 
     def prepare_register_context(self, count):
         module, context, compiler_context, compiler_state, info = (
-            self.reserve(n) for n in (0x1D8, 0x480, 8, self.compiler_state_size, 0x80)
+            self.reserve(n) for n in (self.module_size, 0x480, 8, self.compiler_state_size, 0x80)
         )
         self.put(info, "QI", REGISTER_DESCS, count)
         self.put(info + 0x18, "Q", REG_CLASS_TABLE)

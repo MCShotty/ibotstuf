@@ -78,6 +78,8 @@ def observe(path, image):
 
 
 class VectorizerLoweringRecurrenceProbe(VectorizerLoopOutputProbe):
+    native_layout = False
+
     def __init__(self, image):
         super().__init__(image)
         shims = {*self.service_hooks, ALIGNED_ALLOCATE, ALLOCATION_FREE, MEMSET, STRLEN}
@@ -109,7 +111,8 @@ class VectorizerLoweringRecurrenceProbe(VectorizerLoopOutputProbe):
 
     def initialize_backend(self, module, compiler_state, context, lifted, typed_value=0):
         backend = self.reserve(0x5C8)
-        self.put(module + 0x10, "Q", compiler_state)
+        if not self.native_layout:
+            self.put(module + 0x10, "Q", compiler_state)
         assert self.call(BACKEND, ((UC_X86_REG_RCX, backend), (UC_X86_REG_RDX, typed_value),
                                   (UC_X86_REG_R8, module + 0x10)), count=200_000) == backend
         self.put(backend, "Q", BACKEND_VTABLE)

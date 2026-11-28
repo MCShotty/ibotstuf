@@ -105,7 +105,7 @@ class VectorizerLoweringPlanProbe(VectorizerLoweringCountProbe):
     def record_predicate(self, uc, address, size, data):
         self.predicates.append(uc.reg_read(UC_X86_REG_RAX) & 0xFFFFFFFF)
 
-    def prepare_plan_loop(self, operand, condition, taken_exit, size, step, shape):
+    def prepare_plan_loop(self, operand, condition, taken_exit, size, step, shape, *, entry_rows=()):
         if shape == "two_preheaders":
             edges, head, latch, update_at = ((1, 2), (3,), (3,), (3, 4), ()), 3, 3, 3
         elif shape == "two_latches":
@@ -120,6 +120,7 @@ class VectorizerLoweringPlanProbe(VectorizerLoweringCountProbe):
         rax = (REGISTER, self.register_ids["RAX"])
         bodies = [[] for _ in blocks]
         bodies[0].append(self.row("XOR64rr", 0x100, "RAX", "RAX", "RAX"))
+        bodies[0].extend(entry_rows)
         if operand == "invariant_load":
             load = self.encode(Address("R15"), False, 64, 0x110, {})
             bodies[0].append(load._replace(operands=((REGISTER, self.register_ids["RCX"]), *load.operands[1:])))
