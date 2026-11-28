@@ -3779,12 +3779,28 @@ and the register liveness masks. Intel's own function worker runs
 the mutations, scheduling, and return path on those inputs.
 [Complete de-vectorization function receipt](../evidence/intel-1.0.10072.1125/devector-function.json)
 
+## Reconstruction 178 · Original serial de-vectorization pass
+
+The pass calls the shared function scheduler and visits functions
+in source-address order in the serial path. Its callback skips a
+function with a nonzero byte at `+0xf9`. The remaining calls run the
+original function worker, reusing the pass's loop and dominator list
+storage. The summary reports the counter at `+0x10` as an unsigned
+32-bit value, including its initial value and wraparound.
+
+Across 84 pass runs, the scheduler visited 156 functions, skipped
+36, and ran the original worker 120 times. Sixty workers changed
+their CFG. The replay matched the final graphs and exact summary
+text. It supplies loop and liveness analysis inputs and uses the
+serial scheduling path.
+[Serial de-vectorization pass receipt](../evidence/intel-1.0.10072.1125/devector-pass.json)
+
 ## Rebuild order
 
-1. **Trace the remaining vector passes.** Follow native vectorization
-   and de-vectorization through lowering. Check native loop discovery
-   and analysis against the supplied inputs used for re-vectorization
-   and non-temporal stores.
+1. **Trace native vectorization and loop analysis.** Follow the original
+   vectorizer through lowering. Check native loop discovery and register
+   analysis against the supplied inputs used for de-vectorization,
+   re-vectorization, and non-temporal stores.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

@@ -189,13 +189,13 @@ class DevectorPruningProbe(ZeroMotionProbe):
         label = self.get(block + 0x70, "Q")[0]
         return self.labels.index(label) if label in self.labels else len(self.labels) + self.new_labels.index(label)
 
-    def prepare_graph(self, counts, rows, edges, *, named_symbols=False, spare=0):
+    def prepare_context(self):
         self.heap_cursor, self.allocations = self.heap_base, {}
         self.locked, self.new_labels, self.moved, self.cuts = False, [], [], []
         self.after_motion = self.before_pruning = self.marked = self.prune_result = None
-        self.context, self.mc_context, self.function, self.state = (self.reserve(n) for n in (0x480, 0x800, 0x500, 0x48))
-        expressions, asm_info, jump_tables, branch_options, stream, log = (
-            self.reserve(n) for n in (0x600, 0x40, 0x40, 0x40, 0x40, 0x300)
+        self.context, self.mc_context, self.state = (self.reserve(n) for n in (0x480, 0x800, 0x48))
+        expressions, asm_info, branch_options, stream, log = (
+            self.reserve(n) for n in (0x600, 0x40, 0x40, 0x40, 0x300)
         )
         self.put(self.context + 0x360, "Q", self.mc_context)
         self.put(self.context + 0x380, "Q", branch_options)
@@ -207,9 +207,19 @@ class DevectorPruningProbe(ZeroMotionProbe):
         self.put(self.mc_context + 0xB8, "Q", asm_info)
         self.put(self.mc_context + 0xE8, "2Q", expressions, expressions + 0x600)
         self.put(EMIT_CONTEXT + 0xE8, "2Q", EXPRESSION_ARENA, EXPRESSION_ARENA + 0x400)
+        self.put(self.state + 0x10, "I", 7)
+        return stream, log
+
+    def prepare_graph(self, counts, rows, edges, *, named_symbols=False, spare=0):
+        stream, log = self.prepare_context()
+        self.function = self.reserve(0x500)
+        blocks = self.prepare_blocks(counts, rows, edges, named_symbols=named_symbols, spare=spare)
+        return blocks, stream, log
+
+    def prepare_blocks(self, counts, rows, edges, *, named_symbols=False, spare=0):
+        jump_tables = self.reserve(0x40)
         put_address_tree(self, jump_tables, ())
         self.put(self.function + 0x3A8, "Q", jump_tables)
-        self.put(self.state + 0x10, "I", 7)
         self.labels = tuple(self.reserve(0x30) + 8 for _ in rows)
         if named_symbols:
             for index, label in enumerate(self.labels):
@@ -229,10 +239,14 @@ class DevectorPruningProbe(ZeroMotionProbe):
         for block, outgoing in zip(blocks, edges, strict=True):
             for destination, count, miss in outgoing:
                 self.add_edge(block, blocks[destination], count, miss)
-        return blocks, stream, log
+        return blocks
 
     def prepare_loop_fixture(self, fixture, named_symbols):
         blocks, stream, log = self.prepare_graph(fixture.counts, fixture.rows, fixture.edges, named_symbols=named_symbols)
+        main_loop = self.prepare_loop_maps(fixture, blocks)
+        return blocks, main_loop, stream, log
+
+    def prepare_loop_maps(self, fixture, blocks):
         self.put(blocks[4] + 0xB0, "B", fixture.anchor)
         self.loop_info, self.tree = (self.reserve(n) for n in (0x40, 0x80))
         self.put(self.function + 0xA8, "2Q", self.loop_info, self.tree)
@@ -247,7 +261,7 @@ class DevectorPruningProbe(ZeroMotionProbe):
         for name, (rva, _, _, default) in OPTIONS.items():
             self.put(rva, "B" if name.endswith("-alo") else "I", default)
         self.put(PRINT_ABSTRACT, "B", 0)
-        return blocks, main_loop, stream, log
+        return main_loop
 
     def replay(self, fixture, named_symbols):
         blocks, main_loop, stream, log = self.prepare_loop_fixture(fixture, named_symbols)
