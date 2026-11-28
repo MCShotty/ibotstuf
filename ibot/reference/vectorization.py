@@ -73,3 +73,41 @@ def select_loop_candidates(bodies, predecessors, owned_order, eligible, recheck_
         else:
             admitted.append(block)
     return LoopSelection(tuple(admitted), tuple(histograms), tuple(callee_checks))
+
+
+def collect_abstract_groups(successors, predecessors, owned_order, alternate_entries):
+    """Reproduce the vectorizer's forward postorder and reverse-edge grouping."""
+    if not owned_order:
+        return ()
+    entries = {*alternate_entries, owned_order[0]}
+    pending = [block for block in owned_order if not predecessors[block] or block in entries]
+    queued = set(pending)
+    finished, postorder = set(), []
+    while pending:
+        block = pending[-1]
+        child = next((target for target in successors[block] if target not in queued and target not in finished), None)
+        if child is not None:
+            pending.append(child)
+            queued.add(child)
+        else:
+            pending.pop()
+            queued.remove(block)
+            finished.add(block)
+            postorder.append(block)
+
+    assigned, groups = set(), []
+    for seed in reversed(postorder):
+        if seed in assigned:
+            continue
+        assigned.add(seed)
+        pending = [seed]
+        group = [seed]
+        while pending:
+            block = pending.pop()
+            for parent in predecessors[block]:
+                if parent not in assigned:
+                    pending.append(parent)
+                    assigned.add(parent)
+                    group.append(parent)
+        groups.append(tuple(group))
+    return tuple(groups)

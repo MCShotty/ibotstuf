@@ -3942,6 +3942,27 @@ Fixtures still supply the decoded CFGs, abstract block groups, and
 indexes for functions and named data.
 [Native vectorizer admission receipt](../evidence/intel-1.0.10072.1125/vectorizer-native-admission.json)
 
+## Reconstruction 187 · Native vectorizer block grouping
+
+Intel seeds its forward walk with blocks that have no predecessors,
+the first owned block, and registered alternate entries. It uses a
+stack, skips successors that are already queued or finished, and
+records each block when it finishes. The second walk starts seeds
+in reverse finish order and follows predecessor edges to fill each
+group. It appends the groups to the output vector.
+
+In a two-block graph with a single edge from block 1 to block 0,
+owned order `[0, 1]` produced one group. Order `[1, 0]` produced
+two. An unreachable self-loop stayed outside the result until it
+was registered as an alternate entry.
+
+The independent reference matched 8,272 native replays and 13,348
+produced groups. The cases include all three-block directed graphs,
+varying edge order, alternate entry maps, and prepopulated output
+vectors. The original grouping routine builds all of its indexes
+from the supplied adjacency.
+[Native vectorizer block-grouping receipt](../evidence/intel-1.0.10072.1125/vectorizer-abstract-groups.json)
+
 ## Rebuild order
 
 1. **Trace native vectorization through lowering.** Follow the original
