@@ -3605,6 +3605,21 @@ dominator tree, then stops at the gate for the later analysis and
 lowering.
 [De-vectorization candidate receipt](../evidence/intel-1.0.10072.1125/devector-candidates.json)
 
+## Reconstruction 170 · One-sided conditional branch gate
+
+After candidate collection, the de-vectorization worker checks for
+a conditional branch whose block meets `de-vector-bb-ec-threshold`.
+The default is 10,000 samples, inclusive. This gate reads the Count
+word on each of the first two successor edges and accepts exactly one
+nonzero value. The all-ones unknown count passes the block threshold
+and counts as nonzero on an edge. Miss counts have no effect here.
+
+The native descriptor check recognized 18 of the 19,817 opcodes.
+The gate matched all 5,832 cases, including 1,296 admissions.
+The function uses the same gate before zero-definition motion and
+before considering a dominator branch with a zero-count successor.
+[Branch gate audit receipt](../evidence/intel-1.0.10072.1125/devector-branch-gate.json)
+
 ## Rebuild order
 
 1. **Trace the remaining vector passes.** Follow native vectorization
