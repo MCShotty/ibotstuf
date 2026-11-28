@@ -4107,6 +4107,27 @@ empty, so the join checks encounter no distinct definitions.
 The replay stops at the end of the first sweep.
 [Vectorizer first-sweep receipt](../evidence/intel-1.0.10072.1125/vectorizer-lift-state.json)
 
+## Reconstruction 197 · Decoded register instructions lifted to values
+
+Intel links each lifted instruction to the current values of its
+explicit source registers and any implicit sources from its x86
+descriptor. Reads and writes use the widest applicable alias.
+The instruction retains the original destination register ID and
+uses it to select its result type. For example, a move into EAX
+produces a 32-bit value in the RAX state. An instruction that reads
+its own destination consumes the previous value before writing
+the new one.
+
+The replay matched 196 generated values across 65 cases, with
+325 operand links, 326 register writes, and 33 skipped NOPs. It
+covered 8-, 16-, 32-, and 64-bit register forms, implicit EFLAGS
+writes, both implicit destinations of CQO, and a definition
+carried to a later block. It also verified the per-block inputs
+read before a write and their union on the function. The cases
+start from decoded records and finish at the end of the first lift
+sweep.
+[Vectorizer instruction lift receipt](../evidence/intel-1.0.10072.1125/vectorizer-instruction-lift.json)
+
 ## Rebuild order
 
 1. **Trace native vectorization through lowering.** Follow the original
