@@ -4600,6 +4600,26 @@ return instruction in the exit block. Both sets used the native lift and
 loop discovery with a supplied candidate selection.
 [Vectorizer test placement receipt](../evidence/intel-1.0.10072.1125/vectorizer-test-placement.json)
 
+## Reconstruction 222 · Types for the latch count builder
+
+For the admitted latch-tested loops, Intel derives `bound - 1`
+backedges. The count builder emits a subtraction by one and then an
+addition by one. The second instruction uses the first instruction's
+virtual destination as its source.
+
+The original caller supplies a null type argument to both immediate
+builder calls. In all four unmodified replays, the native register-class
+lookup returned the original i64 type for the physical bound register
+and returned null for the virtual source. Those replays stop at the
+lookup return. The actual caller context for typing that virtual source
+remains open.
+
+Four paired controls supplied the original i64 type to the second
+call. The native scaffold then used the resulting trip count for the
+width comparison, rounding, and the scalar remainder test. It emitted
+the indexed packed load. The type injection is limited to these controls.
+[Vectorizer latch count type receipt](../evidence/intel-1.0.10072.1125/vectorizer-latch-count-types.json)
+
 ## Rebuild order
 
 1. **Trace native vectorization through lowering.** Follow the original
