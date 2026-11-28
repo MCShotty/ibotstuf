@@ -8,6 +8,9 @@ from .x86_shortening import Instruction
 
 
 DEFAULT_BLOCK_THRESHOLD = 10_000
+SPILL_LOADS = frozenset(("MOV32rm", "MOV64rm", "MOVSX16rm32", "MOVSX32rm32", "MOVSX64rm32"))
+SPILL_STORES = frozenset(("MOV8mr", "MOV16mr", "MOV32mr", "MOV64mr"))
+SPILL_CONSUMERS = {"SUB32rm": "SUB32rr", "SUB64rm": "SUB64rr"}
 ZERO_MOVES = frozenset(("MOV32ri", "MOV64ri32"))
 ZERO_XORS = frozenset((
     "PXORrr", "VPXORDZ128rr", "VPXORDZ256rr", "VPXORDZrr", "VPXORQZ128rr", "VPXORQZ256rr", "VPXORQZrr",
@@ -124,3 +127,15 @@ def dead_instruction_indices(
         if detail.branch and detail.branch_target not in successors:
             selected.append(index)
     return tuple(sorted(selected, reverse=True))
+
+
+def spill_register_candidates(
+    widths: Sequence[int],
+    spilled_register: int,
+    live_masks: Sequence[Set[int]],
+    flags_register: int,
+) -> tuple[int, ...]:
+    """List scratch registers of the spilled value's width in register-ID order."""
+    live = set().union(*live_masks)
+    return tuple(register for register, width in enumerate(widths)
+                 if register and register != flags_register and width == widths[spilled_register] and register not in live)

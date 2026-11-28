@@ -3712,6 +3712,30 @@ and at the all-ones unknown count. The replay stops before fresh
 loop discovery and analysis.
 [Dead instruction cleanup receipt](../evidence/intel-1.0.10072.1125/devector-cleanup.json)
 
+## Reconstruction 175 · Removing spills before a subtract
+
+In a selected loop block with nonzero Count, Intel looks for a load
+immediately followed by a store of its destination register. It
+looks ahead to the first `SUB32rm` or `SUB64rm` with the same
+immediate displacement as the store. The matching code compares
+the displacement and accepts different base and index registers.
+
+Intel unions the live-in masks from immediately after the store
+through the subtract, inclusive. It selects the first available
+register of the store's width in register-ID order, excluding
+EFLAGS. It retargets the load, erases the store, rewrites the
+subtract with a register operand, and calls both liveness refresh
+methods. If the candidate list is empty, it advances to the next
+loop and skips remaining blocks in the current one.
+
+Across 1,100 block fixtures, the replay matched 224 spill removals
+and checked 448 emitted instructions. All 59,451 opcode classifier
+calls matched. With empty supplied masks in the 32-bit cases, the
+direction-flag register ID was first and both instructions encoded
+EAX. The replay supplies the selected loops, cached live-in masks,
+and liveness refresh callbacks.
+[Spill removal receipt](../evidence/intel-1.0.10072.1125/devector-spills.json)
+
 ## Rebuild order
 
 1. **Trace the remaining vector passes.** Follow native vectorization
