@@ -22,7 +22,9 @@ from .audit_intel_pass_dispatch import REFERENCE_SHA256, observe_instruction_ran
 from .audit_intel_vectorizer_lift_order import START_LIFT
 from .audit_intel_vectorizer_lift_state import CONSTRUCT, CONSTRUCTED, FIRST_SWEEP_END, VectorizerLiftStateProbe
 from .audit_intel_x86_register_aliases import REGISTER_COUNT, decode_aliases
-from .audit_intel_x86_shortening import BUILDER, DESCRIPTORS, MC_INFO, OPCODE_COUNT, OPCODE_INDEX, OPCODE_TEXT, VTABLE, map_ranges
+from .audit_intel_x86_shortening import (
+    BUILDER, DESCRIPTORS, MC_INFO, OPCODE_COUNT, OPCODE_INDEX, OPCODE_TEXT, RETURN, VTABLE, map_ranges,
+)
 
 
 SERIAL = 0x2229338
@@ -117,11 +119,12 @@ class VectorizerInstructionProbe(VectorizerLiftStateProbe):
             self.write_block_code(block, body, 0)
         return function, blocks, module, context, compiler_state
 
-    def run_native_lift(self, function, module, context):
+    def run_native_lift(self, function, module, context, end=FIRST_SWEEP_END):
         self.run_until(CONSTRUCT, CONSTRUCTED)
         abstract, = self.get(self.stack_pointer + 0x40, "Q")
-        self.run_until(START_LIFT, FIRST_SWEEP_END, ((UC_X86_REG_RCX, abstract), (UC_X86_REG_RDX, context),
-                                                    (UC_X86_REG_R8, function), (UC_X86_REG_R9, module)))
+        self.put(self.stack_pointer, "Q", RETURN)
+        self.run_until(START_LIFT, end, ((UC_X86_REG_RCX, abstract), (UC_X86_REG_RDX, context),
+                                       (UC_X86_REG_R8, function), (UC_X86_REG_R9, module)))
         return abstract
 
     def row(self, opcode, location, *registers):

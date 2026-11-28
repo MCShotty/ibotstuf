@@ -4168,6 +4168,26 @@ required to create a merge. The entry-seed case produced no
 merge during this recovery.
 [Vectorizer deferred joins receipt](../evidence/intel-1.0.10072.1125/vectorizer-deferred-joins.json)
 
+## Reconstruction 200 · Function outputs from the full native lift
+
+Intel collects current register values from blocks with no
+successors, in lift order. A single exit supplies its whole
+register vector. With multiple exits, Intel creates a function
+output merge for every register whose incoming values differ.
+These merges can include an entry seed and a single instruction
+definition. When no exit exists, Intel copies the vector from
+the last visited block.
+
+The export mask selects changed values for RAX, RCX, RDX,
+ZMM0, and ZMM1. Other registers still appear in the output
+vector and can receive exit merges. Across 241 full native lift
+calls, the replay matched 192 exit merges, 480 input links,
+and 190 register exports. It covered decoded integer and vector
+register moves, including writes through the XMM, YMM, and ZMM
+aliases. The fixtures supply the decoded control-flow edges and
+use no memory instructions.
+[Vectorizer function outputs receipt](../evidence/intel-1.0.10072.1125/vectorizer-lift-exits.json)
+
 ## Rebuild order
 
 1. **Trace native vectorization through lowering.** Follow the original
