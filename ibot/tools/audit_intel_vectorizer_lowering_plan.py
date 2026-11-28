@@ -129,7 +129,7 @@ class VectorizerLoweringPlanProbe(VectorizerLoweringCountProbe):
         if operand == "literal":
             bodies[latch].append(Row("CMP64ri32", 0x204, (rax, (IMMEDIATE, 16))))
         elif operand != "none":
-            rhs = "RCX" if operand == "invariant_load" else "RAX"
+            rhs = "RCX" if operand in ("invariant_load", "invariant_register") else "RAX"
             bodies[latch].append(self.row("CMP64rr", 0x204, "RAX", rhs))
         if condition is not None:
             target = blocks[-1] if taken_exit else blocks[head]
@@ -163,7 +163,7 @@ class VectorizerLoweringPlanProbe(VectorizerLoweringCountProbe):
             plans.append(self.get(analysis + 0x50, "Q")[0])
         reached_plan = step != 0
         checked_count = reached_plan and shape != "two_latches"
-        has_predicate = checked_count and condition is not None and operand in ("same_value", "invariant_load")
+        has_predicate = checked_count and condition is not None and operand in ("same_value", "invariant_load", "invariant_register")
         predicate = NORMALIZED[condition][taken_exit] if has_predicate else None
         admitted = predicate == 33 and operand == "same_value"
         case = (operand, condition, taken_exit, size, step, shape)

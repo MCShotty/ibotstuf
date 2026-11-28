@@ -4542,6 +4542,27 @@ The plan input came from the replay fixture. Recovering that register
 count directly from the original exit analysis is a separate open step.
 [Vectorizer count binding receipt](../evidence/intel-1.0.10072.1125/vectorizer-count-binding.json)
 
+## Reconstruction 219 · Symbolic exit counts with Intel's defaults
+
+The option initializers set the arithmetic depth to 32, the large
+expression threshold to 4096, and the recurrence coefficient limit to
+eight. The receipt records these and the related multiplication, range,
+and comparison defaults from their original stores.
+
+With the initialized settings, the original planner admitted all 16
+zero-start loops with an independent `RCX` bound. It calculated the
+backedge count as `RCX - 1` for a step of one and `-RCX - 1` for a step
+of minus one, using 64-bit arithmetic. Both an outside load and an
+outside register move supplied the bound. The planner retained the
+symbolic count for both latch polarities and both tested loop shapes.
+
+Setting the large expression threshold to zero kept the comparison
+difference in an additive expression and produced an unknown count in
+all 16 controls. Setting the arithmetic depth to zero alone still
+admitted the additional positive control. Its count retained two
+explicit negations of the bound. The replay ends at plan admission.
+[Vectorizer symbolic count receipt](../evidence/intel-1.0.10072.1125/vectorizer-symbolic-counts.json)
+
 ## Rebuild order
 
 1. **Trace native vectorization through lowering.** Follow the original

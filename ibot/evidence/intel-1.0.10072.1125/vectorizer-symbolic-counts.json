@@ -1,0 +1,674 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "scev-mulops-inline-threshold": {
+      "start_rva": 2198475,
+      "end_rva": 2198535,
+      "sha256": "fe49b880a35b2225385fedca46036c652c91783512d60a0b04f5728f53f0c936",
+      "instructions": 9
+    },
+    "scalar-evolution-max-scev-compare-depth": {
+      "start_rva": 2199019,
+      "end_rva": 2199079,
+      "sha256": "cce3f01d78dc166dd62adc8658dc885dbd17354fa94496f61406a10a931a16e2",
+      "instructions": 9
+    },
+    "scalar-evolution-max-arith-depth": {
+      "start_rva": 2199835,
+      "end_rva": 2199895,
+      "sha256": "e9c5a8effcd686d6e0d840f4a7ca6d32de6dd94f56f56faca68fdd9bf9694cf7",
+      "instructions": 9
+    },
+    "scalar-evolution-max-add-rec-size": {
+      "start_rva": 2200651,
+      "end_rva": 2200711,
+      "sha256": "7754c4363192d7b623dbc34529d9264a2c3c5455d28f13d98e0550bad24740ae",
+      "instructions": 9
+    },
+    "scalar-evolution-huge-expr-threshold": {
+      "start_rva": 2200923,
+      "end_rva": 2200983,
+      "sha256": "bfcd3ecee90a1501466295252c5b6091cdb8d1a818e0845a18263c7be41b73d0",
+      "instructions": 9
+    },
+    "scev-range-iter-threshold": {
+      "start_rva": 2201195,
+      "end_rva": 2201255,
+      "sha256": "378fbe2ce79974accde16b9b3af2b0b459e3fd37f7b102aa13fbafac5c7513d0",
+      "instructions": 9
+    },
+    "skip_expensive_sums_at_depth_or_size_limit": {
+      "start_rva": 5192930,
+      "end_rva": 5193001,
+      "sha256": "13f3210f3994a11bdda5fa6491807e4f79a08483432b55d357df822aeeb61b1a",
+      "instructions": 17
+    },
+    "store_original_value_in_unknown_expression": {
+      "start_rva": 5209118,
+      "end_rva": 5209188,
+      "sha256": "7211dcdd5ddcf08ae3368591a60b5b003dab73ef1b0e57f404474bc2d38d01bc",
+      "instructions": 16
+    }
+  },
+  "options": {
+    "scev-mulops-inline-threshold": {
+      "storage": 35733880,
+      "initial_value": 32
+    },
+    "scalar-evolution-max-scev-compare-depth": {
+      "storage": 35731640,
+      "initial_value": 32
+    },
+    "scalar-evolution-max-arith-depth": {
+      "storage": 35731184,
+      "initial_value": 32
+    },
+    "scalar-evolution-max-add-rec-size": {
+      "storage": 35733208,
+      "initial_value": 8
+    },
+    "scalar-evolution-huge-expr-threshold": {
+      "storage": 35734104,
+      "initial_value": 4096
+    },
+    "scev-range-iter-threshold": {
+      "storage": 35732536,
+      "initial_value": 32
+    }
+  },
+  "builder_methods": {
+    "28763928": 8596880,
+    "28763936": 8596784
+  },
+  "fixtures": [
+    "original defaults copied from option initializers into runtime storage",
+    "zero-initialized expression-size limit and arithmetic-depth controls",
+    "zero-start indexed loops with an independent register bound from a move or load"
+  ],
+  "totals": {
+    "cases": 33,
+    "symbolic_counts": 17,
+    "unknown_counts": 16
+  },
+  "witnesses": [
+    {
+      "operand": "invariant_load",
+      "step": -1,
+      "loop_blocks": 1,
+      "taken_exit": false,
+      "zero_option": null,
+      "comparison_difference": [
+        "recurrence",
+        [
+          [
+            "add",
+            [
+              18446744073709551615,
+              [
+                "multiply",
+                [
+                  18446744073709551615,
+                  [
+                    "register",
+                    "RCX"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          18446744073709551615
+        ]
+      ],
+      "backedge_count": [
+        "add",
+        [
+          18446744073709551615,
+          [
+            "multiply",
+            [
+              18446744073709551615,
+              [
+                "register",
+                "RCX"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "derived": [
+        [
+          "add",
+          [
+            18446744073709551615,
+            [
+              "multiply",
+              [
+                18446744073709551615,
+                [
+                  "multiply",
+                  [
+                    18446744073709551615,
+                    [
+                      "register",
+                      "RCX"
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "operand": "invariant_load",
+      "step": -1,
+      "loop_blocks": 1,
+      "taken_exit": false,
+      "zero_option": 35734104,
+      "comparison_difference": [
+        "add",
+        [
+          [
+            "add",
+            [
+              18446744073709551615,
+              [
+                "recurrence",
+                [
+                  0,
+                  18446744073709551615
+                ]
+              ]
+            ]
+          ],
+          [
+            "multiply",
+            [
+              18446744073709551615,
+              [
+                "register",
+                "RCX"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "backedge_count": null,
+      "derived": [
+        [
+          "add",
+          [
+            18446744073709551615,
+            [
+              "multiply",
+              [
+                18446744073709551615,
+                [
+                  "multiply",
+                  [
+                    18446744073709551615,
+                    [
+                      "register",
+                      "RCX"
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "operand": "invariant_load",
+      "step": 1,
+      "loop_blocks": 1,
+      "taken_exit": false,
+      "zero_option": null,
+      "comparison_difference": [
+        "recurrence",
+        [
+          [
+            "add",
+            [
+              1,
+              [
+                "multiply",
+                [
+                  18446744073709551615,
+                  [
+                    "register",
+                    "RCX"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          1
+        ]
+      ],
+      "backedge_count": [
+        "add",
+        [
+          18446744073709551615,
+          [
+            "register",
+            "RCX"
+          ]
+        ]
+      ],
+      "derived": [
+        [
+          "add",
+          [
+            18446744073709551615,
+            [
+              "multiply",
+              [
+                18446744073709551615,
+                [
+                  "multiply",
+                  [
+                    18446744073709551615,
+                    [
+                      "register",
+                      "RCX"
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "operand": "invariant_load",
+      "step": 1,
+      "loop_blocks": 1,
+      "taken_exit": false,
+      "zero_option": 35734104,
+      "comparison_difference": [
+        "add",
+        [
+          [
+            "add",
+            [
+              1,
+              [
+                "recurrence",
+                [
+                  0,
+                  1
+                ]
+              ]
+            ]
+          ],
+          [
+            "multiply",
+            [
+              18446744073709551615,
+              [
+                "register",
+                "RCX"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "backedge_count": null,
+      "derived": [
+        [
+          "add",
+          [
+            18446744073709551615,
+            [
+              "multiply",
+              [
+                18446744073709551615,
+                [
+                  "multiply",
+                  [
+                    18446744073709551615,
+                    [
+                      "register",
+                      "RCX"
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "operand": "invariant_register",
+      "step": -1,
+      "loop_blocks": 1,
+      "taken_exit": false,
+      "zero_option": null,
+      "comparison_difference": [
+        "recurrence",
+        [
+          [
+            "add",
+            [
+              18446744073709551615,
+              [
+                "multiply",
+                [
+                  18446744073709551615,
+                  [
+                    "register",
+                    "RCX"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          18446744073709551615
+        ]
+      ],
+      "backedge_count": [
+        "add",
+        [
+          18446744073709551615,
+          [
+            "multiply",
+            [
+              18446744073709551615,
+              [
+                "register",
+                "RCX"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "derived": [
+        [
+          "add",
+          [
+            18446744073709551615,
+            [
+              "multiply",
+              [
+                18446744073709551615,
+                [
+                  "multiply",
+                  [
+                    18446744073709551615,
+                    [
+                      "register",
+                      "RCX"
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "operand": "invariant_register",
+      "step": -1,
+      "loop_blocks": 1,
+      "taken_exit": false,
+      "zero_option": 35734104,
+      "comparison_difference": [
+        "add",
+        [
+          [
+            "add",
+            [
+              18446744073709551615,
+              [
+                "recurrence",
+                [
+                  0,
+                  18446744073709551615
+                ]
+              ]
+            ]
+          ],
+          [
+            "multiply",
+            [
+              18446744073709551615,
+              [
+                "register",
+                "RCX"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "backedge_count": null,
+      "derived": [
+        [
+          "add",
+          [
+            18446744073709551615,
+            [
+              "multiply",
+              [
+                18446744073709551615,
+                [
+                  "multiply",
+                  [
+                    18446744073709551615,
+                    [
+                      "register",
+                      "RCX"
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "operand": "invariant_register",
+      "step": 1,
+      "loop_blocks": 1,
+      "taken_exit": false,
+      "zero_option": null,
+      "comparison_difference": [
+        "recurrence",
+        [
+          [
+            "add",
+            [
+              1,
+              [
+                "multiply",
+                [
+                  18446744073709551615,
+                  [
+                    "register",
+                    "RCX"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          1
+        ]
+      ],
+      "backedge_count": [
+        "add",
+        [
+          18446744073709551615,
+          [
+            "register",
+            "RCX"
+          ]
+        ]
+      ],
+      "derived": [
+        [
+          "add",
+          [
+            18446744073709551615,
+            [
+              "multiply",
+              [
+                18446744073709551615,
+                [
+                  "multiply",
+                  [
+                    18446744073709551615,
+                    [
+                      "register",
+                      "RCX"
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "operand": "invariant_register",
+      "step": 1,
+      "loop_blocks": 1,
+      "taken_exit": false,
+      "zero_option": 35734104,
+      "comparison_difference": [
+        "add",
+        [
+          [
+            "add",
+            [
+              1,
+              [
+                "recurrence",
+                [
+                  0,
+                  1
+                ]
+              ]
+            ]
+          ],
+          [
+            "multiply",
+            [
+              18446744073709551615,
+              [
+                "register",
+                "RCX"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "backedge_count": null,
+      "derived": [
+        [
+          "add",
+          [
+            18446744073709551615,
+            [
+              "multiply",
+              [
+                18446744073709551615,
+                [
+                  "multiply",
+                  [
+                    18446744073709551615,
+                    [
+                      "register",
+                      "RCX"
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "operand": "invariant_register",
+      "step": 1,
+      "loop_blocks": 1,
+      "taken_exit": false,
+      "zero_option": 35731184,
+      "comparison_difference": [
+        "recurrence",
+        [
+          [
+            "add",
+            [
+              1,
+              [
+                "multiply",
+                [
+                  18446744073709551615,
+                  [
+                    "register",
+                    "RCX"
+                  ]
+                ]
+              ]
+            ]
+          ],
+          1
+        ]
+      ],
+      "backedge_count": [
+        "add",
+        [
+          18446744073709551615,
+          [
+            "multiply",
+            [
+              18446744073709551615,
+              [
+                "multiply",
+                [
+                  18446744073709551615,
+                  [
+                    "register",
+                    "RCX"
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      "derived": [
+        [
+          "add",
+          [
+            18446744073709551615,
+            [
+              "multiply",
+              [
+                18446744073709551615,
+                [
+                  "multiply",
+                  [
+                    18446744073709551615,
+                    [
+                      "register",
+                      "RCX"
+                    ]
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    }
+  ]
+}
