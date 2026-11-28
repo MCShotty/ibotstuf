@@ -4444,6 +4444,26 @@ steps. It stopped after the cached result returned, before lowering the
 loop body.
 [Vectorizer lowering rounding receipt](../evidence/intel-1.0.10072.1125/vectorizer-lowering-rounding.json)
 
+## Reconstruction 214 · Scalar-to-packed opcode tables
+
+The replay ran three original startup initializers and the x86 builder's
+opcode-table constructor. The constructor built a lowering membership
+set, three opcode maps, two width records, and separate lists of scalar
+and vector register classes. It used the original embedded opcode and
+register catalogues. The replay supplied the builder's base fields.
+
+The lowering membership method accepted 31 of the 19,817 opcode IDs.
+The regular 32-bit to 256-bit map contains 29 entries. The alternate map
+contains seven and can change the operand form. For example, `VMOVSSrm`
+maps to `VMOVDQUYrm` through the regular table and `VMOVDQUYrr` through
+the alternate table. The 8-bit to 64-bit map has a single entry,
+`MOV8mr` to `VMOVPQI2QImr`, for either alternate-map setting. That
+opcode is outside the 31-entry membership set.
+
+All 296 selected lookup cases matched the initialized tables, including
+zero returns for the tested unsupported widths and absent entries.
+[Vectorizer opcode tables receipt](../evidence/intel-1.0.10072.1125/vectorizer-opcode-tables.json)
+
 ## Rebuild order
 
 1. **Trace native vectorization through lowering.** Follow the original
