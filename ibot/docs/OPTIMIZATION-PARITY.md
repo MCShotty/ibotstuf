@@ -4089,6 +4089,24 @@ block constructor, register type selector, and value construction.
 Fixtures supply decoded block records and compiler context storage.
 [Vectorizer entry values receipt](../evidence/intel-1.0.10072.1125/vectorizer-entry-values.json)
 
+## Reconstruction 196 · Register state during the first lift sweep
+
+The original lift allocates an abstract block for each visited
+decoded block and records its traversal ordinal. For a block with
+one predecessor, it copies that predecessor's current register
+state into both the initial and current vectors. A block with
+several predecessors starts with the last eligible state in
+predecessor order. A self edge or a predecessor that has yet to
+lift sets the block's bit in the deferred-state mask. When those
+states are already available, Intel checks the join immediately.
+
+The original constructor and lifting loop matched 2,056 graphs,
+including 5,160 visited blocks, 1,320 deferred-state marks, and
+100 immediate join checks. The decoded instruction vectors are
+empty, so the join checks encounter no distinct definitions.
+The replay stops at the end of the first sweep.
+[Vectorizer first-sweep receipt](../evidence/intel-1.0.10072.1125/vectorizer-lift-state.json)
+
 ## Rebuild order
 
 1. **Trace native vectorization through lowering.** Follow the original

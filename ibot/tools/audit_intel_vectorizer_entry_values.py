@@ -109,22 +109,27 @@ class VectorizerEntryValueProbe(VectorizerLiftOrderProbe):
         assert begin <= end <= limit
         return self.get(begin, f"{(end - begin) // 8}Q") if begin else ()
 
-    def replay_seeds(self, count, order, extra, visit_order):
-        self.heap_cursor, self.allocations = self.heap_base, {}
-        edges = ((1,), (2,), ())
-        owner, blocks = self.prepare_graph(edges, ((), (0,), (1,)), order, extra)
-        abstract, module, context, compiler_context, compiler_state, info, head = (
-            self.reserve(n) for n in (0x198, 0x1D8, 0x480, 8, 0x900, 0x80, 0x30)
+    def prepare_register_context(self, count):
+        module, context, compiler_context, compiler_state, info = (
+            self.reserve(n) for n in (0x1D8, 0x480, 8, 0x900, 0x80)
         )
         self.put(info, "QI", REGISTER_DESCS, count)
         self.put(info + 0x18, "Q", REG_CLASS_TABLE)
         self.put(info + 0x40, "Q", REGISTER_TEXT)
         self.put(compiler_context, "Q", compiler_state)
         self.put(module + 0x1D0, "Q", compiler_context)
+        self.put(context + 0x3E8, "2Q", BUILDER, info)
+        return module, context, compiler_state
+
+    def replay_seeds(self, count, order, extra, visit_order):
+        self.heap_cursor, self.allocations = self.heap_base, {}
+        edges = ((1,), (2,), ())
+        owner, blocks = self.prepare_graph(edges, ((), (0,), (1,)), order, extra)
+        abstract, head = self.reserve(0x198), self.reserve(0x30)
+        module, context, compiler_state = self.prepare_register_context(count)
         self.put(abstract + 0x188, "2Q", module, owner)
         self.put(abstract + 0x130, "2Q", head, 0)
         self.put(head, "3QH", head, head, head, 0x101)
-        self.put(context + 0x3E8, "2Q", BUILDER, info)
         seed, attachments = None, 0
         for i in visit_order:
             lifted = self.reserve(0x148)
