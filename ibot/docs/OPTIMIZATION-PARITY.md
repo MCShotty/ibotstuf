@@ -4342,6 +4342,26 @@ into lowering with the surviving heads. They supplied the initial
 selection and used Intel's original lift and natural-loop discovery.
 [Vectorizer loop filter receipt](../evidence/intel-1.0.10072.1125/vectorizer-loop-filter.json)
 
+## Reconstruction 209 · Recurrences prepared for lowering
+
+The lowering backend builds a separate recurrence record from the lifted
+phi. With two resolved definitions, it records the outside initializer,
+the signed step expression, and the loop-local update under the phi's
+identity. The replay recovered records for INC and ADD with nonzero
+constant steps. It verified XOR, immediate MOV, and register MOV
+initializers when entering this backend phase directly.
+
+With the driver's default flag, an unrecognized phi rejects the loop
+when it has both a definition and a consumer inside the loop. Zero-step
+ADD, SUB, and a plain overwrite whose phi fed a load index reached that
+fallback. A plain overwrite with no consumer passed. The alternate flag
+skips the fallback check. It still builds records for recognized phis.
+
+Intel produced 48 records and accepted 72 of 90 fixtures. The replay used
+Intel's lifted CFGs and native expression-builder initialization. It
+stopped before exit-count analysis and code generation.
+[Vectorizer lowering recurrence receipt](../evidence/intel-1.0.10072.1125/vectorizer-lowering-recurrences.json)
+
 ## Rebuild order
 
 1. **Trace native vectorization through lowering.** Follow the original

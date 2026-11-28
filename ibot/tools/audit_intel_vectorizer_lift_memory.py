@@ -83,7 +83,7 @@ class VectorizerLiftMemoryProbe(VectorizerLiftExitProbe):
         compiler, = self.get(module + 0x1D0, "Q")
         registers, = self.get(context + 0x3F0, "Q")
         self.put(registers + 0x10, "I", self.register_ids["RIP"])
-        pointer_type, integer_type = compiler_state + 0xA80, compiler_state + 0x860
+        pointer_type, integer_type = self.reserve(0x18), compiler_state + 0x860
         self.put(compiler_state + 0xA38, "Q", pointer_type)
         self.put(pointer_type, "QIIQ", compiler, 0xF, 0, 0)
         self.put(integer_type + 8, "I", (64 << 8) | 0xD)
