@@ -107,10 +107,10 @@ class VectorizerLoweringRecurrenceProbe(VectorizerLoopOutputProbe):
         register, = self.get(uc.reg_read(UC_X86_REG_R12) + 0x110, "I")
         self.unrecognized.append(self.names[register])
 
-    def initialize_backend(self, module, compiler_state, context, lifted):
+    def initialize_backend(self, module, compiler_state, context, lifted, typed_value=0):
         backend = self.reserve(0x5C8)
         self.put(module + 0x10, "Q", compiler_state)
-        assert self.call(BACKEND, ((UC_X86_REG_RCX, backend), (UC_X86_REG_RDX, 0),
+        assert self.call(BACKEND, ((UC_X86_REG_RCX, backend), (UC_X86_REG_RDX, typed_value),
                                   (UC_X86_REG_R8, module + 0x10)), count=200_000) == backend
         self.put(backend, "Q", BACKEND_VTABLE)
         self.put(backend + 0x580, "4Q", module, 0, context, lifted)
@@ -124,11 +124,11 @@ class VectorizerLoweringRecurrenceProbe(VectorizerLoopOutputProbe):
         self.put(state + 0x88, "2Q", backend, lifted_header)
         return state
 
-    def prepare_recurrence(self, initial, update, step, size, use):
+    def prepare_recurrence(self, initial, update, step, size, use, *, initial_addend=0):
         edges = ((1,), *((i + 1,) for i in range(1, size)), (1, size + 1), ())
         incoming = tuple(tuple(i for i, successors in enumerate(edges) if target in successors) for target in range(len(edges)))
         function, blocks, module, context, compiler_state = self.prepare_decoded_blocks(edges, incoming, ((),) * len(edges))
-        self.seed_constants(module, context, compiler_state, (step, 4, 5))
+        constants, _ = self.seed_constants(module, context, compiler_state, (step, 4, 5, initial_addend))
         rax = (REGISTER, self.register_ids["RAX"])
         if initial == "xor":
             start = self.row("XOR64rr", 0x100, "RAX", "RAX", "RAX")
@@ -145,6 +145,8 @@ class VectorizerLoweringRecurrenceProbe(VectorizerLoopOutputProbe):
             last = Row(opcode, 0x203, (rax, rax, (IMMEDIATE, step & MASK64)))
         bodies = [[] for _ in blocks]
         bodies[0].append(start)
+        if initial_addend:
+            bodies[0].append(Row("ADD64ri8", 0x108, (rax, rax, (IMMEDIATE, initial_addend & MASK64))))
         if use:
             bodies[1].extend(self.uses_of_counter("load_index"))
         bodies[size].append(last)
@@ -154,10 +156,10 @@ class VectorizerLoweringRecurrenceProbe(VectorizerLoopOutputProbe):
         loop = self.discover_loop(function, blocks, edges, 1, size)
         self.publish_functions(module, ((function, lifted),))
         by_block = self.read_tree(self.get(lifted, "Q")[0])
-        first_value, = self.read_vector(by_block[blocks[0]] + 0x10)
+        first_value = self.read_vector(by_block[blocks[0]] + 0x10)[-1]
         last_value = self.read_vector(by_block[blocks[size]] + 0x10)[-1]
         phi, = (node for node in self.read_vector(lifted + 0xD0) if self.get(node + 0x110, "I") == (rax[1],))
-        backend = self.initialize_backend(module, compiler_state, context, lifted)
+        backend = self.initialize_backend(module, compiler_state, context, lifted, constants[0])
         state = self.initialize_loop_state(backend, loop, by_block[blocks[1]])
         return module, loop, state, phi, first_value, last_value
 

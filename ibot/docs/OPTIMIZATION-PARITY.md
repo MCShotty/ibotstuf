@@ -4362,6 +4362,25 @@ Intel's lifted CFGs and native expression-builder initialization. It
 stopped before exit-count analysis and code generation.
 [Vectorizer lowering recurrence receipt](../evidence/intel-1.0.10072.1125/vectorizer-lowering-recurrences.json)
 
+## Reconstruction 210 · Zero-crossing arithmetic
+
+The exit-analysis arithmetic helper accepts a two-term recurrence tied
+to the supplied loop. With 64-bit constant terms it factors out the
+step's trailing zero bits, inverts the remaining odd part modulo the
+reduced width, multiplies by the negated initializer with 64-bit
+wraparound, and shifts the result right by the factored bit count.
+The first and third expressions in the output carry that result.
+The middle expression carries the all-ones value.
+
+All 196 recurrence cases matched the recovered arithmetic. A different
+loop yielded three unknown expressions in each case. A constant supplied
+directly yielded three zero expressions for zero and three unknown
+expressions otherwise. Of the computed recurrence counts, 132 brought
+the value to zero and 64 left a residue. For example, the worker
+returned `0x7ffffffffffffffe` for `3 + 2n`, which cannot reach zero
+at this width. The replay exercised the arithmetic helper directly.
+[Vectorizer lowering count receipt](../evidence/intel-1.0.10072.1125/vectorizer-lowering-counts.json)
+
 ## Rebuild order
 
 1. **Trace native vectorization through lowering.** Follow the original
