@@ -4057,6 +4057,22 @@ instruction vectors, so the separate conditional-branch ordering
 path and the actual lifting of machine instructions remain open.
 [Vectorizer block order receipt](../evidence/intel-1.0.10072.1125/vectorizer-lift-order.json)
 
+## Reconstruction 194 · Conditional branch order during lifting
+
+For a decoded conditional with two successors, Intel compares its
+condition code with the representative of that condition pair.
+When the code matches the representative, successor one is visited
+before successor zero. When the code differs, successor zero is
+visited first. With the same successor vector, the replayed JE
+and JNE forms therefore produce opposite visit orders.
+
+The native replay matched 1,536 cases covering all sixteen x86
+conditions, a conditional followed by a jump, and fallback cases.
+The conditional rule was reached 256 times and changed the order
+128 times. In 768 runs, the original lifting routine copied the
+resulting order into the abstract function.
+[Vectorizer conditional lift-order receipt](../evidence/intel-1.0.10072.1125/vectorizer-lift-branches.json)
+
 ## Rebuild order
 
 1. **Trace native vectorization through lowering.** Follow the original

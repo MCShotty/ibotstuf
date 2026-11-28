@@ -14,7 +14,7 @@ from unicorn.x86_const import (
 )
 
 from .audit_intel_icp_live_transfer import REGISTER_COUNT, RANGES as MASK_RANGES, WORD_COUNT
-from .audit_intel_icp_index_vector import TEMP_LABEL
+from .audit_intel_icp_index_vector import SYMBOL, TEMP_LABEL
 from .audit_intel_inline_clone_worker import ALIGNED_ALLOCATE, STACK
 from .audit_intel_inline_traversal import ALLOCATION_FREE
 from .audit_intel_loop_analysis import CODE as LOOP_CODE, DATA as LOOP_DATA, LoopAnalysisProbe
@@ -82,7 +82,7 @@ class VectorizerLiftOrderProbe(VectorizerAbstractProbe):
         assert count <= capacity
         return tuple(blocks.index(pointer) for pointer in self.get(begin, f"{count}Q"))
 
-    def replay_order(self, edges, order, extra, priorities, exceptions, lift):
+    def replay_order(self, edges, order, extra, priorities, exceptions, lift, bodies=()):
         self.heap_cursor, self.allocations = self.heap_base, {}
         predecessors = tuple(tuple(source for source, successors in enumerate(edges) for target in successors if target == i)
                              for i in range(len(edges)))
@@ -91,6 +91,14 @@ class VectorizerLiftOrderProbe(VectorizerAbstractProbe):
         self.put(context + 0x3E8, "2Q", BUILDER, register_info)
         self.put(register_info + 8, "I", REGISTER_COUNT)
         self.put(function + 0xA0, "Q", context)
+        if bodies:
+            expressions = tuple(self.reserve(0x20) for _ in blocks)
+            for block, expression in zip(blocks, expressions, strict=True):
+                self.put(expression, "B3xIQQ", 2, 0, 0, self.get(block + 0x70, "Q")[0])
+            for block, rows in zip(blocks, bodies, strict=True):
+                self.write_block_code(block, tuple(row._replace(operands=tuple(
+                    (kind, expressions[value] if kind == SYMBOL else value) for kind, value in row.operands
+                )) for row in rows), 0)
         for block, key, exceptional in zip(blocks, priorities, exceptions, strict=True):
             self.put(block + 0x80, "I", key)
             targets = self.reserve(max(8, len(exceptional) * 8))
