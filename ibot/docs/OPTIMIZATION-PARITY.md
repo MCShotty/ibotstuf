@@ -3870,6 +3870,25 @@ with decoded graphs and profiles and supplies the other abstract
 analyses, annotation allocation, and runtime services.
 [De-vectorization with native liveness receipt](../evidence/intel-1.0.10072.1125/devector-native-liveness.json)
 
+## Reconstruction 183 · Forward vectorizer opcode signature
+
+The forward vectorizer's x86 admission method looks for thirteen
+opcode groups in the accumulated histogram. Each group accepts two
+adjacent opcode IDs. These include scalar floating-point arithmetic,
+moves, a call, a conversion, and an eight-bit store. The
+`VMOVAPSrr` ID can satisfy two groups. The method checks key
+presence and allows extra opcodes. Its caller first checks for one
+distinct callee and three call occurrences.
+
+The native method matched 8,277 histograms covering all combinations
+of the two forms, missing groups, nearby opcode IDs, and extra
+entries. The adjacent x86 builder method matched 39,738 classifier
+calls. It returns zero for ten opcode IDs, one for `VMOVPQI2QImr`
+with an argument of exactly eight, and all ones otherwise.
+`Settings::DoVect` defaults to off in this Intel build.
+[Forward vectorizer signature receipt](../evidence/intel-1.0.10072.1125/vectorizer-signature.json)
+[Pass settings receipt](../evidence/intel-1.0.10072.1125/pass-gates.json)
+
 ## Rebuild order
 
 1. **Trace native vectorization through lowering.** Follow the original
