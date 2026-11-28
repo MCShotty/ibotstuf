@@ -4188,6 +4188,27 @@ aliases. The fixtures supply the decoded control-flow edges and
 use no memory instructions.
 [Vectorizer function outputs receipt](../evidence/intel-1.0.10072.1125/vectorizer-lift-exits.json)
 
+## Reconstruction 201 · Memory operands and shared address nodes
+
+The x86 lift retains the decoded base, index, scale,
+displacement, segment, and optional symbol expression. It links
+the base and index to their current lifted values. The final
+address pass compares those value identities, the scale and
+displacement, the symbol expression pointer, and the pointer
+type. Changing the base or index definition can therefore
+produce a different address node for identical decoded operands.
+
+The original completed 96 lift cases with 192 loads and stores.
+It reused an address in 48 pairs and made separate nodes in 48.
+Loads and stores can share an address node while retaining
+separate access records. In the replayed cases, register aliases,
+access width, and segment affected the decoded operands without
+splitting the shared address. A distinct RIP-relative expression
+object split the address even when it held the same symbol and
+addend. Fixtures initialize the compiler's integer and pointer
+type caches.
+[Vectorizer memory lift receipt](../evidence/intel-1.0.10072.1125/vectorizer-lift-memory.json)
+
 ## Rebuild order
 
 1. **Trace native vectorization through lowering.** Follow the original
