@@ -4000,8 +4000,8 @@ Intel collects marked abstract register operands from the alias
 sets of fifteen GPRs and XMM0 through XMM15. It adds each selected
 register ID once. Register values attached to an integer XOR with
 equal source registers are skipped. The XMM-family aliases can
-include YMM and ZMM IDs. A separate scan records a frame change
-when an abstract write names RSP or RBP.
+include YMM and ZMM IDs. A separate scan marks a callee when a
+lifted memory instruction uses RSP or RBP as its base.
 
 The replay matched 3,104 register cases and 48 instruction cases.
 It covered inline and separately stored operands, unmarked values,
@@ -4010,7 +4010,7 @@ abstract nodes are supplied. The register alias tables and the
 two passes over the nodes run in the original binary.
 [Vectorizer callee register receipt](../evidence/intel-1.0.10072.1125/vectorizer-callee-registers.json)
 
-## Reconstruction 191 · Vectorizer callee outputs and write list
+## Reconstruction 191 · Vectorizer callee outputs and address list
 
 Intel collects eligible register definitions that have no attached
 consumer counted by the use walk. The walk follows flagged forwarding
@@ -4019,20 +4019,21 @@ ignored terminal use leaves the definition eligible. A counted use
 reached through forwarding prevents its selection. The output is a
 set of register IDs.
 
-The companion write collector appends each marked instruction's
-value in block and instruction order, including duplicate and null
-values. The replay matched 3,128 register cases and 144 use-graph
-cases on supplied abstract values and links. Intel runs both the
-recursive use walk and the output collection.
+The companion address collector appends the address node of each
+marked memory instruction in block and instruction order, including
+duplicate and null values. The replay matched 3,128 register cases
+and 144 use-graph cases on supplied abstract values and links.
+Intel runs both the recursive use walk and the output collection.
 [Vectorizer callee output receipt](../evidence/intel-1.0.10072.1125/vectorizer-callee-outputs.json)
 
 ## Reconstruction 192 · Vectorizer callee summary cache
 
 The original collector scans the selected loops for direct calls
 and resolves each call to a function. The first encounter with a
-callee builds its input register set, output register set, write
-list, and frame-change flag. Later calls reuse the entry keyed by
-the resolved function, including calls from another selected loop.
+callee builds its input register set, output register set, ordered
+memory address list, and stack/frame-base flag. Later calls reuse
+the entry keyed by the resolved function, including calls from
+another selected loop.
 
 Across 48 invocations, the replay matched 140 call resolutions,
 36 constructed summaries, and 104 cache hits. The original runs
@@ -4244,6 +4245,28 @@ checked 144 addresses and admitted 60 cases. The replay used
 one-, two-, and nine-block loops and exercised both the inline
 and hashed loop membership tables.
 [Vectorizer loop address receipt](../evidence/intel-1.0.10072.1125/vectorizer-loop-addresses.json)
+
+## Reconstruction 204 · Callee addresses checked in the caller
+
+The original summary collects address nodes for both loads and
+stores, preserving repeated nodes in instruction order. Its
+stack/frame flag follows memory addresses based on RSP or RBP.
+This full-lift replay establishes the meaning of the fields
+exercised with supplied values in reconstructions 190–192.
+
+Intel checks each callee address against the caller's saved
+pre-call state. For a base or index other than the instruction
+pointer, it requires an entry register value in the callee and
+looks up the corresponding value in the call snapshot. The
+definition of that caller value must be outside the loop.
+
+Across 144 cases, the native code built the summaries, collected
+216 address entries, and checked 352 caller definitions. Eighty
+cases passed the gate. A second call reused the summary in 72
+cases. The fixtures exercise this gate directly with decoded
+callers and callees, including store cases for the address
+metadata check.
+[Vectorizer callee address receipt](../evidence/intel-1.0.10072.1125/vectorizer-callee-addresses.json)
 
 ## Rebuild order
 
