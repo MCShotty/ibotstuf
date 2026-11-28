@@ -3818,6 +3818,22 @@ dominator tree. The replay starts with the decoded CFG and profile
 words. Intel builds both analysis structures in the first call.
 [Native loop analysis receipt](../evidence/intel-1.0.10072.1125/loop-analysis.json)
 
+## Reconstruction 180 · De-vectorization with native loop discovery
+
+The original de-vectorization worker now builds its dominators and
+first loop analysis from each supplied CFG. After pruning, the
+worker rebuilds loop membership on the surviving graph and reuses
+the existing dominator tree. The loop structures and counters matched
+the reference before and after the edits.
+
+Across 128 function replays, Intel selected 96 initial loop pairs
+and performed 32 rediscoveries after changing the CFG. It retired
+80 blocks, removed 16 spills, and admitted 16 hoists. These runs
+matched the final graphs, register selection, counter, and logs
+from the earlier replay with supplied loop maps. The instruction
+liveness masks and abstract-analysis inputs are still fixtures.
+[De-vectorization with native loop analysis receipt](../evidence/intel-1.0.10072.1125/devector-native-loops.json)
+
 ## Rebuild order
 
 1. **Trace native vectorization and integrate loop analysis.** Follow the

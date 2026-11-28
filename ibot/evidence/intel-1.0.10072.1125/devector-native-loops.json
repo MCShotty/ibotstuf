@@ -1,0 +1,133 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "discover_loops_before_selection": {
+      "start_rva": 3740393,
+      "end_rva": 3740398,
+      "sha256": "cf2b86e0eba35fea058e87ffdb40bff4017f712b91238eec57daeb62bee6a9f6",
+      "instructions": 1
+    },
+    "rediscover_loops_after_cfg_cleanup": {
+      "start_rva": 3742012,
+      "end_rva": 3742020,
+      "sha256": "98563c2664fef355c88ef71ec0f3e6a20c6e22e336cca5ae1443379ca159c959",
+      "instructions": 2
+    }
+  },
+  "original_loop_analysis": "loop-analysis.json",
+  "original_function_replay": "devector-function.json",
+  "mapped_code_sha256": {
+    "0x270000": "76fe7963febf212ae47137b0b5f75d1d852df74f1aca9e6d5829ac768ad36a3a",
+    "0x450000": "0bd6e61ed4b25cae11ce10958e43dcf8638265dc31c5adee7675afdc2382e0aa",
+    "0xa0cc0": "cdb3cbcb539deb4099376333a7bff8b3e4e1b2c782c88db13d14ae695511c71c",
+    "0x3b74b0": "553918f4925ddcdc5d4f315d677ee32a3b092ca28de4ecc59081bbf020c42872",
+    "0x3b8340": "ded2dfcc3e85492935d6bcd7c1dffc423954caf1579e4c788b826cc0afc21f8f",
+    "0x3bab10": "95daa3808728ed13163a8a5a044dff4472916c65275f2b7c1e720b6a2eff2d3f",
+    "0x172a20": "efe1264612f440813506eedf864a346f7769933200f5239970aafc5e5fc72275"
+  },
+  "fixtures": [
+    "decoded instruction CFG and raw profiles",
+    "supplied instruction live-in masks",
+    "deferred abstract-analysis constructors, memory and assembler services"
+  ],
+  "totals": {
+    "functions": 128,
+    "initial_loop_discoveries": 128,
+    "initial_selections": 96,
+    "rediscoveries": 32,
+    "retained_blocks": 832,
+    "retired_blocks": 80,
+    "spill_rewrites": 16,
+    "hoist_admissions": 16
+  },
+  "witnesses": [
+    {
+      "hoist": false,
+      "initial_membership": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "refreshed_membership": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "retired": [
+        3,
+        4
+      ],
+      "diagnostics": "IBOT-INFO: DeVector removed edge from bb1 to bb3\nIBOT-INFO: DeVector removed spill in bb2's 1th inst \n"
+    },
+    {
+      "hoist": true,
+      "initial_membership": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "refreshed_membership": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "retired": [
+        3,
+        4
+      ],
+      "diagnostics": "IBOT-INFO: DeVector removed edge from bb1 to bb3\nIBOT-INFO: DeVector removed spill in bb2's 1th inst \n"
+    }
+  ]
+}

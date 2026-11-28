@@ -258,10 +258,13 @@ class DevectorPruningProbe(ZeroMotionProbe):
         for index, (parent, depth) in enumerate(zip(parents, (0, 1, 2, 2, 3, 2, 3), strict=True)):
             self.put(nodes[index], "2QI", blocks[index], nodes[parent] if parent is not None else 0, depth)
         MispredictRegionProbe.seed_map(self, self.tree + 0x18, tuple(zip(blocks, nodes, strict=True)), 16)
+        self.initialize_options()
+        return main_loop
+
+    def initialize_options(self):
         for name, (rva, _, _, default) in OPTIONS.items():
             self.put(rva, "B" if name.endswith("-alo") else "I", default)
         self.put(PRINT_ABSTRACT, "B", 0)
-        return main_loop
 
     def replay(self, fixture, named_symbols):
         blocks, main_loop, stream, log = self.prepare_loop_fixture(fixture, named_symbols)

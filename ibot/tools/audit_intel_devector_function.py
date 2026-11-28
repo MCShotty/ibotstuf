@@ -93,8 +93,11 @@ class DevectorFunctionProbe(DevectorHoistProbe, DevectorCleanupProbe):
         self.refreshed_loop = self.make_member_loop(members)
         MispredictRegionProbe.seed_map(self, self.loop_info, tuple(
             (block, self.refreshed_loop) for block in members if self.use_head_membership or block != members[0]), 16)
+        self.prepare_liveness(uc.reg_read(UC_X86_REG_RBP))
+
+    def prepare_liveness(self, frame):
         self.analysis, methods = self.reserve(0x90), self.reserve(8)
-        self.put(uc.reg_read(UC_X86_REG_RBP) + 0x80, "Q", self.analysis)
+        self.put(frame + 0x80, "Q", self.analysis)
         self.put(methods, "Q", RELEASE_ANALYSIS)
         self.put(self.analysis, "QIB", methods, STATE_TAG, 1)
         self.put(self.analysis + 0x10, "2Q", self.context, self.function)
@@ -127,6 +130,15 @@ class DevectorFunctionProbe(DevectorHoistProbe, DevectorCleanupProbe):
         return self.snapshot()
 
 
+def function_with_spills(probe, profile, vector_count, cold_taken, move, width):
+    fixture = function_fixture(probe, profile, cold_taken, move, False, vector_count)
+    spill = fixture_rows(probe, width)["matching"]
+    rows = list(fixture.rows)
+    rows[fixture.scalar] = (*tuple(row._replace(location=0x4220 + i) for i, row in enumerate(spill)), *rows[fixture.scalar])
+    rows[5] = (*tuple(row._replace(location=0x4520 + i) for i, row in enumerate(spill[:2])), *rows[5])
+    return replace(fixture, rows=tuple(rows))
+
+
 def compare(image):
     probe, prefix, encoder = DevectorFunctionProbe(image), DevectorPruningProbe(image), EmissionProbe(image)
     decoder = Cs(CS_ARCH_X86, CS_MODE_64)
@@ -141,14 +153,8 @@ def compare(image):
         profiles.items(), (False, True), (False, True), (False, True), (False, True), ("both_free", "all_live"), (32, 64),
     ):
         case = (name, cold_taken, move, head_member, hoist, live_style, width)
-        fixture = function_fixture(probe, profile, cold_taken, move, False, vector_count)
-        spill_rows = fixture_rows(probe, width)["matching"]
-        code = list(fixture.rows)
-        code[fixture.scalar] = (*tuple(row._replace(location=0x4220 + i) for i, row in enumerate(spill_rows)),
-                                *code[fixture.scalar])
-        code[5] = (*tuple(row._replace(location=0x4520 + i) for i, row in enumerate(spill_rows[:2])), *code[5])
-        fixture = replace(fixture, rows=tuple(code))
-        live_masks = available_masks(probe, tuple(row for rows in code for row in rows), width, live_style)
+        fixture = function_with_spills(probe, profile, vector_count, cold_taken, move, width)
+        live_masks = available_masks(probe, tuple(row for rows in fixture.rows for row in rows), width, live_style)
         expected_labels, prefix_graph = prefix.replay(fixture, cold_taken)
         cut = name == "one_sided"
         assert bool(prefix.cuts) == cut and bool(vector_count) != bool(prefix.after_motion), case
