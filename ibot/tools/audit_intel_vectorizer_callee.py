@@ -178,19 +178,11 @@ class VectorizerCalleeProbe(VectorizerCandidateProbe):
     def replay_callee(self, bodies, regions, capacity):
         self.heap_cursor, self.allocations = self.heap_base, {}
         self.region_groups, self.abstract_calls = {}, []
-        self.state, self.context, function, register_info = (self.reserve(n) for n in (0x30, 0x480, 0x500, 0x60))
+        self.state, self.context, function = (self.reserve(n) for n in (0x30, 0x480, 0x500))
         self.functions = (function,)
-        self.put(BUILDER + 0x60, "Q", register_info)
-        self.put(register_info + 0x10, "I", RIP)
-        self.put(self.context + 0x3C8, "Q", MC_INFO)
-        self.put(self.context + 0x3E8, "Q", BUILDER)
-        symbols = self.put_data_symbols()
+        symbols = self.prepare_memory_metadata()
         self.write_callee(function, bodies, regions, symbols)
-        storage = self.reserve(8 * capacity) if capacity else 0
-        used = min(capacity, len(DEFAULT_VALUES))
-        if storage:
-            self.put(storage, f"{used}Q", *DEFAULT_VALUES[:used])
-        self.put(CONSTANTS, "3Q", storage, storage + 8 * used, storage + 8 * capacity)
+        storage = self.seed_constants(capacity)
         previous = self.allocations.copy()
         verdict = self.call(CHECK_CALLEE, ((UC_X86_REG_RCX, self.state), (UC_X86_REG_RDX, function)), count=300_000) & 255
         start, end, limit = self.get(CONSTANTS, "3Q")
@@ -200,8 +192,28 @@ class VectorizerCalleeProbe(VectorizerCandidateProbe):
                 del previous[storage]
             previous[start] = limit - start
         assert previous == self.allocations
-        constants = self.get(start, f"{(end - start) // 8}Q") if start else ()
-        return bool(verdict), constants, len(self.abstract_calls)
+        return bool(verdict), self.constant_addresses(), len(self.abstract_calls)
+
+    def prepare_memory_metadata(self):
+        register_info = self.reserve(0x60)
+        self.put(BUILDER + 0x60, "Q", register_info)
+        self.put(register_info + 0x10, "I", RIP)
+        self.put(self.context + 0x3C8, "Q", MC_INFO)
+        self.put(self.context + 0x3E8, "Q", BUILDER)
+        return self.put_data_symbols()
+
+    def seed_constants(self, capacity):
+        storage = self.reserve(8 * capacity) if capacity else 0
+        used = min(capacity, len(DEFAULT_VALUES))
+        if storage:
+            self.put(storage, f"{used}Q", *DEFAULT_VALUES[:used])
+        self.put(CONSTANTS, "3Q", storage, storage + 8 * used, storage + 8 * capacity)
+        return storage
+
+    def constant_addresses(self):
+        start, end, limit = self.get(CONSTANTS, "3Q")
+        assert start <= end <= limit
+        return self.get(start, f"{(end - start) // 8}Q") if start else ()
 
 
 def expected_callee(bodies, regions, capacity):

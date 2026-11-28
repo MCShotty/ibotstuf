@@ -65,6 +65,8 @@ def observe(path, image):
 
 
 class VectorizerCandidateProbe(VectorizerSignatureProbe, InlineCloneProbe):
+    emulation_budget = 120_000
+
     def __init__(self, image):
         super().__init__(image)
         call_code = (CALL_RANGES["read_plain_symbol_reference"], CALL_RANGES["find_function_for_symbol"])
@@ -154,15 +156,21 @@ class VectorizerCandidateProbe(VectorizerSignatureProbe, InlineCloneProbe):
         self.histograms, self.callee_checks, self.abstract_calls = [], [], 0
         self.eligible, self.recheck, self.locked = eligible, recheck, False
         self.prepare_bodies(bodies, predecessors, order, profile)
+        selected = self.collect(old_result)
+        assert self.abstract_calls == 1
+        return selected
+
+    def collect(self, old_result, shared_vector=0):
         output = self.reserve(0x18)
         old_storage = self.reserve(8) if old_result else 0
         if old_result:
             self.put(old_storage, "Q", self.blocks[-1])
             self.put(output, "3Q", old_storage, old_storage + 8, old_storage + 8)
         before = self.allocations.copy()
+        old_shared = self.get(shared_vector, "Q")[0] if shared_vector else 0
         result = self.call(COLLECT, ((UC_X86_REG_RCX, self.state), (UC_X86_REG_RDX, self.functions[0]),
-                                     (UC_X86_REG_R8, output)), count=120_000)
-        assert result in (0, 1) and not self.locked and self.abstract_calls == 1
+                                     (UC_X86_REG_R8, output)), count=self.emulation_budget)
+        assert result in (0, 1) and not self.locked
         start, end, capacity = self.get(output, "3Q")
         assert start <= end <= capacity
         if result:
@@ -175,6 +183,12 @@ class VectorizerCandidateProbe(VectorizerSignatureProbe, InlineCloneProbe):
         else:
             assert (start, end, capacity) == ((old_storage, old_storage + 8, old_storage + 8) if old_result else (0, 0, 0))
             selected = ()
+        if shared_vector:
+            storage, _, limit = self.get(shared_vector, "3Q")
+            if storage != old_shared:
+                if old_shared:
+                    del before[old_shared]
+                before[storage] = limit - storage
         assert self.allocations == before
         return LoopSelection(selected, tuple(self.histograms), tuple(self.callee_checks))
 

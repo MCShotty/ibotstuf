@@ -3927,6 +3927,21 @@ It supplies decoded CFGs and the abstract block groups that the
 earlier analysis would produce.
 [Forward vectorizer callee receipt](../evidence/intel-1.0.10072.1125/vectorizer-callee.json)
 
+## Reconstruction 186 · Native vectorizer candidate and callee handoff
+
+The original candidate collector now invokes the original callee
+worker in both scans. In the three-call fixture, Intel rebuilds
+the address list three times during screening and three more times
+during recheck. Failure at the first call prevents the rest of that
+block's instructions from contributing to the signature.
+
+Across 672 combined replays, the original returned 104 block entries.
+The reference matched the candidate order, histogram, and contents
+of the shared address vector after each of 1,360 callee scans.
+Fixtures still supply the decoded CFGs, abstract block groups, and
+indexes for functions and named data.
+[Native vectorizer admission receipt](../evidence/intel-1.0.10072.1125/vectorizer-native-admission.json)
+
 ## Rebuild order
 
 1. **Trace native vectorization through lowering.** Follow the original
