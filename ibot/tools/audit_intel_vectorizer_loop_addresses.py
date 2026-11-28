@@ -67,22 +67,26 @@ class VectorizerLoopAddressProbe(VectorizerLiftMemoryProbe):
         self.dependencies.append(leaves)
 
     def discover_loop(self, function, blocks, edges, head, latch):
+        loop, = self.discover_loops(function, blocks, edges, ((head, latch),))
+        return loop
+
+    def discover_loops(self, function, blocks, edges, bounds):
+        backedges = {latch: head for head, latch in bounds}
+        members = {block for head, latch in bounds for block in range(head, latch + 1)}
         self.put(function + 0x410, "QII", *self.get(function + 0x3E0, "QII"))
         self.put(function + 0x1A8, "Qf", 1600, 1.0)
         for i, (block, successors) in enumerate(zip(blocks, edges, strict=True)):
-            self.put(block + 0x98, "Q", 12800 if head <= i <= latch else 1600)
+            self.put(block + 0x98, "Q", 12800 if i in members else 1600)
             storage = self.reserve(max(16, 16 * len(successors)))
             self.put(block + 0x38, "QII", storage, len(successors), len(successors))
             for j, dst in enumerate(successors):
-                self.put(storage + 16 * j, "2Q", 12000 if i == latch and dst == head else 1600, 0)
+                self.put(storage + 16 * j, "2Q", 12000 if backedges.get(i) == dst else 1600, 0)
         self.call(DISCOVER, ((UC_X86_REG_RCX, function),), count=600_000)
         info, = self.get(function + 0xA8, "Q")
         loops = self.read_vector(info + 0x18)
-        assert len(loops) == 1
-        loop = loops[0]
-        members = self.read_vector(loop + 0x20)
-        assert members == blocks[head:latch + 1]
-        return loop
+        by_members = {self.read_vector(loop + 0x20): loop for loop in loops}
+        assert len(loops) == len(bounds)
+        return tuple(by_members[blocks[head:latch + 1]] for head, latch in bounds)
 
     def leaf_location(self, value, blocks):
         if self.get(value + 0xE8, "B") == (1,):

@@ -4322,6 +4322,26 @@ registers across them. The replay used complete native lifts
 and the original induction classifier's output set.
 [Vectorizer loop outputs receipt](../evidence/intel-1.0.10072.1125/vectorizer-loop-outputs.json)
 
+## Reconstruction 208 · Integrated loop filtering
+
+The vectorizer checks memory bases, counter uses, loop outputs, and
+remaining loop-carried values in that order. Each failure skips the
+subsequent checks and removes the candidate. Intel shifts the remaining
+loop heads in place and preserves their order for lowering.
+
+The final check skips phis already accepted as counters and phis whose
+inputs are all identical. For other phis it looks for both a definition
+and a consumer inside the loop. The replay rejected a second recurrence
+whose phi fed its own update and accepted a phi with a loop-local
+definition and no consumer.
+
+The original filter processed 50 candidates across 41 fixtures. It
+kept 16, rejected 34, and examined 16 additional phis. The fixtures
+also verified empty selections, suffix compaction, and the branch
+into lowering with the surviving heads. They supplied the initial
+selection and used Intel's original lift and natural-loop discovery.
+[Vectorizer loop filter receipt](../evidence/intel-1.0.10072.1125/vectorizer-loop-filter.json)
+
 ## Rebuild order
 
 1. **Trace native vectorization through lowering.** Follow the original
