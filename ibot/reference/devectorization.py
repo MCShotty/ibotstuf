@@ -2,6 +2,7 @@
 
 from collections.abc import Mapping, Sequence, Set
 
+from .control_flow import Graph
 from .x86_shortening import Instruction
 
 
@@ -39,6 +40,22 @@ def dominator_cold_edge_index(
     if 0 not in successor_counts or one_sided_branch_index(samples, conditional_instructions, edge_counts, threshold) is None:
         return None
     return successor_counts.index(0)
+
+
+def linear_merge_candidate(graph: Graph, exception_states: Mapping[int, int]) -> tuple[int, int] | None:
+    """Select the first block that can be appended to its sole predecessor."""
+    successors = {block.label: block.successors for block in graph.blocks}
+    incoming: dict[int, list[int]] = {block.label: [] for block in graph.blocks}
+    for source, edges in successors.items():
+        for edge in edges:
+            incoming[edge.target].append(source)
+    for block in graph.blocks:
+        if len(block.successors) != 1 or len(incoming[block.label]) != 1:
+            continue
+        predecessor, = incoming[block.label]
+        if len(successors[predecessor]) == 1 and exception_states[predecessor] == exception_states[block.label]:
+            return predecessor, block.label
+    return None
 
 
 def zero_definition(opcode: str, operands: Sequence[tuple[int, int]]) -> tuple[bool, int]:

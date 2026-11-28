@@ -3667,6 +3667,27 @@ membership and dominators, defers the abstract-analysis constructors,
 and stops before block merging on the changed path.
 [Dominator edge pruning receipt](../evidence/intel-1.0.10072.1125/devector-pruning.json)
 
+## Reconstruction 173 · Merging linear blocks
+
+After pruning, Intel scans the owned-block order. It selects a block
+with one predecessor and one successor whose predecessor has only
+that outgoing edge. The two blocks must have equal exception states
+at offset `+0xb4`. The fragment ID is stored at `+0xbc`. The replay
+verified merges across fragment boundaries when the states matched.
+
+Intel appends the selected block's decoded instructions to its
+predecessor and forwards the edge using the predecessor's original
+Count and Miss. It marks reachability again, retires the unreachable
+blocks, and restarts the scan. A protected block can stay live
+after its instructions are copied. At this stage, some explicit
+jumps still name retired blocks. A later cleanup checks those labels.
+
+The replay matched 584 merges and 488 block retirements across
+512 CFG fixtures, including 136 cross-fragment merges. Four additional
+function runs started at original candidate collection and produced
+two merges. The check stops at Intel's call to the next cleanup worker.
+[Linear block merging receipt](../evidence/intel-1.0.10072.1125/devector-merging.json)
+
 ## Rebuild order
 
 1. **Trace the remaining vector passes.** Follow native vectorization

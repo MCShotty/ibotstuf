@@ -189,7 +189,7 @@ class DevectorPruningProbe(ZeroMotionProbe):
         label = self.get(block + 0x70, "Q")[0]
         return self.labels.index(label) if label in self.labels else len(self.labels) + self.new_labels.index(label)
 
-    def replay(self, fixture, named_symbols):
+    def prepare_graph(self, counts, rows, edges, *, named_symbols=False, spare=0):
         self.heap_cursor, self.allocations = self.heap_base, {}
         self.locked, self.new_labels, self.moved, self.cuts = False, [], [], []
         self.after_motion = self.before_pruning = self.marked = self.prune_result = None
@@ -210,7 +210,7 @@ class DevectorPruningProbe(ZeroMotionProbe):
         put_address_tree(self, jump_tables, ())
         self.put(self.function + 0x3A8, "Q", jump_tables)
         self.put(self.state + 0x10, "I", 7)
-        self.labels = tuple(self.reserve(0x30) + 8 for _ in fixture.rows)
+        self.labels = tuple(self.reserve(0x30) + 8 for _ in rows)
         if named_symbols:
             for index, label in enumerate(self.labels):
                 name = f"bb{index}".encode("ascii")
@@ -221,14 +221,18 @@ class DevectorPruningProbe(ZeroMotionProbe):
                 self.put(label + 8, "B", 1)
         blocks = self.setup_function(self.function, self.labels, 35_000, 1.0)
         symbol_operands = tuple(self.expression_for(label) for label in self.labels)
-        for block, rows, count in zip(blocks, fixture.rows, fixture.counts, strict=True):
+        for block, block_rows, count in zip(blocks, rows, counts, strict=True):
             body = tuple(row._replace(operands=tuple((kind, symbol_operands[value] if kind == SYMBOL else value)
-                                                    for kind, value in row.operands)) for row in rows)
+                                                    for kind, value in row.operands)) for row in block_rows)
             self.put(block + 0x98, "Q", count)
-            self.write_block_code(block, body, 0)
-        for block, edges in zip(blocks, fixture.edges, strict=True):
-            for destination, count, miss in edges:
+            self.write_block_code(block, body, spare)
+        for block, outgoing in zip(blocks, edges, strict=True):
+            for destination, count, miss in outgoing:
                 self.add_edge(block, blocks[destination], count, miss)
+        return blocks, stream, log
+
+    def replay(self, fixture, named_symbols):
+        blocks, stream, log = self.prepare_graph(fixture.counts, fixture.rows, fixture.edges, named_symbols=named_symbols)
         self.put(blocks[4] + 0xB0, "B", fixture.anchor)
         self.loop_info, self.tree = (self.reserve(n) for n in (0x40, 0x80))
         self.put(self.function + 0xA8, "2Q", self.loop_info, self.tree)
