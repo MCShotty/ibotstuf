@@ -3680,13 +3680,37 @@ predecessor and forwards the edge using the predecessor's original
 Count and Miss. It marks reachability again, retires the unreachable
 blocks, and restarts the scan. A protected block can stay live
 after its instructions are copied. At this stage, some explicit
-jumps still name retired blocks. A later cleanup checks those labels.
+jumps still name retired blocks.
 
 The replay matched 584 merges and 488 block retirements across
 512 CFG fixtures, including 136 cross-fragment merges. Four additional
 function runs started at original candidate collection and produced
 two merges. The check stops at Intel's call to the next cleanup worker.
 [Linear block merging receipt](../evidence/intel-1.0.10072.1125/devector-merging.json)
+
+## Reconstruction 174 · Removing dead instructions after merging
+
+The next worker scans owned blocks at or above the same 10,000-sample
+threshold. It checks pairs of zero definitions for the same recorded
+register. An intervening explicit register alias blocks removal
+unless the scan first finds a definition that overwrites that
+register or an alias. Intel selects the earlier instruction when
+it has a MOV mnemonic and the later instruction for the XOR forms.
+
+The worker also selects a compare or test immediately followed by
+an instruction that defines EFLAGS, and a nonterminal branch whose
+label is absent from the successor list. It sorts removal indices
+in descending order and scans the block again after removing them.
+Repeated indices survive the sort. Three identical zero MOVs
+produced removal indices `1, 0, 0` and all three were erased in
+that fixture.
+
+Across 800 block fixtures, the replay matched 396 removals and all
+diagnostic rows. Three runs through the preceding merge preserved a
+jump to a retired label at 9,999 samples and removed it at 10,000
+and at the all-ones unknown count. The replay stops before fresh
+loop discovery and analysis.
+[Dead instruction cleanup receipt](../evidence/intel-1.0.10072.1125/devector-cleanup.json)
 
 ## Rebuild order
 

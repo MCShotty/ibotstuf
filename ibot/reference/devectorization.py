@@ -1,6 +1,7 @@
 """Models for profile-driven de-vectorization of decoded control flow."""
 
 from collections.abc import Mapping, Sequence, Set
+from dataclasses import dataclass
 
 from .control_flow import Graph
 from .x86_shortening import Instruction
@@ -80,3 +81,46 @@ def deferred_zero_indices(instructions: Sequence[Instruction], aliases: Mapping[
             if kind == REGISTER_OPERAND and value:
                 live.update(aliases[value])
     return tuple(reversed(deferred))
+
+
+@dataclass(frozen=True, slots=True)
+class CleanupFacts:
+    first_definition: int = 0
+    compare_or_test: bool = False
+    writes_flags: bool = False
+    branch: bool = False
+    branch_target: int | None = None
+
+
+def dead_instruction_indices(
+    instructions: Sequence[Instruction],
+    facts: Sequence[CleanupFacts],
+    successors: Set[int],
+    aliases: Mapping[int, Set[int]],
+) -> tuple[int, ...]:
+    """Return one native cleanup scan's removal indices in descending order."""
+    zeroes = [zero_definition(row.opcode, row.operands) for row in instructions]
+    selected = []
+    for index, (row, detail) in enumerate(zip(instructions, facts, strict=True)):
+        zero, register = zeroes[index]
+        if zero and register:
+            overlaps = aliases[register]
+            for later in range(index + 1, len(instructions)):
+                if zeroes[later] != (True, register):
+                    continue
+                for between in range(index + 1, later):
+                    if facts[between].first_definition in overlaps:
+                        break
+                    if any(kind == REGISTER_OPERAND and value in overlaps for kind, value in instructions[between].operands):
+                        break
+                else:
+                    between = later
+                if between == later or facts[between].first_definition in overlaps:
+                    selected.append(index if row.opcode.startswith("MOV") else later)
+        if index + 1 == len(instructions):
+            continue
+        if detail.compare_or_test and facts[index + 1].writes_flags:
+            selected.append(index)
+        if detail.branch and detail.branch_target not in successors:
+            selected.append(index)
+    return tuple(sorted(selected, reverse=True))
