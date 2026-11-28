@@ -4285,6 +4285,23 @@ also ran the native ADD and increment opcode tests across
 with the INC prefix.
 [Vectorizer induction receipt](../evidence/intel-1.0.10072.1125/vectorizer-induction.json)
 
+## Reconstruction 206 · Counter uses and exit comparisons
+
+After finding an induction update, Intel checks the merged
+counter's consumers. The replay accepted the update itself
+and memory instructions that use the counter exactly once as
+the address index. It rejected copies, store data, the address
+base, and memory instructions that use the counter twice.
+Several memory instructions can each use the counter as an
+index.
+
+When the backwards exit scan encounters a branch and then a
+CMP, the lifted CMP must refer to a selected update. An
+unrelated comparison rejected the loop. The original matched
+180 cases, including 32 comparisons and 64 cases that
+published both the selected counter and its update.
+[Vectorizer induction uses receipt](../evidence/intel-1.0.10072.1125/vectorizer-induction-uses.json)
+
 ## Rebuild order
 
 1. **Trace native vectorization through lowering.** Follow the original
