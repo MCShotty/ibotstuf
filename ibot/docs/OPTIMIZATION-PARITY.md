@@ -4026,6 +4026,20 @@ cases on supplied abstract values and links. Intel runs both the
 recursive use walk and the output collection.
 [Vectorizer callee output receipt](../evidence/intel-1.0.10072.1125/vectorizer-callee-outputs.json)
 
+## Reconstruction 192 · Vectorizer callee summary cache
+
+The original collector scans the selected loops for direct calls
+and resolves each call to a function. The first encounter with a
+callee builds its input register set, output register set, write
+list, and frame-change flag. Later calls reuse the entry keyed by
+the resolved function, including calls from another selected loop.
+
+Across 48 invocations, the replay matched 140 call resolutions,
+36 constructed summaries, and 104 cache hits. The original runs
+all four analyses. Fixtures supply the decoded caller, selected
+loop membership, and lifted callee nodes.
+[Vectorizer callee cache receipt](../evidence/intel-1.0.10072.1125/vectorizer-callee-cache.json)
+
 ## Rebuild order
 
 1. **Trace native vectorization through lowering.** Follow the original

@@ -13,10 +13,11 @@ import pefile
 from unicorn import UC_PROT_EXEC, UC_PROT_READ
 from unicorn.x86_const import UC_X86_REG_R8, UC_X86_REG_RDX
 
+from .audit_intel_icp_index_vector import HEAP
 from .audit_intel_icp_method_fetch import RANGES as VECTOR_RANGES
 from .audit_intel_pass_dispatch import REFERENCE_SHA256, observe_instruction_ranges, read_rva
 from .audit_intel_split_exception_refresh import RANGES as TREE_RANGES
-from .audit_intel_vectorizer_callee_registers import AbstractInstruction, AbstractRegisterProbe
+from .audit_intel_vectorizer_callee_registers import AbstractInstruction, AbstractRegisterProbe, RegisterValue
 from .audit_intel_x86_shortening import VTABLE, map_ranges
 
 
@@ -39,6 +40,7 @@ class Definition(NamedTuple):
     ignored_use: bool = False
     write: bool = False
     write_value: int = 0
+    inputs: tuple[RegisterValue, ...] = ()
 
 
 def observe(path, image):
@@ -68,7 +70,9 @@ class AbstractOutputProbe(AbstractRegisterProbe):
         self.put(VTABLE + 0x300, "Q", 0x3A7150)
 
     def prepare_definitions(self, definitions, layout, split):
-        bodies = tuple(tuple(AbstractInstruction(()) for _ in group) for group in layout)
+        bodies = tuple(tuple(AbstractInstruction(definitions[index].inputs, output=definitions[index].register,
+                                                  register_write=definitions[index].write) for index in group)
+                       for group in layout)
         abstract, pointers = self.prepare_abstract(bodies, split)
         nodes = dict(zip((index for group in layout for index in group), pointers, strict=True))
         tags = self.reserve(8)
@@ -89,6 +93,7 @@ class AbstractOutputProbe(AbstractRegisterProbe):
         return abstract
 
     def replay_outputs(self, definitions, layout, split, capacity):
+        self.heap_cursor, self.allocations = HEAP, {}
         abstract = self.prepare_definitions(definitions, layout, split)
         output = self.make_register_set()
         before = self.allocations.copy()

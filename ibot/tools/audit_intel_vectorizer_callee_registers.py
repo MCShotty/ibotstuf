@@ -127,7 +127,6 @@ class AbstractRegisterProbe(LivenessRefinementProbe):
         return pointer
 
     def prepare_abstract(self, bodies, split):
-        self.heap_cursor, self.allocations = HEAP, {}
         context, function, abstract = (self.reserve(n) for n in (0x480, 0x500, 0x1A0))
         self.put(context + 0x3E8, "2Q", BUILDER, MRI)
         self.put(function + 0xA0, "Q", context)
@@ -167,6 +166,7 @@ class AbstractRegisterProbe(LivenessRefinementProbe):
         return registers
 
     def replay(self, bodies, split):
+        self.heap_cursor, self.allocations = HEAP, {}
         abstract, _ = self.prepare_abstract(bodies, split)
         output = self.make_register_set()
         before = self.allocations.copy()
