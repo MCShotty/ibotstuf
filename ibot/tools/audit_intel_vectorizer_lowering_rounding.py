@@ -122,8 +122,9 @@ class VectorizerLoweringRoundingProbe(VectorizerLoweringScaffoldProbe):
         recurrence_entry = blocks[-3]
         before = self.describe_graph(blocks, ())
         class_array = self.reserve(8 * len(CLASSES))
+        class_end = class_array + 8 * len(CLASSES)
         self.put(class_array, f"{len(CLASSES)}Q", *CLASSES)
-        self.put(BUILDER + 0x240, "Q", class_array)
+        self.put(BUILDER + 0x240, "3Q", class_array, class_end, class_end)
         block_map = self.read_tree(self.get(lifted, "Q")[0])
         self.register_input = self.read_vector(block_map[blocks[0]] + 0x10)[1 + len(entry_rows)]
         assert self.get(self.register_input, "B") == (0x1D,)

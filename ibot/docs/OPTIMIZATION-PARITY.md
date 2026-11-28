@@ -4464,6 +4464,27 @@ All 296 selected lookup cases matched the initialized tables, including
 zero returns for the tested unsupported widths and absent entries.
 [Vectorizer opcode tables receipt](../evidence/intel-1.0.10072.1125/vectorizer-opcode-tables.json)
 
+## Reconstruction 215 · Packed load and vector loop body
+
+The replay initialized primitive types with the original compiler code.
+This gave the 32-bit scalar load its floating-point type and allowed the
+native builder to select the packed forms. In all eight `VMOVSSrm` cases
+it emitted `VBROADCASTSSYrm` followed by `VMOVDQUYrr`. The eight
+`MOV64rm` controls left an opcode-zero record, displayed as `PHI`, at
+the captured boundary.
+
+The worker connected a new loop body between setup and the block that
+checks the scalar remainder. The body added eight to its iteration
+counter, advanced the 64-bit index by eight times the signed scalar
+step, and compared the counter against the rounded count. The remainder
+check added an edge to the original exit. The receipt preserves branch
+conditions, operands, successor order, and profile counts.
+
+All 16 fixtures reached the scaffold return using the supplied register
+count from checkpoint 213. This capture precedes register assignment
+and final branch repair.
+[Vectorizer body lowering receipt](../evidence/intel-1.0.10072.1125/vectorizer-lowering-body.json)
+
 ## Rebuild order
 
 1. **Trace native vectorization through lowering.** Follow the original
