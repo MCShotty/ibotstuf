@@ -4485,6 +4485,25 @@ count from checkpoint 213. This capture precedes register assignment
 and final branch repair.
 [Vectorizer body lowering receipt](../evidence/intel-1.0.10072.1125/vectorizer-lowering-body.json)
 
+## Reconstruction 216 · Register assignment and spill edges
+
+The original per-loop lowering driver returned success in all 16 supplied
+register-count fixtures. Its late register pass replaced 104 virtual
+registers with physical registers and aliases. The integer-load cases
+saved `RCX`, `RDI`, and `RSI`. The floating-point load cases also saved
+`RDX`. Each restore sequence popped the saved registers in reverse order.
+
+Each run added a save block on the preheader bypass edge and a restore
+block on the edge from the remainder check to the original exit. The
+setup and scalar join received matching saves and restores. Both new
+blocks used the unknown block-count sentinel and zero edge counts.
+
+At the driver return, the preheader and remainder branches still named
+their earlier targets. The initial width compare retained its register
+placeholder. These observations come from the decoded graph before the
+separate branch-repair and image-emission stages.
+[Vectorizer register assignment receipt](../evidence/intel-1.0.10072.1125/vectorizer-lowering-registers.json)
+
 ## Rebuild order
 
 1. **Trace native vectorization through lowering.** Follow the original
