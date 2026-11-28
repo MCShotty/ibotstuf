@@ -4073,6 +4073,22 @@ The conditional rule was reached 256 times and changed the order
 resulting order into the abstract function.
 [Vectorizer conditional lift-order receipt](../evidence/intel-1.0.10072.1125/vectorizer-lift-branches.json)
 
+## Reconstruction 195 · Register values at function entries
+
+Intel attaches each abstract block to its decoded block and
+initializes two empty register masks. The primary entry and
+registered alternate entries receive one initial value per register
+ID. Each value carries the native register name, the version suffix
+`_0`, and the type selected by the x86 register classes. The
+function reuses the same value objects across its entries. Both the
+initial and current register vectors start with those objects.
+
+The replay matched 56 cases and 168 block attachments, with 7,280
+values constructed and 3,640 reused. It exercised the original
+block constructor, register type selector, and value construction.
+Fixtures supply decoded block records and compiler context storage.
+[Vectorizer entry values receipt](../evidence/intel-1.0.10072.1125/vectorizer-entry-values.json)
+
 ## Rebuild order
 
 1. **Trace native vectorization through lowering.** Follow the original

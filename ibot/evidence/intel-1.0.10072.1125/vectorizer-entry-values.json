@@ -1,0 +1,56 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "allocate_abstract_block_fields": {
+      "start_rva": 8556240,
+      "end_rva": 8556586,
+      "sha256": "38342555b06549a8ffeb9bc91cc102a2d9659eae8fa557b9fe992c103cbe559d",
+      "instructions": 72
+    },
+    "attach_source_block_and_seed_registers": {
+      "start_rva": 8549312,
+      "end_rva": 8549709,
+      "sha256": "dda0b4650921c25f7b4049c0a62ce49f934851bf4a058d08cb1e6ef33dc97539",
+      "instructions": 95
+    },
+    "create_or_reuse_entry_register": {
+      "start_rva": 8558096,
+      "end_rva": 8558784,
+      "sha256": "0b8ed0651beb48860190458fc573710a92d76463bf302cc0dfad60e04ae921eb",
+      "instructions": 175
+    },
+    "initialize_abstract_register_value": {
+      "start_rva": 8539520,
+      "end_rva": 8539959,
+      "sha256": "2376a292fe5beca9fb1a63d2e9321000d8149f1d15fc1d779229b6a32856c77e",
+      "instructions": 80
+    },
+    "select_abstract_type_from_x86_class": {
+      "start_rva": 3805360,
+      "end_rva": 3805565,
+      "sha256": "61777ec8b349508625cfc13bb037687b8e8ed9d2b48dfa0508529ffa57a70e26",
+      "instructions": 59
+    }
+  },
+  "fixtures": [
+    "binary block records with ordered entry labels",
+    "compiler context storage",
+    "runtime allocation, copy, fill, and string length"
+  ],
+  "totals": {
+    "cases": 56,
+    "attached_blocks": 168,
+    "distinct_values": 7280,
+    "value_reuses": 3640
+  },
+  "types": {
+    "RAX": 2144,
+    "EAX": 2120,
+    "AX": 2096,
+    "AL": 2072,
+    "RSP": 2144,
+    "EFLAGS": 1760,
+    "XMM0": 1760,
+    "YMM0": 1760
+  }
+}
