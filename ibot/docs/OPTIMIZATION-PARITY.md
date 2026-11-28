@@ -3795,12 +3795,34 @@ text. It supplies loop and liveness analysis inputs and uses the
 serial scheduling path.
 [Serial de-vectorization pass receipt](../evidence/intel-1.0.10072.1125/devector-pass.json)
 
+## Reconstruction 179 · Native dominators and natural loops
+
+Intel starts from the first block in the function layout, builds
+the dominator tree, and discovers natural loops from the CFG.
+The replay matched the immediate dominators, the nested loop
+order, and the map from each block to its innermost loop. It
+covered functions with sibling loops, three nesting levels,
+multiple backedges and exits, and unreachable and irreducible
+cycles.
+
+The profile fields hold the sum of backedge Counts, the header
+Count minus that sum, and the sum of exit Counts. Intel calculates
+them with unsigned 64-bit arithmetic when the function Count is
+known and its binary32 profile quality equals 1.0. Otherwise it
+fills all three with the all-ones sentinel. Raw unknown edge Counts
+participate in the arithmetic when the function passes that gate.
+
+The reference matched 832 native discoveries, including 416
+refreshes that replaced the loop analysis and reused the existing
+dominator tree. The replay starts with the decoded CFG and profile
+words. Intel builds both analysis structures in the first call.
+[Native loop analysis receipt](../evidence/intel-1.0.10072.1125/loop-analysis.json)
+
 ## Rebuild order
 
-1. **Trace native vectorization and loop analysis.** Follow the original
-   vectorizer through lowering. Check native loop discovery and register
-   analysis against the supplied inputs used for de-vectorization,
-   re-vectorization, and non-temporal stores.
+1. **Trace native vectorization and integrate loop analysis.** Follow the
+   original vectorizer through lowering. Run native loop discovery and
+   register analysis inside the optimization passes.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
