@@ -3643,6 +3643,30 @@ opcode classifier matched all 39,634 calls across both operand
 variants. The replay uses decoded blocks and supplied layout offsets.
 [Zero-definition motion receipt](../evidence/intel-1.0.10072.1125/devector-zero-motion.json)
 
+## Reconstruction 172 · Cutting cold dominator edges
+
+Intel scans each recorded common dominator after moving the zero
+definitions. It removes the first edge whose destination block has
+Count zero when the source passes the one-sided branch gate. The
+destination's Count is a separate check from the edge's Count. Six
+fixtures removed a nonzero-count edge to a zero-count destination.
+A newly inserted zero-definition block can also satisfy the
+destination check.
+
+After any removal, the worker increments its function counter once,
+repairs branches, and marks reachable blocks. It walks successors
+from function entries and protected blocks. It moves unmarked blocks
+to the retired list and compacts the owned and layout arrays. The
+replay checks the surviving Count and Miss values, both directions
+of each edge, and the native encoded sizes reported for retired code.
+
+Across 160 function fixtures, Intel selected 80 loop pairs, moved 28
+definitions, cut 48 edges, and retired 97 blocks totaling 546 encoded
+bytes. The check matched 809 final branch fixups. It supplies loop
+membership and dominators, defers the abstract-analysis constructors,
+and stops before block merging on the changed path.
+[Dominator edge pruning receipt](../evidence/intel-1.0.10072.1125/devector-pruning.json)
+
 ## Rebuild order
 
 1. **Trace the remaining vector passes.** Follow native vectorization

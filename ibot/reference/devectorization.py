@@ -28,6 +28,19 @@ def one_sided_branch_index(
     return next((index for index, conditional in enumerate(conditional_instructions) if conditional), None)
 
 
+def dominator_cold_edge_index(
+    samples: int,
+    conditional_instructions: Sequence[bool],
+    edge_counts: tuple[int, int],
+    successor_counts: tuple[int, int],
+    threshold: int = DEFAULT_BLOCK_THRESHOLD,
+) -> int | None:
+    """Find the first zero-count destination of a one-sided dominator branch."""
+    if 0 not in successor_counts or one_sided_branch_index(samples, conditional_instructions, edge_counts, threshold) is None:
+        return None
+    return successor_counts.index(0)
+
+
 def zero_definition(opcode: str, operands: Sequence[tuple[int, int]]) -> tuple[bool, int]:
     """Return the native classification and the register it records for motion."""
     if opcode in ZERO_MOVES:
