@@ -4422,6 +4422,28 @@ backedge count. The replay stopped at that call before emitting further
 instructions.
 [Vectorizer lowering scaffold receipt](../evidence/intel-1.0.10072.1125/vectorizer-lowering-scaffold.json)
 
+## Reconstruction 213 · Vector-width rounding and induction adjustment
+
+At the first materialization call, the replay replaced the constant count
+from the scaffold control with a register definition lifted from the
+preheader. The original materializer at `0x33ac90` emitted 11 instructions
+into the setup block on this path. It saved `RAX` and `RDX`, formed the
+unsigned remainder of the count divided by eight, and restored both
+registers. It then copied the count and subtracted that remainder. The
+relifter attached the resulting subtraction node to the setup block.
+
+The induction adjustment added an immediate multiply by the signed loop
+step in the setup block and a move into the induction register in the
+next block. The second request for the rounded count returned the cached
+subtraction node. The original kept the existing CFG edges and profile
+counts through this stage.
+
+The replay checked 416 inserted instructions across 32 register-input
+fixtures with two loop shapes, both branch polarities, and four signed
+steps. It stopped after the cached result returned, before lowering the
+loop body.
+[Vectorizer lowering rounding receipt](../evidence/intel-1.0.10072.1125/vectorizer-lowering-rounding.json)
+
 ## Rebuild order
 
 1. **Trace native vectorization through lowering.** Follow the original

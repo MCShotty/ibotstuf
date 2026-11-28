@@ -146,8 +146,8 @@ class VectorizerLoweringScaffoldProbe(NativeInlineBlocks, VectorizerLoweringPlan
         put_profile_split_cache(self, function + 0x2A8, labels, blocks)
         return blocks
 
-    def check_scaffold(self, operand, condition, taken_exit, size, step):
-        entry_rows = (self.row("MOV64rr", 0x104, "RBX", "RCX"),)
+    def run_scaffold(self, operand, condition, taken_exit, size, step, *, entry_rows=()):
+        entry_rows = (self.row("MOV64rr", 0x104, "RBX", "RCX"), *entry_rows)
         module, _, backend, loop, lifted = self.prepare_plan_loop(
             operand, condition, taken_exit, size, step, "linear", entry_rows=entry_rows,
         )
@@ -165,6 +165,10 @@ class VectorizerLoweringScaffoldProbe(NativeInlineBlocks, VectorizerLoweringPlan
         for register, value in registers:
             self.machine.reg_write(register, value)
         self.machine.emu_start(LOWER, RETURN, count=1_000_000)
+        return function, lifted, original_blocks, original
+
+    def check_scaffold(self, operand, condition, taken_exit, size, step):
+        function, _, original_blocks, original = self.run_scaffold(operand, condition, taken_exit, size, step)
         blocks = self.pointer_vector(function + 0x3E0)
         assert self.pointer_vector(function + 0x410) == blocks and not self.locked
         assert blocks[:len(original_blocks)] == original_blocks
