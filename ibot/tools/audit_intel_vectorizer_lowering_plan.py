@@ -105,7 +105,8 @@ class VectorizerLoweringPlanProbe(VectorizerLoweringCountProbe):
     def record_predicate(self, uc, address, size, data):
         self.predicates.append(uc.reg_read(UC_X86_REG_RAX) & 0xFFFFFFFF)
 
-    def prepare_plan_loop(self, operand, condition, taken_exit, size, step, shape, *, entry_rows=()):
+    def prepare_plan_loop(self, operand, condition, taken_exit, size, step, shape, *, entry_rows=(),
+                          bound_register="RCX", exit_rows=()):
         if shape == "two_preheaders":
             edges, head, latch, update_at = ((1, 2), (3,), (3,), (3, 4), ()), 3, 3, 3
         elif shape == "two_latches":
@@ -123,19 +124,20 @@ class VectorizerLoweringPlanProbe(VectorizerLoweringCountProbe):
         bodies[0].extend(entry_rows)
         if operand == "invariant_load":
             load = self.encode(Address("R15"), False, 64, 0x110, {})
-            bodies[0].append(load._replace(operands=((REGISTER, self.register_ids["RCX"]), *load.operands[1:])))
+            bodies[0].append(load._replace(operands=((REGISTER, self.register_ids[bound_register]), *load.operands[1:])))
         bodies[head].extend(self.uses_of_counter("load_index"))
         bodies[update_at].append(Row("ADD64ri8", 0x200, (rax, rax, (IMMEDIATE, step & MASK64))))
         if operand == "literal":
             bodies[latch].append(Row("CMP64ri32", 0x204, (rax, (IMMEDIATE, 16))))
         elif operand != "none":
-            rhs = "RCX" if operand in ("invariant_load", "invariant_register") else "RAX"
+            rhs = bound_register if operand in ("invariant_load", "invariant_register") else "RAX"
             bodies[latch].append(self.row("CMP64rr", 0x204, "RAX", rhs))
         if condition is not None:
             target = blocks[-1] if taken_exit else blocks[head]
             label, = self.get(target + 0x70, "Q")
             symbol = self.symbolic_reference(label, 0)
             bodies[latch].append(Row("JCC_1", 0x208, ((SYMBOL, symbol), (IMMEDIATE, condition))))
+        bodies[-1].extend(exit_rows)
         for block, rows in zip(blocks, bodies, strict=True):
             self.write_block_code(block, rows, 0)
         lifted = self.run_native_lift(function, module, context, end=RETURN)

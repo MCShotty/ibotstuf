@@ -59,7 +59,7 @@ class VectorizerNativeCountProbe(VectorizerSymbolicCountProbe):
         self.load = "VMOVSSrm"
         self.continue_materialization = False
 
-    def prepare_plan_loop(self, operand, condition, taken_exit, size, step, shape, *, entry_rows=()):
+    def prepare_plan_loop(self, operand, condition, taken_exit, size, step, shape, *, entry_rows=(), exit_rows=()):
         assert size == 2 and step == 1 and condition == (4 if taken_exit else 5)
         edges = ((1,), (3, 2) if taken_exit else (2, 3), (1,), ())
         incoming = ((), (0, 2), (1,), (1,))
@@ -74,7 +74,7 @@ class VectorizerNativeCountProbe(VectorizerSymbolicCountProbe):
              Row("JCC_1", 0x208, ((SYMBOL, self.symbolic_reference(branch_label, 0)), (IMMEDIATE, condition)))),
             (Row("ADD64ri8", 0x210, (rax, rax, (IMMEDIATE, 1))),
              Row("JMP_1", 0x214, ((SYMBOL, self.symbolic_reference(header_label, 0)),))),
-            (),
+            exit_rows,
         )
         for block, rows in zip(blocks, body, strict=True):
             self.write_block_code(block, rows, 0)

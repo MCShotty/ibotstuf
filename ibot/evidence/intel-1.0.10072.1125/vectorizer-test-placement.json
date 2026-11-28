@@ -1,0 +1,292 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "require_indexed_memory_for_other_phi_uses": {
+      "start_rva": 3414904,
+      "end_rva": 3414940,
+      "sha256": "7904bc364fef99140abd886060d0396c81792b2a53d9959656e5cc59502a51fe",
+      "instructions": 6
+    },
+    "test_the_exit_comparison_for_the_selected_update": {
+      "start_rva": 3416416,
+      "end_rva": 3416436,
+      "sha256": "bc8b54b64a95b53253dba2fcb02fdf36d61f350836f52566f73a0e5fbc52be95",
+      "instructions": 5
+    },
+    "start_lowering_a_surviving_loop": {
+      "start_rva": 3439997,
+      "end_rva": 3440007,
+      "sha256": "967cbafd5299dd71cf596204a92c041ad179f167a795d71d3a09b59d605630dd",
+      "instructions": 3
+    }
+  },
+  "fixtures": [
+    "the header-tested packed-load input and a paired latch-tested loop",
+    "original instruction lift, natural-loop discovery, and four admission gates",
+    "supplied candidate list with one loop per fixture"
+  ],
+  "totals": {
+    "cases": 16,
+    "admitted": 8,
+    "rejected_phi_compares": 8,
+    "verified_update_compares": 8
+  },
+  "witnesses": [
+    {
+      "test_block": "header",
+      "bound_register": "R10",
+      "taken_exit": true,
+      "explicit_return": true,
+      "admitted": false,
+      "gates": [
+        "memory_bases",
+        "counter_uses"
+      ],
+      "rejected_phi_compare": true,
+      "verified_update_compare": false,
+      "extra_phi_registers": []
+    },
+    {
+      "test_block": "header",
+      "bound_register": "R10",
+      "taken_exit": true,
+      "explicit_return": false,
+      "admitted": false,
+      "gates": [
+        "memory_bases",
+        "counter_uses"
+      ],
+      "rejected_phi_compare": true,
+      "verified_update_compare": false,
+      "extra_phi_registers": []
+    },
+    {
+      "test_block": "header",
+      "bound_register": "R10",
+      "taken_exit": false,
+      "explicit_return": true,
+      "admitted": false,
+      "gates": [
+        "memory_bases",
+        "counter_uses"
+      ],
+      "rejected_phi_compare": true,
+      "verified_update_compare": false,
+      "extra_phi_registers": []
+    },
+    {
+      "test_block": "header",
+      "bound_register": "R10",
+      "taken_exit": false,
+      "explicit_return": false,
+      "admitted": false,
+      "gates": [
+        "memory_bases",
+        "counter_uses"
+      ],
+      "rejected_phi_compare": true,
+      "verified_update_compare": false,
+      "extra_phi_registers": []
+    },
+    {
+      "test_block": "header",
+      "bound_register": "R8",
+      "taken_exit": true,
+      "explicit_return": true,
+      "admitted": false,
+      "gates": [
+        "memory_bases",
+        "counter_uses"
+      ],
+      "rejected_phi_compare": true,
+      "verified_update_compare": false,
+      "extra_phi_registers": []
+    },
+    {
+      "test_block": "header",
+      "bound_register": "R8",
+      "taken_exit": true,
+      "explicit_return": false,
+      "admitted": false,
+      "gates": [
+        "memory_bases",
+        "counter_uses"
+      ],
+      "rejected_phi_compare": true,
+      "verified_update_compare": false,
+      "extra_phi_registers": []
+    },
+    {
+      "test_block": "header",
+      "bound_register": "R8",
+      "taken_exit": false,
+      "explicit_return": true,
+      "admitted": false,
+      "gates": [
+        "memory_bases",
+        "counter_uses"
+      ],
+      "rejected_phi_compare": true,
+      "verified_update_compare": false,
+      "extra_phi_registers": []
+    },
+    {
+      "test_block": "header",
+      "bound_register": "R8",
+      "taken_exit": false,
+      "explicit_return": false,
+      "admitted": false,
+      "gates": [
+        "memory_bases",
+        "counter_uses"
+      ],
+      "rejected_phi_compare": true,
+      "verified_update_compare": false,
+      "extra_phi_registers": []
+    },
+    {
+      "test_block": "latch",
+      "bound_register": "R10",
+      "taken_exit": true,
+      "explicit_return": true,
+      "admitted": true,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "rejected_phi_compare": false,
+      "verified_update_compare": true,
+      "extra_phi_registers": [
+        "EFLAGS"
+      ]
+    },
+    {
+      "test_block": "latch",
+      "bound_register": "R10",
+      "taken_exit": true,
+      "explicit_return": false,
+      "admitted": true,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "rejected_phi_compare": false,
+      "verified_update_compare": true,
+      "extra_phi_registers": [
+        "EFLAGS"
+      ]
+    },
+    {
+      "test_block": "latch",
+      "bound_register": "R10",
+      "taken_exit": false,
+      "explicit_return": true,
+      "admitted": true,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "rejected_phi_compare": false,
+      "verified_update_compare": true,
+      "extra_phi_registers": [
+        "EFLAGS"
+      ]
+    },
+    {
+      "test_block": "latch",
+      "bound_register": "R10",
+      "taken_exit": false,
+      "explicit_return": false,
+      "admitted": true,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "rejected_phi_compare": false,
+      "verified_update_compare": true,
+      "extra_phi_registers": [
+        "EFLAGS"
+      ]
+    },
+    {
+      "test_block": "latch",
+      "bound_register": "R8",
+      "taken_exit": true,
+      "explicit_return": true,
+      "admitted": true,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "rejected_phi_compare": false,
+      "verified_update_compare": true,
+      "extra_phi_registers": [
+        "EFLAGS"
+      ]
+    },
+    {
+      "test_block": "latch",
+      "bound_register": "R8",
+      "taken_exit": true,
+      "explicit_return": false,
+      "admitted": true,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "rejected_phi_compare": false,
+      "verified_update_compare": true,
+      "extra_phi_registers": [
+        "EFLAGS"
+      ]
+    },
+    {
+      "test_block": "latch",
+      "bound_register": "R8",
+      "taken_exit": false,
+      "explicit_return": true,
+      "admitted": true,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "rejected_phi_compare": false,
+      "verified_update_compare": true,
+      "extra_phi_registers": [
+        "EFLAGS"
+      ]
+    },
+    {
+      "test_block": "latch",
+      "bound_register": "R8",
+      "taken_exit": false,
+      "explicit_return": false,
+      "admitted": true,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "rejected_phi_compare": false,
+      "verified_update_compare": true,
+      "extra_phi_registers": [
+        "EFLAGS"
+      ]
+    }
+  ]
+}

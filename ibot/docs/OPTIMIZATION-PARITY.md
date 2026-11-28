@@ -4582,6 +4582,24 @@ used the original expressions and emitted count throughout. Its capture
 ends before register assignment and branch repair for this loop shape.
 [Vectorizer native count lowering receipt](../evidence/intel-1.0.10072.1125/vectorizer-native-count-lowering.json)
 
+## Reconstruction 221 · Placement of the induction test
+
+The original admission filter rejects the header-tested fixtures from
+checkpoint 220. Their CMP consumes the loop-header merged counter, and
+Intel's counter-use check rejects that non-memory consumer. The earlier
+worker replay establishes the available lowering recipe for that input.
+
+Moving the CMP and conditional exit after the latch increment made the
+comparison consume the selected update. The original exit scan checked
+that relationship, and the loop passed all four gates. The final gate also
+examined its loop-carried EFLAGS value.
+
+All eight header cases rejected and all eight paired latch cases survived.
+The cases varied the bound register, branch polarity, and presence of a
+return instruction in the exit block. Both sets used the native lift and
+loop discovery with a supplied candidate selection.
+[Vectorizer test placement receipt](../evidence/intel-1.0.10072.1125/vectorizer-test-placement.json)
+
 ## Rebuild order
 
 1. **Trace native vectorization through lowering.** Follow the original
