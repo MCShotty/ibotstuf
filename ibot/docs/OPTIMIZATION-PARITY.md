@@ -3978,6 +3978,22 @@ block. The remaining inputs to this replay are decoded CFGs, profile
 words, function and data indexes, and runtime services.
 [Vectorizer admission with native grouping receipt](../evidence/intel-1.0.10072.1125/vectorizer-native-groups.json)
 
+## Reconstruction 189 · Forward vectorizer pass through loop discovery
+
+The pass driver visits functions in source-address order and skips
+those with the byte at `+0xf9` set. Before each admission attempt it
+clears the temporary callee address list. When a function qualifies,
+the driver replaces the context address list with the collected
+addresses, records the function, and builds native dominators and
+loop membership for it.
+
+The original driver matched 300 replays covering 490 visits and
+220 skips. Ninety functions qualified, producing 120 candidate
+block entries and 1,440 copied address words. The replays start
+with the pass frame initialized and stop at the first accepted
+function's loop-analysis handoff or at the end of the scan.
+[Forward vectorizer driver receipt](../evidence/intel-1.0.10072.1125/vectorizer-driver-prefix.json)
+
 ## Rebuild order
 
 1. **Trace native vectorization through lowering.** Follow the original

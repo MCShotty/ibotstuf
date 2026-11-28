@@ -50,6 +50,7 @@ class VectorizerNativeGroupsProbe(VectorizerNativeAdmissionProbe):
         super().prepare_bodies(bodies, predecessors, order, profile)
         owner = self.functions[0]
         self.owned_blocks = {owner: self.blocks}
+        self.caller_functions = {owner}
         self.groups_seen, self.pending_groups = [], None
         for block, successors in zip(self.blocks, successors_from_predecessors(predecessors), strict=True):
             edges = self.reserve(max(8, len(successors) * 8))
@@ -73,7 +74,7 @@ class VectorizerNativeGroupsProbe(VectorizerNativeAdmissionProbe):
     def check_groups(self, uc, address, size, data):
         assert self.pending_groups is not None
         function, output = self.pending_groups
-        assert (function == self.functions[0]) == (address == AFTER_GROUP_CALLS[0])
+        assert (function in self.caller_functions) == (address == AFTER_GROUP_CALLS[0])
         groups = read_groups(self, output, self.owned_blocks[function])
         self.groups_seen.append((self.functions.index(function), groups))
         self.pending_groups = None
