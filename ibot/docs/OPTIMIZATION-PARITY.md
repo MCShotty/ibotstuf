@@ -4209,6 +4209,25 @@ addend. Fixtures initialize the compiler's integer and pointer
 type caches.
 [Vectorizer memory lift receipt](../evidence/intel-1.0.10072.1125/vectorizer-lift-memory.json)
 
+## Reconstruction 202 · Call snapshots and callee outputs
+
+Before lifting a call, Intel records all current register values
+in a snapshot keyed by the lifted call node. For a resolved
+callee in the lifted-function registry, it takes the actual
+values selected by that callee's export mask. When the callee
+has no registry entry, Intel creates a new definition for each
+of the five return registers. This fallback covers unresolved
+symbols and indirect calls in the replay.
+
+The original lifted both the caller and the callee in 128
+cases. It matched 256 call snapshots with 99,328 value links,
+144 imports from registered callees, and 960 fallback
+definitions. The replay checked that a later caller instruction
+reads the resulting value and that a second call snapshots the
+updated state. Fixtures supply decoded instructions and the
+module's symbol and function indexes.
+[Vectorizer call lift receipt](../evidence/intel-1.0.10072.1125/vectorizer-lift-calls.json)
+
 ## Rebuild order
 
 1. **Trace native vectorization through lowering.** Follow the original

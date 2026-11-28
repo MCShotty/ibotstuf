@@ -1,0 +1,154 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "lift_call_state_and_select_outputs": {
+      "start_rva": 8554368,
+      "end_rva": 8556240,
+      "sha256": "e970d031b0ca44e3354083b12ff5ac934a7c4d0322649e86bf5a872a88b91069",
+      "instructions": 485
+    },
+    "read_plain_symbol_reference": {
+      "start_rva": 3812128,
+      "end_rva": 3812244,
+      "sha256": "966f188e6d43161e95eef1780ce317c3e84a07abf0c4df525079261e1ca5af0d",
+      "instructions": 38
+    },
+    "find_function_for_symbol": {
+      "start_rva": 3144704,
+      "end_rva": 3145000,
+      "sha256": "fdfc6eb5ae10a67492fcf3f029c71bfbaa5c06d805aa0decf877dbecebef6a6b",
+      "instructions": 76
+    }
+  },
+  "fixtures": [
+    "decoded caller and callee bodies",
+    "symbol registry and abstract-module storage",
+    "runtime locks, allocation, copy, fill, and string length",
+    "full native lift of both callee and caller"
+  ],
+  "totals": {
+    "cases": 128,
+    "calls": 256,
+    "snapshot_links": 99328,
+    "registered_calls": 64,
+    "imported_values": 144,
+    "fallback_calls": 192,
+    "fallback_values": 960
+  },
+  "witnesses": [
+    {
+      "callee_exports": [
+        "RAX",
+        "RDX",
+        "ZMM1"
+      ],
+      "calls": [
+        {
+          "target": "registered",
+          "post_call_rax": "Inst1_RAX",
+          "replaced_registers": [
+            "RAX",
+            "RDX",
+            "ZMM1"
+          ]
+        },
+        {
+          "target": "registered",
+          "post_call_rax": "Inst1_RAX",
+          "replaced_registers": [
+            "RAX",
+            "RDX",
+            "ZMM1"
+          ]
+        }
+      ]
+    },
+    {
+      "callee_exports": [
+        "RAX",
+        "RDX",
+        "ZMM1"
+      ],
+      "calls": [
+        {
+          "target": "registered",
+          "post_call_rax": "Inst1_RAX",
+          "replaced_registers": [
+            "RAX",
+            "RDX",
+            "ZMM1"
+          ]
+        },
+        {
+          "target": "unregistered",
+          "post_call_rax": "NewDef_RAX",
+          "replaced_registers": [
+            "RAX",
+            "RCX",
+            "RDX",
+            "ZMM0",
+            "ZMM1"
+          ]
+        }
+      ]
+    },
+    {
+      "callee_exports": [
+        "RAX",
+        "RDX",
+        "ZMM1"
+      ],
+      "calls": [
+        {
+          "target": "registered",
+          "post_call_rax": "Inst1_RAX",
+          "replaced_registers": [
+            "RAX",
+            "RDX",
+            "ZMM1"
+          ]
+        },
+        {
+          "target": "unmapped",
+          "post_call_rax": "NewDef_RAX",
+          "replaced_registers": [
+            "RAX",
+            "RCX",
+            "RDX",
+            "ZMM0",
+            "ZMM1"
+          ]
+        }
+      ]
+    },
+    {
+      "callee_exports": [
+        "RAX",
+        "RDX",
+        "ZMM1"
+      ],
+      "calls": [
+        {
+          "target": "registered",
+          "post_call_rax": "Inst1_RAX",
+          "replaced_registers": [
+            "RAX",
+            "RDX",
+            "ZMM1"
+          ]
+        },
+        {
+          "target": "indirect",
+          "post_call_rax": "NewDef_RAX",
+          "replaced_registers": [
+            "RAX",
+            "RCX",
+            "RDX",
+            "ZMM0",
+            "ZMM1"
+          ]
+        }
+      ]
+    }
+  ]
+}
