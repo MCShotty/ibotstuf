@@ -1,0 +1,134 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "collect_abstract_callee_register_inputs": {
+      "start_rva": 8591760,
+      "end_rva": 8592557,
+      "sha256": "4d3eeedc209d1e3289c0be7cc163a414cb44d68a149f3e72a6eda03e01850240",
+      "instructions": 195
+    },
+    "check_stack_and_frame_register_definitions": {
+      "start_rva": 8593328,
+      "end_rva": 8593623,
+      "sha256": "9099ca4be662579838761766c4830dc89b713b4d85ab409d1f6fa9d92bb9930f",
+      "instructions": 78
+    },
+    "collect_gpr_aliases_for_callee_values": {
+      "start_rva": 3800288,
+      "end_rva": 3801014,
+      "sha256": "1e299f76a0645c1bd5a45ccf442f50295af00f3fa43c42fe427cfc934835d81d",
+      "instructions": 175
+    },
+    "collect_vector_aliases_for_callee_values": {
+      "start_rva": 3813680,
+      "end_rva": 3814428,
+      "sha256": "7ff398a2681a90f58392f776c0e5cdb558b97de7533a4ca9c5d513c191b53a72",
+      "instructions": 182
+    },
+    "is_integer_zeroing_xor": {
+      "start_rva": 3813296,
+      "end_rva": 3813533,
+      "sha256": "588b829dd02e559fca06ac6b1ba372fc3159221c13eef6a57e38b6c274272fe5",
+      "instructions": 71
+    },
+    "read_stack_and_frame_register_ids": {
+      "start_rva": 3805264,
+      "end_rva": 3805286,
+      "sha256": "a053dff0c49d58545c70f6a653185dab0df0a44adcc6103067859a9ad70db47f",
+      "instructions": 14
+    }
+  },
+  "gpr_roots": [
+    "RAX",
+    "RBX",
+    "RBP",
+    "RSI",
+    "RDI",
+    "RDX",
+    "RCX",
+    "R8",
+    "R9",
+    "R10",
+    "R11",
+    "R12",
+    "R13",
+    "R14",
+    "R15"
+  ],
+  "vector_roots": [
+    "XMM0",
+    "XMM1",
+    "XMM2",
+    "XMM3",
+    "XMM4",
+    "XMM5",
+    "XMM6",
+    "XMM7",
+    "XMM8",
+    "XMM9",
+    "XMM10",
+    "XMM11",
+    "XMM12",
+    "XMM13",
+    "XMM14",
+    "XMM15"
+  ],
+  "fixtures": [
+    "abstract instructions and register values",
+    "native decoded XOR operands",
+    "runtime allocation and string length"
+  ],
+  "totals": {
+    "register_cases": 3104,
+    "selected_values": 632,
+    "stack_changes": 8,
+    "instruction_cases": 48
+  },
+  "witnesses": [
+    {
+      "register": "AX",
+      "selected": true,
+      "changes_frame": false
+    },
+    {
+      "register": "EFLAGS",
+      "selected": false,
+      "changes_frame": false
+    },
+    {
+      "register": "ESP",
+      "selected": false,
+      "changes_frame": false
+    },
+    {
+      "register": "RAX",
+      "selected": true,
+      "changes_frame": false
+    },
+    {
+      "register": "RBP",
+      "selected": true,
+      "changes_frame": true
+    },
+    {
+      "register": "RSP",
+      "selected": false,
+      "changes_frame": true
+    },
+    {
+      "register": "XMM0",
+      "selected": true,
+      "changes_frame": false
+    },
+    {
+      "register": "YMM0",
+      "selected": true,
+      "changes_frame": false
+    },
+    {
+      "register": "XMM16",
+      "selected": false,
+      "changes_frame": false
+    }
+  ]
+}

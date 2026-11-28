@@ -3994,6 +3994,22 @@ with the pass frame initialized and stop at the first accepted
 function's loop-analysis handoff or at the end of the scan.
 [Forward vectorizer driver receipt](../evidence/intel-1.0.10072.1125/vectorizer-driver-prefix.json)
 
+## Reconstruction 190 · Vectorizer callee register inputs
+
+Intel collects marked abstract register operands from the alias
+sets of fifteen GPRs and XMM0 through XMM15. It adds each selected
+register ID once. Register values attached to an integer XOR with
+equal source registers are skipped. The XMM-family aliases can
+include YMM and ZMM IDs. A separate scan records a frame change
+when an abstract write names RSP or RBP.
+
+The replay matched 3,104 register cases and 48 instruction cases.
+It covered inline and separately stored operands, unmarked values,
+duplicate uses, and the integer XOR and vector XOR forms. The
+abstract nodes are supplied. The register alias tables and the
+two passes over the nodes run in the original binary.
+[Vectorizer callee register receipt](../evidence/intel-1.0.10072.1125/vectorizer-callee-registers.json)
+
 ## Rebuild order
 
 1. **Trace native vectorization through lowering.** Follow the original
