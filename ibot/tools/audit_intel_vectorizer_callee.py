@@ -143,7 +143,7 @@ class VectorizerCalleeProbe(VectorizerCandidateProbe):
         self.region_groups[function] = tuple(tuple(blocks[i] for i in region) for region in regions)
         for i, (block, (code, successors)) in enumerate(zip(blocks, bodies, strict=True)):
             outgoing = self.reserve(max(8, 8 * len(successors)))
-            predecessors = tuple(blocks[j] for j, row in enumerate(bodies) if i in row.successors)
+            predecessors = tuple(blocks[j] for j, row in enumerate(bodies) for target in row.successors if target == i)
             incoming = self.reserve(max(8, 8 * len(predecessors)))
             self.put(block + 0x18, "QII", incoming, len(predecessors), len(predecessors))
             self.put(block + 0x28, "QII", outgoing, len(successors), len(successors))
@@ -174,6 +174,7 @@ class VectorizerCalleeProbe(VectorizerCandidateProbe):
                     opcode = op
                 rows.append(Row(opcode, 0x2000 + 0x100 * i + j, operands))
             self.write_block_code(block, rows, 0)
+        return blocks
 
     def replay_callee(self, bodies, regions, capacity):
         self.heap_cursor, self.allocations = self.heap_base, {}

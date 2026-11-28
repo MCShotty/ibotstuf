@@ -3963,6 +3963,21 @@ vectors. The original grouping routine builds all of its indexes
 from the supplied adjacency.
 [Native vectorizer block-grouping receipt](../evidence/intel-1.0.10072.1125/vectorizer-abstract-groups.json)
 
+## Reconstruction 188 · Vectorizer admission from native CFG grouping
+
+The caller and callee workers now build their own block groups in
+the same replay. The recovered rules matched all 1,500 group builds
+and 1,092 callee scans across 480 inputs. The original returned
+120 candidate block entries.
+
+A reachable self-loop or a two-block cycle in the callee prevented
+admission. The disconnected self-loop in the paired fixture never
+entered a group and the callee qualified. The original also rejected
+the two-block group formed by an incoming edge to the first owned
+block. The remaining inputs to this replay are decoded CFGs, profile
+words, function and data indexes, and runtime services.
+[Vectorizer admission with native grouping receipt](../evidence/intel-1.0.10072.1125/vectorizer-native-groups.json)
+
 ## Rebuild order
 
 1. **Trace native vectorization through lowering.** Follow the original

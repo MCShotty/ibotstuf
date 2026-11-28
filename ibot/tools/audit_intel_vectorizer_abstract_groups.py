@@ -53,12 +53,28 @@ def observe(path, image):
                                          "runtime allocation and copy services"])
 
 
+def install_abstract_groups(probe, image):
+    map_ranges(probe.machine, image, (*RANGES.values(), *SUPPORT), UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
+    for site in (ALIGNED_ALLOCATE, ALLOCATION_FREE, TEMP_LABEL):
+        probe.machine.mem_write(site, b"\xc3")
+
+
+def read_groups(probe, output, blocks):
+    start, end, limit = probe.get(output, "3Q")
+    assert start <= end <= limit and (end - start) % 24 == 0
+    groups = []
+    for row in range(start, end, 24):
+        begin, finish, capacity = probe.get(row, "3Q")
+        assert begin <= finish <= capacity and (finish - begin) % 8 == 0
+        members = probe.get(begin, f"{(finish - begin) // 8}Q") if begin else ()
+        groups.append(tuple(blocks.index(block) for block in members))
+    return tuple(groups)
+
+
 class VectorizerAbstractProbe(InlineCloneProbe):
     def __init__(self, image):
         super().__init__(image)
-        map_ranges(self.machine, image, (*RANGES.values(), *SUPPORT), UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
-        for site in (ALIGNED_ALLOCATE, ALLOCATION_FREE, TEMP_LABEL):
-            self.machine.mem_write(site, b"\xc3")
+        install_abstract_groups(self, image)
 
     def prepare_graph(self, outgoing, incoming, order, additional_entries):
         function = self.reserve(0x500)
@@ -103,20 +119,14 @@ class VectorizerAbstractProbe(InlineCloneProbe):
         before = self.allocations.copy()
         self.call(COLLECT_ABSTRACT, ((UC_X86_REG_RCX, state), (UC_X86_REG_RDX, output), (UC_X86_REG_R8, function)),
                   count=200_000)
-        start, end, limit = self.get(output, "3Q")
-        assert start <= end <= limit and (end - start) % 24 == 0
-        actual = []
-        for row in range(start, end, 24):
-            begin, finish, capacity = self.get(row, "3Q")
-            assert begin <= finish <= capacity and (finish - begin) % 8 == 0
-            actual.append(tuple(blocks.index(block) for block in self.get(begin, f"{(finish - begin) // 8}Q")) if begin else ())
+        actual = read_groups(self, output, blocks)
         self.call(DESTROY_GROUPS, ((UC_X86_REG_RCX, output),), count=20_000)
         if supplied:
             del before[old]
         if old_inner:
             del before[old_inner]
         assert before == self.allocations and self.get(output, "3Q") == (0, 0, 0)
-        return tuple(actual)
+        return actual
 
 
 def graphs():
