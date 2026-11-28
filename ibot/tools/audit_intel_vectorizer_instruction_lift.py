@@ -96,11 +96,14 @@ class VectorizerInstructionProbe(VectorizerLiftStateProbe):
             self.roots.append(widest if widths[widest] else register)
 
     def prepare_instructions(self, bodies):
+        edges = tuple((i + 1,) if i + 1 < len(bodies) else () for i in range(len(bodies)))
+        incoming = tuple((i - 1,) if i else () for i in range(len(bodies)))
+        return self.prepare_decoded_blocks(edges, incoming, bodies)
+
+    def prepare_decoded_blocks(self, edges, incoming, bodies):
         self.heap_cursor, self.allocations = self.heap_base, {}
         self.checked_joins.clear()
         self.put(SERIAL, "I", 0)
-        edges = tuple((i + 1,) if i + 1 < len(bodies) else () for i in range(len(bodies)))
-        incoming = tuple((i - 1,) if i else () for i in range(len(bodies)))
         function, blocks = self.prepare_graph(edges, incoming, tuple(range(len(bodies))), ())
         module, context, compiler_state = self.prepare_register_context(REGISTER_COUNT)
         compiler_context, = self.get(module + 0x1D0, "Q")

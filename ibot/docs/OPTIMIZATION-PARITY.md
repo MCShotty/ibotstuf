@@ -4128,6 +4128,26 @@ start from decoded records and finish at the end of the first lift
 sweep.
 [Vectorizer instruction lift receipt](../evidence/intel-1.0.10072.1125/vectorizer-instruction-lift.json)
 
+## Reconstruction 198 · Register merges at fully visited joins
+
+Intel creates a merge value after seeing two distinct non-entry
+definitions of a register. Entry seeds and null values do not
+count toward that threshold. Once the threshold is met, the
+merge takes one input per eligible predecessor in stored order,
+including an entry seed or a repeated predecessor. The result
+uses the previous initial value's type in the replayed cases.
+Reversing predecessor order can switch the result between
+32- and 64-bit types for the same two definitions.
+
+The original constructor and first lift sweep matched 256 cases.
+Intel produced 216 merge values at 144 joins, with 594 input
+links. The replay verified their insertion order, the links from
+later instructions to the merge, and the pending bit set when
+the merge changes the current register state. These cases use
+ordinary x86 register IDs and predecessors already lifted when
+the join is visited.
+[Vectorizer register joins receipt](../evidence/intel-1.0.10072.1125/vectorizer-register-joins.json)
+
 ## Rebuild order
 
 1. **Trace native vectorization through lowering.** Follow the original
