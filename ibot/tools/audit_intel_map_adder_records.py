@@ -22,7 +22,7 @@ from .audit_intel_x86_shortening import BUILDER, VTABLE, map_ranges
 
 
 WORKER, CALLBACK = 0x388570, 0x1B6ECE8
-ANNOTATION_NAME, ANNOTATION_TAG, SKIP_INSTRUCTION = 0x1F4BD80, 0x42, 0x215BA68
+ANNOTATION_NAME, ANNOTATION_TAG, SKIP_LEA = 0x1F4BD80, 0x42, 0x215BA68
 METHODS = {0x110: 0x39BA60, 0x118: 0x39BAA0, 0x120: 0x39BCE0, 0x128: 0x39BCF0, 0x5C8: 0x3A2200}
 RANGES = {
     "visit_function_instructions_and_append_data_profile_records": (WORKER, 0x388B71),
@@ -36,8 +36,8 @@ SUPPORT = ((0x2BD000, 0x2BF000), (0x307000, 0x308000), (0x39B000, 0x39C000), (0x
 MOVES = {4: (0x9DF, EAX), 8: (0x9F0, RAX)}
 
 
-def memory_width_tables(image):
-    for opcode, _ in MOVES.values():
+def memory_width_tables(image, opcodes):
+    for opcode in opcodes:
         entry = 0x1B708D0 + 4 * opcode
         offset, = struct.unpack("<I", read_rva(image, entry, 4))
         descriptor = 0x1B83E80 + 2 * offset
@@ -50,7 +50,7 @@ def observe(path, image):
     base = image.OPTIONAL_HEADER.ImageBase
     assert struct.unpack("<Q", read_rva(image, CALLBACK + 0x10, 8)) == (base + 0x388F50,)
     assert image.get_string_at_rva(rip_target(instructions[0x3885D9], 1)) == b"MemoryAccessProfile"
-    assert rip_target(instructions[0x388623], 0) == SKIP_INSTRUCTION
+    assert rip_target(instructions[0x388623], 0) == SKIP_LEA
     for slot, entry in METHODS.items():
         assert struct.unpack("<Q", read_rva(image, VTABLE + slot, 8)) == (base + entry,)
     for site, mnemonic, operands in (
@@ -71,9 +71,9 @@ class MapAdderRecordProbe(IndexFetchProbe):
         super().__init__(image)
         map_ranges(self.machine, image, (*RANGES.values(), *SUPPORT), UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
         map_ranges(self.machine, image, ((COOKIE, COOKIE + 8), (ANNOTATION_NAME, ANNOTATION_NAME + 20),
-                                        *memory_width_tables(image)),
+                                        *memory_width_tables(image, (opcode for opcode, _ in MOVES.values()))),
                    UC_PROT_READ, reuse_pages=True)
-        self.put(SKIP_INSTRUCTION, "B", 0)
+        self.put(SKIP_LEA, "B", 0)
         for slot, entry in METHODS.items():
             self.put(VTABLE + slot, "Q", entry)
 

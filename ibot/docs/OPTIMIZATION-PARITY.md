@@ -5111,6 +5111,19 @@ a total above `UINT32_MAX`. The fixtures feed native MAPAdder records
 alongside supplied jump-table and heap or stack records.
 [Data access count receipt](../evidence/intel-1.0.10072.1125/reorder-data-counts.json)
 
+## Reconstruction 252 · LEA filtering in memory profiles
+
+The `skip-lea` option starts enabled. When `AngelFireMAPAdder` runs,
+it skips `LEA16r`, `LEA32r`, `LEA64_32r`, and `LEA64r` before
+examining their operands. When this option is disabled, all four
+can record a `DATAat` reference to `.rdata`. They leave the object's
+memory-access width and alignment unchanged in the tested cases.
+
+All 288 native replays matched. Both MOV controls record their usual
+widths in either mode. Enabling the option after a LEA has been profiled
+leaves its existing annotation in place and adds no new record.
+[LEA filtering receipt](../evidence/intel-1.0.10072.1125/map-adder-lea.json)
+
 ## Rebuild order
 
 1. **Recover remaining dispatcher behavior.** Follow both data-ordering
