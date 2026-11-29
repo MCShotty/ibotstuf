@@ -6711,11 +6711,25 @@ cases returned the incoming order without invoking the solver. The
 replays supplied decoded blocks and profile counts in one fragment.
 [ExtTSP pipeline receipt](../evidence/intel-1.0.10072.1125/ext-tsp-pipeline.json)
 
+## Reconstruction 349 · Default layout crossover through branch repair
+
+The original reorder callback selected precise TSP for nine- and
+ten-block functions and ExtTSP for eleven- and twelve-block functions.
+Each solver installed its own result. The sixteen partial-profile
+controls kept their incoming layout and still ran the later branch
+fixup pass.
+
+Across 32 replays, Intel changed 16 layouts and forwarded eight empty
+blocks. All 168 final branch targets matched the resulting CFG. The
+larger cases exposed overlapping tree storage in the replay harness.
+The harness now allocates its trees by record count. The preceding
+layout, relocation and execution receipts reproduced byte for byte.
+[Default block ordering receipt](../evidence/intel-1.0.10072.1125/default-block-order.json)
+
 ## Rebuild order
 
-1. **Connect the default layout crossover.** Run the original reorder
-   callback on either side of ten blocks and check both chosen layouts
-   through branch repair.
+1. **Verify preserved block alignment.** Follow the original
+   disassembler's alignment decisions into the optional preserve mode.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

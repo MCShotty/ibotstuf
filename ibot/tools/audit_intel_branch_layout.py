@@ -20,7 +20,7 @@ from .audit_intel_function_data_emission import (
 from .audit_intel_icp_builders import VTABLE
 from .audit_intel_icp_call_candidates import HEAP
 from .audit_intel_icp_index_vector import IMMEDIATE, SYMBOL
-from .audit_intel_icp_method_pairing import put_address_tree
+from .audit_intel_icp_method_pairing import NODE_SIZE, put_address_tree
 from .audit_intel_icp_profile_attachment import FRAME
 from .audit_intel_pass_dispatch import REFERENCE_SHA256, observe_instruction_ranges, read_rva
 from .audit_intel_x86_emission import EMITTER_CODE, ENCODER_VTABLE, REGISTER_ENCODINGS
@@ -184,9 +184,11 @@ class BranchLayoutProbe(FunctionDataEmissionProbe):
         array = self.reserve(8 * len(blocks))
         self.put(array, f"{len(blocks)}Q", *block_addresses)
         self.put(CONTROLLER + 0x228, "2Q", array, array + len(blocks) * 8)
-        self.put(METADATA, "2Q", META_HEAD, len(blocks))
+        block_map, label_map = (self.reserve((len(blocks) + 1) * NODE_SIZE) for _ in range(2))
+        self.put(METADATA, "2Q", block_map, len(blocks))
         put_address_tree(self, FIRST_SYMBOL_MAP, ())
-        put_address_tree(self, SECOND_SYMBOL_MAP, zip(labels, block_addresses))
+        put_address_tree(self, label_map, zip(labels, block_addresses))
+        self.put(CONTROLLER + 0x338, "Q", label_map)
         state, by_instruction, offset = [], [], 0
         for i, block in enumerate(blocks):
             meta, head = self.reserve(0x40), self.reserve((len(block.branches) + 1) * 0x30)
@@ -205,9 +207,10 @@ class BranchLayoutProbe(FunctionDataEmissionProbe):
             self.put(meta + 0x10, "5Q", size, offset, head, len(branches), i)
             state.append((meta, branches))
             offset += size
-        put_address_tree(self, META_HEAD, zip(block_addresses, (meta for meta, _ in state)))
-        put_address_tree(self, BY_INSTRUCTION, by_instruction)
-        self.put(CONTROLLER + 0x358, "2Q", BY_INSTRUCTION, len(by_instruction))
+        instruction_map = self.reserve((len(by_instruction) + 1) * NODE_SIZE)
+        put_address_tree(self, block_map, zip(block_addresses, (meta for meta, _ in state)))
+        put_address_tree(self, instruction_map, by_instruction)
+        self.put(CONTROLLER + 0x358, "3Q", instruction_map, len(by_instruction), block_map)
         self.run_span(START, DONE)
         assert not self.diagnostics
 

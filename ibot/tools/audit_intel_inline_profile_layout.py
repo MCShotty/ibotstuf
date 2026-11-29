@@ -95,17 +95,22 @@ class InlineProfileLayoutProbe(InlineLateCFGProbe):
     def reorder(self, inlined):
         graph = Graph(0, tuple(Block(i, successors=tuple(Edge(target, EdgeKind.TAKEN, hits, misses)
                               for target, hits, misses in edges)) for i, (_, _, edges, _) in enumerate(inlined)))
+        chosen, changed = self.run_reorder(inlined)
+        assert self.layout_calls == [SOLVE, INSTALL, RELEASE]
+        assert chosen == precise_tsp_order(graph)
+        return chosen, changed
+
+    def run_reorder(self, original_graph, *, instruction_limit=160_000):
         owned = self.pointer_vector(self.caller + 0x3E0)
         original = self.pointer_vector(self.caller + 0x410)
-        assert original == owned and len(owned) == len(graph.blocks)
-        assert self.describe_graph(owned, ()) == inlined
+        assert original == owned and len(owned) == len(original_graph)
+        assert self.describe_graph(owned, ()) == original_graph
         callback, stats = self.reserve(0x20), self.reserve(8)
         self.put(callback, "2Q", self.context, stats)
         original_fragments, = self.get(self.caller + 0x400, "Q")
         allocations = self.allocations.copy()
         self.layout_calls = []
-        self.call(REORDER, ((UC_X86_REG_RCX, callback), (UC_X86_REG_RDX, self.caller)), count=160_000)
-        assert self.layout_calls == [SOLVE, INSTALL, RELEASE]
+        self.call(REORDER, ((UC_X86_REG_RCX, callback), (UC_X86_REG_RDX, self.caller)), count=instruction_limit)
         fragments, count, capacity = self.get(self.caller + 0x400, "Q2I")
         assert count == 1
         if fragments != original_fragments:
@@ -114,9 +119,7 @@ class InlineProfileLayoutProbe(InlineLateCFGProbe):
         assert self.allocations == allocations
         ordered = self.pointer_vector(self.caller + 0x410)
         chosen = tuple(owned.index(block) for block in ordered)
-        expected = precise_tsp_order(graph)
-        assert chosen == expected
-        assert self.pointer_vector(self.caller + 0x3E0) == owned and self.describe_graph(owned, ()) == inlined
+        assert self.pointer_vector(self.caller + 0x3E0) == owned and self.describe_graph(owned, ()) == original_graph
         changed = int(ordered != original)
         assert self.get(stats, "Q") == (changed,) and self.get(self.caller + 0x29, "B") == (changed,)
         assert tuple(self.get(block + 0xA4, "I")[0] for block in ordered) == tuple(range(len(owned)))

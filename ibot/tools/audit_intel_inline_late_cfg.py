@@ -144,8 +144,8 @@ class InlineLateCFGProbe(NativeEarlyCFG, InlineMultiblockProbe):
         )))
         assert survivor_ids == tuple(row.label for row in expected_repair.graph.blocks)
         removed, duplicates = self.get(stats + 0x10, "2Q")
-        assert removed == len(expected_repair.forwarded) == 4 - len(normalized) and duplicates == 0
-        assert self.workers == [REPAIR, NORMALIZE_CALLBACK] + [REPAIR] * removed
+        assert removed == len(expected_repair.forwarded) == len(owned) - len(normalized) and duplicates == 0
+        assert self.workers == [REPAIR, NORMALIZE_CALLBACK] + [REPAIR] * bool(removed)
         graph = self.describe_graph(normalized, ())
         for native, expected_block in zip(graph, expected_repair.graph.blocks, strict=True):
             expected_edges = sorted((edge.target, edge.samples, edge.misses) for edge in expected_block.successors)

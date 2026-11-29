@@ -104,12 +104,13 @@ class NativeInlineBlocks:
         self.put(function + 0xA0, "Q", self.context)
         self.put(function + 0x1A8, "Qf", count, quality)
         blocks = tuple(self.reserve(0xD0) for _ in labels)
-        owned, layout, fragments, fragment = (self.reserve(size) for size in (64, 64, 8, 0x20))
+        capacity = max(8, len(labels))
+        owned, layout, fragments, fragment = (self.reserve(size) for size in (capacity * 8, capacity * 8, 8, 0x20))
         self.put(fragments, "Q", fragment)
         self.put(fragment, "Q", function + 0x400)
         self.put(fragment + 0x10, "I", len(labels))
         for vector, storage in ((0x3E0, owned), (0x410, layout)):
-            self.put(function + vector, "Q2I", storage, len(labels), 8)
+            self.put(function + vector, "Q2I", storage, len(labels), capacity)
             self.put(storage, f"{len(labels)}Q", *blocks)
         self.put(function + 0x400, "Q2I", fragments, 1, 1)
         for index, (block, label) in enumerate(zip(blocks, labels, strict=True)):
@@ -153,6 +154,12 @@ class InlineMultiblockProbe(NativeInlineBlocks, InlineCloneProbe):
         super().__init__(image)
         self.install_native_blocks(image)
 
+    def make_caller(self):
+        tree = self.reserve(0xAC0)
+        self.caller = put_address_tree(self, tree, ((0x1000, 0),), stride=0x560)[0x1000]
+        self.put(self.context + 0xB0, "2Q", tree, 1)
+        return self.caller
+
     def multiblock(self, *, mode, tail, host_quality, callee_quality, count, entry, entry_backedge=False,
                    secondary="", prefix=None, edge_counts=DEFAULT_EDGE_COUNTS):
         self.heap_cursor, self.allocations = self.heap_base, {}
@@ -160,9 +167,7 @@ class InlineMultiblockProbe(NativeInlineBlocks, InlineCloneProbe):
         self.context, self.mc_context, callee, pass_state, result, registry, expressions, asm_info = (
             self.reserve(size) for size in (0x480, 0x800, 0x500, 0x170, 16, 0x40, 0x600, 0x40)
         )
-        tree = self.reserve(0xAC0)
-        self.caller = caller = put_address_tree(self, tree, ((0x1000, 0),), stride=0x560)[0x1000]
-        self.put(self.context + 0xB0, "2Q", tree, 1)
+        caller = self.make_caller()
         self.put(self.mc_context + 0xB8, "Q", asm_info)
         self.put(self.mc_context + 0xE8, "2Q", expressions, expressions + 0x600)
         self.put(self.context + 0x360, "Q", self.mc_context)

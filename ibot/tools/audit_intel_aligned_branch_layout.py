@@ -13,7 +13,7 @@ from ibot.reference.x86_relaxation import layout_uses_short_branch
 from .audit_intel_block_alignment import DEFAULT_THRESHOLD, DESCRIPTOR, BlockAlignmentProbe, expected_position
 from .audit_intel_branch_fixup import BranchFixupProbe
 from .audit_intel_branch_layout import BRANCH_OPCODES, Block, Branch, code_size
-from .audit_intel_function_data import CONTROLLER, META_HEAD
+from .audit_intel_function_data import CONTROLLER
 from .audit_intel_pass_dispatch import REFERENCE_SHA256
 
 
@@ -84,7 +84,7 @@ def compare(image):
         first, end = probe.get(CONTROLLER + 0x228, "2Q")
         assert end - first == 8 * len(blocks)
         actual_blocks = probe.get(first, f"{len(blocks)}Q")
-        descriptors = probe.read_tree(META_HEAD)
+        descriptors = probe.read_tree(probe.get(CONTROLLER + 0x368, "Q")[0])
         current = 0
         for block, address, (size, offset, _), (pad_bytes, effective_alignment) in zip(
             blocks, actual_blocks, layout, expected_padding,

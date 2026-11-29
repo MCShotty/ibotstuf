@@ -17,7 +17,7 @@ from unicorn.x86_const import (
 from ibot.reference.x86_relaxation import pc_relative_displacement
 from .audit_intel_branch_layout import CASCADE, SETUP, BranchLayoutProbe, branch_encoding, layout_cases
 from .audit_intel_function_data import CONTROLLER, MC_CONTEXT
-from .audit_intel_function_data_emission import BY_INSTRUCTION, IMAGE_BASE, LAYOUT_BASE, RESOLVE, RESOLVED, WRITER
+from .audit_intel_function_data_emission import IMAGE_BASE, LAYOUT_BASE, RESOLVE, RESOLVED, WRITER
 from .audit_intel_icp_method_pairing import put_address_tree
 from .audit_intel_icp_profile_attachment import FRAME
 from .audit_intel_pass_dispatch import REFERENCE_SHA256, observe_instruction_ranges, read_rva
@@ -93,7 +93,7 @@ class BranchFixupProbe(BranchLayoutProbe):
     def fix_branches(self, blocks, *, prefix, fragment_offset, image_base=IMAGE_BASE):
         self.put(CONTROLLER + 0x2B8, "Q", image_base)
         layout, _, changes = self.layout(blocks)
-        metadata = self.read_tree(BY_INSTRUCTION)
+        metadata = self.read_tree(self.get(CONTROLLER + 0x358, "Q")[0])
         instruction_at = {coordinate: instruction for instruction, coordinate in self.coordinates.items()}
         self.machine.mem_write(WRITER, bytes(0x1A0))
         self.put(FRAGMENT + 0x10, "Q", fragment_offset)
