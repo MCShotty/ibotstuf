@@ -140,12 +140,12 @@ class CallCandidateProbe:
         layout = struct.Struct("<" + fmt)
         return layout.unpack(self.machine.mem_read(address, layout.size))
 
-    def invoke(self, entry, *args):
+    def invoke(self, entry, *args, instruction_limit=350_000):
         self.put(ENTRY_SP, "Q", RETURN)
         self.machine.reg_write(UC_X86_REG_RSP, ENTRY_SP)
         for register, value in zip((UC_X86_REG_RCX, UC_X86_REG_RDX, UC_X86_REG_R8, UC_X86_REG_R9), args):
             self.machine.reg_write(register, value)
-        self.machine.emu_start(entry, RETURN, count=350_000)
+        self.machine.emu_start(entry, RETURN, count=instruction_limit)
         assert self.machine.reg_read(UC_X86_REG_RIP) == RETURN, hex(entry)
         return self.machine.reg_read(UC_X86_REG_RAX)
 

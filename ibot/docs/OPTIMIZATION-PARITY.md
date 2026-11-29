@@ -6696,11 +6696,26 @@ cache payload. File reads and Cabinet compression services were
 simulated in the replay.
 [Optimized cache execution receipt](../evidence/intel-1.0.10072.1125/optimized-cache-execution.json)
 
+## Reconstruction 348 · ExtTSP through native layout installation
+
+The original ExtTSP wrapper sized decoded instructions, built the
+count and edge vectors, and called the original solver on those same
+vectors. The wrapper then resolved the returned ordinals to native
+block pointers. The original layout installer consumed that vector
+and assigned the final positions on the same function.
+
+All 70 solver runs matched the reference order and merge sequence,
+including 40 functions above the default ten-block crossover. Intel
+changed 65 layouts and used 49 scored chain splits. Twenty fallback
+cases returned the incoming order without invoking the solver. The
+replays supplied decoded blocks and profile counts in one fragment.
+[ExtTSP pipeline receipt](../evidence/intel-1.0.10072.1125/ext-tsp-pipeline.json)
+
 ## Rebuild order
 
-1. **Connect the large-function layout route.** Run the default ExtTSP
-   wrapper and solver on the same function state through layout
-   installation.
+1. **Connect the default layout crossover.** Run the original reorder
+   callback on either side of ten blocks and check both chosen layouts
+   through branch repair.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

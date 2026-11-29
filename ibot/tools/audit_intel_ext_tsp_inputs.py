@@ -77,7 +77,8 @@ class ExtTSPInputProbe(BranchLayoutProbe):
         super().__init__(image)
         self.machine.mem_map(DATA, 0x2000)
         self.machine.mem_map(NO_THREADS & -0x1000, 0x1000)
-        map_ranges(self.machine, image, ((DESCRIPTORS, DESCRIPTORS + 32), (QUALITY_ONE, QUALITY_ONE + 4)), UC_PROT_READ)
+        map_ranges(self.machine, image, ((DESCRIPTORS, DESCRIPTORS + 32), (QUALITY_ONE, QUALITY_ONE + 4)),
+                   UC_PROT_READ, reuse_pages=True)
         self.put(VTABLE + 0x68, "Q", IS_PSEUDO)
         self.put(EXPRESSION, "B7x2Q", 2, 0, SYMBOL_RECORD)
         self.put(LOCAL_VTABLE, "3Q", DESTRUCTOR, 0, ENCODE)
@@ -87,7 +88,9 @@ class ExtTSPInputProbe(BranchLayoutProbe):
             if not any(start <= entry <= end for start, end, _ in self.machine.mem_regions()):
                 self.machine.mem_map(entry & -0x1000, 0x1000, UC_PROT_READ | UC_PROT_EXEC)
             self.machine.mem_write(entry, b"\xc3")
-            self.machine.hook_add(UC_HOOK_CODE, callback, begin=entry, end=entry)
+            hook = self.machine.hook_add(UC_HOOK_CODE, callback, begin=entry, end=entry)
+            if entry == SOLVER:
+                self.solver_hook = hook
         for entry, callback in ((0x8165E3, self.record_size), (0x2AA4AC, self.record_encoder)):
             self.machine.hook_add(UC_HOOK_CODE, callback, begin=entry, end=entry)
 
@@ -108,7 +111,7 @@ class ExtTSPInputProbe(BranchLayoutProbe):
         assert (uc.reg_read(UC_X86_REG_RCX), uc.reg_read(UC_X86_REG_RDX)) == (LOCAL_ENCODER, 1)
         self.local_lifetime.append("destroy")
 
-    def solve(self, uc, address, size, data):
+    def capture_solver_inputs(self, uc, address, size, data):
         assert self.observed is None
         result, sizes, counts, jumps = (uc.reg_read(register) for register in
                                       (UC_X86_REG_RCX, UC_X86_REG_RDX, UC_X86_REG_R8, UC_X86_REG_R9))
@@ -120,6 +123,10 @@ class ExtTSPInputProbe(BranchLayoutProbe):
             self.get(size_data, f"{size_count}Q"), self.get(count_data, f"{count_count}Q"),
             tuple(self.get(jump_data + i * 24, "3Q") for i in range(jump_count)),
         )
+        return result
+
+    def solve(self, uc, address, size, data):
+        result = self.capture_solver_inputs(uc, address, size, data)
         output = self.reserve(8 * len(self.order))
         self.put(output, f"{len(self.order)}Q", *self.order)
         self.put(result, "3Q", output, output + 8 * len(self.order), output + 8 * len(self.order))
@@ -150,7 +157,8 @@ class ExtTSPInputProbe(BranchLayoutProbe):
                 self.put(operand_data + slot * 16, "B7xQ", operand_kind, value)
         return start, start + 32 * len(instructions), expected_size, encoder_calls
 
-    def measure(self, graph, bodies, counts, fragments, permutation, *, no_threads, profile, quality, prefix):
+    def measure(self, graph, bodies, counts, fragments, permutation, *, no_threads, profile, quality, prefix,
+                instruction_limit=350_000):
         self.cursor, self.allocations = HEAP, {}
         self.sizes, self.encoders, self.local_lifetime = [], [], []
         self.observed, self.order = None, permutation
@@ -172,7 +180,7 @@ class ExtTSPInputProbe(BranchLayoutProbe):
             self.put(fragment, "Q3I", FUNCTION + 0x400, fragment_id, first, length)
             first += length
         assert first == count
-        self.put(FUNCTION + 0x400, "QI4xQI", fragment_table, fragment_count, layout, count)
+        self.put(FUNCTION + 0x400, "QIIQII", fragment_table, fragment_count, fragment_count, layout, count, count)
         expected_sizes, encoder_calls = [], 0
         self.jump_count = 0
         for block, body, samples in zip(nodes, bodies, counts, strict=True):
@@ -197,13 +205,13 @@ class ExtTSPInputProbe(BranchLayoutProbe):
             self.jump_count += length
         self.put(RESULT, "QIIQ", RESULT + 16, int(prefix), int(prefix), 0xDEADBEEF)
         before = set(self.allocations)
-        self.invoke(ORDER, 0, FUNCTION, RESULT)
+        self.invoke(ORDER, 0, FUNCTION, RESULT, instruction_limit=instruction_limit)
         result, length, capacity = self.get(RESULT, "QII")
         assert length == count + prefix and capacity >= length
         after = set(self.allocations)
         assert after - before == ({result} if count else set()) and before <= after
         original = tuple(blocks.values())
-        expected_order = ((0xDEADBEEF,) if prefix else ()) + tuple(original[index] for index in permutation)
+        expected_order = ((0xDEADBEEF,) if prefix else ()) + tuple(original[index] for index in self.order)
         assert self.get(result, f"{length}Q") == expected_order
         if count <= 2 or profile == UNKNOWN_COUNT or quality != 1.0:
             assert self.observed is None and not self.sizes and not self.encoders and not self.local_lifetime
