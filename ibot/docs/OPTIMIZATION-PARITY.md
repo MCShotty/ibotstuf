@@ -6006,10 +6006,32 @@ preserved its red-black tree invariants. The audit supplies decoded
 objects and records each allocation and release.
 [Filtered function removal receipt](../evidence/intel-1.0.10072.1125/filtered-function-removal.json)
 
+## Reconstruction 305 · Reconcile decoded extents against exception data
+
+`UseEHDataForDiscovery` defaults to on. The translator records the
+resulting exception-derived starts and ends in a separate index. Its
+later reconciliation clears an existing exclusion flag when the decoded
+start and end match that index exactly. With two or more records, functions
+without an exact start can acquire the flag from an overlapping range or
+the decoded descriptor's `+0x9a` byte.
+
+For an unflagged exact start, a one-byte shortfall leaves the size alone.
+On the remaining size discrepancies, `DoSpecFilter` can set the flag.
+With the size guard clear, Intel checks the bytes at the exception-derived
+end for `RET`, a short or near `JMP`, or a near `CALL` followed by `NOP`
+or `INT3`. A matching terminal pattern adopts that extent, including
+shrinking an overlong decoded extent in the control.
+
+The audit supplies the decoded descriptors, exception index and terminal
+bytes. In 1,706 native cases it verified 66 size changes and 190 new
+flags. `DoSpecFilter` defaults to off. `DoFilterUnSafe` defaults to on and
+consumes the flag in the next stage.
+[Function boundary reconciliation receipt](../evidence/intel-1.0.10072.1125/function-boundary-reconciliation.json)
+
 ## Rebuild order
 
-1. **Verify retained-function preparation.** Follow the surviving function
-   index into the translator's next graph and image preparation stages.
+1. **Verify retained-function preparation.** Run the unsafe-function filter
+   on the reconciled index and follow the retained functions into image preparation.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
