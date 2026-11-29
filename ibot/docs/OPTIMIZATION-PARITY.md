@@ -5422,11 +5422,30 @@ The fixtures supply the option objects and name index. Intel's
 callbacks perform the string and vector updates.
 [Application override receipt](../evidence/intel-1.0.10072.1125/application-overrides.json)
 
+## Reconstruction 271 · Numeric configuration exports
+
+The native constructor creates two numeric registrations.
+`0xfffffd89` selects `PinnedThreadAffinity` and `0xfffffd8a` selects
+`TargetImageList`. `SetIbtConfig` looks up the numeric entry, resolves
+its qualified name through the settings index, then calls its typed
+setter. All 103 compiled switch entries select the option slot recorded
+in that index. `SetIbtConfigProxy` reads a four-byte ID followed by
+the same NUL-terminated text.
+
+The native constructor and both exports matched in 49 cases. The
+native affinity setter rejects empty input and preserves the stored
+mask. The native module setter accepts empty input and clears the
+list. Nonempty dispatch cases record the selected setter and text
+with a fixture at the setter boundary. The receipt records returns
+for success, unavailable settings, a null proxy argument, an unknown
+ID, and setter rejection.
+[Numeric configuration receipt](../evidence/intel-1.0.10072.1125/config-exports.json)
+
 ## Rebuild order
 
-1. **Recover effective optimization settings.** Verify how accepted
-   configuration exports update the dispatcher settings and connect
-   the shipped profile records to their native reader.
+1. **Connect shipped profiles to the translator.** Verify the trace
+   agent's reader on the packaged profile files and trace the resulting
+   records into translation input.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
