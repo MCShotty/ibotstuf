@@ -1,0 +1,263 @@
+{
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "query_outgoing_edge_count": {
+      "start_rva": 1564688,
+      "end_rva": 1565365,
+      "sha256": "c6dc733b60ae20a359d0d61de06a09362f6862a1de2ece5310d97c7a9f5afea6",
+      "instructions": 171
+    },
+    "require_incoming_address_in_candidate": {
+      "start_rva": 1579952,
+      "end_rva": 1580090,
+      "sha256": "12bd579132fc582a4b512d43c09ed70f725700629928efe5d81def3163018529",
+      "instructions": 32
+    },
+    "collect_incoming_addresses": {
+      "start_rva": 1580464,
+      "end_rva": 1580740,
+      "sha256": "313dfc2155a0c6cef4f40b61f476ecc313457fbd2ea77ede6436422a82a66752",
+      "instructions": 76
+    },
+    "insert_incoming_address": {
+      "start_rva": 1497008,
+      "end_rva": 1497304,
+      "sha256": "f92889311fce2c39bdac37ecf90efbd18749f732f483d9ac8c55089aa0933380",
+      "instructions": 85
+    },
+    "rebalance_incoming_address_tree": {
+      "start_rva": 1503584,
+      "end_rva": 1504114,
+      "sha256": "3f14b785049a7cf893ef8bbec0ff94c6d33ab957db4b1d6a1e875b1ddc2c3f89",
+      "instructions": 153
+    },
+    "look_up_count_for_successor": {
+      "start_rva": 1583693,
+      "end_rva": 1583736,
+      "sha256": "1721c69df67b33363406ba2ac8c20450a1a0ad5522c0fef8ceb17a6aabe7430c",
+      "instructions": 9
+    },
+    "store_successor_count": {
+      "start_rva": 1583680,
+      "end_rva": 1583684,
+      "sha256": "846fd40e21138db8e1e4175d03f42ae7d1afb66d683ca132b8caaf09c90ce21b",
+      "instructions": 1
+    }
+  },
+  "constructed": {
+    "empty": {
+      "candidate_checks": 4,
+      "edge_queries": 1,
+      "indexed_destinations": 0
+    },
+    "zero_and_unknown": {
+      "candidate_checks": 4,
+      "edge_queries": 13,
+      "indexed_destinations": 4
+    }
+  },
+  "profiles": {
+    "005128fe-06a5-400f-8cda-c481add2a651.bin": {
+      "sha256": "1079653a414d01bc0644e3a140b617623dd598f9a4d8a7e686e64d5926746b0f",
+      "candidate_checks": 9,
+      "edge_queries": 129,
+      "indexed_destinations": 32
+    },
+    "10aabafd-97d8-4e05-aada-696f24a2371c.bin": {
+      "sha256": "1d339c4c5a4afe86f00d437ad809749573620198c5a388f086fc1bd48f946f77",
+      "candidate_checks": 9,
+      "edge_queries": 128,
+      "indexed_destinations": 31
+    },
+    "1710e6a6-e018-4905-8411-79a9e23fc420.bin": {
+      "sha256": "f3cc38c9294aca885276b90a236cb9bfde296ed872bf95d609fabe3e15e8c62a",
+      "candidate_checks": 9,
+      "edge_queries": 129,
+      "indexed_destinations": 32
+    },
+    "1dc82a0c-6133-412b-8e72-bd63ef090186.bin": {
+      "sha256": "372b0725a0ea65419caac1fd81806a4227fb3599f5d121d9e6db6d1e2cde1f62",
+      "candidate_checks": 9,
+      "edge_queries": 129,
+      "indexed_destinations": 32
+    },
+    "2978004a-3499-4a36-91b2-c4011d9c1a10.bin": {
+      "sha256": "a1c40f307d128f3d7ad8f37c200988305eeaeb81d5eb923f1c3fd70d911a2d75",
+      "candidate_checks": 9,
+      "edge_queries": 129,
+      "indexed_destinations": 32
+    },
+    "2d47c61f-974b-4a3e-8537-328e3940a945.bin": {
+      "sha256": "9a60d7b8aafd09e1094ba5441c8f1407d9064c7a91cccc7be164e1b23faf0c04",
+      "candidate_checks": 9,
+      "edge_queries": 129,
+      "indexed_destinations": 32
+    },
+    "2f1a30e6-35d5-4b5e-bdd4-e3be119db54a.bin": {
+      "sha256": "9b9ef6268c46bdf51565d52904abae3e1464d35723ac4173d4225851859589a8",
+      "candidate_checks": 9,
+      "edge_queries": 129,
+      "indexed_destinations": 32
+    },
+    "30fa9ba0-d776-4473-8bc6-a149a9619af2.bin": {
+      "sha256": "5ea9db09d993d915780fde1abd79f722803231917b1ee1439b2907bb9d7e5a17",
+      "candidate_checks": 9,
+      "edge_queries": 129,
+      "indexed_destinations": 32
+    },
+    "3f3df77f-8a58-4e54-aa28-858774e93039.bin": {
+      "sha256": "091cfe782ab70ef1c9cb803d71c78af9e4de2cd019c3b12eb868ac8731326b1c",
+      "candidate_checks": 9,
+      "edge_queries": 129,
+      "indexed_destinations": 32
+    },
+    "42f84e7a-a8d3-45dc-982a-6378fc35db2d.bin": {
+      "sha256": "03abbef85bfe17f80b341568bb626c593abdd69e1c38da2c4e4c32c0bc1c635c",
+      "candidate_checks": 9,
+      "edge_queries": 129,
+      "indexed_destinations": 32
+    },
+    "586092c7-eaaf-4f0d-bd48-77da423a9586.bin": {
+      "sha256": "2a6be506f99b6eb5d353751a33bee2226362be4c9ddf7b8ae1e04b8cc60a8087",
+      "candidate_checks": 9,
+      "edge_queries": 128,
+      "indexed_destinations": 30
+    },
+    "5a32250a-a46c-48d4-b885-19402d92d119.bin": {
+      "sha256": "60261b1d95df6d984093f351495ce487554541024462f81cab229df643edad80",
+      "candidate_checks": 9,
+      "edge_queries": 129,
+      "indexed_destinations": 32
+    },
+    "7ea09e57-28fb-4d43-8797-9eda83721777.bin": {
+      "sha256": "233f132525f5aaebdb1c2600586110227e0dbb77c00ea1a792f9c00f15314e36",
+      "candidate_checks": 9,
+      "edge_queries": 129,
+      "indexed_destinations": 32
+    },
+    "80eb0d34-17d7-4ff6-ae9a-ec8e625c7c59.bin": {
+      "sha256": "c88663b078c1520109d5c9d25c66056713e89b7d4aa192486dc64968afa1aff3",
+      "candidate_checks": 9,
+      "edge_queries": 129,
+      "indexed_destinations": 30
+    },
+    "9385fb2b-c245-43bb-a2ed-1e7572249655.bin": {
+      "sha256": "76f645a73b121dd45cb545c4ab71a01b1bccaa8541eed4053693d3628b4e7fd6",
+      "candidate_checks": 9,
+      "edge_queries": 129,
+      "indexed_destinations": 32
+    },
+    "93a8f7fa-0637-4e24-adaf-21353b756037.bin": {
+      "sha256": "3124bf7e64a1a7bf0642f73d78f0925fa2578517829b941cb42289319636d19e",
+      "candidate_checks": 9,
+      "edge_queries": 129,
+      "indexed_destinations": 32
+    },
+    "a7b2a922-c2a7-4762-9db3-f05d26aa1c8a.bin": {
+      "sha256": "6aa3cc5295e022fcf9d9a7bda818ef6a37765b9f5d545658ec2679806fb76b2d",
+      "candidate_checks": 9,
+      "edge_queries": 129,
+      "indexed_destinations": 32
+    },
+    "b86e9f2b-53bc-4b7c-8e05-21865acbe7fb.bin": {
+      "sha256": "7181990945bf891741630720e49e11e3f292fe597073c2831286f244e801f502",
+      "candidate_checks": 9,
+      "edge_queries": 129,
+      "indexed_destinations": 32
+    },
+    "b8bbeea6-7cc1-42f3-af75-0e660d798240.bin": {
+      "sha256": "2c322662175a61c99c9c56a22c1196bad6bbecb970ccaecbda509dd5256aa136",
+      "candidate_checks": 9,
+      "edge_queries": 129,
+      "indexed_destinations": 32
+    },
+    "c8d6f4cc-f373-413a-bde8-12f237121cde.bin": {
+      "sha256": "e1c72f641b819fdcf02a3540e7b5fe2e722ae18b7092d30fc5a3eb0491d24f53",
+      "candidate_checks": 9,
+      "edge_queries": 129,
+      "indexed_destinations": 32
+    },
+    "ca71066f-3753-4252-ad28-c866f9f9e96b.bin": {
+      "sha256": "dc1fdf2f7f00e6b111187ee981bed3191171280c2bf7aa72089f097aa4f02ebd",
+      "candidate_checks": 9,
+      "edge_queries": 129,
+      "indexed_destinations": 32
+    },
+    "cbd7dcc2-270f-4b4c-911e-31cffe2227aa.bin": {
+      "sha256": "4f1b49a559b8eb7a3956c84f0014b93a4cc7868277ca57fff8b2e9cae8ea00c5",
+      "candidate_checks": 9,
+      "edge_queries": 129,
+      "indexed_destinations": 32
+    },
+    "cc8a3289-b037-4a4d-a613-ff4c7b31e274.bin": {
+      "sha256": "0873678ca723a7e2c8238a3efb82040efe0713c25a39f99645dc106e5d49f270",
+      "candidate_checks": 9,
+      "edge_queries": 129,
+      "indexed_destinations": 31
+    },
+    "ce1fc526-0925-417b-b47c-112d65940655.bin": {
+      "sha256": "69b58973702e417aceb3c40d071e32d75c6169d47cf05f04f5c6000aaa9ff11c",
+      "candidate_checks": 9,
+      "edge_queries": 129,
+      "indexed_destinations": 29
+    },
+    "d9c5bdd4-2291-47f3-965a-b693dec29488.bin": {
+      "sha256": "56c83d9bf2c265aa4430656c3362b48c0d2a0bd2e2f1139acb097bddfb509a61",
+      "candidate_checks": 9,
+      "edge_queries": 128,
+      "indexed_destinations": 30
+    },
+    "e3aee33d-ba43-44c0-967e-c65b11578881.bin": {
+      "sha256": "da3ffd4e37752579d9614009aa0a309d0a98592edddb002e1c16b3c035c2cec9",
+      "candidate_checks": 9,
+      "edge_queries": 127,
+      "indexed_destinations": 28
+    },
+    "ea6394aa-fa77-402c-bdf1-59dbc7bca52d.bin": {
+      "sha256": "b3e37b3b5573084cb202b120d3deac29234846a5b01b8a5ec55601cf7fda6d31",
+      "candidate_checks": 9,
+      "edge_queries": 129,
+      "indexed_destinations": 32
+    },
+    "f1d65d50-9413-4aae-b83e-5e71cc56241b.bin": {
+      "sha256": "1909fd15c2e5c4965e2016437445da334d973cb757c692cdbd54aa455bed99b8",
+      "candidate_checks": 9,
+      "edge_queries": 129,
+      "indexed_destinations": 32
+    },
+    "f48edb60-d041-4610-9661-d9264cd0c1b9.bin": {
+      "sha256": "cba6a49e720b38d52fd213c131b08c644a3ef988c31e45b28a18bd5abdd3e1a9",
+      "candidate_checks": 9,
+      "edge_queries": 129,
+      "indexed_destinations": 30
+    },
+    "f4b06e35-cea6-4550-9944-257e515c2e12.bin": {
+      "sha256": "b73a473c16b93e1feea263f4dbda005883120febf917bd161c9fb196be7a31c5",
+      "candidate_checks": 9,
+      "edge_queries": 129,
+      "indexed_destinations": 32
+    },
+    "f98d558b-2c7b-4aca-beaf-3abfb08ec582.bin": {
+      "sha256": "6e7adb757ba5809bd03d1763af689d343c0adda7b5256bf45c352884b82307de",
+      "candidate_checks": 9,
+      "edge_queries": 129,
+      "indexed_destinations": 32
+    },
+    "fba415b5-d181-43e0-b373-df7afc14dc6c.bin": {
+      "sha256": "4fb00a660100f6c5e8d21051c7a09e232d646cdc1ee49c53ab020295fde12330",
+      "candidate_checks": 9,
+      "edge_queries": 128,
+      "indexed_destinations": 31
+    }
+  },
+  "comparison": {
+    "candidate_checks": 296,
+    "edge_queries": 4136,
+    "indexed_destinations": 1010
+  },
+  "fixtures": [
+    "candidate address bounds",
+    "attached native branch profile trees",
+    "runtime allocation and byte movement"
+  ]
+}

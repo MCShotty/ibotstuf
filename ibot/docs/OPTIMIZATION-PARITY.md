@@ -5520,7 +5520,7 @@ in parallel. The first case-insensitive name match with a frequency
 entry supplies the override. The default frequency vector is empty.
 
 The caller passes the attached profile and the selected 32-bit frequency
-through the native `Translator` vtable. The constructor increments the
+through the native `Translator` vtable. The translator increments the
 profile owner's reference count and stores the profile and frequency in
 the translation input. All 160 handoffs matched, using records from all
 32 shipped profiles. The fixtures supply settings and a prepared
@@ -5528,11 +5528,27 @@ translator object. The branch maps and range records come from Intel's
 native attachment routines.
 [Translation handoff receipt](../evidence/intel-1.0.10072.1125/package-translation-handoff.json)
 
+## Reconstruction 277 · Function discovery and exact edge counts
+
+With an attached profile, the translator lazily indexes the incoming
+branch destinations. A candidate reaches decoding when that index has
+an address within its closed address interval. An empty profile skips
+the candidate. With no profile, this gate admits it. The index uses the
+destination keys, so an edge with a stored Count of zero still contributes
+its destination.
+
+The outgoing edge query requires exact source and target matches and
+returns the stored 64-bit Count. A missing edge returns zero. Its
+translator caller uses the count when populating a successor record.
+The original discovery gate and query matched 296 candidate decisions
+and 4,136 edge lookups, including shipped branch records, zero and
+unknown counts, and both candidate boundaries.
+[Profile discovery and count receipt](../evidence/intel-1.0.10072.1125/package-profile-queries.json)
+
 ## Rebuild order
 
-1. **Verify graph profile inputs.** Trace where the translator applies
-   the selected frequency and associates branch and range records with
-   discovered functions and blocks.
+1. **Verify graph profile inputs.** Trace the selected frequency and
+   range counts into the native function and block profile builders.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
