@@ -139,20 +139,24 @@ class FunctionOrderOptionsProbe(FunctionEmissionOrderProbe):
 
     def function_order(self, rows, deferred, mode):
         self.cursor, self.allocations = HEAP, {}
-        self.ranked, self.node_count, self.observed = None, 0, None
         functions = self.seed_functions(rows)
+        placement = self.place_prepared_functions(functions, deferred, mode)
+        assert not self.allocations
+        return functions, placement
+
+    def place_prepared_functions(self, functions, deferred, mode, *, instruction_limit=900_000):
+        self.ranked, self.node_count, self.observed = None, 0, None
         for name, pointer in functions.items():
             self.put(pointer + 0xF9, "B", name in deferred)
         self.put(PASS + 0x10, "3Q", 0, 0, 0)
         self.put(CONTEXT + 0x424, "B", 0)
         self.put(FUNCTION_MODE, "B", mode)
         self.run_span(FUNCTION_WORKER, APPLIED, ((UC_X86_REG_RSP, SP - 8), (UC_X86_REG_RCX, PASS), (UC_X86_REG_RDX, 0),
-                                               (UC_X86_REG_R8, CONTEXT)), instruction_limit=900_000)
-        assert not self.allocations and self.get(CONTEXT + 0x424, "B") == (1,)
+                                               (UC_X86_REG_R8, CONTEXT)), instruction_limit=instruction_limit)
+        assert self.get(CONTEXT + 0x424, "B") == (1,)
         indices = {name: self.get(ptr + 0x290, "I")[0] for name, ptr in functions.items()}
-        placement = FunctionPlacement({name: None if index == INVALID_INDEX else index for name, index in indices.items()},
-                                      *self.observed)
-        return functions, placement
+        return FunctionPlacement({name: None if index == INVALID_INDEX else index for name, index in indices.items()},
+                                 *self.observed)
 
 
 def compare(image):

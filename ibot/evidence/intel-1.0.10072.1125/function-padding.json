@@ -1,0 +1,277 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "register_function_padding_option": {
+      "start_rva": 2275437,
+      "end_rva": 2275493,
+      "sha256": "4f48c20dd1ea85f0bae1bcdeaa3dd80de3908432ed3d7b9e8acf3609a2f93e8b",
+      "instructions": 8
+    },
+    "parse_and_match_function_padding": {
+      "start_rva": 8266720,
+      "end_rva": 8268615,
+      "sha256": "6473b2ea1a954c1e656d0f24c101d71df3bfeba9e93818c10c0104bec6518f76",
+      "instructions": 476
+    },
+    "anchor_and_match_all_function_names": {
+      "start_rva": 2737168,
+      "end_rva": 2737834,
+      "sha256": "39c8ba9a090cbc3ca5cca2ec2b23ada17bbe854ee676bf94bcb8e1f5b8eae134",
+      "instructions": 161
+    },
+    "select_positive_padding_before_count": {
+      "start_rva": 3691414,
+      "end_rva": 3691503,
+      "sha256": "3c4790966cb6d794ce828ea12f97e8e19ffa29cb01658d1b05073fabc49bbde2",
+      "instructions": 25
+    },
+    "construct_execute_and_release_regex": {
+      "start_rva": 5755888,
+      "end_rva": 5756857,
+      "sha256": "f5f4b3c67ea8f99bc2e9506b9da6908f1adb8c0fe7096d4aed235c8184918d0d",
+      "instructions": 299
+    }
+  },
+  "support_sha256": {
+    "0x360f0": "7999fbe69565588855810ae233a29ed12bef458e4ef7f32a43970a9a6e0f30a4",
+    "0x273fc0": "b44e7af27940526ccf59642e8eb2d976bd0e660c804d985624364c006a88ddd6",
+    "0x283ad0": "a365bd4dc860e27f43753a855cc735af0aff5e12d69c2f37786d1e2720af0209",
+    "0x2c0000": "f97dc6e636ed20ca61ad8d202ec3a6734276331c0d5a5a3285ca3502ae687f76",
+    "0x273cd0": "72474e2505f206264d6718085de1517f94a6cff3d17d748a4aab72fecbd2d613",
+    "0x3b8020": "15387bb810b5d57bd4ba165b6422d96f086407f1345bd9e1f105c917e55c2448",
+    "0x3bab10": "95daa3808728ed13163a8a5a044dff4472916c65275f2b7c1e720b6a2eff2d3f",
+    "0xbb3940": "2175d19da75120cd2318e44b4bc72ff3d1299f1ac0b818a64e5b70f7df087fee",
+    "0x16f86e4": "9579953d85d5ff348e9071bb8200c9e64c35c9ab17446a56d8e13ed590d2271d",
+    "0x16fcd6c": "76643dbaad189e822f2038d829e9905e27382589dcc8366e3fe3c1917ce7dc3c",
+    "0x1706344": "a201faf3267e6c86a653ec7213989ec31ca0cd081e840110b9923911599ddf84",
+    "0x1709670": "bacda5bc4519d9ff897b45dea05554328b7fe3e35d1aedd3e78e009bf965bbab",
+    "0x17099e0": "5911afbb27ba87d969a838676ab1a995d40d0727bc212a5beb15473f904a5d7d",
+    "0x170e7a0": "883b4ecb02ae0b642ae0ae8beac4983c725985b9bfe4c910792d3d2b8d2bdeb4",
+    "0x172c660": "bb25b7df06bab2dbc8b2d54fb1df15e7b5cb1e9edcb553b06a82dde63998f27d",
+    "0x172d450": "ae61400b86201d066e8687bf6098c52c19c6f98c364006aa2185fa5277b65608",
+    "0x1e61b50": "a93c7c98d458d35221491eb8eb00bbc996b934686824f8c42b215ad31ccde819",
+    "0x1ec5b18": "5241cd51e054e954e3e1376339b40b0f8bdb9c6f5ffe1d118efe269ebcca0c95",
+    "0x1eda734": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+    "0x1ee1bb4": "21d9baf31f40b03adce05624db20ce1dcdbe253e5700128a1c1a748df824a3a5",
+    "0x1ee2ee0": "33b67cb5385ceddad93d0ee960679041613bed34b8b4a5e6362fe7539ba2d3ce",
+    "0x1ef8900": "374df0b218bc89656c0f47b5001dcf4ffa6ebfbb2aa93141d810fa94147cf278",
+    "0x1f4d920": "4cac17b27b4ba544cd22e58cfa04cd1807d47a1a24838cb478c2067e18d25112"
+  },
+  "components": [
+    "function-order-options.json",
+    "function-emission-order.json"
+  ],
+  "synthetic_inputs": [
+    "option strings and function symbol names",
+    "initialized cache and CRT locale state",
+    "runtime allocation, character length and byte copying"
+  ],
+  "comparison_scope": "The fixture expressions use syntax shared by Intel's POSIX regex engine and Python re.",
+  "comparison": {
+    "totals": {
+      "runs": 20,
+      "buffered_sorts": 4,
+      "regex_patterns": 72,
+      "function_checks": 264,
+      "primary_symbol_cases": 10,
+      "nonzero_amounts": 164,
+      "deferred_padded": 23,
+      "writer_records": 221,
+      "invalid_values": 3
+    },
+    "result_sha256": "cda51aabf80f180f50360146b461316c71bf4dbf090604deb197f036f2646432",
+    "examples": [
+      {
+        "options": [],
+        "lookup": [
+          0,
+          0,
+          0
+        ],
+        "order": [
+          5368713344,
+          5368713472,
+          5368713216
+        ]
+      },
+      {
+        "options": [
+          "skip this",
+          "hot:0",
+          "cold:12suffix",
+          "cold: +14",
+          "other:-1",
+          "base:0x20",
+          "suffix:3:1"
+        ],
+        "lookup": [
+          0,
+          14,
+          18446744073709551615,
+          0,
+          3,
+          0
+        ],
+        "order": [
+          5368713472,
+          5368713344,
+          5368713728,
+          5368713216,
+          5368713856,
+          5368713600
+        ]
+      },
+      {
+        "options": [
+          ".*_skip:0",
+          "load[0-9]+:16",
+          "load.*:12",
+          "exact|tail:8",
+          "[unclosed:123",
+          ":0"
+        ],
+        "lookup": [
+          12,
+          0,
+          0,
+          8,
+          8,
+          12,
+          0,
+          0
+        ],
+        "order": [
+          5368713216,
+          5368713728,
+          5368713856,
+          5368713600,
+          5368713344,
+          5368713472,
+          5368713984,
+          5368714112
+        ]
+      },
+      {
+        "options": [
+          "(ab|cd){2,4}:35",
+          "long_name_for_padding.*:20",
+          "early:18446744073709551615",
+          "ok:0000000000000000000002"
+        ],
+        "lookup": [
+          35,
+          35,
+          0,
+          20,
+          18446744073709551615,
+          2
+        ],
+        "order": [
+          5368713600,
+          5368713344,
+          5368713216,
+          5368713472,
+          5368713728,
+          5368713856
+        ]
+      },
+      {
+        "options": [
+          "hot[0-9]+:9",
+          "w.*:4",
+          "w.*_skip:0"
+        ],
+        "lookup": [
+          9,
+          4,
+          0,
+          9,
+          4,
+          0,
+          9,
+          4,
+          0,
+          9,
+          4,
+          0,
+          9,
+          4,
+          0,
+          9,
+          4,
+          0,
+          9,
+          4,
+          0,
+          9,
+          4,
+          0,
+          9,
+          4,
+          0,
+          9,
+          4,
+          0,
+          9,
+          4,
+          0,
+          9,
+          4,
+          0,
+          9,
+          4,
+          0,
+          9,
+          4,
+          0,
+          9
+        ],
+        "order": [
+          5368713216,
+          5368713984,
+          5368714368,
+          5368715136,
+          5368716672,
+          5368717952,
+          5368718336,
+          5368718592,
+          5368713344,
+          5368713600,
+          5368714880,
+          5368715904,
+          5368716800,
+          5368717184,
+          5368718208,
+          5368713728,
+          5368714112,
+          5368715264,
+          5368715648,
+          5368716288,
+          5368714496,
+          5368714752,
+          5368716032,
+          5368716416,
+          5368717056,
+          5368717440,
+          5368717568,
+          5368717824,
+          5368714240,
+          5368718080,
+          5368713472,
+          5368715008,
+          5368715392,
+          5368715776,
+          5368716544,
+          5368717696,
+          5368718464,
+          5368713856,
+          5368714624,
+          5368717312,
+          5368715520,
+          5368716160,
+          5368716928
+        ]
+      }
+    ]
+  }
+}

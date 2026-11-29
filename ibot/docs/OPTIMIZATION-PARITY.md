@@ -6966,10 +6966,27 @@ resolution and placement. Checkpoint 362 restored all 359 Intel
 receipts and eight chapter hashes.
 [Explicit function order receipt](../evidence/intel-1.0.10072.1125/user-function-order.json)
 
+## Reconstruction 364 · Function-padding order
+
+The `pad-funcs` worker splits each setting at the first colon and
+parses an unsigned decimal amount. A later entry for the same pattern
+replaces its value. Intel checks the cached patterns in lexical order,
+using its POSIX regex engine with `^` and `$` added to each pattern.
+The first match wins, including a zero amount, and both symbol names
+and aliases can match.
+
+Execution-count sorting moves a function with a nonzero match ahead
+of ordinary functions. Within that group it still ranks by execution
+count. The omission flag takes precedence. The original parser and
+regex engine reproduced 264 function lookups and three malformed-value
+branches. All 221 writer records matched across 20 layouts, including
+four buffered sorts.
+[Function-padding receipt](../evidence/intel-1.0.10072.1125/function-padding.json)
+
 ## Rebuild order
 
-1. **Verify function order options.** Recover `pad-funcs` parsing,
-   matching, and its placement effects.
+1. **Connect the user-order reader.** Compare how the original reads
+   function names from a stream and hands them to native placement.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

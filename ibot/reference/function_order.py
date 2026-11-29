@@ -438,17 +438,19 @@ def assign_function_indices(graph: CallGraph, clusters: Sequence[FunctionCluster
     return FunctionPlacement(indices, tuple(offsets), offset, index)
 
 
-def execution_count_placement(functions: Sequence[ProfiledFunction], deferred: Collection[int]) -> tuple[
+def execution_count_placement(functions: Sequence[ProfiledFunction], deferred: Collection[int],
+                              padded: Collection[int] = ()) -> tuple[
     tuple[int, ...], FunctionPlacement
 ]:
-    """Rank ordinary functions by known count and retain address order for deferred ties."""
+    """Rank padded functions before ordinary functions and keep deferred functions last."""
     def rank(function):
         count = function.count
         if function.address in deferred:
-            return 1, 0, 0, function.address
+            return 1, 0, 0, 0, function.address
+        unpadded = int(function.address not in padded)
         if count is None or count == UNKNOWN_COUNT:
-            return 0, 1, 0, function.address
-        return 0, 0, -count, function.address
+            return 0, unpadded, 1, 0, function.address
+        return 0, unpadded, 0, -count, function.address
 
     ordered = sorted(functions, key=rank)
     assigned = {}
@@ -458,6 +460,38 @@ def execution_count_placement(functions: Sequence[ProfiledFunction], deferred: C
     updated = tuple(function._replace(index=assigned.get(function.address, function.index)) for function in functions)
     placement = assign_function_indices(CallGraph((), (), (), ()), (), (), updated)
     return tuple(function.address for function in ordered), placement
+
+
+def parse_function_padding(specifications: Iterable[bytes]) -> dict[bytes, int]:
+    """Parse Intel's decimal padding values under their regex names."""
+    parsed = {}
+    for specification in specifications:
+        pattern, separator, amount = specification.partition(b":")
+        if not separator:
+            continue
+        amount = amount.lstrip(b" \t\r\n\v\f")
+        negative = amount.startswith(b"-")
+        if amount.startswith((b"-", b"+")):
+            amount = amount[1:]
+        digits = 0
+        while digits < len(amount) and 48 <= amount[digits] <= 57:
+            digits += 1
+        if not digits:
+            raise ValueError("missing padding amount")
+        significant = amount[:digits].lstrip(b"0")
+        if len(significant) > 20 or (value := int(significant or b"0")) > UNKNOWN_COUNT:
+            raise OverflowError("padding amount exceeds uint64")
+        parsed[pattern] = (-value if negative else value) & UNKNOWN_COUNT
+    return parsed
+
+
+def function_padding(options: Mapping[bytes, int], names: Sequence[bytes], matches: Callable[[bytes, bytes], bool]) -> int:
+    """Return the first padding value whose anchored pattern matches any function name."""
+    for pattern, amount in sorted(options.items()):
+        expression = b"^" + pattern + b"$"
+        if any(matches(expression, name) for name in names):
+            return amount
+    return 0
 
 
 LTO_MARKERS = (b".__uniq.", b".lto_priv.", b".constprop.", b".llvm.")
