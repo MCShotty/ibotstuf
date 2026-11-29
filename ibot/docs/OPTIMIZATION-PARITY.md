@@ -6028,10 +6028,26 @@ flags. `DoSpecFilter` defaults to off. `DoFilterUnSafe` defaults to on and
 consumes the flag in the next stage.
 [Function boundary reconciliation receipt](../evidence/intel-1.0.10072.1125/function-boundary-reconciliation.json)
 
+## Reconstruction 306 · Remove functions flagged by boundary reconciliation
+
+After the Count filter and boundary reconciliation, the default-on
+`DoFilterUnSafe` pass queues every decoded function with a nonzero
+exclusion flag. It destroys each queued graph and removes its start from
+the surviving index. `DebugFunctionDiscovery` passes reason 13 and the
+reconciled extent to the debug worker for each queued function.
+
+The original pipeline matched 144 decisions in 24 runs and removed 26
+functions during this pass. A decoded function restored to an exact
+exception extent survived when `DoSpecFilter` was off. Enabling that
+option flagged the same size discrepancy and removed that function
+with `DoFilterUnSafe` on. The replay supplies the exception-derived
+index and starts the debug worker with an empty address index.
+[Unsafe function filter receipt](../evidence/intel-1.0.10072.1125/unsafe-function-filter.json)
+
 ## Rebuild order
 
-1. **Verify retained-function preparation.** Run the unsafe-function filter
-   on the reconciled index and follow the retained functions into image preparation.
+1. **Verify retained-function preparation.** Trace the optional speculative
+   filter and the following checks before image preparation.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
