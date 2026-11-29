@@ -80,10 +80,14 @@ class ReorderDataCountProbe(MapAdderAnnotationProbe):
         self.put(TABLE + 8 * (digest & 7), "Q", ENTRIES)
         self.put(TABLE + 72 + 4 * (digest & 7), "I", digest)
 
-    def data_objects(self, leaf):
+    def data_vtables(self):
         tables = self.reserve(0x30)
         self.put(tables + 8, "2Q", VIRTUAL_METHODS, VIRTUAL_METHODS + 4)
         self.put(tables + 0x20, "2Q", VIRTUAL_METHODS + 4, VIRTUAL_METHODS)
+        return tables, tables + 0x18
+
+    def data_objects(self, leaf):
+        plain_table, jump_table = self.data_vtables()
         read_only, = self.get(leaf + 0x28, "Q")
         alias, unwind = self.reserve(0x50), self.reserve(0x50)
         for section, name in ((alias, b".rdata"), (unwind, b".pdata")):
@@ -96,7 +100,7 @@ class ReorderDataCountProbe(MapAdderAnnotationProbe):
             ("jump", "root", alias, True), ("nested_jump", "leaf", read_only, True),
             ("jump_child", "jump", alias, False), ("other", None, unwind, False),
         ):
-            self.put(objects[name], "2Q", tables + (0x18 if jump else 0), objects.get(parent, 0))
+            self.put(objects[name], "2Q", jump_table if jump else plain_table, objects.get(parent, 0))
             self.put(objects[name] + 0x28, "Q", section)
         return objects
 

@@ -62,11 +62,13 @@ class MapAdderAnnotationProbe(MapAdderRecordProbe):
         cleanup_sentinel = self.seed_pointer_table(cleanup)
         return allocator, cleanup, cleanup_sentinel, arena
 
-    def seed_pointer_table(self, table):
-        sentinel, buckets = self.reserve(24), self.reserve(0x100)
-        self.put(table, "f4x7Q", 1.0, sentinel, 0, buckets, buckets + 0x100, buckets + 0x100, 15, 16)
+    def seed_pointer_table(self, table, bucket_count=16):
+        bucket_bytes = 16 * bucket_count
+        sentinel, buckets = self.reserve(24), self.reserve(bucket_bytes)
+        end = buckets + bucket_bytes
+        self.put(table, "f4x7Q", 1.0, sentinel, 0, buckets, end, end, bucket_count - 1, bucket_count)
         self.put(sentinel, "2Q", sentinel, sentinel)
-        self.put(buckets, "32Q", *(sentinel for _ in range(32)))
+        self.put(buckets, f"{2 * bucket_count}Q", *([sentinel] * (2 * bucket_count)))
         return sentinel
 
     def registered(self, cleanup, sentinel):

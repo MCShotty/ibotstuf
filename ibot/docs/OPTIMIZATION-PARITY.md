@@ -5124,6 +5124,23 @@ widths in either mode. Enabling the option after a LEA has been profiled
 leaves its existing annotation in place and adds no new record.
 [LEA filtering receipt](../evidence/intel-1.0.10072.1125/map-adder-lea.json)
 
+## Reconstruction 253 · Count-based data ranking
+
+The default `reorder-data-algo` is `count`. Intel enumerates atomic
+objects and top-level jump tables through the original section iterator.
+The section filter compares descriptor fields as well as the name.
+Separate descriptors with identical fields match. Changing an examined
+flag field is enough to exclude a same-name descriptor.
+
+Intel ranks positive counts by descending binary64 count per byte,
+then ascending object size and source address. Objects with a zero or
+missing count have their recorded size set to eight and follow the
+hot prefix. A positive count on a zero-byte descriptor ranks first
+in the tested cases. The original worker matched all 1,648 rows in
+72 replays, including 16 orders long enough to exercise partitioning.
+This checkpoint ends at the ranked list and its hot prefix boundary.
+[Count-based data ranking receipt](../evidence/intel-1.0.10072.1125/reorder-data-rank.json)
+
 ## Rebuild order
 
 1. **Recover remaining dispatcher behavior.** Follow both data-ordering
