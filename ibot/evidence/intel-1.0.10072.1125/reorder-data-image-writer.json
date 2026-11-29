@@ -1,0 +1,529 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "dispatcher_and_writer_with_startup_profile": {
+      "start_rva": 1616883,
+      "end_rva": 1617026,
+      "sha256": "a57131b32f2c5e615deb34c2f0c9a69f1e3a9e1708229b8776a67ce282e8d924",
+      "instructions": 29
+    },
+    "dispatcher_and_writer_after_profile_update": {
+      "start_rva": 1628920,
+      "end_rva": 1629018,
+      "sha256": "98f6fa4b71c44cbc6b8086eb8c91fcd17f8b46f23b4b851e1c9a977db58d6bb8",
+      "instructions": 18
+    },
+    "reserve_address_space_for_reordered_section": {
+      "start_rva": 1373200,
+      "end_rva": 1373958,
+      "sha256": "a5c91c0fa6de6f5c40da046c1390a24800148dfa56a6b032922fa20b4cffa759",
+      "instructions": 174
+    },
+    "find_section_by_internal_name": {
+      "start_rva": 1323120,
+      "end_rva": 1323696,
+      "sha256": "29d5f8e854d9662867641b262c1f48577f9332ee839ecf6773e3a70c36be489d",
+      "instructions": 168
+    },
+    "append_reordered_section_to_image_buffer": {
+      "start_rva": 1402584,
+      "end_rva": 1403309,
+      "sha256": "740b599d4e6501f5718e701c7efef8abbd9de175633790845bc8986eb2925d30",
+      "instructions": 148
+    },
+    "append_and_page_pad_buffer": {
+      "start_rva": 891952,
+      "end_rva": 893152,
+      "sha256": "096f70999888ea96d3d7fd917f954eefd5bea8dfb15b0192e6da947533be83fe",
+      "instructions": 333
+    },
+    "construct_section_query_string": {
+      "start_rva": 2893792,
+      "end_rva": 2894317,
+      "sha256": "bb61764ba18e8c777f9e64a88f0d81f600f40253ab7957e0f1d233c96492f064",
+      "instructions": 131
+    },
+    "copy_section_query_string": {
+      "start_rva": 2571472,
+      "end_rva": 2571650,
+      "sha256": "7460798f4a19be7aa393fa5828906af1cea277600743446105f838a5527c3bfe",
+      "instructions": 45
+    },
+    "reduce_memory_default": {
+      "start_rva": 422291,
+      "end_rva": 422568,
+      "sha256": "9c57ee88863e27acdfec496cfeee9a0a24b4a84bbfa9e0c2b7850f6e3887fe24",
+      "instructions": 55
+    }
+  },
+  "reduce_memory_default": true,
+  "fixtures": [
+    "context from native MAPAdder and ReorderData",
+    "rewriter address cursor and initially empty or occupied output buffer",
+    "GetSystemInfo and C runtime memory services"
+  ],
+  "comparison": {
+    "cases": 96,
+    "image_buffer_bytes": 221924,
+    "section_bytes": 1080,
+    "grown_buffers": 18,
+    "witnesses": [
+      {
+        "layout": [
+          0,
+          0,
+          null,
+          0,
+          0
+        ],
+        "start": 8388608,
+        "existing_prefix_bytes": 0,
+        "data_gate": 0,
+        "split": true,
+        "hot_section_used": false,
+        "code_cursor": 8388608,
+        "output_size": 0,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "hot_section_bytes": 0,
+        "buffer_grew": false
+      },
+      {
+        "layout": [
+          0,
+          0,
+          null,
+          0,
+          0
+        ],
+        "start": 8388608,
+        "existing_prefix_bytes": 0,
+        "data_gate": 1,
+        "split": true,
+        "hot_section_used": true,
+        "code_cursor": 8392704,
+        "output_size": 4096,
+        "output_sha256": "ef5f00834c33511349a6d07d8ea191d148fdfea47487c5ea4ec700629659153a",
+        "hot_section_bytes": 48,
+        "buffer_grew": true
+      },
+      {
+        "layout": [
+          0,
+          0,
+          null,
+          0,
+          0
+        ],
+        "start": 8392688,
+        "existing_prefix_bytes": 5,
+        "data_gate": 0,
+        "split": true,
+        "hot_section_used": false,
+        "code_cursor": 8392688,
+        "output_size": 5,
+        "output_sha256": "e5bade0e979cb8cf6e53303dae696c6631a5c82ce60386d7a602f85fb249fcc0",
+        "hot_section_bytes": 0,
+        "buffer_grew": false
+      },
+      {
+        "layout": [
+          0,
+          0,
+          null,
+          0,
+          0
+        ],
+        "start": 8392688,
+        "existing_prefix_bytes": 5,
+        "data_gate": 1,
+        "split": true,
+        "hot_section_used": true,
+        "code_cursor": 8396800,
+        "output_size": 4096,
+        "output_sha256": "cfb4f55ee5ee243822e55cb909231dc2138d19eb80153af7789cbb69ec611007",
+        "hot_section_bytes": 48,
+        "buffer_grew": true
+      },
+      {
+        "layout": [
+          0,
+          0,
+          null,
+          0,
+          0
+        ],
+        "start": 8388626,
+        "existing_prefix_bytes": 32,
+        "data_gate": 0,
+        "split": true,
+        "hot_section_used": false,
+        "code_cursor": 8388626,
+        "output_size": 32,
+        "output_sha256": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+        "hot_section_bytes": 0,
+        "buffer_grew": false
+      },
+      {
+        "layout": [
+          0,
+          0,
+          null,
+          0,
+          0
+        ],
+        "start": 8388626,
+        "existing_prefix_bytes": 32,
+        "data_gate": 1,
+        "split": true,
+        "hot_section_used": true,
+        "code_cursor": 8392704,
+        "output_size": 4096,
+        "output_sha256": "f0fc6bd46f7c756d048f83fd83046c0fe650e0868691b80eba26bd9c3bf0baf5",
+        "hot_section_bytes": 48,
+        "buffer_grew": true
+      },
+      {
+        "layout": [
+          1,
+          1,
+          null,
+          0,
+          1
+        ],
+        "start": 8388608,
+        "existing_prefix_bytes": 0,
+        "data_gate": 0,
+        "split": true,
+        "hot_section_used": false,
+        "code_cursor": 8388608,
+        "output_size": 0,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "hot_section_bytes": 0,
+        "buffer_grew": false
+      },
+      {
+        "layout": [
+          1,
+          1,
+          null,
+          0,
+          1
+        ],
+        "start": 8388608,
+        "existing_prefix_bytes": 0,
+        "data_gate": 1,
+        "split": true,
+        "hot_section_used": true,
+        "code_cursor": 8392704,
+        "output_size": 4096,
+        "output_sha256": "81819b77cf1323613c1dcd335d799a8de3d562b8a4e12eda8a4c73c5c87c9119",
+        "hot_section_bytes": 27,
+        "buffer_grew": true
+      },
+      {
+        "layout": [
+          1,
+          1,
+          null,
+          0,
+          1
+        ],
+        "start": 8392688,
+        "existing_prefix_bytes": 5,
+        "data_gate": 0,
+        "split": true,
+        "hot_section_used": false,
+        "code_cursor": 8392688,
+        "output_size": 5,
+        "output_sha256": "e5bade0e979cb8cf6e53303dae696c6631a5c82ce60386d7a602f85fb249fcc0",
+        "hot_section_bytes": 0,
+        "buffer_grew": false
+      },
+      {
+        "layout": [
+          1,
+          1,
+          null,
+          0,
+          1
+        ],
+        "start": 8392688,
+        "existing_prefix_bytes": 5,
+        "data_gate": 1,
+        "split": true,
+        "hot_section_used": true,
+        "code_cursor": 8396800,
+        "output_size": 4096,
+        "output_sha256": "c0c6717e10b72527e76053f2294f71b285c8a369a9df10fc71e86709fccda751",
+        "hot_section_bytes": 27,
+        "buffer_grew": true
+      },
+      {
+        "layout": [
+          1,
+          1,
+          null,
+          0,
+          1
+        ],
+        "start": 8388626,
+        "existing_prefix_bytes": 32,
+        "data_gate": 0,
+        "split": true,
+        "hot_section_used": false,
+        "code_cursor": 8388626,
+        "output_size": 32,
+        "output_sha256": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+        "hot_section_bytes": 0,
+        "buffer_grew": false
+      },
+      {
+        "layout": [
+          1,
+          1,
+          null,
+          0,
+          1
+        ],
+        "start": 8388626,
+        "existing_prefix_bytes": 32,
+        "data_gate": 1,
+        "split": true,
+        "hot_section_used": true,
+        "code_cursor": 8392704,
+        "output_size": 4096,
+        "output_sha256": "4e4f299ecbd31107a87764f31a7ca1d0fc86476b136653fe36281f9eacc7eccc",
+        "hot_section_bytes": 27,
+        "buffer_grew": true
+      },
+      {
+        "layout": [
+          0,
+          0,
+          null,
+          1,
+          1
+        ],
+        "start": 8388608,
+        "existing_prefix_bytes": 0,
+        "data_gate": 0,
+        "split": false,
+        "hot_section_used": false,
+        "code_cursor": 8388608,
+        "output_size": 0,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "hot_section_bytes": 0,
+        "buffer_grew": false
+      },
+      {
+        "layout": [
+          0,
+          0,
+          null,
+          1,
+          1
+        ],
+        "start": 8388608,
+        "existing_prefix_bytes": 0,
+        "data_gate": 1,
+        "split": false,
+        "hot_section_used": false,
+        "code_cursor": 8388608,
+        "output_size": 0,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "hot_section_bytes": 0,
+        "buffer_grew": false
+      },
+      {
+        "layout": [
+          0,
+          0,
+          null,
+          1,
+          1
+        ],
+        "start": 8392688,
+        "existing_prefix_bytes": 5,
+        "data_gate": 0,
+        "split": false,
+        "hot_section_used": false,
+        "code_cursor": 8392688,
+        "output_size": 5,
+        "output_sha256": "e5bade0e979cb8cf6e53303dae696c6631a5c82ce60386d7a602f85fb249fcc0",
+        "hot_section_bytes": 0,
+        "buffer_grew": false
+      },
+      {
+        "layout": [
+          0,
+          0,
+          null,
+          1,
+          1
+        ],
+        "start": 8392688,
+        "existing_prefix_bytes": 5,
+        "data_gate": 1,
+        "split": false,
+        "hot_section_used": false,
+        "code_cursor": 8392688,
+        "output_size": 5,
+        "output_sha256": "e5bade0e979cb8cf6e53303dae696c6631a5c82ce60386d7a602f85fb249fcc0",
+        "hot_section_bytes": 0,
+        "buffer_grew": false
+      },
+      {
+        "layout": [
+          0,
+          0,
+          null,
+          1,
+          1
+        ],
+        "start": 8388626,
+        "existing_prefix_bytes": 32,
+        "data_gate": 0,
+        "split": false,
+        "hot_section_used": false,
+        "code_cursor": 8388626,
+        "output_size": 32,
+        "output_sha256": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+        "hot_section_bytes": 0,
+        "buffer_grew": false
+      },
+      {
+        "layout": [
+          0,
+          0,
+          null,
+          1,
+          1
+        ],
+        "start": 8388626,
+        "existing_prefix_bytes": 32,
+        "data_gate": 1,
+        "split": false,
+        "hot_section_used": false,
+        "code_cursor": 8388626,
+        "output_size": 32,
+        "output_sha256": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+        "hot_section_bytes": 0,
+        "buffer_grew": false
+      },
+      {
+        "layout": [
+          1,
+          1,
+          "first",
+          1,
+          0
+        ],
+        "start": 8388608,
+        "existing_prefix_bytes": 0,
+        "data_gate": 0,
+        "split": true,
+        "hot_section_used": false,
+        "code_cursor": 8388608,
+        "output_size": 0,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "hot_section_bytes": 0,
+        "buffer_grew": false
+      },
+      {
+        "layout": [
+          1,
+          1,
+          "first",
+          1,
+          0
+        ],
+        "start": 8388608,
+        "existing_prefix_bytes": 0,
+        "data_gate": 1,
+        "split": true,
+        "hot_section_used": true,
+        "code_cursor": 8392704,
+        "output_size": 4096,
+        "output_sha256": "2136fff79c115c653f6abc903710ac66a6cffaaa1c5e308e46ba945821263d5f",
+        "hot_section_bytes": 15,
+        "buffer_grew": true
+      },
+      {
+        "layout": [
+          1,
+          1,
+          "first",
+          1,
+          0
+        ],
+        "start": 8392688,
+        "existing_prefix_bytes": 5,
+        "data_gate": 0,
+        "split": true,
+        "hot_section_used": false,
+        "code_cursor": 8392688,
+        "output_size": 5,
+        "output_sha256": "e5bade0e979cb8cf6e53303dae696c6631a5c82ce60386d7a602f85fb249fcc0",
+        "hot_section_bytes": 0,
+        "buffer_grew": false
+      },
+      {
+        "layout": [
+          1,
+          1,
+          "first",
+          1,
+          0
+        ],
+        "start": 8392688,
+        "existing_prefix_bytes": 5,
+        "data_gate": 1,
+        "split": true,
+        "hot_section_used": true,
+        "code_cursor": 8392704,
+        "output_size": 4096,
+        "output_sha256": "a024b24b516ed7a459cd0f6fc0820454d2618f9616344bdcd93b1f5bcd2367c2",
+        "hot_section_bytes": 15,
+        "buffer_grew": true
+      },
+      {
+        "layout": [
+          1,
+          1,
+          "first",
+          1,
+          0
+        ],
+        "start": 8388626,
+        "existing_prefix_bytes": 32,
+        "data_gate": 0,
+        "split": true,
+        "hot_section_used": false,
+        "code_cursor": 8388626,
+        "output_size": 32,
+        "output_sha256": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+        "hot_section_bytes": 0,
+        "buffer_grew": false
+      },
+      {
+        "layout": [
+          1,
+          1,
+          "first",
+          1,
+          0
+        ],
+        "start": 8388626,
+        "existing_prefix_bytes": 32,
+        "data_gate": 1,
+        "split": true,
+        "hot_section_used": true,
+        "code_cursor": 8392704,
+        "output_size": 4096,
+        "output_sha256": "93230b2da76795052d2bce43883c10efbc7af48fe0d1792c684f1ba0a6b1627f",
+        "hot_section_bytes": 15,
+        "buffer_grew": true
+      }
+    ]
+  }
+}

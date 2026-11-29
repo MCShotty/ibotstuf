@@ -5324,11 +5324,29 @@ results, an empty startup profile list, and allocation and logging
 callbacks.
 [Dispatcher sequence receipt](../evidence/intel-1.0.10072.1125/pass-sequence.json)
 
+## Reconstruction 265 · Reordered data in the image writer
+
+Both dispatch sites in the original translation routine lead to the
+same image writer. With data ordering enabled, the writer looks up the
+internal section name `.rdata.hot`. It sets the hot-data base to the
+initial address and rounds the code start after the section bytes up to
+the system page size. A later writer stage appends the actual packed
+bytes to the image buffer and zero-fills to a page boundary.
+
+The native replay uses sections produced by the two original data
+passes, including an in-place request that falls back to a split.
+It also covers the in-place case with no hot section, the data gate,
+existing output bytes, and buffer growth. All 96 cases matched,
+including 1,080 bytes of reordered data and 221,924 final buffer bytes
+with prefixes and padding. The writer stages use the default
+`ReduceBTMemorySize` setting and supplied system page sizes.
+[Data image writer receipt](../evidence/intel-1.0.10072.1125/reorder-data-image-writer.json)
+
 ## Rebuild order
 
-1. **Trace translation around the dispatcher.** Follow both original
-   callers from their profile and layout inputs through the pass sequence
-   into code, data, and metadata emission.
+1. **Trace data references into emission.** Follow moved objects through
+   the writer's symbol and fixup paths, and verify the original-section
+   reread under the alternate memory setting.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
