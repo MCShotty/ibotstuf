@@ -1,0 +1,60 @@
+{
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "serialize_function_information_table": {
+      "start_rva": 857776,
+      "end_rva": 858554,
+      "sha256": "34d2fc246b68980a59556c40ac47d01637de6be40a73c17ed05d88a67a0bfdaa",
+      "instructions": 214
+    },
+    "append_flatbuffer_name": {
+      "start_rva": 858688,
+      "end_rva": 859060,
+      "sha256": "acc3943a5e6676669e133a36c96786f6ee93f84143f4849b861d55e0a8194042",
+      "instructions": 103
+    },
+    "deserialize_function_information_table": {
+      "start_rva": 859248,
+      "end_rva": 860169,
+      "sha256": "3d188b8c1c72560866c7d1d39cbe71af39bfffcf1f9191f77f852b2bcc8aacc2",
+      "instructions": 273
+    },
+    "make_owned_name_from_flatbuffer_string": {
+      "start_rva": 658320,
+      "end_rva": 658518,
+      "sha256": "627f3f88cb00f3f600a2d2a771ce90b93b33751e7af1cf2cc44a422e0d971a4f",
+      "instructions": 61
+    }
+  },
+  "comparison": {
+    "writer_records": 32,
+    "constructed_records": 198,
+    "rejected_kinds": 36
+  },
+  "serialized_payload_sha256": "a2865a0d0c18d0aa4eb29363d64fcfa2bc5ac8603dcf4b64a055a7e8dc72e5ba",
+  "fields": {
+    "original_offset": 4,
+    "name": 6,
+    "thunk_eligible": 8,
+    "kind": 10,
+    "other_words": [
+      12,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      26,
+      28,
+      30,
+      32,
+      34
+    ]
+  },
+  "fixtures": [
+    "standalone builder and reader",
+    "full native writer records and constructed scalar controls",
+    "runtime allocation, zeroing and copying services"
+  ]
+}

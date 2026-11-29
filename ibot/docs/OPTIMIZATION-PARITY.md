@@ -6123,10 +6123,25 @@ through record creation and vector growth. It verified 48 writer calls,
 initial capacities. The index retained its record ordinals after growth.
 [Thunk function record receipt](../evidence/intel-1.0.10072.1125/thunk-function-records.json)
 
+## Reconstruction 312 · Serialize the original function metadata table
+
+The native `TranslationFunctionInformation` serializer writes the
+original offset, name, thunk byte, kind and twelve 32-bit words. The
+thunk byte occupies vtable slot 8. The default builder omits zero values,
+and the native reader restores a missing thunk byte as false. It reads a
+present nonzero thunk byte as true and accepts kind values from 0 to 8.
+
+All 32 records from the native writer round-tripped through Intel's
+serializer and reader. The replay also checked 198 constructed records,
+including short and heap-backed names, scalar defaults and 36 expected
+kind rejections. An independent FlatBuffers reader agreed on every
+serialized field.
+[Thunk function serialization receipt](../evidence/intel-1.0.10072.1125/thunk-function-serialization.json)
+
 ## Rebuild order
 
-1. **Verify retained-function preparation.** Trace function metadata
-   serialization and check the remaining image preparation stages.
+1. **Verify retained-function preparation.** Connect the native function
+   metadata vector to the finalized image metadata root.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

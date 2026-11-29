@@ -120,6 +120,12 @@ class FunctionRecordProbe(TargetDiscoveryProbe):
         return dict(initial_capacity=initial_capacity, inputs=outputs, records=rows, growths=growths)
 
 
+def fixtures():
+    candidates = tuple((start, 0) for start in (0x1400, 0x1480, 0x1500, 0x1580, 0x1600))
+    instructions = (transfer(b"\xe9", "<i", 0x1100, 0x1404, 2), transfer(b"\xe8", "<i", 0x1800, 0x1602, 6))
+    return candidates, instructions
+
+
 def audit(dll):
     data = dll.read_bytes()
     if hashlib.sha256(data).hexdigest() != REFERENCE_SHA256:
@@ -127,8 +133,7 @@ def audit(dll):
     image = pefile.PE(data=data, fast_load=True)
     ranges = observe(dll, image)
     probe = FunctionRecordProbe(image)
-    candidates = tuple((start, 0) for start in (0x1400, 0x1480, 0x1500, 0x1580, 0x1600))
-    instructions = (transfer(b"\xe9", "<i", 0x1100, 0x1404, 2), transfer(b"\xe8", "<i", 0x1800, 0x1602, 6))
+    candidates, instructions = fixtures()
     cases = [probe.replay(capacity, candidates, instructions) for capacity in (0, 1, 4, 12)]
     return dict(dll_sha256=REFERENCE_SHA256, ranges=ranges, type="TranslationFunctionInformation", cases=cases,
                 comparison=dict(writer_calls=sum(len(case["inputs"]) for case in cases),
