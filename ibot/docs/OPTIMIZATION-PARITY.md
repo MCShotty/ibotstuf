@@ -5867,6 +5867,24 @@ services. Native instructions perform all graph and profile changes
 on this path.
 [Connected profile finalizer receipt](../evidence/intel-1.0.10072.1125/profile-finalizer-pipeline.json)
 
+## Reconstruction 297 · Jump-table weights from finalized CFG edges
+
+Intel resolves the table from the last non-pseudo instruction's
+table-address annotation. A table's total adds every outgoing Count
+using 64-bit arithmetic. When `indirect-call-promotion` is at least
+2 or `jump-tables` is at least 4, Intel also walks the selected
+subtable. It resolves each label to a CFG block and adds the first
+matching edge's Miss and Count to that entry's two words. Duplicate
+labels keep separate entry slots. The `all` promotion default enables
+entry-level collection with the default `basic` jump-table setting.
+
+All 2,016 replays matched across 3,840 entry slots, plus two
+extended-coverage controls. The replay covers interior annotations,
+subtable limits, missing labels, duplicate CFG edges and unknown
+profile words. The fixtures supply the decoded branch and table
+registry.
+[Jump-table Count receipt](../evidence/intel-1.0.10072.1125/profile-jump-table-counts.json)
+
 ## Rebuild order
 
 1. **Verify graph profile inputs.** Trace the selected frequency and
