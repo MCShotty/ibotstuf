@@ -56,9 +56,10 @@ class VectorizerLatchCountProbe(VectorizerTestPlacementProbe):
         self.machine.hook_add(UC_HOOK_CODE, self.record_builder, begin=ADD_IMMEDIATE, end=ADD_IMMEDIATE)
         self.machine.hook_add(UC_HOOK_CODE, self.record_type, begin=TYPE_RESOLVED, end=TYPE_RESOLVED)
 
-    def prepare_plan_loop(self, operand, condition, taken_exit, size, step, shape, *, entry_rows=()):
+    def prepare_plan_loop(self, operand, condition, taken_exit, size, step, shape, *, entry_rows=(), exit_rows=()):
         result = VectorizerLoweringPlanProbe.prepare_plan_loop(
             self, operand, condition, taken_exit, size, step, shape, entry_rows=entry_rows, bound_register=self.bound,
+            exit_rows=exit_rows,
         )
         self.integer_type = result[1] + 0x860
         return result
@@ -88,8 +89,10 @@ class VectorizerLatchCountProbe(VectorizerTestPlacementProbe):
         if not result:
             uc.emu_stop()
 
-    def check_latch_count(self, bound, taken_exit, supply_type):
-        assert self.check_placement(False, bound, taken_exit, False)["admitted"]
+    def run_latch_scaffold(self, bound, taken_exit, supply_type):
+        self.bound = bound
+        self.load = "VMOVSSrm"
+        self.seed_arithmetic_defaults()
         self.builder_calls.clear()
         self.supply_type = supply_type
         self.counts.clear()
@@ -97,10 +100,23 @@ class VectorizerLatchCountProbe(VectorizerTestPlacementProbe):
         self.predicates.clear()
         self.differences = []
         self.machine.ctl_flush_tb()
-        function, _, original, _ = self.run_scaffold(
+        return self.run_scaffold(
             "invariant_register", 4 if taken_exit else 5, taken_exit, 2, 1,
             entry_rows=(self.row("MOV64rr", 0x108, bound, "RDX"),),
         )
+
+    def finish_latch_scaffold(self):
+        assert self.machine.reg_read(UC_X86_REG_RIP) == MATERIALIZE
+        self.continue_materialization = True
+        self.native_requests = []
+        self.machine.ctl_flush_tb()
+        self.machine.emu_start(MATERIALIZE, SCAFFOLD_RETURN, count=1_000_000)
+        self.continue_materialization = False
+        assert self.machine.reg_read(UC_X86_REG_RIP) == SCAFFOLD_RETURN and not self.locked
+
+    def check_latch_count(self, bound, taken_exit, supply_type):
+        assert self.check_placement(False, bound, taken_exit, False)["admitted"]
+        function, _, original, _ = self.run_latch_scaffold(bound, taken_exit, supply_type)
         backedges = "add", (MASK64, ("register", bound))
         assert self.counts == self.derived == [backedges] and self.predicates == [33]
         assert len(self.builder_calls) == 2 and not self.lookup_pending
@@ -122,12 +138,7 @@ class VectorizerLatchCountProbe(VectorizerTestPlacementProbe):
         assert self.machine.reg_read(UC_X86_REG_RIP) == MATERIALIZE
         value, setup = self.materialization
         assert self.get(value + 0x114, "I") == (trip,)
-        self.continue_materialization = True
-        self.native_requests = []
-        self.machine.ctl_flush_tb()
-        self.machine.emu_start(MATERIALIZE, SCAFFOLD_RETURN, count=1_000_000)
-        self.continue_materialization = False
-        assert self.machine.reg_read(UC_X86_REG_RIP) == SCAFFOLD_RETURN and not self.locked
+        self.finish_latch_scaffold()
         blocks = self.pointer_vector(function + 0x3E0)
         assert blocks[:4] == original and len(blocks) == 8 and blocks[6] == setup
         cached, = self.get(self.recipe + 0x28, "Q")

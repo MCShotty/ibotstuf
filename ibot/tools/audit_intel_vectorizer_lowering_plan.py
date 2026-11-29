@@ -112,19 +112,25 @@ class VectorizerLoweringPlanProbe(VectorizerLoweringCountProbe):
         elif shape == "two_latches":
             edges, head, latch, update_at = ((1,), (3, 2), (1,), (1, 4), ()), 1, 3, 1
         else:
-            final = (size + 1, 1) if taken_exit else (1, size + 1)
-            edges = ((1,), *((i + 1,) for i in range(1, size)), final, ())
-            head, latch, update_at = 1, size, size
+            entry = ((1,),) if shape == "entry_predecessor" else ()
+            head, latch = 1 + len(entry), size + len(entry)
+            final = (latch + 1, head) if taken_exit else (head, latch + 1)
+            edges = (*entry, (head,), *((i + 1,) for i in range(head, latch)), final, ())
+            update_at = latch
         incoming = tuple(tuple(i for i, targets in enumerate(edges) if dst in targets) for dst in range(len(edges)))
         function, blocks, module, context, compiler_state = self.prepare_decoded_blocks(edges, incoming, ((),) * len(edges))
         constants, _ = self.seed_constants(module, context, compiler_state, (step, 4, 16, condition or 0))
         rax = (REGISTER, self.register_ids["RAX"])
         bodies = [[] for _ in blocks]
-        bodies[0].append(self.row("XOR64rr", 0x100, "RAX", "RAX", "RAX"))
-        bodies[0].extend(entry_rows)
+        preheader = int(shape == "entry_predecessor")
+        if preheader:
+            label, = self.get(blocks[preheader] + 0x70, "Q")
+            bodies[0].append(Row("JMP_1", 0xFC, ((SYMBOL, self.symbolic_reference(label, 0)),)))
+        bodies[preheader].append(self.row("XOR64rr", 0x100, "RAX", "RAX", "RAX"))
+        bodies[preheader].extend(entry_rows)
         if operand == "invariant_load":
             load = self.encode(Address("R15"), False, 64, 0x110, {})
-            bodies[0].append(load._replace(operands=((REGISTER, self.register_ids[bound_register]), *load.operands[1:])))
+            bodies[preheader].append(load._replace(operands=((REGISTER, self.register_ids[bound_register]), *load.operands[1:])))
         bodies[head].extend(self.uses_of_counter("load_index"))
         bodies[update_at].append(Row("ADD64ri8", 0x200, (rax, rax, (IMMEDIATE, step & MASK64))))
         if operand == "literal":

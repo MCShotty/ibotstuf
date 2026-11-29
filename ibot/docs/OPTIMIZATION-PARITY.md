@@ -4620,11 +4620,34 @@ width comparison, rounding, and the scalar remainder test. It emitted
 the indexed packed load. The type injection is limited to these controls.
 [Vectorizer latch count type receipt](../evidence/intel-1.0.10072.1125/vectorizer-latch-count-types.json)
 
+## Reconstruction 223 · Preheader saves and emitted loop paths
+
+The spill planner checks the incoming edges of the preheader's save
+interval. With no predecessor, the replay skipped the saves and emitted
+restores on both exits from the generated region. A separate entry block
+feeding the preheader enabled one set of five pushes. The direct exit
+and scalar continuation each restored the same registers in reverse
+order. All four fixtures with that entry block balanced the stack along
+every CFG path after native branch repair.
+
+The original emitter encoded the four balanced graphs. Thirty-six
+execution checks covered the width guard, exact multiples of eight, and
+scalar remainders. Every run returned the expected counter and loaded
+the expected byte ranges. The emulator supplied the semantics of the
+single packed-load instruction. A separate x86 host check ran one
+scalar and packed pair at seven bounds, with the input ending at a
+guard page. All fourteen executions returned the expected counter.
+
+The generated graphs use checkpoint 222's explicit type control and
+the per-loop lowering entry.
+[Vectorizer preheader saves receipt](../evidence/intel-1.0.10072.1125/vectorizer-preheader-saves.json)
+
 ## Rebuild order
 
-1. **Trace native vectorization through lowering.** Follow the original
-   vectorizer from function and loop selection through the generated
-   graph, register rewrite, and branch repair.
+1. **Connect the forward vectorizer's selection and lowering.** Replay
+   the original caller for a selected function and resolve virtual
+   count typing in its runtime context. Compare the generated code
+   with the observed per-loop recipes.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
