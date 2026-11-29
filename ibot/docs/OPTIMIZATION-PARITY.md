@@ -5206,10 +5206,25 @@ discarded jump-table relocations, and layouts with no selected objects.
 The fixtures supply a COFF MC context and its address-zero section.
 [Empty relocation receipt](../evidence/intel-1.0.10072.1125/reorder-data-zero-relocation.json)
 
+## Reconstruction 258 · Movement restrictions before ranking
+
+For ordinary symbols, an object's end must fall strictly inside the
+next object's extent for the scan to mark both immovable. The replay
+distinguishes that crossing from adjacent objects and full containment.
+Neighbor selection uses the filtered section iterator. The pass also
+reports immovable objects whose flags were set before the scan.
+
+Names beginning with `PG.` enter a separate prefix comparison. In the
+zeroed-frame fixtures, the first comparison string contains the supplied
+assembler prefix. Later comparisons can append that prefix again to the
+temporary string. The receipt records each comparison and the resulting
+flags. All 104 replays matched, clearing 80 movement flags.
+[Data movement restriction receipt](../evidence/intel-1.0.10072.1125/reorder-data-movement.json)
+
 ## Rebuild order
 
 1. **Recover remaining dispatcher behavior.** Check the data-ordering
-   driver's movement restrictions, section selection, and handoff.
+   driver's section selection and handoff to the writer.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
