@@ -19,6 +19,13 @@ class BlockClustering(NamedTuple):
     clusters: tuple[tuple[int, ...], ...]
 
 
+class CacheBlockLayout(NamedTuple):
+    densities: tuple[float, ...]
+    cluster_order: tuple[int, ...]
+    cold_cutoff: int
+    cleared_blocks: tuple[int, ...]
+
+
 def normal_block_clusters(graph: Graph, original_indices: Sequence[int]) -> BlockClustering:
     """Join the tail and head of distinct clusters in native edge priority order."""
     labels = tuple(block.label for block in graph.blocks)
@@ -66,6 +73,23 @@ def cluster_shuffle_order(clusters: Sequence[tuple[int, ...]], seed: int) -> tup
         target = 1 + sample % choices
         shuffled[index], shuffled[target] = shuffled[target], shuffled[index]
     return tuple(node for cluster in shuffled for node in cluster)
+
+
+def cache_block_layout(clusters: Sequence[tuple[int, ...]], block_counts: Sequence[int],
+                       encoded_sizes: Sequence[int], cold_threshold: int) -> CacheBlockLayout:
+    """Rank clusters by executions per encoded byte and clear cold block counts."""
+    densities = []
+    for cluster in clusters:
+        samples, size = 0.0, 0
+        for node in cluster:
+            if encoded_sizes[node]:
+                samples += float(block_counts[node])
+                size += encoded_sizes[node]
+        densities.append(samples / size if size else 0.0)
+    order = (0, *sorted(range(1, len(clusters)), key=densities.__getitem__, reverse=True))
+    cutoff = (block_counts[clusters[0][0]] * cold_threshold & UNKNOWN_COUNT) // 1000
+    cleared = tuple(node for index in order if densities[index] < float(cutoff) for node in clusters[index])
+    return CacheBlockLayout(tuple(densities), order, cutoff, cleared)
 
 
 def ext_tsp_inputs(graph: Graph, measured_sizes: Sequence[int], block_counts: Sequence[int | None]) -> ExtTSPInputs:

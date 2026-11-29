@@ -29,7 +29,7 @@ from .audit_intel_inline_pipeline import MOV, RET
 from .audit_intel_inline_profile_layout import INSTALL, RELEASE, SOLVE, InlineProfileLayoutProbe
 from .audit_intel_layout_modes import BLOCK_TABLES, DEFAULT_BLOCK_MODE, DEFAULT_SMALL_THRESHOLD
 from .audit_intel_pass_dispatch import REFERENCE_SHA256, observe_instruction_ranges, read_rva, rip_target
-from .audit_intel_x86_emission import ENCODER, EmissionProbe
+from .audit_intel_x86_emission import EMIT_CONTEXT, ENCODER, EXPRESSION_ARENA, EmissionProbe
 from .audit_intel_x86_shortening import BUILDER, SUBTARGET, map_ranges
 
 
@@ -90,6 +90,7 @@ class DefaultBlockOrderProbe(InlineProfileLayoutProbe):
         self.put(self.context + 0x3E8, "Q", BUILDER)
         self.put(self.mc_context + 0xB8, "Q", info)
         self.put(self.mc_context + 0xE8, "2Q", expressions, expressions + 0x400)
+        self.put(EMIT_CONTEXT + 0xE8, "2Q", EXPRESSION_ARENA, EXPRESSION_ARENA + 0x400)
         caller = self.make_caller()
         labels = tuple(self.reserve(0x28) for _ in range(count))
         return self.setup_function(caller, labels, samples, quality), labels

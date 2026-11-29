@@ -11,13 +11,14 @@ import struct
 import capstone
 import pefile
 from unicorn import UC_HOOK_CODE, UC_PROT_EXEC, UC_PROT_READ, UC_PROT_WRITE
-from unicorn.x86_const import UC_X86_REG_RBX, UC_X86_REG_RSP
+from unicorn.x86_const import UC_X86_REG_GS_BASE, UC_X86_REG_RBX, UC_X86_REG_RSP
 
 from ibot.reference.block_order import normal_block_clusters, precise_tsp_order
 from ibot.reference.control_flow import UNKNOWN_COUNT
 from .audit_intel_block_alignment import BlockAlignmentProbe
 from .audit_intel_branch_fixup import BranchFixupProbe
 from .audit_intel_default_block_order import DefaultBlockOrderProbe, profile_graph
+from .audit_intel_inline_clone_worker import STACK
 from .audit_intel_inline_late_cfg import emit, encode_inputs
 from .audit_intel_inline_profile_layout import INSTALL, RELEASE, SOLVE
 from .audit_intel_layout_modes import BLOCK_MODE, BLOCK_TABLES, DEFAULT_SMALL_THRESHOLD, SMALL_THRESHOLD
@@ -29,6 +30,7 @@ from .audit_intel_x86_shortening import map_ranges
 NORMAL_MODE = 2
 NORMAL, CLUSTER, SORTED, MERGED, FLATTEN = 0x815270, 0x813500, 0x813851, 0x813AAD, 0x8152B2
 CLUSTER_TABLE, CLUSTER_OPTION, CPU_DISPATCH = 0x1B6E260, 0x2228F20, 0x215BE80
+STACK_PROBE, COOKIE_CHECK, COOKIE = 0x5509F0, 0x3BAB10, 0x215BEC0
 TABLES = {
     BLOCK_TABLES[NORMAL_MODE]: (NORMAL, RELEASE),
     CLUSTER_TABLE: (CLUSTER, 0x813BB0, 0x331AA0, 0x813C30, 0x273C10, 0x813C70),
@@ -85,13 +87,20 @@ class NormalBlockOrderProbe(DefaultBlockOrderProbe):
                               (SORTED, self.record_sort), (MERGED, self.record_merge), (FLATTEN, self.record_clusters)):
             self.machine.hook_add(UC_HOOK_CODE, handler, begin=site, end=site)
 
-    def order(self, rows, threshold, *, mode=NORMAL_MODE):
+    def install_stack_checks(self, image):
+        map_ranges(self.machine, image, ((STACK_PROBE, 0x550A3E), (COOKIE_CHECK, 0x3BAB2E)),
+                   UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
+        map_ranges(self.machine, image, ((COOKIE, COOKIE + 8),), UC_PROT_READ, reuse_pages=True)
+        self.put(STACK + 0x10, "Q", STACK + 0x1000)
+        self.machine.reg_write(UC_X86_REG_GS_BASE, STACK)
+
+    def order(self, rows, threshold, *, mode=NORMAL_MODE, expected_graph=None):
         owned = self.pointer_vector(self.caller + 0x3E0)
         self.block_ids = {address: i for i, address in enumerate(owned)}
         self.candidates, self.merges, self.clusters = (), [], ()
         self.put(BLOCK_MODE, "B", mode)
         self.put(SMALL_THRESHOLD, "I", threshold)
-        return self.run_reorder(rows, instruction_limit=1_000_000)
+        return self.run_reorder(rows, instruction_limit=1_000_000, expected_graph=expected_graph)
 
     def edge(self, address):
         source, target, weight = self.get(address, "3Q")

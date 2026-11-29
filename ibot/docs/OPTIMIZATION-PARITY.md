@@ -6794,10 +6794,32 @@ The native generator also matched 7,505 draws across its state
 regeneration boundaries.
 [Cluster shuffle receipt](../evidence/intel-1.0.10072.1125/cluster-shuffle.json)
 
+## Reconstruction 354 · Cache ordering and cold counts
+
+The original `cache` worker measures each cluster's sum of execution
+counts per encoded byte. It skips pseudo-only blocks in both sums and
+pins the entry cluster before sorting the rest by descending density.
+Both the insertion sort and the larger buffered sort retain the
+original order of equal-density clusters.
+
+The `cold-threshold` option defaults to zero. Intel multiplies the
+original entry block count by the option and divides by 1,000 after
+uint64 truncation. When that cutoff exceeds a cluster's density, the
+worker clears each block's execution count. The edge counts stay
+available to later passes. Blocks at the cutoff retain their counts.
+
+The native replay checked 36 decoded functions, 40 disconnected graphs,
+and two profile controls. It matched 837 cold block count writes, 83
+cutoff ties, and all 72 emitted branch targets. The shared replay
+fixture now initializes the encoder expression arena before the first
+layout pass so a fresh instance can measure symbolic branches.
+[Cache block ordering receipt](../evidence/intel-1.0.10072.1125/cache-block-order.json)
+
 ## Rebuild order
 
 1. **Verify alternate block ordering modes.** Follow the branch
-   predictor and cache options through their native workers.
+   predictor and minimum-branch clustering options through their
+   native workers.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

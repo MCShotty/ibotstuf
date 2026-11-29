@@ -11,14 +11,13 @@ import struct
 import capstone
 import pefile
 from unicorn import UC_HOOK_CODE, UC_PROT_EXEC, UC_PROT_READ, UC_PROT_WRITE
-from unicorn.x86_const import UC_X86_REG_GS_BASE, UC_X86_REG_R12, UC_X86_REG_R13, UC_X86_REG_RCX, UC_X86_REG_RDI
+from unicorn.x86_const import UC_X86_REG_R12, UC_X86_REG_R13, UC_X86_REG_RCX, UC_X86_REG_RDI
 
 from ibot.reference.block_order import cluster_shuffle_order, normal_block_clusters, seeded_mt19937
 from ibot.reference.control_flow import UNKNOWN_COUNT
 from .audit_intel_block_alignment import BlockAlignmentProbe
 from .audit_intel_branch_fixup import BranchFixupProbe
 from .audit_intel_default_block_order import profile_graph
-from .audit_intel_inline_clone_worker import STACK
 from .audit_intel_inline_late_cfg import emit, encode_inputs
 from .audit_intel_inline_profile_layout import INSTALL, RELEASE
 from .audit_intel_layout_modes import BLOCK_TABLES, DEFAULT_SMALL_THRESHOLD
@@ -31,7 +30,6 @@ from .audit_intel_x86_shortening import map_ranges
 
 MODE, DEFAULT_SEED = 7, 42
 SHUFFLE, ACTIVE_CLUSTERS, ORDER_READY, GENERATE = 0x816D50, 0x816DCC, 0x81718A, 0x817360
-STACK_PROBE, COOKIE_CHECK, COOKIE = 0x5509F0, 0x3BAB10, 0x215BEC0
 RANGES = {
     "default_seed": (0x231CEB, 0x231CF5),
     "choose_clustering_and_shuffle": (SHUFFLE, 0x8172B2),
@@ -60,12 +58,9 @@ def observe(path, image):
 class ClusterShuffleProbe(NormalBlockOrderProbe):
     def __init__(self, image):
         super().__init__(image)
-        map_ranges(self.machine, image, (*RANGES.values(), (STACK_PROBE, 0x550A3E), (COOKIE_CHECK, 0x3BAB2E)),
-                   UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
-        map_ranges(self.machine, image, ((COOKIE, COOKIE + 8),), UC_PROT_READ, reuse_pages=True)
+        self.install_stack_checks(image)
+        map_ranges(self.machine, image, tuple(RANGES.values()), UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
         self.machine.mem_map(SEED & -0x1000, 0x1000, UC_PROT_READ | UC_PROT_WRITE)
-        self.put(STACK + 0x10, "Q", STACK + 0x1000)
-        self.machine.reg_write(UC_X86_REG_GS_BASE, STACK)
         self.put(BLOCK_TABLES[MODE], "2Q", SHUFFLE, RELEASE)
         for site, handler in ((SHUFFLE, self.record_layout_call), (ACTIVE_CLUSTERS, self.record_incoming),
                               (ORDER_READY, self.record_order)):

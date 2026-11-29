@@ -100,7 +100,7 @@ class InlineProfileLayoutProbe(InlineLateCFGProbe):
         assert chosen == precise_tsp_order(graph)
         return chosen, changed
 
-    def run_reorder(self, original_graph, *, instruction_limit=160_000):
+    def run_reorder(self, original_graph, *, instruction_limit=160_000, expected_graph=None):
         owned = self.pointer_vector(self.caller + 0x3E0)
         original = self.pointer_vector(self.caller + 0x410)
         assert original == owned and len(owned) == len(original_graph)
@@ -119,7 +119,8 @@ class InlineProfileLayoutProbe(InlineLateCFGProbe):
         assert self.allocations == allocations
         ordered = self.pointer_vector(self.caller + 0x410)
         chosen = tuple(owned.index(block) for block in ordered)
-        assert self.pointer_vector(self.caller + 0x3E0) == owned and self.describe_graph(owned, ()) == original_graph
+        assert self.pointer_vector(self.caller + 0x3E0) == owned
+        assert self.describe_graph(owned, ()) == (original_graph if expected_graph is None else expected_graph)
         changed = int(ordered != original)
         assert self.get(stats, "Q") == (changed,) and self.get(self.caller + 0x29, "B") == (changed,)
         assert tuple(self.get(block + 0xA4, "I")[0] for block in ordered) == tuple(range(len(owned)))
