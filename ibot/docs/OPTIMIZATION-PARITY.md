@@ -5821,6 +5821,20 @@ tails. The native builders produced the instructions and edges.
 This replay ends with the original pending block vector populated.
 [Conditional tail outline receipt](../evidence/intel-1.0.10072.1125/profile-conditional-tail.json)
 
+## Reconstruction 294 · Placing outlined tail blocks in the layout
+
+Intel appends the outlined blocks to the function's owned block list
+in the order it discovered them. In the layout, it inserts them just
+after the original last owned block. The two lists can have different
+orders. Intel refreshes the ownership and layout ordinals and the
+fragment membership before releasing the temporary block list.
+
+All 63 native runs matched, including 99 adopted blocks. The replay
+executes the outliner and adoption together on single-fragment graphs
+with reordered layouts, multiple tails and independent storage growth
+in each list.
+[Conditional tail layout receipt](../evidence/intel-1.0.10072.1125/profile-conditional-tail-layout.json)
+
 ## Rebuild order
 
 1. **Verify graph profile inputs.** Trace the selected frequency and

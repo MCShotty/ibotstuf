@@ -122,9 +122,9 @@ class ConditionalTailProbe(NopFlowProbe):
         rows = [self.get(operands + i * 16, "B7xQ") for i in range(count)]
         return op, [(kind, self.get(value + 0x10, "Q")[0] if kind == SYMBOL else value) for kind, value in rows]
 
-    def outline(self, form, quality, func_count, offset, taken, misses, has_fallthrough, pseudo):
+    def setup_tail_fixture(self, quality, func_count):
         self.heap, self.allocations, self.locked, self.labels = HEAP, {}, False, []
-        function, context, initial, other = (self.reserve(size) for size in (0x430, 0x3F0, 0xD0, 0xD0))
+        function, context = self.reserve(0x430), self.reserve(0x3F0)
         self.mc_context = self.reserve(0x40)
         self.seed_builder(context, False)
         self.seed_annotation_names(((CTC_NAME, b"CTCTakenCount", CTC_TAG), (MIS_NAME, b"CTCMispredCount", 0x76)))
@@ -134,9 +134,34 @@ class ConditionalTailProbe(NopFlowProbe):
         self.put(context + 0x360, "Q", self.mc_context)
         self.put(function + 0xA0, "Q", context)
         self.put(function + 0x1A8, "QI", func_count, quality)
-        labels, layout = self.reserve(16 * 16), self.reserve(16)
+        labels = self.reserve(16 * 16)
         self.put(labels, "32Q", *((0xFFFFFFFFFFFFF000, 0) * 16))
         self.put(function + 0x2A8, "QIII", labels, 0, 0, 16)
+        return function
+
+    def seed_source(self, block, symbol, form, offset, taken, misses, pseudo):
+        operands = [(SYMBOL, self.new_expression(symbol)), (IMMEDIATE, 4), (MARKER, 0)]
+        if form == "conditional_tail":
+            operands.append((IMMEDIATE, (5 << 56) | 0x1234))
+        if offset is not None:
+            operands.append((IMMEDIATE, (6 << 56) | offset))
+        for tag, count in ((CTC_TAG, taken), (0x76, misses)):
+            if count is not None:
+                owner = self.reserve(16)
+                self.put(owner + 8, "Q", count)
+                operands.append((IMMEDIATE, (tag << 56) | owner))
+        code, ops = self.reserve(64 if pseudo else 32), self.reserve(16 * len(operands))
+        self.put(block, "2Q", code, code + (64 if pseudo else 32))
+        self.put(code, "IIQQII", 0x797, 0, 0, ops, len(operands), len(operands))
+        for index, operand in enumerate(operands):
+            self.put(ops + 16 * index, "B7xQ", *operand)
+        if pseudo:
+            self.put(code + 32, "I", CFI)
+        return code
+
+    def outline(self, form, quality, func_count, offset, taken, misses, has_fallthrough, pseudo):
+        function = self.setup_tail_fixture(quality, func_count)
+        initial, other, layout = self.reserve(0xD0), self.reserve(0xD0), self.reserve(16)
         self.put(function + 0x3E0, "QII", layout, 2, 2)
         self.put(layout, "2Q", initial, other)
         self.put(initial + 0x68, "Q", function)
@@ -149,24 +174,7 @@ class ConditionalTailProbe(NopFlowProbe):
             self.put(successors, "Q", other)
             self.put(profiles, "2Q", 53, 7)
         symbol = 0x5400100
-        cond_tail = (5 << 56) | 0x1234
-        operands = [(SYMBOL, self.new_expression(symbol)), (IMMEDIATE, 4), (MARKER, 0)]
-        if form == "conditional_tail":
-            operands.append((IMMEDIATE, cond_tail))
-        if offset is not None:
-            operands.append((IMMEDIATE, (6 << 56) | offset))
-        for tag, count in ((CTC_TAG, taken), (0x76, misses)):
-            if count is not None:
-                owner = self.reserve(16)
-                self.put(owner + 8, "Q", count)
-                operands.append((IMMEDIATE, (tag << 56) | owner))
-        code, ops = self.reserve(64 if pseudo else 32), self.reserve(16 * len(operands))
-        self.put(initial, "2Q", code, code + (64 if pseudo else 32))
-        self.put(code, "IIQQII", 0x797, 0, 0, ops, len(operands), len(operands))
-        for index, operand in enumerate(operands):
-            self.put(ops + 16 * index, "B7xQ", *operand)
-        if pseudo:
-            self.put(code + 32, "I", CFI)
+        code = self.seed_source(initial, symbol, form, offset, taken, misses, pseudo)
         before = self.normalized(code)
         vm = self.machine
         vm.reg_write(UC_X86_REG_RCX, function)
