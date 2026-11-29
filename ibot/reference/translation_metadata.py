@@ -147,6 +147,49 @@ def apply_runtime_relocations(
     return True
 
 
+def rebase_static_exception_words(
+    image: bytearray,
+    word_offsets: Iterable[int],
+    function_ranges: Iterable[tuple[int, int]],
+    translated_rva: int,
+) -> tuple[int, ...]:
+    """Rebase static exception words and return the RVAs the writer checks."""
+    offsets = tuple(word_offsets)
+    mask = (1 << 32) - 1
+    limit = (translated_rva + len(image)) & mask
+    checked = []
+
+    def check_words(position: int, count: int) -> tuple[int, ...]:
+        values = struct.unpack_from(f"<{count}I", image, position)
+        checked.extend(values)
+        return values
+
+    for offset in offsets:
+        value, = struct.unpack_from("<I", image, offset)
+        struct.pack_into("<I", image, offset, (value + translated_rva) & mask)
+    for offset in offsets:
+        check_words(offset, 1)
+
+    for start, end in function_ranges:
+        if end - start < 12:
+            continue
+        _, _, unwind = check_words(start, 3)
+        if not translated_rva <= unwind < limit:
+            continue
+        index = unwind - translated_rva
+        if index + 4 > len(image):
+            continue
+        flags = image[index] >> 3
+        payload = index + 4 + ((2 * image[index + 2] + 2) & -4)
+        if flags & 3:
+            for position in (payload, payload + 4):
+                if position + 4 <= len(image):
+                    check_words(position, 1)
+        if flags & 4 and payload + 12 <= len(image):
+            check_words(payload, 3)
+    return tuple(checked)
+
+
 def _image_identity(data: bytes) -> tuple[int, bytes]:
     if len(data) < 4:
         raise ValueError("Truncated image identity")

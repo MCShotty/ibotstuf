@@ -6383,10 +6383,26 @@ trampoline entries. The exception-table phase was disabled for these
 replays.
 [Static trampoline receipt](../evidence/intel-1.0.10072.1125/static-trampoline-relocations.json)
 
+## Reconstruction 329 · Static exception data rebasing
+
+When both `StaticBT` and `EnableBTExceptionHandling` are enabled, Intel
+adds the translated section RVA to each listed 32-bit word. It checks
+the final values, then checks the first runtime-function triple in each
+of two exception ranges per function. When the unwind header fits the
+section, its flags select handler or chained-record fields to check.
+The range diagnostic accepts equality with the section end. A diagnostic
+leaves the relocation routine running.
+
+Across 16 replays, the reference model matched the complete buffer,
+the order of 40 checks and all 14 native diagnostics. The cases covered
+the unrolled rebasing loop, repeated offsets, short unwind trailers and
+32-bit section-end wraparound.
+[Static exception data receipt](../evidence/intel-1.0.10072.1125/static-exception-words.json)
+
 ## Rebuild order
 
 1. **Verify retained-function preparation.** Close the remaining gaps in
-   how the native writer handles static exception data and consumes queued replacements.
+   how the native writer claims and consumes queued replacements.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
