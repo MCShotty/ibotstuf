@@ -5404,11 +5404,29 @@ equality comparisons matched. The replay uses the compiled keys and
 supplies allocation, byte movement, and ASCII lowercase services.
 [Application preset receipt](../evidence/intel-1.0.10072.1125/application-presets.json)
 
+## Reconstruction 270 · Settings written by application callbacks
+
+All 15 compiled callbacks ran against independently prepared options
+using Intel's 103-name index. Their assignments cover module lists,
+executable exclusion, profile and function filters, thread placement,
+parallel execution, and explicit function exclusions. The shared
+Cyberpunk preset disables hot-thread pinning. The Naraka preset
+replaces the module list and enables executable exclusion and
+speculative filtering. The dedicated test callback also writes its
+test options and persistent-storage setting.
+
+All 60 replays matched, with 112 value changes across constructor
+defaults and preconfigured states. The receipt records the exact
+assigned values, including assignments equal to a constructor value.
+The fixtures supply the option objects and name index. Intel's
+callbacks perform the string and vector updates.
+[Application override receipt](../evidence/intel-1.0.10072.1125/application-overrides.json)
+
 ## Rebuild order
 
-1. **Recover effective optimization settings.** Replay the application
-   callbacks against the constructor values, then verify how accepted
-   configuration exports update the dispatcher settings.
+1. **Recover effective optimization settings.** Verify how accepted
+   configuration exports update the dispatcher settings and connect
+   the shipped profile records to their native reader.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
