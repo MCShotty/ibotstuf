@@ -22,7 +22,7 @@ from .audit_intel_x86_shortening import ANALYSIS_VTABLE, DESCRIPTORS, map_ranges
 
 
 ENTRY, RET, INT3 = 0x296240, 0xE3C, 0x767
-ALLOW_EXTENDED_TERMINATORS = 0x22045A0
+TERMINAL_TRAP = 0x22045A0
 METHODS = ((VTABLE, 0x20, 0x39A080), (VTABLE, 0xE0, 0x39A130), (VTABLE, 0xF0, 0x30E2F0),
            (VTABLE, 0x478, 0x39E120), (VTABLE, 0x7F0, 0x3AC090),
            (ANALYSIS_VTABLE, 0x20, 0x2DB630), (ANALYSIS_VTABLE, 0x38, 0x2DB6B0), (ANALYSIS_VTABLE, 0x48, 0x2DB6F0))
@@ -49,7 +49,7 @@ def observe(path, image):
     for opcode, name in ((RET, b"RET64"), (INT3, b"INT3")):
         offset, = struct.unpack("<I", read_rva(image, OPCODE_INDEX + 4 * opcode, 4))
         assert image.get_string_at_rva(OPCODE_TEXT + offset) == name
-    assert rip_target(code[0x30E30E], 0) == ALLOW_EXTENDED_TERMINATORS
+    assert rip_target(code[0x30E30E], 0) == TERMINAL_TRAP
     for site, operands in (
         (0x2962A3, "eax, 1"), (0x2962CB, "qword ptr [rax + 0x20]"), (0x2962F8, hex(0x2AF220)),
         (0x296321, "dword ptr [rdi + 0x20], r15d"), (0x29632B, "dword ptr [rdi + 0x50], r15d"),
@@ -64,7 +64,7 @@ class BranchCleanupProbe(ConditionalTailProbe):
     def __init__(self, image):
         super().__init__(image)
         map_ranges(self.machine, image, RANGES.values(), UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
-        self.machine.mem_map(ALLOW_EXTENDED_TERMINATORS & -0x1000, 0x1000, UC_PROT_READ | UC_PROT_WRITE)
+        self.machine.mem_map(TERMINAL_TRAP & -0x1000, 0x1000, UC_PROT_READ | UC_PROT_WRITE)
         map_ranges(self.machine, image, ((DESCRIPTORS - 32 * RET, DESCRIPTORS - 32 * RET + 0x20),), UC_PROT_READ)
 
     def seed_methods(self):
@@ -94,9 +94,10 @@ class BranchCleanupProbe(ConditionalTailProbe):
             operands += ((MARKER, 0), (IMMEDIATE, (5 << 56) | 0x1234))
         return FORMS[form], operands
 
-    def clean(self, forms, simple, predecessors, handlers, landing, successors, spare):
+    def clean(self, forms, simple, predecessors, handlers, landing, successors, spare, *, terminal_trap=False):
         function = self.setup_tail_fixture(0x3F800000, 73)
         self.seed_methods()
+        self.put(TERMINAL_TRAP, "B", terminal_trap)
         self.put(function + 0xF8, "B", simple)
         block, vector = self.reserve(0xD0), self.reserve(8)
         self.put(vector, "Q", block)

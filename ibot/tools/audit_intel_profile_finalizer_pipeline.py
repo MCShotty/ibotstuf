@@ -15,7 +15,7 @@ from .audit_intel_icp_call_candidates import RANGES as ANNOTATION_RANGES
 from .audit_intel_icp_index_vector import IMMEDIATE, MARKER, REGISTER, SYMBOL
 from .audit_intel_pass_dispatch import REFERENCE_SHA256, observe_instruction_ranges
 from .audit_intel_profile_block_count_repair import COUNT_NAME, COUNT_TAG, FIX_BLOCK_COUNTS, INFER_FALL_THROUGHS
-from .audit_intel_profile_branch_cleanup import BranchCleanupProbe, RET
+from .audit_intel_profile_branch_cleanup import BranchCleanupProbe, RET, TERMINAL_TRAP
 from .audit_intel_profile_conditional_tail import MIS_NAME
 from .audit_intel_profile_conditional_tail_layout import ConditionalTailLayoutProbe
 from .audit_intel_profile_count_initialization import ENTRY_FLOOR
@@ -70,7 +70,7 @@ class FinalizerProbe(ConditionalTailLayoutProbe, BranchCleanupProbe):
         self.put(function + 0x1C0, "B", 1)
         self.put(function + 0x2D0, "QII", function + 0x2E0, 0, 2)
         for address, value in ((KEEP_OFFSET, keep), (ENABLE_BAT, 0), (INSTRUMENT, 0), (ENTRY_FLOOR, 0),
-                               (FIX_BLOCK_COUNTS, 1), (INFER_FALL_THROUGHS, 0)):
+                               (FIX_BLOCK_COUNTS, 1), (INFER_FALL_THROUGHS, 0), (TERMINAL_TRAP, 1)):
             self.put(address, "B", value)
         blocks = tuple(self.reserve(0xD0) for _ in range(3))
         owned, layout, fragments, fragment = (self.reserve(length) for length in (32, 32, 8, 0x20))

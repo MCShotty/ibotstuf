@@ -5885,6 +5885,19 @@ profile words. The fixtures supply the decoded branch and table
 registry.
 [Jump-table Count receipt](../evidence/intel-1.0.10072.1125/profile-jump-table-counts.json)
 
+## Reconstruction 298 · Default treatment of terminal traps
+
+Intel enables `terminal-trap` by default. The terminator classifier
+then accepts the seven x86 descriptors marked as traps, including
+`TRAP` and all six `UD1` forms. Those instructions end a leaf block
+without an inserted return. `INT3` has its own explicit check.
+
+The replay checked all seven descriptors and four control opcodes
+in 88 cases with both option values. The connected finalizer replay
+now seeds the verified default and produces the same 96 output
+graphs in its existing cases.
+[Terminal trap option receipt](../evidence/intel-1.0.10072.1125/profile-terminal-trap.json)
+
 ## Rebuild order
 
 1. **Verify graph profile inputs.** Trace the selected frequency and
