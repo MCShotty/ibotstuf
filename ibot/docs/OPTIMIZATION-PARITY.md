@@ -6321,10 +6321,25 @@ lookup return. Every case checked the surviving decoded index and the
 attached profile edges.
 [Incomplete decoded removal receipt](../evidence/intel-1.0.10072.1125/incomplete-decoded-removal.json)
 
+## Reconstruction 325 · Removing the matching translated function
+
+For a matching translated function, Intel removes the first symbol from
+the context's hash index and from the engine's ordered symbol index when
+present. It erases the function's address from the translated index,
+calls its destructor and frees the 0x480-byte tree node. Both indexes
+retain their original survivors.
+
+The replay continued the original incomplete-function removal in ten
+cases. It checked 30 translated removals and 960 releases across the
+decoded and translated stages. The translated destructor was observed at
+its entry with a simulated return. The original index changes and node
+releases ran in the emulator.
+[Incomplete translated removal receipt](../evidence/intel-1.0.10072.1125/incomplete-translated-removal.json)
+
 ## Rebuild order
 
-1. **Verify retained-function preparation.** Follow incomplete-function
-   removal from the decoded index into the matching translated function.
+1. **Verify retained-function preparation.** Close the remaining gaps in
+   how the native writer collects and publishes the translated regions.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

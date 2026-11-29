@@ -52,16 +52,7 @@ class IncompleteDecodedRemovalProbe(FunctionRemovalProbe):
         if self.stop_after_lookup:
             vm.emu_stop()
 
-    def destroy(self, functions, queued, *, translated_match=False):
-        hot = tuple(start for start, *_ in functions)
-        branches = b"".join(BRANCH.pack(0, 0, rva + 6, rva + 8, 21, 1) for rva in hot)
-        filter_result = self.replay(0x1000, "", (), functions, branches, hot)
-        assert filter_result["retained"] == hot
-        index = self.read_index()
-        engine, context = self.reserve(0x260), self.reserve(0x2E0)
-        self.put(engine + 0x220, "Q", context)
-        self.put(engine + 0x258, "Q", self.frame + 0xC0)
-        self.put(self.frame + 0x1D0, "Q", engine)
+    def prepare_translated_index(self, context, engine, original_offsets, queued, translated_match):
         translation_head = self.reserve(0x100)
         alternate_head = self.reserve(0x30)
         translation = ((BASE + queued[0], 0),) if translated_match else ()
@@ -69,6 +60,21 @@ class IncompleteDecodedRemovalProbe(FunctionRemovalProbe):
         put_address_tree(self, alternate_head, ())
         self.put(context + 0xB0, "2Q", translation_head, len(translation))
         self.put(context + 0x2D8, "Q", alternate_head)
+        return translated, set(), translated_match
+
+    def destroy(self, functions, queued, *, translated_match=False):
+        hot = tuple(start for start, *_ in functions)
+        branches = b"".join(BRANCH.pack(0, 0, rva + 6, rva + 8, 21, 1) for rva in hot)
+        filter_result = self.replay(0x1000, "", (), functions, branches, hot)
+        assert filter_result["retained"] == hot
+        index = self.read_index()
+        engine, context = self.reserve(0x328), self.reserve(0x320)
+        self.put(engine + 0x220, "Q", context)
+        self.put(engine + 0x258, "Q", self.frame + 0xC0)
+        self.put(self.frame + 0x1D0, "Q", engine)
+        translated, translated_releases, self.stop_after_lookup = self.prepare_translated_index(
+            context, engine, hot, queued, translated_match,
+        )
 
         queue, key, result = (self.reserve(size) for size in (0x28, 8, 16))
         self.put(queue, "3QH", queue, queue, queue, 0x101)
@@ -81,16 +87,16 @@ class IncompleteDecodedRemovalProbe(FunctionRemovalProbe):
             self.call(INSERT, self.frame + 0x140, result)
         assert self.get(self.frame + 0x148, "Q") == (len(queued),)
 
-        self.lookups, self.stop_after_lookup = [], translated_match
+        self.lookups = []
         before = set(self.allocations)
         edges = self.read_tree(self.output + 0x20)
         expected = {key: value for key, value in index.items() if key not in queued}
-        removed = {index[key][0] for key in queued}
+        removed = translated_releases | {index[key][0] for key in queued}
         for rva in queued:
             removed.update(self.owned[rva])
         vm.reg_write(UC_X86_REG_RBP, self.frame)
         vm.emu_start(ENTRY, DONE, count=250000)
-        assert vm.reg_read(UC_X86_REG_RIP) == (TRANSLATED_LOOKUP if translated_match else DONE)
+        assert vm.reg_read(UC_X86_REG_RIP) == (TRANSLATED_LOOKUP if self.stop_after_lookup else DONE)
         assert self.lookups == [(rva, translated.get(BASE + rva, 0)) for rva in queued]
         assert self.read_index() == expected and set(self.allocations) == before - removed
         assert self.read_tree(self.output + 0x20) == edges

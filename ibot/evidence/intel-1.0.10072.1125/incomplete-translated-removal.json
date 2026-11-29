@@ -1,0 +1,221 @@
+{
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "remove_symbols_and_translated_function_from_indexes": {
+      "start_rva": 1476192,
+      "end_rva": 1480656,
+      "sha256": "c89d2123a8a19199efd6cb9e2c50443011ba17c0dfefeb47488813eaf492753c",
+      "instructions": 1319
+    },
+    "clear_entire_translated_function_index": {
+      "start_rva": 1499200,
+      "end_rva": 1499317,
+      "sha256": "d8fab43999bd0657c95ad662a4660f4526525248969fbac5cbfa8098fe884537",
+      "instructions": 37
+    },
+    "original_translated_function_destructor": {
+      "start_rva": 2786720,
+      "end_rva": 2788579,
+      "sha256": "98323ebc2eb2394a88da9ea872000d18aabb2fc04e275a05aea7f859f9e0b6e6",
+      "instructions": 424
+    }
+  },
+  "cases": [
+    {
+      "symbol_indexes": false,
+      "removed": [],
+      "retained": [
+        256,
+        384,
+        512,
+        640,
+        768,
+        896,
+        1024
+      ],
+      "freed": 0,
+      "translated_match": true,
+      "translated_destroyed": 0,
+      "ordered_symbol_entries": 0,
+      "hash_entries": 0
+    },
+    {
+      "symbol_indexes": true,
+      "removed": [],
+      "retained": [
+        256,
+        384,
+        512,
+        640,
+        768,
+        896,
+        1024
+      ],
+      "freed": 0,
+      "translated_match": true,
+      "translated_destroyed": 0,
+      "ordered_symbol_entries": 7,
+      "hash_entries": 7
+    },
+    {
+      "symbol_indexes": false,
+      "removed": [
+        256,
+        384,
+        512,
+        640,
+        768,
+        896,
+        1024
+      ],
+      "retained": [],
+      "freed": 217,
+      "translated_match": true,
+      "translated_destroyed": 7,
+      "ordered_symbol_entries": 0,
+      "hash_entries": 0
+    },
+    {
+      "symbol_indexes": true,
+      "removed": [
+        256,
+        384,
+        512,
+        640,
+        768,
+        896,
+        1024
+      ],
+      "retained": [],
+      "freed": 231,
+      "translated_match": true,
+      "translated_destroyed": 7,
+      "ordered_symbol_entries": 0,
+      "hash_entries": 0
+    },
+    {
+      "symbol_indexes": false,
+      "removed": [
+        256,
+        512,
+        768,
+        1024
+      ],
+      "retained": [
+        384,
+        640,
+        896
+      ],
+      "freed": 124,
+      "translated_match": true,
+      "translated_destroyed": 4,
+      "ordered_symbol_entries": 0,
+      "hash_entries": 0
+    },
+    {
+      "symbol_indexes": true,
+      "removed": [
+        256,
+        512,
+        768,
+        1024
+      ],
+      "retained": [
+        384,
+        640,
+        896
+      ],
+      "freed": 132,
+      "translated_match": true,
+      "translated_destroyed": 4,
+      "ordered_symbol_entries": 3,
+      "hash_entries": 3
+    },
+    {
+      "symbol_indexes": false,
+      "removed": [
+        384,
+        640,
+        896
+      ],
+      "retained": [
+        256,
+        512,
+        768,
+        1024
+      ],
+      "freed": 93,
+      "translated_match": true,
+      "translated_destroyed": 3,
+      "ordered_symbol_entries": 0,
+      "hash_entries": 0
+    },
+    {
+      "symbol_indexes": true,
+      "removed": [
+        384,
+        640,
+        896
+      ],
+      "retained": [
+        256,
+        512,
+        768,
+        1024
+      ],
+      "freed": 99,
+      "translated_match": true,
+      "translated_destroyed": 3,
+      "ordered_symbol_entries": 4,
+      "hash_entries": 4
+    },
+    {
+      "symbol_indexes": false,
+      "removed": [
+        640
+      ],
+      "retained": [
+        256,
+        384,
+        512,
+        768,
+        896,
+        1024
+      ],
+      "freed": 31,
+      "translated_match": true,
+      "translated_destroyed": 1,
+      "ordered_symbol_entries": 0,
+      "hash_entries": 0
+    },
+    {
+      "symbol_indexes": true,
+      "removed": [
+        640
+      ],
+      "retained": [
+        256,
+        384,
+        512,
+        768,
+        896,
+        1024
+      ],
+      "freed": 33,
+      "translated_match": true,
+      "translated_destroyed": 1,
+      "ordered_symbol_entries": 6,
+      "hash_entries": 6
+    }
+  ],
+  "comparison": {
+    "runs": 10,
+    "translated_functions": 30,
+    "released": 960
+  },
+  "fixtures": [
+    "native decoded removal with populated translated and symbol indexes",
+    "translated graph destructors observed at their original entry",
+    "modeled runtime allocations"
+  ]
+}
