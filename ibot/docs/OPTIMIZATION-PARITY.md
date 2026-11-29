@@ -4692,12 +4692,27 @@ Four allocations remained in the replay's tracking after each empty
 return, including the allocation containing the `main` value.
 [Vectorizer driver discovery receipt](../evidence/intel-1.0.10072.1125/vectorizer-driver-discovery.json)
 
+## Reconstruction 227 · Complete signature and live loop admission
+
+The original pass constructor creates separate trees for callee
+summaries and generated callees. The replay used that constructor and
+ran the driver on a self-loop with the required scalar arithmetic,
+indexed loads, byte store, and three calls to one helper. Each
+accepted input published 16 RIP-relative load addresses and built one
+summary. The driver lifted the helper before lifting the caller.
+
+Both branch polarities passed the four checks on the complete loop.
+Removing the divide or one of the three calls prevented selection.
+Adding a copy of the loop counter passed the signature check and was
+rejected by the counter-use check. These eight fixtures stop at the
+corresponding selection or admission boundary.
+[Vectorizer signature driver receipt](../evidence/intel-1.0.10072.1125/vectorizer-signature-driver.json)
+
 ## Rebuild order
 
-1. **Connect the forward vectorizer's selection and lowering.** Replay
-   the original caller for a selected function and resolve virtual
-   count typing in its runtime context. Compare the generated code
-   with the observed per-loop recipes.
+1. **Trace selected loops through callee and loop lowering.** Follow
+   generated helper construction, virtual count typing, and the
+   emitted loop on an input admitted by the full native driver.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
