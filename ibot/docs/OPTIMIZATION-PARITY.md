@@ -5302,11 +5302,33 @@ functions, a name index, and source section bytes. It also checks the
 original section totals, including counts that accumulate past 32 bits.
 [Data pass pipeline receipt](../evidence/intel-1.0.10072.1125/reorder-data-pipeline.json)
 
+## Reconstruction 264 · Full dispatcher sequence and cleanup
+
+Intel's native dispatcher runs 13 sites with constructor defaults, 23
+with all gates enabled, and only branch fixup with all gates disabled.
+It consumes a returned error and continues to later passes. SplitFunctions,
+ReorderFunctions, and AlignerPass also issue their own generic failure
+messages. A MAPAdder error still reaches ReorderData. The dispatcher
+destroys the MAPAdder object after the reordering object and retains
+the branch fixup object through final cleanup.
+
+When indirect call promotion runs, the dispatcher copies the low byte
+of `Settings::StaticBT` into the relativizer setting before invoking
+the pass. The same setting byte controls the later Serialize gate.
+The native callback registered for the relativizer returns immediately.
+
+All 78 cases matched, covering 1,629 pass calls and destructor runs,
+615 consumed errors, and 144 failure messages. The replay uses the
+original constructors and empty-state destructors. It supplies pass
+results, an empty startup profile list, and allocation and logging
+callbacks.
+[Dispatcher sequence receipt](../evidence/intel-1.0.10072.1125/pass-sequence.json)
+
 ## Rebuild order
 
-1. **Check dispatcher coverage.** Tie each recovered pass to its call
-   site and option gates. Identify the remaining native paths that need
-   direct replay before composing the passes.
+1. **Trace translation around the dispatcher.** Follow both original
+   callers from their profile and layout inputs through the pass sequence
+   into code, data, and metadata emission.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
