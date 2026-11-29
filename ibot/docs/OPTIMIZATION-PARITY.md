@@ -6201,8 +6201,8 @@ reads the recovered thunk byte and looks up the original address in an
 ordered registry. It requires an exact key with a populated entry. The
 worker reads the translated offset at record `+0x38` and adds it to the
 translated base. It checks that the absolute distance from the original
-address is strictly below `0x7FFFFFFB`. Inside that bound it emits a
-five-byte near jump and saves the original five bytes. A failed write
+address is strictly below `0x7FFFFFFB`. Inside that bound it encodes a
+five-byte near jump and saves the original five bytes. A failed submission
 clears the registered addresses and active byte count.
 
 Across 24 recovered AGLF files, the replay verified 192 record decisions,
@@ -6353,10 +6353,24 @@ later unsupported kind or overflow, Intel returns failure after keeping
 the writes already completed in the buffer.
 [Runtime relocation model](../reference/translation_metadata.py) · [Runtime relocation receipt](../evidence/intel-1.0.10072.1125/runtime-relocations.json)
 
+## Reconstruction 327 · Entry jumps enter the native replacement queue
+
+The thunk worker submits the encoded jump to the replacement queue.
+The queue locks its state, waits and rechecks while busy, then copies
+the payload into an ordered entry keyed by the original address. An
+exact duplicate keeps the first entry and releases the new copy. The
+queue producer leaves the original image bytes intact.
+
+The original layout, serializer, loader and thunk worker supplied 48
+submissions across 16 replays. The native queue accepted 32 and declined
+16 exact duplicates. The harness exercised the busy path with 16
+simulated waits and checked the queued payloads, flags, and allocations.
+[Thunk replacement queue receipt](../evidence/intel-1.0.10072.1125/thunk-replacement-queue.json)
+
 ## Rebuild order
 
 1. **Verify retained-function preparation.** Close the remaining gaps in
-   how the native writer queues entry jumps and applies static fixups.
+   how the native writer consumes queued replacements and applies static fixups.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

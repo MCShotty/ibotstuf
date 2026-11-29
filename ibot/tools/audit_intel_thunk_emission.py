@@ -45,6 +45,7 @@ def observe(dll, image):
 
 class ThunkEmissionProbe(RewriteGateProbe):
     code_ranges = {**RewriteGateProbe.code_ranges, **RANGES}
+    writes_image_view = True
 
     def __init__(self, image):
         super().__init__(image)
@@ -80,6 +81,9 @@ class ThunkEmissionProbe(RewriteGateProbe):
         if self.write_ok:
             uc.mem_write(source, patch)
         uc.reg_write(UC_X86_REG_RAX, int(self.write_ok))
+
+    def write_succeeded(self, rva):
+        return self.write_ok
 
     def emit(self, records, target_base, registry, *, write_ok, reuse_saved_bytes):
         context = self.reserve(0xC8)
@@ -124,18 +128,19 @@ class ThunkEmissionProbe(RewriteGateProbe):
             updated.add(rva)
             patch = struct.pack("<Bi", 0xE9, distance - 5)
             expected_writes.append((rva, patch.hex()))
-            if write_ok:
+            accepted = self.write_succeeded(rva)
+            if accepted and self.writes_image_view:
                 changed[rva:rva + 5] = patch
-            else:
+            if not accepted:
                 logs.append("write_failed")
             start, end, limit = self.get(row + 0x10, "3Q")
-            assert limit == start + 5 and end == (limit if write_ok else start)
-            assert self.get(row, "2Q") == ((ORIGIN + rva, target) if write_ok else (0, 0))
-            assert self.get(row + 0x28, "I4xB") == (int(write_ok), int(write_ok))
+            assert limit == start + 5 and end == (limit if accepted else start)
+            assert self.get(row, "2Q") == ((ORIGIN + rva, target) if accepted else (0, 0))
+            assert self.get(row + 0x28, "I4xB") == (int(accepted), int(accepted))
             saved = EMULATED_SOURCE[rva:rva + 5]
             assert bytes(self.machine.mem_read(start, 5)) == saved
             rows.append(dict(rva=rva, distance=distance, bytes=patch.hex(), original=saved.hex(),
-                             decision="written" if write_ok else "write_failed"))
+                             decision="written" if accepted else "write_failed"))
         for rva, row in entries.items():
             if row and rva not in updated:
                 assert self.get(row, "2Q") == (0, 0)
