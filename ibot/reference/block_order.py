@@ -12,6 +12,36 @@ class ExtTSPInputs(NamedTuple):
     jumps: tuple[tuple[int, int, int], ...]
 
 
+class BlockClustering(NamedTuple):
+    candidates: tuple[tuple[int, int, int], ...]
+    merges: tuple[tuple[int, int, int], ...]
+    clusters: tuple[tuple[int, ...], ...]
+
+
+def normal_block_clusters(graph: Graph, original_indices: Sequence[int]) -> BlockClustering:
+    """Join the tail and head of distinct clusters in native edge priority order."""
+    labels = tuple(block.label for block in graph.blocks)
+    indices = dict(zip(labels, original_indices, strict=True))
+    edges = ((block.label, edge.target, UNKNOWN_COUNT if edge.samples is None else edge.samples)
+             for block in graph.blocks for edge in block.successors)
+    candidates = tuple(sorted(edges, key=lambda edge: (-edge[2], indices[edge[0]], indices[edge[1]])))
+    clusters = {label: [label] for label in labels}
+    cluster_of = {label: label for label in labels}
+    merges = []
+    for source, target, count in candidates:
+        if source == target or target == labels[0]:
+            continue
+        first, second = cluster_of[source], cluster_of[target]
+        head, tail = clusters[first], clusters[second]
+        if first == second or head[-1] != source or tail[0] != target:
+            continue
+        merges.append((source, target, count))
+        head.extend(tail)
+        cluster_of.update(dict.fromkeys(tail, first))
+        tail.clear()
+    return BlockClustering(candidates, tuple(merges), tuple(tuple(cluster) for cluster in clusters.values() if cluster))
+
+
 def ext_tsp_inputs(graph: Graph, measured_sizes: Sequence[int], block_counts: Sequence[int | None]) -> ExtTSPInputs:
     """Build the solver vectors in physical block and successor order."""
     if len(measured_sizes) != len(graph.blocks) or len(block_counts) != len(graph.blocks):

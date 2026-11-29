@@ -80,7 +80,7 @@ class DefaultBlockOrderProbe(InlineProfileLayoutProbe):
         for worker in (EXT_TSP, EXT_SOLVER):
             self.machine.hook_add(UC_HOOK_CODE, self.record_layout_call, begin=worker, end=worker)
 
-    def prepare(self, count, right_hot, empty, quality):
+    def prepare_function(self, count, quality, samples=100):
         self.heap_cursor, self.allocations = self.heap_base, {}
         self.workers, self.locked = [], False
         self.context, self.mc_context, info, expressions = (self.reserve(n) for n in (0x480, 0x800, 0x40, 0x400))
@@ -92,7 +92,10 @@ class DefaultBlockOrderProbe(InlineProfileLayoutProbe):
         self.put(self.mc_context + 0xE8, "2Q", expressions, expressions + 0x400)
         caller = self.make_caller()
         labels = tuple(self.reserve(0x28) for _ in range(count))
-        blocks = self.setup_function(caller, labels, 100, quality)
+        return self.setup_function(caller, labels, samples, quality), labels
+
+    def prepare(self, count, right_hot, empty, quality):
+        blocks, labels = self.prepare_function(count, quality)
         expression = self.reserve(0x20)
         self.put(expression, "B7xQQ", 2, 0, labels[1])
         branch = Row("JCC_1", 0x102, ((SYMBOL, expression), (IMMEDIATE, 5)))

@@ -6758,11 +6758,29 @@ The restored vectorizer metadata replay exposed a stale symbol map
 pointer introduced when the branch layout fixture began allocating its
 own label tree at checkpoint 349. Both stages now register their own
 trees with the writer. The recorded branch and vectorizer relocation
-receipts reproduced byte for byte.
+receipts reproduced byte for byte. The restored checkpoint reproduced
+all 348 Intel receipts and eight historical chapter hashes.
+
+## Reconstruction 352 · Normal block clustering
+
+The original `normal` worker starts with one cluster per block. It tries
+edges in descending unsigned count order, breaking ties by the original
+source and destination indices in ascending order. Zero and unknown
+counts retain their stored values. It skips self-edges and edges into
+the entry block. A merge requires the source at the tail of one cluster
+and the target at the head of another. The writer receives surviving
+clusters in their original slot order.
+
+Across 96 decoded-function replays, 24 used normal clustering and eight
+used precise TSP. The 64 missing or partial-profile controls preserved
+their incoming order. All 880 emitted branch targets matched. Sixteen
+additional cyclic and disconnected graphs checked 192 candidate edges
+and 82 merges, varying original indices and successor insertion order.
+[Normal block ordering receipt](../evidence/intel-1.0.10072.1125/normal-block-order.json)
 
 ## Rebuild order
 
-1. **Verify alternate block ordering modes.** Follow the normal, branch
+1. **Verify alternate block ordering modes.** Follow the branch
    predictor, cache and shuffle options through their native workers.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and

@@ -50,7 +50,8 @@ def observe(path, image):
 
 def put_profile_split_cache(probe, pointer, blocks, values):
     capacity = 32
-    assert len(blocks) < 3 * capacity // 4
+    while len(blocks) >= 3 * capacity // 4:
+        capacity *= 2
     empty = (0xFFFFFFFFFFFFF000, 0)
     buckets = [empty] * capacity
     for block, value in zip(blocks, values, strict=True):
