@@ -46,8 +46,10 @@ def observe(path, image):
 
 
 class NopFlowProbe(CountInitializationProbe):
-    def __init__(self, image):
-        super().__init__(image, stop_site=AFTER_NOP)
+    builder_table_size = 0x70
+
+    def __init__(self, image, stop_site=AFTER_NOP):
+        super().__init__(image, stop_site=stop_site)
         services = ((LOCK, LOCK + 1), (UNLOCK, UNLOCK + 1))
         map_ranges(self.machine, image, (*RANGES.values(), *services), UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
         data = ((NOP_NAME, NOP_NAME + 4), (HASH_SECRET, HASH_SECRET + 0xC0), (DESCRIPTORS - 32 * NOP, DESCRIPTORS + 32))
@@ -63,21 +65,24 @@ class NopFlowProbe(CountInitializationProbe):
 
     def seed_builder(self, context, registered):
         self.builder = self.reserve(0x1A0)
-        table, info = self.reserve(0x70), self.reserve(8)
+        table, info = self.reserve(self.builder_table_size), self.reserve(8)
         self.put(context + 0x3E8, "Q", self.builder)
         self.put(self.builder, "Q", table)
         self.put(self.builder + 0x58, "Q", info)
         self.put(table + 0x68, "Q", PSEUDO_CHECK)
         self.put(info, "Q", DESCRIPTORS)
         if registered:
-            table, entry, key = self.reserve(104), self.reserve(24), self.reserve(16)
-            self.put(entry, "QI4x4s", 3, TAG, b"NOP\0")
-            self.put(key, "2Q", NOP_NAME, 3)
-            hash_value = self.call(HASH_NAME, key) & 0xFFFFFFFF
-            slot = hash_value & 7
-            self.put(table + 8 * slot, "Q", entry)
-            self.put(table + 8 * 9 + 4 * slot, "I", hash_value)
-            self.put(self.builder + 0x70, "Q4I", table, 8, 1, 0, 16)
+            self.seed_annotation_name(NOP_NAME, b"NOP", TAG)
+
+    def seed_annotation_name(self, address, name, tag):
+        table, entry, key = self.reserve(104), self.reserve(24), self.reserve(16)
+        self.put(entry, f"QI4x{len(name) + 1}s", len(name), tag, name)
+        self.put(key, "2Q", address, len(name))
+        hash_value = self.call(HASH_NAME, key) & 0xFFFFFFFF
+        slot = hash_value & 7
+        self.put(table + 8 * slot, "Q", entry)
+        self.put(table + 8 * 9 + 4 * slot, "I", hash_value)
+        self.put(self.builder + 0x70, "Q4I", table, 8, 1, 0, 16)
 
     def repair(self, opcodes, registered, tagged, source_count, dest_count, nsuccessors, edge_count):
         self.heap, self.allocations, self.locked = HEAP, {}, False

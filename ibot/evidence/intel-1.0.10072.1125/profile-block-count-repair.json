@@ -1,0 +1,338 @@
+{
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "raise_block_counts_to_edge_and_call_counts": {
+      "start_rva": 5735552,
+      "end_rva": 5736114,
+      "sha256": "ff319e8fdcbbbda03fd5c20f9beceb14abd6bf678213368716aace4dea40d00c",
+      "instructions": 117
+    },
+    "recognize_call_or_tail_call": {
+      "start_rva": 3776816,
+      "end_rva": 3776885,
+      "sha256": "332f228cb5d3c818e6f2a4389c466a9a1cf86832f907afbd28601f70e36d8158",
+      "instructions": 24
+    },
+    "read_call_bit_from_x86_descriptor": {
+      "start_rva": 2995888,
+      "end_rva": 2995915,
+      "sha256": "70fa78203774273aa25e4d93c8a5f5ff32c3a8432ec4f26e540429951c094409",
+      "instructions": 9
+    },
+    "read_tail_call_annotation": {
+      "start_rva": 3204208,
+      "end_rva": 3204407,
+      "sha256": "346feb70e06c9ac2397bdc83ac85b40b395f31ae3959fd98366f06b8943dcc7a",
+      "instructions": 68
+    },
+    "read_scalar_annotation_payload": {
+      "start_rva": 2807328,
+      "end_rva": 2807457,
+      "sha256": "a134d338ca4ff4a9fa21eb61fcc900022b6d0ac1c8b3e9920d18570b6ed7d0f8",
+      "instructions": 43
+    },
+    "initialize_function_count_repair_option": {
+      "start_rva": 2226000,
+      "end_rva": 2226153,
+      "sha256": "cd7a04dc4f0f9ae53e6254db95d9830d87a06c49730c491536395a63d8883c68",
+      "instructions": 25
+    },
+    "initialize_block_count_repair_option": {
+      "start_rva": 2226256,
+      "end_rva": 2226467,
+      "sha256": "625737aced61b5e8ef0e78e24da2e5f10d7e290c0d0cea600001ce141d0e08bf",
+      "instructions": 34
+    },
+    "initialize_fall_through_inference_option": {
+      "start_rva": 2226528,
+      "end_rva": 2226681,
+      "sha256": "6bed2a54637f9641476a6e9a55940d32037b1a3c6c7e30e2babf4867a8d55ad9",
+      "instructions": 25
+    },
+    "coerce_zero_function_count_if_enabled": {
+      "start_rva": 5734860,
+      "end_rva": 5734909,
+      "sha256": "37e94387da8cc05cb1d2dff20bf18479e2c7905bd85cc10bc0e4414565dd05d8",
+      "instructions": 11
+    },
+    "optional_fall_through_inference": {
+      "start_rva": 5736114,
+      "end_rva": 5736131,
+      "sha256": "3b0cd2016e83a85583da418f9758bb2d1077d833d6d14fa83880f15d2dad964c",
+      "instructions": 4
+    }
+  },
+  "options": {
+    "fix-func-counts": {
+      "value_rva": 35753168,
+      "default": false,
+      "name_load": 2226136,
+      "default_store": 2226024
+    },
+    "fix-block-counts": {
+      "value_rva": 35752944,
+      "default": true,
+      "name_load": 2226392,
+      "default_store": 2226456
+    },
+    "infer-fall-throughs": {
+      "value_rva": 35754160,
+      "default": false,
+      "name_load": 2226664,
+      "default_store": 2226552
+    }
+  },
+  "comparison": {
+    "cases": 1080,
+    "blocks": 3240,
+    "edge_slots": 3240,
+    "output_sha256": "1444df5b95a72ac75f1c318f5cf2d13e1e1d2331c4df16a2c9e0e8015f4a1c7c",
+    "witnesses": [
+      {
+        "enabled": false,
+        "count_registered": false,
+        "form": "move",
+        "final": [
+          0,
+          49,
+          0
+        ]
+      },
+      {
+        "enabled": false,
+        "count_registered": false,
+        "form": "direct_call",
+        "final": [
+          0,
+          49,
+          0
+        ]
+      },
+      {
+        "enabled": false,
+        "count_registered": false,
+        "form": "indirect_call",
+        "final": [
+          0,
+          49,
+          0
+        ]
+      },
+      {
+        "enabled": false,
+        "count_registered": false,
+        "form": "unconditional_tail",
+        "final": [
+          0,
+          49,
+          0
+        ]
+      },
+      {
+        "enabled": false,
+        "count_registered": false,
+        "form": "conditional_tail",
+        "final": [
+          0,
+          49,
+          0
+        ]
+      },
+      {
+        "enabled": false,
+        "count_registered": false,
+        "form": "conditional_branch",
+        "final": [
+          0,
+          49,
+          0
+        ]
+      },
+      {
+        "enabled": false,
+        "count_registered": true,
+        "form": "move",
+        "final": [
+          0,
+          49,
+          0
+        ]
+      },
+      {
+        "enabled": false,
+        "count_registered": true,
+        "form": "direct_call",
+        "final": [
+          0,
+          49,
+          0
+        ]
+      },
+      {
+        "enabled": false,
+        "count_registered": true,
+        "form": "indirect_call",
+        "final": [
+          0,
+          49,
+          0
+        ]
+      },
+      {
+        "enabled": false,
+        "count_registered": true,
+        "form": "unconditional_tail",
+        "final": [
+          0,
+          49,
+          0
+        ]
+      },
+      {
+        "enabled": false,
+        "count_registered": true,
+        "form": "conditional_tail",
+        "final": [
+          0,
+          49,
+          0
+        ]
+      },
+      {
+        "enabled": false,
+        "count_registered": true,
+        "form": "conditional_branch",
+        "final": [
+          0,
+          49,
+          0
+        ]
+      },
+      {
+        "enabled": true,
+        "count_registered": false,
+        "form": "move",
+        "final": [
+          11,
+          55,
+          55
+        ]
+      },
+      {
+        "enabled": true,
+        "count_registered": false,
+        "form": "direct_call",
+        "final": [
+          11,
+          55,
+          55
+        ]
+      },
+      {
+        "enabled": true,
+        "count_registered": false,
+        "form": "indirect_call",
+        "final": [
+          11,
+          55,
+          55
+        ]
+      },
+      {
+        "enabled": true,
+        "count_registered": false,
+        "form": "unconditional_tail",
+        "final": [
+          11,
+          55,
+          55
+        ]
+      },
+      {
+        "enabled": true,
+        "count_registered": false,
+        "form": "conditional_tail",
+        "final": [
+          11,
+          55,
+          55
+        ]
+      },
+      {
+        "enabled": true,
+        "count_registered": false,
+        "form": "conditional_branch",
+        "final": [
+          11,
+          55,
+          55
+        ]
+      },
+      {
+        "enabled": true,
+        "count_registered": true,
+        "form": "move",
+        "final": [
+          11,
+          55,
+          68
+        ]
+      },
+      {
+        "enabled": true,
+        "count_registered": true,
+        "form": "direct_call",
+        "final": [
+          71,
+          55,
+          68
+        ]
+      },
+      {
+        "enabled": true,
+        "count_registered": true,
+        "form": "indirect_call",
+        "final": [
+          71,
+          55,
+          68
+        ]
+      },
+      {
+        "enabled": true,
+        "count_registered": true,
+        "form": "unconditional_tail",
+        "final": [
+          71,
+          55,
+          68
+        ]
+      },
+      {
+        "enabled": true,
+        "count_registered": true,
+        "form": "conditional_tail",
+        "final": [
+          71,
+          55,
+          68
+        ]
+      },
+      {
+        "enabled": true,
+        "count_registered": true,
+        "form": "conditional_branch",
+        "final": [
+          11,
+          55,
+          68
+        ]
+      }
+    ]
+  },
+  "fixtures": [
+    "decoded CFG and original Count/Miss words",
+    "Count annotations and name registration",
+    "lock services"
+  ]
+}

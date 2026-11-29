@@ -5728,7 +5728,7 @@ profile bit set, Intel initializes the primary and additional entry
 blocks and the specially flagged blocks from their known counts. It
 zeros the other seeds and adds known incoming edge counts to every
 destination except the primary entry. The sum uses 64-bit arithmetic.
-A separate option can raise a zero function Count to one.
+The `fix-func-counts` option can raise a zero function Count to one.
 
 All 864 native replays matched across 4,320 block counts and 6,048
 successor slots. Cases cover missing profile counts, NaN quality,
@@ -5752,6 +5752,22 @@ case. A bare x86 NOP and a two-slot block with a trailing pseudo
 keep the original edge Count. The native replay starts at count
 initialization and uses Intel's annotation lookup and x86 descriptors.
 [NOP annotation flow receipt](../evidence/intel-1.0.10072.1125/profile-nop-flow.json)
+
+## Reconstruction 290 · Default block Count repair
+
+Intel enables `fix-block-counts` by default. It raises the source and
+destination block Counts to at least the Count of each known nonzero
+edge. It also raises a block Count to the maximum registered `Count`
+annotation on a call or a conditional or unconditional tail call.
+Edge Counts treat all ones as unknown. The call annotation path
+compares all 64 bits as an unsigned value. The constructor defaults
+for `fix-func-counts` and `infer-fall-throughs` are both disabled.
+
+All 1,080 native replays matched across 3,240 block counts and 3,240
+successor slots. They exercised the native call classifier, Count
+annotation lookup, missing names, edge sum wraparound and the
+option-off path. This repair preserves both successor words.
+[Block Count repair and option receipt](../evidence/intel-1.0.10072.1125/profile-block-count-repair.json)
 
 ## Rebuild order
 
