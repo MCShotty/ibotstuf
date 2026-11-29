@@ -85,12 +85,12 @@ def select_targets(selector, candidates, block_count):
     return candidates[:prefix.length], "frequency"
 
 
-def compare(image):
+def compare(image, *, forms=FORMS, on_selection=None):
     decoder, encoder = NativeX86Decoder(image), EmissionProbe(image)
     profile, matcher, selector = BlockCountProbe(image), NativeTransferProbe(image), TargetSelectorProbe(image)
     registers = {name.lower(): i for i, name in enumerate(decode_aliases(image)[0])}
     totals, witnesses, digest = Counter(), [], hashlib.sha256()
-    for form, prefix in product(FORMS, (1, 9)):
+    for form, prefix in product(forms, (1, 9)):
         binary = bytes.fromhex(form)
         program = b"\x90" * prefix + b"\xeb\x00" + binary + b"\xc3"
         data, *_ = source_image(program, 1, MODULE_RVA, 0x200)
@@ -126,6 +126,8 @@ def compare(image):
                 candidates = matcher.collect_attached(original_calls) if expected else ()
                 assert candidates == call_promotion_candidates(expected, original_calls=original_calls)
                 admitted, reason = select_targets(selector, candidates, actual_count)
+                if admitted and on_selection is not None:
+                    on_selection(decoded, opcode, operands, actual_count, candidates, admitted)
                 totals.update(decisions=1, attached_targets=len(expected), ranked_targets=len(candidates),
                               selected_targets=len(admitted), numeric_targets=sum(bool(row.address) for row in admitted))
                 totals[reason] += 1

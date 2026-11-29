@@ -98,7 +98,7 @@ class RewriteProbe(MaterializationProbe):
         assert self.get(block + 0xA8, "I") == (sum(opcode == CFI[0] for opcode, _, _ in rows),)
         return rows
 
-    def rewrite(self, mode, prefix, suffix, offset, spare, removals=()):
+    def rewrite(self, mode, prefix, suffix, offset, spare, removals=(), *, transfer=None, generated=None):
         self.reset_attachment()
         self.put(FUNCTION + 0x2B0, "II", 0, 0)
         self.put(SYMBOL_MAP, f"{2 * DENSE_CAPACITY}Q", *((0xFFFFFFFFFFFFF000, 0) * DENSE_CAPACITY))
@@ -110,7 +110,7 @@ class RewriteProbe(MaterializationProbe):
             annotations.append((IMMEDIATE, TAIL_CALL | 1))
         if offset is not None:
             annotations.append((IMMEDIATE, (6 << 56) | offset))
-        opcode, operands = CALL if mode == "call" else JUMP
+        opcode, operands = transfer if transfer is not None else (CALL if mode == "call" else JUMP)
         if annotations:
             operands = (*operands, (MARKER, 0), *annotations)
         source = (*prefix, (opcode, operands), *suffix)
@@ -119,12 +119,15 @@ class RewriteProbe(MaterializationProbe):
         self.put(BLOCK + 0x80, "I", SOURCE_OFFSET)
         self.put(BLOCK + 0xA8, "I", sum(inst == CFI for inst in source))
         branch = begin + 32 * len(prefix)
-        body = ((MOV, GUARD), (DIRECT,), (CALL if mode == "call" else JUMP,))
-        if mode == "call":
-            body += ((),)
-        for i, instructions in enumerate(body):
-            self.put(BUILDER_ROWS + i * 32, "4Q", 0x4B00000 + 0x100 * i,
-                     *self.seed_instructions(instructions, 0x900 + 0x10 * i))
+        if generated is None:
+            body = ((MOV, GUARD), (DIRECT,), (CALL if mode == "call" else JUMP,))
+            if mode == "call":
+                body += ((),)
+            generated = tuple((0x4B00000 + 0x100 * i, rows) for i, rows in enumerate(body))
+        else:
+            body = tuple(rows for _, rows in generated)
+        for i, (label, instructions) in enumerate(generated):
+            self.put(BUILDER_ROWS + i * 32, "4Q", label, *self.seed_instructions(instructions, 0x900 + 0x10 * i))
         builder_end = BUILDER_ROWS + 32 * len(body)
         self.put(BUILDER_VECTOR, "3Q", BUILDER_ROWS, builder_end, builder_end)
         self.put(ENTRY_SP + 0x28, "3Q", BUILDER_VECTOR, REMOVALS, 0)

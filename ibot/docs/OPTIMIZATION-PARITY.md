@@ -7352,12 +7352,26 @@ destinations across the cases. The replay supplied symbol identity maps
 and ran the selection spans separately.
 [Decoded call promotion receipt](../evidence/intel-1.0.10072.1125/decoded-call-promotion.json)
 
+## Reconstruction 389 · Selected targets become guards and repaired CFGs
+
+Intel's guard builder consumed the decoded operand and selected targets.
+It used R10 for the comparison address, switched to R11 when the operand
+used R10, and declined all 32 attempts whose operand used both registers.
+The two address modes emitted `MOV64ri` or RIP-relative `LEA64r`.
+
+The native rewrite installed 384 guard sequences with 480 direct and 96
+numeric calls and preserved the original indirect call as each fallback.
+The CFG worker scaled counts from the full candidate distribution,
+transferred the fixture's continuation edge, and reproduced all 1,920
+heap pops. The replay copied instruction vectors between native contexts
+and supplied target symbols and the original continuation-edge profile.
+[Promotion guard receipt](../evidence/intel-1.0.10072.1125/decoded-promotion-guards.json)
+
 ## Rebuild order
 
-1. **Build guards from the selected targets.** Pass the decoded source
-   instruction and native target prefix into Intel's guard builder.
-   Follow the generated direct or numeric transfer and indirect fallback
-   into the repaired CFG.
+1. **Execute the promoted code.** Encode the repaired guard, direct-call,
+   and fallback blocks, resolve their operands with Intel's writer, and
+   exercise both sides of the guard on a private image.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

@@ -1,0 +1,1518 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "components": [
+    "decoded-call-promotion.json",
+    "icp-target-vector.json",
+    "icp-source-rewrite.json",
+    "icp-call-cfg.json",
+    "inline-heap.json"
+  ],
+  "fixtures": [
+    "source and builder instruction vectors copied between isolated native probes",
+    "translated and original target symbol identities supplied to guard builder",
+    "the CFG probe supplies an existing continuation edge with Count 17 and Miss 4"
+  ],
+  "comparison": {
+    "guards": {
+      "builder_runs": 416,
+      "rewrites": 384,
+      "generated_blocks": 1536,
+      "direct_calls": 480,
+      "numeric_calls": 96,
+      "fallback_blocks": 384,
+      "cfg_edges": 2496,
+      "heap_pops": 1920,
+      "scratch_exhausted": 32
+    },
+    "result_sha256": "911462f6e87f83d48e32219389775e943d367af9564f20340a062cafa6096537",
+    "witnesses": {
+      "register_symbol_121_False": {
+        "source": [
+          5368774659,
+          2,
+          4,
+          79,
+          null,
+          [
+            [
+              2,
+              0,
+              64
+            ]
+          ]
+        ],
+        "relativized": false,
+        "targets": [
+          [
+            76546304,
+            0,
+            210,
+            0
+          ],
+          [
+            76546560,
+            0,
+            90,
+            0
+          ]
+        ],
+        "scratch": 121,
+        "blocks": [
+          [
+            "MOV64ri",
+            "CMP64rr",
+            "JCC_1"
+          ],
+          [
+            "CALL64pcrel32"
+          ],
+          [
+            "MOV64ri",
+            "CMP64rr",
+            "JCC_1"
+          ],
+          [
+            "CALL64pcrel32",
+            "JMP_1"
+          ],
+          [
+            "CALL64r",
+            "JMP_1"
+          ],
+          []
+        ],
+        "fallback_count": 0,
+        "inserted": [
+          1,
+          5,
+          2,
+          3,
+          4
+        ],
+        "counts": [
+          70,
+          100,
+          30,
+          30,
+          0
+        ],
+        "heap_order": [
+          5,
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "register_symbol_121_True": {
+        "source": [
+          5368774659,
+          2,
+          4,
+          79,
+          null,
+          [
+            [
+              2,
+              0,
+              64
+            ]
+          ]
+        ],
+        "relativized": true,
+        "targets": [
+          [
+            76546304,
+            0,
+            210,
+            0
+          ],
+          [
+            76546560,
+            0,
+            90,
+            0
+          ]
+        ],
+        "scratch": 121,
+        "blocks": [
+          [
+            "LEA64r",
+            "CMP64rr",
+            "JCC_1"
+          ],
+          [
+            "CALL64pcrel32"
+          ],
+          [
+            "LEA64r",
+            "CMP64rr",
+            "JCC_1"
+          ],
+          [
+            "CALL64pcrel32",
+            "JMP_1"
+          ],
+          [
+            "CALL64r",
+            "JMP_1"
+          ],
+          []
+        ],
+        "fallback_count": 0,
+        "inserted": [
+          1,
+          5,
+          2,
+          3,
+          4
+        ],
+        "counts": [
+          70,
+          100,
+          30,
+          30,
+          0
+        ],
+        "heap_order": [
+          5,
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "register_numeric_121_False": {
+        "source": [
+          5368774659,
+          2,
+          4,
+          79,
+          null,
+          [
+            [
+              2,
+              0,
+              64
+            ]
+          ]
+        ],
+        "relativized": false,
+        "targets": [
+          [
+            0,
+            5368811520,
+            400,
+            0
+          ]
+        ],
+        "scratch": 121,
+        "blocks": [
+          [
+            "MOV64ri",
+            "CMP64rr",
+            "JCC_1"
+          ],
+          [
+            "CALL64r"
+          ],
+          [
+            "CALL64r",
+            "JMP_1"
+          ],
+          []
+        ],
+        "fallback_count": 42,
+        "inserted": [
+          1,
+          3,
+          2
+        ],
+        "counts": [
+          258,
+          300,
+          42
+        ],
+        "heap_order": [
+          3,
+          0,
+          1,
+          2
+        ]
+      },
+      "register_numeric_121_True": {
+        "source": [
+          5368774659,
+          2,
+          4,
+          79,
+          null,
+          [
+            [
+              2,
+              0,
+              64
+            ]
+          ]
+        ],
+        "relativized": true,
+        "targets": [
+          [
+            0,
+            5368811520,
+            400,
+            0
+          ]
+        ],
+        "scratch": 121,
+        "blocks": [
+          [
+            "LEA64r",
+            "CMP64rr",
+            "JCC_1"
+          ],
+          [
+            "CALL64r"
+          ],
+          [
+            "CALL64r",
+            "JMP_1"
+          ],
+          []
+        ],
+        "fallback_count": 42,
+        "inserted": [
+          1,
+          3,
+          2
+        ],
+        "counts": [
+          258,
+          300,
+          42
+        ],
+        "heap_order": [
+          3,
+          0,
+          1,
+          2
+        ]
+      },
+      "memory_symbol_121_False": {
+        "source": [
+          5368774659,
+          2,
+          4,
+          79,
+          null,
+          [
+            [
+              6,
+              [
+                null,
+                "rax",
+                null,
+                0,
+                0
+              ],
+              64
+            ]
+          ]
+        ],
+        "relativized": false,
+        "targets": [
+          [
+            76546304,
+            0,
+            210,
+            0
+          ],
+          [
+            76546560,
+            0,
+            90,
+            0
+          ]
+        ],
+        "scratch": 121,
+        "blocks": [
+          [
+            "MOV64ri",
+            "CMP64rm",
+            "JCC_1"
+          ],
+          [
+            "CALL64pcrel32"
+          ],
+          [
+            "MOV64ri",
+            "CMP64rm",
+            "JCC_1"
+          ],
+          [
+            "CALL64pcrel32",
+            "JMP_1"
+          ],
+          [
+            "CALL64m",
+            "JMP_1"
+          ],
+          []
+        ],
+        "fallback_count": 0,
+        "inserted": [
+          1,
+          5,
+          2,
+          3,
+          4
+        ],
+        "counts": [
+          70,
+          100,
+          30,
+          30,
+          0
+        ],
+        "heap_order": [
+          5,
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "memory_symbol_121_True": {
+        "source": [
+          5368774659,
+          2,
+          4,
+          79,
+          null,
+          [
+            [
+              6,
+              [
+                null,
+                "rax",
+                null,
+                0,
+                0
+              ],
+              64
+            ]
+          ]
+        ],
+        "relativized": true,
+        "targets": [
+          [
+            76546304,
+            0,
+            210,
+            0
+          ],
+          [
+            76546560,
+            0,
+            90,
+            0
+          ]
+        ],
+        "scratch": 121,
+        "blocks": [
+          [
+            "LEA64r",
+            "CMP64rm",
+            "JCC_1"
+          ],
+          [
+            "CALL64pcrel32"
+          ],
+          [
+            "LEA64r",
+            "CMP64rm",
+            "JCC_1"
+          ],
+          [
+            "CALL64pcrel32",
+            "JMP_1"
+          ],
+          [
+            "CALL64m",
+            "JMP_1"
+          ],
+          []
+        ],
+        "fallback_count": 0,
+        "inserted": [
+          1,
+          5,
+          2,
+          3,
+          4
+        ],
+        "counts": [
+          70,
+          100,
+          30,
+          30,
+          0
+        ],
+        "heap_order": [
+          5,
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "memory_numeric_121_False": {
+        "source": [
+          5368774659,
+          2,
+          4,
+          79,
+          null,
+          [
+            [
+              6,
+              [
+                null,
+                "rax",
+                null,
+                0,
+                0
+              ],
+              64
+            ]
+          ]
+        ],
+        "relativized": false,
+        "targets": [
+          [
+            0,
+            5368811520,
+            400,
+            0
+          ]
+        ],
+        "scratch": 121,
+        "blocks": [
+          [
+            "MOV64ri",
+            "CMP64rm",
+            "JCC_1"
+          ],
+          [
+            "CALL64r"
+          ],
+          [
+            "CALL64m",
+            "JMP_1"
+          ],
+          []
+        ],
+        "fallback_count": 42,
+        "inserted": [
+          1,
+          3,
+          2
+        ],
+        "counts": [
+          258,
+          300,
+          42
+        ],
+        "heap_order": [
+          3,
+          0,
+          1,
+          2
+        ]
+      },
+      "memory_numeric_121_True": {
+        "source": [
+          5368774659,
+          2,
+          4,
+          79,
+          null,
+          [
+            [
+              6,
+              [
+                null,
+                "rax",
+                null,
+                0,
+                0
+              ],
+              64
+            ]
+          ]
+        ],
+        "relativized": true,
+        "targets": [
+          [
+            0,
+            5368811520,
+            400,
+            0
+          ]
+        ],
+        "scratch": 121,
+        "blocks": [
+          [
+            "LEA64r",
+            "CMP64rm",
+            "JCC_1"
+          ],
+          [
+            "CALL64r"
+          ],
+          [
+            "CALL64m",
+            "JMP_1"
+          ],
+          []
+        ],
+        "fallback_count": 42,
+        "inserted": [
+          1,
+          3,
+          2
+        ],
+        "counts": [
+          258,
+          300,
+          42
+        ],
+        "heap_order": [
+          3,
+          0,
+          1,
+          2
+        ]
+      },
+      "register_symbol_122_False": {
+        "source": [
+          5368774659,
+          3,
+          4,
+          79,
+          null,
+          [
+            [
+              2,
+              10,
+              64
+            ]
+          ]
+        ],
+        "relativized": false,
+        "targets": [
+          [
+            76546304,
+            0,
+            210,
+            0
+          ],
+          [
+            76546560,
+            0,
+            90,
+            0
+          ]
+        ],
+        "scratch": 122,
+        "blocks": [
+          [
+            "MOV64ri",
+            "CMP64rr",
+            "JCC_1"
+          ],
+          [
+            "CALL64pcrel32"
+          ],
+          [
+            "MOV64ri",
+            "CMP64rr",
+            "JCC_1"
+          ],
+          [
+            "CALL64pcrel32",
+            "JMP_1"
+          ],
+          [
+            "CALL64r",
+            "JMP_1"
+          ],
+          []
+        ],
+        "fallback_count": 0,
+        "inserted": [
+          1,
+          5,
+          2,
+          3,
+          4
+        ],
+        "counts": [
+          70,
+          100,
+          30,
+          30,
+          0
+        ],
+        "heap_order": [
+          5,
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "register_symbol_122_True": {
+        "source": [
+          5368774659,
+          3,
+          4,
+          79,
+          null,
+          [
+            [
+              2,
+              10,
+              64
+            ]
+          ]
+        ],
+        "relativized": true,
+        "targets": [
+          [
+            76546304,
+            0,
+            210,
+            0
+          ],
+          [
+            76546560,
+            0,
+            90,
+            0
+          ]
+        ],
+        "scratch": 122,
+        "blocks": [
+          [
+            "LEA64r",
+            "CMP64rr",
+            "JCC_1"
+          ],
+          [
+            "CALL64pcrel32"
+          ],
+          [
+            "LEA64r",
+            "CMP64rr",
+            "JCC_1"
+          ],
+          [
+            "CALL64pcrel32",
+            "JMP_1"
+          ],
+          [
+            "CALL64r",
+            "JMP_1"
+          ],
+          []
+        ],
+        "fallback_count": 0,
+        "inserted": [
+          1,
+          5,
+          2,
+          3,
+          4
+        ],
+        "counts": [
+          70,
+          100,
+          30,
+          30,
+          0
+        ],
+        "heap_order": [
+          5,
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "register_numeric_122_False": {
+        "source": [
+          5368774659,
+          3,
+          4,
+          79,
+          null,
+          [
+            [
+              2,
+              10,
+              64
+            ]
+          ]
+        ],
+        "relativized": false,
+        "targets": [
+          [
+            0,
+            5368811520,
+            400,
+            0
+          ]
+        ],
+        "scratch": 122,
+        "blocks": [
+          [
+            "MOV64ri",
+            "CMP64rr",
+            "JCC_1"
+          ],
+          [
+            "CALL64r"
+          ],
+          [
+            "CALL64r",
+            "JMP_1"
+          ],
+          []
+        ],
+        "fallback_count": 42,
+        "inserted": [
+          1,
+          3,
+          2
+        ],
+        "counts": [
+          258,
+          300,
+          42
+        ],
+        "heap_order": [
+          3,
+          0,
+          1,
+          2
+        ]
+      },
+      "register_numeric_122_True": {
+        "source": [
+          5368774659,
+          3,
+          4,
+          79,
+          null,
+          [
+            [
+              2,
+              10,
+              64
+            ]
+          ]
+        ],
+        "relativized": true,
+        "targets": [
+          [
+            0,
+            5368811520,
+            400,
+            0
+          ]
+        ],
+        "scratch": 122,
+        "blocks": [
+          [
+            "LEA64r",
+            "CMP64rr",
+            "JCC_1"
+          ],
+          [
+            "CALL64r"
+          ],
+          [
+            "CALL64r",
+            "JMP_1"
+          ],
+          []
+        ],
+        "fallback_count": 42,
+        "inserted": [
+          1,
+          3,
+          2
+        ],
+        "counts": [
+          258,
+          300,
+          42
+        ],
+        "heap_order": [
+          3,
+          0,
+          1,
+          2
+        ]
+      },
+      "occupied_scratch_registers": {
+        "source": [
+          5368774659,
+          5,
+          4,
+          79,
+          null,
+          [
+            [
+              6,
+              [
+                null,
+                "r10",
+                "r11",
+                8,
+                -96
+              ],
+              64
+            ]
+          ]
+        ],
+        "selected": 2
+      }
+    },
+    "selection": {
+      "totals": {
+        "decoded_calls": 26,
+        "register_calls": 6,
+        "memory_calls": 20,
+        "raw_records": 988,
+        "decisions": 416,
+        "attached_targets": 676,
+        "ranked_targets": 598,
+        "selected_targets": 312,
+        "numeric_targets": 52,
+        "cold_block": 52,
+        "frequency": 234,
+        "no_weighted_targets": 130
+      },
+      "result_sha256": "a156a00d23e4ccbb16d32da931a0f093b085d5a549116f6d0facc29909b2a656",
+      "witnesses": [
+        {
+          "sample": "cold_call_block",
+          "bytes": "6542ff548bf0",
+          "call_offset": 11,
+          "block_count": 99,
+          "original_calls": false,
+          "raw_targets": [
+            [
+              5368778752,
+              [
+                210,
+                4
+              ]
+            ],
+            [
+              5368786944,
+              [
+                90,
+                8
+              ]
+            ]
+          ],
+          "ranked": [
+            [
+              76546304,
+              0,
+              210,
+              0
+            ],
+            [
+              76546560,
+              0,
+              90,
+              0
+            ]
+          ],
+          "selected": [],
+          "reason": "cold_block"
+        },
+        {
+          "sample": "cold_call_block",
+          "bytes": "6542ff548bf0",
+          "call_offset": 11,
+          "block_count": 99,
+          "original_calls": true,
+          "raw_targets": [
+            [
+              5368778752,
+              [
+                210,
+                4
+              ]
+            ],
+            [
+              5368786944,
+              [
+                90,
+                8
+              ]
+            ]
+          ],
+          "ranked": [
+            [
+              76546304,
+              0,
+              210,
+              0
+            ],
+            [
+              76546560,
+              0,
+              90,
+              0
+            ]
+          ],
+          "selected": [],
+          "reason": "cold_block"
+        },
+        {
+          "sample": "exact_block_and_share_thresholds",
+          "bytes": "6542ff548bf0",
+          "call_offset": 11,
+          "block_count": 100,
+          "original_calls": false,
+          "raw_targets": [
+            [
+              5368778752,
+              [
+                210,
+                4
+              ]
+            ],
+            [
+              5368786944,
+              [
+                90,
+                8
+              ]
+            ]
+          ],
+          "ranked": [
+            [
+              76546304,
+              0,
+              210,
+              0
+            ],
+            [
+              76546560,
+              0,
+              90,
+              0
+            ]
+          ],
+          "selected": [
+            [
+              76546304,
+              0,
+              210,
+              0
+            ],
+            [
+              76546560,
+              0,
+              90,
+              0
+            ]
+          ],
+          "reason": "frequency"
+        },
+        {
+          "sample": "exact_block_and_share_thresholds",
+          "bytes": "6542ff548bf0",
+          "call_offset": 11,
+          "block_count": 100,
+          "original_calls": true,
+          "raw_targets": [
+            [
+              5368778752,
+              [
+                210,
+                4
+              ]
+            ],
+            [
+              5368786944,
+              [
+                90,
+                8
+              ]
+            ]
+          ],
+          "ranked": [
+            [
+              76546304,
+              0,
+              210,
+              0
+            ],
+            [
+              76546560,
+              0,
+              90,
+              0
+            ]
+          ],
+          "selected": [
+            [
+              76546304,
+              0,
+              210,
+              0
+            ],
+            [
+              76546560,
+              0,
+              90,
+              0
+            ]
+          ],
+          "reason": "frequency"
+        },
+        {
+          "sample": "below_share_threshold",
+          "bytes": "6542ff548bf0",
+          "call_offset": 11,
+          "block_count": 100,
+          "original_calls": false,
+          "raw_targets": [
+            [
+              5368778752,
+              [
+                211,
+                4
+              ]
+            ],
+            [
+              5368786944,
+              [
+                89,
+                8
+              ]
+            ]
+          ],
+          "ranked": [
+            [
+              76546304,
+              0,
+              211,
+              0
+            ],
+            [
+              76546560,
+              0,
+              89,
+              0
+            ]
+          ],
+          "selected": [
+            [
+              76546304,
+              0,
+              211,
+              0
+            ]
+          ],
+          "reason": "frequency"
+        },
+        {
+          "sample": "below_share_threshold",
+          "bytes": "6542ff548bf0",
+          "call_offset": 11,
+          "block_count": 100,
+          "original_calls": true,
+          "raw_targets": [
+            [
+              5368778752,
+              [
+                211,
+                4
+              ]
+            ],
+            [
+              5368786944,
+              [
+                89,
+                8
+              ]
+            ]
+          ],
+          "ranked": [
+            [
+              76546304,
+              0,
+              211,
+              0
+            ],
+            [
+              76546560,
+              0,
+              89,
+              0
+            ]
+          ],
+          "selected": [
+            [
+              76546304,
+              0,
+              211,
+              0
+            ]
+          ],
+          "reason": "frequency"
+        },
+        {
+          "sample": "three_targets",
+          "bytes": "6542ff548bf0",
+          "call_offset": 11,
+          "block_count": 300,
+          "original_calls": false,
+          "raw_targets": [
+            [
+              5368778752,
+              [
+                120,
+                4
+              ]
+            ],
+            [
+              5368786944,
+              [
+                100,
+                8
+              ]
+            ],
+            [
+              5368811520,
+              [
+                90,
+                1
+              ]
+            ]
+          ],
+          "ranked": [
+            [
+              76546304,
+              0,
+              120,
+              0
+            ],
+            [
+              76546560,
+              0,
+              100,
+              0
+            ]
+          ],
+          "selected": [
+            [
+              76546304,
+              0,
+              120,
+              0
+            ],
+            [
+              76546560,
+              0,
+              100,
+              0
+            ]
+          ],
+          "reason": "frequency"
+        },
+        {
+          "sample": "three_targets",
+          "bytes": "6542ff548bf0",
+          "call_offset": 11,
+          "block_count": 300,
+          "original_calls": true,
+          "raw_targets": [
+            [
+              5368778752,
+              [
+                120,
+                4
+              ]
+            ],
+            [
+              5368786944,
+              [
+                100,
+                8
+              ]
+            ],
+            [
+              5368811520,
+              [
+                90,
+                1
+              ]
+            ]
+          ],
+          "ranked": [
+            [
+              76546304,
+              0,
+              120,
+              0
+            ],
+            [
+              76546560,
+              0,
+              100,
+              0
+            ],
+            [
+              0,
+              5368811520,
+              90,
+              0
+            ]
+          ],
+          "selected": [],
+          "reason": "frequency"
+        },
+        {
+          "sample": "unresolved_target_dominates",
+          "bytes": "6542ff548bf0",
+          "call_offset": 11,
+          "block_count": 300,
+          "original_calls": false,
+          "raw_targets": [
+            [
+              5368778752,
+              [
+                38,
+                4
+              ]
+            ],
+            [
+              5368786944,
+              [
+                27,
+                8
+              ]
+            ],
+            [
+              5368811520,
+              [
+                400,
+                1
+              ]
+            ]
+          ],
+          "ranked": [
+            [
+              76546304,
+              0,
+              38,
+              0
+            ],
+            [
+              76546560,
+              0,
+              27,
+              0
+            ]
+          ],
+          "selected": [
+            [
+              76546304,
+              0,
+              38,
+              0
+            ],
+            [
+              76546560,
+              0,
+              27,
+              0
+            ]
+          ],
+          "reason": "frequency"
+        },
+        {
+          "sample": "unresolved_target_dominates",
+          "bytes": "6542ff548bf0",
+          "call_offset": 11,
+          "block_count": 300,
+          "original_calls": true,
+          "raw_targets": [
+            [
+              5368778752,
+              [
+                38,
+                4
+              ]
+            ],
+            [
+              5368786944,
+              [
+                27,
+                8
+              ]
+            ],
+            [
+              5368811520,
+              [
+                400,
+                1
+              ]
+            ]
+          ],
+          "ranked": [
+            [
+              0,
+              5368811520,
+              400,
+              0
+            ],
+            [
+              76546304,
+              0,
+              38,
+              0
+            ],
+            [
+              76546560,
+              0,
+              27,
+              0
+            ]
+          ],
+          "selected": [
+            [
+              0,
+              5368811520,
+              400,
+              0
+            ]
+          ],
+          "reason": "frequency"
+        },
+        {
+          "sample": "unresolved_target_only",
+          "bytes": "6542ff548bf0",
+          "call_offset": 11,
+          "block_count": 300,
+          "original_calls": false,
+          "raw_targets": [
+            [
+              5368811520,
+              [
+                400,
+                1
+              ]
+            ]
+          ],
+          "ranked": [],
+          "selected": [],
+          "reason": "no_weighted_targets"
+        },
+        {
+          "sample": "unresolved_target_only",
+          "bytes": "6542ff548bf0",
+          "call_offset": 11,
+          "block_count": 300,
+          "original_calls": true,
+          "raw_targets": [
+            [
+              5368811520,
+              [
+                400,
+                1
+              ]
+            ]
+          ],
+          "ranked": [
+            [
+              0,
+              5368811520,
+              400,
+              0
+            ]
+          ],
+          "selected": [
+            [
+              0,
+              5368811520,
+              400,
+              0
+            ]
+          ],
+          "reason": "frequency"
+        },
+        {
+          "sample": "no_targets",
+          "bytes": "6542ff548bf0",
+          "call_offset": 11,
+          "block_count": 300,
+          "original_calls": false,
+          "raw_targets": [],
+          "ranked": [],
+          "selected": [],
+          "reason": "no_weighted_targets"
+        },
+        {
+          "sample": "no_targets",
+          "bytes": "6542ff548bf0",
+          "call_offset": 11,
+          "block_count": 300,
+          "original_calls": true,
+          "raw_targets": [],
+          "ranked": [],
+          "selected": [],
+          "reason": "no_weighted_targets"
+        },
+        {
+          "sample": "neighboring_profile_site",
+          "bytes": "6542ff548bf0",
+          "call_offset": 11,
+          "block_count": 300,
+          "original_calls": false,
+          "raw_targets": [],
+          "ranked": [],
+          "selected": [],
+          "reason": "no_weighted_targets"
+        },
+        {
+          "sample": "neighboring_profile_site",
+          "bytes": "6542ff548bf0",
+          "call_offset": 11,
+          "block_count": 300,
+          "original_calls": true,
+          "raw_targets": [],
+          "ranked": [],
+          "selected": [],
+          "reason": "no_weighted_targets"
+        }
+      ]
+    }
+  }
+}

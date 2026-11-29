@@ -152,7 +152,7 @@ class TargetVectorProbe(IndexVectorProbe):
         return symbol
 
 
-def check_transfers(probe, blocks, targets, fetch, *, tail, scratch=None):
+def check_transfers(probe, blocks, targets, fetch, *, tail, scratch=None, location=LOCATION):
     assert len(blocks) == 2 * len(targets) + (1 if tail else 2)
     assert blocks[0][0] == 0 and set(label for label, _ in blocks[1:]) == set(probe.labels)
     assert len(probe.labels) == len(blocks) - 1
@@ -161,14 +161,14 @@ def check_transfers(probe, blocks, targets, fetch, *, tail, scratch=None):
     for index, (symbol, address) in enumerate(targets):
         branch = blocks[index * 2][1][-1]
         _, hot = blocks[index * 2 + 1]
-        assert branch[:3] == ("JCC_1", 0, LOCATION) and branch[3][1:] == ((IMMEDIATE, 5),)
+        assert branch[:3] == ("JCC_1", 0, location) and branch[3][1:] == ((IMMEDIATE, 5),)
         assert probe.symbol_value(branch[3][0]) == blocks[index * 2 + 2][0]
 
         if scratch is None or symbol:
             transfer = "JMP_4" if tail else "CALL64pcrel32"
         else:
             transfer = "JMP64r" if tail else "CALL64r"
-        assert hot[0][:3] == (transfer, 0, LOCATION)
+        assert hot[0][:3] == (transfer, 0, location)
         if symbol:
             assert probe.symbol_value(hot[0][3][0]) == symbol
         elif scratch is None:
@@ -182,7 +182,7 @@ def check_transfers(probe, blocks, targets, fetch, *, tail, scratch=None):
         if tail or index == 0:
             assert len(hot) == 1
         else:
-            assert len(hot) == 2 and hot[1][:3] == ("JMP_1", 0, LOCATION)
+            assert len(hot) == 2 and hot[1][:3] == ("JMP_1", 0, location)
             assert probe.symbol_value(hot[1][3][0]) == merge_label
 
     fallback_addresses = tuple(address for address in fetch if address != SOURCE) + (SOURCE,)
@@ -193,14 +193,14 @@ def check_transfers(probe, blocks, targets, fetch, *, tail, scratch=None):
     else:
         assert blocks[-1][1] == ()
         assert observed_fallback[:-1] == fallback
-        assert observed_fallback[-1][:3] == ("JMP_1", 0, LOCATION)
+        assert observed_fallback[-1][:3] == ("JMP_1", 0, location)
         assert probe.symbol_value(observed_fallback[-1][3][0]) == merge_label
     return [[inst[0] for inst in code] for _, code in blocks]
 
 
-def check_address_load(probe, instruction, target, scratch, relative):
+def check_address_load(probe, instruction, target, scratch, relative, *, location=LOCATION):
     symbol, address = target
-    assert instruction[:3] == ("LEA64r" if relative else "MOV64ri", 0, LOCATION)
+    assert instruction[:3] == ("LEA64r" if relative else "MOV64ri", 0, location)
     operands = instruction[3]
     if relative:
         assert operands[:4] == (scratch, (REGISTER, 0x3A), (IMMEDIATE, 1), (REGISTER, 0))
@@ -215,17 +215,17 @@ def check_address_load(probe, instruction, target, scratch, relative):
         assert value == (IMMEDIATE, address)
 
 
-def compare_blocks(probe, blocks, targets, operands, fetch, *, tail, relative):
+def compare_blocks(probe, blocks, targets, operands, fetch, *, tail, relative, location=LOCATION):
     registers = {value for kind, value in operands if kind == REGISTER}
     scratch = (REGISTER, R11 if R10 in registers else R10)
-    opcodes = check_transfers(probe, blocks, targets, fetch, tail=tail, scratch=scratch)
+    opcodes = check_transfers(probe, blocks, targets, fetch, tail=tail, scratch=scratch, location=location)
     assert len(probe.annotation_values) == sum(bool(symbol) and not relative for symbol, _ in targets)
     compare_opcode = "CMP64rr" if len(operands) == 1 else "CMP64rm"
 
     for index, target in enumerate(targets):
         _, (load, comparison, _) = blocks[index * 2]
-        check_address_load(probe, load, target, scratch, relative)
-        assert comparison == (compare_opcode, 0, LOCATION, (scratch, *operands))
+        check_address_load(probe, load, target, scratch, relative, location=location)
+        assert comparison == (compare_opcode, 0, location, (scratch, *operands))
     return dict(scratch=scratch[1], blocks=opcodes)
 
 
