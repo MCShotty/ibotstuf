@@ -5359,11 +5359,25 @@ from the original data passes. The replay checks both visit orders
 and addresses above 4 GiB, with a supplied emitted-section descriptor.
 [Moved data symbol receipt](../evidence/intel-1.0.10072.1125/reorder-data-image-symbols.json)
 
+## Reconstruction 267 · RIP-relative fixups for reordered data
+
+Intel's encoder consumes the retargeted MOV operands and produces
+four-byte fixups with addend `-4`. The writer binds each fixup to
+the instruction field after the page-aligned code start. It writes the
+displacement to the packed data address and uses the moved-symbol
+map to emit a relocation relative to the new image base.
+
+The replay matched 216 native instructions and 216 relocation rows
+across 36 layouts, including addresses above 4 GiB. Disassembly
+confirmed the operand widths and addresses. Executing each emitted
+load returned the expected packed bytes. The fixtures supply initial
+code offsets and the same-fragment assembler callback.
+[Moved data fixup receipt](../evidence/intel-1.0.10072.1125/reorder-data-image-fixups.json)
+
 ## Rebuild order
 
-1. **Trace data references into emission.** Encode and resolve the
-   retargeted operands, then verify the original-section reread under
-   the alternate memory setting.
+1. **Verify the alternate data-writing mode.** Recover the writer's
+   original-section reread under the alternate memory setting.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

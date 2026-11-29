@@ -69,21 +69,22 @@ class ReorderDataImageSymbolsProbe(ReorderDataImageWriterProbe):
         data_names = self.get(self.context + 0x2C0, "Q4I")
         absolute, mc, _ = self.prepare_zero_context(self.context, False)
         self.put(self.context + 0x2C0, "Q4I", *data_names)
-        emission_section, sections, symbols = (self.reserve(size) for size in (0x150, 0x90, 0x30))
+        emission_section, sections, symbols, fragment = (self.reserve(size) for size in (0x150, 0x90, 0x30, 0x30))
         self.put(emission_section + 0x48, "2Q", base, self.page)
         self.inline_string(emission_section + 8, ".translated")
         put_address_tree(self, sections, ((0, absolute), (base, emission_section)), stride=0x30)
         self.put(self.context + 0x78, "2Q", sections, 2)
-        self.put(controller + 0x218, "Q", emission_section)
+        self.put(controller + 0x218, "Q", fragment)
         put_address_tree(self, symbols, ())
         self.put(controller + 0x348, "2Q", symbols, 0)
-        return mc, emission_section, symbols
+        return mc, emission_section, symbols, fragment
 
     def bind_data_symbols(self, mode, cold, fixed, inplace, alignment, base, reverse):
         layout = self.run_pipeline(37, 73, cold, fixed, mode, inplace, alignment)
         self.page, self.system_queries = 0x1000, 0
         controller, _, _, _ = self.seed_controller(base, b"", 16, 1)
-        mc, section, symbols = self.seed_symbol_context(controller, base)
+        mc, section, symbols, fragment = self.seed_symbol_context(controller, base)
+        self.bound_controller, self.bound_instructions = controller, []
         self.open_image_writer(controller)
         frame = self.machine.reg_read(UC_X86_REG_RBP)
         self.put(frame + 0x280, "Q", controller + 0x348)
@@ -112,7 +113,7 @@ class ReorderDataImageSymbolsProbe(ReorderDataImageWriterProbe):
             assert kind == SYMBOL and expr_kind == 2
             absolute = base + expect_moved[name]
             owner, flags, address = self.get(symbol, "QI12xQ")
-            assert owner == section and flags & 0x7001 == 0x1001 and address == absolute
+            assert owner == fragment and flags & 0x7001 == 0x1001 and address == absolute
             entry, = self.get(symbol - 8, "Q")
             length, stored = self.get(entry, "2Q")
             rendered = bytes(self.machine.mem_read(entry + 0x18, length)).decode("ascii")
@@ -120,6 +121,7 @@ class ReorderDataImageSymbolsProbe(ReorderDataImageWriterProbe):
             assert target_symbols.setdefault(name, symbol) == symbol
             names[name] = rendered
             replacements.append((name, width, absolute))
+            self.bound_instructions.append((instruction, name, width, absolute))
 
         assert set(target_symbols) == set(expect_moved)
         assert self.get(mc + 0x5CC, "I") == (len(target_symbols),)

@@ -97,7 +97,7 @@ class ReorderDataImageWriterProbe(ReorderDataPipelineProbe):
         self.put(pointer, "II40x", 9, self.page)
 
     def seed_controller(self, base, prefix, capacity, enabled):
-        controller, writer = self.reserve(0x430), self.reserve(0x60)
+        controller, writer = self.reserve(0x430), self.reserve(0x1A0)
         self.put(controller + 0x20, "Q", writer)
         self.put(controller + 0x220, "Q", self.context)
         self.put(controller + 0x2A8, "Q", base)
