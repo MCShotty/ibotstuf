@@ -7155,11 +7155,27 @@ without symbolic fixups for this checkpoint. All 336 executions from
 the metadata entries matched the fixture behavior at both image bases.
 [Native writer extent receipt](../evidence/intel-1.0.10072.1125/module-writer-extents.json)
 
+## Reconstruction 376 · Symbolic fixups in the same writer
+
+The native writer placed and appended blocks carrying symbolic calls
+and conditional branches. Its byte loop bound each displacement field
+and label, then the native resolver produced relocation rows from those
+positions. The same writer published the function extents. The replay
+supplied a local assembler callback for labels in the same section.
+
+Across 32 images the placement pass kept 16 branches short and widened
+16 branches. The resolver emitted 16 forward and 16 backward calls.
+The PE writer applied every fixup. All 128 executions from the published
+caller entries matched the expected effect for both branch outcomes.
+The restored checkpoint 374 reproduced 371 Intel receipts and eight
+historical chapter hashes.
+[Native writer relocation receipt](../evidence/intel-1.0.10072.1125/module-writer-relocations.json)
+
 ## Rebuild order
 
-1. **Connect symbolic fixups to the writer.** Carry direct-call and
-   branch operands through the native byte loop and resolve the emitted
-   fields against the same labels and function extents.
+1. **Write the optimized functions directly.** Feed the native inliner,
+   block order and HFSort outputs into the shared byte writer with their
+   instructions, symbolic fixups and final function extents.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

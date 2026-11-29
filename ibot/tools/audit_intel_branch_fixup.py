@@ -64,11 +64,8 @@ def observe(path, image):
                                                  "object-writer callback for same-fragment targets"])
 
 
-class BranchFixupProbe(BranchLayoutProbe):
-    code_ranges = {**BranchLayoutProbe.code_ranges, **RANGES}
-
-    def __init__(self, image):
-        super().__init__(image)
+class NativeBranchResolver:
+    def install_branch_resolver(self, image, controller):
         for start, stop in (BACKEND_DATA["x86_fixup_catalog"], SHARED_PAGES["generic_fixup_catalog"]):
             self.machine.mem_write(start, read_rva(image, start, stop - start))
         self.put(BACKEND_VTABLE + 0x38, "2Q", 0x76F860, 0x76F890)
@@ -78,8 +75,8 @@ class BranchFixupProbe(BranchLayoutProbe):
         self.put(MC_WRITER_TABLE + 0x20, "Q", CAN_RESOLVE)
         self.machine.mem_write(CAN_RESOLVE, b"\xc3")
         self.machine.hook_add(UC_HOOK_CODE, self.is_local_target, begin=CAN_RESOLVE, end=CAN_RESOLVE)
-        self.put(CONTROLLER + 0x218, "Q", FRAGMENT)
-        self.put(CONTROLLER + 0x348, "2Q", EXTERNAL_MAP, 0)
+        self.put(controller + 0x218, "Q", FRAGMENT)
+        self.put(controller + 0x348, "2Q", EXTERNAL_MAP, 0)
         self.put(FRAGMENT + 8, "Q", SECTION)
         self.put(SECTION + 0x30, "B", 4)
         put_address_tree(self, EXTERNAL_MAP, ())
@@ -89,6 +86,14 @@ class BranchFixupProbe(BranchLayoutProbe):
         assert fragment == FRAGMENT and self.get(symbol, "Q") == (FRAGMENT,)
         self.local_resolutions += 1
         uc.reg_write(UC_X86_REG_RAX, 1)
+
+
+class BranchFixupProbe(NativeBranchResolver, BranchLayoutProbe):
+    code_ranges = {**BranchLayoutProbe.code_ranges, **RANGES}
+
+    def __init__(self, image):
+        super().__init__(image)
+        self.install_branch_resolver(image, CONTROLLER)
 
     def fix_branches(self, blocks, *, prefix, fragment_offset, image_base=IMAGE_BASE):
         self.put(CONTROLLER + 0x2B8, "Q", image_base)

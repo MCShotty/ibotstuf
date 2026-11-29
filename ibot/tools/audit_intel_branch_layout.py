@@ -111,29 +111,25 @@ def observe(path, image):
                          "address maps and label expressions", "zero block alignment and fixed-size instructions"])
 
 
-class BranchLayoutProbe(FunctionDataEmissionProbe):
-    code_ranges = {**FunctionDataEmissionProbe.code_ranges, **RANGES, **EMITTER_CODE,
-                   "constant_expression": CONSTANT_EXPR}
-
-    def __init__(self, image):
-        super().__init__(image)
+class NativeBranchLayout:
+    def install_branch_layout(self, image, controller, context, *, extra_opcodes=()):
         self.machine.mem_map(SETUP, 0x1000)
-        descriptor_bytes = tuple((DESCRIPTORS - 32 * opcode, DESCRIPTORS - 32 * (opcode - 1))
-                                 for family in BRANCH_OPCODES for opcode in family)
+        opcodes = tuple(opcode for family in BRANCH_OPCODES for opcode in family) + extra_opcodes
+        descriptor_bytes = tuple((DESCRIPTORS - 32 * opcode, DESCRIPTORS - 32 * (opcode - 1)) for opcode in opcodes)
         vtable_slots = tuple((base + offset, base + offset + 8) for base, slots in METHODS.items() for offset in slots)
         register_tables = ((0x18038D0, 0x18038FF), (0x1803F50, 0x1803F7D),
                            (REGISTER_ENCODINGS, REGISTER_ENCODINGS + 0x308))
-        map_ranges(self.machine, image, (*descriptor_bytes, *vtable_slots, *register_tables), UC_PROT_READ)
+        map_ranges(self.machine, image, (*descriptor_bytes, *vtable_slots, *register_tables), UC_PROT_READ, reuse_pages=True)
         for base, slots in METHODS.items():
             for offset, entry in slots.items():
                 self.put(base + offset, "Q", entry)
-        self.put(CONTROLLER + 0x220, "Q", BINARY_CONTEXT)
-        self.put(CONTROLLER + 0x2B0, "2Q", LAYOUT_BASE, IMAGE_BASE)
-        self.put(CONTROLLER + 0x328, "3Q", FIRST_SYMBOL_MAP, 0, SECOND_SYMBOL_MAP)
-        self.put(CONTROLLER + 0x358, "4Q", BY_INSTRUCTION, 0, META_HEAD, 0)
-        self.put(BINARY_CONTEXT + 0x3B0, "Q", ENCODER)
-        self.put(BINARY_CONTEXT + 0x3D0, "Q", SUBTARGET)
-        self.put(BINARY_CONTEXT + 0x3E8, "Q", BUILDER)
+        self.put(controller + 0x220, "Q", context)
+        self.put(controller + 0x2B0, "2Q", LAYOUT_BASE, IMAGE_BASE)
+        self.put(controller + 0x328, "3Q", FIRST_SYMBOL_MAP, 0, SECOND_SYMBOL_MAP)
+        self.put(controller + 0x358, "4Q", BY_INSTRUCTION, 0, META_HEAD, 0)
+        self.put(context + 0x3B0, "Q", ENCODER)
+        self.put(context + 0x3D0, "Q", SUBTARGET)
+        self.put(context + 0x3E8, "Q", BUILDER)
         self.put(BUILDER, "Q", VTABLE)
         self.put(BUILDER + 0x50, "2Q", ANALYSIS, INSTRUCTION_INFO)
         self.put(ANALYSIS, "2Q", ANALYSIS_VTABLE, INSTRUCTION_INFO)
@@ -151,12 +147,6 @@ class BranchLayoutProbe(FunctionDataEmissionProbe):
     def record_reencode(self, uc, address, size, data):
         instruction = uc.reg_read(UC_X86_REG_RDX)
         self.changes.append((*self.coordinates[instruction], self.get(instruction, "I")[0]))
-
-    def prepare_branch(self, branch, target):
-        opcode = BRANCH_OPCODES[branch.kind][not branch.short]
-        condition = branch.condition if branch.kind == 0 else None
-        encoding = branch_encoding(branch.kind, branch.short, branch.condition)
-        return self.prepare_relative_instruction(opcode, target, *encoding, condition=condition)
 
     def prepare_relative_instruction(self, opcode, target, data, field_offset, fixup_kind, displacement_addend,
                                      *, condition=None):
@@ -177,6 +167,21 @@ class BranchLayoutProbe(FunctionDataEmissionProbe):
         self.put(descriptor + 0x40, "Q", field_offset)
         self.machine.mem_write(output, data)
         return instruction, descriptor
+
+
+class BranchLayoutProbe(NativeBranchLayout, FunctionDataEmissionProbe):
+    code_ranges = {**FunctionDataEmissionProbe.code_ranges, **RANGES, **EMITTER_CODE,
+                   "constant_expression": CONSTANT_EXPR}
+
+    def __init__(self, image):
+        super().__init__(image)
+        self.install_branch_layout(image, CONTROLLER, BINARY_CONTEXT)
+
+    def prepare_branch(self, branch, target):
+        opcode = BRANCH_OPCODES[branch.kind][not branch.short]
+        condition = branch.condition if branch.kind == 0 else None
+        encoding = branch_encoding(branch.kind, branch.short, branch.condition)
+        return self.prepare_relative_instruction(opcode, target, *encoding, condition=condition)
 
     def layout(self, blocks):
         self.cursor, self.allocations = HEAP, {}

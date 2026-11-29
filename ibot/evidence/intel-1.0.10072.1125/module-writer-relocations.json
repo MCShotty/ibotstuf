@@ -1,0 +1,278 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "components": [
+    "module-writer-extents.json",
+    "branch-fixup.json",
+    "module-static-execution.json"
+  ],
+  "fixtures": [
+    "synthetic x86 blocks, function order and fragment choices",
+    "mapped local labels and object-writer callback",
+    "native byte output, relocation and metadata writer context",
+    "in-memory execution at two image bases"
+  ],
+  "comparison": {
+    "totals": {
+      "executed_entries": 128,
+      "images": 32,
+      "short_branches": 16,
+      "near_branches": 16,
+      "forward_calls": 16,
+      "backward_calls": 16,
+      "extents": 112,
+      "increasing_branch_lengths": 16,
+      "jump_pads": 0
+    },
+    "result_sha256": "e0a4f146160de304a3a71d118e73c3f5ae2099d9d809b0cc18050c250932302e",
+    "witnesses": [
+      {
+        "function_order": [
+          4096,
+          4128,
+          4160
+        ],
+        "fragment_offsets": [
+          [
+            4096,
+            0,
+            [
+              0,
+              16
+            ]
+          ],
+          [
+            4096,
+            1,
+            [
+              21,
+              22
+            ]
+          ],
+          [
+            4128,
+            0,
+            [
+              16,
+              20
+            ]
+          ],
+          [
+            4160,
+            0,
+            [
+              20,
+              21
+            ]
+          ]
+        ],
+        "fixups": [
+          [
+            3,
+            1,
+            1,
+            21,
+            7,
+            8,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            16,
+            10,
+            11,
+            4
+          ]
+        ],
+        "file_sha256": "050e7e37c9a4b0357be069e5e0547a33219a9e380d4c94a12a3d652dec030546"
+      },
+      {
+        "function_order": [
+          4096,
+          4128,
+          4160
+        ],
+        "fragment_offsets": [
+          [
+            4096,
+            0,
+            [
+              0,
+              192
+            ]
+          ],
+          [
+            4096,
+            1,
+            [
+              197,
+              198
+            ]
+          ],
+          [
+            4128,
+            0,
+            [
+              192,
+              196
+            ]
+          ],
+          [
+            4160,
+            0,
+            [
+              196,
+              197
+            ]
+          ]
+        ],
+        "fixups": [
+          [
+            1,
+            1,
+            1,
+            197,
+            7,
+            9,
+            4
+          ],
+          [
+            1,
+            1,
+            1,
+            192,
+            172,
+            173,
+            4
+          ]
+        ],
+        "file_sha256": "1536c680923e525dbebf4174375f75dd7cefb099f885d4a29dd34071dab59b25"
+      },
+      {
+        "function_order": [
+          4128,
+          4096,
+          4160
+        ],
+        "fragment_offsets": [
+          [
+            4128,
+            0,
+            [
+              0,
+              16
+            ]
+          ],
+          [
+            4096,
+            0,
+            [
+              16,
+              32
+            ]
+          ],
+          [
+            4096,
+            1,
+            [
+              33,
+              34
+            ]
+          ],
+          [
+            4160,
+            0,
+            [
+              32,
+              33
+            ]
+          ]
+        ],
+        "fixups": [
+          [
+            3,
+            1,
+            1,
+            33,
+            23,
+            24,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            0,
+            26,
+            27,
+            4
+          ]
+        ],
+        "file_sha256": "f3638e3c9fb6601dbf9969260b5da6d4c33db777043ca124d396e951f798c680"
+      },
+      {
+        "function_order": [
+          4128,
+          4096,
+          4160
+        ],
+        "fragment_offsets": [
+          [
+            4128,
+            0,
+            [
+              0,
+              16
+            ]
+          ],
+          [
+            4096,
+            0,
+            [
+              16,
+              194
+            ]
+          ],
+          [
+            4096,
+            1,
+            [
+              195,
+              196
+            ]
+          ],
+          [
+            4160,
+            0,
+            [
+              194,
+              195
+            ]
+          ]
+        ],
+        "fixups": [
+          [
+            1,
+            1,
+            1,
+            195,
+            23,
+            25,
+            4
+          ],
+          [
+            1,
+            1,
+            1,
+            0,
+            188,
+            189,
+            4
+          ]
+        ],
+        "file_sha256": "2d3fbdcc7f5369e658ee1dcaf0ba0b10f1e8b54db971a5a187bdcef6af790e7c"
+      }
+    ]
+  }
+}

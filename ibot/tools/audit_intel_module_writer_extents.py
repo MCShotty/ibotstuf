@@ -92,8 +92,8 @@ class ModuleByteWriterProbe(ModuleBlockOrderProbe):
         self.put(CONTROLLER + 0x358, "2Q", head, len(instructions))
         return blocks, descriptors, labels
 
-    def write(self, layout, fragments, bodies, rebase, capacity):
-        blocks, descriptors, labels = self.seed_encoded_blocks(layout, bodies)
+    def prepare_output(self, layout, bodies, rebase, capacity):
+        records = self.seed_encoded_blocks(layout, bodies)
         storage = self.reserve(capacity) if capacity else 0
         self.put(WRITER + 0x20, "3Q", storage, storage, storage + capacity)
         empty = self.reserve(NODE_SIZE)
@@ -103,11 +103,16 @@ class ModuleByteWriterProbe(ModuleBlockOrderProbe):
         self.put(CONTROLLER + 0x2B0, "2Q", LAYOUT_BASE, LAYOUT_BASE - rebase)
         self.put(FRAME + 0x278, "Q", CONTROLLER + 0x228)
         self.put(FRAME + 0x298, "Q", CONTROLLER + 0x368)
+        return records
+
+    def append_output(self):
         previous = len(self.diagnostics)
         self.run_span(PLACE, PLACED, instruction_limit=400_000)
         self.run_span(APPEND, APPENDED, instruction_limit=400_000)
         assert len(self.diagnostics) == previous
 
+    def verify_output(self, layout, fragments, bodies, rebase, records):
+        blocks, descriptors, labels = records
         expected, run_starts, jump_pads = bytearray(), [], 0
         active = None
         for key, block, label in zip(layout, blocks, labels, strict=True):
@@ -150,6 +155,11 @@ class ModuleByteWriterProbe(ModuleBlockOrderProbe):
                 if extent:
                     metadata[address, fragment] = actual
         return binary, metadata, jump_pads
+
+    def write(self, layout, fragments, bodies, rebase, capacity):
+        records = self.prepare_output(layout, bodies, rebase, capacity)
+        self.append_output()
+        return self.verify_output(layout, fragments, bodies, rebase, records)
 
 
 def instructions(encoder):
