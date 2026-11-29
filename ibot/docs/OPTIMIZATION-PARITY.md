@@ -4708,11 +4708,34 @@ rejected by the counter-use check. These eight fixtures stop at the
 corresponding selection or admission boundary.
 [Vectorizer signature driver receipt](../evidence/intel-1.0.10072.1125/vectorizer-signature-driver.json)
 
+## Reconstruction 228 · Working helper clone and counted loop
+
+After admitting the caller, the original lowering worker scans its
+calls and looks up the resolved source helper in the generated-function
+tree. On a miss, it creates `VectorFUNCat0x<address>` under the source
+address plus one. The original code registers the new function by
+address and symbol before cloning its body.
+
+In eight replays, the clone retains all 16 RIP-relative loads from the
+source helper. Intel adds an entry that zeroes a virtual 32-bit counter,
+a latch that increments it and compares it with a second virtual
+register, and an exit that returns. The new body retains the supplied
+profile count of 9,600. An unknown source count becomes zero in the
+cloned block. These results match for both caller branch polarities and
+both helper addresses.
+
+The driver discovers the generated loop, lifts the clone, builds its
+lowering context, and invokes the same lowering worker in mode 1. The
+capture ends at that call, with the caller's three source references
+still in place and the generated-function cache empty.
+[Vectorizer callee clone receipt](../evidence/intel-1.0.10072.1125/vectorizer-callee-clone.json)
+
 ## Rebuild order
 
 1. **Trace selected loops through callee and loop lowering.** Follow
-   generated helper construction, virtual count typing, and the
-   emitted loop on an input admitted by the full native driver.
+   the working helper's nested lowering, final helper registration and
+   reuse, and the emitted caller loop on an input admitted by the full
+   native driver.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
