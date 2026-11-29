@@ -7076,10 +7076,25 @@ The restored checkpoint 368 reproduced 365 Intel receipts and eight
 historical chapter hashes.
 [CDSort pipeline receipt](../evidence/intel-1.0.10072.1125/function-order-cdsort.json)
 
+## Reconstruction 371 · Function-order output lists
+
+After assigning indices, Intel can emit a primary-name list and a
+linker-section list. Both use stable ascending index order. Functions
+with equal indices keep address order, and the lists skip PLT entries.
+For linker sections, Intel sorts all names within each function,
+removes a single slash suffix, and skips names with two or more slashes.
+
+The native formatter reproduced 264 function lines and 1,320 section
+lines across 48 runs, including 12 buffered sorts. Sixteen open failures
+returned an error before either list received content. The replay used
+simulated output streams with native sorting, formatting and cleanup.
+[Function-order output receipt](../evidence/intel-1.0.10072.1125/function-order-outputs.json)
+
 ## Rebuild order
 
-1. **Verify function-order output files.** Follow assigned indices through
-   the optional function-name and linker-section lists.
+1. **Connect block and function layout.** Use the same decoded program
+   to track native block reordering, graph construction, function indices
+   and emitted branch destinations.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

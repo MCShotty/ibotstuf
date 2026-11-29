@@ -54,6 +54,18 @@ DATA_RANGES = ((0x1BF79B0, 0x1BF7AD0), (0x1EE2B6C, 0x1EE2B6E),
                *((start, start + len(marker) + 1) for start, marker in zip(MARKER_RVAS, LTO_MARKERS, strict=True)))
 
 
+def seed_primary_symbol_name(probe, function, name):
+    entry = probe.reserve(0x19 + len(name))
+    symbol = probe.reserve(0x18) + 8
+    vector = probe.reserve(8)
+    probe.put(entry, "Q", len(name))
+    probe.machine.mem_write(entry + 0x18, name + b"\0")
+    probe.put(symbol - 8, "Q", entry)
+    probe.put(symbol + 8, "B", 1)
+    probe.put(vector, "Q", symbol)
+    probe.put(function + 0x30, "QI", vector, 1)
+
+
 def observe(path, image):
     instructions, ranges = observe_instruction_ranges(path, image, RANGES)
     assert tuple(rip_target(instructions[site], 1) for site in MARKER_SITES) == MARKER_RVAS
@@ -108,7 +120,7 @@ class UserFunctionOrderProbe(FunctionOrderOptionsProbe):
 
     def zero(self, uc, address, size, data):
         destination, fill, length = (uc.reg_read(reg) for reg in (UC_X86_REG_RCX, UC_X86_REG_RDX, UC_X86_REG_R8))
-        assert length <= 0x100
+        assert length < 0x8000
         uc.mem_write(destination, bytes((fill & 0xFF,)) * length)
         uc.reg_write(UC_X86_REG_RAX, destination)
 

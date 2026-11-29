@@ -21,6 +21,7 @@ from .audit_intel_function_order_options import PAD_HEAD, PAD_OPTIONS, FunctionO
 from .audit_intel_icp_call_candidates import ENTRY_SP, RETURN
 from .audit_intel_pass_dispatch import REFERENCE_SHA256, observe_instruction_ranges, read_rva, rip_target
 from .audit_intel_translation_file import TranslationFileProbe
+from .audit_intel_user_function_order import seed_primary_symbol_name
 from .audit_intel_x86_shortening import map_ranges
 
 
@@ -140,15 +141,7 @@ class FunctionPaddingProbe(FunctionOrderOptionsProbe):
             self.put(function + 0x30, "QI", 0, 0)
             if primary_names and aliases:
                 name, *aliases = aliases
-                entry = self.reserve(0x19 + len(name))
-                symbol = self.reserve(0x18) + 8
-                vector = self.reserve(8)
-                self.put(entry, "Q", len(name))
-                self.machine.mem_write(entry + 0x18, name + b"\0")
-                self.put(symbol - 8, "Q", entry)
-                self.put(symbol + 8, "B", 1)
-                self.put(vector, "Q", symbol)
-                self.put(function + 0x30, "QI", vector, 1)
+                seed_primary_symbol_name(self, function, name)
             first = self.reserve(0x20 * len(aliases)) if aliases else 0
             for i, name in enumerate(aliases):
                 self.put_string(first + 0x20 * i, name)

@@ -586,6 +586,23 @@ def user_function_placement(functions: Sequence[ProfiledFunction], order: Sequen
     return UserFunctionOrder(tuple(candidates), tuple(assignments), tuple(diagnostics), placement)
 
 
+def function_order_outputs(indices: Mapping[int, int | None], primary: Mapping[int, bytes],
+                           aliases: Mapping[int, Sequence[bytes]], plt: Collection[int]) -> tuple[bytes, bytes]:
+    """Render the indexed functions and the corresponding linker section names."""
+    ordered = sorted((index, address) for address, index in indices.items() if index is not None and address not in plt)
+    function_names, sections = [], []
+    for _, address in ordered:
+        name = primary[address]
+        function_names.append(name + b"\n")
+        indentation = b""
+        for alias in sorted((name, *aliases.get(address, ()))):
+            parts = alias.split(b"/")
+            if len(parts) <= 2:
+                sections.append(indentation + b".text." + parts[0] + b"\n")
+                indentation = b" "
+    return b"".join(function_names), b"".join(sections)
+
+
 class FunctionEmissionOrder(NamedTuple):
     entries: tuple[tuple[int, int], ...]
     emitted: tuple[int, ...]
