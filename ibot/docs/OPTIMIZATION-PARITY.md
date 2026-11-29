@@ -6227,10 +6227,26 @@ and produced 20 jumps on unique inputs. The stream and translated offsets
 came from the harness.
 [Thunk registry receipt](../evidence/intel-1.0.10072.1125/thunk-registry.json)
 
+## Reconstruction 319 · Layout offsets reach the entry jump
+
+After laying out functions, Intel finds each existing metadata record by
+its original RVA. It writes translated start and end offsets into three
+pairs at `+0x38`, `+0x40` and `+0x50`. For each nonempty region the start
+is the layout base plus its region offset minus the translated base, and
+the end adds the region length. Both fields use 32-bit arithmetic. Empty
+regions leave the existing pair intact.
+
+The replay supplied the laid-out regions and ran Intel's final offset
+assignment, AGLF writer and reader, registry and jump emitter. It verified
+92 offset pair writes across 38 layout rows and traced 12 jumps to targets
+computed by that native assignment. The cases included out-of-order
+function RVAs, repeated writes, zero lengths and 32-bit truncation.
+[Thunk layout offset receipt](../evidence/intel-1.0.10072.1125/thunk-layout-offsets.json)
+
 ## Rebuild order
 
-1. **Verify retained-function preparation.** Trace how the native writer
-   populates the translated offsets and passes them to the thunk emitter.
+1. **Verify retained-function preparation.** Trace the code-section layout
+   inputs to the final function extents and distinguish optional emitters.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
