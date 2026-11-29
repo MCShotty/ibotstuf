@@ -6166,10 +6166,23 @@ writes. It uses the original framing, metadata readers and byte handling
 with deterministic Cabinet and file I/O services supplied by the harness.
 [Thunk metadata file receipt](../evidence/intel-1.0.10072.1125/thunk-metadata-file.json)
 
+## Reconstruction 315 · Native loader rebuilds the function vector
+
+The native image metadata loader clears its previous function records,
+follows both slot-6 references, and reconstructs the function vector in
+the serialized order. It calls the native record reader through each
+record's virtual table and keeps the original offset and thunk byte.
+
+The replay starts from the decompressed output of the AGLF harness and
+supplies the loader's root wrapper. It verified 72 loaded function
+entries across 24 files, including an empty vector, eight growth cases
+and destruction of 30 old records with heap-backed names.
+[Thunk metadata loader receipt](../evidence/intel-1.0.10072.1125/thunk-metadata-loader.json)
+
 ## Rebuild order
 
-1. **Verify retained-function preparation.** Locate the loader's consumer
-   of the function metadata and trace its use of the stored thunk byte.
+1. **Verify retained-function preparation.** Follow the loader's decoded
+   function records into the next consumer of the thunk byte.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
