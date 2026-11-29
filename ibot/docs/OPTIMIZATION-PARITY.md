@@ -6179,10 +6179,25 @@ entries across 24 files, including an empty vector, eight growth cases
 and destruction of 30 old records with heap-backed names.
 [Thunk metadata loader receipt](../evidence/intel-1.0.10072.1125/thunk-metadata-loader.json)
 
+## Reconstruction 316 · Mapped-image bound on translation reuse
+
+On the rewrite path, Intel reads `SizeOfImage` from `K32GetModuleInformation`
+and tests each recovered function's original RVA against it. The comparison
+is unsigned and strictly below the bound. The loader stops at the first
+failure and requests removal of the incompatible AGLF file after clearing
+its read-only attribute. An empty function vector passes the check.
+
+The replay followed the decompressed function records through 52 cases.
+Intel made 140 comparisons and took 18 calls to its image writer in mode
+zero, carrying the original records and thunk bytes intact. The harness
+supplied the Windows module and file services in memory and observed
+each accepted call at the writer entry.
+[Thunk rewrite gate receipt](../evidence/intel-1.0.10072.1125/thunk-rewrite-gate.json)
+
 ## Rebuild order
 
-1. **Verify retained-function preparation.** Follow the loader's decoded
-   function records into the next consumer of the thunk byte.
+1. **Verify retained-function preparation.** Follow the decoded records
+   through the image writer and trace the final use of the thunk byte.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
