@@ -6505,10 +6505,24 @@ final buffers and the order of all 292 writes matched, including 24 entry
 jumps and 44 additional image-relative edits.
 [Static branch edit receipt](../evidence/intel-1.0.10072.1125/static-replacement-output.json)
 
+## Reconstruction 337 · Cached translation metadata admission
+
+The original loader checks the FlatBuffer root, nested function and index
+records, scalar vectors and relocation tables before it constructs the
+image reader. A truncated payload fails before reader allocation. An
+accepted reader points directly into the decompressed buffer and supplies
+the root for the native image loading and fixups.
+
+The native verifier accepted 36 complete payloads with 108 function
+records and rejected all 72 shorter views of those payloads. The accepted
+readers supplied the expected metadata and relocation results. Their
+native destructor released each reader wrapper.
+[Metadata admission receipt](../evidence/intel-1.0.10072.1125/translation-metadata-admission.json)
+
 ## Rebuild order
 
-1. **Verify cached metadata admission.** Run the original FlatBuffer
-   verification on the writer's full payload before the image loader.
+1. **Verify native cache reuse.** Trace the header identity comparison and
+   its handoff to metadata verification and image loading.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

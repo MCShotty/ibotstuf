@@ -161,13 +161,17 @@ class TranslationImageLoaderProbe(FunctionLoaderProbe, RuntimeRelocationProbe):
         assert [(key, value) for key, value, _ in result] == sorted(self.vectors.index.items())
         assert (first, last) == ((result[0][2], result[-1][2]) if result else (header, header))
 
-    def load(self, functions, records, capacity):
-        vectors = self.vectors
-        writer = FRAME + 0xF0
-        address, = self.get(OUTPUT, "Q")
+    def open_root(self, address, length):
         root = address + self.get(address, "I")[0]
         wrapper = self.reserve(16)
         self.put(wrapper, "2Q", IMAGE_READER, root)
+        return wrapper
+
+    def load(self, functions, records, capacity):
+        vectors = self.vectors
+        writer = FRAME + 0xF0
+        address, end = self.get(OUTPUT, "2Q")
+        wrapper = self.open_root(address, end - address)
         self.put(FRAME + 0x3D8, "Q", wrapper)
         header, prior, stale_name = self.replace_storage(writer, capacity)
         self.run_span(LOAD_IMAGE, LOADED_IMAGE, ((UC_X86_REG_RAX, wrapper),), instruction_limit=800_000)
