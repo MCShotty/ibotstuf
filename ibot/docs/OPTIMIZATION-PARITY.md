@@ -5613,6 +5613,23 @@ decoded blocks and their initial counters. Intel's record reader
 builds the profile maps used by the native edge writer.
 [Successor profile receipt](../evidence/intel-1.0.10072.1125/package-successor-profiles.json)
 
+## Reconstruction 282 · Profile counts for paired branch tails
+
+The original raw-profile writer checks the penultimate instruction
+when a block contains at least two decoded instructions. If the
+instruction is a branch without a tail-call annotation, Intel resolves
+its symbol through the function's block map and adds the earlier
+edge's Count to the first matching successor. The ordinary final
+instruction then adds its Count and determines the successor's final
+Miss. A missing final edge writes zero Miss. With the raw option set
+to zero, Intel transfers control to the alternate profile route.
+
+All 240 replays matched across 720 successor slots, including a
+colliding symbol, absent symbols, missing original offsets, tail
+calls and single-instruction blocks. The fixtures supplied the
+decoded instructions, branch classification and symbol results.
+[Paired branch profile receipt](../evidence/intel-1.0.10072.1125/raw-branch-pairs.json)
+
 ## Rebuild order
 
 1. **Verify graph profile inputs.** Trace the selected frequency and

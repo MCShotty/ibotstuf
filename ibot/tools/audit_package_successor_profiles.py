@@ -51,6 +51,8 @@ def observe(path, image):
 
 
 class SuccessorProfileProbe(DispatchMarkProbe):
+    builder_table_size = 0x70
+
     def __init__(self, image):
         super().__init__(image)
         dynamic = tuple(span for role, span in RANGES.items() if role not in (
@@ -58,20 +60,19 @@ class SuccessorProfileProbe(DispatchMarkProbe):
         ))
         map_ranges(self.machine, image, dynamic, UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
 
-    def edges(self, base, offset, trailing, destinations, initial):
+    def prepare_graph(self, base, offset, trailing, destinations, initial):
         node, engine, context = (self.reserve(size) for size in (0x500, 0x228, 0x3F0))
         self.put(node + 0x88, "Q", base)
         self.put(node + 0x28 + 0xA0, "Q", context)
         self.put(engine + 0x98, "Q", self.output + 0x10)
         self.put(engine + 0x220, "Q", context)
-        table, builder = self.reserve(0x70), self.reserve(8)
+        table, builder = self.reserve(self.builder_table_size), self.reserve(8)
         self.put(table + 0x68, "Q", PSEUDO_METHOD)
         self.put(builder, "Q", table)
         self.put(context + 0x3E8, "Q", builder)
         block = self.seed_block(node + 0x28, offset, trailing)
-        profiles = 0
+        profiles, targets = 0, {}
         if destinations:
-            targets = {}
             for relative in dict.fromkeys(destinations):
                 target = self.reserve(0x90)
                 self.put(target + 0x80, "I", relative)
@@ -82,6 +83,10 @@ class SuccessorProfileProbe(DispatchMarkProbe):
             for index, (count, miss) in enumerate(initial):
                 self.put(profiles + 16 * index, "2Q", count, miss)
             self.put(block + 0x28, "QI4xQI", pointers, len(destinations), profiles, len(destinations))
+        return node, engine, context, table, block, profiles, targets
+
+    def edges(self, base, offset, trailing, destinations, initial):
+        node, engine, _, _, block, profiles, _ = self.prepare_graph(base, offset, trailing, destinations, initial)
         stack = self.stack_pointer & -16
         frame = stack + 0x80
         self.put(frame + 0x70, "Q", engine)
