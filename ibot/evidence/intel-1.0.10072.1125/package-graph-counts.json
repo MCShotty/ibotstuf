@@ -1,6 +1,12 @@
 {
   "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
   "ranges": {
+    "zero_count_without_profile": {
+      "start_rva": 1750176,
+      "end_rva": 1750185,
+      "sha256": "0762bb9247a7098638e6d7faf15667fdc47c6c76546f91ed94df624d6a3dbe0f",
+      "instructions": 2
+    },
     "attach_instruction_count_and_maximum": {
       "start_rva": 1750683,
       "end_rva": 1750779,
@@ -215,7 +221,7 @@
     }
   },
   "comparison": {
-    "instruction_checks": 288,
+    "instruction_checks": 360,
     "successor_checks": 144
   },
   "fixtures": [

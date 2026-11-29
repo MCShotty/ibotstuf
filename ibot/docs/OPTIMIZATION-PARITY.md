@@ -5549,18 +5549,35 @@ unknown counts, and both candidate boundaries.
 
 The native builder reads an exact outgoing Count for marked decoded
 instructions when a profile is attached. It stores the full word and
-raises the associated maximum when the Count is greater. The successor
-path searches a pointer-keyed group and writes Count to the first
+raises the associated maximum when the Count is greater. With no
+profile, the native continuation writes zero. The successor path
+searches a pointer-keyed group and writes Count to the first
 record whose destination object matches. Distinct destination objects
 with the same address keep their own records.
 
-All 288 instruction checks and 144 successor checks matched. They
+All 360 instruction checks and 144 successor checks matched. They
 covered the native edge maps from the shipped profiles, zero and
 unknown Counts, Counts above 32 bits, and missing edges. Empty
 successor groups and groups without the destination object reached the
 original diagnostic entry. The fixtures supply decoded instruction and
 successor objects. Intel's native reader supplies their edge Counts.
 [Graph count receipt](../evidence/intel-1.0.10072.1125/package-graph-counts.json)
+
+## Reconstruction 279 · Incoming Count sums and block maxima
+
+Before decoding an instruction, Intel looks up its address in the
+incoming branch map. It adds the Count words for that destination and
+raises the block maximum when the sum is larger. The vectorized path
+processes eight counts at a time and handles the remaining counts in
+the scalar tail. The sum wraps at 64 bits. The same maximum can be
+raised by an exact outgoing Count during instruction construction.
+
+All 6,915 replays matched, covering records from the 32 shipped
+profiles, every tested vector tail, empty lookups, duplicate edges,
+and sums that wrap. The extended instruction replay also verifies the
+zero write on the no-profile path, including the continuation after
+the branch recorded in checkpoint 278.
+[Block count receipt](../evidence/intel-1.0.10072.1125/package-block-counts.json)
 
 ## Rebuild order
 

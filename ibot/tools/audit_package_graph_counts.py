@@ -23,6 +23,7 @@ INSTRUCTION, NEXT_INSTRUCTION, NO_PROFILE = 0x1AB69B, 0x1AB4A9, 0x1AB4A0
 SUCCESSOR, NEXT_GROUP, INCONSISTENT_GROUP = 0x182A4D, 0x182A00, 0x187863
 LOOKUP_GROUP = 0x1AF9F0
 RANGES = {
+    "zero_count_without_profile": (NO_PROFILE, NEXT_INSTRUCTION),
     "attach_instruction_count_and_maximum": (INSTRUCTION, 0x1AB6FB),
     "locate_successor_count_field": (0x182A40, 0x182AC7),
     "lookup_successor_group": (LOOKUP_GROUP, 0x1AFED1),
@@ -36,6 +37,7 @@ def observe(path, image):
         (0x1AB6C9, hex(QUERY)),
         (0x1AB6CF, "qword ptr [rdi + 0x58], rax"),
         (0x1AB6EF, "qword ptr [rcx + 0x1c0], rax"),
+        (0x1AB4A1, "qword ptr [rdi + 0x58], 0"),
         (0x182A73, hex(QUERY)),
         (0x182A8C, hex(LOOKUP_GROUP)),
         (0x182AB3, "qword ptr [rdx + 8], rsi"),
@@ -48,11 +50,9 @@ def observe(path, image):
 class GraphCountProbe(ProfileQueryProbe):
     def __init__(self, image):
         super().__init__(image)
-        exits = (NO_PROFILE, INCONSISTENT_GROUP)
-        map_ranges(self.machine, image, (*RANGES.values(), *((value, value + 1) for value in exits)),
+        map_ranges(self.machine, image, (*RANGES.values(), (INCONSISTENT_GROUP, INCONSISTENT_GROUP + 1)),
                    UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
-        for address in exits:
-            self.machine.hook_add(UC_HOOK_CODE, self.skip, begin=address, end=address)
+        self.machine.hook_add(UC_HOOK_CODE, self.skip, begin=INCONSISTENT_GROUP, end=INCONSISTENT_GROUP)
 
     def frame_registers(self, *values):
         for reg, value in ((UC_X86_REG_RBP, self.frame), (UC_X86_REG_RSP, self.stack), *values):
@@ -68,8 +68,7 @@ class GraphCountProbe(ProfileQueryProbe):
         self.put(self.frame + 0x1B8, "Q", block)
         self.frame_registers((UC_X86_REG_RDI, instruction))
         self.machine.emu_start(INSTRUCTION, NEXT_INSTRUCTION, count=2000)
-        expected_stop = NEXT_INSTRUCTION if use_profile else NO_PROFILE
-        assert self.machine.reg_read(UC_X86_REG_RIP) == expected_stop
+        assert self.machine.reg_read(UC_X86_REG_RIP) == NEXT_INSTRUCTION
         assert self.get(instruction + 0x48, "2Q") == (target, source)
         return self.get(instruction + 0x58, "Q")[0], self.get(block + 0x1C0, "Q")[0]
 
@@ -117,17 +116,20 @@ class GraphCountProbe(ProfileQueryProbe):
 
 
 def compare(probe, source, target, expected):
-    for flags, attached in ((0, True), (2, False), (2, True), (6, True)):
+    controls = ((0, True), (0, False), (2, False), (2, True), (6, True))
+    for flags, attached in controls:
         for initial in (0, 0x100000000):
             result = probe.instruction_count(source, target, initial, flags, attached)
-            want = (expected, max(initial, expected)) if flags & 2 and attached else (53, initial)
+            want = (expected, max(initial, expected)) if flags & 2 else (53, initial)
+            if not attached:
+                want = (0, initial)
             assert result == want
     for order in ((True,), (False, True, True), (False,), ()):
         values = [53] * len(order)
         if any(order):
             values[order.index(True)] = expected
         assert probe.successor_count(source, target, order) == tuple(values)
-    return 8, 4
+    return 2 * len(controls), 4
 
 
 def audit(dll, tables, members):
