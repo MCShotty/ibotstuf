@@ -7,6 +7,7 @@ from itertools import product
 import json
 from pathlib import Path
 import struct
+from typing import NamedTuple
 
 import capstone
 import pefile
@@ -31,6 +32,15 @@ from .audit_intel_pass_dispatch import REFERENCE_SHA256
 from .audit_intel_static_image_emission import StaticEmissionProbe
 from .audit_intel_x86_emission import EmissionProbe
 from .audit_intel_x86_shortening import OPCODE_COUNT
+
+
+class FunctionImage(NamedTuple):
+    code: bytes
+    metadata: dict
+    fixups: tuple
+    positions: dict
+    branch_changes: int
+    padding_jumps: int
 
 
 class ModuleRelocationWriter(NativeBranchResolver, NativeBranchLayout, ModuleByteWriterProbe):
@@ -59,7 +69,7 @@ class ModuleRelocationWriter(NativeBranchResolver, NativeBranchLayout, ModuleByt
         for i, (key, block) in enumerate(zip(layout, blocks, strict=True)):
             group = []
             vector, = self.get(block, "Q")
-            for (source, ordinal), (target, opcode, data, fixup, condition) in transfers.items():
+            for (source, ordinal), (target, opcode, data, fixup, condition) in sorted(transfers.items()):
                 if source != key:
                     continue
                 instruction = vector + 32 * ordinal
@@ -94,6 +104,73 @@ class ModuleRelocationWriter(NativeBranchResolver, NativeBranchLayout, ModuleByt
         actual = tuple(self.data_rows(WRITER + 0xF0))
         assert actual == expected and not self.data_rows(WRITER + 0xD8), (actual, expected)
         return actual
+
+    def write_with_fixups(self, layout, fragments, bodies, transfers, *, optional_alignments=()):
+        records = self.prepare_output(layout, bodies, rebase=0, capacity=0x400, optional_alignments=optional_alignments)
+        queue = self.stage_fixups(layout, records, transfers)
+        self.append_output()
+        updated, positions, changes, expected = relocation_model(layout, bodies, transfers, optional_alignments)
+        assert self.changes == changes
+        fixups = self.resolve_written_fixups(queue, expected)
+        code, metadata, jumps = self.verify_output(layout, fragments, updated, 0, records, positions=positions)
+        return FunctionImage(code, metadata, fixups, positions, len(changes), jumps)
+
+
+def relocation_model(layout, bodies, transfers, optional_alignments):
+    indices = {key: index for index, key in enumerate(layout)}
+    branch_kind = {opcode: (kind, short == 0) for kind, family in enumerate(BRANCH_OPCODES)
+                   for short, opcode in enumerate(family)}
+    blocks = []
+    for key in layout:
+        alignment, body = bodies[key]
+        branches, size = [], 0
+        for ordinal, (opcode, code) in enumerate(body):
+            if opcode in branch_kind:
+                target, _, _, _, condition = transfers[key, ordinal]
+                kind, short = branch_kind[opcode]
+                branches.append(Branch(kind, indices[target], short, condition if condition is not None else 4))
+            else:
+                assert not branches
+                size += len(code)
+        blocks.append(Block(size, tuple(branches), alignment, key in optional_alignments))
+    placements, _, changes, _ = predict_layout(blocks)
+    positions = {key: offset for key, (_, offset, _) in zip(layout, placements, strict=True)}
+    updated, rows = {}, []
+    for key, block, (_, start, forms) in zip(layout, blocks, placements, strict=True):
+        alignment, body = bodies[key]
+        replacement = []
+        branches = iter(zip(block.branches, forms, strict=True))
+        for ordinal, (opcode, data) in enumerate(body):
+            transfer = transfers.get((key, ordinal))
+            if transfer is not None:
+                target, _, _, fixup, _ = transfer
+                if opcode in branch_kind:
+                    branch, short = next(branches)
+                    data, field, _, addend = branch_encoding(branch.kind, short, branch.condition)
+                    opcode = BRANCH_OPCODES[branch.kind][not short]
+                    kind = 3 if short else 1
+                else:
+                    field, addend, kind = fixup.offset, fixup.addend, 1
+                rows.append((kind, 1, 1, positions[target], start, start + field, -addend))
+            replacement.append((opcode, data))
+            start += len(data)
+        assert next(branches, None) is None
+        updated[key] = alignment, tuple(replacement)
+    return updated, positions, changes, tuple(rows)
+
+
+def write_linked_image(writer, decoder, translated, baseline, extents, *, sections=1, entry_offset=0):
+    output, original_rva, static_rva, image_hash = write_and_read(
+        writer, translated.code, translated.fixups, baseline, extents, sections, 0x1000, 0x200, entry_offset=entry_offset,
+    )
+    expected = bytearray(translated.code)
+    for kind, _, _, dst, start, field, width in translated.fixups:
+        struct.pack_into("<b" if kind == 3 else "<i", expected, field, dst - field - width)
+        instruction, = decoder.disasm(output[start:field + width], static_rva + start)
+        assert instruction.size == field + width - start and instruction.mnemonic in ("jne", "je", "jmp", "call")
+        assert int(instruction.op_str, 16) == static_rva + dst
+    assert output == expected
+    return output, original_rva, static_rva, image_hash
 
 
 def relative_encodings(encoder):
@@ -132,39 +209,11 @@ def compare(image):
         bodies = {entry: (boundary, (nop,) * prefix + (branch[:2],)), call_block: (1, (nop,) * gap + (call[:2], ret)),
                   exit_block: (1, (ret,)), target: (boundary, (mov, ret)), leaf: (1, (ret,))}
         transfers = {(entry, prefix): (exit_block, *branch, 5), (call_block, gap): (target, *call, None)}
-        records = writer.prepare_output(layout, bodies, rebase=0, capacity=0x400)
-        queue = writer.stage_fixups(layout, records, transfers)
-        writer.append_output()
-
-        model = []
-        for key in layout:
-            alignment, content = bodies[key]
-            size = sum(len(code) for _, code in content)
-            if key == entry:
-                model.append(Block(size - len(branch[1]), (Branch(0, layout.index(exit_block), True, 5),), alignment))
-            else:
-                model.append(Block(size, alignment=alignment))
-        placements, _, changes, _ = predict_layout(model)
-        assert writer.changes == changes
-        positions = {key: offset for key, (_, offset, _) in zip(layout, placements, strict=True)}
-        short, = placements[layout.index(entry)][2]
-        data, jcc_field, _, jcc_addend = branch_encoding(0, short, 5)
-        bodies[entry] = (boundary, (nop,) * prefix + ((BRANCH_OPCODES[0][not short], data),))
-        source = positions[entry] + prefix
-        callsite = positions[call_block] + gap
-        expected_rows = ((3 if short else 1, 1, 1, positions[exit_block], source, source + jcc_field, -jcc_addend),
-                         (1, 1, 1, positions[target], callsite, callsite + 1, 4))
-        fixups = writer.resolve_written_fixups(queue, expected_rows)
-        binary, metadata, jump_pads = writer.verify_output(layout, fragments, bodies, 0, records)
-        relocated, _, static_rva, image_hash = write_and_read(pe_writer, binary, fixups, b"\xc3", ((0, 1),), 1, 0x1000, 0x200)
-        expected = bytearray(binary)
-        for kind, _, _, dst, _, field, width in expected_rows:
-            struct.pack_into("<b" if kind == 3 else "<i", expected, field, dst - field - width)
-        assert relocated == expected
-        for start, destination, mnemonic, extent in ((source, positions[exit_block], "jne", len(data)),
-                                                      (callsite, positions[target], "call", len(call[1]))):
-            instruction, = decoder.disasm(relocated[start:start + extent], static_rva + start)
-            assert instruction.mnemonic == mnemonic and int(instruction.op_str, 16) == static_rva + destination
+        translated = writer.write_with_fixups(layout, fragments, bodies, transfers)
+        positions, fixups, metadata = translated.positions, translated.fixups, translated.metadata
+        relocated, _, static_rva, image_hash = write_linked_image(pe_writer, decoder, translated, b"\xc3", ((0, 1),))
+        short = fixups[0][0] == 3
+        callsite = fixups[1][4]
         for zero, base in product((False, True), BASES):
             acc, arg = 0x123456789ABCDEF, 19
             actual = execute(relocated, base + static_rva, zero_flag=zero, accumulator=acc, argument=arg,
@@ -176,8 +225,8 @@ def compare(image):
         if split:
             assert metadata[(source_fn, 1)][0] == positions[exit_block]
         totals.update(images=1, short_branches=short, near_branches=not short, forward_calls=positions[target] > callsite,
-                      backward_calls=positions[target] < callsite, extents=len(metadata), increasing_branch_lengths=len(changes),
-                      jump_pads=jump_pads)
+                      backward_calls=positions[target] < callsite, extents=len(metadata),
+                      increasing_branch_lengths=translated.branch_changes, jump_pads=translated.padding_jumps)
         digest.update(bytes.fromhex(image_hash) + repr(tuple(metadata.items())).encode("ascii"))
         if boundary == 16 and prefix == 7 and split:
             witnesses.append(dict(function_order=[addr - ORIGINAL_BASE for addr in emission.emitted],

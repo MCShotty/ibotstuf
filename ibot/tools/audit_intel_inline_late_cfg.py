@@ -161,15 +161,21 @@ class InlineLateCFGProbe(NativeEarlyCFG, InlineMultiblockProbe):
         return graph, survivor_ids, alignments, removed
 
 
+def encode_rows(instructions, encoder, opcodes):
+    for row in instructions:
+        operands = tuple((kind, EXPRESSION if kind == SYMBOL else value) for kind, value in row.operands)
+        opcode = opcodes[row.opcode]
+        encoder.set_instruction(opcode, operands)
+        data, fixup = encoder.encode()
+        yield row, opcode, data, fixup
+
+
 def encode_inputs(graph, encoder, opcodes):
     encoded, blocks, profile = [], [], []
     preceding = None
     for index, (count, instructions, edges, _) in enumerate(graph):
         code, branches, sizes = bytearray(), [], []
-        for row in instructions:
-            operands = tuple((kind, EXPRESSION if kind == SYMBOL else value) for kind, value in row.operands)
-            encoder.set_instruction(opcodes[row.opcode], operands)
-            data, fixup = encoder.encode()
+        for row, _, data, fixup in encode_rows(instructions, encoder, opcodes):
             sizes.append(len(data))
             if fixup:
                 target, = (value for kind, value in row.operands if kind == SYMBOL)

@@ -7171,11 +7171,26 @@ The restored checkpoint 374 reproduced 371 Intel receipts and eight
 historical chapter hashes.
 [Native writer relocation receipt](../evidence/intel-1.0.10072.1125/module-writer-relocations.json)
 
+## Reconstruction 377 · Optimized module through the native writer
+
+The replay transferred the decoded output of Intel's inliner, block
+order, branch repair and alignment passes into the native x86 encoder.
+It carried HFSort's function indices into the writer and reconstructed
+the original branch and call symbols there. The writer emitted the
+resulting instructions, fixups and extents into the same output.
+
+All 96 profiles changed block order, and 48 joined two functions.
+The output had 288 fixups and 288 function extents. All 2,304 executions
+from those extents matched the original program across both branch
+outcomes, three entry points, and two image bases. The input profile
+counts and decoded source functions were supplied by the fixture.
+[Optimized module execution receipt](../evidence/intel-1.0.10072.1125/optimized-module-execution.json)
+
 ## Rebuild order
 
-1. **Write the optimized functions directly.** Feed the native inliner,
-   block order and HFSort outputs into the shared byte writer with their
-   instructions, symbolic fixups and final function extents.
+1. **Verify optimized cache reuse.** Carry the native writer's linked
+   function extents and relocation rows into Intel's cache container.
+   Check recovered entries against the original program after reload.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

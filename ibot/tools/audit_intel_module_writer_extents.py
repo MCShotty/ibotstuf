@@ -61,7 +61,7 @@ class ModuleByteWriterProbe(ModuleBlockOrderProbe):
         self.put(OPTION_RECORDS + 0x130, "I", 0)
         self.put(OPTION_RECORDS + 0x170, "i", DEFAULT_THRESHOLD)
 
-    def seed_encoded_blocks(self, layout, bodies):
+    def seed_encoded_blocks(self, layout, bodies, optional_alignments):
         begin, end = self.get(CONTROLLER + 0x228, "2Q")
         assert end - begin == 8 * len(layout) and layout
         blocks = self.get(begin, f"{len(layout)}Q")
@@ -72,7 +72,7 @@ class ModuleByteWriterProbe(ModuleBlockOrderProbe):
             vector, label = self.reserve(32 * len(body)), self.reserve(0x28)
             self.put(block, "3Q", vector, vector + 32 * len(body), vector + 32 * len(body))
             self.put(block + 0x68, "2Q", self.function_records[key[0]], label)
-            self.put(block + 0x90, "2I", boundary, 0)
+            self.put(block + 0x90, "2I", boundary, int(key in optional_alignments))
             self.put(self.function_records[key[0]] + 0x2B, "B", 2)
             size = 0
             for i, (opcode, code) in enumerate(body):
@@ -92,8 +92,8 @@ class ModuleByteWriterProbe(ModuleBlockOrderProbe):
         self.put(CONTROLLER + 0x358, "2Q", head, len(instructions))
         return blocks, descriptors, labels
 
-    def prepare_output(self, layout, bodies, rebase, capacity):
-        records = self.seed_encoded_blocks(layout, bodies)
+    def prepare_output(self, layout, bodies, rebase, capacity, *, optional_alignments=()):
+        records = self.seed_encoded_blocks(layout, bodies, optional_alignments)
         storage = self.reserve(capacity) if capacity else 0
         self.put(WRITER + 0x20, "3Q", storage, storage, storage + capacity)
         empty = self.reserve(NODE_SIZE)
@@ -111,13 +111,13 @@ class ModuleByteWriterProbe(ModuleBlockOrderProbe):
         self.run_span(APPEND, APPENDED, instruction_limit=400_000)
         assert len(self.diagnostics) == previous
 
-    def verify_output(self, layout, fragments, bodies, rebase, records):
+    def verify_output(self, layout, fragments, bodies, rebase, records, *, positions=None):
         blocks, descriptors, labels = records
         expected, run_starts, jump_pads = bytearray(), [], 0
         active = None
         for key, block, label in zip(layout, blocks, labels, strict=True):
             boundary, body = bodies[key]
-            start = align(len(expected), boundary)
+            start = align(len(expected), boundary) if positions is None else positions[key]
             gap = start - len(expected)
             jump = bytes((0xEB, gap - 2)) if gap > DEFAULT_THRESHOLD else b""
             full, remainder = divmod(gap - len(jump), 10)
