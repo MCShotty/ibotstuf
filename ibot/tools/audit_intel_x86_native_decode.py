@@ -92,12 +92,15 @@ class NativeX86Decoder:
 
     def allocate(self, uc, address, size, data):
         length = uc.reg_read(UC_X86_REG_RCX)
+        uc.reg_write(UC_X86_REG_RAX, self.reserve(length))
+
+    def reserve(self, length):
         assert 0 < length < 0x1000 and self.cursor + length < HEAP + ARENA_SIZE
         pointer = self.cursor
         self.cursor = align(pointer + length, 16)
         self.allocations.add(pointer)
-        uc.mem_write(pointer, bytes(length))
-        uc.reg_write(UC_X86_REG_RAX, pointer)
+        self.vm.mem_write(pointer, bytes(length))
+        return pointer
 
     def release(self, uc, address, size, data):
         pointer = uc.reg_read(UC_X86_REG_RCX)

@@ -78,8 +78,11 @@ def source_image(baseline, number, section_alignment, file_alignment, *, entry_o
     return source, rva, raw, overlay
 
 
-def write_and_read(probe, body, layout, baseline, extents, number, section_alignment, file_alignment, *, entry_offset=0):
-    source, rva, raw, overlay = source_image(baseline, number, section_alignment, file_alignment, entry_offset=entry_offset)
+def write_and_read(probe, body, layout, baseline, extents, number, section_alignment, file_alignment, *,
+                   entry_offset=0, source_layout=None):
+    if source_layout is None:
+        source_layout = source_image(baseline, number, section_alignment, file_alignment, entry_offset=entry_offset)
+    source, rva, raw, overlay = source_layout
     extents = tuple((section_alignment + start, section_alignment + end) for start, end in extents)
     assert probe.size_check(extents, len(body))["accepted"]
     result = probe.write_image(source, body, rva, raw, file_alignment, section_alignment, False, fixups=(layout, ()))

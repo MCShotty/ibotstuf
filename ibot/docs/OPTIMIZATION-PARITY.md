@@ -7260,11 +7260,25 @@ function extents. All 768 original and translated execution pairs
 matched. The source function boundaries came from the fixture.
 [Decoded module receipt](../evidence/intel-1.0.10072.1125/native-decoded-module.json)
 
+## Reconstruction 383 · Source function discovery from PE exception records
+
+Intel's `UseEHDataForDiscovery` path reads the PE runtime function table
+and inserts code extents into a native address index. Sixteen controls
+covered the disabled option, an empty table, zero rows, and rows outside
+the executable section. Address normalization gave the same extents at
+both load bases.
+
+The native index supplied 256 function extents across 64 synthetic images.
+Intel decoded and optimized the resulting functions, and all 768 source
+and translated execution pairs matched. The replay supplied the mapped
+PE sections and exception-directory location to Intel's discovery routine.
+[Function discovery receipt](../evidence/intel-1.0.10072.1125/pe-function-discovery.json)
+
 ## Rebuild order
 
-1. **Recover source function boundaries.** Use the PE exception table
-   to discover source ranges before decoding, profiling and translating
-   the resulting functions.
+1. **Recover split source function boundaries.** Trace how chained
+   unwind records extend the source ranges and which records the
+   discovery pass treats as independent functions.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

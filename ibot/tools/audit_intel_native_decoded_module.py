@@ -104,14 +104,11 @@ def decode_function(decoder, begin, end, registers):
     return tuple(blocks)
 
 
-def decode_source(decoder, registers, original, extents):
-    pe_bytes, _, _, _ = source_image(original, 1, TEXT_RVA, 0x200, entry_offset=SOURCE_OFFSETS[1])
+def decode_source(decoder, registers, pe_bytes, extents):
     pe = pefile.PE(data=pe_bytes, fast_load=True)
     assert pe.sections[0].VirtualAddress == TEXT_RVA
     decoder.load(bytes(pe.sections[0].get_data()))
-    caller, companion, leaf, callee = tuple(decode_function(decoder, begin, end, registers) for begin, end in (
-        *extents, (CALLEE_OFFSET, CALLEE_OFFSET + len(CALLEE)),
-    ))
+    caller, companion, leaf, callee = tuple(decode_function(decoder, begin, end, registers) for begin, end in extents)
     assert len(caller) == len(companion) == 2 and len(leaf) == 1 and len(callee) == 3
     source, continuation = caller
     outer, outer_return = companion
@@ -128,7 +125,7 @@ def decode_source(decoder, registers, original, extents):
     return inputs, logical, source.rows[-1].location - CALLER, outer.rows[-1].location - COMPANION
 
 
-def compare(image):
+def compare(image, *, prepare_source=None):
     decoder, raw, blocks = NativeX86Decoder(image), RawModuleProfileProbe(image), BlockCountProbe(image)
     registers = {name: i for i, name in enumerate(decode_aliases(image)[0])}
     inliner, optimizer, encoder = ProfiledInlinerProbe(image), ModuleLayoutProbe(image), EmissionProbe(image)
@@ -140,7 +137,15 @@ def compare(image):
     totals, witnesses, digest = Counter(), [], hashlib.sha256()
     for prefix, pad, count, weight, top_down, direction in product((1, 9), (1, 7), (300, 1500), (0, 300), (False, True), (False, True)):
         baseline, extents = original_module(prefix, pad)
-        decoded, graph, actual_prefix, actual_pad = decode_source(decoder, registers, baseline, extents)
+        decode_extents = (*extents, (CALLEE_OFFSET, CALLEE_OFFSET + len(CALLEE)))
+        source_layout = None
+        if prepare_source is None:
+            pe_bytes, _, _, _ = source_image(baseline, 1, TEXT_RVA, 0x200, entry_offset=SOURCE_OFFSETS[1])
+        else:
+            source_layout, decode_extents = prepare_source(baseline, decode_extents)
+            pe_bytes = source_layout[0]
+            extents = decode_extents[:3]
+        decoded, graph, actual_prefix, actual_pad = decode_source(decoder, registers, pe_bytes, decode_extents)
         assert (actual_prefix, actual_pad) == (prefix, pad)
         totals.update(decoded_blocks=len(graph), decoded_instructions=sum(len(block.rows) for block in graph))
         branch_rows = branch_records(actual_prefix, actual_pad, count, weight, count // 2, direction, top_down)
@@ -150,8 +155,10 @@ def compare(image):
         optimizer.restore_inlined_caller(inlined, counts[0][0])
         rows = tuple(ProfiledFunction(addr, None, counts[i][0], 1.0) for i, addr in enumerate(addresses))
         optimized = write_inlined_module(optimizer, writer, encoder, inlined, rows, call_weight, actual_pad)
-        output, _, static_rva, image_hash = write_linked_image(pe_writer, disassembly, optimized.image, baseline, extents,
-                                                              entry_offset=SOURCE_OFFSETS[1])
+        output, _, static_rva, image_hash = write_linked_image(
+            pe_writer, disassembly, optimized.image, baseline, extents, sections=2 if source_layout else 1,
+            entry_offset=SOURCE_OFFSETS[1], source_layout=source_layout,
+        )
         for entry, zero, base in product(range(3), (False, True), BASES):
             inputs = dict(zero_flag=zero, accumulator=0x123456789ABCDEF, argument=19)
             start = optimized.image.metadata[addresses[entry], 0][0]

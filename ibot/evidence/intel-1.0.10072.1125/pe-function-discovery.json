@@ -1,0 +1,542 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "discover_functions_from_the_exception_table": {
+      "start_rva": 1578193,
+      "end_rva": 1578584,
+      "sha256": "cc159c2e227369b68da5a29762b593a30e8f4d11dfbccf75d88e1fa5b64ce496",
+      "instructions": 72
+    },
+    "construct_runtime_function_cursor": {
+      "start_rva": 1008080,
+      "end_rva": 1008348,
+      "sha256": "1aae228c87f1cf07463c717abaee33d4b2d21234e011f7f415fae1270b6a9b1c",
+      "instructions": 72
+    },
+    "advance_runtime_function_cursor": {
+      "start_rva": 990352,
+      "end_rva": 990533,
+      "sha256": "b2a6e990a54c9dd427331985819f8f17d93cf59f27b09b416ebe15064836eb75",
+      "instructions": 51
+    },
+    "decode_a_runtime_function_entry": {
+      "start_rva": 991920,
+      "end_rva": 992048,
+      "sha256": "b32e3938b0ec2c3a78df7aa1afd29e069eaa903b04d08d1867d09e4640dbade1",
+      "instructions": 32
+    }
+  },
+  "components": [
+    "function-boundary-reconciliation.json",
+    "native-decoded-module.json"
+  ],
+  "fixtures": [
+    "source PE exception directory and mapped sections supplied to native discovery",
+    "ordinary unchained unwind records",
+    "discovered extents fed into native decoding and output"
+  ],
+  "comparison": {
+    "discovery": {
+      "controls": 16,
+      "declared_records": 52,
+      "discovered_extents": 18,
+      "pipeline_extents": 256,
+      "loaded_images": 128
+    },
+    "witnesses": [
+      {
+        "records": [],
+        "enabled": false,
+        "extents": []
+      },
+      {
+        "records": [],
+        "enabled": true,
+        "extents": []
+      },
+      {
+        "records": [
+          [
+            4096,
+            4111,
+            8448
+          ],
+          [
+            4160,
+            4173,
+            8448
+          ],
+          [
+            4192,
+            4193,
+            8448
+          ]
+        ],
+        "enabled": false,
+        "extents": []
+      },
+      {
+        "records": [
+          [
+            4096,
+            4111,
+            8448
+          ],
+          [
+            4160,
+            4173,
+            8448
+          ],
+          [
+            4192,
+            4193,
+            8448
+          ]
+        ],
+        "enabled": true,
+        "extents": [
+          [
+            4096,
+            4111
+          ],
+          [
+            4160,
+            4173
+          ],
+          [
+            4192,
+            4193
+          ]
+        ]
+      },
+      {
+        "records": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            4096,
+            4111,
+            8448
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            4160,
+            4173,
+            8448
+          ],
+          [
+            4192,
+            4193,
+            8448
+          ]
+        ],
+        "enabled": false,
+        "extents": []
+      },
+      {
+        "records": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            4096,
+            4111,
+            8448
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            4160,
+            4173,
+            8448
+          ],
+          [
+            4192,
+            4193,
+            8448
+          ]
+        ],
+        "enabled": true,
+        "extents": [
+          [
+            4096,
+            4111
+          ],
+          [
+            4160,
+            4173
+          ],
+          [
+            4192,
+            4193
+          ]
+        ]
+      },
+      {
+        "records": [
+          [
+            256,
+            260,
+            8448
+          ],
+          [
+            4096,
+            4111,
+            8448
+          ],
+          [
+            4160,
+            4173,
+            8448
+          ],
+          [
+            4192,
+            4193,
+            8448
+          ],
+          [
+            12288,
+            12292,
+            8448
+          ]
+        ],
+        "enabled": false,
+        "extents": []
+      },
+      {
+        "records": [
+          [
+            256,
+            260,
+            8448
+          ],
+          [
+            4096,
+            4111,
+            8448
+          ],
+          [
+            4160,
+            4173,
+            8448
+          ],
+          [
+            4192,
+            4193,
+            8448
+          ],
+          [
+            12288,
+            12292,
+            8448
+          ]
+        ],
+        "enabled": true,
+        "extents": [
+          [
+            4096,
+            4111
+          ],
+          [
+            4160,
+            4173
+          ],
+          [
+            4192,
+            4193
+          ]
+        ]
+      }
+    ],
+    "pipeline": {
+      "totals": {
+        "decoded_blocks": 512,
+        "decoded_instructions": 1216,
+        "execution_pairs": 768,
+        "images": 64,
+        "native_inlining_operations": 64,
+        "fixups": 192,
+        "extents": 192
+      },
+      "result_sha256": "f511c4627305fc2dda404205efd4fd6fc92fea78795c737e4d1edd6acd6f78b9",
+      "witnesses": [
+        {
+          "edges": [
+            [
+              4096,
+              [
+                4110
+              ]
+            ],
+            [
+              4110,
+              []
+            ],
+            [
+              4160,
+              [
+                4172
+              ]
+            ],
+            [
+              4172,
+              []
+            ],
+            [
+              4192,
+              []
+            ],
+            [
+              4224,
+              [
+                4228,
+                4227
+              ]
+            ],
+            [
+              4227,
+              []
+            ],
+            [
+              4228,
+              []
+            ]
+          ],
+          "inliner_order": [
+            1,
+            0
+          ],
+          "inlined_misses": [
+            18446744073709551615,
+            1
+          ],
+          "function_extents": [
+            [
+              0,
+              18
+            ],
+            [
+              18,
+              31
+            ],
+            [
+              31,
+              32
+            ]
+          ],
+          "file_sha256": "2a0ca764062847310a1e9512e7f5da9eaaf992716f5bec07a3ae9f30faf1a19a"
+        },
+        {
+          "edges": [
+            [
+              4096,
+              [
+                4110
+              ]
+            ],
+            [
+              4110,
+              []
+            ],
+            [
+              4160,
+              [
+                4172
+              ]
+            ],
+            [
+              4172,
+              []
+            ],
+            [
+              4192,
+              []
+            ],
+            [
+              4224,
+              [
+                4228,
+                4227
+              ]
+            ],
+            [
+              4227,
+              []
+            ],
+            [
+              4228,
+              []
+            ]
+          ],
+          "inliner_order": [
+            1,
+            0
+          ],
+          "inlined_misses": [
+            18446744073709551615,
+            1
+          ],
+          "function_extents": [
+            [
+              0,
+              18
+            ],
+            [
+              18,
+              31
+            ],
+            [
+              31,
+              32
+            ]
+          ],
+          "file_sha256": "c52d937f7b3dbf650f006880910b78b26b513b004c16e7c94d6385e60189fe42"
+        },
+        {
+          "edges": [
+            [
+              4096,
+              [
+                4110
+              ]
+            ],
+            [
+              4110,
+              []
+            ],
+            [
+              4160,
+              [
+                4172
+              ]
+            ],
+            [
+              4172,
+              []
+            ],
+            [
+              4192,
+              []
+            ],
+            [
+              4224,
+              [
+                4228,
+                4227
+              ]
+            ],
+            [
+              4227,
+              []
+            ],
+            [
+              4228,
+              []
+            ]
+          ],
+          "inliner_order": [
+            1,
+            0
+          ],
+          "inlined_misses": [
+            18446744073709551615,
+            1
+          ],
+          "function_extents": [
+            [
+              0,
+              13
+            ],
+            [
+              13,
+              31
+            ],
+            [
+              31,
+              32
+            ]
+          ],
+          "file_sha256": "8272db228252bb02fc5d7084e3f1d626f13cf84e9134a78e050e9c820ac36418"
+        },
+        {
+          "edges": [
+            [
+              4096,
+              [
+                4110
+              ]
+            ],
+            [
+              4110,
+              []
+            ],
+            [
+              4160,
+              [
+                4172
+              ]
+            ],
+            [
+              4172,
+              []
+            ],
+            [
+              4192,
+              []
+            ],
+            [
+              4224,
+              [
+                4228,
+                4227
+              ]
+            ],
+            [
+              4227,
+              []
+            ],
+            [
+              4228,
+              []
+            ]
+          ],
+          "inliner_order": [
+            1,
+            0
+          ],
+          "inlined_misses": [
+            18446744073709551615,
+            1
+          ],
+          "function_extents": [
+            [
+              0,
+              13
+            ],
+            [
+              13,
+              31
+            ],
+            [
+              31,
+              32
+            ]
+          ],
+          "file_sha256": "973c2199b771a45f05eb07030d165d6f9bde6a65b3b613f51af48c8ea1a2a214"
+        }
+      ]
+    }
+  }
+}
