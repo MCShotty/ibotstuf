@@ -53,7 +53,7 @@ class RuntimeRelocationProbe(TranslationMetadataProbe):
         self.machine.mem_map(OPTIONS_GLOBAL & -0x1000, 0x1000)
         map_ranges(self.machine, image, ((TABLE, TABLE + 24),), UC_PROT_READ, reuse_pages=True)
 
-    def apply(self, layout, trampolines, original, translated, *, static=0, exception=1):
+    def apply(self, layout, trampolines, original, translated, *, static=0, exception=1, body=INITIAL):
         self.cursor, self.allocations = HEAP, {}
         self.machine.mem_write(WRITER, bytes(0x1A0))
         settings, static_option, exception_option = self.reserve(0x368), self.reserve(0x38), self.reserve(0x38)
@@ -61,13 +61,13 @@ class RuntimeRelocationProbe(TranslationMetadataProbe):
         self.put(settings + 0x358, "2Q", exception_option, static_option)
         self.put(static_option + 0x30, "B", static)
         self.put(exception_option + 0x30, "I", exception)
-        storage = self.reserve(len(INITIAL))
-        self.machine.mem_write(storage, INITIAL)
-        self.put(WRITER + 0x20, "2Q", storage, storage + len(INITIAL))
+        storage = self.reserve(len(body))
+        self.machine.mem_write(storage, body)
+        self.put(WRITER + 0x20, "2Q", storage, storage + len(body))
         self.seed_relocations(0xF0, layout)
         self.seed_relocations(0xD8, trampolines)
         result = self.invoke_relocator(translated, original)
-        return result, bytes(self.machine.mem_read(storage, len(INITIAL)))
+        return result, bytes(self.machine.mem_read(storage, len(body)))
 
     def invoke_relocator(self, translated, original):
         accepted = self.invoke(ENTRY, WRITER, translated, original) & 0xFF

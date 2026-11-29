@@ -175,7 +175,7 @@ class NativeBranchLayout:
         self.put(storage, "B3xI3Q", 0, 0, 0, expr, addend)
         self.put(addend, "B15xq", 1, displacement_addend)
         descriptor, fixup, output = self.reserve(0x48), self.reserve(32 * 2), self.reserve(32)
-        self.put(fixup, "QQI4xQ", storage, field_offset, fixup_kind, 0)
+        self.put(fixup, "QQI4xQ", expr if fixup_kind == 4 else storage, field_offset, fixup_kind, 0)
         self.put(descriptor, "QII3Q", fixup, 1, 2, output, len(data), 32)
         self.put(descriptor + 0x40, "Q", field_offset)
         self.machine.mem_write(output, data)

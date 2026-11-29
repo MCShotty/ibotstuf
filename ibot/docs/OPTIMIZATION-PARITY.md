@@ -7397,11 +7397,26 @@ interned name ID and annotation storage. The native code creates the
 operand and writes the Boolean value.
 [Guard address annotation receipt](../evidence/intel-1.0.10072.1125/guard-address-annotation.json)
 
+## Reconstruction 392 · Native relocation of the default guard address
+
+Intel's encoder emitted an eight-byte symbolic fixup for `MOV64ri`.
+The writer resolved the immediate and recorded the source RVA when it
+found the registered `NeedOriginalAddress` tag. A present tag with a false
+Boolean value produced the same record. The missing-tag and missing-name
+controls hit the writer's diagnostic path with its relocation flag clear.
+
+The 880 writer cases generated 440 original-image address records.
+The native runtime relocator applied 1,760 address writes across
+independent original and translated base combinations. Each write used
+the original base plus the recorded RVA. The replay supplied the source
+symbol and copied the annotation owner into the writer context.
+[Absolute guard relocation receipt](../evidence/intel-1.0.10072.1125/guard-absolute-relocation.json)
+
 ## Rebuild order
 
-1. **Relocate the default absolute-address guard.** Feed Intel's
-   annotated `MOV64ri` through the writer's eight-byte fixup path and
-   apply the resulting original-image record at a different load base.
+1. **Execute the complete default guard.** Preserve the original-address
+   annotation through rewriting and apply the absolute and relative
+   records together before executing the direct and fallback paths.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

@@ -42,7 +42,7 @@ def observe(path, image):
 
 
 class GuardAnnotationProbe(TargetVectorProbe):
-    def __init__(self, image):
+    def __init__(self, image, *, on_annotation=None):
         super().__init__(image)
         self.machine.hook_del(self.annotation_hook)
         map_ranges(self.machine, image, (RANGES["create_and_attach_boolean_annotation"], RANGES["find_annotation_tag_on_instruction"],
@@ -53,6 +53,7 @@ class GuardAnnotationProbe(TargetVectorProbe):
             self.machine.hook_add(UC_HOOK_CODE, getattr(self, name), begin=entry, end=entry)
         self.machine.hook_add(UC_HOOK_CODE, self.record_flag, begin=0x2AA685, end=0x2AA685)
         self.totals, self.witnesses = Counter(), {}
+        self.on_annotation = on_annotation
 
     def intern_name(self, uc, address, size, data):
         pointer, length = self.get(uc.reg_read(UC_X86_REG_RDX), "2Q")
@@ -97,6 +98,8 @@ class GuardAnnotationProbe(TargetVectorProbe):
                     flag = next(pointers)
                     assert operands_written[2:] == ((MARKER, 0), (IMMEDIATE, (TAG << 56) | (flag - 8)))
                     assert self.get(flag, "B") == (1,)
+                    if self.on_annotation is not None:
+                        self.on_annotation(decoded, operands_written, admitted[index])
                     self.totals["original_address_annotations"] += 1
                     self.witnesses.setdefault("absolute_symbol", dict(source=decoded, opcode="MOV64ri", tag=TAG, value=1))
                 else:
