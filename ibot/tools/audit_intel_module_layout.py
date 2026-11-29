@@ -108,13 +108,18 @@ def measure_caller(inlined, probe, encoder):
     return size
 
 
-def finish_caller(probe, inlined, encoder, fixups, alignment, decoder, *, function_count, **emit_options):
+def prepare_caller_blocks(probe, inlined, encoder, function_count):
     final_graph, survivor_order, alignments, removed = probe.repair_and_align(inlined)
     body, blocks, profiles = encode_inputs(final_graph, encoder, probe.opcodes)
     decisions = select_block_alignments(profiles, function_count, 1.0, True)
     assert alignments == tuple(row or (1, 0) for row in decisions)
     blocks = tuple(block._replace(alignment=boundary, optional_alignment=bool(limit))
                    for block, (boundary, limit) in zip(blocks, alignments, strict=True))
+    return body, blocks, survivor_order, removed
+
+
+def finish_caller(probe, inlined, encoder, fixups, alignment, decoder, *, function_count, **emit_options):
+    body, blocks, survivor_order, removed = prepare_caller_blocks(probe, inlined, encoder, function_count)
     binary, branches, pad_bytes = emit(blocks, body, fixups, alignment, decoder, **emit_options)
     return binary, branches, pad_bytes, survivor_order, removed
 

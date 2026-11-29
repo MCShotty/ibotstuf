@@ -7123,11 +7123,28 @@ The restored checkpoint 372 reproduced 369 Intel receipts and eight
 historical chapter hashes.
 [Multi-function execution receipt](../evidence/intel-1.0.10072.1125/module-static-execution.json)
 
+## Reconstruction 374 · Global block placement in the writer
+
+Intel's writer traverses the sorted function records once per enabled
+fragment, preserving each function's block order within that fragment.
+It stamps the first block of each function fragment and records its
+function index in a separate tree. `Settings::ColdHotSplit` defaults
+to one, which selects two fragment traversals. A zero selects the
+primary fragment alone. The 72 traversal controls matched 216 blocks,
+48 secondary blocks and 16 diagnostics for excess fragments.
+
+The combined image replay copied that order into Intel's global
+branch layout loop, read back its block offsets, and resolved calls
+at those offsets. Among 288 function starts, 136 fell outside a
+16-byte boundary. All 1,152 execution pairs matched across 96 PEs,
+using 192 internal branch fixups and 96 call fixups.
+[Global writer layout receipt](../evidence/intel-1.0.10072.1125/module-writer-layout.json)
+
 ## Rebuild order
 
-1. **Recover native function placement.** Follow the writer from sorted
-   functions to byte offsets and bind the resulting extents to the
-   output. Recheck the direct calls and block alignment at those offsets.
+1. **Follow native extent assignment.** Run the writer's byte loop on
+   globally placed blocks and follow the function boundaries into the
+   final translation metadata.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
