@@ -1,0 +1,631 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "components": [
+    "x86-indirect-decode.json",
+    "package-transfer-profiles.json",
+    "icp-targets.json"
+  ],
+  "fixtures": [
+    "synthetic PE call sites and BTF0 transfer samples",
+    "symbol identity mappings for two targets",
+    "native block-count, target-limit and frequency decisions in separate emulated spans"
+  ],
+  "comparison": {
+    "totals": {
+      "decoded_calls": 22,
+      "register_calls": 4,
+      "memory_calls": 18,
+      "raw_records": 836,
+      "decisions": 352,
+      "attached_targets": 572,
+      "ranked_targets": 506,
+      "selected_targets": 264,
+      "numeric_targets": 44,
+      "cold_block": 44,
+      "frequency": 198,
+      "no_weighted_targets": 110
+    },
+    "result_sha256": "b0de2a36b3284d95b090e6845043d1361a9e8d07f01f631de0f52b507b8deb8b",
+    "witnesses": [
+      {
+        "sample": "cold_call_block",
+        "bytes": "6542ff548bf0",
+        "call_offset": 11,
+        "block_count": 99,
+        "original_calls": false,
+        "raw_targets": [
+          [
+            5368778752,
+            [
+              210,
+              4
+            ]
+          ],
+          [
+            5368786944,
+            [
+              90,
+              8
+            ]
+          ]
+        ],
+        "ranked": [
+          [
+            76546304,
+            0,
+            210,
+            0
+          ],
+          [
+            76546560,
+            0,
+            90,
+            0
+          ]
+        ],
+        "selected": [],
+        "reason": "cold_block"
+      },
+      {
+        "sample": "cold_call_block",
+        "bytes": "6542ff548bf0",
+        "call_offset": 11,
+        "block_count": 99,
+        "original_calls": true,
+        "raw_targets": [
+          [
+            5368778752,
+            [
+              210,
+              4
+            ]
+          ],
+          [
+            5368786944,
+            [
+              90,
+              8
+            ]
+          ]
+        ],
+        "ranked": [
+          [
+            76546304,
+            0,
+            210,
+            0
+          ],
+          [
+            76546560,
+            0,
+            90,
+            0
+          ]
+        ],
+        "selected": [],
+        "reason": "cold_block"
+      },
+      {
+        "sample": "exact_block_and_share_thresholds",
+        "bytes": "6542ff548bf0",
+        "call_offset": 11,
+        "block_count": 100,
+        "original_calls": false,
+        "raw_targets": [
+          [
+            5368778752,
+            [
+              210,
+              4
+            ]
+          ],
+          [
+            5368786944,
+            [
+              90,
+              8
+            ]
+          ]
+        ],
+        "ranked": [
+          [
+            76546304,
+            0,
+            210,
+            0
+          ],
+          [
+            76546560,
+            0,
+            90,
+            0
+          ]
+        ],
+        "selected": [
+          [
+            76546304,
+            0,
+            210,
+            0
+          ],
+          [
+            76546560,
+            0,
+            90,
+            0
+          ]
+        ],
+        "reason": "frequency"
+      },
+      {
+        "sample": "exact_block_and_share_thresholds",
+        "bytes": "6542ff548bf0",
+        "call_offset": 11,
+        "block_count": 100,
+        "original_calls": true,
+        "raw_targets": [
+          [
+            5368778752,
+            [
+              210,
+              4
+            ]
+          ],
+          [
+            5368786944,
+            [
+              90,
+              8
+            ]
+          ]
+        ],
+        "ranked": [
+          [
+            76546304,
+            0,
+            210,
+            0
+          ],
+          [
+            76546560,
+            0,
+            90,
+            0
+          ]
+        ],
+        "selected": [
+          [
+            76546304,
+            0,
+            210,
+            0
+          ],
+          [
+            76546560,
+            0,
+            90,
+            0
+          ]
+        ],
+        "reason": "frequency"
+      },
+      {
+        "sample": "below_share_threshold",
+        "bytes": "6542ff548bf0",
+        "call_offset": 11,
+        "block_count": 100,
+        "original_calls": false,
+        "raw_targets": [
+          [
+            5368778752,
+            [
+              211,
+              4
+            ]
+          ],
+          [
+            5368786944,
+            [
+              89,
+              8
+            ]
+          ]
+        ],
+        "ranked": [
+          [
+            76546304,
+            0,
+            211,
+            0
+          ],
+          [
+            76546560,
+            0,
+            89,
+            0
+          ]
+        ],
+        "selected": [
+          [
+            76546304,
+            0,
+            211,
+            0
+          ]
+        ],
+        "reason": "frequency"
+      },
+      {
+        "sample": "below_share_threshold",
+        "bytes": "6542ff548bf0",
+        "call_offset": 11,
+        "block_count": 100,
+        "original_calls": true,
+        "raw_targets": [
+          [
+            5368778752,
+            [
+              211,
+              4
+            ]
+          ],
+          [
+            5368786944,
+            [
+              89,
+              8
+            ]
+          ]
+        ],
+        "ranked": [
+          [
+            76546304,
+            0,
+            211,
+            0
+          ],
+          [
+            76546560,
+            0,
+            89,
+            0
+          ]
+        ],
+        "selected": [
+          [
+            76546304,
+            0,
+            211,
+            0
+          ]
+        ],
+        "reason": "frequency"
+      },
+      {
+        "sample": "three_targets",
+        "bytes": "6542ff548bf0",
+        "call_offset": 11,
+        "block_count": 300,
+        "original_calls": false,
+        "raw_targets": [
+          [
+            5368778752,
+            [
+              120,
+              4
+            ]
+          ],
+          [
+            5368786944,
+            [
+              100,
+              8
+            ]
+          ],
+          [
+            5368811520,
+            [
+              90,
+              1
+            ]
+          ]
+        ],
+        "ranked": [
+          [
+            76546304,
+            0,
+            120,
+            0
+          ],
+          [
+            76546560,
+            0,
+            100,
+            0
+          ]
+        ],
+        "selected": [
+          [
+            76546304,
+            0,
+            120,
+            0
+          ],
+          [
+            76546560,
+            0,
+            100,
+            0
+          ]
+        ],
+        "reason": "frequency"
+      },
+      {
+        "sample": "three_targets",
+        "bytes": "6542ff548bf0",
+        "call_offset": 11,
+        "block_count": 300,
+        "original_calls": true,
+        "raw_targets": [
+          [
+            5368778752,
+            [
+              120,
+              4
+            ]
+          ],
+          [
+            5368786944,
+            [
+              100,
+              8
+            ]
+          ],
+          [
+            5368811520,
+            [
+              90,
+              1
+            ]
+          ]
+        ],
+        "ranked": [
+          [
+            76546304,
+            0,
+            120,
+            0
+          ],
+          [
+            76546560,
+            0,
+            100,
+            0
+          ],
+          [
+            0,
+            5368811520,
+            90,
+            0
+          ]
+        ],
+        "selected": [],
+        "reason": "frequency"
+      },
+      {
+        "sample": "unresolved_target_dominates",
+        "bytes": "6542ff548bf0",
+        "call_offset": 11,
+        "block_count": 300,
+        "original_calls": false,
+        "raw_targets": [
+          [
+            5368778752,
+            [
+              38,
+              4
+            ]
+          ],
+          [
+            5368786944,
+            [
+              27,
+              8
+            ]
+          ],
+          [
+            5368811520,
+            [
+              400,
+              1
+            ]
+          ]
+        ],
+        "ranked": [
+          [
+            76546304,
+            0,
+            38,
+            0
+          ],
+          [
+            76546560,
+            0,
+            27,
+            0
+          ]
+        ],
+        "selected": [
+          [
+            76546304,
+            0,
+            38,
+            0
+          ],
+          [
+            76546560,
+            0,
+            27,
+            0
+          ]
+        ],
+        "reason": "frequency"
+      },
+      {
+        "sample": "unresolved_target_dominates",
+        "bytes": "6542ff548bf0",
+        "call_offset": 11,
+        "block_count": 300,
+        "original_calls": true,
+        "raw_targets": [
+          [
+            5368778752,
+            [
+              38,
+              4
+            ]
+          ],
+          [
+            5368786944,
+            [
+              27,
+              8
+            ]
+          ],
+          [
+            5368811520,
+            [
+              400,
+              1
+            ]
+          ]
+        ],
+        "ranked": [
+          [
+            0,
+            5368811520,
+            400,
+            0
+          ],
+          [
+            76546304,
+            0,
+            38,
+            0
+          ],
+          [
+            76546560,
+            0,
+            27,
+            0
+          ]
+        ],
+        "selected": [
+          [
+            0,
+            5368811520,
+            400,
+            0
+          ]
+        ],
+        "reason": "frequency"
+      },
+      {
+        "sample": "unresolved_target_only",
+        "bytes": "6542ff548bf0",
+        "call_offset": 11,
+        "block_count": 300,
+        "original_calls": false,
+        "raw_targets": [
+          [
+            5368811520,
+            [
+              400,
+              1
+            ]
+          ]
+        ],
+        "ranked": [],
+        "selected": [],
+        "reason": "no_weighted_targets"
+      },
+      {
+        "sample": "unresolved_target_only",
+        "bytes": "6542ff548bf0",
+        "call_offset": 11,
+        "block_count": 300,
+        "original_calls": true,
+        "raw_targets": [
+          [
+            5368811520,
+            [
+              400,
+              1
+            ]
+          ]
+        ],
+        "ranked": [
+          [
+            0,
+            5368811520,
+            400,
+            0
+          ]
+        ],
+        "selected": [
+          [
+            0,
+            5368811520,
+            400,
+            0
+          ]
+        ],
+        "reason": "frequency"
+      },
+      {
+        "sample": "no_targets",
+        "bytes": "6542ff548bf0",
+        "call_offset": 11,
+        "block_count": 300,
+        "original_calls": false,
+        "raw_targets": [],
+        "ranked": [],
+        "selected": [],
+        "reason": "no_weighted_targets"
+      },
+      {
+        "sample": "no_targets",
+        "bytes": "6542ff548bf0",
+        "call_offset": 11,
+        "block_count": 300,
+        "original_calls": true,
+        "raw_targets": [],
+        "ranked": [],
+        "selected": [],
+        "reason": "no_weighted_targets"
+      },
+      {
+        "sample": "neighboring_profile_site",
+        "bytes": "6542ff548bf0",
+        "call_offset": 11,
+        "block_count": 300,
+        "original_calls": false,
+        "raw_targets": [],
+        "ranked": [],
+        "selected": [],
+        "reason": "no_weighted_targets"
+      },
+      {
+        "sample": "neighboring_profile_site",
+        "bytes": "6542ff548bf0",
+        "call_offset": 11,
+        "block_count": 300,
+        "original_calls": true,
+        "raw_targets": [],
+        "ranked": [],
+        "selected": [],
+        "reason": "no_weighted_targets"
+      }
+    ]
+  }
+}

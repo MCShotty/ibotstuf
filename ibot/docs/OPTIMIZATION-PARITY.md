@@ -7335,11 +7335,29 @@ EIP-relative operands. The comparison treats Capstone's EIZ and RIZ
 as absent indices. Five truncated encodings were rejected.
 [Indirect decoder receipt](../evidence/intel-1.0.10072.1125/x86-indirect-decode.json)
 
+## Reconstruction 388 · Raw branch records select indirect call targets
+
+Intel's decoder and encoder round-tripped 22 register and memory call
+sites from synthetic PE sections. The native profile reader consumed 836
+branch records, merged duplicate edges, and matched targets to the
+decoded instruction address. The incoming edge supplied the block Count.
+The raw tree retained Miss and the resulting `CallProfile` rows held zero
+Miss in these cases.
+
+The native threshold and frequency spans checked 352 decisions and
+selected 264 targets. A Count of 100 reached the selector, and a target
+at exactly 30 percent of the site's total qualified when it also met the
+remaining-count test. Enabling original-call targets admitted 44 numeric
+destinations across the cases. The replay supplied symbol identity maps
+and ran the selection spans separately.
+[Decoded call promotion receipt](../evidence/intel-1.0.10072.1125/decoded-call-promotion.json)
+
 ## Rebuild order
 
-1. **Attach raw counts to decoded indirect calls.** Carry native
-   register and memory operands into profile matching and verify
-   which target prefix Intel selects from the resulting counts.
+1. **Build guards from the selected targets.** Pass the decoded source
+   instruction and native target prefix into Intel's guard builder.
+   Follow the generated direct or numeric transfer and indirect fallback
+   into the repaired CFG.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
