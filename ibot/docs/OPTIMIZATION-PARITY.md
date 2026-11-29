@@ -5630,6 +5630,24 @@ calls and single-instruction blocks. The fixtures supplied the
 decoded instructions, branch classification and symbol results.
 [Paired branch profile receipt](../evidence/intel-1.0.10072.1125/raw-branch-pairs.json)
 
+## Reconstruction 283 · Alternate profile counts on CFG edges
+
+With raw profiling disabled, Intel's alternate edge writer reads the
+matching decoded edge and clamps a signed Count of zero or less to
+zero. It maps the original addresses to blocks by checking both
+half-open extents. Different addresses within a single block are
+skipped. An edge from an address to itself can contribute to a
+self-loop. If the destination is a CFG successor, Intel adds Count to
+the first matching slot using 64-bit arithmetic. The slot's Miss
+value is preserved.
+
+The native edge writer and block lookup matched 841 replays, including
+5,400 successor slots. The fixtures provide the alternate edge
+records and the decoded CFG. They cover gaps, missing successors,
+duplicate successors, signed count boundaries and both scalar and
+SIMD successor scans.
+[Alternate edge profile receipt](../evidence/intel-1.0.10072.1125/alternate-profile-edges.json)
+
 ## Rebuild order
 
 1. **Verify graph profile inputs.** Trace the selected frequency and
