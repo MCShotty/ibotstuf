@@ -6138,10 +6138,25 @@ kind rejections. An independent FlatBuffers reader agreed on every
 serialized field.
 [Thunk function serialization receipt](../evidence/intel-1.0.10072.1125/thunk-function-serialization.json)
 
+## Reconstruction 313 · Function records in the finalized image metadata
+
+The native image metadata callback reads the writer's 104-byte function
+records in vector order. It writes their FlatBuffers references into
+slot 6 of a nested table, which the finalized image metadata root also
+references at slot 6. The three neighboring 64-bit arrays retain their
+contents and order.
+
+The replay fed native writer output into the original callback and
+finalizer. Both readers recovered 144 function entries across 48
+finished buffers, including explicit empty vectors and builder growth.
+The original offsets and thunk bytes stayed in writer order. The
+neighboring arrays and relocation vectors used supplied values.
+[Thunk metadata vector receipt](../evidence/intel-1.0.10072.1125/thunk-metadata-vector.json)
+
 ## Rebuild order
 
-1. **Verify retained-function preparation.** Connect the native function
-   metadata vector to the finalized image metadata root.
+1. **Verify retained-function preparation.** Carry the populated function
+   metadata through image-file framing and locate its loader consumer.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
