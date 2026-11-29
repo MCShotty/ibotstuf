@@ -4977,10 +4977,27 @@ position queued. The 180 native boundary replays verify the status,
 counter, cursor, and position using supplied worklist states.
 [Compare-exchange profile gate receipt](../evidence/intel-1.0.10072.1125/peek-cmpxchg-profile-gate.json)
 
+## Reconstruction 244 · Register dataflow on selected compare-exchange loops
+
+After selecting a loop, Intel creates the function's register analysis
+and seeds reachable block and instruction positions. The solver joins
+predecessor states and runs its x86 transfer worker at instruction
+positions. Each tested position carries 16 general-purpose roots and
+16 vector roots.
+
+The native solver processed four positions in the basic fixture and six
+with an extra entry move and exit instruction. An unknown source stays
+unknown through the move. The exit's `XOR32rr EAX,EAX` establishes zero
+for the full RAX root after that position is processed. Lower budgets
+consume a prefix of the same worklist and report incomplete. All 32
+replays matched across the two compare-exchange widths and eight budgets.
+The fixtures supply the CFG and decoded instruction rows.
+[Compare-exchange dataflow receipt](../evidence/intel-1.0.10072.1125/peek-cmpxchg-dataflow.json)
+
 ## Rebuild order
 
 1. **Recover remaining dispatcher behavior.** Follow the selected
-   compare-exchange loops through dataflow admission and CFG edits,
+   compare-exchange loops through branch admission and CFG edits,
    then trace address-map and data-ordering passes to the writer.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
