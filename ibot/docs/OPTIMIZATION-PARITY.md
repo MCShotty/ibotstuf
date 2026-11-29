@@ -5374,10 +5374,27 @@ load returned the expected packed bytes. The fixtures supply initial
 code offsets and the same-fragment assembler callback.
 [Moved data fixup receipt](../evidence/intel-1.0.10072.1125/reorder-data-image-fixups.json)
 
+## Reconstruction 268 · Original section extent with memory reduction disabled
+
+With `ReduceBTMemorySize` disabled, the native writer consults the
+original image twice when a hot section exists. It uses the exact
+`.rdata` match to reserve the code start and to extend the output
+buffer with zeros through the original section's page-rounded
+extent. A missing match leaves sizing based on the packed hot data.
+
+All 80 cases matched, including 40 section queries and 344,164
+output buffer bytes. They cover exact and partial pages, missing
+sections, both memory-setting values, and an in-place layout. The
+fixtures supply parsed section records at the file-open boundary.
+Section lookup, size arithmetic, buffer growth, and reader cleanup
+execute the original instructions.
+[Original section extent receipt](../evidence/intel-1.0.10072.1125/reorder-data-full-image-extent.json)
+
 ## Rebuild order
 
-1. **Verify the alternate data-writing mode.** Recover the writer's
-   original-section reread under the alternate memory setting.
+1. **Recover effective optimization settings.** Trace the public
+   configuration exports and the shipped package's inputs to the
+   options that control the verified pass sequence.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
