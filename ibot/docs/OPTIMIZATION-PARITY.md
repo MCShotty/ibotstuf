@@ -5342,11 +5342,28 @@ with prefixes and padding. The writer stages use the default
 `ReduceBTMemorySize` setting and supplied system page sizes.
 [Data image writer receipt](../evidence/intel-1.0.10072.1125/reorder-data-image-writer.json)
 
+## Reconstruction 266 · Retargeting references to moved data
+
+The original writer resolves the operand symbol through the source
+name index and requires the source output name `.bolt.org.rdata`
+and destination internal name `.rdata.hot`. For an eligible MOV,
+it adds the object's packed offset to the hot-data base, interns a
+`NewDataAddressAt0x` symbol with that address, and replaces the
+instruction's symbolic operand. Repeated uses share the symbol.
+The writer also registers the target address and source object
+for later fixup handling. LEA takes a separate exit.
+
+Across 24 replays, Intel examined 288 operands, rewrote 108, and
+created 36 symbols. The data placements and decoded operands come
+from the original data passes. The replay checks both visit orders
+and addresses above 4 GiB, with a supplied emitted-section descriptor.
+[Moved data symbol receipt](../evidence/intel-1.0.10072.1125/reorder-data-image-symbols.json)
+
 ## Rebuild order
 
-1. **Trace data references into emission.** Follow moved objects through
-   the writer's symbol and fixup paths, and verify the original-section
-   reread under the alternate memory setting.
+1. **Trace data references into emission.** Encode and resolve the
+   retargeted operands, then verify the original-section reread under
+   the alternate memory setting.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

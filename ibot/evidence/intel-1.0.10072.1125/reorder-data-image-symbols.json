@@ -1,0 +1,516 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "look_up_source_data_and_require_hot_split": {
+      "start_rva": 1384393,
+      "end_rva": 1384990,
+      "sha256": "79bd995f86f6316297c529921a1bc8fbeb3c68bb6cf34ac8c1c27fe484fc63fc",
+      "instructions": 127
+    },
+    "retarget_and_register_moved_data_operand": {
+      "start_rva": 1384990,
+      "end_rva": 1386085,
+      "sha256": "b2cbab2f3edf68b3c905f53aa46c5099ce486ec7367d1839ee59124389df2f62",
+      "instructions": 292
+    },
+    "write_builder_symbol_expression_into_operand": {
+      "start_rva": 3203920,
+      "end_rva": 3204202,
+      "sha256": "99e9312f2aab318a0cca6be425d05d4eeda8c89d798ceda22154b9580f4ba276",
+      "instructions": 72
+    },
+    "select_raw_x86_symbol_expression": {
+      "start_rva": 3777232,
+      "end_rva": 3777236,
+      "sha256": "8d69ec9de81d10af580a43fc272b1674d409bee3bf3b7c195aa982471a267981",
+      "instructions": 2
+    }
+  },
+  "fixtures": [
+    "decoded instructions and placements from the native data passes",
+    "native writer address cursor and a supplied emitted-section descriptor",
+    "COFF MC context, runtime allocation and memory movement"
+  ],
+  "comparison": {
+    "cases": 24,
+    "operands_checked": 288,
+    "operands_rewritten": 108,
+    "symbols_created": 36,
+    "witnesses": [
+      {
+        "layout": [
+          0,
+          0,
+          null,
+          0,
+          0
+        ],
+        "image_data_base": 8388608,
+        "split": true,
+        "original_operands": 12,
+        "replacements": [
+          [
+            "first",
+            4,
+            8388608
+          ],
+          [
+            "first",
+            8,
+            8388608
+          ],
+          [
+            "second",
+            4,
+            8388624
+          ],
+          [
+            "third",
+            4,
+            8388640
+          ],
+          [
+            "second",
+            8,
+            8388624
+          ],
+          [
+            "second",
+            8,
+            8388624
+          ],
+          [
+            "first",
+            4,
+            8388608
+          ],
+          [
+            "third",
+            4,
+            8388640
+          ],
+          [
+            "third",
+            8,
+            8388640
+          ]
+        ],
+        "names": {
+          "first": "NewDataAddressAt0x800000",
+          "second": "NewDataAddressAt0x800010",
+          "third": "NewDataAddressAt0x800020"
+        }
+      },
+      {
+        "layout": [
+          0,
+          0,
+          null,
+          0,
+          0
+        ],
+        "image_data_base": 8982512,
+        "split": true,
+        "original_operands": 12,
+        "replacements": [
+          [
+            "first",
+            4,
+            8982512
+          ],
+          [
+            "first",
+            8,
+            8982512
+          ],
+          [
+            "second",
+            4,
+            8982528
+          ],
+          [
+            "third",
+            4,
+            8982544
+          ],
+          [
+            "second",
+            8,
+            8982528
+          ],
+          [
+            "second",
+            8,
+            8982528
+          ],
+          [
+            "first",
+            4,
+            8982512
+          ],
+          [
+            "third",
+            4,
+            8982544
+          ],
+          [
+            "third",
+            8,
+            8982544
+          ]
+        ],
+        "names": {
+          "first": "NewDataAddressAt0x890ff0",
+          "second": "NewDataAddressAt0x891000",
+          "third": "NewDataAddressAt0x891010"
+        }
+      },
+      {
+        "layout": [
+          0,
+          0,
+          null,
+          0,
+          0
+        ],
+        "image_data_base": 4294967299,
+        "split": true,
+        "original_operands": 12,
+        "replacements": [
+          [
+            "first",
+            4,
+            4294967299
+          ],
+          [
+            "first",
+            8,
+            4294967299
+          ],
+          [
+            "second",
+            4,
+            4294967315
+          ],
+          [
+            "third",
+            4,
+            4294967331
+          ],
+          [
+            "second",
+            8,
+            4294967315
+          ],
+          [
+            "second",
+            8,
+            4294967315
+          ],
+          [
+            "first",
+            4,
+            4294967299
+          ],
+          [
+            "third",
+            4,
+            4294967331
+          ],
+          [
+            "third",
+            8,
+            4294967331
+          ]
+        ],
+        "names": {
+          "first": "NewDataAddressAt0x100000003",
+          "second": "NewDataAddressAt0x100000013",
+          "third": "NewDataAddressAt0x100000023"
+        }
+      },
+      {
+        "layout": [
+          1,
+          1,
+          null,
+          0,
+          1
+        ],
+        "image_data_base": 8388608,
+        "split": true,
+        "original_operands": 12,
+        "replacements": [
+          [
+            "first",
+            4,
+            8388608
+          ],
+          [
+            "first",
+            8,
+            8388608
+          ],
+          [
+            "second",
+            4,
+            8388620
+          ],
+          [
+            "second",
+            8,
+            8388620
+          ],
+          [
+            "second",
+            8,
+            8388620
+          ],
+          [
+            "first",
+            4,
+            8388608
+          ]
+        ],
+        "names": {
+          "first": "NewDataAddressAt0x800000",
+          "second": "NewDataAddressAt0x80000c"
+        }
+      },
+      {
+        "layout": [
+          1,
+          1,
+          null,
+          0,
+          1
+        ],
+        "image_data_base": 8982512,
+        "split": true,
+        "original_operands": 12,
+        "replacements": [
+          [
+            "first",
+            4,
+            8982512
+          ],
+          [
+            "first",
+            8,
+            8982512
+          ],
+          [
+            "second",
+            4,
+            8982524
+          ],
+          [
+            "second",
+            8,
+            8982524
+          ],
+          [
+            "second",
+            8,
+            8982524
+          ],
+          [
+            "first",
+            4,
+            8982512
+          ]
+        ],
+        "names": {
+          "first": "NewDataAddressAt0x890ff0",
+          "second": "NewDataAddressAt0x890ffc"
+        }
+      },
+      {
+        "layout": [
+          1,
+          1,
+          null,
+          0,
+          1
+        ],
+        "image_data_base": 4294967299,
+        "split": true,
+        "original_operands": 12,
+        "replacements": [
+          [
+            "first",
+            4,
+            4294967299
+          ],
+          [
+            "first",
+            8,
+            4294967299
+          ],
+          [
+            "second",
+            4,
+            4294967311
+          ],
+          [
+            "second",
+            8,
+            4294967311
+          ],
+          [
+            "second",
+            8,
+            4294967311
+          ],
+          [
+            "first",
+            4,
+            4294967299
+          ]
+        ],
+        "names": {
+          "first": "NewDataAddressAt0x100000003",
+          "second": "NewDataAddressAt0x10000000f"
+        }
+      },
+      {
+        "layout": [
+          0,
+          0,
+          null,
+          1,
+          1
+        ],
+        "image_data_base": 8388608,
+        "split": false,
+        "original_operands": 12,
+        "replacements": [],
+        "names": {}
+      },
+      {
+        "layout": [
+          0,
+          0,
+          null,
+          1,
+          1
+        ],
+        "image_data_base": 8982512,
+        "split": false,
+        "original_operands": 12,
+        "replacements": [],
+        "names": {}
+      },
+      {
+        "layout": [
+          0,
+          0,
+          null,
+          1,
+          1
+        ],
+        "image_data_base": 4294967299,
+        "split": false,
+        "original_operands": 12,
+        "replacements": [],
+        "names": {}
+      },
+      {
+        "layout": [
+          1,
+          1,
+          "first",
+          1,
+          0
+        ],
+        "image_data_base": 8388608,
+        "split": true,
+        "original_operands": 12,
+        "replacements": [
+          [
+            "second",
+            4,
+            8388608
+          ],
+          [
+            "second",
+            8,
+            8388608
+          ],
+          [
+            "second",
+            8,
+            8388608
+          ]
+        ],
+        "names": {
+          "second": "NewDataAddressAt0x800000"
+        }
+      },
+      {
+        "layout": [
+          1,
+          1,
+          "first",
+          1,
+          0
+        ],
+        "image_data_base": 8982512,
+        "split": true,
+        "original_operands": 12,
+        "replacements": [
+          [
+            "second",
+            4,
+            8982512
+          ],
+          [
+            "second",
+            8,
+            8982512
+          ],
+          [
+            "second",
+            8,
+            8982512
+          ]
+        ],
+        "names": {
+          "second": "NewDataAddressAt0x890ff0"
+        }
+      },
+      {
+        "layout": [
+          1,
+          1,
+          "first",
+          1,
+          0
+        ],
+        "image_data_base": 4294967299,
+        "split": true,
+        "original_operands": 12,
+        "replacements": [
+          [
+            "second",
+            4,
+            4294967299
+          ],
+          [
+            "second",
+            8,
+            4294967299
+          ],
+          [
+            "second",
+            8,
+            4294967299
+          ]
+        ],
+        "names": {
+          "second": "NewDataAddressAt0x100000003"
+        }
+      }
+    ]
+  }
+}

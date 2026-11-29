@@ -121,6 +121,14 @@ class ReorderDataImageWriterProbe(ReorderDataPipelineProbe):
         self.put(writer + 0x20, "3Q", storage, storage + len(prefix), storage + capacity)
         return controller, writer, descriptors, storage
 
+    def open_image_writer(self, controller):
+        self.put(self.stack_pointer, "Q", RETURN)
+        self.machine.reg_write(UC_X86_REG_RSP, self.stack_pointer)
+        self.machine.reg_write(UC_X86_REG_RCX, controller)
+        self.machine.emu_start(ENTRY, ORDER_START, count=50000)
+        assert self.machine.reg_read(UC_X86_REG_RIP) == ORDER_START
+        assert self.get(self.machine.reg_read(UC_X86_REG_RBP) + 0x3E0, "Q") == (controller,)
+
     def append_image_data(self, mode, cold, fixed, inplace, alignment, base, prefix, spare, page, enabled):
         outcome = self.run_pipeline(37, 73, cold, fixed, mode, inplace, alignment)
         destination, _, _ = self.outputs[0]
@@ -130,17 +138,12 @@ class ReorderDataImageWriterProbe(ReorderDataPipelineProbe):
         self.page, self.system_queries = page, 0
         capacity = len(prefix) + (page * 2 if spare else 1)
         controller, writer, descriptors, storage = self.seed_controller(base, prefix, capacity, enabled)
-        self.put(self.stack_pointer, "Q", RETURN)
-        self.machine.reg_write(UC_X86_REG_RSP, self.stack_pointer)
-        self.machine.reg_write(UC_X86_REG_RCX, controller)
-        self.machine.emu_start(ENTRY, ORDER_START, count=50000)
-        assert self.machine.reg_read(UC_X86_REG_RIP) == ORDER_START
+        self.open_image_writer(controller)
         uses_hot = enabled and outcome["split"]
         cursor = (base + size + page - 1) & -page if uses_hot else base
         assert self.get(controller + 0x2B0, "2Q") == (cursor, base)
         assert all(self.get(descriptor + 0x38, "Q") == (base,) for descriptor in descriptors)
         assert self.get(writer + 0x20, "3Q") == (storage, storage + len(prefix), storage + capacity)
-        assert self.get(self.machine.reg_read(UC_X86_REG_RBP) + 0x3E0, "Q") == (controller,)
         assert self.system_queries == bool(uses_hot)
 
         self.machine.emu_start(APPEND, AFTER_APPEND, count=50000)
