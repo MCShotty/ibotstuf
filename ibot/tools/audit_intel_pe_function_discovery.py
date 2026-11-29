@@ -7,6 +7,7 @@ from itertools import product
 import json
 from pathlib import Path
 import struct
+from typing import NamedTuple
 
 import pefile
 from unicorn import UC_PROT_READ, UC_PROT_WRITE
@@ -43,7 +44,7 @@ def observe(path, image):
     return ranges
 
 
-def exception_image(original, rows):
+def exception_image(original, rows, *, unwind_records=()):
     source, translated_rva, raw, overlay = source_image(original, 2, TEXT_RVA, FILE_ALIGNMENT,
                                                       entry_offset=SOURCE_OFFSETS[1])
     assert len(rows) * 12 < XDATA_RVA - PDATA_RVA
@@ -51,10 +52,19 @@ def exception_image(original, rows):
     for i, row in enumerate(rows):
         struct.pack_into("<3I", data, i * 12, *row)
     data[XDATA_RVA - PDATA_RVA:XDATA_RVA - PDATA_RVA + 4] = b"\x01\0\0\0"
+    for rva, record in unwind_records:
+        offset = rva - PDATA_RVA
+        assert XDATA_RVA - PDATA_RVA + 4 <= offset <= len(data) - len(record)
+        data[offset:offset + len(record)] = record
     source[raw:raw] = data
     struct.pack_into("<2I", source, NT + 0xA0, PDATA_RVA, len(rows) * 12)
     struct.pack_into("<8s4I12xI", source, SECTION_TABLE + 40, b".pdata", len(data), PDATA_RVA, len(data), raw, 0x40000040)
     return source, translated_rva, raw + FILE_ALIGNMENT, overlay
+
+
+class DiscoveryResult(NamedTuple):
+    extents: tuple[tuple[int, int], ...]
+    indexed_table_bytes: int
 
 
 class FunctionDiscoveryProbe(NativeX86Decoder):
@@ -108,7 +118,8 @@ class FunctionDiscoveryProbe(NativeX86Decoder):
         assert self.vm.reg_read(UC_X86_REG_RIP) == self.base + DONE
         extents = self.read_index(frame + 0x150)
         assert self.get(frame + 0xB68, "Q") == (len(extents),)
-        return tuple((begin - loaded, end - loaded) for begin, end in extents)
+        indexed_bytes, = self.get(frame + 0x1E0, "Q")
+        return DiscoveryResult(tuple((begin - loaded, end - loaded) for begin, end in extents), indexed_bytes)
 
 
 def compare(image):
@@ -121,8 +132,9 @@ def compare(image):
                                        BASES, (False, True)):
         source, *_ = exception_image(baseline, rows)
         expected = tuple((lo, hi) for lo, hi, _ in rows if TEXT_RVA <= lo < hi <= TEXT_RVA + 0x590) if enabled else ()
-        actual = probe.discover(source, base, enabled)
+        actual, indexed_bytes = probe.discover(source, base, enabled)
         assert actual == expected, (rows, base, enabled, actual)
+        assert indexed_bytes == 12 * len(expected)
         totals.update(controls=1, declared_records=len(rows), discovered_extents=len(actual))
         if base == BASES[0]:
             witnesses.append(dict(records=rows, enabled=enabled, extents=actual))
@@ -130,9 +142,10 @@ def compare(image):
     def prepare_source(code, extents):
         rows = tuple((TEXT_RVA + lo, TEXT_RVA + hi, XDATA_RVA) for lo, hi in extents)
         layout = exception_image(code, rows)
-        first = probe.discover(layout[0], BASES[0], True)
-        second = probe.discover(layout[0], BASES[1], True)
+        first, first_bytes = probe.discover(layout[0], BASES[0], True)
+        second, second_bytes = probe.discover(layout[0], BASES[1], True)
         assert first == second == tuple((lo, hi) for lo, hi, _ in rows)
+        assert first_bytes == second_bytes == 12 * len(rows)
         totals.update(pipeline_extents=len(first), loaded_images=2)
         return layout, tuple((lo - TEXT_RVA, hi - TEXT_RVA) for lo, hi in first)
 

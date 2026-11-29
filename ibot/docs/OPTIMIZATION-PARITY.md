@@ -7274,11 +7274,27 @@ and translated execution pairs matched. The replay supplied the mapped
 PE sections and exception-directory location to Intel's discovery routine.
 [Function discovery receipt](../evidence/intel-1.0.10072.1125/pe-function-discovery.json)
 
+## Reconstruction 384 · Chained unwind records extend source extents
+
+The native index folds a following `UNW_FLAG_CHAININFO` record into
+the current function when the child's start equals the current end.
+Repeated contiguous fragments advance the end to the last child's end.
+The 36 controls distinguished plain adjacent functions, blank rows,
+and gaps. Intel merged an adjacent child even when its embedded parent
+pointed elsewhere, and skipped the first noncontiguous child in the
+tested gap cases.
+
+Across 64 synthetic images the resulting extents reached native decoding
+and translation. Three chained records per image attached to their
+primary extents at each of the two load bases. All 768 execution pairs
+matched. The source records describe frameless synthetic functions.
+[Chained discovery receipt](../evidence/intel-1.0.10072.1125/chained-function-discovery.json)
+
 ## Rebuild order
 
-1. **Recover split source function boundaries.** Trace how chained
-   unwind records extend the source ranges and which records the
-   discovery pass treats as independent functions.
+1. **Connect native function admission to translation.** Feed the
+   decoded CFG into the original profile filter and follow calls from
+   an emitted function to a source function excluded by that filter.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
