@@ -6153,10 +6153,23 @@ The original offsets and thunk bytes stayed in writer order. The
 neighboring arrays and relocation vectors used supplied values.
 [Thunk metadata vector receipt](../evidence/intel-1.0.10072.1125/thunk-metadata-vector.json)
 
+## Reconstruction 314 · Function metadata through the AGLF container
+
+The native translation-file writer frames the populated image metadata in
+its AGLF v4 container. The native header reader recovered both identity
+formats and the length fields. The decompression wrapper returned the
+metadata byte for byte. Both function readers recovered each original
+offset and thunk byte from that returned payload.
+
+The replay covered 32 files, 128 function entries and 32 full buffered
+writes. It uses the original framing, metadata readers and byte handling
+with deterministic Cabinet and file I/O services supplied by the harness.
+[Thunk metadata file receipt](../evidence/intel-1.0.10072.1125/thunk-metadata-file.json)
+
 ## Rebuild order
 
-1. **Verify retained-function preparation.** Carry the populated function
-   metadata through image-file framing and locate its loader consumer.
+1. **Verify retained-function preparation.** Locate the loader's consumer
+   of the function metadata and trace its use of the stored thunk byte.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

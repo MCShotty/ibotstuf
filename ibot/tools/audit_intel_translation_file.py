@@ -224,6 +224,9 @@ class TranslationFileProbe(TranslationMetadataProbe):
         # The next span starts at the metadata replay's stop address.
         self.machine.ctl_flush_tb()
         self.uncompressed = self.serialize(rows, words, (None, None), 0x400)
+        return self.prepare_header(kind, identity, strings, compressed)
+
+    def prepare_header(self, kind, identity, strings, compressed):
         builder, = self.get(FRAME + 0x1288, "Q")
         self.put(builder, "Q", METADATA)
         self.put(FRAME + 0x1260, "3Q", 0, 0, 0)

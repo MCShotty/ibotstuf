@@ -84,6 +84,16 @@ class FunctionVectorProbe(FunctionInformationProbe):
         self.put(FRAME + 0x11E8, "Q", 0)
         self.run_span(START, FINISHED, instruction_limit=700_000)
         base, data = self.view(builder)
+        table, related_fields = self.check_functions(base, data, expected)
+        for field, values in zip(related_fields, arrays, strict=True):
+            vector = _target(data, field)
+            count, = struct.unpack_from("<I", data, vector)
+            assert count == len(values) and struct.unpack_from(f"<{count}Q", data, vector + 4) == values
+        relocations = read_translation_relocations(data)
+        assert relocations.earlier_tables == (None, table) and relocations[1:] == (*relocs, words)
+        return data
+
+    def check_functions(self, base, data, expected):
         root, = struct.unpack_from("<I", data)
         table = _target(data, _fields(data, root, (4, 4))[1])
         assert table is not None
@@ -96,13 +106,7 @@ class FunctionVectorProbe(FunctionInformationProbe):
             value = (rva, b"", thunk, 0, *((0,) * 12))
             assert read_table(data, entry)[0] == value
             assert self.decode_function(base + entry) == (True, value)
-        for field, values in zip(related_fields, arrays, strict=True):
-            vector = _target(data, field)
-            count, = struct.unpack_from("<I", data, vector)
-            assert count == len(values) and struct.unpack_from(f"<{count}Q", data, vector + 4) == values
-        relocations = read_translation_relocations(data)
-        assert relocations.earlier_tables == (None, table) and relocations[1:] == (*relocs, words)
-        return data
+        return table, related_fields
 
 
 def audit(dll):
