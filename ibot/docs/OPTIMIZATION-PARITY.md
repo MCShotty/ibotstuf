@@ -4642,6 +4642,21 @@ The generated graphs use checkpoint 222's explicit type control and
 the per-loop lowering entry.
 [Vectorizer preheader saves receipt](../evidence/intel-1.0.10072.1125/vectorizer-preheader-saves.json)
 
+## Reconstruction 224 · Native compiler context at the pass entry
+
+The original driver constructs a compiler context, binds an
+`AbstractModule` to the binary context, and creates a function named
+`main` before visiting the binary function tree. The function type has
+an i32 result, an i32 first argument, and an opaque pointer second
+argument. The compiler constructor also creates the float and four
+integer primitive types used by the lifter and lowering workers.
+
+Two entry replays produced independent compiler states, modules, and
+function values with the original Windows x86-64 data layout. Both
+stopped before visiting the function tree. They supply the initialized
+binary context and runtime services.
+[Vectorizer driver context receipt](../evidence/intel-1.0.10072.1125/vectorizer-driver-context.json)
+
 ## Rebuild order
 
 1. **Connect the forward vectorizer's selection and lowering.** Replay
