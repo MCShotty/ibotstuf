@@ -6867,11 +6867,26 @@ Four default-mode controls reproduced the precise TSP and ExtTSP
 orders with the alternate cluster option enabled.
 [Minimum-branch layout modes receipt](../evidence/intel-1.0.10072.1125/min-branch-layout-modes.json)
 
+## Reconstruction 358 · Function order registration and execution counts
+
+The original registry exposes eight function-order modes. Its
+compatibility callback warns about `hfsort+` and selects `cdsort`.
+With an empty `pad-funcs` selection, `exec-count` stably sorts eligible
+functions by descending execution count. Functions flagged for omission
+keep address order at the end. The index loop assigns ranks only to
+known counts, including zero. Mode `none` reaches the shared fallback
+that assigns unindexed functions with exact profiles in address order.
+
+The native replays covered 56 function maps, including eight buffered
+sorts, and matched 891 emitted writer records. The restored checkpoint
+356 reproduced all 353 Intel receipts and eight chapter hashes.
+[Function-order options receipt](../evidence/intel-1.0.10072.1125/function-order-options.json)
+
 ## Rebuild order
 
-1. **Verify alternate function ordering modes.** Follow the registered
-   options through the original function reordering worker and into
-   image placement.
+1. **Verify graph-based function ordering modes.** Follow CDSort,
+   Pettis–Hansen and random ordering through cluster assignment, and
+   recover the explicit user order and `pad-funcs` handling.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

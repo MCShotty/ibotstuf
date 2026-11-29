@@ -308,6 +308,28 @@ def assign_function_indices(graph: CallGraph, clusters: Sequence[FunctionCluster
     return FunctionPlacement(indices, tuple(offsets), offset, index)
 
 
+def execution_count_placement(functions: Sequence[ProfiledFunction], deferred: Collection[int]) -> tuple[
+    tuple[int, ...], FunctionPlacement
+]:
+    """Rank ordinary functions by known count and retain address order for deferred ties."""
+    def rank(function):
+        count = function.count
+        if function.address in deferred:
+            return 1, 0, 0, function.address
+        if count is None or count == UNKNOWN_COUNT:
+            return 0, 1, 0, function.address
+        return 0, 0, -count, function.address
+
+    ordered = sorted(functions, key=rank)
+    assigned = {}
+    for function in ordered:
+        if function.count not in (None, UNKNOWN_COUNT):
+            assigned[function.address] = len(assigned)
+    updated = tuple(function._replace(index=assigned.get(function.address, function.index)) for function in functions)
+    placement = assign_function_indices(CallGraph((), (), (), ()), (), (), updated)
+    return tuple(function.address for function in ordered), placement
+
+
 class FunctionEmissionOrder(NamedTuple):
     entries: tuple[tuple[int, int], ...]
     emitted: tuple[int, ...]
