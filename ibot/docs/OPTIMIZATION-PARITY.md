@@ -6740,11 +6740,30 @@ the resulting requests in 21 writer comparisons. The fragment emitter
 and byte writer agreed on the padding gaps, totaling 123 bytes.
 [Preserved block alignment receipt](../evidence/intel-1.0.10072.1125/preserved-block-alignment.json)
 
+## Reconstruction 351 · Reverse ordering and cache+ compatibility
+
+Intel registers eight block-order modes. The reverse worker keeps the
+first layout block and reverses the rest. It ran with an unknown entry
+count or a partial profile in twelve cases. Mode `none` preserved the
+incoming order and still reached branch repair.
+
+The original compatibility callback warned about `cache+` and replaced
+it with `ext-tsp`. The normal precise-TSP crossover still applied to the
+resulting mode. Across 54 native replays, reverse changed eighteen
+layouts and `cache+` changed six. All 352 emitted branch targets matched
+the resulting CFG.
+[Block-order options receipt](../evidence/intel-1.0.10072.1125/block-order-options.json)
+
+The restored vectorizer metadata replay exposed a stale symbol map
+pointer introduced when the branch layout fixture began allocating its
+own label tree at checkpoint 349. Both stages now register their own
+trees with the writer. The recorded branch and vectorizer relocation
+receipts reproduced byte for byte.
+
 ## Rebuild order
 
-1. **Verify alternate block ordering modes.** Follow the reverse,
-   normal, branch predictor, cache and shuffle options through their
-   native workers.
+1. **Verify alternate block ordering modes.** Follow the normal, branch
+   predictor, cache and shuffle options through their native workers.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

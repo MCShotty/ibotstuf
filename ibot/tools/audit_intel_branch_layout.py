@@ -188,7 +188,7 @@ class BranchLayoutProbe(FunctionDataEmissionProbe):
         self.put(METADATA, "2Q", block_map, len(blocks))
         put_address_tree(self, FIRST_SYMBOL_MAP, ())
         put_address_tree(self, label_map, zip(labels, block_addresses))
-        self.put(CONTROLLER + 0x338, "Q", label_map)
+        self.put(CONTROLLER + 0x328, "4Q", FIRST_SYMBOL_MAP, 0, label_map, len(blocks))
         state, by_instruction, offset = [], [], 0
         for i, block in enumerate(blocks):
             meta, head = self.reserve(0x40), self.reserve((len(block.branches) + 1) * 0x30)

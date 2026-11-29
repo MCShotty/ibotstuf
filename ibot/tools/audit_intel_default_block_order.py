@@ -118,6 +118,11 @@ class DefaultBlockOrderProbe(InlineProfileLayoutProbe):
         return self.describe_graph(blocks, ()), sizes, tuple(counts)
 
 
+def profile_graph(rows):
+    return Graph(0, tuple(Block(i, successors=tuple(Edge(dst, EdgeKind.TAKEN, hits, misses)
+                          for dst, hits, misses in edges)) for i, (_, _, edges, _) in enumerate(rows)))
+
+
 def compare(image):
     probe, encoder, fixups, padding = DefaultBlockOrderProbe(image), EmissionProbe(image), BranchFixupProbe(image), BlockAlignmentProbe(image)
     decoder = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
@@ -125,8 +130,7 @@ def compare(image):
     digest = hashlib.sha256()
     for count, right_hot, empty, quality in product((9, 10, 11, 12), (False, True), (False, True), (1.0, 0.75)):
         original, sizes, counts = probe.prepare(count, right_hot, empty, quality)
-        graph = Graph(0, tuple(Block(i, successors=tuple(Edge(dst, EdgeKind.TAKEN, hits, misses)
-                              for dst, hits, misses in edges)) for i, (_, _, edges, _) in enumerate(original)))
+        graph = profile_graph(original)
         chosen, changed = probe.run_reorder(original, instruction_limit=8_000_000)
         if quality != 1.0:
             expected, calls, strategy = tuple(range(count)), [], "profile declined"

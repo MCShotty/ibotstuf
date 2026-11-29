@@ -124,6 +124,7 @@ class VectorizerWriterSymbolProbe(BranchFixupProbe):
         first, second = SYMBOL_MAPS[placement]
         for head, entries in ((FIRST_SYMBOL_MAP, first), (SECOND_SYMBOL_MAP, second)):
             put_address_tree(self, head, ((symbols[name], 0) for name in entries))
+        self.put(CONTROLLER + 0x328, "4Q", FIRST_SYMBOL_MAP, len(first), SECOND_SYMBOL_MAP, len(second))
 
         records, expected = [], (self.data_rows(WRITER + 0xF0), self.data_rows(WRITER + 0xD8))
         for address, field, fixed, row, relation in inputs:
