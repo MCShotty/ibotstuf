@@ -1,0 +1,411 @@
+{
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "read_string_parse_addresses_and_apply_rebase": {
+      "start_rva": 1584338,
+      "end_rva": 1584743,
+      "sha256": "f1bea54a6f8b0f2da952c8e2cdfcc390b59b92e0d75b17b0c916201605bc71e6",
+      "instructions": 77
+    },
+    "split_space_delimited_tokens": {
+      "start_rva": 24175712,
+      "end_rva": 24176003,
+      "sha256": "0d0b7352381023f651064a1de78d07928e29f6f32fa1b95f436b61f7df668744",
+      "instructions": 86
+    },
+    "parse_unsigned_number": {
+      "start_rva": 24176544,
+      "end_rva": 24176723,
+      "sha256": "883b4ecb02ae0b642ae0ae8beac4983c725985b9bfe4c910792d3d2b8d2bdeb4",
+      "instructions": 48
+    },
+    "parse_digits_and_track_overflow": {
+      "start_rva": 24142660,
+      "end_rva": 24143391,
+      "sha256": "a201faf3267e6c86a653ec7213989ec31ca0cd081e840110b9923911599ddf84",
+      "instructions": 229
+    },
+    "classify_characters_in_native_locale": {
+      "start_rva": 24086244,
+      "end_rva": 24086362,
+      "sha256": "9579953d85d5ff348e9071bb8200c9e64c35c9ab17446a56d8e13ed590d2271d",
+      "instructions": 37
+    },
+    "test_integer_parser_overflow": {
+      "start_rva": 24104300,
+      "end_rva": 24104353,
+      "sha256": "76643dbaad189e822f2038d829e9905e27382589dcc8366e3fe3c1917ce7dc3c",
+      "instructions": 17
+    },
+    "verify_tokenizer_stack_cookie": {
+      "start_rva": 3910416,
+      "end_rva": 3910446,
+      "sha256": "95daa3808728ed13163a8a5a044dff4472916c65275f2b7c1e720b6a2eff2d3f",
+      "instructions": 8
+    },
+    "enter_argument_and_range_error_routes": {
+      "start_rva": 1630652,
+      "end_rva": 1630676,
+      "sha256": "e1740327300ec8e8ff011bc769aecb74a739be15f833a8293f34a0c6f6750c50",
+      "instructions": 4
+    }
+  },
+  "preferred_text": 5368713216,
+  "samples": [
+    {
+      "loaded_text": 6442455040,
+      "cases": [
+        {
+          "text": "",
+          "addresses": [],
+          "excluded": [
+            32832
+          ]
+        },
+        {
+          "text": "    ",
+          "addresses": [],
+          "excluded": [
+            32832
+          ]
+        },
+        {
+          "text": "140008080",
+          "addresses": [
+            32896
+          ],
+          "excluded": [
+            32832,
+            32960,
+            33024
+          ]
+        },
+        {
+          "text": "0X1400080C0",
+          "addresses": [
+            32960
+          ],
+          "excluded": [
+            32832,
+            32896,
+            33024
+          ]
+        },
+        {
+          "text": "+0x140008100",
+          "addresses": [
+            33024
+          ],
+          "excluded": [
+            32832,
+            32896,
+            32960
+          ]
+        },
+        {
+          "text": "   1400080c0     140008080 1400080c0  ",
+          "addresses": [
+            32960,
+            32896,
+            32960
+          ],
+          "excluded": [
+            32832,
+            33024
+          ]
+        },
+        {
+          "text": "140008040 140008080",
+          "addresses": [
+            32832,
+            32896
+          ],
+          "excluded": [
+            32832,
+            32960,
+            33024
+          ]
+        },
+        {
+          "text": "140008081",
+          "addresses": [
+            32897
+          ],
+          "excluded": [
+            32832,
+            32896,
+            32960,
+            33024
+          ]
+        },
+        {
+          "text": "140008080,1400080c0",
+          "addresses": [
+            32896
+          ],
+          "excluded": [
+            32832,
+            32960,
+            33024
+          ]
+        },
+        {
+          "text": "140008080\t1400080c0",
+          "addresses": [
+            32896
+          ],
+          "excluded": [
+            32832,
+            32960,
+            33024
+          ]
+        },
+        {
+          "text": "\t140008100  140008080zz",
+          "addresses": [
+            33024,
+            32896
+          ],
+          "excluded": [
+            32832,
+            32960
+          ]
+        },
+        {
+          "text": "0140008080 140008100",
+          "addresses": [
+            32896,
+            33024
+          ],
+          "excluded": [
+            32832,
+            32960
+          ]
+        },
+        {
+          "text": "FFFFFFFFFFFFFFFF",
+          "addresses": [
+            -5368709121
+          ],
+          "excluded": [
+            32832,
+            32896,
+            32960,
+            33024
+          ]
+        },
+        {
+          "text": "-1",
+          "addresses": [
+            -5368709121
+          ],
+          "excluded": [
+            32832,
+            32896,
+            32960,
+            33024
+          ]
+        }
+      ],
+      "rejected": [
+        {
+          "text": "xyz",
+          "error_rva": 1630652,
+          "errno": 0,
+          "addresses": []
+        },
+        {
+          "text": "140008080 10000000000000000",
+          "error_rva": 1630664,
+          "errno": 34,
+          "addresses": [
+            32896
+          ]
+        }
+      ]
+    },
+    {
+      "loaded_text": 6442483712,
+      "cases": [
+        {
+          "text": "",
+          "addresses": [],
+          "excluded": [
+            32832
+          ]
+        },
+        {
+          "text": "    ",
+          "addresses": [],
+          "excluded": [
+            32832
+          ]
+        },
+        {
+          "text": "140001080",
+          "addresses": [
+            32896
+          ],
+          "excluded": [
+            32832,
+            32960,
+            33024
+          ]
+        },
+        {
+          "text": "0X1400010C0",
+          "addresses": [
+            32960
+          ],
+          "excluded": [
+            32832,
+            32896,
+            33024
+          ]
+        },
+        {
+          "text": "+0x140001100",
+          "addresses": [
+            33024
+          ],
+          "excluded": [
+            32832,
+            32896,
+            32960
+          ]
+        },
+        {
+          "text": "   1400010c0     140001080 1400010c0  ",
+          "addresses": [
+            32960,
+            32896,
+            32960
+          ],
+          "excluded": [
+            32832,
+            33024
+          ]
+        },
+        {
+          "text": "140001040 140001080",
+          "addresses": [
+            32832,
+            32896
+          ],
+          "excluded": [
+            32832,
+            32960,
+            33024
+          ]
+        },
+        {
+          "text": "140001081",
+          "addresses": [
+            32897
+          ],
+          "excluded": [
+            32832,
+            32896,
+            32960,
+            33024
+          ]
+        },
+        {
+          "text": "140001080,1400010c0",
+          "addresses": [
+            32896
+          ],
+          "excluded": [
+            32832,
+            32960,
+            33024
+          ]
+        },
+        {
+          "text": "140001080\t1400010c0",
+          "addresses": [
+            32896
+          ],
+          "excluded": [
+            32832,
+            32960,
+            33024
+          ]
+        },
+        {
+          "text": "\t140001100  140001080zz",
+          "addresses": [
+            33024,
+            32896
+          ],
+          "excluded": [
+            32832,
+            32960
+          ]
+        },
+        {
+          "text": "0140001080 140001100",
+          "addresses": [
+            32896,
+            33024
+          ],
+          "excluded": [
+            32832,
+            32960
+          ]
+        },
+        {
+          "text": "FFFFFFFFFFFFFFFF",
+          "addresses": [
+            -5368680449
+          ],
+          "excluded": [
+            32832,
+            32896,
+            32960,
+            33024
+          ]
+        },
+        {
+          "text": "-1",
+          "addresses": [
+            -5368680449
+          ],
+          "excluded": [
+            32832,
+            32896,
+            32960,
+            33024
+          ]
+        }
+      ],
+      "rejected": [
+        {
+          "text": "xyz",
+          "error_rva": 1630652,
+          "errno": 0,
+          "addresses": []
+        },
+        {
+          "text": "140001080 10000000000000000",
+          "error_rva": 1630664,
+          "errno": 34,
+          "addresses": [
+            32896
+          ]
+        }
+      ]
+    }
+  ],
+  "comparison": {
+    "strings": 28,
+    "parsed_addresses": 34,
+    "decisions": 112,
+    "rejected": 4
+  },
+  "fixtures": [
+    "setting string and loaded code address stored in the translation context",
+    "C locale whitespace flags and thread-local errno storage",
+    "decoded CFGs"
+  ]
+}

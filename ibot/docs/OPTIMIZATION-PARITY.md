@@ -5974,10 +5974,27 @@ The audit covered 2,688 decisions in 384 native runs. It supplies the
 parsed address list and stops at the completed removal queue.
 [Decoded function filter receipt](../evidence/intel-1.0.10072.1125/package-decoded-function-filter.json)
 
+## Reconstruction 303 · Parse and rebase allowed function addresses
+
+Intel splits `FuncsToBeOptimized` on ASCII spaces and parses an unsigned
+hexadecimal prefix from each token. The address vector preserves token
+order and duplicates. Intel adds the loaded code address from the
+translator context and subtracts `0x140001000` with 64-bit arithmetic.
+The result is compared with the exact decoded function start. An empty
+vector leaves selection to the Count threshold.
+
+The native replay runs the tokenizer, integer parser, rebasing loop and
+function filter for two loaded code addresses. It matches 34 parsed
+addresses and 112 function decisions across 28 input strings. Four
+additional runs reach the original error routes for a token with no
+hexadecimal digits or a value above the 64-bit maximum. The replay
+supplies the loaded code address, decoded CFGs and C runtime state.
+[Function address list receipt](../evidence/intel-1.0.10072.1125/function-address-list.json)
+
 ## Rebuild order
 
-1. **Verify function selection.** Connect address-list parsing and the native
-   removal queue to the functions retained for translation.
+1. **Verify function selection.** Connect the native removal queue to the
+   functions retained for translation.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
