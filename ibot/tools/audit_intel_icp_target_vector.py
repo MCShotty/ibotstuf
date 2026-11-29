@@ -106,7 +106,7 @@ class TargetVectorProbe(IndexVectorProbe):
             self.put(table + slot, "Q", rva)
         self.machine.mem_map(ANNOTATE & -0x1000, 0x1000, UC_PROT_READ | UC_PROT_EXEC)
         self.machine.mem_write(ANNOTATE, b"\xc3")
-        self.machine.hook_add(UC_HOOK_CODE, self.request_original_address, begin=ANNOTATE, end=ANNOTATE)
+        self.annotation_hook = self.machine.hook_add(UC_HOOK_CODE, self.request_original_address, begin=ANNOTATE, end=ANNOTATE)
 
     def request_original_address(self, uc, address, size, data):
         inst = uc.reg_read(UC_X86_REG_RDX)
@@ -207,7 +207,8 @@ def check_address_load(probe, instruction, target, scratch, relative, *, locatio
         assert operands[5:] == ((REGISTER, 0),)
         value = operands[4]
     else:
-        assert len(operands) == 2 and operands[0] == scratch
+        assert len(operands) >= 2 and operands[0] == scratch
+        assert len(operands) == 2 or operands[2] == (MARKER, 0)
         value = operands[1]
     if symbol:
         assert probe.symbol_value(value) == symbol

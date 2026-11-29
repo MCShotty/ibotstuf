@@ -7382,11 +7382,26 @@ selected target symbols and helper bodies with defined register and flag
 results.
 [Promotion execution receipt](../evidence/intel-1.0.10072.1125/promotion-guard-execution.json)
 
+## Reconstruction 391 · Default guards mark original-image addresses
+
+The absolute guard builder calls Intel's Boolean annotation routine
+and sets `NeedOriginalAddress` on the symbolic `MOV64ri`. The native
+routine appends the typed annotation to the instruction and returns its
+Boolean field. The writer looks up the same name when it processes an
+eight-byte symbolic fixup.
+
+The native builder produced 240 marked loads across the decoded
+promotion cases. The calls also exercised 240 RIP-relative symbol
+references and 96 numeric address operands. The replay supplies the
+interned name ID and annotation storage. The native code creates the
+operand and writes the Boolean value.
+[Guard address annotation receipt](../evidence/intel-1.0.10072.1125/guard-address-annotation.json)
+
 ## Rebuild order
 
-1. **Verify the default absolute-address guard.** Follow the builder's
-   `NeedOriginalAddress` annotation into the original writer and verify
-   the runtime relocation of the guard's address operand.
+1. **Relocate the default absolute-address guard.** Feed Intel's
+   annotated `MOV64ri` through the writer's eight-byte fixup path and
+   apply the resulting original-image record at a different load base.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
