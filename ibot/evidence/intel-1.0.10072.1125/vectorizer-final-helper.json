@@ -1,0 +1,132 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "save_the_generated_body_for_the_nested_caller": {
+      "start_rva": 3435722,
+      "end_rva": 3435763,
+      "sha256": "f656fa15ba6bc72cd4712979dc5717600cbf78a500d490b243d40965e0e8b86c",
+      "instructions": 10
+    },
+    "register_the_final_helper_after_nested_lowering": {
+      "start_rva": 3425873,
+      "end_rva": 3426044,
+      "sha256": "a879bbc33f77d44e021687d0c74d522a5c5eae36095a0c87e9dbecfb0317a3ff",
+      "instructions": 38
+    },
+    "filter_rows_from_the_selected_body": {
+      "start_rva": 3426171,
+      "end_rva": 3426330,
+      "sha256": "c069224967b02f60cf9e0c604510ed79f5868178bd1b0954a72ca247d1de00ca",
+      "instructions": 36
+    },
+    "append_the_final_return": {
+      "start_rva": 3426679,
+      "end_rva": 3426749,
+      "sha256": "164c05690146ace62dda44a6031b08cfe3c14cc54851afc70307ef3d0ec89292",
+      "instructions": 13
+    },
+    "erase_the_working_clone": {
+      "start_rva": 3426838,
+      "end_rva": 3426976,
+      "sha256": "11410c8af94e253fff221523220913c8934e7467504bb13de5aec28eb49f1309",
+      "instructions": 40
+    },
+    "publish_and_reuse_the_final_helper": {
+      "start_rva": 3425188,
+      "end_rva": 3425253,
+      "sha256": "5c03fb0ecec6c3dacab43f11c85e1e110bde8665cc7ad5432a567b2abe272730",
+      "instructions": 14
+    }
+  },
+  "relocated_slots": {
+    "24458200": 2573120,
+    "24458656": 2594464,
+    "24458680": 2591632
+  },
+  "builder_methods": {
+    "28987504": 3829968,
+    "28987552": 3830336
+  },
+  "support": {
+    "0x11c000": "bf0f1715bcb7a2ca7818692110a9ad2d285ba6b5c52ac5968be832809a6fcc98",
+    "0x11d000": "27f596dcb9cf2da9e890583756571c4ff67f39b1f8266255d99260d308514190",
+    "0x279000": "a1604b061e2dae41d6e4fd8cbafabf153850ce66ad4aac48e93e08e25be997aa",
+    "0x2b2000": "aa1611e8aaa42a21be49c31a1032197fd18ec78860e010052ba8aa819eb8ffae",
+    "0x338000": "7fa702431940ae6ab7a612b9125d7352e341b84390906c765774f033e1ebf302",
+    "0x82b000": "eac5383dc8b23d1a0dfa5c8bb085d64af68034160044d304bf13e5db3f7b65b6",
+    "0x84b000": "9ae5d044ba56a9bab39ee0e8635793c2e97516c53f92bda7796b78ceedbdd2f5",
+    "0x84c000": "c6b19dd2e30ccf073590c689f06edbc6cec4d8706873609f38c1f35d0c5a7830",
+    "0x84e000": "7bf26dee56c4ce56282a74a0e077f3f773d7d8fc43a1e8cc3812eb5dd1ec9409",
+    "0x850000": "510146818bd2ba1ef780a3b75cd972ae513fc75ee7f92ff773d8885dc358764f",
+    "0x851000": "61e04feb99e8b4851481f9bebfd55ddf4339947f9f86dcf5c0b3e93d912f8fdc"
+  },
+  "fixtures": [
+    "original signature with three calls to a helper with 16 RIP-relative loads",
+    "matched integer and scalar floating-point helper inputs",
+    "the previous control relinks the latch and supplies both count types",
+    "resume original code through body emission, final registration, and call lookup"
+  ],
+  "cases": 4,
+  "registered_helpers": 4,
+  "cache_hits": 8,
+  "witnesses": [
+    {
+      "taken_exit": false,
+      "source_opcode": "MOV64rm",
+      "helper": "FinalVectorFUNCat0x602",
+      "registered_address": 1538,
+      "removed_working_address": 1537,
+      "nested_body_rows": 18,
+      "final_rows": {
+        "PHI": 16,
+        "RET64": 1
+      },
+      "cache_misses": 1,
+      "cache_hits": 2
+    },
+    {
+      "taken_exit": false,
+      "source_opcode": "VMOVSSrm",
+      "helper": "FinalVectorFUNCat0x602",
+      "registered_address": 1538,
+      "removed_working_address": 1537,
+      "nested_body_rows": 34,
+      "final_rows": {
+        "VBROADCASTSSYrm": 16,
+        "VMOVDQUYrr": 16,
+        "RET64": 1
+      },
+      "cache_misses": 1,
+      "cache_hits": 2
+    },
+    {
+      "taken_exit": true,
+      "source_opcode": "MOV64rm",
+      "helper": "FinalVectorFUNCat0x602",
+      "registered_address": 1538,
+      "removed_working_address": 1537,
+      "nested_body_rows": 18,
+      "final_rows": {
+        "PHI": 16,
+        "RET64": 1
+      },
+      "cache_misses": 1,
+      "cache_hits": 2
+    },
+    {
+      "taken_exit": true,
+      "source_opcode": "VMOVSSrm",
+      "helper": "FinalVectorFUNCat0x602",
+      "registered_address": 1538,
+      "removed_working_address": 1537,
+      "nested_body_rows": 34,
+      "final_rows": {
+        "VBROADCASTSSYrm": 16,
+        "VMOVDQUYrr": 16,
+        "RET64": 1
+      },
+      "cache_misses": 1,
+      "cache_hits": 2
+    }
+  ]
+}

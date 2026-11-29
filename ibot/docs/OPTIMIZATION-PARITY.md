@@ -4750,11 +4750,28 @@ it from its cache, and built the eight-block scaffold with a width-eight
 guard. These controls stop before the nested body emitter.
 [Vectorizer callee recurrence receipt](../evidence/intel-1.0.10072.1125/vectorizer-callee-recurrence.json)
 
+## Reconstruction 230 · Final helper and call lookup
+
+With the latch and type controls from checkpoint 229, the original
+nested emitter returns the selected body block to its caller. The
+caller registers `FinalVectorFUNCat0x602` at the source helper's
+address plus two, copies the body into a single block, drops its
+loop compare and branch, and appends a return. It removes the working
+clone at `0x601` from the function address tree.
+
+The floating-point helper produces 16 RIP-relative `VBROADCASTSSYrm`
+instructions and 16 `VMOVDQUYrr` instructions. The matched integer
+helper produces 16 opcode-zero placeholder rows. Both cases create
+one generated helper and reuse it at the other two calls. Four replays
+verify the same behavior across both caller branch polarities.
+[Vectorizer final helper receipt](../evidence/intel-1.0.10072.1125/vectorizer-final-helper.json)
+
 ## Rebuild order
 
 1. **Trace selected loops through callee and loop lowering.** Follow
-   nested body emission, final helper registration and reuse, and the
-   emitted caller loop on an input admitted by the full native driver.
+   the caller's emitted loop through call rewrites, scalar fallback,
+   and final branch repair on an input admitted by the full native
+   driver.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

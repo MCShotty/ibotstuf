@@ -150,6 +150,13 @@ class VectorizerCalleeCloneProbe(VectorizerSignatureDriverProbe):
     def record_clone(self, uc, address, size, data):
         self.clone = uc.reg_read(x86.UC_X86_REG_RAX)
 
+    def registered_symbol(self, function):
+        cell, = self.get(function + 0x30, "Q")
+        symbol, = self.get(cell, "Q")
+        entry, = self.get(symbol - 8, "Q")
+        length, = self.get(entry, "Q")
+        return symbol, bytes(self.machine.mem_read(entry + 0x18, length)).decode("ascii")
+
     def record_nested_call(self, uc, address, size, data):
         assert uc.reg_read(x86.UC_X86_REG_RCX) == self.state and uc.reg_read(x86.UC_X86_REG_R8) == self.module
         assert uc.reg_read(x86.UC_X86_REG_R9) & 255 == 1
@@ -189,11 +196,7 @@ class VectorizerCalleeCloneProbe(VectorizerSignatureDriverProbe):
         assert functions == 2 and self.clone == registered + 0x28 and self.get(registered + 0x20, "Q") == (clone_address,)
         assert self.get(self.clone + 0x58, "3Q") == (0x40, clone_address, 0x40)
         assert self.get(self.clone + 0x2B, "B") == (2,)
-        cell, = self.get(self.clone + 0x30, "Q")
-        symbol, = self.get(cell, "Q")
-        name_entry, = self.get(symbol - 8, "Q")
-        length, = self.get(name_entry, "Q")
-        name = bytes(self.machine.mem_read(name_entry + 0x18, length)).decode("ascii")
+        symbol, name = self.registered_symbol(self.clone)
         assert name == f"VectorFUNCat0x{clone_address:x}"
         table = self.context + 0x2E8
         sentinel, length = self.get(table + 8, "2Q")
