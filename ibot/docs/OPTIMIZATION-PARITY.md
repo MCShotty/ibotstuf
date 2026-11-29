@@ -6447,11 +6447,27 @@ section-creation rejections and one relocation failure. In the last
 case, the reserved section stayed empty and the native copy was skipped.
 [Static image emission receipt](../evidence/intel-1.0.10072.1125/static-image-emission.json)
 
+## Reconstruction 333 · Static PE header growth
+
+When a new header crosses the first raw section, Intel grows the header
+area and sorts existing section indices by descending raw end before
+copying their data. The writer shifts the raw pointers by the aligned
+span from the smallest raw pointer to the largest raw end. A zero raw
+pointer participates in that minimum, so a rawless section can increase
+the shift.
+
+The writer copies trailing file bytes to the shifted raw end. The new
+section starts there and clearing its raw allocation overwrites the
+overlapping part of that copy. Thirty replays matched entire buffers
+before and after the translated bytes were copied. The fixtures included
+41-section inputs and trailing data longer than the new section.
+[Static header growth receipt](../evidence/intel-1.0.10072.1125/static-image-header-growth.json)
+
 ## Rebuild order
 
-1. **Verify static image header growth.** Follow the original writer when
-   the new section header crosses the first raw section. Compare physical
-   placement and the PE fields it rewrites.
+1. **Verify static exception directory emission.** Follow the original
+   writer after the translated bytes are in place. Check how its native
+   runtime-function records reach the PE exception directory.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
