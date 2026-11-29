@@ -5446,7 +5446,7 @@ ID, and setter rejection.
 The installer supplies 32 `BTF0` profiles. The MSI File table connects
 each installed GUID filename to its cabinet member. Every profile has
 version word 1 and names one exact module. Thirty carry a GUID and a
-32-bit identity field. The other two carry a 64-byte identity with
+64-bit age field. The other two carry a 64-byte identity with
 two one-byte fields.
 
 The packaged trace agent's native verifier accepted all 32 profiles.
@@ -5475,10 +5475,26 @@ The replay supplies the request identifier and in-memory message
 objects at the transport boundary.
 [Trace response receipt](../evidence/intel-1.0.10072.1125/package-trace-response.json)
 
+## Reconstruction 274 · Module name and image identity matching
+
+The translator resolves a profile module by case-insensitive basename.
+It then checks the identity of the loaded image. One path reads the AMD64
+PE debug directory, requires an RSDS record, and matches the GUID and age.
+The PE age is read as 32 bits and compared against the full 64-bit profile
+field. The other path requires descriptor bytes 2 and 3, a length of 64,
+and an exact byte comparison against the image fingerprint.
+
+All 160 name lookups and 222 identity decisions matched on the shipped
+module tables. The replay supplies loaded-module lookup and file mapping
+for synthetic PE files. It supplies the digest result to the fingerprint
+path. It exercises the native comparison, including rejection for an
+unavailable module or mismatched GUID, age, fingerprint, or descriptor.
+[Profile identity receipt](../evidence/intel-1.0.10072.1125/package-profile-identity.json)
+
 ## Rebuild order
 
-1. **Verify native profile attachment.** Follow the accepted trace
-   response into module identity checks and the two record vectors into
+1. **Verify native profile attachment.** Follow the two vectors from
+   matched modules through address rebasing, section admission, and
    the translator's internal profile representation.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and

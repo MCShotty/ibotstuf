@@ -79,9 +79,9 @@ def read_module(data, table):
     assert (guid_field is None) != (bytes_field is None)
     if guid_field is not None:
         identity = _target(data, guid_field)
-        prefix, tail = _fields(data, identity, (16, 4))
+        prefix, tail = _fields(data, identity, (16, 8))
         fields = dict(kind="guid", offset=identity, guid=str(UUID(bytes_le=data[prefix:prefix + 16])),
-                      tail=struct.unpack_from("<I", data, tail)[0] if tail is not None else 0)
+                      tail=struct.unpack_from("<Q", data, tail)[0] if tail is not None else 0)
     else:
         identity = _target(data, bytes_field)
         payload, first, second = _fields(data, identity, (4, 1, 1))

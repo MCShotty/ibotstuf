@@ -1,0 +1,284 @@
+{
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "find_module_by_name": {
+      "start_rva": 659136,
+      "end_rva": 659509,
+      "sha256": "cfbae187262efd3fecd290f135b5d5f3f5314d1925da0e581ad490655039e53d",
+      "instructions": 112
+    },
+    "copy_flatbuffer_string": {
+      "start_rva": 658320,
+      "end_rva": 658518,
+      "sha256": "627f3f88cb00f3f600a2d2a771ce90b93b33751e7af1cf2cc44a422e0d971a4f",
+      "instructions": 61
+    },
+    "append_unmatched_module": {
+      "start_rva": 658624,
+      "end_rva": 659067,
+      "sha256": "cdb3cbcb539deb4099376333a7bff8b3e4e1b2c782c88db13d14ae695511c71c",
+      "instructions": 128
+    },
+    "read_pe_codeview_identity": {
+      "start_rva": 360016,
+      "end_rva": 360582,
+      "sha256": "c626a7aa61a773c80c0d395fc358017ab72bee918a6a4afdc6f09a0e80a423b5",
+      "instructions": 156
+    },
+    "check_profile_module_identity": {
+      "start_rva": 661404,
+      "end_rva": 662856,
+      "sha256": "ccdbc423a958911f39e15a3b17741fb81dad1da57d19b63f575b04363615844f",
+      "instructions": 347
+    },
+    "record_unavailable_image": {
+      "start_rva": 663538,
+      "end_rva": 663546,
+      "sha256": "707e3b15d4e056a3dee69c6c48777ad7b5bb4405fac43f5dfa88dc3e10f36fe3",
+      "instructions": 2
+    },
+    "pass_accepted_response_profile_to_module_reader": {
+      "start_rva": 734296,
+      "end_rva": 734320,
+      "sha256": "c75c8d20cd9b5c2421c368c403c7087c287ff39ce37311f2bf18220a028b8ac6",
+      "instructions": 5
+    }
+  },
+  "profiles": [
+    {
+      "name": "005128fe-06a5-400f-8cda-c481add2a651.bin",
+      "module": "MetroExodus.exe",
+      "kind": "guid",
+      "lookup_cases": 5,
+      "identity_cases": 7
+    },
+    {
+      "name": "10aabafd-97d8-4e05-aada-696f24a2371c.bin",
+      "module": "FC_m64d3d12.dll",
+      "kind": "guid",
+      "lookup_cases": 5,
+      "identity_cases": 7
+    },
+    {
+      "name": "1710e6a6-e018-4905-8411-79a9e23fc420.bin",
+      "module": "ACMirage.exe",
+      "kind": "guid",
+      "lookup_cases": 5,
+      "identity_cases": 7
+    },
+    {
+      "name": "1dc82a0c-6133-412b-8e72-bd63ef090186.bin",
+      "module": "ACMirage.exe",
+      "kind": "guid",
+      "lookup_cases": 5,
+      "identity_cases": 7
+    },
+    {
+      "name": "2978004a-3499-4a36-91b2-c4011d9c1a10.bin",
+      "module": "Homeworld3.exe",
+      "kind": "guid",
+      "lookup_cases": 5,
+      "identity_cases": 7
+    },
+    {
+      "name": "2d47c61f-974b-4a3e-8537-328e3940a945.bin",
+      "module": "tlou-ii.exe",
+      "kind": "guid",
+      "lookup_cases": 5,
+      "identity_cases": 7
+    },
+    {
+      "name": "2f1a30e6-35d5-4b5e-bdd4-e3be119db54a.bin",
+      "module": "mono-2.0-bdwgc.dll",
+      "kind": "guid",
+      "lookup_cases": 5,
+      "identity_cases": 7
+    },
+    {
+      "name": "30fa9ba0-d776-4473-8bc6-a149a9619af2.bin",
+      "module": "Returnal-Engine-Win64-Shipping.dll",
+      "kind": "guid",
+      "lookup_cases": 5,
+      "identity_cases": 7
+    },
+    {
+      "name": "3f3df77f-8a58-4e54-aa28-858774e93039.bin",
+      "module": "ffxiv_dx11.exe",
+      "kind": "guid",
+      "lookup_cases": 5,
+      "identity_cases": 7
+    },
+    {
+      "name": "42f84e7a-a8d3-45dc-982a-6378fc35db2d.bin",
+      "module": "nvwgf2umx.dll",
+      "kind": "guid",
+      "lookup_cases": 5,
+      "identity_cases": 7
+    },
+    {
+      "name": "586092c7-eaaf-4f0d-bd48-77da423a9586.bin",
+      "module": "GameAssembly.dll",
+      "kind": "guid",
+      "lookup_cases": 5,
+      "identity_cases": 7
+    },
+    {
+      "name": "5a32250a-a46c-48d4-b885-19402d92d119.bin",
+      "module": "SOTTR.exe",
+      "kind": "guid",
+      "lookup_cases": 5,
+      "identity_cases": 7
+    },
+    {
+      "name": "7ea09e57-28fb-4d43-8797-9eda83721777.bin",
+      "module": "Warframe.x64.exe",
+      "kind": "guid",
+      "lookup_cases": 5,
+      "identity_cases": 7
+    },
+    {
+      "name": "80eb0d34-17d7-4ff6-ae9a-ec8e625c7c59.bin",
+      "module": "UnityPlayer_LVB.dll",
+      "kind": "bytes",
+      "lookup_cases": 5,
+      "identity_cases": 6
+    },
+    {
+      "name": "9385fb2b-c245-43bb-a2ed-1e7572249655.bin",
+      "module": "ffxiv_dx11.exe",
+      "kind": "guid",
+      "lookup_cases": 5,
+      "identity_cases": 7
+    },
+    {
+      "name": "93a8f7fa-0637-4e24-adaf-21353b756037.bin",
+      "module": "ffxiv_dx11.exe",
+      "kind": "guid",
+      "lookup_cases": 5,
+      "identity_cases": 7
+    },
+    {
+      "name": "a7b2a922-c2a7-4762-9db3-f05d26aa1c8a.bin",
+      "module": "UnityPlayer.dll",
+      "kind": "guid",
+      "lookup_cases": 5,
+      "identity_cases": 7
+    },
+    {
+      "name": "b86e9f2b-53bc-4b7c-8e05-21865acbe7fb.bin",
+      "module": "TheCallistoProtocol-Win64-Shipping.exe",
+      "kind": "guid",
+      "lookup_cases": 5,
+      "identity_cases": 7
+    },
+    {
+      "name": "b8bbeea6-7cc1-42f3-af75-0e660d798240.bin",
+      "module": "HogwartsLegacy.exe",
+      "kind": "guid",
+      "lookup_cases": 5,
+      "identity_cases": 7
+    },
+    {
+      "name": "c8d6f4cc-f373-413a-bde8-12f237121cde.bin",
+      "module": "Borderlands3.exe",
+      "kind": "guid",
+      "lookup_cases": 5,
+      "identity_cases": 7
+    },
+    {
+      "name": "ca71066f-3753-4252-ad28-c866f9f9e96b.bin",
+      "module": "HITMAN3.exe",
+      "kind": "guid",
+      "lookup_cases": 5,
+      "identity_cases": 7
+    },
+    {
+      "name": "cbd7dcc2-270f-4b4c-911e-31cffe2227aa.bin",
+      "module": "UnityPlayer.dll",
+      "kind": "guid",
+      "lookup_cases": 5,
+      "identity_cases": 7
+    },
+    {
+      "name": "cc8a3289-b037-4a4d-a613-ff4c7b31e274.bin",
+      "module": "Remnant2-Win64-Shipping.exe",
+      "kind": "guid",
+      "lookup_cases": 5,
+      "identity_cases": 7
+    },
+    {
+      "name": "ce1fc526-0925-417b-b47c-112d65940655.bin",
+      "module": "LittleNightmaresIII.exe",
+      "kind": "guid",
+      "lookup_cases": 5,
+      "identity_cases": 7
+    },
+    {
+      "name": "d9c5bdd4-2291-47f3-965a-b693dec29488.bin",
+      "module": "Spider-Man.exe",
+      "kind": "guid",
+      "lookup_cases": 5,
+      "identity_cases": 7
+    },
+    {
+      "name": "e3aee33d-ba43-44c0-967e-c65b11578881.bin",
+      "module": "UnityPlayer.dll",
+      "kind": "bytes",
+      "lookup_cases": 5,
+      "identity_cases": 6
+    },
+    {
+      "name": "ea6394aa-fa77-402c-bdf1-59dbc7bca52d.bin",
+      "module": "ffxiv_dx11.exe",
+      "kind": "guid",
+      "lookup_cases": 5,
+      "identity_cases": 7
+    },
+    {
+      "name": "f1d65d50-9413-4aae-b83e-5e71cc56241b.bin",
+      "module": "Returnal-Renderer-Win64-Shipping.dll",
+      "kind": "guid",
+      "lookup_cases": 5,
+      "identity_cases": 7
+    },
+    {
+      "name": "f48edb60-d041-4610-9661-d9264cd0c1b9.bin",
+      "module": "Wonderlands.exe",
+      "kind": "guid",
+      "lookup_cases": 5,
+      "identity_cases": 7
+    },
+    {
+      "name": "f4b06e35-cea6-4550-9944-257e515c2e12.bin",
+      "module": "OblivionRemastered-Win64-Shipping.exe",
+      "kind": "guid",
+      "lookup_cases": 5,
+      "identity_cases": 7
+    },
+    {
+      "name": "f98d558b-2c7b-4aca-beaf-3abfb08ec582.bin",
+      "module": "MetroExodus.exe",
+      "kind": "guid",
+      "lookup_cases": 5,
+      "identity_cases": 7
+    },
+    {
+      "name": "fba415b5-d181-43e0-b373-df7afc14dc6c.bin",
+      "module": "WHGame.dll",
+      "kind": "guid",
+      "lookup_cases": 5,
+      "identity_cases": 7
+    }
+  ],
+  "comparison": {
+    "profiles": 32,
+    "lookup_cases": 160,
+    "identity_cases": 222
+  },
+  "fixtures": [
+    "loaded-module name and path lookup",
+    "mapped PE files with synthetic RSDS identities",
+    "provided file fingerprints for the 64-byte comparison",
+    "runtime allocation and byte movement"
+  ]
+}
