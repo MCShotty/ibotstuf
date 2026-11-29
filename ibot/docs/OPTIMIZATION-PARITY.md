@@ -6275,10 +6275,26 @@ image bases, cursor and memory services. It recorded the emitted extent
 hashes and left the generated code in the emulator.
 [Vectorization test emission receipt](../evidence/intel-1.0.10072.1125/vectorization-test-emission.json)
 
+## Reconstruction 322 · Optional incomplete-function selection
+
+`Settings::DoFilterIncompleteFunc` defaults to zero. When enabled, Intel
+walks each function's blocks and queues the function at the first
+incomplete leaf. That leaf has predecessors, zero successors, zero
+handlers and a clear landing-pad flag. Its owner is in state 1 through 4.
+Intel finds the last non-pseudo instruction and accepts a return, call
+or marked tail call at that position. A block with only pseudo
+instructions leaves the queue unchanged.
+
+The native replay checked 76 block visits and 28 selections across 12
+runs. The queue kept preexisting addresses and deduplicated a selected
+address already present. The cases exercised a jump without a successor,
+a conditional branch, a trap, and trailing pseudo instructions.
+[Incomplete-function filter receipt](../evidence/intel-1.0.10072.1125/incomplete-function-filter.json)
+
 ## Rebuild order
 
-1. **Verify retained-function preparation.** Trace the remaining selection
-   and layout settings into their original callers.
+1. **Verify retained-function preparation.** Follow incomplete-function
+   selection through removal and check the remaining function-range settings.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
