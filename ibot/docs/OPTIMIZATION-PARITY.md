@@ -5936,10 +5936,28 @@ visits and 133 edge writes. The temporary edge lists were freed in complete
 and rejected paths.
 [Range expansion receipt](../evidence/intel-1.0.10072.1125/package-ranges-to-edges.json)
 
+## Reconstruction 301 · Range-derived counts reach decoded blocks
+
+The translator reads the expanded profile and puts the Count for each
+source and destination pair into its decoded successor record. Missing
+pairs produce zero. It raises each source block's Count to the unsigned
+maximum of its existing Count and the sum of its outgoing edge Counts,
+then uses each edge Count to raise both endpoint blocks. The sum wraps at
+64 bits. An all-ones Count participates in the sum and acts as the largest
+unsigned value in the per-edge comparison.
+
+One native replay runs from the attached range vector through both block
+updates with constructed CFGs. The 99 runs cover 265 successor records
+and 302 block counts, with data from all 32 shipped profiles. In the
+branching control, range expansion raised two edge Counts to 8 and 12.
+The first block reached 48 by summing its two outgoing edges. A later
+block's sum wrapped to zero, then its all-ones edge raised both endpoints.
+[Decoded graph counts receipt](../evidence/intel-1.0.10072.1125/package-range-counts.json)
+
 ## Rebuild order
 
-1. **Verify graph profile inputs.** Trace any later use of the selected module
-   frequency and verify how range-derived Counts reach graph annotation.
+1. **Verify function selection.** Replay the frequency threshold after the
+   decoded graph's Count updates and trace the removal of excluded functions.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

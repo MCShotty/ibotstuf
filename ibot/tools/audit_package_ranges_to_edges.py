@@ -61,6 +61,8 @@ def observe(dll, image):
 
 
 class RangeExpansionProbe(TranslationHandoffProbe, GraphCountProbe):
+    stop_site = EXPANDED
+
     def __init__(self, image):
         super().__init__(image)
         map_ranges(self.machine, image, RANGES.values(), UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
@@ -81,7 +83,7 @@ class RangeExpansionProbe(TranslationHandoffProbe, GraphCountProbe):
         self.committed.append((source - BASE, target - BASE, count))
 
     def make_block(self, start, end, branch):
-        block, names, identity, origin = (self.reserve(size) for size in (0x1A8, 0x10, 0x18, 0x58))
+        block, names, identity, origin = (self.reserve(size) for size in (0x1C8, 0x10, 0x18, 0x58))
         self.put(block, "Q", names)
         self.put(names + 8, "Q", identity)
         self.put(identity + 0x10, "Q", origin)
@@ -89,28 +91,32 @@ class RangeExpansionProbe(TranslationHandoffProbe, GraphCountProbe):
         self.put(block + 0x198, "2Q", BASE + start, end - start)
         return block
 
-    def make_function(self, start, end, layout, successors):
-        function, table, head, buckets, key = (self.reserve(size) for size in (0x88, 0x40, 0x30, 0x100, 8))
-        self.put(function, "2Q", BASE + start, end - start)
-        self.put(function + 0x80, "Q", table)
+    def put_pointer_vector(self, field, pointers):
+        if pointers:
+            first = self.reserve(8 * len(pointers))
+            last = first + 8 * len(pointers)
+            self.put(first, f"{len(pointers)}Q", *pointers)
+            self.put(field, "3Q", first, last, last)
+
+    def seed_successor_table(self, table, groups):
+        head, buckets, key = (self.reserve(size) for size in (0x30, 0x100, 8))
         self.put(head, "2Q", head, head)
         self.put(buckets, "32Q", *(head,) * 32)
         self.put(table, "f4x7Q", 1.0, head, 0, buckets, buckets + 0x100, buckets + 0x100, 15, 16)
-        blocks = [self.make_block(*block) for block in layout]
-        if blocks:
-            first = self.reserve(8 * len(blocks))
-            last = first + 8 * len(blocks)
-            self.put(first, f"{len(blocks)}Q", *blocks)
-            self.put(function + 0x40, "3Q", first, last, last)
-        for block, targets in zip(blocks, successors, strict=True):
+        for block, pointers in groups:
             self.put(key, "Q", block)
             group = self.call(LOOKUP_GROUP, table, key)
             assert self.get(group, "3Q") == (0, 0, 0)
-            if targets:
-                first = self.reserve(8 * len(targets))
-                last = first + 8 * len(targets)
-                self.put(first, f"{len(targets)}Q", *(blocks[target] for target in targets))
-                self.put(group, "3Q", first, last, last)
+            self.put_pointer_vector(group, pointers)
+
+    def make_function(self, start, end, layout, successors):
+        function, context = self.reserve(0x88), self.reserve(0x118)
+        self.put(function, "2Q", BASE + start, end - start)
+        self.put(function + 0x80, "Q", context)
+        blocks = [self.make_block(*block) for block in layout]
+        self.put_pointer_vector(function + 0x40, blocks)
+        self.seed_successor_table(context, ((block, [blocks[target] for target in targets])
+                                            for block, targets in zip(blocks, successors, strict=True)))
         return function
 
     def make_functions(self, functions):
@@ -131,8 +137,8 @@ class RangeExpansionProbe(TranslationHandoffProbe, GraphCountProbe):
         self.frame = self.connect((module,), (DEFAULT_FREQUENCY,), module, DEFAULT_FREQUENCY, DEFAULT_FREQUENCY)
         self.put(self.frame + 0xC0, "2Q", head, len(functions))
         self.visited, self.committed, self.temporary_allocations = [], [], []
-        self.machine.emu_start(EXPAND, EXPANDED, count=100_000)
-        assert self.machine.reg_read(UC_X86_REG_RIP) == EXPANDED
+        self.machine.emu_start(EXPAND, self.stop_site, count=100_000)
+        assert self.machine.reg_read(UC_X86_REG_RIP) == self.stop_site
         assert self.visited == intervals and self.committed == expected
         assert all(pointer not in self.allocations for pointer in self.temporary_allocations)
         for source, target, count in expected:
@@ -194,18 +200,9 @@ def shipped(probe, module, row):
     return dict(range=row, writes=expected, count_miss=observation)
 
 
-def audit(dll, tables, members):
-    data = dll.read_bytes()
-    digest = hashlib.sha256(data).hexdigest()
-    if digest != REFERENCE_SHA256:
-        raise ValueError(f"Unexpected Intel translator SHA-256 {digest}")
-    image = pefile.PE(data=data, fast_load=True)
-    ranges = observe(dll, image)
-    probe = RangeExpansionProbe(image)
-    controls = constructed(probe)
+def profile_rows(tables, members):
     files, _ = installed_files(tables)
     files.pop("trace-agent.exe")
-    samples = {}
     for name, file in sorted(files.items()):
         data = (members / file["member"]).read_bytes()
         assert data[4:8] == b"BTF0" and len(data) == file["size_bytes"]
@@ -215,8 +212,20 @@ def audit(dll, tables, members):
         _, records = profile_vectors(data, root)
         row = next(row for row in RANGE.iter_unpack(records[:64 * RANGE.size])
                    if row[0] == row[1] == 0 and 0x20 <= row[2] <= row[3] - 6 and row[3] < 0xFFFFF000)
-        samples[name] = dict(sha256=hashlib.sha256(data).hexdigest(), module=module["file_name"],
-                             **shipped(probe, module["file_name"], row))
+        yield name, hashlib.sha256(data).hexdigest(), module["file_name"], row
+
+
+def audit(dll, tables, members):
+    data = dll.read_bytes()
+    digest = hashlib.sha256(data).hexdigest()
+    if digest != REFERENCE_SHA256:
+        raise ValueError(f"Unexpected Intel translator SHA-256 {digest}")
+    image = pefile.PE(data=data, fast_load=True)
+    ranges = observe(dll, image)
+    probe = RangeExpansionProbe(image)
+    controls = constructed(probe)
+    samples = {name: dict(sha256=sha256, module=module, **shipped(probe, module, row))
+               for name, sha256, module, row in profile_rows(tables, members)}
     assert len(samples) == 32
     return dict(dll_sha256=digest, ranges=ranges, controls=controls, profiles=samples,
                 comparison=dict(native_runs=3 * len(samples) + 2, range_rows=3 * len(samples) + len(controls["ranges"]),
