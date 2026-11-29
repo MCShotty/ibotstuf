@@ -32,6 +32,16 @@ RANGES = {
     "initialize_xed_before_disassembly": (0x5F509, 0x5F522),
 }
 REG64 = ("rax", "rcx", "rdx", "rbx", "rsp", "rbp", "rsi", "rdi", *(f"r{i}" for i in range(8, 16)))
+REG32 = ("eax", "ecx", "edx", "ebx", "esp", "ebp", "esi", "edi", *(f"r{i}d" for i in range(8, 16)))
+SEGMENTS = ("es", "cs", "ss", "ds", "fs", "gs")
+
+
+class MemoryAddress(NamedTuple):
+    segment: str | None
+    base: str | None
+    index: str | None
+    scale: int
+    displacement: int
 
 
 class Instruction(NamedTuple):
@@ -40,7 +50,7 @@ class Instruction(NamedTuple):
     kind: int
     opcode: int
     target: int | None
-    operands: tuple[tuple[int, int | None, int | None], ...]
+    operands: tuple[tuple[int, int | MemoryAddress | None, int | None], ...]
 
 
 def observe(path, image):
@@ -121,6 +131,25 @@ class NativeX86Decoder:
         assert 0 < len(body) <= 0x2000
         self.vm.mem_write(INPUT, body)
 
+    def address_register(self, pointer):
+        if not pointer:
+            return None
+        assert self.get(pointer + 8, "I") == (2,)
+        register, width, lanes = self.get(pointer + 0x10, "IIH")
+        assert width == 64 and lanes in (0xF, 0xFF)
+        if register == 126:
+            return "rip" if lanes == 0xFF else "eip"
+        assert register < len(REG64)
+        return (REG64 if lanes == 0xFF else REG32)[register]
+
+    def memory_address(self, pointer):
+        segment, base, index, scale, displacement = self.get(pointer + 0x10, "3QIi")
+        if segment:
+            tag, segment_index = self.get(segment + 8, "I8xI")
+            assert tag == 3 and segment_index < len(SEGMENTS)
+            segment = SEGMENTS[segment_index]
+        return MemoryAddress(segment or None, self.address_register(base), self.address_register(index), scale, displacement)
+
     def decode(self, offset, available, origin):
         assert 0 <= offset < 0x2000 and 0 <= available <= 0x2000 - offset
         self.cursor, self.allocations = HEAP, set()
@@ -145,6 +174,8 @@ class NativeX86Decoder:
                 value, width = self.get(operand + 0x10, "qI")
             elif tag == 2:
                 value, width = self.get(operand + 0x10, "2I")
+            elif tag == 6 and kind in (4, 12) and opcode in (79, 386):
+                value, width = self.memory_address(operand), self.get(operand + 0x4C, "I")[0]
             else:
                 value, width = None, None
             operands.append((tag, value, width))

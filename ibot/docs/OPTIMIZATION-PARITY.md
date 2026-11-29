@@ -7320,11 +7320,26 @@ execution results as checkpoint 385. The replay copied the surviving
 CFG and source symbol into a separate inliner context.
 [Excluded callee receipt](../evidence/intel-1.0.10072.1125/inline-excluded-callee.json)
 
+## Reconstruction 387 · Native indirect call and jump operands
+
+The native decoder distinguishes near indirect calls and jumps by
+instruction kind. For register targets it reports the architectural
+register. For memory targets it supplies segment, base, index, scale,
+signed displacement, and operand width. The register lane masks
+distinguish 32-bit and 64-bit address registers.
+
+Intel and Capstone agreed on 744 decoding cases across two address
+ranges. The cases included every general-purpose register, signed byte
+displacements, FS and GS overrides, scaled indexing, and RIP- and
+EIP-relative operands. The comparison treats Capstone's EIZ and RIZ
+as absent indices. Five truncated encodings were rejected.
+[Indirect decoder receipt](../evidence/intel-1.0.10072.1125/x86-indirect-decode.json)
+
 ## Rebuild order
 
-1. **Connect decoded indirect calls to promotion.** Use the native
-   decoder's indirect operands and raw target counts to drive and
-   verify the original promotion decision.
+1. **Attach raw counts to decoded indirect calls.** Carry native
+   register and memory operands into profile matching and verify
+   which target prefix Intel selects from the resulting counts.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
