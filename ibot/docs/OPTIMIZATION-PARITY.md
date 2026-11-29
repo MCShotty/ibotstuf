@@ -4994,10 +4994,26 @@ replays matched across the two compare-exchange widths and eight budgets.
 The fixtures supply the CFG and decoded instruction rows.
 [Compare-exchange dataflow receipt](../evidence/intel-1.0.10072.1125/peek-cmpxchg-dataflow.json)
 
+## Reconstruction 245 · Branch and register checks before the loop rewrite
+
+The original pass admits `JE` and `JNE` as the candidate conditional
+branch. It checks the latest flags definition. When a later instruction
+sets flags, the pass also checks whether the original compare-exchange
+still defines the accumulator up to that point. An intervening overwrite
+of EAX or RAX excludes the tested site.
+
+A second conditional branch excludes the loop, including a second branch
+after the candidate terminator. A trailing unconditional jump passes
+and remains outside the instruction range recorded for the rewrite. The
+native pass records the selected flags definition, branch condition, and
+inside successor for both edge orders. It reaches the rewrite worker in
+24 of 112 replays. This checkpoint ends at that call boundary.
+[Compare-exchange branch receipt](../evidence/intel-1.0.10072.1125/peek-cmpxchg-branch.json)
+
 ## Rebuild order
 
 1. **Recover remaining dispatcher behavior.** Follow the selected
-   compare-exchange loops through branch admission and CFG edits,
+   compare-exchange loops through the native CFG and instruction edits,
    then trace address-map and data-ordering passes to the writer.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
