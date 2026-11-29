@@ -1,0 +1,349 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "prepare_writer_lookup_frame": {
+      "start_rva": 1398141,
+      "end_rva": 1398161,
+      "sha256": "465c2914fdace43fd758e05a17fd85fd763b2c229874c6c5d77af47f9974c818",
+      "instructions": 3
+    },
+    "classify_rip_and_branch_fixup_kinds": {
+      "start_rva": 1410457,
+      "end_rva": 1410497,
+      "sha256": "020ccec01938ed41cbb55fc14411fffe749f91043dffa233b63e8d8a515ce987",
+      "instructions": 8
+    },
+    "write_the_resolved_displacement": {
+      "start_rva": 1410901,
+      "end_rva": 1410941,
+      "sha256": "c1e0887a05acffc4252d7159daa3ee624b37d601a8daa457ca1610020f20c634",
+      "instructions": 8
+    },
+    "calculate_target_offset_from_the_original_image_base": {
+      "start_rva": 1411167,
+      "end_rva": 1411199,
+      "sha256": "2086ecff23fa931920fa6aa2e77cf0a1bcffe2454c46e278bd0c05b7c10dee69",
+      "instructions": 7
+    },
+    "calculate_target_offset_from_the_new_image_base": {
+      "start_rva": 1411577,
+      "end_rva": 1411640,
+      "sha256": "90bfb68fcce36248b1fa9f960e6071bd9de1fd1000eadfec4d12e3285e1b75dd",
+      "instructions": 14
+    }
+  },
+  "fixtures": [
+    "call and RIP-relative rows from the returned native vectorizer graph",
+    "first and second writer symbol maps, individually and in combination",
+    "same-fragment symbol definitions and independent original and new image bases",
+    "the original writer binds fixup fields, emits bytes, and records relocations"
+  ],
+  "cases": 16,
+  "fixups": 608,
+  "witnesses": [
+    {
+      "layout": "forward",
+      "taken_exit": false,
+      "symbol_maps": "first",
+      "new_image_rows": 38,
+      "original_image_rows": 0,
+      "first_new_image_row": [
+        1,
+        1,
+        1,
+        24576,
+        12288,
+        12289,
+        4
+      ],
+      "first_original_image_row": null
+    },
+    {
+      "layout": "forward",
+      "taken_exit": false,
+      "symbol_maps": "second",
+      "new_image_rows": 38,
+      "original_image_rows": 0,
+      "first_new_image_row": [
+        1,
+        1,
+        1,
+        24576,
+        12288,
+        12289,
+        4
+      ],
+      "first_original_image_row": null
+    },
+    {
+      "layout": "forward",
+      "taken_exit": false,
+      "symbol_maps": "outside",
+      "new_image_rows": 0,
+      "original_image_rows": 38,
+      "first_new_image_row": null,
+      "first_original_image_row": [
+        1,
+        0,
+        1,
+        28672,
+        12288,
+        12289,
+        4
+      ]
+    },
+    {
+      "layout": "forward",
+      "taken_exit": false,
+      "symbol_maps": "mixed",
+      "new_image_rows": 6,
+      "original_image_rows": 32,
+      "first_new_image_row": [
+        1,
+        1,
+        1,
+        24576,
+        12288,
+        12289,
+        4
+      ],
+      "first_original_image_row": [
+        1,
+        0,
+        1,
+        45056,
+        24576,
+        24580,
+        4
+      ]
+    },
+    {
+      "layout": "backward",
+      "taken_exit": false,
+      "symbol_maps": "first",
+      "new_image_rows": 38,
+      "original_image_rows": 0,
+      "first_new_image_row": [
+        1,
+        1,
+        1,
+        16384,
+        32768,
+        32769,
+        4
+      ],
+      "first_original_image_row": null
+    },
+    {
+      "layout": "backward",
+      "taken_exit": false,
+      "symbol_maps": "second",
+      "new_image_rows": 38,
+      "original_image_rows": 0,
+      "first_new_image_row": [
+        1,
+        1,
+        1,
+        16384,
+        32768,
+        32769,
+        4
+      ],
+      "first_original_image_row": null
+    },
+    {
+      "layout": "backward",
+      "taken_exit": false,
+      "symbol_maps": "outside",
+      "new_image_rows": 0,
+      "original_image_rows": 38,
+      "first_new_image_row": null,
+      "first_original_image_row": [
+        1,
+        0,
+        1,
+        20480,
+        32768,
+        32769,
+        4
+      ]
+    },
+    {
+      "layout": "backward",
+      "taken_exit": false,
+      "symbol_maps": "mixed",
+      "new_image_rows": 6,
+      "original_image_rows": 32,
+      "first_new_image_row": [
+        1,
+        1,
+        1,
+        16384,
+        32768,
+        32769,
+        4
+      ],
+      "first_original_image_row": [
+        1,
+        0,
+        1,
+        16384,
+        16384,
+        16388,
+        4
+      ]
+    },
+    {
+      "layout": "forward",
+      "taken_exit": true,
+      "symbol_maps": "first",
+      "new_image_rows": 38,
+      "original_image_rows": 0,
+      "first_new_image_row": [
+        1,
+        1,
+        1,
+        24576,
+        12288,
+        12289,
+        4
+      ],
+      "first_original_image_row": null
+    },
+    {
+      "layout": "forward",
+      "taken_exit": true,
+      "symbol_maps": "second",
+      "new_image_rows": 38,
+      "original_image_rows": 0,
+      "first_new_image_row": [
+        1,
+        1,
+        1,
+        24576,
+        12288,
+        12289,
+        4
+      ],
+      "first_original_image_row": null
+    },
+    {
+      "layout": "forward",
+      "taken_exit": true,
+      "symbol_maps": "outside",
+      "new_image_rows": 0,
+      "original_image_rows": 38,
+      "first_new_image_row": null,
+      "first_original_image_row": [
+        1,
+        0,
+        1,
+        28672,
+        12288,
+        12289,
+        4
+      ]
+    },
+    {
+      "layout": "forward",
+      "taken_exit": true,
+      "symbol_maps": "mixed",
+      "new_image_rows": 6,
+      "original_image_rows": 32,
+      "first_new_image_row": [
+        1,
+        1,
+        1,
+        24576,
+        12288,
+        12289,
+        4
+      ],
+      "first_original_image_row": [
+        1,
+        0,
+        1,
+        45056,
+        24576,
+        24580,
+        4
+      ]
+    },
+    {
+      "layout": "backward",
+      "taken_exit": true,
+      "symbol_maps": "first",
+      "new_image_rows": 38,
+      "original_image_rows": 0,
+      "first_new_image_row": [
+        1,
+        1,
+        1,
+        16384,
+        32768,
+        32769,
+        4
+      ],
+      "first_original_image_row": null
+    },
+    {
+      "layout": "backward",
+      "taken_exit": true,
+      "symbol_maps": "second",
+      "new_image_rows": 38,
+      "original_image_rows": 0,
+      "first_new_image_row": [
+        1,
+        1,
+        1,
+        16384,
+        32768,
+        32769,
+        4
+      ],
+      "first_original_image_row": null
+    },
+    {
+      "layout": "backward",
+      "taken_exit": true,
+      "symbol_maps": "outside",
+      "new_image_rows": 0,
+      "original_image_rows": 38,
+      "first_new_image_row": null,
+      "first_original_image_row": [
+        1,
+        0,
+        1,
+        20480,
+        32768,
+        32769,
+        4
+      ]
+    },
+    {
+      "layout": "backward",
+      "taken_exit": true,
+      "symbol_maps": "mixed",
+      "new_image_rows": 6,
+      "original_image_rows": 32,
+      "first_new_image_row": [
+        1,
+        1,
+        1,
+        16384,
+        32768,
+        32769,
+        4
+      ],
+      "first_original_image_row": [
+        1,
+        0,
+        1,
+        16384,
+        16384,
+        16388,
+        4
+      ]
+    }
+  ]
+}

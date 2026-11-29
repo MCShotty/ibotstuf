@@ -4874,11 +4874,27 @@ recovers every original condition and the expected destination block.
 The fixture supplies same-fragment label binding and block sizes.
 [Vectorizer writer layout receipt](../evidence/intel-1.0.10072.1125/vectorizer-writer-layout.json)
 
+## Reconstruction 238 · Call and literal relocation records
+
+The original writer resolves all six call edges and 32 RIP-relative
+literal loads from the returned vectorizer graph. The fixed instruction
+bytes match across four symbol map arrangements, both branch polarities,
+and placements with positive and negative displacements.
+
+A definition found in either writer symbol map puts the relocation in the
+new-image vector and expresses the target relative to the new image base.
+A definition outside both goes in the original-image vector and uses the
+original image base for its target. Both vectors express the instruction
+and field offsets relative to the new image base. The mixed arrangement
+produces six new-image call records and 32 original-image load records.
+The fixtures supply same-fragment definitions and separate image bases.
+[Vectorizer writer symbol receipt](../evidence/intel-1.0.10072.1125/vectorizer-writer-symbols.json)
+
 ## Rebuild order
 
 1. **Trace vectorized code into emission.** Follow the repaired caller
-   and its helper symbols through the original writer's call and
-   RIP-relative relocation paths.
+   and its helper symbols from the original writer's relocation records
+   into the emitted image metadata.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
