@@ -7015,10 +7015,25 @@ restored checkpoint 364 reproduced 361 Intel receipts and eight
 historical chapter hashes.
 [Function-order pipeline receipt](../evidence/intel-1.0.10072.1125/function-order-pipeline.json)
 
+## Reconstruction 367 · Split-function sizes and callsite offsets
+
+The hot-size calculation requires the function's eligibility flag and
+two nonempty fragment descriptors. The default hot-size path measures
+blocks with a known nonzero count, including split-off blocks. The
+split-based option measures fragment zero regardless of block counts.
+Disabling hot sizes measures all owned blocks.
+
+Call traversal still excludes split-off blocks. A visited instruction
+can contribute a call while making no progress in the measured offset.
+The replay matched 384 normalized call offsets across 192 layouts.
+Four functions reached clustering with size zero. The native index
+assignment and all 576 writer records matched.
+[Function hot-size receipt](../evidence/intel-1.0.10072.1125/function-order-hot-size.json)
+
 ## Rebuild order
 
-1. **Check the remaining call-graph inputs.** Follow split-function size
-   limits and stale-profile call records through the reorder pass.
+1. **Check stale-profile calls.** Follow the profile-record fallback,
+   its offset clamp, and its results through the reorder pass.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

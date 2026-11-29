@@ -88,6 +88,16 @@ def normalize_call_graph(nodes: Sequence[FunctionNode], calls: Iterable[CallSamp
     return CallGraph(tuple(nodes), tuple(arcs), tuple(map(tuple, predecessors)), tuple(map(tuple, successors)))
 
 
+def measure_call_graph_block(fragment: int, count: int, *, use_hot_size: bool, has_multiple_fragments: bool,
+                             use_split_hot_size: bool) -> bool:
+    """Select encoded block bytes for call-graph sizes and callsite offsets."""
+    if not use_hot_size or not has_multiple_fragments:
+        return True
+    if use_split_hot_size:
+        return fragment == 0
+    return count not in (0, UNKNOWN_COUNT)
+
+
 def _median_partition(rows: list[_T], first: int, last: int, before: Callable[[_T, _T], bool]) -> tuple[int, int]:
     def median(a: int, b: int, c: int) -> None:
         if before(rows[b], rows[a]):
