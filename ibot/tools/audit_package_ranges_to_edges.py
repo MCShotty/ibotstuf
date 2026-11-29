@@ -131,10 +131,13 @@ class RangeExpansionProbe(TranslationHandoffProbe, GraphCountProbe):
         assert self.get(tree, "2Q") == (head, len(functions))
         return head
 
+    def connect_module(self, module):
+        return self.connect((module,), (DEFAULT_FREQUENCY,), module, DEFAULT_FREQUENCY, DEFAULT_FREQUENCY)
+
     def check(self, module, branches, records, functions, expected):
         outgoing, incoming, intervals = self.attach(branches, records, (BASE,), 0, BASE, 0x100000000)
         head = self.make_functions(functions)
-        self.frame = self.connect((module,), (DEFAULT_FREQUENCY,), module, DEFAULT_FREQUENCY, DEFAULT_FREQUENCY)
+        self.frame = self.connect_module(module)
         self.put(self.frame + 0xC0, "2Q", head, len(functions))
         self.visited, self.committed, self.temporary_allocations = [], [], []
         self.machine.emu_start(EXPAND, self.stop_site, count=100_000)

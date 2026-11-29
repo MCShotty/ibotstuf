@@ -5954,10 +5954,30 @@ The first block reached 48 by summing its two outgoing edges. A later
 block's sum wrapped to zero, then its all-ones edge raised both endpoints.
 [Decoded graph counts receipt](../evidence/intel-1.0.10072.1125/package-range-counts.json)
 
+## Reconstruction 302 · Frequency threshold after decoded graph repair
+
+The later function filter reads the global `TargetExeFuncFreq`, whose
+default is 20. A function needs at least one decoded block Count strictly
+above the threshold. Native code sign-extends the 32-bit setting and
+compares it with unsigned 64-bit Counts. A nonempty `FuncsToBeOptimized`
+address list also requires an exact function start match. Excluded starts
+enter a removal queue. With `DebugFunctionDiscovery` enabled, the filter
+passes the excluded function extent and reason 11 to the debug worker.
+
+The original handoff carried four different `TargetImageFuncFreq` values
+into the translator frame. The queued functions were identical for all
+four values when the global setting and address list matched. In all 32
+shipped range witnesses, the complete path qualified one below its Count
+and was excluded at equality. The incomplete path stayed below the gate.
+
+The audit covered 2,688 decisions in 384 native runs. It supplies the
+parsed address list and stops at the completed removal queue.
+[Decoded function filter receipt](../evidence/intel-1.0.10072.1125/package-decoded-function-filter.json)
+
 ## Rebuild order
 
-1. **Verify function selection.** Replay the frequency threshold after the
-   decoded graph's Count updates and trace the removal of excluded functions.
+1. **Verify function selection.** Connect address-list parsing and the native
+   removal queue to the functions retained for translation.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
