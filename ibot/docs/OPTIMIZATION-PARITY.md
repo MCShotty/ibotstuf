@@ -5702,6 +5702,23 @@ provided decoded transfers, function extents and the known-address
 registry. Intel's profile reader built the outgoing vectors.
 [Transfer boundaries and dispatcher marks receipt](../evidence/intel-1.0.10072.1125/raw-target-boundaries.json)
 
+## Reconstruction 287 · Hardware profile passes over decoded functions
+
+Intel's hardware profile worker visits the ordered function tree three
+times. It attaches branch profiles to instructions in eligible functions
+on the first pass. The function exclusion byte skips this pass alone.
+The second pass computes entry-block and function counts for every
+function. The third pass calls the downstream finalizer in the same
+tree order, including functions skipped by the first pass. An empty
+tree returns immediately.
+
+The full worker replay matched 270 instruction checks, 90 function
+counts and 90 finalizer calls across 30 multi-function cases. Tests
+used native profile trees with exact, adjacent and absent source
+records, and varied which functions were excluded. Fixtures provided
+the decoded CFG and recorded finalizer calls at the worker boundary.
+[Function profile walk receipt](../evidence/intel-1.0.10072.1125/profile-function-walk.json)
+
 ## Rebuild order
 
 1. **Verify graph profile inputs.** Trace the selected frequency and
