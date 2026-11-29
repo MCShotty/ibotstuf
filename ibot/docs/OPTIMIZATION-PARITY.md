@@ -6194,10 +6194,28 @@ supplied the Windows module and file services in memory and observed
 each accepted call at the writer entry.
 [Thunk rewrite gate receipt](../evidence/intel-1.0.10072.1125/thunk-rewrite-gate.json)
 
+## Reconstruction 317 · Native entry thunk emission
+
+The image writer calls the native worker at `0xDAD40`. Its function loop
+reads the recovered thunk byte and looks up the original address in an
+ordered registry. It requires an exact key with a populated entry. The
+worker reads the translated offset at record `+0x38` and adds it to the
+translated base. It checks that the absolute distance from the original
+address is strictly below `0x7FFFFFFB`. Inside that bound it emits a
+five-byte near jump and saves the original five bytes. A failed write
+clears the registered addresses and active byte count.
+
+Across 24 recovered AGLF files, the replay verified 192 record decisions,
+44 jumps, 12 distance rejections and six simulated write failures. Both
+distance boundaries and the exact-key check were exercised. The harness
+supplied the translated offsets, bases and registry, and wrote into an
+emulated image buffer.
+[Thunk emission receipt](../evidence/intel-1.0.10072.1125/thunk-emission.json)
+
 ## Rebuild order
 
-1. **Verify retained-function preparation.** Follow the decoded records
-   through the image writer and trace the final use of the thunk byte.
+1. **Verify retained-function preparation.** Trace how the native writer
+   builds the thunk registry and populates the translated offsets.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

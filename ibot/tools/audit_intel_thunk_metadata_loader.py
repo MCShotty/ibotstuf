@@ -46,7 +46,7 @@ def observe(dll, image):
 class FunctionLoaderProbe(FunctionMetadataFileProbe):
     code_ranges = {**FunctionMetadataFileProbe.code_ranges, **RANGES}
 
-    def load_function_vector(self, expected, capacity):
+    def load_function_vector(self, expected, capacity, *, native_records=None):
         address, = self.get(OUTPUT, "Q")
         root = address + self.get(address, "I")[0]
         wrapper = self.reserve(16)
@@ -76,7 +76,9 @@ class FunctionLoaderProbe(FunctionMetadataFileProbe):
             record = begin + index * RECORD_SIZE
             assert self.get(record, "QI") == (VTABLE, rva)
             assert self.get(record + 0x10, "16s2Q") == (bytes(16), 0, 15)
-            assert self.get(record + 0x30, "B3xI12I") == (thunk, 0, *((0,) * 12))
+            words = (0,) * 12 if native_records is None else struct.unpack_from(
+                "<12I", native_records, index * RECORD_SIZE + 0x38)
+            assert self.get(record + 0x30, "B3xI12I") == (thunk, 0, *words)
             result.append((rva, thunk))
         return dict(initial_capacity=capacity, previous_records=previous, decoded=result,
                     final_capacity=(limit - begin) // RECORD_SIZE)

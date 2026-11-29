@@ -47,7 +47,7 @@ class FunctionMetadataFileProbe(TranslationFileProbe, FunctionVectorProbe):
         accepted, recovered = self.uncompress(data[info.header_size:])
         assert accepted and recovered == metadata
         address, = self.get(OUTPUT, "Q")
-        self.check_functions(address, recovered, expected)
+        self.check_functions(address, recovered, expected, records)
         assert self.cabinet_events[-3:] == ["create_decompressor", "decompress", "close_decompressor"]
         return dict(metadata_sha256=hashlib.sha256(recovered).hexdigest(), file_sha256=hashlib.sha256(data).hexdigest(),
                     metadata_size=len(recovered), file_size=len(data), full_writes=len(self.chunks))
