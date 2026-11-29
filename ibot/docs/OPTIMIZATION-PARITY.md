@@ -4961,6 +4961,22 @@ replay compares the dominators, loop membership, unreachable set, and
 selected instruction records before the dataflow analyses begin.
 [Compare-exchange loop selection receipt](../evidence/intel-1.0.10072.1125/peek-cmpxchg-loops.json)
 
+## Reconstruction 243 · Backedge threshold and analysis iteration limit
+
+`ibt-peek-cmpxchg-min-exec-count` defaults to zero, which disables the
+site's backedge-count check. With a positive threshold, the site needs
+a known unsigned 64-bit backedge count at or above that threshold.
+The original initializer and gate matched 72 checks with counts from
+native loop discovery, including unknown counts and counts above 32 bits.
+
+The profiled dataflow initializer sets its worklist limit to 16,777,216
+iterations. The worker tests the unsigned iteration count before taking
+the next pending position. An empty queue marks the analysis complete.
+Reaching the limit with work pending marks it incomplete and leaves that
+position queued. The 180 native boundary replays verify the status,
+counter, cursor, and position using supplied worklist states.
+[Compare-exchange profile gate receipt](../evidence/intel-1.0.10072.1125/peek-cmpxchg-profile-gate.json)
+
 ## Rebuild order
 
 1. **Recover remaining dispatcher behavior.** Follow the selected
