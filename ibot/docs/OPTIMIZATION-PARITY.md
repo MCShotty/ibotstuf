@@ -6492,11 +6492,23 @@ They checked 76 submissions, 18 duplicate entries, two range diagnostics,
 the saved operands and the queue's allocations in the emulator.
 [Callsite queue receipt](../evidence/intel-1.0.10072.1125/callsite-relocation-queue.json)
 
+## Reconstruction 336 · Final branch edits in static images
+
+The static writer copies the queued entries in address order and rebases
+their locations to image RVAs. It appends the module's additional
+image-relative edits and writes each payload at its corresponding raw
+section offset. Later edits win where two payloads overlap. The working
+copies are released and the native queue retains its original entries.
+
+The native callsite and entry-jump paths fed 48 private PE replays. The
+final buffers and the order of all 292 writes matched, including 24 entry
+jumps and 44 additional image-relative edits.
+[Static branch edit receipt](../evidence/intel-1.0.10072.1125/static-replacement-output.json)
+
 ## Rebuild order
 
-1. **Verify final static control-flow edits.** Follow the original writer
-   when it converts the queued callsite and entry updates into PE raw
-   offsets and applies them to its private output buffer.
+1. **Verify cached metadata admission.** Run the original FlatBuffer
+   verification on the writer's full payload before the image loader.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

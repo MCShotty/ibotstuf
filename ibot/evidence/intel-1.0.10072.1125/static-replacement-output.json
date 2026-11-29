@@ -1,0 +1,2020 @@
+{
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "copy_and_rebase_queued_addresses_then_apply_the_private_file_edits": {
+      "start_rva": 903309,
+      "end_rva": 907137,
+      "sha256": "1317c9f4038e89c3bb9709092acdba30cea8d48e67ab4e23f62e5941c603c960",
+      "instructions": 878
+    },
+    "replace_working_edit_vector_storage": {
+      "start_rva": 889488,
+      "end_rva": 889814,
+      "sha256": "d60ef6c36ea39b77eb5a723241e6bafba98621664037c8787a38641703ea83a3",
+      "instructions": 105
+    },
+    "release_the_completed_private_edit_vector": {
+      "start_rva": 751360,
+      "end_rva": 751648,
+      "sha256": "3f0305ba9b1a3610b7c5fd7f7f6d2cb1ca3db44414c53470a58db6b2e1b8b697",
+      "instructions": 89
+    }
+  },
+  "cases": [
+    {
+      "source_sections": 1,
+      "identity_kind": 1,
+      "call_rows": 0,
+      "queued_calls": 0,
+      "queued_entry": null,
+      "late_relative_edits": 0,
+      "destinations": [],
+      "file_sha256": "34bcdf272c937469f0712baef72bf8abfbb87c36da83bf67afaa7e0997d597bd"
+    },
+    {
+      "source_sections": 1,
+      "identity_kind": 2,
+      "call_rows": 0,
+      "queued_calls": 0,
+      "queued_entry": null,
+      "late_relative_edits": 0,
+      "destinations": [],
+      "file_sha256": "34bcdf272c937469f0712baef72bf8abfbb87c36da83bf67afaa7e0997d597bd"
+    },
+    {
+      "source_sections": 1,
+      "identity_kind": 1,
+      "call_rows": 0,
+      "queued_calls": 0,
+      "queued_entry": null,
+      "late_relative_edits": 1,
+      "destinations": [
+        [
+          9792,
+          3648,
+          "909090"
+        ]
+      ],
+      "file_sha256": "f7fac394a28a1d8cce31cfad85c146bce87bc61660df58a6b853aa04874b6718"
+    },
+    {
+      "source_sections": 1,
+      "identity_kind": 2,
+      "call_rows": 0,
+      "queued_calls": 0,
+      "queued_entry": null,
+      "late_relative_edits": 1,
+      "destinations": [
+        [
+          9792,
+          3648,
+          "909090"
+        ]
+      ],
+      "file_sha256": "f7fac394a28a1d8cce31cfad85c146bce87bc61660df58a6b853aa04874b6718"
+    },
+    {
+      "source_sections": 1,
+      "identity_kind": 1,
+      "call_rows": 0,
+      "queued_calls": 0,
+      "queued_entry": 344,
+      "late_relative_edits": 0,
+      "destinations": [
+        [
+          4440,
+          1368,
+          "e907150000"
+        ]
+      ],
+      "file_sha256": "d3da20955d859313bb92e0cad611691a68280509514b27562e6b33a96b7f4cca"
+    },
+    {
+      "source_sections": 1,
+      "identity_kind": 2,
+      "call_rows": 0,
+      "queued_calls": 0,
+      "queued_entry": 344,
+      "late_relative_edits": 0,
+      "destinations": [
+        [
+          4440,
+          1368,
+          "e907150000"
+        ]
+      ],
+      "file_sha256": "d3da20955d859313bb92e0cad611691a68280509514b27562e6b33a96b7f4cca"
+    },
+    {
+      "source_sections": 1,
+      "identity_kind": 1,
+      "call_rows": 0,
+      "queued_calls": 0,
+      "queued_entry": 344,
+      "late_relative_edits": 2,
+      "destinations": [
+        [
+          4440,
+          1368,
+          "e907150000"
+        ],
+        [
+          4441,
+          1369,
+          "3344"
+        ],
+        [
+          9792,
+          3648,
+          "909090"
+        ]
+      ],
+      "file_sha256": "5ffb440ce8e18ce3d63c08c4ef5b10a2639f8a46284013b32f1aa27783535385"
+    },
+    {
+      "source_sections": 1,
+      "identity_kind": 2,
+      "call_rows": 0,
+      "queued_calls": 0,
+      "queued_entry": 344,
+      "late_relative_edits": 2,
+      "destinations": [
+        [
+          4440,
+          1368,
+          "e907150000"
+        ],
+        [
+          4441,
+          1369,
+          "3344"
+        ],
+        [
+          9792,
+          3648,
+          "909090"
+        ]
+      ],
+      "file_sha256": "5ffb440ce8e18ce3d63c08c4ef5b10a2639f8a46284013b32f1aa27783535385"
+    },
+    {
+      "source_sections": 1,
+      "identity_kind": 1,
+      "call_rows": 2,
+      "queued_calls": 2,
+      "queued_entry": null,
+      "late_relative_edits": 0,
+      "destinations": [
+        [
+          4609,
+          1537,
+          "5b130000"
+        ],
+        [
+          4623,
+          1551,
+          "4d130000"
+        ]
+      ],
+      "file_sha256": "d408ce5b132de406c81238c9d4f8b8157558ac0cf254e80bedc0c5c11e255674"
+    },
+    {
+      "source_sections": 1,
+      "identity_kind": 2,
+      "call_rows": 2,
+      "queued_calls": 2,
+      "queued_entry": null,
+      "late_relative_edits": 0,
+      "destinations": [
+        [
+          4609,
+          1537,
+          "5b130000"
+        ],
+        [
+          4623,
+          1551,
+          "4d130000"
+        ]
+      ],
+      "file_sha256": "d408ce5b132de406c81238c9d4f8b8157558ac0cf254e80bedc0c5c11e255674"
+    },
+    {
+      "source_sections": 1,
+      "identity_kind": 1,
+      "call_rows": 2,
+      "queued_calls": 2,
+      "queued_entry": null,
+      "late_relative_edits": 2,
+      "destinations": [
+        [
+          4609,
+          1537,
+          "5b130000"
+        ],
+        [
+          4623,
+          1551,
+          "4d130000"
+        ],
+        [
+          4610,
+          1538,
+          "3344"
+        ],
+        [
+          9792,
+          3648,
+          "909090"
+        ]
+      ],
+      "file_sha256": "6ffdb64e27e583e75dde4086e6b00deba3bfc6876dbbe60134e897ae10509cb2"
+    },
+    {
+      "source_sections": 1,
+      "identity_kind": 2,
+      "call_rows": 2,
+      "queued_calls": 2,
+      "queued_entry": null,
+      "late_relative_edits": 2,
+      "destinations": [
+        [
+          4609,
+          1537,
+          "5b130000"
+        ],
+        [
+          4623,
+          1551,
+          "4d130000"
+        ],
+        [
+          4610,
+          1538,
+          "3344"
+        ],
+        [
+          9792,
+          3648,
+          "909090"
+        ]
+      ],
+      "file_sha256": "6ffdb64e27e583e75dde4086e6b00deba3bfc6876dbbe60134e897ae10509cb2"
+    },
+    {
+      "source_sections": 1,
+      "identity_kind": 1,
+      "call_rows": 2,
+      "queued_calls": 2,
+      "queued_entry": 344,
+      "late_relative_edits": 0,
+      "destinations": [
+        [
+          4440,
+          1368,
+          "e907150000"
+        ],
+        [
+          4609,
+          1537,
+          "5b130000"
+        ],
+        [
+          4623,
+          1551,
+          "4d130000"
+        ]
+      ],
+      "file_sha256": "9d81563b72b37460825bb6846e06093503b57019a35cb93279259ca782f837b1"
+    },
+    {
+      "source_sections": 1,
+      "identity_kind": 2,
+      "call_rows": 2,
+      "queued_calls": 2,
+      "queued_entry": 344,
+      "late_relative_edits": 0,
+      "destinations": [
+        [
+          4440,
+          1368,
+          "e907150000"
+        ],
+        [
+          4609,
+          1537,
+          "5b130000"
+        ],
+        [
+          4623,
+          1551,
+          "4d130000"
+        ]
+      ],
+      "file_sha256": "9d81563b72b37460825bb6846e06093503b57019a35cb93279259ca782f837b1"
+    },
+    {
+      "source_sections": 1,
+      "identity_kind": 1,
+      "call_rows": 2,
+      "queued_calls": 2,
+      "queued_entry": 344,
+      "late_relative_edits": 2,
+      "destinations": [
+        [
+          4440,
+          1368,
+          "e907150000"
+        ],
+        [
+          4609,
+          1537,
+          "5b130000"
+        ],
+        [
+          4623,
+          1551,
+          "4d130000"
+        ],
+        [
+          4441,
+          1369,
+          "3344"
+        ],
+        [
+          9792,
+          3648,
+          "909090"
+        ]
+      ],
+      "file_sha256": "22fc094723b5270c24f59bfe053102cc6f807f60f26c67c3ec7ccc29a77c5106"
+    },
+    {
+      "source_sections": 1,
+      "identity_kind": 2,
+      "call_rows": 2,
+      "queued_calls": 2,
+      "queued_entry": 344,
+      "late_relative_edits": 2,
+      "destinations": [
+        [
+          4440,
+          1368,
+          "e907150000"
+        ],
+        [
+          4609,
+          1537,
+          "5b130000"
+        ],
+        [
+          4623,
+          1551,
+          "4d130000"
+        ],
+        [
+          4441,
+          1369,
+          "3344"
+        ],
+        [
+          9792,
+          3648,
+          "909090"
+        ]
+      ],
+      "file_sha256": "22fc094723b5270c24f59bfe053102cc6f807f60f26c67c3ec7ccc29a77c5106"
+    },
+    {
+      "source_sections": 1,
+      "identity_kind": 1,
+      "call_rows": 13,
+      "queued_calls": 12,
+      "queued_entry": null,
+      "late_relative_edits": 0,
+      "destinations": [
+        [
+          4609,
+          1537,
+          "5b130000"
+        ],
+        [
+          4616,
+          1544,
+          "04130000"
+        ],
+        [
+          4623,
+          1551,
+          "4d130000"
+        ],
+        [
+          4630,
+          1558,
+          "f6120000"
+        ],
+        [
+          4637,
+          1565,
+          "3f130000"
+        ],
+        [
+          4644,
+          1572,
+          "e8120000"
+        ],
+        [
+          4651,
+          1579,
+          "31130000"
+        ],
+        [
+          4658,
+          1586,
+          "da120000"
+        ],
+        [
+          4665,
+          1593,
+          "23130000"
+        ],
+        [
+          4672,
+          1600,
+          "cc120000"
+        ],
+        [
+          4679,
+          1607,
+          "15130000"
+        ],
+        [
+          4868,
+          1796,
+          "58120000"
+        ]
+      ],
+      "file_sha256": "ac768d5cb8e1637ebd78801f62f2eeef483f20532fe7940d939257672e645064"
+    },
+    {
+      "source_sections": 1,
+      "identity_kind": 2,
+      "call_rows": 13,
+      "queued_calls": 12,
+      "queued_entry": null,
+      "late_relative_edits": 0,
+      "destinations": [
+        [
+          4609,
+          1537,
+          "5b130000"
+        ],
+        [
+          4616,
+          1544,
+          "04130000"
+        ],
+        [
+          4623,
+          1551,
+          "4d130000"
+        ],
+        [
+          4630,
+          1558,
+          "f6120000"
+        ],
+        [
+          4637,
+          1565,
+          "3f130000"
+        ],
+        [
+          4644,
+          1572,
+          "e8120000"
+        ],
+        [
+          4651,
+          1579,
+          "31130000"
+        ],
+        [
+          4658,
+          1586,
+          "da120000"
+        ],
+        [
+          4665,
+          1593,
+          "23130000"
+        ],
+        [
+          4672,
+          1600,
+          "cc120000"
+        ],
+        [
+          4679,
+          1607,
+          "15130000"
+        ],
+        [
+          4868,
+          1796,
+          "58120000"
+        ]
+      ],
+      "file_sha256": "ac768d5cb8e1637ebd78801f62f2eeef483f20532fe7940d939257672e645064"
+    },
+    {
+      "source_sections": 1,
+      "identity_kind": 1,
+      "call_rows": 13,
+      "queued_calls": 12,
+      "queued_entry": null,
+      "late_relative_edits": 2,
+      "destinations": [
+        [
+          4609,
+          1537,
+          "5b130000"
+        ],
+        [
+          4616,
+          1544,
+          "04130000"
+        ],
+        [
+          4623,
+          1551,
+          "4d130000"
+        ],
+        [
+          4630,
+          1558,
+          "f6120000"
+        ],
+        [
+          4637,
+          1565,
+          "3f130000"
+        ],
+        [
+          4644,
+          1572,
+          "e8120000"
+        ],
+        [
+          4651,
+          1579,
+          "31130000"
+        ],
+        [
+          4658,
+          1586,
+          "da120000"
+        ],
+        [
+          4665,
+          1593,
+          "23130000"
+        ],
+        [
+          4672,
+          1600,
+          "cc120000"
+        ],
+        [
+          4679,
+          1607,
+          "15130000"
+        ],
+        [
+          4868,
+          1796,
+          "58120000"
+        ],
+        [
+          4610,
+          1538,
+          "3344"
+        ],
+        [
+          9792,
+          3648,
+          "909090"
+        ]
+      ],
+      "file_sha256": "51eaeca0b8293a11a2babfa292be5c5f2439ac5eb9168209b8996c709e3629fa"
+    },
+    {
+      "source_sections": 1,
+      "identity_kind": 2,
+      "call_rows": 13,
+      "queued_calls": 12,
+      "queued_entry": null,
+      "late_relative_edits": 2,
+      "destinations": [
+        [
+          4609,
+          1537,
+          "5b130000"
+        ],
+        [
+          4616,
+          1544,
+          "04130000"
+        ],
+        [
+          4623,
+          1551,
+          "4d130000"
+        ],
+        [
+          4630,
+          1558,
+          "f6120000"
+        ],
+        [
+          4637,
+          1565,
+          "3f130000"
+        ],
+        [
+          4644,
+          1572,
+          "e8120000"
+        ],
+        [
+          4651,
+          1579,
+          "31130000"
+        ],
+        [
+          4658,
+          1586,
+          "da120000"
+        ],
+        [
+          4665,
+          1593,
+          "23130000"
+        ],
+        [
+          4672,
+          1600,
+          "cc120000"
+        ],
+        [
+          4679,
+          1607,
+          "15130000"
+        ],
+        [
+          4868,
+          1796,
+          "58120000"
+        ],
+        [
+          4610,
+          1538,
+          "3344"
+        ],
+        [
+          9792,
+          3648,
+          "909090"
+        ]
+      ],
+      "file_sha256": "51eaeca0b8293a11a2babfa292be5c5f2439ac5eb9168209b8996c709e3629fa"
+    },
+    {
+      "source_sections": 1,
+      "identity_kind": 1,
+      "call_rows": 13,
+      "queued_calls": 12,
+      "queued_entry": 344,
+      "late_relative_edits": 0,
+      "destinations": [
+        [
+          4440,
+          1368,
+          "e907150000"
+        ],
+        [
+          4609,
+          1537,
+          "5b130000"
+        ],
+        [
+          4616,
+          1544,
+          "04130000"
+        ],
+        [
+          4623,
+          1551,
+          "4d130000"
+        ],
+        [
+          4630,
+          1558,
+          "f6120000"
+        ],
+        [
+          4637,
+          1565,
+          "3f130000"
+        ],
+        [
+          4644,
+          1572,
+          "e8120000"
+        ],
+        [
+          4651,
+          1579,
+          "31130000"
+        ],
+        [
+          4658,
+          1586,
+          "da120000"
+        ],
+        [
+          4665,
+          1593,
+          "23130000"
+        ],
+        [
+          4672,
+          1600,
+          "cc120000"
+        ],
+        [
+          4679,
+          1607,
+          "15130000"
+        ],
+        [
+          4868,
+          1796,
+          "58120000"
+        ]
+      ],
+      "file_sha256": "cbb35f31a1c79e118ee07340018721fe803ffa900492608be7fc3d824d3aac04"
+    },
+    {
+      "source_sections": 1,
+      "identity_kind": 2,
+      "call_rows": 13,
+      "queued_calls": 12,
+      "queued_entry": 344,
+      "late_relative_edits": 0,
+      "destinations": [
+        [
+          4440,
+          1368,
+          "e907150000"
+        ],
+        [
+          4609,
+          1537,
+          "5b130000"
+        ],
+        [
+          4616,
+          1544,
+          "04130000"
+        ],
+        [
+          4623,
+          1551,
+          "4d130000"
+        ],
+        [
+          4630,
+          1558,
+          "f6120000"
+        ],
+        [
+          4637,
+          1565,
+          "3f130000"
+        ],
+        [
+          4644,
+          1572,
+          "e8120000"
+        ],
+        [
+          4651,
+          1579,
+          "31130000"
+        ],
+        [
+          4658,
+          1586,
+          "da120000"
+        ],
+        [
+          4665,
+          1593,
+          "23130000"
+        ],
+        [
+          4672,
+          1600,
+          "cc120000"
+        ],
+        [
+          4679,
+          1607,
+          "15130000"
+        ],
+        [
+          4868,
+          1796,
+          "58120000"
+        ]
+      ],
+      "file_sha256": "cbb35f31a1c79e118ee07340018721fe803ffa900492608be7fc3d824d3aac04"
+    },
+    {
+      "source_sections": 1,
+      "identity_kind": 1,
+      "call_rows": 13,
+      "queued_calls": 12,
+      "queued_entry": 344,
+      "late_relative_edits": 2,
+      "destinations": [
+        [
+          4440,
+          1368,
+          "e907150000"
+        ],
+        [
+          4609,
+          1537,
+          "5b130000"
+        ],
+        [
+          4616,
+          1544,
+          "04130000"
+        ],
+        [
+          4623,
+          1551,
+          "4d130000"
+        ],
+        [
+          4630,
+          1558,
+          "f6120000"
+        ],
+        [
+          4637,
+          1565,
+          "3f130000"
+        ],
+        [
+          4644,
+          1572,
+          "e8120000"
+        ],
+        [
+          4651,
+          1579,
+          "31130000"
+        ],
+        [
+          4658,
+          1586,
+          "da120000"
+        ],
+        [
+          4665,
+          1593,
+          "23130000"
+        ],
+        [
+          4672,
+          1600,
+          "cc120000"
+        ],
+        [
+          4679,
+          1607,
+          "15130000"
+        ],
+        [
+          4868,
+          1796,
+          "58120000"
+        ],
+        [
+          4441,
+          1369,
+          "3344"
+        ],
+        [
+          9792,
+          3648,
+          "909090"
+        ]
+      ],
+      "file_sha256": "0c54ffefaa74dce60a9e4c621d9ce09914ae67304e7e8db078fd6399398bf23e"
+    },
+    {
+      "source_sections": 1,
+      "identity_kind": 2,
+      "call_rows": 13,
+      "queued_calls": 12,
+      "queued_entry": 344,
+      "late_relative_edits": 2,
+      "destinations": [
+        [
+          4440,
+          1368,
+          "e907150000"
+        ],
+        [
+          4609,
+          1537,
+          "5b130000"
+        ],
+        [
+          4616,
+          1544,
+          "04130000"
+        ],
+        [
+          4623,
+          1551,
+          "4d130000"
+        ],
+        [
+          4630,
+          1558,
+          "f6120000"
+        ],
+        [
+          4637,
+          1565,
+          "3f130000"
+        ],
+        [
+          4644,
+          1572,
+          "e8120000"
+        ],
+        [
+          4651,
+          1579,
+          "31130000"
+        ],
+        [
+          4658,
+          1586,
+          "da120000"
+        ],
+        [
+          4665,
+          1593,
+          "23130000"
+        ],
+        [
+          4672,
+          1600,
+          "cc120000"
+        ],
+        [
+          4679,
+          1607,
+          "15130000"
+        ],
+        [
+          4868,
+          1796,
+          "58120000"
+        ],
+        [
+          4441,
+          1369,
+          "3344"
+        ],
+        [
+          9792,
+          3648,
+          "909090"
+        ]
+      ],
+      "file_sha256": "0c54ffefaa74dce60a9e4c621d9ce09914ae67304e7e8db078fd6399398bf23e"
+    },
+    {
+      "source_sections": 8,
+      "identity_kind": 1,
+      "call_rows": 0,
+      "queued_calls": 0,
+      "queued_entry": null,
+      "late_relative_edits": 0,
+      "destinations": [],
+      "file_sha256": "bb0810c1415728a349bc3bcb4ea7b96c79ccfbdaccc396421337df42aa8cfc67"
+    },
+    {
+      "source_sections": 8,
+      "identity_kind": 2,
+      "call_rows": 0,
+      "queued_calls": 0,
+      "queued_entry": null,
+      "late_relative_edits": 0,
+      "destinations": [],
+      "file_sha256": "bb0810c1415728a349bc3bcb4ea7b96c79ccfbdaccc396421337df42aa8cfc67"
+    },
+    {
+      "source_sections": 8,
+      "identity_kind": 1,
+      "call_rows": 0,
+      "queued_calls": 0,
+      "queued_entry": null,
+      "late_relative_edits": 1,
+      "destinations": [
+        [
+          38464,
+          3648,
+          "909090"
+        ]
+      ],
+      "file_sha256": "35b11b6b457e2992a00b08d1f6bed5b4606d819731523c33c77b2796a83a3749"
+    },
+    {
+      "source_sections": 8,
+      "identity_kind": 2,
+      "call_rows": 0,
+      "queued_calls": 0,
+      "queued_entry": null,
+      "late_relative_edits": 1,
+      "destinations": [
+        [
+          38464,
+          3648,
+          "909090"
+        ]
+      ],
+      "file_sha256": "35b11b6b457e2992a00b08d1f6bed5b4606d819731523c33c77b2796a83a3749"
+    },
+    {
+      "source_sections": 8,
+      "identity_kind": 1,
+      "call_rows": 0,
+      "queued_calls": 0,
+      "queued_entry": 344,
+      "late_relative_edits": 0,
+      "destinations": [
+        [
+          4440,
+          1368,
+          "e907850000"
+        ]
+      ],
+      "file_sha256": "b59a2755c61fa15d2591947f0d66db24b76e458c46c30e9016a65b924a1cc5e9"
+    },
+    {
+      "source_sections": 8,
+      "identity_kind": 2,
+      "call_rows": 0,
+      "queued_calls": 0,
+      "queued_entry": 344,
+      "late_relative_edits": 0,
+      "destinations": [
+        [
+          4440,
+          1368,
+          "e907850000"
+        ]
+      ],
+      "file_sha256": "b59a2755c61fa15d2591947f0d66db24b76e458c46c30e9016a65b924a1cc5e9"
+    },
+    {
+      "source_sections": 8,
+      "identity_kind": 1,
+      "call_rows": 0,
+      "queued_calls": 0,
+      "queued_entry": 344,
+      "late_relative_edits": 2,
+      "destinations": [
+        [
+          4440,
+          1368,
+          "e907850000"
+        ],
+        [
+          4441,
+          1369,
+          "3344"
+        ],
+        [
+          38464,
+          3648,
+          "909090"
+        ]
+      ],
+      "file_sha256": "9e770a3a39a8807a9897505e8a0a84f2ab63f8129c7278d8e600bf4dd4d20d47"
+    },
+    {
+      "source_sections": 8,
+      "identity_kind": 2,
+      "call_rows": 0,
+      "queued_calls": 0,
+      "queued_entry": 344,
+      "late_relative_edits": 2,
+      "destinations": [
+        [
+          4440,
+          1368,
+          "e907850000"
+        ],
+        [
+          4441,
+          1369,
+          "3344"
+        ],
+        [
+          38464,
+          3648,
+          "909090"
+        ]
+      ],
+      "file_sha256": "9e770a3a39a8807a9897505e8a0a84f2ab63f8129c7278d8e600bf4dd4d20d47"
+    },
+    {
+      "source_sections": 8,
+      "identity_kind": 1,
+      "call_rows": 2,
+      "queued_calls": 2,
+      "queued_entry": null,
+      "late_relative_edits": 0,
+      "destinations": [
+        [
+          4609,
+          1537,
+          "5b830000"
+        ],
+        [
+          4623,
+          1551,
+          "4d830000"
+        ]
+      ],
+      "file_sha256": "06622b2a178302fbf3c0375ee14dde11eaf89f408b0e6110604c0292907142b0"
+    },
+    {
+      "source_sections": 8,
+      "identity_kind": 2,
+      "call_rows": 2,
+      "queued_calls": 2,
+      "queued_entry": null,
+      "late_relative_edits": 0,
+      "destinations": [
+        [
+          4609,
+          1537,
+          "5b830000"
+        ],
+        [
+          4623,
+          1551,
+          "4d830000"
+        ]
+      ],
+      "file_sha256": "06622b2a178302fbf3c0375ee14dde11eaf89f408b0e6110604c0292907142b0"
+    },
+    {
+      "source_sections": 8,
+      "identity_kind": 1,
+      "call_rows": 2,
+      "queued_calls": 2,
+      "queued_entry": null,
+      "late_relative_edits": 2,
+      "destinations": [
+        [
+          4609,
+          1537,
+          "5b830000"
+        ],
+        [
+          4623,
+          1551,
+          "4d830000"
+        ],
+        [
+          4610,
+          1538,
+          "3344"
+        ],
+        [
+          38464,
+          3648,
+          "909090"
+        ]
+      ],
+      "file_sha256": "e87a3e67f6b2c4cedc7fe0b95d7a7ce7a911946613dbfe8a40252a459bcc2bd0"
+    },
+    {
+      "source_sections": 8,
+      "identity_kind": 2,
+      "call_rows": 2,
+      "queued_calls": 2,
+      "queued_entry": null,
+      "late_relative_edits": 2,
+      "destinations": [
+        [
+          4609,
+          1537,
+          "5b830000"
+        ],
+        [
+          4623,
+          1551,
+          "4d830000"
+        ],
+        [
+          4610,
+          1538,
+          "3344"
+        ],
+        [
+          38464,
+          3648,
+          "909090"
+        ]
+      ],
+      "file_sha256": "e87a3e67f6b2c4cedc7fe0b95d7a7ce7a911946613dbfe8a40252a459bcc2bd0"
+    },
+    {
+      "source_sections": 8,
+      "identity_kind": 1,
+      "call_rows": 2,
+      "queued_calls": 2,
+      "queued_entry": 344,
+      "late_relative_edits": 0,
+      "destinations": [
+        [
+          4440,
+          1368,
+          "e907850000"
+        ],
+        [
+          4609,
+          1537,
+          "5b830000"
+        ],
+        [
+          4623,
+          1551,
+          "4d830000"
+        ]
+      ],
+      "file_sha256": "526f080e13e210574a510747d9a78e81e11ecf4e98962f95b1d6e49fbd259cd6"
+    },
+    {
+      "source_sections": 8,
+      "identity_kind": 2,
+      "call_rows": 2,
+      "queued_calls": 2,
+      "queued_entry": 344,
+      "late_relative_edits": 0,
+      "destinations": [
+        [
+          4440,
+          1368,
+          "e907850000"
+        ],
+        [
+          4609,
+          1537,
+          "5b830000"
+        ],
+        [
+          4623,
+          1551,
+          "4d830000"
+        ]
+      ],
+      "file_sha256": "526f080e13e210574a510747d9a78e81e11ecf4e98962f95b1d6e49fbd259cd6"
+    },
+    {
+      "source_sections": 8,
+      "identity_kind": 1,
+      "call_rows": 2,
+      "queued_calls": 2,
+      "queued_entry": 344,
+      "late_relative_edits": 2,
+      "destinations": [
+        [
+          4440,
+          1368,
+          "e907850000"
+        ],
+        [
+          4609,
+          1537,
+          "5b830000"
+        ],
+        [
+          4623,
+          1551,
+          "4d830000"
+        ],
+        [
+          4441,
+          1369,
+          "3344"
+        ],
+        [
+          38464,
+          3648,
+          "909090"
+        ]
+      ],
+      "file_sha256": "a0c90946943d5cfbfa185f672a235fa7de3bd55ecb07b418b4ec8c4d2ebfb8a1"
+    },
+    {
+      "source_sections": 8,
+      "identity_kind": 2,
+      "call_rows": 2,
+      "queued_calls": 2,
+      "queued_entry": 344,
+      "late_relative_edits": 2,
+      "destinations": [
+        [
+          4440,
+          1368,
+          "e907850000"
+        ],
+        [
+          4609,
+          1537,
+          "5b830000"
+        ],
+        [
+          4623,
+          1551,
+          "4d830000"
+        ],
+        [
+          4441,
+          1369,
+          "3344"
+        ],
+        [
+          38464,
+          3648,
+          "909090"
+        ]
+      ],
+      "file_sha256": "a0c90946943d5cfbfa185f672a235fa7de3bd55ecb07b418b4ec8c4d2ebfb8a1"
+    },
+    {
+      "source_sections": 8,
+      "identity_kind": 1,
+      "call_rows": 13,
+      "queued_calls": 12,
+      "queued_entry": null,
+      "late_relative_edits": 0,
+      "destinations": [
+        [
+          4609,
+          1537,
+          "5b830000"
+        ],
+        [
+          4616,
+          1544,
+          "04830000"
+        ],
+        [
+          4623,
+          1551,
+          "4d830000"
+        ],
+        [
+          4630,
+          1558,
+          "f6820000"
+        ],
+        [
+          4637,
+          1565,
+          "3f830000"
+        ],
+        [
+          4644,
+          1572,
+          "e8820000"
+        ],
+        [
+          4651,
+          1579,
+          "31830000"
+        ],
+        [
+          4658,
+          1586,
+          "da820000"
+        ],
+        [
+          4665,
+          1593,
+          "23830000"
+        ],
+        [
+          4672,
+          1600,
+          "cc820000"
+        ],
+        [
+          4679,
+          1607,
+          "15830000"
+        ],
+        [
+          4868,
+          1796,
+          "58820000"
+        ]
+      ],
+      "file_sha256": "24f31c666ec43f6fd729714c71c7137bad46a44eea3f001a49826228626d0732"
+    },
+    {
+      "source_sections": 8,
+      "identity_kind": 2,
+      "call_rows": 13,
+      "queued_calls": 12,
+      "queued_entry": null,
+      "late_relative_edits": 0,
+      "destinations": [
+        [
+          4609,
+          1537,
+          "5b830000"
+        ],
+        [
+          4616,
+          1544,
+          "04830000"
+        ],
+        [
+          4623,
+          1551,
+          "4d830000"
+        ],
+        [
+          4630,
+          1558,
+          "f6820000"
+        ],
+        [
+          4637,
+          1565,
+          "3f830000"
+        ],
+        [
+          4644,
+          1572,
+          "e8820000"
+        ],
+        [
+          4651,
+          1579,
+          "31830000"
+        ],
+        [
+          4658,
+          1586,
+          "da820000"
+        ],
+        [
+          4665,
+          1593,
+          "23830000"
+        ],
+        [
+          4672,
+          1600,
+          "cc820000"
+        ],
+        [
+          4679,
+          1607,
+          "15830000"
+        ],
+        [
+          4868,
+          1796,
+          "58820000"
+        ]
+      ],
+      "file_sha256": "24f31c666ec43f6fd729714c71c7137bad46a44eea3f001a49826228626d0732"
+    },
+    {
+      "source_sections": 8,
+      "identity_kind": 1,
+      "call_rows": 13,
+      "queued_calls": 12,
+      "queued_entry": null,
+      "late_relative_edits": 2,
+      "destinations": [
+        [
+          4609,
+          1537,
+          "5b830000"
+        ],
+        [
+          4616,
+          1544,
+          "04830000"
+        ],
+        [
+          4623,
+          1551,
+          "4d830000"
+        ],
+        [
+          4630,
+          1558,
+          "f6820000"
+        ],
+        [
+          4637,
+          1565,
+          "3f830000"
+        ],
+        [
+          4644,
+          1572,
+          "e8820000"
+        ],
+        [
+          4651,
+          1579,
+          "31830000"
+        ],
+        [
+          4658,
+          1586,
+          "da820000"
+        ],
+        [
+          4665,
+          1593,
+          "23830000"
+        ],
+        [
+          4672,
+          1600,
+          "cc820000"
+        ],
+        [
+          4679,
+          1607,
+          "15830000"
+        ],
+        [
+          4868,
+          1796,
+          "58820000"
+        ],
+        [
+          4610,
+          1538,
+          "3344"
+        ],
+        [
+          38464,
+          3648,
+          "909090"
+        ]
+      ],
+      "file_sha256": "cdec0fa87049c5b68929d1cd4df1c7c2b8cbfbeb9c099054491b78b4a8866b60"
+    },
+    {
+      "source_sections": 8,
+      "identity_kind": 2,
+      "call_rows": 13,
+      "queued_calls": 12,
+      "queued_entry": null,
+      "late_relative_edits": 2,
+      "destinations": [
+        [
+          4609,
+          1537,
+          "5b830000"
+        ],
+        [
+          4616,
+          1544,
+          "04830000"
+        ],
+        [
+          4623,
+          1551,
+          "4d830000"
+        ],
+        [
+          4630,
+          1558,
+          "f6820000"
+        ],
+        [
+          4637,
+          1565,
+          "3f830000"
+        ],
+        [
+          4644,
+          1572,
+          "e8820000"
+        ],
+        [
+          4651,
+          1579,
+          "31830000"
+        ],
+        [
+          4658,
+          1586,
+          "da820000"
+        ],
+        [
+          4665,
+          1593,
+          "23830000"
+        ],
+        [
+          4672,
+          1600,
+          "cc820000"
+        ],
+        [
+          4679,
+          1607,
+          "15830000"
+        ],
+        [
+          4868,
+          1796,
+          "58820000"
+        ],
+        [
+          4610,
+          1538,
+          "3344"
+        ],
+        [
+          38464,
+          3648,
+          "909090"
+        ]
+      ],
+      "file_sha256": "cdec0fa87049c5b68929d1cd4df1c7c2b8cbfbeb9c099054491b78b4a8866b60"
+    },
+    {
+      "source_sections": 8,
+      "identity_kind": 1,
+      "call_rows": 13,
+      "queued_calls": 12,
+      "queued_entry": 344,
+      "late_relative_edits": 0,
+      "destinations": [
+        [
+          4440,
+          1368,
+          "e907850000"
+        ],
+        [
+          4609,
+          1537,
+          "5b830000"
+        ],
+        [
+          4616,
+          1544,
+          "04830000"
+        ],
+        [
+          4623,
+          1551,
+          "4d830000"
+        ],
+        [
+          4630,
+          1558,
+          "f6820000"
+        ],
+        [
+          4637,
+          1565,
+          "3f830000"
+        ],
+        [
+          4644,
+          1572,
+          "e8820000"
+        ],
+        [
+          4651,
+          1579,
+          "31830000"
+        ],
+        [
+          4658,
+          1586,
+          "da820000"
+        ],
+        [
+          4665,
+          1593,
+          "23830000"
+        ],
+        [
+          4672,
+          1600,
+          "cc820000"
+        ],
+        [
+          4679,
+          1607,
+          "15830000"
+        ],
+        [
+          4868,
+          1796,
+          "58820000"
+        ]
+      ],
+      "file_sha256": "184066928e3734514d2526b66e6e314fbb5a99c4f644468d047d74c02c9d4af3"
+    },
+    {
+      "source_sections": 8,
+      "identity_kind": 2,
+      "call_rows": 13,
+      "queued_calls": 12,
+      "queued_entry": 344,
+      "late_relative_edits": 0,
+      "destinations": [
+        [
+          4440,
+          1368,
+          "e907850000"
+        ],
+        [
+          4609,
+          1537,
+          "5b830000"
+        ],
+        [
+          4616,
+          1544,
+          "04830000"
+        ],
+        [
+          4623,
+          1551,
+          "4d830000"
+        ],
+        [
+          4630,
+          1558,
+          "f6820000"
+        ],
+        [
+          4637,
+          1565,
+          "3f830000"
+        ],
+        [
+          4644,
+          1572,
+          "e8820000"
+        ],
+        [
+          4651,
+          1579,
+          "31830000"
+        ],
+        [
+          4658,
+          1586,
+          "da820000"
+        ],
+        [
+          4665,
+          1593,
+          "23830000"
+        ],
+        [
+          4672,
+          1600,
+          "cc820000"
+        ],
+        [
+          4679,
+          1607,
+          "15830000"
+        ],
+        [
+          4868,
+          1796,
+          "58820000"
+        ]
+      ],
+      "file_sha256": "184066928e3734514d2526b66e6e314fbb5a99c4f644468d047d74c02c9d4af3"
+    },
+    {
+      "source_sections": 8,
+      "identity_kind": 1,
+      "call_rows": 13,
+      "queued_calls": 12,
+      "queued_entry": 344,
+      "late_relative_edits": 2,
+      "destinations": [
+        [
+          4440,
+          1368,
+          "e907850000"
+        ],
+        [
+          4609,
+          1537,
+          "5b830000"
+        ],
+        [
+          4616,
+          1544,
+          "04830000"
+        ],
+        [
+          4623,
+          1551,
+          "4d830000"
+        ],
+        [
+          4630,
+          1558,
+          "f6820000"
+        ],
+        [
+          4637,
+          1565,
+          "3f830000"
+        ],
+        [
+          4644,
+          1572,
+          "e8820000"
+        ],
+        [
+          4651,
+          1579,
+          "31830000"
+        ],
+        [
+          4658,
+          1586,
+          "da820000"
+        ],
+        [
+          4665,
+          1593,
+          "23830000"
+        ],
+        [
+          4672,
+          1600,
+          "cc820000"
+        ],
+        [
+          4679,
+          1607,
+          "15830000"
+        ],
+        [
+          4868,
+          1796,
+          "58820000"
+        ],
+        [
+          4441,
+          1369,
+          "3344"
+        ],
+        [
+          38464,
+          3648,
+          "909090"
+        ]
+      ],
+      "file_sha256": "bde2954a922172ac2444b55d6a4a63cf6b2cecb98dbaea8ba21622b53d5e9a3b"
+    },
+    {
+      "source_sections": 8,
+      "identity_kind": 2,
+      "call_rows": 13,
+      "queued_calls": 12,
+      "queued_entry": 344,
+      "late_relative_edits": 2,
+      "destinations": [
+        [
+          4440,
+          1368,
+          "e907850000"
+        ],
+        [
+          4609,
+          1537,
+          "5b830000"
+        ],
+        [
+          4616,
+          1544,
+          "04830000"
+        ],
+        [
+          4623,
+          1551,
+          "4d830000"
+        ],
+        [
+          4630,
+          1558,
+          "f6820000"
+        ],
+        [
+          4637,
+          1565,
+          "3f830000"
+        ],
+        [
+          4644,
+          1572,
+          "e8820000"
+        ],
+        [
+          4651,
+          1579,
+          "31830000"
+        ],
+        [
+          4658,
+          1586,
+          "da820000"
+        ],
+        [
+          4665,
+          1593,
+          "23830000"
+        ],
+        [
+          4672,
+          1600,
+          "cc820000"
+        ],
+        [
+          4679,
+          1607,
+          "15830000"
+        ],
+        [
+          4868,
+          1796,
+          "58820000"
+        ],
+        [
+          4441,
+          1369,
+          "3344"
+        ],
+        [
+          38464,
+          3648,
+          "909090"
+        ]
+      ],
+      "file_sha256": "bde2954a922172ac2444b55d6a4a63cf6b2cecb98dbaea8ba21622b53d5e9a3b"
+    }
+  ],
+  "comparison": {
+    "images": 48,
+    "writes": 292,
+    "entry_jumps": 24,
+    "late_relative_writes": 44
+  },
+  "fixtures": [
+    "native static emission in emulator-owned PE buffers",
+    "native callsite and entry queue rows",
+    "explicit image-relative late edits and simulated runtime memory services"
+  ]
+}
