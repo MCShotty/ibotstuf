@@ -5441,11 +5441,29 @@ for success, unavailable settings, a null proxy argument, an unknown
 ID, and setter rejection.
 [Numeric configuration receipt](../evidence/intel-1.0.10072.1125/config-exports.json)
 
+## Reconstruction 272 · Profiles shipped with the Intel package
+
+The installer supplies 32 `BTF0` profiles. The MSI File table connects
+each installed GUID filename to its cabinet member. Every profile has
+version word 1 and names one exact module. Thirty carry a GUID and a
+32-bit identity field. The other two carry a 64-byte identity with
+two one-byte fields.
+
+The packaged trace agent's native verifier accepted all 32 profiles.
+The independent reader and the native verifier agreed on every
+module table, identity table, and record vector offset. The two
+vectors contain 3,271,049 records of 32 bytes and 3,689,417 records of
+40 bytes. The extra word in the 40-byte records is bounded by the
+preceding count in every shipped row. The agent uses the same verifier
+when preparing a GetTrace response. The receipt preserves exact
+file hashes, module identities, and representative row values.
+[Package profile receipt](../evidence/intel-1.0.10072.1125/package-btf0.json)
+
 ## Rebuild order
 
-1. **Connect shipped profiles to the translator.** Verify the trace
-   agent's reader on the packaged profile files and trace the resulting
-   records into translation input.
+1. **Connect shipped profiles to the translator.** Trace the verified
+   agent response through the native client and verify how it attaches
+   the two record vectors to the matching image.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
