@@ -6592,9 +6592,6 @@ the pass return values and verifies their ordering and cleanup.
 | `0x177286` | Static fence replacement | Off | Function selection by count and first-fence replacement. [Serialize](../evidence/intel-1.0.10072.1125/serialize-pass.json) |
 | `0x17731e` | Aligner | On | Profile-driven alignment selection, placement and padding bytes. [Selection](../evidence/intel-1.0.10072.1125/block-alignment-selection.json) · [Writers](../evidence/intel-1.0.10072.1125/alignment-pipeline.json) · [Branch integration](../evidence/intel-1.0.10072.1125/aligned-branch-layout.json) |
 
-The late branch repair and CFG cleanup need a shared replay on the
-same optimized function used for emission.
-
 ## Reconstruction 342 · Profile-driven block alignment
 
 The Aligner's block worker at RVA `0x398450` traverses the final block
@@ -6637,10 +6634,28 @@ zero disables the limit. The callback replay uses simulated target
 context lifecycle services and the original instruction encoder.
 [Alignment pipeline receipt](../evidence/intel-1.0.10072.1125/alignment-pipeline.json)
 
+## Reconstruction 344 · Native inlining through late repair and encoding
+
+The native multiblock inliner produces a cloned arm that can be empty
+when its callee return becomes a continuation edge. The branch fixup
+pass emits a jump from this arm when the continuation is out of line.
+When the continuation is next in the layout, the arm stays empty and
+late normalization can forward its incoming edge. The original branch
+worker repairs the changed target again after normalization. The edge
+counts and misprediction counts follow the forwarded edge.
+
+Across 96 replays of the same caller from inlining through alignment
+and emission, Intel forwarded 32 empty blocks and requested 64 block
+alignments. The writer produced 112 padding bytes and all 240 decoded
+branches reached the expected targets. The replays supply the final
+block order and use local assembler state for symbol resolution.
+[Late CFG and encoding receipt](../evidence/intel-1.0.10072.1125/inline-late-cfg.json)
+
 ## Rebuild order
 
-1. **Connect late CFG repair and emission.** Follow an optimized
-   function through branch repair, normalization, alignment and encoding.
+1. **Connect the profile to final block order.** Run native block
+   ordering on an optimized function and follow the chosen layout into
+   late CFG repair and encoding.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

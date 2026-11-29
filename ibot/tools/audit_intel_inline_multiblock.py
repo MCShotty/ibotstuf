@@ -15,6 +15,7 @@ from unicorn.x86_const import UC_X86_REG_RAX, UC_X86_REG_RCX, UC_X86_REG_RDX, UC
 from ibot.reference.control_flow import UNKNOWN_COUNT
 from .audit_intel_icp_call_cfg import RANGES as CFG_RANGES
 from .audit_intel_icp_index_vector import IMMEDIATE, MARKER, REGISTER, SYMBOL
+from .audit_intel_icp_method_pairing import put_address_tree
 from .audit_intel_inline_clone import RANGES as CURSOR_RANGES
 from .audit_intel_inline_clone_worker import CLONE, InlineCloneProbe, Row
 from .audit_intel_inline_candidates import RANGES as CANDIDATE_RANGES
@@ -152,12 +153,15 @@ class InlineMultiblockProbe(NativeInlineBlocks, InlineCloneProbe):
         self.install_native_blocks(image)
 
     def multiblock(self, *, mode, tail, host_quality, callee_quality, count, entry, entry_backedge=False,
-                   secondary=""):
+                   secondary="", prefix=None):
         self.heap_cursor, self.allocations = self.heap_base, {}
         self.locked, self.new_labels = False, []
-        self.context, self.mc_context, caller, callee, pass_state, result, registry, expressions, asm_info = (
-            self.reserve(size) for size in (0x480, 0x800, 0x500, 0x500, 0x170, 16, 0x40, 0x600, 0x40)
+        self.context, self.mc_context, callee, pass_state, result, registry, expressions, asm_info = (
+            self.reserve(size) for size in (0x480, 0x800, 0x500, 0x170, 16, 0x40, 0x600, 0x40)
         )
+        tree = self.reserve(0xAC0)
+        self.caller = caller = put_address_tree(self, tree, ((0x1000, 0),), stride=0x560)[0x1000]
+        self.put(self.context + 0xB0, "2Q", tree, 1)
         self.put(self.mc_context + 0xB8, "Q", asm_info)
         self.put(self.mc_context + 0xE8, "2Q", expressions, expressions + 0x600)
         self.put(self.context + 0x360, "Q", self.mc_context)
@@ -198,7 +202,9 @@ class InlineMultiblockProbe(NativeInlineBlocks, InlineCloneProbe):
         if tail:
             call = call._replace(operands=(*call.operands, (MARKER, 0), (IMMEDIATE, (4 << 56) | 1)))
         suffix = CALLER_SUFFIX if mode == "split" else ()
-        code = self.write_block_code(caller_first, (CALLER_NOP, call, *suffix), 3)
+        if prefix is None:
+            prefix = (CALLER_NOP,)
+        code = self.write_block_code(caller_first, (*prefix, call, *suffix), 3)
         if mode != "end":
             self.put(caller_blocks[1] + 0x98, "Q", 9)
             self.write_block_code(caller_blocks[1], (CALLER_EXIT,), 0)
@@ -207,7 +213,7 @@ class InlineMultiblockProbe(NativeInlineBlocks, InlineCloneProbe):
         self.put(registry + 0x18, "Q", registry + 0x28)
         self.put(self.stack_pointer + 0x28, "2Q", callee, registry)
         returned = self.call(CLONE, ((UC_X86_REG_RCX, pass_state), (UC_X86_REG_RDX, result),
-                                     (UC_X86_REG_R8, caller_first), (UC_X86_REG_R9, code + 32)), count=360_000)
+                                     (UC_X86_REG_R8, caller_first), (UC_X86_REG_R9, code + 32 * len(prefix))), count=360_000)
         assert returned == result and not self.locked
         assert self.describe_graph(callee_blocks, ()) == callee_before
         owned = self.pointer_vector(caller + 0x3E0)
