@@ -5459,11 +5459,27 @@ when preparing a GetTrace response. The receipt preserves exact
 file hashes, module identities, and representative row values.
 [Package profile receipt](../evidence/intel-1.0.10072.1125/package-btf0.json)
 
+## Reconstruction 273 · Trace-agent response and translator client
+
+The shipped trace agent rebuilds the verified profile as a nested
+table in a `GTR0` GetTrace response. The translator's native SDK client
+checks the response type and identifier, verifies the nested profile,
+and returns the response table to its caller.
+
+The agent wrote and the client accepted responses for all 32 shipped
+profiles. Each response preserved the version, module name and identity,
+and both record vectors. The comparison checked all 6,960,466 records
+byte for byte, including the extra word in the 40-byte records. The
+receipts include the original profile and generated response hashes.
+The replay supplies the request identifier and in-memory message
+objects at the transport boundary.
+[Trace response receipt](../evidence/intel-1.0.10072.1125/package-trace-response.json)
+
 ## Rebuild order
 
-1. **Connect shipped profiles to the translator.** Trace the verified
-   agent response through the native client and verify how it attaches
-   the two record vectors to the matching image.
+1. **Verify native profile attachment.** Follow the accepted trace
+   response into module identity checks and the two record vectors into
+   the translator's internal profile representation.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
