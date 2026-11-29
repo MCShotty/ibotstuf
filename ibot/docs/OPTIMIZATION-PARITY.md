@@ -6533,10 +6533,23 @@ relocator. The audit used Intel's header and compressor code with file
 and Cabinet services simulated in the emulator.
 [Cache reuse receipt](../evidence/intel-1.0.10072.1125/translation-cache-reuse.json)
 
+## Reconstruction 339 · Module file fingerprint
+
+Intel's file fingerprint reader consumes the byte stream in 32 KiB
+requests. It hashes every byte returned, finalizes after a short read,
+and stores a 64-byte SHA-512 digest. The audit ran the original scalar
+hash initialization, update, compression, padding and finalization.
+
+All 12 native digests matched SHA-512 over the supplied bytes. The cases
+covered an empty file, hash padding boundaries, and reads ending on or
+between 32 KiB boundaries. The file stream was simulated in memory.
+[File fingerprint receipt](../evidence/intel-1.0.10072.1125/module-file-fingerprint.json)
+
 ## Rebuild order
 
-1. **Verify the module identity producer.** Trace the original PE identity
-   extraction and its fallback into cache reuse.
+1. **Verify module identity selection.** Trace native selection between
+   the PE debug identity, cached identity and file digest, then pass the
+   result into cache reuse.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
