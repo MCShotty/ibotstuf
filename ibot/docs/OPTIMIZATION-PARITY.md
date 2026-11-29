@@ -5045,11 +5045,27 @@ using EAX stop at the full-register check because RAX is its wider
 alias. All 20 cases use facts produced by Intel's own analysis.
 [Alternate compare-exchange rewrite receipt](../evidence/intel-1.0.10072.1125/peek-cmpxchg-alternate.json)
 
+## Reconstruction 248 · Encoded peek-and-retry paths
+
+The original encoder and fixup writer produce six layouts from the
+verified direct and alternate rewrites. Every branch displacement
+resolves to its CFG target. The decoder identifies the ordinary memory
+comparison in the peek block and `LOCK CMPXCHG` in the retry block.
+
+Across 54 instruction replays, the loops return and store the same
+value for the tested memory schedules. With seven busy observations,
+the original runs eight locked instructions. The rewrite runs eight
+ordinary comparisons and one locked instruction. A value change
+between the peek and the locked operation makes the locked attempt
+fail and return to the peek before the next successful attempt.
+The fixtures supply eight-byte block alignment, an exit return, and
+the memory value before each observed access.
+[Compare-exchange encoding receipt](../evidence/intel-1.0.10072.1125/peek-cmpxchg-encoding.json)
+
 ## Rebuild order
 
-1. **Recover remaining dispatcher behavior.** Verify the generated
-   compare-exchange encodings and the peek-and-retry paths, then
-   trace address-map and data-ordering passes to the writer.
+1. **Recover remaining dispatcher behavior.** Trace the memory-access
+   profile and data-ordering passes to the writer.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
