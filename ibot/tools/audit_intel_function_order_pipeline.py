@@ -151,11 +151,11 @@ class FunctionOrderPipelineProbe(InlineCallGraphProbe):
             self.put(function + 0x1A8, "Qf", UNKNOWN_COUNT if row.count is None else row.count, row.profile_quality)
         return symbols
 
-    def order_prepared(self, rows, graph_options):
+    def order_prepared(self, rows, graph_options, *, mode=DEFAULT_FUNCTION_MODE):
         for (_, address, _, _, _), value in zip(FLAGS, graph_options, strict=True):
             self.put(address, "B", value)
         self.options, self.graph, self.placement = None, None, None
-        self.put(FUNCTION_MODE, "B", DEFAULT_FUNCTION_MODE)
+        self.put(FUNCTION_MODE, "B", mode)
         self.put(VERBOSITY, "I", 0)
         for register, value in ((UC_X86_REG_RSP, self.stack_pointer), (UC_X86_REG_RCX, self.pass_state),
                                 (UC_X86_REG_RDX, 0), (UC_X86_REG_R8, self.context)):
@@ -244,7 +244,7 @@ def compare(image):
     return dict(totals=dict(totals), result_sha256=digest.hexdigest(), examples=examples)
 
 
-def verify_placement(probe, writer, node_order, graph, rows, clusters, placement):
+def verify_placement(probe, writer, node_order, graph, rows, clusters, placement, *, expected_clusters=None):
     assert probe.node_order == node_order and probe.graph.nodes == graph.nodes, (probe.node_order, probe.graph.nodes, node_order, graph.nodes)
     assert probe.graph[2:] == graph[2:]
     actual_arcs = {(arc.caller, arc.callee): arc for arc in probe.graph.arcs}
@@ -252,7 +252,8 @@ def verify_placement(probe, writer, node_order, graph, rows, clusters, placement
     for expected in graph.arcs:
         actual = actual_arcs[expected.caller, expected.callee]
         assert all(left == right or (math.isnan(left) and math.isnan(right)) for left, right in zip(actual, expected, strict=True)), (actual, expected)
-    expected_clusters = hfsort_layout(graph).clusters
+    if expected_clusters is None:
+        expected_clusters = hfsort_layout(graph).clusters
     assert clusters == expected_clusters
     keys = tuple(rows[index].address for index in node_order)
     assert placement == assign_function_indices(graph, expected_clusters, keys, rows)

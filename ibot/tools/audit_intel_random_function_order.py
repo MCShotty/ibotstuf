@@ -57,37 +57,50 @@ def observe(path, image):
                 synthetic_inputs=["function sizes and sampled counts", "thread-local CRT state lookup", "runtime allocation"])
 
 
-class RandomFunctionOrderProbe(GraphFunctionOrderProbe):
-    def __init__(self, image):
-        super().__init__(image)
+class NativeRandomFunctionOrder:
+    crt_state_address = STATE
+
+    def install_random_function_order(self, image):
         map_ranges(self.machine, image, (*RANGES.values(), *SUPPORT, (CRT_STATE, CRT_STATE + 1)),
                    UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
-        self.machine.mem_map(SEED & -0x1000, 0x1000, UC_PROT_READ | UC_PROT_WRITE)
+        page = SEED & -0x1000
+        if not any(start <= page <= end for start, end, _ in self.machine.mem_regions()):
+            self.machine.mem_map(page, 0x1000, UC_PROT_READ | UC_PROT_WRITE)
         self.machine.mem_write(CRT_STATE, b"\xc3")
-        for site, handler in ((CRT_STATE, self.crt_state), (RANKED, self.record_rank), (DRAW, self.record_draw), (MERGE, self.record_merge)):
+        for site, handler in ((CRT_STATE, self.crt_state), (RANKED, self.record_size_order),
+                              (DRAW, self.record_draw), (MERGE, self.record_random_merge)):
             self.machine.hook_add(UC_HOOK_CODE, handler, begin=site, end=site)
 
     def crt_state(self, uc, address, size, data):
-        uc.reg_write(UC_X86_REG_RAX, STATE)
+        uc.reg_write(UC_X86_REG_RAX, self.crt_state_address)
 
-    def record_rank(self, uc, address, size, data):
+    def record_size_order(self, uc, address, size, data):
         vector = uc.reg_read(UC_X86_REG_R14)
         self.ranked = tuple(self.ordinals(row + 8)[0] for row in self.rows(vector, 0x40))
 
     def record_draw(self, uc, address, size, data):
         self.draws.append(uc.reg_read(UC_X86_REG_RAX) & 0x7FFF)
 
-    def record_merge(self, uc, address, size, data):
+    def record_random_merge(self, uc, address, size, data):
         self.merges.append((uc.reg_read(UC_X86_REG_R15), uc.reg_read(UC_X86_REG_RDI), self.draws[-1]))
 
-    def random_order(self, rows, keys, seed):
+    def configure_random_order(self, seed):
         self.ranked, self.draws, self.merges = None, [], []
         self.put(SEED, "I", seed)
-        self.put(STATE + 0x28, "I", 0x12345678)
+        self.put(self.crt_state_address + 0x28, "I", 0x12345678)
+
+
+class RandomFunctionOrderProbe(NativeRandomFunctionOrder, GraphFunctionOrderProbe):
+    def __init__(self, image):
+        super().__init__(image)
+        self.install_random_function_order(image)
+
+    def random_order(self, rows, keys, seed):
+        self.configure_random_order(seed)
         records, placement, clusters = self.place_graph(rows, keys, MODE)
         assert self.ranked is not None and len(self.draws) == len(self.merges)
         assert self.get(SEED, "I") == (seed,)
-        return records, placement, clusters, self.get(STATE + 0x28, "I")[0]
+        return records, placement, clusters, self.get(self.crt_state_address + 0x28, "I")[0]
 
 
 def cases():

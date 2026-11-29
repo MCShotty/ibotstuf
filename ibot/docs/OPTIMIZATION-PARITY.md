@@ -7045,10 +7045,23 @@ and writer reproduced all 1,728 output records. The restored
 checkpoint 366 reproduced 363 Intel receipts and eight chapter hashes.
 [Stale-profile calls receipt](../evidence/intel-1.0.10072.1125/function-order-stale-calls.json)
 
+## Reconstruction 369 · Decoded graphs through alternate clustering
+
+The reorder pass now runs through Pettis–Hansen and `random` from the
+original decoded-function entry. Each worker consumes the graph Intel
+built and normalized in the same replay. The reference uses the native
+hash traversal for equal-weight Pettis–Hansen candidates and the CRT
+recurrence to reproduce random draws.
+
+Across 256 runs the comparisons matched 24 Pettis–Hansen joins,
+96 seeded draws, and all 768 writer records. The fixture set exercised
+both empty graphs and graphs with weighted calls from decoded blocks.
+[Alternate clustering receipt](../evidence/intel-1.0.10072.1125/function-order-cluster-modes.json)
+
 ## Rebuild order
 
-1. **Connect the alternate graph orders.** Run Pettis–Hansen, random,
-   and CDSort on the graphs built and normalized by the reorder pass.
+1. **Connect CDSort to decoded profiles.** Compare the original solver
+   inputs, cluster order and writer records from the reorder pass.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

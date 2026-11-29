@@ -55,11 +55,8 @@ def observe(path, image):
                 comparison_scope="Native clustered-edge hash link order is supplied to the reference for equal-weight ties.")
 
 
-class PettisHansenProbe(GraphFunctionOrderProbe):
-    instruction_limit = 3_000_000
-
-    def __init__(self, image):
-        super().__init__(image)
+class NativePettisHansen:
+    def install_pettis_hansen(self, image):
         map_ranges(self.machine, image, (*RANGES.values(), *SUPPORT), UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
         for site, observation in ((INITIALIZED, self.record_owners), (SCAN, self.record_edges),
                                   (SELECTED, self.record_selection), (ORIENTED, self.record_orientation)):
@@ -92,6 +89,14 @@ class PettisHansenProbe(GraphFunctionOrderProbe):
         selection = self.selections[-1]
         assert (self.slot_ids[first], self.slot_ids[second]) == selection[:2]
         self.selections[-1] = selection._replace(oriented=(self.ordinals(first + 8), self.ordinals(second + 8)))
+
+
+class PettisHansenProbe(NativePettisHansen, GraphFunctionOrderProbe):
+    instruction_limit = 3_000_000
+
+    def __init__(self, image):
+        super().__init__(image)
+        self.install_pettis_hansen(image)
 
     def pettis_hansen(self, rows, keys):
         self.candidates, self.selections = [], []
