@@ -48,12 +48,12 @@ class FunctionImage(NamedTuple):
 class ModuleRelocationWriter(NativeBranchResolver, NativeBranchLayout, ModuleByteWriterProbe):
     code_ranges = {**BranchFixupProbe.code_ranges, **ModuleByteWriterProbe.code_ranges}
 
-    def __init__(self, image, call_opcode):
+    def __init__(self, image, call_opcode, *, extra_opcodes=()):
         super().__init__(image)
-        self.install_branch_layout(image, CONTROLLER, BINARY_CONTEXT, extra_opcodes=(call_opcode,))
+        self.install_branch_layout(image, CONTROLLER, BINARY_CONTEXT, extra_opcodes=(call_opcode, *extra_opcodes))
         self.install_branch_resolver(image, CONTROLLER)
 
-    def stage_fixups(self, layout, records, transfers, original_targets, original_base):
+    def stage_fixups(self, layout, records, transfers, original_targets, original_base, relative_operands):
         blocks, descriptors, labels = records
         by_label = dict(zip(layout, labels, strict=True))
         targets = by_label.copy()
@@ -81,7 +81,8 @@ class ModuleRelocationWriter(NativeBranchResolver, NativeBranchLayout, ModuleByt
                     continue
                 instruction = vector + 32 * ordinal
                 raw, descriptor = self.prepare_relative_instruction(opcode, targets[target], data, fixup.offset,
-                                                                     fixup.kind, fixup.addend, condition=condition)
+                                                                     fixup.kind, fixup.addend, condition=condition,
+                                                                     instruction_operands=relative_operands.get((source, ordinal)))
                 self.machine.mem_write(instruction, bytes(self.machine.mem_read(raw, 32)))
                 assert instruction in codes
                 codes[instruction] = descriptor
@@ -147,11 +148,11 @@ class ModuleRelocationWriter(NativeBranchResolver, NativeBranchLayout, ModuleByt
         return actual, original
 
     def write_with_fixups(self, layout, fragments, bodies, transfers, *, optional_alignments=(), original_targets=None,
-                         translated_rva=0):
+                         translated_rva=0, relative_operands=None):
         original_targets = original_targets or {}
         original_base = LAYOUT_BASE - translated_rva
         records = self.prepare_output(layout, bodies, rebase=0, capacity=0x400, optional_alignments=optional_alignments)
-        queue = self.stage_fixups(layout, records, transfers, original_targets, original_base)
+        queue = self.stage_fixups(layout, records, transfers, original_targets, original_base, relative_operands or {})
         self.append_output()
         updated, positions, changes, expected, expected_original = relocation_model(
             layout, bodies, transfers, optional_alignments, original_targets,
@@ -224,8 +225,13 @@ def write_linked_image(writer, decoder, translated, baseline, extents, *, sectio
         assert kind == 1 and width == 4
         struct.pack_into("<i", expected, field, dst - static_rva - field - width)
         instruction, = decoder.disasm(output[start:field + width], static_rva + start)
-        assert instruction.size == field + width - start and instruction.mnemonic == "call"
-        assert int(instruction.op_str, 16) == dst
+        assert instruction.size == field + width - start and instruction.mnemonic in ("call", "lea")
+        if instruction.mnemonic == "lea":
+            mem = instruction.operands[1].mem
+            assert mem.base == capstone.x86.X86_REG_RIP and mem.index == 0
+            assert instruction.address + instruction.size + mem.disp == dst
+        else:
+            assert int(instruction.op_str, 16) == dst
     assert output == expected
     return output, original_rva, static_rva, image_hash
 

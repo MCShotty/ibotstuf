@@ -7367,11 +7367,26 @@ heap pops. The replay copied instruction vectors between native contexts
 and supplied target symbols and the original continuation-edge profile.
 [Promotion guard receipt](../evidence/intel-1.0.10072.1125/decoded-promotion-guards.json)
 
+## Reconstruction 390 · Direct and fallback calls execute from the emitted image
+
+The repaired guard CFG fed Intel's encoder and PE writer in RIP-relative
+address mode. The first replay exposed missing native memory-operand
+methods and operand descriptors in the harness. With those mappings,
+the native writer placed the guarded blocks and wrote both the local
+branches and the references into the source section.
+
+Across 36 private images, all 216 execution pairs matched at two load
+bases. The execution trace recorded 120 promoted direct calls and 96
+indirect fallbacks. The fixture supplies the source locations for the
+selected target symbols and helper bodies with defined register and flag
+results.
+[Promotion execution receipt](../evidence/intel-1.0.10072.1125/promotion-guard-execution.json)
+
 ## Rebuild order
 
-1. **Execute the promoted code.** Encode the repaired guard, direct-call,
-   and fallback blocks, resolve their operands with Intel's writer, and
-   exercise both sides of the guard on a private image.
+1. **Verify the default absolute-address guard.** Follow the builder's
+   `NeedOriginalAddress` annotation into the original writer and verify
+   the runtime relocation of the guard's address operand.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

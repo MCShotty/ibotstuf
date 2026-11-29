@@ -24,13 +24,14 @@ from .audit_intel_x86_shortening import OPCODE_COUNT
 
 
 class GuardReplay:
-    def __init__(self, image):
+    def __init__(self, image, *, on_rewrite=None):
         self.builder = TargetVectorProbe(image)
         self.rewriter = RewriteProbe(image)
         self.cfg = CallCfgProbe(image)
         self.heap = IntelHeap(image)
         self.opcodes = {self.builder.opcode_name(i): i for i in range(OPCODE_COUNT)}
         self.totals, self.witnesses, self.digest = Counter(), {}, hashlib.sha256()
+        self.on_rewrite = on_rewrite
 
     def rewrite(self, decoded, source, built):
         offset = decoded.address - FUNCTION_ADDRESS
@@ -68,6 +69,8 @@ class GuardReplay:
                 expected.inserted_blocks, expected.block_counts, expected.continuation,
             )
             assert actual.added_edges == (ProfiledEdge(actual.continuation, EXISTING_TARGET, 17, 4), *expected.added_edges)
+            if self.on_rewrite is not None:
+                self.on_rewrite(decoded, self.builder, built, rewritten, actual, admitted, relative)
             counts = dict(zip(actual.inserted_blocks, actual.block_counts, strict=True))
             counts[0] = block_count
             pops = compare_pop_order(self.heap, (0, *actual.inserted_blocks), counts)

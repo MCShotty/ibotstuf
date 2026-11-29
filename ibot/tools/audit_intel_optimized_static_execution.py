@@ -84,7 +84,8 @@ def write_and_read(probe, body, layout, baseline, extents, number, section_align
     if source_layout is None:
         source_layout = source_image(baseline, number, section_alignment, file_alignment, entry_offset=entry_offset)
     source, rva, raw, overlay = source_layout
-    extents = tuple((section_alignment + start, section_alignment + end) for start, end in extents)
+    source_rva, = struct.unpack_from("<I", source, SECTION_TABLE + 12)
+    extents = tuple((source_rva + start, source_rva + end) for start, end in extents)
     assert probe.size_check(extents, len(body))["accepted"]
     result = probe.write_image(source, body, rva, raw, file_alignment, section_alignment, False, fixups=(layout, original_fixups))
     assert result["status"] == "appended"

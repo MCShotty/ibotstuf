@@ -9,7 +9,7 @@ import struct
 from typing import NamedTuple
 
 import pefile
-from unicorn import UC_HOOK_CODE, UC_PROT_READ
+from unicorn import UC_HOOK_CODE, UC_PROT_EXEC, UC_PROT_READ
 from unicorn.x86_const import UC_X86_REG_RDX
 
 from ibot.reference.x86_relaxation import layout_uses_short_branch
@@ -24,7 +24,7 @@ from .audit_intel_icp_method_pairing import NODE_SIZE, put_address_tree
 from .audit_intel_icp_profile_attachment import FRAME
 from .audit_intel_pass_dispatch import REFERENCE_SHA256, observe_instruction_ranges, read_rva
 from .audit_intel_x86_emission import EMITTER_CODE, ENCODER_VTABLE, REGISTER_ENCODINGS
-from .audit_intel_x86_shortening import ANALYSIS_VTABLE, DESCRIPTORS, map_ranges
+from .audit_intel_x86_shortening import ANALYSIS_VTABLE, CODE, DESCRIPTORS, MASK64, READ_ONLY, TABLES, map_ranges
 
 
 START, DONE = 0x15557D, 0x15659D
@@ -53,6 +53,8 @@ METHODS = {
     ANALYSIS_VTABLE: {0x18: 0x2DB610, 0x30: 0x2DB690, 0x38: 0x2DB6B0},
     ENCODER_VTABLE: {0x10: ENCODE},
 }
+RIP_METHODS = {0x4D0: 0x39F1B0, 0x4F0: 0x39F590, 0x5F0: 0x39A240}
+RIP_CODE = (CODE["memory_operand"], (0x39F590, 0x39F6EA), (0x39A240, 0x39A2C2))
 SETUP = 0x5000000
 BUILDER, ANALYSIS, INSTRUCTION_INFO, ENCODER, SUBTARGET, REGISTER_INFO = (
     SETUP + offset for offset in (0, 0x100, 0x180, 0x200, 0x300, 0x500)
@@ -120,9 +122,14 @@ class NativeBranchLayout:
         register_tables = ((0x18038D0, 0x18038FF), (0x1803F50, 0x1803F7D),
                            (REGISTER_ENCODINGS, REGISTER_ENCODINGS + 0x308))
         map_ranges(self.machine, image, (*descriptor_bytes, *vtable_slots, *register_tables), UC_PROT_READ, reuse_pages=True)
+        map_ranges(self.machine, image, RIP_CODE, UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
+        map_ranges(self.machine, image, (TABLES["memory_operand_dispatch"], READ_ONLY["operand_descriptors"]),
+                   UC_PROT_READ, reuse_pages=True)
         for base, slots in METHODS.items():
             for offset, entry in slots.items():
                 self.put(base + offset, "Q", entry)
+        for offset, entry in RIP_METHODS.items():
+            self.put(VTABLE + offset, "Q", entry)
         self.put(controller + 0x220, "Q", context)
         self.put(controller + 0x2B0, "2Q", LAYOUT_BASE, IMAGE_BASE)
         self.put(controller + 0x328, "3Q", FIRST_SYMBOL_MAP, 0, SECOND_SYMBOL_MAP)
@@ -149,16 +156,22 @@ class NativeBranchLayout:
         self.changes.append((*self.coordinates[instruction], self.get(instruction, "I")[0]))
 
     def prepare_relative_instruction(self, opcode, target, data, field_offset, fixup_kind, displacement_addend,
-                                     *, condition=None):
+                                     *, condition=None, instruction_operands=None):
         instruction, storage = self.reserve(32), self.reserve(0xA0)
-        operands, expr, addend = storage + 0x30, storage + 0x50, storage + 0x70
+        operand_storage, expr, addend = storage + 0x30, storage + 0x50, storage + 0x70
         self.put(target, "Q", 0)
-        self.put(operands, "B7xQ", SYMBOL, expr)
         self.put(expr, "B7x2Q", 2, 0, target)
-        if condition is not None:
-            self.put(operands + 16, "B7xQ", IMMEDIATE, condition)
-        arity = 2 if condition is not None else 1
-        self.put(instruction, "IIQQII", opcode, 0, 0, operands, arity, arity)
+        if instruction_operands is None:
+            operands = ((SYMBOL, expr),)
+            if condition is not None:
+                operands += ((IMMEDIATE, condition),)
+        else:
+            assert sum(kind == SYMBOL for kind, _ in instruction_operands) == 1
+            operands = tuple((kind, expr if kind == SYMBOL else value) for kind, value in instruction_operands)
+            operand_storage = self.reserve(16 * len(operands))
+        for i, (kind, value) in enumerate(operands):
+            self.put(operand_storage + 16 * i, "B7xQ", kind, value & MASK64)
+        self.put(instruction, "IIQQII", opcode, 0, 0, operand_storage, len(operands), len(operands))
         self.put(storage, "B3xI3Q", 0, 0, 0, expr, addend)
         self.put(addend, "B15xq", 1, displacement_addend)
         descriptor, fixup, output = self.reserve(0x48), self.reserve(32 * 2), self.reserve(32)
