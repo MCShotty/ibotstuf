@@ -102,7 +102,9 @@ class AggressiveIndexProbe(IndexVectorProbe):
         self.machine.mem_map(0x16D000, 0x1000, UC_PROT_READ | UC_PROT_EXEC)
         for name, address in CALLBACKS.items():
             self.machine.mem_write(address, b"\xc3")
-            self.machine.hook_add(UC_HOOK_CODE, getattr(self, name), begin=address, end=address)
+            self.service_hooks[address] = self.machine.hook_add(
+                UC_HOOK_CODE, getattr(self, name), begin=address, end=address,
+            )
         self.put(BC + 0x3E8, "Q", BUILDER)
         self.put(BUILDER + 0x60, "Q", MRI)
         self.put(MRI, "Q", REGISTER_DESCS)

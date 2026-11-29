@@ -105,20 +105,23 @@ class MapAdderRecordProbe(IndexFetchProbe):
             self.put(buckets + 8 * 9 + 4 * bucket, "I", digest)
         return expression, data
 
-    def scan(self, name, section, lookup, blocks, width, initial):
+    def prepare_inputs(self, name, section, lookup, blocks, width, initial, *, with_profile=True):
         self.heap_cursor, self.allocations = self.heap_base, {}
-        function, context, state, profile = (self.reserve(size) for size in (0x440, 0x440, 0x20, 0x100))
+        function, context, state = (self.reserve(size) for size in (0x440, 0x440, 0x20))
+        profile = self.reserve(0x100) if with_profile else 0
         owned = self.reserve(8 * len(blocks)) if blocks else 0
         self.put(function + 0xA0, "Q", context)
         self.put(function + 0x3E0, "Q2I", owned, len(blocks), len(blocks))
         self.put(context + 0x3E8, "Q", BUILDER)
         self.put(state + 0x10, "I", initial)
-        self.put(profile + 0x10, "Q2I", profile + 0x20, 0, 4)
         expression, data = self.prepare_data_symbol(context, name, section, lookup)
-        tag = (ANNOTATION_TAG << 56) | profile
         opcode, register = MOVES[width]
         operands = ((REGISTER, register), (REGISTER, RIP), (IMMEDIATE, 1), (REGISTER, 0),
-                    (SYMBOL, expression), (REGISTER, 0), (MARKER, 0), (IMMEDIATE, tag))
+                    (SYMBOL, expression), (REGISTER, 0))
+        if with_profile:
+            self.put(profile + 0x10, "Q2I", profile + 0x20, 0, 4)
+            operands += ((MARKER, 0), (IMMEDIATE, (ANNOTATION_TAG << 56) | profile))
+        instructions = []
         for i, (count, repetitions) in enumerate(blocks):
             block = self.reserve(0xC0)
             code = self.reserve(32 * repetitions + 16) if repetitions else 0
@@ -127,8 +130,15 @@ class MapAdderRecordProbe(IndexFetchProbe):
             self.put(block + 0x98, "Q", count)
             for j in range(repetitions):
                 payload = self.reserve(16 * len(operands))
-                self.put_instruction(code + 32 * j, payload, opcode, 0, 0x4000 + j, operands)
+                instruction = code + 32 * j
+                self.put_instruction(instruction, payload, opcode, 0, 0x4000 + j, operands)
+                instructions.append(instruction)
+        return function, state, profile, data, instructions
+
+    def visit(self, state, function):
         self.call(WORKER, ((UC_X86_REG_RCX, state), (UC_X86_REG_RDX, function)), count=400_000)
+
+    def records(self, profile, data):
         pointer, size, capacity = self.get(profile + 0x10, "Q2I")
         assert size <= capacity and (pointer == profile + 0x20) == (capacity == 4)
         rows = []
@@ -136,10 +146,16 @@ class MapAdderRecordProbe(IndexFetchProbe):
             record, address, count = self.get(pointer + 24 * i, "3Q")
             assert record == data
             rows.append((address, count))
+        return tuple(rows), capacity
+
+    def scan(self, name, section, lookup, blocks, width, initial):
+        function, state, profile, data, _ = self.prepare_inputs(name, section, lookup, blocks, width, initial)
+        self.visit(state, function)
+        rows, capacity = self.records(profile, data)
         modified, = self.get(state + 0x10, "I")
         has_profile, = self.get(function + 0x102, "B")
-        assert modified == (initial + bool(size)) & 0xFFFFFFFF and has_profile == bool(size)
-        return tuple(rows), self.get(data + 0x38, "QH"), capacity
+        assert modified == (initial + bool(rows)) & 0xFFFFFFFF and has_profile == bool(rows)
+        return rows, self.get(data + 0x38, "QH"), capacity
 
 
 def compare(image):

@@ -5078,10 +5078,26 @@ replay matched 160 cases, 84 records, and 12 vector growth cases. It
 supplies the symbol index and an existing typed profile annotation.
 [Memory-access record receipt](../evidence/intel-1.0.10072.1125/map-adder-records.json)
 
+## Reconstruction 250 · Native memory-access annotation ownership
+
+Intel allocates a separate 128-byte `MemoryAccessProfile` owner for each
+matching instruction without the typed annotation. Its aligned arena
+allocator constructs the owner, records it in a cleanup set, and appends
+the annotation to the instruction's operand vector. Subsequent visits
+reuse that owner. Each qualifying visit appends another access record.
+
+The annotation is attached before symbol resolution and address parsing.
+References to another section, missing symbols, and malformed addresses
+can produce empty annotations. The function's profile flag stays clear
+for those cases. All 90 replays matched, with 120 owners, 90 records,
+and ten profile vectors that grew beyond their four inline slots. The
+fixtures supply the arena, empty cleanup table, symbol index, and name ID.
+[Memory-access ownership receipt](../evidence/intel-1.0.10072.1125/map-adder-annotations.json)
+
 ## Rebuild order
 
 1. **Recover remaining dispatcher behavior.** Trace the memory-access
-   profile and data-ordering passes to the writer.
+   profile analysis, data ranking, and section placement to the writer.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
