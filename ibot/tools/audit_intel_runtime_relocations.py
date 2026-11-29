@@ -53,21 +53,26 @@ class RuntimeRelocationProbe(TranslationMetadataProbe):
         self.machine.mem_map(OPTIONS_GLOBAL & -0x1000, 0x1000)
         map_ranges(self.machine, image, ((TABLE, TABLE + 24),), UC_PROT_READ, reuse_pages=True)
 
-    def apply(self, layout, trampolines, original, translated):
+    def apply(self, layout, trampolines, original, translated, *, static=0, exception=1):
         self.cursor, self.allocations = HEAP, {}
         self.machine.mem_write(WRITER, bytes(0x1A0))
-        settings, static, exception = self.reserve(0x368), self.reserve(0x38), self.reserve(0x38)
+        settings, static_option, exception_option = self.reserve(0x368), self.reserve(0x38), self.reserve(0x38)
         self.put(OPTIONS_GLOBAL, "Q", settings)
-        self.put(settings + 0x358, "2Q", exception, static)
-        self.put(exception + 0x30, "I", 1)
+        self.put(settings + 0x358, "2Q", exception_option, static_option)
+        self.put(static_option + 0x30, "B", static)
+        self.put(exception_option + 0x30, "I", exception)
         storage = self.reserve(len(INITIAL))
         self.machine.mem_write(storage, INITIAL)
         self.put(WRITER + 0x20, "2Q", storage, storage + len(INITIAL))
         self.seed_relocations(0xF0, layout)
         self.seed_relocations(0xD8, trampolines)
+        result = self.invoke_relocator(translated, original)
+        return result, bytes(self.machine.mem_read(storage, len(INITIAL)))
+
+    def invoke_relocator(self, translated, original):
         accepted = self.invoke(ENTRY, WRITER, translated, original) & 0xFF
         assert accepted in (0, 1)
-        return bool(accepted), bytes(self.machine.mem_read(storage, len(INITIAL)))
+        return bool(accepted)
 
 
 def fixup(kind, target, position, addend=0):

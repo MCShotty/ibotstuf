@@ -6367,10 +6367,26 @@ submissions across 16 replays. The native queue accepted 32 and declined
 simulated waits and checked the queued payloads, flags, and allocations.
 [Thunk replacement queue receipt](../evidence/intel-1.0.10072.1125/thunk-replacement-queue.json)
 
+## Reconstruction 328 · Static trampoline fixups
+
+With `StaticBT` enabled, Intel matches an absolute trampoline relocation
+to the first layout kind-1 row that targets the trampoline's write
+offset. The writer uses image-relative addresses. A match becomes a
+five-byte direct jump followed by a NOP. When the match is absent, the
+trampoline slot retains its bytes. A displacement outside signed 32-bit
+range reaches Intel's assertion before the jump bytes are written.
+
+The reference model matched the entire buffer in all 39 replays,
+including 26 static runs and four native assertion routes. The fixtures
+exercise first-match order, exact signed boundaries and repeated
+trampoline entries. The exception-table phase was disabled for these
+replays.
+[Static trampoline receipt](../evidence/intel-1.0.10072.1125/static-trampoline-relocations.json)
+
 ## Rebuild order
 
 1. **Verify retained-function preparation.** Close the remaining gaps in
-   how the native writer consumes queued replacements and applies static fixups.
+   how the native writer handles static exception data and consumes queued replacements.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

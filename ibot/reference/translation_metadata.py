@@ -93,18 +93,25 @@ def apply_runtime_relocations(
     trampolines: Iterable[tuple[int, ...]],
     original_base: int,
     translated_base: int,
+    *,
+    static: bool = False,
 ) -> bool:
-    """Apply Intel's normal writer fixups to a private translated image buffer."""
+    """Apply the writer's layout and trampoline fixups to a private buffer."""
     address_mask = (1 << 64) - 1
+    static_pairs: dict[int, int] = {}
+
+    def signed_displacement(value: int, width: int) -> int | None:
+        value &= address_mask
+        if value & (1 << 63):
+            value -= 1 << 64
+        limit = 1 << (width * 8 - 1)
+        return value if -limit <= value < limit else None
 
     def write_displacement(position: int, displacement: int, width: int) -> bool:
-        displacement &= address_mask
-        if displacement & (1 << 63):
-            displacement -= 1 << 64
-        limit = 1 << (width * 8 - 1)
-        if not -limit <= displacement < limit:
+        value = signed_displacement(displacement, width)
+        if value is None:
             return False
-        struct.pack_into("<b" if width == 1 else "<i", image, position, displacement)
+        struct.pack_into("<b" if width == 1 else "<i", image, position, value)
         return True
 
     for kind, _, _, target, _, position, addend in layout:
@@ -118,11 +125,20 @@ def apply_runtime_relocations(
             return False
         if not write_displacement(position, value, 1 if kind == 3 else 4):
             return False
+        if static and kind == 1:
+            static_pairs.setdefault(target, position)
 
     for kind, _, _, target, _, position, addend in trampolines:
         address = original_base + target
         if kind == 0:
-            struct.pack_into("<Q", image, position, address & address_mask)
+            if not static:
+                struct.pack_into("<Q", image, position, address & address_mask)
+            elif position in static_pairs:
+                jump = (static_pairs[position] - 2) & 0xFFFFFFFF
+                displacement = signed_displacement(target - translated_base - jump - 5, 4)
+                if displacement is None:
+                    raise OverflowError("Static trampoline displacement exceeds signed 32 bits")
+                struct.pack_into("<BiB", image, jump, 0xE9, displacement, 0x90)
         elif kind == 1:
             if not write_displacement(position, address - translated_base - position - addend, 4):
                 return False
