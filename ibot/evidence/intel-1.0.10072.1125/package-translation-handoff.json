@@ -1,0 +1,390 @@
+{
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "select_module_frequency": {
+      "start_rva": 670933,
+      "end_rva": 671352,
+      "sha256": "adbb1ab921a1e6835efa9922283ce867ea4750560d05040114feee09804dbaf0",
+      "instructions": 88
+    },
+    "copy_module_names": {
+      "start_rva": 659888,
+      "end_rva": 660137,
+      "sha256": "f6dc942096c2566a4fb85cb65d8e1991d12689b0c85021fa5b8880a4715eac28",
+      "instructions": 73
+    },
+    "invoke_translator_on_section_profile": {
+      "start_rva": 671917,
+      "end_rva": 672146,
+      "sha256": "c8dd4b289a6779f32dbf5481513739035df4d5a9728f4e2310065617cff1a298",
+      "instructions": 43
+    },
+    "save_translation_entry_inputs": {
+      "start_rva": 1573120,
+      "end_rva": 1573247,
+      "sha256": "fbcbc3b044489ad13320071080892de352ac27a2c56d16ee06ba07c2185b4002",
+      "instructions": 25
+    },
+    "borrow_profile_and_owner": {
+      "start_rva": 1575828,
+      "end_rva": 1575908,
+      "sha256": "7e4ae6f4258590fe52522cf57ea19e5c52456903823607fdd285252132619a1d",
+      "instructions": 16
+    },
+    "publish_profile_and_frequency": {
+      "start_rva": 1576844,
+      "end_rva": 1576884,
+      "sha256": "5b015ec9f83ebc88ccf112045c707a3617111d58b09290c4595bb28f6a0c44c3",
+      "instructions": 6
+    },
+    "default_module_frequency_vector": {
+      "start_rva": 414361,
+      "end_rva": 414506,
+      "sha256": "0ae2850b710b897cfe87c6eff6ff7209d60e58612bceb0207601e151a2097b37",
+      "instructions": 25
+    },
+    "default_executable_frequency_value": {
+      "start_rva": 416169,
+      "end_rva": 416229,
+      "sha256": "0c286df42904445038d9a227ba60a3a4483e9cb9edaaffb5c94db2c430bb8431",
+      "instructions": 9
+    }
+  },
+  "translator_vtable": 32258456,
+  "translator_method": 1573120,
+  "defaults": {
+    "TargetExeFuncFreq": 20,
+    "TargetImageFuncFreq": []
+  },
+  "profiles": {
+    "005128fe-06a5-400f-8cda-c481add2a651.bin": {
+      "module": "MetroExodus.exe",
+      "frequency_values": [
+        20,
+        73,
+        2147483649,
+        0,
+        4294967295
+      ]
+    },
+    "10aabafd-97d8-4e05-aada-696f24a2371c.bin": {
+      "module": "FC_m64d3d12.dll",
+      "frequency_values": [
+        20,
+        73,
+        2147483649,
+        0,
+        4294967295
+      ]
+    },
+    "1710e6a6-e018-4905-8411-79a9e23fc420.bin": {
+      "module": "ACMirage.exe",
+      "frequency_values": [
+        20,
+        73,
+        2147483649,
+        0,
+        4294967295
+      ]
+    },
+    "1dc82a0c-6133-412b-8e72-bd63ef090186.bin": {
+      "module": "ACMirage.exe",
+      "frequency_values": [
+        20,
+        73,
+        2147483649,
+        0,
+        4294967295
+      ]
+    },
+    "2978004a-3499-4a36-91b2-c4011d9c1a10.bin": {
+      "module": "Homeworld3.exe",
+      "frequency_values": [
+        20,
+        73,
+        2147483649,
+        0,
+        4294967295
+      ]
+    },
+    "2d47c61f-974b-4a3e-8537-328e3940a945.bin": {
+      "module": "tlou-ii.exe",
+      "frequency_values": [
+        20,
+        73,
+        2147483649,
+        0,
+        4294967295
+      ]
+    },
+    "2f1a30e6-35d5-4b5e-bdd4-e3be119db54a.bin": {
+      "module": "mono-2.0-bdwgc.dll",
+      "frequency_values": [
+        20,
+        73,
+        2147483649,
+        0,
+        4294967295
+      ]
+    },
+    "30fa9ba0-d776-4473-8bc6-a149a9619af2.bin": {
+      "module": "Returnal-Engine-Win64-Shipping.dll",
+      "frequency_values": [
+        20,
+        73,
+        2147483649,
+        0,
+        4294967295
+      ]
+    },
+    "3f3df77f-8a58-4e54-aa28-858774e93039.bin": {
+      "module": "ffxiv_dx11.exe",
+      "frequency_values": [
+        20,
+        73,
+        2147483649,
+        0,
+        4294967295
+      ]
+    },
+    "42f84e7a-a8d3-45dc-982a-6378fc35db2d.bin": {
+      "module": "nvwgf2umx.dll",
+      "frequency_values": [
+        20,
+        73,
+        2147483649,
+        0,
+        4294967295
+      ]
+    },
+    "586092c7-eaaf-4f0d-bd48-77da423a9586.bin": {
+      "module": "GameAssembly.dll",
+      "frequency_values": [
+        20,
+        73,
+        2147483649,
+        0,
+        4294967295
+      ]
+    },
+    "5a32250a-a46c-48d4-b885-19402d92d119.bin": {
+      "module": "SOTTR.exe",
+      "frequency_values": [
+        20,
+        73,
+        2147483649,
+        0,
+        4294967295
+      ]
+    },
+    "7ea09e57-28fb-4d43-8797-9eda83721777.bin": {
+      "module": "Warframe.x64.exe",
+      "frequency_values": [
+        20,
+        73,
+        2147483649,
+        0,
+        4294967295
+      ]
+    },
+    "80eb0d34-17d7-4ff6-ae9a-ec8e625c7c59.bin": {
+      "module": "UnityPlayer_LVB.dll",
+      "frequency_values": [
+        20,
+        73,
+        2147483649,
+        0,
+        4294967295
+      ]
+    },
+    "9385fb2b-c245-43bb-a2ed-1e7572249655.bin": {
+      "module": "ffxiv_dx11.exe",
+      "frequency_values": [
+        20,
+        73,
+        2147483649,
+        0,
+        4294967295
+      ]
+    },
+    "93a8f7fa-0637-4e24-adaf-21353b756037.bin": {
+      "module": "ffxiv_dx11.exe",
+      "frequency_values": [
+        20,
+        73,
+        2147483649,
+        0,
+        4294967295
+      ]
+    },
+    "a7b2a922-c2a7-4762-9db3-f05d26aa1c8a.bin": {
+      "module": "UnityPlayer.dll",
+      "frequency_values": [
+        20,
+        73,
+        2147483649,
+        0,
+        4294967295
+      ]
+    },
+    "b86e9f2b-53bc-4b7c-8e05-21865acbe7fb.bin": {
+      "module": "TheCallistoProtocol-Win64-Shipping.exe",
+      "frequency_values": [
+        20,
+        73,
+        2147483649,
+        0,
+        4294967295
+      ]
+    },
+    "b8bbeea6-7cc1-42f3-af75-0e660d798240.bin": {
+      "module": "HogwartsLegacy.exe",
+      "frequency_values": [
+        20,
+        73,
+        2147483649,
+        0,
+        4294967295
+      ]
+    },
+    "c8d6f4cc-f373-413a-bde8-12f237121cde.bin": {
+      "module": "Borderlands3.exe",
+      "frequency_values": [
+        20,
+        73,
+        2147483649,
+        0,
+        4294967295
+      ]
+    },
+    "ca71066f-3753-4252-ad28-c866f9f9e96b.bin": {
+      "module": "HITMAN3.exe",
+      "frequency_values": [
+        20,
+        73,
+        2147483649,
+        0,
+        4294967295
+      ]
+    },
+    "cbd7dcc2-270f-4b4c-911e-31cffe2227aa.bin": {
+      "module": "UnityPlayer.dll",
+      "frequency_values": [
+        20,
+        73,
+        2147483649,
+        0,
+        4294967295
+      ]
+    },
+    "cc8a3289-b037-4a4d-a613-ff4c7b31e274.bin": {
+      "module": "Remnant2-Win64-Shipping.exe",
+      "frequency_values": [
+        20,
+        73,
+        2147483649,
+        0,
+        4294967295
+      ]
+    },
+    "ce1fc526-0925-417b-b47c-112d65940655.bin": {
+      "module": "LittleNightmaresIII.exe",
+      "frequency_values": [
+        20,
+        73,
+        2147483649,
+        0,
+        4294967295
+      ]
+    },
+    "d9c5bdd4-2291-47f3-965a-b693dec29488.bin": {
+      "module": "Spider-Man.exe",
+      "frequency_values": [
+        20,
+        73,
+        2147483649,
+        0,
+        4294967295
+      ]
+    },
+    "e3aee33d-ba43-44c0-967e-c65b11578881.bin": {
+      "module": "UnityPlayer.dll",
+      "frequency_values": [
+        20,
+        73,
+        2147483649,
+        0,
+        4294967295
+      ]
+    },
+    "ea6394aa-fa77-402c-bdf1-59dbc7bca52d.bin": {
+      "module": "ffxiv_dx11.exe",
+      "frequency_values": [
+        20,
+        73,
+        2147483649,
+        0,
+        4294967295
+      ]
+    },
+    "f1d65d50-9413-4aae-b83e-5e71cc56241b.bin": {
+      "module": "Returnal-Renderer-Win64-Shipping.dll",
+      "frequency_values": [
+        20,
+        73,
+        2147483649,
+        0,
+        4294967295
+      ]
+    },
+    "f48edb60-d041-4610-9661-d9264cd0c1b9.bin": {
+      "module": "Wonderlands.exe",
+      "frequency_values": [
+        20,
+        73,
+        2147483649,
+        0,
+        4294967295
+      ]
+    },
+    "f4b06e35-cea6-4550-9944-257e515c2e12.bin": {
+      "module": "OblivionRemastered-Win64-Shipping.exe",
+      "frequency_values": [
+        20,
+        73,
+        2147483649,
+        0,
+        4294967295
+      ]
+    },
+    "f98d558b-2c7b-4aca-beaf-3abfb08ec582.bin": {
+      "module": "MetroExodus.exe",
+      "frequency_values": [
+        20,
+        73,
+        2147483649,
+        0,
+        4294967295
+      ]
+    },
+    "fba415b5-d181-43e0-b373-df7afc14dc6c.bin": {
+      "module": "WHGame.dll",
+      "frequency_values": [
+        20,
+        73,
+        2147483649,
+        0,
+        4294967295
+      ]
+    }
+  },
+  "comparison": {
+    "profiles": 32,
+    "handoffs": 160
+  },
+  "fixtures": [
+    "resolved executable section and native profile records",
+    "settings objects and an idle native translator",
+    "runtime allocation and byte movement"
+  ]
+}

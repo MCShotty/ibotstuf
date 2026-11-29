@@ -5512,10 +5512,27 @@ Constructed rows exercised cross-module addresses, section boundaries,
 out-of-range module indices, duplicate edges, and unknown Miss values.
 [Profile record model](../reference/profile_records.py) · [Native attachment receipt](../evidence/intel-1.0.10072.1125/package-profile-records.json)
 
+## Reconstruction 276 · Translation handoff and per-module frequency
+
+The original caller starts with `TargetExeFuncFreq`, whose constructor
+default is 20. It searches `TargetImageList` and `TargetImageFuncFreq`
+in parallel. The first case-insensitive name match with a frequency
+entry supplies the override. The default frequency vector is empty.
+
+The caller passes the attached profile and the selected 32-bit frequency
+through the native `Translator` vtable. The constructor increments the
+profile owner's reference count and stores the profile and frequency in
+the translation input. All 160 handoffs matched, using records from all
+32 shipped profiles. The fixtures supply settings and a prepared
+translator object. The branch maps and range records come from Intel's
+native attachment routines.
+[Translation handoff receipt](../evidence/intel-1.0.10072.1125/package-translation-handoff.json)
+
 ## Rebuild order
 
-1. **Verify profile use in translation.** Follow the attached branch
-   maps and ranges into the original graph builder and pass inputs.
+1. **Verify graph profile inputs.** Trace where the translator applies
+   the selected frequency and associates branch and range records with
+   discovered functions and blocks.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

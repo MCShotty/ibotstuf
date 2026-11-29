@@ -98,6 +98,7 @@ class RecordAttachmentProbe(ApplicationPresetProbe):
         for offset, expected in zip(profile_vectors(profile, root), (branches, ranges), strict=True):
             assert offset == expected
         bases, loader, section, output = (self.reserve(size) for size in (len(module_bases) * 8, 0x40, 0x38, 0x58))
+        self.output = output
         self.put(bases, f"{len(module_bases)}Q", *module_bases)
         self.put(loader + 8, "4Q", bases, bases + len(module_bases) * 8, bases + len(module_bases) * 8, 0)
         self.put(loader + 0x28, "Q", PROFILE + root)
