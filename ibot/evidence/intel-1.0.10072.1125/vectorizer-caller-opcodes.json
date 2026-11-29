@@ -1,0 +1,204 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "test_opcode_and_choose_regular_or_alternate_mapping": {
+      "start_rva": 8660281,
+      "end_rva": 8660404,
+      "sha256": "01a3d4e9dba714b8890b93829aae3dda97f1668ebaa6b68ad9d1258206ad1989",
+      "instructions": 25
+    },
+    "test_a_different_lowering_path_after_membership_rejection": {
+      "start_rva": 8662406,
+      "end_rva": 8662441,
+      "sha256": "296b78b9d250fbbfcd9005816084246abedb616a493fe3371b834470e105720f",
+      "instructions": 7
+    }
+  },
+  "fixtures": [
+    "same admitted caller and floating-point helper from the caller emission replay",
+    "the FMA uses the same base with or without a loop index",
+    "the packed caller retains the original byte-store input in both cases"
+  ],
+  "cases": 4,
+  "alternate_packed_fmas": 2,
+  "witnesses": [
+    {
+      "taken_exit": false,
+      "invariant_fma": false,
+      "membership": {
+        "VFMADD231SSm_Int": true,
+        "MOV8mr": false
+      },
+      "requests": {
+        "VFMADD231SSm_Int": [
+          32,
+          256,
+          false
+        ]
+      },
+      "results": {
+        "VFMADD231SSm_Int": null
+      },
+      "rejected_fallbacks": [
+        "MOV8mr"
+      ],
+      "direct_byte_lookup": "VMOVPQI2QImr",
+      "fma_operands": 8,
+      "packed_opcodes": [
+        "CALL64pcrel32",
+        "CALL64pcrel32",
+        "CALL64pcrel32",
+        "VMOVDQUYrm",
+        "VMULPSYrm",
+        "VMOVAPSYrr",
+        "PHI",
+        "VSUBPSYrr",
+        "VFMADD213PSYr",
+        "VMULPSYrr",
+        "VADDPSYrr",
+        "VDIVPSYrr",
+        "VCVTPS2DQYrr",
+        "PHI",
+        "ADD32ri",
+        "ADD64ri32",
+        "CMP32rr",
+        "JCC_1"
+      ],
+      "placeholders": 2
+    },
+    {
+      "taken_exit": false,
+      "invariant_fma": true,
+      "membership": {
+        "VFMADD231SSm_Int": true,
+        "MOV8mr": false
+      },
+      "requests": {
+        "VFMADD231SSm_Int": [
+          32,
+          256,
+          true
+        ]
+      },
+      "results": {
+        "VFMADD231SSm_Int": "VFMADD231PSYr"
+      },
+      "rejected_fallbacks": [
+        "MOV8mr"
+      ],
+      "direct_byte_lookup": "VMOVPQI2QImr",
+      "fma_operands": 4,
+      "packed_opcodes": [
+        "CALL64pcrel32",
+        "CALL64pcrel32",
+        "CALL64pcrel32",
+        "VMOVDQUYrm",
+        "VMULPSYrm",
+        "VMOVAPSYrr",
+        "VBROADCASTSSYrm",
+        "VFMADD231PSYr",
+        "VSUBPSYrr",
+        "VFMADD213PSYr",
+        "VMULPSYrr",
+        "VADDPSYrr",
+        "VDIVPSYrr",
+        "VCVTPS2DQYrr",
+        "PHI",
+        "ADD32ri",
+        "ADD64ri32",
+        "CMP32rr",
+        "JCC_1"
+      ],
+      "placeholders": 1
+    },
+    {
+      "taken_exit": true,
+      "invariant_fma": false,
+      "membership": {
+        "VFMADD231SSm_Int": true,
+        "MOV8mr": false
+      },
+      "requests": {
+        "VFMADD231SSm_Int": [
+          32,
+          256,
+          false
+        ]
+      },
+      "results": {
+        "VFMADD231SSm_Int": null
+      },
+      "rejected_fallbacks": [
+        "MOV8mr"
+      ],
+      "direct_byte_lookup": "VMOVPQI2QImr",
+      "fma_operands": 8,
+      "packed_opcodes": [
+        "CALL64pcrel32",
+        "CALL64pcrel32",
+        "CALL64pcrel32",
+        "VMOVDQUYrm",
+        "VMULPSYrm",
+        "VMOVAPSYrr",
+        "PHI",
+        "VSUBPSYrr",
+        "VFMADD213PSYr",
+        "VMULPSYrr",
+        "VADDPSYrr",
+        "VDIVPSYrr",
+        "VCVTPS2DQYrr",
+        "PHI",
+        "ADD32ri",
+        "ADD64ri32",
+        "CMP32rr",
+        "JCC_1"
+      ],
+      "placeholders": 2
+    },
+    {
+      "taken_exit": true,
+      "invariant_fma": true,
+      "membership": {
+        "VFMADD231SSm_Int": true,
+        "MOV8mr": false
+      },
+      "requests": {
+        "VFMADD231SSm_Int": [
+          32,
+          256,
+          true
+        ]
+      },
+      "results": {
+        "VFMADD231SSm_Int": "VFMADD231PSYr"
+      },
+      "rejected_fallbacks": [
+        "MOV8mr"
+      ],
+      "direct_byte_lookup": "VMOVPQI2QImr",
+      "fma_operands": 4,
+      "packed_opcodes": [
+        "CALL64pcrel32",
+        "CALL64pcrel32",
+        "CALL64pcrel32",
+        "VMOVDQUYrm",
+        "VMULPSYrm",
+        "VMOVAPSYrr",
+        "VBROADCASTSSYrm",
+        "VFMADD231PSYr",
+        "VSUBPSYrr",
+        "VFMADD213PSYr",
+        "VMULPSYrr",
+        "VADDPSYrr",
+        "VDIVPSYrr",
+        "VCVTPS2DQYrr",
+        "PHI",
+        "ADD32ri",
+        "ADD64ri32",
+        "CMP32rr",
+        "JCC_1"
+      ],
+      "placeholders": 1
+    }
+  ]
+}

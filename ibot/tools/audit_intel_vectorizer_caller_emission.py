@@ -83,7 +83,7 @@ class VectorizerCallerEmissionProbe(VectorizerFinalHelperProbe):
         assert tuple(locations) == CALL_LOCATIONS and len(set(targets)) == 1
         return targets[0]
 
-    def check_caller(self, taken_exit, load):
+    def lower_caller(self, taken_exit, load):
         self.check_final_helper(taken_exit, load)
         self.nested = False
         self.results, self.invalidations, self.materializations = [], [], []
@@ -116,9 +116,12 @@ class VectorizerCallerEmissionProbe(VectorizerFinalHelperProbe):
         assert len(blocks) == 9 and blocks[:4] == source
         assert self.read_block_code(blocks[2]) == source_rows
         packed = self.read_block_code(blocks[-1])
-        assert tuple(row.opcode for row in packed) == PACKED_OPCODES
         assert self.calls(packed) == final_symbol and self.calls(packed) != original_symbol
+        return blocks, original_symbol, final_symbol
 
+    def check_caller(self, taken_exit, load):
+        blocks, original_symbol, final_symbol = self.lower_caller(taken_exit, load)
+        assert tuple(row.opcode for row in self.read_block_code(blocks[-1])) == PACKED_OPCODES
         self.repair_branches(self.function)
         assert self.machine.reg_read(x86.UC_X86_REG_RIP) == RETURN and not self.locked
         assert blocks == self.pointer_vector(self.function + 0x410)

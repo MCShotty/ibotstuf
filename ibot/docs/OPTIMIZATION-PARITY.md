@@ -4783,11 +4783,27 @@ lowering. The earlier caller cache still held one entry at the captured
 boundary.
 [Vectorizer caller emission receipt](../evidence/intel-1.0.10072.1125/vectorizer-caller-emission.json)
 
+## Reconstruction 232 · Packed FMA and byte-store decisions
+
+The caller's indexed `VFMADD231SSm_Int` passes opcode admission.
+The regular 32-to-256-bit lookup returns zero, and the emitter leaves
+an opcode-zero row carrying eight operands. Removing only the loop
+index from that FMA switches the emitter to the alternate lookup. It
+emits `VBROADCASTSSYrm` and feeds the broadcast register into
+`VFMADD231PSYr`.
+
+`MOV8mr` fails admission and reaches the fallback path without a packed
+opcode lookup. It leaves an opcode-zero row with no operands. Calling
+the original 8-to-64-bit lookup directly returns `VMOVPQI2QImr` for the
+same input opcode. The four cases verify both distinctions across both
+caller branch polarities.
+[Vectorizer caller opcode receipt](../evidence/intel-1.0.10072.1125/vectorizer-caller-opcodes.json)
+
 ## Rebuild order
 
 1. **Trace selected loops through callee and loop lowering.** Follow
-   the packed caller's opcode-zero rows to their native emission
-   decisions and verify how completed functions reach the output.
+   the completed caller and generated helper through the native
+   driver's exit, then check which decoded rows reach image emission.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
