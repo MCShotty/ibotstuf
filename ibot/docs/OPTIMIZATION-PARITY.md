@@ -7106,11 +7106,28 @@ branch condition. The writer received a reconstructed context seeded
 with the indices produced by HFSort.
 [Combined layout receipt](../evidence/intel-1.0.10072.1125/module-layout.json)
 
+## Reconstruction 373 · Calls between reordered functions
+
+The native writer order now supplies three function bodies to one
+synthetic PE section. The native x86 encoder and symbol resolver
+generated both forward and backward direct calls. The PE writer
+applied those call fixups and the relocated internal branch rows.
+The source function records use the same addresses as the source PE.
+
+All 96 images contained three reordered functions with 192 internal
+branch fixups, 72 forward calls, and 24 backward calls across the set.
+Execution matched the original registers, flags, and stack behavior
+for 2,304 pairs covering both branch outcomes, all three entry points,
+and two image bases. The test fixture uses 16-byte function starts.
+The restored checkpoint 372 reproduced 369 Intel receipts and eight
+historical chapter hashes.
+[Multi-function execution receipt](../evidence/intel-1.0.10072.1125/module-static-execution.json)
+
 ## Rebuild order
 
-1. **Carry function order into the image.** Emit the ordered functions
-   into one PE section and verify internal branches and calls between
-   functions when executing the result.
+1. **Recover native function placement.** Follow the writer from sorted
+   functions to byte offsets and bind the resulting extents to the
+   output. Recheck the direct calls and block alignment at those offsets.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

@@ -39,6 +39,7 @@ SUPPORT = (CALL_RANGES["find_function_for_symbol"], (0xA0CC0, 0xA0E7B))
 
 class ModuleLayoutProbe(NativeFunctionOrderPipeline, NativeCallGraphBuilder, InlineProfileLayoutProbe):
     max_allocation_size = 0x8000
+    addresses = ADDRESSES
 
     def __init__(self, image):
         super().__init__(image)
@@ -60,15 +61,16 @@ class ModuleLayoutProbe(NativeFunctionOrderPipeline, NativeCallGraphBuilder, Inl
 
     def make_caller(self):
         stride = 0x560
-        tree = self.reserve((len(ADDRESSES) + 1) * stride)
-        records = put_address_tree(self, tree, ((address, 0) for address in ADDRESSES), stride=stride)
-        self.put(self.context + 0xB0, "2Q", tree, len(ADDRESSES))
-        self.functions = tuple(records[address] for address in ADDRESSES)
+        tree = self.reserve((len(self.addresses) + 1) * stride)
+        records = put_address_tree(self, tree, ((address, 0) for address in self.addresses), stride=stride)
+        self.put(self.context + 0xB0, "2Q", tree, len(self.addresses))
+        self.functions = tuple(records[address] for address in self.addresses)
         self.caller = self.functions[0]
         return self.caller
 
     def prepare_companions(self, rows, edge_count, pad):
         symbols = write_profile_call_symbols(self, self.context, self.functions, (0, 1, 2))
+        self.function_symbols = symbols
         for i, function in enumerate(self.functions[1:], 1):
             label = self.reserve(0x28)
             block, = self.setup_function(function, (label,), rows[i].count, 1.0)
@@ -85,6 +87,15 @@ class ModuleLayoutProbe(NativeFunctionOrderPipeline, NativeCallGraphBuilder, Inl
         self.put(EMIT_CONTEXT + 0xE8, "2Q", EXPRESSION_ARENA, EXPRESSION_ARENA + 0x400)
         self.prepare_function_order(rows, (2, 2, 2))
 
+    def order_module(self, inlined, encoder, writer, rows, edge_count, padding):
+        self.prepare_companions(rows, edge_count, padding)
+        nodes = (FunctionNode(measure_caller(inlined, self, encoder), rows[0].count),
+                 FunctionNode(padding + 6, rows[1].count), FunctionNode(1, rows[2].count))
+        graph = normalize_call_graph(nodes, (CallSample(1, 0, edge_count, padding),))
+        clusters, placement = self.order_prepared(rows, GRAPH_DEFAULTS)
+        emission = verify_placement(self, writer, (0, 1, 2), graph, rows, clusters, placement)
+        return graph, clusters, placement, emission
+
 
 def measure_caller(inlined, probe, encoder):
     size = 0
@@ -97,6 +108,17 @@ def measure_caller(inlined, probe, encoder):
     return size
 
 
+def finish_caller(probe, inlined, encoder, fixups, alignment, decoder, *, function_count, **emit_options):
+    final_graph, survivor_order, alignments, removed = probe.repair_and_align(inlined)
+    body, blocks, profiles = encode_inputs(final_graph, encoder, probe.opcodes)
+    decisions = select_block_alignments(profiles, function_count, 1.0, True)
+    assert alignments == tuple(row or (1, 0) for row in decisions)
+    blocks = tuple(block._replace(alignment=boundary, optional_alignment=bool(limit))
+                   for block, (boundary, limit) in zip(blocks, alignments, strict=True))
+    binary, branches, pad_bytes = emit(blocks, body, fixups, alignment, decoder, **emit_options)
+    return binary, branches, pad_bytes, survivor_order, removed
+
+
 def compare(image):
     probe, writer = ModuleLayoutProbe(image), FunctionEmissionOrderProbe(image)
     encoder, fixups, alignment = EmissionProbe(image), BranchFixupProbe(image), BlockAlignmentProbe(image)
@@ -107,19 +129,10 @@ def compare(image):
     for profile, count, prefix, edge_count, padding in product(((30, 4), (4, 30)), (100, 9000), (1, 9, 16), (0, 300), (1, 7)):
         inlined = probe.inline_caller(count, prefix, profile)
         block_order, changed = probe.reorder(inlined)
-        probe.prepare_companions(rows, edge_count, padding)
-        nodes = (FunctionNode(measure_caller(inlined, probe, encoder), rows[0].count),
-                 FunctionNode(padding + 6, rows[1].count), FunctionNode(1, rows[2].count))
-        graph = normalize_call_graph(nodes, (CallSample(1, 0, edge_count, padding),))
-        clusters, placement = probe.order_prepared(rows, GRAPH_DEFAULTS)
-        emission = verify_placement(probe, writer, (0, 1, 2), graph, rows, clusters, placement)
-        final_graph, survivor_order, alignments, removed = probe.repair_and_align(inlined)
-        body, blocks, profiles = encode_inputs(final_graph, encoder, probe.opcodes)
-        decisions = select_block_alignments(profiles, 100, 1.0, True)
-        assert alignments == tuple(row or (1, 0) for row in decisions)
-        blocks = tuple(block._replace(alignment=boundary, optional_alignment=bool(limit))
-                       for block, (boundary, limit) in zip(blocks, alignments, strict=True))
-        binary, branches, pad_bytes = emit(blocks, body, fixups, alignment, decoder)
+        graph, clusters, placement, emission = probe.order_module(inlined, encoder, writer, rows, edge_count, padding)
+        binary, branches, pad_bytes, survivor_order, removed = finish_caller(
+            probe, inlined, encoder, fixups, alignment, decoder, function_count=rows[0].count,
+        )
         totals.update(runs=1, block_reorders=changed, merged_functions=sum(len(cluster.functions) > 1 for cluster in clusters),
                       forwarded_blocks=removed, writer_records=len(emission.emitted), caller_branch_targets=len(branches),
                       caller_padding_bytes=pad_bytes)

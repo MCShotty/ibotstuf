@@ -153,18 +153,22 @@ class BranchLayoutProbe(FunctionDataEmissionProbe):
         self.changes.append((*self.coordinates[instruction], self.get(instruction, "I")[0]))
 
     def prepare_branch(self, branch, target):
+        opcode = BRANCH_OPCODES[branch.kind][not branch.short]
+        condition = branch.condition if branch.kind == 0 else None
+        encoding = branch_encoding(branch.kind, branch.short, branch.condition)
+        return self.prepare_relative_instruction(opcode, target, *encoding, condition=condition)
+
+    def prepare_relative_instruction(self, opcode, target, data, field_offset, fixup_kind, displacement_addend,
+                                     *, condition=None):
         instruction, storage = self.reserve(32), self.reserve(0xA0)
         operands, expr, addend = storage + 0x30, storage + 0x50, storage + 0x70
         self.put(target, "Q", 0)
         self.put(operands, "B7xQ", SYMBOL, expr)
         self.put(expr, "B7x2Q", 2, 0, target)
-        conditional = branch.kind == 0
-        if conditional:
-            self.put(operands + 16, "B7xQ", IMMEDIATE, branch.condition)
-        arity = 2 if conditional else 1
-        opcode = BRANCH_OPCODES[branch.kind][not branch.short]
+        if condition is not None:
+            self.put(operands + 16, "B7xQ", IMMEDIATE, condition)
+        arity = 2 if condition is not None else 1
         self.put(instruction, "IIQQII", opcode, 0, 0, operands, arity, arity)
-        data, field_offset, fixup_kind, displacement_addend = branch_encoding(branch.kind, branch.short, branch.condition)
         self.put(storage, "B3xI3Q", 0, 0, 0, expr, addend)
         self.put(addend, "B15xq", 1, displacement_addend)
         descriptor, fixup, output = self.reserve(0x48), self.reserve(32 * 2), self.reserve(32)

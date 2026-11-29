@@ -38,7 +38,7 @@ def original_program(prefix):
     return caller.ljust(CALLEE_OFFSET, b"\x90") + CALLEE, len(caller)
 
 
-def execute(code, address, *, zero_flag, accumulator, argument):
+def execute(code, address, *, zero_flag, accumulator, argument, entry_offset=0):
     vm = Uc(UC_ARCH_X86, UC_MODE_64)
     vm.mem_map(address, align(len(code), 0x1000), UC_PROT_READ | UC_PROT_EXEC)
     vm.mem_write(address, code)
@@ -49,7 +49,7 @@ def execute(code, address, *, zero_flag, accumulator, argument):
     for register, value in ((UC_X86_REG_RSP, stack_pointer), (UC_X86_REG_RAX, accumulator),
                             (UC_X86_REG_RCX, argument), (UC_X86_REG_EFLAGS, flags)):
         vm.reg_write(register, value)
-    vm.emu_start(address, STOP, count=256)
+    vm.emu_start(address + entry_offset, STOP, count=256)
     assert vm.reg_read(UC_X86_REG_RIP) == STOP
     assert vm.reg_read(UC_X86_REG_RSP) == stack_pointer + 8 and vm.reg_read(UC_X86_REG_EFLAGS) == flags
     return vm.reg_read(UC_X86_REG_RAX), vm.reg_read(UC_X86_REG_RCX)
@@ -67,20 +67,20 @@ def clear_branches(binary, branches, layout):
     return code
 
 
-def source_image(baseline, number, section_alignment, file_alignment):
+def source_image(baseline, number, section_alignment, file_alignment, *, entry_offset=0):
     overlay = b"iBOT synthetic input overlay"
     source, rva, raw = pe_fixture(number, section_alignment, file_alignment, overlay)
     start = raw - file_alignment
     source[start:start + len(baseline)] = baseline
-    struct.pack_into("<I", source, NT + 0x28, section_alignment)
+    struct.pack_into("<I", source, NT + 0x28, section_alignment + entry_offset)
     struct.pack_into("<Q", source, NT + 0x30, BASES[0])
     struct.pack_into("<I", source, SECTION_TABLE + 36, 0x60000020)
     return source, rva, raw, overlay
 
 
-def write_and_read(probe, body, layout, baseline, original_size, number, section_alignment, file_alignment):
-    source, rva, raw, overlay = source_image(baseline, number, section_alignment, file_alignment)
-    extents = ((section_alignment, section_alignment + original_size),)
+def write_and_read(probe, body, layout, baseline, extents, number, section_alignment, file_alignment, *, entry_offset=0):
+    source, rva, raw, overlay = source_image(baseline, number, section_alignment, file_alignment, entry_offset=entry_offset)
+    extents = tuple((section_alignment + start, section_alignment + end) for start, end in extents)
     assert probe.size_check(extents, len(body))["accepted"]
     result = probe.write_image(source, body, rva, raw, file_alignment, section_alignment, False, fixups=(layout, ()))
     assert result["status"] == "appended"
@@ -125,7 +125,7 @@ def compare(image):
         baseline, original_size = original_program(prefix)
         for sections, section_alignment, file_alignment in ((1, 0x1000, 0x200), (8, 0x1000, 0x200), (7, 0x2000, 0x400)):
             relocated, original_rva, static_rva, image_hash = write_and_read(
-                pe_writer, body, layout, baseline, original_size, sections, section_alignment, file_alignment,
+                pe_writer, body, layout, baseline, ((0, original_size),), sections, section_alignment, file_alignment,
             )
             assert relocated == binary
             for zero, base, (acc, arg) in product((False, True), BASES, ((0x102030405060708, 17), (0, 1 << 63))):
