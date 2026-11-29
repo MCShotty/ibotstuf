@@ -82,10 +82,7 @@ class ThunkEmissionProbe(RewriteGateProbe):
         uc.reg_write(UC_X86_REG_RAX, int(self.write_ok))
 
     def emit(self, records, target_base, registry, *, write_ok, reuse_saved_bytes):
-        self.machine.mem_write(ORIGIN, EMULATED_SOURCE)
-        self.writes, self.thunk_logs, self.write_ok = [], [], write_ok
         context = self.reserve(0xC8)
-        self.stream = context + 0x80
         head = self.reserve((len(registry) + 1) * 0x30)
         entries, previous = {}, {}
         for rva, present in registry:
@@ -98,7 +95,13 @@ class ThunkEmissionProbe(RewriteGateProbe):
                 previous[rva] = old
         put_address_tree(self, head, ((ORIGIN + rva, row) for rva, row in entries.items()), stride=0x30)
         self.put(context + 0x20, "Q", head)
-        self.put(context + 0x60, "Q", self.stream)
+        self.put(context + 0x60, "Q", context + 0x80)
+        return self.replay_thunks(records, target_base, context, entries, previous, write_ok=write_ok)
+
+    def replay_thunks(self, records, target_base, context, entries, previous, *, write_ok):
+        self.machine.mem_write(ORIGIN, EMULATED_SOURCE)
+        self.writes, self.thunk_logs, self.write_ok = [], [], write_ok
+        self.stream, = self.get(context + 0x60, "Q")
         self.put(FRAME + 0x340, "Q", FRAME + 0xF0)
         self.put(FRAME + 0x128, "Q", target_base)
         self.put(FRAME + 0x350, "2Q", ORIGIN, context)

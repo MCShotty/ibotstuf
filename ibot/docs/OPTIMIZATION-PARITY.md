@@ -6212,10 +6212,25 @@ supplied the translated offsets, bases and registry, and wrote into an
 emulated image buffer.
 [Thunk emission receipt](../evidence/intel-1.0.10072.1125/thunk-emission.json)
 
+## Reconstruction 318 · Native registry construction and reuse
+
+The thunk worker creates a named module record with an ordered function
+registry. It inserts each original address as the image base plus the
+stored RVA, including entries with a clear thunk flag. An exact duplicate
+keeps the existing node and value. Intel reports the duplicate, destroys
+the temporary value and retains the tree's ordering.
+
+The replay built 62 native registry entries across 12 recovered files. It
+verified six duplicates within input vectors and 68 matches when rerunning
+registration on a populated tree. The native emitter consumed those trees
+and produced 20 jumps on unique inputs. The stream and translated offsets
+came from the harness.
+[Thunk registry receipt](../evidence/intel-1.0.10072.1125/thunk-registry.json)
+
 ## Rebuild order
 
 1. **Verify retained-function preparation.** Trace how the native writer
-   builds the thunk registry and populates the translated offsets.
+   populates the translated offsets and passes them to the thunk emitter.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
