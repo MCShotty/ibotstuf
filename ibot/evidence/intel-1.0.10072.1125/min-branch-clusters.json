@@ -1,0 +1,231 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "register_min_branch_clusters": {
+      "start_rva": 2148008,
+      "end_rva": 2148132,
+      "sha256": "a1f1cef66b0a4893bdb5a2c59efa4af703de8329e1940b311f2890d1c6e983c9",
+      "instructions": 18
+    },
+    "construct_alternate_clustering_context": {
+      "start_rva": 3343421,
+      "end_rva": 3343685,
+      "sha256": "3261b14dffe165a955d7d91a43290f84f1507f483f0395752f06ff82479a487c",
+      "instructions": 57
+    },
+    "build_signed_edge_scores": {
+      "start_rva": 8470608,
+      "end_rva": 8471350,
+      "sha256": "d7c15d8374c61cdf599e4f8d3f4e50df076df19d0b0661d2a41a669c59e73058",
+      "instructions": 206
+    },
+    "prune_and_update_competing_edge_scores": {
+      "start_rva": 8471360,
+      "end_rva": 8472387,
+      "sha256": "030f8587f17a1cfd553b84cf341ff1b24a604813c8ca63ce9f04b30e1b45c8a6",
+      "instructions": 259
+    },
+    "reset_alternate_context": {
+      "start_rva": 8472400,
+      "end_rva": 8472537,
+      "sha256": "57ab6477eb73dbcbc72c7e00ee6725ec7c76d356424ab0802a4cfe2ef1e89d58",
+      "instructions": 37
+    },
+    "sort_edges_by_adjusted_gain": {
+      "start_rva": 8493904,
+      "end_rva": 8494345,
+      "sha256": "624c7ff10ba48216e322952a22b772396fb84640dfd50243918a378932a58bc8",
+      "instructions": 121
+    },
+    "compare_scores_and_original_indices": {
+      "start_rva": 8498480,
+      "end_rva": 8499169,
+      "sha256": "01598afd14e411899507a28ad1a7fe280879db32e9a21b03b7f2f6ec0d6e06e9",
+      "instructions": 164
+    }
+  },
+  "support_sha256": {
+    "0x282760": "cc18f6f7a36c1d0fca904e56502c973b74706513959ffc84f940909318be7faf",
+    "0x2f1070": "6613fcbcf7fb41860c89beae185344e82328a0b726b8866080572aa9e562031c",
+    "0x813c90": "440a93a6e63a0627304677fd9ebb698d771dcc7564a6605a24418eb3c15588d5",
+    "0x8174e0": "519312f1d98ca910f12d7450ba59103cb96c3183957bfd7ab998e67230655312",
+    "0x817ad0": "98434da8dacfc7e3cd13961e0506b9f800ec375c9ff6040bb30a3ea874eb9ab8",
+    "0x818100": "c28a9deab55f0881ba14dbbf646e96692ec11f5f37fabf239c4a69536f4c07b4",
+    "0x81aff0": "7ef6dfb539cf3a139581cc36916feb6a383e627619ff103cc7396670f70a5859",
+    "0x81bee0": "c831724962fc475c8624ba9bdcfcbdb05100e7771a041f4e4893390b2710aab4",
+    "0x81c5f0": "b30e51bd6d1c171c449f43d7d836d07fdd077c239d22d5216b6c07f836a3344e"
+  },
+  "components": [
+    "normal-block-order.json",
+    "layout-modes.json"
+  ],
+  "synthetic_inputs": [
+    "decoded conditional functions and competing edge profiles",
+    "signed score overflow, cyclic and disconnected graphs",
+    "native allocator state"
+  ],
+  "comparison": {
+    "totals": {
+      "functions": 32,
+      "changed": 32,
+      "branch_targets": 64,
+      "min_branch": 24,
+      "precise_tsp": 8,
+      "cyclic_graphs": 36,
+      "scores": 1152,
+      "queue_rows": 2208,
+      "rescored_candidates": 1288,
+      "negative_gain_merges": 40,
+      "changes_from_normal": 14,
+      "profile_declined": 2
+    },
+    "result_sha256": "7551f2068784f3a0cbea4b18bd9b874eb2aac893b04f209552adcee65acbc92c",
+    "witnesses": [
+      {
+        "profile": [
+          10
+        ],
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "normal_order": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "selected": [
+          [
+            1,
+            2,
+            10,
+            -40
+          ],
+          [
+            2,
+            3,
+            10,
+            -20
+          ],
+          [
+            3,
+            4,
+            10,
+            0
+          ],
+          [
+            0,
+            1,
+            10,
+            10
+          ]
+        ]
+      },
+      {
+        "profile": [
+          50,
+          2,
+          40,
+          700,
+          11,
+          123
+        ],
+        "order": [
+          0,
+          4,
+          3,
+          2,
+          1
+        ],
+        "normal_order": [
+          0,
+          4,
+          3,
+          2,
+          1
+        ],
+        "selected": [
+          [
+            4,
+            3,
+            700,
+            493
+          ],
+          [
+            3,
+            2,
+            700,
+            608
+          ],
+          [
+            0,
+            4,
+            700,
+            610
+          ],
+          [
+            2,
+            1,
+            11,
+            11
+          ]
+        ]
+      },
+      {
+        "profile": [
+          0,
+          18446744073709551615,
+          30,
+          10,
+          5,
+          9223372036854775808
+        ],
+        "order": [
+          0,
+          3,
+          2,
+          1,
+          4
+        ],
+        "normal_order": [
+          0,
+          2,
+          4,
+          1,
+          3
+        ],
+        "selected": [
+          [
+            2,
+            1,
+            5,
+            9223372036854775784
+          ],
+          [
+            3,
+            2,
+            10,
+            9223372036854775789
+          ],
+          [
+            1,
+            4,
+            30,
+            20
+          ],
+          [
+            0,
+            3,
+            30,
+            30
+          ]
+        ]
+      }
+    ]
+  }
+}

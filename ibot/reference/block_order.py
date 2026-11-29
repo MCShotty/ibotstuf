@@ -33,6 +33,13 @@ class PredictorClusterLayout(NamedTuple):
     cluster_order: tuple[int, ...]
 
 
+class MinBranchClustering(NamedTuple):
+    initial_scores: dict[tuple[int, int], int]
+    queues: tuple[tuple[tuple[int, int, int, int], ...], ...]
+    merges: tuple[tuple[int, int, int], ...]
+    clusters: tuple[tuple[int, ...], ...]
+
+
 def normal_block_clusters(graph: Graph, original_indices: Sequence[int]) -> BlockClustering:
     """Join the tail and head of distinct clusters in native edge priority order."""
     labels = tuple(block.label for block in graph.blocks)
@@ -55,6 +62,59 @@ def normal_block_clusters(graph: Graph, original_indices: Sequence[int]) -> Bloc
         cluster_of.update(dict.fromkeys(tail, first))
         tail.clear()
     return BlockClustering(candidates, tuple(merges), tuple(tuple(cluster) for cluster in clusters.values() if cluster))
+
+
+def min_branch_clusters(graph: Graph, original_indices: Sequence[int]) -> MinBranchClustering:
+    """Account for competing edges when selecting each cluster merge."""
+    labels = tuple(block.label for block in graph.blocks)
+    indices = dict(zip(labels, original_indices, strict=True))
+    entry = labels[0]
+    outgoing = {block.label: tuple((edge.target, UNKNOWN_COUNT if edge.samples is None else edge.samples)
+                                  for edge in block.successors) for block in graph.blocks}
+    incoming = {label: [] for label in labels}
+    pending = []
+    for label, edges in outgoing.items():
+        for target, count in edges:
+            pending.append((label, target, count))
+            incoming[target].append((label, count))
+
+    scores = {}
+    for source, target, count in pending:
+        cost = sum(weight for other, weight in outgoing[source] if other not in (source, target, entry))
+        cost += sum(weight for other, weight in incoming[target] if other not in (source, target))
+        scores.setdefault((source, target), _score_add(count, -cost))
+    initial_scores = scores.copy()
+    clusters = {label: [label] for label in labels}
+    owners = {label: label for label in labels}
+    queues, merges = [], []
+    while True:
+        remaining = []
+        for source, target, count in pending:
+            if source == target or target == entry:
+                continue
+            first, second = owners[source], owners[target]
+            if first != second and clusters[first][-1] == source and clusters[second][0] == target:
+                remaining.append((source, target, count))
+                continue
+            for other, _ in outgoing[source]:
+                if other != target:
+                    scores[source, other] = _score_add(scores[source, other], count)
+            for other, _ in incoming[target]:
+                if other != source:
+                    scores[other, target] = _score_add(scores[other, target], count)
+        remaining.sort(key=lambda row: (-scores[row[:2]], indices[row[0]], indices[row[1]]))
+        queues.append(tuple((source, target, count, scores[source, target]) for source, target, count in remaining))
+        if not remaining:
+            break
+        source, target, count = remaining[0]
+        pending = remaining[1:]
+        first, second = owners[source], owners[target]
+        merges.append((source, target, count))
+        clusters[first].extend(clusters[second])
+        owners.update(dict.fromkeys(clusters[second], first))
+        clusters[second].clear()
+    return MinBranchClustering(initial_scores, tuple(queues), tuple(merges),
+                               tuple(tuple(cluster) for cluster in clusters.values() if cluster))
 
 
 def seeded_mt19937(seed: int) -> Random:

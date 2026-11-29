@@ -6835,10 +6835,28 @@ The restored checkpoint 354 also reproduced all 351 Intel receipts and
 eight historical chapter hashes.
 [Branch-predictor ordering receipt](../evidence/intel-1.0.10072.1125/predictor-block-order.json)
 
+## Reconstruction 356 · Minimum-branch clustering scores
+
+The `min-branch-clusters` option selects Intel's alternate clustering
+context. It scores each edge by subtracting competing outgoing counts
+at the source and competing incoming counts at the target. It tries
+the highest signed score first, breaking ties by the original source
+and target indices. A negative score can still win a merge.
+
+After each merge the worker removes candidates that can no longer join
+a cluster tail to a cluster head. It credits the removed edge's count
+to its competitors before sorting the reduced queue. Across 36 cyclic
+graphs, the replay matched 1,152 initial scores, 1,288 rescored
+candidates and 40 negative-score merges. Fourteen final orders differed
+from normal clustering. All 64 branch targets from the 32 decoded
+function replays matched.
+[Minimum-branch clusters receipt](../evidence/intel-1.0.10072.1125/min-branch-clusters.json)
+
 ## Rebuild order
 
-1. **Verify minimum-branch clustering.** Recover the optional edge
-   scorer and the candidate updates after each merge.
+1. **Connect minimum-branch clustering to the other ordering modes.**
+   Verify the weighted transition table and the cache and shuffle
+   handoffs from the optional clusterer.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
