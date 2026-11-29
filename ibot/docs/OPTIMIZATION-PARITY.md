@@ -5579,6 +5579,23 @@ zero write on the no-profile path, including the continuation after
 the branch recorded in checkpoint 278.
 [Block count receipt](../evidence/intel-1.0.10072.1125/package-block-counts.json)
 
+## Reconstruction 280 · Branch-site marking before optimization
+
+One translator call enters the native dispatcher with a zero mode
+byte. The dispatcher finds each sampled source address's containing
+function, scans the blocks for their last non-pseudo instructions,
+and sets a function flag when an original instruction offset matches
+the sample exactly. A missing offset uses zero. The alternate
+translator call attaches hardware data first and enters the
+dispatcher with mode byte 1, skipping the marking scan.
+
+All 64 cases matched. The replay used trees from the original branch
+record reader and Intel's native tail-instruction and offset helpers.
+The fixtures supply function extents, decoded instructions, and the
+pseudo classification. The checks establish the exact function start
+and end boundaries and retention of existing flags.
+[Dispatch profile mark receipt](../evidence/intel-1.0.10072.1125/dispatch-profile-marks.json)
+
 ## Rebuild order
 
 1. **Verify graph profile inputs.** Trace the selected frequency and
