@@ -136,11 +136,14 @@ class ReorderDataRankProbe(ReorderDataCountProbe):
 
     def build_rank(self, fixtures, where):
         context, state, result, section, objects = self.prepare_rank(fixtures, where)
+        self.rank_by_count(context, state, result, section)
+        return self.read_rank(result, objects)
+
+    def rank_by_count(self, context, state, result, section):
         self.put(self.stack_pointer + 0x10, "Q", 0)
         at = self.call(RANK, ((UC_X86_REG_RCX, state), (UC_X86_REG_RDX, result),
                               (UC_X86_REG_R8, context), (UC_X86_REG_R9, section)), count=650_000)
         assert at == result
-        return self.read_rank(result, objects)
 
     def read_rank(self, result, objects):
         start, end, capacity, split = self.get(result, "3QI")

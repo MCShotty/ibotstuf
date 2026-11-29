@@ -5159,10 +5159,26 @@ rows, with zero and unknown execution counts, cold blocks, exact quality
 checks, and wide weights. The fixtures supply typed profile records.
 [Function-based data ranking receipt](../evidence/intel-1.0.10072.1125/reorder-data-functions.json)
 
+## Reconstruction 255 · Data selection and output offsets
+
+The placement worker takes the ranked hot prefix and admits movable,
+non-jump-table atomic objects. It checks all aliases against exact
+allowlist and denylist entries. A denylist match takes precedence.
+The symbol and byte limits both default to `UINT32_MAX`. Intel aligns
+each accepted object to its recorded alignment with a minimum of one
+byte. Exceeding either limit ends selection at that object.
+
+The native worker handed 220 objects and their verified offsets to the
+writer boundary across 360 replays. The tests cover exact budget fits,
+alignment padding, aliases, fixed and absolute objects, and the writer's
+in-place flag. The original subobject query returns an empty range for
+the tested movable root even with contained objects in the source index.
+[Data placement receipt](../evidence/intel-1.0.10072.1125/reorder-data-placement.json)
+
 ## Rebuild order
 
-1. **Recover remaining dispatcher behavior.** Check data-movement
-   restrictions, selected offsets, and the section writer.
+1. **Recover remaining dispatcher behavior.** Replay the section writer,
+   relocation handling, and data movement restrictions in the driver.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
