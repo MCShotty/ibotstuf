@@ -5281,10 +5281,32 @@ and counter wraparound. The fixtures supply decoded functions and the
 symbol index. Timing scope and diagnostic formatting use runtime shims.
 [Scheduled MAPAdder receipt](../evidence/intel-1.0.10072.1125/map-adder-pass.json)
 
+## Reconstruction 263 · MAPAdder through reordered section bytes
+
+On the same native context, Intel's scheduled MAPAdder resolves decoded
+RIP-relative references and creates typed access records, then
+ReorderData consumes those records and writes packed bytes and moved
+relocations. The two ranking strategies differ on cold blocks. A
+cold-only object can carry a positive memory count and move under
+`count`, while the same object stays out of the hot split under `funcs`.
+
+For the tested ordinary MOVs, an object with zero alignment takes the
+first observed access width. Intel's alignment query returns one for
+these opcodes, so a subsequent wider access preserves that choice.
+Starting with alignment one keeps the objects byte-packed. The initial
+alignment and the original visit order both affect the emitted bytes.
+
+All 128 cases matched, covering 1,152 native access records, 4,360
+packed bytes, and 332 relocation records. The replay starts with decoded
+functions, a name index, and source section bytes. It also checks the
+original section totals, including counts that accumulate past 32 bits.
+[Data pass pipeline receipt](../evidence/intel-1.0.10072.1125/reorder-data-pipeline.json)
+
 ## Rebuild order
 
-1. **Recover remaining dispatcher behavior.** Run the two data passes on
-   one context from symbolic references through packed section bytes.
+1. **Check dispatcher coverage.** Tie each recovered pass to its call
+   site and option gates. Identify the remaining native paths that need
+   direct replay before composing the passes.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

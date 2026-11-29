@@ -88,14 +88,15 @@ class ReorderDataHandoffProbe(ReorderDataSectionsProbe, ReorderDataFunctionProbe
         for count, obj in zip(counts, objects.values(), strict=True):
             if count is not None:
                 self.insert_count(state + 0x10, obj, count, self.reserve(8), self.reserve(0x10))
-        function_tree = self.reserve(0xA00)
-        function = put_address_tree(self, function_tree, ((0x500000, 0),), stride=0x500)[0x500000]
-        self.put(context + 0xB0, "2Q", function_tree, 1)
         self.put(context + 0x3E8, "Q", BUILDER)
         self.seed_pointer_table(context + 0x2E8)
         self.seed_profile_name()
-        self.put(function + 0x1A8, "QI", 111 if valid else UNKNOWN_COUNT, VALID_QUALITY)
-        self.prepare_profile_blocks(function, objects, (("second", "third", "second"), None, ("first",), None), 1)
+        if valid is not None:
+            function_tree = self.reserve(0xA00)
+            function = put_address_tree(self, function_tree, ((0x500000, 0),), stride=0x500)[0x500000]
+            self.put(context + 0xB0, "2Q", function_tree, 1)
+            self.put(function + 0x1A8, "QI", 111 if valid else UNKNOWN_COUNT, VALID_QUALITY)
+            self.prepare_profile_blocks(function, objects, (("second", "third", "second"), None, ("first",), None), 1)
         self.keys = {pointer: name for name, pointer in objects.items()}
         self.uses, self.scores, self.queued = [], None, False
         return context, state, error, section, streams
