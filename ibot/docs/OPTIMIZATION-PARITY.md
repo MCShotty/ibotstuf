@@ -5221,10 +5221,25 @@ temporary string. The receipt records each comparison and the resulting
 flags. All 104 replays matched, clearing 80 movement flags.
 [Data movement restriction receipt](../evidence/intel-1.0.10072.1125/reorder-data-movement.json)
 
+## Reconstruction 259 · Driver section selection
+
+The driver appends `.rdata` to the requested section list on each call,
+even when `.rdata` is already present. It then checks jump-table mode.
+Modes through `2` reach section selection. Modes `3` and `4` return
+after logging the basic-support warning.
+
+The `default` group queues uniquely named `.rodata`, `.data`, and `.bss`
+sections in that order. Explicit names use the COFF section-kind and
+flag checks. Missing or ambiguous names produce a warning. An explicit
+unsupported section returns a fatal error object before placement.
+All 480 native replays matched, with an empty function map and both
+preallocated and growing option lists.
+[Data section selection receipt](../evidence/intel-1.0.10072.1125/reorder-data-sections.json)
+
 ## Rebuild order
 
-1. **Recover remaining dispatcher behavior.** Check the data-ordering
-   driver's section selection and handoff to the writer.
+1. **Recover remaining dispatcher behavior.** Follow selected sections
+   through the original driver's ranking and section handoff.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
