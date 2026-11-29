@@ -5914,10 +5914,32 @@ candidate extents and constructed branch controls and ends at the
 function-decoding admission decision.
 [Function admission receipt](../evidence/intel-1.0.10072.1125/package-function-admission.json)
 
+## Reconstruction 300 · Range records become outgoing CFG counts
+
+The translator reads the attached range vector after building its index of
+decoded functions. It resolves both addresses to blocks in the same function
+using half-open extents. It walks from the first block to the last in decoded
+block order and looks for each adjacent block in the current block's successor
+group. One missing successor discards all pending edges for the record.
+
+For a complete path, the original edge writer adds the range Count to each
+outgoing edge. Each pair uses the branch origin of the source block and the
+start address of the destination block. Existing Miss values survive, and new
+edges get the all-ones unknown Miss. The incoming tree stays unchanged. The
+native replays covered a zero Count, count overflow, address gaps, and both
+scalar and vectorized successor searches.
+
+The audit feeds one range row from each of the 32 shipped profiles into the
+original record reader and native translator handoff, using constructed
+decoded functions and successor groups. All 98 runs matched, with 109 range
+visits and 133 edge writes. The temporary edge lists were freed in complete
+and rejected paths.
+[Range expansion receipt](../evidence/intel-1.0.10072.1125/package-ranges-to-edges.json)
+
 ## Rebuild order
 
-1. **Verify graph profile inputs.** Identify any later consumers of the
-   selected module frequency and range records after function admission.
+1. **Verify graph profile inputs.** Trace any later use of the selected module
+   frequency and verify how range-derived Counts reach graph annotation.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
