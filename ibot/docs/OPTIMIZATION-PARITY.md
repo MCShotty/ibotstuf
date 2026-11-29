@@ -6428,11 +6428,30 @@ matched the offline model byte for byte. The replays used synthetic image
 bytes and simulated Cabinet services.
 [Translation image loading receipt](../evidence/intel-1.0.10072.1125/translation-image-loader.json)
 
+## Reconstruction 332 · Static translation section emission
+
+Intel's writer bounds the total function bytes and the complete
+translation buffer at 2 GiB each. The function total uses each record's
+unsigned 32-bit extent length and a 64-bit sum. Equality passes both
+checks. The size audit exercised 21 cases around those boundaries.
+
+With room in the PE section table, the static writer reserves an
+executable `.static` section at the aligned image and raw extents. It
+uses the new section RVA for exception rebasing and relocation, then
+copies the fixed-up bytes into the reserved section. The writer moves
+trailing file data after the new raw section and preserves its bytes.
+
+The native writer and the offline model matched entire private PE
+buffers across 35 replays. These include 32 successful writes, two
+section-creation rejections and one relocation failure. In the last
+case, the reserved section stayed empty and the native copy was skipped.
+[Static image emission receipt](../evidence/intel-1.0.10072.1125/static-image-emission.json)
+
 ## Rebuild order
 
-1. **Verify static image output.** Trace the original writer's selection
-   of image offsets and section size, then compare the layout, trampoline
-   and exception fixups on the resulting buffer.
+1. **Verify static image header growth.** Follow the original writer when
+   the new section header crosses the first raw section. Compare physical
+   placement and the PE fields it rewrites.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
