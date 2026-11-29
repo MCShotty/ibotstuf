@@ -67,7 +67,7 @@ def clear_branches(binary, branches, layout):
     return code
 
 
-def write_and_read(probe, body, layout, baseline, original_size, number, section_alignment, file_alignment):
+def source_image(baseline, number, section_alignment, file_alignment):
     overlay = b"iBOT synthetic input overlay"
     source, rva, raw = pe_fixture(number, section_alignment, file_alignment, overlay)
     start = raw - file_alignment
@@ -75,6 +75,11 @@ def write_and_read(probe, body, layout, baseline, original_size, number, section
     struct.pack_into("<I", source, NT + 0x28, section_alignment)
     struct.pack_into("<Q", source, NT + 0x30, BASES[0])
     struct.pack_into("<I", source, SECTION_TABLE + 36, 0x60000020)
+    return source, rva, raw, overlay
+
+
+def write_and_read(probe, body, layout, baseline, original_size, number, section_alignment, file_alignment):
+    source, rva, raw, overlay = source_image(baseline, number, section_alignment, file_alignment)
     extents = ((section_alignment, section_alignment + original_size),)
     assert probe.size_check(extents, len(body))["accepted"]
     result = probe.write_image(source, body, rva, raw, file_alignment, section_alignment, False, fixups=(layout, ()))
@@ -91,6 +96,22 @@ def write_and_read(probe, body, layout, baseline, original_size, number, section
     return bytes(new.get_data()[:len(body)]), pe.OPTIONAL_HEADER.AddressOfEntryPoint, rva, result["file_sha256"]
 
 
+def optimized_program(optimizer, encoder, fixups, padding, decoder, profile, count, prefix):
+    rows = optimizer.inline_caller(count, prefix, profile)
+    order, _ = optimizer.reorder(rows)
+    graph, _, requests, _ = optimizer.repair_and_align(rows)
+    encoded, blocks, parsed_profiles = encode_inputs(graph, encoder, optimizer.opcodes)
+    selections = select_block_alignments(parsed_profiles, 100, 1.0, True)
+    assert requests == tuple(record or (1, 0) for record in selections)
+    blocks = tuple(block._replace(alignment=boundary, optional_alignment=bool(limit))
+                   for block, (boundary, limit) in zip(blocks, requests, strict=True))
+    binary, branches, pad = emit(blocks, encoded, fixups, padding, decoder, image_base=LAYOUT_BASE)
+    layout = tuple(fixups.data_rows(WRITER + 0xF0))
+    body = clear_branches(binary, branches, layout)
+    assert body != binary and len(binary) == len(body)
+    return binary, body, layout, order, pad
+
+
 def compare(image):
     optimizer, encoder = InlineProfileLayoutProbe(image), EmissionProbe(image)
     fixups, padding, pe_writer = BranchFixupProbe(image), BlockAlignmentProbe(image), StaticEmissionProbe(image)
@@ -100,18 +121,7 @@ def compare(image):
     digest = hashlib.sha256()
     profiles = ((30, 4), (4, 30))
     for profile, count, prefix in product(profiles, (100, 9000), (1, 9, 16)):
-        rows = optimizer.inline_caller(count, prefix, profile)
-        order, _ = optimizer.reorder(rows)
-        graph, _, requests, _ = optimizer.repair_and_align(rows)
-        encoded, blocks, parsed_profiles = encode_inputs(graph, encoder, optimizer.opcodes)
-        selections = select_block_alignments(parsed_profiles, 100, 1.0, True)
-        assert requests == tuple(record or (1, 0) for record in selections)
-        blocks = tuple(block._replace(alignment=boundary, optional_alignment=bool(limit))
-                       for block, (boundary, limit) in zip(blocks, requests, strict=True))
-        binary, branches, pad = emit(blocks, encoded, fixups, padding, decoder, image_base=LAYOUT_BASE)
-        layout = tuple(fixups.data_rows(WRITER + 0xF0))
-        body = clear_branches(binary, branches, layout)
-        assert body != binary and len(binary) == len(body)
+        binary, body, layout, order, pad = optimized_program(optimizer, encoder, fixups, padding, decoder, profile, count, prefix)
         baseline, original_size = original_program(prefix)
         for sections, section_alignment, file_alignment in ((1, 0x1000, 0x200), (8, 0x1000, 0x200), (7, 0x2000, 0x400)):
             relocated, original_rva, static_rva, image_hash = write_and_read(

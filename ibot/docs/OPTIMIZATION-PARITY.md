@@ -6681,10 +6681,26 @@ outcomes, two emulated image bases and two register inputs. Each pair
 agreed on the register results, flags and return stack position.
 [Optimized PE execution receipt](../evidence/intel-1.0.10072.1125/optimized-static-execution.json)
 
+## Reconstruction 347 · Execution after native cache reuse
+
+The original function writer and extent binder recorded the synthetic
+caller's source RVA and compiled byte range. Intel's cache serializer
+then packed that record, the generated code and its relocation rows.
+The native SHA-512 fallback identified the source image for reuse.
+
+All six matching caches passed admission and restored the 12 branch
+displacements. The loaded bytes matched the original synthetic caller
+in 48 paired executions. Changing one source overlay byte changed the
+digest. In all six controls Intel declined reuse before reading the
+cache payload. File reads and Cabinet compression services were
+simulated in the replay.
+[Optimized cache execution receipt](../evidence/intel-1.0.10072.1125/optimized-cache-execution.json)
+
 ## Rebuild order
 
-1. **Check cached execution.** Follow the native optimized bytes and
-   relocation rows through the AGLF cache, then replay the loaded code.
+1. **Connect the large-function layout route.** Run the default ExtTSP
+   wrapper and solver on the same function state through layout
+   installation.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
