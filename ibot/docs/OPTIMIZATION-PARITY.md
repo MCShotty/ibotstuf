@@ -5188,14 +5188,28 @@ only moved objects, and the in-place flag also admits stationary objects.
 All 72 native writer replays matched, covering 1,896 section bytes and
 480 relocation records. Tests include repeated relocation offsets and
 both modes. They begin at the count-ranking and placement workers and
-use supplied section bytes and relocation records. The branch that
-synthesizes a record for an empty output relocation tree remains open.
+use supplied section bytes and at least one retained relocation record.
 [Data section writer receipt](../evidence/intel-1.0.10072.1125/reorder-data-writer.json)
+
+## Reconstruction 257 · Empty relocation fallback
+
+When the retained relocation tree is empty, Intel places a synthesized
+relocation at the end of the packed contents and appends eight zero
+bytes. The record uses the absolute symbol `Zero`, addend `0xDEADBEEF`,
+and an architecture-dependent relocation type. The tested selector values
+produce types `1`, `257`, and `2`.
+
+The native replay creates the symbol and its address-zero object through
+Intel's own registration routines. It also verifies reuse when the
+symbol already exists. All 128 cases matched, including empty input,
+discarded jump-table relocations, and layouts with no selected objects.
+The fixtures supply a COFF MC context and its address-zero section.
+[Empty relocation receipt](../evidence/intel-1.0.10072.1125/reorder-data-zero-relocation.json)
 
 ## Rebuild order
 
-1. **Recover remaining dispatcher behavior.** Check the empty relocation
-   path and the data-ordering driver's restrictions and section handoff.
+1. **Recover remaining dispatcher behavior.** Check the data-ordering
+   driver's movement restrictions, section selection, and handoff.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

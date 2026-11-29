@@ -67,9 +67,9 @@ class ReorderDataWriterProbe(ReorderDataPlacementProbe):
         slots = struct.unpack("<11Q", read_rva(image, STREAM_VTABLE, 0x58))
         self.put(STREAM_VTABLE, "11Q", *(slot - image.OPTIONAL_HEADER.ImageBase for slot in slots))
 
-    def prepare_relocations(self, section, positions, repeats):
+    def prepare_relocations(self, section, positions, repeats, references=RELOCATIONS):
         rows = sorted((positions[name] + delta, owner, (0xABC000 + i, 1 + i % 7, 0x6000 + 17 * i, 0x10000001 - i))
-                      for i, (name, owner, delta) in enumerate(RELOCATIONS) if repeats or i != 5)
+                      for i, (name, owner, delta) in enumerate(references) if repeats or i != 5)
         stride = 0x50
         head = self.reserve(stride)
         nodes = tuple(self.reserve(stride) for _ in rows)
@@ -95,6 +95,16 @@ class ReorderDataWriterProbe(ReorderDataPlacementProbe):
             cursor, = self.get(cursor + 0x10, "Q")
         assert len(nodes) == size
         return nodes
+
+    def emit_selected(self, output, original_nodes):
+        self.machine.ctl_flush_tb()
+        self.machine.emu_start(WRITE_SECTION, RETURN_FROM_WRITER, count=500_000)
+        assert self.machine.reg_read(UC_X86_REG_RIP) == RETURN_FROM_WRITER
+        assert all(node not in self.allocations for node in original_nodes)
+        pointer, size = self.get(output + 0x38, "2Q")
+        assert self.get(output + 0x108, "2Q") == (pointer, size)
+        assert self.get(output + 0xF8, "Q") == (size,) and self.get(output + 0x144, "B") == (1,)
+        return bytes(self.machine.mem_read(pointer, size)), self.read_relocations(output)
 
     def write(self, alignments, policy, repeats, inplace):
         max_symbols, allow, skip = policy
@@ -123,15 +133,7 @@ class ReorderDataWriterProbe(ReorderDataPlacementProbe):
             delta = new_offsets.get(owner, positions[owner]) - positions[owner]
             expected_relocations.append((offset + delta, *fields))
         assert expected_relocations
-        self.machine.ctl_flush_tb()
-        self.machine.emu_start(WRITE_SECTION, RETURN_FROM_WRITER, count=500_000)
-        assert self.machine.reg_read(UC_X86_REG_RIP) == RETURN_FROM_WRITER
-        assert all(node not in self.allocations for node in original_nodes)
-        pointer, size = self.get(output + 0x38, "2Q")
-        assert self.get(output + 0x108, "2Q") == (pointer, size)
-        assert self.get(output + 0xF8, "Q") == (size,) and self.get(output + 0x144, "B") == (1,)
-        contents = bytes(self.machine.mem_read(pointer, size))
-        relocations = self.read_relocations(output)
+        contents, relocations = self.emit_selected(output, original_nodes)
         assert contents == expected_bytes and relocations == sorted(expected_relocations, key=lambda row: row[0])
         return moved, contents, relocations
 
