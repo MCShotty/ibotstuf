@@ -6094,10 +6094,25 @@ verifies nine marking runs and 1,152 writer decisions up to the eligibility
 bit passed to the output routine.
 [Thunk overlap receipt](../evidence/intel-1.0.10072.1125/thunk-overlap.json)
 
+## Reconstruction 310 · Original decoder supplies the thunk overlap targets
+
+The translator's code scanner stores the loaded section start and
+populates the same ordered set later read by the thunk overlap filter.
+Its native decoder supplied targets for the tested direct `JMP`, `Jcc`,
+`CALL` and `JRCXZ` instructions. The set deduplicated repeated targets
+and accepted a direct target beyond the scanned section. The `RET` control
+left the set empty.
+
+The replay feeds synthetic instruction bytes to Intel's original decoder
+and runs the native target insertion, overlap and writer eligibility code.
+All 51 decoded instructions, 35 indexed target entries and 42 writer
+decisions matched across seven runs.
+[Thunk target discovery receipt](../evidence/intel-1.0.10072.1125/thunk-target-discovery.json)
+
 ## Rebuild order
 
-1. **Verify retained-function preparation.** Trace the source of the thunk
-   overlap address set and its connection to the output routine.
+1. **Verify retained-function preparation.** Follow the thunk eligibility
+   bit into its output record and check the remaining image preparation stages.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

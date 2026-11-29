@@ -68,8 +68,8 @@ class ProfileQueryProbe(RecordAttachmentProbe):
         self.result = self.reserve(16)
         self.insertions = 0
 
-    def discovered_addresses(self):
-        head, count = self.get(self.frame + 0x1B0, "2Q")
+    def discovered_addresses(self, field=0x1B0):
+        head, count = self.get(self.frame + field, "2Q")
         root, = self.get(head + 8, "Q")
         frontier, seen = [root], set()
         while frontier:
