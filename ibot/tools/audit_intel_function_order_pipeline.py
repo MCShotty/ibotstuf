@@ -36,6 +36,7 @@ from .audit_intel_x86_shortening import map_ranges
 
 PREDICATE_TABLE, TLS = 0x1B6ECA0, 0x60B0000
 NORMALIZED = 0x3825A7
+MEMSET_THUNK = 0x203A30
 FLAGS = (
     ("cg-from-perf-data", 0x220A3D8, 0x214658, 0x214698, 1),
     ("reorder-functions-use-hot-size", 0x220A4B8, 0x214128, 0x214160, 1),
@@ -53,7 +54,7 @@ SUPPORT = (
     *SORT_RANGES.values(), *SORT_SUPPORT.values(), *PLACEMENT_RANGES.values(), (STATS_RETURN, 0x382442),
     GRAPH_RANGES["normalize_arc_weight_and_offset"], (0x384AD0, 0x384BBC), (0x5509F0, 0x550A3E),
     (0x273FC0, 0x27402C), (0x282760, 0x2827B5), (0x384A70, 0x384AC4),
-    *(INLINE_RANGES[name] for name in ("move_built_call_graph", "finish_call_graph_storage", "release_graph_function_index",
+    *(INLINE_RANGES[name] for name in ("move_built_call_graph", "destroy_call_graph_nodes", "finish_call_graph_storage", "release_graph_function_index",
                                      "release_graph_arc_index", "release_graph_nodes")),
 )
 
@@ -82,6 +83,7 @@ class FunctionOrderPipelineProbe(InlineCallGraphProbe):
         super().__init__(image)
         map_ranges(self.machine, image, (RANGES["build_normalize_and_dispatch_function_order"],
                                         RANGES["build_graph_function_predicate"], *SUPPORT, (ZERO_MEMORY, ZERO_MEMORY + 1),
+                                        (MEMSET_THUNK, MEMSET_THUNK + 1),
                                         (FUNCTION_DISPATCH, FUNCTION_DISPATCH + 32)), UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
         map_ranges(self.machine, image, (*CONSTANTS, (PREDICATE_TABLE, PREDICATE_TABLE + 40)), UC_PROT_READ, reuse_pages=True)
         for page in {address & -0x1000 for _, address, _, _, _ in FLAGS} | {FUNCTION_MODE & -0x1000}:
@@ -92,8 +94,9 @@ class FunctionOrderPipelineProbe(InlineCallGraphProbe):
         self.machine.mem_map(TLS, 0x1000, UC_PROT_READ | UC_PROT_WRITE)
         self.machine.reg_write(UC_X86_REG_GS_BASE, TLS)
         self.put(TLS + 0x10, "Q", (self.stack_pointer & -0x1000) - 0x5000)
-        self.machine.mem_write(ZERO_MEMORY, b"\xc3")
-        for site, callback in ((ZERO_MEMORY, self.memset), (BUILD, self.record_options),
+        for site in (ZERO_MEMORY, MEMSET_THUNK):
+            self.machine.mem_write(site, b"\xc3")
+        for site, callback in ((ZERO_MEMORY, self.memset), (MEMSET_THUNK, self.memset), (BUILD, self.record_options),
                                (NORMALIZED, self.record_graph), (ASSIGNED, self.record_placement)):
             self.machine.hook_add(UC_HOOK_CODE, callback, begin=site, end=site)
 
@@ -254,7 +257,11 @@ def verify_placement(probe, writer, node_order, graph, rows, clusters, placement
         assert all(left == right or (math.isnan(left) and math.isnan(right)) for left, right in zip(actual, expected, strict=True)), (actual, expected)
     if expected_clusters is None:
         expected_clusters = hfsort_layout(graph).clusters
-    assert clusters == expected_clusters
+    assert len(clusters) == len(expected_clusters), (clusters, expected_clusters)
+    for actual, expected in zip(clusters, expected_clusters, strict=True):
+        assert (actual.functions, actual.samples, actual.size, actual.frozen) == (
+            expected.functions, expected.samples, expected.size, expected.frozen), (actual, expected)
+        assert actual.density == expected.density or (math.isnan(actual.density) and math.isnan(expected.density))
     keys = tuple(rows[index].address for index in node_order)
     assert placement == assign_function_indices(graph, expected_clusters, keys, rows)
     writer.cursor, writer.allocations = WRITER_HEAP, {}

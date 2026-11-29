@@ -65,17 +65,17 @@ def observe(path, image):
                 synthetic_inputs=["call graphs, decoded functions and option occurrences", "runtime allocation and power function"])
 
 
-class NativeCDSortProbe(CDSortHandoffProbe):
-    instruction_limit = 14_000_000
-
-    def __init__(self, image):
-        super().__init__(image)
-        services = ((POWER, self.power), (ALIGNED_ALLOCATE, self.allocate), (ALIGNED_FREE, self.release))
+class NativeCDSort:
+    def install_native_cdsort(self, image, *, supply_aligned_allocator):
+        services = [(POWER, self.power)]
+        if supply_aligned_allocator:
+            services.extend(((ALIGNED_ALLOCATE, self.allocate), (ALIGNED_FREE, self.release)))
         map_ranges(self.machine, image, (*RANGES.values(), *SUPPORT, *((site, site + 1) for site, _ in services)),
                    UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
         map_ranges(self.machine, image, READ_ONLY, UC_PROT_READ, reuse_pages=True)
         for page in {address & -0x1000 for address, _, _ in OPTIONS.values()}:
-            self.machine.mem_map(page, 0x1000, UC_PROT_READ | UC_PROT_WRITE)
+            if not any(start <= page <= end for start, end, _ in self.machine.mem_regions()):
+                self.machine.mem_map(page, 0x1000, UC_PROT_READ | UC_PROT_WRITE)
         for site, handler in services:
             self.machine.mem_write(site, b"\xc3")
             self.machine.hook_add(UC_HOOK_CODE, handler, begin=site, end=site)
@@ -84,7 +84,7 @@ class NativeCDSortProbe(CDSortHandoffProbe):
 
     def configure(self, overrides):
         self.merges, self.power_calls = 0, 0
-        self.actual_config, self.actual_order = None, None
+        self.actual_config, self.actual_order, self.solver_input = None, None, None
         for name, (occurrence, value, fmt) in OPTIONS.items():
             self.put(occurrence, "H", name in overrides)
             self.put(value, fmt, overrides.get(name, 0))
@@ -110,6 +110,14 @@ class NativeCDSortProbe(CDSortHandoffProbe):
         base, exponent = (struct.unpack("<d", (uc.reg_read(reg) & UNKNOWN_COUNT).to_bytes(8, "little"))[0]
                           for reg in (UC_X86_REG_XMM0, UC_X86_REG_XMM1))
         uc.reg_write(UC_X86_REG_XMM0, int.from_bytes(struct.pack("<d", math.pow(base, exponent)), "little"))
+
+
+class NativeCDSortProbe(NativeCDSort, CDSortHandoffProbe):
+    instruction_limit = 14_000_000
+
+    def __init__(self, image):
+        super().__init__(image)
+        self.install_native_cdsort(image, supply_aligned_allocator=True)
 
 
 class LLVMConfig(ctypes.Structure):

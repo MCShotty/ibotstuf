@@ -7058,10 +7058,28 @@ Across 256 runs the comparisons matched 24 Pettis–Hansen joins,
 both empty graphs and graphs with weighted calls from decoded blocks.
 [Alternate clustering receipt](../evidence/intel-1.0.10072.1125/function-order-cluster-modes.json)
 
+## Reconstruction 370 · Decoded graphs through CDSort
+
+The native reorder pass feeds its decoded call graph directly into
+CDSort. The wrapper raises 16 node counts to their incoming call totals
+across the test graphs. It summarizes the solver's permutation as one
+cluster, summing the raised counts and original sizes before assigning
+function indices. All 128 solver orders matched LLVM 19.1.7, including
+empty graphs and explicit cache controls. The original writer matched
+all 384 records.
+
+The CDSort replay exposed an unmapped graph-cleanup routine in the
+shared function-order harness. The harness now maps that routine and
+supplies both memset entry points. The default and alternate clustering,
+hot-size, and stale-profile audits reproduced their saved result digests.
+The restored checkpoint 368 reproduced 365 Intel receipts and eight
+historical chapter hashes.
+[CDSort pipeline receipt](../evidence/intel-1.0.10072.1125/function-order-cdsort.json)
+
 ## Rebuild order
 
-1. **Connect CDSort to decoded profiles.** Compare the original solver
-   inputs, cluster order and writer records from the reorder pass.
+1. **Verify function-order output files.** Follow assigned indices through
+   the optional function-name and linker-section lists.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

@@ -91,18 +91,34 @@ class GraphFunctionOrderProbe(FunctionOrderOptionsProbe):
         return functions, placement, tuple(clusters)
 
 
-class CDSortHandoffProbe(GraphFunctionOrderProbe):
-    def __init__(self, image):
-        super().__init__(image)
+class CDSortHandoff:
+    def install_cdsort_handoff(self, image, *, stub_solver):
         map_ranges(self.machine, image, (*RANGES.values(), *SUPPORT, (SOLVER, SOLVER + 1)),
                    UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
         map_ranges(self.machine, image, ((0x1754148, 0x1754150),), UC_PROT_READ, reuse_pages=True)
-        self.machine.mem_write(SOLVER, b"\xc3")
+        if stub_solver:
+            self.machine.mem_write(SOLVER, b"\xc3")
         self.machine.hook_add(UC_HOOK_CODE, self.solve, begin=SOLVER, end=SOLVER)
 
     def array(self, reference, stride, fmt):
         start, count = self.get(reference, "2Q")
         return tuple(self.get(start + stride * index, fmt) for index in range(count))
+
+    def record_inputs(self, uc):
+        assert self.solver_input is None
+        sizes, counts, calls, stack = (uc.reg_read(register) for register in
+                                      (UC_X86_REG_RDX, UC_X86_REG_R8, UC_X86_REG_R9, UC_X86_REG_RSP))
+        offsets, = self.get(stack + 0x28, "Q")
+        self.solver_input = CDSortInputs(tuple(row[0] for row in self.array(sizes, 8, "Q")),
+                                         tuple(row[0] for row in self.array(counts, 8, "Q")),
+                                         self.array(calls, 24, "3Q"),
+                                         tuple(row[0] for row in self.array(offsets, 8, "Q")))
+
+
+class CDSortHandoffProbe(CDSortHandoff, GraphFunctionOrderProbe):
+    def __init__(self, image):
+        super().__init__(image)
+        self.install_cdsort_handoff(image, stub_solver=True)
 
     def solve(self, uc, address, size, data):
         self.record_inputs(uc)
@@ -114,16 +130,6 @@ class CDSortHandoffProbe(GraphFunctionOrderProbe):
         end = pointer + 8 * len(order)
         self.put(result, "3Q", pointer, end, end)
         uc.reg_write(UC_X86_REG_RAX, result)
-
-    def record_inputs(self, uc):
-        assert self.solver_input is None
-        sizes, counts, calls, stack = (uc.reg_read(register) for register in
-                                      (UC_X86_REG_RDX, UC_X86_REG_R8, UC_X86_REG_R9, UC_X86_REG_RSP))
-        offsets, = self.get(stack + 0x28, "Q")
-        self.solver_input = CDSortInputs(tuple(row[0] for row in self.array(sizes, 8, "Q")),
-                                         tuple(row[0] for row in self.array(counts, 8, "Q")),
-                                         self.array(calls, 24, "3Q"),
-                                         tuple(row[0] for row in self.array(offsets, 8, "Q")))
 
     def project_and_place(self, rows, node_addresses, forced_order, requested_mode):
         self.order, self.solver_input = forced_order, None

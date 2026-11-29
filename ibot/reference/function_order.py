@@ -231,6 +231,13 @@ class FunctionCluster(NamedTuple):
     frozen: bool
 
 
+def cdsort_cluster(order: Sequence[int], inputs: CDSortInputs) -> FunctionCluster:
+    """Wrap the solver's function permutation using the raised call counts."""
+    sizes = sum(inputs.sizes[index] for index in order) & 0xFFFFFFFF
+    samples = sum(inputs.counts[index] for index in order) & UNKNOWN_COUNT
+    return FunctionCluster(tuple(order), samples, sizes, _density(samples, sizes), False)
+
+
 class FunctionMerge(NamedTuple):
     caller: int
     callee: int
