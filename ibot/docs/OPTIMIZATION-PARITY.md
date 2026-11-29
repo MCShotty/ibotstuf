@@ -6413,11 +6413,26 @@ entries and removed 18. Tests used synthetic image bytes and simulated
 page services, with execution ending at the native preflight boundary.
 [Queue preflight receipt](../evidence/intel-1.0.10072.1125/thunk-queue-preflight.json)
 
+## Reconstruction 331 · Translation image metadata loading
+
+Intel serializes the emitted bytes alongside a function address index,
+the function records, three 64-bit arrays, three relocation vectors and
+the 32-bit exception word offsets. The loader copies the byte vector,
+rebuilds the index, then replaces the other vectors in that order. It
+releases the previous index nodes and function names as it loads new rows.
+
+The native serializer, AGLF framing and loader agreed on all contents in
+18 replays with 54 function records and 84 relocation rows. The original
+relocator then used the loaded vectors directly. Its resulting buffers
+matched the offline model byte for byte. The replays used synthetic image
+bytes and simulated Cabinet services.
+[Translation image loading receipt](../evidence/intel-1.0.10072.1125/translation-image-loader.json)
+
 ## Rebuild order
 
-1. **Verify image metadata loading.** Trace the relocation and exception
-   vectors from AGLF into the original writer, then check static output
-   bytes against the native fixups.
+1. **Verify static image output.** Trace the original writer's selection
+   of image offsets and section size, then compare the layout, trampoline
+   and exception fixups on the resulting buffer.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
