@@ -6519,10 +6519,24 @@ readers supplied the expected metadata and relocation results. Their
 native destructor released each reader wrapper.
 [Metadata admission receipt](../evidence/intel-1.0.10072.1125/translation-metadata-admission.json)
 
+## Reconstruction 338 · Cache identity and reuse
+
+The original cache reader compares the identity kind, the complete
+identity bytes, the second header string and compression value 3 before
+reading the payload. The 20-byte form compares its first 16 bytes and
+its last word separately. The other form checks length before comparing
+bytes. Short reads and a short decompressor result prevent reuse.
+
+Among 61 controls, 18 passed the header comparison. Six also returned
+the complete payload and reached the native verifier, image loader and
+relocator. The audit used Intel's header and compressor code with file
+and Cabinet services simulated in the emulator.
+[Cache reuse receipt](../evidence/intel-1.0.10072.1125/translation-cache-reuse.json)
+
 ## Rebuild order
 
-1. **Verify native cache reuse.** Trace the header identity comparison and
-   its handoff to metadata verification and image loading.
+1. **Verify the module identity producer.** Trace the original PE identity
+   extraction and its fallback into cache reuse.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

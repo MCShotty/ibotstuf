@@ -1,0 +1,749 @@
+{
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "parse_compare_and_release_the_native_cache_header": {
+      "start_rva": 836340,
+      "end_rva": 836603,
+      "sha256": "a990c55ed9990c3f0548565f473c907e59d6f54121e7e2a80b4953b7f22f4898",
+      "instructions": 60
+    },
+    "read_and_decompress_an_eligible_cache_payload": {
+      "start_rva": 846340,
+      "end_rva": 846511,
+      "sha256": "28915e21d53baf8bf553fb8d0801562a3965a9fcfa079a3fa83cc3ee6e085c9e",
+      "instructions": 36
+    },
+    "read_cache_header_through_the_stream_vtable": {
+      "start_rva": 622720,
+      "end_rva": 623381,
+      "sha256": "f444fcf56f60fa43121ad3c0a733c56cef3a8f74ff6df9e61204f2b200765088",
+      "instructions": 148
+    },
+    "release_the_header_identity_and_strings": {
+      "start_rva": 624640,
+      "end_rva": 624839,
+      "sha256": "3178a039bba6585511a6f52d40ba4d810668da9c90ba98dd951df6e9d058b5f0",
+      "instructions": 53
+    },
+    "allocate_the_compressor_object_for_the_cached_payload": {
+      "start_rva": 275200,
+      "end_rva": 275309,
+      "sha256": "e8ada892cf8eae31b35dff019ce3dad368b9ccd756f5c15e826925d4774afc92",
+      "instructions": 26
+    },
+    "release_the_cached_payload_compressor": {
+      "start_rva": 342016,
+      "end_rva": 342075,
+      "sha256": "dd68854dab5ded25bf0cf2e4b6fbedb55494dac83edf8d6dd177685cbd38e44a",
+      "instructions": 18
+    },
+    "allocate_the_compressed_file_span": {
+      "start_rva": 790144,
+      "end_rva": 790213,
+      "sha256": "02ac92a19e2810139913ae6ea119422c10e960511e875b0e9b0a45426394cebc",
+      "instructions": 22
+    },
+    "release_the_compressed_file_span": {
+      "start_rva": 620720,
+      "end_rva": 620770,
+      "sha256": "ecd77cd19e9432a8d0ff50462fa051f2c4536a5660d9f87152ae8ac4e78f51a2",
+      "instructions": 17
+    }
+  },
+  "cases": [
+    {
+      "case": "match",
+      "identity_kind": 1,
+      "compared_string_length": 0,
+      "compression": 3,
+      "header_bytes": 200,
+      "compare_passed": true,
+      "reused": true,
+      "payload_reads": 1,
+      "cabinet_calls": 3,
+      "accepted": true,
+      "relocated_sha256": "af40fbfc07c87cd7989887b98b855880b9057e8e87d48090efd6102c2d25712b"
+    },
+    {
+      "case": "wrong_kind",
+      "identity_kind": 1,
+      "compared_string_length": 0,
+      "compression": 3,
+      "header_bytes": 200,
+      "compare_passed": false,
+      "reused": false,
+      "payload_reads": 0,
+      "cabinet_calls": 0
+    },
+    {
+      "case": "identity_prefix",
+      "identity_kind": 1,
+      "compared_string_length": 0,
+      "compression": 3,
+      "header_bytes": 200,
+      "compare_passed": false,
+      "reused": false,
+      "payload_reads": 0,
+      "cabinet_calls": 0
+    },
+    {
+      "case": "identity_tail",
+      "identity_kind": 1,
+      "compared_string_length": 0,
+      "compression": 3,
+      "header_bytes": 200,
+      "compare_passed": false,
+      "reused": false,
+      "payload_reads": 0,
+      "cabinet_calls": 0
+    },
+    {
+      "case": "different_string_length",
+      "identity_kind": 1,
+      "compared_string_length": 0,
+      "compression": 3,
+      "header_bytes": 200,
+      "compare_passed": false,
+      "reused": false,
+      "payload_reads": 0,
+      "cabinet_calls": 0
+    },
+    {
+      "case": "compression_low_word",
+      "identity_kind": 1,
+      "compared_string_length": 0,
+      "compression": 2,
+      "header_bytes": 200,
+      "compare_passed": false,
+      "reused": false,
+      "payload_reads": 0,
+      "cabinet_calls": 0
+    },
+    {
+      "case": "compression_high_word",
+      "identity_kind": 1,
+      "compared_string_length": 0,
+      "compression": 4294967299,
+      "header_bytes": 200,
+      "compare_passed": false,
+      "reused": false,
+      "payload_reads": 0,
+      "cabinet_calls": 0
+    },
+    {
+      "case": "short_payload_read",
+      "identity_kind": 1,
+      "compared_string_length": 0,
+      "compression": 3,
+      "header_bytes": 200,
+      "compare_passed": true,
+      "reused": false,
+      "payload_reads": 1,
+      "cabinet_calls": 0
+    },
+    {
+      "case": "short_decompression",
+      "identity_kind": 1,
+      "compared_string_length": 0,
+      "compression": 3,
+      "header_bytes": 200,
+      "compare_passed": true,
+      "reused": false,
+      "payload_reads": 1,
+      "cabinet_calls": 3
+    },
+    {
+      "case": "match",
+      "identity_kind": 1,
+      "compared_string_length": 15,
+      "compression": 3,
+      "header_bytes": 216,
+      "compare_passed": true,
+      "reused": true,
+      "payload_reads": 1,
+      "cabinet_calls": 3,
+      "accepted": true,
+      "relocated_sha256": "af40fbfc07c87cd7989887b98b855880b9057e8e87d48090efd6102c2d25712b"
+    },
+    {
+      "case": "wrong_kind",
+      "identity_kind": 1,
+      "compared_string_length": 15,
+      "compression": 3,
+      "header_bytes": 216,
+      "compare_passed": false,
+      "reused": false,
+      "payload_reads": 0,
+      "cabinet_calls": 0
+    },
+    {
+      "case": "identity_prefix",
+      "identity_kind": 1,
+      "compared_string_length": 15,
+      "compression": 3,
+      "header_bytes": 216,
+      "compare_passed": false,
+      "reused": false,
+      "payload_reads": 0,
+      "cabinet_calls": 0
+    },
+    {
+      "case": "identity_tail",
+      "identity_kind": 1,
+      "compared_string_length": 15,
+      "compression": 3,
+      "header_bytes": 216,
+      "compare_passed": false,
+      "reused": false,
+      "payload_reads": 0,
+      "cabinet_calls": 0
+    },
+    {
+      "case": "different_string_length",
+      "identity_kind": 1,
+      "compared_string_length": 15,
+      "compression": 3,
+      "header_bytes": 216,
+      "compare_passed": false,
+      "reused": false,
+      "payload_reads": 0,
+      "cabinet_calls": 0
+    },
+    {
+      "case": "compression_low_word",
+      "identity_kind": 1,
+      "compared_string_length": 15,
+      "compression": 2,
+      "header_bytes": 216,
+      "compare_passed": false,
+      "reused": false,
+      "payload_reads": 0,
+      "cabinet_calls": 0
+    },
+    {
+      "case": "compression_high_word",
+      "identity_kind": 1,
+      "compared_string_length": 15,
+      "compression": 4294967299,
+      "header_bytes": 216,
+      "compare_passed": false,
+      "reused": false,
+      "payload_reads": 0,
+      "cabinet_calls": 0
+    },
+    {
+      "case": "short_payload_read",
+      "identity_kind": 1,
+      "compared_string_length": 15,
+      "compression": 3,
+      "header_bytes": 216,
+      "compare_passed": true,
+      "reused": false,
+      "payload_reads": 1,
+      "cabinet_calls": 0
+    },
+    {
+      "case": "short_decompression",
+      "identity_kind": 1,
+      "compared_string_length": 15,
+      "compression": 3,
+      "header_bytes": 216,
+      "compare_passed": true,
+      "reused": false,
+      "payload_reads": 1,
+      "cabinet_calls": 3
+    },
+    {
+      "case": "different_string_bytes",
+      "identity_kind": 1,
+      "compared_string_length": 15,
+      "compression": 3,
+      "header_bytes": 216,
+      "compare_passed": false,
+      "reused": false,
+      "payload_reads": 0,
+      "cabinet_calls": 0
+    },
+    {
+      "case": "match",
+      "identity_kind": 1,
+      "compared_string_length": 16,
+      "compression": 3,
+      "header_bytes": 216,
+      "compare_passed": true,
+      "reused": true,
+      "payload_reads": 1,
+      "cabinet_calls": 3,
+      "accepted": true,
+      "relocated_sha256": "af40fbfc07c87cd7989887b98b855880b9057e8e87d48090efd6102c2d25712b"
+    },
+    {
+      "case": "wrong_kind",
+      "identity_kind": 1,
+      "compared_string_length": 16,
+      "compression": 3,
+      "header_bytes": 216,
+      "compare_passed": false,
+      "reused": false,
+      "payload_reads": 0,
+      "cabinet_calls": 0
+    },
+    {
+      "case": "identity_prefix",
+      "identity_kind": 1,
+      "compared_string_length": 16,
+      "compression": 3,
+      "header_bytes": 216,
+      "compare_passed": false,
+      "reused": false,
+      "payload_reads": 0,
+      "cabinet_calls": 0
+    },
+    {
+      "case": "identity_tail",
+      "identity_kind": 1,
+      "compared_string_length": 16,
+      "compression": 3,
+      "header_bytes": 216,
+      "compare_passed": false,
+      "reused": false,
+      "payload_reads": 0,
+      "cabinet_calls": 0
+    },
+    {
+      "case": "different_string_length",
+      "identity_kind": 1,
+      "compared_string_length": 16,
+      "compression": 3,
+      "header_bytes": 216,
+      "compare_passed": false,
+      "reused": false,
+      "payload_reads": 0,
+      "cabinet_calls": 0
+    },
+    {
+      "case": "compression_low_word",
+      "identity_kind": 1,
+      "compared_string_length": 16,
+      "compression": 2,
+      "header_bytes": 216,
+      "compare_passed": false,
+      "reused": false,
+      "payload_reads": 0,
+      "cabinet_calls": 0
+    },
+    {
+      "case": "compression_high_word",
+      "identity_kind": 1,
+      "compared_string_length": 16,
+      "compression": 4294967299,
+      "header_bytes": 216,
+      "compare_passed": false,
+      "reused": false,
+      "payload_reads": 0,
+      "cabinet_calls": 0
+    },
+    {
+      "case": "short_payload_read",
+      "identity_kind": 1,
+      "compared_string_length": 16,
+      "compression": 3,
+      "header_bytes": 216,
+      "compare_passed": true,
+      "reused": false,
+      "payload_reads": 1,
+      "cabinet_calls": 0
+    },
+    {
+      "case": "short_decompression",
+      "identity_kind": 1,
+      "compared_string_length": 16,
+      "compression": 3,
+      "header_bytes": 216,
+      "compare_passed": true,
+      "reused": false,
+      "payload_reads": 1,
+      "cabinet_calls": 3
+    },
+    {
+      "case": "different_string_bytes",
+      "identity_kind": 1,
+      "compared_string_length": 16,
+      "compression": 3,
+      "header_bytes": 216,
+      "compare_passed": false,
+      "reused": false,
+      "payload_reads": 0,
+      "cabinet_calls": 0
+    },
+    {
+      "case": "match",
+      "identity_kind": 2,
+      "compared_string_length": 0,
+      "compression": 3,
+      "header_bytes": 232,
+      "compare_passed": true,
+      "reused": true,
+      "payload_reads": 1,
+      "cabinet_calls": 3,
+      "accepted": true,
+      "relocated_sha256": "af40fbfc07c87cd7989887b98b855880b9057e8e87d48090efd6102c2d25712b"
+    },
+    {
+      "case": "wrong_kind",
+      "identity_kind": 2,
+      "compared_string_length": 0,
+      "compression": 3,
+      "header_bytes": 232,
+      "compare_passed": false,
+      "reused": false,
+      "payload_reads": 0,
+      "cabinet_calls": 0
+    },
+    {
+      "case": "identity_prefix",
+      "identity_kind": 2,
+      "compared_string_length": 0,
+      "compression": 3,
+      "header_bytes": 232,
+      "compare_passed": false,
+      "reused": false,
+      "payload_reads": 0,
+      "cabinet_calls": 0
+    },
+    {
+      "case": "identity_tail",
+      "identity_kind": 2,
+      "compared_string_length": 0,
+      "compression": 3,
+      "header_bytes": 232,
+      "compare_passed": false,
+      "reused": false,
+      "payload_reads": 0,
+      "cabinet_calls": 0
+    },
+    {
+      "case": "different_string_length",
+      "identity_kind": 2,
+      "compared_string_length": 0,
+      "compression": 3,
+      "header_bytes": 232,
+      "compare_passed": false,
+      "reused": false,
+      "payload_reads": 0,
+      "cabinet_calls": 0
+    },
+    {
+      "case": "compression_low_word",
+      "identity_kind": 2,
+      "compared_string_length": 0,
+      "compression": 2,
+      "header_bytes": 232,
+      "compare_passed": false,
+      "reused": false,
+      "payload_reads": 0,
+      "cabinet_calls": 0
+    },
+    {
+      "case": "compression_high_word",
+      "identity_kind": 2,
+      "compared_string_length": 0,
+      "compression": 4294967299,
+      "header_bytes": 232,
+      "compare_passed": false,
+      "reused": false,
+      "payload_reads": 0,
+      "cabinet_calls": 0
+    },
+    {
+      "case": "short_payload_read",
+      "identity_kind": 2,
+      "compared_string_length": 0,
+      "compression": 3,
+      "header_bytes": 232,
+      "compare_passed": true,
+      "reused": false,
+      "payload_reads": 1,
+      "cabinet_calls": 0
+    },
+    {
+      "case": "short_decompression",
+      "identity_kind": 2,
+      "compared_string_length": 0,
+      "compression": 3,
+      "header_bytes": 232,
+      "compare_passed": true,
+      "reused": false,
+      "payload_reads": 1,
+      "cabinet_calls": 3
+    },
+    {
+      "case": "identity_length",
+      "identity_kind": 2,
+      "compared_string_length": 0,
+      "compression": 3,
+      "header_bytes": 232,
+      "compare_passed": false,
+      "reused": false,
+      "payload_reads": 0,
+      "cabinet_calls": 0
+    },
+    {
+      "case": "match",
+      "identity_kind": 2,
+      "compared_string_length": 15,
+      "compression": 3,
+      "header_bytes": 248,
+      "compare_passed": true,
+      "reused": true,
+      "payload_reads": 1,
+      "cabinet_calls": 3,
+      "accepted": true,
+      "relocated_sha256": "af40fbfc07c87cd7989887b98b855880b9057e8e87d48090efd6102c2d25712b"
+    },
+    {
+      "case": "wrong_kind",
+      "identity_kind": 2,
+      "compared_string_length": 15,
+      "compression": 3,
+      "header_bytes": 248,
+      "compare_passed": false,
+      "reused": false,
+      "payload_reads": 0,
+      "cabinet_calls": 0
+    },
+    {
+      "case": "identity_prefix",
+      "identity_kind": 2,
+      "compared_string_length": 15,
+      "compression": 3,
+      "header_bytes": 248,
+      "compare_passed": false,
+      "reused": false,
+      "payload_reads": 0,
+      "cabinet_calls": 0
+    },
+    {
+      "case": "identity_tail",
+      "identity_kind": 2,
+      "compared_string_length": 15,
+      "compression": 3,
+      "header_bytes": 248,
+      "compare_passed": false,
+      "reused": false,
+      "payload_reads": 0,
+      "cabinet_calls": 0
+    },
+    {
+      "case": "different_string_length",
+      "identity_kind": 2,
+      "compared_string_length": 15,
+      "compression": 3,
+      "header_bytes": 248,
+      "compare_passed": false,
+      "reused": false,
+      "payload_reads": 0,
+      "cabinet_calls": 0
+    },
+    {
+      "case": "compression_low_word",
+      "identity_kind": 2,
+      "compared_string_length": 15,
+      "compression": 2,
+      "header_bytes": 248,
+      "compare_passed": false,
+      "reused": false,
+      "payload_reads": 0,
+      "cabinet_calls": 0
+    },
+    {
+      "case": "compression_high_word",
+      "identity_kind": 2,
+      "compared_string_length": 15,
+      "compression": 4294967299,
+      "header_bytes": 248,
+      "compare_passed": false,
+      "reused": false,
+      "payload_reads": 0,
+      "cabinet_calls": 0
+    },
+    {
+      "case": "short_payload_read",
+      "identity_kind": 2,
+      "compared_string_length": 15,
+      "compression": 3,
+      "header_bytes": 248,
+      "compare_passed": true,
+      "reused": false,
+      "payload_reads": 1,
+      "cabinet_calls": 0
+    },
+    {
+      "case": "short_decompression",
+      "identity_kind": 2,
+      "compared_string_length": 15,
+      "compression": 3,
+      "header_bytes": 248,
+      "compare_passed": true,
+      "reused": false,
+      "payload_reads": 1,
+      "cabinet_calls": 3
+    },
+    {
+      "case": "different_string_bytes",
+      "identity_kind": 2,
+      "compared_string_length": 15,
+      "compression": 3,
+      "header_bytes": 248,
+      "compare_passed": false,
+      "reused": false,
+      "payload_reads": 0,
+      "cabinet_calls": 0
+    },
+    {
+      "case": "identity_length",
+      "identity_kind": 2,
+      "compared_string_length": 15,
+      "compression": 3,
+      "header_bytes": 248,
+      "compare_passed": false,
+      "reused": false,
+      "payload_reads": 0,
+      "cabinet_calls": 0
+    },
+    {
+      "case": "match",
+      "identity_kind": 2,
+      "compared_string_length": 16,
+      "compression": 3,
+      "header_bytes": 248,
+      "compare_passed": true,
+      "reused": true,
+      "payload_reads": 1,
+      "cabinet_calls": 3,
+      "accepted": true,
+      "relocated_sha256": "af40fbfc07c87cd7989887b98b855880b9057e8e87d48090efd6102c2d25712b"
+    },
+    {
+      "case": "wrong_kind",
+      "identity_kind": 2,
+      "compared_string_length": 16,
+      "compression": 3,
+      "header_bytes": 248,
+      "compare_passed": false,
+      "reused": false,
+      "payload_reads": 0,
+      "cabinet_calls": 0
+    },
+    {
+      "case": "identity_prefix",
+      "identity_kind": 2,
+      "compared_string_length": 16,
+      "compression": 3,
+      "header_bytes": 248,
+      "compare_passed": false,
+      "reused": false,
+      "payload_reads": 0,
+      "cabinet_calls": 0
+    },
+    {
+      "case": "identity_tail",
+      "identity_kind": 2,
+      "compared_string_length": 16,
+      "compression": 3,
+      "header_bytes": 248,
+      "compare_passed": false,
+      "reused": false,
+      "payload_reads": 0,
+      "cabinet_calls": 0
+    },
+    {
+      "case": "different_string_length",
+      "identity_kind": 2,
+      "compared_string_length": 16,
+      "compression": 3,
+      "header_bytes": 248,
+      "compare_passed": false,
+      "reused": false,
+      "payload_reads": 0,
+      "cabinet_calls": 0
+    },
+    {
+      "case": "compression_low_word",
+      "identity_kind": 2,
+      "compared_string_length": 16,
+      "compression": 2,
+      "header_bytes": 248,
+      "compare_passed": false,
+      "reused": false,
+      "payload_reads": 0,
+      "cabinet_calls": 0
+    },
+    {
+      "case": "compression_high_word",
+      "identity_kind": 2,
+      "compared_string_length": 16,
+      "compression": 4294967299,
+      "header_bytes": 248,
+      "compare_passed": false,
+      "reused": false,
+      "payload_reads": 0,
+      "cabinet_calls": 0
+    },
+    {
+      "case": "short_payload_read",
+      "identity_kind": 2,
+      "compared_string_length": 16,
+      "compression": 3,
+      "header_bytes": 248,
+      "compare_passed": true,
+      "reused": false,
+      "payload_reads": 1,
+      "cabinet_calls": 0
+    },
+    {
+      "case": "short_decompression",
+      "identity_kind": 2,
+      "compared_string_length": 16,
+      "compression": 3,
+      "header_bytes": 248,
+      "compare_passed": true,
+      "reused": false,
+      "payload_reads": 1,
+      "cabinet_calls": 3
+    },
+    {
+      "case": "different_string_bytes",
+      "identity_kind": 2,
+      "compared_string_length": 16,
+      "compression": 3,
+      "header_bytes": 248,
+      "compare_passed": false,
+      "reused": false,
+      "payload_reads": 0,
+      "cabinet_calls": 0
+    },
+    {
+      "case": "identity_length",
+      "identity_kind": 2,
+      "compared_string_length": 16,
+      "compression": 3,
+      "header_bytes": 248,
+      "compare_passed": false,
+      "reused": false,
+      "payload_reads": 0,
+      "cabinet_calls": 0
+    }
+  ],
+  "comparison": {
+    "files": 61,
+    "matching_headers": 18,
+    "reused": 6,
+    "payload_reads": 18
+  },
+  "fixtures": [
+    "native AGLF file bytes and controlled module identities and strings",
+    "simulated file and Cabinet services",
+    "native deserializer, metadata verifier and image loader"
+  ]
+}
