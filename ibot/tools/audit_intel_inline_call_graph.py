@@ -102,7 +102,7 @@ class InlineCallGraphProbe(InlinePipelineProbe):
         self.put(self.context + 0xB0, "2Q", tree, len(addresses))
 
     def graph_for_program(self, layout, counts, *, all_fragments, weighted, omit_self_calls, profiled):
-        output = self.prepare_graph_program(layout, counts, profiled)
+        output, _ = self.prepare_graph_program(layout, counts, profiled)
         self.create_call_graph(output, all_fragments=all_fragments, weighted=weighted, omit_self_calls=omit_self_calls)
         return self.read_graph(output)
 
@@ -150,7 +150,7 @@ class InlineCallGraphProbe(InlinePipelineProbe):
                 self.put(block + 0x98, "Q", counts[j] if i == 0 else UNKNOWN_COUNT)
                 self.put(block + 0xBC, "I", int(i == 0 and j == 1))
                 self.write_block_code(block, code, 0)
-        return pass_state + 0x40
+        return pass_state + 0x40, symbols
 
     def read_graph(self, graph):
         ordered, end = self.get(graph + 0x98, "2Q")

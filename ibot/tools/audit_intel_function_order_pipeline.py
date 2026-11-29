@@ -19,7 +19,7 @@ from unicorn.x86_const import (
 from ibot.reference.control_flow import UNKNOWN_COUNT
 from ibot.reference.function_order import (
     CallArc, CallGraph, CallSample, FunctionCluster, FunctionNode, FunctionPlacement, ProfiledFunction, assign_function_indices,
-    function_emission_order, hfsort_layout, measure_call_graph_block, normalize_call_graph,
+    function_emission_order, hfsort_layout, measure_call_graph_block, normalize_call_graph, use_saved_function_calls,
 )
 from .audit_intel_function_emission_order import ORIGINAL_BASE, FunctionEmissionOrderProbe
 from .audit_intel_function_order_options import FUNCTION_WORKER
@@ -141,7 +141,7 @@ class FunctionOrderPipelineProbe(InlineCallGraphProbe):
         return self.order_prepared(rows, (1, 1, 0, weighted, omit_self_calls))
 
     def prepare_order(self, layout, counts, rows, states, profiled):
-        self.prepare_graph_program(layout, counts, profiled, addresses=ADDRESSES)
+        _, symbols = self.prepare_graph_program(layout, counts, profiled, addresses=ADDRESSES)
         self.pass_state = self.reserve(0xD0)
         assert self.call(CONSTRUCT, ((UC_X86_REG_RCX, self.pass_state + 0x10),), count=10_000) == self.pass_state + 0x10
         for function, row, state in zip(self.functions, rows, states, strict=True):
@@ -149,6 +149,7 @@ class FunctionOrderPipelineProbe(InlineCallGraphProbe):
             self.put(function + 0x2B, "B", state)
             self.put(function + 0x290, "I", INVALID_INDEX if row.index is None else row.index)
             self.put(function + 0x1A8, "Qf", UNKNOWN_COUNT if row.count is None else row.count, row.profile_quality)
+        return symbols
 
     def order_prepared(self, rows, graph_options):
         for (_, address, _, _, _), value in zip(FLAGS, graph_options, strict=True):
@@ -174,7 +175,8 @@ class FunctionOrderPipelineProbe(InlineCallGraphProbe):
 
 
 def expected_graph(layout, counts, rows, states, profiled, weighted, omit_self_calls, *,
-                   has_multiple_fragments=False, use_hot_size=True, use_split_hot_size=False):
+                   has_multiple_fragments=False, use_hot_size=True, use_split_hot_size=False,
+                   use_perf_data=True, saved_calls=()):
     included = {i for i, (row, state) in enumerate(zip(rows, states, strict=True)) if row.count is not None and state == 2}
     node_order, calls = [], []
 
@@ -192,7 +194,12 @@ def expected_graph(layout, counts, rows, states, profiled, weighted, omit_self_c
                                               has_multiple_fragments=has_multiple_fragments,
                                               use_split_hot_size=use_split_hot_size)
                      for fragment, count in zip(fragments, counts, strict=True))
-    if 0 in included:
+    function_size = sum(size for size, use in zip(block_sizes, measured, strict=True) if use)
+    if 0 in included and use_saved_function_calls(rows[0].profile_quality, bool(saved_calls), use_perf_data):
+        add_node(0)
+        for target, offset, count, _ in saved_calls:
+            add_call(0, target, count, min(offset, function_size))
+    elif 0 in included:
         add_node(0)
         position = 0
         for block in layout:
@@ -210,7 +217,7 @@ def expected_graph(layout, counts, rows, states, profiled, weighted, omit_self_c
         add_call(1, 1, UNKNOWN_COUNT, 0)
     if 2 in included:
         add_node(2)
-    sizes = (sum(size for size, use in zip(block_sizes, measured, strict=True) if use), 6, 1)
+    sizes = (function_size, 6, 1)
     nodes = tuple(FunctionNode(sizes[index], rows[index].count) for index in node_order)
     return tuple(node_order), normalize_call_graph(nodes, calls)
 

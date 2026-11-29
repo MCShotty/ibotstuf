@@ -98,6 +98,11 @@ def measure_call_graph_block(fragment: int, count: int, *, use_hot_size: bool, h
     return count not in (0, UNKNOWN_COUNT)
 
 
+def use_saved_function_calls(quality: float, has_saved_calls: bool, enabled: bool) -> bool:
+    """Select the saved call records for an admitted function with stale profile data."""
+    return enabled and has_saved_calls and quality != 1.0
+
+
 def _median_partition(rows: list[_T], first: int, last: int, before: Callable[[_T, _T], bool]) -> tuple[int, int]:
     def median(a: int, b: int, c: int) -> None:
         if before(rows[b], rows[a]):

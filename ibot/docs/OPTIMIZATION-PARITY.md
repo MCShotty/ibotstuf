@@ -7030,10 +7030,25 @@ Four functions reached clustering with size zero. The native index
 assignment and all 576 writer records matched.
 [Function hot-size receipt](../evidence/intel-1.0.10072.1125/function-order-hot-size.json)
 
+## Reconstruction 368 · Saved calls from stale profiles
+
+With `cg-from-perf-data` enabled, Intel uses saved call records for an
+admitted function when its profile quality differs from 1.0 and its
+record list is nonempty. It resolves each target symbol, applies the
+same function admission and recursion checks, and caps the recorded
+callsite offset at the source function's measured size.
+
+The replay covered 576 graphs with known, zero, and missing source
+counts. It matched 64 saved-profile selections, 224 accepted call
+records and 112 offset clamps. The native HFSort, shared assignment
+and writer reproduced all 1,728 output records. The restored
+checkpoint 366 reproduced 363 Intel receipts and eight chapter hashes.
+[Stale-profile calls receipt](../evidence/intel-1.0.10072.1125/function-order-stale-calls.json)
+
 ## Rebuild order
 
-1. **Check stale-profile calls.** Follow the profile-record fallback,
-   its offset clamp, and its results through the reorder pass.
+1. **Connect the alternate graph orders.** Run Pettis–Hansen, random,
+   and CDSort on the graphs built and normalized by the reorder pass.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
