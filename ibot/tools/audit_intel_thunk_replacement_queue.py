@@ -105,7 +105,7 @@ class ReplacementQueueProbe(ThunkLayoutProbe):
                                  if entries else (head, head))
         return entries
 
-    def enqueue(self, rows, target, registry, entries, initial, wait_count):
+    def prepare_queue(self, registry, initial, wait_count):
         self.stream, = self.get(registry + 0x60, "Q")
         head = self.reserve(0x40)
         self.put(head, "3QH", head, head, head, 0x101)
@@ -123,6 +123,9 @@ class ReplacementQueueProbe(ThunkLayoutProbe):
 
         self.waits_remaining = wait_count
         self.put(self.stream + 0xC0, "B", int(bool(wait_count)))
+
+    def enqueue(self, rows, target, registry, entries, initial, wait_count):
+        self.prepare_queue(registry, initial, wait_count)
         before = set(self.allocations)
         outcomes = self.replay_thunks(rows, target, registry, entries, {}, write_ok=True)
         actual = self.queue_rows()

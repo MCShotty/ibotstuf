@@ -6478,11 +6478,25 @@ start RVAs in the small sort, large tables, and the disabled option. The
 full private PE buffers matched the expected fields and row contents.
 [Static exception directory receipt](../evidence/intel-1.0.10072.1125/static-exception-directory.json)
 
+## Reconstruction 335 · Callsite relocation consumption
+
+The original writer reads the third relocation vector after loading the
+AGLF payload. For each callsite it computes the new displacement, saves
+the old four-byte operand, and submits a four-byte replacement. An exact
+duplicate keeps the first queued payload while the saved-word vector
+still records the later submission. When the signed displacement is out
+of range, this consumer records a diagnostic and submits the low 32 bits.
+
+Seventeen replays used native producer rows and signed-boundary controls.
+They checked 76 submissions, 18 duplicate entries, two range diagnostics,
+the saved operands and the queue's allocations in the emulator.
+[Callsite queue receipt](../evidence/intel-1.0.10072.1125/callsite-relocation-queue.json)
+
 ## Rebuild order
 
 1. **Verify final static control-flow edits.** Follow the original writer
-   from the emitted sections to its final branch updates on private PE
-   buffers.
+   when it converts the queued callsite and entry updates into PE raw
+   offsets and applies them to its private output buffer.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
