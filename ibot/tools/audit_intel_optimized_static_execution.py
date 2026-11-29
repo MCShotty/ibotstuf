@@ -38,10 +38,11 @@ def original_program(prefix):
     return caller.ljust(CALLEE_OFFSET, b"\x90") + CALLEE, len(caller)
 
 
-def execute(code, address, *, zero_flag, accumulator, argument, entry_offset=0):
+def execute(code, address, *, zero_flag, accumulator, argument, entry_offset=0, additional_sections=()):
     vm = Uc(UC_ARCH_X86, UC_MODE_64)
-    vm.mem_map(address, align(len(code), 0x1000), UC_PROT_READ | UC_PROT_EXEC)
-    vm.mem_write(address, code)
+    for base, data in ((address, code), *additional_sections):
+        vm.mem_map(base, align(len(data), 0x1000), UC_PROT_READ | UC_PROT_EXEC)
+        vm.mem_write(base, data)
     vm.mem_map(STACK, 0x1000, UC_PROT_READ | UC_PROT_WRITE)
     stack_pointer = STACK + 0xFE8
     flags = 2 | (int(zero_flag) << 6)
@@ -79,13 +80,13 @@ def source_image(baseline, number, section_alignment, file_alignment, *, entry_o
 
 
 def write_and_read(probe, body, layout, baseline, extents, number, section_alignment, file_alignment, *,
-                   entry_offset=0, source_layout=None):
+                   entry_offset=0, source_layout=None, original_fixups=()):
     if source_layout is None:
         source_layout = source_image(baseline, number, section_alignment, file_alignment, entry_offset=entry_offset)
     source, rva, raw, overlay = source_layout
     extents = tuple((section_alignment + start, section_alignment + end) for start, end in extents)
     assert probe.size_check(extents, len(body))["accepted"]
-    result = probe.write_image(source, body, rva, raw, file_alignment, section_alignment, False, fixups=(layout, ()))
+    result = probe.write_image(source, body, rva, raw, file_alignment, section_alignment, False, fixups=(layout, original_fixups))
     assert result["status"] == "appended"
     cells, = probe.get(FRAME - 0x10, "Q")
     address, length = probe.get(cells, "QI")

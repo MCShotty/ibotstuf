@@ -7290,11 +7290,28 @@ primary extents at each of the two load bases. All 768 execution pairs
 matched. The source records describe frameless synthetic functions.
 [Chained discovery receipt](../evidence/intel-1.0.10072.1125/chained-function-discovery.json)
 
+## Reconstruction 385 · Translated calls to excluded source functions
+
+Decoded blocks and branch records drove Intel's profile filter and
+function removal. At the default threshold of 20, the sample helper
+was excluded at 20 and retained at 21. A function address list could
+exclude it at either count. The native removal pass then released each
+excluded graph and supplied the surviving index.
+
+Intel's layout routine resolves source symbols through its name index.
+The writer then uses symbol-map membership to select the original-base
+or translated-base relocation. The harness now seeds the source name
+index, which the first mixed-image replay lacked. Across 120 controls,
+Intel emitted 80 images and 64 calls into the original PE section.
+All 384 execution pairs matched at the two load bases. The replays
+supplied function-order indices and the assembler symbol definitions.
+[Admission and execution receipt](../evidence/intel-1.0.10072.1125/function-admission-execution.json)
+
 ## Rebuild order
 
-1. **Connect native function admission to translation.** Feed the
-   decoded CFG into the original profile filter and follow calls from
-   an emitted function to a source function excluded by that filter.
+1. **Connect admission to the inliner.** Follow call sites through the
+   original inliner with the admitted function index and through native
+   relocation when a callee remains in the source section.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

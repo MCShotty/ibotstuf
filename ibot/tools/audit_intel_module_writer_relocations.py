@@ -22,6 +22,7 @@ from .audit_intel_function_data_emission import FIRST_SYMBOL_MAP, LAYOUT_BASE, R
 from .audit_intel_function_emission_order import CONTROLLER, ORIGINAL_BASE, WRITER
 from .audit_intel_icp_builders import EXPRESSION
 from .audit_intel_icp_call_candidates import HEAP
+from .audit_intel_icp_index_handoff import HASH_NAME
 from .audit_intel_icp_index_vector import IMMEDIATE, SYMBOL
 from .audit_intel_icp_method_pairing import NODE_SIZE, put_address_tree
 from .audit_intel_icp_profile_attachment import FRAME
@@ -41,6 +42,7 @@ class FunctionImage(NamedTuple):
     positions: dict
     branch_changes: int
     padding_jumps: int
+    original_fixups: tuple = ()
 
 
 class ModuleRelocationWriter(NativeBranchResolver, NativeBranchLayout, ModuleByteWriterProbe):
@@ -51,14 +53,19 @@ class ModuleRelocationWriter(NativeBranchResolver, NativeBranchLayout, ModuleByt
         self.install_branch_layout(image, CONTROLLER, BINARY_CONTEXT, extra_opcodes=(call_opcode,))
         self.install_branch_resolver(image, CONTROLLER)
 
-    def stage_fixups(self, layout, records, transfers):
+    def stage_fixups(self, layout, records, transfers, original_targets, original_base):
         blocks, descriptors, labels = records
         by_label = dict(zip(layout, labels, strict=True))
+        targets = by_label.copy()
+        for key in original_targets:
+            assert key not in targets
+            targets[key] = self.reserve(0x30) + 8
         index = self.get(CONTROLLER + 0x358, "Q")[0]
         codes = self.read_tree(index)
         ordered = []
         self.coordinates, self.changes, self.iterations = {}, [], 0
         self.put(CONTROLLER + 0x220, "Q", BINARY_CONTEXT)
+        self.put(BINARY_CONTEXT + 0x2C0, "Q4I", 0, 0, 0, 0, 0x10)
         self.put(MC_CONTEXT + 0xE8, "2Q", EXPRESSIONS, EXPRESSIONS + 0x1000)
         self.put(FRAGMENT + 0x10, "Q", 0)
         self.machine.mem_write(WRITER + 0xD8, bytes(0x30))
@@ -73,7 +80,7 @@ class ModuleRelocationWriter(NativeBranchResolver, NativeBranchLayout, ModuleByt
                 if source != key:
                     continue
                 instruction = vector + 32 * ordinal
-                raw, descriptor = self.prepare_relative_instruction(opcode, by_label[target], data, fixup.offset,
+                raw, descriptor = self.prepare_relative_instruction(opcode, targets[target], data, fixup.offset,
                                                                      fixup.kind, fixup.addend, condition=condition)
                 self.machine.mem_write(instruction, bytes(self.machine.mem_read(raw, 32)))
                 assert instruction in codes
@@ -87,6 +94,8 @@ class ModuleRelocationWriter(NativeBranchResolver, NativeBranchLayout, ModuleByt
                 self.put(descriptors[block] + 0x20, "2Q", head, len(group))
         for label in labels:
             self.put(label, "Q", FRAGMENT)
+        if original_targets:
+            self.seed_original_symbols(targets, original_targets, original_base)
         put_address_tree(self, index, codes.items())
         assert len(ordered) == len(transfers)
         queue = self.reserve(8 * len(ordered))
@@ -94,29 +103,66 @@ class ModuleRelocationWriter(NativeBranchResolver, NativeBranchLayout, ModuleByt
         self.put(CONTROLLER + 0x300, "3Q", queue, queue + 8 * len(ordered), queue + 8 * len(ordered))
         return queue
 
-    def resolve_written_fixups(self, queue, expected):
+    def seed_original_symbols(self, targets, original_rvas, original_base):
+        capacity = 1 << (2 * len(original_rvas)).bit_length()
+        table = self.reserve(8 * (capacity + 1) + 4 * capacity)
+        hashes = table + 8 * (capacity + 1)
+        query = self.reserve(16)
+        self.put(BINARY_CONTEXT + 0x2C0, "Q4I", table, capacity, len(original_rvas), 0, 0x10)
+        self.put(table + 8 * capacity, "Q", 2)
+        for key, rva in original_rvas.items():
+            symbol, address = targets[key], original_base + rva
+            name = f"source_{rva:x}".encode("ascii")
+            label, entry, data = (self.reserve(size) for size in (0x19 + len(name), 0x11 + len(name), 0x40))
+            self.put(symbol - 8, "2QI12xQ", label, FRAGMENT, 0x1001, address)
+            self.put(label, "Q", len(name))
+            self.machine.mem_write(label + 0x18, name + b"\0")
+            self.put(entry, "2Q", len(name), data)
+            self.machine.mem_write(entry + 0x10, name + b"\0")
+            self.put(data + 0x30, "Q", address)
+            self.put(query, "2Q", label + 0x18, len(name))
+            digest = self.invoke(HASH_NAME, query) & 0xFFFFFFFF
+            slot, step = digest & (capacity - 1), 1
+            while self.get(table + 8 * slot, "Q")[0]:
+                slot = (slot + step) & (capacity - 1)
+                step += 1
+            self.put(table + 8 * slot, "Q", entry)
+            self.put(hashes + 4 * slot, "I", digest)
+
+    def resolve_written_fixups(self, queue, expected, expected_original, original_base):
         self.local_resolutions = 0
         previous = len(self.diagnostics)
+        saved_base, = self.get(CONTROLLER + 0x90, "Q")
+        self.put(CONTROLLER + 0x90, "Q", original_base)
         self.put(FRAME + 0x280, "Q", ASSEMBLER)
-        self.run_span(RESOLVE, RESOLVED,
-                      ((UC_X86_REG_RAX, queue), (UC_X86_REG_RDX, 0), (UC_X86_REG_RBX, FRAME + 0x2A0)))
-        assert len(self.diagnostics) == previous and self.local_resolutions == len(expected)
+        try:
+            self.run_span(RESOLVE, RESOLVED,
+                          ((UC_X86_REG_RAX, queue), (UC_X86_REG_RDX, 0), (UC_X86_REG_RBX, FRAME + 0x2A0)))
+        finally:
+            self.put(CONTROLLER + 0x90, "Q", saved_base)
+        assert len(self.diagnostics) == previous and self.local_resolutions == len(expected) + len(expected_original)
         actual = tuple(self.data_rows(WRITER + 0xF0))
-        assert actual == expected and not self.data_rows(WRITER + 0xD8), (actual, expected)
-        return actual
+        original = tuple(self.data_rows(WRITER + 0xD8))
+        assert (actual, original) == (expected, expected_original), (actual, original, expected, expected_original)
+        return actual, original
 
-    def write_with_fixups(self, layout, fragments, bodies, transfers, *, optional_alignments=()):
+    def write_with_fixups(self, layout, fragments, bodies, transfers, *, optional_alignments=(), original_targets=None,
+                         translated_rva=0):
+        original_targets = original_targets or {}
+        original_base = LAYOUT_BASE - translated_rva
         records = self.prepare_output(layout, bodies, rebase=0, capacity=0x400, optional_alignments=optional_alignments)
-        queue = self.stage_fixups(layout, records, transfers)
+        queue = self.stage_fixups(layout, records, transfers, original_targets, original_base)
         self.append_output()
-        updated, positions, changes, expected = relocation_model(layout, bodies, transfers, optional_alignments)
+        updated, positions, changes, expected, expected_original = relocation_model(
+            layout, bodies, transfers, optional_alignments, original_targets,
+        )
         assert self.changes == changes
-        fixups = self.resolve_written_fixups(queue, expected)
+        fixups, original_fixups = self.resolve_written_fixups(queue, expected, expected_original, original_base)
         code, metadata, jumps = self.verify_output(layout, fragments, updated, 0, records, positions=positions)
-        return FunctionImage(code, metadata, fixups, positions, len(changes), jumps)
+        return FunctionImage(code, metadata, fixups, positions, len(changes), jumps, original_fixups)
 
 
-def relocation_model(layout, bodies, transfers, optional_alignments):
+def relocation_model(layout, bodies, transfers, optional_alignments, original_targets):
     indices = {key: index for index, key in enumerate(layout)}
     branch_kind = {opcode: (kind, short == 0) for kind, family in enumerate(BRANCH_OPCODES)
                    for short, opcode in enumerate(family)}
@@ -135,7 +181,7 @@ def relocation_model(layout, bodies, transfers, optional_alignments):
         blocks.append(Block(size, tuple(branches), alignment, key in optional_alignments))
     placements, _, changes, _ = predict_layout(blocks)
     positions = {key: offset for key, (_, offset, _) in zip(layout, placements, strict=True)}
-    updated, rows = {}, []
+    updated, rows, original_rows = {}, [], []
     for key, block, (_, start, forms) in zip(layout, blocks, placements, strict=True):
         alignment, body = bodies[key]
         replacement = []
@@ -151,18 +197,22 @@ def relocation_model(layout, bodies, transfers, optional_alignments):
                     kind = 3 if short else 1
                 else:
                     field, addend, kind = fixup.offset, fixup.addend, 1
-                rows.append((kind, 1, 1, positions[target], start, start + field, -addend))
+                if target in original_targets:
+                    assert kind == 1 and opcode not in branch_kind
+                    original_rows.append((1, 0, 1, original_targets[target], start, start + field, -addend))
+                else:
+                    rows.append((kind, 1, 1, positions[target], start, start + field, -addend))
             replacement.append((opcode, data))
             start += len(data)
         assert next(branches, None) is None
         updated[key] = alignment, tuple(replacement)
-    return updated, positions, changes, tuple(rows)
+    return updated, positions, changes, tuple(rows), tuple(original_rows)
 
 
 def write_linked_image(writer, decoder, translated, baseline, extents, *, sections=1, entry_offset=0, source_layout=None):
     output, original_rva, static_rva, image_hash = write_and_read(
         writer, translated.code, translated.fixups, baseline, extents, sections, 0x1000, 0x200,
-        entry_offset=entry_offset, source_layout=source_layout,
+        entry_offset=entry_offset, source_layout=source_layout, original_fixups=translated.original_fixups,
     )
     expected = bytearray(translated.code)
     for kind, _, _, dst, start, field, width in translated.fixups:
@@ -170,6 +220,12 @@ def write_linked_image(writer, decoder, translated, baseline, extents, *, sectio
         instruction, = decoder.disasm(output[start:field + width], static_rva + start)
         assert instruction.size == field + width - start and instruction.mnemonic in ("jne", "je", "jmp", "call")
         assert int(instruction.op_str, 16) == static_rva + dst
+    for kind, _, _, dst, start, field, width in translated.original_fixups:
+        assert kind == 1 and width == 4
+        struct.pack_into("<i", expected, field, dst - static_rva - field - width)
+        instruction, = decoder.disasm(output[start:field + width], static_rva + start)
+        assert instruction.size == field + width - start and instruction.mnemonic == "call"
+        assert int(instruction.op_str, 16) == dst
     assert output == expected
     return output, original_rva, static_rva, image_hash
 
