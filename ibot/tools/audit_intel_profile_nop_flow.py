@@ -75,14 +75,24 @@ class NopFlowProbe(CountInitializationProbe):
             self.seed_annotation_name(NOP_NAME, b"NOP", TAG)
 
     def seed_annotation_name(self, address, name, tag):
-        table, entry, key = self.reserve(104), self.reserve(24), self.reserve(16)
-        self.put(entry, f"QI4x{len(name) + 1}s", len(name), tag, name)
-        self.put(key, "2Q", address, len(name))
-        hash_value = self.call(HASH_NAME, key) & 0xFFFFFFFF
-        slot = hash_value & 7
-        self.put(table + 8 * slot, "Q", entry)
-        self.put(table + 8 * 9 + 4 * slot, "I", hash_value)
-        self.put(self.builder + 0x70, "Q4I", table, 8, 1, 0, 16)
+        self.seed_annotation_names(((address, name, tag),))
+
+    def seed_annotation_names(self, names):
+        capacity = 8
+        assert len(names) < capacity
+        table, key = self.reserve(12 * capacity + 8), self.reserve(16)
+        for address, name, tag in names:
+            entry = self.reserve(17 + len(name))
+            self.put(entry, f"QI4x{len(name) + 1}s", len(name), tag, name)
+            self.put(key, "2Q", address, len(name))
+            hash_value = self.call(HASH_NAME, key) & 0xFFFFFFFF
+            slot, step = hash_value & (capacity - 1), 1
+            while self.get(table + 8 * slot, "Q")[0]:
+                slot = (slot + step) & (capacity - 1)
+                step += 1
+            self.put(table + 8 * slot, "Q", entry)
+            self.put(table + 8 * (capacity + 1) + 4 * slot, "I", hash_value)
+        self.put(self.builder + 0x70, "Q4I", table, capacity, len(names), 0, 16)
 
     def repair(self, opcodes, registered, tagged, source_count, dest_count, nsuccessors, edge_count):
         self.heap, self.allocations, self.locked = HEAP, {}, False

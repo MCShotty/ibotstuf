@@ -5803,6 +5803,24 @@ allocations. The fixtures recorded the three internal calls at
 their entries and supplied decoded blocks and allocation services.
 [Original-offset finalizer receipt](../evidence/intel-1.0.10072.1125/profile-offset-cleanup.json)
 
+## Reconstruction 293 · Outlining conditional tail calls
+
+Intel creates a `TC` block for a conditional tail call and retargets
+the original conditional branch to it. The new block contains a
+direct tail jump to the original callee and receives the original
+instruction's offset when available. Intel clears the conditional
+tail marker and that offset from the source instruction. It places
+the new edge first when the branch has an existing fall-through.
+
+With a known function Count and profile quality of `1.0`, the new
+block and edge take `CTCTakenCount` and the edge takes
+`CTCMispredCount`. An absent annotation contributes zero. Without
+valid profile quality or a known function Count, the new profile
+words are unknown. All 720 replays matched, including 360 outlined
+tails. The native builders produced the instructions and edges.
+This replay ends with the original pending block vector populated.
+[Conditional tail outline receipt](../evidence/intel-1.0.10072.1125/profile-conditional-tail.json)
+
 ## Rebuild order
 
 1. **Verify graph profile inputs.** Trace the selected frequency and
