@@ -7140,11 +7140,26 @@ at those offsets. Among 288 function starts, 136 fell outside a
 using 192 internal branch fixups and 96 call fixups.
 [Global writer layout receipt](../evidence/intel-1.0.10072.1125/module-writer-layout.json)
 
+## Reconstruction 375 · Native byte writing and function extents
+
+The native writer uses one context to order function fragments, place
+blocks, append bytes, bind labels, and write code extents. Each extent
+ends at the next fragment entry after its alignment padding, or at the
+end of the buffer for the final fragment. The existing metadata record
+receives primary and secondary extents separately, adjusted for the
+difference between the layout and translation bases.
+
+Across 48 synthetic PE images the writer reproduced 240 blocks, 168
+extents and 64 padding jumps. It used pre-encoded x86 instructions
+without symbolic fixups for this checkpoint. All 336 executions from
+the metadata entries matched the fixture behavior at both image bases.
+[Native writer extent receipt](../evidence/intel-1.0.10072.1125/module-writer-extents.json)
+
 ## Rebuild order
 
-1. **Follow native extent assignment.** Run the writer's byte loop on
-   globally placed blocks and follow the function boundaries into the
-   final translation metadata.
+1. **Connect symbolic fixups to the writer.** Carry direct-call and
+   branch operands through the native byte loop and resolve the emitted
+   fields against the same labels and function extents.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
