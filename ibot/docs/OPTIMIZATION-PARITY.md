@@ -6590,12 +6590,10 @@ the pass return values and verifies their ordering and cleanup.
 | `0x177194` | Re-vectorization | Off | Scheduled changes and counters on supplied analysis inputs. [Pass](../evidence/intel-1.0.10072.1125/revector-pass.json) |
 | `0x17720d` | TPAUSE | On | Scheduled first-wait replacement in each block and instruction encoding. [Pass](../evidence/intel-1.0.10072.1125/tpause.json) |
 | `0x177286` | Static fence replacement | Off | Function selection by count and first-fence replacement. [Serialize](../evidence/intel-1.0.10072.1125/serialize-pass.json) |
-| `0x17731e` | Aligner | On | Layout and emitted padding given the requested alignment. [Placement and padding](../evidence/intel-1.0.10072.1125/block-alignment.json) · [Branch integration](../evidence/intel-1.0.10072.1125/aligned-branch-layout.json) |
+| `0x17731e` | Aligner | On | Profile-driven alignment selection, placement and padding bytes. [Selection](../evidence/intel-1.0.10072.1125/block-alignment-selection.json) · [Writers](../evidence/intel-1.0.10072.1125/alignment-pipeline.json) · [Branch integration](../evidence/intel-1.0.10072.1125/aligned-branch-layout.json) |
 
-The Aligner's worker at RVA `0x398e80` supplies alignment before the
-verified placement phase. Its default selection rules need a native
-comparison. The late branch repair and CFG cleanup also need a shared
-replay on the same optimized function used for emission.
+The late branch repair and CFG cleanup need a shared replay on the
+same optimized function used for emission.
 
 ## Reconstruction 342 · Profile-driven block alignment
 
@@ -6617,10 +6615,32 @@ original edge lookup, pseudo classifier, NOP reader and x86 encoder ran
 on the supplied profiles and decoded instructions.
 [Block alignment selection receipt](../evidence/intel-1.0.10072.1125/block-alignment-selection.json)
 
+## Reconstruction 343 · Aligner callback through the block writers
+
+The native Aligner callback enables block selection by default. With
+`preserve-blocks-alignment` enabled, it retains the incoming alignment
+requests. The optional `align-funcs` path sets a 64-byte function
+boundary by default. Its compact mode sets separate hot and cold
+padding budgets from each part's encoded size, capped at 32 bytes.
+It retains the existing budget for a part with zero emitted bytes.
+The noncompact mode writes the configured maximum to both budgets.
+
+The callback's block results fed the original fragment emitter and
+byte writer. Across 960 replays, the fragment emitter's 1,536 alignment
+records and resulting label offsets matched. The byte writer produced
+8,200 padding bytes including eight jump-over-padding instructions.
+The function-alignment check covers the callback's metadata fields.
+
+The scheduler's separate limit predicate skipped after the changed
+function count exceeded a nonzero `aligner-func-max`. Its default of
+zero disables the limit. The callback replay uses simulated target
+context lifecycle services and the original instruction encoder.
+[Alignment pipeline receipt](../evidence/intel-1.0.10072.1125/alignment-pipeline.json)
+
 ## Rebuild order
 
-1. **Verify alignment through emission.** Follow Aligner selections
-   into the byte writer and recover the function-alignment option.
+1. **Connect late CFG repair and emission.** Follow an optimized
+   function through branch repair, normalization, alignment and encoding.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

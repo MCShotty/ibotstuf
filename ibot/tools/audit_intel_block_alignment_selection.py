@@ -133,13 +133,19 @@ class BlockAlignmentSelectionProbe(IndexVectorProbe):
 
     def choose(self, rows, count, quality, has_cfg, options, *, override_encoder=False, counter=19):
         blocks = self.prepare_function(rows, count, quality, has_cfg)
-        self.put(STATS + 0x40, "Q", counter)
-        for (_, option, _, _), value in zip(OPTION_SITES, options, strict=True):
-            self.put(option, "I", value)
+        self.set_block_options(options, counter)
         allocations = self.allocations.copy()
         self.call(WORKER, ((UC_X86_REG_RCX, STATS), (UC_X86_REG_RDX, FUNCTION),
                            (UC_X86_REG_R8, ENCODER if override_encoder else 0)), count=30_000)
         assert self.allocations == allocations
+        return self.read_block_alignments(blocks)
+
+    def set_block_options(self, options, counter):
+        self.put(STATS + 0x40, "Q", counter)
+        for (_, option, _, _), value in zip(OPTION_SITES, options, strict=True):
+            self.put(option, "I", value)
+
+    def read_block_alignments(self, blocks):
         return tuple(self.get(block + 0x90, "2I") for block in blocks), self.get(STATS + 0x40, "Q")[0]
 
 
