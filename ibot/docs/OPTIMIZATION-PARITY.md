@@ -6059,10 +6059,26 @@ digest. All 20 cases returned through the original worker and released
 its temporary catalog allocations.
 [Speculative filter catalog receipt](../evidence/intel-1.0.10072.1125/speculative-filter-catalog.json)
 
+## Reconstruction 308 · Speculative signature matching and removal
+
+The original worker checks the rebased start against the inclusive
+address limit and requires the exact function length. It compares the
+signature segments in order, advancing over each segment whose pattern
+starts with the near `CALL` opcode. The replay changed every byte of
+those segments, including the candidate opcode, and kept the match. The
+five trailing bytes outside the first rule's pattern also stayed unchecked.
+
+For each rule Intel removes the first matching function in address order.
+The later byte-identical candidate survived each duplicate control. The
+native worker evaluated 80 candidates in 21 runs, with 32 removals and
+4,353 recorded comparisons. The audit supplies function bytes in emulator
+memory and verifies the surviving function index and allocation ownership.
+[Speculative signature match receipt](../evidence/intel-1.0.10072.1125/speculative-filter-matches.json)
+
 ## Rebuild order
 
-1. **Verify retained-function preparation.** Replay the speculative
-   signature comparisons and the following checks before image preparation.
+1. **Verify retained-function preparation.** Trace the nearby-address
+   eligibility checks after the optional speculative filter.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

@@ -99,24 +99,31 @@ class SignatureCatalogProbe(FunctionRemovalProbe):
                 segments.append(bytes(vm.mem_read(begin, finish - begin)))
             self.rules.append((max_start, length, segments))
 
-    def invoke(self, module, enabled):
+    def prepare(self, module, enabled, functions):
         self.attach(b"", b"", (BASE,), 0, BASE, 0x4000)
         self.graphs = []
         self.frame = FRAME
         self.machine.mem_write(FRAME, bytes(0x2000))
-        head = self.make_functions(((0x80, 0x81, (), ()),))
-        self.put(FRAME + 0xC0, "2Q", head, 1)
+        head = self.make_functions(functions)
+        self.put(FRAME + 0xC0, "2Q", head, len(functions))
         self.put(FRAME + 0xE88, "Q", self.make_string(module))
         options, flag = self.reserve(0x248), self.reserve(0x38)
         self.put(options + 0x240, "Q", flag)
         self.put(flag + 0x30, "I", enabled)
-        before, index = set(self.allocations), self.read_index()
+        return options
+
+    def run_worker(self, options, enabled):
         self.rules, self.worker_calls = [], 0
         vm = self.machine
         for reg, value in ((UC_X86_REG_RBP, FRAME), (UC_X86_REG_RSP, STACK + 0x7800), (UC_X86_REG_RAX, options)):
             vm.reg_write(reg, value)
         vm.emu_start(INVOKE, RETURNED, count=800_000)
         assert vm.reg_read(UC_X86_REG_RIP) == RETURNED and self.worker_calls == enabled
+
+    def invoke(self, module, enabled):
+        options = self.prepare(module, enabled, ((0x80, 0x81, (), ()),))
+        before, index = set(self.allocations), self.read_index()
+        self.run_worker(options, enabled)
         assert self.read_index() == index and set(self.allocations) == before
         return self.rules
 

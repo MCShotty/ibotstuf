@@ -1,0 +1,762 @@
+{
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "require_address_window_and_exact_function_length": {
+      "start_rva": 1903164,
+      "end_rva": 1903260,
+      "sha256": "881694c35922163bfc74be1881475eb3c7e71fdf819242e31724e5d41c15d2c6",
+      "instructions": 19
+    },
+    "compare_pattern_segments_except_near_call_segments": {
+      "start_rva": 1903266,
+      "end_rva": 1903414,
+      "sha256": "81b6caf30f5207007fbe54b6d610ae1c8e7089d06d80dcdf2174e8db708e6b2a",
+      "instructions": 37
+    },
+    "remove_matching_functions": {
+      "start_rva": 1903644,
+      "end_rva": 1903769,
+      "sha256": "f29dc71adf89ffe31210b427ec293c85d82cee16b9801c22a173b12ffd925c16",
+      "instructions": 31
+    }
+  },
+  "runs": [
+    {
+      "module": "GameAssembly.dll",
+      "enabled": true,
+      "text_rva": 0,
+      "candidates": [
+        {
+          "rva": 4096,
+          "length": 75,
+          "variation": "different_length",
+          "removed": false,
+          "compare_calls": 0
+        },
+        {
+          "rva": 8192,
+          "length": 74,
+          "variation": "changed_compared_byte",
+          "removed": false,
+          "compare_calls": 1
+        },
+        {
+          "rva": 12288,
+          "length": 74,
+          "variation": "exact",
+          "removed": true,
+          "compare_calls": 20
+        },
+        {
+          "rva": 16384,
+          "length": 74,
+          "variation": "second_exact_candidate",
+          "removed": false,
+          "compare_calls": 0
+        },
+        {
+          "rva": 28672,
+          "length": 101,
+          "variation": "different_length",
+          "removed": false,
+          "compare_calls": 0
+        },
+        {
+          "rva": 32768,
+          "length": 100,
+          "variation": "changed_compared_byte",
+          "removed": false,
+          "compare_calls": 1
+        },
+        {
+          "rva": 36864,
+          "length": 100,
+          "variation": "exact",
+          "removed": true,
+          "compare_calls": 26
+        },
+        {
+          "rva": 40960,
+          "length": 100,
+          "variation": "second_exact_candidate",
+          "removed": false,
+          "compare_calls": 0
+        },
+        {
+          "rva": 53248,
+          "length": 768,
+          "variation": "different_length",
+          "removed": false,
+          "compare_calls": 0
+        },
+        {
+          "rva": 57344,
+          "length": 767,
+          "variation": "changed_compared_byte",
+          "removed": false,
+          "compare_calls": 1
+        },
+        {
+          "rva": 61440,
+          "length": 767,
+          "variation": "exact",
+          "removed": true,
+          "compare_calls": 157
+        },
+        {
+          "rva": 65536,
+          "length": 767,
+          "variation": "second_exact_candidate",
+          "removed": false,
+          "compare_calls": 0
+        },
+        {
+          "rva": 77824,
+          "length": 1826,
+          "variation": "different_length",
+          "removed": false,
+          "compare_calls": 0
+        },
+        {
+          "rva": 81920,
+          "length": 1825,
+          "variation": "changed_compared_byte",
+          "removed": false,
+          "compare_calls": 1
+        },
+        {
+          "rva": 86016,
+          "length": 1825,
+          "variation": "exact",
+          "removed": true,
+          "compare_calls": 455
+        },
+        {
+          "rva": 90112,
+          "length": 1825,
+          "variation": "second_exact_candidate",
+          "removed": false,
+          "compare_calls": 0
+        },
+        {
+          "rva": 102400,
+          "length": 456,
+          "variation": "different_length",
+          "removed": false,
+          "compare_calls": 0
+        },
+        {
+          "rva": 106496,
+          "length": 455,
+          "variation": "changed_compared_byte",
+          "removed": false,
+          "compare_calls": 1
+        },
+        {
+          "rva": 110592,
+          "length": 455,
+          "variation": "exact",
+          "removed": true,
+          "compare_calls": 117
+        },
+        {
+          "rva": 114688,
+          "length": 455,
+          "variation": "second_exact_candidate",
+          "removed": false,
+          "compare_calls": 0
+        },
+        {
+          "rva": 126976,
+          "length": 348,
+          "variation": "different_length",
+          "removed": false,
+          "compare_calls": 0
+        },
+        {
+          "rva": 131072,
+          "length": 347,
+          "variation": "changed_compared_byte",
+          "removed": false,
+          "compare_calls": 1
+        },
+        {
+          "rva": 135168,
+          "length": 347,
+          "variation": "exact",
+          "removed": true,
+          "compare_calls": 97
+        },
+        {
+          "rva": 139264,
+          "length": 347,
+          "variation": "second_exact_candidate",
+          "removed": false,
+          "compare_calls": 0
+        }
+      ],
+      "signatures": [
+        "7826eaf291ce0d39d7c2b529f1547ab713e8f59f6b7e66cf78f5d5d8459928a7",
+        "97d36702e7c6a4b4c88f6d9c43b6aaa70c2ad35672029dd08bab14fe78a6317b",
+        "5861b8f2846714b6573428f2c7b69a3ed1b40726c6202314ed1db2e4995010a1",
+        "76fcacffaa474c0dcee35e2134549636732d71f9e06d35d2e364f70f64e80e2c",
+        "33d990cb75eb3a0a3b2a2183d5ab718711360b5d31e4f73825fa3dfee5791611",
+        "153efb0cf984a5a6556c0d44f3fa8f97cc1694ec03779624ad39635eda126232"
+      ]
+    },
+    {
+      "module": "GameAssembly.dll",
+      "enabled": true,
+      "text_rva": 0,
+      "candidates": [
+        {
+          "rva": 20480,
+          "length": 74,
+          "variation": "changed_tail_outside_pattern",
+          "removed": true,
+          "compare_calls": 20
+        },
+        {
+          "rva": 45056,
+          "length": 100,
+          "variation": "changed_entire_call_segments",
+          "removed": true,
+          "compare_calls": 26
+        },
+        {
+          "rva": 69632,
+          "length": 767,
+          "variation": "changed_entire_call_segments",
+          "removed": true,
+          "compare_calls": 157
+        },
+        {
+          "rva": 94208,
+          "length": 1825,
+          "variation": "changed_entire_call_segments",
+          "removed": true,
+          "compare_calls": 455
+        },
+        {
+          "rva": 118784,
+          "length": 455,
+          "variation": "changed_entire_call_segments",
+          "removed": true,
+          "compare_calls": 117
+        },
+        {
+          "rva": 143360,
+          "length": 347,
+          "variation": "changed_entire_call_segments",
+          "removed": true,
+          "compare_calls": 97
+        }
+      ]
+    },
+    {
+      "module": "GameAssembly.dll",
+      "enabled": true,
+      "text_rva": 0,
+      "candidates": [
+        {
+          "rva": 16773120,
+          "length": 74,
+          "variation": "upper_bound",
+          "removed": true,
+          "compare_calls": 20
+        }
+      ]
+    },
+    {
+      "module": "GameAssembly.dll",
+      "enabled": true,
+      "text_rva": 0,
+      "candidates": [
+        {
+          "rva": 16773121,
+          "length": 74,
+          "variation": "above_upper_bound",
+          "removed": false,
+          "compare_calls": 0
+        }
+      ]
+    },
+    {
+      "module": "GameAssembly.dll",
+      "enabled": true,
+      "text_rva": 8192,
+      "candidates": [
+        {
+          "rva": 16781312,
+          "length": 74,
+          "variation": "upper_bound",
+          "removed": true,
+          "compare_calls": 20
+        }
+      ]
+    },
+    {
+      "module": "GameAssembly.dll",
+      "enabled": true,
+      "text_rva": 8192,
+      "candidates": [
+        {
+          "rva": 16781313,
+          "length": 74,
+          "variation": "above_upper_bound",
+          "removed": false,
+          "compare_calls": 0
+        }
+      ]
+    },
+    {
+      "module": "GameAssembly_Super.dll",
+      "enabled": true,
+      "text_rva": 0,
+      "candidates": [
+        {
+          "rva": 4096,
+          "length": 75,
+          "variation": "different_length",
+          "removed": false,
+          "compare_calls": 0
+        },
+        {
+          "rva": 8192,
+          "length": 74,
+          "variation": "changed_compared_byte",
+          "removed": false,
+          "compare_calls": 1
+        },
+        {
+          "rva": 12288,
+          "length": 74,
+          "variation": "exact",
+          "removed": true,
+          "compare_calls": 20
+        },
+        {
+          "rva": 16384,
+          "length": 74,
+          "variation": "second_exact_candidate",
+          "removed": false,
+          "compare_calls": 0
+        },
+        {
+          "rva": 28672,
+          "length": 101,
+          "variation": "different_length",
+          "removed": false,
+          "compare_calls": 0
+        },
+        {
+          "rva": 32768,
+          "length": 100,
+          "variation": "changed_compared_byte",
+          "removed": false,
+          "compare_calls": 1
+        },
+        {
+          "rva": 36864,
+          "length": 100,
+          "variation": "exact",
+          "removed": true,
+          "compare_calls": 26
+        },
+        {
+          "rva": 40960,
+          "length": 100,
+          "variation": "second_exact_candidate",
+          "removed": false,
+          "compare_calls": 0
+        },
+        {
+          "rva": 53248,
+          "length": 768,
+          "variation": "different_length",
+          "removed": false,
+          "compare_calls": 0
+        },
+        {
+          "rva": 57344,
+          "length": 767,
+          "variation": "changed_compared_byte",
+          "removed": false,
+          "compare_calls": 1
+        },
+        {
+          "rva": 61440,
+          "length": 767,
+          "variation": "exact",
+          "removed": true,
+          "compare_calls": 157
+        },
+        {
+          "rva": 65536,
+          "length": 767,
+          "variation": "second_exact_candidate",
+          "removed": false,
+          "compare_calls": 0
+        },
+        {
+          "rva": 77824,
+          "length": 1826,
+          "variation": "different_length",
+          "removed": false,
+          "compare_calls": 0
+        },
+        {
+          "rva": 81920,
+          "length": 1825,
+          "variation": "changed_compared_byte",
+          "removed": false,
+          "compare_calls": 1
+        },
+        {
+          "rva": 86016,
+          "length": 1825,
+          "variation": "exact",
+          "removed": true,
+          "compare_calls": 455
+        },
+        {
+          "rva": 90112,
+          "length": 1825,
+          "variation": "second_exact_candidate",
+          "removed": false,
+          "compare_calls": 0
+        },
+        {
+          "rva": 102400,
+          "length": 456,
+          "variation": "different_length",
+          "removed": false,
+          "compare_calls": 0
+        },
+        {
+          "rva": 106496,
+          "length": 455,
+          "variation": "changed_compared_byte",
+          "removed": false,
+          "compare_calls": 1
+        },
+        {
+          "rva": 110592,
+          "length": 455,
+          "variation": "exact",
+          "removed": true,
+          "compare_calls": 117
+        },
+        {
+          "rva": 114688,
+          "length": 455,
+          "variation": "second_exact_candidate",
+          "removed": false,
+          "compare_calls": 0
+        },
+        {
+          "rva": 126976,
+          "length": 348,
+          "variation": "different_length",
+          "removed": false,
+          "compare_calls": 0
+        },
+        {
+          "rva": 131072,
+          "length": 347,
+          "variation": "changed_compared_byte",
+          "removed": false,
+          "compare_calls": 1
+        },
+        {
+          "rva": 135168,
+          "length": 347,
+          "variation": "exact",
+          "removed": true,
+          "compare_calls": 97
+        },
+        {
+          "rva": 139264,
+          "length": 347,
+          "variation": "second_exact_candidate",
+          "removed": false,
+          "compare_calls": 0
+        }
+      ],
+      "signatures": [
+        "7826eaf291ce0d39d7c2b529f1547ab713e8f59f6b7e66cf78f5d5d8459928a7",
+        "97d36702e7c6a4b4c88f6d9c43b6aaa70c2ad35672029dd08bab14fe78a6317b",
+        "5861b8f2846714b6573428f2c7b69a3ed1b40726c6202314ed1db2e4995010a1",
+        "76fcacffaa474c0dcee35e2134549636732d71f9e06d35d2e364f70f64e80e2c",
+        "33d990cb75eb3a0a3b2a2183d5ab718711360b5d31e4f73825fa3dfee5791611",
+        "153efb0cf984a5a6556c0d44f3fa8f97cc1694ec03779624ad39635eda126232"
+      ]
+    },
+    {
+      "module": "GameAssembly_Super.dll",
+      "enabled": true,
+      "text_rva": 0,
+      "candidates": [
+        {
+          "rva": 20480,
+          "length": 74,
+          "variation": "changed_tail_outside_pattern",
+          "removed": true,
+          "compare_calls": 20
+        },
+        {
+          "rva": 45056,
+          "length": 100,
+          "variation": "changed_entire_call_segments",
+          "removed": true,
+          "compare_calls": 26
+        },
+        {
+          "rva": 69632,
+          "length": 767,
+          "variation": "changed_entire_call_segments",
+          "removed": true,
+          "compare_calls": 157
+        },
+        {
+          "rva": 94208,
+          "length": 1825,
+          "variation": "changed_entire_call_segments",
+          "removed": true,
+          "compare_calls": 455
+        },
+        {
+          "rva": 118784,
+          "length": 455,
+          "variation": "changed_entire_call_segments",
+          "removed": true,
+          "compare_calls": 117
+        },
+        {
+          "rva": 143360,
+          "length": 347,
+          "variation": "changed_entire_call_segments",
+          "removed": true,
+          "compare_calls": 97
+        }
+      ]
+    },
+    {
+      "module": "GameAssembly_Super.dll",
+      "enabled": true,
+      "text_rva": 0,
+      "candidates": [
+        {
+          "rva": 16773120,
+          "length": 74,
+          "variation": "upper_bound",
+          "removed": true,
+          "compare_calls": 20
+        }
+      ]
+    },
+    {
+      "module": "GameAssembly_Super.dll",
+      "enabled": true,
+      "text_rva": 0,
+      "candidates": [
+        {
+          "rva": 16773121,
+          "length": 74,
+          "variation": "above_upper_bound",
+          "removed": false,
+          "compare_calls": 0
+        }
+      ]
+    },
+    {
+      "module": "GameAssembly_Super.dll",
+      "enabled": true,
+      "text_rva": 8192,
+      "candidates": [
+        {
+          "rva": 16781312,
+          "length": 74,
+          "variation": "upper_bound",
+          "removed": true,
+          "compare_calls": 20
+        }
+      ]
+    },
+    {
+      "module": "GameAssembly_Super.dll",
+      "enabled": true,
+      "text_rva": 8192,
+      "candidates": [
+        {
+          "rva": 16781313,
+          "length": 74,
+          "variation": "above_upper_bound",
+          "removed": false,
+          "compare_calls": 0
+        }
+      ]
+    },
+    {
+      "module": "FC_m64d3d12.dll",
+      "enabled": true,
+      "text_rva": 0,
+      "candidates": [
+        {
+          "rva": 4096,
+          "length": 703,
+          "variation": "different_length",
+          "removed": false,
+          "compare_calls": 0
+        },
+        {
+          "rva": 8192,
+          "length": 702,
+          "variation": "changed_compared_byte",
+          "removed": false,
+          "compare_calls": 1
+        },
+        {
+          "rva": 12288,
+          "length": 702,
+          "variation": "exact",
+          "removed": true,
+          "compare_calls": 193
+        },
+        {
+          "rva": 16384,
+          "length": 702,
+          "variation": "second_exact_candidate",
+          "removed": false,
+          "compare_calls": 0
+        }
+      ],
+      "signatures": [
+        "893d395222acb5c4d1be4b6c0c0e69f97994693b8a23083f6b748903f6e216be"
+      ]
+    },
+    {
+      "module": "FC_m64d3d12.dll",
+      "enabled": true,
+      "text_rva": 0,
+      "candidates": [
+        {
+          "rva": 20480,
+          "length": 702,
+          "variation": "changed_entire_call_segments",
+          "removed": true,
+          "compare_calls": 193
+        }
+      ]
+    },
+    {
+      "module": "FC_m64d3d12.dll",
+      "enabled": true,
+      "text_rva": 0,
+      "candidates": [
+        {
+          "rva": 16773120,
+          "length": 702,
+          "variation": "upper_bound",
+          "removed": true,
+          "compare_calls": 193
+        }
+      ]
+    },
+    {
+      "module": "FC_m64d3d12.dll",
+      "enabled": true,
+      "text_rva": 0,
+      "candidates": [
+        {
+          "rva": 16773121,
+          "length": 702,
+          "variation": "above_upper_bound",
+          "removed": false,
+          "compare_calls": 0
+        }
+      ]
+    },
+    {
+      "module": "FC_m64d3d12.dll",
+      "enabled": true,
+      "text_rva": 8192,
+      "candidates": [
+        {
+          "rva": 16781312,
+          "length": 702,
+          "variation": "upper_bound",
+          "removed": true,
+          "compare_calls": 193
+        }
+      ]
+    },
+    {
+      "module": "FC_m64d3d12.dll",
+      "enabled": true,
+      "text_rva": 8192,
+      "candidates": [
+        {
+          "rva": 16781313,
+          "length": 702,
+          "variation": "above_upper_bound",
+          "removed": false,
+          "compare_calls": 0
+        }
+      ]
+    },
+    {
+      "module": "FC_m64d3d12.dll",
+      "enabled": false,
+      "text_rva": 0,
+      "candidates": [
+        {
+          "rva": 4096,
+          "length": 702,
+          "variation": "exact_bytes_outside_selected_catalog",
+          "removed": false,
+          "compare_calls": 0
+        }
+      ]
+    },
+    {
+      "module": "fc_m64d3d12.dll",
+      "enabled": true,
+      "text_rva": 0,
+      "candidates": [
+        {
+          "rva": 4096,
+          "length": 702,
+          "variation": "exact_bytes_outside_selected_catalog",
+          "removed": false,
+          "compare_calls": 0
+        }
+      ]
+    },
+    {
+      "module": "other.dll",
+      "enabled": true,
+      "text_rva": 0,
+      "candidates": [
+        {
+          "rva": 4096,
+          "length": 702,
+          "variation": "exact_bytes_outside_selected_catalog",
+          "removed": false,
+          "compare_calls": 0
+        }
+      ]
+    }
+  ],
+  "comparison": {
+    "native_runs": 21,
+    "candidates": 80,
+    "removed": 32,
+    "compare_calls": 4353
+  },
+  "fixtures": [
+    "decoded allocation ownership and function extents",
+    "code bytes supplied only in emulator memory",
+    "runtime byte comparison and allocation services"
+  ]
+}
