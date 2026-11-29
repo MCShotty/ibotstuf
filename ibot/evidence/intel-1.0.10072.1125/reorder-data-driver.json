@@ -1,0 +1,232 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "complete_placement_statistics_and_release_vector": {
+      "start_rva": 3716333,
+      "end_rva": 3716988,
+      "sha256": "07b861bf568faf9080000507cd69bb6afc0a03a7c45297a4a1643aa3390d6f48",
+      "instructions": 164
+    },
+    "finish_section_split_and_release_driver_state": {
+      "start_rva": 3722716,
+      "end_rva": 3723862,
+      "sha256": "aea37720be8b99881a9eb1d4bcfcec39996c814eb5ba31608220dc237da19297",
+      "instructions": 276
+    },
+    "commit_stationary_data_section": {
+      "start_rva": 8198560,
+      "end_rva": 8198579,
+      "sha256": "7206c3586330bb81ce6c966c9ee952f0da64a17e6d7c04033aaf9ae45b33c4c8",
+      "instructions": 6
+    },
+    "append_format_to_log": {
+      "start_rva": 2885280,
+      "end_rva": 2885622,
+      "sha256": "aceae73157c7bc07cef56a51aff9aea50fe70087bbc05f2cd2818f619bfe2784",
+      "instructions": 97
+    }
+  },
+  "fixtures": [
+    "COFF context with section bytes and optional relocations",
+    "seeded access counts and typed function profile records",
+    "runtime allocation, byte movement and floating-point diagnostic formatting"
+  ],
+  "comparison": {
+    "cases": 128,
+    "section_bytes": 3204,
+    "relocation_rows": 208,
+    "synthesized": 76,
+    "witnesses": [
+      {
+        "immovable": null,
+        "mode": 0,
+        "requested_inplace": false,
+        "split": true,
+        "output_offsets": {
+          "second": 0,
+          "first": 15
+        },
+        "data_size": 35,
+        "relocation_offsets": [
+          27
+        ],
+        "zero_relocation": true
+      },
+      {
+        "immovable": null,
+        "mode": 0,
+        "requested_inplace": false,
+        "split": true,
+        "output_offsets": {
+          "second": 0,
+          "first": 15
+        },
+        "data_size": 27,
+        "relocation_offsets": [
+          1,
+          16
+        ],
+        "zero_relocation": false
+      },
+      {
+        "immovable": null,
+        "mode": 0,
+        "requested_inplace": true,
+        "split": false,
+        "output_offsets": {
+          "second": 0,
+          "first": 15,
+          "third": 32
+        },
+        "data_size": 48,
+        "relocation_offsets": [
+          40
+        ],
+        "zero_relocation": true
+      },
+      {
+        "immovable": null,
+        "mode": 0,
+        "requested_inplace": true,
+        "split": false,
+        "output_offsets": {
+          "second": 0,
+          "first": 15,
+          "third": 32
+        },
+        "data_size": 40,
+        "relocation_offsets": [
+          1,
+          16,
+          33
+        ],
+        "zero_relocation": false
+      },
+      {
+        "immovable": null,
+        "mode": 1,
+        "requested_inplace": false,
+        "split": true,
+        "output_offsets": {
+          "second": 0,
+          "third": 16
+        },
+        "data_size": 32,
+        "relocation_offsets": [
+          24
+        ],
+        "zero_relocation": true
+      },
+      {
+        "immovable": null,
+        "mode": 1,
+        "requested_inplace": false,
+        "split": true,
+        "output_offsets": {
+          "second": 0,
+          "third": 16
+        },
+        "data_size": 24,
+        "relocation_offsets": [
+          1,
+          17
+        ],
+        "zero_relocation": false
+      },
+      {
+        "immovable": null,
+        "mode": 1,
+        "requested_inplace": true,
+        "split": false,
+        "output_offsets": {
+          "second": 0,
+          "third": 16,
+          "first": 24
+        },
+        "data_size": 44,
+        "relocation_offsets": [
+          36
+        ],
+        "zero_relocation": true
+      },
+      {
+        "immovable": null,
+        "mode": 1,
+        "requested_inplace": true,
+        "split": false,
+        "output_offsets": {
+          "second": 0,
+          "third": 16,
+          "first": 24
+        },
+        "data_size": 36,
+        "relocation_offsets": [
+          1,
+          17,
+          25
+        ],
+        "zero_relocation": false
+      },
+      {
+        "immovable": "second",
+        "mode": 0,
+        "requested_inplace": true,
+        "split": true,
+        "output_offsets": {
+          "first": 0
+        },
+        "data_size": 20,
+        "relocation_offsets": [
+          12
+        ],
+        "zero_relocation": true
+      },
+      {
+        "immovable": "second",
+        "mode": 0,
+        "requested_inplace": true,
+        "split": true,
+        "output_offsets": {
+          "first": 0
+        },
+        "data_size": 12,
+        "relocation_offsets": [
+          1,
+          257,
+          513
+        ],
+        "zero_relocation": false
+      },
+      {
+        "immovable": "second",
+        "mode": 1,
+        "requested_inplace": true,
+        "split": true,
+        "output_offsets": {
+          "third": 0
+        },
+        "data_size": 16,
+        "relocation_offsets": [
+          8
+        ],
+        "zero_relocation": true
+      },
+      {
+        "immovable": "second",
+        "mode": 1,
+        "requested_inplace": true,
+        "split": true,
+        "output_offsets": {
+          "third": 0
+        },
+        "data_size": 8,
+        "relocation_offsets": [
+          1,
+          1,
+          257
+        ],
+        "zero_relocation": false
+      }
+    ]
+  }
+}

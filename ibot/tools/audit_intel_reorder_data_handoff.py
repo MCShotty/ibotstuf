@@ -105,8 +105,7 @@ class ReorderDataHandoffProbe(ReorderDataSectionsProbe, ReorderDataFunctionProbe
         assert length <= capacity == 15
         return text[:length].decode("ascii")
 
-    def approach_placement(self, counts, immovable, valid, mode, inplace):
-        context, state, error, source, streams = self.prepare_handoff(counts, immovable, valid)
+    def run_driver(self, context, state, error, mode, inplace, stop):
         self.put(SECTION_OPTIONS, "3Q", 0, 0, 0)
         self.put(JUMP_TABLE_MODE, "B", 2)
         self.put(MODE, "B", mode)
@@ -117,7 +116,11 @@ class ReorderDataHandoffProbe(ReorderDataSectionsProbe, ReorderDataFunctionProbe
         self.machine.reg_write(UC_X86_REG_RSP, self.stack_pointer)
         for reg, value in ((UC_X86_REG_RCX, state), (UC_X86_REG_RDX, error), (UC_X86_REG_R8, context)):
             self.machine.reg_write(reg, value)
-        self.machine.emu_start(DRIVER, PLACE, count=500_000)
+        self.machine.emu_start(DRIVER, stop, count=1_000_000)
+
+    def approach_placement(self, counts, immovable, valid, mode, inplace):
+        context, state, error, source, streams = self.prepare_handoff(counts, immovable, valid)
+        self.run_driver(context, state, error, mode, inplace, PLACE)
         assert self.machine.reg_read(UC_X86_REG_RIP) == PLACE and self.queued and not self.locked
         assert self.machine.reg_read(UC_X86_REG_RCX) == state and self.machine.reg_read(UC_X86_REG_RDX) == context
         output, begin = (self.machine.reg_read(reg) for reg in (UC_X86_REG_R8, UC_X86_REG_R9))

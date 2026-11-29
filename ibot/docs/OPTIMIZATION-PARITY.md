@@ -5251,10 +5251,25 @@ the zero-weight suffix. All 96 replays matched. This checkpoint ends at
 the placement call with real ranked rows, names, and section descriptors.
 [Data placement handoff receipt](../evidence/intel-1.0.10072.1125/reorder-data-handoff.json)
 
+## Reconstruction 261 · Full data-ordering driver replay
+
+The original driver now runs through section selection, both ranking
+strategies, placement, byte emission, relocation updates, and a successful
+return in one replay. The split cases preserve the original section
+contents and relocation records while writing the packed output to the
+registered section. An in-place request that takes the split path still
+passes the in-place flag to the relocation writer.
+
+All 128 replays matched the expected offsets, 3,204 section bytes,
+208 relocation rows, and 76 synthesized `Zero` records. The fixtures
+seed memory counts and typed function profiles. The native placement
+statistics report the packed data length before the `Zero` bytes.
+[Full data-ordering driver receipt](../evidence/intel-1.0.10072.1125/reorder-data-driver.json)
+
 ## Rebuild order
 
-1. **Recover remaining dispatcher behavior.** Run the data-ordering
-   driver through placement, section emission, and final return.
+1. **Recover remaining dispatcher behavior.** Join the native MAPAdder
+   scheduler and profile records to the verified data-ordering driver.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

@@ -9,7 +9,7 @@ import struct
 
 import pefile
 from unicorn import UC_HOOK_CODE, UC_PROT_EXEC, UC_PROT_READ
-from unicorn.x86_const import UC_X86_REG_RIP
+from unicorn.x86_const import UC_X86_REG_RAX, UC_X86_REG_RCX, UC_X86_REG_RIP
 
 from .audit_intel_icp_method_pairing import put_address_tree
 from .audit_intel_pass_dispatch import REFERENCE_SHA256, observe_instruction_ranges, read_rva
@@ -63,9 +63,12 @@ class ReorderDataWriterProbe(ReorderDataPlacementProbe):
         map_ranges(self.machine, image, ((STREAM_VTABLE, STREAM_VTABLE + 0x58), (0x1753750, 0x1753760)),
                    UC_PROT_READ, reuse_pages=True)
         self.machine.mem_write(MALLOC, b"\xc3")
-        self.machine.hook_add(UC_HOOK_CODE, self.allocate, begin=MALLOC, end=MALLOC)
+        self.machine.hook_add(UC_HOOK_CODE, self.allocate_contents, begin=MALLOC, end=MALLOC)
         slots = struct.unpack("<11Q", read_rva(image, STREAM_VTABLE, 0x58))
         self.put(STREAM_VTABLE, "11Q", *(slot - image.OPTIONAL_HEADER.ImageBase for slot in slots))
+
+    def allocate_contents(self, uc, address, size, data):
+        uc.reg_write(UC_X86_REG_RAX, self.reserve(max(1, uc.reg_read(UC_X86_REG_RCX))))
 
     def prepare_relocations(self, section, positions, repeats, references=RELOCATIONS):
         rows = sorted((positions[name] + delta, owner, (0xABC000 + i, 1 + i % 7, 0x6000 + 17 * i, 0x10000001 - i))
