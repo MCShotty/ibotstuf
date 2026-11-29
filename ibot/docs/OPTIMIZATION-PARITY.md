@@ -6044,10 +6044,25 @@ with `DoFilterUnSafe` on. The replay supplies the exception-derived
 index and starts the debug worker with an empty address index.
 [Unsafe function filter receipt](../evidence/intel-1.0.10072.1125/unsafe-function-filter.json)
 
+## Reconstruction 307 · Module-specific speculative filter signatures
+
+When `DoSpecFilter` is enabled, Intel calls a worker that constructs
+seven function signatures. The exact names `GameAssembly.dll` and
+`GameAssembly_Super.dll` select the same six signatures. `FC_m64d3d12.dll`
+selects the seventh. Case changes, a path prefix, and unlisted names
+selected none in the native replay.
+
+Each signature records an exact function length and a maximum rebased
+start of `0x141000000`. The 74-byte function rule contains 69 bytes of
+pattern data. The catalog receipt gives each rule's segment count and
+digest. All 20 cases returned through the original worker and released
+its temporary catalog allocations.
+[Speculative filter catalog receipt](../evidence/intel-1.0.10072.1125/speculative-filter-catalog.json)
+
 ## Rebuild order
 
-1. **Verify retained-function preparation.** Trace the optional speculative
-   filter and the following checks before image preparation.
+1. **Verify retained-function preparation.** Replay the speculative
+   signature comparisons and the following checks before image preparation.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
