@@ -20,7 +20,7 @@ from .audit_intel_block_alignment_selection import CODE as ALIGNER_CODE, OPTION_
 from .audit_intel_branch_fixup import BranchFixupProbe
 from .audit_intel_branch_layout import Block, Branch
 from .audit_intel_early_cfg import NativeEarlyCFG
-from .audit_intel_function_data_emission import LAYOUT_BASE
+from .audit_intel_function_data_emission import IMAGE_BASE, LAYOUT_BASE
 from .audit_intel_icp_builders import EXPRESSION
 from .audit_intel_icp_index_vector import IMMEDIATE, SYMBOL
 from .audit_intel_icp_method_pairing import put_address_tree
@@ -200,8 +200,8 @@ def encode_inputs(graph, encoder, opcodes):
     return tuple(encoded), tuple(blocks), tuple(profile)
 
 
-def emit(blocks, encoded, fixups, padding, decoder):
-    fixed, changes, layout = fixups.fix_branches(blocks, prefix=0, fragment_offset=0)
+def emit(blocks, encoded, fixups, padding, decoder, *, image_base=IMAGE_BASE):
+    fixed, changes, layout = fixups.fix_branches(blocks, prefix=0, fragment_offset=0, image_base=image_base)
     expected_layout, expected_pad, expected_changes, _ = predict_layout(blocks)
     assert (layout, changes) == (expected_layout, expected_changes)
     payload, branch_cases, pad_bytes = bytearray(), [], 0

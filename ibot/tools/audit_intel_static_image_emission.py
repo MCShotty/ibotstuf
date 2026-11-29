@@ -117,7 +117,7 @@ class StaticEmissionProbe(StaticExceptionProbe):
         return dict(extents=extents, function_bytes=total, output_bytes=output_size, accepted=accepted)
 
     def write_image(self, data, code, expected_rva, expected_raw, file_alignment, section_alignment, exception, *,
-                    invalid_layout=False, section_rejected=False):
+                    invalid_layout=False, section_rejected=False, fixups=None):
         self.cursor, self.allocations = HEAP, {}
         self.checks, self.outside = [], []
         self.machine.mem_write(WRITER, bytes(0x1A0))
@@ -133,10 +133,13 @@ class StaticEmissionProbe(StaticExceptionProbe):
         self.put(FRAME + 0x1230, "I", 0xDEADBEEF)
         self.put(FRAME + 0x1290, "Q", WRITER)
         self.put(WRITER + 0x20, "2Q", payload, payload + len(code))
-        layout = (fixup(1, 0xA8, 0x20, 4),)
+        if fixups is None:
+            layout = (fixup(1, 0xA8, 0x20, 4),)
+            trampoline = (fixup(0, 0x1018, 0xA8),)
+        else:
+            layout, trampoline = fixups
         if invalid_layout:
             layout += (fixup(2, 0xB0, 0x28),)
-        trampoline = (fixup(0, 0x1018, 0xA8),)
         self.seed_relocations(0xF0, layout)
         self.seed_relocations(0xD8, trampoline)
         offsets = (0x50, 0x54, 0x58, 0x74, 0x78)

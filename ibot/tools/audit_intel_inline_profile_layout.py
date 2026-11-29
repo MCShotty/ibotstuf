@@ -92,11 +92,13 @@ class InlineProfileLayoutProbe(InlineLateCFGProbe):
     def record_layout_call(self, uc, address, size, data):
         self.layout_calls.append(address)
 
-    def reorder(self, graph):
+    def reorder(self, inlined):
+        graph = Graph(0, tuple(Block(i, successors=tuple(Edge(target, EdgeKind.TAKEN, hits, misses)
+                              for target, hits, misses in edges)) for i, (_, _, edges, _) in enumerate(inlined)))
         owned = self.pointer_vector(self.caller + 0x3E0)
         original = self.pointer_vector(self.caller + 0x410)
         assert original == owned and len(owned) == len(graph.blocks)
-        original_graph = self.describe_graph(owned, ())
+        assert self.describe_graph(owned, ()) == inlined
         callback, stats = self.reserve(0x20), self.reserve(8)
         self.put(callback, "2Q", self.context, stats)
         original_fragments, = self.get(self.caller + 0x400, "Q")
@@ -114,7 +116,7 @@ class InlineProfileLayoutProbe(InlineLateCFGProbe):
         chosen = tuple(owned.index(block) for block in ordered)
         expected = precise_tsp_order(graph)
         assert chosen == expected
-        assert self.pointer_vector(self.caller + 0x3E0) == owned and self.describe_graph(owned, ()) == original_graph
+        assert self.pointer_vector(self.caller + 0x3E0) == owned and self.describe_graph(owned, ()) == inlined
         changed = int(ordered != original)
         assert self.get(stats, "Q") == (changed,) and self.get(self.caller + 0x29, "B") == (changed,)
         assert tuple(self.get(block + 0xA4, "I")[0] for block in ordered) == tuple(range(len(owned)))
@@ -129,9 +131,7 @@ def compare(image):
     edge_counts = ((13, UNKNOWN_COUNT), (UNKNOWN_COUNT, 13), (0, 0), (4, 30), (30, 4), (13, 13))
     for profile, call_count, prefix in product(edge_counts, (100, 1001, 9000), (1, 9, 16)):
         inlined = probe.inline_caller(call_count, prefix, profile)
-        source = Graph(0, tuple(Block(i, successors=tuple(Edge(target, EdgeKind.TAKEN, hits, misses)
-                                for target, hits, misses in edges)) for i, (_, _, edges, _) in enumerate(inlined)))
-        chosen, changed = probe.reorder(source)
+        chosen, changed = probe.reorder(inlined)
         graph, survivors, actual, removed = probe.repair_and_align(inlined)
         code, blocks, profiles = encode_inputs(graph, encoder, probe.opcodes)
         decisions = select_block_alignments(profiles, 100, 1.0, True)

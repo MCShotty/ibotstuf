@@ -1,0 +1,95 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "components": [
+    "inline-profile-layout.json",
+    "branch-fixup.json",
+    "static-image-emission.json"
+  ],
+  "fixtures": [
+    "synthetic source functions and PE buffers",
+    "native relocation rows with cleared displacement fields",
+    "original and optimized code replayed at two emulated image bases"
+  ],
+  "comparison": {
+    "totals": {
+      "paired_executions": 288,
+      "images": 36,
+      "native_relocations": 72,
+      "code_bytes": 705,
+      "padding_bytes": 69
+    },
+    "result_sha256": "8a703fa3c9e7a250674f8a8da15eec869e5b6f9a4ff0a5d9e94c28252dc87763",
+    "witnesses": [
+      {
+        "callee_edge_counts": [
+          30,
+          4
+        ],
+        "order": [
+          0,
+          2,
+          1,
+          3
+        ],
+        "section_rva": 36864,
+        "relocations": [
+          [
+            3,
+            1,
+            1,
+            16,
+            10,
+            11,
+            1
+          ],
+          [
+            3,
+            1,
+            1,
+            15,
+            16,
+            17,
+            1
+          ]
+        ],
+        "code": "9090909090909090909074044889c1c3ebfd",
+        "file_sha256": "785f63f01426da1bd0656fc6b4bddd9672c2e0b0e38415abb8dcb06edeca6f95"
+      },
+      {
+        "callee_edge_counts": [
+          4,
+          30
+        ],
+        "order": [
+          0,
+          3,
+          2,
+          1
+        ],
+        "section_rva": 36864,
+        "relocations": [
+          [
+            3,
+            1,
+            1,
+            16,
+            10,
+            11,
+            1
+          ],
+          [
+            3,
+            1,
+            1,
+            19,
+            12,
+            13,
+            1
+          ]
+        ],
+        "code": "909090909090909090907504eb0566904889c1c3",
+        "file_sha256": "1b41db1ed53b21d18754711d376a6acf11de0edb956eb5b3d0823b8e3728fc3d"
+      }
+    ]
+  }
+}

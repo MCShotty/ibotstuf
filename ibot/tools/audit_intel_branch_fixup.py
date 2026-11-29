@@ -90,7 +90,8 @@ class BranchFixupProbe(BranchLayoutProbe):
         self.local_resolutions += 1
         uc.reg_write(UC_X86_REG_RAX, 1)
 
-    def fix_branches(self, blocks, *, prefix, fragment_offset):
+    def fix_branches(self, blocks, *, prefix, fragment_offset, image_base=IMAGE_BASE):
+        self.put(CONTROLLER + 0x2B8, "Q", image_base)
         layout, _, changes = self.layout(blocks)
         metadata = self.read_tree(BY_INSTRUCTION)
         instruction_at = {coordinate: instruction for instruction, coordinate in self.coordinates.items()}
@@ -114,8 +115,8 @@ class BranchFixupProbe(BranchLayoutProbe):
                 field_address = start + field_offset
                 fixup, = self.get(descriptor, "Q")
                 assert self.get(fixup + 8, "Q") == (field_address,)
-                predicted_rows.append((3 if short else 1, 1, 1, target_address - IMAGE_BASE,
-                                       start - IMAGE_BASE, field_address - IMAGE_BASE, -addend))
+                predicted_rows.append((3 if short else 1, 1, 1, target_address - image_base,
+                                       start - image_base, field_address - image_base, -addend))
                 pending.append(instruction)
                 locations.append((descriptor, branch, short, start, target_address))
                 relative += field_offset - addend

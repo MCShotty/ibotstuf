@@ -6666,11 +6666,25 @@ matched the resulting edges. When the favored arm changed in the
 paired examples, the emitted condition changed between `JE` and `JNE`.
 [Profile-driven layout receipt](../evidence/intel-1.0.10072.1125/inline-profile-layout.json)
 
+## Reconstruction 346 · Execution after native PE writing
+
+The original branch writer emitted relocation rows for the inlined and
+reordered caller. The replay cleared those displacement fields and fed
+the resulting bytes and original rows into Intel's PE writer. The
+writer restored all 72 displacements and placed the code in `.static`
+across 36 synthetic PE images. The source section and overlay retained
+their original bytes.
+
+The original caller and the optimized bytes extracted from `.static`
+matched in 288 paired x86 executions. The replay exercised both branch
+outcomes, two emulated image bases and two register inputs. Each pair
+agreed on the register results, flags and return stack position.
+[Optimized PE execution receipt](../evidence/intel-1.0.10072.1125/optimized-static-execution.json)
+
 ## Rebuild order
 
-1. **Verify the emitted function after image writing.** Follow the
-   output from native optimization into the PE writer and check both
-   paths through the resulting code in an offline replay.
+1. **Check cached execution.** Follow the native optimized bytes and
+   relocation rows through the AGLF cache, then replay the loaded code.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
