@@ -5062,6 +5062,22 @@ The fixtures supply eight-byte block alignment, an exit return, and
 the memory value before each observed access.
 [Compare-exchange encoding receipt](../evidence/intel-1.0.10072.1125/peek-cmpxchg-encoding.json)
 
+## Reconstruction 249 · Memory-access records for read-only data
+
+`AngelFireMAPAdder` walks decoded operands looking for a direct symbol
+reference whose name begins with `DATAat`. It resolves that name in the
+binary's data index and checks for the exact section name `.rdata`. The
+hexadecimal address parser starts after eight bytes of the symbol name.
+It consumes the whole suffix and accepts values through `UINT64_MAX`.
+
+The worker adds a 24-byte memory-access record containing the object,
+parsed address, and low 32 bits of the block's execution count. It stores
+zero for the all-ones unknown count. The first recorded access marks the
+function as profiled and the pass counts the function once. The native
+replay matched 160 cases, 84 records, and 12 vector growth cases. It
+supplies the symbol index and an existing typed profile annotation.
+[Memory-access record receipt](../evidence/intel-1.0.10072.1125/map-adder-records.json)
+
 ## Rebuild order
 
 1. **Recover remaining dispatcher behavior.** Trace the memory-access
