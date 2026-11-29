@@ -12,8 +12,7 @@ from unicorn import UC_PROT_EXEC, UC_PROT_READ, UC_PROT_WRITE
 from unicorn.x86_const import UC_X86_REG_RAX, UC_X86_REG_RBP, UC_X86_REG_RCX, UC_X86_REG_RIP, UC_X86_REG_RSP
 
 from ibot.reference.x86_shortening import Instruction
-from .audit_intel_icp_index_fetch import IndexFetchProbe
-from .audit_intel_icp_index_vector import IMMEDIATE, REGISTER, SYMBOL, VECTOR_CODE
+from .audit_intel_icp_index_vector import IMMEDIATE, REGISTER, SYMBOL, VECTOR_CODE, IndexVectorProbe
 from .audit_intel_mispredict_spill_exclusions import register_classes
 from .audit_intel_pass_dispatch import REFERENCE_SHA256, observe_instruction_ranges, read_rva, rip_target
 from .audit_intel_pass_gates import OPTIONS_GLOBAL
@@ -65,7 +64,7 @@ def observe(path, image):
                           "runtime allocation and byte copying"])
 
 
-class PeekCmpxchgCandidateProbe(IndexFetchProbe):
+class PeekCmpxchgCandidateProbe(IndexVectorProbe):
     heap_size = 0x20000
     max_allocation_size = 0x3000
 

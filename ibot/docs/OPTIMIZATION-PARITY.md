@@ -4943,10 +4943,28 @@ grew the candidate buffer. The replay stops at candidate collection
 for functions that can proceed to loop and dataflow analysis.
 [Compare-exchange candidate receipt](../evidence/intel-1.0.10072.1125/peek-cmpxchg-candidates.json)
 
+## Reconstruction 242 · Compare-exchange loop selection
+
+Intel discovers natural loops from the supplied CFG and builds a set
+of blocks unreachable from the function entry. It considers candidates
+in reachable leaf loops. A first candidate enters a loop's group when
+its block has two successors, one inside the loop and one exiting it.
+
+A later candidate in that loop removes the group's entry and excludes
+the loop from further consideration. This duplicate check precedes the
+successor check. Reversing the block visitation order in the two-site
+fixture changes whether the valid site is selected or later excluded.
+
+The native candidate and loop workers matched 732 replays, with 1,204
+candidate sites, 110 selected loops, and 70 duplicate exclusions. The
+replay compares the dominators, loop membership, unreachable set, and
+selected instruction records before the dataflow analyses begin.
+[Compare-exchange loop selection receipt](../evidence/intel-1.0.10072.1125/peek-cmpxchg-loops.json)
+
 ## Rebuild order
 
-1. **Recover remaining dispatcher behavior.** Follow the locked
-   compare-exchange candidates through loop selection and CFG edits,
+1. **Recover remaining dispatcher behavior.** Follow the selected
+   compare-exchange loops through dataflow admission and CFG edits,
    then trace address-map and data-ordering passes to the writer.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and

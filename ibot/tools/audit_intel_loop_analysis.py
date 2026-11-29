@@ -102,6 +102,9 @@ class LoopAnalysisProbe(IndexVectorProbe):
         self.dominator_builds = 0
         self.function = self.reserve(0x500)
         self.blocks = tuple(self.reserve(0xD0) for _ in links)
+        self.wire_cfg(links, layout)
+
+    def wire_cfg(self, links, layout):
         order = self.reserve(8 * len(links))
         self.put(order, f"{len(links)}Q", *(self.blocks[block] for block in layout))
         for slot in (0x3E0, 0x410):
@@ -157,7 +160,7 @@ class LoopAnalysisProbe(IndexVectorProbe):
         assert self.get(loops + 0x98, "3I") == (len(roots), len(depths), max(depths, default=0))
         return LoopAnalysis(tuple(parents), roots, membership), loops, tree
 
-    def discover(self, graph, block_counts, function_count, quality):
+    def seed_profiles(self, graph, block_counts, function_count, quality):
         self.put(self.function + 0x1A8, "Qf", function_count, quality)
         for row in graph.blocks:
             block = self.blocks[row.label]
@@ -165,6 +168,9 @@ class LoopAnalysisProbe(IndexVectorProbe):
             profiles, = self.get(block + 0x38, "Q")
             for i, edge in enumerate(row.successors):
                 self.put(profiles + 16 * i, "2Q", edge.samples, edge.misses)
+
+    def discover(self, graph, block_counts, function_count, quality):
+        self.seed_profiles(graph, block_counts, function_count, quality)
         self.call(DISCOVER, ((UC_X86_REG_RCX, self.function),), count=600_000)
         return self.read_analysis()
 
