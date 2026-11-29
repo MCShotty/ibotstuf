@@ -26,6 +26,13 @@ class CacheBlockLayout(NamedTuple):
     cleared_blocks: tuple[int, ...]
 
 
+class PredictorClusterLayout(NamedTuple):
+    postorder: tuple[int, ...]
+    parents: tuple[int, ...]
+    before_sort: tuple[int, ...]
+    cluster_order: tuple[int, ...]
+
+
 def normal_block_clusters(graph: Graph, original_indices: Sequence[int]) -> BlockClustering:
     """Join the tail and head of distinct clusters in native edge priority order."""
     labels = tuple(block.label for block in graph.blocks)
@@ -75,9 +82,8 @@ def cluster_shuffle_order(clusters: Sequence[tuple[int, ...]], seed: int) -> tup
     return tuple(node for cluster in shuffled for node in cluster)
 
 
-def cache_block_layout(clusters: Sequence[tuple[int, ...]], block_counts: Sequence[int],
-                       encoded_sizes: Sequence[int], cold_threshold: int) -> CacheBlockLayout:
-    """Rank clusters by executions per encoded byte and clear cold block counts."""
+def cluster_densities(clusters: Sequence[tuple[int, ...]], block_counts: Sequence[int],
+                      encoded_sizes: Sequence[int]) -> tuple[float, ...]:
     densities = []
     for cluster in clusters:
         samples, size = 0.0, 0
@@ -86,10 +92,120 @@ def cache_block_layout(clusters: Sequence[tuple[int, ...]], block_counts: Sequen
                 samples += float(block_counts[node])
                 size += encoded_sizes[node]
         densities.append(samples / size if size else 0.0)
+    return tuple(densities)
+
+
+def cache_block_layout(clusters: Sequence[tuple[int, ...]], block_counts: Sequence[int],
+                       encoded_sizes: Sequence[int], cold_threshold: int) -> CacheBlockLayout:
+    """Rank clusters by executions per encoded byte and clear cold block counts."""
+    densities = cluster_densities(clusters, block_counts, encoded_sizes)
     order = (0, *sorted(range(1, len(clusters)), key=densities.__getitem__, reverse=True))
     cutoff = (block_counts[clusters[0][0]] * cold_threshold & UNKNOWN_COUNT) // 1000
     cleared = tuple(node for index in order if densities[index] < float(cutoff) for node in clusters[index])
-    return CacheBlockLayout(tuple(densities), order, cutoff, cleared)
+    return CacheBlockLayout(densities, order, cutoff, cleared)
+
+
+def branch_cluster_weights(clustering: BlockClustering, block_count: int) -> tuple[dict[int, int], ...]:
+    """Track the original predictor's accumulated cluster-to-cluster counts."""
+    owners = list(range(block_count))
+    weights = tuple({} for _ in owners)
+    merges = iter(clustering.merges)
+    next_merge = next(merges, None)
+
+    def add(row, target, count):
+        row[target] = (row.get(target, 0) + count) & UNKNOWN_COUNT
+
+    for source, target, count in clustering.candidates:
+        if source == target or target == 0:
+            continue
+        first, second = owners[source], owners[target]
+        if first == second or (source, target, count) != next_merge:
+            add(weights[first], second, count)
+            continue
+        owners = [first if owner == second else owner for owner in owners]
+        add(weights[first], first, count)
+        add(weights[first], first, weights[second].setdefault(first, 0))
+        for row in weights:
+            add(row, first, row.setdefault(second, 0))
+        next_merge = next(merges, None)
+    return weights
+
+
+def _push_cluster(heap: list[int], hole: int, child: int, weights: dict[int, int]) -> None:
+    while hole:
+        parent = (hole - 1) // 2
+        if weights[heap[parent]] <= weights[child]:
+            break
+        heap[hole] = heap[parent]
+        hole = parent
+    heap[hole] = child
+
+
+def _pop_cluster(heap: list[int], weights: dict[int, int]) -> int:
+    first = heap[0]
+    last = heap.pop()
+    if not heap:
+        return first
+    hole, left = 0, 1
+    while left < len(heap):
+        right = left + 1
+        child = right if right < len(heap) and weights[heap[right]] <= weights[heap[left]] else left
+        heap[hole] = heap[child]
+        hole = child
+        left = 2 * hole + 1
+    _push_cluster(heap, hole, last, weights)
+    return first
+
+
+def predictor_precedes(first: int, second: int, parents: Sequence[int], densities: Sequence[float]) -> bool:
+    def has_ancestor(node, ancestor):
+        node = parents[parents[node]]
+        while node:
+            if node == ancestor:
+                return True
+            node = parents[node]
+        return False
+
+    if has_ancestor(first, second):
+        return False
+    return has_ancestor(second, first) or densities[first] > densities[second]
+
+
+def predictor_cluster_order(active: Sequence[int], weights: Sequence[dict[int, int]],
+                            densities: Sequence[float]) -> PredictorClusterLayout:
+    """Follow the predictor's weighted DFS and ancestor-aware insertion order."""
+    remaining = set(active[1:])
+    expanded, postorder = set(), []
+    pending = [active[0]]
+    parents = [0] * len(weights)
+    while pending:
+        source = pending[-1]
+        if source in expanded:
+            postorder.append(pending.pop())
+            continue
+        expanded.add(source)
+        children = []
+        for target, count in weights[source].items():
+            if count and target in remaining:
+                remaining.remove(target)
+                parents[target] = source
+                children.append(target)
+                _push_cluster(children, len(children) - 1, target, weights[source])
+        while children:
+            pending.append(_pop_cluster(children, weights[source]))
+
+    before_sort = (*reversed(postorder), *(slot for slot in active if slot in remaining))
+    result = list(before_sort)
+    for slot in range(2, len(result)):
+        candidate = result[slot]
+        if predictor_precedes(candidate, result[1], parents, densities):
+            result[1:slot + 1] = [candidate, *result[1:slot]]
+            continue
+        while slot > 1 and predictor_precedes(candidate, result[slot - 1], parents, densities):
+            result[slot] = result[slot - 1]
+            slot -= 1
+        result[slot] = candidate
+    return PredictorClusterLayout(tuple(postorder), tuple(parents), before_sort, tuple(result))
 
 
 def ext_tsp_inputs(graph: Graph, measured_sizes: Sequence[int], block_counts: Sequence[int | None]) -> ExtTSPInputs:

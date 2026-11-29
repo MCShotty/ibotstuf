@@ -6815,11 +6815,30 @@ fixture now initializes the encoder expression arena before the first
 layout pass so a fresh instance can measure symbolic branches.
 [Cache block ordering receipt](../evidence/intel-1.0.10072.1125/cache-block-order.json)
 
+## Reconstruction 355 · Weighted branch-predictor ordering
+
+The original `branch-predictor` worker extends normal clustering with
+an accumulated transition table. It redirects incoming counts when a
+cluster is absorbed. It discovers neighbors along positive transitions
+and uses a heap to visit the heaviest children first. It reverses the
+resulting postorder and appends unreached clusters in their slot order.
+
+The final sort pins the entry cluster. Its comparator checks ancestors
+starting at the grandparent and uses the measured execution density
+when that check leaves the pair unconstrained. The replay uses the
+original hash-table iteration order for equal-weight transitions.
+
+The native checks matched 6,054 transition records across 24 weighted
+graphs and all 64 branch targets from 32 decoded functions. Three
+disconnected graphs exercised the sort around its 32-item crossover.
+The restored checkpoint 354 also reproduced all 351 Intel receipts and
+eight historical chapter hashes.
+[Branch-predictor ordering receipt](../evidence/intel-1.0.10072.1125/predictor-block-order.json)
+
 ## Rebuild order
 
-1. **Verify alternate block ordering modes.** Follow the branch
-   predictor and minimum-branch clustering options through their
-   native workers.
+1. **Verify minimum-branch clustering.** Recover the optional edge
+   scorer and the candidate updates after each merge.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

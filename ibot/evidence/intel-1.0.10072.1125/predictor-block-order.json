@@ -1,0 +1,521 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "traverse_and_order_weighted_clusters": {
+      "start_rva": 8475472,
+      "end_rva": 8478435,
+      "sha256": "a97a2344649d26ae7c26afcba841216f3626865761ebf755d1e79490f84b435f",
+      "instructions": 739
+    },
+    "compare_predictor_ancestors_and_density": {
+      "start_rva": 8483520,
+      "end_rva": 8483667,
+      "sha256": "141cb4b1c78d174d84f1d619ade9cbe62a617ece71bf77e8f8c40b9e15202ee9",
+      "instructions": 39
+    },
+    "predictor_insertion_sort": {
+      "start_rva": 8484384,
+      "end_rva": 8484619,
+      "sha256": "0f21fe5b3045c63d2ea1219e8500e5ac2dfbbaac08a06316848badec2ff9af27",
+      "instructions": 70
+    },
+    "predictor_buffered_sort": {
+      "start_rva": 8484800,
+      "end_rva": 8485062,
+      "sha256": "3b75fa4ead58167aafe9ac3403a9c18d09cc7e6b7ba62988d29264e5e92066cb",
+      "instructions": 70
+    },
+    "reverse_postorder": {
+      "start_rva": 3896272,
+      "end_rva": 3896511,
+      "sha256": "df5ac32dcfd8972dda02aa112f45c856066da88fdfac4409c649b754ddc8e417",
+      "instructions": 66
+    },
+    "record_cluster_transition_count": {
+      "start_rva": 8487312,
+      "end_rva": 8487829,
+      "sha256": "07e6dff5c3e5594fb08ad60a2e5d4f87714099b73090908c110a00c5f75d5992",
+      "instructions": 142
+    },
+    "compute_execution_density": {
+      "start_rva": 8465824,
+      "end_rva": 8466591,
+      "sha256": "11f7a34e2a88fd39b9056c18325e9cf2b7014a94ee4c11b11800a76afc9c4e8b",
+      "instructions": 181
+    },
+    "read_pseudo_instruction_count": {
+      "start_rva": 2901168,
+      "end_rva": 2901175,
+      "sha256": "f6b26cb443aaca248e1546e060cb09a24281ed129e2a12aa060e0f4d637f279e",
+      "instructions": 2
+    }
+  },
+  "support_sha256": {
+    "0x282760": "cc18f6f7a36c1d0fca904e56502c973b74706513959ffc84f940909318be7faf",
+    "0x2905c0": "8a3ba7547127a04b6f93dba21f8de73902973deb1937b58a4da6e7f23b8cf35b",
+    "0x2a9f90": "0dd78684ed0e65a9d535bb0634b26b938290367315b82e194bb18b416fc28346",
+    "0x2ab720": "d5d30116dc534a40f9d702c1ecc8a6ee3887092ca3bf2fc0e1639e3c945dcefb",
+    "0x2ef3a0": "c7f89e5a7e6deb99c32368c34bb43402112668bc5be9cd4a99a9112b4bc2b6ff",
+    "0x2f1070": "6613fcbcf7fb41860c89beae185344e82328a0b726b8866080572aa9e562031c",
+    "0x32faf0": "feda5d78a83c0e2c35d50833b3b1155a4a3508a06bf731c0658db8ba0a6ce9c2",
+    "0x5755b0": "5283da37404153f38f73ae688f8bc1a9f75e7570620da644d122e24cc4ee0c0d",
+    "0x5a2f90": "8bf67afa4aa479a827ce932012f40e95dc09bed5cc00d0e28450a1b1bd33a658",
+    "0x813c90": "440a93a6e63a0627304677fd9ebb698d771dcc7564a6605a24418eb3c15588d5",
+    "0x817710": "6746bd98a459b4b3c36476d3d0396a97ed8cbb1ad5f3b70ebda74d256a7fee92",
+    "0x817f70": "5f7565bf39fb6f4b7b0f2e52eeeafd2c760e5972a0b130ea9a1a2f8e87aa729c",
+    "0x8185b0": "8ca93e75cb0e3593882517e78261c93ec45915047ac115f17b59e41ca9c3305c",
+    "0x818d10": "c19dd6a884547cbc96b969c9081c8b4c24bd411626f358e246653813b8703b4f",
+    "0x8192c0": "7aef209e1e298334bd3028108f09909e48948c6a7c3c4d6fa9e2ff23a0bb8c93",
+    "0x819e30": "3292c2c1df24c77ba61354ef42f5b978e13ba74d438e2a8a3356a47008f63e70"
+  },
+  "components": [
+    "normal-block-order.json",
+    "cache-block-order.json"
+  ],
+  "synthetic_inputs": [
+    "decoded conditional functions and weighted CFGs",
+    "original cluster-map iteration order",
+    "scalar CPU feature flags and thread stack limit",
+    "runtime allocation and byte copying"
+  ],
+  "comparison": {
+    "totals": {
+      "functions": 32,
+      "changed": 32,
+      "branch_targets": 64,
+      "predictor": 24,
+      "precise_tsp": 8,
+      "weighted_graphs": 24,
+      "weight_rows": 6054,
+      "visited_clusters": 144,
+      "unreached_clusters": 42,
+      "disconnected_graphs": 3,
+      "buffered_sorts": 2,
+      "profile_declined": 2
+    },
+    "result_sha256": "24ee18b70c9e7a66b9dd5627e7256aeaa0708528f42dc3df32fc691f28f37f42",
+    "witnesses": [
+      {
+        "profile": "original",
+        "clusters": [
+          [
+            0,
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            2,
+            [
+              2,
+              3
+            ]
+          ],
+          [
+            4,
+            [
+              4,
+              5
+            ]
+          ],
+          [
+            6,
+            [
+              6,
+              7
+            ]
+          ],
+          [
+            8,
+            [
+              8,
+              9
+            ]
+          ],
+          [
+            10,
+            [
+              10,
+              11
+            ]
+          ],
+          [
+            12,
+            [
+              12,
+              13
+            ]
+          ],
+          [
+            14,
+            [
+              14,
+              15
+            ]
+          ]
+        ],
+        "parents": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          4,
+          0,
+          8,
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        "postorder": [
+          12,
+          10,
+          8,
+          4,
+          6,
+          2,
+          14,
+          0
+        ],
+        "before_sort": [
+          0,
+          14,
+          2,
+          6,
+          4,
+          8,
+          10,
+          12
+        ],
+        "final": [
+          0,
+          12,
+          14,
+          6,
+          8,
+          4,
+          10,
+          2
+        ]
+      },
+      {
+        "profile": "ties",
+        "clusters": [
+          [
+            0,
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            2,
+            [
+              2,
+              3
+            ]
+          ],
+          [
+            4,
+            [
+              4,
+              5
+            ]
+          ],
+          [
+            6,
+            [
+              6,
+              7
+            ]
+          ],
+          [
+            8,
+            [
+              8,
+              9
+            ]
+          ],
+          [
+            10,
+            [
+              10,
+              11
+            ]
+          ],
+          [
+            12,
+            [
+              12,
+              13
+            ]
+          ],
+          [
+            14,
+            [
+              14,
+              15
+            ]
+          ]
+        ],
+        "parents": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          4,
+          0,
+          8,
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        "postorder": [
+          10,
+          8,
+          12,
+          4,
+          6,
+          2,
+          14,
+          0
+        ],
+        "before_sort": [
+          0,
+          14,
+          2,
+          6,
+          4,
+          12,
+          8,
+          10
+        ],
+        "final": [
+          0,
+          12,
+          14,
+          6,
+          8,
+          4,
+          10,
+          2
+        ]
+      },
+      {
+        "profile": "unknown",
+        "clusters": [
+          [
+            0,
+            [
+              0,
+              1,
+              5
+            ]
+          ],
+          [
+            2,
+            [
+              2,
+              3
+            ]
+          ],
+          [
+            4,
+            [
+              4,
+              12,
+              13
+            ]
+          ],
+          [
+            6,
+            [
+              6,
+              10,
+              11
+            ]
+          ],
+          [
+            7,
+            [
+              7
+            ]
+          ],
+          [
+            8,
+            [
+              8,
+              9
+            ]
+          ],
+          [
+            14,
+            [
+              14,
+              15
+            ]
+          ]
+        ],
+        "parents": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          6,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "postorder": [
+          8,
+          7,
+          6,
+          2,
+          4,
+          14,
+          0
+        ],
+        "before_sort": [
+          0,
+          14,
+          4,
+          2,
+          6,
+          7,
+          8
+        ],
+        "final": [
+          0,
+          14,
+          4,
+          6,
+          8,
+          2,
+          7
+        ]
+      },
+      {
+        "profile": "zeros",
+        "clusters": [
+          [
+            0,
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            2,
+            [
+              2,
+              3
+            ]
+          ],
+          [
+            4,
+            [
+              4,
+              5
+            ]
+          ],
+          [
+            6,
+            [
+              6,
+              7
+            ]
+          ],
+          [
+            8,
+            [
+              8,
+              9
+            ]
+          ],
+          [
+            10,
+            [
+              10,
+              11
+            ]
+          ],
+          [
+            12,
+            [
+              12,
+              13
+            ]
+          ],
+          [
+            14,
+            [
+              14,
+              15
+            ]
+          ]
+        ],
+        "parents": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "postorder": [
+          0
+        ],
+        "before_sort": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14
+        ],
+        "final": [
+          0,
+          12,
+          14,
+          6,
+          8,
+          10,
+          4,
+          2
+        ]
+      }
+    ]
+  }
+}
