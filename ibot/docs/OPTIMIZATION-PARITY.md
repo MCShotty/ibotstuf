@@ -4799,11 +4799,26 @@ same input opcode. The four cases verify both distinctions across both
 caller branch polarities.
 [Vectorizer caller opcode receipt](../evidence/intel-1.0.10072.1125/vectorizer-caller-opcodes.json)
 
+## Reconstruction 233 · Original driver return after a rewrite
+
+The original driver continues through its function tree after changing
+the caller. It visits the newly registered final helper and leaves it
+unselected. All four replays return the caller-supplied result pointer
+after storing zero at that address. They release the native module and
+compiler context.
+
+The binary context still owns the nine-block caller and the one-block
+generated helper. Their decoded instructions, edges, and scalar and
+packed call references match the graphs captured before cleanup. The
+return word is zero in both the earlier empty runs and these changed
+cases.
+[Vectorizer driver return receipt](../evidence/intel-1.0.10072.1125/vectorizer-driver-return.json)
+
 ## Rebuild order
 
-1. **Trace selected loops through callee and loop lowering.** Follow
-   the completed caller and generated helper through the native
-   driver's exit, then check which decoded rows reach image emission.
+1. **Trace vectorized code into emission.** Check which decoded rows
+   reach the x86 encoder and compare scalar and packed instruction
+   behavior on the same input values.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
