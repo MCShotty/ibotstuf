@@ -7231,11 +7231,26 @@ The 64 emitted images matched 192 fixups, 192 function extents and
 378 reproduced 375 Intel receipts and eight historical chapter hashes.
 [Native profile-guided inliner receipt](../evidence/intel-1.0.10072.1125/profiled-inliner-execution.json)
 
+## Reconstruction 381 · Original x86 decoder and operands
+
+The replay recovered Intel's decoder-table initialization and the full
+XED decode and operand-conversion sequence used by its function scan.
+With the original tables initialized, it read instruction lengths,
+direct destinations, register operands and signed relative fields from
+the decoded records.
+
+All 39 instruction controls and all 512 register-to-register MOV forms
+matched, including both encodings and every 64-bit general-purpose
+register. The bounded decoder rejected four truncated inputs. The
+restored checkpoint 380 reproduced 377 Intel receipts and eight
+historical chapter hashes.
+[Native x86 decoder receipt](../evidence/intel-1.0.10072.1125/x86-native-decode.json)
+
 ## Rebuild order
 
-1. **Connect the source bytes to the optimizer.** Use Intel's native
-   instruction decoder to derive the source blocks and transfer targets
-   that receive the profile and enter the inliner.
+1. **Pass decoded instructions into the optimizer.** Build the source
+   fixture's CFG from the native decoder's lengths, destinations and
+   operands, then carry that CFG through profile attachment and output.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
