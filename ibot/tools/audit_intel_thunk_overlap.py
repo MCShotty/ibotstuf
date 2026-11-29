@@ -57,6 +57,8 @@ def observe(dll, image):
 
 
 class ThunkOverlapProbe(RangeExpansionProbe):
+    emission_stop = DECIDED
+
     def __init__(self, image):
         super().__init__(image)
         map_ranges(self.machine, image, RANGES.values(), UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
@@ -115,8 +117,8 @@ class ThunkOverlapProbe(RangeExpansionProbe):
         self.put(self.only + 0x30, "B", only)
         self.frame_registers((UC_X86_REG_R13, self.emitted))
         vm = self.machine
-        vm.emu_start(ELIGIBILITY, DECIDED, count=3000)
-        assert vm.reg_read(UC_X86_REG_RIP) == DECIDED
+        vm.emu_start(ELIGIBILITY, self.emission_stop, count=20_000)
+        assert vm.reg_read(UC_X86_REG_RIP) == self.emission_stop
         return bool(vm.reg_read(UC_X86_REG_RDI) & 0xFF)
 
 

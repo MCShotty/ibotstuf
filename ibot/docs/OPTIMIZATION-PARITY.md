@@ -6109,10 +6109,24 @@ All 51 decoded instructions, 35 indexed target entries and 42 writer
 decisions matched across seven runs.
 [Thunk target discovery receipt](../evidence/intel-1.0.10072.1125/thunk-target-discovery.json)
 
+## Reconstruction 311 · Write the thunk decision into function metadata
+
+The image writer subtracts its original code base from the function
+start and uses the resulting offset as the key for a
+`TranslationFunctionInformation` record. The 104-byte record stores the
+offset at `+8` and the thunk eligibility byte at `+0x30`. A repeated
+offset returns its existing record with the first decision intact.
+
+The native replay starts with decoder-derived overlap marks and runs
+through record creation and vector growth. It verified 48 writer calls,
+32 distinct records and 13 storage allocations or moves across four
+initial capacities. The index retained its record ordinals after growth.
+[Thunk function record receipt](../evidence/intel-1.0.10072.1125/thunk-function-records.json)
+
 ## Rebuild order
 
-1. **Verify retained-function preparation.** Follow the thunk eligibility
-   bit into its output record and check the remaining image preparation stages.
+1. **Verify retained-function preparation.** Trace function metadata
+   serialization and check the remaining image preparation stages.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
