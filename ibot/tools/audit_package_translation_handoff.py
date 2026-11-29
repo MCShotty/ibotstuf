@@ -115,6 +115,7 @@ class TranslationHandoffProbe(RecordAttachmentProbe):
         assert vm.reg_read(UC_X86_REG_RIP) == INPUT_READY
         assert self.get(inner + 0x2A8, "2Q") == (self.output + 0x10, self.output)
         assert self.get(inner + 0x2B8, "B3xI") == (1, expected)
+        return inner
 
 
 def audit(dll, tables, members):

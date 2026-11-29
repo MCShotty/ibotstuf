@@ -5898,10 +5898,26 @@ now seeds the verified default and produces the same 96 output
 graphs in its existing cases.
 [Terminal trap option receipt](../evidence/intel-1.0.10072.1125/profile-terminal-trap.json)
 
+## Reconstruction 299 · Function admission with shipped range data
+
+The native translator frame now carries shipped range rows and the
+selected module frequency directly into function discovery. At this
+gate Intel admits a candidate when the incoming branch tree contains
+a destination inside its closed address interval. A zero Count still
+supplies that destination. The range-only inputs skip the candidate,
+and the same candidate decisions hold for all four tested frequency
+values from zero to the maximum 32-bit value.
+
+All 2,560 discovery decisions matched across 640 native handoffs
+using range rows from the 32 shipped profiles. The replay supplies
+candidate extents and constructed branch controls and ends at the
+function-decoding admission decision.
+[Function admission receipt](../evidence/intel-1.0.10072.1125/package-function-admission.json)
+
 ## Rebuild order
 
-1. **Verify graph profile inputs.** Trace the selected frequency and
-   range counts into the native function and block profile builders.
+1. **Verify graph profile inputs.** Identify any later consumers of the
+   selected module frequency and range records after function admission.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
