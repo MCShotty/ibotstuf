@@ -28,7 +28,7 @@ from .audit_intel_inline_profile_layout import InlineProfileLayoutProbe
 from .audit_intel_pass_dispatch import REFERENCE_SHA256, read_rva
 from .audit_intel_split_profile_call_graph import RANGES as CALL_RANGES, write_profile_call_symbols
 from .audit_intel_x86_emission import EMIT_CONTEXT, ENCODER, EXPRESSION_ARENA, EmissionProbe
-from .audit_intel_x86_shortening import SUBTARGET, map_ranges
+from .audit_intel_x86_shortening import BUILDER, SUBTARGET, map_ranges
 
 
 ADDRESSES = tuple(ORIGINAL_BASE + 0x1000 + i * 0x1000 for i in range(3))
@@ -67,6 +67,34 @@ class ModuleLayoutProbe(NativeFunctionOrderPipeline, NativeCallGraphBuilder, Inl
         self.functions = tuple(records[address] for address in self.addresses)
         self.caller = self.functions[0]
         return self.caller
+
+    def restore_inlined_caller(self, graph, count):
+        self.heap_cursor, self.allocations = self.heap_base, {}
+        self.locked, self.workers = False, []
+        self.context, self.mc_context, expressions, asm_info = (self.reserve(size) for size in (0x480, 0x800, 0x600, 0x40))
+        self.put(self.context + 0x360, "Q", self.mc_context)
+        self.put(self.context + 0x3E8, "Q", BUILDER)
+        self.put(self.mc_context + 0xB8, "Q", asm_info)
+        self.put(self.mc_context + 0xE8, "2Q", expressions, expressions + 0x600)
+        caller = self.make_caller()
+        labels = tuple(self.reserve(0x28) for _ in graph)
+        blocks = self.setup_function(caller, labels, count, 1.0)
+        for block, (block_count, rows, edges, _) in zip(blocks, graph, strict=True):
+            self.put(block + 0x98, "Q", block_count)
+            decoded = []
+            for row in rows:
+                operands = []
+                for kind, value in row.operands:
+                    if kind == SYMBOL:
+                        expression = self.reserve(0x20)
+                        self.put(expression, "B7xQQ", 2, 0, labels[value])
+                        value = expression
+                    operands.append((kind, value))
+                decoded.append(row._replace(operands=tuple(operands)))
+            self.write_block_code(block, decoded, 0)
+            for target, hits, misses in edges:
+                self.add_edge(block, blocks[target], hits, misses)
+        assert self.describe_graph(blocks, ()) == graph
 
     def prepare_companions(self, rows, edge_count, pad):
         symbols = write_profile_call_symbols(self, self.context, self.functions, (0, 1, 2))

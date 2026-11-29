@@ -7216,11 +7216,26 @@ fixups, and all 768 original and translated execution pairs matched.
 The fixture supplied the decoded CFG and selected the call for inlining.
 [Profile-driven module execution receipt](../evidence/intel-1.0.10072.1125/profiled-module-execution.json)
 
+## Reconstruction 380 · Native inlining decision from profile records
+
+Intel's complete inliner received a decoded caller and callee with
+counts from the profile reader. It built the graph, summarized
+candidates, scheduled both functions, and made the direct-call
+decision. The accepted caller's instructions and profile were carried
+into the following native layout and writer context.
+
+All 64 sampled sites were inlined across the two schedule directions.
+The eight zero-count controls retained their original call and graph.
+The 64 emitted images matched 192 fixups, 192 function extents and
+768 original and translated execution pairs. The restored checkpoint
+378 reproduced 375 Intel receipts and eight historical chapter hashes.
+[Native profile-guided inliner receipt](../evidence/intel-1.0.10072.1125/profiled-inliner-execution.json)
+
 ## Rebuild order
 
-1. **Use the native inlining decision.** Send the decoded calls and raw
-   profile fields through the original inliner scheduling and admission
-   before carrying its output into block order and the native writer.
+1. **Connect the source bytes to the optimizer.** Use Intel's native
+   instruction decoder to derive the source blocks and transfer targets
+   that receive the profile and enter the inliner.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
