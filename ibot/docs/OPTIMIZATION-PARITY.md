@@ -5786,6 +5786,23 @@ walks also verified that inferred counts propagate in CFG storage
 order. The option defaults to disabled in this DLL.
 [Fall-through inference receipt](../evidence/intel-1.0.10072.1125/profile-fall-through.json)
 
+## Reconstruction 292 · Original offsets after profile finalization
+
+The finalizer dispatches three work units in order for an eligible
+function with blocks. It then clears a temporary vector and removes
+the original-offset annotation from every instruction except the
+last non-pseudo instruction in each block. A block containing only
+pseudos retains no original offsets. The scan preserves all offsets
+when `enable-bat`, `keep-offset`, `instrument` or either of two
+per-function preservation bytes is set. The three options default
+to disabled.
+
+The original scan matched 672 cases across 1,848 instructions. It
+removed 104 offsets, retained 904, and released 504 temporary
+allocations. The fixtures recorded the three internal calls at
+their entries and supplied decoded blocks and allocation services.
+[Original-offset finalizer receipt](../evidence/intel-1.0.10072.1125/profile-offset-cleanup.json)
+
 ## Rebuild order
 
 1. **Verify graph profile inputs.** Trace the selected frequency and
