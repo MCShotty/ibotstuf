@@ -460,6 +460,68 @@ def execution_count_placement(functions: Sequence[ProfiledFunction], deferred: C
     return tuple(function.address for function in ordered), placement
 
 
+LTO_MARKERS = (b".__uniq.", b".lto_priv.", b".constprop.", b".llvm.")
+
+
+def lto_common_name(name: bytes) -> bytes | None:
+    """Keep the name through the first occurrence of the highest-priority LTO marker."""
+    for marker in LTO_MARKERS:
+        position = name.find(marker)
+        if position >= 0:
+            return name[:position + len(marker)]
+    return None
+
+
+class UserFunctionOrder(NamedTuple):
+    candidates: tuple[tuple[int, ...], ...]
+    assignments: tuple[tuple[int, int], ...]
+    diagnostics: tuple[tuple[str, bytes], ...]
+    placement: FunctionPlacement
+
+
+def user_function_placement(functions: Sequence[ProfiledFunction], order: Sequence[bytes],
+                            names: Mapping[int, Sequence[bytes]], symbols: Mapping[bytes, int],
+                            resolved_functions: Mapping[int, int]) -> UserFunctionOrder:
+    """Resolve exact names, numbered aliases and LTO variants, then apply the shared fallback."""
+    lto_functions: dict[bytes, list[int]] = {}
+    for address in sorted(names):
+        for name in names[address]:
+            common = lto_common_name(name)
+            if common is not None:
+                lto_functions.setdefault(common, []).append(address)
+
+    indices = {row.address: row.index for row in functions}
+    candidates, assignments, diagnostics = [], [], []
+    for name in order:
+        if name in symbols:
+            addresses = [symbols[name]]
+        else:
+            addresses = []
+            local_id = 1
+            while (alias := name + b"/" + str(local_id).encode("ascii")) in symbols:
+                addresses.append(symbols[alias])
+                local_id += 1
+            addresses.extend(lto_functions.get(lto_common_name(name), ()))
+        candidates.append(tuple(addresses))
+        if not addresses:
+            diagnostics.append(("missing", name))
+            continue
+        for address in addresses:
+            function = resolved_functions.get(address)
+            if function is None:
+                diagnostics.append(("missing", name))
+                break
+            if indices[function] is None:
+                index = len(assignments)
+                indices[function] = index
+                assignments.append((function, index))
+            else:
+                diagnostics.append(("duplicate", name))
+    updated = tuple(row._replace(index=indices[row.address]) for row in functions)
+    placement = assign_function_indices(CallGraph((), (), (), ()), (), (), updated)
+    return UserFunctionOrder(tuple(candidates), tuple(assignments), tuple(diagnostics), placement)
+
+
 class FunctionEmissionOrder(NamedTuple):
     entries: tuple[tuple[int, int], ...]
     emitted: tuple[int, ...]

@@ -6947,10 +6947,29 @@ equal-weight choices. All 1,129 writer records matched. The restored
 checkpoint 360 reproduced 357 Intel receipts and eight chapter hashes.
 [Pettis–Hansen receipt](../evidence/intel-1.0.10072.1125/pettis-hansen.json)
 
+## Reconstruction 363 · Explicit function order
+
+Intel's `user` mode first tries the exact name. If the lookup misses,
+it tries consecutive `/1`, `/2`, and later aliases until the first gap,
+then appends matches for the common LTO name. LTO matching checks
+`.__uniq.`, `.lto_priv.`, `.constprop.`, and `.llvm.` in that order.
+Name matches that already have an index preserve it. An unresolved
+function symbol stops processing the current line.
+
+The original worker matched 388 candidate addresses and 178 explicit
+assignments across 24 runs. The shared fallback starts its own index
+counter at zero. It can collide with an explicit or preexisting index,
+and the native writer reproduced that behavior across 254 records.
+Six simulated file-read errors returned before function order was
+finalized. The replay supplied the reader result and ran native name
+resolution and placement. Checkpoint 362 restored all 359 Intel
+receipts and eight chapter hashes.
+[Explicit function order receipt](../evidence/intel-1.0.10072.1125/user-function-order.json)
+
 ## Rebuild order
 
-1. **Verify remaining function ordering modes.** Recover the explicit
-   user order and `pad-funcs` handling.
+1. **Verify function order options.** Recover `pad-funcs` parsing,
+   matching, and its placement effects.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
