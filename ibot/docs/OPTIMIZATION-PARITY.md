@@ -4908,6 +4908,23 @@ and 589 bytes at 64-byte alignment. The replay ends at the finished
 metadata root with empty earlier table slots and no callsite vector.
 [Vectorizer translation metadata receipt](../evidence/intel-1.0.10072.1125/vectorizer-translation-metadata.json)
 
+## Reconstruction 240 · Static-translation fence replacement
+
+`Settings::StaticBT` admits `AngelFireSerialize`. The pass visits the
+function tree in source-address order and collects functions containing
+`MFENCE`. It sorts by unsigned function execution count and selects up
+to five functions with the lowest counts. The all-ones unknown count
+sorts after known counts. The tested small arrays keep address order
+among equal counts.
+
+The pass replaces the first `MFENCE` in each selected function's block
+order with a fresh `SERIALIZE` and increments its 32-bit summary count.
+Later fences in the function retain their original instruction records.
+Both instructions encode to three bytes. The native pass matched 48
+replays covering 820 functions, 164 replacements, and the large-array
+sort. The replay supplies the decoded functions and execution counts.
+[Static fence replacement receipt](../evidence/intel-1.0.10072.1125/serialize-pass.json)
+
 ## Rebuild order
 
 1. **Recover remaining dispatcher behavior.** Trace the registered
