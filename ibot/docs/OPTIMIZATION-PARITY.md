@@ -5719,6 +5719,23 @@ records, and varied which functions were excluded. Fixtures provided
 the decoded CFG and recorded finalizer calls at the worker boundary.
 [Function profile walk receipt](../evidence/intel-1.0.10072.1125/profile-function-walk.json)
 
+## Reconstruction 288 · CFG count initialization before flow repair
+
+The native count preparation requires a known function Count and
+profile quality of exactly `1.0`. An invalid profile clears block
+counts and both successor words. With valid quality and the branch
+profile bit set, Intel initializes the primary and additional entry
+blocks and the specially flagged blocks from their known counts. It
+zeros the other seeds and adds known incoming edge counts to every
+destination except the primary entry. The sum uses 64-bit arithmetic.
+A separate option can raise a zero function Count to one.
+
+All 864 native replays matched across 4,320 block counts and 6,048
+successor slots. Cases cover missing profile counts, NaN quality,
+duplicate edges, additional-entry lookup collisions and Count
+wraparound. This replay ends before the next flow repair stage.
+[CFG count initialization receipt](../evidence/intel-1.0.10072.1125/profile-count-initialization.json)
+
 ## Rebuild order
 
 1. **Verify graph profile inputs.** Trace the selected frequency and
