@@ -115,7 +115,7 @@ def write_functions(writer, encoder, opcodes, graphs, counts, translated_rva, re
                                     translated_rva=translated_rva)
 
 
-def compare(image):
+def compare(image, *, preserve_source_call=None):
     discovery, decoder, admission = FunctionDiscoveryProbe(image), NativeX86Decoder(image), FunctionRemovalProbe(image)
     encoder, pe_writer = EmissionProbe(image), StaticEmissionProbe(image)
     opcodes = {encoder.opcode_name(i): i for i in range(OPCODE_COUNT)}
@@ -143,6 +143,11 @@ def compare(image):
         if restriction == "all" and hits > DEFAULT_FREQUENCY:
             expected.add(callee_rva)
         assert set(counts) == expected
+        if preserve_source_call is not None and caller_rva in counts and callee_rva not in counts:
+            for extent, observed in zip(graphs, observed_counts, strict=True):
+                if extent[0] == caller_rva:
+                    graphs[extent] = preserve_source_call(graphs[extent], observed, branches, callee_rva, reorder)
+                    break
         translated = write_functions(writer, encoder, opcodes, graphs, counts, rva, reorder)
         totals.update(controls=1, exclusions=len(selected["excluded"]), kept_functions=len(counts))
         totals["removed_allocations"] += selected["freed_allocations"] - selected["freed_filter_allocations"]

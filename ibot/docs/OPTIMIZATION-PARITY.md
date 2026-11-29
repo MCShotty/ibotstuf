@@ -7307,11 +7307,24 @@ All 384 execution pairs matched at the two load bases. The replays
 supplied function-order indices and the assembler symbol definitions.
 [Admission and execution receipt](../evidence/intel-1.0.10072.1125/function-admission-execution.json)
 
+## Reconstruction 386 · The inliner preserves calls to excluded functions
+
+The surviving function index supplied the original inliner. Its direct
+call lookup returned zero for the excluded helper's symbol and advanced
+to the next instruction. This happened in both traversal orders with a
+positive `Count` annotation on the call. All 64 sites kept their original
+operands, and the native writer resolved them to the source section.
+
+The native inliner and mixed-image writer produced the same bytes and
+execution results as checkpoint 385. The replay copied the surviving
+CFG and source symbol into a separate inliner context.
+[Excluded callee receipt](../evidence/intel-1.0.10072.1125/inline-excluded-callee.json)
+
 ## Rebuild order
 
-1. **Connect admission to the inliner.** Follow call sites through the
-   original inliner with the admitted function index and through native
-   relocation when a callee remains in the source section.
+1. **Connect decoded indirect calls to promotion.** Use the native
+   decoder's indirect operands and raw target counts to drive and
+   verify the original promotion decision.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
