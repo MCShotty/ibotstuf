@@ -5266,10 +5266,25 @@ seed memory counts and typed function profiles. The native placement
 statistics report the packed data length before the `Zero` bytes.
 [Full data-ordering driver receipt](../evidence/intel-1.0.10072.1125/reorder-data-driver.json)
 
+## Reconstruction 262 · Scheduled MAPAdder pass
+
+`AngelFireMAPAdder` enters the shared function scheduler with mode `2`.
+With the original serial default, the scheduler visits functions in
+source-address order. The pass creates annotations through the native
+arena and increments its modified-function count once per function
+with a recorded access. Empty functions and empty profiles contribute
+zero to that count.
+
+All 100 replays matched, with 160 function visits and 48 access records.
+They cover an empty scheduler, unknown counts, exact section matching,
+and counter wraparound. The fixtures supply decoded functions and the
+symbol index. Timing scope and diagnostic formatting use runtime shims.
+[Scheduled MAPAdder receipt](../evidence/intel-1.0.10072.1125/map-adder-pass.json)
+
 ## Rebuild order
 
-1. **Recover remaining dispatcher behavior.** Join the native MAPAdder
-   scheduler and profile records to the verified data-ordering driver.
+1. **Recover remaining dispatcher behavior.** Run the two data passes on
+   one context from symbolic references through packed section bytes.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
