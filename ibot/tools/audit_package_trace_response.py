@@ -13,6 +13,7 @@ from unicorn.x86_const import (
     UC_X86_REG_RCX, UC_X86_REG_RDX, UC_X86_REG_RIP, UC_X86_REG_RSP,
 )
 
+from ..reference.profile_records import BRANCH, RANGE, profile_vectors
 from ..reference.translation_metadata import _fields, _target, _vector
 from .audit_intel_pass_dispatch import REFERENCE_SHA256, observe_instruction_ranges, read_rva, rip_target
 from .audit_intel_x86_shortening import RETURN, map_ranges
@@ -155,17 +156,11 @@ class IntelTraceClientProbe:
 
 
 def profile_components(data, root):
-    version, module, wide, narrow = _fields(data, root, (4, 4, 4, 4))
+    version, module = _fields(data, root, (4, 4))
     images = [read_module(data, _target(data, slot)) for slot in _vector(data, _target(data, module))]
     for image in images:
         image["identity"].pop("offset")
-    records = {}
-    for field, width in ((wide, 40), (narrow, 32)):
-        start = _target(data, field)
-        count, = struct.unpack_from("<I", data, start)
-        end = start + 4 + width * count
-        assert end <= len(data)
-        records[width] = memoryview(data)[start + 4:end]
+    records = dict(zip((BRANCH.size, RANGE.size), profile_vectors(data, root), strict=True))
     return struct.unpack_from("<I", data, version)[0], images, records
 
 

@@ -5491,11 +5491,31 @@ path. It exercises the native comparison, including rejection for an
 unavailable module or mismatched GUID, age, fingerprint, or descriptor.
 [Profile identity receipt](../evidence/intel-1.0.10072.1125/package-profile-identity.json)
 
+## Reconstruction 275 · Branch and range record attachment
+
+Both record formats start with two 32-bit module indices and two 64-bit
+image-relative addresses. The 40-byte branch record then carries Count
+and Miss. The 32-byte range record carries Count. The native readers add
+the base for each endpoint and admit a record when either index matches
+the current module and either address falls within the selected section.
+
+The branch reader builds outgoing and incoming maps. Duplicate edges
+add Count in both maps. In the outgoing map, a known Miss replaces an
+unknown value and later unknown values are ignored. The incoming map
+adds the raw Miss words. Range records are appended in their input
+order, including duplicates.
+
+The model matched 69 cases against the native readers and tree
+insertion routines. Those cases include 4,096 distinct rows sampled
+from the 32 shipped profiles, each checked against two section extents.
+Constructed rows exercised cross-module addresses, section boundaries,
+out-of-range module indices, duplicate edges, and unknown Miss values.
+[Profile record model](../reference/profile_records.py) · [Native attachment receipt](../evidence/intel-1.0.10072.1125/package-profile-records.json)
+
 ## Rebuild order
 
-1. **Verify native profile attachment.** Follow the two vectors from
-   matched modules through address rebasing, section admission, and
-   the translator's internal profile representation.
+1. **Verify profile use in translation.** Follow the attached branch
+   maps and ranges into the original graph builder and pass inputs.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

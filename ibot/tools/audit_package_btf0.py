@@ -11,6 +11,7 @@ import pefile
 from unicorn import UC_ARCH_X86, UC_HOOK_CODE, UC_MODE_64, UC_PROT_EXEC, UC_PROT_READ, UC_PROT_WRITE, Uc
 from unicorn.x86_const import UC_X86_REG_RAX, UC_X86_REG_RCX, UC_X86_REG_RDX, UC_X86_REG_RIP, UC_X86_REG_RSP
 
+from ..reference.profile_records import BRANCH, RANGE
 from ..reference.translation_metadata import _fields, _target, _vector
 from .audit_intel_pass_dispatch import observe_instruction_ranges, read_rva, rip_target
 from .audit_intel_x86_shortening import RETURN, map_ranges
@@ -104,21 +105,22 @@ def scan_records(data, start, stride, indices):
     if end > len(data) or (start + 4) % 8:
         raise ValueError("Invalid profile vector extent or alignment")
     payload = memoryview(data)[start + 4:end]
-    layout = struct.Struct(f"<{stride // 8}Q")
+    layout = BRANCH if stride == BRANCH.size else RANGE
     total, last_total, nonzero_last, max_address = 0, 0, 0, 0
     for row in layout.iter_unpack(payload):
-        index, first, second, count = row[:4]
-        assert index in indices and count > 0
+        source, target, first, second, count = row[:5]
+        assert source in indices and target in indices and count > 0
         total += count
         max_address = max(max_address, first, second)
-        if stride == 40:
-            last = row[4]
+        if stride == BRANCH.size:
+            last = row[5]
             assert last <= count
             last_total += last
             nonzero_last += last > 0
+    words = struct.Struct(f"<{stride // 8}Q")
     return dict(offset=start, stride=stride, rows=length, address_max=max_address, count_total=total,
                 last_field_total=last_total, last_field_nonzero_rows=nonzero_last,
-                first_row=layout.unpack_from(payload), last_row=layout.unpack_from(payload, len(payload) - stride))
+                first_row=words.unpack_from(payload), last_row=words.unpack_from(payload, len(payload) - stride))
 
 
 def read_profile(data):
