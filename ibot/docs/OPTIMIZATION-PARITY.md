@@ -6075,10 +6075,29 @@ native worker evaluated 80 candidates in 21 runs, with 32 removals and
 memory and verifies the surviving function index and allocation ownership.
 [Speculative signature match receipt](../evidence/intel-1.0.10072.1125/speculative-filter-matches.json)
 
+## Reconstruction 309 · Nearby addresses suppress the writer's thunk bit
+
+The thunk overlap filter looks up the first indexed address strictly
+above a function start. An address within the next four bytes marks the
+function no-thunk. An address at the start or exactly five bytes away
+leaves the existing mark alone. The original count reports candidates
+that meet the interval test, including candidates with an existing mark.
+
+The image writer reads that mark from the same decoded function index.
+A marked function or a writer size below five clears the eligibility bit,
+including with `AlwaysThunk` enabled. With both thunk options at their
+default zero values, the writer's own marker or a count of at least two
+at `+0x418` can pass the remaining check.
+
+The replay supplies the original address set and writer descriptors. It
+verifies nine marking runs and 1,152 writer decisions up to the eligibility
+bit passed to the output routine.
+[Thunk overlap receipt](../evidence/intel-1.0.10072.1125/thunk-overlap.json)
+
 ## Rebuild order
 
-1. **Verify retained-function preparation.** Trace the nearby-address
-   eligibility checks after the optional speculative filter.
+1. **Verify retained-function preparation.** Trace the source of the thunk
+   overlap address set and its connection to the output routine.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
