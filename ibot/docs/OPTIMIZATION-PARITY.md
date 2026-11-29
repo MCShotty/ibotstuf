@@ -4830,11 +4830,24 @@ outputs in all four rounding modes. For 1.75, the nearest-even mode
 produced 1 in the scalar instruction and 2 in the packed instruction.
 [Vectorizer caller bytes receipt](../evidence/intel-1.0.10072.1125/vectorizer-caller-bytes.json)
 
+## Reconstruction 235 · Call and RIP-relative fixups
+
+The returned scalar and packed call rows carry distinct symbols for
+the source helper and final helper. All 16 loads in the source helper
+and all 16 broadcasts in the final helper refer to the same literal
+symbol. The encoder produces a four-byte PC-relative branch fixup for
+each call and a four-byte RIP-relative fixup for each memory operand.
+
+Four placement fixtures apply all 152 fixups with the original writer.
+Decoding the resulting bytes recovers every supplied call target and
+literal address with both positive and negative displacements. The
+receipt includes both complete helper bodies and the two call slices.
+[Vectorizer relocated calls receipt](../evidence/intel-1.0.10072.1125/vectorizer-relocated-calls.json)
+
 ## Rebuild order
 
-1. **Trace vectorized code into emission.** Check which decoded rows
-   and symbols reach the image writer. Verify caller-to-helper and
-   RIP-relative data references after encoding and relocation.
+1. **Trace vectorized code into emission.** Encode the complete repaired
+   caller across placements that require both short and widened branches.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
