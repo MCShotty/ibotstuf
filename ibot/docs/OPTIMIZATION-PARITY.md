@@ -6258,10 +6258,27 @@ and followed the resulting offset pairs through native serialization and
 recovery. The harness supplied the two indexes and region boundaries.
 [Thunk section extent receipt](../evidence/intel-1.0.10072.1125/thunk-section-extents.json)
 
+## Reconstruction 321 · Optional vectorization test emitter
+
+`Settings::VectorizationTest` defaults to zero. A nonzero value admits
+the native worker at `0x143360`, which aligns the placement cursor to 16
+bytes and builds a 1,317-byte extent from compiled fragments. It uses
+two fixed preferred-image addresses for its metadata keys. The first new
+record requests a thunk and contains the auxiliary extent. The second
+new record has a clear thunk flag. Preexisting records keep their thunk
+flags while the worker fills their translated extents.
+
+All 16 replays used the native gate, worker and metadata codec. The 12
+enabled cases produced two function records each and the four zero-mode
+cases kept the code buffer and counters intact. The harness supplied the
+image bases, cursor and memory services. It recorded the emitted extent
+hashes and left the generated code in the emulator.
+[Vectorization test emission receipt](../evidence/intel-1.0.10072.1125/vectorization-test-emission.json)
+
 ## Rebuild order
 
-1. **Verify retained-function preparation.** Identify the callers that
-   create the layout partitions and the settings that select optional emitters.
+1. **Verify retained-function preparation.** Trace the remaining selection
+   and layout settings into their original callers.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

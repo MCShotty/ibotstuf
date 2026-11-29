@@ -1,0 +1,801 @@
+{
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "call_vectorization_test_from_final_image_emitter": {
+      "start_rva": 1406511,
+      "end_rva": 1406612,
+      "sha256": "7971f4c62670b5a72f5a438ca9c27bc8d6f6492c7970b9f3710b1919859f4247",
+      "instructions": 20
+    },
+    "emit_vectorization_test_code_and_metadata": {
+      "start_rva": 1323872,
+      "end_rva": 1350651,
+      "sha256": "d4ef1f849797fcd7da060ea383ee76a1f3c905c64f1946a42281e21747b5e00f",
+      "instructions": 4541
+    },
+    "build_code_fragment_vectors": {
+      "start_rva": 1372464,
+      "end_rva": 1372923,
+      "sha256": "075879a94e8658231d0033a32b836adb5622294e8458abd09f164b5b7204ecc1",
+      "instructions": 119
+    },
+    "free_code_fragment_vectors": {
+      "start_rva": 1209872,
+      "end_rva": 1210098,
+      "sha256": "82f6c479363a0881fb5b7dee75fcbb052d7b4a5d9b14a5690f362fb6a3fd060f",
+      "instructions": 66
+    },
+    "add_code_fragment_offset": {
+      "start_rva": 658624,
+      "end_rva": 659067,
+      "sha256": "cdb3cbcb539deb4099376333a7bff8b3e4e1b2c782c88db13d14ae695511c71c",
+      "instructions": 128
+    },
+    "initialize_vectorization_test_option": {
+      "start_rva": 417033,
+      "end_rva": 417129,
+      "sha256": "ac1af49549fe6dfaafad8a0c5a1ce360f46b2e2cacc508d863f9d106628defe2",
+      "instructions": 15
+    },
+    "publish_option_objects": {
+      "start_rva": 425037,
+      "end_rva": 425117,
+      "sha256": "2629386553977f2730d5cf0937c7713f014acaeeccbc4cbd0e1fc693b398ab4f",
+      "instructions": 17
+    }
+  },
+  "option": "Settings::VectorizationTest",
+  "default": 0,
+  "cases": [
+    {
+      "option": 0,
+      "cursor": 0,
+      "original_delta": 0,
+      "anchor_delta": 0,
+      "existing_records": false,
+      "metadata_sha256": "92bd8788de0cee4b31736e97412c4545141e22dc1abc608234643afabba377d6",
+      "extent_size": 0,
+      "extent_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "start_offset": 256,
+      "extent_words": [],
+      "records": []
+    },
+    {
+      "option": 0,
+      "cursor": 1,
+      "original_delta": 0,
+      "anchor_delta": 0,
+      "existing_records": true,
+      "metadata_sha256": "c00134d0aa86a216eb16625a82fd14922dd530f4737339e0e4ea135b4f8a9197",
+      "extent_size": 0,
+      "extent_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "start_offset": 272,
+      "extent_words": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "records": [
+        [
+          5137128,
+          0
+        ],
+        [
+          13875568,
+          1
+        ]
+      ]
+    },
+    {
+      "option": 0,
+      "cursor": 16,
+      "original_delta": 16777216,
+      "anchor_delta": 4096,
+      "existing_records": false,
+      "metadata_sha256": "92bd8788de0cee4b31736e97412c4545141e22dc1abc608234643afabba377d6",
+      "extent_size": 0,
+      "extent_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "start_offset": 272,
+      "extent_words": [],
+      "records": []
+    },
+    {
+      "option": 0,
+      "cursor": 55,
+      "original_delta": 4294967296,
+      "anchor_delta": 512,
+      "existing_records": true,
+      "metadata_sha256": "8d81b1d583b2ab0b82cd47add9e9859f0dabd29dc86e70c09d5d1d22f9c799df",
+      "extent_size": 0,
+      "extent_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "start_offset": 320,
+      "extent_words": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "records": [
+        [
+          5136616,
+          0
+        ],
+        [
+          13875056,
+          1
+        ]
+      ]
+    },
+    {
+      "option": 1,
+      "cursor": 0,
+      "original_delta": 0,
+      "anchor_delta": 0,
+      "existing_records": false,
+      "metadata_sha256": "96add68efef5dcd0bf4673faabd9bf94d078250d78dd9db61f7ae3bdbd828da1",
+      "extent_size": 1317,
+      "extent_sha256": "277a9d5cd1edf9b0c1c88fbfa9b5232cfe66e8d74479e873ca4c20ef0e9c5342",
+      "start_offset": 256,
+      "extent_words": [
+        [
+          256,
+          932,
+          0,
+          0,
+          0,
+          0,
+          944,
+          1200,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1200,
+          1573,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "records": [
+        [
+          5137128,
+          1
+        ],
+        [
+          13875568,
+          0
+        ]
+      ]
+    },
+    {
+      "option": 1,
+      "cursor": 1,
+      "original_delta": 0,
+      "anchor_delta": 0,
+      "existing_records": true,
+      "metadata_sha256": "852ac3608ab9d4a3ec921b08b0f82ca0a728e7b1e9dbc68602d390673e5711f9",
+      "extent_size": 1317,
+      "extent_sha256": "1e648962ab6b26ea013b313a450400cf2d0544aa7a9c3380fb1e1d27d393ffbb",
+      "start_offset": 272,
+      "extent_words": [
+        [
+          272,
+          948,
+          0,
+          0,
+          0,
+          0,
+          960,
+          1216,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1216,
+          1589,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "records": [
+        [
+          5137128,
+          0
+        ],
+        [
+          13875568,
+          1
+        ]
+      ]
+    },
+    {
+      "option": 1,
+      "cursor": 16,
+      "original_delta": 16777216,
+      "anchor_delta": 4096,
+      "existing_records": false,
+      "metadata_sha256": "8a897932cd3bd51f61b2987666fa14be52204dcf40b2676c12d8828d4ec9d6aa",
+      "extent_size": 1317,
+      "extent_sha256": "44efd3cfabfed36e816dd8bce75cdf0b3e9150f438e5b848b9a884af1dd4b158",
+      "start_offset": 272,
+      "extent_words": [
+        [
+          272,
+          948,
+          0,
+          0,
+          0,
+          0,
+          960,
+          1216,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1216,
+          1589,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "records": [
+        [
+          5133032,
+          1
+        ],
+        [
+          13871472,
+          0
+        ]
+      ]
+    },
+    {
+      "option": 1,
+      "cursor": 55,
+      "original_delta": 4294967296,
+      "anchor_delta": 512,
+      "existing_records": true,
+      "metadata_sha256": "7603a3d4dcb4114dcbc24183b2cb95c30c7b6f1e1b83a1c48bec1c70eea96d66",
+      "extent_size": 1317,
+      "extent_sha256": "d269875a852cf399fc763fc5bd2258e8bb54a5bf2fe59875ce7f628577af034f",
+      "start_offset": 320,
+      "extent_words": [
+        [
+          320,
+          996,
+          0,
+          0,
+          0,
+          0,
+          1008,
+          1264,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1264,
+          1637,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "records": [
+        [
+          5136616,
+          0
+        ],
+        [
+          13875056,
+          1
+        ]
+      ]
+    },
+    {
+      "option": 256,
+      "cursor": 0,
+      "original_delta": 0,
+      "anchor_delta": 0,
+      "existing_records": false,
+      "metadata_sha256": "96add68efef5dcd0bf4673faabd9bf94d078250d78dd9db61f7ae3bdbd828da1",
+      "extent_size": 1317,
+      "extent_sha256": "277a9d5cd1edf9b0c1c88fbfa9b5232cfe66e8d74479e873ca4c20ef0e9c5342",
+      "start_offset": 256,
+      "extent_words": [
+        [
+          256,
+          932,
+          0,
+          0,
+          0,
+          0,
+          944,
+          1200,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1200,
+          1573,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "records": [
+        [
+          5137128,
+          1
+        ],
+        [
+          13875568,
+          0
+        ]
+      ]
+    },
+    {
+      "option": 256,
+      "cursor": 1,
+      "original_delta": 0,
+      "anchor_delta": 0,
+      "existing_records": true,
+      "metadata_sha256": "852ac3608ab9d4a3ec921b08b0f82ca0a728e7b1e9dbc68602d390673e5711f9",
+      "extent_size": 1317,
+      "extent_sha256": "1e648962ab6b26ea013b313a450400cf2d0544aa7a9c3380fb1e1d27d393ffbb",
+      "start_offset": 272,
+      "extent_words": [
+        [
+          272,
+          948,
+          0,
+          0,
+          0,
+          0,
+          960,
+          1216,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1216,
+          1589,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "records": [
+        [
+          5137128,
+          0
+        ],
+        [
+          13875568,
+          1
+        ]
+      ]
+    },
+    {
+      "option": 256,
+      "cursor": 16,
+      "original_delta": 16777216,
+      "anchor_delta": 4096,
+      "existing_records": false,
+      "metadata_sha256": "8a897932cd3bd51f61b2987666fa14be52204dcf40b2676c12d8828d4ec9d6aa",
+      "extent_size": 1317,
+      "extent_sha256": "44efd3cfabfed36e816dd8bce75cdf0b3e9150f438e5b848b9a884af1dd4b158",
+      "start_offset": 272,
+      "extent_words": [
+        [
+          272,
+          948,
+          0,
+          0,
+          0,
+          0,
+          960,
+          1216,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1216,
+          1589,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "records": [
+        [
+          5133032,
+          1
+        ],
+        [
+          13871472,
+          0
+        ]
+      ]
+    },
+    {
+      "option": 256,
+      "cursor": 55,
+      "original_delta": 4294967296,
+      "anchor_delta": 512,
+      "existing_records": true,
+      "metadata_sha256": "7603a3d4dcb4114dcbc24183b2cb95c30c7b6f1e1b83a1c48bec1c70eea96d66",
+      "extent_size": 1317,
+      "extent_sha256": "d269875a852cf399fc763fc5bd2258e8bb54a5bf2fe59875ce7f628577af034f",
+      "start_offset": 320,
+      "extent_words": [
+        [
+          320,
+          996,
+          0,
+          0,
+          0,
+          0,
+          1008,
+          1264,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1264,
+          1637,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "records": [
+        [
+          5136616,
+          0
+        ],
+        [
+          13875056,
+          1
+        ]
+      ]
+    },
+    {
+      "option": 4294967295,
+      "cursor": 0,
+      "original_delta": 0,
+      "anchor_delta": 0,
+      "existing_records": false,
+      "metadata_sha256": "96add68efef5dcd0bf4673faabd9bf94d078250d78dd9db61f7ae3bdbd828da1",
+      "extent_size": 1317,
+      "extent_sha256": "277a9d5cd1edf9b0c1c88fbfa9b5232cfe66e8d74479e873ca4c20ef0e9c5342",
+      "start_offset": 256,
+      "extent_words": [
+        [
+          256,
+          932,
+          0,
+          0,
+          0,
+          0,
+          944,
+          1200,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1200,
+          1573,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "records": [
+        [
+          5137128,
+          1
+        ],
+        [
+          13875568,
+          0
+        ]
+      ]
+    },
+    {
+      "option": 4294967295,
+      "cursor": 1,
+      "original_delta": 0,
+      "anchor_delta": 0,
+      "existing_records": true,
+      "metadata_sha256": "852ac3608ab9d4a3ec921b08b0f82ca0a728e7b1e9dbc68602d390673e5711f9",
+      "extent_size": 1317,
+      "extent_sha256": "1e648962ab6b26ea013b313a450400cf2d0544aa7a9c3380fb1e1d27d393ffbb",
+      "start_offset": 272,
+      "extent_words": [
+        [
+          272,
+          948,
+          0,
+          0,
+          0,
+          0,
+          960,
+          1216,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1216,
+          1589,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "records": [
+        [
+          5137128,
+          0
+        ],
+        [
+          13875568,
+          1
+        ]
+      ]
+    },
+    {
+      "option": 4294967295,
+      "cursor": 16,
+      "original_delta": 16777216,
+      "anchor_delta": 4096,
+      "existing_records": false,
+      "metadata_sha256": "8a897932cd3bd51f61b2987666fa14be52204dcf40b2676c12d8828d4ec9d6aa",
+      "extent_size": 1317,
+      "extent_sha256": "44efd3cfabfed36e816dd8bce75cdf0b3e9150f438e5b848b9a884af1dd4b158",
+      "start_offset": 272,
+      "extent_words": [
+        [
+          272,
+          948,
+          0,
+          0,
+          0,
+          0,
+          960,
+          1216,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1216,
+          1589,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "records": [
+        [
+          5133032,
+          1
+        ],
+        [
+          13871472,
+          0
+        ]
+      ]
+    },
+    {
+      "option": 4294967295,
+      "cursor": 55,
+      "original_delta": 4294967296,
+      "anchor_delta": 512,
+      "existing_records": true,
+      "metadata_sha256": "7603a3d4dcb4114dcbc24183b2cb95c30c7b6f1e1b83a1c48bec1c70eea96d66",
+      "extent_size": 1317,
+      "extent_sha256": "d269875a852cf399fc763fc5bd2258e8bb54a5bf2fe59875ce7f628577af034f",
+      "start_offset": 320,
+      "extent_words": [
+        [
+          320,
+          996,
+          0,
+          0,
+          0,
+          0,
+          1008,
+          1264,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1264,
+          1637,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "records": [
+        [
+          5136616,
+          0
+        ],
+        [
+          13875056,
+          1
+        ]
+      ]
+    }
+  ],
+  "comparison": {
+    "runs": 16,
+    "enabled_runs": 12,
+    "extent_bytes": 15804
+  },
+  "fixtures": [
+    "original and translated bases and layout cursor",
+    "writable emulated code buffer",
+    "runtime memory services and deterministic Cabinet simulation"
+  ]
+}
