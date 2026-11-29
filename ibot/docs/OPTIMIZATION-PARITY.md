@@ -4814,11 +4814,27 @@ return word is zero in both the earlier empty runs and these changed
 cases.
 [Vectorizer driver return receipt](../evidence/intel-1.0.10072.1125/vectorizer-driver-return.json)
 
+## Reconstruction 234 · Emitted bytes and conversion semantics
+
+Intel's fragment measurement emitter produces the same bytes with the
+opcode-zero rows present or removed. This holds for both FMA addresses
+and both branch polarities. The scalar fragment contains its one-byte
+store. The packed fragment has zero memory writes. The captures cover
+the linear rows between the leading calls and the final branch.
+
+The native encoder emits `vcvttss2si` for the original conversion and
+`vcvtps2dq` for the packed conversion. The first truncates and the
+second uses the MXCSR rounding mode. Running the captured instructions
+on eight finite inputs on the workspace CPU confirmed the expected
+outputs in all four rounding modes. For 1.75, the nearest-even mode
+produced 1 in the scalar instruction and 2 in the packed instruction.
+[Vectorizer caller bytes receipt](../evidence/intel-1.0.10072.1125/vectorizer-caller-bytes.json)
+
 ## Rebuild order
 
 1. **Trace vectorized code into emission.** Check which decoded rows
-   reach the x86 encoder and compare scalar and packed instruction
-   behavior on the same input values.
+   and symbols reach the image writer. Verify caller-to-helper and
+   RIP-relative data references after encoding and relocation.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
