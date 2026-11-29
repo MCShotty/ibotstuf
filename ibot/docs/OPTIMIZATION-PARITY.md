@@ -5596,6 +5596,23 @@ pseudo classification. The checks establish the exact function start
 and end boundaries and retention of existing flags.
 [Dispatch profile mark receipt](../evidence/intel-1.0.10072.1125/dispatch-profile-marks.json)
 
+## Reconstruction 281 · Count and Miss on BOLT successors
+
+`UseRawProfilingDataForLLVM` defaults to 1 and selects the native
+raw-profile path. For each successor, that path uses the last
+non-pseudo instruction's original address as the source and the
+destination block's original address as the target. It adds the
+outgoing Count and writes the outgoing Miss. A missing edge adds
+zero and writes zero. Repeated successor pointers resolve to the
+first matching slot.
+
+All 134 cases matched across 270 successor slots. They include raw
+data from the 32 shipped profiles, repeated destinations, missing
+edges and offsets, and the unknown Miss word. The fixtures supply the
+decoded blocks and their initial counters. Intel's record reader
+builds the profile maps used by the native edge writer.
+[Successor profile receipt](../evidence/intel-1.0.10072.1125/package-successor-profiles.json)
+
 ## Rebuild order
 
 1. **Verify graph profile inputs.** Trace the selected frequency and
