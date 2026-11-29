@@ -5010,11 +5010,30 @@ inside successor for both edge orders. It reaches the rewrite worker in
 24 of 112 replays. This checkpoint ends at that call boundary.
 [Compare-exchange branch receipt](../evidence/intel-1.0.10072.1125/peek-cmpxchg-branch.json)
 
+## Reconstruction 246 · Native compare-exchange peek and retry blocks
+
+An accumulator initialized by `XOR EAX,EAX` gives the original analysis
+the constant the rewrite needs. Intel adds two blocks. The first copies
+the instruction before `LOCK`, compares memory with the known value, and
+repeats on a mismatch. A match reaches the second block, which retains
+`LOCK CMPXCHG`. Failure there returns to the peek, and success exits.
+
+Intel redirects the function entry to the peek and retains the old
+loop block in the function's layout. The new blocks have unknown count
+words. The writer copies the original two edge profiles and swaps them
+with their edges when branch repair reverses the condition. All four
+native rewrites matched across both instruction widths and exit forms.
+
+Four controls omit the accumulator initialization. They reach Intel's
+internal assertion before it redirects the entry. The replay supplies
+the decoded loop, Windows target metadata, and temporary symbols.
+[Compare-exchange rewrite receipt](../evidence/intel-1.0.10072.1125/peek-cmpxchg-rewrite.json)
+
 ## Rebuild order
 
-1. **Recover remaining dispatcher behavior.** Follow the selected
-   compare-exchange loops through the native CFG and instruction edits,
-   then trace address-map and data-ordering passes to the writer.
+1. **Recover remaining dispatcher behavior.** Verify the generated
+   compare-exchange encodings and the alternate comparison path, then
+   trace address-map and data-ordering passes to the writer.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

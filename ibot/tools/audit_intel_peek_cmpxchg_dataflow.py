@@ -111,7 +111,8 @@ class PeekCmpxchgDataflowProbe(PeekCmpxchgProfileProbe):
     def solve(self, links, layout, body, budget):
         profile = comparison_input(links, layout, ("nominal", 1000, 1.0))
         _, _, selected, _ = self.group(links, layout, body, profile)
-        assert selected == {1: (1, 1)}
+        site, = (i for i, row in enumerate(body[1]) if row.opcode in ("CMPXCHG32rm", "CMPXCHG64rm"))
+        assert selected == {1: (1, site)}
         state = self.machine.reg_read(UC_X86_REG_R12)
         context, = self.get(self.function + 0xA0, "Q")
         registers = self.reserve(0x100)
