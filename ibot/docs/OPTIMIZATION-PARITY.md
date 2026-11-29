@@ -6983,10 +6983,26 @@ branches. All 221 writer records matched across 20 layouts, including
 four buffered sorts.
 [Function-padding receipt](../evidence/intel-1.0.10072.1125/function-padding.json)
 
+## Reconstruction 365 · Native function order reader
+
+Intel's order reader passes each decoded byte through its C++ stream
+reader. It strips the newline delimiter, retains empty lines and
+accepts the last nonempty line at EOF even without a delimiter. A
+failed read stops the loop. The open-error path returns the native
+diagnostic before it assigns any indices.
+
+The replay supplied three buffer sizes at the decoded stream boundary
+and ran the original reader, symbol resolution, placement and writer.
+Across 30 runs it matched 156 lines, including 21 empty lines and
+24 long names. All 330 writer records and both open-error returns
+matched.
+[Function order reader receipt](../evidence/intel-1.0.10072.1125/function-order-file.json)
+
 ## Rebuild order
 
-1. **Connect the user-order reader.** Compare how the original reads
-   function names from a stream and hands them to native placement.
+1. **Connect function order to decoded profiles.** Begin at the original
+   reorder pass and follow its own call-graph construction through
+   clustering, index assignment and the image writer.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

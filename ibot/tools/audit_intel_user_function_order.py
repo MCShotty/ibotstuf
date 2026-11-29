@@ -76,11 +76,14 @@ def observe(path, image):
 
 class UserFunctionOrderProbe(FunctionOrderOptionsProbe):
     put_string = TranslationFileProbe.put_string
+    native_file_reader = False
 
     def __init__(self, image):
         super().__init__(image)
-        services = ((READ_ORDER, self.read_order), (0x281280, self.allocate), (0x281290, self.release),
+        services = ((0x281280, self.allocate), (0x281290, self.release),
                     (0x1706DC0, self.calloc), (0x172D390, self.strlen), (0x2C0110, self.append_number))
+        if not self.native_file_reader:
+            services = ((READ_ORDER, self.read_order), *services)
         map_ranges(self.machine, image, (*tuple(RANGES.values())[:-1], *SUPPORT, *((site, site + 1) for site, _ in services)),
                    UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
         map_ranges(self.machine, image, DATA_RANGES, UC_PROT_READ, reuse_pages=True)
@@ -205,6 +208,9 @@ class UserFunctionOrderProbe(FunctionOrderOptionsProbe):
 
     def place_order(self, rows, order, names, symbols, resolved_functions, verbosity):
         functions, stream = self.prepare_order(rows, order, names, symbols, resolved_functions, verbosity)
+        return functions, *self.place_prepared_order(functions, stream)
+
+    def place_prepared_order(self, functions, stream):
         allocations = self.allocations.copy()
         self.run_span(FUNCTION_WORKER, APPLIED, ((UC_X86_REG_RSP, SP - 8), (UC_X86_REG_RCX, PASS),
                                                (UC_X86_REG_RDX, 0), (UC_X86_REG_R8, CONTEXT)), instruction_limit=2_000_000)
@@ -213,7 +219,7 @@ class UserFunctionOrderProbe(FunctionOrderOptionsProbe):
         placement = FunctionPlacement({address: None if index == INVALID_INDEX else index for address, index in indices.items()},
                                       *self.observed)
         end, = self.get(EVENT + 0x20, "Q")
-        return functions, placement, bytes(self.machine.mem_read(stream, end - stream))
+        return placement, bytes(self.machine.mem_read(stream, end - stream))
 
     def fail_order_read(self, rows, names, symbols, resolved_functions):
         functions, _ = self.prepare_order(rows, (), names, symbols, resolved_functions, 0)

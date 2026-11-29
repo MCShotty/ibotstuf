@@ -497,6 +497,14 @@ def function_padding(options: Mapping[bytes, int], names: Sequence[bytes], match
 LTO_MARKERS = (b".__uniq.", b".lto_priv.", b".constprop.", b".llvm.")
 
 
+def function_order_lines(stream: bytes) -> tuple[bytes, ...]:
+    """Read newline-delimited names from the decoded input stream."""
+    lines = stream.split(b"\n")
+    if not lines[-1]:
+        lines.pop()
+    return tuple(lines)
+
+
 def lto_common_name(name: bytes) -> bytes | None:
     """Keep the name through the first occurrence of the highest-priority LTO marker."""
     for marker in LTO_MARKERS:
