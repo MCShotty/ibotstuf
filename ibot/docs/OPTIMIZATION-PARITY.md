@@ -6882,11 +6882,28 @@ sorts, and matched 891 emitted writer records. The restored checkpoint
 356 reproduced all 353 Intel receipts and eight chapter hashes.
 [Function-order options receipt](../evidence/intel-1.0.10072.1125/function-order-options.json)
 
+## Reconstruction 359 · CDSort input and placement handoff
+
+The native wrapper raises each node's count to the sum of its incoming
+call counts when that sum is higher. It truncates each floating-point
+arc weight separately and accumulates the result as uint64. It passes
+the original function sizes and enumerates arcs in source and successor
+order. The parallel offset array holds the truncated weighted average
+callsite offset for each arc.
+
+The replay checked 1,620 call records and 234 count increases across
+48 call graphs. It supplied three permutations at the solver boundary.
+Intel wrapped each as one cluster and assigned its function indices
+and offsets. All 660 writer records matched. Half the replays entered
+through the `hfsort+` compatibility callback.
+[CDSort handoff receipt](../evidence/intel-1.0.10072.1125/cdsort-handoff.json)
+
 ## Rebuild order
 
-1. **Verify graph-based function ordering modes.** Follow CDSort,
-   Pettis–Hansen and random ordering through cluster assignment, and
-   recover the explicit user order and `pad-funcs` handling.
+1. **Verify graph-based function ordering modes.** Run the native
+   CDSort solver on the recovered inputs, then follow Pettis–Hansen
+   and random ordering. Recover the explicit user order and
+   `pad-funcs` handling.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

@@ -41,6 +41,24 @@ class CallGraph(NamedTuple):
     successors: tuple[tuple[int, ...], ...]
 
 
+class CDSortInputs(NamedTuple):
+    sizes: tuple[int, ...]
+    counts: tuple[int, ...]
+    calls: tuple[tuple[int, int, int], ...]
+    offsets: tuple[int, ...]
+
+
+def cdsort_inputs(graph: CallGraph) -> CDSortInputs:
+    """Project the native call graph into integer vectors for cache-directed ordering."""
+    arcs = {(arc.caller, arc.callee): arc for arc in graph.arcs}
+    counts = tuple(max(node.samples, sum(int(arcs[source, dest].weight) for source in graph.predecessors[dest]) & UNKNOWN_COUNT)
+                   for dest, node in enumerate(graph.nodes))
+    ordered = tuple(arcs[source, dest] for source, targets in enumerate(graph.successors) for dest in targets)
+    return CDSortInputs(tuple(node.size for node in graph.nodes), counts,
+                        tuple((arc.caller, arc.callee, int(arc.weight)) for arc in ordered),
+                        tuple(int(arc.average_offset) for arc in ordered))
+
+
 def normalize_call_graph(nodes: Sequence[FunctionNode], calls: Iterable[CallSample]) -> CallGraph:
     """Aggregate calls by function pair and normalize their weight by callee samples."""
     if any(not 0 <= node.size <= 0xFFFFFFFF or not 0 <= node.samples <= UNKNOWN_COUNT for node in nodes):
