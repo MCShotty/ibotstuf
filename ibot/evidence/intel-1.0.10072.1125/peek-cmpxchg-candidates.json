@@ -1,0 +1,75 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "dispatch_peek_cmpxchg": {
+      "start_rva": 1533498,
+      "end_rva": 1533576,
+      "sha256": "f64f1c48d62eeae5e1c27d96e41a9776ddce6c3d472f021e4cc18d4b3c3b9bb9",
+      "instructions": 16
+    },
+    "collect_candidates": {
+      "start_rva": 3468064,
+      "end_rva": 3468751,
+      "sha256": "a01da2d8ba63421b080a4730f9865ee6744566fa1845fb81ccc4614cce8b5b48",
+      "instructions": 151
+    },
+    "branch_on_candidate_count": {
+      "start_rva": 3468751,
+      "end_rva": 3468764,
+      "sha256": "dacac64a9a56dff572bf50c7ce8e7f265810bc844c1d52b69038edbedd621e99",
+      "instructions": 2
+    },
+    "no_candidates_and_exit": {
+      "start_rva": 3472462,
+      "end_rva": 3472539,
+      "sha256": "a78a924a92407ac68e9874b8d239b727d638ba492810891eb54607f314c1ce1a",
+      "instructions": 21
+    },
+    "check_lock_prefix": {
+      "start_rva": 3812848,
+      "end_rva": 3812858,
+      "sha256": "d6ecb2a48a0f287ecef6420e0fffc3ab3298ebee1ad3ef536349cfab3d13747b",
+      "instructions": 3
+    },
+    "decode_compare_exchange_registers": {
+      "start_rva": 3812864,
+      "end_rva": 3812993,
+      "sha256": "e61f436ac1197602deec7a3175f7e610c8db9d329b9c30ce4a24329050ac551a",
+      "instructions": 38
+    },
+    "decode_memory_operands": {
+      "start_rva": 3798416,
+      "end_rva": 3798762,
+      "sha256": "1c6efa7aa8cdea7d6191e3ce1a9b26cfc045bcba1c63c1a2dae7d6bd17f9a6d9",
+      "instructions": 97
+    },
+    "grow_candidate_vector": {
+      "start_rva": 2626496,
+      "end_rva": 2627616,
+      "sha256": "1ef555f6c992af089b1c3a66a13d3b26a30643fd6c5eb508c13e60dc999f6bdb",
+      "instructions": 350
+    },
+    "check_stack_cookie": {
+      "start_rva": 3910416,
+      "end_rva": 3910446,
+      "sha256": "95daa3808728ed13163a8a5a044dff4472916c65275f2b7c1e720b6a2eff2d3f",
+      "instructions": 8
+    }
+  },
+  "candidate_row_size": 72,
+  "fixtures": [
+    "function blocks and decoded x86 operands",
+    "width bytes from original x86 register classes",
+    "runtime allocation and byte copying"
+  ],
+  "comparison": {
+    "runs": 76,
+    "candidates": 71,
+    "width32": 8,
+    "width64": 63,
+    "symbolic": 8,
+    "grown_buffers": 3,
+    "empty_results": 55,
+    "candidates_sha256": "d3f8646dfe98afd04149088f064d65c51f0444b03582e50f06e165bfc1881722"
+  }
+}

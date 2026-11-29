@@ -4925,11 +4925,29 @@ replays covering 820 functions, 164 replacements, and the large-array
 sort. The replay supplies the decoded functions and execution counts.
 [Static fence replacement receipt](../evidence/intel-1.0.10072.1125/serialize-pass.json)
 
+## Reconstruction 241 · Locked compare-exchange candidates
+
+`Settings::DoPeekCmpxchg` starts at zero. When admitted, the worker
+collects 32- and 64-bit memory `CMPXCHG` instructions immediately
+following a `LOCK_PREFIX` in the same block. A non-prefix instruction
+consumes the prefix state. A block boundary resets it. The original
+x86 predicate recognizes four memory widths, and the caller's width
+check admits the EAX and RAX forms.
+
+Each 72-byte candidate records the block, instruction, decoded memory
+address, implicit accumulator, and explicit source. Indexed and
+segmented addresses preserve their components. Symbolic displacements
+retain the expression pointer. The native scan matched 71 candidates
+across 76 functions, including 55 empty results and three runs that
+grew the candidate buffer. The replay stops at candidate collection
+for functions that can proceed to loop and dataflow analysis.
+[Compare-exchange candidate receipt](../evidence/intel-1.0.10072.1125/peek-cmpxchg-candidates.json)
+
 ## Rebuild order
 
-1. **Recover remaining dispatcher behavior.** Trace the registered
-   instruction-replacement and data-ordering passes through their gates,
-   edits, and writer handoffs.
+1. **Recover remaining dispatcher behavior.** Follow the locked
+   compare-exchange candidates through loop selection and CFG edits,
+   then trace address-map and data-ordering passes to the writer.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
