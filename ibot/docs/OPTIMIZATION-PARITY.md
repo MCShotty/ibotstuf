@@ -7246,11 +7246,25 @@ restored checkpoint 380 reproduced 377 Intel receipts and eight
 historical chapter hashes.
 [Native x86 decoder receipt](../evidence/intel-1.0.10072.1125/x86-native-decode.json)
 
+## Reconstruction 382 · PE instruction bytes reach native optimization
+
+The native decoder read instructions from the source PE section. Their
+lengths and destinations determined block boundaries and CFG edges.
+The translation fixture converted its decoded registers and direct
+operands into LLVM instructions, then supplied the graph and raw profile
+to Intel's inliner, layout passes and writer.
+
+Across 64 images the replay decoded 1,216 instructions into 512 blocks,
+ran 64 native inline operations, and verified 192 fixups and 192
+function extents. All 768 original and translated execution pairs
+matched. The source function boundaries came from the fixture.
+[Decoded module receipt](../evidence/intel-1.0.10072.1125/native-decoded-module.json)
+
 ## Rebuild order
 
-1. **Pass decoded instructions into the optimizer.** Build the source
-   fixture's CFG from the native decoder's lengths, destinations and
-   operands, then carry that CFG through profile attachment and output.
+1. **Recover source function boundaries.** Use the PE exception table
+   to discover source ranges before decoding, profiling and translating
+   the resulting functions.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

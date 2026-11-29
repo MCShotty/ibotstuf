@@ -37,7 +37,7 @@ from .audit_package_block_counts import BlockCountProbe
 
 
 class ProfiledInlinerProbe(InlineMultiblockPassProbe):
-    def run_profiled(self, prefix, top_down, caller_count, call_count, callee_entry, edges, profile):
+    def run_profiled(self, prefix, top_down, caller_count, call_count, callee_entry, edges, profile, *, decoded=None):
         _, result = self.initialize_inliner(tuple(addr for addr, _, _ in NAMES), cascade=True)
         self.put(result, "Q", 1)
         self.mc_context = EMIT_CONTEXT
@@ -68,14 +68,22 @@ class ProfiledInlinerProbe(InlineMultiblockPassProbe):
         self.put(call_expression, "B7xQQ", 2, 0, symbols[1])
         self.put(branch_expression, "B7xQQ", 2, 0, callee_labels[1])
         self.put(owner + 8, "Q", call_count)
-        call = Row("CALL64pcrel32", CALLER + prefix,
-                   ((SYMBOL, call_expression), (MARKER, 0), (IMMEDIATE, (TAGS[COUNT_NAME] << 56) | owner)))
-        branch = Row("JCC_1", 0x301, ((SYMBOL, branch_expression), (IMMEDIATE, 5)))
-        self.write_block_code(source, (CALLER_NOP,) * prefix + (call,), 3)
-        self.write_block_code(continuation, (CALLER_EXIT,), 0)
-        self.write_block_code(head, (CALLEE_NOP, branch), 0)
-        self.write_block_code(taken, EXIT_BODY, 0)
-        self.write_block_code(fallthrough, EXIT_BODY[-1:], 0)
+        call_operands = ((SYMBOL, call_expression), (MARKER, 0), (IMMEDIATE, (TAGS[COUNT_NAME] << 56) | owner))
+        if decoded is None:
+            call = Row("CALL64pcrel32", CALLER + prefix, call_operands)
+            branch = Row("JCC_1", 0x301, ((SYMBOL, branch_expression), (IMMEDIATE, 5)))
+            program = ((CALLER_NOP,) * prefix + (call,), (CALLER_EXIT,), (CALLEE_NOP, branch), EXIT_BODY, EXIT_BODY[-1:])
+        else:
+            source_code, continuation_code, head_code, taken_code, fallthrough_code = decoded
+            call = source_code[-1]
+            assert call.opcode == "CALL64pcrel32" and call.location == CALLER + prefix
+            branch = head_code[-1]
+            assert branch.opcode == "JCC_1" and branch.operands[0][0] == SYMBOL
+            program = ((*source_code[:-1], call._replace(operands=call_operands)), continuation_code,
+                       (*head_code[:-1], branch._replace(operands=((SYMBOL, branch_expression), *branch.operands[1:]))),
+                       taken_code, fallthrough_code)
+        for block, code, spare in zip((source, continuation, head, taken, fallthrough), program, (3, 0, 0, 0, 0), strict=True):
+            self.write_block_code(block, code, spare)
         self.add_edge(source, continuation, *profile.continuation_edge)
         for block, count, miss in zip((taken, fallthrough), edges, profile.edge_misses, strict=True):
             self.add_edge(head, block, count, miss)
@@ -93,7 +101,13 @@ class ProfiledInlinerProbe(InlineMultiblockPassProbe):
         if call_count:
             expected, _, _, _ = expected_graph("reuse", False, 1.0, 1.0, call_count, callee_entry, edges, profile)
             first = (expected[0][0], (CALLER_NOP,) * prefix + expected[0][1][1:], *expected[0][2:])
-            assert graph == (first, *expected[1:]), (graph, (first, *expected[1:]))
+            expected = (first, *expected[1:])
+            if decoded is None:
+                assert graph == expected, (graph, expected)
+            else:
+                for (count, instructions, successors, predecessors), (hits, specs, targets, sources) in zip(graph, expected, strict=True):
+                    assert (count, successors, predecessors) == (hits, targets, sources)
+                    assert tuple(row._replace(location=0) for row in instructions) == tuple(row._replace(location=0) for row in specs)
             assert self.clones == [((0, 0), CALLER + prefix, 1)]
             assert self.stats[:4] == (call_count, call_count, 1, 1) and remaining == callee_entry - call_count
         else:
