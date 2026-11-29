@@ -5991,10 +5991,25 @@ hexadecimal digits or a value above the 64-bit maximum. The replay
 supplies the loaded code address, decoded CFGs and C runtime state.
 [Function address list receipt](../evidence/intel-1.0.10072.1125/function-address-list.json)
 
+## Reconstruction 304 · Remove excluded functions from the native index
+
+The translator consumes the exclusion queue in order. It destroys each
+excluded decoded function, its CFG and its owned instructions, then
+erases the function start from the ordered index. It releases the copied
+address-list string and both temporary address vectors before the next
+walk over the surviving index.
+
+The native destructor and tree erase ran in 29 cases. They removed 76
+functions, retained 37 and released 2,346 allocations as expected. The
+surviving functions kept their original graph objects, and the index
+preserved its red-black tree invariants. The audit supplies decoded
+objects and records each allocation and release.
+[Filtered function removal receipt](../evidence/intel-1.0.10072.1125/filtered-function-removal.json)
+
 ## Rebuild order
 
-1. **Verify function selection.** Connect the native removal queue to the
-   functions retained for translation.
+1. **Verify retained-function preparation.** Follow the surviving function
+   index into the translator's next graph and image preparation stages.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

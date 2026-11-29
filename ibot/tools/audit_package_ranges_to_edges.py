@@ -83,10 +83,10 @@ class RangeExpansionProbe(TranslationHandoffProbe, GraphCountProbe):
         self.committed.append((source - BASE, target - BASE, count))
 
     def make_block(self, start, end, branch):
-        block, names, identity, origin = (self.reserve(size) for size in (0x1C8, 0x10, 0x18, 0x58))
-        self.put(block, "Q", names)
-        self.put(names + 8, "Q", identity)
-        self.put(identity + 0x10, "Q", origin)
+        block, head, node, origin = (self.reserve(size) for size in (0x1D8, 0x18, 0x18, 0xE8))
+        self.put(block, "2Q", head, 1)
+        self.put(head, "2Q", node, node)
+        self.put(node, "3Q", head, head, origin)
         self.put(origin + 0x50, "Q", BASE + branch)
         self.put(block + 0x198, "2Q", BASE + start, end - start)
         return block
@@ -99,7 +99,8 @@ class RangeExpansionProbe(TranslationHandoffProbe, GraphCountProbe):
             self.put(field, "3Q", first, last, last)
 
     def seed_successor_table(self, table, groups):
-        head, buckets, key = (self.reserve(size) for size in (0x30, 0x100, 8))
+        head, buckets = self.reserve(0x30), self.reserve(0x100)
+        key = self.stack_pointer + 0x30
         self.put(head, "2Q", head, head)
         self.put(buckets, "32Q", *(head,) * 32)
         self.put(table, "f4x7Q", 1.0, head, 0, buckets, buckets + 0x100, buckets + 0x100, 15, 16)
@@ -110,7 +111,7 @@ class RangeExpansionProbe(TranslationHandoffProbe, GraphCountProbe):
             self.put_pointer_vector(group, pointers)
 
     def make_function(self, start, end, layout, successors):
-        function, context = self.reserve(0x88), self.reserve(0x118)
+        function, context = self.reserve(0x198), self.reserve(0x118)
         self.put(function, "2Q", BASE + start, end - start)
         self.put(function + 0x80, "Q", context)
         blocks = [self.make_block(*block) for block in layout]
