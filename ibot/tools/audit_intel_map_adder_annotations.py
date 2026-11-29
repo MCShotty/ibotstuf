@@ -49,9 +49,7 @@ class MapAdderAnnotationProbe(MapAdderRecordProbe):
         map_ranges(self.machine, image, RANGES.values(), UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
 
     def prepare_owner_arena(self, instructions):
-        thread_table, thread_buckets, cleanup_sentinel, cleanup_buckets = (
-            self.reserve(size) for size in (0xC0, 16, 24, 0x100)
-        )
+        thread_table, thread_buckets = self.reserve(0xC0), self.reserve(16)
         arena_size = OWNER_SIZE * max(1, len(instructions)) + 8
         arena = self.reserve(arena_size)
         allocator = thread_table + 0x18
@@ -61,11 +59,15 @@ class MapAdderAnnotationProbe(MapAdderRecordProbe):
         self.put(BUILDER + 0x38, "Q", 0)
         self.put(thread_buckets, "2Q", thread_table, thread_table)
         self.put(allocator + 8, "2Q", arena + 1, arena + arena_size)
-        self.put(cleanup, "f4x7Q", 1.0, cleanup_sentinel, 0, cleanup_buckets,
-                 cleanup_buckets + 0x100, cleanup_buckets + 0x100, 15, 16)
-        self.put(cleanup_sentinel, "2Q", cleanup_sentinel, cleanup_sentinel)
-        self.put(cleanup_buckets, "32Q", *(cleanup_sentinel for _ in range(32)))
+        cleanup_sentinel = self.seed_pointer_table(cleanup)
         return allocator, cleanup, cleanup_sentinel, arena
+
+    def seed_pointer_table(self, table):
+        sentinel, buckets = self.reserve(24), self.reserve(0x100)
+        self.put(table, "f4x7Q", 1.0, sentinel, 0, buckets, buckets + 0x100, buckets + 0x100, 15, 16)
+        self.put(sentinel, "2Q", sentinel, sentinel)
+        self.put(buckets, "32Q", *(sentinel for _ in range(32)))
+        return sentinel
 
     def registered(self, cleanup, sentinel):
         count, = self.get(cleanup + 0x10, "Q")

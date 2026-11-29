@@ -5094,10 +5094,27 @@ and ten profile vectors that grew beyond their four inline slots. The
 fixtures supply the arena, empty cleanup table, symbol index, and name ID.
 [Memory-access ownership receipt](../evidence/intel-1.0.10072.1125/map-adder-annotations.json)
 
+## Reconstruction 251 · Data access counts by object and section
+
+`ReorderData` visits only functions with the memory-profile flag and
+reads the typed annotation through Intel's name index. It accumulates
+64-bit counts against each object's atomic root. An ordinary nested
+object contributes to its enclosing root. A top-level jump table keeps
+its own count, including accesses to its children. The recorded address
+does not enter the aggregation.
+
+The same walk produces separate totals by section name and attributes
+null-object records to `Heap/stack`. The diagnostics also keep a
+jump-table subtotal per section. All 144 replays matched, including
+unflagged functions, absent and empty annotations, repeated records, and
+a total above `UINT32_MAX`. The fixtures feed native MAPAdder records
+alongside supplied jump-table and heap or stack records.
+[Data access count receipt](../evidence/intel-1.0.10072.1125/reorder-data-counts.json)
+
 ## Rebuild order
 
-1. **Recover remaining dispatcher behavior.** Trace the memory-access
-   profile analysis, data ranking, and section placement to the writer.
+1. **Recover remaining dispatcher behavior.** Follow both data-ordering
+   strategies and the selected objects through section placement.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
