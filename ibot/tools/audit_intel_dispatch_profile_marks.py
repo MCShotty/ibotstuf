@@ -72,11 +72,16 @@ class DispatchMarkProbe(RecordAttachmentProbe):
     def execute(self, base, sample_addresses, functions, mode):
         branch_records = b"".join(BRANCH.pack(0, 0, address, 0x800, 43, 1) for address in sample_addresses)
         outgoing, _, _ = self.attach(branch_records, b"", (base,), 0, base, 0x1000)
-        context, engine, profile = (self.reserve(size) for size in (0x3F0, 0x298, 0x250))
+        assert set(outgoing) == {base + address for address in sample_addresses}
+        profile = self.reserve(0x250)
         native_branch_tree, = self.get(self.output + 0x20, "Q")
+        self.put(profile + 0x248, "Q", native_branch_tree)
+        return self.mark(base, profile, functions, mode)
+
+    def mark(self, base, profile, functions, mode):
+        context, engine = self.reserve(0x3F0), self.reserve(0x298)
         self.put(engine + 0x220, "Q", context)
         self.put(engine + 0x288, "Q", profile)
-        self.put(profile + 0x248, "Q", native_branch_tree)
         table, builder = self.reserve(0x70), self.reserve(8)
         self.put(table + 0x68, "Q", PSEUDO_METHOD)
         self.put(builder, "Q", table)
@@ -100,9 +105,7 @@ class DispatchMarkProbe(RecordAttachmentProbe):
             vm.reg_write(reg, value)
         vm.emu_start(DISPATCH_START, PASS_GATES, count=20000)
         assert vm.reg_read(UC_X86_REG_RIP) == PASS_GATES
-        flags = [self.get(tree[base + start] + 0x28, "B")[0] for start, _, _, _ in functions]
-        assert set(outgoing) == {base + address for address in sample_addresses}
-        return flags
+        return [self.get(tree[base + start] + 0x28, "B")[0] for start, _, _, _ in functions]
 
 
 def compare(image):

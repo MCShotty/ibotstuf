@@ -5684,6 +5684,24 @@ fixtures provide decoded instructions, symbol maps and the annotation
 arena.
 [Transfer profile and target selection receipt](../evidence/intel-1.0.10072.1125/package-transfer-profiles.json)
 
+## Reconstruction 286 · Transfer targets and dispatcher marks
+
+The decoder checks the outgoing profile at the exact address of the
+transfer. If all recorded targets lie outside the half-open function
+extent, it skips adding the source to the dispatcher's address set.
+An internal target or a missing source profile takes the path that
+records the source, unless the decoder already knows that address.
+A separate set records the following instruction address if it is
+below the function end.
+
+The dispatcher consumed the address set created by the original
+decoder and marked a function when a recorded source matched a block
+tail. Its alternate entry skipped the mark scan. All 120 source
+classifications and 240 dispatcher handoffs matched. The fixtures
+provided decoded transfers, function extents and the known-address
+registry. Intel's profile reader built the outgoing vectors.
+[Transfer boundaries and dispatcher marks receipt](../evidence/intel-1.0.10072.1125/raw-target-boundaries.json)
+
 ## Rebuild order
 
 1. **Verify graph profile inputs.** Trace the selected frequency and
