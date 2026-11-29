@@ -78,9 +78,8 @@ def observe(path, image):
                                   "runtime allocation and copying", "writer context rebuilt from the output index handoff"])
 
 
-class FunctionOrderPipelineProbe(InlineCallGraphProbe):
-    def __init__(self, image):
-        super().__init__(image)
+class NativeFunctionOrderPipeline:
+    def install_function_order_pipeline(self, image):
         map_ranges(self.machine, image, (RANGES["build_normalize_and_dispatch_function_order"],
                                         RANGES["build_graph_function_predicate"], *SUPPORT, (ZERO_MEMORY, ZERO_MEMORY + 1),
                                         (MEMSET_THUNK, MEMSET_THUNK + 1),
@@ -139,12 +138,7 @@ class FunctionOrderPipelineProbe(InlineCallGraphProbe):
         offsets = self.get(pointer, f"{count}Q") if count else ()
         self.placement = offsets, uc.reg_read(UC_X86_REG_RBX), uc.reg_read(UC_X86_REG_R11)
 
-    def order(self, layout, counts, rows, states, profiled, weighted, omit_self_calls):
-        self.prepare_order(layout, counts, rows, states, profiled)
-        return self.order_prepared(rows, (1, 1, 0, weighted, omit_self_calls))
-
-    def prepare_order(self, layout, counts, rows, states, profiled):
-        _, symbols = self.prepare_graph_program(layout, counts, profiled, addresses=ADDRESSES)
+    def prepare_function_order(self, rows, states):
         self.pass_state = self.reserve(0xD0)
         assert self.call(CONSTRUCT, ((UC_X86_REG_RCX, self.pass_state + 0x10),), count=10_000) == self.pass_state + 0x10
         for function, row, state in zip(self.functions, rows, states, strict=True):
@@ -152,7 +146,6 @@ class FunctionOrderPipelineProbe(InlineCallGraphProbe):
             self.put(function + 0x2B, "B", state)
             self.put(function + 0x290, "I", INVALID_INDEX if row.index is None else row.index)
             self.put(function + 0x1A8, "Qf", UNKNOWN_COUNT if row.count is None else row.count, row.profile_quality)
-        return symbols
 
     def order_prepared(self, rows, graph_options, *, mode=DEFAULT_FUNCTION_MODE):
         for (_, address, _, _, _), value in zip(FLAGS, graph_options, strict=True):
@@ -175,6 +168,21 @@ class FunctionOrderPipelineProbe(InlineCallGraphProbe):
         placement = FunctionPlacement({address: None if index == INVALID_INDEX else index for address, index in indices.items()},
                                       *self.placement)
         return tuple(clusters), placement
+
+
+class FunctionOrderPipelineProbe(NativeFunctionOrderPipeline, InlineCallGraphProbe):
+    def __init__(self, image):
+        super().__init__(image)
+        self.install_function_order_pipeline(image)
+
+    def order(self, layout, counts, rows, states, profiled, weighted, omit_self_calls):
+        self.prepare_order(layout, counts, rows, states, profiled)
+        return self.order_prepared(rows, (1, 1, 0, weighted, omit_self_calls))
+
+    def prepare_order(self, layout, counts, rows, states, profiled):
+        _, symbols = self.prepare_graph_program(layout, counts, profiled, addresses=ADDRESSES)
+        self.prepare_function_order(rows, states)
+        return symbols
 
 
 def expected_graph(layout, counts, rows, states, profiled, weighted, omit_self_calls, *,

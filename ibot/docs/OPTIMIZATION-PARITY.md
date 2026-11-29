@@ -7090,11 +7090,27 @@ returned an error before either list received content. The replay used
 simulated output streams with native sorting, formatting and cleanup.
 [Function-order output receipt](../evidence/intel-1.0.10072.1125/function-order-outputs.json)
 
+## Reconstruction 372 · Block and function order in one program
+
+The original inliner, block-order pass and function-order pass now
+operate on the same decoded caller and its companion functions. The
+replay measures the caller from its instructions, compares the call
+graph and HFSort decisions, and carries the assigned function indices
+into the native writer. It then runs branch repair and block alignment
+on that caller and checks the emitted x86 branch destinations.
+
+The 48 runs matched all 144 writer records and 96 internal branch
+destinations. The weighted inputs joined the two connected functions
+in 24 runs. The block profile changed the caller's block order and
+branch condition. The writer received a reconstructed context seeded
+with the indices produced by HFSort.
+[Combined layout receipt](../evidence/intel-1.0.10072.1125/module-layout.json)
+
 ## Rebuild order
 
-1. **Connect block and function layout.** Use the same decoded program
-   to track native block reordering, graph construction, function indices
-   and emitted branch destinations.
+1. **Carry function order into the image.** Emit the ordered functions
+   into one PE section and verify internal branches and calls between
+   functions when executing the result.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

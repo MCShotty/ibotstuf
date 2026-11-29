@@ -70,11 +70,8 @@ def observe(path, image):
                           "assembler context and runtime services"])
 
 
-class InlineCallGraphProbe(InlinePipelineProbe):
-    max_allocation_size = 0x8000
-
-    def __init__(self, image):
-        super().__init__(image)
+class NativeCallGraphBuilder:
+    def install_call_graph_builder(self, image):
         map_ranges(self.machine, image, (*RANGES.values(), *GRAPH_SUPPORT.values()),
                    UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
         map_ranges(self.machine, image, ((CALLBACK_TABLE, CALLBACK_TABLE + 40), (0x1753EF8, 0x1753F04)),
@@ -84,6 +81,14 @@ class InlineCallGraphProbe(InlinePipelineProbe):
         for page in {TIMERS_ENABLED & -0x1000, VERBOSITY & -0x1000, DUMP_GRAPH & -0x1000}:
             if not any(start <= page <= end for start, end, _ in self.machine.mem_regions()):
                 self.machine.mem_map(page, 0x1000, UC_PROT_READ)
+
+
+class InlineCallGraphProbe(NativeCallGraphBuilder, InlinePipelineProbe):
+    max_allocation_size = 0x8000
+
+    def __init__(self, image):
+        super().__init__(image)
+        self.install_call_graph_builder(image)
 
     def create_call_graph(self, output, *, all_fragments=True, weighted=False, omit_self_calls=False):
         callback = self.reserve(0x40)
