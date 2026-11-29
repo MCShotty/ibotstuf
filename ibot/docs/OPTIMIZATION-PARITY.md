@@ -6336,10 +6336,27 @@ its entry with a simulated return. The original index changes and node
 releases ran in the emulator.
 [Incomplete translated removal receipt](../evidence/intel-1.0.10072.1125/incomplete-translated-removal.json)
 
+## Reconstruction 326 · Runtime relocation application
+
+The normal image writer applies layout fixups before trampoline fixups,
+then calls the thunk worker. Layout kinds 1 and 3 write signed 32-bit
+and 8-bit displacements from translated offsets. Kinds 4 and 5 add the
+translated-to-original base difference before writing a signed 32-bit
+value. Kind 6 subtracts the stored addend. The trampoline vector writes
+either an original-image absolute address or a signed 32-bit displacement
+from the translated image to the original one.
+
+The reference model matched the original routine's return value and entire
+buffer across 44 replays with 109 relocation rows. The cases exercise
+signed limits, unsigned address wraparound and overlapping writes. On a
+later unsupported kind or overflow, Intel returns failure after keeping
+the writes already completed in the buffer.
+[Runtime relocation model](../reference/translation_metadata.py) · [Runtime relocation receipt](../evidence/intel-1.0.10072.1125/runtime-relocations.json)
+
 ## Rebuild order
 
 1. **Verify retained-function preparation.** Close the remaining gaps in
-   how the native writer collects and publishes the translated regions.
+   how the native writer queues entry jumps and applies static fixups.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

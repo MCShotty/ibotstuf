@@ -87,6 +87,50 @@ def read_translation_relocations(data: bytes) -> RelocationMetadata:
     return RelocationMetadata(slots[:2], layout, trampolines, remaining, words)
 
 
+def apply_runtime_relocations(
+    image: bytearray,
+    layout: Iterable[tuple[int, ...]],
+    trampolines: Iterable[tuple[int, ...]],
+    original_base: int,
+    translated_base: int,
+) -> bool:
+    """Apply Intel's normal writer fixups to a private translated image buffer."""
+    address_mask = (1 << 64) - 1
+
+    def write_displacement(position: int, displacement: int, width: int) -> bool:
+        displacement &= address_mask
+        if displacement & (1 << 63):
+            displacement -= 1 << 64
+        limit = 1 << (width * 8 - 1)
+        if not -limit <= displacement < limit:
+            return False
+        struct.pack_into("<b" if width == 1 else "<i", image, position, displacement)
+        return True
+
+    for kind, _, _, target, _, position, addend in layout:
+        if kind in (1, 3):
+            value = target - position - addend
+        elif kind in (4, 5):
+            value = translated_base - original_base + target
+        elif kind == 6:
+            value = target - addend
+        else:
+            return False
+        if not write_displacement(position, value, 1 if kind == 3 else 4):
+            return False
+
+    for kind, _, _, target, _, position, addend in trampolines:
+        address = original_base + target
+        if kind == 0:
+            struct.pack_into("<Q", image, position, address & address_mask)
+        elif kind == 1:
+            if not write_displacement(position, address - translated_base - position - addend, 4):
+                return False
+        else:
+            return False
+    return True
+
+
 def _image_identity(data: bytes) -> tuple[int, bytes]:
     if len(data) < 4:
         raise ValueError("Truncated image identity")
