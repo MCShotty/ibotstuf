@@ -4657,6 +4657,26 @@ stopped before visiting the function tree. They supply the initialized
 binary context and runtime services.
 [Vectorizer driver context receipt](../evidence/intel-1.0.10072.1125/vectorizer-driver-context.json)
 
+## Reconstruction 225 · Native caller and plan invalidation
+
+The original forward driver runs the four loop checks, builds the
+lowering backend and plan cache, and invokes the per-loop worker. The
+replay supplied one selected loop and used the native compiler context,
+`main` value, primitive types, and constants. The caller bound the
+module, binary context, dominator state, and lifted function to the new
+backend.
+
+Four unsigned relational controls passed the loop checks, reached an
+unknown backedge count, and returned zero without changing the graph.
+Four equality-based controls reached the same unresolved virtual type
+as checkpoint 222, using the native caller and compiler context.
+
+With the explicit i64 type control, all four paired lowerings succeeded.
+The caller removed the cached plan after each success. Native branch
+repair produced the same graphs as the independently replayed worker in
+checkpoint 223.
+[Vectorizer driver lowering receipt](../evidence/intel-1.0.10072.1125/vectorizer-driver-lowering.json)
+
 ## Rebuild order
 
 1. **Connect the forward vectorizer's selection and lowering.** Replay

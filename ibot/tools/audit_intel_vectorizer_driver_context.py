@@ -18,6 +18,7 @@ from .audit_intel_vectorizer_entry_values import VectorizerEntryValueProbe
 from .audit_intel_vectorizer_lowering_body import VectorizerLoweringBodyProbe
 from .audit_intel_vectorizer_lowering_recurrences import CALLOC, STRLEN
 from .audit_intel_vectorizer_lowering_scaffold import LAYOUT_STRING
+from .audit_intel_vectorizer_opcode_tables import ATEXIT
 from .audit_intel_x86_register_aliases import REGISTER_COUNT
 from .audit_intel_x86_shortening import map_ranges
 
@@ -75,7 +76,8 @@ class VectorizerDriverContextProbe(VectorizerLoweringBodyProbe):
                 if entry.type == 10 and entry.rva & -0x1000 in owned:
                     absolute, = unpack("<Q", read_rva(image, entry.rva, 8))
                     self.put(entry.rva, "Q", absolute - image.OPTIONAL_HEADER.ImageBase)
-        for site in (*self.service_hooks, FILL, LOCK, UNLOCK, MAKE_LABEL, CALLOC, STRLEN, ALIGNED_ALLOCATE, ALLOCATION_FREE):
+        runtime = (FILL, LOCK, UNLOCK, MAKE_LABEL, CALLOC, STRLEN, ALIGNED_ALLOCATE, ALLOCATION_FREE, ATEXIT)
+        for site in (*self.service_hooks, *runtime):
             if site & -0x1000 in owned:
                 self.machine.mem_write(site, b"\xc3")
         self.machine.hook_add(UC_HOOK_CODE, self.record_main_type, begin=MAIN_CALL, end=MAIN_CALL)

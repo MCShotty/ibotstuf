@@ -106,6 +106,12 @@ class VectorizerPreheaderSaveProbe(VectorizerLatchCountProbe, VectorizerLowering
         register = uc.reg_read(x86.UC_X86_REG_R8) & 0xFFFF
         self.stack_ops.append(("save" if address == PUSH else "restore", caller, self.names[register]))
 
+    def repair_branches(self, function):
+        target = self.reserve(0x40)
+        self.put(target + 0x20, "I", 0x26)
+        self.put(self.context + 0x380, "Q", target)
+        self.call(REPAIR, ((x86.UC_X86_REG_RCX, function),), count=100_000)
+
     def check_saves(self, bound, taken_exit, has_entry):
         self.has_entry = has_entry
         self.preheader_predecessors, self.stack_ops = [], []
@@ -122,10 +128,7 @@ class VectorizerPreheaderSaveProbe(VectorizerLatchCountProbe, VectorizerLowering
         saves = [("save", 0x85240F, reg) for reg in saved] if has_entry else []
         restores = [("restore", site, reg) for site in (0x852D21, 0x852780) for reg in reversed(saved)]
         assert self.stack_ops == [*saves, *restores], (bound, taken_exit, has_entry, self.stack_ops)
-        target = self.reserve(0x40)
-        self.put(target + 0x20, "I", 0x26)
-        self.put(self.context + 0x380, "Q", target)
-        self.call(REPAIR, ((x86.UC_X86_REG_RCX, function),), count=100_000)
+        self.repair_branches(function)
         blocks = self.pointer_vector(function + 0x3E0)
         assert len(blocks) == 9 + int(has_entry) and blocks == self.pointer_vector(function + 0x410)
         graph = self.describe_graph(blocks, ())
