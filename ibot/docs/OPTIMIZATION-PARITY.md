@@ -5769,6 +5769,23 @@ annotation lookup, missing names, edge sum wraparound and the
 option-off path. This repair preserves both successor words.
 [Block Count repair and option receipt](../evidence/intel-1.0.10072.1125/profile-block-count-repair.json)
 
+## Reconstruction 291 · Optional fall-through count inference
+
+With `infer-fall-throughs` enabled, Intel subtracts the accounted
+flow from the block Count and floors the result at zero. Accounted
+flow is the 64-bit sum of known successor Counts, landing-pad
+Counts and the conditional tail's `CTCTakenCount`, when present.
+For a block with one or two successors, it writes the residual to a
+zero-count final successor, sets its Miss to unknown, and adds the
+residual to the destination block. Plain unconditional jumps and
+indirect jumps skip the write. A marked direct tail remains eligible.
+
+The original worker matched 1,368 cases and 2,280 successor slots.
+It wrote 540 edges, including zero residuals. Two native graph
+walks also verified that inferred counts propagate in CFG storage
+order. The option defaults to disabled in this DLL.
+[Fall-through inference receipt](../evidence/intel-1.0.10072.1125/profile-fall-through.json)
+
 ## Rebuild order
 
 1. **Verify graph profile inputs.** Trace the selected frequency and
