@@ -1,0 +1,913 @@
+{
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "remove_redundant_branch_or_supply_explicit_return": {
+      "start_rva": 2712128,
+      "end_rva": 2712735,
+      "sha256": "5fa161326ed8d796ce844a1e77eb10a87193721420d7ea91b66b739effeb040a",
+      "instructions": 136
+    },
+    "is_conditional_branch": {
+      "start_rva": 3776640,
+      "end_rva": 3776651,
+      "sha256": "f5906f1270c4338287b3754fb436b55be8b4569ae59b0973517d33b62465a9d4",
+      "instructions": 3
+    },
+    "test_conditional_branch_descriptor": {
+      "start_rva": 2995760,
+      "end_rva": 2995795,
+      "sha256": "e2b4cfcf2dd39d5b01dd7c49207e59b206447c2265b974e1d94cf311ff9dc263",
+      "instructions": 10
+    },
+    "is_control_flow_terminator": {
+      "start_rva": 3203824,
+      "end_rva": 3203920,
+      "sha256": "19807fabc9cd0a374a83167e7a4f838ef8ea5e09f33317507661b67fe2273414",
+      "instructions": 30
+    },
+    "test_terminator_descriptor": {
+      "start_rva": 2995952,
+      "end_rva": 2995979,
+      "sha256": "a139018d0855bf98d5ac5a81ca7f0dd25915886dcc0e8fc44e827e556b62a92c",
+      "instructions": 9
+    },
+    "is_int3": {
+      "start_rva": 3793184,
+      "end_rva": 3793194,
+      "sha256": "505418ca2c38acc89ec92cffa21c94d315810b121d3861b7dac4ce1ca35e9185",
+      "instructions": 3
+    },
+    "create_ret64": {
+      "start_rva": 3850384,
+      "end_rva": 3850398,
+      "sha256": "fe1a9ce3c8ad00fa77762621a3033890282fdad5e41cef4c6745f5cb7e4e84eb",
+      "instructions": 3
+    },
+    "recognize_call_or_tail_call": {
+      "start_rva": 3776816,
+      "end_rva": 3776885,
+      "sha256": "332f228cb5d3c818e6f2a4389c466a9a1cf86832f907afbd28601f70e36d8158",
+      "instructions": 24
+    },
+    "read_call_bit_from_x86_descriptor": {
+      "start_rva": 2995888,
+      "end_rva": 2995915,
+      "sha256": "70fa78203774273aa25e4d93c8a5f5ff32c3a8432ec4f26e540429951c094409",
+      "instructions": 9
+    },
+    "read_tail_call_annotation": {
+      "start_rva": 3204208,
+      "end_rva": 3204407,
+      "sha256": "346feb70e06c9ac2397bdc83ac85b40b395f31ae3959fd98366f06b8943dcc7a",
+      "instructions": 68
+    },
+    "move_following_instructions": {
+      "start_rva": 2814496,
+      "end_rva": 2814723,
+      "sha256": "0f498809d7d2d287a27939c7e0bc117180a6d04ee0e2e9bf5bbf26beaa66a986",
+      "instructions": 65
+    }
+  },
+  "comparison": {
+    "cases": 1056,
+    "removed_branches": 32,
+    "appended_returns": 8,
+    "grown_blocks": 4,
+    "output_sha256": "449210366caeb643c92aa9960970a081c8f9641aa13b121a4600f576993629b6",
+    "witnesses": [
+      {
+        "input": [],
+        "successors": 0,
+        "final": []
+      },
+      {
+        "input": [],
+        "successors": 1,
+        "final": []
+      },
+      {
+        "input": [],
+        "successors": 2,
+        "final": []
+      },
+      {
+        "input": [
+          "cfi",
+          "cfi"
+        ],
+        "successors": 0,
+        "final": [
+          3,
+          3
+        ]
+      },
+      {
+        "input": [
+          "cfi",
+          "cfi"
+        ],
+        "successors": 1,
+        "final": [
+          3,
+          3
+        ]
+      },
+      {
+        "input": [
+          "cfi",
+          "cfi"
+        ],
+        "successors": 2,
+        "final": [
+          3,
+          3
+        ]
+      },
+      {
+        "input": [
+          "mov",
+          "mov"
+        ],
+        "successors": 0,
+        "final": [
+          2545,
+          2545,
+          3644
+        ]
+      },
+      {
+        "input": [
+          "mov",
+          "mov"
+        ],
+        "successors": 1,
+        "final": [
+          2545,
+          2545
+        ]
+      },
+      {
+        "input": [
+          "mov",
+          "mov"
+        ],
+        "successors": 2,
+        "final": [
+          2545,
+          2545
+        ]
+      },
+      {
+        "input": [
+          "mov",
+          "nop"
+        ],
+        "successors": 0,
+        "final": [
+          2545,
+          2820,
+          3644
+        ]
+      },
+      {
+        "input": [
+          "mov",
+          "nop"
+        ],
+        "successors": 1,
+        "final": [
+          2545,
+          2820
+        ]
+      },
+      {
+        "input": [
+          "mov",
+          "nop"
+        ],
+        "successors": 2,
+        "final": [
+          2545,
+          2820
+        ]
+      },
+      {
+        "input": [
+          "mov",
+          "branch"
+        ],
+        "successors": 0,
+        "final": [
+          2545,
+          1943
+        ]
+      },
+      {
+        "input": [
+          "mov",
+          "branch"
+        ],
+        "successors": 1,
+        "final": [
+          2545
+        ]
+      },
+      {
+        "input": [
+          "mov",
+          "branch"
+        ],
+        "successors": 2,
+        "final": [
+          2545,
+          1943
+        ]
+      },
+      {
+        "input": [
+          "mov",
+          "jump"
+        ],
+        "successors": 0,
+        "final": [
+          2545,
+          1963
+        ]
+      },
+      {
+        "input": [
+          "mov",
+          "jump"
+        ],
+        "successors": 1,
+        "final": [
+          2545,
+          1963
+        ]
+      },
+      {
+        "input": [
+          "mov",
+          "jump"
+        ],
+        "successors": 2,
+        "final": [
+          2545,
+          1963
+        ]
+      },
+      {
+        "input": [
+          "mov",
+          "indirect"
+        ],
+        "successors": 0,
+        "final": [
+          2545,
+          1959
+        ]
+      },
+      {
+        "input": [
+          "mov",
+          "indirect"
+        ],
+        "successors": 1,
+        "final": [
+          2545,
+          1959
+        ]
+      },
+      {
+        "input": [
+          "mov",
+          "indirect"
+        ],
+        "successors": 2,
+        "final": [
+          2545,
+          1959
+        ]
+      },
+      {
+        "input": [
+          "mov",
+          "tail"
+        ],
+        "successors": 0,
+        "final": [
+          2545,
+          1963
+        ]
+      },
+      {
+        "input": [
+          "mov",
+          "tail"
+        ],
+        "successors": 1,
+        "final": [
+          2545,
+          1963
+        ]
+      },
+      {
+        "input": [
+          "mov",
+          "tail"
+        ],
+        "successors": 2,
+        "final": [
+          2545,
+          1963
+        ]
+      },
+      {
+        "input": [
+          "mov",
+          "conditional_tail"
+        ],
+        "successors": 0,
+        "final": [
+          2545,
+          1943
+        ]
+      },
+      {
+        "input": [
+          "mov",
+          "conditional_tail"
+        ],
+        "successors": 1,
+        "final": [
+          2545
+        ]
+      },
+      {
+        "input": [
+          "mov",
+          "conditional_tail"
+        ],
+        "successors": 2,
+        "final": [
+          2545,
+          1943
+        ]
+      },
+      {
+        "input": [
+          "mov",
+          "call"
+        ],
+        "successors": 0,
+        "final": [
+          2545,
+          1108
+        ]
+      },
+      {
+        "input": [
+          "mov",
+          "call"
+        ],
+        "successors": 1,
+        "final": [
+          2545,
+          1108
+        ]
+      },
+      {
+        "input": [
+          "mov",
+          "call"
+        ],
+        "successors": 2,
+        "final": [
+          2545,
+          1108
+        ]
+      },
+      {
+        "input": [
+          "mov",
+          "return"
+        ],
+        "successors": 0,
+        "final": [
+          2545,
+          3644
+        ]
+      },
+      {
+        "input": [
+          "mov",
+          "return"
+        ],
+        "successors": 1,
+        "final": [
+          2545,
+          3644
+        ]
+      },
+      {
+        "input": [
+          "mov",
+          "return"
+        ],
+        "successors": 2,
+        "final": [
+          2545,
+          3644
+        ]
+      },
+      {
+        "input": [
+          "mov",
+          "int3"
+        ],
+        "successors": 0,
+        "final": [
+          2545,
+          1895
+        ]
+      },
+      {
+        "input": [
+          "mov",
+          "int3"
+        ],
+        "successors": 1,
+        "final": [
+          2545,
+          1895
+        ]
+      },
+      {
+        "input": [
+          "mov",
+          "int3"
+        ],
+        "successors": 2,
+        "final": [
+          2545,
+          1895
+        ]
+      },
+      {
+        "input": [
+          "mov",
+          "mov",
+          "cfi",
+          "cfi"
+        ],
+        "successors": 0,
+        "final": [
+          2545,
+          2545,
+          3,
+          3,
+          3644
+        ]
+      },
+      {
+        "input": [
+          "mov",
+          "mov",
+          "cfi",
+          "cfi"
+        ],
+        "successors": 1,
+        "final": [
+          2545,
+          2545,
+          3,
+          3
+        ]
+      },
+      {
+        "input": [
+          "mov",
+          "mov",
+          "cfi",
+          "cfi"
+        ],
+        "successors": 2,
+        "final": [
+          2545,
+          2545,
+          3,
+          3
+        ]
+      },
+      {
+        "input": [
+          "mov",
+          "nop",
+          "cfi",
+          "cfi"
+        ],
+        "successors": 0,
+        "final": [
+          2545,
+          2820,
+          3,
+          3,
+          3644
+        ]
+      },
+      {
+        "input": [
+          "mov",
+          "nop",
+          "cfi",
+          "cfi"
+        ],
+        "successors": 1,
+        "final": [
+          2545,
+          2820,
+          3,
+          3
+        ]
+      },
+      {
+        "input": [
+          "mov",
+          "nop",
+          "cfi",
+          "cfi"
+        ],
+        "successors": 2,
+        "final": [
+          2545,
+          2820,
+          3,
+          3
+        ]
+      },
+      {
+        "input": [
+          "mov",
+          "branch",
+          "cfi",
+          "cfi"
+        ],
+        "successors": 0,
+        "final": [
+          2545,
+          1943,
+          3,
+          3
+        ]
+      },
+      {
+        "input": [
+          "mov",
+          "branch",
+          "cfi",
+          "cfi"
+        ],
+        "successors": 1,
+        "final": [
+          2545,
+          3,
+          3
+        ]
+      },
+      {
+        "input": [
+          "mov",
+          "branch",
+          "cfi",
+          "cfi"
+        ],
+        "successors": 2,
+        "final": [
+          2545,
+          1943,
+          3,
+          3
+        ]
+      },
+      {
+        "input": [
+          "mov",
+          "jump",
+          "cfi",
+          "cfi"
+        ],
+        "successors": 0,
+        "final": [
+          2545,
+          1963,
+          3,
+          3
+        ]
+      },
+      {
+        "input": [
+          "mov",
+          "jump",
+          "cfi",
+          "cfi"
+        ],
+        "successors": 1,
+        "final": [
+          2545,
+          1963,
+          3,
+          3
+        ]
+      },
+      {
+        "input": [
+          "mov",
+          "jump",
+          "cfi",
+          "cfi"
+        ],
+        "successors": 2,
+        "final": [
+          2545,
+          1963,
+          3,
+          3
+        ]
+      },
+      {
+        "input": [
+          "mov",
+          "indirect",
+          "cfi",
+          "cfi"
+        ],
+        "successors": 0,
+        "final": [
+          2545,
+          1959,
+          3,
+          3
+        ]
+      },
+      {
+        "input": [
+          "mov",
+          "indirect",
+          "cfi",
+          "cfi"
+        ],
+        "successors": 1,
+        "final": [
+          2545,
+          1959,
+          3,
+          3
+        ]
+      },
+      {
+        "input": [
+          "mov",
+          "indirect",
+          "cfi",
+          "cfi"
+        ],
+        "successors": 2,
+        "final": [
+          2545,
+          1959,
+          3,
+          3
+        ]
+      },
+      {
+        "input": [
+          "mov",
+          "tail",
+          "cfi",
+          "cfi"
+        ],
+        "successors": 0,
+        "final": [
+          2545,
+          1963,
+          3,
+          3
+        ]
+      },
+      {
+        "input": [
+          "mov",
+          "tail",
+          "cfi",
+          "cfi"
+        ],
+        "successors": 1,
+        "final": [
+          2545,
+          1963,
+          3,
+          3
+        ]
+      },
+      {
+        "input": [
+          "mov",
+          "tail",
+          "cfi",
+          "cfi"
+        ],
+        "successors": 2,
+        "final": [
+          2545,
+          1963,
+          3,
+          3
+        ]
+      },
+      {
+        "input": [
+          "mov",
+          "conditional_tail",
+          "cfi",
+          "cfi"
+        ],
+        "successors": 0,
+        "final": [
+          2545,
+          1943,
+          3,
+          3
+        ]
+      },
+      {
+        "input": [
+          "mov",
+          "conditional_tail",
+          "cfi",
+          "cfi"
+        ],
+        "successors": 1,
+        "final": [
+          2545,
+          3,
+          3
+        ]
+      },
+      {
+        "input": [
+          "mov",
+          "conditional_tail",
+          "cfi",
+          "cfi"
+        ],
+        "successors": 2,
+        "final": [
+          2545,
+          1943,
+          3,
+          3
+        ]
+      },
+      {
+        "input": [
+          "mov",
+          "call",
+          "cfi",
+          "cfi"
+        ],
+        "successors": 0,
+        "final": [
+          2545,
+          1108,
+          3,
+          3
+        ]
+      },
+      {
+        "input": [
+          "mov",
+          "call",
+          "cfi",
+          "cfi"
+        ],
+        "successors": 1,
+        "final": [
+          2545,
+          1108,
+          3,
+          3
+        ]
+      },
+      {
+        "input": [
+          "mov",
+          "call",
+          "cfi",
+          "cfi"
+        ],
+        "successors": 2,
+        "final": [
+          2545,
+          1108,
+          3,
+          3
+        ]
+      },
+      {
+        "input": [
+          "mov",
+          "return",
+          "cfi",
+          "cfi"
+        ],
+        "successors": 0,
+        "final": [
+          2545,
+          3644,
+          3,
+          3
+        ]
+      },
+      {
+        "input": [
+          "mov",
+          "return",
+          "cfi",
+          "cfi"
+        ],
+        "successors": 1,
+        "final": [
+          2545,
+          3644,
+          3,
+          3
+        ]
+      },
+      {
+        "input": [
+          "mov",
+          "return",
+          "cfi",
+          "cfi"
+        ],
+        "successors": 2,
+        "final": [
+          2545,
+          3644,
+          3,
+          3
+        ]
+      },
+      {
+        "input": [
+          "mov",
+          "int3",
+          "cfi",
+          "cfi"
+        ],
+        "successors": 0,
+        "final": [
+          2545,
+          1895,
+          3,
+          3
+        ]
+      },
+      {
+        "input": [
+          "mov",
+          "int3",
+          "cfi",
+          "cfi"
+        ],
+        "successors": 1,
+        "final": [
+          2545,
+          1895,
+          3,
+          3
+        ]
+      },
+      {
+        "input": [
+          "mov",
+          "int3",
+          "cfi",
+          "cfi"
+        ],
+        "successors": 2,
+        "final": [
+          2545,
+          1895,
+          3,
+          3
+        ]
+      }
+    ]
+  },
+  "fixtures": [
+    "decoded CFG and x86 instructions",
+    "allocation and copy services",
+    "ordinary terminator classification setting"
+  ]
+}

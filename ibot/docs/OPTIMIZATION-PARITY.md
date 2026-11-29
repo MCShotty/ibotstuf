@@ -5835,6 +5835,22 @@ with reordered layouts, multiple tails and independent storage growth
 in each list.
 [Conditional tail layout receipt](../evidence/intel-1.0.10072.1125/profile-conditional-tail-layout.json)
 
+## Reconstruction 295 · Branch and return cleanup after profiling
+
+The finalizer removes the last non-pseudo instruction when it is a
+conditional branch and the block has one CFG successor. It preserves
+the successor profile and any trailing pseudos. A reachable block
+with no successors and no exception-related markers can receive an
+explicit `RET64` when its last real instruction is neither a
+terminator, a call or tail call, nor `INT3`.
+
+All 1,056 replays matched, including 32 removed branches, eight
+inserted returns and four cases requiring instruction-vector growth.
+The original x86 descriptors distinguish conditional branches from
+jumps and identify terminators. The fixture supplies decoded CFGs
+and uses the ordinary terminator option path.
+[Branch and return cleanup receipt](../evidence/intel-1.0.10072.1125/profile-branch-cleanup.json)
+
 ## Rebuild order
 
 1. **Verify graph profile inputs.** Trace the selected frequency and
