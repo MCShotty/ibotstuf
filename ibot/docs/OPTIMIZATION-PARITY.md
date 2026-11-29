@@ -5648,6 +5648,24 @@ duplicate successors, signed count boundaries and both scalar and
 SIMD successor scans.
 [Alternate edge profile receipt](../evidence/intel-1.0.10072.1125/alternate-profile-edges.json)
 
+## Reconstruction 284 · Function and entry-block execution counts
+
+Intel looks up incoming branches at the function's exact start
+address. The entry block receives the sum of all their Counts.
+The function receives a separate sum from sources outside its
+half-open original address range. Both sums use 64-bit arithmetic.
+Without an exact incoming record, Intel clears an unknown function
+Count to zero and preserves a known Count and the entry block's
+prior Count. A matching record with zero Count still writes both
+fields.
+
+The original profile reader supplied the incoming trees for 1,290
+native replays across 32 shipped profiles and constructed cases.
+The fixtures provided function extents, the entry block and prior
+counts. Cases included internal and external edges, missing start
+addresses, duplicates, wraparound and the unrolled Count loop.
+[Entry profile Count receipt](../evidence/intel-1.0.10072.1125/package-entry-profile-counts.json)
+
 ## Rebuild order
 
 1. **Verify graph profile inputs.** Trace the selected frequency and
