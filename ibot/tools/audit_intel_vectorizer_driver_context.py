@@ -63,14 +63,14 @@ def observe(path, image):
     ])
 
 
-class VectorizerDriverContextProbe(VectorizerLoweringBodyProbe):
-    def __init__(self, image):
-        super().__init__(image)
-        map_ranges(self.machine, image, tuple((page, page + 0x1000) for page in CODE),
+class NativeVectorizerDriverContext:
+    def install_driver_context(self, image, *, extra_code=(), extra_data=()):
+        code, data = (*CODE, *extra_code), (*DATA, *extra_data)
+        map_ranges(self.machine, image, tuple((page, page + 0x1000) for page in code),
                    UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
-        map_ranges(self.machine, image, tuple((page, page + 0x1000) for page in DATA), UC_PROT_READ, reuse_pages=True)
+        map_ranges(self.machine, image, tuple((page, page + 0x1000) for page in data), UC_PROT_READ, reuse_pages=True)
         image.parse_data_directories([pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_BASERELOC"]])
-        owned = set(CODE) | set(DATA)
+        owned = set(code) | set(data)
         for block in image.DIRECTORY_ENTRY_BASERELOC:
             for entry in block.entries:
                 if entry.type == 10 and entry.rva & -0x1000 in owned:
@@ -85,8 +85,11 @@ class VectorizerDriverContextProbe(VectorizerLoweringBodyProbe):
     def record_main_type(self, uc, address, size, data):
         self.main_type = uc.reg_read(UC_X86_REG_RCX)
 
-    def setup_native_module(self, context, stack):
-        state, output = self.reserve(0x40), self.reserve(0x40)
+    def setup_native_module(self, context, stack, *, state=None, output=None):
+        if state is None:
+            state = self.reserve(0x40)
+        if output is None:
+            output = self.reserve(0x40)
         self.main_type = 0
         for register, value in ((UC_X86_REG_RSP, stack), (UC_X86_REG_RCX, state),
                                 (UC_X86_REG_RDX, output), (UC_X86_REG_R8, context)):
@@ -110,6 +113,12 @@ class VectorizerDriverContextProbe(VectorizerLoweringBodyProbe):
         for offset, metadata in PRIMITIVES:
             assert self.get(compiler_state + offset, "QI") == (compiler, metadata)
         return module, compiler_state, main
+
+
+class VectorizerDriverContextProbe(NativeVectorizerDriverContext, VectorizerLoweringBodyProbe):
+    def __init__(self, image):
+        super().__init__(image)
+        self.install_driver_context(image)
 
 
 def compare(probe):

@@ -1,0 +1,136 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "destroy_driver_values_and_return": {
+      "start_rva": 3440226,
+      "end_rva": 3440337,
+      "sha256": "e4be6d3061aef82f80781ec2f18875c57d43f1bac7b99f1f20acb93d2ac80323",
+      "instructions": 28
+    }
+  },
+  "target_builder": [
+    28987528,
+    3830080
+  ],
+  "additional_pages": {
+    "0x9d000": "1c49b3127ba3085772d6d633d8a1468c4d9821899fb02fa1e26a3304c77612f4",
+    "0x275000": "c21638cce630b8a870a5f35489c7e1bf72235608b187ca5d6edcaf0f58692059",
+    "0x283000": "600df38f429c9524564dce233b387e0e7a215d2c99e96c971d37f70d9de6b371",
+    "0x284000": "ae8e6ec7b7d13bf3beeede715817e2bd79214205739bad97d380b40e7811ec6c",
+    "0x352000": "f53b41c79f2d887c60b73b346780234c3b57548115a301404f5ce79f172f0c34",
+    "0x36b000": "aecbc5a4bb8c8bf8df44486d77fdb38fa2b116d95085f7b70fecac33cd52ace4",
+    "0x466000": "c3fcc85cd49d1496131350eb07b8765cff670d89f8cc8af8858eef28bbfd646d",
+    "0x500000": "65636c8f9ae6898a0b7fa709048fb529e94335a57966b13000af4943d82dee97",
+    "0x501000": "b5bacac7532d09b260751387605c04c958cb80a869184c2c442998e8d9cefc63",
+    "0x51c000": "e4e9f7d2d7d6411057cd3c8dd3649336e38c740e39c73e70dc99d860422353ad",
+    "0x5a3000": "29bf7fd3146737295f143cb1695a38652bd7ae02c59c24b00a45a2a4237597a3",
+    "0x6f9000": "da9bb3e1215e6783d93cdaf37a78ccbebd7211c7ce83d10203242b9164b80c3e",
+    "0x6fc000": "1e5f34ce160b7646d39a8f3bf743c3cbab6630ad3360278d94cf71c348611339",
+    "0x7d5000": "fb530c329780847f92b1a2765a51c9fd26413ba4a0df82fec3238d5066945e52",
+    "0xad6000": "15ba6628d7d3525506a7297917d90fefeff3c307e342a0a6d38ee0b84490284f",
+    "0xad9000": "e554e739c0d8cff5756c556d1d3baffe4bde2d1fbbcb694d0d9e8cced5db9c74",
+    "0xada000": "b302f06a30e7e2acaf905632a656fd5c147bf1853580b0b8cc4471f0b75bd176",
+    "0xb1e000": "94f2609674a9eaa343a448055e95282dbdbbccea9f0581a7d70c7cf53ab217c9",
+    "0x1e5b000": "9e1542914a9146df2afd8312c121f56d79159e1e018c36c2823a5f03601f4a3d"
+  },
+  "fixtures": [
+    "same opcode histograms, callees, and function trees as the staged driver discovery audit",
+    "function visits use the actual driver frame and compiler objects",
+    "selected inputs stop after loop discovery and empty selections run through the native return"
+  ],
+  "totals": {
+    "cases": 64,
+    "discovery_reached": 16,
+    "empty_returns": 48,
+    "visited_functions": 88,
+    "selected_loops": 20
+  },
+  "witnesses": [
+    {
+      "program": "exact",
+      "visited": [
+        100,
+        400,
+        500
+      ],
+      "scanned": [
+        100,
+        500
+      ],
+      "selected_blocks": [
+        1
+      ],
+      "accepted_functions": [
+        500
+      ],
+      "address_words": 16,
+      "outstanding_allocations": null
+    },
+    {
+      "program": "two_callees",
+      "visited": [
+        100,
+        400,
+        500,
+        700
+      ],
+      "scanned": [
+        100,
+        500,
+        700
+      ],
+      "selected_blocks": [],
+      "accepted_functions": [],
+      "address_words": 2,
+      "outstanding_allocations": [
+        21,
+        32,
+        56,
+        168
+      ]
+    },
+    {
+      "program": "missing_group",
+      "visited": [
+        100,
+        400,
+        500,
+        700
+      ],
+      "scanned": [
+        100,
+        500,
+        700
+      ],
+      "selected_blocks": [],
+      "accepted_functions": [],
+      "address_words": 2,
+      "outstanding_allocations": [
+        21,
+        32,
+        56,
+        168
+      ]
+    },
+    {
+      "program": "split_groups",
+      "visited": [
+        100,
+        400,
+        500
+      ],
+      "scanned": [
+        100,
+        500
+      ],
+      "selected_blocks": [
+        1
+      ],
+      "accepted_functions": [
+        500
+      ],
+      "address_words": 16,
+      "outstanding_allocations": null
+    }
+  ]
+}

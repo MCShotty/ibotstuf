@@ -4677,6 +4677,21 @@ repair produced the same graphs as the independently replayed worker in
 checkpoint 223.
 [Vectorizer driver lowering receipt](../evidence/intel-1.0.10072.1125/vectorizer-driver-lowering.json)
 
+## Reconstruction 226 · Driver entry, discovery, and empty return
+
+The original driver ran from its entry through function visitation on
+64 fixtures from the earlier discovery audit. It matched the staged
+replay's visit order, skip rules, selected blocks, and published constant
+addresses. Sixteen cases reached loop discovery with 20 selected block
+entries. Their capture ends as the original driver begins lifting the
+selected callees and function.
+
+The remaining 48 cases ran through the original return. The driver
+wrote zero to its result and released its module and compiler state.
+Four allocations remained in the replay's tracking after each empty
+return, including the allocation containing the `main` value.
+[Vectorizer driver discovery receipt](../evidence/intel-1.0.10072.1125/vectorizer-driver-discovery.json)
+
 ## Rebuild order
 
 1. **Connect the forward vectorizer's selection and lowering.** Replay

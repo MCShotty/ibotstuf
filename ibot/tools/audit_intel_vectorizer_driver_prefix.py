@@ -120,6 +120,15 @@ class VectorizerDriverProbe(VectorizerNativeGroupsProbe):
         assert begin <= end <= capacity and (end - begin) % 8 == 0
         return self.get(begin, f"{(end - begin) // 8}Q") if begin else ()
 
+    def enter_driver_frame(self, stack, frame):
+        self.machine.mem_write(stack, bytes(0x550))
+        self.put(stack + 0x38, "Q", self.state)
+        self.put(frame + 0x28, "Q", self.reserve(8))
+        for reg, value in ((UC_X86_REG_RSP, stack), (UC_X86_REG_RBP, frame),
+                           (UC_X86_REG_RBX, self.state), (UC_X86_REG_R14, self.context)):
+            self.machine.reg_write(reg, value)
+        self.machine.emu_start(START, DONE + 1, count=700_000)
+
     def replay_driver(self, bodies, predecessors, order, schedule, capacity):
         self.heap_cursor, self.allocations = self.heap_base, {}
         self.histograms, self.callee_checks, self.verdicts = [], [], []
@@ -150,13 +159,7 @@ class VectorizerDriverProbe(VectorizerNativeGroupsProbe):
         self.put(self.context + 8, "3Q", vector, vector + 8 * used, vector + 8 * capacity)
         stack = self.stack_pointer - 0x538
         frame = stack + 0x100
-        self.machine.mem_write(stack, bytes(0x550))
-        self.put(stack + 0x38, "Q", self.state)
-        self.put(frame + 0x28, "Q", self.reserve(8))
-        for reg, value in ((UC_X86_REG_RSP, stack), (UC_X86_REG_RBP, frame),
-                           (UC_X86_REG_RBX, self.state), (UC_X86_REG_R14, self.context)):
-            self.machine.reg_write(reg, value)
-        self.machine.emu_start(START, DONE + 1, count=700_000)
+        self.enter_driver_frame(stack, frame)
         assert self.completed_at == self.machine.reg_read(UC_X86_REG_RIP) and not self.locked
         loop_analysis = self.read_analysis()[0] if self.completed_at == AFTER_LOOPS else None
         pointers = self.read_vector(frame - 0x70) if loop_analysis else ()
