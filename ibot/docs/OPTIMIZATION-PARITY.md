@@ -6597,10 +6597,30 @@ verified placement phase. Its default selection rules need a native
 comparison. The late branch repair and CFG cleanup also need a shared
 replay on the same optimized function used for emission.
 
+## Reconstruction 342 · Profile-driven block alignment
+
+The Aligner's block worker at RVA `0x398450` traverses the final block
+layout for a function with a known entry count, profile quality 1.0,
+and an available CFG. At defaults the block count must strictly exceed
+ten times `max(1, function_count)`. When the preceding layout block
+contains instructions and has a nonzero edge count to the candidate,
+the candidate must also have at least ten times that edge count.
+
+The worker sets a 16-byte boundary and caps the padding budget at the
+smaller of 15 bytes and the candidate's encoded size. It skips pseudo
+instructions and uses the original lengths recorded on annotated NOPs.
+It increments the pass counter once per function with a selected block.
+
+All 640 native worker replays matched the reference rules. They covered
+1,600 block visits and 306 selections, 82 with default options. The
+original edge lookup, pseudo classifier, NOP reader and x86 encoder ran
+on the supplied profiles and decoded instructions.
+[Block alignment selection receipt](../evidence/intel-1.0.10072.1125/block-alignment-selection.json)
+
 ## Rebuild order
 
-1. **Verify alignment selection.** Recover the default Aligner worker
-   and follow its chosen alignments into the byte writer.
+1. **Verify alignment through emission.** Follow Aligner selections
+   into the byte writer and recover the function-alignment option.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

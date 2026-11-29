@@ -1,0 +1,123 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "select_profiled_block_alignment": {
+      "start_rva": 3769424,
+      "end_rva": 3770250,
+      "sha256": "449cf39c18cadcf510da2b644166aad59529cf6c0d7a0b42495b03f663e23106",
+      "instructions": 177
+    },
+    "find_preceding_block_successor_by_label": {
+      "start_rva": 2900672,
+      "end_rva": 2900735,
+      "sha256": "b436ab34c341b7daca9377530b5c1ad31c3fc2b344026657fe42742ab481c5a6",
+      "instructions": 23
+    },
+    "find_preceding_block_edge_profile": {
+      "start_rva": 2900736,
+      "end_rva": 2900797,
+      "sha256": "c6ca5dfb277a308a50e23e8ce16e5126fc59037ce64ab868e42070657f341567",
+      "instructions": 19
+    },
+    "is_pseudo_instruction": {
+      "start_rva": 3776784,
+      "end_rva": 3776811,
+      "sha256": "23294d858363141215b458ed7968f6b560d3a2a46ffe06b9323f9b2ee0ea0523",
+      "instructions": 9
+    },
+    "read_nop_length_annotation": {
+      "start_rva": 3206496,
+      "end_rva": 3206642,
+      "sha256": "eac0c8f14ee919eb1935e3a79510ea66bc1a85dd05939f92636859176aaa4254",
+      "instructions": 45
+    },
+    "dispatch_alignment_callback": {
+      "start_rva": 3772032,
+      "end_rva": 3772428,
+      "sha256": "f27d061c48bf394f4c5d6951b52db59143a289f3ff52c8b9f075e88443873247",
+      "instructions": 96
+    },
+    "name_block-alignment": {
+      "start_rva": 2188683,
+      "end_rva": 2188690,
+      "sha256": "66474540a02d2532b0cc5b3b0f798c3b8e15e6e7fabbcc4b55fbabe900ce43bc",
+      "instructions": 1
+    },
+    "name_align-blocks-min-size": {
+      "start_rva": 2187851,
+      "end_rva": 2187858,
+      "sha256": "f2320c421b0ed4570ee20878f9fac4a431bb20792ce730d3508dc07e4b92096f",
+      "instructions": 1
+    },
+    "name_align-blocks-threshold": {
+      "start_rva": 2188139,
+      "end_rva": 2188146,
+      "sha256": "30ad60c3ddffdb373584f38e93a27e09cb8a23f112db3751d551dd2680ddb42e",
+      "instructions": 1
+    },
+    "name_align-blocks-fall-through-threshold": {
+      "start_rva": 2189771,
+      "end_rva": 2189778,
+      "sha256": "ad900879d63fc3fdda0c15c12ff51df1c456f4a62c8c6b91da243421b43b34ee",
+      "instructions": 1
+    },
+    "initialize_block-alignment": {
+      "start_rva": 2188747,
+      "end_rva": 2188757,
+      "sha256": "0f2591f8697d248db4dd410dd266ec91eda77f32514cee4ef245e9fca269b6c7",
+      "instructions": 1
+    },
+    "initialize_align-blocks-min-size": {
+      "start_rva": 2187915,
+      "end_rva": 2187925,
+      "sha256": "a3d3a80d4c08b1978b7b9c9ebaffb902880ca4dc2c1de5be529c5c50509d8033",
+      "instructions": 1
+    },
+    "initialize_align-blocks-threshold": {
+      "start_rva": 2188203,
+      "end_rva": 2188213,
+      "sha256": "7984caeb59f2aa444e09dba7318650d3e22fbb07a6cf74290ad4c7d3909caede",
+      "instructions": 1
+    },
+    "initialize_align-blocks-fall-through-threshold": {
+      "start_rva": 2189835,
+      "end_rva": 2189845,
+      "sha256": "e655792e4cbc6051dfce4cc3a8f7746d89f196ead8d8db4fff669e80eeaf3cc0",
+      "instructions": 1
+    }
+  },
+  "defaults": {
+    "block-alignment": {
+      "rva": 35701792,
+      "initializer": 2188747,
+      "default": 16
+    },
+    "align-blocks-min-size": {
+      "rva": 35700896,
+      "initializer": 2187915,
+      "default": 0
+    },
+    "align-blocks-threshold": {
+      "rva": 35701344,
+      "initializer": 2188203,
+      "default": 1000
+    },
+    "align-blocks-fall-through-threshold": {
+      "rva": 35702464,
+      "initializer": 2189835,
+      "default": 10
+    }
+  },
+  "synthetic_inputs": [
+    "profile counts, quality, block layout, decoded instructions, and optional NOP-length annotations",
+    "initialized x86 encoder context and pass counter"
+  ],
+  "comparison": {
+    "replays": 640,
+    "blocks": 1600,
+    "selected": 306,
+    "default_selections": 82,
+    "selected_functions": 144,
+    "result_sha256": "e7ad5b7967540767370b1907544ef50bce72b5bc7630fecfefea933522b624e8"
+  }
+}
