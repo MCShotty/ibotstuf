@@ -6545,11 +6545,25 @@ covered an empty file, hash padding boundaries, and reads ending on or
 between 32 KiB boundaries. The file stream was simulated in memory.
 [File fingerprint receipt](../evidence/intel-1.0.10072.1125/module-file-fingerprint.json)
 
+## Reconstruction 340 · Module identity selection
+
+Intel returns an identity already stored on the module before consulting
+file services. For an uncached module it first reads the PE's RSDS GUID
+and age. If that lookup fails, it resolves the loaded module's path and
+uses the file SHA-512 result. A failed lookup leaves the kind clear, so
+the next call repeats the search.
+
+Thirty-two replays covered both identity kinds, the cached path and the
+failure cases. Twenty selected identities were fed through the native
+cache writer and reuse checks. The digest inputs came from the original
+scalar hash replay on the same synthetic PE bytes.
+[Module identity receipt](../evidence/intel-1.0.10072.1125/module-identity.json)
+
 ## Rebuild order
 
-1. **Verify module identity selection.** Trace native selection between
-   the PE debug identity, cached identity and file digest, then pass the
-   result into cache reuse.
+1. **Review verified pass coverage.** Check each dispatcher site against
+   its native replay and identify the remaining gaps in the default
+   optimization pipeline.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
