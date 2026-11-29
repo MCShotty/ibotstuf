@@ -1,0 +1,283 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "relink_a_use_of_the_previous_definition": {
+      "start_rva": 8550933,
+      "end_rva": 8551054,
+      "sha256": "1a28f21475af7cdfb5191a5b581cc271c7578c5fada833129d24083368abf34b",
+      "instructions": 36
+    },
+    "recognize_the_returning_definition_as_a_recurrence": {
+      "start_rva": 8599638,
+      "end_rva": 8599795,
+      "sha256": "aa760ad0b14368f4add58bbb08dd51141280c108c6467586702b4e5221e0b9a9",
+      "instructions": 43
+    },
+    "interpret_the_expression_as_a_recurrence": {
+      "start_rva": 18212128,
+      "end_rva": 18212189,
+      "sha256": "b372c1a56e3771343540e158d7ca93bc27a2751fac223c06e3f2ad95fb639518",
+      "instructions": 16
+    },
+    "apply_the_count_and_prepare_the_scaffold": {
+      "start_rva": 3435607,
+      "end_rva": 3435679,
+      "sha256": "80d15b28484a27536facbab797147a9941eda996fd8a6c9e67c9c069fd8a3be0",
+      "instructions": 13
+    }
+  },
+  "relocated_slots": {
+    "24458560": 5513696,
+    "24458568": 5513824,
+    "24458664": 2590688
+  },
+  "support": {
+    "0x278000": "9c40b9490a59a98e97adca79eb44565d3f3947c0eb5c69ac4ae6272ff50a0443",
+    "0x27b000": "fa66a94753b9f499574490f1386162cfd66d6d6baa19df740039f68f1cf3139f",
+    "0x27f000": "0ab7d472c84e94750d4a772a55a27dc284bc3fb29d69adaea42e650474754525",
+    "0x28e000": "2c46eca474fb5180e3fc553c326fdded9fef54b592d024a8aa767c1be95b6d7e",
+    "0x2c3000": "23ea13fba8bb82b24e5dd99969afdf3490a071c03ad3842e683ecfaaeb8423a6",
+    "0x33a000": "73c2a169040b1a4ba2d22bfb11673cd706dc4eb15147b1aa74deb29e0df09d03",
+    "0x33d000": "ef7ac844651da319a21b47086251b3dd8ec0686e018da9dc08d22e4128c272c5",
+    "0x3a5000": "e4032f7b0d4995f24269e7189a09351f28896e1500fb6b648bb56be6b95e3fed",
+    "0xacb000": "61982814d5730596e0e88df371568deefc917ef96e5afd9641fa0969d85b1d41"
+  },
+  "fixtures": [
+    "original generated helper from the callee clone replay",
+    "original latch operand, or a control calling Intel's relinker on the latch",
+    "second control supplying native i64 at both count builder calls",
+    "stop at nested return, unresolved type lookup, or completed scaffold"
+  ],
+  "cases": 6,
+  "original_returns": 2,
+  "identified_recurrences": 4,
+  "scaffolds": 2,
+  "witnesses": [
+    {
+      "taken_exit": false,
+      "mode": "original",
+      "stop_rva": 3425873,
+      "backedge_count": null,
+      "recurrence_registers": [],
+      "unrecognized_registers": [
+        400,
+        28
+      ],
+      "latch_matches": [
+        false,
+        false
+      ],
+      "count_builders": [],
+      "guard": null,
+      "blocks": 4
+    },
+    {
+      "taken_exit": false,
+      "mode": "relinked",
+      "stop_rva": 3824190,
+      "backedge_count": [
+        "add",
+        [
+          [
+            "integer",
+            64,
+            18446744073709551615
+          ],
+          [
+            "extend",
+            64,
+            [
+              "register",
+              404
+            ]
+          ]
+        ]
+      ],
+      "recurrence_registers": [
+        400
+      ],
+      "unrecognized_registers": [
+        28
+      ],
+      "latch_matches": [
+        true
+      ],
+      "count_builders": [
+        {
+          "source": 404,
+          "destination": 408,
+          "immediate": -1,
+          "fixture_type_bits": null,
+          "inferred_type_bits": null
+        }
+      ],
+      "guard": null,
+      "blocks": 4
+    },
+    {
+      "taken_exit": false,
+      "mode": "typed",
+      "stop_rva": 3435679,
+      "backedge_count": [
+        "add",
+        [
+          [
+            "integer",
+            64,
+            18446744073709551615
+          ],
+          [
+            "extend",
+            64,
+            [
+              "register",
+              404
+            ]
+          ]
+        ]
+      ],
+      "recurrence_registers": [
+        400
+      ],
+      "unrecognized_registers": [
+        28
+      ],
+      "latch_matches": [
+        true
+      ],
+      "count_builders": [
+        {
+          "source": 404,
+          "destination": 408,
+          "immediate": -1,
+          "fixture_type_bits": 64
+        },
+        {
+          "source": 408,
+          "destination": 412,
+          "immediate": 1,
+          "fixture_type_bits": 64
+        }
+      ],
+      "guard": {
+        "register": 412,
+        "width": 8,
+        "branch_condition": 6
+      },
+      "blocks": 8
+    },
+    {
+      "taken_exit": true,
+      "mode": "original",
+      "stop_rva": 3425873,
+      "backedge_count": null,
+      "recurrence_registers": [],
+      "unrecognized_registers": [
+        400,
+        28
+      ],
+      "latch_matches": [
+        false,
+        false
+      ],
+      "count_builders": [],
+      "guard": null,
+      "blocks": 4
+    },
+    {
+      "taken_exit": true,
+      "mode": "relinked",
+      "stop_rva": 3824190,
+      "backedge_count": [
+        "add",
+        [
+          [
+            "integer",
+            64,
+            18446744073709551615
+          ],
+          [
+            "extend",
+            64,
+            [
+              "register",
+              404
+            ]
+          ]
+        ]
+      ],
+      "recurrence_registers": [
+        400
+      ],
+      "unrecognized_registers": [
+        28
+      ],
+      "latch_matches": [
+        true
+      ],
+      "count_builders": [
+        {
+          "source": 404,
+          "destination": 408,
+          "immediate": -1,
+          "fixture_type_bits": null,
+          "inferred_type_bits": null
+        }
+      ],
+      "guard": null,
+      "blocks": 4
+    },
+    {
+      "taken_exit": true,
+      "mode": "typed",
+      "stop_rva": 3435679,
+      "backedge_count": [
+        "add",
+        [
+          [
+            "integer",
+            64,
+            18446744073709551615
+          ],
+          [
+            "extend",
+            64,
+            [
+              "register",
+              404
+            ]
+          ]
+        ]
+      ],
+      "recurrence_registers": [
+        400
+      ],
+      "unrecognized_registers": [
+        28
+      ],
+      "latch_matches": [
+        true
+      ],
+      "count_builders": [
+        {
+          "source": 404,
+          "destination": 408,
+          "immediate": -1,
+          "fixture_type_bits": 64
+        },
+        {
+          "source": 408,
+          "destination": 412,
+          "immediate": 1,
+          "fixture_type_bits": 64
+        }
+      ],
+      "guard": {
+        "register": 412,
+        "width": 8,
+        "branch_condition": 6
+      },
+      "blocks": 8
+    }
+  ]
+}

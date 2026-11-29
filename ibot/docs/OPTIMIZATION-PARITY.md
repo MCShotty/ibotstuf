@@ -4730,12 +4730,31 @@ capture ends at that call, with the caller's three source references
 still in place and the generated-function cache empty.
 [Vectorizer callee clone receipt](../evidence/intel-1.0.10072.1125/vectorizer-callee-clone.json)
 
+## Reconstruction 229 · Generated helper recurrence and count
+
+The nested lowering call returned zero for both original fixtures.
+The lift created a merge for the generated counter from the entry's
+zero and the latch's increment. The increment still consumed the entry
+definition. The recurrence check at `0x8338e3` found no operand that
+referred back to the merge.
+
+A paired control called Intel's operand relinker on the latch to
+redirect that use. The original analyzer then recognized the recurrence
+and derived the backedge count as the extended bound minus one. The
+first immediate builder tried to infer a type for virtual bound 404.
+Its physical-register lookup returned null.
+
+Two further controls supplied the native i64 type to both immediate
+builder calls. The original worker materialized the trip count, reused
+it from its cache, and built the eight-block scaffold with a width-eight
+guard. These controls stop before the nested body emitter.
+[Vectorizer callee recurrence receipt](../evidence/intel-1.0.10072.1125/vectorizer-callee-recurrence.json)
+
 ## Rebuild order
 
 1. **Trace selected loops through callee and loop lowering.** Follow
-   the working helper's nested lowering, final helper registration and
-   reuse, and the emitted caller loop on an input admitted by the full
-   native driver.
+   nested body emission, final helper registration and reuse, and the
+   emitted caller loop on an input admitted by the full native driver.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
