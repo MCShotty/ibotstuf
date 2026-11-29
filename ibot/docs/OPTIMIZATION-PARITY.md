@@ -4844,10 +4844,25 @@ literal address with both positive and negative displacements. The
 receipt includes both complete helper bodies and the two call slices.
 [Vectorizer relocated calls receipt](../evidence/intel-1.0.10072.1125/vectorizer-relocated-calls.json)
 
+## Reconstruction 236 · Repaired caller encoding
+
+The complete repaired caller keeps its nine-block order through
+encoding. Using two supplied placements, the original encoder and
+fixup writer produce a 279-byte compact body and a 589-byte body with
+64-byte block alignment. The original relaxation check widens one
+branch in the compact placement and five in the aligned placement.
+
+Across both source branch polarities, the decoded displacements match
+all 32 local branches and 24 calls. The fallthroughs and bound branch
+targets match the repaired graph. The native branch repair and encoding
+replays preserve the distinction between the scalar and packed call
+targets.
+[Vectorizer caller layout receipt](../evidence/intel-1.0.10072.1125/vectorizer-caller-layout.json)
+
 ## Rebuild order
 
-1. **Trace vectorized code into emission.** Encode the complete repaired
-   caller across placements that require both short and widened branches.
+1. **Trace vectorized code into emission.** Follow the repaired caller
+   through the original block placement and Windows image writer.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
