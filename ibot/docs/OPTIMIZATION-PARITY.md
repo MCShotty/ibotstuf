@@ -7186,11 +7186,27 @@ outcomes, three entry points, and two image bases. The input profile
 counts and decoded source functions were supplied by the fixture.
 [Optimized module execution receipt](../evidence/intel-1.0.10072.1125/optimized-module-execution.json)
 
+## Reconstruction 378 · Reloading the optimized module from cache
+
+Intel's cache serializer received the code, relocation rows, address
+index and function records produced by the native writer. The loader
+recovered all three entries and applied their fixups. Image identity
+used the original fingerprint routine on the source PE. File access
+and Cabinet compression were simulated.
+
+All 16 matching caches restored 48 function records and 48 relocation
+fields. The loader rejected 16 changed image fingerprints and 16
+changed cache labels before reading the payload. All 384 original and
+reloaded execution pairs matched across three entries and two bases.
+The restored checkpoint 376 reproduced 373 Intel receipts and eight
+historical chapter hashes.
+[Optimized module cache receipt](../evidence/intel-1.0.10072.1125/optimized-module-cache.json)
+
 ## Rebuild order
 
-1. **Verify optimized cache reuse.** Carry the native writer's linked
-   function extents and relocation rows into Intel's cache container.
-   Check recovered entries against the original program after reload.
+1. **Drive optimization from profile records.** Read branch records at
+   the synthetic source image's actual code addresses and carry the
+   resulting function and edge counts into the verified writer pipeline.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

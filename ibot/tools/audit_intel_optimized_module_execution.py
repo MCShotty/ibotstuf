@@ -6,6 +6,7 @@ import hashlib
 from itertools import product
 import json
 from pathlib import Path
+from typing import NamedTuple
 
 import capstone
 import pefile
@@ -16,11 +17,21 @@ from .audit_intel_inline_late_cfg import encode_rows
 from .audit_intel_module_layout import ModuleLayoutProbe
 from .audit_intel_module_static_execution import SOURCE_OFFSETS, original_module
 from .audit_intel_module_writer_layout import FRAGMENT_MODE
-from .audit_intel_module_writer_relocations import ModuleRelocationWriter, write_linked_image
+from .audit_intel_module_writer_relocations import FunctionImage, ModuleRelocationWriter, write_linked_image
 from .audit_intel_optimized_static_execution import BASES, execute
 from .audit_intel_pass_dispatch import REFERENCE_SHA256
 from .audit_intel_static_image_emission import StaticEmissionProbe
 from .audit_intel_x86_emission import EmissionProbe
+
+
+class OptimizedModule(NamedTuple):
+    image: FunctionImage
+    function_order: tuple[int, ...]
+    joins: int
+    block_order: tuple[int, ...]
+    changed: bool
+    survivors: tuple[int, ...]
+    optional_alignments: int
 
 
 def decoded_bodies(optimizer, encoder, caller, aligns):
@@ -56,6 +67,22 @@ def decoded_bodies(optimizer, encoder, caller, aligns):
     return bodies, transfers, optional
 
 
+def optimize_and_write(optimizer, writer, encoder, rows, profile, count, prefix, weight, pad):
+    addresses = optimizer.addresses
+    inlined = optimizer.inline_caller(count, prefix, profile)
+    block_order, changed = optimizer.reorder(inlined)
+    writer.put(FRAGMENT_MODE, "I", 1)
+    _, clusters, _, emission = optimizer.order_module(inlined, encoder, writer, rows, weight, pad)
+    caller, survivors, alignments, _ = optimizer.repair_and_align(inlined)
+    bodies, transfers, optional = decoded_bodies(optimizer, encoder, caller, alignments)
+    fragments = {addresses[0]: (0,) * len(caller), addresses[1]: (0,), addresses[2]: (0,)}
+    layout, diagnostics = writer.flatten(fragments)
+    assert not diagnostics and len(transfers) == 3
+    translated = writer.write_with_fixups(layout, fragments, bodies, transfers, optional_alignments=optional)
+    joins = sum(len(group.functions) > 1 for group in clusters)
+    return OptimizedModule(translated, emission.emitted, joins, block_order, changed, survivors, len(optional))
+
+
 def compare(image):
     optimizer, encoder = ModuleLayoutProbe(image), EmissionProbe(image)
     writer = ModuleRelocationWriter(image, optimizer.opcodes["CALL64pcrel32"])
@@ -69,16 +96,8 @@ def compare(image):
     ):
         rows = tuple(ProfiledFunction(address, None, hits, 1.0)
                      for address, hits in zip(addresses, (samples, 300, 1), strict=True))
-        inlined = optimizer.inline_caller(count, prefix, profile)
-        block_order, changed = optimizer.reorder(inlined)
-        writer.put(FRAGMENT_MODE, "I", 1)
-        _, clusters, _, emission = optimizer.order_module(inlined, encoder, writer, rows, weight, pad)
-        caller, survivors, alignments, _ = optimizer.repair_and_align(inlined)
-        bodies, transfers, optional = decoded_bodies(optimizer, encoder, caller, alignments)
-        fragments = {addresses[0]: (0,) * len(caller), addresses[1]: (0,), addresses[2]: (0,)}
-        layout, diagnostics = writer.flatten(fragments)
-        assert not diagnostics and len(transfers) == 3
-        translated = writer.write_with_fixups(layout, fragments, bodies, transfers, optional_alignments=optional)
+        optimized = optimize_and_write(optimizer, writer, encoder, rows, profile, count, prefix, weight, pad)
+        translated = optimized.image
         baseline, extents = original_module(prefix, pad)
         output, original_entry, static_rva, image_hash = write_linked_image(
             pe_writer, decoder, translated, baseline, extents, sections=8, entry_offset=SOURCE_OFFSETS[1],
@@ -92,14 +111,14 @@ def compare(image):
             actual = execute(output, base + static_rva, entry_offset=start, **inputs)
             assert actual == original == (acc, arg if zero or index == 2 else acc)
             totals["execution_pairs"] += 1
-        totals.update(images=1, changed_block_orders=changed, function_joins=sum(len(group.functions) > 1 for group in clusters),
+        totals.update(images=1, changed_block_orders=optimized.changed, function_joins=optimized.joins,
                       relocations=len(translated.fixups), extents=len(translated.metadata),
-                      optional_block_alignments=len(optional), padding_jumps=translated.padding_jumps)
+                      optional_block_alignments=optimized.optional_alignments, padding_jumps=translated.padding_jumps)
         digest.update(bytes.fromhex(image_hash) + repr(tuple(translated.metadata.items())).encode("ascii"))
         if count == 9000 and prefix == 9 and pad == 7:
             witnesses.append(dict(callee_edge_counts=profile, function_samples=samples, call_weight=weight,
-                                  block_order=block_order, late_block_order=survivors,
-                                  function_rvas=[addr - BASES[0] for addr in emission.emitted],
+                                  block_order=optimized.block_order, late_block_order=optimized.survivors,
+                                  function_rvas=[addr - BASES[0] for addr in optimized.function_order],
                                   function_extents=list(translated.metadata.values()), relocations=translated.fixups,
                                   file_sha256=image_hash))
     return dict(totals=dict(totals), result_sha256=digest.hexdigest(), witnesses=witnesses)
