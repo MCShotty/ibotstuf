@@ -122,6 +122,9 @@ class ProfileMatchProbe(MaterializationProbe):
     def attach(self, transfer, offset, records, *, index=0):
         self.reset_attachment()
         self.seed_records(records)
+        return self.match(transfer, offset, index=index)
+
+    def match(self, transfer, offset, *, index=0):
         opcode, operands, tail, _ = transfer
         initial = (*operands, (MARKER, 0), OTHER)
         if offset is not None:

@@ -5666,6 +5666,24 @@ counts. Cases included internal and external edges, missing start
 addresses, duplicates, wraparound and the unrolled Count loop.
 [Entry profile Count receipt](../evidence/intel-1.0.10072.1125/package-entry-profile-counts.json)
 
+## Reconstruction 285 · Shipped profiles through call target selection
+
+The outgoing trees produced by Intel's BTF0 reader feed the original
+instruction matcher directly. Indirect transfers receive `CallProfile`
+rows with the merged Count and zero Miss. Direct calls and unconditional
+tails receive a summed Count. Conditional tails receive the summed
+taken Count and zero mispredictions. The original promotion collector
+then consumes the attached indirect call rows. `icp-for-original-call`
+controls whether that collector includes nonzero unresolved addresses.
+
+All 1,592 instructions matched across inputs from the 32 shipped
+profiles and constructed controls. This included 531 indirect profile
+rows and 330 handoffs to the original promotion collector. The replay
+maps the native tree bytes at their original fixture addresses. The
+fixtures provide decoded instructions, symbol maps and the annotation
+arena.
+[Transfer profile and target selection receipt](../evidence/intel-1.0.10072.1125/package-transfer-profiles.json)
+
 ## Rebuild order
 
 1. **Verify graph profile inputs.** Trace the selected frequency and
