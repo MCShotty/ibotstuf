@@ -5390,11 +5390,25 @@ Section lookup, size arithmetic, buffer growth, and reader cleanup
 execute the original instructions.
 [Original section extent receipt](../evidence/intel-1.0.10072.1125/reorder-data-full-image-extent.json)
 
+## Reconstruction 269 · Compiled application presets
+
+The pinned DLL constructs 57 application keys. Twenty-two entries
+carry callbacks, spanning 15 distinct routines. Initialization
+publishes the options object before invoking a selected callback,
+which lets it change the constructor settings used by the dispatcher.
+
+The native constructor produced the expected names and pointers for
+all 57 rows. The native lookup helpers lower ASCII case for hashing
+and equality, and compare the full key. All 285 hashes and 285
+equality comparisons matched. The replay uses the compiled keys and
+supplies allocation, byte movement, and ASCII lowercase services.
+[Application preset receipt](../evidence/intel-1.0.10072.1125/application-presets.json)
+
 ## Rebuild order
 
-1. **Recover effective optimization settings.** Trace the public
-   configuration exports and the shipped package's inputs to the
-   options that control the verified pass sequence.
+1. **Recover effective optimization settings.** Replay the application
+   callbacks against the constructor values, then verify how accepted
+   configuration exports update the dispatcher settings.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
