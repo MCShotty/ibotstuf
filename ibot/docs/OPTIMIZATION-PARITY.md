@@ -6463,11 +6463,26 @@ before and after the translated bytes were copied. The fixtures included
 41-section inputs and trailing data longer than the new section.
 [Static header growth receipt](../evidence/intel-1.0.10072.1125/static-image-header-growth.json)
 
+## Reconstruction 334 · Static PE exception directory
+
+With exception handling enabled, Intel reads the complete 12-byte rows
+from the original directory and takes the first row from each translated
+exception range at least 12 bytes long. It sorts the combined rows by
+unsigned start RVA, renames the old directory's section `.pdata0`, and
+emits a read-only `.pdata` section. The PE directory entry points at the
+new section and records the exact table byte count before file padding.
+
+The native writer emitted eight directories with 219 runtime-function
+rows across 18 replays. The checks covered ignored partial rows, equal
+start RVAs in the small sort, large tables, and the disabled option. The
+full private PE buffers matched the expected fields and row contents.
+[Static exception directory receipt](../evidence/intel-1.0.10072.1125/static-exception-directory.json)
+
 ## Rebuild order
 
-1. **Verify static exception directory emission.** Follow the original
-   writer after the translated bytes are in place. Check how its native
-   runtime-function records reach the PE exception directory.
+1. **Verify final static control-flow edits.** Follow the original writer
+   from the emitted sections to its final branch updates on private PE
+   buffers.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
