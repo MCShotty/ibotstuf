@@ -6998,11 +6998,27 @@ Across 30 runs it matched 156 lines, including 21 empty lines and
 matched.
 [Function order reader receipt](../evidence/intel-1.0.10072.1125/function-order-file.json)
 
+## Reconstruction 366 · Decoded profiles through default function order
+
+The original reorder pass builds and normalizes its own call graph
+before dispatching to HFSort. Its predicate requires a known function
+count and CFG state. The graph skips calls in split-off blocks. By
+default it weights calls by their captured counts, uses one for an
+unknown edge count, and omits recursive calls. Controls changed each of
+the last two options independently.
+
+Across 288 decoded x86 fixtures the replay matched 384 graph nodes,
+192 arcs and 144 final clusters. Native index assignment produced
+the same offsets and fallbacks as the reference model. The original
+writer matched all 864 records using the recorded indices. The
+restored checkpoint 364 reproduced 361 Intel receipts and eight
+historical chapter hashes.
+[Function-order pipeline receipt](../evidence/intel-1.0.10072.1125/function-order-pipeline.json)
+
 ## Rebuild order
 
-1. **Connect function order to decoded profiles.** Begin at the original
-   reorder pass and follow its own call-graph construction through
-   clustering, index assignment and the image writer.
+1. **Check the remaining call-graph inputs.** Follow split-function size
+   limits and stale-profile call records through the reorder pass.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
