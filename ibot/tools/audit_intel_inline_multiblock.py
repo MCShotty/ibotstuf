@@ -28,6 +28,7 @@ from .audit_intel_x86_shortening import BUILDER, VTABLE, map_ranges
 
 
 CREATE_BLOCK, SPLIT_BLOCK, MAKE_LABEL, ADD_EDGE, LABEL_NAME = 0x2C5DD0, 0x2C52A0, 0x287AB0, 0x2C4710, 0x1EE21E8
+DEFAULT_EDGE_COUNTS = (13, UNKNOWN_COUNT)
 RANGES = {
     "create_block_in_function": (CREATE_BLOCK, 0x2C5FB7),
     "split_caller_block": (SPLIT_BLOCK, 0x2C55DE),
@@ -153,7 +154,7 @@ class InlineMultiblockProbe(NativeInlineBlocks, InlineCloneProbe):
         self.install_native_blocks(image)
 
     def multiblock(self, *, mode, tail, host_quality, callee_quality, count, entry, entry_backedge=False,
-                   secondary="", prefix=None):
+                   secondary="", prefix=None, edge_counts=DEFAULT_EDGE_COUNTS):
         self.heap_cursor, self.allocations = self.heap_base, {}
         self.locked, self.new_labels = False, []
         self.context, self.mc_context, callee, pass_state, result, registry, expressions, asm_info = (
@@ -193,8 +194,8 @@ class InlineMultiblockProbe(NativeInlineBlocks, InlineCloneProbe):
         self.write_block_code(callee_blocks[3], secondary_body, 0)
         if secondary:
             put_profile_split_cache(self, callee + 0xE0, (callee_labels[3],), (self.reserve(0x28),))
-        self.add_edge(callee_first, true_block, 13, 3)
-        self.add_edge(callee_first, false_block, UNKNOWN_COUNT, 2)
+        self.add_edge(callee_first, true_block, edge_counts[0], 3)
+        self.add_edge(callee_first, false_block, edge_counts[1], 2)
         if entry_backedge:
             self.add_edge(true_block, callee_first, 16, 7)
         callee_before = self.describe_graph(callee_blocks, ())
@@ -235,7 +236,7 @@ CALLER_SUFFIX = (Row("NOOP", 0x201), Row("CFI_INSTRUCTION", 0x202, ((IMMEDIATE, 
 EXIT_BODY = (Row("MOV64rr", 0x302, ((REGISTER, 0x36), (REGISTER, 0x33))), Row("RET64", 0x303))
 
 
-def expected_graph(mode, tail, host_quality, callee_quality, count, entry):
+def expected_graph(mode, tail, host_quality, callee_quality, count, entry, edge_counts=DEFAULT_EDGE_COUNTS):
     factor = count / entry if entry != UNKNOWN_COUNT and entry else 0.0
     fully_profiled = callee_quality == 1.0 and entry != UNKNOWN_COUNT
 
@@ -246,7 +247,7 @@ def expected_graph(mode, tail, host_quality, callee_quality, count, entry):
 
     arms = {"end": (1, 2), "reuse": (2, 3), "split": (3, 4)}[mode]
     continuation = {"end": None, "reuse": 1, "split": 2}[mode]
-    first_edges = ((arms[0], 13, 3), (arms[1], UNKNOWN_COUNT, 2)) if fully_profiled and host_quality == 1.0 else (
+    first_edges = ((arms[0], edge_counts[0], 3), (arms[1], edge_counts[1], 2)) if fully_profiled and host_quality == 1.0 else (
         (arms[0], 0, 0), (arms[1], 0, 0),
     )
     if host_quality == 1.0:

@@ -24,7 +24,7 @@ from .audit_intel_function_data_emission import LAYOUT_BASE
 from .audit_intel_icp_builders import EXPRESSION
 from .audit_intel_icp_index_vector import IMMEDIATE, SYMBOL
 from .audit_intel_icp_method_pairing import put_address_tree
-from .audit_intel_inline_multiblock import CALLER_NOP, InlineMultiblockProbe, expected_graph
+from .audit_intel_inline_multiblock import CALLER_NOP, DEFAULT_EDGE_COUNTS, InlineMultiblockProbe, expected_graph
 from .audit_intel_ntstore_loop import RANGES as REPAIR_SUPPORT
 from .audit_intel_pass_dispatch import REFERENCE_SHA256, observe_instruction_ranges, read_rva
 from .audit_intel_vectorizer_lowering_branches import METHODS as REPAIR_METHODS, REPAIR
@@ -87,13 +87,26 @@ class InlineLateCFGProbe(NativeEarlyCFG, InlineMultiblockProbe):
         assert uc.reg_read(register) == self.caller
         self.workers.append(address)
 
-    def optimize(self, layout, count, prefix_size):
+    def inline_caller(self, count, prefix_size, edge_counts=DEFAULT_EDGE_COUNTS):
         self.workers = []
         rows, cursor, registered, cfi = self.multiblock(mode="reuse", tail=False, host_quality=1.0, callee_quality=1.0,
-                                                     count=count, entry=40, prefix=(CALLER_NOP,) * prefix_size)
-        expected, expected_cursor, expected_registered, expected_cfi = expected_graph("reuse", False, 1.0, 1.0, count, 40)
+                                                     count=count, entry=40, prefix=(CALLER_NOP,) * prefix_size,
+                                                     edge_counts=edge_counts)
+        expected, expected_cursor, expected_registered, expected_cfi = expected_graph("reuse", False, 1.0, 1.0, count, 40, edge_counts)
         first = (expected[0][0], (CALLER_NOP,) * prefix_size + expected[0][1][1:], *expected[0][2:])
         assert (rows, cursor, registered, cfi) == ((first, *expected[1:]), expected_cursor, expected_registered, expected_cfi)
+        return rows
+
+    def optimize(self, layout, count, prefix_size):
+        rows = self.inline_caller(count, prefix_size)
+        owned = self.pointer_vector(self.caller + 0x3E0)
+        order_storage, = self.get(self.caller + 0x410, "Q")
+        self.put(order_storage, "4Q", *(owned[i] for i in layout))
+        for ordinal, i in enumerate(layout):
+            self.put(owned[i] + 0xA4, "I", ordinal)
+        return self.repair_and_align(rows)
+
+    def repair_and_align(self, rows):
         self.put(self.caller + 0xF8, "B", 1)
         self.put(self.context + 0x3B0, "Q", ENCODER)
         self.put(self.context + 0x3D0, "Q", SUBTARGET)
@@ -105,12 +118,11 @@ class InlineLateCFGProbe(NativeEarlyCFG, InlineMultiblockProbe):
         put_address_tree(self, jump_tables, ())
         self.put(self.caller + 0x3A8, "Q", jump_tables)
         owned = self.pointer_vector(self.caller + 0x3E0)
-        order_storage, = self.get(self.caller + 0x410, "Q")
-        self.put(order_storage, "4Q", *(owned[i] for i in layout))
-        for ordinal, i in enumerate(layout):
-            self.put(owned[i] + 0xA4, "I", ordinal)
-            self.put(owned[i] + 0xC1, "B", 1)
-            self.put(owned[i] + 0x90, "2I", 1, 0)
+        layout = tuple(owned.index(block) for block in self.pointer_vector(self.caller + 0x410))
+        assert tuple(self.get(owned[i] + 0xA4, "I")[0] for i in layout) == tuple(range(len(owned)))
+        for block in owned:
+            self.put(block + 0xC1, "B", 1)
+            self.put(block + 0x90, "2I", 1, 0)
 
         result = self.reserve(8)
         self.put(result, "Q", 1)

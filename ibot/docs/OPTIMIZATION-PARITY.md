@@ -6651,11 +6651,26 @@ branches reached the expected targets. The replays supply the final
 block order and use local assembler state for symbol resolution.
 [Late CFG and encoding receipt](../evidence/intel-1.0.10072.1125/inline-late-cfg.json)
 
+## Reconstruction 345 · Inlined profiles drive the emitted layout
+
+The default block reorder callback selected precise TSP for the
+four-block inlined caller. It built the weight matrix from the cloned
+edge profiles, installed the returned order on the same function, and
+marked the function as reordered. The layout installation preserved its
+owned blocks, instructions and profile edges.
+
+In 54 replays, changing the callee's profiled edge counts selected two
+different block orders. Those orders went through branch fixup, late
+normalization, block alignment and emission. All 108 decoded branches
+matched the resulting edges. When the favored arm changed in the
+paired examples, the emitted condition changed between `JE` and `JNE`.
+[Profile-driven layout receipt](../evidence/intel-1.0.10072.1125/inline-profile-layout.json)
+
 ## Rebuild order
 
-1. **Connect the profile to final block order.** Run native block
-   ordering on an optimized function and follow the chosen layout into
-   late CFG repair and encoding.
+1. **Verify the emitted function after image writing.** Follow the
+   output from native optimization into the PE writer and check both
+   paths through the resulting code in an offline replay.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
