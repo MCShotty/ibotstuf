@@ -1,0 +1,540 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "collect_function_weights_sort_and_split": {
+      "start_rva": 3712576,
+      "end_rva": 3714494,
+      "sha256": "1f6bc4d4034787c8e5a90c5b85e681e89f2c9a9691a6a5b5090796093c7eb4c2",
+      "instructions": 510
+    },
+    "collect_distinct_objects_from_hot_blocks": {
+      "start_rva": 3724928,
+      "end_rva": 3725808,
+      "sha256": "8f7f823eac314c4686c1300dd21a6c1c9ca08778b18e6ab307572b58731353b1",
+      "instructions": 220
+    },
+    "resolve_object_symbol_as_function": {
+      "start_rva": 3144704,
+      "end_rva": 3145000,
+      "sha256": "fdfc6eb5ae10a67492fcf3f029c71bfbaa5c06d805aa0decf877dbecebef6a6b",
+      "instructions": 76
+    },
+    "sort_function_weight_access_density_and_address": {
+      "start_rva": 3727984,
+      "end_rva": 3728361,
+      "sha256": "781feb3920a515a96d823fab5bf133b657c7b6f90b4df3fa1054c39fbc7e6c66",
+      "instructions": 103
+    },
+    "initialize_function_ranking_option": {
+      "start_rva": 2182290,
+      "end_rva": 2182406,
+      "sha256": "dc12c5eb050b84174c3f4f713ee5fcbf20a0f4e739e595691c1b301e26db3d21",
+      "instructions": 22
+    }
+  },
+  "option": {
+    "name": "reorder-data-algo",
+    "mode": "funcs",
+    "value": 1
+  },
+  "fixtures": [
+    "function counts, quality words and basic-block fragments",
+    "typed memory annotations and BinaryData symbol and parent tables",
+    "runtime locks, allocation and byte movement"
+  ],
+  "comparison": {
+    "cases": 392,
+    "rows": 3136,
+    "witnesses": [
+      {
+        "profiles": [
+          [
+            91,
+            1065353216
+          ],
+          [
+            23,
+            1065353216
+          ]
+        ],
+        "known_code": false,
+        "uses": [
+          [
+            "child_a",
+            "child_b",
+            "known_code",
+            "no_count",
+            "other_section",
+            "rival",
+            "root",
+            "tie_large",
+            "tie_small"
+          ],
+          [
+            "child_b",
+            "known_code",
+            "no_count",
+            "rival",
+            "tie_large",
+            "tie_small"
+          ]
+        ],
+        "scores": {
+          "rival": 114,
+          "tie_small": 114,
+          "known_code": 114,
+          "other_section": 91,
+          "no_count": 114,
+          "tie_large": 114,
+          "root": 296
+        },
+        "split": 6,
+        "order": [
+          [
+            "root",
+            200,
+            32
+          ],
+          [
+            "known_code",
+            1000,
+            20
+          ],
+          [
+            "rival",
+            320,
+            16
+          ],
+          [
+            "tie_large",
+            80,
+            8
+          ],
+          [
+            "tie_small",
+            40,
+            4
+          ],
+          [
+            "no_count",
+            0,
+            8
+          ],
+          [
+            "cold_block",
+            900,
+            10
+          ],
+          [
+            "unused",
+            300,
+            15
+          ]
+        ]
+      },
+      {
+        "profiles": [
+          [
+            91,
+            1065353216
+          ],
+          [
+            23,
+            1065353216
+          ]
+        ],
+        "known_code": true,
+        "uses": [
+          [
+            "child_a",
+            "child_b",
+            "known_code",
+            "no_count",
+            "other_section",
+            "rival",
+            "root",
+            "tie_large",
+            "tie_small"
+          ],
+          [
+            "child_b",
+            "known_code",
+            "no_count",
+            "rival",
+            "tie_large",
+            "tie_small"
+          ]
+        ],
+        "scores": {
+          "rival": 114,
+          "tie_small": 114,
+          "no_count": 114,
+          "other_section": 91,
+          "tie_large": 114,
+          "root": 296
+        },
+        "split": 5,
+        "order": [
+          [
+            "root",
+            200,
+            32
+          ],
+          [
+            "rival",
+            320,
+            16
+          ],
+          [
+            "tie_large",
+            80,
+            8
+          ],
+          [
+            "tie_small",
+            40,
+            4
+          ],
+          [
+            "no_count",
+            0,
+            8
+          ],
+          [
+            "cold_block",
+            900,
+            10
+          ],
+          [
+            "known_code",
+            1000,
+            20
+          ],
+          [
+            "unused",
+            300,
+            15
+          ]
+        ]
+      },
+      {
+        "profiles": [
+          [
+            91,
+            1065353215
+          ],
+          [
+            91,
+            1065353216
+          ]
+        ],
+        "known_code": false,
+        "uses": [
+          [
+            "child_b",
+            "known_code",
+            "no_count",
+            "rival",
+            "tie_large",
+            "tie_small"
+          ]
+        ],
+        "scores": {
+          "rival": 91,
+          "tie_small": 91,
+          "no_count": 91,
+          "known_code": 91,
+          "tie_large": 91,
+          "root": 91
+        },
+        "split": 6,
+        "order": [
+          [
+            "known_code",
+            1000,
+            20
+          ],
+          [
+            "rival",
+            320,
+            16
+          ],
+          [
+            "tie_large",
+            80,
+            8
+          ],
+          [
+            "tie_small",
+            40,
+            4
+          ],
+          [
+            "root",
+            200,
+            32
+          ],
+          [
+            "no_count",
+            0,
+            8
+          ],
+          [
+            "cold_block",
+            900,
+            10
+          ],
+          [
+            "unused",
+            300,
+            15
+          ]
+        ]
+      },
+      {
+        "profiles": [
+          [
+            91,
+            1065353215
+          ],
+          [
+            91,
+            1065353216
+          ]
+        ],
+        "known_code": true,
+        "uses": [
+          [
+            "child_b",
+            "known_code",
+            "no_count",
+            "rival",
+            "tie_large",
+            "tie_small"
+          ]
+        ],
+        "scores": {
+          "rival": 91,
+          "tie_small": 91,
+          "no_count": 91,
+          "tie_large": 91,
+          "root": 91
+        },
+        "split": 5,
+        "order": [
+          [
+            "rival",
+            320,
+            16
+          ],
+          [
+            "tie_large",
+            80,
+            8
+          ],
+          [
+            "tie_small",
+            40,
+            4
+          ],
+          [
+            "root",
+            200,
+            32
+          ],
+          [
+            "no_count",
+            0,
+            8
+          ],
+          [
+            "cold_block",
+            900,
+            10
+          ],
+          [
+            "known_code",
+            1000,
+            20
+          ],
+          [
+            "unused",
+            300,
+            15
+          ]
+        ]
+      },
+      {
+        "profiles": [
+          [
+            9223372036854776064,
+            1065353216
+          ],
+          [
+            9223372036854776064,
+            1065353216
+          ]
+        ],
+        "known_code": false,
+        "uses": [
+          [
+            "child_a",
+            "child_b",
+            "known_code",
+            "no_count",
+            "other_section",
+            "rival",
+            "root",
+            "tie_large",
+            "tie_small"
+          ],
+          [
+            "child_b",
+            "known_code",
+            "no_count",
+            "rival",
+            "tie_large",
+            "tie_small"
+          ]
+        ],
+        "scores": {
+          "rival": 512,
+          "tie_small": 512,
+          "known_code": 512,
+          "other_section": 9223372036854776064,
+          "no_count": 512,
+          "tie_large": 512,
+          "root": 1024
+        },
+        "split": 6,
+        "order": [
+          [
+            "root",
+            200,
+            32
+          ],
+          [
+            "known_code",
+            1000,
+            20
+          ],
+          [
+            "rival",
+            320,
+            16
+          ],
+          [
+            "tie_large",
+            80,
+            8
+          ],
+          [
+            "tie_small",
+            40,
+            4
+          ],
+          [
+            "no_count",
+            0,
+            8
+          ],
+          [
+            "cold_block",
+            900,
+            10
+          ],
+          [
+            "unused",
+            300,
+            15
+          ]
+        ]
+      },
+      {
+        "profiles": [
+          [
+            9223372036854776064,
+            1065353216
+          ],
+          [
+            9223372036854776064,
+            1065353216
+          ]
+        ],
+        "known_code": true,
+        "uses": [
+          [
+            "child_a",
+            "child_b",
+            "known_code",
+            "no_count",
+            "other_section",
+            "rival",
+            "root",
+            "tie_large",
+            "tie_small"
+          ],
+          [
+            "child_b",
+            "known_code",
+            "no_count",
+            "rival",
+            "tie_large",
+            "tie_small"
+          ]
+        ],
+        "scores": {
+          "rival": 512,
+          "tie_small": 512,
+          "no_count": 512,
+          "other_section": 9223372036854776064,
+          "tie_large": 512,
+          "root": 1024
+        },
+        "split": 5,
+        "order": [
+          [
+            "root",
+            200,
+            32
+          ],
+          [
+            "rival",
+            320,
+            16
+          ],
+          [
+            "tie_large",
+            80,
+            8
+          ],
+          [
+            "tie_small",
+            40,
+            4
+          ],
+          [
+            "no_count",
+            0,
+            8
+          ],
+          [
+            "cold_block",
+            900,
+            10
+          ],
+          [
+            "known_code",
+            1000,
+            20
+          ],
+          [
+            "unused",
+            300,
+            15
+          ]
+        ]
+      }
+    ]
+  }
+}

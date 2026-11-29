@@ -5141,10 +5141,28 @@ in the tested cases. The original worker matched all 1,648 rows in
 This checkpoint ends at the ranked list and its hot prefix boundary.
 [Count-based data ranking receipt](../evidence/intel-1.0.10072.1125/reorder-data-rank.json)
 
+## Reconstruction 254 · Function-based data ranking
+
+The `funcs` strategy accepts functions with a known execution count and
+profile quality exactly `1.0`. It reads the annotations in hot blocks
+and collects distinct referenced objects. It excludes objects that
+resolve to a function symbol. Each retained object credits its atomic
+root with the function's execution count. Repeated references to the
+same object count once per function. Distinct children of the same root
+can each credit that root.
+
+Intel sorts by descending function weight, descending access count per
+byte, then ascending source address. The hot prefix ends at the first
+zero function weight. A referenced object can enter that prefix with
+zero memory-access count. All 392 replays matched across 3,136 ranked
+rows, with zero and unknown execution counts, cold blocks, exact quality
+checks, and wide weights. The fixtures supply typed profile records.
+[Function-based data ranking receipt](../evidence/intel-1.0.10072.1125/reorder-data-functions.json)
+
 ## Rebuild order
 
-1. **Recover remaining dispatcher behavior.** Follow both data-ordering
-   strategies and the selected objects through section placement.
+1. **Recover remaining dispatcher behavior.** Check data-movement
+   restrictions, selected offsets, and the section writer.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

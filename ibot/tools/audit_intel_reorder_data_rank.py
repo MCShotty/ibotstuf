@@ -112,7 +112,15 @@ class ReorderDataRankProbe(ReorderDataCountProbe):
             entries.append((address, obj))
         return objects, entries
 
-    def build_rank(self, fixtures, where):
+    def insert_count(self, table, key, value, key_storage, insertion):
+        self.put(key_storage, "Q", key)
+        at = self.call(ADD_COUNT, ((UC_X86_REG_RCX, table), (UC_X86_REG_RDX, insertion),
+                                   (UC_X86_REG_R8, key_storage)), count=2000)
+        assert at == insertion and self.get(at + 8, "B") == (1,)
+        node, = self.get(at, "Q")
+        self.put(node + 0x18, "Q", value)
+
+    def prepare_rank(self, fixtures, where):
         self.heap_cursor, self.allocations = self.heap_base, {}
         sections = self.make_sections(where)
         context, state, result, insertion, key = (self.reserve(size) for size in (0x440, 0x60, 0x20, 0x10, 8))
@@ -122,18 +130,19 @@ class ReorderDataRankProbe(ReorderDataCountProbe):
         put_address_tree(self, tree, entries, stride=0x30)
         self.put(context + 0x2D8, "2Q", tree, len(entries))
         for item in fixtures:
-            if item.count is None:
-                continue
-            self.put(key, "Q", objects[item.name])
-            at = self.call(ADD_COUNT, ((UC_X86_REG_RCX, state + 0x10), (UC_X86_REG_RDX, insertion),
-                                       (UC_X86_REG_R8, key)), count=2000)
-            assert at == insertion and self.get(at + 8, "B") == (1,)
-            node, = self.get(at, "Q")
-            self.put(node + 0x18, "Q", item.count)
+            if item.count is not None:
+                self.insert_count(state + 0x10, objects[item.name], item.count, key, insertion)
+        return context, state, result, sections["selected"], objects
+
+    def build_rank(self, fixtures, where):
+        context, state, result, section, objects = self.prepare_rank(fixtures, where)
         self.put(self.stack_pointer + 0x10, "Q", 0)
         at = self.call(RANK, ((UC_X86_REG_RCX, state), (UC_X86_REG_RDX, result),
-                              (UC_X86_REG_R8, context), (UC_X86_REG_R9, sections["selected"])), count=650_000)
+                              (UC_X86_REG_R8, context), (UC_X86_REG_R9, section)), count=650_000)
         assert at == result
+        return self.read_rank(result, objects)
+
+    def read_rank(self, result, objects):
         start, end, capacity, split = self.get(result, "3QI")
         assert start <= end <= capacity and (end - start) % 16 == 0 and start + 16 * split <= end
         indices = {pointer: name for name, pointer in objects.items()}
