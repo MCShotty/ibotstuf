@@ -7,6 +7,7 @@ from itertools import product
 import json
 from pathlib import Path
 import struct
+from typing import NamedTuple
 
 import pefile
 from unicorn import UC_HOOK_CODE, UC_PROT_EXEC, UC_PROT_READ
@@ -149,6 +150,13 @@ class NativeInlineBlocks:
         return tuple(graph)
 
 
+class CloneProfile(NamedTuple):
+    arm_counts: tuple[int, int] = (18, UNKNOWN_COUNT)
+    edge_misses: tuple[int, int] = (3, 2)
+    continuation_count: int = 9
+    continuation_edge: tuple[int, int] = (8, 2)
+
+
 class InlineMultiblockProbe(NativeInlineBlocks, InlineCloneProbe):
     def __init__(self, image):
         super().__init__(image)
@@ -161,7 +169,7 @@ class InlineMultiblockProbe(NativeInlineBlocks, InlineCloneProbe):
         return self.caller
 
     def multiblock(self, *, mode, tail, host_quality, callee_quality, count, entry, entry_backedge=False,
-                   secondary="", prefix=None, edge_counts=DEFAULT_EDGE_COUNTS):
+                   secondary="", prefix=None, edge_counts=DEFAULT_EDGE_COUNTS, clone_profile=CloneProfile(), caller_count=100):
         self.heap_cursor, self.allocations = self.heap_base, {}
         self.locked, self.new_labels = False, []
         self.context, self.mc_context, callee, pass_state, result, registry, expressions, asm_info = (
@@ -174,10 +182,10 @@ class InlineMultiblockProbe(NativeInlineBlocks, InlineCloneProbe):
         self.put(self.context + 0x3E8, "Q", BUILDER)
         caller_labels = tuple(self.reserve(0x28) for _ in range(1 + int(mode != "end")))
         callee_labels = tuple(self.reserve(0x28) for _ in range(4))
-        caller_blocks = self.setup_function(caller, caller_labels, 100, host_quality)
+        caller_blocks = self.setup_function(caller, caller_labels, caller_count, host_quality)
         callee_blocks = self.setup_function(callee, callee_labels, entry, callee_quality)
         caller_first, callee_first, true_block, false_block = caller_blocks[0], *callee_blocks[:3]
-        for i, (block, block_count) in enumerate(zip(callee_blocks, (entry, 18, UNKNOWN_COUNT, 1), strict=True)):
+        for i, (block, block_count) in enumerate(zip(callee_blocks, (entry, *clone_profile.arm_counts, 1), strict=True)):
             self.put(block + 0x98, "Q", block_count)
             self.put(block + 0xAC, "I", i + 20)
         self.put(caller_first + 0x98, "Q", count)
@@ -199,8 +207,8 @@ class InlineMultiblockProbe(NativeInlineBlocks, InlineCloneProbe):
         self.write_block_code(callee_blocks[3], secondary_body, 0)
         if secondary:
             put_profile_split_cache(self, callee + 0xE0, (callee_labels[3],), (self.reserve(0x28),))
-        self.add_edge(callee_first, true_block, edge_counts[0], 3)
-        self.add_edge(callee_first, false_block, edge_counts[1], 2)
+        self.add_edge(callee_first, true_block, edge_counts[0], clone_profile.edge_misses[0])
+        self.add_edge(callee_first, false_block, edge_counts[1], clone_profile.edge_misses[1])
         if entry_backedge:
             self.add_edge(true_block, callee_first, 16, 7)
         callee_before = self.describe_graph(callee_blocks, ())
@@ -212,9 +220,9 @@ class InlineMultiblockProbe(NativeInlineBlocks, InlineCloneProbe):
             prefix = (CALLER_NOP,)
         code = self.write_block_code(caller_first, (*prefix, call, *suffix), 3)
         if mode != "end":
-            self.put(caller_blocks[1] + 0x98, "Q", 9)
+            self.put(caller_blocks[1] + 0x98, "Q", clone_profile.continuation_count)
             self.write_block_code(caller_blocks[1], (CALLER_EXIT,), 0)
-            self.add_edge(caller_first, caller_blocks[1], 8, 2)
+            self.add_edge(caller_first, caller_blocks[1], *clone_profile.continuation_edge)
         self.prepare_seen_callees(pass_state)
         self.put(registry + 0x18, "Q", registry + 0x28)
         self.put(self.stack_pointer + 0x28, "2Q", callee, registry)
@@ -241,7 +249,8 @@ CALLER_SUFFIX = (Row("NOOP", 0x201), Row("CFI_INSTRUCTION", 0x202, ((IMMEDIATE, 
 EXIT_BODY = (Row("MOV64rr", 0x302, ((REGISTER, 0x36), (REGISTER, 0x33))), Row("RET64", 0x303))
 
 
-def expected_graph(mode, tail, host_quality, callee_quality, count, entry, edge_counts=DEFAULT_EDGE_COUNTS):
+def expected_graph(mode, tail, host_quality, callee_quality, count, entry, edge_counts=DEFAULT_EDGE_COUNTS,
+                   clone_profile=CloneProfile()):
     factor = count / entry if entry != UNKNOWN_COUNT and entry else 0.0
     fully_profiled = callee_quality == 1.0 and entry != UNKNOWN_COUNT
 
@@ -252,7 +261,7 @@ def expected_graph(mode, tail, host_quality, callee_quality, count, entry, edge_
 
     arms = {"end": (1, 2), "reuse": (2, 3), "split": (3, 4)}[mode]
     continuation = {"end": None, "reuse": 1, "split": 2}[mode]
-    first_edges = ((arms[0], edge_counts[0], 3), (arms[1], edge_counts[1], 2)) if fully_profiled and host_quality == 1.0 else (
+    first_edges = tuple(zip(arms, edge_counts, clone_profile.edge_misses, strict=True)) if fully_profiled and host_quality == 1.0 else (
         (arms[0], 0, 0), (arms[1], 0, 0),
     )
     if host_quality == 1.0:
@@ -261,12 +270,13 @@ def expected_graph(mode, tail, host_quality, callee_quality, count, entry, edge_
     graph = [(count, (CALLER_NOP, CALLEE_NOP, branch), first_edges, ())]
     cfi = [7]
     if mode == "reuse":
-        graph.append((9, (CALLER_EXIT,), (), arms))
+        graph.append((clone_profile.continuation_count, (CALLER_EXIT,), (), arms))
         cfi.append(0)
     elif mode == "split":
-        graph.extend(((9, (CALLER_EXIT,), (), (continuation,)), (count, CALLER_SUFFIX, ((1, 8, 2),), arms)))
+        graph.extend(((clone_profile.continuation_count, (CALLER_EXIT,), (), (continuation,)),
+                      (count, CALLER_SUFFIX, ((1, *clone_profile.continuation_edge),), arms)))
         cfi.extend((0, 7))
-    for i, (original_count, rows) in enumerate(zip((18, UNKNOWN_COUNT), (EXIT_BODY, EXIT_BODY[-1:]), strict=True)):
+    for i, (original_count, rows) in enumerate(zip(clone_profile.arm_counts, (EXIT_BODY, EXIT_BODY[-1:]), strict=True)):
         copied_count = (0 if original_count == UNKNOWN_COUNT else original_count) if fully_profiled else count
         hits = scale(copied_count)
         edges = () if continuation is None or tail else ((continuation, hits, 0),)

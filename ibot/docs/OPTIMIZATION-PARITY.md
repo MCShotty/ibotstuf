@@ -7202,11 +7202,25 @@ The restored checkpoint 376 reproduced 373 Intel receipts and eight
 historical chapter hashes.
 [Optimized module cache receipt](../evidence/intel-1.0.10072.1125/optimized-module-cache.json)
 
+## Reconstruction 379 · Raw branch records drive the layout
+
+The original profile reader attached 704 constructed rows at verified
+addresses in the source image. Its native queries supplied function
+entry counts, callee block counts, successor Count and Miss, and the
+direct-call weight. Those fields drove inlining, block order, HFSort,
+and the native byte writer.
+
+Across 64 images the clone scaled the shared callee's profile in 32
+runs and preserved 32 unknown Miss values. The writer resolved 192
+fixups, and all 768 original and translated execution pairs matched.
+The fixture supplied the decoded CFG and selected the call for inlining.
+[Profile-driven module execution receipt](../evidence/intel-1.0.10072.1125/profiled-module-execution.json)
+
 ## Rebuild order
 
-1. **Drive optimization from profile records.** Read branch records at
-   the synthetic source image's actual code addresses and carry the
-   resulting function and edge counts into the verified writer pipeline.
+1. **Use the native inlining decision.** Send the decoded calls and raw
+   profile fields through the original inliner scheduling and admission
+   before carrying its output into block order and the native writer.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

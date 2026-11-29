@@ -44,9 +44,8 @@ def observe(path, image):
     return ranges
 
 
-class EntryCountProbe(RecordAttachmentProbe):
-    def __init__(self, image):
-        super().__init__(image)
+class NativeEntryCounts:
+    def install_entry_counts(self, image):
         native = ((ENTRY, NEXT_FUNCTION),)
         map_ranges(self.machine, image, native, UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
         map_ranges(self.machine, image, (REMAINDER_TABLE,), UC_PROT_READ, reuse_pages=True)
@@ -73,6 +72,12 @@ class EntryCountProbe(RecordAttachmentProbe):
         count, = self.get(function + 0x1D0, "Q")
         entry, = self.get(block + 0x98, "Q")
         return count, entry
+
+
+class EntryCountProbe(NativeEntryCounts, RecordAttachmentProbe):
+    def __init__(self, image):
+        super().__init__(image)
+        self.install_entry_counts(image)
 
 
 def compare(probe, incoming, address, size):

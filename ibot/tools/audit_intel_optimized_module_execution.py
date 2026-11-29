@@ -68,8 +68,12 @@ def decoded_bodies(optimizer, encoder, caller, aligns):
 
 
 def optimize_and_write(optimizer, writer, encoder, rows, profile, count, prefix, weight, pad):
-    addresses = optimizer.addresses
     inlined = optimizer.inline_caller(count, prefix, profile)
+    return write_inlined_module(optimizer, writer, encoder, inlined, rows, weight, pad)
+
+
+def write_inlined_module(optimizer, writer, encoder, inlined, rows, weight, pad):
+    addresses = optimizer.addresses
     block_order, changed = optimizer.reorder(inlined)
     writer.put(FRAGMENT_MODE, "I", 1)
     _, clusters, _, emission = optimizer.order_module(inlined, encoder, writer, rows, weight, pad)

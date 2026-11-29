@@ -24,7 +24,7 @@ from .audit_intel_function_data_emission import IMAGE_BASE, LAYOUT_BASE
 from .audit_intel_icp_builders import EXPRESSION
 from .audit_intel_icp_index_vector import IMMEDIATE, SYMBOL
 from .audit_intel_icp_method_pairing import put_address_tree
-from .audit_intel_inline_multiblock import CALLER_NOP, DEFAULT_EDGE_COUNTS, InlineMultiblockProbe, expected_graph
+from .audit_intel_inline_multiblock import CALLER_NOP, DEFAULT_EDGE_COUNTS, CloneProfile, InlineMultiblockProbe, expected_graph
 from .audit_intel_ntstore_loop import RANGES as REPAIR_SUPPORT
 from .audit_intel_pass_dispatch import REFERENCE_SHA256, observe_instruction_ranges, read_rva
 from .audit_intel_vectorizer_lowering_branches import METHODS as REPAIR_METHODS, REPAIR
@@ -87,12 +87,15 @@ class InlineLateCFGProbe(NativeEarlyCFG, InlineMultiblockProbe):
         assert uc.reg_read(register) == self.caller
         self.workers.append(address)
 
-    def inline_caller(self, count, prefix_size, edge_counts=DEFAULT_EDGE_COUNTS):
+    def inline_caller(self, count, prefix_size, edge_counts=DEFAULT_EDGE_COUNTS, *,
+                      entry=40, clone_profile=CloneProfile(), caller_count=100):
         self.workers = []
         rows, cursor, registered, cfi = self.multiblock(mode="reuse", tail=False, host_quality=1.0, callee_quality=1.0,
-                                                     count=count, entry=40, prefix=(CALLER_NOP,) * prefix_size,
-                                                     edge_counts=edge_counts)
-        expected, expected_cursor, expected_registered, expected_cfi = expected_graph("reuse", False, 1.0, 1.0, count, 40, edge_counts)
+                                                     count=count, entry=entry, prefix=(CALLER_NOP,) * prefix_size,
+                                                     edge_counts=edge_counts, clone_profile=clone_profile, caller_count=caller_count)
+        expected, expected_cursor, expected_registered, expected_cfi = expected_graph(
+            "reuse", False, 1.0, 1.0, count, entry, edge_counts, clone_profile,
+        )
         first = (expected[0][0], (CALLER_NOP,) * prefix_size + expected[0][1][1:], *expected[0][2:])
         assert (rows, cursor, registered, cfi) == ((first, *expected[1:]), expected_cursor, expected_registered, expected_cfi)
         return rows
