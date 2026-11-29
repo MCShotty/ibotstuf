@@ -6559,11 +6559,48 @@ cache writer and reuse checks. The digest inputs came from the original
 scalar hash replay on the same synthetic PE bytes.
 [Module identity receipt](../evidence/intel-1.0.10072.1125/module-identity.json)
 
+## Reconstruction 341 · Dispatcher coverage review
+
+The dispatch and sequence receipts agree on all 23 call sites and on the
+13 calls made with constructor defaults. The dispatcher replay supplies
+the pass return values and verifies their ordering and cleanup.
+[Default gates](../evidence/intel-1.0.10072.1125/pass-gates.json) · [Native sequence](../evidence/intel-1.0.10072.1125/pass-sequence.json)
+
+| Site | Pass | Default | Native evidence |
+| --- | --- | --- | --- |
+| `0x17632b` | Debug dump | Off | Dispatcher and object lifetime. [Sequence](../evidence/intel-1.0.10072.1125/pass-sequence.json) |
+| `0x1763a4` | NOP removal | On | Opcode classification and erasure before normalization and inlining. [Early CFG and inlining](../evidence/intel-1.0.10072.1125/inline-early-cfg.json) |
+| `0x17641e` | Prefetch removal | Off | Serial scheduling, hint recognition, indexed policy and rewrites. [Prefetch](../evidence/intel-1.0.10072.1125/prefetch.json) |
+| `0x1764b5` | Non-temporal stores | Off | Loop eligibility, cloning, aligned guard and emitted replacements. [Pass](../evidence/intel-1.0.10072.1125/ntstore.json) · [Loop and emission](../evidence/intel-1.0.10072.1125/ntstore-loop.json) |
+| `0x17659a` | Vectorization | Off | Changed caller and helper through driver return, branch repair, emission and metadata, with controlled recurrence and bound inputs. [Driver return](../evidence/intel-1.0.10072.1125/vectorizer-driver-return.json) · [Emitted metadata](../evidence/intel-1.0.10072.1125/vectorizer-translation-metadata.json) |
+| `0x176611` | Early CFG normalization | On | Empty-block forwarding and successor repair before the inliner. [Early CFG](../evidence/intel-1.0.10072.1125/inline-early-cfg.json) |
+| `0x176683` | Compare-exchange peeking | Off | Locked candidate scan, profile and flag gates, worker and encoded paths. [Candidates](../evidence/intel-1.0.10072.1125/peek-cmpxchg-candidates.json) · [Encoding](../evidence/intel-1.0.10072.1125/peek-cmpxchg-encoding.json) |
+| `0x176868` | Indirect call promotion | On | Profile attachment, guard selection, call and jump-table CFG rewriting and fixups. [Call CFG](../evidence/intel-1.0.10072.1125/icp-call-cfg.json) · [Jump-table CFG](../evidence/intel-1.0.10072.1125/icp-jump-cfg.json) |
+| `0x1768d8` | Inlining | On | Scheduling, live counts, multiblock cloning, cascade and cleanup. [Pass](../evidence/intel-1.0.10072.1125/inline-pass.json) · [Multiblock pass](../evidence/intel-1.0.10072.1125/inline-pass-multiblock.json) |
+| `0x17694a` | Misprediction optimization | On | Region checks through flag, stack and memory staging and CFG replacement. [Integrated worker](../evidence/intel-1.0.10072.1125/mispredict-integrated.json) |
+| `0x1769bc` | Block reordering | On | Count and quality gates with precise TSP and ExtTSP placement. [Strategy gates](../evidence/intel-1.0.10072.1125/layout-modes.json) · [Precise TSP](../evidence/intel-1.0.10072.1125/precise-tsp.json) · [ExtTSP](../evidence/intel-1.0.10072.1125/ext-tsp-layout.json) |
+| `0x176a2e` | False dependency removal | On | Native scalar and callee-aware dependency analysis and replacement. [Region pipeline](../evidence/intel-1.0.10072.1125/false-dep-pipeline.json) · [Callee pipeline](../evidence/intel-1.0.10072.1125/false-dep-callee-pipeline.json) |
+| `0x176aab` | Function splitting | On | Split selection, layout measurement, exception bridges and rollback. [Split pipeline](../evidence/intel-1.0.10072.1125/split-pipeline.json) · [Exception rollback](../evidence/intel-1.0.10072.1125/split-exception-rollback.json) |
+| `0x176da8` | Function reordering | On | Default HFSort graph and output positions through the image writer. [HFSort](../evidence/intel-1.0.10072.1125/hfsort-placement.json) · [Emission order](../evidence/intel-1.0.10072.1125/function-emission-order.json) |
+| `0x176e19` | Branch fixup | Always | Native per-function repair and emitted destinations. [Branch repair](../evidence/intel-1.0.10072.1125/vectorizer-lowering-branches.json) |
+| `0x176e83` | Late CFG normalization | On | Same native normalizer and profile-preserving edge repair. [CFG repair](../evidence/intel-1.0.10072.1125/cfg-repair.json) |
+| `0x176f00` | Memory access profiles | Off | Scheduled record creation and consumption by data ordering. [MAPAdder](../evidence/intel-1.0.10072.1125/map-adder-pass.json) · [Data pipeline](../evidence/intel-1.0.10072.1125/reorder-data-pipeline.json) |
+| `0x17705a` | Data reordering | Off | Section selection, packing and relocation updates. [Driver](../evidence/intel-1.0.10072.1125/reorder-data-driver.json) |
+| `0x177117` | De-vectorization | Off | Scheduled pass through loop and graph edits on supplied analysis inputs. [Pass](../evidence/intel-1.0.10072.1125/devector-pass.json) |
+| `0x177194` | Re-vectorization | Off | Scheduled changes and counters on supplied analysis inputs. [Pass](../evidence/intel-1.0.10072.1125/revector-pass.json) |
+| `0x17720d` | TPAUSE | On | Scheduled first-wait replacement in each block and instruction encoding. [Pass](../evidence/intel-1.0.10072.1125/tpause.json) |
+| `0x177286` | Static fence replacement | Off | Function selection by count and first-fence replacement. [Serialize](../evidence/intel-1.0.10072.1125/serialize-pass.json) |
+| `0x17731e` | Aligner | On | Layout and emitted padding given the requested alignment. [Placement and padding](../evidence/intel-1.0.10072.1125/block-alignment.json) · [Branch integration](../evidence/intel-1.0.10072.1125/aligned-branch-layout.json) |
+
+The Aligner's worker at RVA `0x398e80` supplies alignment before the
+verified placement phase. Its default selection rules need a native
+comparison. The late branch repair and CFG cleanup also need a shared
+replay on the same optimized function used for emission.
+
 ## Rebuild order
 
-1. **Review verified pass coverage.** Check each dispatcher site against
-   its native replay and identify the remaining gaps in the default
-   optimization pipeline.
+1. **Verify alignment selection.** Recover the default Aligner worker
+   and follow its chosen alignments into the byte writer.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
