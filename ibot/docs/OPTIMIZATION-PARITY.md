@@ -6852,11 +6852,26 @@ from normal clustering. All 64 branch targets from the 32 decoded
 function replays matched.
 [Minimum-branch clusters receipt](../evidence/intel-1.0.10072.1125/min-branch-clusters.json)
 
+## Reconstruction 357 · Minimum-branch cluster handoffs
+
+The native `branch-predictor`, `cache`, and `cluster-shuffle` workers
+all consumed the alternate clusters. In predictor mode, pruning an
+edge credits its count to the transition between its current cluster
+owners. The predictor then used that table for its weighted traversal.
+Cache mode measured the alternate clusters before sorting and clearing
+cold counts. Shuffle mode kept the alternate entry cluster first.
+
+The replay matched 72 decoded layouts and all 144 emitted branch
+targets. The 36 cyclic controls checked 1,024 predictor table entries.
+Four default-mode controls reproduced the precise TSP and ExtTSP
+orders with the alternate cluster option enabled.
+[Minimum-branch layout modes receipt](../evidence/intel-1.0.10072.1125/min-branch-layout-modes.json)
+
 ## Rebuild order
 
-1. **Connect minimum-branch clustering to the other ordering modes.**
-   Verify the weighted transition table and the cache and shuffle
-   handoffs from the optional clusterer.
+1. **Verify alternate function ordering modes.** Follow the registered
+   options through the original function reordering worker and into
+   image placement.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

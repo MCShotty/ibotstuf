@@ -172,22 +172,47 @@ def branch_cluster_weights(clustering: BlockClustering, block_count: int) -> tup
     merges = iter(clustering.merges)
     next_merge = next(merges, None)
 
-    def add(row, target, count):
-        row[target] = (row.get(target, 0) + count) & UNKNOWN_COUNT
-
     for source, target, count in clustering.candidates:
         if source == target or target == 0:
             continue
         first, second = owners[source], owners[target]
         if first == second or (source, target, count) != next_merge:
-            add(weights[first], second, count)
+            _add_branch_weight(weights[first], second, count)
             continue
         owners = [first if owner == second else owner for owner in owners]
-        add(weights[first], first, count)
-        add(weights[first], first, weights[second].setdefault(first, 0))
-        for row in weights:
-            add(row, first, row.setdefault(second, 0))
+        _merge_branch_weights(weights, first, second, count)
         next_merge = next(merges, None)
+    return weights
+
+
+def _add_branch_weight(row: dict[int, int], target: int, count: int) -> None:
+    row[target] = (row.get(target, 0) + count) & UNKNOWN_COUNT
+
+
+def _merge_branch_weights(weights: Sequence[dict[int, int]], source: int, target: int, count: int) -> None:
+    _add_branch_weight(weights[source], source, count)
+    _add_branch_weight(weights[source], source, weights[target].setdefault(source, 0))
+    for row in weights:
+        _add_branch_weight(row, source, row.setdefault(target, 0))
+
+
+def min_branch_predictor_weights(graph: Graph, clustering: MinBranchClustering) -> tuple[dict[int, int], ...]:
+    """Accumulate the weighted predictor table as the alternate queues are pruned."""
+    owners = list(range(len(graph.blocks)))
+    weights = tuple({} for _ in owners)
+    pending = [(block.label, edge.target, UNKNOWN_COUNT if edge.samples is None else edge.samples)
+               for block in graph.blocks for edge in block.successors]
+    for queue in clustering.queues:
+        live = {row[:3] for row in queue}
+        for source, target, count in pending:
+            if source != target and target != 0 and (source, target, count) not in live:
+                _add_branch_weight(weights[owners[source]], owners[target], count)
+        if queue:
+            source, target, count, _ = queue[0]
+            first, second = owners[source], owners[target]
+            owners = [first if owner == second else owner for owner in owners]
+            _merge_branch_weights(weights, first, second, count)
+            pending = [row[:3] for row in queue[1:]]
     return weights
 
 

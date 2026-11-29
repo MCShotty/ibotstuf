@@ -67,7 +67,7 @@ def observe(path, image):
                                   "signed score overflow, cyclic and disconnected graphs", "native allocator state"])
 
 
-class MinBranchClusterProbe(NormalBlockOrderProbe):
+class NativeMinBranchClusters:
     def __init__(self, image):
         super().__init__(image)
         map_ranges(self.machine, image, (*RANGES.values(), *SUPPORT), UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
@@ -76,6 +76,10 @@ class MinBranchClusterProbe(NormalBlockOrderProbe):
         for site, handler in ((BUILD_SCORES, self.record_context), (SCORES_READY, self.record_scores),
                               (QUEUE_READY, self.record_queue)):
             self.machine.hook_add(UC_HOOK_CODE, handler, begin=site, end=site)
+
+    def order(self, rows, threshold, **kwargs):
+        self.initial_scores, self.queues = None, []
+        return super().order(rows, threshold, **kwargs)
 
     def record_context(self, uc, address, size, data):
         self.cluster_context = uc.reg_read(UC_X86_REG_RCX)
@@ -101,8 +105,13 @@ class MinBranchClusterProbe(NormalBlockOrderProbe):
         self.queues.append(tuple((*edge, scores[edge[:2]])
                                  for edge in (self.edge(site) for site in range(end - 24, start - 1, -24))))
 
+    def check_clustering(self, expected):
+        assert (self.initial_scores, tuple(self.queues), tuple(self.merges)) == expected[:3]
+        assert self.candidates == tuple(row[:3] for row in expected.queues[0])
+
+
+class MinBranchClusterProbe(NativeMinBranchClusters, NormalBlockOrderProbe):
     def min_order(self, rows, threshold, samples=100, quality=1.0):
-        self.initial_scores, self.queues = None, []
         self.put(self.caller + 0x1A8, "Q", samples)
         graph = profile_graph(rows)
         chosen, changed = self.order(rows, threshold)
@@ -118,8 +127,8 @@ class MinBranchClusterProbe(NormalBlockOrderProbe):
         indices = tuple(self.get(block + 0xA0, "I")[0] for block in owned)
         expected = min_branch_clusters(graph, indices)
         assert self.layout_calls == [NORMAL, CLUSTER, INSTALL, RELEASE]
-        assert (self.initial_scores, tuple(self.queues), tuple(self.merges), self.clusters) == expected
-        assert self.candidates == tuple(row[:3] for row in expected.queues[0])
+        self.check_clustering(expected)
+        assert self.clusters == expected.clusters
         assert chosen == tuple(block for cluster in expected.clusters for block in cluster)
         return chosen, changed, "min_branch"
 
