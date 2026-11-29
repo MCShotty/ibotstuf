@@ -57,6 +57,18 @@ def observe(path, image):
                                          "the original writer binds fixup fields, emits bytes, and records relocations"])
 
 
+def symbolic_inputs(decoder, part, rows):
+    start = part["address"]
+    decoded = tuple(decoder.disasm(bytes.fromhex(part["code"]), start))
+    references = {row["offset"]: row for row in part["references"]}
+    for instruction, row in zip(decoded, rows, strict=True):
+        relation = references.get(instruction.address - start)
+        if relation is not None:
+            field = instruction.imm_offset if row.opcode == "CALL64pcrel32" else instruction.disp_offset
+            assert field + 4 == instruction.size and any(kind == SYMBOL for kind, _ in row.operands)
+            yield instruction.address, field, bytes(instruction.bytes), row, relation
+
+
 def encoded_inputs(probe, decoder, witness):
     caller = probe.pointer_vector(probe.function + 0x3E0)
     source, = probe.pointer_vector(probe.helper + 0x3E0)
@@ -68,16 +80,7 @@ def encoded_inputs(probe, decoder, witness):
         "final_helper": probe.read_block_code(final),
     }
     for name, rows in groups.items():
-        part = witness[name]
-        start = part["address"]
-        decoded = tuple(decoder.disasm(bytes.fromhex(part["code"]), start))
-        references = {row["offset"]: row for row in part["references"]}
-        for instruction, row in zip(decoded, rows, strict=True):
-            relation = references.get(instruction.address - start)
-            if relation is not None:
-                field = instruction.imm_offset if row.opcode == "CALL64pcrel32" else instruction.disp_offset
-                assert field + 4 == instruction.size and any(kind == SYMBOL for kind, _ in row.operands)
-                yield instruction.address, field, bytes(instruction.bytes), row, relation
+        yield from symbolic_inputs(decoder, witness[name], rows)
 
 
 class VectorizerWriterSymbolProbe(BranchFixupProbe):
@@ -99,14 +102,22 @@ class VectorizerWriterSymbolProbe(BranchFixupProbe):
 
     def check_symbols(self, opcodes, inputs, layout, placement):
         self.cursor, self.allocations = HEAP, {}
-        self.diagnostics, self.local_resolutions = [], 0
         self.machine.mem_write(WRITER, bytes(0x1A0))
+        addresses = {name: layout[name]["address"] for name in TARGETS[:2]}
+        addresses["literal"] = layout["literal_address"]
+        actual = self.apply_symbols(opcodes, inputs, addresses, placement)
+        return dict(layout=layout["layout"], taken_exit=layout["taken_exit"], symbol_maps=placement,
+                    new_image_rows=len(actual[0]), original_image_rows=len(actual[1]),
+                    first_new_image_row=actual[0][0] if actual[0] else None,
+                    first_original_image_row=actual[1][0] if actual[1] else None)
+
+    def apply_symbols(self, opcodes, inputs, relative_addresses, placement):
+        self.diagnostics, self.local_resolutions = [], 0
         self.put(FRAME + 0x280, "Q", ASSEMBLER)
         self.put(FRAME + 0x3A8, "Q", CONTROLLER + 0x358)
         self.put(FRAGMENT + 0x10, "Q", 0)
         self.put(CONTROLLER + 0x90, "Q", ORIGINAL_BASE)
-        addresses = {name: LAYOUT_BASE + layout[name]["address"] for name in TARGETS[:2]}
-        addresses["literal"] = LAYOUT_BASE + layout["literal_address"]
+        addresses = {name: LAYOUT_BASE + offset for name, offset in relative_addresses.items()}
         symbols = {name: self.reserve(0x28) for name in TARGETS}
         for name, symbol in symbols.items():
             self.put(symbol, "QI12xQ", FRAGMENT, 0x1000, addresses[name])
@@ -114,7 +125,7 @@ class VectorizerWriterSymbolProbe(BranchFixupProbe):
         for head, entries in ((FIRST_SYMBOL_MAP, first), (SECOND_SYMBOL_MAP, second)):
             put_address_tree(self, head, ((symbols[name], 0) for name in entries))
 
-        records, expected = [], ([], [])
+        records, expected = [], (self.data_rows(WRITER + 0xF0), self.data_rows(WRITER + 0xD8))
         for address, field, fixed, row, relation in inputs:
             name, kind = relation["target"], relation["kind"]
             assert kind == (136 if row.opcode == "CALL64pcrel32" else 128)
@@ -143,10 +154,7 @@ class VectorizerWriterSymbolProbe(BranchFixupProbe):
             assert bytes(self.machine.mem_read(output, len(fixed))) == fixed
         actual = self.data_rows(WRITER + 0xF0), self.data_rows(WRITER + 0xD8)
         assert actual == expected
-        return dict(layout=layout["layout"], taken_exit=layout["taken_exit"], symbol_maps=placement,
-                    new_image_rows=len(actual[0]), original_image_rows=len(actual[1]),
-                    first_new_image_row=actual[0][0] if actual[0] else None,
-                    first_original_image_row=actual[1][0] if actual[1] else None)
+        return actual
 
 
 def compare(probe, encoder, writer):

@@ -4890,11 +4890,29 @@ produces six new-image call records and 32 original-image load records.
 The fixtures supply same-fragment definitions and separate image bases.
 [Vectorizer writer symbol receipt](../evidence/intel-1.0.10072.1125/vectorizer-writer-symbols.json)
 
+## Reconstruction 239 · Vectorized code and finalized relocation metadata
+
+The writer carries the branch, call, and literal fixups from the same
+caller and helper layout into Intel's finished FlatBuffers root. In each
+replay the new-image vector contains eight local branches and six calls.
+The original-image vector contains 32 RIP-relative literal loads. Both
+Intel's row decoder and the offline reader recover all 368 records across
+eight buffers. Each record's field, width, and target agree with the
+corresponding encoded instruction.
+
+The fixture uses the recovered nine-block caller, both helper bodies,
+the native block offsets, and supplied helper and literal placements.
+Both source branch polarities produce identical metadata for a given
+placement. The caller encodings are 286 bytes without block alignment
+and 589 bytes at 64-byte alignment. The replay ends at the finished
+metadata root with empty earlier table slots and no callsite vector.
+[Vectorizer translation metadata receipt](../evidence/intel-1.0.10072.1125/vectorizer-translation-metadata.json)
+
 ## Rebuild order
 
-1. **Trace vectorized code into emission.** Follow the repaired caller
-   and its helper symbols from the original writer's relocation records
-   into the emitted image metadata.
+1. **Recover remaining dispatcher behavior.** Trace the registered
+   instruction-replacement and data-ordering passes through their gates,
+   edits, and writer handoffs.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

@@ -207,7 +207,7 @@ class BranchLayoutProbe(FunctionDataEmissionProbe):
             offset += size
         put_address_tree(self, META_HEAD, zip(block_addresses, (meta for meta, _ in state)))
         put_address_tree(self, BY_INSTRUCTION, by_instruction)
-        self.put(CONTROLLER + 0x360, "Q", len(by_instruction))
+        self.put(CONTROLLER + 0x358, "2Q", BY_INSTRUCTION, len(by_instruction))
         self.run_span(START, DONE)
         assert not self.diagnostics
 
