@@ -1,0 +1,532 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "build_the_packed_caller_after_resolving_helpers": {
+      "start_rva": 3435179,
+      "end_rva": 3435228,
+      "sha256": "b9ee789dcf0a395c1f80f62cdf95d21c6784239b11bcef88d2dfd4a8c71abdf4",
+      "instructions": 11
+    },
+    "invalidate_the_active_plan_after_lowering": {
+      "start_rva": 3440002,
+      "end_rva": 3440016,
+      "sha256": "9e8fe7f7e73da47862ae816c07bf900dac9818cb2ffb0eace6b7651e18c96ea1",
+      "instructions": 4
+    }
+  },
+  "support": {
+    "0x345000": "a5f43bf56decda3083b1859ff1e7f57f6eeda2b4b9e2c722cb092b11c0d06bcc",
+    "0x841000": "574eebb42c3647c4b58fc723e4b1cfdf338f86625c3230b8b9ea0279b1ee359a"
+  },
+  "fixtures": [
+    "admitted caller and original final helper from the prior replay",
+    "prior helper relink and count types plus the caller's virtual count type",
+    "native caller emission and the original branch repair worker"
+  ],
+  "cases": 4,
+  "scalar_calls": 12,
+  "redirected_calls": 12,
+  "repaired_branches": 32,
+  "witnesses": [
+    {
+      "taken_exit": false,
+      "source_helper_load": "MOV64rm",
+      "scalar_call_locations": [
+        304,
+        305,
+        306
+      ],
+      "packed_call_locations": [
+        304,
+        305,
+        306
+      ],
+      "packed_opcodes": [
+        "CALL64pcrel32",
+        "CALL64pcrel32",
+        "CALL64pcrel32",
+        "VMOVDQUYrm",
+        "VMULPSYrm",
+        "VMOVAPSYrr",
+        "PHI",
+        "VSUBPSYrr",
+        "VFMADD213PSYr",
+        "VMULPSYrr",
+        "VADDPSYrr",
+        "VDIVPSYrr",
+        "VCVTPS2DQYrr",
+        "PHI",
+        "ADD32ri",
+        "ADD64ri32",
+        "CMP32rr",
+        "JCC_1"
+      ],
+      "saved_registers": [
+        "RCX",
+        "RDI",
+        "RDX",
+        "RSI",
+        "R8",
+        "R10"
+      ],
+      "restore_paths": 2,
+      "older_plan_count": 1,
+      "active_plan_count": 0,
+      "successors": [
+        [
+          1
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          2,
+          3
+        ],
+        [],
+        [
+          6,
+          5
+        ],
+        [
+          3
+        ],
+        [
+          2
+        ],
+        [
+          8
+        ],
+        [
+          4,
+          8
+        ]
+      ],
+      "branches": [
+        [],
+        [
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            null
+          ]
+        ],
+        [
+          [
+            2,
+            5
+          ]
+        ],
+        [],
+        [
+          [
+            6,
+            5
+          ]
+        ],
+        [
+          [
+            3,
+            null
+          ]
+        ],
+        [
+          [
+            2,
+            null
+          ]
+        ],
+        [],
+        [
+          [
+            4,
+            4
+          ],
+          [
+            8,
+            null
+          ]
+        ]
+      ]
+    },
+    {
+      "taken_exit": false,
+      "source_helper_load": "VMOVSSrm",
+      "scalar_call_locations": [
+        304,
+        305,
+        306
+      ],
+      "packed_call_locations": [
+        304,
+        305,
+        306
+      ],
+      "packed_opcodes": [
+        "CALL64pcrel32",
+        "CALL64pcrel32",
+        "CALL64pcrel32",
+        "VMOVDQUYrm",
+        "VMULPSYrm",
+        "VMOVAPSYrr",
+        "PHI",
+        "VSUBPSYrr",
+        "VFMADD213PSYr",
+        "VMULPSYrr",
+        "VADDPSYrr",
+        "VDIVPSYrr",
+        "VCVTPS2DQYrr",
+        "PHI",
+        "ADD32ri",
+        "ADD64ri32",
+        "CMP32rr",
+        "JCC_1"
+      ],
+      "saved_registers": [
+        "RCX",
+        "RDI",
+        "RDX",
+        "RSI",
+        "R8",
+        "R10"
+      ],
+      "restore_paths": 2,
+      "older_plan_count": 1,
+      "active_plan_count": 0,
+      "successors": [
+        [
+          1
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          2,
+          3
+        ],
+        [],
+        [
+          6,
+          5
+        ],
+        [
+          3
+        ],
+        [
+          2
+        ],
+        [
+          8
+        ],
+        [
+          4,
+          8
+        ]
+      ],
+      "branches": [
+        [],
+        [
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            null
+          ]
+        ],
+        [
+          [
+            2,
+            5
+          ]
+        ],
+        [],
+        [
+          [
+            6,
+            5
+          ]
+        ],
+        [
+          [
+            3,
+            null
+          ]
+        ],
+        [
+          [
+            2,
+            null
+          ]
+        ],
+        [],
+        [
+          [
+            4,
+            4
+          ],
+          [
+            8,
+            null
+          ]
+        ]
+      ]
+    },
+    {
+      "taken_exit": true,
+      "source_helper_load": "MOV64rm",
+      "scalar_call_locations": [
+        304,
+        305,
+        306
+      ],
+      "packed_call_locations": [
+        304,
+        305,
+        306
+      ],
+      "packed_opcodes": [
+        "CALL64pcrel32",
+        "CALL64pcrel32",
+        "CALL64pcrel32",
+        "VMOVDQUYrm",
+        "VMULPSYrm",
+        "VMOVAPSYrr",
+        "PHI",
+        "VSUBPSYrr",
+        "VFMADD213PSYr",
+        "VMULPSYrr",
+        "VADDPSYrr",
+        "VDIVPSYrr",
+        "VCVTPS2DQYrr",
+        "PHI",
+        "ADD32ri",
+        "ADD64ri32",
+        "CMP32rr",
+        "JCC_1"
+      ],
+      "saved_registers": [
+        "RCX",
+        "RDI",
+        "RDX",
+        "RSI",
+        "R8",
+        "R10"
+      ],
+      "restore_paths": 2,
+      "older_plan_count": 1,
+      "active_plan_count": 0,
+      "successors": [
+        [
+          1
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          2,
+          3
+        ],
+        [],
+        [
+          6,
+          5
+        ],
+        [
+          3
+        ],
+        [
+          2
+        ],
+        [
+          8
+        ],
+        [
+          4,
+          8
+        ]
+      ],
+      "branches": [
+        [],
+        [
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            null
+          ]
+        ],
+        [
+          [
+            2,
+            5
+          ]
+        ],
+        [],
+        [
+          [
+            6,
+            5
+          ]
+        ],
+        [
+          [
+            3,
+            null
+          ]
+        ],
+        [
+          [
+            2,
+            null
+          ]
+        ],
+        [],
+        [
+          [
+            4,
+            4
+          ],
+          [
+            8,
+            null
+          ]
+        ]
+      ]
+    },
+    {
+      "taken_exit": true,
+      "source_helper_load": "VMOVSSrm",
+      "scalar_call_locations": [
+        304,
+        305,
+        306
+      ],
+      "packed_call_locations": [
+        304,
+        305,
+        306
+      ],
+      "packed_opcodes": [
+        "CALL64pcrel32",
+        "CALL64pcrel32",
+        "CALL64pcrel32",
+        "VMOVDQUYrm",
+        "VMULPSYrm",
+        "VMOVAPSYrr",
+        "PHI",
+        "VSUBPSYrr",
+        "VFMADD213PSYr",
+        "VMULPSYrr",
+        "VADDPSYrr",
+        "VDIVPSYrr",
+        "VCVTPS2DQYrr",
+        "PHI",
+        "ADD32ri",
+        "ADD64ri32",
+        "CMP32rr",
+        "JCC_1"
+      ],
+      "saved_registers": [
+        "RCX",
+        "RDI",
+        "RDX",
+        "RSI",
+        "R8",
+        "R10"
+      ],
+      "restore_paths": 2,
+      "older_plan_count": 1,
+      "active_plan_count": 0,
+      "successors": [
+        [
+          1
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          2,
+          3
+        ],
+        [],
+        [
+          6,
+          5
+        ],
+        [
+          3
+        ],
+        [
+          2
+        ],
+        [
+          8
+        ],
+        [
+          4,
+          8
+        ]
+      ],
+      "branches": [
+        [],
+        [
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            null
+          ]
+        ],
+        [
+          [
+            2,
+            5
+          ]
+        ],
+        [],
+        [
+          [
+            6,
+            5
+          ]
+        ],
+        [
+          [
+            3,
+            null
+          ]
+        ],
+        [
+          [
+            2,
+            null
+          ]
+        ],
+        [],
+        [
+          [
+            4,
+            4
+          ],
+          [
+            8,
+            null
+          ]
+        ]
+      ]
+    }
+  ]
+}

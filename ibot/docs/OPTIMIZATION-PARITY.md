@@ -4766,12 +4766,28 @@ one generated helper and reuse it at the other two calls. Four replays
 verify the same behavior across both caller branch polarities.
 [Vectorizer final helper receipt](../evidence/intel-1.0.10072.1125/vectorizer-final-helper.json)
 
+## Reconstruction 231 · Packed calls and scalar fallback
+
+The original caller's emitter retained three calls to the source
+helper in the scalar block. In the packed block, all three call sites
+kept their original offsets and use the final helper's symbol. This
+matched four cases with the helper and count controls from checkpoints
+229 and 230. The packed caller still contains two opcode-zero rows in
+each case.
+
+Intel saved six registers at the preheader and restored them in reverse
+order on both exits from the packed path. Its branch repair worker
+produced the same nine-block graph from both source branch polarities.
+The driver cleared the active plan cache installed during helper
+lowering. The earlier caller cache still held one entry at the captured
+boundary.
+[Vectorizer caller emission receipt](../evidence/intel-1.0.10072.1125/vectorizer-caller-emission.json)
+
 ## Rebuild order
 
 1. **Trace selected loops through callee and loop lowering.** Follow
-   the caller's emitted loop through call rewrites, scalar fallback,
-   and final branch repair on an input admitted by the full native
-   driver.
+   the packed caller's opcode-zero rows to their native emission
+   decisions and verify how completed functions reach the output.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
