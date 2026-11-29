@@ -85,11 +85,11 @@ class NormalBlockOrderProbe(DefaultBlockOrderProbe):
                               (SORTED, self.record_sort), (MERGED, self.record_merge), (FLATTEN, self.record_clusters)):
             self.machine.hook_add(UC_HOOK_CODE, handler, begin=site, end=site)
 
-    def order(self, rows, threshold):
+    def order(self, rows, threshold, *, mode=NORMAL_MODE):
         owned = self.pointer_vector(self.caller + 0x3E0)
         self.block_ids = {address: i for i, address in enumerate(owned)}
         self.candidates, self.merges, self.clusters = (), [], ()
-        self.put(BLOCK_MODE, "B", NORMAL_MODE)
+        self.put(BLOCK_MODE, "B", mode)
         self.put(SMALL_THRESHOLD, "I", threshold)
         return self.run_reorder(rows, instruction_limit=1_000_000)
 
@@ -106,13 +106,17 @@ class NormalBlockOrderProbe(DefaultBlockOrderProbe):
 
     def record_clusters(self, uc, address, size, data):
         context, = self.get(uc.reg_read(UC_X86_REG_RBX) + 8, "Q")
+        self.clusters = tuple(nodes for _, nodes in self.read_clusters(context))
+
+    def read_clusters(self, context):
         first, end = self.get(context + 8, "2Q")
         clusters = []
-        for site in range(first, end, 24):
+        for index, site in enumerate(range(first, end, 24)):
             start, stop = self.get(site, "2Q")
             if start != stop:
-                clusters.append(tuple(self.block_ids[self.get(row, "Q")[0]] for row in range(start, stop, 8)))
-        self.clusters = tuple(clusters)
+                nodes = tuple(self.block_ids[self.get(row, "Q")[0]] for row in range(start, stop, 8))
+                clusters.append((index, nodes))
+        return tuple(clusters)
 
 
 def check_order(probe, rows, threshold, quality, samples):

@@ -6778,10 +6778,26 @@ additional cyclic and disconnected graphs checked 192 candidate edges
 and 82 merges, varying original indices and successor insertion order.
 [Normal block ordering receipt](../evidence/intel-1.0.10072.1125/normal-block-order.json)
 
+## Reconstruction 353 · Seeded cluster shuffling
+
+The original `cluster-shuffle` mode builds the same clusters as
+`normal`. It pins the entry cluster and shuffles the remaining clusters
+as units, preserving each cluster's internal order. It initializes an
+MT19937 generator from the shared seed for each function. The registered
+default is 42. This mode bypasses precise TSP at the small-function
+crossover and still checks profile availability and quality.
+
+All 95 layout replays matched across five seeds, including 35 graphs
+with disconnected clusters. The branch writer reproduced all 120
+targets, and four profile controls preserved their original layouts.
+The native generator also matched 7,505 draws across its state
+regeneration boundaries.
+[Cluster shuffle receipt](../evidence/intel-1.0.10072.1125/cluster-shuffle.json)
+
 ## Rebuild order
 
 1. **Verify alternate block ordering modes.** Follow the branch
-   predictor, cache and shuffle options through their native workers.
+   predictor and cache options through their native workers.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

@@ -1,6 +1,7 @@
 """Profile-directed block ordering and inputs to the ExtTSP worker."""
 
 from collections.abc import Sequence
+from random import Random
 from typing import NamedTuple
 
 from .control_flow import Graph, UNKNOWN_COUNT
@@ -40,6 +41,31 @@ def normal_block_clusters(graph: Graph, original_indices: Sequence[int]) -> Bloc
         cluster_of.update(dict.fromkeys(tail, first))
         tail.clear()
     return BlockClustering(candidates, tuple(merges), tuple(tuple(cluster) for cluster in clusters.values() if cluster))
+
+
+def seeded_mt19937(seed: int) -> Random:
+    words = [seed & 0xFFFFFFFF]
+    for index in range(1, 624):
+        previous = words[-1]
+        words.append((0x6C078965 * (previous ^ (previous >> 30)) + index) & 0xFFFFFFFF)
+    generator = Random(0)
+    generator.setstate((3, (*words, 624), None))
+    return generator
+
+
+def cluster_shuffle_order(clusters: Sequence[tuple[int, ...]], seed: int) -> tuple[int, ...]:
+    """Shuffle whole clusters while preserving the entry cluster and each internal order."""
+    shuffled = list(clusters)
+    generator = seeded_mt19937(seed)
+    for index in range(2, len(shuffled)):
+        choices = index
+        limit = (1 << 32) // choices * choices
+        sample = generator.getrandbits(32)
+        while sample >= limit:
+            sample = generator.getrandbits(32)
+        target = 1 + sample % choices
+        shuffled[index], shuffled[target] = shuffled[target], shuffled[index]
+    return tuple(node for cluster in shuffled for node in cluster)
 
 
 def ext_tsp_inputs(graph: Graph, measured_sizes: Sequence[int], block_counts: Sequence[int | None]) -> ExtTSPInputs:
