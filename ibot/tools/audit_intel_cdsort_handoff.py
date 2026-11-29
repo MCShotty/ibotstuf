@@ -57,6 +57,8 @@ def observe(path, image):
 
 
 class CDSortHandoffProbe(FunctionOrderOptionsProbe):
+    instruction_limit = 1_000_000
+
     def __init__(self, image):
         super().__init__(image)
         map_ranges(self.machine, image, (*RANGES.values(), *SUPPORT, (SOLVER, SOLVER + 1)),
@@ -70,14 +72,8 @@ class CDSortHandoffProbe(FunctionOrderOptionsProbe):
         return tuple(self.get(start + stride * index, fmt) for index in range(count))
 
     def solve(self, uc, address, size, data):
-        assert self.solver_input is None
-        result, sizes, counts, calls, stack = (uc.reg_read(register) for register in
-                                               (UC_X86_REG_RCX, UC_X86_REG_RDX, UC_X86_REG_R8, UC_X86_REG_R9, UC_X86_REG_RSP))
-        offsets, = self.get(stack + 0x28, "Q")
-        self.solver_input = CDSortInputs(tuple(row[0] for row in self.array(sizes, 8, "Q")),
-                                         tuple(row[0] for row in self.array(counts, 8, "Q")),
-                                         self.array(calls, 24, "3Q"),
-                                         tuple(row[0] for row in self.array(offsets, 8, "Q")))
+        self.record_inputs(uc)
+        result = uc.reg_read(UC_X86_REG_RCX)
         order = self.order
         pointer = self.reserve(8 * len(order)) if order else 0
         if order:
@@ -85,6 +81,16 @@ class CDSortHandoffProbe(FunctionOrderOptionsProbe):
         end = pointer + 8 * len(order)
         self.put(result, "3Q", pointer, end, end)
         uc.reg_write(UC_X86_REG_RAX, result)
+
+    def record_inputs(self, uc):
+        assert self.solver_input is None
+        sizes, counts, calls, stack = (uc.reg_read(register) for register in
+                                      (UC_X86_REG_RDX, UC_X86_REG_R8, UC_X86_REG_R9, UC_X86_REG_RSP))
+        offsets, = self.get(stack + 0x28, "Q")
+        self.solver_input = CDSortInputs(tuple(row[0] for row in self.array(sizes, 8, "Q")),
+                                         tuple(row[0] for row in self.array(counts, 8, "Q")),
+                                         self.array(calls, 24, "3Q"),
+                                         tuple(row[0] for row in self.array(offsets, 8, "Q")))
 
     def project_and_place(self, rows, node_addresses, forced_order, requested_mode):
         self.order, self.solver_input = forced_order, None
@@ -104,14 +110,18 @@ class CDSortHandoffProbe(FunctionOrderOptionsProbe):
         baseline = self.allocations.copy()
         self.run_span(DISPATCH, APPLIED, ((UC_X86_REG_RSP, stack), (UC_X86_REG_RBP, frame), (UC_X86_REG_RAX, mode),
                                         (UC_X86_REG_RBX, CONTEXT + 0xB0), (UC_X86_REG_R12, PASS), (UC_X86_REG_R14, CONTEXT)),
-                      instruction_limit=1_000_000)
+                      instruction_limit=self.instruction_limit)
         assert self.get(CONTEXT + 0x424, "B") == (1,) and self.observed is not None
         cluster, = self.get(frame - 0x68, "Q")
         assert cluster
         members, stop = self.get(cluster + 8, "2Q")
-        assert stop - members == 8 * len(forced_order)
-        if members:
-            assert self.get(members, f"{len(forced_order)}Q") == forced_order
+        assert members <= stop and (stop - members) % 8 == 0
+        count = (stop - members) // 8
+        self.applied_order = self.get(members, f"{count}Q") if count else ()
+        if forced_order is not None:
+            assert self.applied_order == forced_order
+        else:
+            assert sorted(self.applied_order) == list(range(len(node_addresses)))
         assert {pointer: size for pointer, size in self.allocations.items() if pointer not in (cluster, members)} == baseline
         indices = {name: self.get(ptr + 0x290, "I")[0] for name, ptr in functions.items()}
         placement = FunctionPlacement({name: None if index == INVALID_INDEX else index for name, index in indices.items()},

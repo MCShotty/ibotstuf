@@ -6898,11 +6898,26 @@ and offsets. All 660 writer records matched. Half the replays entered
 through the `hfsort+` compatibility callback.
 [CDSort handoff receipt](../evidence/intel-1.0.10072.1125/cdsort-handoff.json)
 
+## Reconstruction 360 · CDSort solver through native placement
+
+Intel's original solver now runs on the vectors built by its own
+wrapper. Its default configuration sets 16 cache entries, a 2,048-byte
+cache size and a 128-function chain limit. The distance exponent and
+frequency scale both default to 0.25. Each override requires a
+nonzero option occurrence count.
+
+All 70 solver orders matched LLVM 19.1.7 under the same inputs and
+configuration. Intel made 391 merges and passed its actual orders to
+the placement worker, which produced 889 matching writer records.
+The emulator supplied allocation and `pow` as runtime services.
+The restored checkpoint 358 reproduced 355 Intel receipts and eight
+chapter hashes.
+[CDSort layout receipt](../evidence/intel-1.0.10072.1125/cdsort-layout.json) · [LLVM comparison adapter](../tools/cdsort_llvm19_bridge.cpp)
+
 ## Rebuild order
 
-1. **Verify graph-based function ordering modes.** Run the native
-   CDSort solver on the recovered inputs, then follow Pettis–Hansen
-   and random ordering. Recover the explicit user order and
+1. **Verify remaining function ordering modes.** Follow Pettis–Hansen
+   and seeded random ordering. Recover the explicit user order and
    `pad-funcs` handling.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
