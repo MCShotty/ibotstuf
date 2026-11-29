@@ -6399,10 +6399,25 @@ the unrolled rebasing loop, repeated offsets, short unwind trailers and
 32-bit section-end wraparound.
 [Static exception data receipt](../evidence/intel-1.0.10072.1125/static-exception-words.json)
 
+## Reconstruction 330 · Replacement queue page preflight
+
+The original queue consumer claims the busy state and visits entries in
+address order. For each entry, it checks the pages at the start address
+and at the address immediately after the payload. It saves the prior
+protection once per available page. When an endpoint fails, Intel drops
+that entry, frees its payload and records batch failure. Any page saved
+before the failure remains in the page table for cleanup.
+
+Nine native replays covered 42 page-service calls. The consumer kept 30
+entries and removed 18. Tests used synthetic image bytes and simulated
+page services, with execution ending at the native preflight boundary.
+[Queue preflight receipt](../evidence/intel-1.0.10072.1125/thunk-queue-preflight.json)
+
 ## Rebuild order
 
-1. **Verify retained-function preparation.** Close the remaining gaps in
-   how the native writer claims and consumes queued replacements.
+1. **Verify image metadata loading.** Trace the relocation and exception
+   vectors from AGLF into the original writer, then check static output
+   bytes against the native fixups.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
