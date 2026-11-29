@@ -1,0 +1,961 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "lay_out_blocks_and_reencode_branches": {
+      "start_rva": 1398141,
+      "end_rva": 1402269,
+      "sha256": "e54dcc5d795dc6ac2069a8a603c7ffe2bf8195b1740b4369f7fb1efe7d96b095",
+      "instructions": 838
+    },
+    "write_short_branch_fixups": {
+      "start_rva": 1410060,
+      "end_rva": 1410687,
+      "sha256": "604d267abe023af808f646c6f0dc190791687a64b1ea15a32b9b332f6d387fc4",
+      "instructions": 123
+    },
+    "write_wide_branch_fixups": {
+      "start_rva": 1410711,
+      "end_rva": 1411199,
+      "sha256": "2711777e5ca2d3bfd3cc4a09a58397fa19655e7438f422f78150a337d5044b0e",
+      "instructions": 102
+    }
+  },
+  "fixtures": [
+    "native repaired scalar and packed caller graph",
+    "encoded non-branch instruction sizes and original branch conditions",
+    "writer placement with both initial branch forms and two alignments",
+    "native same-fragment branch binding and relocation records"
+  ],
+  "cases": 8,
+  "fixed_branches": 64,
+  "witnesses": [
+    {
+      "taken_exit": false,
+      "alignment": 0,
+      "started_short": false,
+      "offsets": [
+        0,
+        0,
+        58,
+        131,
+        132,
+        140,
+        150,
+        160,
+        209
+      ],
+      "size": 286,
+      "padding": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "changes": [
+        [
+          2,
+          0,
+          1943
+        ],
+        [
+          4,
+          0,
+          1943
+        ],
+        [
+          5,
+          0,
+          1963
+        ],
+        [
+          6,
+          0,
+          1963
+        ],
+        [
+          8,
+          1,
+          1963
+        ]
+      ],
+      "fixups": [
+        {
+          "block": 1,
+          "target": 6,
+          "condition": 6,
+          "short": false,
+          "address": 47,
+          "bytes": "0f8661000000"
+        },
+        {
+          "block": 1,
+          "target": 7,
+          "condition": null,
+          "short": false,
+          "address": 53,
+          "bytes": "e966000000"
+        },
+        {
+          "block": 2,
+          "target": 2,
+          "condition": 5,
+          "short": true,
+          "address": 129,
+          "bytes": "75b7"
+        },
+        {
+          "block": 4,
+          "target": 6,
+          "condition": 5,
+          "short": true,
+          "address": 138,
+          "bytes": "750a"
+        },
+        {
+          "block": 5,
+          "target": 3,
+          "condition": null,
+          "short": true,
+          "address": 148,
+          "bytes": "ebed"
+        },
+        {
+          "block": 6,
+          "target": 2,
+          "condition": null,
+          "short": true,
+          "address": 158,
+          "bytes": "eb9a"
+        },
+        {
+          "block": 8,
+          "target": 4,
+          "condition": 4,
+          "short": false,
+          "address": 278,
+          "bytes": "0f8468ffffff"
+        },
+        {
+          "block": 8,
+          "target": 8,
+          "condition": null,
+          "short": true,
+          "address": 284,
+          "bytes": "ebb3"
+        }
+      ]
+    },
+    {
+      "taken_exit": false,
+      "alignment": 0,
+      "started_short": true,
+      "offsets": [
+        0,
+        0,
+        58,
+        131,
+        132,
+        140,
+        150,
+        160,
+        209
+      ],
+      "size": 286,
+      "padding": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "changes": [
+        [
+          1,
+          0,
+          1945
+        ],
+        [
+          1,
+          1,
+          1965
+        ],
+        [
+          8,
+          0,
+          1945
+        ]
+      ],
+      "fixups": [
+        {
+          "block": 1,
+          "target": 6,
+          "condition": 6,
+          "short": false,
+          "address": 47,
+          "bytes": "0f8661000000"
+        },
+        {
+          "block": 1,
+          "target": 7,
+          "condition": null,
+          "short": false,
+          "address": 53,
+          "bytes": "e966000000"
+        },
+        {
+          "block": 2,
+          "target": 2,
+          "condition": 5,
+          "short": true,
+          "address": 129,
+          "bytes": "75b7"
+        },
+        {
+          "block": 4,
+          "target": 6,
+          "condition": 5,
+          "short": true,
+          "address": 138,
+          "bytes": "750a"
+        },
+        {
+          "block": 5,
+          "target": 3,
+          "condition": null,
+          "short": true,
+          "address": 148,
+          "bytes": "ebed"
+        },
+        {
+          "block": 6,
+          "target": 2,
+          "condition": null,
+          "short": true,
+          "address": 158,
+          "bytes": "eb9a"
+        },
+        {
+          "block": 8,
+          "target": 4,
+          "condition": 4,
+          "short": false,
+          "address": 278,
+          "bytes": "0f8468ffffff"
+        },
+        {
+          "block": 8,
+          "target": 8,
+          "condition": null,
+          "short": true,
+          "address": 284,
+          "bytes": "ebb3"
+        }
+      ]
+    },
+    {
+      "taken_exit": false,
+      "alignment": 64,
+      "started_short": false,
+      "offsets": [
+        0,
+        0,
+        64,
+        192,
+        256,
+        320,
+        384,
+        448,
+        512
+      ],
+      "size": 589,
+      "padding": [
+        0,
+        0,
+        6,
+        55,
+        63,
+        52,
+        51,
+        51,
+        15
+      ],
+      "changes": [
+        [
+          2,
+          0,
+          1943
+        ],
+        [
+          8,
+          1,
+          1963
+        ]
+      ],
+      "fixups": [
+        {
+          "block": 1,
+          "target": 6,
+          "condition": 6,
+          "short": false,
+          "address": 47,
+          "bytes": "0f864b010000"
+        },
+        {
+          "block": 1,
+          "target": 7,
+          "condition": null,
+          "short": false,
+          "address": 53,
+          "bytes": "e986010000"
+        },
+        {
+          "block": 2,
+          "target": 2,
+          "condition": 5,
+          "short": true,
+          "address": 135,
+          "bytes": "75b7"
+        },
+        {
+          "block": 4,
+          "target": 6,
+          "condition": 5,
+          "short": false,
+          "address": 262,
+          "bytes": "0f8574000000"
+        },
+        {
+          "block": 5,
+          "target": 3,
+          "condition": null,
+          "short": false,
+          "address": 328,
+          "bytes": "e973ffffff"
+        },
+        {
+          "block": 6,
+          "target": 2,
+          "condition": null,
+          "short": false,
+          "address": 392,
+          "bytes": "e9b3feffff"
+        },
+        {
+          "block": 8,
+          "target": 4,
+          "condition": 4,
+          "short": false,
+          "address": 581,
+          "bytes": "0f84b5feffff"
+        },
+        {
+          "block": 8,
+          "target": 8,
+          "condition": null,
+          "short": true,
+          "address": 587,
+          "bytes": "ebb3"
+        }
+      ]
+    },
+    {
+      "taken_exit": false,
+      "alignment": 64,
+      "started_short": true,
+      "offsets": [
+        0,
+        0,
+        64,
+        192,
+        256,
+        320,
+        384,
+        448,
+        512
+      ],
+      "size": 589,
+      "padding": [
+        0,
+        0,
+        6,
+        55,
+        63,
+        52,
+        51,
+        51,
+        15
+      ],
+      "changes": [
+        [
+          1,
+          0,
+          1945
+        ],
+        [
+          1,
+          1,
+          1965
+        ],
+        [
+          4,
+          0,
+          1945
+        ],
+        [
+          5,
+          0,
+          1965
+        ],
+        [
+          6,
+          0,
+          1965
+        ],
+        [
+          8,
+          0,
+          1945
+        ]
+      ],
+      "fixups": [
+        {
+          "block": 1,
+          "target": 6,
+          "condition": 6,
+          "short": false,
+          "address": 47,
+          "bytes": "0f864b010000"
+        },
+        {
+          "block": 1,
+          "target": 7,
+          "condition": null,
+          "short": false,
+          "address": 53,
+          "bytes": "e986010000"
+        },
+        {
+          "block": 2,
+          "target": 2,
+          "condition": 5,
+          "short": true,
+          "address": 135,
+          "bytes": "75b7"
+        },
+        {
+          "block": 4,
+          "target": 6,
+          "condition": 5,
+          "short": false,
+          "address": 262,
+          "bytes": "0f8574000000"
+        },
+        {
+          "block": 5,
+          "target": 3,
+          "condition": null,
+          "short": false,
+          "address": 328,
+          "bytes": "e973ffffff"
+        },
+        {
+          "block": 6,
+          "target": 2,
+          "condition": null,
+          "short": false,
+          "address": 392,
+          "bytes": "e9b3feffff"
+        },
+        {
+          "block": 8,
+          "target": 4,
+          "condition": 4,
+          "short": false,
+          "address": 581,
+          "bytes": "0f84b5feffff"
+        },
+        {
+          "block": 8,
+          "target": 8,
+          "condition": null,
+          "short": true,
+          "address": 587,
+          "bytes": "ebb3"
+        }
+      ]
+    },
+    {
+      "taken_exit": true,
+      "alignment": 0,
+      "started_short": false,
+      "offsets": [
+        0,
+        0,
+        58,
+        131,
+        132,
+        140,
+        150,
+        160,
+        209
+      ],
+      "size": 286,
+      "padding": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "changes": [
+        [
+          2,
+          0,
+          1943
+        ],
+        [
+          4,
+          0,
+          1943
+        ],
+        [
+          5,
+          0,
+          1963
+        ],
+        [
+          6,
+          0,
+          1963
+        ],
+        [
+          8,
+          1,
+          1963
+        ]
+      ],
+      "fixups": [
+        {
+          "block": 1,
+          "target": 6,
+          "condition": 6,
+          "short": false,
+          "address": 47,
+          "bytes": "0f8661000000"
+        },
+        {
+          "block": 1,
+          "target": 7,
+          "condition": null,
+          "short": false,
+          "address": 53,
+          "bytes": "e966000000"
+        },
+        {
+          "block": 2,
+          "target": 2,
+          "condition": 5,
+          "short": true,
+          "address": 129,
+          "bytes": "75b7"
+        },
+        {
+          "block": 4,
+          "target": 6,
+          "condition": 5,
+          "short": true,
+          "address": 138,
+          "bytes": "750a"
+        },
+        {
+          "block": 5,
+          "target": 3,
+          "condition": null,
+          "short": true,
+          "address": 148,
+          "bytes": "ebed"
+        },
+        {
+          "block": 6,
+          "target": 2,
+          "condition": null,
+          "short": true,
+          "address": 158,
+          "bytes": "eb9a"
+        },
+        {
+          "block": 8,
+          "target": 4,
+          "condition": 4,
+          "short": false,
+          "address": 278,
+          "bytes": "0f8468ffffff"
+        },
+        {
+          "block": 8,
+          "target": 8,
+          "condition": null,
+          "short": true,
+          "address": 284,
+          "bytes": "ebb3"
+        }
+      ]
+    },
+    {
+      "taken_exit": true,
+      "alignment": 0,
+      "started_short": true,
+      "offsets": [
+        0,
+        0,
+        58,
+        131,
+        132,
+        140,
+        150,
+        160,
+        209
+      ],
+      "size": 286,
+      "padding": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "changes": [
+        [
+          1,
+          0,
+          1945
+        ],
+        [
+          1,
+          1,
+          1965
+        ],
+        [
+          8,
+          0,
+          1945
+        ]
+      ],
+      "fixups": [
+        {
+          "block": 1,
+          "target": 6,
+          "condition": 6,
+          "short": false,
+          "address": 47,
+          "bytes": "0f8661000000"
+        },
+        {
+          "block": 1,
+          "target": 7,
+          "condition": null,
+          "short": false,
+          "address": 53,
+          "bytes": "e966000000"
+        },
+        {
+          "block": 2,
+          "target": 2,
+          "condition": 5,
+          "short": true,
+          "address": 129,
+          "bytes": "75b7"
+        },
+        {
+          "block": 4,
+          "target": 6,
+          "condition": 5,
+          "short": true,
+          "address": 138,
+          "bytes": "750a"
+        },
+        {
+          "block": 5,
+          "target": 3,
+          "condition": null,
+          "short": true,
+          "address": 148,
+          "bytes": "ebed"
+        },
+        {
+          "block": 6,
+          "target": 2,
+          "condition": null,
+          "short": true,
+          "address": 158,
+          "bytes": "eb9a"
+        },
+        {
+          "block": 8,
+          "target": 4,
+          "condition": 4,
+          "short": false,
+          "address": 278,
+          "bytes": "0f8468ffffff"
+        },
+        {
+          "block": 8,
+          "target": 8,
+          "condition": null,
+          "short": true,
+          "address": 284,
+          "bytes": "ebb3"
+        }
+      ]
+    },
+    {
+      "taken_exit": true,
+      "alignment": 64,
+      "started_short": false,
+      "offsets": [
+        0,
+        0,
+        64,
+        192,
+        256,
+        320,
+        384,
+        448,
+        512
+      ],
+      "size": 589,
+      "padding": [
+        0,
+        0,
+        6,
+        55,
+        63,
+        52,
+        51,
+        51,
+        15
+      ],
+      "changes": [
+        [
+          2,
+          0,
+          1943
+        ],
+        [
+          8,
+          1,
+          1963
+        ]
+      ],
+      "fixups": [
+        {
+          "block": 1,
+          "target": 6,
+          "condition": 6,
+          "short": false,
+          "address": 47,
+          "bytes": "0f864b010000"
+        },
+        {
+          "block": 1,
+          "target": 7,
+          "condition": null,
+          "short": false,
+          "address": 53,
+          "bytes": "e986010000"
+        },
+        {
+          "block": 2,
+          "target": 2,
+          "condition": 5,
+          "short": true,
+          "address": 135,
+          "bytes": "75b7"
+        },
+        {
+          "block": 4,
+          "target": 6,
+          "condition": 5,
+          "short": false,
+          "address": 262,
+          "bytes": "0f8574000000"
+        },
+        {
+          "block": 5,
+          "target": 3,
+          "condition": null,
+          "short": false,
+          "address": 328,
+          "bytes": "e973ffffff"
+        },
+        {
+          "block": 6,
+          "target": 2,
+          "condition": null,
+          "short": false,
+          "address": 392,
+          "bytes": "e9b3feffff"
+        },
+        {
+          "block": 8,
+          "target": 4,
+          "condition": 4,
+          "short": false,
+          "address": 581,
+          "bytes": "0f84b5feffff"
+        },
+        {
+          "block": 8,
+          "target": 8,
+          "condition": null,
+          "short": true,
+          "address": 587,
+          "bytes": "ebb3"
+        }
+      ]
+    },
+    {
+      "taken_exit": true,
+      "alignment": 64,
+      "started_short": true,
+      "offsets": [
+        0,
+        0,
+        64,
+        192,
+        256,
+        320,
+        384,
+        448,
+        512
+      ],
+      "size": 589,
+      "padding": [
+        0,
+        0,
+        6,
+        55,
+        63,
+        52,
+        51,
+        51,
+        15
+      ],
+      "changes": [
+        [
+          1,
+          0,
+          1945
+        ],
+        [
+          1,
+          1,
+          1965
+        ],
+        [
+          4,
+          0,
+          1945
+        ],
+        [
+          5,
+          0,
+          1965
+        ],
+        [
+          6,
+          0,
+          1965
+        ],
+        [
+          8,
+          0,
+          1945
+        ]
+      ],
+      "fixups": [
+        {
+          "block": 1,
+          "target": 6,
+          "condition": 6,
+          "short": false,
+          "address": 47,
+          "bytes": "0f864b010000"
+        },
+        {
+          "block": 1,
+          "target": 7,
+          "condition": null,
+          "short": false,
+          "address": 53,
+          "bytes": "e986010000"
+        },
+        {
+          "block": 2,
+          "target": 2,
+          "condition": 5,
+          "short": true,
+          "address": 135,
+          "bytes": "75b7"
+        },
+        {
+          "block": 4,
+          "target": 6,
+          "condition": 5,
+          "short": false,
+          "address": 262,
+          "bytes": "0f8574000000"
+        },
+        {
+          "block": 5,
+          "target": 3,
+          "condition": null,
+          "short": false,
+          "address": 328,
+          "bytes": "e973ffffff"
+        },
+        {
+          "block": 6,
+          "target": 2,
+          "condition": null,
+          "short": false,
+          "address": 392,
+          "bytes": "e9b3feffff"
+        },
+        {
+          "block": 8,
+          "target": 4,
+          "condition": 4,
+          "short": false,
+          "address": 581,
+          "bytes": "0f84b5feffff"
+        },
+        {
+          "block": 8,
+          "target": 8,
+          "condition": null,
+          "short": true,
+          "address": 587,
+          "bytes": "ebb3"
+        }
+      ]
+    }
+  ]
+}

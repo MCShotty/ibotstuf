@@ -109,7 +109,7 @@ class BranchFixupProbe(BranchLayoutProbe):
                 target_address = LAYOUT_BASE + prefix + layout[branch.target][1]
                 self.put(symbol, "QI12xQ", FRAGMENT, 0x1000, target_address)
                 self.run_span(BIND, BOUND, ((UC_X86_REG_R12, descriptor), (UC_X86_REG_R13, relative)))
-                _, field_offset, _, addend = branch_encoding(branch.kind, short)
+                _, field_offset, _, addend = branch_encoding(branch.kind, short, branch.condition)
                 start = LAYOUT_BASE + relative
                 field_address = start + field_offset
                 fixup, = self.get(descriptor, "Q")
@@ -131,7 +131,7 @@ class BranchFixupProbe(BranchLayoutProbe):
         fixed = []
         for descriptor, branch, short, start, target in locations:
             output, length = self.get(descriptor + 0x10, "2Q")
-            data, field, _, addend = branch_encoding(branch.kind, short)
+            data, field, _, addend = branch_encoding(branch.kind, short, branch.condition)
             displacement = pc_relative_displacement(target, start + field, -addend)
             expected = data[:field] + displacement.to_bytes(-addend, "little", signed=True)
             actual = bytes(self.machine.mem_read(output, length))

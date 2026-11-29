@@ -65,6 +65,7 @@ class Branch(NamedTuple):
     kind: int
     target: int
     short: bool
+    condition: int = 4
 
 
 class Block(NamedTuple):
@@ -74,9 +75,9 @@ class Block(NamedTuple):
     optional_alignment: bool = False
 
 
-def branch_encoding(kind, short):
+def branch_encoding(kind, short, condition=4):
     if kind == 0:
-        prefix = b"\x74" if short else b"\x0f\x84"
+        prefix = bytes((0x70 + condition,)) if short else bytes((0x0F, 0x80 + condition))
     else:
         prefix = b"\xeb" if short else b"\xe9"
     width = 1 if short else 4
@@ -159,11 +160,11 @@ class BranchLayoutProbe(FunctionDataEmissionProbe):
         self.put(expr, "B7x2Q", 2, 0, target)
         conditional = branch.kind == 0
         if conditional:
-            self.put(operands + 16, "B7xQ", IMMEDIATE, 4)
+            self.put(operands + 16, "B7xQ", IMMEDIATE, branch.condition)
         arity = 2 if conditional else 1
         opcode = BRANCH_OPCODES[branch.kind][not branch.short]
         self.put(instruction, "IIQQII", opcode, 0, 0, operands, arity, arity)
-        data, field_offset, fixup_kind, displacement_addend = branch_encoding(branch.kind, branch.short)
+        data, field_offset, fixup_kind, displacement_addend = branch_encoding(branch.kind, branch.short, branch.condition)
         self.put(storage, "B3xI3Q", 0, 0, 0, expr, addend)
         self.put(addend, "B15xq", 1, displacement_addend)
         descriptor, fixup, output = self.reserve(0x48), self.reserve(32 * 2), self.reserve(32)
@@ -220,7 +221,7 @@ class BranchLayoutProbe(FunctionDataEmissionProbe):
                 opcode, = self.get(instruction, "I")
                 short = opcode == BRANCH_OPCODES[branch.kind][0]
                 assert opcode == BRANCH_OPCODES[branch.kind][not short]
-                data, field_offset, kind, addend = branch_encoding(branch.kind, short)
+                data, field_offset, kind, addend = branch_encoding(branch.kind, short, branch.condition)
                 assert bytes(self.machine.mem_read(output, length)) == data
                 expression, = self.get(fixup, "Q")
                 right, = self.get(expression + 0x18, "Q")

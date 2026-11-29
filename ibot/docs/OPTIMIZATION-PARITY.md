@@ -4859,10 +4859,26 @@ replays preserve the distinction between the scalar and packed call
 targets.
 [Vectorizer caller layout receipt](../evidence/intel-1.0.10072.1125/vectorizer-caller-layout.json)
 
+## Reconstruction 237 · Native writer placement and branch records
+
+The original writer takes the repaired caller's encoded non-branch
+sizes and its actual `je`, `jne`, `jbe`, and `jmp` conditions. Its block
+placement converges on a 286-byte unaligned body with three long
+branches and a 589-byte aligned body with six. Starting every branch
+short or starting every branch long produces the same final layout
+for each alignment and source branch polarity.
+
+The native branch writer resolves 64 branch references across the
+eight replays and records each relocation. Decoding the fixed bytes
+recovers every original condition and the expected destination block.
+The fixture supplies same-fragment label binding and block sizes.
+[Vectorizer writer layout receipt](../evidence/intel-1.0.10072.1125/vectorizer-writer-layout.json)
+
 ## Rebuild order
 
 1. **Trace vectorized code into emission.** Follow the repaired caller
-   through the original block placement and Windows image writer.
+   and its helper symbols through the original writer's call and
+   RIP-relative relocation paths.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
