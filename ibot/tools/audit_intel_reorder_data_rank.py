@@ -91,7 +91,7 @@ class ReorderDataRankProbe(ReorderDataCountProbe):
         self.put(SECTION_FILTER, "5Q", *(slot - image_base for slot in slots))
 
     def make_sections(self, where):
-        sections = {name: self.reserve(0xE0) for name in ("selected", "equal", "flags", "other")}
+        sections = {name: self.reserve(0x150) for name in ("selected", "equal", "flags", "other")}
         for label, section in sections.items():
             name = b".rdata" if label != "other" else b".data"
             self.machine.mem_write(section + 8, name + b"\0")

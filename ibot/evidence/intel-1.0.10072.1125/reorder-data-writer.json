@@ -1,0 +1,221 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "remap_non_jump_table_relocations": {
+      "start_rva": 3880672,
+      "end_rva": 3881241,
+      "sha256": "4ac1eb95a3201c7258894aa27d50009b13fa45739751381865ed1c3ee06dc874",
+      "instructions": 155
+    },
+    "write_packed_section_and_replace_relocations": {
+      "start_rva": 3881728,
+      "end_rva": 3882588,
+      "sha256": "49c11c9cdc4d65ea5cc0a134a69bf1f6a2f0991c07c49358b6c8a9d594a08387",
+      "instructions": 224
+    },
+    "find_data_at_source_relocation_address": {
+      "start_rva": 3121568,
+      "end_rva": 3121825,
+      "sha256": "67ffca3be345f162577deefeada664975aef492b9bfb8071cbe830b379d25f0c",
+      "instructions": 85
+    },
+    "check_output_offset_and_section": {
+      "start_rva": 8198528,
+      "end_rva": 8198558,
+      "sha256": "f30a48151f8dbae8b7df916c31e3c0cab29970cdfeda05bea0a9e846a22fa858",
+      "instructions": 11
+    },
+    "append_bytes_to_output_string": {
+      "start_rva": 221696,
+      "end_rva": 222130,
+      "sha256": "faa5260e9606f0cf49ecbd6afa22b5b014e22a213ce9f225a0155f8226f144e6",
+      "instructions": 129
+    },
+    "destroy_original_relocation_subtree": {
+      "start_rva": 1308432,
+      "end_rva": 1308515,
+      "sha256": "5bb0ef08d2da77569814ac1eb13cca2d0bbf10baf74e818b2770a023f2fb80b6",
+      "instructions": 28
+    }
+  },
+  "fixtures": [
+    "native count-ranked placement and source bytes",
+    "input relocation records that each belong to a source object",
+    "runtime memory allocation and byte movement"
+  ],
+  "empty_output_relocation_tree_exercised": false,
+  "comparison": {
+    "cases": 72,
+    "section_bytes": 1896,
+    "relocation_records": 480,
+    "witnesses": [
+      {
+        "inplace": 0,
+        "placed": [
+          [
+            "skip_me",
+            0
+          ],
+          [
+            "large",
+            16
+          ],
+          [
+            "small",
+            32
+          ],
+          [
+            "tail",
+            64
+          ]
+        ],
+        "contents": "20a326a92caf3200000000000000000030b336b93cbf22a528ab2e911400000040c346c94c00000000000000000000000000000000000000000000000000000050d356d95cdf42c548",
+        "relocations": [
+          [
+            3,
+            11255810,
+            3,
+            24610,
+            268435455
+          ],
+          [
+            16,
+            11255811,
+            4,
+            24627,
+            268435454
+          ],
+          [
+            17,
+            11255812,
+            5,
+            24644,
+            268435453
+          ],
+          [
+            17,
+            11255813,
+            6,
+            24661,
+            268435452
+          ],
+          [
+            26,
+            11255815,
+            1,
+            24695,
+            268435450
+          ],
+          [
+            35,
+            11255816,
+            2,
+            24712,
+            268435449
+          ],
+          [
+            68,
+            11255817,
+            3,
+            24729,
+            268435448
+          ]
+        ]
+      },
+      {
+        "inplace": 1,
+        "placed": [
+          [
+            "skip_me",
+            0
+          ],
+          [
+            "large",
+            16
+          ],
+          [
+            "small",
+            32
+          ],
+          [
+            "tail",
+            64
+          ]
+        ],
+        "contents": "20a326a92caf3200000000000000000030b336b93cbf22a528ab2e911400000040c346c94c00000000000000000000000000000000000000000000000000000050d356d95cdf42c548",
+        "relocations": [
+          [
+            1,
+            11255808,
+            1,
+            24576,
+            268435457
+          ],
+          [
+            3,
+            11255810,
+            3,
+            24610,
+            268435455
+          ],
+          [
+            16,
+            11255811,
+            4,
+            24627,
+            268435454
+          ],
+          [
+            17,
+            11255812,
+            5,
+            24644,
+            268435453
+          ],
+          [
+            17,
+            11255813,
+            6,
+            24661,
+            268435452
+          ],
+          [
+            26,
+            11255815,
+            1,
+            24695,
+            268435450
+          ],
+          [
+            35,
+            11255816,
+            2,
+            24712,
+            268435449
+          ],
+          [
+            68,
+            11255817,
+            3,
+            24729,
+            268435448
+          ],
+          [
+            258,
+            11255809,
+            2,
+            24593,
+            268435456
+          ],
+          [
+            2049,
+            11255818,
+            4,
+            24746,
+            268435447
+          ]
+        ]
+      }
+    ]
+  }
+}

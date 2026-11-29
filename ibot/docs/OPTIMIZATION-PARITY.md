@@ -5175,10 +5175,27 @@ in-place flag. The original subobject query returns an empty range for
 the tested movable root even with contained objects in the source index.
 [Data placement receipt](../evidence/intel-1.0.10072.1125/reorder-data-placement.json)
 
+## Reconstruction 256 · Packed data bytes and relocation offsets
+
+Intel's section writer copies each selected object's source bytes to
+the assigned output offset and fills alignment gaps with zeroes. It
+resolves each source relocation to its atomic owner, adjusts the offset
+by that owner's movement, and copies the rest of the relocation record.
+Relocations inside an ordinary child follow the moved root. The native
+filter drops jump-table relocations. Split-mode relocation output keeps
+only moved objects, and the in-place flag also admits stationary objects.
+
+All 72 native writer replays matched, covering 1,896 section bytes and
+480 relocation records. Tests include repeated relocation offsets and
+both modes. They begin at the count-ranking and placement workers and
+use supplied section bytes and relocation records. The branch that
+synthesizes a record for an empty output relocation tree remains open.
+[Data section writer receipt](../evidence/intel-1.0.10072.1125/reorder-data-writer.json)
+
 ## Rebuild order
 
-1. **Recover remaining dispatcher behavior.** Replay the section writer,
-   relocation handling, and data movement restrictions in the driver.
+1. **Recover remaining dispatcher behavior.** Check the empty relocation
+   path and the data-ordering driver's restrictions and section handoff.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

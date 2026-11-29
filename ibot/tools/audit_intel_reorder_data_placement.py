@@ -93,7 +93,7 @@ class ReorderDataPlacementProbe(ReorderDataRankProbe):
             self.put(address + 16, "2Q", len(name), 15)
         self.put(option, "2Q", data, data + 32 * len(names))
 
-    def place(self, alignments, max_symbols, max_bytes, allow, skip, inplace):
+    def prepare_placement(self, alignments, max_symbols, max_bytes, allow, skip, inplace):
         context, state, result, section, objects = self.prepare_rank(ITEMS, SECTION_BASE)
         for name, offset in (("child", 1), ("jump", 5)):
             root, = self.get(objects["large"] + 0x30, "Q")
@@ -114,7 +114,10 @@ class ReorderDataPlacementProbe(ReorderDataRankProbe):
         self.put(MAX_SYMBOLS, "I", max_symbols)
         self.put(MAX_BYTES, "I", max_bytes)
         self.put(INPLACE, "B", inplace)
-        self.put(self.stack_pointer + 0x28, "Q", start + 16 * hot_count)
+        return context, state, section, hot_section, objects, start, start + 16 * hot_count
+
+    def reach_writer(self, context, state, hot_section, start, end, inplace):
+        self.put(self.stack_pointer + 0x28, "Q", end)
         self.machine.reg_write(UC_X86_REG_RSP, self.stack_pointer)
         for register, value in ((UC_X86_REG_RCX, state), (UC_X86_REG_RDX, context),
                                 (UC_X86_REG_R8, hot_section), (UC_X86_REG_R9, start)):
@@ -123,6 +126,8 @@ class ReorderDataPlacementProbe(ReorderDataRankProbe):
         self.machine.emu_start(PLACE, WRITE_SECTION, count=350_000)
         assert self.machine.reg_read(UC_X86_REG_RIP) == WRITE_SECTION
         assert self.machine.reg_read(UC_X86_REG_RCX) == hot_section and self.machine.reg_read(UC_X86_REG_R8) == inplace
+
+    def read_placement(self, section, hot_section, objects):
         key_to_name = {pointer: name for name, pointer in objects.items()}
         begin, end, capacity = self.get(self.machine.reg_read(UC_X86_REG_RDX), "3Q")
         assert begin <= end <= capacity and (end - begin) % 8 == 0
@@ -138,6 +143,13 @@ class ReorderDataPlacementProbe(ReorderDataRankProbe):
             offsets.append((name, offset))
         counts = self.machine.reg_read(UC_X86_REG_RBX), self.machine.reg_read(UC_X86_REG_R14)
         return offsets, counts, self.machine.reg_read(UC_X86_REG_R13)
+
+    def place(self, alignments, max_symbols, max_bytes, allow, skip, inplace):
+        context, state, section, hot_section, objects, start, end = self.prepare_placement(
+            alignments, max_symbols, max_bytes, allow, skip, inplace,
+        )
+        self.reach_writer(context, state, hot_section, start, end, inplace)
+        return self.read_placement(section, hot_section, objects)
 
 
 def expected_placement(alignments, max_symbols, max_bytes, allow, skip):
