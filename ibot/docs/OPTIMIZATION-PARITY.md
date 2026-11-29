@@ -6726,10 +6726,25 @@ The harness now allocates its trees by record count. The preceding
 layout, relocation and execution receipts reproduced byte for byte.
 [Default block ordering receipt](../evidence/intel-1.0.10072.1125/default-block-order.json)
 
+## Reconstruction 350 · Preserving original block alignment
+
+With `preserve-blocks-alignment` enabled, the original decoder derives
+alignment at two block creation sites. The existing-label path checks
+whether the previous decoded instruction terminates control flow. The
+new-label path checks whether it is a NOP. Both use the lowest set bit
+of the block's original offset, capped at 32 bytes. Offset zero stores
+zero. The constructor starts the padding budget at zero.
+
+The two creation paths matched in 1,040 replays. The Aligner retained
+the resulting requests in 21 writer comparisons. The fragment emitter
+and byte writer agreed on the padding gaps, totaling 123 bytes.
+[Preserved block alignment receipt](../evidence/intel-1.0.10072.1125/preserved-block-alignment.json)
+
 ## Rebuild order
 
-1. **Verify preserved block alignment.** Follow the original
-   disassembler's alignment decisions into the optional preserve mode.
+1. **Verify alternate block ordering modes.** Follow the reverse,
+   normal, branch predictor, cache and shuffle options through their
+   native workers.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
