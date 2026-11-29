@@ -6291,10 +6291,25 @@ address already present. The cases exercised a jump without a successor,
 a conditional branch, a trap, and trailing pseudo instructions.
 [Incomplete-function filter receipt](../evidence/intel-1.0.10072.1125/incomplete-function-filter.json)
 
+## Reconstruction 323 · Debug bounds on function ordinals
+
+Intel applies `DebugNoOptimizeFuncBefore` and `DebugNoOptimizeFuncAfter`
+to the surviving function index in ascending original-address order.
+The ordinals start at zero. Both configured bounds are inclusive and
+`0xFFFFFFFF` disables the corresponding bound. Comparisons use unsigned
+32-bit values. Intel destroys the original decoded records and erases
+their index entries when the ordinal falls outside the interval.
+
+The replay ran the original frequency filter first. The ordinal filter
+then considered 120 retained functions across 30 runs, removed 65 and
+freed 1,950 owned allocations. Checks included a single-ordinal interval,
+reversed bounds, sparse input and the empty index.
+[Debug function range receipt](../evidence/intel-1.0.10072.1125/debug-function-range.json)
+
 ## Rebuild order
 
 1. **Verify retained-function preparation.** Follow incomplete-function
-   selection through removal and check the remaining function-range settings.
+   selection through removal from the decoded and translated indexes.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
