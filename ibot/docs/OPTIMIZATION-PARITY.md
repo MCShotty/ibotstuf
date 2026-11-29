@@ -5029,10 +5029,26 @@ internal assertion before it redirects the entry. The replay supplies
 the decoded loop, Windows target metadata, and temporary symbols.
 [Compare-exchange rewrite receipt](../evidence/intel-1.0.10072.1125/peek-cmpxchg-rewrite.json)
 
+## Reconstruction 247 · Rewrite after a separate accumulator comparison
+
+When a later comparison supplies the branch flags, Intel checks that it
+compares the accumulator's full register with an immediate. It looks up
+the accumulator at that instruction and checks that its known value
+matches the immediate. The branch must also assign the equality outcome
+to the loop exit.
+
+Both 64-bit fixtures with `CMP RAX,0` reached the rewrite worker, which
+preserved that comparison in the locked retry block. The replays matched
+the rejection paths for an unknown value, an unequal immediate, the
+opposite exit condition, and a different register. The 32-bit forms
+using EAX stop at the full-register check because RAX is its wider
+alias. All 20 cases use facts produced by Intel's own analysis.
+[Alternate compare-exchange rewrite receipt](../evidence/intel-1.0.10072.1125/peek-cmpxchg-alternate.json)
+
 ## Rebuild order
 
 1. **Recover remaining dispatcher behavior.** Verify the generated
-   compare-exchange encodings and the alternate comparison path, then
+   compare-exchange encodings and the peek-and-retry paths, then
    trace address-map and data-ordering passes to the writer.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and

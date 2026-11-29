@@ -130,15 +130,18 @@ class PeekCmpxchgRewriteProbe(NativeInlineBlocks, PeekCmpxchgBranchProbe):
                               predecessors=predecessors, edges=tuple(zip(successors, profiles, strict=True))))
         return graph
 
-    def rewrite(self, body, inside_second, known):
-        plan = self.select(body, inside_second)
-        assert plan and plan["site"] == (2 if known else 1)
+    def invoke_rewrite(self):
         self.prepare_writer_state()
         self.put(CALL_STACK, "Q", RETURN)
         self.machine.reg_write(UC_X86_REG_RSP, CALL_STACK)
         self.machine.ctl_flush_tb()
         self.machine.emu_start(ENTRY, RETURN, count=500_000)
-        stop = self.machine.reg_read(UC_X86_REG_RIP)
+        return self.machine.reg_read(UC_X86_REG_RIP)
+
+    def rewrite(self, body, inside_second, known):
+        plan = self.select(body, inside_second)
+        assert plan and plan["site"] == (2 if known else 1)
+        stop = self.invoke_rewrite()
         assert stop == (RETURN if known else ASSERTION) and not self.locked
         if not known:
             assert self.pointers(self.blocks[0], 0x28) == (self.blocks[1],)
@@ -147,7 +150,7 @@ class PeekCmpxchgRewriteProbe(NativeInlineBlocks, PeekCmpxchgBranchProbe):
         return self.describe()
 
 
-def check_graph(graph, width, inside_second, zero, lock, exchange):
+def check_graph(graph, width, inside_second, zero, lock, exchange, extra=()):
     expected_profiles = ((10, 3), (11, 4))
     rotated = expected_profiles[::-1] if inside_second else expected_profiles
     retry_successors = (2, 3) if inside_second else (3, 2)
@@ -157,14 +160,14 @@ def check_graph(graph, width, inside_second, zero, lock, exchange):
                                                tuple(zip((3, 4), rotated)), tuple(zip(retry_successors, expected_profiles))]
     target = ((SYMBOL, 1), (IMMEDIATE, 5))
     assert graph[0]["code"] == [("JMP_1", 0, 0, ((SYMBOL, 3),))]
-    assert graph[1]["code"] == [zero, lock, exchange, ("JCC_1", 0, 0x1020, target)]
+    assert graph[1]["code"] == [zero, lock, exchange, *extra, ("JCC_1", 0, 0x1020, target)]
     assert graph[2]["code"] == []
     compare_name = "CMP32mi" if width == 32 else "CMP64mi32"
     compare = (compare_name, 0, 0, (*exchange.operands[:5], (IMMEDIATE, 0)))
     assert graph[3]["code"] == [zero, compare, ("JCC_1", 0, 0, ((SYMBOL, 3), (IMMEDIATE, 5)))]
     first, second = retry_successors
     condition = 4 if inside_second else 5
-    assert graph[4]["code"] == [lock, exchange, ("JCC_1", 0, 0x1020, ((SYMBOL, first), (IMMEDIATE, condition))),
+    assert graph[4]["code"] == [lock, exchange, *extra, ("JCC_1", 0, 0x1020, ((SYMBOL, first), (IMMEDIATE, condition))),
                                 ("JMP_1", 0, 0, ((SYMBOL, second),))]
 
 
