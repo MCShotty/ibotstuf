@@ -5236,10 +5236,25 @@ All 480 native replays matched, with an empty function map and both
 preallocated and growing option lists.
 [Data section selection receipt](../evidence/intel-1.0.10072.1125/reorder-data-sections.json)
 
+## Reconstruction 260 · Driver handoff to data placement
+
+The driver runs the movement scan before selecting `count` or `funcs`
+ranking. The split path registers `.rdata.hot`, gives it the output name
+`.rdata`, and assigns `.bolt.org.rdata` as the original section's output
+name. It passes the hot prefix to placement. The native constructor
+copies the original source location and section attributes.
+
+An in-place request with an immovable object takes the split path. When
+every object is movable, Intel logs its in-place warning and still hands
+the original section and the entire ranked list to placement, including
+the zero-weight suffix. All 96 replays matched. This checkpoint ends at
+the placement call with real ranked rows, names, and section descriptors.
+[Data placement handoff receipt](../evidence/intel-1.0.10072.1125/reorder-data-handoff.json)
+
 ## Rebuild order
 
-1. **Recover remaining dispatcher behavior.** Follow selected sections
-   through the original driver's ranking and section handoff.
+1. **Recover remaining dispatcher behavior.** Run the data-ordering
+   driver through placement, section emission, and final return.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
