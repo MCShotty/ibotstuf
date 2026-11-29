@@ -56,9 +56,42 @@ def observe(path, image):
                                   "decoded function records, warning stream and runtime allocation"])
 
 
-class CDSortHandoffProbe(FunctionOrderOptionsProbe):
+class GraphFunctionOrderProbe(FunctionOrderOptionsProbe):
     instruction_limit = 1_000_000
 
+    def place_graph(self, rows, node_addresses, requested_mode):
+        self.node_count, self.observed = len(node_addresses), None
+        functions = self.seed_functions(rows)
+        self.machine.mem_write(PASS + 0x10, bytes(self.machine.mem_read(CALL_GRAPH, 0x98)))
+        self.put(PASS + 0xA8, "Q", FUNCTION_POINTERS)
+        if node_addresses:
+            self.put(FUNCTION_POINTERS, f"{len(node_addresses)}Q", *(functions[address] for address in node_addresses))
+        self.put(CONTEXT + 0x424, "B", 0)
+        mode, _ = self.normalize_mode(requested_mode)
+        stack = SP - 0x1400
+        frame = stack + 0x100
+        self.put(frame + 0x30, "Q", PASS)
+        self.put(frame - 0x70, "Q", CONTEXT)
+        baseline = self.allocations.copy()
+        self.run_span(DISPATCH, APPLIED, ((UC_X86_REG_RSP, stack), (UC_X86_REG_RBP, frame), (UC_X86_REG_RAX, mode),
+                                        (UC_X86_REG_RBX, CONTEXT + 0xB0), (UC_X86_REG_R12, PASS), (UC_X86_REG_R14, CONTEXT)),
+                      instruction_limit=self.instruction_limit)
+        assert self.get(CONTEXT + 0x424, "B") == (1,) and self.observed is not None
+        output = frame - 0x68
+        storage = {self.get(output, "Q")[0]}
+        clusters = []
+        for cluster in self.rows(output, 0x40):
+            storage.add(self.get(cluster + 8, "Q")[0])
+            samples, size, density, frozen = self.get(cluster + 0x20, "QI4xdB")
+            clusters.append(FunctionCluster(self.ordinals(cluster + 8), samples, size, density, bool(frozen)))
+        assert {pointer: size for pointer, size in self.allocations.items() if pointer not in storage} == baseline
+        indices = {name: self.get(ptr + 0x290, "I")[0] for name, ptr in functions.items()}
+        placement = FunctionPlacement({name: None if index == INVALID_INDEX else index for name, index in indices.items()},
+                                      *self.observed)
+        return functions, placement, tuple(clusters)
+
+
+class CDSortHandoffProbe(GraphFunctionOrderProbe):
     def __init__(self, image):
         super().__init__(image)
         map_ranges(self.machine, image, (*RANGES.values(), *SUPPORT, (SOLVER, SOLVER + 1)),
@@ -94,38 +127,12 @@ class CDSortHandoffProbe(FunctionOrderOptionsProbe):
 
     def project_and_place(self, rows, node_addresses, forced_order, requested_mode):
         self.order, self.solver_input = forced_order, None
-        self.node_count, self.observed = len(node_addresses), None
-        functions = self.seed_functions(rows)
-        self.machine.mem_write(PASS + 0x10, bytes(self.machine.mem_read(CALL_GRAPH, 0x98)))
-        self.put(PASS + 0xA8, "Q", FUNCTION_POINTERS)
-        if node_addresses:
-            self.put(FUNCTION_POINTERS, f"{len(node_addresses)}Q", *(functions[address] for address in node_addresses))
-        self.put(CONTEXT + 0x424, "B", 0)
-        mode, _ = self.normalize_mode(requested_mode)
-        assert mode == CDSORT_MODE
-        stack = SP - 0x1400
-        frame = stack + 0x100
-        self.put(frame + 0x30, "Q", PASS)
-        self.put(frame - 0x70, "Q", CONTEXT)
-        baseline = self.allocations.copy()
-        self.run_span(DISPATCH, APPLIED, ((UC_X86_REG_RSP, stack), (UC_X86_REG_RBP, frame), (UC_X86_REG_RAX, mode),
-                                        (UC_X86_REG_RBX, CONTEXT + 0xB0), (UC_X86_REG_R12, PASS), (UC_X86_REG_R14, CONTEXT)),
-                      instruction_limit=self.instruction_limit)
-        assert self.get(CONTEXT + 0x424, "B") == (1,) and self.observed is not None
-        cluster, = self.get(frame - 0x68, "Q")
-        assert cluster
-        members, stop = self.get(cluster + 8, "2Q")
-        assert members <= stop and (stop - members) % 8 == 0
-        count = (stop - members) // 8
-        self.applied_order = self.get(members, f"{count}Q") if count else ()
+        functions, placement, (cluster,) = self.place_graph(rows, node_addresses, requested_mode)
+        self.applied_order = cluster.functions
         if forced_order is not None:
             assert self.applied_order == forced_order
         else:
             assert sorted(self.applied_order) == list(range(len(node_addresses)))
-        assert {pointer: size for pointer, size in self.allocations.items() if pointer not in (cluster, members)} == baseline
-        indices = {name: self.get(ptr + 0x290, "I")[0] for name, ptr in functions.items()}
-        placement = FunctionPlacement({name: None if index == INVALID_INDEX else index for name, index in indices.items()},
-                                      *self.observed)
         return functions, placement
 
 

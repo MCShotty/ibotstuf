@@ -76,10 +76,11 @@ class FunctionOrderOptionsProbe(FunctionEmissionOrderProbe):
     def __init__(self, image):
         super().__init__(image)
         self.image = image
-        map_ranges(self.machine, image, (*RANGES.values(), *SUPPORT, (STREAM, STREAM + 1)),
+        map_ranges(self.machine, image, (*RANGES.values(), *SUPPORT, (STREAM, STREAM + 1),
+                                         (FUNCTION_DISPATCH, FUNCTION_DISPATCH + 32)),
                    UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
-        map_ranges(self.machine, image, ((FUNCTION_DISPATCH, FUNCTION_DISPATCH + 32),
-                                         *((start, start + size) for start, size in WARNING)), UC_PROT_READ, reuse_pages=True)
+        map_ranges(self.machine, image, tuple((start, start + size) for start, size in WARNING),
+                   UC_PROT_READ, reuse_pages=True)
         self.machine.mem_map(EVENT, 0x1000, UC_PROT_READ | UC_PROT_WRITE | UC_PROT_EXEC)
         self.machine.mem_map(PAD_OPTIONS & -0x1000, 0x1000, UC_PROT_READ | UC_PROT_WRITE)
         self.put(FUNCTION_OPTION, "Q", OPTION)

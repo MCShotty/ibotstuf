@@ -1,0 +1,381 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "default_random_seed": {
+      "start_rva": 2301163,
+      "end_rva": 2301173,
+      "sha256": "158718b901d0a4ae9ac06314ca5ebb92894e15513aab46887a16ef7fdc187f93",
+      "instructions": 1
+    },
+    "dispatch_seed_and_random_function_worker": {
+      "start_rva": 3681614,
+      "end_rva": 3681647,
+      "sha256": "cad22a8ff19da63d8cfaf2bc4752f53cd738d24c7ffd3fb2262789bfdf75b824",
+      "instructions": 6
+    },
+    "handoff_function_clusters_to_assignment": {
+      "start_rva": 3680050,
+      "end_rva": 3680079,
+      "sha256": "9ff0fd878e2f66380dba5255c249dd433b4f23d9975fac81c568a8b03a87bd1d",
+      "instructions": 6
+    },
+    "build_and_randomly_merge_sampled_clusters": {
+      "start_rva": 8806464,
+      "end_rva": 8807563,
+      "sha256": "abfdbabd686e94ea945b15bd97e915f33a959ee062c957fb9edb592704952404",
+      "instructions": 281
+    },
+    "seed_and_advance_crt_random_state": {
+      "start_rva": 24163720,
+      "end_rva": 24163785,
+      "sha256": "d9829e4a4403dda14d6faa0fba86c89341974cf641502a857440cc28091c5954",
+      "instructions": 20
+    }
+  },
+  "seed_default": 42,
+  "max_cluster_size": 1048576,
+  "support_sha256": {
+    "0x384ad0": "0a8222e040e3b735efd93f6e3c7a20296b0571d6748a22808ecafc101acb7502"
+  },
+  "components": [
+    "function-order-options.json",
+    "hfsort-graph.json",
+    "function-emission-order.json"
+  ],
+  "synthetic_inputs": [
+    "function sizes and sampled counts",
+    "thread-local CRT state lookup",
+    "runtime allocation"
+  ],
+  "comparison": {
+    "totals": {
+      "graphs": 80,
+      "included_nodes": 1030,
+      "omitted_zero_counts": 110,
+      "draws": 778,
+      "emitted_records": 1460,
+      "output_clusters": 252,
+      "clusters_at_limit": 30
+    },
+    "result_sha256": "948e9ce884c98f77aea429b97f930cb8185afc144d017c4e85ac57a62623b101",
+    "examples": [
+      {
+        "seed": 0,
+        "initial_rank": [
+          1,
+          21,
+          17,
+          5,
+          13,
+          7,
+          2,
+          3,
+          18,
+          15,
+          12,
+          4,
+          8,
+          6,
+          11,
+          0,
+          9,
+          22,
+          10,
+          14,
+          19
+        ],
+        "clusters": [
+          [
+            1,
+            14,
+            2,
+            18
+          ],
+          [
+            21,
+            15,
+            12,
+            13,
+            5
+          ],
+          [
+            17,
+            7,
+            3,
+            4
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            9,
+            19
+          ],
+          [
+            22,
+            10
+          ]
+        ]
+      },
+      {
+        "seed": 1,
+        "initial_rank": [
+          1,
+          21,
+          17,
+          5,
+          13,
+          7,
+          2,
+          3,
+          18,
+          15,
+          12,
+          4,
+          8,
+          6,
+          11,
+          0,
+          9,
+          22,
+          10,
+          14,
+          19
+        ],
+        "clusters": [
+          [
+            1,
+            17,
+            19,
+            7,
+            5
+          ],
+          [
+            21,
+            14,
+            3,
+            13
+          ],
+          [
+            2,
+            10,
+            12
+          ],
+          [
+            18,
+            15,
+            8
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            11,
+            9
+          ],
+          [
+            0,
+            22
+          ]
+        ]
+      },
+      {
+        "seed": 42,
+        "initial_rank": [
+          1,
+          21,
+          17,
+          5,
+          13,
+          7,
+          2,
+          3,
+          18,
+          15,
+          12,
+          4,
+          8,
+          6,
+          11,
+          0,
+          9,
+          22,
+          10,
+          14,
+          19
+        ],
+        "clusters": [
+          [
+            1,
+            9,
+            17,
+            15,
+            21
+          ],
+          [
+            5,
+            3,
+            19
+          ],
+          [
+            13,
+            7,
+            14
+          ],
+          [
+            2,
+            11,
+            0
+          ],
+          [
+            18,
+            6,
+            12
+          ],
+          [
+            4,
+            22
+          ],
+          [
+            8,
+            10
+          ]
+        ]
+      },
+      {
+        "seed": 84619,
+        "initial_rank": [
+          1,
+          21,
+          17,
+          5,
+          13,
+          7,
+          2,
+          3,
+          18,
+          15,
+          12,
+          4,
+          8,
+          6,
+          11,
+          0,
+          9,
+          22,
+          10,
+          14,
+          19
+        ],
+        "clusters": [
+          [
+            1,
+            7,
+            3,
+            18,
+            5,
+            21
+          ],
+          [
+            17,
+            15,
+            2,
+            13
+          ],
+          [
+            12,
+            22
+          ],
+          [
+            4,
+            9
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            6,
+            11
+          ],
+          [
+            0,
+            14
+          ],
+          [
+            19
+          ]
+        ]
+      },
+      {
+        "seed": 4294967295,
+        "initial_rank": [
+          1,
+          21,
+          17,
+          5,
+          13,
+          7,
+          2,
+          3,
+          18,
+          15,
+          12,
+          4,
+          8,
+          6,
+          11,
+          0,
+          9,
+          22,
+          10,
+          14,
+          19
+        ],
+        "clusters": [
+          [
+            1,
+            9,
+            7,
+            2,
+            5
+          ],
+          [
+            21,
+            18,
+            3,
+            12
+          ],
+          [
+            17,
+            8,
+            22
+          ],
+          [
+            13,
+            15,
+            11
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            6,
+            19
+          ],
+          [
+            10,
+            14
+          ]
+        ]
+      }
+    ]
+  }
+}

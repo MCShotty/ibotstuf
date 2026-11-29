@@ -6914,10 +6914,27 @@ The restored checkpoint 358 reproduced 355 Intel receipts and eight
 chapter hashes.
 [CDSort layout receipt](../evidence/intel-1.0.10072.1125/cdsort-layout.json) · [LLVM comparison adapter](../tools/cdsort_llvm19_bridge.cpp)
 
+## Reconstruction 361 · Seeded random function clustering
+
+The original `random` worker starts with functions that have nonzero
+sample counts and sorts their clusters by size. It scans the following
+clusters until the combined size would exceed 1 MiB. It chooses a
+partner from that prefix using the CRT random draw modulo the candidate
+count, appends the partner's members and repeats at the same position.
+The function-order dispatcher seeds the CRT from the shared option,
+which defaults to 42.
+
+Across 80 call graphs, the original CRT recurrence reproduced all 778
+draws and merge choices. The replay checked 30 clusters at exactly the
+size limit and all 1,460 writer records following native index
+assignment. Call graph controls supplied the same function counts with
+and without arcs.
+[Random function ordering receipt](../evidence/intel-1.0.10072.1125/random-function-order.json)
+
 ## Rebuild order
 
 1. **Verify remaining function ordering modes.** Follow Pettis–Hansen
-   and seeded random ordering. Recover the explicit user order and
+   through cluster assignment. Recover the explicit user order and
    `pad-funcs` handling.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and

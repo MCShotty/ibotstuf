@@ -229,6 +229,13 @@ class HFSortLayout(NamedTuple):
     clusters: tuple[FunctionCluster, ...]
 
 
+class RandomFunctionLayout(NamedTuple):
+    initial_order: tuple[int, ...]
+    selections: tuple[tuple[int, int, int], ...]
+    state: int
+    clusters: tuple[FunctionCluster, ...]
+
+
 def _density(samples: int | float, size: int) -> float:
     return float(samples) / size if size else (math.inf if samples else math.nan)
 
@@ -243,6 +250,35 @@ class _FunctionCluster:
     @property
     def density(self) -> float:
         return _density(self.samples, self.size)
+
+
+def random_function_clusters(graph: CallGraph, seed: int) -> RandomFunctionLayout:
+    """Group sampled functions using the native size limit and CRT random draws."""
+    clusters = [_FunctionCluster([index], node.samples, node.size, False)
+                for index, node in enumerate(graph.nodes) if node.samples]
+    _sort_hfsort_rows(clusters, lambda first, second: first.size < second.size)
+    initial_order = tuple(cluster.functions[0] for cluster in clusters)
+    state, first = seed & 0xFFFFFFFF, 0
+    selections = []
+    while first < len(clusters):
+        cluster = clusters[first]
+        end = first + 1
+        while end < len(clusters) and ((cluster.size + clusters[end].size) & 0xFFFFFFFF) <= MAX_CLUSTER_SIZE:
+            end += 1
+        if end == first + 1:
+            first += 1
+            continue
+        state = (state * 0x343FD + 0x269EC3) & 0xFFFFFFFF
+        sample = (state >> 16) & 0x7FFF
+        second = first + 1 + sample % (end - first - 1)
+        selections.append((first, second, sample))
+        absorbed = clusters.pop(second)
+        cluster.functions.extend(absorbed.functions)
+        cluster.samples = (cluster.samples + absorbed.samples) & UNKNOWN_COUNT
+        cluster.size = (cluster.size + absorbed.size) & 0xFFFFFFFF
+    output = tuple(FunctionCluster(tuple(cluster.functions), cluster.samples, cluster.size, cluster.density, cluster.frozen)
+                   for cluster in clusters)
+    return RandomFunctionLayout(initial_order, tuple(selections), state, output)
 
 
 def hfsort_layout(graph: CallGraph) -> HFSortLayout:
