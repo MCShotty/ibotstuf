@@ -57,7 +57,7 @@ class CountInitializationProbe(AlternateEdgeProbe):
                    reuse_pages=True)
         map_ranges(self.machine, image, ((ONE, ONE + 4),), UC_PROT_READ, reuse_pages=True)
         self.machine.mem_map(ENTRY_FLOOR & -0x1000, 0x1000, UC_PROT_READ | UC_PROT_WRITE)
-        self.machine.hook_add(UC_HOOK_CODE, self.finish, begin=stop_site, end=stop_site)
+        self.finish_hook = self.machine.hook_add(UC_HOOK_CODE, self.finish, begin=stop_site, end=stop_site)
 
     def finish(self, vm, address, size, data):
         vm.emu_stop()

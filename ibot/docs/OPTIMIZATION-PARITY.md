@@ -5851,6 +5851,22 @@ jumps and identify terminators. The fixture supplies decoded CFGs
 and uses the ordinary terminator option path.
 [Branch and return cleanup receipt](../evidence/intel-1.0.10072.1125/profile-branch-cleanup.json)
 
+## Reconstruction 296 · Connected profile finalizer
+
+All three original finalizer workers now execute together in the
+replay. The tail outliner changes the CFG and transfers profile
+weights. The count worker processes that resulting graph. The cleanup
+worker removes redundant conditionals and inserts a return before
+the final offset scan chooses which offsets to retain.
+
+All 96 graphs matched after 288 original phase calls. Cases include
+outlining with and without a fall-through, invalid profile quality,
+missing and zero tail counts, and both values of `keep-offset`. The
+fixtures supply the decoded graph, attached tail profile and assembler
+services. Native instructions perform all graph and profile changes
+on this path.
+[Connected profile finalizer receipt](../evidence/intel-1.0.10072.1125/profile-finalizer-pipeline.json)
+
 ## Rebuild order
 
 1. **Verify graph profile inputs.** Trace the selected frequency and
