@@ -39,7 +39,7 @@ def observe(dll, image):
 class ThunkLayoutProbe(ThunkRegistryProbe):
     code_ranges = {**ThunkRegistryProbe.code_ranges, **RANGES}
 
-    def bind_extents(self, native, index, rows, layout_base, translated_base):
+    def prepare_layout(self, native, index, rvas, layout_base, translated_base):
         self.cursor, self.allocations = HEAP, {}
         writer, controller = self.reserve(0x78), self.reserve(0x2C0)
         head = self.reserve((len(index) + 1) * 0x30)
@@ -47,14 +47,31 @@ class ThunkLayoutProbe(ThunkRegistryProbe):
         records = self.reserve(len(native))
         self.machine.mem_write(records, bytes(native))
         self.put(writer + 0x50, "5Q", head, len(index), records, records + len(native), records + len(native))
-        first = self.reserve(len(rows) * LAYOUT_ROW_SIZE) if rows else 0
+        first = self.reserve(len(rvas) * LAYOUT_ROW_SIZE) if rvas else 0
+        for row_index, rva in enumerate(rvas):
+            function = self.reserve(0x68)
+            self.put(function + 0x60, "Q", ORIGIN + rva)
+            self.put(first + row_index * LAYOUT_ROW_SIZE, "Q", function)
+        self.put(controller + 0x20, "3Q", writer, first, first + len(rvas) * LAYOUT_ROW_SIZE)
+        self.put(controller + 0x90, "Q", ORIGIN)
+        self.put(controller + 0x2B0, "2Q", layout_base, translated_base)
+        self.put(FRAME + 0x3E0, "Q", controller)
+        return controller, records, first
+
+    def resolve_extents(self, records, expected):
+        self.run_span(ENTRY, DONE)
+        actual = self.machine.mem_read(records, len(expected))
+        assert actual == expected
+        layout = [[list(self.get(records + i * RECORD_SIZE + field, "2I")) for field in (0x38, 0x40, 0x50)]
+                  for i in range(len(expected) // RECORD_SIZE)]
+        return actual, layout
+
+    def bind_extents(self, native, index, rows, layout_base, translated_base):
+        _, records, first = self.prepare_layout(native, index, [rva for rva, _ in rows], layout_base, translated_base)
         expected = bytearray(native)
         writes = 0
         for row_index, (rva, extents) in enumerate(rows):
-            function = self.reserve(0x68)
-            self.put(function + 0x60, "Q", ORIGIN + rva)
             row = first + row_index * LAYOUT_ROW_SIZE
-            self.put(row, "Q", function)
             self.put(row + 0x20, "6Q", *(value for extent in extents for value in extent))
             for field, (start, size) in zip((0x38, 0x40, 0x50), extents, strict=True):
                 if size:
@@ -62,15 +79,7 @@ class ThunkLayoutProbe(ThunkRegistryProbe):
                     destination = index[rva] * RECORD_SIZE + field
                     struct.pack_into("<2I", expected, destination, offset, (offset + size) & OFFSET_MASK)
                     writes += 1
-        self.put(controller + 0x20, "3Q", writer, first, first + len(rows) * LAYOUT_ROW_SIZE)
-        self.put(controller + 0x90, "Q", ORIGIN)
-        self.put(controller + 0x2B0, "2Q", layout_base, translated_base)
-        self.put(FRAME + 0x3E0, "Q", controller)
-        self.run_span(ENTRY, DONE)
-        actual = self.machine.mem_read(records, len(native))
-        assert actual == expected
-        layout = [[list(self.get(records + i * RECORD_SIZE + field, "2I")) for field in (0x38, 0x40, 0x50)]
-                  for i in range(len(index))]
+        actual, layout = self.resolve_extents(records, expected)
         return actual, layout, writes
 
 

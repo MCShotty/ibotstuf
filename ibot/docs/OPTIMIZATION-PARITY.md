@@ -6243,10 +6243,25 @@ computed by that native assignment. The cases included out-of-order
 function RVAs, repeated writes, zero lengths and 32-bit truncation.
 [Thunk layout offset receipt](../evidence/intel-1.0.10072.1125/thunk-layout-offsets.json)
 
+## Reconstruction 320 · Native routing of translated regions
+
+Intel's layout helper looks for an exact object key in two writer indexes.
+The first index assigns the first function region. The second assigns the
+second region and takes precedence on a key shared by both indexes. The
+helper skips a key absent from both. It stores the start as supplied and
+computes the length by subtracting it from the end. A separate writer
+branch stores the third region on the first function layout row.
+
+The replay checked 120 calls, including 44 routed regions and four calls
+to the special branch. It checked the layout immediately after each call
+and followed the resulting offset pairs through native serialization and
+recovery. The harness supplied the two indexes and region boundaries.
+[Thunk section extent receipt](../evidence/intel-1.0.10072.1125/thunk-section-extents.json)
+
 ## Rebuild order
 
-1. **Verify retained-function preparation.** Trace the code-section layout
-   inputs to the final function extents and distinguish optional emitters.
+1. **Verify retained-function preparation.** Identify the callers that
+   create the layout partitions and the settings that select optional emitters.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
