@@ -236,6 +236,19 @@ class RandomFunctionLayout(NamedTuple):
     clusters: tuple[FunctionCluster, ...]
 
 
+class PettisHansenSelection(NamedTuple):
+    first: int
+    second: int
+    weight: float
+    oriented: tuple[tuple[int, ...], tuple[int, ...]] | None
+
+
+class PettisHansenLayout(NamedTuple):
+    candidates: tuple[tuple[tuple[int, int, float], ...], ...]
+    selections: tuple[PettisHansenSelection, ...]
+    clusters: tuple[FunctionCluster, ...]
+
+
 def _density(samples: int | float, size: int) -> float:
     return float(samples) / size if size else (math.inf if samples else math.nan)
 
@@ -279,6 +292,69 @@ def random_function_clusters(graph: CallGraph, seed: int) -> RandomFunctionLayou
     output = tuple(FunctionCluster(tuple(cluster.functions), cluster.samples, cluster.size, cluster.density, cluster.frozen)
                    for cluster in clusters)
     return RandomFunctionLayout(initial_order, tuple(selections), state, output)
+
+
+def _orient_function_clusters(first: list[int], second: list[int], weights: Mapping[tuple[int, int], float]) -> None:
+    # A singleton can contribute to multiple endpoint pairs. Intel credits the first match only.
+    pairs = ((first[0], second[0]), (first[0], second[-1]), (first[-1], second[0]), (first[-1], second[-1]))
+    scores = []
+    seen = set()
+    for left, right in pairs:
+        pair = min(left, right), max(left, right)
+        scores.append(0.0 if pair in seen else weights.get(pair, 0.0))
+        seen.add(pair)
+    head_head, head_tail, tail_head, tail_tail = scores
+    strongest = max(scores)
+    if head_head == strongest:
+        first.reverse()
+    elif head_tail == strongest:
+        first.reverse()
+        second.reverse()
+    elif tail_tail == strongest:
+        second.reverse()
+
+
+def pettis_hansen_layout(graph: CallGraph, traversal_orders: Iterable[Sequence[tuple[int, int]]]) -> PettisHansenLayout:
+    """Cluster sampled functions using undirected counts and observed native hash traversal order."""
+    clusters = {index: _FunctionCluster([index], node.samples, node.size, False)
+                for index, node in enumerate(graph.nodes) if node.samples}
+    weights: dict[tuple[int, int], float] = {}
+    for arc in graph.arcs:
+        first, second = sorted((arc.caller, arc.callee))
+        if first in clusters and second in clusters and first != second and arc.weight != 0.0:
+            pair = first, second
+            weights[pair] = weights.get(pair, 0.0) + arc.weight
+    candidates, selections = [], []
+    pending = weights.copy()
+    for order in traversal_orders:
+        if len(order) != len(pending) or set(order) != pending.keys():
+            raise ValueError("native hash traversal differs from the candidate keys")
+        candidates.append(tuple((first, second, pending[first, second]) for first, second in order))
+        first, second = max(order, key=pending.__getitem__)
+        weight = pending.pop((first, second))
+        cluster, absorbed = clusters[first], clusters[second]
+        size = (cluster.size + absorbed.size) & 0xFFFFFFFF
+        if size > MAX_CLUSTER_SIZE or cluster.frozen or absorbed.frozen:
+            selections.append(PettisHansenSelection(first, second, weight, None))
+            continue
+        _orient_function_clusters(cluster.functions, absorbed.functions, weights)
+        oriented = tuple(cluster.functions), tuple(absorbed.functions)
+        selections.append(PettisHansenSelection(first, second, weight, oriented))
+        cluster.functions.extend(absorbed.functions)
+        cluster.samples = (cluster.samples + absorbed.samples) & UNKNOWN_COUNT
+        cluster.size = size
+        del clusters[second]
+        for left, right in tuple(pending):
+            if second == left or second == right:
+                other = right if second == left else left
+                pair = min(first, other), max(first, other)
+                pending[pair] = pending.get(pair, 0.0) + pending.pop((left, right))
+    if pending:
+        raise ValueError("native hash traversals stopped before the candidate table emptied")
+    remaining = list(clusters.values())
+    _sort_hfsort_rows(remaining, lambda left, right: left.density > right.density)
+    output = tuple(FunctionCluster(tuple(row.functions), row.samples, row.size, row.density, row.frozen) for row in remaining)
+    return PettisHansenLayout(tuple(candidates), tuple(selections), output)
 
 
 def hfsort_layout(graph: CallGraph) -> HFSortLayout:

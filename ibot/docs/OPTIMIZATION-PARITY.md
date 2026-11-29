@@ -6931,11 +6931,26 @@ assignment. Call graph controls supplied the same function counts with
 and without arcs.
 [Random function ordering receipt](../evidence/intel-1.0.10072.1125/random-function-order.json)
 
+## Reconstruction 362 · Pettis–Hansen function clustering
+
+Intel starts with sampled functions and sums calls in both directions
+between each pair of clusters. It selects the heaviest pair, keeping
+the first hash-table entry on ties. A join may reverse either cluster
+to bring the strongest original call between their ends together.
+The surviving cluster inherits the absorbed cluster's edges. Remaining
+clusters are sorted by density before native index assignment.
+
+The replay checked 19,695 candidate edges, 450 joins and 298 size-limit
+declines across 54 graphs. Four endpoint controls reproduced all four
+orientations. The reference used observed native hash traversal for 309
+equal-weight choices. All 1,129 writer records matched. The restored
+checkpoint 360 reproduced 357 Intel receipts and eight chapter hashes.
+[Pettis–Hansen receipt](../evidence/intel-1.0.10072.1125/pettis-hansen.json)
+
 ## Rebuild order
 
-1. **Verify remaining function ordering modes.** Follow Pettis–Hansen
-   through cluster assignment. Recover the explicit user order and
-   `pad-funcs` handling.
+1. **Verify remaining function ordering modes.** Recover the explicit
+   user order and `pad-funcs` handling.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
