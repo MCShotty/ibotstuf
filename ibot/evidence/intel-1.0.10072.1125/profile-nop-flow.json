@@ -1,0 +1,306 @@
+{
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "repair_missing_count_on_annotated_single_instruction_edge": {
+      "start_rva": 5735103,
+      "end_rva": 5735552,
+      "sha256": "6bedce9d75f14e15e0351417232bb2e0fc0a557dfc8ead77feef7e01c0df225a",
+      "instructions": 95
+    },
+    "find_first_non_pseudo_instruction": {
+      "start_rva": 2901184,
+      "end_rva": 2901319,
+      "sha256": "b820dfc14801b6234d920b1236ac266bbb4edf7303d94666d6ecafbacd653804",
+      "instructions": 36
+    },
+    "find_single_successor": {
+      "start_rva": 2900672,
+      "end_rva": 2900735,
+      "sha256": "b436ab34c341b7daca9377530b5c1ad31c3fc2b344026657fe42742ab481c5a6",
+      "instructions": 23
+    },
+    "read_x86_pseudo_descriptor": {
+      "start_rva": 3776784,
+      "end_rva": 3776811,
+      "sha256": "23294d858363141215b458ed7968f6b560d3a2a46ffe06b9323f9b2ee0ea0523",
+      "instructions": 9
+    },
+    "annotation_name_hash": {
+      "start_rva": 3337504,
+      "end_rva": 3337540,
+      "sha256": "e99aa36f9fa8012b7fe7e2f234ccdebce0848d49e7ddaaaf92a17794c3124956",
+      "instructions": 9
+    },
+    "hash_string_bytes": {
+      "start_rva": 5698768,
+      "end_rva": 5700326,
+      "sha256": "2fb72d4512ced590016af56ef42149a2fa26a707bcb13ffc5fdf68d983966d89",
+      "instructions": 399
+    },
+    "lookup_string_by_hash": {
+      "start_rva": 3336928,
+      "end_rva": 3337109,
+      "sha256": "9d99f9be5657f32a0e841fb44546d1187f2bf63d99d4743a0511d701ef0ed8b5",
+      "instructions": 61
+    },
+    "check_annotation_tag": {
+      "start_rva": 3213840,
+      "end_rva": 3213933,
+      "sha256": "2302a2c020ad640a8de28ac9bbc5cdf282cfb25d4f2442e8cf83e597139203ed",
+      "instructions": 34
+    }
+  },
+  "comparison": {
+    "cases": 2160,
+    "repaired_edges": 16,
+    "edge_slots": 2160,
+    "output_sha256": "528a3f6e257ef45c767c3966909536938daa6aa10ddb5322bfffa1e921a94626",
+    "witnesses": [
+      {
+        "shape": "empty",
+        "registered": false,
+        "tagged": true,
+        "result": [
+          15,
+          11,
+          0,
+          [
+            [
+              0,
+              71
+            ]
+          ]
+        ]
+      },
+      {
+        "shape": "empty",
+        "registered": true,
+        "tagged": false,
+        "result": [
+          15,
+          11,
+          0,
+          [
+            [
+              0,
+              71
+            ]
+          ]
+        ]
+      },
+      {
+        "shape": "empty",
+        "registered": true,
+        "tagged": true,
+        "result": [
+          15,
+          11,
+          0,
+          [
+            [
+              0,
+              71
+            ]
+          ]
+        ]
+      },
+      {
+        "shape": "nop_opcode",
+        "registered": false,
+        "tagged": true,
+        "result": [
+          15,
+          11,
+          0,
+          [
+            [
+              0,
+              71
+            ]
+          ]
+        ]
+      },
+      {
+        "shape": "nop_opcode",
+        "registered": true,
+        "tagged": false,
+        "result": [
+          15,
+          11,
+          0,
+          [
+            [
+              0,
+              71
+            ]
+          ]
+        ]
+      },
+      {
+        "shape": "nop_opcode",
+        "registered": true,
+        "tagged": true,
+        "result": [
+          15,
+          26,
+          0,
+          [
+            [
+              15,
+              71
+            ]
+          ]
+        ]
+      },
+      {
+        "shape": "move_opcode",
+        "registered": false,
+        "tagged": true,
+        "result": [
+          15,
+          11,
+          0,
+          [
+            [
+              0,
+              71
+            ]
+          ]
+        ]
+      },
+      {
+        "shape": "move_opcode",
+        "registered": true,
+        "tagged": false,
+        "result": [
+          15,
+          11,
+          0,
+          [
+            [
+              0,
+              71
+            ]
+          ]
+        ]
+      },
+      {
+        "shape": "move_opcode",
+        "registered": true,
+        "tagged": true,
+        "result": [
+          15,
+          26,
+          0,
+          [
+            [
+              15,
+              71
+            ]
+          ]
+        ]
+      },
+      {
+        "shape": "trailing_pseudo",
+        "registered": false,
+        "tagged": true,
+        "result": [
+          15,
+          11,
+          0,
+          [
+            [
+              0,
+              71
+            ]
+          ]
+        ]
+      },
+      {
+        "shape": "trailing_pseudo",
+        "registered": true,
+        "tagged": false,
+        "result": [
+          15,
+          11,
+          0,
+          [
+            [
+              0,
+              71
+            ]
+          ]
+        ]
+      },
+      {
+        "shape": "trailing_pseudo",
+        "registered": true,
+        "tagged": true,
+        "result": [
+          15,
+          11,
+          0,
+          [
+            [
+              0,
+              71
+            ]
+          ]
+        ]
+      },
+      {
+        "shape": "two_moves",
+        "registered": false,
+        "tagged": true,
+        "result": [
+          15,
+          11,
+          0,
+          [
+            [
+              0,
+              71
+            ]
+          ]
+        ]
+      },
+      {
+        "shape": "two_moves",
+        "registered": true,
+        "tagged": false,
+        "result": [
+          15,
+          11,
+          0,
+          [
+            [
+              0,
+              71
+            ]
+          ]
+        ]
+      },
+      {
+        "shape": "two_moves",
+        "registered": true,
+        "tagged": true,
+        "result": [
+          15,
+          11,
+          0,
+          [
+            [
+              0,
+              71
+            ]
+          ]
+        ]
+      }
+    ]
+  },
+  "fixtures": [
+    "decoded blocks and successor profiles",
+    "annotation registration",
+    "lock services"
+  ]
+}

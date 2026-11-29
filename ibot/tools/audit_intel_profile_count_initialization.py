@@ -50,13 +50,14 @@ def observe(path, image):
 
 
 class CountInitializationProbe(AlternateEdgeProbe):
-    def __init__(self, image):
+    def __init__(self, image, stop_site=NEXT_STAGE):
         super().__init__(image)
-        map_ranges(self.machine, image, (*RANGES.values(), (NEXT_STAGE, NEXT_STAGE + 1)), UC_PROT_READ | UC_PROT_EXEC,
+        self.stop_site = stop_site
+        map_ranges(self.machine, image, (*RANGES.values(), (stop_site, stop_site + 1)), UC_PROT_READ | UC_PROT_EXEC,
                    reuse_pages=True)
         map_ranges(self.machine, image, ((ONE, ONE + 4),), UC_PROT_READ, reuse_pages=True)
         self.machine.mem_map(ENTRY_FLOOR & -0x1000, 0x1000, UC_PROT_READ | UC_PROT_WRITE)
-        self.machine.hook_add(UC_HOOK_CODE, self.finish, begin=NEXT_STAGE, end=NEXT_STAGE)
+        self.machine.hook_add(UC_HOOK_CODE, self.finish, begin=stop_site, end=stop_site)
 
     def finish(self, vm, address, size, data):
         vm.emu_stop()
@@ -87,6 +88,13 @@ class CountInitializationProbe(AlternateEdgeProbe):
             edge_words = tuple((count, miss) for _, count, miss in successors)
             position = self.seed_edges(block, tuple(blocks[destination] for destination, _, _ in successors), edge_words)
             positions.append(position)
+        reached = self.run(function, floor)
+        return (reached, self.get(function + 0x1A8, "Q")[0],
+                [self.get(block + 0x98, "Q")[0] for block in blocks],
+                [[self.get(position + 16 * index, "2Q") for index in range(len(successors))]
+                 for position, successors in zip(positions, edges, strict=True)])
+
+    def run(self, function, floor=False):
         self.put(ENTRY_FLOOR, "B", int(floor))
         self.put(self.stack_pointer, "Q", RETURN)
         vm = self.machine
@@ -94,11 +102,8 @@ class CountInitializationProbe(AlternateEdgeProbe):
         vm.reg_write(UC_X86_REG_RSP, self.stack_pointer)
         vm.emu_start(ENTRY, RETURN, count=15000)
         stop = vm.reg_read(UC_X86_REG_RIP)
-        assert stop in (RETURN, NEXT_STAGE)
-        return (stop == NEXT_STAGE, self.get(function + 0x1A8, "Q")[0],
-                [self.get(block + 0x98, "Q")[0] for block in blocks],
-                [[self.get(position + 16 * index, "2Q") for index in range(len(successors))]
-                 for position, successors in zip(positions, edges, strict=True)])
+        assert stop in (RETURN, self.stop_site)
+        return stop == self.stop_site
 
 
 def compare(image):

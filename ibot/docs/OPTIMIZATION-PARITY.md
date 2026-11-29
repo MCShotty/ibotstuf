@@ -5736,6 +5736,23 @@ duplicate edges, additional-entry lookup collisions and Count
 wraparound. This replay ends before the next flow repair stage.
 [CFG count initialization receipt](../evidence/intel-1.0.10072.1125/profile-count-initialization.json)
 
+## Reconstruction 289 · Repairing a zero edge Count from a NOP annotation
+
+After count initialization, Intel checks blocks with one decoded
+instruction, one successor and a known nonzero block Count. The
+instruction must carry the registered `NOP` annotation. A qualifying
+edge with zero Count receives the block Count, and Intel adds the same
+amount to the destination block with 64-bit arithmetic. The edge's
+Miss value is preserved. An unknown edge Count does not take this
+repair path.
+
+All 2,160 cases matched, including 16 repairs. An annotated MOV
+and an annotated x86 NOP both qualify in the single-instruction
+case. A bare x86 NOP and a two-slot block with a trailing pseudo
+keep the original edge Count. The native replay starts at count
+initialization and uses Intel's annotation lookup and x86 descriptors.
+[NOP annotation flow receipt](../evidence/intel-1.0.10072.1125/profile-nop-flow.json)
+
 ## Rebuild order
 
 1. **Verify graph profile inputs.** Trace the selected frequency and
