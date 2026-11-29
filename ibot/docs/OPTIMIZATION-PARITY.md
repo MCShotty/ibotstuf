@@ -6306,10 +6306,25 @@ freed 1,950 owned allocations. Checks included a single-ordinal interval,
 reversed bounds, sparse input and the empty index.
 [Debug function range receipt](../evidence/intel-1.0.10072.1125/debug-function-range.json)
 
+## Reconstruction 324 · Decoded graph removal after incomplete selection
+
+The native removal loop consumes the queued original addresses in order.
+For each address it frees the decoded function's instructions, blocks,
+auxiliary indexes and descriptor, then erases the address from the decoded
+function index. It next looks for a matching translated function.
+
+The replay used decisions from the original incomplete-function scan.
+Across seven cases the removal loop erased 17 functions and freed 510
+owned allocations. Four cases followed the no-match branch through the
+whole queue. Three followed a matching translated address to the native
+lookup return. Every case checked the surviving decoded index and the
+attached profile edges.
+[Incomplete decoded removal receipt](../evidence/intel-1.0.10072.1125/incomplete-decoded-removal.json)
+
 ## Rebuild order
 
 1. **Verify retained-function preparation.** Follow incomplete-function
-   selection through removal from the decoded and translated indexes.
+   removal from the decoded index into the matching translated function.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
