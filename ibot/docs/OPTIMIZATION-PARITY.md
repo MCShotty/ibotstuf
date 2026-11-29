@@ -5545,6 +5545,23 @@ and 4,136 edge lookups, including shipped branch records, zero and
 unknown counts, and both candidate boundaries.
 [Profile discovery and count receipt](../evidence/intel-1.0.10072.1125/package-profile-queries.json)
 
+## Reconstruction 278 · Count writes during graph construction
+
+The native builder reads an exact outgoing Count for marked decoded
+instructions when a profile is attached. It stores the full word and
+raises the associated maximum when the Count is greater. The successor
+path searches a pointer-keyed group and writes Count to the first
+record whose destination object matches. Distinct destination objects
+with the same address keep their own records.
+
+All 288 instruction checks and 144 successor checks matched. They
+covered the native edge maps from the shipped profiles, zero and
+unknown Counts, Counts above 32 bits, and missing edges. Empty
+successor groups and groups without the destination object reached the
+original diagnostic entry. The fixtures supply decoded instruction and
+successor objects. Intel's native reader supplies their edge Counts.
+[Graph count receipt](../evidence/intel-1.0.10072.1125/package-graph-counts.json)
+
 ## Rebuild order
 
 1. **Verify graph profile inputs.** Trace the selected frequency and
