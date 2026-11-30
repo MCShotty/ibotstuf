@@ -18,25 +18,32 @@ from .audit_intel_decoded_jump_guards import DecodedJumpGuards
 from .audit_intel_decoded_jump_labels import DecodedJumpLabels
 from .audit_intel_decoded_jump_selection import DecodedJumpSelection
 from .audit_intel_decoded_jump_tables import REGISTER_SETS, TARGET_PATTERNS, DecodedJumpTables
+from .audit_intel_icp_index_vector import SYMBOL
 from .audit_intel_icp_jump_registers import JumpRegisterProbe
 from .audit_intel_optimized_static_execution import BASES
 from .audit_intel_pass_dispatch import REFERENCE_SHA256
-from .audit_intel_pic_index_execution import TEXT_RVA, PicIndexExecution, execute
+from .audit_intel_pic_index_execution import TEXT_RVA, PicIndexExecution, execute, resolve_image_base_load
+from .audit_intel_pic_load_relocation import PicLoadWriter
 from .audit_intel_promotion_guard_execution import STATIC_RVA
 
 
 class PicTargetExecution(PicIndexExecution):
+    guards_class = DecodedJumpGuards
+
     def __init__(self, image):
         super().__init__(image)
-        self.builders, self.fetch = DecodedJumpGuards(image), DecodedFetchProbe(image)
+        self.builders, self.fetch = self.guards_class(image), DecodedFetchProbe(image)
+        self.load_writer = PicLoadWriter(image)
         self.register_probe = JumpRegisterProbe(image)
         self.disassembly = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
         self.disassembly.detail = True
 
-    def check_addresses(self, output, address, fallback, table, destinations, chosen):
+    def check_addresses(self, output, address, fallback, table, destinations, chosen, *, original_base=None):
         lea, load, add, *guards = self.disassembly.disasm(output[:fallback], address)
         assert tuple(inst.mnemonic for inst in (lea, load, add)) == ("lea", "movsxd", "add")
-        assert self.lea_target(lea) == address + table
+        anchor = address + table if original_base is None else original_base
+        assert self.lea_target(lea) == anchor
+        assert load.operands[1].mem.disp == address + table - anchor
         assert len(guards) == 3 * len(chosen)
         for ordinal, (_, case) in enumerate(chosen):
             lea, compare, branch = guards[3 * ordinal:3 * ordinal + 3]
@@ -52,7 +59,8 @@ class PicTargetExecution(PicIndexExecution):
         assert operand.base == capstone.x86.X86_REG_RIP and not operand.index
         return instruction.address + instruction.size + operand.disp
 
-    def replay(self, transfer, index, count, targets, _ranked, selected, by_target, instructions, original):
+    def replay(self, transfer, index, count, targets, _ranked, selected, by_target, instructions, original, *,
+               translated_rva=STATIC_RVA):
         if not by_target:
             return
         text, table = original
@@ -60,6 +68,11 @@ class PicTargetExecution(PicIndexExecution):
                                                      aggressive=True, always=True, live=None)
         assert before == retained == instructions and not moved
         assert tuple(row[0] for row in retained) == ("LEA64r", "MOVSX64rm32", "ADD64rr", "JMP64r")
+        original_base_anchor = retained[1][3][4][0] == SYMBOL
+        if original_base_anchor:
+            source_offset = retained[1][2]
+            source_load = next(self.disassembly.disasm(text[source_offset:], TEXT_RVA + source_offset, count=1))
+            assert source_load.mnemonic in ("mov", "movsxd")
         chosen = tuple((row, targets[row.indices[0]]) for row in selected)
         hits = {slot for row, _ in chosen for slot in row.indices}
         repeated = {slot for row, _ in chosen if len(row.indices) > 1 for slot in row.indices}
@@ -75,25 +88,38 @@ class PicTargetExecution(PicIndexExecution):
             guards = ((*retained[:-1], *guards[0]), *guards[1:])
             fallback = built[-1][1]
             assert fallback[0][:3] == retained[-1][:3] and fallback[0][3][0] == retained[-1][3][0]
-            image, fallback_offset, table_offset, destinations, _ = self.write(
-                self.builders.target_builder, guards, fallback, text, chosen, targets, address_guard_location=transfer[2],
+            image, fallback_offset, table_offset, destinations, load = self.write(
+                self.builders.target_builder, guards, fallback, text, chosen, targets, translated_rva=translated_rva,
+                address_guard_location=transfer[2], image_base_anchor=original_base_anchor,
             )
-            staged, values, table_fixups = self.emit_table(table_offset, targets, destinations, image.code)
+            staged, values, table_fixups = self.emit_table(table_offset, targets, destinations, image.code,
+                                                          image_base_anchor=original_base_anchor)
             assert staged[table_offset:] == image.code[table_offset:]
-            assert values == tuple(destinations[case] - table_offset for case in targets)
-            assert len(image.fixups) == 2 * len(guards) + 1 and not image.original_fixups
-            fixups = (*image.fixups, *table_fixups)
+            assert len(image.fixups) == 2 * len(guards) + int(not original_base_anchor)
+            if original_base_anchor:
+                load_fixups = resolve_image_base_load(self.load_writer, image, load, table_offset)
+                original_fixup, = image.original_fixups
+                assert original_fixup[:4] == (1, 0, 1, 0)
+                values = tuple(translated_rva + destinations[case] for case in targets)
+                self.totals.update(load_fixups=len(load_fixups), original_base_fixups=1,
+                                   widened_source_loads=source_load.mnemonic == "mov")
+            else:
+                assert values == tuple(destinations[case] - table_offset for case in targets)
+                assert not image.original_fixups
+                load_fixups = ()
+            fixups = (*image.fixups, *load_fixups, *table_fixups)
             for base in BASES:
-                translated = base + STATIC_RVA
-                accepted, output = self.runtime.apply(fixups, (), base, translated, body=image.code)
+                translated = base + translated_rva
+                accepted, output = self.runtime.apply(fixups, image.original_fixups, base, translated, body=image.code)
                 expected = bytearray(image.code)
-                assert apply_runtime_relocations(expected, fixups, (), base, translated)
+                assert apply_runtime_relocations(expected, fixups, image.original_fixups, base, translated)
                 assert accepted and output == expected
                 assert struct.unpack_from(f"<{len(targets)}i", output, table_offset) == values
-                self.check_addresses(output, translated, fallback_offset, table_offset, destinations, chosen)
+                self.check_addresses(output, translated, fallback_offset, table_offset, destinations, chosen,
+                                     original_base=base if original_base_anchor else None)
                 for slot, case in enumerate(targets):
                     baseline, _ = execute(base, TEXT_RVA, text, register, slot, data=table)
-                    result, used_fallback = execute(base, STATIC_RVA, output, register, slot, fallback=fallback_offset)
+                    result, used_fallback = execute(base, translated_rva, output, register, slot, fallback=fallback_offset)
                     assert result == baseline == struct.unpack_from("<I", text, case + 1)[0]
                     assert used_fallback == (slot not in hits)
                     self.totals.update(execution_pairs=1, guard_hits=not used_fallback, fallback_cases=used_fallback,

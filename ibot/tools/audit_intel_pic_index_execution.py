@@ -66,6 +66,14 @@ def execute(base, rva, body, index, argument, *, data=None, fallback=None):
     return vm.reg_read(x86.UC_X86_REG_RAX), bool(visited)
 
 
+def resolve_image_base_load(writer, image, load, table_offset):
+    operands, code, field, offset = load
+    assert image.code[offset:offset + len(code)] == code
+    _, fixups, diagnostics = writer.resolve(operands, code, field, offset, table_offset, 0, True, True)
+    assert not diagnostics and fixups == ((4, 1, 1, table_offset, offset, offset + field.offset, 0),)
+    return fixups
+
+
 class PicIndexExecution:
     table_alignment = 1
     table_writer_class = PicDataWriter
@@ -106,7 +114,8 @@ class PicIndexExecution:
                 if fixup:
                     if name == "MOVSX64rm32":
                         assert image_base_anchor and fixup.kind == 0x84
-                        indexed_load = operands, code, fixup, sum(len(prior) for _, prior in body)
+                        assert indexed_load is None
+                        indexed_load = block, operands, code, fixup, sum(len(prior) for _, prior in body)
                         body.append((opcode, code))
                         continue
                     elif name == "LEA64r":
@@ -135,6 +144,9 @@ class PicIndexExecution:
                                           translated_rva=translated_rva, relative_operands=relative)
         assert len(result.original_fixups) == int(image_base_anchor) and len(result.fixups) == len(transfers) - len(originals)
         assert bool(indexed_load) == image_base_anchor
+        if indexed_load is not None:
+            block, operands, code, fixup, offset = indexed_load
+            indexed_load = operands, code, fixup, result.positions[block] + offset
         destinations = {i: result.positions[k] for i, k in case_blocks.items()}
         return result, result.positions[fallback_key], result.positions[table_key], destinations, indexed_load
 

@@ -1,0 +1,38 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "components": [
+    "bound-pic-execution.json",
+    "pic-image-base-execution.json",
+    "pic-target-execution.json"
+  ],
+  "fixtures": [
+    "image-base-relative decoded switches with signed and zero-extending source loads",
+    "bound table labels, supplied profiles and index liveness",
+    "two translated locations at each original image base"
+  ],
+  "comparison": {
+    "totals": {
+      "native_table_blocks": 1152,
+      "native_emitted_bytes": 86400,
+      "native_table_words": 3072,
+      "repeated_table_slots": 384,
+      "load_fixups": 1152,
+      "original_base_fixups": 1152,
+      "widened_source_loads": 384,
+      "execution_pairs": 6144,
+      "guard_hits": 5568,
+      "fallback_cases": 576,
+      "repeated_destination_hits": 1152,
+      "translations": 1152,
+      "guards": 2496,
+      "retained_fetches": 3456,
+      "table_entries": 3072,
+      "scratch_reuses_index": 384
+    },
+    "placements": [
+      69632,
+      90112
+    ],
+    "result_sha256": "79db4b8d33a1fc7f655662ec05a43e95453d3f4664d31107782ed8aa1cf2acf1"
+  }
+}

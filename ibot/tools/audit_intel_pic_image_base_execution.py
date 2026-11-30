@@ -19,7 +19,7 @@ from .audit_intel_decoded_jump_tables import REGISTER_SETS, TARGET_PATTERNS, Dec
 from .audit_intel_icp_index_vector import IMMEDIATE, SYMBOL
 from .audit_intel_optimized_static_execution import BASES
 from .audit_intel_pass_dispatch import REFERENCE_SHA256
-from .audit_intel_pic_index_execution import TABLE_RVA, TEXT_RVA, PicIndexExecution, execute
+from .audit_intel_pic_index_execution import TABLE_RVA, TEXT_RVA, PicIndexExecution, execute, resolve_image_base_load
 from .audit_intel_pic_load_relocation import TAG, PicLoadWriter
 from .audit_intel_promotion_guard_execution import STATIC_RVA
 
@@ -55,11 +55,7 @@ class ImageBasePicExecution(PicIndexExecution):
             image, fallback_offset, table_offset, destinations, load = self.write(
                 builder, guards, fallback, text, chosen, targets, translated_rva=translated_rva, image_base_anchor=True,
             )
-            operands, code, field, from_start = load
-            load_offset = fallback_offset + from_start
-            assert image.code[load_offset:load_offset + len(code)] == code
-            _, load_fixups, diagnostics = self.load_writer.resolve(operands, code, field, load_offset, table_offset, 0, True, True)
-            assert not diagnostics and load_fixups == ((4, 1, 1, table_offset, load_offset, load_offset + field.offset, 0),)
+            load_fixups = resolve_image_base_load(self.load_writer, image, load, table_offset)
             staged, _, table_fixups = self.emit_table(table_offset, targets, destinations, image.code, image_base_anchor=True)
             assert staged[table_offset:] == image.code[table_offset:]
             assert all(row[0] == 5 for row in table_fixups)

@@ -7707,11 +7707,26 @@ image-base-relative displaced load. It observed 4,672 guard hits and
 1,088 fallbacks. The native lowerer preserved all 320 repeated slots.
 [Bound PIC switch execution receipt](../evidence/intel-1.0.10072.1125/bound-pic-execution.json)
 
+## Reconstruction 412 · Image-base-relative PIC tables in target mode
+
+The native target-address guards also work with the displaced fetch.
+Intel keeps the fetch ahead of the comparisons, loads each case address
+with RIP-relative `LEA`, and preserves the original indirect fallback.
+The replay follows the native `Mov64ImmToReg` annotation and checks the
+original-base LEA, the displaced load and the table words separately.
+
+All 6,144 original and translated executions agreed across 1,152
+translations, two image bases and two translated offsets. The replay
+observed 5,568 guard hits and 576 fallbacks. Intel widened the source
+load in 384 translations. The fixture supplies the placed code labels,
+branch profiles and index liveness.
+[Image-base-relative target execution receipt](../evidence/intel-1.0.10072.1125/image-base-target-execution.json)
+
 ## Rebuild order
 
-1. **Execute image-base-relative tables in target mode.** Keep the
-   displaced fetch ahead of the address comparisons and verify its
-   fixup alongside the case guards and fallback.
+1. **Trace the absolute table mode and writer handoff.** Follow a
+   registered absolute case table through binding and check when its
+   original writer receives it.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
