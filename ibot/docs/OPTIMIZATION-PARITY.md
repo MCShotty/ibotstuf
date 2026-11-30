@@ -8410,6 +8410,14 @@ from registered secondary entries. The fixtures use constructed branch
 records and local target labels derived from disassembly.
 [Layout threshold and execution receipt](../evidence/intel-1.0.10072.1125/secondary-entry-layout-threshold.json)
 
+A separate Linux x86-64 host check ran the exact source and output bytes
+from the 12 saved examples in checkpoints 451 and 452. It called 36 pairs
+of primary and secondary entry points with both values of the zero flag
+and 32 register patterns. All 2,304 pairs returned the value selected by
+the original instructions. This check covers the return value on the CPU.
+The emulated comparisons above also examine registers, flags and stack.
+[Host return-value receipt](../evidence/intel-1.0.10072.1125/host-layout-returns.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured
