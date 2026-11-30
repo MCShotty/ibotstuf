@@ -8335,6 +8335,31 @@ normalizer shared the same block objects. The replay invokes these
 workers separately and omits intervening profile finalization.
 [Secondary entry normalization receipt](../evidence/intel-1.0.10072.1125/secondary-entry-normalization.json)
 
+## Reconstruction 450 · The complete raw-profile routine before normalization
+
+Intel's raw-profile routine ran from entry to return on the block objects
+its CFG builder produced. The count worker set profile quality to `1.0`,
+set the branch-profile flag, and called all three finalizer workers. With
+23 external entries and 17 recorded traversals of a conditional branch to
+the next instruction, default block-count repair assigned 34 to both
+blocks. The function count stayed at 23. Subsequent normalization removed
+the jump and left one edge with 34 traversals and zero misses.
+
+With 73 external entries, the default path left the destination count
+at 34. Enabling fall-through inference assigned the remaining 39 to the
+second slot and raised the destination count to 73. Normalization then
+merged the two slots into an edge with 73 traversals and zero misses.
+With distinct destinations and 23 external entries, inference instead
+assigned six to the fall-through and kept 17 on the taken edge.
+
+Two replays matched across 192 complete raw-profile calls, 576 finalizer
+phase calls and 504 input blocks. They used four x64 functions, constructed
+branch records and single-function profiling trees with empty exception
+directories. Each case also ran the original normalizer separately on the
+returned graph and checked its instructions, edge weights, block counts,
+source offsets and surviving entry ordinals.
+[Secondary entry finalization receipt](../evidence/intel-1.0.10072.1125/secondary-entry-finalization.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured

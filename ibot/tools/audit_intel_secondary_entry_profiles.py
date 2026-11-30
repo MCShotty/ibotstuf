@@ -54,11 +54,11 @@ def observe(path, image):
     return ranges
 
 
-def profile_records(disassembly, body, start, interior, variant):
+def profile_records(disassembly, body, start, interior, variant, *, primary_count=23):
     rva = start - MODULE_BASES[0]
     rows = []
     if variant in ("entries_and_edges", "unknown_misses"):
-        rows.append((1, 0, 0x1000, rva, 23, 0))
+        rows.append((1, 0, 0x1000, rva, primary_count, 0))
     if variant in ("secondary_only", "entries_and_edges", "unknown_misses"):
         rows.append((1, 0, 0x2000, rva + interior, 41, 1))
     if variant in ("edges_only", "entries_and_edges", "unknown_misses"):
@@ -79,7 +79,7 @@ class CFGProfileProbe(EntryCFGProbe):
         self.machine.mem_map(OPTIONS_GLOBAL & -0x1000, 0x1000, UC_PROT_READ | UC_PROT_WRITE)
         self.reader = RecordAttachmentProbe(image)
 
-    def attach(self, owner, start, body, partition, graph, records):
+    def prepare_attachment(self, start, body, records):
         branches = b"".join(BRANCH.pack(*row) for row in records)
         bounds = (MODULE_BASES, 0, start, len(body))
         outgoing, incoming, intervals = self.reader.attach(branches, b"", *bounds)
@@ -87,16 +87,15 @@ class CFGProfileProbe(EntryCFGProbe):
         # Preserve the native trees, their vectors and every internal pointer at the reader's original addresses.
         length = self.reader.heap - PROFILE_HEAP
         self.machine.mem_write(PROFILE_HEAP, bytes(self.reader.machine.mem_read(PROFILE_HEAP, length)))
-        engine, options, raw_setting = (self.reserve(size) for size in (0x228, 0x290, 0x38))
+        engine, options, raw_setting = (self.reserve(size) for size in (0x298, 0x360, 0x38))
         self.put(engine + 0x98, "Q", self.reader.output + 0x10)
         self.put(engine + 0x220, "Q", BC)
         self.put(OPTIONS_GLOBAL, "Q", options)
         self.put(options + 0x288, "Q", raw_setting)
         self.put(raw_setting + 0x30, "I", 1)
-        self.machine.reg_write(x86.UC_X86_REG_RSP, ENTRY_SP)
-        self.machine.reg_write(x86.UC_X86_REG_RCX, engine)
-        self.machine.emu_start(ATTACH_FUNCTIONS, POST_RAW, count=80_000)
-        assert self.machine.reg_read(x86.UC_X86_REG_RIP) == POST_RAW
+        return engine, outgoing, incoming
+
+    def check_raw_edges(self, owner, start, partition, graph, outgoing):
         blocks = self.vector(owner + 0x3E0)
         actual = []
         for block, source, record in zip(blocks, partition, graph, strict=True):
@@ -110,8 +109,18 @@ class CFGProfileProbe(EntryCFGProbe):
                 first = destinations.index(target)
                 expected[first] = ((expected[first][0] + count) & U64_MAX, miss)
             observed = [self.get(pair + i * 16, "2Q") for i in range(n)]
-            assert observed == expected, (start, destinations, records, observed, expected)
+            assert observed == expected, (start, destinations, tails, observed, expected)
             actual.append(observed)
+        return actual
+
+    def attach(self, owner, start, body, partition, graph, records):
+        engine, outgoing, incoming = self.prepare_attachment(start, body, records)
+        self.machine.reg_write(x86.UC_X86_REG_RSP, ENTRY_SP)
+        self.machine.reg_write(x86.UC_X86_REG_RCX, engine)
+        self.machine.emu_start(ATTACH_FUNCTIONS, POST_RAW, count=80_000)
+        assert self.machine.reg_read(x86.UC_X86_REG_RIP) == POST_RAW
+        actual = self.check_raw_edges(owner, start, partition, graph, outgoing)
+        blocks = self.vector(owner + 0x3E0)
         # The native raw-edge traversal hands control to the count worker. Enter its per-function loop here.
         stack = ENTRY_SP - 0x408
         frame = stack + 0x80
