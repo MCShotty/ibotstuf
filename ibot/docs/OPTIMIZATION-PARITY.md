@@ -7456,11 +7456,26 @@ promotion instructions, annotations, and repaired edge counts into
 the inliner context and supplies the callee bodies.
 [Promoted call inlining receipt](../evidence/intel-1.0.10072.1125/promoted-call-inlining.json)
 
+## Reconstruction 396 · Execution of promoted and inlined calls
+
+Intel's encoder and writer consumed the inliner's actual caller blocks.
+The writer emitted 240 original-image address fixups across 144
+translations, evenly split between absolute loads and RIP-relative
+computations. The native runtime relocator also applied 480 local
+branch fixups across the translations at each load base.
+
+All 864 execution pairs matched at the two bases. The 480 guard hits
+entered the cloned code with zero calls. The 384 misses each reached
+the original destination through the single indirect call. The
+replay supplies three source leaf functions and compares register,
+flag, and stack results from private execution.
+[Promoted and inlined execution receipt](../evidence/intel-1.0.10072.1125/promoted-inline-execution.json)
+
 ## Rebuild order
 
-1. **Emit and execute inlined promotion guards.** Feed the inliner's
-   caller graph to the native writer and verify the inline paths and
-   indirect fallback after relocation.
+1. **Recover jump-table promotion from decoded PE code.** Compare
+   native PIC fetch classification, target validation, and selected
+   guards on the same switch inputs before verifying emitted execution.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

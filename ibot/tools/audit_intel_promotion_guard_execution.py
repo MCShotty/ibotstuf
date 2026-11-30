@@ -76,7 +76,7 @@ def source_fixture(binary, decoded):
     return code, size, (source, STATIC_RVA, raw, overlay)
 
 
-def execute(base, code, output, decoded, target, calls, *, extra_sections=()):
+def execute(base, code, output, decoded, target, calls, *, extra_sections=(), inline_sites=None):
     vm = Uc(UC_ARCH_X86, UC_MODE_64)
     sections = [(MODULE_RVA, code)]
     if output:
@@ -104,20 +104,28 @@ def execute(base, code, output, decoded, target, calls, *, extra_sections=()):
     start = STATIC_RVA if output else MODULE_RVA
     call_sites = {base + rva: mode for rva, mode in calls.items()}
     entries = {base + rva: rva for rva in (*TARGETS.values(), *(address for address, _ in extra_sections))}
-    visited_calls, visited_targets = [], []
+    inline_entries = {base + rva: destination for rva, destination in (inline_sites or {}).items()}
+    visited_calls, visited_targets, visited_inline = [], [], []
 
     def record(uc, address, size, data):
         if address in call_sites:
             visited_calls.append(call_sites[address])
         if address in entries:
             visited_targets.append(entries[address])
+        if address in inline_entries:
+            visited_inline.append(inline_entries[address])
 
     vm.hook_add(UC_HOOK_CODE, record)
     vm.emu_start(base + start, STOP, count=128)
     assert vm.reg_read(x86.UC_X86_REG_RIP) == STOP and vm.reg_read(x86.UC_X86_REG_RSP) == sp + 8
-    assert visited_targets == [target] and len(visited_calls) == 1
+    if visited_inline:
+        assert visited_inline == [target] and not visited_calls and not visited_targets
+        path = "inline"
+    else:
+        assert visited_targets == [target] and len(visited_calls) == 1
+        path = visited_calls[0]
     registers = (x86.UC_X86_REG_RAX, x86.UC_X86_REG_RBX, x86.UC_X86_REG_RCX, x86.UC_X86_REG_RDX, x86.UC_X86_REG_EFLAGS)
-    return tuple(vm.reg_read(reg) for reg in registers), visited_calls[0]
+    return tuple(vm.reg_read(reg) for reg in registers), path
 
 
 class ExecutionProbe:
@@ -134,20 +142,24 @@ class ExecutionProbe:
 
     def write(self, builder, built, rewritten, repair):
         physical = (0, *repair.inserted_blocks)
+        blocks = tuple((built[group][0], rewritten[group]) for group in physical)
+        source_symbols = {DESTINATIONS: TARGETS[FIRST_SYMBOL], DESTINATIONS + 0x40: TARGETS[SECOND_SYMBOL]}
+        return self.write_blocks(builder, blocks, source_symbols)
+
+    def write_blocks(self, context, blocks, source_symbols):
         function = BASES[0] + MODULE_RVA
-        fragments = {function: (0,) * len(physical)}
+        fragments = {function: (0,) * len(blocks)}
         writer = self.writer
         writer.cursor, writer.allocations = HEAP, {}
         writer.put(FRAGMENT_MODE, "I", 1)
         writer.emit(writer.seed_functions((ProfiledFunction(function, 0, 100, 1.0),)), (), False)
         layout, diagnostics = writer.flatten(fragments)
         assert not diagnostics
-        block_labels = {built[group][0]: key for key, group in zip(layout, physical, strict=True)}
-        source_symbols = {DESTINATIONS: TARGETS[FIRST_SYMBOL], DESTINATIONS + 0x40: TARGETS[SECOND_SYMBOL]}
+        block_labels = {label: key for key, (label, _) in zip(layout, blocks, strict=True)}
         bodies, transfers, originals, relative_operands = {}, {}, {}, {}
-        for key, group in zip(layout, physical, strict=True):
+        for key, (_, instructions) in zip(layout, blocks, strict=True):
             body = []
-            for opcode, _, raw in rewritten[group]:
+            for opcode, _, raw in instructions:
                 ops = []
                 for kind, value in raw:
                     if kind == MARKER:
@@ -161,7 +173,8 @@ class ExecutionProbe:
                 assert code
                 if fixup:
                     value, = (value for kind, value in ops if kind == SYMBOL)
-                    symbol = builder.symbol_value((SYMBOL, value))
+                    kind, location, symbol = context.get(value, "B7xQQ")
+                    assert (kind, location) == (2, 0)
                     destination = block_labels.get(symbol)
                     if destination is None:
                         rva = source_symbols[symbol]
@@ -175,7 +188,7 @@ class ExecutionProbe:
                         annotation, = (value for kind, value in raw[len(ops):] if kind == IMMEDIATE and value >> 56 == TAG)
                         source_owner = annotation & ((1 << 56) - 1)
                         owner = writer.reserve(16)
-                        writer.put(owner, "QB", *builder.get(source_owner, "QB"))
+                        writer.put(owner, "QB", *context.get(source_owner, "QB"))
                         relative_operands[key, len(body)] = (*ops, (MARKER, 0), (IMMEDIATE, (TAG << 56) | owner))
                 body.append((opcode, code))
             bodies[key] = 1, tuple(body)

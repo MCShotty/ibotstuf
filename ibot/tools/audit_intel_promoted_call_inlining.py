@@ -29,10 +29,11 @@ from .audit_intel_x86_shortening import BUILDER
 
 
 class PromotedInliningProbe(InlineMultiblockPassProbe):
-    def __init__(self, image):
+    def __init__(self, image, on_inlined=None):
         super().__init__(image)
         self.register_ids = {name: index for index, name in enumerate(decode_aliases(image)[0])}
         self.totals, self.witnesses, self.digest = Counter(), {}, hashlib.sha256()
+        self.on_inlined = on_inlined
 
     def leaf(self, rva, mark):
         ecx, edx = ((REGISTER, self.register_ids[name]) for name in ("ECX", "EDX"))
@@ -132,13 +133,16 @@ class PromotedInliningProbe(InlineMultiblockPassProbe):
         assert len(fallback) == 1 and self.stats[:4] == (sum(counts.values()), 0, len(admitted), 1)
         for owner, (function, record) in enumerate(zip(self.functions[1:], admitted, strict=True), 1):
             assert self.get(function + 0x1A8, "Q") == (max(0, record.count - counts[owner]),)
-        return after, tuple(counts[i] for i in helpers), fallback[0]
+        return after, tuple(counts[i] for i in helpers), fallback[0], symbols
 
     def replay(self, decoded, builder, built, rewritten, repair, admitted, relative):
         if any(not row.symbol for row in admitted):
             return
         for top_down in (False, True):
-            graph, counts, fallback = self.run_promoted(builder, built, rewritten, repair, admitted, top_down)
+            graph, counts, fallback, symbols = self.run_promoted(builder, built, rewritten, repair, admitted, top_down)
+            if self.on_inlined is not None:
+                source_symbols = {symbol: TARGETS[row.symbol] for symbol, row in zip(symbols[1:], admitted, strict=True)}
+                self.on_inlined(decoded, self, source_symbols, relative, top_down)
             self.totals.update(passes=1, clones=len(self.clones), retained_fallbacks=1, charged_samples=sum(counts),
                                call_graph_edges=len(self.graph[-1]), function_visits=len(self.function_order))
             self.digest.update(repr((decoded, graph, counts, self.function_order, self.stats)).encode("ascii"))
@@ -148,8 +152,8 @@ class PromotedInliningProbe(InlineMultiblockPassProbe):
                                                fallback=fallback.opcode, instruction_counts=[len(row[1]) for row in graph]))
 
 
-def compare(image):
-    inliner = PromotedInliningProbe(image)
+def compare(image, *, on_inlined=None):
+    inliner = PromotedInliningProbe(image, on_inlined)
     guard = GuardReplay(image, on_rewrite=inliner.replay, builder=GuardAnnotationProbe(image), continuation_profile=None)
     compare_selection(image, forms=INPUT_FORMS, on_selection=guard.replay)
     assert inliner.totals["clones"] == inliner.totals["call_graph_edges"]
