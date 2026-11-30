@@ -7864,6 +7864,23 @@ all twelve header or extent assertions. The tested map extents must be
 strictly below the image size. These replays end before entry lifting.
 [FH4 header receipt](../evidence/intel-1.0.10072.1125/fh4-header.json)
 
+## Reconstruction 422 · Native lifting of FH4 records
+
+The original loader returned an owned `EH::FH4LSD` object. It preserved
+the IP-to-state deltas and decoded states, and expanded each try range
+and its catches. It retained the raw catch header and resolved compressed
+continuation offsets from the source function's start RVA. The absolute
+form kept its signed 32-bit values. The GS variant also copied all three
+source GS words and set its payload marker.
+
+All 112 native runs matched across 1,200 unwind rows, 120 try entries,
+416 catches, and 1,360 IP states. The replay checks all four unwind
+encodings, the values retained in unused unwind fields, and ownership
+after vector growth. The typed cases cover the source `0x22` header from
+the historical work. Symbol binding and output serialization follow
+this loader.
+[FH4 lifting receipt](../evidence/intel-1.0.10072.1125/fh4-lift.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured

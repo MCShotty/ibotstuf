@@ -129,13 +129,13 @@ class FH4HeaderProbe:
         self.put(SOURCE, "Q16xQ", IMAGE + case.function, LANG_DATA)
         self.put(LANG_DATA, "I", FN_INFO)
 
-    def run(self, entry, stop, *args):
+    def run(self, entry, stop, *args, instruction_limit=12000):
         self.put(SP + 0x28, "Q", SOURCE)
         self.machine.reg_write(x86.UC_X86_REG_RSP, SP)
         for register, value in zip((x86.UC_X86_REG_RCX, x86.UC_X86_REG_RDX, x86.UC_X86_REG_R8, x86.UC_X86_REG_R9), args, strict=True):
             self.machine.reg_write(register, value)
         self.failure = 0
-        self.machine.emu_start(entry, stop, count=12000)
+        self.machine.emu_start(entry, stop, count=instruction_limit)
         assert self.machine.reg_read(x86.UC_X86_REG_RIP) == (self.failure or stop)
         return self.failure
 
