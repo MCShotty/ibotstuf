@@ -22,7 +22,6 @@ from .audit_intel_icp_jump_registers import JumpRegisterProbe
 from .audit_intel_optimized_static_execution import BASES
 from .audit_intel_pass_dispatch import REFERENCE_SHA256
 from .audit_intel_pic_index_execution import TEXT_RVA, PicIndexExecution, execute
-from .audit_intel_pic_table_emission import LAYOUT_BASE
 from .audit_intel_promotion_guard_execution import STATIC_RVA
 
 
@@ -79,8 +78,7 @@ class PicTargetExecution(PicIndexExecution):
             image, fallback_offset, table_offset, destinations, _ = self.write(
                 self.builders.target_builder, guards, fallback, text, chosen, targets, address_guard_location=transfer[2],
             )
-            entries = tuple((LAYOUT_BASE + destinations[case], LAYOUT_BASE + table_offset) for case in targets)
-            staged, values, table_fixups = self.table_writer.emit_pic(entries, table_offset, 0x100)
+            staged, values, table_fixups = self.emit_table(table_offset, targets, destinations, image.code)
             assert staged[table_offset:] == image.code[table_offset:]
             assert values == tuple(destinations[case] - table_offset for case in targets)
             assert len(image.fixups) == 2 * len(guards) + 1 and not image.original_fixups
@@ -102,7 +100,7 @@ class PicTargetExecution(PicIndexExecution):
                                        repeated_destination_hits=slot in repeated)
                 self.digest.update(output)
             self.totals.update(translations=1, guards=len(guards), retained_fetches=len(retained) - 1,
-                               table_entries=len(entries), scratch_reuses_index=scratch == index)
+                               table_entries=len(targets), scratch_reuses_index=scratch == index)
             snapshot = dict(source_jump=transfer[2], block_count=count, scratch=self.registers[scratch],
                             index_live=bool(live), index=self.registers[index], selected=[row.indices for row in selected],
                             targets=targets, table=table_offset, fallback=fallback_offset, fixups=fixups)

@@ -62,13 +62,17 @@ class NativePicTableLowerer(PicDataWriter):
         assert self.locked and uc.reg_read(x86.UC_X86_REG_RCX) == BINARY_CONTEXT + 0x328
         self.locked = False
 
-    def lower_table(self, labels, placed_cases, bias, prefix, capacity, asm_flag, *, pic=True, layout_base=LAYOUT_BASE):
+    def lower_table(self, labels, placed_cases, bias, prefix, capacity, asm_flag, *, pic=True, layout_base=LAYOUT_BASE,
+                    leading_bytes=None):
         assert prefix % 8 == 0 and (pic or not bias)
-        padding = (FunctionData(2, 0, LABELS, (0x9090909090909090,) * (prefix // 8)),) if prefix else ()
+        if leading_bytes is None:
+            leading_bytes = b"\x90" * prefix
+        assert len(leading_bytes) == prefix
+        prior_data = (FunctionData(2, 0, LABELS, struct.unpack(f"<{prefix // 8}Q", leading_bytes)),) if prefix else ()
         self.put(FRAME + 0x3B8, "Q", FUNCTION - 0x28)
-        self.lower(padding, capacity=len(padding) + bool(capacity), first_block=0, asm_flag=asm_flag)
+        self.lower(prior_data, capacity=len(prior_data) + bool(capacity), first_block=0, asm_flag=asm_flag)
         leading = self.pointers(BLOCKS)
-        assert len(leading) == len(padding)
+        assert len(leading) == len(prior_data)
         self.diagnostics = []
         table, section_label, anchor = self.reserve(0xC8), self.reserve(0x30), self.reserve(0x30)
         self.put(section_label, "Q", SECTION)

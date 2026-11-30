@@ -22,7 +22,7 @@ from .audit_intel_module_writer_layout import FRAGMENT_MODE
 from .audit_intel_module_writer_relocations import ModuleRelocationWriter
 from .audit_intel_optimized_static_execution import BASES, STACK, STOP
 from .audit_intel_pass_dispatch import REFERENCE_SHA256
-from .audit_intel_pic_table_emission import LAYOUT_BASE, PicDataWriter
+from .audit_intel_pic_table_emission import LAYOUT_BASE, ORIGINAL_BASE, PicDataWriter
 from .audit_intel_promotion_guard_execution import STATIC_RVA
 from .audit_intel_runtime_relocations import RuntimeRelocationProbe
 from .audit_intel_x86_emission import EmissionProbe
@@ -67,12 +67,15 @@ def execute(base, rva, body, index, argument, *, data=None, fallback=None):
 
 
 class PicIndexExecution:
+    table_alignment = 1
+    table_writer_class = PicDataWriter
+
     def __init__(self, image):
         self.encoder = EmissionProbe(image)
         self.opcodes = {self.encoder.opcode_name(i): i for i in range(OPCODE_COUNT)}
         self.registers = decode_aliases(image)[0]
         self.writer = ModuleRelocationWriter(image, self.opcodes["CALL64pcrel32"], extra_opcodes=(self.opcodes["LEA64r"],))
-        self.table_writer, self.runtime = PicDataWriter(image), RuntimeRelocationProbe(image)
+        self.table_writer, self.runtime = self.table_writer_class(image), RuntimeRelocationProbe(image)
         self.totals, self.witnesses, self.digest = Counter(), {}, hashlib.sha256()
 
     def write(self, builder, guards, fallback, source, selected, targets, *, translated_rva=STATIC_RVA,
@@ -127,13 +130,18 @@ class PicIndexExecution:
         for offset, key in case_blocks.items():
             assert source[offset] == 0xB8 and source[offset + 5] == 0xC3
             bodies[key] = 1, ((self.opcodes["MOV32ri"], source[offset:offset + 5]), (self.opcodes["RET64"], b"\xc3"))
-        bodies[table_key] = 1, ((self.opcodes["NOOP"], bytes(4 * len(targets))),)
+        bodies[table_key] = self.table_alignment, ((self.opcodes["NOOP"], bytes(4 * len(targets))),)
         result = writer.write_with_fixups(layout, fragments, bodies, transfers, original_targets=originals,
                                           translated_rva=translated_rva, relative_operands=relative)
         assert len(result.original_fixups) == int(image_base_anchor) and len(result.fixups) == len(transfers) - len(originals)
         assert bool(indexed_load) == image_base_anchor
         destinations = {i: result.positions[k] for i, k in case_blocks.items()}
         return result, result.positions[fallback_key], result.positions[table_key], destinations, indexed_load
+
+    def emit_table(self, table_offset, cases, placed_cases, code, *, image_base_anchor=False):
+        anchor = ORIGINAL_BASE if image_base_anchor else LAYOUT_BASE + table_offset
+        entries = tuple((LAYOUT_BASE + placed_cases[case], anchor) for case in cases)
+        return self.table_writer.emit_pic(entries, table_offset, 0x100)
 
     def replay(self, builder, built, fallback, original, index, targets, selected):
         load, jump = fallback[1], fallback[-1]
@@ -143,9 +151,8 @@ class PicIndexExecution:
         guards = tuple(code for _, code in built[:-1])
         chosen = tuple((row, targets[row.indices[0]]) for row in selected)
         image, fallback_offset, table_offset, destinations, _ = self.write(builder, guards, fallback, text, chosen, targets)
-        entries = tuple((LAYOUT_BASE + destinations[case], LAYOUT_BASE + table_offset) for case in targets)
         assert len(targets) == len(table) // 4 or len(targets) == 2
-        staged, values, table_fixups = self.table_writer.emit_pic(entries, table_offset, 0x100)
+        staged, values, table_fixups = self.emit_table(table_offset, targets, destinations, image.code)
         assert tuple(dst - table_offset for dst in (destinations[case] for case in targets)) == values
         assert staged[table_offset:] == image.code[table_offset:]
         fixups = (*image.fixups, *table_fixups)
@@ -165,7 +172,7 @@ class PicIndexExecution:
                 assert used_fallback == (i not in hits)
                 self.totals.update(execution_pairs=1, direct_cases=not used_fallback, fallback_cases=used_fallback)
             self.digest.update(output)
-        self.totals.update(translations=1, table_entries=len(entries), code_fixups=len(image.fixups))
+        self.totals.update(translations=1, table_entries=len(targets), code_fixups=len(image.fixups))
         snapshot = dict(index=self.registers[index], selected=sorted(hits), targets=targets, table_offset=table_offset,
                         fallback_offset=fallback_offset, translated_destinations=destinations, table_fixups=table_fixups)
         self.witnesses.setdefault(f"{self.registers[index]}_{len(targets)}_{len(hits)}", snapshot)

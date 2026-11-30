@@ -1,0 +1,71 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "components": [
+    "pic-table-lowering.json",
+    "pic-index-execution.json",
+    "pic-target-execution.json",
+    "pic-image-base-execution.json"
+  ],
+  "fixtures": [
+    "decoded native switch and label vector, supplied profiles and destination block placements",
+    "guard bytes placed before the table as a native leading data block",
+    "native bound table lowering, native fixup writers and paired private execution"
+  ],
+  "comparison": {
+    "discovered_switches": 192,
+    "bound_tables": 120,
+    "modes": {
+      "index": {
+        "totals": {
+          "native_table_blocks": 176,
+          "native_emitted_bytes": 10048,
+          "native_table_words": 464,
+          "repeated_table_slots": 48,
+          "execution_pairs": 928,
+          "direct_cases": 704,
+          "fallback_cases": 224,
+          "translations": 176,
+          "table_entries": 464,
+          "code_fixups": 528
+        },
+        "result_sha256": "4bd484828d3607d9eedd84db62c1499d0b070fbff6e14f276758728efca71a97"
+      },
+      "target": {
+        "totals": {
+          "native_table_blocks": 384,
+          "native_emitted_bytes": 27008,
+          "native_table_words": 1024,
+          "repeated_table_slots": 128,
+          "execution_pairs": 2048,
+          "guard_hits": 1856,
+          "fallback_cases": 192,
+          "repeated_destination_hits": 384,
+          "translations": 384,
+          "guards": 832,
+          "retained_fetches": 1152,
+          "table_entries": 1024,
+          "scratch_reuses_index": 144
+        },
+        "result_sha256": "1963d4c3b437d583a0b91bd06a8c205530b90bfa1e3a9032a7bc0885f646dd1f"
+      },
+      "image_base": {
+        "totals": {
+          "native_table_blocks": 528,
+          "native_emitted_bytes": 31872,
+          "native_table_words": 1392,
+          "repeated_table_slots": 144,
+          "execution_pairs": 2784,
+          "direct_cases": 2112,
+          "fallback_cases": 672,
+          "translations": 528,
+          "table_entries": 1392,
+          "guard_branches": 1056,
+          "load_fixups": 528,
+          "original_image_references": 528,
+          "widened_source_loads": 176
+        },
+        "result_sha256": "0584963ad65f8bf778e1c3f25892969a107e155dffa39e4e9c208ede720ebd55"
+      }
+    }
+  }
+}

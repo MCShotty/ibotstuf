@@ -7692,11 +7692,26 @@ placed case symbols and exercises both membership outcomes in the
 writer's symbol map.
 [Absolute table output receipt](../evidence/intel-1.0.10072.1125/absolute-table-output.json)
 
+## Reconstruction 411 · Executing switches with native bound tables
+
+The switch replay now passes Intel's bound destination vector to the
+native table lowerer. The writer places the table on an eight-byte
+boundary after the emitted guards, fallback and case code. It resolves
+each word using the table label or the original image base. The fixture
+supplies the profile inputs and the placed case labels.
+
+All 5,760 execution pairs agreed across 1,088 translations and 2,880
+generated table entries. The replay covers both index and target-address
+guards with a table-relative load, plus index guards with an
+image-base-relative displaced load. It observed 4,672 guard hits and
+1,088 fallbacks. The native lowerer preserved all 320 repeated slots.
+[Bound PIC switch execution receipt](../evidence/intel-1.0.10072.1125/bound-pic-execution.json)
+
 ## Rebuild order
 
-1. **Compose the native PIC table lowerer with guard execution.** Use
-   the bound table and native alignment during translated switch
-   execution. Check both index and target-address promotion paths.
+1. **Execute image-base-relative tables in target mode.** Keep the
+   displaced fetch ahead of the address comparisons and verify its
+   fixup alongside the case guards and fallback.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

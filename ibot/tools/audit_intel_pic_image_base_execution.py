@@ -21,7 +21,6 @@ from .audit_intel_optimized_static_execution import BASES
 from .audit_intel_pass_dispatch import REFERENCE_SHA256
 from .audit_intel_pic_index_execution import TABLE_RVA, TEXT_RVA, PicIndexExecution, execute
 from .audit_intel_pic_load_relocation import TAG, PicLoadWriter
-from .audit_intel_pic_table_emission import LAYOUT_BASE, ORIGINAL_BASE
 from .audit_intel_promotion_guard_execution import STATIC_RVA
 
 
@@ -61,8 +60,7 @@ class ImageBasePicExecution(PicIndexExecution):
             assert image.code[load_offset:load_offset + len(code)] == code
             _, load_fixups, diagnostics = self.load_writer.resolve(operands, code, field, load_offset, table_offset, 0, True, True)
             assert not diagnostics and load_fixups == ((4, 1, 1, table_offset, load_offset, load_offset + field.offset, 0),)
-            entries = tuple((LAYOUT_BASE + destinations[case], ORIGINAL_BASE) for case in targets)
-            staged, _, table_fixups = self.table_writer.emit_pic(entries, table_offset, 0x100)
+            staged, _, table_fixups = self.emit_table(table_offset, targets, destinations, image.code, image_base_anchor=True)
             assert staged[table_offset:] == image.code[table_offset:]
             assert all(row[0] == 5 for row in table_fixups)
             assert len(image.original_fixups) == 1 and image.original_fixups[0][:4] == (1, 0, 1, 0)
@@ -86,7 +84,7 @@ class ImageBasePicExecution(PicIndexExecution):
                     assert used_fallback == (i not in hits)
                     self.totals.update(execution_pairs=1, direct_cases=not used_fallback, fallback_cases=used_fallback)
                 self.digest.update(output)
-            self.totals.update(translations=1, table_entries=len(entries), guard_branches=len(image.fixups),
+            self.totals.update(translations=1, table_entries=len(targets), guard_branches=len(image.fixups),
                                load_fixups=len(load_fixups), original_image_references=len(image.original_fixups),
                                widened_source_loads=source_load == "mov")
             snapshot = dict(source_load=source_load, selected=sorted(hits), targets=targets, translated_rva=translated_rva,

@@ -77,8 +77,9 @@ class PicDataWriter(FunctionDataEmissionProbe):
         block, instructions = self.load_items(entries)
         return self.emit_pic_block(block, instructions, prefix, capacity)
 
-    def emit_pic_block(self, block, instructions, prefix, capacity, *, leading_block=None):
-        data, fields = self.resolve_table_block(block, instructions, prefix, capacity, 4, PIC_FIXUP, leading_block=leading_block)
+    def emit_pic_block(self, block, instructions, prefix, capacity, *, leading_block=None, leading_bytes=None):
+        data, fields = self.resolve_table_block(block, instructions, prefix, capacity, 4, PIC_FIXUP,
+                                                leading_block=leading_block, leading_bytes=leading_bytes)
         assert not self.diagnostics and not self.data_rows(WRITER + 0xD8), (
             tuple(map(hex, self.diagnostics)), self.data_rows(WRITER + 0xD8), len(instructions), prefix,
         )
@@ -86,7 +87,10 @@ class PicDataWriter(FunctionDataEmissionProbe):
         return data, values, tuple(self.data_rows(WRITER + 0xF0))
 
     def resolve_table_block(self, block, instructions, prefix, capacity, width, fixup_kind, *, leading_block=None,
-                            layout_base=LAYOUT_BASE, relocation_flag=0):
+                            leading_bytes=None, layout_base=LAYOUT_BASE, relocation_flag=0):
+        if leading_bytes is None:
+            leading_bytes = b"\x90" * prefix
+        assert len(leading_bytes) == prefix
         num_entries = len(instructions)
         self.put(FUNCTION + 0x2B, "B", 1)
         self.machine.mem_write(WRITER, bytes(0x1A0))
@@ -113,13 +117,13 @@ class PicDataWriter(FunctionDataEmissionProbe):
             self.run_span(APPEND, APPENDED, ((UC_X86_REG_R13, 0), (UC_X86_REG_R15, 0)))
             assert self.machine.reg_read(UC_X86_REG_R13) == prefix
         elif supplied_bytes:
-            self.machine.mem_write(storage, b"\x90" * supplied_bytes)
+            self.machine.mem_write(storage, leading_bytes)
         self.put(FRAME + 0x230, "Q", block)
         self.run_span(APPEND, APPENDED, ((UC_X86_REG_R13, prefix), (UC_X86_REG_R15, 0)))
         storage, end, _ = self.get(WRITER + 0x20, "3Q")
         assert end - storage == prefix + width * num_entries
         data = bytes(self.machine.mem_read(storage, end - storage))
-        assert data == b"\x90" * prefix + bytes(width * num_entries)
+        assert data == leading_bytes + bytes(width * num_entries)
 
         fields = []
         for i, instruction in enumerate(instructions):
