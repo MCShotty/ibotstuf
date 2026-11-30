@@ -6,6 +6,7 @@ import hashlib
 from itertools import product
 import json
 from pathlib import Path
+from typing import NamedTuple
 
 import capstone
 import pefile
@@ -20,11 +21,11 @@ from .audit_intel_function_order_pipeline import CONSTRUCT, INVALID_INDEX, Nativ
 from .audit_intel_icp_index_vector import IMMEDIATE, SYMBOL
 from .audit_intel_icp_jump_validation import BC, TABLE
 from .audit_intel_inline_call_graph import NativeCallGraphBuilder
-from .audit_intel_inline_late_cfg import encode_rows
+from .audit_intel_inline_late_cfg import REPAIR, encode_rows
 from .audit_intel_inline_traversal import CALL_PROFILE_NAME, RANGES as TRAVERSAL_RANGES
 from .audit_intel_module_layout import GRAPH_DEFAULTS, SUPPORT
 from .audit_intel_module_writer_layout import FRAGMENT_MODE
-from .audit_intel_module_writer_relocations import ModuleRelocationWriter, write_linked_image
+from .audit_intel_module_writer_relocations import FunctionImage, ModuleRelocationWriter, write_linked_image
 from .audit_intel_optimized_static_execution import BASES
 from .audit_intel_pass_dispatch import REFERENCE_SHA256
 from .audit_intel_profile_nop_flow import LOCK, UNLOCK
@@ -97,11 +98,11 @@ class CallLayoutProbe(NativeFunctionOrderPipeline, NativeCallGraphBuilder, Modul
                 return address, i
         raise AssertionError("Registered call symbol has no block in the output layout")
 
-    def order_functions(self, source, states, call_at, edge_weight, writer):
-        addresses = tuple(source)
-        rows = tuple(ProfiledFunction(addr, None, states[addr]["function_count"], 1.0) for addr in addresses)
-        nodes = tuple(FunctionNode(len(source[addr]), row.count) for addr, row in zip(addresses, rows, strict=True))
-        expected = normalize_call_graph(nodes, (CallSample(1, 0, edge_weight, call_at),))
+    def order_functions(self, sizes, calls, writer):
+        addresses = tuple(self.functions)
+        rows = tuple(ProfiledFunction(addr, None, self.get(self.functions[addr] + 0x1A8, "Q")[0], 1.0) for addr in addresses)
+        nodes = tuple(FunctionNode(sizes[addr], row.count) for addr, row in zip(addresses, rows, strict=True))
+        expected = normalize_call_graph(nodes, calls)
         owners = self.functions
         self.functions = tuple(owners[addr] for addr in addresses)
         try:
@@ -135,14 +136,68 @@ def encode_module(probe, encoder):
                         assert start == CALLER and symbol == probe.call_symbol
                         target = probe.resolve_call_entry(symbol)
                     else:
-                        assert row.opcode.startswith("JCC_") and start == CALLEE
+                        assert row.opcode.startswith(("JCC_", "JMP_"))
                         target = symbols[symbol]
-                        condition = next(value for kind, value in row.operands if kind == IMMEDIATE)
+                        if row.opcode.startswith("JCC_"):
+                            condition = next(value for kind, value in row.operands if kind == IMMEDIATE)
                     transfers[key, len(encoded)] = target, opcode, code, fixup, condition
                 encoded.append((opcode, code))
             bodies[key] = alignment, tuple(encoded)
-    assert len(transfers) == 2
     return bodies, transfers, fragments
+
+
+class CheckedImage(NamedTuple):
+    translation: FunctionImage
+    code: bytes
+    file_sha256: str
+    callee_positions: dict
+    call_site: int | None
+    call_target: int | None
+    displacement: int | None
+    comparisons: int
+
+
+def check_image(source, call_at, entry, order, has_call, bodies, transfers, fragments, writer, pe_writer, cs):
+    layout, warnings = writer.flatten(fragments)
+    assert not warnings
+    output = writer.write_with_fixups(layout, fragments, bodies, transfers)
+    source_offsets = {a: a - TABLE for a in source}
+    section_rva = TABLE - BASES[0]
+    extents = tuple((source_offsets[a], source_offsets[a] + len(body)) for a, body in source.items())
+    baseline = (b"\x90" * source_offsets[CALLEE] + source[CALLEE]).ljust(source_offsets[CALLER], b"\x90") + source[CALLER]
+    binary, entry_rva, static, image_hash = write_linked_image(
+        pe_writer, cs, output, baseline, extents, entry_offset=source_offsets[CALLER], section_alignment=section_rva)
+    assert entry_rva == CALLER - BASES[0]
+    positions = {old: output.positions[CALLEE, i] for i, old in enumerate(order)}
+    instructions = tuple(cs.disasm(binary, static))
+    assert sum(ins.size for ins in instructions) == len(binary)
+    calls = [ins for ins in instructions if ins.mnemonic == "call"]
+    assert len(calls) == int(has_call)
+    site, target, distance = None, None, None
+    nested = {}
+    if has_call:
+        inst, = calls
+        site, target = inst.address - static, positions[entry]
+        assert site == output.positions[CALLER, 0] + call_at and inst.operands[0].imm == static + target
+        distance = target - (site + inst.size)
+        assert int.from_bytes(inst.bytes[1:], "little", signed=True) == distance
+        nested[output.positions[CALLER, 0]] = site + inst.size
+    src_entries = [source_offsets[CALLER], *(source_offsets[CALLEE] + old for old in positions)]
+    dst_entries = [output.positions[CALLER, 0], *positions.values()]
+    comparisons = 0
+    for base in BASES:
+        original = run_function(baseline, src_entries, base=base + section_rva,
+                                nested_returns={src_entries[0]: src_entries[0] + call_at + 5})
+        emitted = run_function(binary, dst_entries, base=base + static,
+                               nested_returns=nested)
+        assert original == emitted
+        for i, registers in enumerate(emitted):
+            callee_offset = (entry, *positions)[i // 4]
+            zero_flag = (i % 4) >= 2
+            selected = 2 if callee_offset == 2 or (callee_offset == 0 and zero_flag) else 3
+            assert registers[0] == registers[selected]
+        comparisons += len(emitted)
+    return CheckedImage(output, binary, image_hash, positions, site, target, distance, comparisons)
 
 
 def compare(image):
@@ -158,52 +213,31 @@ def compare(image):
                                                           (23, 180, 12_000), (False, True)):
         source, call_at, states, count = probe.profile(decoder, regs, cs, prefix, entry, variant, external, infer)
         probe.active_owner = probe.functions[CALLEE]
-        order, _, _ = probe.layout(states[CALLEE], (entry,) if entry else ())
+        order, blocks = probe.order_blocks(states[CALLEE])
         block_weight, = states[CALLER]["block_counts"]
         writer.put(FRAGMENT_MODE, "I", 1)
-        functions, clusters = probe.order_functions(source, states, call_at, block_weight, writer)
+        functions, clusters = probe.order_functions({a: len(b) for a, b in source.items()},
+                                                    (CallSample(1, 0, block_weight, call_at),), writer)
+        probe.repair_blocks(blocks, (entry,) if entry else ())
+        probe.call(REPAIR, ((x86.UC_X86_REG_RCX, probe.functions[CALLER]),), count=120_000)
         bodies, transfers, fragments = encode_module(probe, encoder)
-        layout, warnings = writer.flatten(fragments)
-        assert not warnings
-        output = writer.write_with_fixups(layout, fragments, bodies, transfers)
-        source_offsets = {a: a - TABLE for a in source}
-        section_rva = TABLE - BASES[0]
-        extents = tuple((source_offsets[a], source_offsets[a] + len(body)) for a, body in source.items())
-        baseline = (b"\x90" * source_offsets[CALLEE] + source[CALLEE]).ljust(source_offsets[CALLER], b"\x90") + source[CALLER]
-        binary, entry_rva, static, image_hash = write_linked_image(
-            pe_writer, cs, output, baseline, extents, entry_offset=source_offsets[CALLER], section_alignment=section_rva)
-        assert entry_rva == CALLER - BASES[0]
-        positions = {old: output.positions[CALLEE, i] for i, old in enumerate(order)}
-        site = output.positions[CALLER, 0] + call_at
-        inst, = cs.disasm(binary[site:site + 5], static + site)
-        target = positions[entry]
-        assert inst.mnemonic == "call" and inst.operands[0].imm == static + target
-        distance = target - (site + inst.size)
-        assert int.from_bytes(inst.bytes[1:], "little", signed=True) == distance
-        src_entries = [source_offsets[CALLER], *(source_offsets[CALLEE] + old for old in positions)]
-        dst_entries = [output.positions[CALLER, 0], *positions.values()]
-        for base in BASES:
-            original = run_function(baseline, src_entries, base=base + section_rva,
-                                    nested_returns={src_entries[0]: src_entries[0] + call_at + 5})
-            emitted = run_function(binary, dst_entries, base=base + static,
-                                   nested_returns={dst_entries[0]: site + 5})
-            assert original == emitted
-            for i, registers in enumerate(emitted):
-                callee_offset = (entry, *positions)[i // 4]
-                zero_flag = (i % 4) >= 2
-                selected = 2 if callee_offset == 2 or (callee_offset == 0 and zero_flag) else 3
-                assert registers[0] == registers[selected]
-            totals["execution_pairs"] += len(emitted)
+        assert len(transfers) == 2
+        checked = check_image(
+            source, call_at, entry, order, True, bodies, transfers, fragments, writer, pe_writer, cs)
+        distance = checked.displacement
+        positions = checked.callee_positions
+        totals["execution_pairs"] += checked.comparisons
         arc, = probe.graph.arcs
         record = dict(prefix=prefix, call_entry=entry, profile=variant, external=external, inference=infer,
                       call_annotation=count, caller_block_count=block_weight, arc_weight=arc.weight,
                       clusters=clusters, functions=functions, block_order=order, callee_positions=positions,
-                      call_at=site, target=target, displacement=distance, output=binary.hex(), image_sha256=image_hash)
+                      call_at=checked.call_site, target=checked.call_target, displacement=distance, output=checked.code.hex(),
+                      image_sha256=checked.file_sha256)
         totals.update(images=1, forward_calls=int(distance >= 0), backward_calls=int(distance < 0),
                       secondary_calls=int(bool(entry)), merged_pairs=int(len(clusters) == 1),
                       annotated_calls_with_other_arc_weight=int(count is not None and count != arc.weight),
                       moved_target_blocks=int(positions[entry] - positions[0] != entry),
-                      native_fixups=len(output.fixups))
+                      native_fixups=len(checked.translation.fixups))
         digest.update(repr(record).encode("ascii"))
         if prefix == 1 and entry in (0, 6) and variant == "sampled" and external != 180:
             examples.append(record)

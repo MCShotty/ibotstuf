@@ -92,7 +92,7 @@ class ProfileLayoutProbe(FinalProfileProbe):
     def expected_layout(self, graph, state):
         return precise_tsp_order(graph), [SOLVE, INSTALL, RELEASE]
 
-    def layout(self, state, requested):
+    def order_blocks(self, state):
         owner = self.active_owner
         owned = self.vector(owner + 0x3E0)
         assert owned == self.vector(owner + 0x410)
@@ -114,13 +114,23 @@ class ProfileLayoutProbe(FinalProfileProbe):
         assert self.vector(owner + 0x3E0) == owned and self.describe_graph(owned, ()) == before
         assert tuple(self.get(b + 0xA4, "I")[0] for b in ordered) == tuple(range(len(ordered)))
         assert tuple(self.get(b + 0xA0, "I")[0] for b in owned) == tuple(range(len(owned)))
+        return order, ordered
+
+    def repair_blocks(self, ordered, requested):
+        owner = self.active_owner
+        owned = self.vector(owner + 0x3E0)
+        before = self.describe_graph(owned, ())
         self.call(REPAIR, ((x86.UC_X86_REG_RCX, owner),), count=120_000)
         assert not self.locked and self.vector(owner + 0x410) == ordered
         for old, new in zip(before, self.describe_graph(owned, ()), strict=True):
             assert (old[0], sorted(old[2]), old[3]) == (new[0], sorted(new[2]), new[3])
         for ordinal, offset in enumerate(sorted(set(requested)), 1):
             assert self.invoke(ORDINAL, owner, self.labels[owner, offset][1]) == ordinal
-        return order, self.describe_graph(ordered, ()), [self.get(b + 0x90, "2I") for b in ordered]
+        return self.describe_graph(ordered, ()), [self.get(b + 0x90, "2I") for b in ordered]
+
+    def layout(self, state, requested):
+        order, blocks = self.order_blocks(state)
+        return order, *self.repair_blocks(blocks, requested)
 
 
 CODE, STOP, STACK = 0x100000, 0x100800, 0x201000

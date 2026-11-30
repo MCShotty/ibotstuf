@@ -8490,15 +8490,42 @@ an independent reference to a callee block. Both schedule directions used
 the same original objects from raw-profile attachment through cloning.
 [Direct-call inlining receipt](../evidence/intel-1.0.10072.1125/direct-call-inlining.json)
 
+## Reconstruction 456 · Emission after the original direct-call inliner
+
+The dispatcher places function ordering before branch repair. The earlier
+two-function replay had those steps reversed. Correcting the sequence
+reproduced checkpoint 454's receipt byte for byte. For a caller that
+acquired four blocks through inlining, HFSort measured 12 bytes. Branch
+repair subsequently added a two-byte jump to its shared return block.
+This difference appeared in all 24 images in which the call was inlined.
+
+With 73 executions of the calling block and 40 callee entries, the clone
+scaled the callee's 17 taken branches and three misses to 31 and five.
+With fall-through inference enabled, the other arm carried 41 traversals
+in the clone and moved ahead of the 31-count arm. The writer emitted
+different conditional instructions for the two paths. HFSort saw no
+caller-to-callee arc after a successful inline.
+
+The connected replay emitted 96 synthetic PE images, including 72 with a
+retained direct call. The native writer resolved 216 fixups. All 3,072
+execution pairs agreed at both load bases, including 768 pairs from images
+where the call was inlined. Each caller execution checked the stack slot
+where the original call wrote its return address. The inlined path
+returned with the original contents of that slot. The replay covers
+inlining, block ordering, function ordering and branch repair in their
+relative dispatcher order. It supplies both retained source extents and
+the writer's symbol tables.
+[Inlined caller emission and execution receipt](../evidence/intel-1.0.10072.1125/inlined-call-emission.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured
    original translation of a function with an absolute table. Check
    the writer's relocation state and output against the pinned replays.
-2. **Connect the inlined graphs to emission.** The original inliner now
-   consumes both profiled CFGs and distinguishes primary and secondary
-   callees. Carry its cloned blocks through ordering, fixups and the PE
-   writer, alongside controls that retain the call.
+2. **Trace misprediction optimization between inlining and layout.** The
+   profiled caller and callee now reach emitted code on both inliner
+   outcomes. Apply the native misprediction pass to the same branch and
+   its clone, including hardware-profile thresholds and region selection.
    Resume the Windows LBR format comparison from the checkpoint 379 input
    fingerprint when the exact kernel is available.
 3. **Rebuild individual optimizer passes.** Recover enabled-pass order,
