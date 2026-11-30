@@ -75,6 +75,10 @@ class PicDataWriter(FunctionDataEmissionProbe):
 
     def emit_pic(self, entries, prefix, capacity):
         block, instructions = self.load_items(entries)
+        return self.emit_pic_block(block, instructions, prefix, capacity)
+
+    def emit_pic_block(self, block, instructions, prefix, capacity, *, leading_block=None):
+        num_entries = len(instructions)
         self.put(FUNCTION + 0x2B, "B", 1)
         self.machine.mem_write(WRITER, bytes(0x1A0))
         self.put(CONTROLLER + 0x90, "Q", ORIGINAL_BASE)
@@ -88,20 +92,25 @@ class PicDataWriter(FunctionDataEmissionProbe):
         self.put(FRAME + 0x290, "2Q", end, METADATA)
         self.diagnostics = []
         self.run_span(PREPARE, PREPARED, ((UC_X86_REG_RDI, begin), (UC_X86_REG_R13, FRAME + 0x2A0)))
-        descriptor, = self.read_tree(META_HEAD).values()
-        assert self.get(descriptor + 0x10, "Q") == (4 * len(entries),)
+        descriptor = self.read_tree(META_HEAD)[block]
+        assert self.get(descriptor + 0x10, "Q") == (4 * num_entries,)
         pending = self.read_tree(BY_INSTRUCTION)
         assert self.pointers(CONTROLLER + 0x300) == instructions
-        storage = self.reserve(capacity + prefix) if capacity + prefix else 0
-        self.put(WRITER + 0x20, "3Q", storage, storage + prefix, storage + prefix + capacity)
-        if prefix:
-            self.machine.mem_write(storage, bytes((0x90,)) * prefix)
+        supplied_bytes = prefix if leading_block is None else 0
+        storage = self.reserve(capacity + supplied_bytes) if capacity + supplied_bytes else 0
+        self.put(WRITER + 0x20, "3Q", storage, storage + supplied_bytes, storage + supplied_bytes + capacity)
+        if leading_block is not None:
+            self.put(FRAME + 0x230, "Q", leading_block)
+            self.run_span(APPEND, APPENDED, ((UC_X86_REG_R13, 0), (UC_X86_REG_R15, 0)))
+            assert self.machine.reg_read(UC_X86_REG_R13) == prefix
+        elif supplied_bytes:
+            self.machine.mem_write(storage, b"\x90" * supplied_bytes)
         self.put(FRAME + 0x230, "Q", block)
         self.run_span(APPEND, APPENDED, ((UC_X86_REG_R13, prefix), (UC_X86_REG_R15, 0)))
         storage, end, _ = self.get(WRITER + 0x20, "3Q")
-        assert end - storage == prefix + 4 * len(entries)
+        assert end - storage == prefix + 4 * num_entries
         data = bytes(self.machine.mem_read(storage, end - storage))
-        assert data == b"\x90" * prefix + bytes(4 * len(entries))
+        assert data == b"\x90" * prefix + bytes(4 * num_entries)
 
         fields = []
         for i, instruction in enumerate(instructions):
@@ -112,7 +121,7 @@ class PicDataWriter(FunctionDataEmissionProbe):
         queue, = self.get(CONTROLLER + 0x300, "Q")
         self.run_span(RESOLVE, RESOLVED, ((UC_X86_REG_RAX, queue), (UC_X86_REG_RDX, 0), (UC_X86_REG_RBX, FRAME + 0x2A0)))
         assert not self.diagnostics and not self.data_rows(WRITER + 0xD8), (
-            tuple(map(hex, self.diagnostics)), self.data_rows(WRITER + 0xD8), entries, prefix,
+            tuple(map(hex, self.diagnostics)), self.data_rows(WRITER + 0xD8), num_entries, prefix,
         )
         values = tuple(self.get(field, "i")[0] for field in fields)
         return data, values, tuple(self.data_rows(WRITER + 0xF0))

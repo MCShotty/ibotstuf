@@ -7659,11 +7659,27 @@ also logged diagnostics during staging and binding. The fixture lets
 those diagnostics return and supplies the placed case addresses.
 [Absolute target-address emission receipt](../evidence/intel-1.0.10072.1125/pic-absolute-address.json)
 
+## Reconstruction 409 · Native lowering of bound PIC tables
+
+Intel's table lowerer creates a data block and emits one `0x4d73`
+instruction per registered destination. It preserves duplicate entries
+in their original order. Each instruction carries the destination
+symbol and the table's offset-zero label. A nonzero source displacement
+selects the separately registered base symbol for that second operand.
+
+The fixture copies the native bound labels and supplies the placed case
+addresses. An earlier native data block gives the table a nonzero
+layout offset and lets the writer assign its own table label address.
+All 512 entries across 192 tables matched the emitted words and fixups,
+including 64 repeated entries and 128 negative words. The runtime
+replayed those fixups at two bases for 1,024 matching writes.
+[PIC table lowering receipt](../evidence/intel-1.0.10072.1125/pic-table-lowering.json)
+
 ## Rebuild order
 
-1. **Recover PIC table instruction lowering.** Follow the bound table
-   registry into native block construction and verify the case and
-   anchor symbols through the table writer.
+1. **Recover absolute table output.** Trace the native eight-byte data
+   form through address binding and final emission. Check where its
+   placed addresses enter the module output.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
