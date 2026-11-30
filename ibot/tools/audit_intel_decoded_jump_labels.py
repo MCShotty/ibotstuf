@@ -110,7 +110,7 @@ class DecodedJumpLabels(DecodedJumpRegistration):
     def replay(self, classifier, classification, payload, boundaries, resolved_base, accepted, destinations):
         if not accepted:
             return
-        table, _, index, bias, source_offset, transfer = self.register_decoded(
+        table, _, index, bias, source_offset, (base_inst, load_inst, transfer) = self.register_decoded(
             classifier, classification, payload, boundaries, resolved_base, accepted,
         )
         entries, queued = self.populate(table, True)
@@ -139,7 +139,8 @@ class DecodedJumpLabels(DecodedJumpRegistration):
             edges = tuple(self.get(start + 8 * i, "2I") for i in range(count))
             assert edges == expected_edges
             if self.on_binding is not None and not already_bound:
-                self.on_binding(self.instruction(transfer), labels, edges, index)
+                fetches = (self.instruction(base_inst), self.instruction(load_inst), classifier.instruction(classification[5]))
+                self.on_binding(self.instruction(transfer), labels, edges, index, fetches)
             self.totals.update(mode_upgrades=len(self.notifications), reused_label_vectors=already_bound,
                                label_lookups=len(self.lookups), edges=len(edges))
             snapshot = dict(bias=bias, register=index, already_bound=already_bound, table_bytes=payload.hex(),

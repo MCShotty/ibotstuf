@@ -193,7 +193,7 @@ class IndexFetchProbe(AggressiveIndexProbe):
         assert owned == self.allocations.keys()
         return before, removed, retained
 
-    def prepend_to_fallback(self, removed, *, capacity, by_target=False, aggressive=True):
+    def prepend_to_fallback(self, removed, *, capacity, by_target=False, aggressive=True, fallback=None):
         self.put(OUTPUT_BLOCKS, "QQ", GUARD, FALLBACK)
         self.put(OUTPUT, "QQQ", OUTPUT_BLOCKS, OUTPUT_BLOCKS + 16, OUTPUT_BLOCKS + 16)
         guard_storage = self.reserve(32)
@@ -202,13 +202,18 @@ class IndexFetchProbe(AggressiveIndexProbe):
         self.put_instruction(guard_storage, guard_operands, guard[0], 0, 100, guard[1])
         self.put(GUARD, "QQQ", guard_storage, guard_storage + 32, guard_storage + 32)
 
+        if fallback is None:
+            fallback = ((MOV64ri, 0, 101, ((REGISTER, RAX), (IMMEDIATE, 42))),
+                        (JMP64r, 0, 102, ((REGISTER, RDX),)))
+        assert 0 < len(fallback) <= capacity
         body = self.reserve(32 * capacity)
-        self.put(FALLBACK, "QQQ", body, body + 64, body + 32 * capacity)
+        original_end = body + 32 * len(fallback)
+        self.put(FALLBACK, "QQQ", body, original_end, body + 32 * capacity)
         self.put(FALLBACK + 0x68, "Q", FUNCTION)
         self.put(FALLBACK + 0xA8, "I", 0)
-        self.put_instruction(body, self.reserve(32), MOV64ri, 0, 101, ((REGISTER, RAX), (IMMEDIATE, 42)))
-        self.put_instruction(body + 32, self.reserve(16), JMP64r, 0, 102, ((REGISTER, RDX),))
-        prior = (self.instruction(body), self.instruction(body + 32))
+        for i, (opcode, flags, location, operands) in enumerate(fallback):
+            self.put_instruction(body + 32 * i, self.reserve(16 * len(operands)), opcode, flags, location, operands)
+        prior = tuple(self.instruction(address) for address in range(body, original_end, 32))
         original_guard = self.instruction(guard_storage)
         self.put(SP + 0x20, "BB", int(by_target), int(aggressive))
         self.machine.reg_write(UC_X86_REG_R12, OUTPUT)
@@ -220,10 +225,11 @@ class IndexFetchProbe(AggressiveIndexProbe):
         begin, end, limit = self.get(FALLBACK, "QQQ")
         assert begin < end <= limit and (end - begin) % 32 == 0
         placed = tuple(self.instruction(addr) for addr in range(begin, end, 32))
-        assert placed == removed + prior
+        assert placed == removed + prior, (placed, removed, prior, capacity)
         assert (begin == body) == (len(placed) <= capacity)
         temp_begin, temp_end = self.get(SP + 0x60, "QQ")
         assert tuple(self.instruction(addr) for addr in range(temp_begin, temp_end, 32)) == removed[::-1]
+        return placed
 
 
 def compare(probe):

@@ -7548,12 +7548,27 @@ routine for switches with three destinations. It exercised that path
 in 1,296 of 3,780 builds.
 [Decoded jump-table guard receipt](../evidence/intel-1.0.10072.1125/decoded-jump-guards.json)
 
+## Reconstruction 402 · Aggressive index promotion moves fetches to the fallback
+
+With Intel's default aggressive index setting, all 1,188 selected
+switches qualified for fetch extraction. The native rewrite moved
+the LEA, indexed load, and ADD out of the guard path. The fallback
+begins with those instructions in their original order, followed by
+the original indirect jump. A missing aggressive mark or target mode
+kept the fetches in place in all 2,376 controls.
+
+The insertion worker reverses its temporary instruction vector in
+place. The harness now extracts a fresh vector for each capacity
+test. All 2,376 fallback layouts preserved the registered operands,
+including the symbolic load displacement on 1,584 of them. Half
+the layouts required the native worker to expand the fallback vector.
+[Decoded PIC fetch placement receipt](../evidence/intel-1.0.10072.1125/decoded-jump-fetches.json)
+
 ## Rebuild order
 
-1. **Place the PIC fetch sequence in the native fallback.** Run the
-   aggressive index qualification and extraction against the decoded
-   switch and the generated guard chain. Recover the PIC table entry
-   fixups before executing the emitted switch.
+1. **Recover PIC table entry emission.** Verify the native writer's
+   four-byte table entries and runtime relocations, then execute emitted
+   index guards and their fallback against the same switch inputs.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

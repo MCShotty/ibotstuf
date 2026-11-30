@@ -19,27 +19,27 @@ from .audit_intel_inline_heap import IntelHeap, compare_pop_order
 from .audit_intel_pass_dispatch import REFERENCE_SHA256, observe_instruction_ranges
 
 
+def build_index_guards(builder, transfer, index, selected):
+    builder.put_instruction(SOURCE, OPERANDS, *transfer)
+    targets = tuple((row.symbol, slot) for row in selected for slot in row.indices)
+    assert len(targets) == len(selected)
+    plan = plan_index_promotion(index, targets, (), SOURCE)
+    built = builder.run_builder(index, targets, ())
+    assert len(built) == len(plan.guards) + 1
+    assert builder.shortening_inputs == [0x4FC] * len(plan.guards)
+    for guard, (_, (compare, branch)) in zip(plan.guards, built[:-1], strict=True):
+        assert compare == (guard.compare_opcode, 0, transfer[2], ((REGISTER, index), (IMMEDIATE, guard.index)))
+        assert branch[:3] == ("JCC_1", 0, transfer[2]) and branch[3][1:] == ((IMMEDIATE, 4),)
+        kind, expression = branch[3][0]
+        assert kind == SYMBOL and builder.get(expression, "B7xQQ") == (2, 0, guard.destination)
+    return built
+
+
 class DecodedJumpGuards:
     def __init__(self, image):
         self.index_builder, self.target_builder = IndexVectorProbe(image), JumpTargetProbe(image)
         self.cfg, self.heap = JumpCfgProbe(image), IntelHeap(image)
         self.totals, self.witnesses, self.digest = Counter(), {}, hashlib.sha256()
-
-    def build_index_guards(self, transfer, index, selected):
-        builder = self.index_builder
-        builder.put_instruction(SOURCE, OPERANDS, *transfer)
-        targets = tuple((row.symbol, slot) for row in selected for slot in row.indices)
-        assert len(targets) == len(selected)
-        plan = plan_index_promotion(index, targets, (), SOURCE)
-        built = builder.run_builder(index, targets, ())
-        assert len(built) == len(plan.guards) + 1
-        assert builder.shortening_inputs == [0x4FC] * len(plan.guards)
-        for guard, (_, (compare, branch)) in zip(plan.guards, built[:-1], strict=True):
-            assert compare == (guard.compare_opcode, 0, transfer[2], ((REGISTER, index), (IMMEDIATE, guard.index)))
-            assert branch[:3] == ("JCC_1", 0, transfer[2]) and branch[3][1:] == ((IMMEDIATE, 4),)
-            kind, expression = branch[3][0]
-            assert kind == SYMBOL and builder.get(expression, "B7xQQ") == (2, 0, guard.destination)
-        return built
 
     def build_target_guards(self, transfer, index, selected, relative):
         builder = self.target_builder
@@ -59,7 +59,8 @@ class DecodedJumpGuards:
             assert builder.symbol_value(branch[3][0]) == target[0]
         return built
 
-    def replay(self, transfer, index, block_count, targets, ranked, selected, by_target):
+    def replay(self, transfer, index, block_count, targets, ranked, selected, by_target, instructions):
+        assert transfer[2] == instructions[-1][2]
         destinations = {rva: i for i, rva in enumerate(dict.fromkeys(targets), 10)}
         target_blocks = tuple(destinations[targets[row.indices[0]]] for row in ranked)
         profiles = tuple(TargetProfile(row.count, row.misses, len(row.indices)) for row in ranked)
@@ -69,7 +70,8 @@ class DecodedJumpGuards:
         self.totals["selected_input_cases"] += 1
         for relative in ((False, True) if by_target else (False,)):
             builder = self.target_builder if by_target else self.index_builder
-            built = self.build_target_guards(transfer, index, selected, relative) if by_target else self.build_index_guards(transfer, index, selected)
+            built = (self.build_target_guards(transfer, index, selected, relative) if by_target else
+                     build_index_guards(builder, transfer, index, selected))
             assert tuple(label for label, _ in built) == (0, *builder.labels)
             assert built[-1][1] == (builder.instruction(SOURCE),)
             generated = tuple(range(1, len(built)))

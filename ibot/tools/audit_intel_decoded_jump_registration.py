@@ -128,7 +128,7 @@ class DecodedJumpRegistration(JumpAnnotationProbe):
         else:
             assert self.symbol(after_base[3][4]) == DATA_SYMBOL and after_load[3] == original_load
             assert not self.annotation_values(after_base[3], b"Mov32PICJumpTable", "B")
-        return table, (after_base[0], after_load[0], after_jump[0]), index, bias, location, transfer
+        return table, (after_base[0], after_load[0], after_jump[0]), index, bias, location, (base_inst, load_inst, transfer)
 
     def populate(self, table, disassembled):
         self.put(self.owner + 0xF8, "B", int(disassembled))
