@@ -191,7 +191,7 @@ class EmissionProbe(ShorteningProbe):
             return data, None
         assert length == 1
         expression, offset, kind, location = self.get(FIXUPS, "QQI4xQ")
-        if kind == 4:
+        if kind in (4, 0x84):
             assert expression == EXPRESSION and location == STORE_LOCATION
             assert self.get(expression, "B") == (2,)
             return data, BranchFixup(kind, offset, 0)

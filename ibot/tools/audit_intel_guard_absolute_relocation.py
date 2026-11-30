@@ -55,16 +55,16 @@ class OriginalAddressAnnotationReader:
         assert self.locked and uc.reg_read(UC_X86_REG_RCX) == BUILDER + 0x198
         self.locked = False
 
-    def seed_name(self, registered):
-        table, entry, query = self.reserve(104), self.reserve(0x10 + len(NAME) + 1), self.reserve(16)
+    def seed_name(self, registered, *, name=NAME, tag=TAG, literal=WRITER_NAME_PTR):
+        table, entry, query = self.reserve(104), self.reserve(0x10 + len(name) + 1), self.reserve(16)
         self.put(BUILDER + 0x70, "Q4I", table, 8, int(registered), 0, 16)
         self.put(table + 64, "Q", 2)
         if registered:
-            self.put(query, "2Q", WRITER_NAME_PTR, len(NAME))
+            self.put(query, "2Q", literal, len(name))
             digest = self.invoke(HASH_NAME, query) & 0xFFFFFFFF
             slot = digest & 7
-            self.put(entry, "QI", len(NAME), TAG)
-            self.machine.mem_write(entry + 16, NAME + b"\0")
+            self.put(entry, "QI", len(name), tag)
+            self.machine.mem_write(entry + 16, name + b"\0")
             self.put(table + slot * 8, "Q", entry)
             self.put(table + 72 + slot * 4, "I", digest)
 

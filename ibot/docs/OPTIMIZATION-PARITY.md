@@ -7594,11 +7594,27 @@ covers signed loads with zero indexed displacement and volatile fetch
 registers. The fixture supplies the destination labels and table slots.
 [Relocated PIC index execution receipt](../evidence/intel-1.0.10072.1125/pic-index-execution.json)
 
+## Reconstruction 405 · Relocation of the displaced PIC load
+
+Intel's encoder emits fixup `0x84` for the indexed load. The native
+assembler folds the supplied table and original-base symbols into a
+displacement. The late writer checks `Mov32PICJumpTableMov` and writes
+runtime kind 4. The 84 missing-name or missing-tag controls logged
+the diagnostic. The fixture lets logging return, and the native code
+then writes the same displacement and fixup.
+
+The native relocator applied 432 fixups, including 144 negative
+runtime displacements. When the translated table offset was below
+the original anchor RVA, the writer diagnosed the negative offset
+and recorded its unsigned low word. The runtime rejected all 72
+such records at the tested base separations.
+[Displaced PIC load relocation receipt](../evidence/intel-1.0.10072.1125/pic-load-relocation.json)
+
 ## Rebuild order
 
-1. **Recover the displaced PIC load fixup.** Verify the native writer's
-   handling of the original LEA base and the table-label-minus-base
-   expression on loads with a nonzero indexed displacement.
+1. **Execute image-base-relative PIC switches.** Combine the original
+   LEA base with the indexed load and table entry fixups. Compare the
+   emitted guards and the fallback on both load and placement changes.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
