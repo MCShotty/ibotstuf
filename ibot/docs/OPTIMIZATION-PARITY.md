@@ -7642,11 +7642,28 @@ guard hits and 192 fallbacks. The replay uses signed loads with zero
 indexed displacement and checks the relocated guard addresses.
 [PIC target-address execution receipt](../evidence/intel-1.0.10072.1125/pic-target-execution.json)
 
+## Reconstruction 408 · Absolute target-address guard emission
+
+Intel attaches `Mov64ImmToReg` to both `MOV64ri` and RIP-relative
+`LEA` in target-address guards. The staging and binding workers check
+for the named annotation on an absolute move. They accept its presence
+with either boolean payload. The updated harness runs Intel's boolean
+annotation writer and preserves the annotation on the relative form.
+
+All 1,040 late writes put the supplied placed case address in the
+eight-byte immediate. The writer emitted zero relocation rows for
+those moves. With the initialized relocation flag left clear it logged
+a late diagnostic. Setting the flag and supplying the annotation reached
+the offset check in 416 runs. The missing-name and missing-tag controls
+also logged diagnostics during staging and binding. The fixture lets
+those diagnostics return and supplies the placed case addresses.
+[Absolute target-address emission receipt](../evidence/intel-1.0.10072.1125/pic-absolute-address.json)
+
 ## Rebuild order
 
-1. **Recover absolute case address emission.** Trace `Mov64ImmToReg`
-   through placement and the late writer. Verify the output for a
-   local translated label and the conditions that produce a diagnostic.
+1. **Recover PIC table instruction lowering.** Follow the bound table
+   registry into native block construction and verify the case and
+   anchor symbols through the table writer.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

@@ -36,8 +36,10 @@ def build_index_guards(builder, transfer, index, selected):
 
 
 class DecodedJumpGuards:
+    target_builder_class = JumpTargetProbe
+
     def __init__(self, image):
-        self.index_builder, self.target_builder = IndexVectorProbe(image), JumpTargetProbe(image)
+        self.index_builder, self.target_builder = IndexVectorProbe(image), self.target_builder_class(image)
         self.cfg, self.heap = JumpCfgProbe(image), IntelHeap(image)
         self.totals, self.witnesses, self.digest = Counter(), {}, hashlib.sha256()
 

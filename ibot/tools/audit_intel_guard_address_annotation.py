@@ -41,9 +41,12 @@ def observe(path, image):
     return ranges
 
 
-class GuardAnnotationProbe(TargetVectorProbe):
-    def __init__(self, image, *, on_annotation=None):
-        super().__init__(image)
+class BooleanAnnotationOwner:
+    annotation_name = NAME
+    annotation_name_rva = NAME_PTR
+    annotation_tag = TAG
+
+    def install_boolean_annotations(self, image):
         self.machine.hook_del(self.annotation_hook)
         map_ranges(self.machine, image, (RANGES["create_and_attach_boolean_annotation"], RANGES["find_annotation_tag_on_instruction"],
                                          *((entry, entry + 1) for entry in SERVICES.values())),
@@ -52,14 +55,12 @@ class GuardAnnotationProbe(TargetVectorProbe):
             self.machine.mem_write(entry, b"\xc3")
             self.machine.hook_add(UC_HOOK_CODE, getattr(self, name), begin=entry, end=entry)
         self.machine.hook_add(UC_HOOK_CODE, self.record_flag, begin=0x2AA685, end=0x2AA685)
-        self.totals, self.witnesses = Counter(), {}
-        self.on_annotation = on_annotation
 
     def intern_name(self, uc, address, size, data):
         pointer, length = self.get(uc.reg_read(UC_X86_REG_RDX), "2Q")
         assert uc.reg_read(UC_X86_REG_RCX) == BUILDER
-        assert (pointer, length) == (NAME_PTR, len(NAME))
-        uc.reg_write(UC_X86_REG_RAX, TAG)
+        assert (pointer, length) == (self.annotation_name_rva, len(self.annotation_name))
+        uc.reg_write(UC_X86_REG_RAX, self.annotation_tag)
 
     def get_arena(self, uc, address, size, data):
         assert (uc.reg_read(UC_X86_REG_RCX), uc.reg_read(UC_X86_REG_RDX)) == (BUILDER, 0)
@@ -77,6 +78,14 @@ class GuardAnnotationProbe(TargetVectorProbe):
         assert flag == ANNOTATION_VALUES + 16 * len(self.annotation_values) + 8
         assert self.get(flag - 8, "QB") == (0x1753EC8, 0)
         self.annotation_values.append(flag)
+
+
+class GuardAnnotationProbe(BooleanAnnotationOwner, TargetVectorProbe):
+    def __init__(self, image, *, on_annotation=None):
+        super().__init__(image)
+        self.install_boolean_annotations(image)
+        self.totals, self.witnesses = Counter(), {}
+        self.on_annotation = on_annotation
 
     def replay(self, decoded, opcode, operands, block_count, candidates, admitted):
         identities = {FIRST_SYMBOL: DESTINATIONS, SECOND_SYMBOL: DESTINATIONS + 0x40, 0: 0}

@@ -203,6 +203,8 @@ def check_address_load(probe, instruction, target, scratch, relative, *, locatio
     assert instruction[:3] == ("LEA64r" if relative else "MOV64ri", 0, location)
     operands = instruction[3]
     if relative:
+        if (MARKER, 0) in operands:
+            operands = operands[:operands.index((MARKER, 0))]
         assert operands[:4] == (scratch, (REGISTER, 0x3A), (IMMEDIATE, 1), (REGISTER, 0))
         assert operands[5:] == ((REGISTER, 0),)
         value = operands[4]
