@@ -7753,11 +7753,24 @@ setting let the relocator apply every PIC row and left the absolute
 slots unchanged.
 [Mixed table output receipt](../evidence/intel-1.0.10072.1125/mixed-table-output.json)
 
+## Reconstruction 415 · Writer failure before payload copy
+
+The normal writer checks the relocator's return before calling the
+thunk worker. It took the failure branch for all 24 rejected queues,
+including 16 with earlier PIC writes already applied. The 24 accepted
+queues reached the thunk call boundary with the expected buffer and bases.
+
+The static writer reserved a PE section before applying the fixups.
+All 24 rejected queues left that section's payload zeroed. The 24
+accepted queues copied the relocated payload. The replay compared the
+private PE bytes and preserved the overlay in both layouts.
+[Mixed table writer handoff receipt](../evidence/intel-1.0.10072.1125/mixed-table-handoff.json)
+
 ## Rebuild order
 
-1. **Verify how the driver handles a rejected table relocation.** Check
-   the normal writer's branch to failure and the static writer's
-   handling of the reserved section and partly relocated buffer.
+1. **Trace the absolute relocation state.** Identify the inputs that
+   reach the alternate flag path in an original translation. Follow
+   the absolute table records through that handoff.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

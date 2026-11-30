@@ -155,7 +155,14 @@ class StaticEmissionProbe(StaticExceptionProbe):
         self.put(exception_option + 0x30, "I", int(exception))
         self.put(static_option + 0x30, "B", 1)
 
-        stop = SECTION_REJECTED if section_rejected else FIXUPS_REJECTED if invalid_layout else EMITTED
+        if section_rejected:
+            stop = SECTION_REJECTED
+        else:
+            relocated = bytearray(code)
+            checks = rebase_static_exception_words(relocated, offsets, (RUNTIME_FUNCTION,), expected_rva) if exception else ()
+            accepted = apply_runtime_relocations(relocated, layout, trampoline, 0, expected_rva, static=True)
+            assert not invalid_layout or not accepted
+            stop = EMITTED if accepted else FIXUPS_REJECTED
         self.run_span(EMIT, stop, ((UC_X86_REG_RSI, payload), (UC_X86_REG_RDI, payload + len(code))))
         actual_address, actual_length, actual_nt = self.get(cells, "QI4xQ")
         actual = bytes(self.machine.mem_read(actual_address, actual_length))
@@ -164,10 +171,6 @@ class StaticEmissionProbe(StaticExceptionProbe):
             assert actual_address == old and actual == data and self.get(FRAME + 0x1230, "I") == (0xDEADBEEF,)
             return dict(status="section_rejected", file_sha256=hashlib.sha256(actual).hexdigest())
 
-        relocated = bytearray(code)
-        checks = rebase_static_exception_words(relocated, offsets, (RUNTIME_FUNCTION,), expected_rva) if exception else ()
-        accepted = apply_runtime_relocations(relocated, layout, trampoline, 0, expected_rva, static=True)
-        assert accepted == (not invalid_layout)
         assert bytes(self.machine.mem_read(payload, len(code))) == relocated
         assert self.checks == [(expected_rva + len(code), rva) for rva in checks] and not self.outside
         assert self.get(FRAME + 0x1230, "I") == (expected_rva,)
