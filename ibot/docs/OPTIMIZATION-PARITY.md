@@ -7949,6 +7949,28 @@ empty and prepopulated relocation lists. Native growth occurred 324
 times and preserved earlier entries before releasing the old storage.
 [FH4 catch copy receipt](../evidence/intel-1.0.10072.1125/fh4-catch-copy.json)
 
+## Reconstruction 427 · Complete unsplit FH4 metadata writer
+
+The pinned writer ran from entry to return using natively lifted and
+bound FH4 data and supplied block and symbol placements. It wrote the
+runtime-function row, PE unwind information, function-info header,
+unwind actions, try and catch maps, and IP-to-state map. Ordinary FH4
+and the GS variant preserved their supplied unwind-code bytes. The GS
+fixtures also retained the three trailing source words.
+
+The IP writer follows placed block order. It emits a record only when
+the exception state changes at a nonempty block, with its IP delta
+measured from the previous emitted boundary at block start plus one.
+When there are no transitions it writes an empty map and clears the
+header pointer. The fixtures exercised both original and reordered
+assembly and supplied the final placements.
+
+All 128 replays matched 13,440 output bytes and 896 relocated field
+positions. They checked 192 IP transitions, 1,024 staging-vector
+releases, source-image integrity and the lifted object's reference
+counts after the writer returned.
+[FH4 image metadata receipt](../evidence/intel-1.0.10072.1125/fh4-image-metadata.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured

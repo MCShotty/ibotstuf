@@ -73,6 +73,11 @@ class FH4CatchEmissionProbe(FH4TypeProbe):
 
     def placed_catches(self, data, catches, *, gs, mode, covered, exact_handler, layout):
         clones, _ = self.prepare_types(data, catches, gs=gs, mode=mode, covered=covered, slots=0)
+        rows, expected = self.place_symbols(catches, clones, mode=mode, covered=covered, exact_handler=exact_handler, layout=layout)
+        before = [bytes(self.machine.mem_read(row, CATCH_SIZE)) for row in rows]
+        return self.pack_catches(catches, rows, expected, before, mode)
+
+    def place_symbols(self, catches, clones, *, mode, covered, exact_handler, layout, extra_functions=()):
         obj, _ = self.read(OUT, "2Q")
         try_record, = self.vector(obj + 0x58, 40, set())
         rows = self.vector(try_record + 0x10, CATCH_SIZE, set())
@@ -82,21 +87,24 @@ class FH4CatchEmissionProbe(FH4TypeProbe):
         placements = dict(zip((7, 32), continuation_rvas, strict=True))
         self.put(WRITER + 0x38, "Q", base)
         self.put(WRITER + 8, "3Q", POINTERS, POINTERS, STAGED)
-        original_functions = (*((HANDLER,) if exact_handler else ()), *covered)
+        placements_by_source = {rva: 0x800 + rva for rva in covered}
+        if exact_handler:
+            placements_by_source[HANDLER] = handler_rva
+        placements_by_source.update(extra_functions)
         function_symbols = {rva: (SYMBOLS + i * 0x40, SYMBOLS + 0x400 + i * 8)
-                            for i, rva in enumerate(original_functions)}
-        tree = put_address_tree(self, PLACEMENT_TREE, ((IMAGE + rva, 0) for rva in original_functions), stride=0x480)
+                            for i, rva in enumerate(placements_by_source)}
+        tree = put_address_tree(self, PLACEMENT_TREE, ((IMAGE + rva, 0) for rva in placements_by_source), stride=0x480)
         self.put(BC + 0xB0, "Q", PLACEMENT_TREE)
         for rva, (symbol, handle) in function_symbols.items():
             self.put(tree[IMAGE + rva] + 0x30, "QI", handle, 1)
             self.put(handle, "Q", symbol)
-            self.put(symbol + 0x18, "Q", base + (handler_rva if rva == HANDLER else 0x800 + rva))
+            self.put(symbol + 0x18, "Q", base + placements_by_source[rva])
 
         direct_handler = SYMBOLS + 0x300
         direct_rva = handler_rva + (7 if exact_handler else 0)
         self.put(direct_handler + 0x18, "Q", base + direct_rva)
         type_placement = {rva: 64 + 0x100 * i for i, (rva, _) in enumerate(clones)}
-        expected, before = [], []
+        expected = []
         for row, catch in zip(rows, catches, strict=True):
             self.put(row + 0x30, "Q", direct_handler)
             type_symbol, _, *labels = self.read(row + 0x28, "5Q")
@@ -113,8 +121,9 @@ class FH4CatchEmissionProbe(FH4TypeProbe):
             for label, target in zip(labels[:len(targets)], targets, strict=True):
                 self.put(label + 0x18, "Q", base + target)
             expected.append(catch_bytes(catch, type_rva, handler_rva, targets))
-            before.append(bytes(self.machine.mem_read(row, CATCH_SIZE)))
+        return rows, expected
 
+    def pack_catches(self, catches, rows, expected, before, mode):
         source = compress(len(catches)) + b"".join(map(encode_catch, catches))
         self.machine.mem_write(STAGED, b"\xa5" * (len(rows) * STAGED_SIZE + 1))
         self.put(FRAME + 0x278, "Q4xI", WRITER, 13)

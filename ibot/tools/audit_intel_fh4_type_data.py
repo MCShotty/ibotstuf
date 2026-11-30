@@ -3,7 +3,7 @@
 import argparse
 from collections import Counter
 import hashlib
-from itertools import product
+from itertools import accumulate, product
 import json
 from pathlib import Path
 import struct
@@ -87,12 +87,13 @@ class FH4TypeProbe(FH4BindingProbe):
         self.symbols.append(symbol)
         vm.reg_write(x86.UC_X86_REG_RAX, symbol)
 
-    def prepare_types(self, data, catches, *, gs, mode, covered, slots):
+    def prepare_types(self, data, catches, *, gs, mode, covered, slots, unwind=None, ips=(), block_offsets=()):
         sources = tuple(catch.type_rva for catch in catches)
         targets = {target - (FUNCTION if catch.flags & 8 else 0) for catch in catches for target in catch.continuations}
-        self.replay(None, ((*STATE, catches),), (), split=False, gs=gs, function=FUNCTION)
+        offsets = targets | set(block_offsets) | set(accumulate(delta for delta, _ in ips))
+        self.replay(unwind, ((*STATE, catches),), ips, split=False, gs=gs, function=FUNCTION)
         obj, control = self.read(OUT, "2Q")
-        self.seed_associations(targets, FUNCTION, targets)
+        self.seed_associations(offsets, FUNCTION, targets)
         self.put(SP, "Q", RETURN)
         assert not self.run(BIND, RETURN, WRITER, OWNER, OUT, 0)
         self.put(WRITER + 0x40, "B", mode)
