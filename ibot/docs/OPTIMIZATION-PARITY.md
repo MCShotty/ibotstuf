@@ -7899,6 +7899,21 @@ The native replays checked 96 IP labels, 180 catch continuation symbols,
 object's shared reference counts returned to their initial values.
 [FH4 writer binding receipt](../evidence/intel-1.0.10072.1125/fh4-writer-binding.json)
 
+## Reconstruction 424 · Typed catch descriptors before image layout
+
+The original `FH4Writer` prepares a type record for an eligible typed
+catch. It copies the 16-byte source descriptor header and the terminated
+name into an eight-byte-aligned zero-filled payload. The new `TYPEDATA`
+symbol becomes both the output record's label and the catch's type
+symbol. The cache key is the source descriptor address. Repeated catches
+share that symbol and release the temporary duplicate payload.
+
+The 144 native runs covered 576 typed catches, 72 cloned records and
+72 cache hits. Exact function-address matches and the writer's option
+byte can skip cloning. The fixtures supply the source descriptor bytes,
+the handler-function entries and the assembler symbol service.
+[FH4 type preparation receipt](../evidence/intel-1.0.10072.1125/fh4-type-data.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured

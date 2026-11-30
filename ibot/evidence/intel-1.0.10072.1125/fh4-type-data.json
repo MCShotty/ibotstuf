@@ -1,0 +1,781 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "prepare_fh4_language_data": {
+      "start_rva": 1195344,
+      "end_rva": 1196593,
+      "sha256": "ad18986a9cc0246a514b61062cb6fe9ed3d2f5902c3628b343b6320f720c3cbc",
+      "instructions": 336
+    },
+    "allocate_zeroed_type_data": {
+      "start_rva": 1197280,
+      "end_rva": 1197454,
+      "sha256": "eb91f7ffe52a01e3ee49725c2838e038c1ced240f06f13d06c7e826c5c9debd9",
+      "instructions": 49
+    },
+    "form_type_data_record": {
+      "start_rva": 1197520,
+      "end_rva": 1197715,
+      "sha256": "0bd5bb193963b7ef5a66f17100aeaa120b4492cc6e9183583a7815283eabf42d",
+      "instructions": 55
+    },
+    "append_type_data_record": {
+      "start_rva": 1164672,
+      "end_rva": 1165721,
+      "sha256": "6a554269952e2d821dc5673d09a22eee70595241ec60d5b41d662e5529d3a147",
+      "instructions": 290
+    },
+    "release_temporary_type_vector": {
+      "start_rva": 1169024,
+      "end_rva": 1169327,
+      "sha256": "602e0789328e45c3f6f5524ce62b0d0da1bc4de0f896fcde2199fe73385042b1",
+      "instructions": 94
+    },
+    "find_or_insert_type_identity": {
+      "start_rva": 1167600,
+      "end_rva": 1168423,
+      "sha256": "d98f9c48b3f0ca9f86698d333d179538d125c45270d29466a2e2f2c9a5e6e927",
+      "instructions": 256
+    }
+  },
+  "components": [
+    "fh4-lift.json",
+    "fh4-writer-binding.json"
+  ],
+  "fixtures": [
+    "lifted typed and untyped catches and supplied exact handler-function entries",
+    "supplied source type descriptors and assembler symbol service, native ownership and caching"
+  ],
+  "comparison": {
+    "totals": {
+      "cases": 144,
+      "typed_catches": 576,
+      "cloned_records": 72,
+      "cache_hits": 72,
+      "cloned_bytes": 2560
+    },
+    "witnesses": {
+      "(0, 8)_False_False_0": {
+        "name_lengths": [
+          0,
+          8
+        ],
+        "gs": false,
+        "writer_mode": false,
+        "covered": [],
+        "order": [
+          18432,
+          18688
+        ],
+        "unwind_slots": 0,
+        "records": [
+          [
+            18432,
+            "001500050000000034120000000000000000000000000000"
+          ],
+          [
+            18688,
+            "0015000500000000341200000000000078787878787878780000000000000000"
+          ]
+        ],
+        "reused": 2
+      },
+      "(0, 8)_False_False_1": {
+        "name_lengths": [
+          0,
+          8
+        ],
+        "gs": false,
+        "writer_mode": false,
+        "covered": [
+          18432
+        ],
+        "order": [
+          18432,
+          18688
+        ],
+        "unwind_slots": 0,
+        "records": [
+          [
+            18688,
+            "0015000500000000341200000000000078787878787878780000000000000000"
+          ]
+        ],
+        "reused": 1
+      },
+      "(0, 8)_False_False_2": {
+        "name_lengths": [
+          0,
+          8
+        ],
+        "gs": false,
+        "writer_mode": false,
+        "covered": [
+          18432,
+          18688
+        ],
+        "order": [
+          18432,
+          18688
+        ],
+        "unwind_slots": 0,
+        "records": [],
+        "reused": 0
+      },
+      "(0, 8)_False_True_0": {
+        "name_lengths": [
+          0,
+          8
+        ],
+        "gs": false,
+        "writer_mode": true,
+        "covered": [],
+        "order": [
+          18432,
+          18688
+        ],
+        "unwind_slots": 0,
+        "records": [],
+        "reused": 0
+      },
+      "(0, 8)_False_True_1": {
+        "name_lengths": [
+          0,
+          8
+        ],
+        "gs": false,
+        "writer_mode": true,
+        "covered": [
+          18432
+        ],
+        "order": [
+          18432,
+          18688
+        ],
+        "unwind_slots": 0,
+        "records": [],
+        "reused": 0
+      },
+      "(0, 8)_False_True_2": {
+        "name_lengths": [
+          0,
+          8
+        ],
+        "gs": false,
+        "writer_mode": true,
+        "covered": [
+          18432,
+          18688
+        ],
+        "order": [
+          18432,
+          18688
+        ],
+        "unwind_slots": 0,
+        "records": [],
+        "reused": 0
+      },
+      "(0, 8)_True_False_0": {
+        "name_lengths": [
+          0,
+          8
+        ],
+        "gs": true,
+        "writer_mode": false,
+        "covered": [],
+        "order": [
+          18432,
+          18688
+        ],
+        "unwind_slots": 0,
+        "records": [
+          [
+            18432,
+            "001500050000000034120000000000000000000000000000"
+          ],
+          [
+            18688,
+            "0015000500000000341200000000000078787878787878780000000000000000"
+          ]
+        ],
+        "reused": 2
+      },
+      "(0, 8)_True_False_1": {
+        "name_lengths": [
+          0,
+          8
+        ],
+        "gs": true,
+        "writer_mode": false,
+        "covered": [
+          18432
+        ],
+        "order": [
+          18432,
+          18688
+        ],
+        "unwind_slots": 0,
+        "records": [
+          [
+            18688,
+            "0015000500000000341200000000000078787878787878780000000000000000"
+          ]
+        ],
+        "reused": 1
+      },
+      "(0, 8)_True_False_2": {
+        "name_lengths": [
+          0,
+          8
+        ],
+        "gs": true,
+        "writer_mode": false,
+        "covered": [
+          18432,
+          18688
+        ],
+        "order": [
+          18432,
+          18688
+        ],
+        "unwind_slots": 0,
+        "records": [],
+        "reused": 0
+      },
+      "(0, 8)_True_True_0": {
+        "name_lengths": [
+          0,
+          8
+        ],
+        "gs": true,
+        "writer_mode": true,
+        "covered": [],
+        "order": [
+          18432,
+          18688
+        ],
+        "unwind_slots": 0,
+        "records": [],
+        "reused": 0
+      },
+      "(0, 8)_True_True_1": {
+        "name_lengths": [
+          0,
+          8
+        ],
+        "gs": true,
+        "writer_mode": true,
+        "covered": [
+          18432
+        ],
+        "order": [
+          18432,
+          18688
+        ],
+        "unwind_slots": 0,
+        "records": [],
+        "reused": 0
+      },
+      "(0, 8)_True_True_2": {
+        "name_lengths": [
+          0,
+          8
+        ],
+        "gs": true,
+        "writer_mode": true,
+        "covered": [
+          18432,
+          18688
+        ],
+        "order": [
+          18432,
+          18688
+        ],
+        "unwind_slots": 0,
+        "records": [],
+        "reused": 0
+      },
+      "(12, 12)_False_False_0": {
+        "name_lengths": [
+          12,
+          12
+        ],
+        "gs": false,
+        "writer_mode": false,
+        "covered": [],
+        "order": [
+          18432,
+          18688
+        ],
+        "unwind_slots": 0,
+        "records": [
+          [
+            18432,
+            "0015000500000000341200000000000078787878787878787878787800000000"
+          ],
+          [
+            18688,
+            "0015000500000000341200000000000078787878787878787878787800000000"
+          ]
+        ],
+        "reused": 2
+      },
+      "(12, 12)_False_False_1": {
+        "name_lengths": [
+          12,
+          12
+        ],
+        "gs": false,
+        "writer_mode": false,
+        "covered": [
+          18432
+        ],
+        "order": [
+          18432,
+          18688
+        ],
+        "unwind_slots": 0,
+        "records": [
+          [
+            18688,
+            "0015000500000000341200000000000078787878787878787878787800000000"
+          ]
+        ],
+        "reused": 1
+      },
+      "(12, 12)_False_False_2": {
+        "name_lengths": [
+          12,
+          12
+        ],
+        "gs": false,
+        "writer_mode": false,
+        "covered": [
+          18432,
+          18688
+        ],
+        "order": [
+          18432,
+          18688
+        ],
+        "unwind_slots": 0,
+        "records": [],
+        "reused": 0
+      },
+      "(12, 12)_False_True_0": {
+        "name_lengths": [
+          12,
+          12
+        ],
+        "gs": false,
+        "writer_mode": true,
+        "covered": [],
+        "order": [
+          18432,
+          18688
+        ],
+        "unwind_slots": 0,
+        "records": [],
+        "reused": 0
+      },
+      "(12, 12)_False_True_1": {
+        "name_lengths": [
+          12,
+          12
+        ],
+        "gs": false,
+        "writer_mode": true,
+        "covered": [
+          18432
+        ],
+        "order": [
+          18432,
+          18688
+        ],
+        "unwind_slots": 0,
+        "records": [],
+        "reused": 0
+      },
+      "(12, 12)_False_True_2": {
+        "name_lengths": [
+          12,
+          12
+        ],
+        "gs": false,
+        "writer_mode": true,
+        "covered": [
+          18432,
+          18688
+        ],
+        "order": [
+          18432,
+          18688
+        ],
+        "unwind_slots": 0,
+        "records": [],
+        "reused": 0
+      },
+      "(12, 12)_True_False_0": {
+        "name_lengths": [
+          12,
+          12
+        ],
+        "gs": true,
+        "writer_mode": false,
+        "covered": [],
+        "order": [
+          18432,
+          18688
+        ],
+        "unwind_slots": 0,
+        "records": [
+          [
+            18432,
+            "0015000500000000341200000000000078787878787878787878787800000000"
+          ],
+          [
+            18688,
+            "0015000500000000341200000000000078787878787878787878787800000000"
+          ]
+        ],
+        "reused": 2
+      },
+      "(12, 12)_True_False_1": {
+        "name_lengths": [
+          12,
+          12
+        ],
+        "gs": true,
+        "writer_mode": false,
+        "covered": [
+          18432
+        ],
+        "order": [
+          18432,
+          18688
+        ],
+        "unwind_slots": 0,
+        "records": [
+          [
+            18688,
+            "0015000500000000341200000000000078787878787878787878787800000000"
+          ]
+        ],
+        "reused": 1
+      },
+      "(12, 12)_True_False_2": {
+        "name_lengths": [
+          12,
+          12
+        ],
+        "gs": true,
+        "writer_mode": false,
+        "covered": [
+          18432,
+          18688
+        ],
+        "order": [
+          18432,
+          18688
+        ],
+        "unwind_slots": 0,
+        "records": [],
+        "reused": 0
+      },
+      "(12, 12)_True_True_0": {
+        "name_lengths": [
+          12,
+          12
+        ],
+        "gs": true,
+        "writer_mode": true,
+        "covered": [],
+        "order": [
+          18432,
+          18688
+        ],
+        "unwind_slots": 0,
+        "records": [],
+        "reused": 0
+      },
+      "(12, 12)_True_True_1": {
+        "name_lengths": [
+          12,
+          12
+        ],
+        "gs": true,
+        "writer_mode": true,
+        "covered": [
+          18432
+        ],
+        "order": [
+          18432,
+          18688
+        ],
+        "unwind_slots": 0,
+        "records": [],
+        "reused": 0
+      },
+      "(12, 12)_True_True_2": {
+        "name_lengths": [
+          12,
+          12
+        ],
+        "gs": true,
+        "writer_mode": true,
+        "covered": [
+          18432,
+          18688
+        ],
+        "order": [
+          18432,
+          18688
+        ],
+        "unwind_slots": 0,
+        "records": [],
+        "reused": 0
+      },
+      "(16, 31)_False_False_0": {
+        "name_lengths": [
+          16,
+          31
+        ],
+        "gs": false,
+        "writer_mode": false,
+        "covered": [],
+        "order": [
+          18432,
+          18688
+        ],
+        "unwind_slots": 0,
+        "records": [
+          [
+            18432,
+            "00150005000000003412000000000000787878787878787878787878787878780000000000000000"
+          ],
+          [
+            18688,
+            "001500050000000034120000000000007878787878787878787878787878787878787878787878787878787878787800"
+          ]
+        ],
+        "reused": 2
+      },
+      "(16, 31)_False_False_1": {
+        "name_lengths": [
+          16,
+          31
+        ],
+        "gs": false,
+        "writer_mode": false,
+        "covered": [
+          18432
+        ],
+        "order": [
+          18432,
+          18688
+        ],
+        "unwind_slots": 0,
+        "records": [
+          [
+            18688,
+            "001500050000000034120000000000007878787878787878787878787878787878787878787878787878787878787800"
+          ]
+        ],
+        "reused": 1
+      },
+      "(16, 31)_False_False_2": {
+        "name_lengths": [
+          16,
+          31
+        ],
+        "gs": false,
+        "writer_mode": false,
+        "covered": [
+          18432,
+          18688
+        ],
+        "order": [
+          18432,
+          18688
+        ],
+        "unwind_slots": 0,
+        "records": [],
+        "reused": 0
+      },
+      "(16, 31)_False_True_0": {
+        "name_lengths": [
+          16,
+          31
+        ],
+        "gs": false,
+        "writer_mode": true,
+        "covered": [],
+        "order": [
+          18432,
+          18688
+        ],
+        "unwind_slots": 0,
+        "records": [],
+        "reused": 0
+      },
+      "(16, 31)_False_True_1": {
+        "name_lengths": [
+          16,
+          31
+        ],
+        "gs": false,
+        "writer_mode": true,
+        "covered": [
+          18432
+        ],
+        "order": [
+          18432,
+          18688
+        ],
+        "unwind_slots": 0,
+        "records": [],
+        "reused": 0
+      },
+      "(16, 31)_False_True_2": {
+        "name_lengths": [
+          16,
+          31
+        ],
+        "gs": false,
+        "writer_mode": true,
+        "covered": [
+          18432,
+          18688
+        ],
+        "order": [
+          18432,
+          18688
+        ],
+        "unwind_slots": 0,
+        "records": [],
+        "reused": 0
+      },
+      "(16, 31)_True_False_0": {
+        "name_lengths": [
+          16,
+          31
+        ],
+        "gs": true,
+        "writer_mode": false,
+        "covered": [],
+        "order": [
+          18432,
+          18688
+        ],
+        "unwind_slots": 0,
+        "records": [
+          [
+            18432,
+            "00150005000000003412000000000000787878787878787878787878787878780000000000000000"
+          ],
+          [
+            18688,
+            "001500050000000034120000000000007878787878787878787878787878787878787878787878787878787878787800"
+          ]
+        ],
+        "reused": 2
+      },
+      "(16, 31)_True_False_1": {
+        "name_lengths": [
+          16,
+          31
+        ],
+        "gs": true,
+        "writer_mode": false,
+        "covered": [
+          18432
+        ],
+        "order": [
+          18432,
+          18688
+        ],
+        "unwind_slots": 0,
+        "records": [
+          [
+            18688,
+            "001500050000000034120000000000007878787878787878787878787878787878787878787878787878787878787800"
+          ]
+        ],
+        "reused": 1
+      },
+      "(16, 31)_True_False_2": {
+        "name_lengths": [
+          16,
+          31
+        ],
+        "gs": true,
+        "writer_mode": false,
+        "covered": [
+          18432,
+          18688
+        ],
+        "order": [
+          18432,
+          18688
+        ],
+        "unwind_slots": 0,
+        "records": [],
+        "reused": 0
+      },
+      "(16, 31)_True_True_0": {
+        "name_lengths": [
+          16,
+          31
+        ],
+        "gs": true,
+        "writer_mode": true,
+        "covered": [],
+        "order": [
+          18432,
+          18688
+        ],
+        "unwind_slots": 0,
+        "records": [],
+        "reused": 0
+      },
+      "(16, 31)_True_True_1": {
+        "name_lengths": [
+          16,
+          31
+        ],
+        "gs": true,
+        "writer_mode": true,
+        "covered": [
+          18432
+        ],
+        "order": [
+          18432,
+          18688
+        ],
+        "unwind_slots": 0,
+        "records": [],
+        "reused": 0
+      },
+      "(16, 31)_True_True_2": {
+        "name_lengths": [
+          16,
+          31
+        ],
+        "gs": true,
+        "writer_mode": true,
+        "covered": [
+          18432,
+          18688
+        ],
+        "order": [
+          18432,
+          18688
+        ],
+        "unwind_slots": 0,
+        "records": [],
+        "reused": 0
+      }
+    },
+    "result_sha256": "35c2de2a14ca200a21bfd4893199ea8615a93c9168cf208a8e940fe68fad5c66"
+  }
+}
