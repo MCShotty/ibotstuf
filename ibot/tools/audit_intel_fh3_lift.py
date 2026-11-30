@@ -112,9 +112,7 @@ class FH3LiftProbe(FH4LiftProbe):
         self.cursor, self.allocations, self.released = HEAP, {}, 0
         return header
 
-    def lift_fh3(self, magic, unwind, tries, ips, bounds, *, gs, flags):
-        header = self.prepare_fh3(magic, unwind, tries, ips, bounds)
-        source = bytes(self.machine.mem_read(IMAGE, IMAGE_SIZE))
+    def read_fh3(self, *, gs, flags):
         if gs:
             assert not self.run(ADMIT, RETURN, READER, CONTEXT, SOURCE, flags, instruction_limit=120_000)
             assert self.parent_flags == [flags | 2] and self.read(READER + 8, "I") == (6,)
@@ -129,6 +127,12 @@ class FH3LiftProbe(FH4LiftProbe):
         assert self.read(obj + 0x24, "B") == (gs,)
         if gs:
             assert self.read(obj + 0x18, "3I") == GS_DATA
+        return obj, control
+
+    def lift_fh3(self, magic, unwind, tries, ips, bounds, *, gs, flags):
+        header = self.prepare_fh3(magic, unwind, tries, ips, bounds)
+        source = bytes(self.machine.mem_read(IMAGE, IMAGE_SIZE))
+        obj, control = self.read_fh3(gs=gs, flags=flags)
         assert self.read(obj + 0x28, "7Ii2I") == header
 
         owned = {control}

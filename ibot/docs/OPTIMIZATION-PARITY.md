@@ -8003,6 +8003,19 @@ cleanup released all 1,600 allocations. Eight mismatched magic values
 took the rejection branch before the supplied enclosing reader ran.
 [FH3 lifting receipt](../evidence/intel-1.0.10072.1125/fh3-lift.json)
 
+## Reconstruction 430 · FH3 instruction boundaries and exception states
+
+The native FH3 binder looks for a decoded instruction at an IP row's
+function-relative offset. If the exact offset is absent it checks one
+byte earlier and binds that instruction's label. It skips the lookup
+when the offset is at or beyond the decoded owner's length.
+
+The state pass starts at `-1`, advances on the next matching label, and
+uses the last state in a run of adjacent rows bound to that label. The
+120 replays checked 480 IP rows, including 120 preceding-byte matches
+and 150 out-of-range rows, and 528 block-state assignments.
+[FH3 writer binding receipt](../evidence/intel-1.0.10072.1125/fh3-writer-binding.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured
