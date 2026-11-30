@@ -8290,6 +8290,27 @@ instruction tree. It supplies branch records from native decoding and
 uses one fragment with empty exception and unwind data.
 [Secondary entry CFG receipt](../evidence/intel-1.0.10072.1125/secondary-entry-cfg.json)
 
+## Reconstruction 448 · Raw profiles on the graphs Intel actually builds
+
+For a conditional branch to the next instruction, the raw-profile writer
+visits both successor slots and finds the first slot both times. A profile
+with 17 traversals and three misses produced `(34, 3)` in the first slot
+and `(0, 0)` in the second. The same profile on a branch with a distinct
+taken target produced `(17, 3)` on that edge. An unknown miss count stayed
+unknown in the populated slot.
+
+The primary-entry counter sums incoming records at the exact function
+start. In the backward-branch case, 23 external arrivals and 17 internal
+returns to the start gave a function count of 23 and a first-block count
+of 40. With 41 external arrivals at a secondary entry alone, the function
+count was zero and the first-block count stayed unknown.
+
+Both runs matched across 100 graphs, 196 constructed BTF0 records and
+230 successor slots. The native reader supplied the profile trees, and the
+writers updated the block objects produced by the original CFG builder.
+The numbers describe these stages before later flow repair or layout.
+[Secondary entry profile receipt](../evidence/intel-1.0.10072.1125/secondary-entry-profiles.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured

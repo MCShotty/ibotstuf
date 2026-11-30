@@ -192,6 +192,16 @@ class EntryCFGProbe(SecondaryBlockProbe):
         assert self.invoke(FIND_BLOCK[0], owner, len(body)) == 0
         return graph, ordinals
 
+    def build_graph(self, decoder, registers, disassembly, case, start, requested):
+        _, body, offsets, existing = case
+        owner, labels = self.entries(start, body, offsets, existing, requested)
+        rows = self.prepare_rows(decoder, registers, owner, start, body, branch_labels=labels)
+        self.seed_finalizer(owner, labels, rows)
+        partition = self.partition(owner, labels, rows, True)
+        expected = expected_edges(disassembly, body, start, partition)
+        graph, ordinals = self.finish(owner, body, requested, rows, partition, expected)
+        return owner, partition, graph, ordinals
+
 
 def compare(image):
     probe, decoder = EntryCFGProbe(image), NativeX86Decoder(image)
@@ -199,17 +209,13 @@ def compare(image):
     disassembly = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
     disassembly.detail = True
     totals, witnesses, digest = Counter(), [], hashlib.sha256()
-    for name, body, offsets, existing in CASES:
+    for case in CASES:
+        name, body, offsets, _ = case
         first, last = offsets[0], offsets[-1]
         for start, requested in product((NORMAL, FRAGMENT), ((), (first,), (last,), (first, last), (last, first, last))):
-            owner, labels = probe.entries(start, body, offsets, existing, requested)
-            rows = probe.prepare_rows(decoder, registers, owner, start, body, branch_labels=labels)
-            probe.seed_finalizer(owner, labels, rows)
-            partition = probe.partition(owner, labels, rows, True)
-            expected = expected_edges(disassembly, body, start, partition)
-            graph, ordinals = probe.finish(owner, body, requested, rows, partition, expected)
-            totals.update(completed_cfgs=1, blocks=len(graph), decoded_instructions=len(rows), taken_edges=len(expected[0]),
-                          fall_through_edges=len(expected[1]), secondary_entries=len(ordinals),
+            _, partition, graph, ordinals = probe.build_graph(decoder, registers, disassembly, case, start, requested)
+            totals.update(completed_cfgs=1, blocks=len(graph), decoded_instructions=sum(len(row["offsets"]) for row in partition),
+                          taken_edges=len(probe.events[TAKEN]), fall_through_edges=len(probe.events[FALL_THROUGH]), secondary_entries=len(ordinals),
                           secondary_entries_without_local_predecessors=sum(row["start"] in ordinals and not row["predecessors"] for row in graph),
                           parallel_edge_pairs=sum(len(row["successors"]) - len(set(row["successors"])) for row in graph))
             record = dict(case=name, source=body.hex(), requested=requested, graph=graph, secondary_ordinals=ordinals)
