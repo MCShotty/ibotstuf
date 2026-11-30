@@ -8104,6 +8104,20 @@ The checks matched 22,528 output bytes and 2,064 exported reference
 positions with supplied block and symbol placements.
 [SEH image metadata receipt](../evidence/intel-1.0.10072.1125/seh-image-metadata.json)
 
+## Reconstruction 437 · Plain and GS-only unwind records
+
+The plain writer copies the unwind header and the aligned unwind-code
+array. The GS-only writer also writes the placed handler RVA and retains
+the three source GS words. Both use the cold-chain record for a split
+layout. The GS preparation method skips symbol creation when the handler
+already has a function entry and otherwise uses the supplied cache hit.
+
+The 120 replays checked both writers through native return across five
+unwind slot counts. All 5,120 bytes, 310 exported reference positions and
+60 cold-chain records matched. The GS reader's owned record was released
+after each lifetime.
+[Plain and GS-only unwind receipt](../evidence/intel-1.0.10072.1125/basic-unwind-metadata.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured
