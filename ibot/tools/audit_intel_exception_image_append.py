@@ -134,10 +134,9 @@ class ExceptionImageAppendProbe(FH4LiftProbe):
         return next_origin, grew, (hot_start, next_origin, origin, hot_start)
 
 
-def metadata(probes, tag, split, mode, slots, origin):
+def metadata(probes, tag, split, mode, slots, origin, *, code_offset):
     basic, seh, fh3, fh4 = probes
     base = 0x180010000
-    code_offset = tag * 0x4000
     if tag in (0, 4):
         hot, cold, references = basic.emit(gs=tag == 4, registered=mode, split=split, mode=mode, slots=slots,
                                            placement=(base, code_offset + 0x201, origin))
@@ -171,7 +170,7 @@ def compare(image):
         for tag in order:
             split = bool((tag + slots) & 1)
             large_temporary = bool(reverse and tag & 2)
-            hot, cold, references = metadata(probes, tag, split, mode, slots, cursor)
+            hot, cold, references = metadata(probes, tag, split, mode, slots, cursor, code_offset=tag * 0x4000)
             assert len(cold) == (16 if split else 0)
             next_cursor, growth, spans = appender.append(tag, hot, cold, cursor, large_temporary)
             assert all(cursor <= rva < next_cursor for rva in references)

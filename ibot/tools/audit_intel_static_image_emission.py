@@ -36,6 +36,8 @@ RANGES = {
 STOPS = (SIZE_ACCEPTED, SIZE_REJECTED, EMITTED, SECTION_REJECTED, FIXUPS_REJECTED)
 JUMP_TABLES = (0x1ECE04C, 0x1ECE1D4)
 RUNTIME_FUNCTION = (0x50, 0x5C)
+EXCEPTION_WORDS = (0x50, 0x54, 0x58, 0x74, 0x78)
+EXCEPTION_RANGES = ((*RUNTIME_FUNCTION, 0, 0),)
 
 
 def align(value, alignment):
@@ -117,12 +119,14 @@ class StaticEmissionProbe(StaticExceptionProbe):
         return dict(extents=extents, function_bytes=total, output_bytes=output_size, accepted=accepted)
 
     def write_image(self, data, code, expected_rva, expected_raw, file_alignment, section_alignment, exception, *,
-                    invalid_layout=False, section_rejected=False, fixups=None):
+                    invalid_layout=False, section_rejected=False, fixups=None,
+                    exception_words=EXCEPTION_WORDS, exception_ranges=EXCEPTION_RANGES):
         self.cursor, self.allocations = HEAP, {}
         self.checks, self.outside = [], []
         self.machine.mem_write(WRITER, bytes(0x1A0))
         self.machine.mem_write(FRAME - 0x10, bytes(0x40))
-        old, cells, payload, rows = (self.reserve(length) for length in (len(data), 24, max(len(code), 1), RECORD_SIZE))
+        old, cells, payload = (self.reserve(length) for length in (len(data), 24, max(len(code), 1)))
+        rows = self.reserve(RECORD_SIZE * len(exception_ranges)) if exception_ranges else 0
         original_count, = struct.unpack_from("<H", data, NT + 6)
         self.machine.mem_write(old, bytes(data))
         if code:
@@ -142,13 +146,15 @@ class StaticEmissionProbe(StaticExceptionProbe):
             layout += (fixup(2, 0xB0, 0x28),)
         self.seed_relocations(0xF0, layout)
         self.seed_relocations(0xD8, trampoline)
-        offsets = (0x50, 0x54, 0x58, 0x74, 0x78)
-        words = self.reserve(4 * len(offsets))
-        self.put(words, "5I", *offsets)
-        self.put(WRITER + 0x38, "2Q", words, words + 4 * len(offsets))
-        self.put(rows, "Q", VTABLE)
-        self.put(rows + 0x58, "4I", *RUNTIME_FUNCTION, 0, 0)
-        self.put(WRITER + 0x60, "2Q", rows, rows + RECORD_SIZE)
+        words = self.reserve(4 * len(exception_words)) if exception_words else 0
+        if exception_words:
+            self.put(words, f"{len(exception_words)}I", *exception_words)
+        self.put(WRITER + 0x38, "2Q", words, words + 4 * len(exception_words))
+        for index, bounds in enumerate(exception_ranges):
+            record = rows + index * RECORD_SIZE
+            self.put(record, "Q", VTABLE)
+            self.put(record + 0x58, "4I", *bounds)
+        self.put(WRITER + 0x60, "2Q", rows, rows + RECORD_SIZE * len(exception_ranges))
         settings, exception_option, static_option = (self.reserve(n) for n in (0x368, 0x38, 0x38))
         self.put(OPTIONS_GLOBAL, "Q", settings)
         self.put(settings + 0x358, "2Q", exception_option, static_option)
@@ -159,7 +165,8 @@ class StaticEmissionProbe(StaticExceptionProbe):
             stop = SECTION_REJECTED
         else:
             relocated = bytearray(code)
-            checks = rebase_static_exception_words(relocated, offsets, (RUNTIME_FUNCTION,), expected_rva) if exception else ()
+            ranges = (bounds[part:part + 2] for bounds in exception_ranges for part in (0, 2))
+            checks = rebase_static_exception_words(relocated, exception_words, ranges, expected_rva) if exception else ()
             accepted = apply_runtime_relocations(relocated, layout, trampoline, 0, expected_rva, static=True)
             assert not invalid_layout or not accepted
             stop = EMITTED if accepted else FIXUPS_REJECTED

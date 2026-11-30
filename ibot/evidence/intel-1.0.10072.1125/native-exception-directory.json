@@ -1,0 +1,480 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "locate_the_original_exception_table": {
+      "start_rva": 800551,
+      "end_rva": 800754,
+      "sha256": "01cae0d4fe9cfe5a8ac20ce8c27af32c58dda919c47eac51282f9a987655d73a",
+      "instructions": 47
+    },
+    "merge_sort_and_emit_the_new_exception_directory": {
+      "start_rva": 801189,
+      "end_rva": 802339,
+      "sha256": "64dd841c96d31f265fdc202d3f3e930fa817a069d276be9ad1d02cde3f1214cc",
+      "instructions": 281
+    },
+    "append_first_runtime_function_for_each_nonempty_range": {
+      "start_rva": 923904,
+      "end_rva": 924409,
+      "sha256": "ca9b6ea23faa2d04e1ab1b51a8cca13dd3239e7a1d0d6756bd547cf3ee830c87",
+      "instructions": 141
+    },
+    "sort_runtime_functions_by_start": {
+      "start_rva": 825424,
+      "end_rva": 827890,
+      "sha256": "bacbcda3a98cac88085ed74e4f7db0e17685933da181250484710f629834e6cd",
+      "instructions": 667
+    },
+    "copy_exception_section_name": {
+      "start_rva": 221104,
+      "end_rva": 221323,
+      "sha256": "655a913170ee161cbda2801274b1111805f7609cda3534533bd58b523098b4e9",
+      "instructions": 66
+    },
+    "measure_section_name": {
+      "start_rva": 24302480,
+      "end_rva": 24302648,
+      "sha256": "02e099bfa41607efeabd97d7733dc4f322debfdd926de77b167e182ddfb37403",
+      "instructions": 57
+    }
+  },
+  "components": [
+    "exception-image-append.json",
+    "static-exception-words.json",
+    "static-exception-directory.json"
+  ],
+  "fixtures": [
+    "native metadata bytes, function ranges, and tracked reference positions",
+    "private PE buffers with supplied code placements and optional original exception records"
+  ],
+  "comparison": {
+    "totals": {
+      "images": 64,
+      "translated_functions": 128,
+      "active_directories": 32,
+      "translated_rows": 96,
+      "original_rows": 48,
+      "rebased_words": 992,
+      "native_exception_checks": 1488
+    },
+    "witnesses": [
+      {
+        "kind_pair": [
+          0,
+          4
+        ],
+        "first_split": false,
+        "unwind_slots": 3,
+        "active": true,
+        "source_rows": 3,
+        "metadata_extents": [
+          [
+            20480,
+            20504,
+            20480,
+            20480
+          ],
+          [
+            20520,
+            20560,
+            20504,
+            20520
+          ]
+        ],
+        "translated_runtime_functions": [
+          [
+            12801,
+            12897,
+            32780
+          ],
+          [
+            20993,
+            21089,
+            32820
+          ],
+          [
+            23585,
+            23713,
+            32804
+          ]
+        ],
+        "emitted": {
+          "enabled": true,
+          "existing_rows": 3,
+          "existing_trailing_bytes": 5,
+          "function_records": 2,
+          "translated_rows": 3,
+          "emitted_directory_rva": 36864,
+          "emitted_directory_bytes": 72,
+          "emitted_rows": 6,
+          "file_sha256": "789824ab85b175f0a1f447fa8259323987757bbd323fdbe358f797115c947da3"
+        }
+      },
+      {
+        "kind_pair": [
+          0,
+          4
+        ],
+        "first_split": true,
+        "unwind_slots": 3,
+        "active": true,
+        "source_rows": 3,
+        "metadata_extents": [
+          [
+            20496,
+            20520,
+            20480,
+            20496
+          ],
+          [
+            20520,
+            20560,
+            20520,
+            20520
+          ]
+        ],
+        "translated_runtime_functions": [
+          [
+            12801,
+            12897,
+            32796
+          ],
+          [
+            15393,
+            15521,
+            32780
+          ],
+          [
+            20993,
+            21089,
+            32820
+          ]
+        ],
+        "emitted": {
+          "enabled": true,
+          "existing_rows": 3,
+          "existing_trailing_bytes": 5,
+          "function_records": 2,
+          "translated_rows": 3,
+          "emitted_directory_rva": 36864,
+          "emitted_directory_bytes": 72,
+          "emitted_rows": 6,
+          "file_sha256": "94ae28c04a3c2e283d75e77aaf8a0c732a165da8c10275f3f2ee82cb14160d49"
+        }
+      },
+      {
+        "kind_pair": [
+          1,
+          5
+        ],
+        "first_split": false,
+        "unwind_slots": 3,
+        "active": true,
+        "source_rows": 3,
+        "metadata_extents": [
+          [
+            20480,
+            20572,
+            20480,
+            20480
+          ],
+          [
+            20588,
+            20712,
+            20572,
+            20588
+          ]
+        ],
+        "translated_runtime_functions": [
+          [
+            13568,
+            13640,
+            32780
+          ],
+          [
+            21760,
+            21800,
+            32888
+          ],
+          [
+            24832,
+            24864,
+            32872
+          ]
+        ],
+        "emitted": {
+          "enabled": true,
+          "existing_rows": 3,
+          "existing_trailing_bytes": 5,
+          "function_records": 2,
+          "translated_rows": 3,
+          "emitted_directory_rva": 36864,
+          "emitted_directory_bytes": 72,
+          "emitted_rows": 6,
+          "file_sha256": "492be3bdcea93228101653dbe0b400af008b33ab8f5c2ba05c52b795146be14d"
+        }
+      },
+      {
+        "kind_pair": [
+          1,
+          5
+        ],
+        "first_split": true,
+        "unwind_slots": 3,
+        "active": true,
+        "source_rows": 3,
+        "metadata_extents": [
+          [
+            20496,
+            20620,
+            20480,
+            20496
+          ],
+          [
+            20620,
+            20712,
+            20620,
+            20620
+          ]
+        ],
+        "translated_runtime_functions": [
+          [
+            13568,
+            13608,
+            32796
+          ],
+          [
+            16640,
+            16672,
+            32780
+          ],
+          [
+            21760,
+            21832,
+            32920
+          ]
+        ],
+        "emitted": {
+          "enabled": true,
+          "existing_rows": 3,
+          "existing_trailing_bytes": 5,
+          "function_records": 2,
+          "translated_rows": 3,
+          "emitted_directory_rva": 36864,
+          "emitted_directory_bytes": 72,
+          "emitted_rows": 6,
+          "file_sha256": "b723651cad2935404b34d6dc705b2efdaf2a320e379d0aeb666e40e693550ee3"
+        }
+      },
+      {
+        "kind_pair": [
+          2,
+          6
+        ],
+        "first_split": false,
+        "unwind_slots": 3,
+        "active": true,
+        "source_rows": 3,
+        "metadata_extents": [
+          [
+            20480,
+            20708,
+            20480,
+            20480
+          ],
+          [
+            20724,
+            20952,
+            20708,
+            20724
+          ]
+        ],
+        "translated_runtime_functions": [
+          [
+            13328,
+            13424,
+            32780
+          ],
+          [
+            21520,
+            21616,
+            33024
+          ],
+          [
+            20608,
+            20672,
+            33008
+          ]
+        ],
+        "emitted": {
+          "enabled": true,
+          "existing_rows": 3,
+          "existing_trailing_bytes": 5,
+          "function_records": 2,
+          "translated_rows": 3,
+          "emitted_directory_rva": 36864,
+          "emitted_directory_bytes": 72,
+          "emitted_rows": 6,
+          "file_sha256": "aba26a07d99a618b2da23af2494c087d092de6fcfe4c722877672ff53b690aed"
+        }
+      },
+      {
+        "kind_pair": [
+          2,
+          6
+        ],
+        "first_split": true,
+        "unwind_slots": 3,
+        "active": true,
+        "source_rows": 3,
+        "metadata_extents": [
+          [
+            20496,
+            20724,
+            20480,
+            20496
+          ],
+          [
+            20724,
+            20952,
+            20724,
+            20724
+          ]
+        ],
+        "translated_runtime_functions": [
+          [
+            13328,
+            13424,
+            32796
+          ],
+          [
+            12416,
+            12480,
+            32780
+          ],
+          [
+            21520,
+            21616,
+            33024
+          ]
+        ],
+        "emitted": {
+          "enabled": true,
+          "existing_rows": 3,
+          "existing_trailing_bytes": 5,
+          "function_records": 2,
+          "translated_rows": 3,
+          "emitted_directory_rva": 36864,
+          "emitted_directory_bytes": 72,
+          "emitted_rows": 6,
+          "file_sha256": "08ebb15cfe3ac5695c2a1e896f20b57dd52d1fb63cb5cc0f4f79128db5d2b579"
+        }
+      },
+      {
+        "kind_pair": [
+          3,
+          7
+        ],
+        "first_split": false,
+        "unwind_slots": 3,
+        "active": true,
+        "source_rows": 3,
+        "metadata_extents": [
+          [
+            20480,
+            20604,
+            20480,
+            20480
+          ],
+          [
+            20620,
+            20760,
+            20604,
+            20620
+          ]
+        ],
+        "translated_runtime_functions": [
+          [
+            12801,
+            12897,
+            32780
+          ],
+          [
+            20993,
+            21089,
+            32920
+          ],
+          [
+            26816,
+            26880,
+            32904
+          ]
+        ],
+        "emitted": {
+          "enabled": true,
+          "existing_rows": 3,
+          "existing_trailing_bytes": 5,
+          "function_records": 2,
+          "translated_rows": 3,
+          "emitted_directory_rva": 36864,
+          "emitted_directory_bytes": 72,
+          "emitted_rows": 6,
+          "file_sha256": "ac4b08e5a8115b7415c3c664e299d41e3d1d1421c34e99633d5b908deefbd132"
+        }
+      },
+      {
+        "kind_pair": [
+          3,
+          7
+        ],
+        "first_split": true,
+        "unwind_slots": 3,
+        "active": true,
+        "source_rows": 3,
+        "metadata_extents": [
+          [
+            20496,
+            20636,
+            20480,
+            20496
+          ],
+          [
+            20636,
+            20760,
+            20636,
+            20636
+          ]
+        ],
+        "translated_runtime_functions": [
+          [
+            12801,
+            12897,
+            32796
+          ],
+          [
+            18624,
+            18688,
+            32780
+          ],
+          [
+            20993,
+            21089,
+            32936
+          ]
+        ],
+        "emitted": {
+          "enabled": true,
+          "existing_rows": 3,
+          "existing_trailing_bytes": 5,
+          "function_records": 2,
+          "translated_rows": 3,
+          "emitted_directory_rva": 36864,
+          "emitted_directory_bytes": 72,
+          "emitted_rows": 6,
+          "file_sha256": "8cc6011ee3453460c675c73dec2b980e070de65e6aca97621b619fa58ec1dcd5"
+        }
+      }
+    ],
+    "result_sha256": "5e570940a33200892ecf0fb73e1b65445edfa8b3484953a18d9c95b3d0f270eb"
+  }
+}

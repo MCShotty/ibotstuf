@@ -8183,6 +8183,21 @@ vectors. The replay supplies code placements and carries the vectors
 between the original writer and its caller's continuation.
 [Exception image append receipt](../evidence/intel-1.0.10072.1125/exception-image-append.json)
 
+## Reconstruction 442 · Native metadata in the static exception directory
+
+The static writer rebases the reference words reported by the native
+metadata writers. It collects the first 12 bytes of each nonempty hot
+or cold span, merges those runtime-function entries with the original
+directory, then sorts the combined table by function start RVA.
+
+Across 64 private PE buffers, the replay carried 128 function records
+from the native writers through the shared buffer and final section
+writer. The 32 enabled cases produced 96 translated and 48 source
+runtime-function entries, and rebased 992 reported words. The disabled
+cases kept the original directory. Code placement and the original PE
+sections are supplied by the fixtures.
+[Native exception directory receipt](../evidence/intel-1.0.10072.1125/native-exception-directory.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured

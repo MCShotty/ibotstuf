@@ -71,6 +71,21 @@ def translation_payload(rva, count):
     return code, ranges, appended
 
 
+def exception_fixture(source_count, file_alignment, section_alignment):
+    source, rva, raw = pe_fixture(2, section_alignment, file_alignment, b"")
+    original = [(start, start + 3, 0x1380) for start in (
+        0x1100 + 4 * (source_count - i - 1) for i in range(source_count)
+    )]
+    tail = b"tail!" if original else b""
+    if original:
+        stored = b"".join(struct.pack("<3I", *row) for row in original) + tail
+        struct.pack_into("<2I", source, NT + 0xA0, 0x1020, len(stored))
+        start = raw - file_alignment + 0x20
+        source[start:start + len(stored)] = stored
+        source[raw - file_alignment + 0x380:raw - file_alignment + 0x384] = b"\x01\0\0\0"
+    return source, rva, raw, original, tail
+
+
 class StaticExceptionDirectoryProbe(StaticEmissionProbe):
     def __init__(self, image):
         super().__init__(image)
@@ -94,20 +109,13 @@ class StaticExceptionDirectoryProbe(StaticEmissionProbe):
 
     def write_directory(self, source_count, translated_count, active):
         file_alignment, section_alignment = 0x400, 0x1000
-        source, rva, raw = pe_fixture(2, section_alignment, file_alignment, b"")
-        original, tail = [], b""
-        if source_count:
-            tail = b"tail!"
-            for i in range(source_count):
-                start = 0x1100 + 4 * (source_count - i - 1)
-                original.append((start, start + 3, 0x1380))
-            struct.pack_into("<2I", source, NT + 0xA0, 0x1020, 12 * len(original) + len(tail))
-            stored = b"".join(struct.pack("<3I", *row) for row in original) + tail
-            start = raw - file_alignment + 0x20
-            source[start:start + len(stored)] = stored
-            source[raw - file_alignment + 0x380:raw - file_alignment + 0x384] = b"\x01\0\0\0"
+        source, rva, raw, original, tail = exception_fixture(source_count, file_alignment, section_alignment)
         code, bounds, translated = translation_payload(rva, translated_count)
         self.write_image(source, code, rva, raw, file_alignment, section_alignment, active)
+        return self.collect_directory(original, tail, translated, bounds, active=active, rva=rva,
+                                      payload_size=len(code), file_alignment=file_alignment, section_alignment=section_alignment)
+
+    def collect_directory(self, original, tail, translated, bounds, *, active, rva, payload_size, file_alignment, section_alignment):
         cells, = self.get(FRAME - 0x10, "Q")
         image, length, header = self.get(cells, "QI4xQ")
         previous = bytes(self.machine.mem_read(image, length))
@@ -130,11 +138,11 @@ class StaticExceptionDirectoryProbe(StaticEmissionProbe):
         rows = original + translated if active else []
         assert self.sort_input == (rows if active else None)
         directory_rva, directory_size = 0, 0
-        if active and source_count:
+        if active and original:
             expected[SECTION_TABLE:SECTION_TABLE + 8] = b".pdata0\0"
         if rows:
             count, = struct.unpack_from("<H", expected, NT + 6)
-            directory_rva = rva + align(len(code), section_alignment)
+            directory_rva = rva + align(payload_size, section_alignment)
             directory_size = len(rows) * 12
             capacity = align(directory_size, file_alignment)
             final_extent = directory_rva + align(directory_size, section_alignment)
@@ -152,8 +160,8 @@ class StaticExceptionDirectoryProbe(StaticEmissionProbe):
                              directory_rva, capacity, length, 0x40000040)
         assert output == expected
         assert (image in self.allocations) == (not rows)
-        return dict(enabled=active, existing_rows=source_count, existing_trailing_bytes=len(tail),
-                    function_records=translated_count, translated_rows=len(translated) if active else 0,
+        return dict(enabled=active, existing_rows=len(original), existing_trailing_bytes=len(tail),
+                    function_records=len(bounds), translated_rows=len(translated) if active else 0,
                     emitted_directory_rva=directory_rva, emitted_directory_bytes=directory_size, emitted_rows=len(rows),
                     file_sha256=hashlib.sha256(output).hexdigest())
 
