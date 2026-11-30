@@ -25,7 +25,7 @@ from .audit_intel_interprocedural_references import FRAGMENT, NORMAL
 from .audit_intel_pass_dispatch import REFERENCE_SHA256, observe_instruction_ranges, read_rva
 from .audit_intel_profile_branch_cleanup import RANGES as BRANCH_RANGES
 from .audit_intel_profile_fall_through import RANGES as FALL_THROUGH_RANGES
-from .audit_intel_secondary_entry_blocks import BODIES, PARTITIONED, PRIMARY, RESULT, SecondaryBlockProbe
+from .audit_intel_secondary_entry_blocks import BODIES, PARTITIONED, RESULT, SecondaryBlockProbe
 from .audit_intel_secondary_entry_ordinals import ORDINAL, RANGES as ENTRY_RANGES
 from .audit_intel_split_exception_bridges import RANGES as GRAPH_RANGES
 from .audit_intel_x86_native_decode import NativeX86Decoder
@@ -135,7 +135,7 @@ class EntryCFGProbe(SecondaryBlockProbe):
         self.put(fragment, "Q3I", owner + 0x400, 0, 0, 0)
         self.put(owner + 0x400, "Q2IQ2I", fragments, 1, 1, layout, 0, len(labels))
         names = self.reserve(8)
-        self.put(names, "Q", PRIMARY)
+        self.put(names, "Q", labels[0])
         self.put(owner + 0x30, "QI", names, 1)
         self.put(RESULT, "Q", 0xA5A5A5A5)
         self.events = {TAKEN: [], FALL_THROUGH: []}
@@ -168,7 +168,8 @@ class EntryCFGProbe(SecondaryBlockProbe):
         assert self.vector(owner + 0x410) == blocks
         fragment, = self.vector(owner + 0x400)
         assert self.get(fragment + 8, "3I") == (0, 0, len(blocks))
-        assert self.invoke(ORDINAL, owner, PRIMARY) == 0
+        primary_block = blocks[0]
+        assert self.invoke(ORDINAL, owner, self.get(primary_block + 0x70, "Q")[0]) == 0
         ordinals = {offset: self.invoke(ORDINAL, owner, self.labels[owner, offset][1]) for offset in sorted(set(requested))}
         assert list(ordinals.values()) == list(range(1, len(ordinals) + 1))
         starts = {block: record["start"] for block, record in zip(blocks, partition, strict=True)}

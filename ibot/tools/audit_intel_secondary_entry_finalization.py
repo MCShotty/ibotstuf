@@ -121,6 +121,18 @@ class FinalProfileProbe(ProfileNormalizationProbe):
         if site in (POST_RAW, FINALIZER, AFTER_COUNTS):
             self.stages[site] = self.state()
 
+    def configure_finalizer(self, engine, infer):
+        # Enable the final per-function metadata lookup with an empty directory.
+        options, = self.get(OPTIONS_GLOBAL, "Q")
+        setting, package, metadata, directory = (self.reserve(n) for n in (0x38, 0x1A8, 0x10, 0x28))
+        put_address_tree(self, directory, ())
+        self.put(metadata, "2Q", directory, 0)
+        self.put(package + 0x198, "Q", metadata)
+        self.put(engine + 0x288, "Q", package)
+        self.put(options + 0x358, "Q", setting)
+        self.put(setting + 0x30, "I", 1)
+        self.put(INFER_FALL_THROUGHS, "B", infer)
+
     def run_profile(self, decoder, registers, disassembly, case, start, requested, variant, infer):
         owner, partition, graph, entries = self.build_graph(decoder, registers, disassembly, case, start, requested)
         self.active_owner, self.visited, self.stages, self.locked = owner, [], {}, False
@@ -135,18 +147,9 @@ class FinalProfileProbe(ProfileNormalizationProbe):
         records = profile_records(disassembly, case[1], start, case[2][0],
                                   "entries_and_edges" if variant == "high_entry" else variant,
                                   primary_count=73 if variant == "high_entry" else 23)
-        engine, outgoing, incoming = self.prepare_attachment(start, case[1], records)
+        engine, outgoing, incoming = self.prepare_attachment(start, len(case[1]), records)
         self.raw_inputs = owner, start, partition, graph, outgoing
-        # Enable the final per-function metadata lookup with an empty directory.
-        options, = self.get(OPTIONS_GLOBAL, "Q")
-        setting, package, metadata, directory = (self.reserve(n) for n in (0x38, 0x1A8, 0x10, 0x28))
-        put_address_tree(self, directory, ())
-        self.put(metadata, "2Q", directory, 0)
-        self.put(package + 0x198, "Q", metadata)
-        self.put(engine + 0x288, "Q", package)
-        self.put(options + 0x358, "Q", setting)
-        self.put(setting + 0x30, "I", 1)
-        self.put(INFER_FALL_THROUGHS, "B", infer)
+        self.configure_finalizer(engine, infer)
         self.call(ATTACH_FUNCTIONS, ((x86.UC_X86_REG_RCX, engine),), count=350_000)
         assert self.visited == [POST_RAW, COUNT_WORKER, FINALIZER, *PHASES, AFTER_COUNTS] and not self.locked
         assert self.state() == self.stages[AFTER_COUNTS]

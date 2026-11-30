@@ -79,9 +79,9 @@ class CFGProfileProbe(EntryCFGProbe):
         self.machine.mem_map(OPTIONS_GLOBAL & -0x1000, 0x1000, UC_PROT_READ | UC_PROT_WRITE)
         self.reader = RecordAttachmentProbe(image)
 
-    def prepare_attachment(self, start, body, records):
+    def prepare_attachment(self, start, size, records):
         branches = b"".join(BRANCH.pack(*row) for row in records)
-        bounds = (MODULE_BASES, 0, start, len(body))
+        bounds = (MODULE_BASES, 0, start, size)
         outgoing, incoming, intervals = self.reader.attach(branches, b"", *bounds)
         assert (outgoing, incoming, intervals) == attach_section(records, (), *bounds)
         # Preserve the native trees, their vectors and every internal pointer at the reader's original addresses.
@@ -114,7 +114,7 @@ class CFGProfileProbe(EntryCFGProbe):
         return actual
 
     def attach(self, owner, start, body, partition, graph, records):
-        engine, outgoing, incoming = self.prepare_attachment(start, body, records)
+        engine, outgoing, incoming = self.prepare_attachment(start, len(body), records)
         self.machine.reg_write(x86.UC_X86_REG_RSP, ENTRY_SP)
         self.machine.reg_write(x86.UC_X86_REG_RCX, engine)
         self.machine.emu_start(ATTACH_FUNCTIONS, POST_RAW, count=80_000)

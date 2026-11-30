@@ -123,11 +123,12 @@ class SecondaryBlockProbe(ReferenceQueueProbe):
         assert self.get(owner + 0xE8, "I") == (len(set(requested)),)
         return owner, labels
 
-    def prepare_rows(self, decoder, registers, owner, start, body, *, branch_labels=None):
+    def prepare_rows(self, decoder, registers, owner, start, body, *, branch_labels=None, call_symbols=None,
+                     expression_arena=EXPRESSIONS):
         decoder.load(bytes(self.machine.mem_read(RAW + start - TABLE, len(body))))
         if branch_labels is not None:
             self.put(CONTEXT + 0xB8, "Q", ASM_INFO)
-            self.put(CONTEXT + 0xE8, "2Q", EXPRESSIONS, EXPRESSIONS + 0x800)
+            self.put(CONTEXT + 0xE8, "2Q", expression_arena, expression_arena + 0x800)
             self.put(CONTEXT + 0x138, "Q", 0)
         rows, offset = {}, 0
         while offset < len(body):
@@ -135,8 +136,8 @@ class SecondaryBlockProbe(ReferenceQueueProbe):
             assert status == 0 and decoded.address == start + offset
             row = lift_instruction(decoded, registers)
             operands = row.operands
-            if branch_labels is not None and decoded.kind in (2, 3):
-                symbol = branch_labels[decoded.target - start]
+            if (branch_labels is not None and decoded.kind in (2, 3)) or (call_symbols is not None and decoded.kind == 6):
+                symbol = call_symbols[decoded.target] if decoded.kind == 6 else branch_labels[decoded.target - start]
                 expression = self.invoke(EXPRESSION_HELPER, symbol, 0, CONTEXT)
                 assert self.get(expression + 0x10, "Q") == (symbol,) and operands[0] == (SYMBOL, decoded.target)
                 operands = ((SYMBOL, expression), *operands[1:])

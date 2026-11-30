@@ -8418,6 +8418,28 @@ the original instructions. This check covers the return value on the CPU.
 The emulated comparisons above also examine registers, flags and stack.
 [Host return-value receipt](../evidence/intel-1.0.10072.1125/host-layout-returns.json)
 
+## Reconstruction 453 · Direct-call samples at primary and secondary entries
+
+The native CFG builder and raw profiler processed both functions in one
+address tree. Intel attached a scalar `Count` of 17 to a call sampled
+5 and 12 times. With 23 independent entries to the callee, targeting its
+primary entry raised the function count to 40. Targeting either registered
+secondary entry left the callee function count at 23. The caller's
+instruction carried the same 17 in each case.
+
+A missing sample left the call without a `Count` operand. An explicit
+zero sample created an operand holding zero. With 73 entries to the
+caller and 97 samples on the call, default count repair raised the
+caller's block count to 97 and kept its function count at 73.
+
+The 96 two-function profiles exercised 192 native CFGs and 576 finalizer
+phases. Both functions shared their original blocks from construction
+through normalization. The fixtures supply function extents, source
+labels, a registered annotation name and arena storage. Intel decoded the
+bytes, registered the secondary entries, looked up the annotation name
+and allocator, and wrote and consumed the count.
+[Direct-call profile receipt](../evidence/intel-1.0.10072.1125/direct-call-profiles.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured
