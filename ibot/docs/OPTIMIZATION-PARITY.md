@@ -7564,11 +7564,26 @@ including the symbolic load displacement on 1,584 of them. Half
 the layouts required the native worker to expand the fallback vector.
 [Decoded PIC fetch placement receipt](../evidence/intel-1.0.10072.1125/decoded-jump-fetches.json)
 
+## Reconstruction 403 · Four-byte PIC table entries and runtime relocation
+
+Intel stages data opcode `0x4d73` as four zero bytes with native
+fixup `0x526`. The late writer computes the destination address minus
+the base symbol. It emits runtime kind 5 when that symbol denotes the
+original image base and kind 6 when it denotes an offset in the
+translated layout. An unbound destination leaves its zero word intact.
+
+The writer staged 144 entries across 48 tables. The native runtime
+relocator applied 768 fixups over 288 runs using two image bases and
+three translation displacements. Both positive and negative table
+entries matched the expected values. The fixture supplies the two
+symbol references used by each table item.
+[PIC table emission receipt](../evidence/intel-1.0.10072.1125/pic-table-emission.json)
+
 ## Rebuild order
 
-1. **Recover PIC table entry emission.** Verify the native writer's
-   four-byte table entries and runtime relocations, then execute emitted
-   index guards and their fallback against the same switch inputs.
+1. **Execute relocated index guards and their PIC fallback.** Use the
+   native emitted branches and table entries to compare every admitted
+   and remaining index against its decoded switch.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

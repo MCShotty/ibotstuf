@@ -1,0 +1,359 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "set_jump_table_data_opcodes": {
+      "start_rva": 1386085,
+      "end_rva": 1386109,
+      "sha256": "4bf876ff1ce72618b88689e26c1876a4098da0faeca5260182da8d73a6ae8053",
+      "instructions": 3
+    },
+    "stage_pic_data_and_fixup": {
+      "start_rva": 1393858,
+      "end_rva": 1394077,
+      "sha256": "638abd69a0b5366db10d21b6e35851084d3cef738ebe75b02244d748ead5d057",
+      "instructions": 42
+    },
+    "resolve_pic_data_and_make_relocation": {
+      "start_rva": 1407773,
+      "end_rva": 1408568,
+      "sha256": "0f43943ed631eee2982bfcf422edd645266dd4c9a460f4ce6a80b79cefd969ee",
+      "instructions": 156
+    },
+    "original_base_pic_relocation": {
+      "start_rva": 1407521,
+      "end_rva": 1407599,
+      "sha256": "9a47532cf8f3bbfc61ba2a661a63bf246fda0d7e7a62941904a9455b6ce6ecb3",
+      "instructions": 17
+    }
+  },
+  "components": [
+    "function-data-emission.json",
+    "runtime-relocations.json"
+  ],
+  "fixtures": [
+    "PIC data instructions with supplied destination and anchor symbol addresses",
+    "native staging, append and late fixup resolver followed by the native runtime relocation loop"
+  ],
+  "comparison": {
+    "totals": {
+      "runtime_applications": 288,
+      "applied_fixups": 768,
+      "table_writes": 48,
+      "four_byte_entries": 144,
+      "unresolved_entries": 16,
+      "original_base_fixups": 32,
+      "layout_base_fixups": 96
+    },
+    "witnesses": {
+      "None_3": {
+        "source_offsets": [
+          336,
+          144,
+          400
+        ],
+        "table_anchor_offset": null,
+        "padding": 0,
+        "staged_values": [
+          8528,
+          8336,
+          8592
+        ],
+        "fixups": [
+          [
+            5,
+            1,
+            1,
+            336,
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            1,
+            1,
+            144,
+            4,
+            4,
+            0
+          ],
+          [
+            5,
+            1,
+            1,
+            400,
+            8,
+            8,
+            0
+          ]
+        ]
+      },
+      "0_3": {
+        "source_offsets": [
+          336,
+          144,
+          400
+        ],
+        "table_anchor_offset": 0,
+        "padding": 0,
+        "staged_values": [
+          336,
+          144,
+          400
+        ],
+        "fixups": [
+          [
+            6,
+            1,
+            1,
+            336,
+            0,
+            0,
+            0
+          ],
+          [
+            6,
+            1,
+            1,
+            144,
+            4,
+            4,
+            0
+          ],
+          [
+            6,
+            1,
+            1,
+            400,
+            8,
+            8,
+            0
+          ]
+        ]
+      },
+      "512_3": {
+        "source_offsets": [
+          336,
+          144,
+          400
+        ],
+        "table_anchor_offset": 512,
+        "padding": 0,
+        "staged_values": [
+          -176,
+          -368,
+          -112
+        ],
+        "fixups": [
+          [
+            6,
+            1,
+            1,
+            336,
+            0,
+            0,
+            512
+          ],
+          [
+            6,
+            1,
+            1,
+            144,
+            4,
+            4,
+            512
+          ],
+          [
+            6,
+            1,
+            1,
+            400,
+            8,
+            8,
+            512
+          ]
+        ]
+      },
+      "2304_3": {
+        "source_offsets": [
+          336,
+          144,
+          400
+        ],
+        "table_anchor_offset": 2304,
+        "padding": 0,
+        "staged_values": [
+          -1968,
+          -2160,
+          -1904
+        ],
+        "fixups": [
+          [
+            6,
+            1,
+            1,
+            336,
+            0,
+            0,
+            2304
+          ],
+          [
+            6,
+            1,
+            1,
+            144,
+            4,
+            4,
+            2304
+          ],
+          [
+            6,
+            1,
+            1,
+            400,
+            8,
+            8,
+            2304
+          ]
+        ]
+      },
+      "None_2": {
+        "source_offsets": [
+          576,
+          null,
+          288
+        ],
+        "table_anchor_offset": null,
+        "padding": 0,
+        "staged_values": [
+          8768,
+          0,
+          8480
+        ],
+        "fixups": [
+          [
+            5,
+            1,
+            1,
+            576,
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            1,
+            1,
+            288,
+            8,
+            8,
+            0
+          ]
+        ]
+      },
+      "0_2": {
+        "source_offsets": [
+          576,
+          null,
+          288
+        ],
+        "table_anchor_offset": 0,
+        "padding": 0,
+        "staged_values": [
+          576,
+          0,
+          288
+        ],
+        "fixups": [
+          [
+            6,
+            1,
+            1,
+            576,
+            0,
+            0,
+            0
+          ],
+          [
+            6,
+            1,
+            1,
+            288,
+            8,
+            8,
+            0
+          ]
+        ]
+      },
+      "512_2": {
+        "source_offsets": [
+          576,
+          null,
+          288
+        ],
+        "table_anchor_offset": 512,
+        "padding": 0,
+        "staged_values": [
+          64,
+          0,
+          -224
+        ],
+        "fixups": [
+          [
+            6,
+            1,
+            1,
+            576,
+            0,
+            0,
+            512
+          ],
+          [
+            6,
+            1,
+            1,
+            288,
+            8,
+            8,
+            512
+          ]
+        ]
+      },
+      "2304_2": {
+        "source_offsets": [
+          576,
+          null,
+          288
+        ],
+        "table_anchor_offset": 2304,
+        "padding": 0,
+        "staged_values": [
+          -1728,
+          0,
+          -2016
+        ],
+        "fixups": [
+          [
+            6,
+            1,
+            1,
+            576,
+            0,
+            0,
+            2304
+          ],
+          [
+            6,
+            1,
+            1,
+            288,
+            8,
+            8,
+            2304
+          ]
+        ]
+      }
+    },
+    "result_sha256": "c1865a46030cdf9487241177033015815bf5d491f7825c6b47a7b917c469fe45"
+  }
+}
