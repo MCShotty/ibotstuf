@@ -9,7 +9,7 @@ from pathlib import Path
 import pefile
 from unicorn import UC_PROT_EXEC, UC_PROT_READ
 from unicorn.x86_const import (
-    UC_X86_REG_R8, UC_X86_REG_R9, UC_X86_REG_RAX, UC_X86_REG_RCX,
+    UC_X86_REG_R8, UC_X86_REG_R9, UC_X86_REG_RAX, UC_X86_REG_RCX, UC_X86_REG_RDX,
 )
 
 from ibot.reference.control_flow import UNKNOWN_COUNT
@@ -21,6 +21,7 @@ from .audit_intel_icp_call_cfg import (
 )
 from .audit_intel_inline_heap import IntelHeap, compare_pop_order
 from .audit_intel_pass_dispatch import REFERENCE_SHA256, observe_instruction_ranges, read_rva
+from .audit_intel_x86_shortening import map_ranges
 
 
 LOOKUP_EDGE = (0x2C4300, 0x2C433D)
@@ -28,6 +29,12 @@ APPEND_SYMBOL = 0x280930
 FREE_SYMBOLS = 0x3BA304
 SYMBOL_MAP = DATA + 0x6400
 SYMBOL_VECTOR = DATA + 0x7400
+SUCCESSOR_SET = DATA + 0x8000
+SET_CODE = {
+    "insert_successor_membership": (0x451340, 0x4513DC),
+    "probe_successor_bucket": (0x4513E0, 0x45145D),
+    "grow_successor_membership": (0x451520, 0x45164E),
+}
 RANGES = {
     "jump_table_repair": (0x359572, 0x3597CB),
     "find_fallback_profile": LOOKUP_EDGE,
@@ -63,11 +70,35 @@ class JumpCfgProbe(CallCfgProbe):
         super().__init__(image)
         start, end = LOOKUP_EDGE
         self.machine.mem_write(start, read_rva(image, start, end - start))
-        for address, handler in ((APPEND_SYMBOL, self.append_symbol), (FREE_SYMBOLS, self.free_symbols)):
+        map_ranges(self.machine, image, SET_CODE.values(), UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
+        self.install_stub(0x172CE00, self.fill_membership)
+        for address, handler in ((APPEND_SYMBOL, self.append_symbol), (FREE_SYMBOLS, self.free_symbols),
+                                 (0x170A900, self.allocate_membership)):
             page = address & ~0xFFF
             self.machine.mem_map(page, 0x1000)
             self.install_stub(address, handler)
             self.machine.mem_protect(page, 0x1000, UC_PROT_READ | UC_PROT_EXEC)
+        self.membership_size = 0
+
+    def allocate_membership(self, uc, address, size, data):
+        length = uc.reg_read(UC_X86_REG_RCX)
+        assert not self.membership_size and 0 < length <= 0x1000
+        self.membership_size = length
+        self.membership_growths += 1
+        uc.reg_write(UC_X86_REG_RAX, SUCCESSOR_SET)
+
+    def fill_membership(self, uc, address, size, data):
+        destination, byte, length = (uc.reg_read(reg) for reg in (UC_X86_REG_RCX, UC_X86_REG_RDX, UC_X86_REG_R8))
+        assert destination == SUCCESSOR_SET and length == self.membership_size
+        uc.mem_write(destination, bytes((byte & 0xFF,)) * length)
+        uc.reg_write(UC_X86_REG_RAX, destination)
+
+    def release(self, uc, address, size, data):
+        if uc.reg_read(UC_X86_REG_RCX) == SUCCESSOR_SET:
+            assert self.membership_size
+            self.membership_size = 0
+        else:
+            super().release(uc, address, size, data)
 
     def append_symbol(self, uc, address, size, data):
         header = uc.reg_read(UC_X86_REG_RCX)
@@ -81,10 +112,11 @@ class JumpCfgProbe(CallCfgProbe):
 
     def jump_layout(self, block_count, targets, target_blocks, generated, previous, by_target):
         self.seed(block_count, targets, generated, True, by_target)
+        self.membership_growths = 0
         self.machine.reg_write(UC_X86_REG_R8, 0)
         self.machine.reg_write(UC_X86_REG_R9, 1)
 
-        # Seed the function's symbol-to-block map with two valid destination labels.
+        # Seed the function's symbol-to-block map with the destination labels.
         capacity = 16
         self.put(FUNCTION + 0x2A8, "Q", SYMBOL_MAP)
         self.put(FUNCTION + 0x2B8, "I", capacity)
@@ -108,7 +140,7 @@ class JumpCfgProbe(CallCfgProbe):
         self.put(block(0) + 0x40, "I", len(previous))
 
         self.run(RETURN)
-        assert not self.machine.reg_read(UC_X86_REG_RAX)
+        assert not self.machine.reg_read(UC_X86_REG_RAX) and not self.membership_size
         fallback = self.output_order[-1]
         moved = tuple(ProfiledEdge(fallback, e.target, e.count, e.misses) for e in previous)
         assert tuple(self.additions[:len(previous)]) == moved

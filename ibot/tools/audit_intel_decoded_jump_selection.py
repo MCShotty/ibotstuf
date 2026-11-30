@@ -56,10 +56,11 @@ def raw_branches(source, weights, exact):
 
 
 class DecodedJumpSelection:
-    def __init__(self, image):
+    def __init__(self, image, on_selection=None):
         self.profile = SwitchSuccessorProfile(image)
         self.collector, self.selector = JumpCandidateProbe(image), TargetSelectorProbe(image)
         self.totals, self.witnesses, self.digest = Counter(), {}, hashlib.sha256()
+        self.on_selection = on_selection
 
     def attach(self, source_offset, destinations, records):
         payload = b"".join(BRANCH.pack(*row) for row in records)
@@ -90,7 +91,7 @@ class DecodedJumpSelection:
         assert prefix == frequency_prefix(profiles, total, trial, 5, 30, by_target=by_target)
         return candidates[:prefix.length], "frequency_prefix"
 
-    def replay(self, transfer, labels, edges):
+    def replay(self, transfer, labels, edges, index):
         opcode, flags, offset, operands = transfer
         assert opcode == "JMP64r" and all(source == offset for source, _ in edges)
         targets = tuple(target for _, target in edges)
@@ -126,10 +127,12 @@ class DecodedJumpSelection:
                 self.digest.update(repr(snapshot).encode("ascii"))
                 key = f"{sample}_{len(targets)}_{len(unique)}_{by_target}"
                 self.witnesses.setdefault(key, snapshot)
+                if selected and self.on_selection is not None:
+                    self.on_selection(instruction, index, count, targets, ranked, selected, by_target)
 
 
-def compare(image):
-    selection = DecodedJumpSelection(image)
+def compare(image, *, on_selection=None):
+    selection = DecodedJumpSelection(image, on_selection=on_selection)
     label_cases = compare_labels(image, on_binding=selection.replay)["totals"]
     assert selection.totals["bound_tables"] == label_cases["tables"]
     return dict(totals=dict(selection.totals), witnesses=selection.witnesses, result_sha256=selection.digest.hexdigest())

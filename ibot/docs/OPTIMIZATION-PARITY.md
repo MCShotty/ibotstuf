@@ -7533,12 +7533,27 @@ the 5% site and 30% remaining-count thresholds in this replay. The
 fixture supplies the block Count and the requested selection mode.
 [Decoded jump-table selection receipt](../evidence/intel-1.0.10072.1125/decoded-jump-selection.json)
 
+## Reconstruction 401 · Jump-table guards and fallback profile repair
+
+Intel built 7,992 guards from the selected groups. The index builder
+compared the decoded index with each selected case. The target builder
+compared the computed destination address using either absolute or
+RIP-relative loads. Every chain retained its indirect fallback.
+
+The repair walk scaled each guard edge to the source block Count and
+deducted the corresponding raw Count and Miss from the fallback. In
+the 100-count example, the three guard edges received 70, 20, and 10
+hits. The harness now maps Intel's temporary successor-set growth
+routine for switches with three destinations. It exercised that path
+in 1,296 of 3,780 builds.
+[Decoded jump-table guard receipt](../evidence/intel-1.0.10072.1125/decoded-jump-guards.json)
+
 ## Rebuild order
 
-1. **Build and repair the selected jump-table guards.** Feed the
-   selected groups and decoded index register into the native builder.
-   Verify the guard branches, remaining fallback counts, and fetch
-   placement before executing the emitted switch.
+1. **Place the PIC fetch sequence in the native fallback.** Run the
+   aggressive index qualification and extraction against the decoded
+   switch and the generated guard chain. Recover the PIC table entry
+   fixups before executing the emitted switch.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

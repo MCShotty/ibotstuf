@@ -139,7 +139,7 @@ class DecodedJumpLabels(DecodedJumpRegistration):
             edges = tuple(self.get(start + 8 * i, "2I") for i in range(count))
             assert edges == expected_edges
             if self.on_binding is not None and not already_bound:
-                self.on_binding(self.instruction(transfer), labels, edges)
+                self.on_binding(self.instruction(transfer), labels, edges, index)
             self.totals.update(mode_upgrades=len(self.notifications), reused_label_vectors=already_bound,
                                label_lookups=len(self.lookups), edges=len(edges))
             snapshot = dict(bias=bias, register=index, already_bound=already_bound, table_bytes=payload.hex(),
