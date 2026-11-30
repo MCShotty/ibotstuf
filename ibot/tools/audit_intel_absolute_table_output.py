@@ -42,6 +42,25 @@ def observe(path, image):
     return ranges
 
 
+def resolve_absolute_table(writer, labels, offsets, prefix, capacity, flag, mapped, layout_base):
+    block, instructions, leading = writer.lower_table(labels, offsets, 0, prefix, capacity, 0,
+                                                       pic=False, layout_base=layout_base)
+    symbols = []
+    for instruction in instructions:
+        pointer, = writer.get(instruction + 0x10, "Q")
+        expression, = writer.get(pointer + 8, "Q")
+        symbol, = writer.get(expression + 0x10, "Q")
+        symbols.append(symbol)
+    writer.put(CONTROLLER + 0x328, "4Q", FIRST_SYMBOL_MAP, 0, SECOND_SYMBOL_MAP, 0)
+    put_address_tree(writer, FIRST_SYMBOL_MAP, ())
+    put_address_tree(writer, SECOND_SYMBOL_MAP, ((symbol, 0) for symbol in dict.fromkeys(symbols) if mapped))
+    data, fields = writer.resolve_table_block(block, instructions, prefix, capacity, 8, POINTER_FIXUP,
+                                               leading_block=leading, layout_base=layout_base, relocation_flag=flag)
+    values = tuple(writer.get(field, "Q")[0] for field in fields)
+    assert not writer.data_rows(WRITER + 0xD8)
+    return data, values, tuple(writer.data_rows(WRITER + 0xF0))
+
+
 def compare(image):
     scan = JumpTableValidationProbe(image)
     writer, runtime = NativePicTableLowerer(image), StaticExceptionProbe(image)
@@ -52,23 +71,9 @@ def compare(image):
         assert admitted and targets == offsets and not fragment
         for base, prefix, capacity, flag, mapped in product(BASES, (0, 0x100), (0, 0x100), (0, 1), (False, True)):
             layout_base = base + 0x11000
-            block, instructions, leading = writer.lower_table(targets, destinations, 0, prefix, capacity, 0,
-                                                               pic=False, layout_base=layout_base)
-            symbols = []
-            for instruction in instructions:
-                pointer, = writer.get(instruction + 0x10, "Q")
-                expression, = writer.get(pointer + 8, "Q")
-                symbol, = writer.get(expression + 0x10, "Q")
-                symbols.append(symbol)
-            writer.put(CONTROLLER + 0x328, "4Q", FIRST_SYMBOL_MAP, 0, SECOND_SYMBOL_MAP, 0)
-            put_address_tree(writer, FIRST_SYMBOL_MAP, ())
-            put_address_tree(writer, SECOND_SYMBOL_MAP, ((symbol, 0) for symbol in dict.fromkeys(symbols) if mapped))
-            data, fields = writer.resolve_table_block(block, instructions, prefix, capacity, 8, POINTER_FIXUP,
-                                                       leading_block=leading, layout_base=layout_base, relocation_flag=flag)
-            targets_written = tuple(writer.get(field, "Q")[0] for field in fields)
+            data, targets_written, rows = resolve_absolute_table(writer, targets, destinations, prefix, capacity, flag,
+                                                                 mapped, layout_base)
             assert targets_written == tuple(layout_base + offset for offset in destinations)
-            rows = tuple(writer.data_rows(WRITER + 0xF0))
-            assert not writer.data_rows(WRITER + 0xD8)
             expected = tuple((0, 1, 1, offset, prefix + 8 * i, prefix + 8 * i, 0) for i, offset in enumerate(destinations))
             assert rows == (() if flag else expected), (mapped, flag, rows, expected)
             diagnostics = () if flag else (0x15823B,) if mapped else (0x15823B, 0x158376)
@@ -85,7 +90,7 @@ def compare(image):
                 totals.update(runtime_replays=1, runtime_rejections=not ok)
                 digest.update(output)
             assert not runtime.checks and not runtime.outside
-            totals.update(tables=1, descriptor_writes=len(fields), copied_pointer_bytes=len(data) - prefix, relocation_rows=len(rows),
+            totals.update(tables=1, descriptor_writes=len(targets_written), copied_pointer_bytes=len(data) - prefix, relocation_rows=len(rows),
                           diagnostic_events=len(writer.diagnostics), repeated_slots=len(targets) - len(set(targets)))
             snapshot = dict(prefix=prefix, relocation_flag=flag, mapped_targets=mapped, placed_module=layout_base,
                             copied_words=data[prefix:].hex(), descriptor_words=targets_written, diagnostics=writer.diagnostics, rows=rows)

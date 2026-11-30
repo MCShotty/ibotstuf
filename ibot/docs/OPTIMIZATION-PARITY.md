@@ -7722,11 +7722,27 @@ load in 384 translations. The fixture supplies the placed code labels,
 branch profiles and index liveness.
 [Image-base-relative target execution receipt](../evidence/intel-1.0.10072.1125/image-base-target-execution.json)
 
+## Reconstruction 413 · Absolute tables under the default mode
+
+Intel registered the decoded memory jumps as eight-byte absolute
+tables. The disabled mode cleared the function's availability byte
+and the population worker skipped all 24 of those tables. The default
+`basic` mode stayed at its initial value for absolute tables. Each
+enabled mode bound the destinations and kept duplicate entries.
+
+The replay passed 96 bound tables to the native writer, including 24
+in `basic` mode. It checked both source relocation settings and 32
+tables whose final entry failed the instruction-boundary check. The
+256 valid entries reproduced the kind-zero layout rows and zero module
+slots from checkpoint 410. The fixture supplies the memory jump's
+symbolic table address and the placed case labels.
+[Absolute table mode receipt](../evidence/intel-1.0.10072.1125/absolute-table-mode.json)
+
 ## Rebuild order
 
-1. **Trace the absolute table mode and writer handoff.** Follow a
-   registered absolute case table through binding and check when its
-   original writer receives it.
+1. **Check modules with mixed table formats.** Follow multiple table
+   blocks through the native writer and verify the relocation state when
+   an unsupported absolute row follows or precedes a valid PIC row.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
