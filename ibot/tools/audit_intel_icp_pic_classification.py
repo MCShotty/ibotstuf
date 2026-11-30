@@ -155,22 +155,24 @@ class PicClassifierProbe(AggressiveIndexProbe):
         self.iterators.pop(iterator)
         self.allocations.pop(iterator)
 
-    def prepare_range(self, instructions, end):
+    def prepare_range(self, instructions, end, *, locations=None):
         self.heap_cursor = HEAP
         self.allocations = {}
         self.iterators = {}
         self.instruction_count = len(instructions)
         operand_storage = INPUT + 0x2800
-        for i, (opcode, operands) in enumerate(instructions):
+        if locations is None:
+            locations = range(len(instructions))
+        for i, ((opcode, operands), location) in enumerate(zip(instructions, locations, strict=True)):
             address = INSTRUCTIONS + 32 * i
-            self.put_instruction(address, operand_storage + 0x80 * i, opcode, 0, i, operands)
+            self.put_instruction(address, operand_storage + 0x80 * i, opcode, 0, location, operands)
             self.put(address + 0x1C, "I", 8)
         self.put(BEGIN, "Q", self.iterator(0))
         self.put(END, "Q", self.iterator(end))
 
-    def classify(self, instructions, *, pointer_width=8):
+    def classify(self, instructions, *, pointer_width=8, transfer=(JMP64r, ((REGISTER, RAX),)), locations=None):
         jump = INSTRUCTIONS + 32 * len(instructions)
-        self.prepare_range((*instructions, (JMP64r, ((REGISTER, RAX),))), len(instructions))
+        self.prepare_range((*instructions, transfer), len(instructions), locations=locations)
         self.put(OUTPUT, "7Q", *([0] * 7))
         self.put(ENTRY_SP, "Q", RETURN)
         self.put(ENTRY_SP + 0x28, "8Q", pointer_width, *(OUTPUT + 8 * i for i in range(7)))
@@ -184,10 +186,9 @@ class PicClassifierProbe(AggressiveIndexProbe):
         assert not self.iterators and not self.allocations
         return self.machine.reg_read(UC_X86_REG_RAX) & 0xFF, self.get(OUTPUT, "QQQqQQQ")
 
-    def mark_pic(self, kind, values, *, index, lea_register, table_displacement, self_defined):
+    def mark_pic(self, kind, values, *, index, lea_register, table_displacement, self_defined, start_address=0x140012000):
         lea, _, _, _, _, add, load = values
         jump = INSTRUCTIONS + 32 * (self.instruction_count - 1)
-        start_address = 0x140012000
         original = {address: self.instruction(address) for address in (lea, add, load, jump)}
         self.owner_allocations = 0
         self.put(FRAME - 0x80, "Q", load)

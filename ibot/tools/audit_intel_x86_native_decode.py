@@ -150,7 +150,7 @@ class NativeX86Decoder:
             segment = SEGMENTS[segment_index]
         return MemoryAddress(segment or None, self.address_register(base), self.address_register(index), scale, displacement)
 
-    def decode(self, offset, available, origin):
+    def decode(self, offset, available, origin, *, include_memory=False):
         assert 0 <= offset < 0x2000 and 0 <= available <= 0x2000 - offset
         self.cursor, self.allocations = HEAP, set()
         source = INPUT + offset
@@ -173,8 +173,10 @@ class NativeX86Decoder:
             if tag == 1:
                 value, width = self.get(operand + 0x10, "qI")
             elif tag == 2:
-                value, width = self.get(operand + 0x10, "2I")
-            elif tag == 6 and kind in (4, 12) and opcode in (79, 386):
+                value, width, lanes = self.get(operand + 0x10, "IIH")
+                if width == 64 and (value < len(REG64) or value == 126):
+                    width = 8 * lanes.bit_count()
+            elif tag == 6 and (include_memory or (kind in (4, 12) and opcode in (79, 386))):
                 value, width = self.memory_address(operand), self.get(operand + 0x4C, "I")[0]
             else:
                 value, width = None, None

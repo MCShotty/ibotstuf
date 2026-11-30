@@ -42,8 +42,8 @@ RANGES = {
 }
 STACK, FIXTURES = 0x1300000, 0x1500000
 ENTRY_SP, RETURN = STACK + 0x3808, STACK + 0x3A00
-BC, TARGET, ASM, SECTION, SECTION_TREE, DATA_TREE, DATA, FUNCTION_TREE, INSTRUCTIONS, RELOCATIONS = (
-    FIXTURES + offset for offset in (0x0, 0x800, 0x900, 0x1000, 0x1200, 0x1300, 0x1400, 0x1800, 0x3300, 0x3800)
+BC, TARGET, ASM, SECTION, SECTION_TREE, DATA_TREE, DATA, FUNCTION_TREE, RELOCATIONS = (
+    FIXTURES + offset for offset in (0x0, 0x800, 0x900, 0x1000, 0x1200, 0x1300, 0x1400, 0x1800, 0x3800)
 )
 PC_SENTINEL, PC_BUCKETS, PC_NODES, RESULTS, FRAGMENT_FLAG, FRAGMENTS, RAW = (
     FIXTURES + offset for offset in (0x3C00, 0x4000, 0x4200, 0x5000, 0x5040, 0x5100, 0x6000)
@@ -51,6 +51,7 @@ PC_SENTINEL, PC_BUCKETS, PC_NODES, RESULTS, FRAGMENT_FLAG, FRAGMENTS, RAW = (
 TABLE, FUNCTION, FRAGMENT, UNRELATED = 0x140080000, 0x140010000, 0x140090000, 0x1400A0000
 FUNCTION_SIZE = 0xA0
 FUNCTION_END = FUNCTION + FUNCTION_SIZE
+INSTRUCTIONS = FIXTURES + 0x8000
 
 
 def observe(path, image):
@@ -83,7 +84,7 @@ class JumpTableValidationProbe(IndexVectorProbe):
         start, end = RANGES["coff_section_kind"]
         self.machine.mem_write(start, read_rva(image, start, end - start))
         self.machine.mem_write(CHECK_COOKIE, read_rva(image, CHECK_COOKIE, COOKIE_CHECK[1] - CHECK_COOKIE))
-        for base, size in ((STACK, 0x4000), (FIXTURES, 0x8000), (VERBOSITY & -0x1000, 0x1000)):
+        for base, size in ((STACK, 0x4000), (FIXTURES, 0xA000), (VERBOSITY & -0x1000, 0x1000)):
             self.machine.mem_map(base, size, UC_PROT_READ | UC_PROT_WRITE)
         self.put(VERBOSITY, "I", 0)
         self.machine.hook_add(UC_HOOK_CODE, self.note_scan, begin=SCAN, end=SCAN)
@@ -122,13 +123,14 @@ class JumpTableValidationProbe(IndexVectorProbe):
                 following = node
 
     def prepare(self, payload, *, extent=None, data_extent=None, arch=0x26, section_kind=1, code=False,
-                section_present=True, relocations=None, disassembled=None, fragment=False, related_set=0, collision=False):
+                section_present=True, relocations=None, disassembled=None, fragment=False, related_set=0, collision=False,
+                section_prefix=0x20):
         self.heap_cursor = HEAP
         self.allocations = {}
         self.reads = []
         self.scans = []
         self.machine.mem_write(FIXTURES, bytes(0x8000))
-        self.section_start = TABLE - 0x20
+        self.section_start = TABLE - section_prefix
         self.put(BC + 0x78, "Q", SECTION_TREE)
         self.put(BC + 0xB0, "Q", FUNCTION_TREE)
         self.put(BC + 0x2D8, "Q", DATA_TREE)
@@ -141,10 +143,10 @@ class JumpTableValidationProbe(IndexVectorProbe):
         self.put(ASM + 0x10, "B", 1)
         self.put(SECTION, "Q", BC)
         limit = len(payload) if extent is None else extent
-        self.put(SECTION + 0x38, "QQQQ", RAW, 0x20 + len(payload), self.section_start, 0x20 + limit)
+        self.put(SECTION + 0x38, "QQQQ", RAW, section_prefix + len(payload), self.section_start, section_prefix + limit)
         self.put(SECTION + 0x64, "II", section_kind, 4 if code else 0)
         self.put(SECTION + 0x70, "Q", RELOCATIONS)
-        self.machine.mem_write(RAW + 0x20, payload)
+        self.machine.mem_write(RAW + section_prefix, payload)
         put_address_tree(self, SECTION_TREE, ((self.section_start, SECTION),) if section_present else ())
         put_address_tree(self, DATA_TREE, ((TABLE, DATA),) if data_extent is not None else ())
         self.put(DATA + 0x30, "QQ", TABLE, data_extent or 0)
@@ -159,6 +161,7 @@ class JumpTableValidationProbe(IndexVectorProbe):
             self.put(function + 0xA0, "Q", BC)
         current = mapping[FUNCTION]
         if disassembled is not None:
+            assert len(disassembled) <= FUNCTION_SIZE
             self.put(current + 0x2B, "B", 1)
             self.put(current + 0x2F0, "Q", INSTRUCTIONS)
             put_address_tree(self, INSTRUCTIONS, ((offset, 0) for offset in disassembled))

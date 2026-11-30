@@ -7471,11 +7471,28 @@ replay supplies three source leaf functions and compares register,
 flag, and stack results from private execution.
 [Promoted and inlined execution receipt](../evidence/intel-1.0.10072.1125/promoted-inline-execution.json)
 
+## Reconstruction 397 · PIC jump-table discovery from decoded PE bytes
+
+Intel's classifier recovered the table base and index from switches in
+a PE text section. The native scanner then read the signed table entries
+from the matching read-only section and checked them against the exact
+instruction boundaries reported by Intel's decoder. An entry inside an
+instruction stopped the scan. A preceding pair of valid entries could
+still qualify the table.
+
+The 588 switches produced 432 recognized PIC fetches and 324 valid
+tables. The 108 other scans failed table validation. The harness now
+uses each general-purpose register's lane mask to distinguish 32-bit
+loads from 64-bit loads. It also stores the full instruction map apart
+from the scanner's working data. Both corrections preserved the earlier
+decoder and jump-table receipts.
+[Decoded jump-table discovery receipt](../evidence/intel-1.0.10072.1125/decoded-jump-tables.json)
+
 ## Rebuild order
 
-1. **Recover jump-table promotion from decoded PE code.** Compare
-   native PIC fetch classification, target validation, and selected
-   guards on the same switch inputs before verifying emitted execution.
+1. **Populate the discovered jump tables.** Connect native registration
+   and its destination-building walk to the decoded switch inputs. Use
+   the results to verify candidate selection and guard emission.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
