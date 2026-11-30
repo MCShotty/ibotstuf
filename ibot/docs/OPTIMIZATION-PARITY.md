@@ -8440,15 +8440,41 @@ bytes, registered the secondary entries, looked up the annotation name
 and allocator, and wrote and consumed the count.
 [Direct-call profile receipt](../evidence/intel-1.0.10072.1125/direct-call-profiles.json)
 
+## Reconstruction 454 · Profiled direct calls after block and function ordering
+
+The raw profiler, callee block-ordering pass and default HFSort used the
+same two native CFGs. With a call `Count` of 17 and a containing block
+count of 73, HFSort assigned the arc a weight of 73. A missing or zero
+call sample also yielded 73 on that arc. With 97 samples, count repair
+raised the block to 97 and HFSort used 97. Across 72 images the stored
+call count and arc weight differed.
+
+Intel joined the caller and callee in 96 images and placed the caller
+first. With 12,000 independent callee entries it kept them separate and
+placed the callee first in all 48 images. A call to source offset six
+could reach offset two within the reordered callee. With the caller
+first this produced a signed displacement of +3. With the callee first,
+the same target produced −16, or −12 when its block stayed at offset six.
+
+The writer used the assigned function indices, the resolved symbol's
+owning function and its block in the new layout. It resolved 288 native
+fixups in 144 synthetic PE images. All 4,608 source and output execution
+pairs agreed at two image bases, including both branches, both operand
+patterns, the primary entries and both interior blocks. The checks covered
+general-purpose registers, flags, stack guards and the return address
+written by the nested call. The writer's symbol and block tables were
+reconstructed from the ordering output.
+[Direct-call layout and execution receipt](../evidence/intel-1.0.10072.1125/direct-call-layout.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured
    original translation of a function with an absolute table. Check
    the writer's relocation state and output against the pinned replays.
-2. **Connect profiles across functions.** The single-function replay now
-   reaches both default block-ordering solvers and checks execution at
-   primary and secondary entries. Carry those same profile records through
-   direct calls, function ordering and cross-function displacements.
+2. **Connect direct-call profiles to inlining.** The original two-function
+   CFGs now reach default HFSort and direct-call emission. Trace the
+   inliner's own decisions on those CFGs for absent, zero and positive
+   site counts, including calls to registered secondary entries.
    Resume the Windows LBR format comparison from the checkpoint 379 input
    fingerprint when the exact kernel is available.
 3. **Rebuild individual optimizer passes.** Recover enabled-pass order,

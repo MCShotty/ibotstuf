@@ -212,9 +212,10 @@ def relocation_model(layout, bodies, transfers, optional_alignments, original_ta
     return updated, positions, changes, tuple(rows), tuple(original_rows)
 
 
-def write_linked_image(writer, decoder, translated, baseline, extents, *, sections=1, entry_offset=0, source_layout=None):
+def write_linked_image(writer, decoder, translated, baseline, extents, *, sections=1, entry_offset=0, source_layout=None,
+                       section_alignment=0x1000):
     output, original_rva, static_rva, image_hash = write_and_read(
-        writer, translated.code, translated.fixups, baseline, extents, sections, 0x1000, 0x200,
+        writer, translated.code, translated.fixups, baseline, extents, sections, section_alignment, 0x200,
         entry_offset=entry_offset, source_layout=source_layout, original_fixups=translated.original_fixups,
     )
     expected = bytearray(translated.code)

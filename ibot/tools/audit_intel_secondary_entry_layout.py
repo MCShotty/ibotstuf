@@ -128,10 +128,10 @@ REGISTERS = tuple(getattr(x86, "UC_X86_REG_" + name)
                   for name in "RAX RBX RCX RDX RBP RSI RDI R8 R9 R10 R11 R12 R13 R14 R15".split())
 
 
-def run_function(body, starts):
+def run_function(body, starts, *, base=CODE, nested_returns=None):
     vm = Uc(UC_ARCH_X86, UC_MODE_64)
-    vm.mem_map(CODE, 0x1000, UC_PROT_READ | UC_PROT_EXEC)
-    vm.mem_write(CODE, body)
+    vm.mem_map(base, 0x1000, UC_PROT_READ | UC_PROT_EXEC)
+    vm.mem_write(base, body)
     vm.mem_map(STACK - 0x1000, 0x2000, UC_PROT_READ | UC_PROT_WRITE)
     stack_data = bytes(range(32)) + STOP.to_bytes(8, "little") + bytes(range(32, 64))
     states = []
@@ -142,9 +142,12 @@ def run_function(body, starts):
         vm.mem_write(STACK - 32, stack_data)
         vm.reg_write(x86.UC_X86_REG_RSP, STACK)
         vm.reg_write(x86.UC_X86_REG_EFLAGS, flags)
-        vm.emu_start(CODE + offset, STOP, count=32)
+        vm.emu_start(base + offset, STOP, count=32)
         assert vm.reg_read(x86.UC_X86_REG_RIP) == STOP and vm.reg_read(x86.UC_X86_REG_RSP) == STACK + 8
-        assert vm.reg_read(x86.UC_X86_REG_EFLAGS) == flags and vm.mem_read(STACK - 32, len(stack_data)) == stack_data
+        expected_stack = bytearray(stack_data)
+        if nested_returns and offset in nested_returns:
+            expected_stack[24:32] = (base + nested_returns[offset]).to_bytes(8, "little")
+        assert vm.reg_read(x86.UC_X86_REG_EFLAGS) == flags and vm.mem_read(STACK - 32, len(stack_data)) == expected_stack
         states.append(tuple(vm.reg_read(reg) for reg in REGISTERS))
     return states
 
