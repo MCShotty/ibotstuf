@@ -198,7 +198,7 @@ class CallCfgProbe:
         self.put(address + 0x68, "Q", FUNCTION)
         self.put(address + 0x98, "Q", count)
 
-    def seed(self, block_count, targets, generated, tail, by_target):
+    def seed(self, block_count, targets, generated, tail, by_target, continuation_profile=(17, 4)):
         self.output_order = ()
         self.additions.clear()
         self.allocated.clear()
@@ -209,9 +209,9 @@ class CallCfgProbe:
         self.put(GENERATED, "QQQ", POINTERS, POINTERS + len(generated) * 8, POINTERS + 0x80)
         for index in (0, *generated, EXISTING_TARGET):
             self.seed_block(index, block_count if index == 0 else UNKNOWN_COUNT)
-        if not tail:
+        if not tail and continuation_profile is not None:
             self.put(block(0) + 0x180, "Q", block(EXISTING_TARGET))
-            self.put(block(0) + 0x200, "QQ", 17, 4)
+            self.put(block(0) + 0x200, "QQ", *continuation_profile)
             self.put(block(0) + 0x30, "I", 1)
             self.put(block(0) + 0x40, "I", 1)
             self.put(block(EXISTING_TARGET) + 0x100, "Q", block(0))
@@ -244,12 +244,12 @@ class CallCfgProbe:
             for i in range(raw_count)
         )
 
-    def layout(self, block_count, targets, generated, tail):
-        self.seed(block_count, targets, generated, tail, True)
+    def layout(self, block_count, targets, generated, tail, *, continuation_profile=(17, 4)):
+        self.seed(block_count, targets, generated, tail, True, continuation_profile)
         self.run(RETURN)
         continuation = self.machine.reg_read(UC_X86_REG_RAX)
         assert self.get(block(0) + 0x98, "Q")[0] == block_count
-        if continuation:
+        if continuation and continuation_profile is not None:
             preds, size = self.get(block(EXISTING_TARGET) + 0x18, "QI")
             assert size == 1 and self.get(preds, "Q") == (continuation,)
         counts = tuple(self.get(block(i) + 0x98, "Q")[0] for i in self.output_order)

@@ -24,7 +24,7 @@ from .audit_intel_x86_shortening import OPCODE_COUNT
 
 
 class GuardReplay:
-    def __init__(self, image, *, on_rewrite=None, builder=None):
+    def __init__(self, image, *, on_rewrite=None, builder=None, continuation_profile=(17, 4)):
         self.builder = TargetVectorProbe(image) if builder is None else builder
         self.rewriter = RewriteProbe(image)
         self.cfg = CallCfgProbe(image)
@@ -32,6 +32,7 @@ class GuardReplay:
         self.opcodes = {self.builder.opcode_name(i): i for i in range(OPCODE_COUNT)}
         self.totals, self.witnesses, self.digest = Counter(), {}, hashlib.sha256()
         self.on_rewrite = on_rewrite
+        self.continuation_profile = continuation_profile
 
     def rewrite(self, decoded, source, built):
         offset = decoded.address - FUNCTION_ADDRESS
@@ -63,12 +64,13 @@ class GuardReplay:
             checked = compare_blocks(self.builder, built, targets, operands, (), tail=False, relative=relative, location=decoded.address)
             rewritten = self.rewrite(decoded, source, built)
             generated = tuple(range(1, len(rewritten)))
-            actual = self.cfg.layout(block_count, profiles, generated, False)
+            actual = self.cfg.layout(block_count, profiles, generated, False, continuation_profile=self.continuation_profile)
             expected = fix_call_promotion_layout(0, block_count, profiles, generated)
             assert (actual.inserted_blocks, actual.block_counts, actual.continuation) == (
                 expected.inserted_blocks, expected.block_counts, expected.continuation,
             )
-            assert actual.added_edges == (ProfiledEdge(actual.continuation, EXISTING_TARGET, 17, 4), *expected.added_edges)
+            existing = () if self.continuation_profile is None else (ProfiledEdge(actual.continuation, EXISTING_TARGET, *self.continuation_profile),)
+            assert actual.added_edges == (*existing, *expected.added_edges)
             if self.on_rewrite is not None:
                 self.on_rewrite(decoded, self.builder, built, rewritten, actual, admitted, relative)
             counts = dict(zip(actual.inserted_blocks, actual.block_counts, strict=True))

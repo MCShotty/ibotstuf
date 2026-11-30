@@ -7441,11 +7441,26 @@ each exercised 24 indirect fallbacks. The replay supplies the loaded
 code for those targets at the specified addresses.
 [Numeric guard execution receipt](../evidence/intel-1.0.10072.1125/numeric-guard-execution.json)
 
+## Reconstruction 395 · Inlining after indirect call promotion
+
+The native inliner recognized the direct calls created by the promotion
+pass. It copied the supplied leaf bodies into their guarded blocks,
+omitted each callee return, and kept the shared indirect fallback and
+the continuation. It charged each clone to its repaired block count
+and deducted that count from the callee entry count with a floor of zero.
+
+Across 144 runs, the pass inlined 240 calls and kept 144 indirect
+fallbacks. Both traversal orders produced the same caller graphs for
+the absolute and RIP-relative guards. The fixture copies the native
+promotion instructions, annotations, and repaired edge counts into
+the inliner context and supplies the callee bodies.
+[Promoted call inlining receipt](../evidence/intel-1.0.10072.1125/promoted-call-inlining.json)
+
 ## Rebuild order
 
-1. **Run inlining after indirect call promotion.** Feed the repaired
-   guard CFG and scaled block counts into the next native pass to verify
-   which promoted calls are cloned and how the fallback is preserved.
+1. **Emit and execute inlined promotion guards.** Feed the inliner's
+   caller graph to the native writer and verify the inline paths and
+   indirect fallback after relocation.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

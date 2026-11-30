@@ -1,0 +1,841 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "components": [
+    "decoded-promotion-guards.json",
+    "profiled-inliner-execution.json"
+  ],
+  "fixtures": [
+    "native promoted instructions and CFG copied into the inliner context",
+    "admitted symbolic targets with supplied leaf function bodies",
+    "both absolute and RIP-relative guards and both inliner traversal options"
+  ],
+  "comparison": {
+    "totals": {
+      "passes": 144,
+      "clones": 240,
+      "retained_fallbacks": 144,
+      "charged_samples": 22512,
+      "call_graph_edges": 240,
+      "function_visits": 384
+    },
+    "result_sha256": "0932c0ed89aad241b4938233e7506d7c5b1c37db9b1720fcdd4dfe80cad60cd6",
+    "witnesses": {
+      "CALL64r_2_False_False": {
+        "source": [
+          5368774659,
+          2,
+          4,
+          79,
+          null,
+          [
+            [
+              2,
+              0,
+              64
+            ]
+          ]
+        ],
+        "relative": false,
+        "top_down": false,
+        "sites": [
+          [
+            [
+              0,
+              1
+            ],
+            2320,
+            1
+          ],
+          [
+            [
+              0,
+              4
+            ],
+            2352,
+            2
+          ]
+        ],
+        "counts": [
+          70,
+          30
+        ],
+        "function_order": [
+          0,
+          1,
+          2
+        ],
+        "fallback": "CALL64r",
+        "instruction_counts": [
+          3,
+          2,
+          1,
+          3,
+          3,
+          2
+        ]
+      },
+      "CALL64r_2_False_True": {
+        "source": [
+          5368774659,
+          2,
+          4,
+          79,
+          null,
+          [
+            [
+              2,
+              0,
+              64
+            ]
+          ]
+        ],
+        "relative": false,
+        "top_down": true,
+        "sites": [
+          [
+            [
+              0,
+              1
+            ],
+            2320,
+            1
+          ],
+          [
+            [
+              0,
+              4
+            ],
+            2352,
+            2
+          ]
+        ],
+        "counts": [
+          70,
+          30
+        ],
+        "function_order": [
+          2,
+          1,
+          0
+        ],
+        "fallback": "CALL64r",
+        "instruction_counts": [
+          3,
+          2,
+          1,
+          3,
+          3,
+          2
+        ]
+      },
+      "CALL64r_2_True_False": {
+        "source": [
+          5368774659,
+          2,
+          4,
+          79,
+          null,
+          [
+            [
+              2,
+              0,
+              64
+            ]
+          ]
+        ],
+        "relative": true,
+        "top_down": false,
+        "sites": [
+          [
+            [
+              0,
+              1
+            ],
+            2320,
+            1
+          ],
+          [
+            [
+              0,
+              4
+            ],
+            2352,
+            2
+          ]
+        ],
+        "counts": [
+          70,
+          30
+        ],
+        "function_order": [
+          0,
+          1,
+          2
+        ],
+        "fallback": "CALL64r",
+        "instruction_counts": [
+          3,
+          2,
+          1,
+          3,
+          3,
+          2
+        ]
+      },
+      "CALL64r_2_True_True": {
+        "source": [
+          5368774659,
+          2,
+          4,
+          79,
+          null,
+          [
+            [
+              2,
+              0,
+              64
+            ]
+          ]
+        ],
+        "relative": true,
+        "top_down": true,
+        "sites": [
+          [
+            [
+              0,
+              1
+            ],
+            2320,
+            1
+          ],
+          [
+            [
+              0,
+              4
+            ],
+            2352,
+            2
+          ]
+        ],
+        "counts": [
+          70,
+          30
+        ],
+        "function_order": [
+          2,
+          1,
+          0
+        ],
+        "fallback": "CALL64r",
+        "instruction_counts": [
+          3,
+          2,
+          1,
+          3,
+          3,
+          2
+        ]
+      },
+      "CALL64r_1_False_False": {
+        "source": [
+          5368774659,
+          2,
+          4,
+          79,
+          null,
+          [
+            [
+              2,
+              0,
+              64
+            ]
+          ]
+        ],
+        "relative": false,
+        "top_down": false,
+        "sites": [
+          [
+            [
+              0,
+              1
+            ],
+            2320,
+            1
+          ]
+        ],
+        "counts": [
+          70
+        ],
+        "function_order": [
+          0,
+          1
+        ],
+        "fallback": "CALL64r",
+        "instruction_counts": [
+          3,
+          2,
+          1,
+          2
+        ]
+      },
+      "CALL64r_1_False_True": {
+        "source": [
+          5368774659,
+          2,
+          4,
+          79,
+          null,
+          [
+            [
+              2,
+              0,
+              64
+            ]
+          ]
+        ],
+        "relative": false,
+        "top_down": true,
+        "sites": [
+          [
+            [
+              0,
+              1
+            ],
+            2320,
+            1
+          ]
+        ],
+        "counts": [
+          70
+        ],
+        "function_order": [
+          1,
+          0
+        ],
+        "fallback": "CALL64r",
+        "instruction_counts": [
+          3,
+          2,
+          1,
+          2
+        ]
+      },
+      "CALL64r_1_True_False": {
+        "source": [
+          5368774659,
+          2,
+          4,
+          79,
+          null,
+          [
+            [
+              2,
+              0,
+              64
+            ]
+          ]
+        ],
+        "relative": true,
+        "top_down": false,
+        "sites": [
+          [
+            [
+              0,
+              1
+            ],
+            2320,
+            1
+          ]
+        ],
+        "counts": [
+          70
+        ],
+        "function_order": [
+          0,
+          1
+        ],
+        "fallback": "CALL64r",
+        "instruction_counts": [
+          3,
+          2,
+          1,
+          2
+        ]
+      },
+      "CALL64r_1_True_True": {
+        "source": [
+          5368774659,
+          2,
+          4,
+          79,
+          null,
+          [
+            [
+              2,
+              0,
+              64
+            ]
+          ]
+        ],
+        "relative": true,
+        "top_down": true,
+        "sites": [
+          [
+            [
+              0,
+              1
+            ],
+            2320,
+            1
+          ]
+        ],
+        "counts": [
+          70
+        ],
+        "function_order": [
+          1,
+          0
+        ],
+        "fallback": "CALL64r",
+        "instruction_counts": [
+          3,
+          2,
+          1,
+          2
+        ]
+      },
+      "CALL64m_2_False_False": {
+        "source": [
+          5368774659,
+          3,
+          4,
+          79,
+          null,
+          [
+            [
+              6,
+              [
+                null,
+                "rax",
+                null,
+                0,
+                32
+              ],
+              64
+            ]
+          ]
+        ],
+        "relative": false,
+        "top_down": false,
+        "sites": [
+          [
+            [
+              0,
+              1
+            ],
+            2320,
+            1
+          ],
+          [
+            [
+              0,
+              4
+            ],
+            2352,
+            2
+          ]
+        ],
+        "counts": [
+          70,
+          30
+        ],
+        "function_order": [
+          0,
+          1,
+          2
+        ],
+        "fallback": "CALL64m",
+        "instruction_counts": [
+          3,
+          2,
+          1,
+          3,
+          3,
+          2
+        ]
+      },
+      "CALL64m_2_False_True": {
+        "source": [
+          5368774659,
+          3,
+          4,
+          79,
+          null,
+          [
+            [
+              6,
+              [
+                null,
+                "rax",
+                null,
+                0,
+                32
+              ],
+              64
+            ]
+          ]
+        ],
+        "relative": false,
+        "top_down": true,
+        "sites": [
+          [
+            [
+              0,
+              1
+            ],
+            2320,
+            1
+          ],
+          [
+            [
+              0,
+              4
+            ],
+            2352,
+            2
+          ]
+        ],
+        "counts": [
+          70,
+          30
+        ],
+        "function_order": [
+          2,
+          1,
+          0
+        ],
+        "fallback": "CALL64m",
+        "instruction_counts": [
+          3,
+          2,
+          1,
+          3,
+          3,
+          2
+        ]
+      },
+      "CALL64m_2_True_False": {
+        "source": [
+          5368774659,
+          3,
+          4,
+          79,
+          null,
+          [
+            [
+              6,
+              [
+                null,
+                "rax",
+                null,
+                0,
+                32
+              ],
+              64
+            ]
+          ]
+        ],
+        "relative": true,
+        "top_down": false,
+        "sites": [
+          [
+            [
+              0,
+              1
+            ],
+            2320,
+            1
+          ],
+          [
+            [
+              0,
+              4
+            ],
+            2352,
+            2
+          ]
+        ],
+        "counts": [
+          70,
+          30
+        ],
+        "function_order": [
+          0,
+          1,
+          2
+        ],
+        "fallback": "CALL64m",
+        "instruction_counts": [
+          3,
+          2,
+          1,
+          3,
+          3,
+          2
+        ]
+      },
+      "CALL64m_2_True_True": {
+        "source": [
+          5368774659,
+          3,
+          4,
+          79,
+          null,
+          [
+            [
+              6,
+              [
+                null,
+                "rax",
+                null,
+                0,
+                32
+              ],
+              64
+            ]
+          ]
+        ],
+        "relative": true,
+        "top_down": true,
+        "sites": [
+          [
+            [
+              0,
+              1
+            ],
+            2320,
+            1
+          ],
+          [
+            [
+              0,
+              4
+            ],
+            2352,
+            2
+          ]
+        ],
+        "counts": [
+          70,
+          30
+        ],
+        "function_order": [
+          2,
+          1,
+          0
+        ],
+        "fallback": "CALL64m",
+        "instruction_counts": [
+          3,
+          2,
+          1,
+          3,
+          3,
+          2
+        ]
+      },
+      "CALL64m_1_False_False": {
+        "source": [
+          5368774659,
+          3,
+          4,
+          79,
+          null,
+          [
+            [
+              6,
+              [
+                null,
+                "rax",
+                null,
+                0,
+                32
+              ],
+              64
+            ]
+          ]
+        ],
+        "relative": false,
+        "top_down": false,
+        "sites": [
+          [
+            [
+              0,
+              1
+            ],
+            2320,
+            1
+          ]
+        ],
+        "counts": [
+          70
+        ],
+        "function_order": [
+          0,
+          1
+        ],
+        "fallback": "CALL64m",
+        "instruction_counts": [
+          3,
+          2,
+          1,
+          2
+        ]
+      },
+      "CALL64m_1_False_True": {
+        "source": [
+          5368774659,
+          3,
+          4,
+          79,
+          null,
+          [
+            [
+              6,
+              [
+                null,
+                "rax",
+                null,
+                0,
+                32
+              ],
+              64
+            ]
+          ]
+        ],
+        "relative": false,
+        "top_down": true,
+        "sites": [
+          [
+            [
+              0,
+              1
+            ],
+            2320,
+            1
+          ]
+        ],
+        "counts": [
+          70
+        ],
+        "function_order": [
+          1,
+          0
+        ],
+        "fallback": "CALL64m",
+        "instruction_counts": [
+          3,
+          2,
+          1,
+          2
+        ]
+      },
+      "CALL64m_1_True_False": {
+        "source": [
+          5368774659,
+          3,
+          4,
+          79,
+          null,
+          [
+            [
+              6,
+              [
+                null,
+                "rax",
+                null,
+                0,
+                32
+              ],
+              64
+            ]
+          ]
+        ],
+        "relative": true,
+        "top_down": false,
+        "sites": [
+          [
+            [
+              0,
+              1
+            ],
+            2320,
+            1
+          ]
+        ],
+        "counts": [
+          70
+        ],
+        "function_order": [
+          0,
+          1
+        ],
+        "fallback": "CALL64m",
+        "instruction_counts": [
+          3,
+          2,
+          1,
+          2
+        ]
+      },
+      "CALL64m_1_True_True": {
+        "source": [
+          5368774659,
+          3,
+          4,
+          79,
+          null,
+          [
+            [
+              6,
+              [
+                null,
+                "rax",
+                null,
+                0,
+                32
+              ],
+              64
+            ]
+          ]
+        ],
+        "relative": true,
+        "top_down": true,
+        "sites": [
+          [
+            [
+              0,
+              1
+            ],
+            2320,
+            1
+          ]
+        ],
+        "counts": [
+          70
+        ],
+        "function_order": [
+          1,
+          0
+        ],
+        "fallback": "CALL64m",
+        "instruction_counts": [
+          3,
+          2,
+          1,
+          2
+        ]
+      }
+    }
+  }
+}
