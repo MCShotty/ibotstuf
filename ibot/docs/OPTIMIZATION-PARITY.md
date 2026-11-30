@@ -8166,6 +8166,23 @@ capability on the sampled CPU. The new recovery verifies the historical
 document. Replaying the producer still depends on the pinned kernel.
 [Historical review](HISTORICAL-REVIEW.md) · [Checkpoint 379 fingerprint](../evidence/retained-checkpoints.json)
 
+## Reconstruction 441 · Exception records in the shared image buffer
+
+The original image writer appends each native writer's cold record before
+its hot record, using one-byte alignment for both. It stores their separate
+RVA ranges and the source metadata kind in the outgoing function row. The
+next function starts at the previous hot end. An unsplit function stores an
+empty cold range at the start of its hot metadata.
+
+The replay feeds native output from all five registered writers into this
+continuation in forward and reverse order. Across 32 buffers and 256
+function rows, both runs matched all 33,024 appended bytes, 128 cold records,
+and ranges covering 1,984 reference positions. The native append routine
+grew its output 116 times and released both ordinary and aligned temporary
+vectors. The replay supplies code placements and carries the vectors
+between the original writer and its caller's continuation.
+[Exception image append receipt](../evidence/intel-1.0.10072.1125/exception-image-append.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured
