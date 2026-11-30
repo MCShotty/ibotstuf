@@ -7934,6 +7934,21 @@ fields and 480 expanded-header updates across both personality forms and
 all five compressed widths for adjectives and stack slots.
 [FH4 catch emission receipt](../evidence/intel-1.0.10072.1125/fh4-catch-emission.json) · [Historical typed catch](../evidence/historical-chapters/TYPED-FH4-EMISSION-20261030.md)
 
+## Reconstruction 426 · Catch bytes and reference RVAs in the output
+
+The original writer emits the compressed catch count followed by each
+staged record in source order. Its final-copy helper converts tracked
+field addresses within each staged range to output RVAs and appends
+them to the relocation vector. It removes the copied fields from the
+pending list and preserves fields outside the range. With tracking
+disabled the helper copies the bytes directly.
+
+The 288 replays checked 960 catches, 12,480 destination bytes and 960
+exported reference RVAs. The fixtures supply buffer placement and cover
+empty and prepopulated relocation lists. Native growth occurred 324
+times and preserved earlier entries before releasing the old storage.
+[FH4 catch copy receipt](../evidence/intel-1.0.10072.1125/fh4-catch-copy.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured
