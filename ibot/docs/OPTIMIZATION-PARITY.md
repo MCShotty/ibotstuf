@@ -7781,6 +7781,21 @@ initializer cleared both after every run. A producer for a nonzero
 absolute relocation byte remains unverified for this Intel build.
 [Absolute relocation state receipt](../evidence/intel-1.0.10072.1125/absolute-relocation-state.json)
 
+## Reconstruction 417 · Function ownership before table emission
+
+Intel walks the function address tree before opening each local table
+registry. A nonzero ignored byte skips the owner and its entire registry.
+The writer records a metadata index for every active function, including
+ones with empty table registries. It emits tables in function address
+order, then in table address order within each owner.
+
+The 98 native replays checked 192 registered table instances. The active
+owners yielded 64 PIC tables and 32 absolute tables. The worker built
+256 data instructions and attached each block to its function. A missing
+metadata index triggers an assertion. When the fixture lets the handler
+return, the native map inserts index zero for that function.
+[Function table traversal receipt](../evidence/intel-1.0.10072.1125/function-table-walk.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured
