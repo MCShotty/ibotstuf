@@ -74,7 +74,7 @@ class ReferenceQueueProbe(ReferenceTableProbe):
     def note_entry(self, vm, _address, _size, _data):
         self.visits.append((vm.reg_read(x86.UC_X86_REG_RCX), vm.reg_read(x86.UC_X86_REG_RDX)))
 
-    def seed_functions(self, ignored, alternate, related):
+    def seed_functions(self, ignored, alternate, related, *, label_offsets=OFFSETS):
         self.setup(b"\x90" * 0x100, data_name=b"text_fixture", code=True, section_prefix=0)
         self.initialize_flags()
         self.machine.mem_write(ARENA, bytes(0x2000))
@@ -95,7 +95,7 @@ class ReferenceQueueProbe(ReferenceTableProbe):
             self.put(dense, "32Q", *((EMPTY, 0) * 16))
             keys = []
             if start != FUNCTION:
-                for offset in OFFSETS:
+                for offset in label_offsets:
                     slot = len(data) - 1
                     entry, label, alias = ALIAS_OBJECTS + 0x80 * slot, SYMBOLS + 0x60 * slot, SYMBOLS + 0x60 * slot + 0x30
                     keys.append((offset, label))

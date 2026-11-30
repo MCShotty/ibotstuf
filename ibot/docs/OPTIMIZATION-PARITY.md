@@ -8253,6 +8253,25 @@ passed every resolved primary and rejected every secondary or unresolved
 symbol at its entry gate.
 [Secondary entry ordinal receipt](../evidence/intel-1.0.10072.1125/secondary-entry-ordinals.json)
 
+## Reconstruction 446 · Cross-function entries become basic-block boundaries
+
+Intel's driver binds jump-table labels, drains the cross-function reference
+queue, then builds each eligible function's control-flow graph. An interior
+reference can create a missing local label. The block builder finds that
+label at the decoded instruction offset and starts a block there. A local
+label that already exists also starts a block when the queue is empty.
+Repeating a reference reuses its label. Reversing reference order preserves
+the source-address order of the blocks.
+
+Across 120 replays, 168 queued references created 72 missing local labels.
+The original block builder partitioned 540 decoded instructions into 312
+blocks. Their input offsets, operands, ordinals and symbol mappings all
+matched. With alignment preservation enabled, a label at offset four
+immediately after a NOP retained four-byte alignment. The fixtures supply
+two x64 instruction sequences, temporary symbol identities and source-offset
+annotations. This replay ends before the builder adds successor edges.
+[Secondary entry block receipt](../evidence/intel-1.0.10072.1125/secondary-entry-blocks.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured
