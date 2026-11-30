@@ -159,7 +159,7 @@ class DecodedJumpRegistration(JumpAnnotationProbe):
         assert self.get(self.owner + 0xC8, "Q") == (len(queued),)
         return destinations, tuple(sorted(queued))
 
-    def replay(self, classifier, classification, payload, boundaries, resolved_base, accepted, destinations):
+    def replay(self, classifier, classification, payload, boundaries, resolved_base, accepted, destinations, _code):
         result = self.register_decoded(classifier, classification, payload, boundaries, resolved_base, accepted)
         self.totals.update(registrations=bool(result), rejected_registrations=result is None)
         if result is None:

@@ -45,11 +45,12 @@ class DecodedFetchProbe(IndexFetchProbe):
 
 
 class NativeFetchReplay:
-    def __init__(self, image):
+    def __init__(self, image, on_fallback=None):
         self.fetch, self.builder = DecodedFetchProbe(image), IndexVectorProbe(image)
         self.totals, self.witnesses, self.digest = Counter(), {}, hashlib.sha256()
+        self.on_fallback = on_fallback
 
-    def replay(self, transfer, index, block_count, targets, _ranked, selected, by_target, instructions):
+    def replay(self, transfer, index, block_count, targets, _ranked, selected, by_target, instructions, original):
         if by_target:
             return
         probe = self.fetch
@@ -84,10 +85,12 @@ class NativeFetchReplay:
                             symbol_load_displacement=displaced, expanded_fallback=capacity == 1)
             self.digest.update(repr(snapshot).encode("ascii"))
             self.witnesses.setdefault(f"{len(selected)}_{displaced}_{capacity}", snapshot)
+            if self.on_fallback is not None and capacity == len(source):
+                self.on_fallback(self.builder, built, patched, original, index, targets, selected)
 
 
-def compare(image):
-    replay = NativeFetchReplay(image)
+def compare(image, *, on_fallback=None):
+    replay = NativeFetchReplay(image, on_fallback)
     selection = compare_selection(image, on_selection=replay.replay)["totals"]
     assert replay.totals["qualified_switches"] == selection["by_index_accepts"]
     return dict(totals=dict(replay.totals), witnesses=replay.witnesses, result_sha256=replay.digest.hexdigest())

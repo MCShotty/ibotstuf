@@ -107,7 +107,7 @@ class DecodedJumpLabels(DecodedJumpRegistration):
         self.machine.emu_start(BIND, BOUND, count=50000)
         assert self.machine.reg_read(UC_X86_REG_RIP) == BOUND
 
-    def replay(self, classifier, classification, payload, boundaries, resolved_base, accepted, destinations):
+    def replay(self, classifier, classification, payload, boundaries, resolved_base, accepted, destinations, code):
         if not accepted:
             return
         table, _, index, bias, source_offset, (base_inst, load_inst, transfer) = self.register_decoded(
@@ -140,7 +140,7 @@ class DecodedJumpLabels(DecodedJumpRegistration):
             assert edges == expected_edges
             if self.on_binding is not None and not already_bound:
                 fetches = (self.instruction(base_inst), self.instruction(load_inst), classifier.instruction(classification[5]))
-                self.on_binding(self.instruction(transfer), labels, edges, index, fetches)
+                self.on_binding(self.instruction(transfer), labels, edges, index, fetches, (code, payload))
             self.totals.update(mode_upgrades=len(self.notifications), reused_label_vectors=already_bound,
                                label_lookups=len(self.lookups), edges=len(edges))
             snapshot = dict(bias=bias, register=index, already_bound=already_bound, table_bytes=payload.hex(),

@@ -91,7 +91,7 @@ class DecodedJumpSelection:
         assert prefix == frequency_prefix(profiles, total, trial, 5, 30, by_target=by_target)
         return candidates[:prefix.length], "frequency_prefix"
 
-    def replay(self, transfer, labels, edges, index, fetches):
+    def replay(self, transfer, labels, edges, index, fetches, source):
         opcode, flags, offset, operands = transfer
         assert opcode == "JMP64r" and all(source == offset for source, _ in edges)
         targets = tuple(target for _, target in edges)
@@ -128,7 +128,7 @@ class DecodedJumpSelection:
                 key = f"{sample}_{len(targets)}_{len(unique)}_{by_target}"
                 self.witnesses.setdefault(key, snapshot)
                 if selected and self.on_selection is not None:
-                    self.on_selection(instruction, index, count, targets, ranked, selected, by_target, (*fetches, transfer))
+                    self.on_selection(instruction, index, count, targets, ranked, selected, by_target, (*fetches, transfer), source)
 
 
 def compare(image, *, on_selection=None):

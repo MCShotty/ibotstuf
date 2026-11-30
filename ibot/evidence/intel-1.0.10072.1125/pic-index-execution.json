@@ -1,0 +1,1106 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "components": [
+    "decoded-jump-fetches.json",
+    "pic-table-emission.json",
+    "module-writer-relocations.json"
+  ],
+  "fixtures": [
+    "decoded switches with signed table loads, zero load displacement and volatile registers",
+    "native guard, fallback and table rows copied into the writer with supplied destination labels",
+    "isolated baseline and translated code at two bases"
+  ],
+  "comparison": {
+    "totals": {
+      "execution_pairs": 928,
+      "direct_cases": 704,
+      "fallback_cases": 224,
+      "translations": 176,
+      "table_entries": 464,
+      "code_fixups": 528
+    },
+    "witnesses": {
+      "RCX_3_3": {
+        "index": "RCX",
+        "selected": [
+          0,
+          1,
+          2
+        ],
+        "targets": [
+          64,
+          80,
+          96
+        ],
+        "table_offset": 52,
+        "fallback_offset": 18,
+        "translated_destinations": {
+          "64": 34,
+          "80": 40,
+          "96": 46
+        },
+        "table_fixups": [
+          [
+            6,
+            1,
+            1,
+            34,
+            52,
+            52,
+            52
+          ],
+          [
+            6,
+            1,
+            1,
+            40,
+            56,
+            56,
+            52
+          ],
+          [
+            6,
+            1,
+            1,
+            46,
+            60,
+            60,
+            52
+          ]
+        ]
+      },
+      "RCX_3_2": {
+        "index": "RCX",
+        "selected": [
+          0,
+          1
+        ],
+        "targets": [
+          64,
+          80,
+          96
+        ],
+        "table_offset": 46,
+        "fallback_offset": 12,
+        "translated_destinations": {
+          "64": 28,
+          "80": 34,
+          "96": 40
+        },
+        "table_fixups": [
+          [
+            6,
+            1,
+            1,
+            28,
+            46,
+            46,
+            46
+          ],
+          [
+            6,
+            1,
+            1,
+            34,
+            50,
+            50,
+            46
+          ],
+          [
+            6,
+            1,
+            1,
+            40,
+            54,
+            54,
+            46
+          ]
+        ]
+      },
+      "RCX_3_1": {
+        "index": "RCX",
+        "selected": [
+          1
+        ],
+        "targets": [
+          96,
+          64,
+          96
+        ],
+        "table_offset": 34,
+        "fallback_offset": 6,
+        "translated_destinations": {
+          "96": 22,
+          "64": 28
+        },
+        "table_fixups": [
+          [
+            6,
+            1,
+            1,
+            22,
+            34,
+            34,
+            34
+          ],
+          [
+            6,
+            1,
+            1,
+            28,
+            38,
+            38,
+            34
+          ],
+          [
+            6,
+            1,
+            1,
+            22,
+            42,
+            42,
+            34
+          ]
+        ]
+      },
+      "RCX_2_2": {
+        "index": "RCX",
+        "selected": [
+          0,
+          1
+        ],
+        "targets": [
+          64,
+          80
+        ],
+        "table_offset": 40,
+        "fallback_offset": 12,
+        "translated_destinations": {
+          "64": 28,
+          "80": 34
+        },
+        "table_fixups": [
+          [
+            6,
+            1,
+            1,
+            28,
+            40,
+            40,
+            40
+          ],
+          [
+            6,
+            1,
+            1,
+            34,
+            44,
+            44,
+            40
+          ]
+        ]
+      },
+      "RDX_3_3": {
+        "index": "RDX",
+        "selected": [
+          0,
+          1,
+          2
+        ],
+        "targets": [
+          64,
+          80,
+          96
+        ],
+        "table_offset": 52,
+        "fallback_offset": 18,
+        "translated_destinations": {
+          "64": 34,
+          "80": 40,
+          "96": 46
+        },
+        "table_fixups": [
+          [
+            6,
+            1,
+            1,
+            34,
+            52,
+            52,
+            52
+          ],
+          [
+            6,
+            1,
+            1,
+            40,
+            56,
+            56,
+            52
+          ],
+          [
+            6,
+            1,
+            1,
+            46,
+            60,
+            60,
+            52
+          ]
+        ]
+      },
+      "RDX_3_2": {
+        "index": "RDX",
+        "selected": [
+          0,
+          1
+        ],
+        "targets": [
+          64,
+          80,
+          96
+        ],
+        "table_offset": 46,
+        "fallback_offset": 12,
+        "translated_destinations": {
+          "64": 28,
+          "80": 34,
+          "96": 40
+        },
+        "table_fixups": [
+          [
+            6,
+            1,
+            1,
+            28,
+            46,
+            46,
+            46
+          ],
+          [
+            6,
+            1,
+            1,
+            34,
+            50,
+            50,
+            46
+          ],
+          [
+            6,
+            1,
+            1,
+            40,
+            54,
+            54,
+            46
+          ]
+        ]
+      },
+      "RDX_3_1": {
+        "index": "RDX",
+        "selected": [
+          1
+        ],
+        "targets": [
+          96,
+          64,
+          96
+        ],
+        "table_offset": 34,
+        "fallback_offset": 6,
+        "translated_destinations": {
+          "96": 22,
+          "64": 28
+        },
+        "table_fixups": [
+          [
+            6,
+            1,
+            1,
+            22,
+            34,
+            34,
+            34
+          ],
+          [
+            6,
+            1,
+            1,
+            28,
+            38,
+            38,
+            34
+          ],
+          [
+            6,
+            1,
+            1,
+            22,
+            42,
+            42,
+            34
+          ]
+        ]
+      },
+      "RDX_2_2": {
+        "index": "RDX",
+        "selected": [
+          0,
+          1
+        ],
+        "targets": [
+          64,
+          80
+        ],
+        "table_offset": 40,
+        "fallback_offset": 12,
+        "translated_destinations": {
+          "64": 28,
+          "80": 34
+        },
+        "table_fixups": [
+          [
+            6,
+            1,
+            1,
+            28,
+            40,
+            40,
+            40
+          ],
+          [
+            6,
+            1,
+            1,
+            34,
+            44,
+            44,
+            40
+          ]
+        ]
+      },
+      "RAX_3_3": {
+        "index": "RAX",
+        "selected": [
+          0,
+          1,
+          2
+        ],
+        "targets": [
+          64,
+          80,
+          96
+        ],
+        "table_offset": 52,
+        "fallback_offset": 18,
+        "translated_destinations": {
+          "64": 34,
+          "80": 40,
+          "96": 46
+        },
+        "table_fixups": [
+          [
+            6,
+            1,
+            1,
+            34,
+            52,
+            52,
+            52
+          ],
+          [
+            6,
+            1,
+            1,
+            40,
+            56,
+            56,
+            52
+          ],
+          [
+            6,
+            1,
+            1,
+            46,
+            60,
+            60,
+            52
+          ]
+        ]
+      },
+      "RAX_3_2": {
+        "index": "RAX",
+        "selected": [
+          0,
+          1
+        ],
+        "targets": [
+          64,
+          80,
+          96
+        ],
+        "table_offset": 46,
+        "fallback_offset": 12,
+        "translated_destinations": {
+          "64": 28,
+          "80": 34,
+          "96": 40
+        },
+        "table_fixups": [
+          [
+            6,
+            1,
+            1,
+            28,
+            46,
+            46,
+            46
+          ],
+          [
+            6,
+            1,
+            1,
+            34,
+            50,
+            50,
+            46
+          ],
+          [
+            6,
+            1,
+            1,
+            40,
+            54,
+            54,
+            46
+          ]
+        ]
+      },
+      "RAX_3_1": {
+        "index": "RAX",
+        "selected": [
+          1
+        ],
+        "targets": [
+          96,
+          64,
+          96
+        ],
+        "table_offset": 34,
+        "fallback_offset": 6,
+        "translated_destinations": {
+          "96": 22,
+          "64": 28
+        },
+        "table_fixups": [
+          [
+            6,
+            1,
+            1,
+            22,
+            34,
+            34,
+            34
+          ],
+          [
+            6,
+            1,
+            1,
+            28,
+            38,
+            38,
+            34
+          ],
+          [
+            6,
+            1,
+            1,
+            22,
+            42,
+            42,
+            34
+          ]
+        ]
+      },
+      "RAX_2_2": {
+        "index": "RAX",
+        "selected": [
+          0,
+          1
+        ],
+        "targets": [
+          64,
+          80
+        ],
+        "table_offset": 40,
+        "fallback_offset": 12,
+        "translated_destinations": {
+          "64": 28,
+          "80": 34
+        },
+        "table_fixups": [
+          [
+            6,
+            1,
+            1,
+            28,
+            40,
+            40,
+            40
+          ],
+          [
+            6,
+            1,
+            1,
+            34,
+            44,
+            44,
+            40
+          ]
+        ]
+      },
+      "R8_3_3": {
+        "index": "R8",
+        "selected": [
+          0,
+          1,
+          2
+        ],
+        "targets": [
+          64,
+          80,
+          96
+        ],
+        "table_offset": 53,
+        "fallback_offset": 18,
+        "translated_destinations": {
+          "64": 35,
+          "80": 41,
+          "96": 47
+        },
+        "table_fixups": [
+          [
+            6,
+            1,
+            1,
+            35,
+            53,
+            53,
+            53
+          ],
+          [
+            6,
+            1,
+            1,
+            41,
+            57,
+            57,
+            53
+          ],
+          [
+            6,
+            1,
+            1,
+            47,
+            61,
+            61,
+            53
+          ]
+        ]
+      },
+      "R8_3_2": {
+        "index": "R8",
+        "selected": [
+          0,
+          1
+        ],
+        "targets": [
+          64,
+          80,
+          96
+        ],
+        "table_offset": 47,
+        "fallback_offset": 12,
+        "translated_destinations": {
+          "64": 29,
+          "80": 35,
+          "96": 41
+        },
+        "table_fixups": [
+          [
+            6,
+            1,
+            1,
+            29,
+            47,
+            47,
+            47
+          ],
+          [
+            6,
+            1,
+            1,
+            35,
+            51,
+            51,
+            47
+          ],
+          [
+            6,
+            1,
+            1,
+            41,
+            55,
+            55,
+            47
+          ]
+        ]
+      },
+      "R8_3_1": {
+        "index": "R8",
+        "selected": [
+          1
+        ],
+        "targets": [
+          96,
+          64,
+          96
+        ],
+        "table_offset": 35,
+        "fallback_offset": 6,
+        "translated_destinations": {
+          "96": 23,
+          "64": 29
+        },
+        "table_fixups": [
+          [
+            6,
+            1,
+            1,
+            23,
+            35,
+            35,
+            35
+          ],
+          [
+            6,
+            1,
+            1,
+            29,
+            39,
+            39,
+            35
+          ],
+          [
+            6,
+            1,
+            1,
+            23,
+            43,
+            43,
+            35
+          ]
+        ]
+      },
+      "R8_2_2": {
+        "index": "R8",
+        "selected": [
+          0,
+          1
+        ],
+        "targets": [
+          64,
+          80
+        ],
+        "table_offset": 41,
+        "fallback_offset": 12,
+        "translated_destinations": {
+          "64": 29,
+          "80": 35
+        },
+        "table_fixups": [
+          [
+            6,
+            1,
+            1,
+            29,
+            41,
+            41,
+            41
+          ],
+          [
+            6,
+            1,
+            1,
+            35,
+            45,
+            45,
+            41
+          ]
+        ]
+      },
+      "R10_3_3": {
+        "index": "R10",
+        "selected": [
+          0,
+          1,
+          2
+        ],
+        "targets": [
+          64,
+          80,
+          96
+        ],
+        "table_offset": 53,
+        "fallback_offset": 18,
+        "translated_destinations": {
+          "64": 35,
+          "80": 41,
+          "96": 47
+        },
+        "table_fixups": [
+          [
+            6,
+            1,
+            1,
+            35,
+            53,
+            53,
+            53
+          ],
+          [
+            6,
+            1,
+            1,
+            41,
+            57,
+            57,
+            53
+          ],
+          [
+            6,
+            1,
+            1,
+            47,
+            61,
+            61,
+            53
+          ]
+        ]
+      },
+      "R10_3_2": {
+        "index": "R10",
+        "selected": [
+          0,
+          1
+        ],
+        "targets": [
+          64,
+          80,
+          96
+        ],
+        "table_offset": 47,
+        "fallback_offset": 12,
+        "translated_destinations": {
+          "64": 29,
+          "80": 35,
+          "96": 41
+        },
+        "table_fixups": [
+          [
+            6,
+            1,
+            1,
+            29,
+            47,
+            47,
+            47
+          ],
+          [
+            6,
+            1,
+            1,
+            35,
+            51,
+            51,
+            47
+          ],
+          [
+            6,
+            1,
+            1,
+            41,
+            55,
+            55,
+            47
+          ]
+        ]
+      },
+      "R10_3_1": {
+        "index": "R10",
+        "selected": [
+          1
+        ],
+        "targets": [
+          96,
+          64,
+          96
+        ],
+        "table_offset": 35,
+        "fallback_offset": 6,
+        "translated_destinations": {
+          "96": 23,
+          "64": 29
+        },
+        "table_fixups": [
+          [
+            6,
+            1,
+            1,
+            23,
+            35,
+            35,
+            35
+          ],
+          [
+            6,
+            1,
+            1,
+            29,
+            39,
+            39,
+            35
+          ],
+          [
+            6,
+            1,
+            1,
+            23,
+            43,
+            43,
+            35
+          ]
+        ]
+      },
+      "R10_2_2": {
+        "index": "R10",
+        "selected": [
+          0,
+          1
+        ],
+        "targets": [
+          64,
+          80
+        ],
+        "table_offset": 41,
+        "fallback_offset": 12,
+        "translated_destinations": {
+          "64": 29,
+          "80": 35
+        },
+        "table_fixups": [
+          [
+            6,
+            1,
+            1,
+            29,
+            41,
+            41,
+            41
+          ],
+          [
+            6,
+            1,
+            1,
+            35,
+            45,
+            45,
+            41
+          ]
+        ]
+      },
+      "R9_3_3": {
+        "index": "R9",
+        "selected": [
+          0,
+          1,
+          2
+        ],
+        "targets": [
+          64,
+          80,
+          96
+        ],
+        "table_offset": 53,
+        "fallback_offset": 18,
+        "translated_destinations": {
+          "64": 35,
+          "80": 41,
+          "96": 47
+        },
+        "table_fixups": [
+          [
+            6,
+            1,
+            1,
+            35,
+            53,
+            53,
+            53
+          ],
+          [
+            6,
+            1,
+            1,
+            41,
+            57,
+            57,
+            53
+          ],
+          [
+            6,
+            1,
+            1,
+            47,
+            61,
+            61,
+            53
+          ]
+        ]
+      },
+      "R9_3_2": {
+        "index": "R9",
+        "selected": [
+          0,
+          1
+        ],
+        "targets": [
+          64,
+          80,
+          96
+        ],
+        "table_offset": 47,
+        "fallback_offset": 12,
+        "translated_destinations": {
+          "64": 29,
+          "80": 35,
+          "96": 41
+        },
+        "table_fixups": [
+          [
+            6,
+            1,
+            1,
+            29,
+            47,
+            47,
+            47
+          ],
+          [
+            6,
+            1,
+            1,
+            35,
+            51,
+            51,
+            47
+          ],
+          [
+            6,
+            1,
+            1,
+            41,
+            55,
+            55,
+            47
+          ]
+        ]
+      },
+      "R9_3_1": {
+        "index": "R9",
+        "selected": [
+          1
+        ],
+        "targets": [
+          96,
+          64,
+          96
+        ],
+        "table_offset": 35,
+        "fallback_offset": 6,
+        "translated_destinations": {
+          "96": 23,
+          "64": 29
+        },
+        "table_fixups": [
+          [
+            6,
+            1,
+            1,
+            23,
+            35,
+            35,
+            35
+          ],
+          [
+            6,
+            1,
+            1,
+            29,
+            39,
+            39,
+            35
+          ],
+          [
+            6,
+            1,
+            1,
+            23,
+            43,
+            43,
+            35
+          ]
+        ]
+      },
+      "R9_2_2": {
+        "index": "R9",
+        "selected": [
+          0,
+          1
+        ],
+        "targets": [
+          64,
+          80
+        ],
+        "table_offset": 41,
+        "fallback_offset": 12,
+        "translated_destinations": {
+          "64": 29,
+          "80": 35
+        },
+        "table_fixups": [
+          [
+            6,
+            1,
+            1,
+            29,
+            41,
+            41,
+            41
+          ],
+          [
+            6,
+            1,
+            1,
+            35,
+            45,
+            45,
+            41
+          ]
+        ]
+      }
+    },
+    "result_sha256": "9b3bd18d1ba5dd679a9dbe8fdec98b55c17afbaf1ed5aa0b303135d4ea09ebce"
+  }
+}

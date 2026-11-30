@@ -7579,11 +7579,26 @@ entries matched the expected values. The fixture supplies the two
 symbol references used by each table item.
 [PIC table emission receipt](../evidence/intel-1.0.10072.1125/pic-table-emission.json)
 
+## Reconstruction 404 · Relocated index guards and PIC fallback execution
+
+Intel's encoder and writer emitted the index guards and the moved
+fetch sequence. The native table writer supplied the offsets for
+464 entries. The fallback's RIP-relative LEA reached that relocated
+table. Each signed entry then reached its own translated destination.
+
+All 928 execution pairs matched across 176 translations at two bases.
+The 704 guard hits skipped the fetch sequence. The other 224 cases used
+the relocated table and original indirect jump. Both paths preserved
+the checked return value, stack, and nonvolatile registers. This replay
+covers signed loads with zero indexed displacement and volatile fetch
+registers. The fixture supplies the destination labels and table slots.
+[Relocated PIC index execution receipt](../evidence/intel-1.0.10072.1125/pic-index-execution.json)
+
 ## Rebuild order
 
-1. **Execute relocated index guards and their PIC fallback.** Use the
-   native emitted branches and table entries to compare every admitted
-   and remaining index against its decoded switch.
+1. **Recover the displaced PIC load fixup.** Verify the native writer's
+   handling of the original LEA base and the table-label-minus-base
+   expression on loads with a nonzero indexed displacement.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

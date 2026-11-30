@@ -59,7 +59,7 @@ class DecodedJumpGuards:
             assert builder.symbol_value(branch[3][0]) == target[0]
         return built
 
-    def replay(self, transfer, index, block_count, targets, ranked, selected, by_target, instructions):
+    def replay(self, transfer, index, block_count, targets, ranked, selected, by_target, instructions, _source):
         assert transfer[2] == instructions[-1][2]
         destinations = {rva: i for i, rva in enumerate(dict.fromkeys(targets), 10)}
         target_blocks = tuple(destinations[targets[row.indices[0]]] for row in ranked)
