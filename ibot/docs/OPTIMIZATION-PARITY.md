@@ -8118,6 +8118,24 @@ unwind slot counts. All 5,120 bytes, 310 exported reference positions and
 after each lifetime.
 [Plain and GS-only unwind receipt](../evidence/intel-1.0.10072.1125/basic-unwind-metadata.json)
 
+## Reconstruction 438 · Native exception-writer registry
+
+The pinned build constructs five writer objects for eight metadata
+kinds. The ordinary and GS forms of SEH, FH3 and FH4 share a writer.
+The reader's kind selects plain unwind at `0`, SEH at `1` and `5`, FH3
+at `2` and `6`, FH4 at `3` and `7`, and GS-only unwind at `4`.
+
+The constructors identify the integer gate as
+`EnableBTExceptionHandling`, with default `1`. A zero value skips the
+registry. All five writers copy the `StaticBT` byte, whose default is
+zero. This is the reference-tracking mode exercised in the prior
+metadata writer replays.
+
+The 36 replays verified 120 constructed writer objects and 192 native
+lookups with their retained reference counts. Twelve zero-gate controls
+left the registry empty.
+[Exception writer registry receipt](../evidence/intel-1.0.10072.1125/exception-writer-registry.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured

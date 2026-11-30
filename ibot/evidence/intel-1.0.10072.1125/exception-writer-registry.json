@@ -1,0 +1,195 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "construct_and_register_exception_writers": {
+      "start_rva": 1460196,
+      "end_rva": 1462080,
+      "sha256": "2629ca634b939c7a7674e3d6f6b7a6c203694d0707563eb5afde25b53133f573",
+      "instructions": 460
+    },
+    "find_or_insert_writer_registry_key": {
+      "start_rva": 1492592,
+      "end_rva": 1493724,
+      "sha256": "28a88c110179a3a27d81afead345c0a3b25441ae3b208b4fe751d65dc656f0fa",
+      "instructions": 305
+    },
+    "release_temporary_registry_entry": {
+      "start_rva": 1012896,
+      "end_rva": 1013019,
+      "sha256": "d5bf0ab278a2f5c2c1c688ce8f565e40045e2415655e63a5bc0c6917e4567214",
+      "instructions": 43
+    },
+    "construct_exception_handling_option": {
+      "start_rva": 423042,
+      "end_rva": 423138,
+      "sha256": "9f6102a1c4f555ca05d6191f7f74a435f519801f2f294d7879e2536c9046da88",
+      "instructions": 15
+    },
+    "construct_static_translation_option": {
+      "start_rva": 423138,
+      "end_rva": 423404,
+      "sha256": "8c5f843d9364c3c0fa3e78c6b4bf30861b7c9228799f587176b3794febf97877",
+      "instructions": 54
+    }
+  },
+  "registration_order": [
+    1,
+    5,
+    3,
+    7,
+    0,
+    2,
+    6,
+    4
+  ],
+  "components": [
+    "basic-unwind-metadata.json",
+    "seh-image-metadata.json",
+    "fh3-image-metadata.json",
+    "fh4-image-metadata.json"
+  ],
+  "fixtures": [
+    "native writer construction and hash-table insertion with supplied option and context values"
+  ],
+  "comparison": {
+    "totals": {
+      "replays": 36,
+      "writers": 120,
+      "native_tag_lookups": 192,
+      "disabled": 12
+    },
+    "witnesses": [
+      {
+        "exception_option": 0,
+        "static_bt": 0,
+        "buckets": 8,
+        "context_fields": [
+          16777216,
+          33554432,
+          6442450944,
+          6476005376
+        ],
+        "registry": {},
+        "allocations": 0
+      },
+      {
+        "exception_option": 0,
+        "static_bt": 1,
+        "buckets": 8,
+        "context_fields": [
+          16777216,
+          33554432,
+          6442450944,
+          6476005376
+        ],
+        "registry": {},
+        "allocations": 0
+      },
+      {
+        "exception_option": 1,
+        "static_bt": 0,
+        "buckets": 8,
+        "context_fields": [
+          16777216,
+          33554432,
+          6442450944,
+          6476005376
+        ],
+        "registry": {
+          "plain": {
+            "tags": [
+              0
+            ],
+            "reference_count": 1,
+            "vtable": 32273528
+          },
+          "seh": {
+            "tags": [
+              1,
+              5
+            ],
+            "reference_count": 2,
+            "vtable": 32272808
+          },
+          "fh3": {
+            "tags": [
+              2,
+              6
+            ],
+            "reference_count": 2,
+            "vtable": 32273816
+          },
+          "fh4": {
+            "tags": [
+              3,
+              7
+            ],
+            "reference_count": 2,
+            "vtable": 32273240
+          },
+          "gs": {
+            "tags": [
+              4
+            ],
+            "reference_count": 1,
+            "vtable": 32274104
+          }
+        },
+        "allocations": 13
+      },
+      {
+        "exception_option": 1,
+        "static_bt": 1,
+        "buckets": 8,
+        "context_fields": [
+          16777216,
+          33554432,
+          6442450944,
+          6476005376
+        ],
+        "registry": {
+          "plain": {
+            "tags": [
+              0
+            ],
+            "reference_count": 1,
+            "vtable": 32273528
+          },
+          "seh": {
+            "tags": [
+              1,
+              5
+            ],
+            "reference_count": 2,
+            "vtable": 32272808
+          },
+          "fh3": {
+            "tags": [
+              2,
+              6
+            ],
+            "reference_count": 2,
+            "vtable": 32273816
+          },
+          "fh4": {
+            "tags": [
+              3,
+              7
+            ],
+            "reference_count": 2,
+            "vtable": 32273240
+          },
+          "gs": {
+            "tags": [
+              4
+            ],
+            "reference_count": 1,
+            "vtable": 32274104
+          }
+        },
+        "allocations": 13
+      }
+    ],
+    "result_sha256": "8de178915a63a7dfd9c9bd98198fe2bb95cdf72d27800140b5aaa5e505685b2f"
+  }
+}
