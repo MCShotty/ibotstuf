@@ -7812,6 +7812,26 @@ earlier PIC writes in their private buffers. The fixture supplies the
 function states, bound case symbols, and a leading block.
 [Owner-selected table output receipt](../evidence/intel-1.0.10072.1125/function-table-handoff.json)
 
+## Reconstruction 419 · External references before table label binding
+
+Intel validates external references to local labels before it binds
+table destinations. It looks up nonzero offsets in the decoded
+instruction map and warns on the first missing boundary. A known
+reference also clears the function's eligibility when the source
+relocation byte and its alternate context byte are both clear.
+
+With source relocations enabled, an invalid boundary causes Intel to
+mark the function ignored. The default path releases the instruction
+tree, clears both edge-pair vectors while retaining their capacity, and
+adds the local symbols to the binary context's set. `strict` and
+`use-old-text` preserve the decoded state during this operation, unless
+`aggregate-only` is set. All three settings initialize to false.
+
+All 512 replays matched, covering 96 warnings, 48 ignored functions and
+30 cases that cleared the decoded state. The fixture supplies external
+reference records and uses Intel's x64 decoder for the boundaries.
+[External reference validation receipt](../evidence/intel-1.0.10072.1125/external-reference-validation.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured
