@@ -18,7 +18,8 @@ from .audit_intel_fh4_catch_copy import DESTINATION, RELOCATION_HEADER, RELOCATI
 from .audit_intel_fh4_catch_emission import PLACEMENT_TREE, SYMBOLS, POINTERS as FIELD_POINTERS, STAGED
 from .audit_intel_fh4_header import FUNCTION, IMAGE, IMAGE_SIZE, OUT, SP
 from .audit_intel_fh4_image_metadata import (
-    BLOCK_KIND, FUNCTION_LAYOUT, LAYOUT_TREE, OUTPUT_CAPACITY, OUTPUT_MAPPING, OUTPUT_VECTOR, PART, PART_INDEX, FH4ImageProbe,
+    BLOCK_KIND, BLOCK_POSITIONS, COLD_CAPACITY, COLD_DESTINATION, FUNCTION_LAYOUT, LAYOUT_TREE,
+    OUTPUT_CAPACITY, OUTPUT_MAPPING, OUTPUT_VECTOR, PART, PART_INDEX, FH4ImageProbe,
 )
 from .audit_intel_fh4_lift import GS_DATA, RETURN
 from .audit_intel_fh4_type_data import CACHE, CACHE_TREE, PERSONALITY, RAW_UNWIND, RESULT, TYPES
@@ -58,8 +59,11 @@ def observe(path, image):
     return ranges
 
 
-def expected_output(header, raw_unwind, action_rows, try_rows, ips, layout, *, mode):
+def expected_output(header, raw_unwind, action_rows, try_rows, ips, layout, *, mode, cold):
     start, end, placement, personality, handler = layout
+    cold_row = struct.pack("<4I", *cold, placement + 12, 0x21 | raw_unwind[3] << 24) if cold else b""
+    cold_refs = tuple(placement + offset for offset in (0, 4, 8)) if cold else ()
+    placement += len(cold_row)
     body = bytearray(struct.pack("<3I", start, end, placement + 12))
     fields = [0, 4, 8]
     unwind = bytearray(raw_unwind)
@@ -99,7 +103,8 @@ def expected_output(header, raw_unwind, action_rows, try_rows, ips, layout, *, m
     for rva, state in ips:
         fields.append(len(body))
         body.extend(struct.pack("<Ii", rva, state))
-    return bytes(body), tuple(placement + field for field in fields) if mode else ()
+    refs = cold_refs + tuple(placement + field for field in fields) if mode else ()
+    return bytes(body), refs, cold_row
 
 
 class FH3ImageProbe(FH3LiftProbe, FH4ImageProbe):
@@ -107,7 +112,7 @@ class FH3ImageProbe(FH3LiftProbe, FH4ImageProbe):
         super().__init__(image)
         map_ranges(self.machine, image, (*RANGES.values(), *BINDING_RANGES.values()), UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
 
-    def emit_fh3(self, *, gs, mode, slots, actions, typed, reordered, storage):
+    def emit_fh3(self, *, gs, mode, slots, actions, typed, reordered, storage, cold_part=None, frame_register=0):
         base, start, placement = storage
         end, personality, handler, action_placement = start + 0x60, start + 0xC0, start + 0xE0, start + 0x100
         source_catches = ((6, TYPES[0] if typed else 0, -32, HANDLER, -8), (0, 0, 0, HANDLER, 0))
@@ -117,7 +122,7 @@ class FH3ImageProbe(FH3LiftProbe, FH4ImageProbe):
         obj, control = self.read_fh3(gs=gs, flags=0)
         reader_allocations = set(self.allocations)
         self.put(OUT, "2Q", obj, control)
-        raw = bytes((9, slots * 2, slots, 0)) + bytes(2 * ((slots + 1) & -2))
+        raw = bytes((9, slots * 2, slots, frame_register)) + bytes(2 * ((slots + 1) & -2))
         raw += struct.pack("<5I", PERSONALITY, 0x500, *(GS_DATA if gs else (0, 0, 0)))
         self.machine.mem_write(IMAGE + RAW_UNWIND, raw)
         self.put(obj + 0x10, "Q", IMAGE + RAW_UNWIND)
@@ -169,8 +174,6 @@ class FH3ImageProbe(FH3LiftProbe, FH4ImageProbe):
 
         blocks = {offset: BLOCKS + index * 0xD0 for index, offset in enumerate(OFFSETS)}
         self.put(OWNER + 0x400, "Q8xQI", PART_INDEX, POINTERS, len(blocks))
-        self.put(PART_INDEX, "Q", PART)
-        self.put(PART, "Q4xII", OWNER + 0x400, 0, len(blocks))
         self.put(POINTERS, f"{len(blocks)}Q", *blocks.values())
         self.put(BLOCK_KIND + 0x2B, "B", 1)
         for offset, block in blocks.items():
@@ -182,23 +185,37 @@ class FH3ImageProbe(FH3LiftProbe, FH4ImageProbe):
         assert tuple(self.read(block + 0xB4, "i")[0] for block in blocks.values()) == tuple(states.values())
         order = (0, 10, 7, 15, 32) if reordered else OFFSETS
         self.put(POINTERS, f"{len(order)}Q", *(blocks[offset] for offset in order))
-        ip, previous = [], -2
-        for position, offset in zip((0, 7, 13, 27, 47), order, strict=True):
-            rva = start + position
-            self.put(labels[offset] + 0x18, "Q", base + rva)
-            latest = states[offset]
-            if latest != previous and not (reordered and offset == 10):
-                ip.append((rva + 1, latest))
-                previous = latest
+        if cold_part:
+            cold_start, hot_count = cold_part
+            cold = (cold_start, cold_start + 0x40)
+            parts = ((start, order[:hot_count]), (cold_start, order[hot_count:]))
+        else:
+            cold, parts = (), ((start, order),)
+        ip, first = [], 0
+        for index, (part_start, part_order) in enumerate(parts):
+            part = PART + index * 0x20
+            self.put(PART_INDEX + index * 8, "Q", part)
+            self.put(part, "Q4xII", OWNER + 0x400, first, len(part_order))
+            first += len(part_order)
+            previous = -2
+            for position, offset in zip(BLOCK_POSITIONS, part_order):
+                rva = part_start + position
+                self.put(labels[offset] + 0x18, "Q", base + rva)
+                latest = states[offset]
+                if latest != previous and not (reordered and offset == 10):
+                    ip.append((rva + 1, latest))
+                    previous = latest
 
-        self.put(FUNCTION_LAYOUT + 0x38, "4I", start, end, 0, 0)
+        self.put(FUNCTION_LAYOUT + 0x38, "4I", start, end, *(cold or (0, 0)))
         put_address_tree(self, LAYOUT_TREE, ((FUNCTION, 0),))
         self.put(RELOCATION_HEADER + 0x38, "6Q", RELOCATIONS, RELOCATIONS, RELOCATIONS + 0x200, LAYOUT_TREE, 1, FUNCTION_LAYOUT)
         self.put(WRITER + 0x28, "Q", RELOCATION_HEADER)
         self.put(WRITER + 8, "3Q", FIELD_POINTERS, FIELD_POINTERS, STAGED)
         self.put(OUTPUT_VECTOR, "3Q", DESTINATION, DESTINATION, DESTINATION + OUTPUT_CAPACITY)
-        self.put(OUTPUT_MAPPING, "3Q", 0, 0, 0)
+        cold_buffer = (COLD_DESTINATION, COLD_DESTINATION, COLD_DESTINATION + COLD_CAPACITY) if cold else (0, 0, 0)
+        self.put(OUTPUT_MAPPING, "3Q", *cold_buffer)
         self.machine.mem_write(DESTINATION, b"\xcc" * OUTPUT_CAPACITY)
+        self.machine.mem_write(COLD_DESTINATION, b"\xcc" * COLD_CAPACITY)
         self.put(SP, "Q", RETURN)
         self.put(SP + 0x28, "2Q", OUTPUT_VECTOR, OUTPUT_MAPPING)
         preexisting_allocations, released = set(self.allocations), self.released
@@ -216,8 +233,16 @@ class FH3ImageProbe(FH3LiftProbe, FH4ImageProbe):
         first, end_ref, _ = self.read(RELOCATION_HEADER + 0x38, "3Q")
         reference_rvas = self.read(first, f"{(end_ref - first) // 4}I")
         expected_actions = tuple((state, rva, action_placement if rva == LOCAL_ACTION else None) for state, rva in actions)
-        expected, want_refs = expected_output(header, raw, expected_actions, tries, ip, (start, end, placement, personality, handler), mode=mode)
+        layout = (start, end, placement, personality, handler)
+        expected, want_refs, want_cold = expected_output(header, raw, expected_actions, tries, ip, layout, mode=mode, cold=cold)
         assert result == expected and reference_rvas == want_refs, (result.hex(), expected.hex(), reference_rvas, want_refs)
+        cold_out, cold_end, cold_limit = self.read(OUTPUT_MAPPING, "3Q")
+        if cold:
+            assert (cold_out, cold_end, cold_limit) == (COLD_DESTINATION, COLD_DESTINATION + len(want_cold), COLD_DESTINATION + COLD_CAPACITY)
+        else:
+            assert cold_out == cold_end == cold_limit == 0
+        cold_data = bytes(self.machine.mem_read(COLD_DESTINATION, len(want_cold) + 1))
+        assert cold_data == want_cold + b"\xcc"
         assert self.read(last, "B") == (0xCC,) and self.read(WRITER + 8, "2Q") == (FIELD_POINTERS, FIELD_POINTERS)
         assert self.allocations.keys() == preexisting_allocations and self.read(control + 8, "2I") == (1, 1)
         assert bytes(self.machine.mem_read(IMAGE, IMAGE_SIZE)) == source_image
@@ -225,7 +250,7 @@ class FH3ImageProbe(FH3LiftProbe, FH4ImageProbe):
         self.put(SP, "Q", RETURN)
         assert not self.run(DROP, RETURN, control, 0, 0, 0)
         assert self.allocations.keys() == preexisting_allocations - reader_allocations
-        return result.hex(), reference_rvas, ip, writer_releases
+        return result.hex(), cold_data[:-1].hex(), reference_rvas, ip, writer_releases
 
 
 def compare(image):
@@ -234,8 +259,8 @@ def compare(image):
     for gs, mode, slots, actions, typed, reordered, storage in product(
         (False, True), (False, True), (0, 3), ((), UNWIND), (False, True), (False, True), storages,
     ):
-        data, references, ip, release = probe.emit_fh3(gs=gs, mode=mode, slots=slots, actions=actions, typed=typed,
-                                                       reordered=reordered, storage=storage)
+        data, _, references, ip, release = probe.emit_fh3(gs=gs, mode=mode, slots=slots, actions=actions, typed=typed,
+                                                          reordered=reordered, storage=storage)
         totals.update(replays=1, bytes=len(data) // 2, reference_rvas=len(references), ip_rows=len(ip), released_vectors=release,
                       zero_actions=2 if actions else 0, native_action_rvas=1 if actions else 0, rewritten_actions=1 if actions else 0)
         result = dict(gs=gs, writer_mode=mode, unwind_slots=slots, actions=actions, typed=typed, reordered=reordered,

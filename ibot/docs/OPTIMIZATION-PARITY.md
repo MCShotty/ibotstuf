@@ -8033,6 +8033,20 @@ and placed blocks in two orders. Source bytes and the reader's ownership
 were checked through native return and destruction.
 [FH3 image metadata receipt](../evidence/intel-1.0.10072.1125/fh3-image-metadata.json)
 
+## Reconstruction 432 · FH3 hot and cold IP records
+
+The split FH3 writer puts hot IP rows and then cold IP rows into one
+fixed-width array. It stores their combined count in the function-info
+header. Each part starts from state `-2`, so the cold part emits its
+first nonempty block even when its state equals the last hot state.
+The writer preserves part order when the cold code has lower RVAs.
+
+The native replays matched 57,344 bytes, 2,432 reference positions,
+1,024 IP rows and 256 chained unwind records across both personality
+forms. The fixtures used supplied block and symbol placements and
+covered cold code on either side of the hot code.
+[FH3 split metadata receipt](../evidence/intel-1.0.10072.1125/fh3-split-metadata.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured
