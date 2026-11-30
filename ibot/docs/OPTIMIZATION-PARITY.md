@@ -7971,6 +7971,24 @@ releases, source-image integrity and the lifted object's reference
 counts after the writer returned.
 [FH4 image metadata receipt](../evidence/intel-1.0.10072.1125/fh4-image-metadata.json)
 
+## Reconstruction 428 · Hot and cold FH4 metadata
+
+When the layout splits an originally unsplit function, the native writer
+sets the split flag and emits separate hot and cold metadata buffers. The
+16-byte cold runtime record contains chained unwind information and
+preserves the source frame byte. The writer places the hot metadata after
+that cold record in RVA space and records the corresponding fixup positions.
+
+The split IP table has two rows and each part starts its state tracking
+at `-1`. A part with no emitted transitions keeps its map RVA and has
+a zero part-start field. Its map contains an encoded zero count. The
+unsplit writer clears the header map RVA for the same empty-map case.
+
+The 128 replays matched 17,728 output bytes, 1,344 relocation positions,
+128 chained unwind records and 160 nonempty state transitions across the
+two buffers. The fixtures supply the hot and cold block placements.
+[FH4 split metadata receipt](../evidence/intel-1.0.10072.1125/fh4-split-metadata.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured
