@@ -7518,11 +7518,27 @@ callback. The native label lookup and both vector append paths ran
 before temporary-reference cleanup.
 [Decoded jump-table label receipt](../evidence/intel-1.0.10072.1125/decoded-jump-labels.json)
 
+## Reconstruction 400 · Profile attachment and jump-table guard selection
+
+The native profile reader attached Count and Miss at the decoded jump
+offset. Intel's candidate collector grouped repeated case indices under
+their destination label and used one copy of that destination's edge
+profile. Samples at the neighboring address left the site unweighted.
+
+Across 324 tables and 13,608 raw branch records, the native gate and
+selector matched all 5,184 decisions. The index selector stops its
+prefix when a destination has multiple indices. The target selector
+can retain that destination with its full index list. Both paths use
+the 5% site and 30% remaining-count thresholds in this replay. The
+fixture supplies the block Count and the requested selection mode.
+[Decoded jump-table selection receipt](../evidence/intel-1.0.10072.1125/decoded-jump-selection.json)
+
 ## Rebuild order
 
-1. **Attach profiles and select jump-table guards.** Use the native label
-   vector and CFG offsets to attach Count and Miss, rank candidates,
-   and verify the selected targets and index groups.
+1. **Build and repair the selected jump-table guards.** Feed the
+   selected groups and decoded index register into the native builder.
+   Verify the guard branches, remaining fallback counts, and fetch
+   placement before executing the emitted switch.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

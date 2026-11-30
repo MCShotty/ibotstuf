@@ -115,13 +115,14 @@ class JumpCandidateProbe(CallCandidateProbe):
         put_address_tree(self, TABLE_TREE, ((TABLE_BASE, TABLE),))
         self.seed_profile()
 
-    def seed_profile(self):
+    def seed_profile(self, symbols=SYMBOLS, target_blocks=TARGET_BLOCKS, profiles=EDGE_PROFILES):
+        self.symbols = symbols
         empty = (0xFFFFFFFFFFFFF000, 0)
         capacity = 16
         buckets = [empty] * capacity
         self.put(FUNCTION + 0x2A8, "Q", DENSE_MAP)
         self.put(FUNCTION + 0x2B8, "I", capacity)
-        for symbol, block in zip(SYMBOLS, TARGET_BLOCKS):
+        for symbol, block in zip(symbols, target_blocks, strict=True):
             index = ((symbol ^ (symbol >> 5)) >> 4) & (capacity - 1)
             step = 1
             while buckets[index] != empty:
@@ -129,16 +130,16 @@ class JumpCandidateProbe(CallCandidateProbe):
                 step += 1
             buckets[index] = symbol, block
         self.put(DENSE_MAP, f"{2 * capacity}Q", *(word for bucket in buckets for word in bucket))
-        count = len(EDGE_PROFILES)
+        count = len(profiles)
         self.put(BLOCK + 0x28, "QIIQII", SUCCESSORS, count, count, PROFILES, count, count)
-        for i, (block, count, misses) in enumerate(EDGE_PROFILES):
+        for i, (block, count, misses) in enumerate(profiles):
             self.put(SUCCESSORS + 8 * i, "Q", block)
             self.put(PROFILES + 16 * i, "2Q", count, misses)
 
     def candidates(self):
         result = []
         for caller, unused, symbol, address, misses, count, lo, hi, cap in self.candidate_records():
-            assert (caller, unused, address) == (CALLER_SYMBOL, 0, 0) and symbol in SYMBOLS
+            assert (caller, unused, address) == (CALLER_SYMBOL, 0, 0) and symbol in self.symbols
             assert 0 < lo < hi <= cap and (hi - lo) % 8 == 0
             result.append(Group(symbol, count, misses, self.get(lo, f"{(hi - lo) // 8}Q")))
         return tuple(result)
@@ -149,19 +150,24 @@ class JumpCandidateProbe(CallCandidateProbe):
     def note_grouping(self, uc, address, size, data):
         self.grouped = self.candidates()
 
-    def collect_table(self, labels, boundaries, reference_offset, pic, option, original_calls):
+    def collect_table(self, labels, boundaries, reference_offset, pic, option, original_calls, *, table_address=TABLE_BASE, transfer=None):
         self.by_symbol, self.grouped = (), ()
         self.put(JUMP_TARGETS, "B", option)
         self.put(ORIGINAL_CALLS, "B", original_calls)
         width = 4 if pic else 8
+        self.put(TABLE + 0x30, "Q", table_address)
+        put_address_tree(self, TABLE_TREE, ((table_address, TABLE),))
         self.put(TABLE + 0x70, "QQB", width, width, pic)
         self.put(TABLE + 0x88, "6Q", LABEL_ROWS, LABEL_ROWS + 8 * len(labels), LABEL_ROWS + 8 * len(labels), 0, 0, 0)
         self.put(LABEL_ROWS, f"{len(labels)}Q", *labels)
         put_address_tree(self, LABEL_TREE, ((offset * width, 0) for offset in boundaries))
         self.put(TABLE + 0xC0, "Q", len(boundaries))
-        self.put(SOURCE, "IIQQII", 0x7A7, 0, 0x1234, OPERANDS, 3, 3)
-        table_annotation = (3 << 56) | (TABLE_BASE + reference_offset)
-        for i, operand in enumerate(((REGISTER, 0x33), (MARKER, 0), (IMMEDIATE, table_annotation))):
+        if transfer is None:
+            table_annotation = (3 << 56) | (table_address + reference_offset)
+            transfer = 0x7A7, 0, 0x1234, ((REGISTER, 0x33), (MARKER, 0), (IMMEDIATE, table_annotation))
+        opcode, flags, location, operands = transfer
+        self.put(SOURCE, "IIQQII", opcode, flags, location, OPERANDS, len(operands), len(operands))
+        for i, operand in enumerate(operands):
             self.put(OPERANDS + i * 16, "B7xQ", *operand)
         self.run_collection()
         result = self.candidates()

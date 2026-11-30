@@ -53,8 +53,9 @@ def observe(path, image):
 
 
 class DecodedJumpLabels(DecodedJumpRegistration):
-    def __init__(self, image):
+    def __init__(self, image, on_binding=None):
         super().__init__(image)
+        self.on_binding = on_binding
         map_ranges(self.machine, image, (*RANGES.values(), *SUPPORT.values()), UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
         self.message = read_rva(image, MESSAGE, MESSAGE_SIZE)
         assert b"forcing -jump-tables=move as PIC jump table" in self.message
@@ -109,7 +110,9 @@ class DecodedJumpLabels(DecodedJumpRegistration):
     def replay(self, classifier, classification, payload, boundaries, resolved_base, accepted, destinations):
         if not accepted:
             return
-        table, _, index, bias, source_offset = self.register_decoded(classifier, classification, payload, boundaries, resolved_base, accepted)
+        table, _, index, bias, source_offset, transfer = self.register_decoded(
+            classifier, classification, payload, boundaries, resolved_base, accepted,
+        )
         entries, queued = self.populate(table, True)
         assert entries == destinations and self.get(table + 0x30, "Q") == (TABLE,)
         symbols, stream, buffer, vector = self.setup_labels(entries)
@@ -129,11 +132,14 @@ class DecodedJumpLabels(DecodedJumpRegistration):
             assert output == (b"" if already_bound else self.message + NAME + b"\n")
             start, end, limit = self.get(table + 0x88, "3Q")
             assert end == start + 8 * len(entries) <= limit
-            assert self.get(start, f"{len(entries)}Q") == expected_labels
+            labels = self.get(start, f"{len(entries)}Q")
+            assert labels == expected_labels
             start, count, capacity = self.get(vector, "Q2I")
             assert count == len(entries) <= capacity
             edges = tuple(self.get(start + 8 * i, "2I") for i in range(count))
             assert edges == expected_edges
+            if self.on_binding is not None and not already_bound:
+                self.on_binding(self.instruction(transfer), labels, edges)
             self.totals.update(mode_upgrades=len(self.notifications), reused_label_vectors=already_bound,
                                label_lookups=len(self.lookups), edges=len(edges))
             snapshot = dict(bias=bias, register=index, already_bound=already_bound, table_bytes=payload.hex(),
@@ -142,8 +148,8 @@ class DecodedJumpLabels(DecodedJumpRegistration):
             self.digest.update(repr(snapshot).encode("ascii"))
 
 
-def compare(image):
-    probe = DecodedJumpLabels(image)
+def compare(image, *, on_binding=None):
+    probe = DecodedJumpLabels(image, on_binding=on_binding)
     discovery = compare_discovery(image, on_discovery=probe.replay)["totals"]
     assert probe.totals["tables"] == discovery["validated_tables"]
     return dict(totals=dict(probe.totals), witnesses=probe.witnesses, result_sha256=probe.digest.hexdigest())

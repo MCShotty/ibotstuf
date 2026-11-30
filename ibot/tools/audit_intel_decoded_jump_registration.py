@@ -128,7 +128,7 @@ class DecodedJumpRegistration(JumpAnnotationProbe):
         else:
             assert self.symbol(after_base[3][4]) == DATA_SYMBOL and after_load[3] == original_load
             assert not self.annotation_values(after_base[3], b"Mov32PICJumpTable", "B")
-        return table, (after_base[0], after_load[0], after_jump[0]), index, bias, location
+        return table, (after_base[0], after_load[0], after_jump[0]), index, bias, location, transfer
 
     def populate(self, table, disassembled):
         self.put(self.owner + 0xF8, "B", int(disassembled))
@@ -164,7 +164,7 @@ class DecodedJumpRegistration(JumpAnnotationProbe):
         self.totals.update(registrations=bool(result), rejected_registrations=result is None)
         if result is None:
             return
-        table, opcodes, index, bias, location = result
+        table, opcodes, index, bias, location, _ = result
         source_load = classifier.instruction(classification[6])[0]
         for available in (False, True):
             entries, queued = self.populate(table, available)
