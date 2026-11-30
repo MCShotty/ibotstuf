@@ -8016,6 +8016,23 @@ uses the last state in a run of adjacent rows bound to that label. The
 and 150 out-of-range rows, and 528 block-state assignments.
 [FH3 writer binding receipt](../evidence/intel-1.0.10072.1125/fh3-writer-binding.json)
 
+## Reconstruction 431 · Unsplit FH3 output and zero cleanup actions
+
+The native FH3 writer preserved all 128 zero cleanup-action RVAs in the
+fixtures. An exact action-function match supplied no new cleanup symbol
+during preparation, so the writer retained that action's source RVA.
+The symbol returned by the supplied cache was used for the other
+nonzero action. Reference tracking exported the field position for the
+rewritten action.
+
+All 128 lifetimes matched the complete unsplit metadata output, including
+26,624 bytes, 1,024 reference RVAs and 512 IP records. The FH3 state writer
+starts from `-2` and writes absolute IP RVAs at block start plus one.
+The fixtures cover typed and untyped catches, ordinary and GS metadata,
+and placed blocks in two orders. Source bytes and the reader's ownership
+were checked through native return and destruction.
+[FH3 image metadata receipt](../evidence/intel-1.0.10072.1125/fh3-image-metadata.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured
