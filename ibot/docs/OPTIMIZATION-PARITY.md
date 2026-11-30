@@ -7427,11 +7427,25 @@ and 96 indirect fallbacks. The fixture defines the source symbol RVAs
 and the three helper bodies.
 [Default guard execution receipt](../evidence/intel-1.0.10072.1125/default-guard-execution.json)
 
+## Reconstruction 394 · Numeric targets match the sampled address
+
+With `icp-for-original-call` enabled, the default guard encodes a
+numeric destination as an immediate and calls through its scratch
+register on a match. The native writer emitted 24 local branch fixups
+across 12 translations. Runtime relocation preserved the sampled
+address in the comparison.
+
+All 72 execution pairs matched. The sampled address took the promoted
+path 24 times. Moving the same helper and selecting a different helper
+each exercised 24 indirect fallbacks. The replay supplies the loaded
+code for those targets at the specified addresses.
+[Numeric guard execution receipt](../evidence/intel-1.0.10072.1125/numeric-guard-execution.json)
+
 ## Rebuild order
 
-1. **Execute numeric-target guards.** Follow calls promoted under
-   `icp-for-original-call` when the target retains its sampled address
-   and when the target address moves before reuse.
+1. **Run inlining after indirect call promotion.** Feed the repaired
+   guard CFG and scaled block counts into the next native pass to verify
+   which promoted calls are cloned and how the fallback is preserved.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

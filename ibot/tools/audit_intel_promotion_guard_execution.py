@@ -76,11 +76,12 @@ def source_fixture(binary, decoded):
     return code, size, (source, STATIC_RVA, raw, overlay)
 
 
-def execute(base, code, output, decoded, target, calls):
+def execute(base, code, output, decoded, target, calls, *, extra_sections=()):
     vm = Uc(UC_ARCH_X86, UC_MODE_64)
     sections = [(MODULE_RVA, code)]
     if output:
         sections.append((STATIC_RVA, output))
+    sections.extend(extra_sections)
     for rva, data in sections:
         assert len(data) <= 0x1000
         vm.mem_map(base + rva, 0x1000, UC_PROT_READ | UC_PROT_EXEC)
@@ -102,7 +103,7 @@ def execute(base, code, output, decoded, target, calls):
         vm.mem_write(CELL, struct.pack("<Q", base + target))
     start = STATIC_RVA if output else MODULE_RVA
     call_sites = {base + rva: mode for rva, mode in calls.items()}
-    entries = {base + rva: rva for rva in TARGETS.values()}
+    entries = {base + rva: rva for rva in (*TARGETS.values(), *(address for address, _ in extra_sections))}
     visited_calls, visited_targets = [], []
 
     def record(uc, address, size, data):
