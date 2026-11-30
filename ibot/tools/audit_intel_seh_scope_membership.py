@@ -64,7 +64,7 @@ class SEHScopeProbe(SEHBindingProbe):
     def count_collision(self, _vm, _address, _size, _data):
         self.collisions += 1
 
-    def assign(self, scopes, instructions, order, physical_order, *, gs, capacity):
+    def assign(self, scopes, instructions, order, physical_order, *, gs, capacity, retain=False):
         obj, control, labels, _, failure = self.load_bound_scopes(scopes, instructions, gs=gs, start=FUNCTION, size=64)
         assert not failure
         self.blocks = {offset: BLOCKS + index * 0xD0 for index, offset in enumerate(physical_order)}
@@ -108,9 +108,10 @@ class SEHScopeProbe(SEHBindingProbe):
         assert (self.memberships(0x58), self.memberships(0x48)) == normalized
         assert all(self.read(block + 0xB8, "B") == (int(offset in order),) for offset, block in self.blocks.items())
         assert len(self.vector(obj + 0x28, 48, set())) == len(scopes)
-        self.put(SP, "Q", RETURN)
-        assert not self.run(DROP, RETURN, control, 0, 0, 0)
-        assert not self.allocations
+        if not retain:
+            self.put(SP, "Q", RETURN)
+            assert not self.run(DROP, RETURN, control, 0, 0, 0)
+            assert not self.allocations
         return self.before, normalized, self.collisions
 
 

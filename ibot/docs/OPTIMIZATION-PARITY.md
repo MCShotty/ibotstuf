@@ -8088,6 +8088,22 @@ supplied different logical orders, physical block orders, and landing-pad
 tables. Lookup entered the collision path 80 times.
 [SEH scope membership receipt](../evidence/intel-1.0.10072.1125/seh-scope-membership.json)
 
+## Reconstruction 436 · SEH ranges after block placement
+
+The native writer gathers the blocks recorded for each landing pad in
+final layout order. It starts a new protected span at each gap in layout
+indices and places the end symbol at the last block's emitted end. The
+fixtures show that scopes sharing a landing pad use the same block
+membership list. The writer orders the resulting spans by end RVA and
+removes adjacent duplicates with equal start, end and source filter.
+
+All 128 ordinary and GS replays matched the complete metadata from
+split and unsplit layouts. The writer emitted 1,024 spans after removing
+160 duplicates and preserved filter value `1` and zero landing-pad RVAs.
+The checks matched 22,528 output bytes and 2,064 exported reference
+positions with supplied block and symbol placements.
+[SEH image metadata receipt](../evidence/intel-1.0.10072.1125/seh-image-metadata.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured
