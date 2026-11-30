@@ -7503,11 +7503,26 @@ Repeated entries remained in the table. The fixture supplies the
 symbolic LEA base and the owner-ready flag.
 [Decoded jump-table registration receipt](../evidence/intel-1.0.10072.1125/decoded-jump-registration.json)
 
+## Reconstruction 399 · Jump-table labels, CFG edges, and automatic move mode
+
+Intel initializes `jump-tables` to `basic`. The native function walk
+switches it to `move` when it sees a PIC table in that mode. It writes
+the reason to the log and notifies the option callback. A subsequent
+walk with `move` already selected reuses the label vector.
+
+Across 324 tables the native worker looked up 864 local labels in
+table order and recorded 1,728 source and target offset pairs over the
+two walks. Both walks preserved repeated case entries. The fixture
+provides local label identities, a function name, and the option
+callback. The native label lookup and both vector append paths ran
+before temporary-reference cleanup.
+[Decoded jump-table label receipt](../evidence/intel-1.0.10072.1125/decoded-jump-labels.json)
+
 ## Rebuild order
 
-1. **Bind jump-table destinations to labels and CFG edges.** Feed the
-   populated destination vector to Intel's per-function walk and trace
-   the resulting labels into native candidate selection and guard emission.
+1. **Attach profiles and select jump-table guards.** Use the native label
+   vector and CFG offsets to attach Count and Miss, rank candidates,
+   and verify the selected targets and index groups.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
