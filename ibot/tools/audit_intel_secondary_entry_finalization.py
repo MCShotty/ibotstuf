@@ -181,7 +181,7 @@ def check_finalizer(result, infer):
     repaired = []
     for row in rows:
         edges = row["successors"].copy()
-        if infer and edges and edges[-1][1] == 0:
+        if infer and edges and edges[-1][1] == 0 and row["code"][-1] not in ("JMP_1", "JMP_4"):
             dst = edges[-1][0]
             residual = max(0, counts[row["start"]] - sum(weight for _, weight, _ in edges))
             edges[-1] = (dst, residual, U64_MAX)

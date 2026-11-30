@@ -122,8 +122,7 @@ class EntryCFGProbe(SecondaryBlockProbe):
                 kind, expression = operands[0]
                 assert kind == SYMBOL
                 edges.append((key, by_symbol[self.get(expression + 0x10, "Q")[0]]))
-        assert len(edges) <= 1
-        storage = self.reserve(8) if edges else owner + 0x2D0
+        storage = self.reserve(8 * len(edges)) if edges else owner + 0x2D0
         for i, edge in enumerate(edges):
             self.put(storage + 8 * i, "2I", *edge)
         self.put(owner + 0x2C0, "Q2I", storage, len(edges), len(edges))

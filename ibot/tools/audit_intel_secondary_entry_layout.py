@@ -89,6 +89,9 @@ class ProfileLayoutProbe(FinalProfileProbe):
         self.locked = site == LOCK
         vm.reg_write(x86.UC_X86_REG_RAX, 0)
 
+    def expected_layout(self, graph, state):
+        return precise_tsp_order(graph), [SOLVE, INSTALL, RELEASE]
+
     def layout(self, state, requested):
         owner = self.active_owner
         owned = self.vector(owner + 0x3E0)
@@ -98,12 +101,12 @@ class ProfileLayoutProbe(FinalProfileProbe):
         for row in state["blocks"]:
             edges = tuple(Edge(dst, EdgeKind.TAKEN, weight, miss) for dst, weight, miss in row["successors"])
             graph_blocks.append(Block(row["start"], successors=edges))
-        expected = precise_tsp_order(Graph(0, tuple(graph_blocks)))
+        expected, calls = self.expected_layout(Graph(0, tuple(graph_blocks)), state)
         callback, stats = self.reserve(0x20), self.reserve(8)
         self.put(callback, "2Q", BC, stats)
         self.layout_calls = []
-        self.call(REORDER, ((x86.UC_X86_REG_RCX, callback), (x86.UC_X86_REG_RDX, owner)), count=160_000)
-        assert self.layout_calls == [SOLVE, INSTALL, RELEASE]
+        self.call(REORDER, ((x86.UC_X86_REG_RCX, callback), (x86.UC_X86_REG_RDX, owner)), count=8_000_000)
+        assert self.layout_calls == calls
         ordered = self.vector(owner + 0x410)
         order = tuple(self.get(block + 0x80, "I")[0] for block in ordered)
         assert order == expected
@@ -146,6 +149,19 @@ def run_function(body, starts):
     return states
 
 
+def emit_and_check(probe, graph, order, alignments, body, requested, encoder, fixups, padding, disassembly):
+    code, blocks, _ = encode_inputs(graph, encoder, probe.opcodes)
+    aligned = tuple(block._replace(alignment=boundary, optional_alignment=bool(limit))
+                    for block, (boundary, limit) in zip(blocks, alignments, strict=True))
+    payload, branches, pad = emit(aligned, code, fixups, padding, disassembly)
+    layout = predict_layout(aligned)[0]
+    source_to_output = {offset: at for offset, (_, at, _) in zip(order, layout, strict=True)}
+    entries = (0, *requested)
+    baseline = run_function(body, entries)
+    assert run_function(payload, [source_to_output[offset] for offset in entries]) == baseline
+    return payload, branches, pad, source_to_output, baseline
+
+
 def compare(image):
     probe, decoder = ProfileLayoutProbe(image), NativeX86Decoder(image)
     registers = {name: i for i, name in enumerate(decode_aliases(image)[0])}
@@ -161,15 +177,8 @@ def compare(image):
             check_finalizer(result, infer)
             check_normalizer(result, case, requested)
             order, graph, alignments = probe.layout(result["normalized"], requested)
-            code, blocks, _ = encode_inputs(graph, encoder, probe.opcodes)
-            aligned = tuple(block._replace(alignment=boundary, optional_alignment=bool(limit))
-                            for block, (boundary, limit) in zip(blocks, alignments, strict=True))
-            payload, branches, pad = emit(aligned, code, fixups, padding, disassembly)
-            layout = predict_layout(aligned)[0]
-            source_to_output = {offset: at for offset, (_, at, _) in zip(order, layout, strict=True)}
-            entries = (0, *requested)
-            baseline = run_function(body, entries)
-            assert run_function(payload, [source_to_output[offset] for offset in entries]) == baseline
+            payload, branches, pad, source_to_output, baseline = emit_and_check(
+                probe, graph, order, alignments, body, requested, encoder, fixups, padding, disassembly)
             changed = order != tuple(row["start"] for row in result["normalized"]["blocks"])
             totals.update(layouts=1, order_changed=int(changed), changed_bytes=int(payload != body),
                           semantic_comparisons=len(baseline), secondary_entry_comparisons=4 * len(requested),

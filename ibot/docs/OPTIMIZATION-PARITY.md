@@ -8387,16 +8387,40 @@ started at registered secondary entries. Both runs matched the native
 branch targets, return address, stack and general-purpose registers.
 [Secondary entry layout and execution receipt](../evidence/intel-1.0.10072.1125/secondary-entry-layout.json)
 
+## Reconstruction 452 · Profiles across the default layout solver threshold
+
+The same two-arm x64 function was built with nine, ten, eleven and
+twelve blocks. Intel selected Precise TSP for nine and ten. At eleven
+and twelve it selected ExtTSP, encoded each instruction to measure its
+size, and passed those sizes, the finalized block counts and the directed
+edge weights to the solver. All 64 sets of ExtTSP input vectors matched an
+independent reconstruction of what the solver should receive.
+
+With 17 samples on the taken branch, both strategies placed that arm
+first and inverted the conditional. With 73 external entries and
+fall-through inference enabled, the fall-through arm received 56 samples
+and stayed first. On the eleven-block input, branch repair removed eight
+short jumps to adjacent blocks, reducing the function from 50 bytes to
+34. The two profiles emitted different conditionals at the entry.
+
+Two runs matched across 128 layouts. Each strategy ran 64 times, 80
+layouts changed order, and ExtTSP made 1,408 instruction-size measurements.
+Source and output matched in 1,024 emulated execution comparisons, including 512
+from registered secondary entries. The fixtures use constructed branch
+records and local target labels derived from disassembly.
+[Layout threshold and execution receipt](../evidence/intel-1.0.10072.1125/secondary-entry-layout-threshold.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured
    original translation of a function with an absolute table. Check
    the writer's relocation state and output against the pinned replays.
-2. **Restore profile and layout.** Keep profile data separate from graph
-   edits and preserve unknown counts. Check profile attachment, block and
-   function ordering, and actual branch displacements on small cases with
-   observable outputs. Resume the Windows LBR format comparison from the
-   checkpoint 379 input fingerprint when the exact kernel is available.
+2. **Connect profiles across functions.** The single-function replay now
+   reaches both default block-ordering solvers and checks execution at
+   primary and secondary entries. Carry those same profile records through
+   direct calls, function ordering and cross-function displacements.
+   Resume the Windows LBR format comparison from the checkpoint 379 input
+   fingerprint when the exact kernel is available.
 3. **Rebuild individual optimizer passes.** Recover enabled-pass order,
    admission rules, and negative cases before reintroducing inlining,
    register and memory transformations, and vector lowering. Compare each

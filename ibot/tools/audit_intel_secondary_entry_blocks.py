@@ -51,8 +51,8 @@ RANGES = {
 }
 METHODS = (*ALIGN_METHODS, (VTABLE, 0x68, 0x39A110), (VTABLE, 0x478, 0x39E120))
 ARENA = 0x5720000
-PRIMARY, NEW_SYMBOLS, KEY, BLOCK_INDEX, BLOCK_SYMBOLS, RESULT = (
-    ARENA + offset for offset in (0, 0x100, 0x300, 0xD80, 0xE00, 0xF40)
+PRIMARY, NEW_SYMBOLS, KEY, RESULT = (
+    ARENA + offset for offset in (0, 0x100, 0x300, 0xF40)
 )
 BODIES = (bytes.fromhex("48 89 c8 48 89 d0 48 89 c1 c3"), bytes.fromhex("48 89 c8 90 48 89 d0 48 89 c1 c3"))
 
@@ -160,9 +160,12 @@ class SecondaryBlockProbe(ReferenceQueueProbe):
         self.put(owner + 0x388, "2Q", cfi, 0)
         put_address_tree(self, cfi, ())
         self.put(owner + 0x3E0, "Q2I", owner + 0x3F0, 0, 0)
-        self.put(owner + 0x420, "Q2I", BLOCK_INDEX, 0, 4)
-        self.put(owner + 0x2A8, "Q3I", BLOCK_SYMBOLS, 0, 0, 16)
-        self.put(BLOCK_SYMBOLS, "32Q", *((EMPTY, 0) * 16))
+        index = self.reserve(16 * len(labels))
+        buckets = max(16, 1 << (2 * len(labels) - 1).bit_length())
+        symbols = self.reserve(16 * buckets)
+        self.put(owner + 0x420, "Q2I", index, 0, len(labels))
+        self.put(owner + 0x2A8, "Q3I", symbols, 0, 0, buckets)
+        self.put(symbols, f"{2 * buckets}Q", *((EMPTY, 0) * buckets))
         self.put(ALIGN_SECONDARY, "B", preserve)
         self.put(TERMINAL_TRAP, "B", 0)
         self.put(ENTRY_SP, "Q", RETURN)
@@ -175,10 +178,10 @@ class SecondaryBlockProbe(ReferenceQueueProbe):
         assert self.get(owner + 0x3E8, "I") == self.get(owner + 0x428, "I") == self.get(owner + 0x2B0, "I") == (len(heads),)
         storage, = self.get(owner + 0x3E0, "Q")
         blocks = self.get(storage, f"{len(heads)}Q")
-        slots = dict(self.get(BLOCK_SYMBOLS + 16 * index, "2Q") for index in range(16))
+        slots = dict(self.get(symbols + 16 * slot, "2Q") for slot in range(buckets))
         output = []
         for i, (head, block) in enumerate(zip(heads, blocks, strict=True)):
-            assert self.get(BLOCK_INDEX + 16 * i, "2Q") == (head, block)
+            assert self.get(index + 16 * i, "2Q") == (head, block)
             assert self.get(block + 0x68, "2Q") == (owner, labels[head]) and slots[labels[head]] == block
             assert self.get(block + 0x80, "I") == (head,) and self.get(block + 0xA0, "I") == (i,)
             stop = heads[i + 1] if i + 1 < len(heads) else max(rows) + 1
