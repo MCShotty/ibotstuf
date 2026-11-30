@@ -121,9 +121,9 @@ class JumpRegistryProbe(JumpTableValidationProbe):
         self.name_alignments.append(width)
         uc.reg_write(UC_X86_REG_RAX, GENERATED_SYMBOL)
 
-    def setup(self, raw=b"", data_name=None):
+    def setup(self, raw=b"", data_name=None, **metadata):
         self.machine.mem_write(FIXTURES, bytes(0x2000))
-        self.owner = self.prepare(raw or b"\0", data_extent=len(raw) if data_name is not None else None)
+        self.owner = self.prepare(raw or b"\0", data_extent=len(raw) if data_name is not None else None, **metadata)
         self.name_alignments = []
         self.name_calls = 0
         self.put(BC + 0xE8, "QQ", REGISTRY, 0)

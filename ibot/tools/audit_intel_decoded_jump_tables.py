@@ -41,12 +41,13 @@ def fixture(code, table):
 
 
 class DecodedJumpTables:
-    def __init__(self, image):
+    def __init__(self, image, on_discovery=None):
         self.decoder, self.encoder = NativeX86Decoder(image), EmissionProbe(image)
         self.classifier, self.scanner = PicClassifierProbe(image), JumpTableValidationProbe(image)
         self.registers = {name.lower(): i for i, name in enumerate(decode_aliases(image)[0])}
         self.opcodes = {self.encoder.opcode_name(i): i for i in range(OPCODE_COUNT)}
         self.totals, self.witnesses, self.digest = Counter(), {}, hashlib.sha256()
+        self.on_discovery = on_discovery
 
     def register(self, name):
         return REGISTER, self.registers[name] if name else 0
@@ -170,14 +171,16 @@ class DecodedJumpTables:
                                truncated_tables=passed < len(targets), self_defined_indices=self_defined)
             witness.update(table_address=table, index_register=native_index, bias=bias, data=payload.hex(),
                            accepted=bool(accepted), destinations=destinations)
+            if self.on_discovery is not None:
+                self.on_discovery(self.classifier, values, payload, boundaries, resolved_base, accepted, destinations)
         key = malformed or f"{'_'.join(str(r) for r in registers)}_{swapped}_{wide}_{self_defined}_{bias}_{targets[1]:x}_{targets[2]:x}"
         if prefix == 9 and registers != REGISTER_SETS[0] and bias != 48:
             self.witnesses.setdefault(key, witness)
         self.digest.update(repr(witness).encode("ascii"))
 
 
-def compare(image):
-    replay = DecodedJumpTables(image)
+def compare(image, *, on_discovery=None):
+    replay = DecodedJumpTables(image, on_discovery)
     for case in product(REGISTER_SETS, (False, True), (False, True), (False, True), (-32, 0, 48), (0, 9), TARGET_PATTERNS):
         replay.replay(*case)
     for malformed, registers in product(("non_rip_lea", "wrong_scale", "missing_index", "segment_override"), REGISTER_SETS):

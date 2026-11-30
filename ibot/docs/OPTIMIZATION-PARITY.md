@@ -7488,11 +7488,26 @@ from the scanner's working data. Both corrections preserved the earlier
 decoder and jump-table receipts.
 [Decoded jump-table discovery receipt](../evidence/intel-1.0.10072.1125/decoded-jump-tables.json)
 
+## Reconstruction 398 · Native jump-table registration and destination walk
+
+Intel registered the 324 validated tables and declined the 108 failed
+scans. Registration retained the decoded fetch annotations and attached
+the table address and index register to the transfer. For the 216
+nonzero load displacements it used the table-label-minus-base expression,
+with 72 `MOV32rm` instructions widened to `MOVSX64rm32`.
+
+The registry walk skipped each table while its owner was pending. It
+rescanned once the owner was ready, retaining 864 destinations in table
+order and queuing 756 distinct function offsets across the fixtures.
+Repeated entries remained in the table. The fixture supplies the
+symbolic LEA base and the owner-ready flag.
+[Decoded jump-table registration receipt](../evidence/intel-1.0.10072.1125/decoded-jump-registration.json)
+
 ## Rebuild order
 
-1. **Populate the discovered jump tables.** Connect native registration
-   and its destination-building walk to the decoded switch inputs. Use
-   the results to verify candidate selection and guard emission.
+1. **Bind jump-table destinations to labels and CFG edges.** Feed the
+   populated destination vector to Intel's per-function walk and trace
+   the resulting labels into native candidate selection and guard emission.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
