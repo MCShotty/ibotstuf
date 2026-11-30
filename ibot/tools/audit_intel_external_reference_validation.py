@@ -56,9 +56,8 @@ def observe(path, image):
     return ranges
 
 
-class ExternalReferenceProbe(JumpTableValidationProbe):
-    def __init__(self, image):
-        super().__init__(image)
+class ExternalReferenceChecks:
+    def install_external_reference_checks(self, image):
         map_ranges(self.machine, image, RANGES.values(), UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
         for page in {flag & -0x1000 for _, flag, *_ in OPTIONS}:
             if not any(start <= page <= end for start, end, _ in self.machine.mem_regions()):
@@ -83,6 +82,10 @@ class ExternalReferenceProbe(JumpTableValidationProbe):
         symbols = {offset: self.reserve(0x30) for offset, _ in references}
         put_address_tree(self, head, symbols.items())
         self.put(owner + 0x2E0, "2Q", head, len(symbols))
+        self.seed_reference_map(owner, references, symbols)
+        return symbols
+
+    def seed_reference_map(self, owner, references, symbols):
         capacity = 8
         rows = [(0xFFFFFFFFFFFFF000, 0)] * capacity
         for offset, value in references:
@@ -98,7 +101,19 @@ class ExternalReferenceProbe(JumpTableValidationProbe):
         table = self.reserve(16 * capacity)
         self.put(table, f"{2 * capacity}Q", *(word for row in rows for word in row))
         self.put(owner + 0xE0, "Q2II", table, sum(value is not None for _, value in references), 0, capacity)
-        return symbols
+
+    def seed_context_symbol_set(self):
+        sentinel, buckets = self.reserve(0x18), self.reserve(0x80)
+        self.put(sentinel, "2Q", sentinel, sentinel)
+        self.put(buckets, "16Q", *([sentinel] * 16))
+        self.put(BC + 0x280, "f4x7Q", 1.0, sentinel, 0, buckets, buckets + 0x80, buckets + 0x80, 7, 8)
+        return sentinel
+
+
+class ExternalReferenceProbe(ExternalReferenceChecks, JumpTableValidationProbe):
+    def __init__(self, image):
+        super().__init__(image)
+        self.install_external_reference_checks(image)
 
     def replay(self, boundaries, references, available, relocations, alternate, settings):
         owner = self.prepare(b"", relocations=((), ()) if relocations else None)
@@ -116,10 +131,7 @@ class ExternalReferenceProbe(JumpTableValidationProbe):
             self.put(storage, "2I", 5, 8)
             self.put(owner + offset, "Q2I", storage, 1, 2)
             pairs.append(storage)
-        sentinel, buckets = self.reserve(0x18), self.reserve(0x80)
-        self.put(sentinel, "2Q", sentinel, sentinel)
-        self.put(buckets, "16Q", *([sentinel] * 16))
-        self.put(BC + 0x280, "f4x7Q", 1.0, sentinel, 0, buckets, buckets + 0x80, buckets + 0x80, 7, 8)
+        sentinel = self.seed_context_symbol_set()
 
         self.warning = None
         self.put(ENTRY_SP, "Q", RETURN)

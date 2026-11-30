@@ -7832,6 +7832,23 @@ All 512 replays matched, covering 96 warnings, 48 ignored functions and
 reference records and uses Intel's x64 decoder for the boundaries.
 [External reference validation receipt](../evidence/intel-1.0.10072.1125/external-reference-validation.json)
 
+## Reconstruction 420 · External-reference decisions reach the writer
+
+The original caller runs the reference checker and then binds the
+table, including on an ignored owner. Binding preserved all 192 case
+slots across 48 decoded absolute switches and cleared the pending
+source-to-table records. The caller then skipped the eight owners whose
+ignored byte was set.
+
+The writer replay carried the bound labels and observed owner bytes
+into a function registry with two PIC controls. The ignored owners
+left no absolute table in the writer's output. Both output drivers
+accepted those layouts. Sixteen replays with source relocations off
+cleared eligibility without setting the ignored byte. Those tables
+still reached the writer. Both drivers rejected all 40 layouts that
+retained an absolute table.
+[Absolute owner handoff receipt](../evidence/intel-1.0.10072.1125/absolute-owner-handoff.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured
