@@ -8551,15 +8551,45 @@ including a function that retained one entry while its block count
 rounded to zero.
 [Profiled branch and postdominator receipt](../evidence/intel-1.0.10072.1125/profiled-mispredict-branches.json)
 
+## Reconstruction 458 · Region construction on the original inlined blocks
+
+Intel's per-function driver built the region manager, calculated the
+postdominators, checked the instructions in both arms and constructed
+the region from the original inliner's blocks. Every standalone callee
+in this replay had two independent returns. Its head went into the
+negative cache before Intel allocated a region node. In the inlined
+caller, Intel recorded the conditional as the head, the common return
+as the exit and the two arm blocks as members.
+
+The size check counted instructions inside the two arms. A register move
+in each arm cost two instructions and two blocks. Replacing one three-byte
+move with three one-byte no-ops raised the cost to four instructions at
+the same byte length. Replacing both raised it to six. Intel's defaults
+of ten instructions and two blocks admitted every one of these layouts.
+A limit of two instructions admitted the two-move case, and a limit of
+one block excluded all three. Rejected regions had already gone through
+instruction checks. Intel staged instructions only after the size check.
+
+The reconstructed decoder adapter now preserves all 16 x86 conditional
+jump predicates. Intel's decoder and Capstone agreed on both short and
+near encodings with forward and backward targets. All 16 predicates reached
+the region record unchanged when construction succeeded. Across 384 modules
+the original driver ran 768 times, checked 768 arm instructions, built
+64 regions and staged 224 instructions. Every staged record pointed back
+to the instruction in its owning block. The replay ends at the return
+from region enumeration, before the conversion stages begin.
+[Profiled region construction receipt](../evidence/intel-1.0.10072.1125/profiled-mispredict-regions.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured
    original translation of a function with an absolute table. Check
    the writer's relocation state and output against the pinned replays.
-2. **Carry the selected branch into region construction.** Follow
-   the caller's shared continuation through region membership, instruction
-   legality, conversion and layout on the original inlined blocks. Keep a
-   two-return callee as a control for the virtual-exit path.
+2. **Apply conversion to a region built from an inlined caller.** Continue
+   the original per-function driver from the return of region enumeration.
+   Verify register liveness, stage decisions and the rewritten machine
+   code on those same blocks. Preserve the observed size and virtual-exit
+   controls.
    Resume the Windows LBR format comparison from the checkpoint 379 input
    fingerprint when the exact kernel is available.
 3. **Rebuild individual optimizer passes.** Recover enabled-pass order,

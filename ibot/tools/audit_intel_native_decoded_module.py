@@ -37,6 +37,14 @@ class DecodedBlock(NamedTuple):
     successors: tuple[int, ...]
 
 
+JCC_CONDITIONS = {
+    397: 0, 393: 1, 380: 2, 389: 3,    # JO, JNO, JB, JAE
+    401: 4, 396: 5, 381: 6, 390: 7,    # JE, JNE, JBE, JA
+    400: 8, 395: 9, 398: 10, 394: 11,  # JS, JNS, JP, JNP
+    384: 12, 391: 13, 385: 14, 392: 15,  # JL, JGE, JLE, JG
+}
+
+
 def lift_instruction(decoded, registers):
     address, size, kind, opcode, target, operands = decoded
     if opcode == 554:
@@ -58,8 +66,8 @@ def lift_instruction(decoded, registers):
     if opcode == 386:
         assert kind == 2 and size in (2, 5)
         return Row("JMP_1" if size == 2 else "JMP_4", address, ((SYMBOL, target),))
-    assert opcode in (396, 401) and kind == 3 and size in (2, 6)
-    return Row("JCC_1" if size == 2 else "JCC_4", address, ((SYMBOL, target), (IMMEDIATE, 5 if opcode == 396 else 4)))
+    assert opcode in JCC_CONDITIONS and kind == 3 and size in (2, 6)
+    return Row("JCC_1" if size == 2 else "JCC_4", address, ((SYMBOL, target), (IMMEDIATE, JCC_CONDITIONS[opcode])))
 
 
 def decode_function(decoder, begin, end, registers):
