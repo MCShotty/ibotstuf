@@ -7,6 +7,7 @@ from itertools import product
 import json
 from pathlib import Path
 import struct
+from typing import NamedTuple
 
 import pefile
 from unicorn import UC_PROT_EXEC, UC_PROT_READ
@@ -31,9 +32,18 @@ from .audit_intel_x86_shortening import map_ranges
 
 
 START, DONE = 0x152940, 0x1526FC
+SUCCESSOR = (0x152935, START)
 RANGES = {
     "lower_registered_jump_tables_in_order": (START, 0x15330C),
 }
+
+
+class TableRecord(NamedTuple):
+    address: int
+    labels: tuple[int, ...]
+    offsets: tuple[int, ...]
+    bias: int
+    pic: bool
 
 
 def observe(path, image):
@@ -52,7 +62,8 @@ def observe(path, image):
 class NativePicTableLowerer(PicDataWriter):
     def __init__(self, image):
         super().__init__(image)
-        map_ranges(self.machine, image, (*RANGES.values(), (DONE, DONE + 1)), UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
+        map_ranges(self.machine, image, (*RANGES.values(), SUCCESSOR, (DONE, DONE + 1)),
+                   UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
 
     def lock(self, uc, address, size, data):
         assert not self.locked and uc.reg_read(x86.UC_X86_REG_RCX) == BINARY_CONTEXT + 0x328
@@ -64,37 +75,50 @@ class NativePicTableLowerer(PicDataWriter):
 
     def lower_table(self, labels, placed_cases, bias, prefix, capacity, asm_flag, *, pic=True, layout_base=LAYOUT_BASE,
                     leading_bytes=None):
-        assert prefix % 8 == 0 and (pic or not bias)
-        if leading_bytes is None:
-            leading_bytes = b"\x90" * prefix
-        assert len(leading_bytes) == prefix
-        prior_data = (FunctionData(2, 0, LABELS, struct.unpack(f"<{prefix // 8}Q", leading_bytes)),) if prefix else ()
-        self.put(FRAME + 0x3B8, "Q", FUNCTION - 0x28)
-        self.lower(prior_data, capacity=len(prior_data) + bool(capacity), first_block=0, asm_flag=asm_flag)
-        leading = self.pointers(BLOCKS)
-        assert len(leading) == len(prior_data)
-        self.diagnostics = []
+        record = TableRecord(TABLE_RVA, labels, placed_cases, bias, pic)
+        lowered, leading = self.lower_tables((record,), prefix, int(bool(capacity)), asm_flag,
+                                             layout_base=layout_base, leading_bytes=leading_bytes)
+        (block, instructions), = lowered
+        return block, instructions, leading
+
+    def seed_table_record(self, record, target_symbols, layout_base):
         table, section_label, anchor = self.reserve(0xC8), self.reserve(0x30), self.reserve(0x30)
         self.put(section_label, "Q", SECTION)
         self.put(anchor + 0x18, "Q", ORIGINAL_BASE)
-        self.put(table + 0x58, "q", bias)
-        self.put(table + 0x68, "Q", anchor if bias else 0)
-        self.put(table + 0x80, "B", int(pic))
-        target_symbols = {}
-        for source_label, offset in zip(labels, placed_cases, strict=True):
+        assert record.pic or not record.bias
+        self.put(table + 0x58, "q", record.bias)
+        self.put(table + 0x68, "Q", anchor if record.bias else 0)
+        self.put(table + 0x80, "B", int(record.pic))
+        for source_label, offset in zip(record.labels, record.offsets, strict=True):
             if source_label not in target_symbols:
                 target_symbols[source_label] = self.reserve(0x30)
                 self.put(target_symbols[source_label] + 0x18, "Q", layout_base + offset)
             assert self.get(target_symbols[source_label] + 0x18, "Q") == (layout_base + offset,)
-        targets = tuple(target_symbols[label] for label in labels)
+        targets = tuple(target_symbols[label] for label in record.labels)
         positions = self.reserve(8 * len(targets))
         self.put(positions, f"{len(targets)}Q", *targets)
         self.put(table + 0x88, "3Q", positions, positions + 8 * len(targets), positions + 8 * len(targets))
         label_tree = self.reserve(2 * NODE_SIZE)
         put_address_tree(self, label_tree, ((0, section_label),))
         self.put(table + 0xB8, "2Q", label_tree, 1)
-        registry = self.reserve(2 * NODE_SIZE)
-        put_address_tree(self, registry, ((TABLE_RVA, table),))
+        return table, section_label, anchor if record.bias else section_label, targets
+
+    def lower_tables(self, records, prefix, capacity, asm_flag, *, layout_base=LAYOUT_BASE, leading_bytes=None):
+        assert prefix % 8 == 0 and records and len({row.address for row in records}) == len(records)
+        records = sorted(records)
+        if leading_bytes is None:
+            leading_bytes = b"\x90" * prefix
+        assert len(leading_bytes) == prefix
+        prior_data = (FunctionData(2, 0, LABELS, struct.unpack(f"<{prefix // 8}Q", leading_bytes)),) if prefix else ()
+        self.put(FRAME + 0x3B8, "Q", FUNCTION - 0x28)
+        self.lower(prior_data, capacity=len(prior_data) + capacity, first_block=0, asm_flag=asm_flag)
+        leading = self.pointers(BLOCKS)
+        assert len(leading) == len(prior_data)
+        self.diagnostics = []
+        target_symbols = {}
+        placements = tuple(self.seed_table_record(record, target_symbols, layout_base) for record in records)
+        registry = self.reserve((1 + len(records)) * NODE_SIZE)
+        put_address_tree(self, registry, ((record.address, row[0]) for record, row in zip(records, placements, strict=True)))
         first, = self.get(registry, "Q")
 
         symbols, empty_map, bucket = (self.reserve(size) for size in (NODE_SIZE, 0x20, 0x10))
@@ -113,25 +137,29 @@ class NativePicTableLowerer(PicDataWriter):
                                    (x86.UC_X86_REG_R13, FRAME + 0x2A0)))
         assert not self.diagnostics and not self.locked
         output = self.pointers(BLOCKS)
-        assert output[:-1] == leading and len(output) == len(leading) + 1
-        block = output[-1]
+        assert output[:len(leading)] == leading and len(output) == len(leading) + len(records)
         assert self.pointers(DATA_BLOCKS) == output and self.get(CONTROLLER + 0x60, "Q") == (output[0],)
-        assert self.read_tree(symbols) == {section_label: block}
-        descriptor = self.read_tree(META_HEAD)[block]
-        assert self.get(descriptor, "B3xI") == (1, 8) and self.get(descriptor + 0x30, "Q") == (3,)
-        assert self.get(block + 0x68, "2Q") == (FUNCTION, section_label)
-        begin, end, limit = self.get(block, "3Q")
-        assert end == begin + 32 * len(targets) <= limit
-        instructions = tuple(range(begin, end, 32))
-        expected_opcode = PIC_OPCODE if pic else 0x4D74
-        for instruction, target in zip(instructions, targets, strict=True):
-            opcode, flags, location, operand, count, capacity = self.get(instruction, "2I2Q2I")
-            assert (opcode, flags, location) == (expected_opcode, 0, 0) and count == 2 <= capacity
-            for i, symbol in enumerate((target, anchor if bias else section_label)):
-                kind, pointer = self.get(operand + 16 * i, "B7xQ")
-                assert kind == SYMBOL and EXPRESSIONS <= pointer < EXPRESSIONS + 0x1000
-                assert self.get(pointer, "B3xI2Q") == (2, asm_flag << 16, 0, symbol)
-        return block, instructions, leading[0] if leading else None
+        blocks = output[len(leading):]
+        assert self.read_tree(symbols) == {row[1]: block for row, block in zip(placements, blocks, strict=True)}
+        metadata = self.read_tree(META_HEAD)
+        result = []
+        for record, (_, section_label, anchor, targets), block in zip(records, placements, blocks, strict=True):
+            descriptor = metadata[block]
+            assert self.get(descriptor, "B3xI") == (1, 8) and self.get(descriptor + 0x30, "Q") == (3,)
+            assert self.get(block + 0x68, "2Q") == (FUNCTION, section_label)
+            begin, end, limit = self.get(block, "3Q")
+            assert end == begin + 32 * len(targets) <= limit
+            instructions = tuple(range(begin, end, 32))
+            expected_opcode = PIC_OPCODE if record.pic else 0x4D74
+            for instruction, target in zip(instructions, targets, strict=True):
+                opcode, flags, location, operand, count, capacity = self.get(instruction, "2I2Q2I")
+                assert (opcode, flags, location) == (expected_opcode, 0, 0) and count == 2 <= capacity
+                for i, symbol in enumerate((target, anchor)):
+                    kind, pointer = self.get(operand + 16 * i, "B7xQ")
+                    assert kind == SYMBOL and EXPRESSIONS <= pointer < EXPRESSIONS + 0x1000
+                    assert self.get(pointer, "B3xI2Q") == (2, asm_flag << 16, 0, symbol)
+            result.append((block, instructions))
+        return tuple(result), leading[0] if leading else None
 
 
 class TableLoweringReplay(DecodedJumpLabels):

@@ -86,12 +86,7 @@ class PicDataWriter(FunctionDataEmissionProbe):
         values = tuple(self.get(field, "i")[0] for field in fields)
         return data, values, tuple(self.data_rows(WRITER + 0xF0))
 
-    def resolve_table_block(self, block, instructions, prefix, capacity, width, fixup_kind, *, leading_block=None,
-                            leading_bytes=None, layout_base=LAYOUT_BASE, relocation_flag=0):
-        if leading_bytes is None:
-            leading_bytes = b"\x90" * prefix
-        assert len(leading_bytes) == prefix
-        num_entries = len(instructions)
+    def prepare_tables(self, layout_base):
         self.put(FUNCTION + 0x2B, "B", 1)
         self.machine.mem_write(WRITER, bytes(0x1A0))
         self.put(CONTROLLER + 0x90, "Q", ORIGINAL_BASE)
@@ -105,9 +100,22 @@ class PicDataWriter(FunctionDataEmissionProbe):
         self.put(FRAME + 0x290, "2Q", end, METADATA)
         self.diagnostics = []
         self.run_span(PREPARE, PREPARED, ((UC_X86_REG_RDI, begin), (UC_X86_REG_R13, FRAME + 0x2A0)))
-        descriptor = self.read_tree(META_HEAD)[block]
+        return self.read_tree(META_HEAD), self.read_tree(BY_INSTRUCTION)
+
+    def resolve_table_items(self, relocation_flag):
+        queue, = self.get(CONTROLLER + 0x300, "Q")
+        self.put(RELOCATION_FLAG, "B", relocation_flag)
+        self.run_span(RESOLVE, RESOLVED, ((UC_X86_REG_RAX, queue), (UC_X86_REG_RDX, 0), (UC_X86_REG_RBX, FRAME + 0x2A0)))
+
+    def resolve_table_block(self, block, instructions, prefix, capacity, width, fixup_kind, *, leading_block=None,
+                            leading_bytes=None, layout_base=LAYOUT_BASE, relocation_flag=0):
+        if leading_bytes is None:
+            leading_bytes = b"\x90" * prefix
+        assert len(leading_bytes) == prefix
+        num_entries = len(instructions)
+        descriptors, pending = self.prepare_tables(layout_base)
+        descriptor = descriptors[block]
         assert self.get(descriptor + 0x10, "Q") == (width * num_entries,)
-        pending = self.read_tree(BY_INSTRUCTION)
         assert self.pointers(CONTROLLER + 0x300) == instructions
         supplied_bytes = prefix if leading_block is None else 0
         storage = self.reserve(capacity + supplied_bytes) if capacity + supplied_bytes else 0
@@ -131,9 +139,7 @@ class PicDataWriter(FunctionDataEmissionProbe):
             assert (count, size) == (1, width)
             assert self.get(fixup, "2QI") == (instruction, layout_base + prefix + width * i, fixup_kind)
             fields.append(site)
-        queue, = self.get(CONTROLLER + 0x300, "Q")
-        self.put(RELOCATION_FLAG, "B", relocation_flag)
-        self.run_span(RESOLVE, RESOLVED, ((UC_X86_REG_RAX, queue), (UC_X86_REG_RDX, 0), (UC_X86_REG_RBX, FRAME + 0x2A0)))
+        self.resolve_table_items(relocation_flag)
         assert bytes(self.machine.mem_read(storage, len(data))) == data
         return data, tuple(fields)
 

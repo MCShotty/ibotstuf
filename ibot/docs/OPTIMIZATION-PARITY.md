@@ -7738,11 +7738,26 @@ slots from checkpoint 410. The fixture supplies the memory jump's
 symbolic table address and the placed case labels.
 [Absolute table mode receipt](../evidence/intel-1.0.10072.1125/absolute-table-mode.json)
 
+## Reconstruction 414 · Mixed-format table placement and relocation
+
+The native writer lowered two PIC tables and one absolute table in
+registry address order. The fixture supplies the registry and placed
+case labels. The harness now maps the iterator instructions between
+table blocks. Across 48 layouts, Intel emitted 144 blocks and 256
+bytes of eight-byte alignment padding.
+
+The relocator stopped at the first kind-zero row in all 48 replays
+that supplied one. It retained earlier PIC writes in 32 of those runs.
+Later entries and absolute slots stayed zero. The alternate flag
+setting let the relocator apply every PIC row and left the absolute
+slots unchanged.
+[Mixed table output receipt](../evidence/intel-1.0.10072.1125/mixed-table-output.json)
+
 ## Rebuild order
 
-1. **Check modules with mixed table formats.** Follow multiple table
-   blocks through the native writer and verify the relocation state when
-   an unsupported absolute row follows or precedes a valid PIC row.
+1. **Verify how the driver handles a rejected table relocation.** Check
+   the normal writer's branch to failure and the static writer's
+   handling of the reserved section and partly relocated buffer.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
