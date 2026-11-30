@@ -8150,6 +8150,22 @@ kinds. The dispatch slices stop at the selected native call. The writer
 receipts exercise the corresponding methods through return.
 [Exception writer dispatch receipt](../evidence/intel-1.0.10072.1125/exception-writer-dispatch.json)
 
+## Reconstruction 440 · Original Windows LBR producer evidence
+
+The original checkpoint 364 chapter is recovered. Its recorded addition
+and formatting edits reproduce the independent file read byte for byte.
+The final recorded patch matches its original line positions and context.
+[Recovered producer chapter](../evidence/historical-chapters/WINDOWS-LBR-PRODUCER-20261107.md) · [Source receipts](../evidence/historical-chapters/index.json)
+
+The chapter reports 663 format initialization and 131 gather replays
+on Windows `10.0.26100.9711`. It records that the identified Intel INFO
+paths copy the third hardware word into the ETW record unchanged. The
+ETW handoff is supported by the original static analysis. The later
+checkpoint 379 distinguishes global format selection on CPU 0 from
+capability on the sampled CPU. The new recovery verifies the historical
+document. Replaying the producer still depends on the pinned kernel.
+[Historical review](HISTORICAL-REVIEW.md) · [Checkpoint 379 fingerprint](../evidence/retained-checkpoints.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured

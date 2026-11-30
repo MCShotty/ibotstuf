@@ -1,5 +1,5 @@
 {
-  "source": "Recorded complete chapter additions and selected original verifier receipts",
+  "source": "Recorded chapter additions, snapshots, edits, and selected original verifier receipts",
   "indexed_thread_turns": 240,
   "previous_era_turns": 234,
   "observed_historical_chapter_paths": 78,
@@ -54,12 +54,35 @@
       "recorded_text_sha256": "9579b0d664d9e0d999cc56a71c093c784a9c762f4234666e4b6dd2950d1fe348",
       "bytes": 6347
     },
+    "WINDOWS-LBR-PRODUCER-20261107.md": {
+      "source_turn": "01a1b723-2b3c-7302-9d66-b354de30aa61",
+      "source_item": "exec-04d843eb-4e14-4760-bc11-9e483bb139cd",
+      "source_snapshot": "exec-7f125394-78ed-4fe3-8a57-38046ee252e1",
+      "recorded_edits": [
+        "exec-501b0f84-4fab-4c6f-ba50-0601e70d1565",
+        "exec-df457e51-906e-4cd3-b7c8-1f1f964832c9"
+      ],
+      "original_path": "/workspace/ibot/docs/WINDOWS-LBR-PRODUCER-20261107.md",
+      "recorded_text_sha256": "869ebc0dc4e9f794f9d73513610b063c818ab4231adbad3cac852656210ef4e2",
+      "bytes": 8070
+    },
     "NORMALIZED-INLINE-STAGES-20261108.md": {
       "source_turn": "01a1baaa-9d7c-768c-820a-5b8e4e365361",
       "source_item": "exec-d6bbcfe2-195c-4cde-879a-23615cfc6a51",
       "original_path": "/workspace/ibot/docs/NORMALIZED-INLINE-STAGES-20261108.md",
       "recorded_text_sha256": "25976f24656e961ee086a668882ed2a9bd25ec9dd2da0f05ae8e1f4104fcb0af",
       "bytes": 5463
+    }
+  },
+  "checkpoint_364": {
+    "source_turn": "01a1b723-2b3c-7302-9d66-b354de30aa61",
+    "reported_audit_sha256": "d49457bc81e1f6f89e551312183f219c193a52a7da9abcca2ef34c75c7dae506",
+    "root_manifest_receipt": {
+      "status": "passed",
+      "manifest_sha256": "4c69fb8292f45e0b15fc17afdeb1b9cf1db7c36371fbcbffef392ee013291834",
+      "checked_entries": 191473,
+      "unique_file_identities": 128084,
+      "source_item": "exec-4b97099c-5648-4d27-8cbe-7a5481130e5b"
     }
   },
   "checkpoint_380": {
