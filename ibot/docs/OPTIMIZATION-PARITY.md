@@ -8238,6 +8238,21 @@ The matching upstream BOLT resolver names the registration gate
 in the replay. The Intel binary supplies the measured decisions.
 [Upstream data reference resolver](https://github.com/llvm/llvm-project/blob/f7fe6f1a86f3ad5e773a22e301b844ac08938c83/bolt/lib/Core/BinaryContext.cpp#L621-L651) · [Upstream queue policy](https://github.com/llvm/llvm-project/blob/f7fe6f1a86f3ad5e773a22e301b844ac08938c83/bolt/lib/Core/BinaryContext.cpp#L1587-L1611)
 
+## Reconstruction 445 · Secondary entry ordinals and dependency analysis
+
+The native symbol lookup reports entry zero for the primary symbol. For
+a secondary entry with a block, it counts secondary entries in the
+function's block vector. Otherwise it starts at one again and counts
+entries in the source-address-ordered label tree. In a partial block
+vector, these separate orders can yield the same ordinal for two labels.
+
+The replay carried the associations created by the native reference queue
+into the original symbol lookup. All 48 primary and 60 secondary queries
+matched across 48 supplied block vectors. The dependency-analysis caller
+passed every resolved primary and rejected every secondary or unresolved
+symbol at its entry gate.
+[Secondary entry ordinal receipt](../evidence/intel-1.0.10072.1125/secondary-entry-ordinals.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured
