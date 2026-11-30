@@ -8074,6 +8074,20 @@ next instruction and 168 inherited landing-pad labels. A control with
 no following instruction reached the native missing-boundary diagnostic.
 [SEH writer binding receipt](../evidence/intel-1.0.10072.1125/seh-writer-binding.json)
 
+## Reconstruction 435 · SEH protected-block memberships
+
+The native state pass finds each scope's bound end in block order and
+walks backward from the previous block through the start label. Every
+visited block gains its landing pad, and the landing pad records that
+block. The writer then sorts both lists by block pointer, removes
+duplicates and marks each block in the layout as processed.
+
+The 96 replays covered 352 scopes and 792 block visits. Native assignment
+produced 1,112 memberships and removed 256 duplicate pairs. The fixtures
+supplied different logical orders, physical block orders, and landing-pad
+tables. Lookup entered the collision path 80 times.
+[SEH scope membership receipt](../evidence/intel-1.0.10072.1125/seh-scope-membership.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured

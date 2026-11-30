@@ -49,7 +49,7 @@ class SEHBindingProbe(SEHLiftProbe):
         self.machine.mem_map(WORK, WORK_SIZE, UC_PROT_READ | UC_PROT_WRITE)
         self.machine.hook_add(UC_HOOK_CODE, self.stop_failure, begin=MISSING_END, end=MISSING_END)
 
-    def bind_scopes(self, scopes, instruction_offsets, *, gs, start, size, missing_end=False):
+    def load_bound_scopes(self, scopes, instruction_offsets, *, gs, start, size):
         source_scopes = tuple((start + begin, start + end, action, start + landing if landing else 0)
                               for begin, end, action, landing in scopes)
         self.prepare_seh(source_scopes, (start, start + size))
@@ -67,6 +67,11 @@ class SEHBindingProbe(SEHLiftProbe):
         source = bytes(self.machine.mem_read(IMAGE, IMAGE_SIZE))
         self.put(SP, "Q", RETURN)
         failure = self.run(BIND, RETURN, WRITER, OWNER, OUT, 0)
+        assert bytes(self.machine.mem_read(IMAGE, IMAGE_SIZE)) == source
+        return obj, control, labels, source_scopes, failure
+
+    def bind_scopes(self, scopes, instruction_offsets, *, gs, start, size, missing_end=False):
+        obj, control, labels, source_scopes, failure = self.load_bound_scopes(scopes, instruction_offsets, gs=gs, start=start, size=size)
         if missing_end:
             assert failure == MISSING_END
             return failure
@@ -80,7 +85,6 @@ class SEHBindingProbe(SEHLiftProbe):
             pad = landing or boundary
             assert self.read(row, "4I4Q") == (*original, labels[begin], labels[boundary], 0, labels[pad])
             bound.append((begin, boundary, pad))
-        assert bytes(self.machine.mem_read(IMAGE, IMAGE_SIZE)) == source
         self.put(SP, "Q", RETURN)
         assert not self.run(DROP, RETURN, control, 0, 0, 0)
         assert not self.allocations
