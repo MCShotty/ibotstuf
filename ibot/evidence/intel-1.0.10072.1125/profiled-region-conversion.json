@@ -1,0 +1,503 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "driver_after_building_regions": {
+      "start_rva": 3579650,
+      "end_rva": 3580197,
+      "sha256": "e002af6613189f501269b9d4e175b374cb01a55e363022ea92902b47a130087a",
+      "instructions": 135
+    },
+    "forward_dominator_tree": {
+      "start_rva": 2728576,
+      "end_rva": 2728772,
+      "sha256": "dfe9e4db00e2f70a1d8d2edbeb5095fd47531ffd4542788b21e6e5d104d06ede",
+      "instructions": 51
+    },
+    "lower_each_record_and_test_result": {
+      "start_rva": 8756256,
+      "end_rva": 8756405,
+      "sha256": "5807ed213b2ff252b374552da41997de4a57eb35c4f7ac77a9ce80df397598c0",
+      "instructions": 46
+    },
+    "classify_flag_predicate": {
+      "start_rva": 18225296,
+      "end_rva": 18225395,
+      "sha256": "1837de1de2aa63c9c5aff86292e09e874dcae8f51ab913c39294dffbcf9b06df",
+      "instructions": 28
+    },
+    "decline_unsupported_predicate": {
+      "start_rva": 18226647,
+      "end_rva": 18226665,
+      "sha256": "4ed3921f72837ec96e7b81b6275a2169ba7d874fd1bbfca6c671ae0603d2eadb",
+      "instructions": 9
+    },
+    "install_region_in_original_cfg": {
+      "start_rva": 3580944,
+      "end_rva": 3581313,
+      "sha256": "613f1b4b7ed0c5528d9be6e7c33135194cf456f4939c294bb81ee1a37602935c",
+      "instructions": 102
+    }
+  },
+  "components": [
+    "profiled-mispredict-regions.json",
+    "devector-native-liveness.json",
+    "mispredict-integrated.json"
+  ],
+  "fixtures": [
+    "original driver resumed on the same inlined graph and constructed region",
+    "native register liveness, real nine-stage pipeline and native CFG rewrite",
+    "fixed register metadata, supplied liveness annotation name and allocation services",
+    "observed after per-region cleanup, original encoder used on the reachable rewritten blocks",
+    "paired emulation of original source and encoded region with independent flags, GPR and stack checks"
+  ],
+  "comparison": {
+    "totals": {
+      "functions": 96,
+      "native_stages": 864,
+      "stack_rejections": 0,
+      "lowering_attempts": 96,
+      "direct_leaf_rejections": 48,
+      "cfg_rewrites": 32,
+      "selected": 48,
+      "block_live_masks": 384,
+      "instruction_live_masks": 480,
+      "execution_comparisons": 4096,
+      "differing_return_status_flags": 3968
+    },
+    "result_sha256": "e42d68cdb4dacd2d7a8cd2ae1251305497256410e2db5b89ffe322c9721f65a9",
+    "witnesses": [
+      {
+        "input": "75044889c8c34889d0c3",
+        "shape": "diamond",
+        "condition": 5,
+        "control": "default",
+        "selected": [
+          0,
+          1
+        ],
+        "stages": [
+          "LegalityCheck",
+          "LinearizeRegion",
+          "ConvertSimpleMOV",
+          "SanitizeLoadStore",
+          "RestoreRegisters",
+          "AddComputeEFLAGS",
+          "SpillAndRestoreEFLAGS",
+          "OffsetStackRef",
+          "MoveStackPointer"
+        ],
+        "stack_gate": true,
+        "counted_stack_records": 0,
+        "prologue_epilogue_stack_records": [
+          2,
+          2
+        ],
+        "lowering": [
+          false
+        ],
+        "flag_formulas": [
+          "jcc"
+        ],
+        "direct_leaf_rejections": 1,
+        "selected_for_rewrite": false,
+        "installed": false,
+        "head": [
+          "MOV64rr",
+          "JCC_1"
+        ],
+        "successors": [
+          3,
+          2
+        ],
+        "checked_live_masks": [
+          4,
+          5
+        ],
+        "return_flags_live": false
+      },
+      {
+        "input": "75044889c8c34889d0c3",
+        "shape": "diamond",
+        "condition": 5,
+        "control": "zero_stack_limit",
+        "selected": [
+          0,
+          1
+        ],
+        "stages": [
+          "LegalityCheck",
+          "LinearizeRegion",
+          "ConvertSimpleMOV",
+          "SanitizeLoadStore",
+          "RestoreRegisters",
+          "AddComputeEFLAGS",
+          "SpillAndRestoreEFLAGS",
+          "OffsetStackRef",
+          "MoveStackPointer"
+        ],
+        "stack_gate": true,
+        "counted_stack_records": 0,
+        "prologue_epilogue_stack_records": [
+          2,
+          2
+        ],
+        "lowering": [
+          false
+        ],
+        "flag_formulas": [
+          "jcc"
+        ],
+        "direct_leaf_rejections": 1,
+        "selected_for_rewrite": false,
+        "installed": false,
+        "head": [
+          "MOV64rr",
+          "JCC_1"
+        ],
+        "successors": [
+          3,
+          2
+        ],
+        "checked_live_masks": [
+          4,
+          5
+        ],
+        "return_flags_live": false
+      },
+      {
+        "input": "75044889c8c34889d0c3",
+        "shape": "diamond",
+        "condition": 5,
+        "control": "dry_run",
+        "selected": [
+          0,
+          1
+        ],
+        "stages": [
+          "LegalityCheck",
+          "LinearizeRegion",
+          "ConvertSimpleMOV",
+          "SanitizeLoadStore",
+          "RestoreRegisters",
+          "AddComputeEFLAGS",
+          "SpillAndRestoreEFLAGS",
+          "OffsetStackRef",
+          "MoveStackPointer"
+        ],
+        "stack_gate": true,
+        "counted_stack_records": 0,
+        "prologue_epilogue_stack_records": [
+          2,
+          2
+        ],
+        "lowering": [
+          false
+        ],
+        "flag_formulas": [
+          "jcc"
+        ],
+        "direct_leaf_rejections": 1,
+        "selected_for_rewrite": false,
+        "installed": false,
+        "head": [
+          "MOV64rr",
+          "JCC_1"
+        ],
+        "successors": [
+          3,
+          2
+        ],
+        "checked_live_masks": [
+          4,
+          5
+        ],
+        "return_flags_live": false
+      },
+      {
+        "input": "75044889d090c3",
+        "shape": "triangle",
+        "condition": 5,
+        "control": "default",
+        "selected": [
+          0,
+          3
+        ],
+        "stages": [
+          "LegalityCheck",
+          "LinearizeRegion",
+          "ConvertSimpleMOV",
+          "SanitizeLoadStore",
+          "RestoreRegisters",
+          "AddComputeEFLAGS",
+          "SpillAndRestoreEFLAGS",
+          "OffsetStackRef",
+          "MoveStackPointer"
+        ],
+        "stack_gate": true,
+        "counted_stack_records": 0,
+        "prologue_epilogue_stack_records": [
+          2,
+          2
+        ],
+        "lowering": [
+          true
+        ],
+        "flag_formulas": [
+          "negated_jcc"
+        ],
+        "direct_leaf_rejections": 0,
+        "selected_for_rewrite": true,
+        "installed": true,
+        "head": [
+          "MOV64rr",
+          "LEA64r",
+          "MOV64mr",
+          "MOV64mr",
+          "SETCCm",
+          "ADD8mi",
+          "SETCCm",
+          "CMOV64rr",
+          "NOOP",
+          "MOV64rm",
+          "MOV64rm",
+          "LEA64r"
+        ],
+        "successors": [
+          3
+        ],
+        "checked_live_masks": [
+          4,
+          5
+        ],
+        "return_flags_live": false,
+        "reachable_x64": "4889c8488d6424e848891c2448894c24080f9544241180442411000f94442410480f44c290488b4c2408488b1c24488d642418c3",
+        "executions": 128,
+        "differing_return_status_flags": 120
+      },
+      {
+        "input": "75044889d090c3",
+        "shape": "triangle",
+        "condition": 5,
+        "control": "zero_stack_limit",
+        "selected": [
+          0,
+          3
+        ],
+        "stages": [
+          "LegalityCheck",
+          "LinearizeRegion",
+          "ConvertSimpleMOV",
+          "SanitizeLoadStore",
+          "RestoreRegisters",
+          "AddComputeEFLAGS",
+          "SpillAndRestoreEFLAGS",
+          "OffsetStackRef",
+          "MoveStackPointer"
+        ],
+        "stack_gate": true,
+        "counted_stack_records": 0,
+        "prologue_epilogue_stack_records": [
+          2,
+          2
+        ],
+        "lowering": [
+          true
+        ],
+        "flag_formulas": [
+          "negated_jcc"
+        ],
+        "direct_leaf_rejections": 0,
+        "selected_for_rewrite": true,
+        "installed": true,
+        "head": [
+          "MOV64rr",
+          "LEA64r",
+          "MOV64mr",
+          "MOV64mr",
+          "SETCCm",
+          "ADD8mi",
+          "SETCCm",
+          "CMOV64rr",
+          "NOOP",
+          "MOV64rm",
+          "MOV64rm",
+          "LEA64r"
+        ],
+        "successors": [
+          3
+        ],
+        "checked_live_masks": [
+          4,
+          5
+        ],
+        "return_flags_live": false,
+        "reachable_x64": "4889c8488d6424e848891c2448894c24080f9544241180442411000f94442410480f44c290488b4c2408488b1c24488d642418c3",
+        "executions": 128,
+        "differing_return_status_flags": 120
+      },
+      {
+        "input": "75044889d090c3",
+        "shape": "triangle",
+        "condition": 5,
+        "control": "dry_run",
+        "selected": [
+          0,
+          3
+        ],
+        "stages": [
+          "LegalityCheck",
+          "LinearizeRegion",
+          "ConvertSimpleMOV",
+          "SanitizeLoadStore",
+          "RestoreRegisters",
+          "AddComputeEFLAGS",
+          "SpillAndRestoreEFLAGS",
+          "OffsetStackRef",
+          "MoveStackPointer"
+        ],
+        "stack_gate": true,
+        "counted_stack_records": 0,
+        "prologue_epilogue_stack_records": [
+          2,
+          2
+        ],
+        "lowering": [
+          true
+        ],
+        "flag_formulas": [
+          "negated_jcc"
+        ],
+        "direct_leaf_rejections": 0,
+        "selected_for_rewrite": true,
+        "installed": false,
+        "head": [
+          "MOV64rr",
+          "JCC_1"
+        ],
+        "successors": [
+          3,
+          2
+        ],
+        "checked_live_masks": [
+          4,
+          5
+        ],
+        "return_flags_live": false
+      }
+    ],
+    "encoded_functions": [
+      {
+        "condition": 0,
+        "callee": "70044889d090c3",
+        "caller": "4889c8e8b8ffffffc3",
+        "caller_offset": 64,
+        "converted": "4889c8488d6424e848891c2448894c24080f9044241180442411000f94442410480f44c290488b4c2408488b1c24488d642418c3"
+      },
+      {
+        "condition": 1,
+        "callee": "71044889d090c3",
+        "caller": "4889c8e8b8ffffffc3",
+        "caller_offset": 64,
+        "converted": "4889c8488d6424e848891c2448894c24080f9144241180442411000f94442410480f44c290488b4c2408488b1c24488d642418c3"
+      },
+      {
+        "condition": 2,
+        "callee": "72044889d090c3",
+        "caller": "4889c8e8b8ffffffc3",
+        "caller_offset": 64,
+        "converted": "4889c8488d6424e848891c2448894c24080f9244241180442411000f94442410480f44c290488b4c2408488b1c24488d642418c3"
+      },
+      {
+        "condition": 3,
+        "callee": "73044889d090c3",
+        "caller": "4889c8e8b8ffffffc3",
+        "caller_offset": 64,
+        "converted": "4889c8488d6424e848891c2448894c24080f9344241180442411000f94442410480f44c290488b4c2408488b1c24488d642418c3"
+      },
+      {
+        "condition": 4,
+        "callee": "74044889d090c3",
+        "caller": "4889c8e8b8ffffffc3",
+        "caller_offset": 64,
+        "converted": "4889c8488d6424e848891c2448894c24080f9444241180442411000f94442410480f44c290488b4c2408488b1c24488d642418c3"
+      },
+      {
+        "condition": 5,
+        "callee": "75044889d090c3",
+        "caller": "4889c8e8b8ffffffc3",
+        "caller_offset": 64,
+        "converted": "4889c8488d6424e848891c2448894c24080f9544241180442411000f94442410480f44c290488b4c2408488b1c24488d642418c3"
+      },
+      {
+        "condition": 6,
+        "callee": "76044889d090c3",
+        "caller": "4889c8e8b8ffffffc3",
+        "caller_offset": 64,
+        "converted": "4889c8488d6424e848891c2448894c24080f9644241180442411000f94442410480f44c290488b4c2408488b1c24488d642418c3"
+      },
+      {
+        "condition": 7,
+        "callee": "77044889d090c3",
+        "caller": "4889c8e8b8ffffffc3",
+        "caller_offset": 64,
+        "converted": "4889c8488d6424e848891c2448894c24080f9744241180442411000f94442410480f44c290488b4c2408488b1c24488d642418c3"
+      },
+      {
+        "condition": 8,
+        "callee": "78044889d090c3",
+        "caller": "4889c8e8b8ffffffc3",
+        "caller_offset": 64,
+        "converted": "4889c8488d6424e848891c2448894c24080f9844241180442411000f94442410480f44c290488b4c2408488b1c24488d642418c3"
+      },
+      {
+        "condition": 9,
+        "callee": "79044889d090c3",
+        "caller": "4889c8e8b8ffffffc3",
+        "caller_offset": 64,
+        "converted": "4889c8488d6424e848891c2448894c24080f9944241180442411000f94442410480f44c290488b4c2408488b1c24488d642418c3"
+      },
+      {
+        "condition": 10,
+        "callee": "7a044889d090c3",
+        "caller": "4889c8e8b8ffffffc3",
+        "caller_offset": 64,
+        "converted": "4889c8488d6424e848891c2448894c24080f9a44241180442411000f94442410480f44c290488b4c2408488b1c24488d642418c3"
+      },
+      {
+        "condition": 11,
+        "callee": "7b044889d090c3",
+        "caller": "4889c8e8b8ffffffc3",
+        "caller_offset": 64,
+        "converted": "4889c8488d6424e848891c2448894c24080f9b44241180442411000f94442410480f44c290488b4c2408488b1c24488d642418c3"
+      },
+      {
+        "condition": 12,
+        "callee": "7c044889d090c3",
+        "caller": "4889c8e8b8ffffffc3",
+        "caller_offset": 64,
+        "converted": "4889c8488d6424e848891c2448894c24080f9c44241180442411000f94442410480f44c290488b4c2408488b1c24488d642418c3"
+      },
+      {
+        "condition": 13,
+        "callee": "7d044889d090c3",
+        "caller": "4889c8e8b8ffffffc3",
+        "caller_offset": 64,
+        "converted": "4889c8488d6424e848891c2448894c24080f9d44241180442411000f94442410480f44c290488b4c2408488b1c24488d642418c3"
+      },
+      {
+        "condition": 14,
+        "callee": "7e044889d090c3",
+        "caller": "4889c8e8b8ffffffc3",
+        "caller_offset": 64,
+        "converted": "4889c8488d6424e848891c2448894c24080f9e44241180442411000f94442410480f44c290488b4c2408488b1c24488d642418c3"
+      },
+      {
+        "condition": 15,
+        "callee": "7f044889d090c3",
+        "caller": "4889c8e8b8ffffffc3",
+        "caller_offset": 64,
+        "converted": "4889c8488d6424e848891c2448894c24080f9f44241180442411000f94442410480f44c290488b4c2408488b1c24488d642418c3"
+      }
+    ]
+  }
+}

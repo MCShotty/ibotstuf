@@ -8580,16 +8580,58 @@ to the instruction in its owning block. The replay ends at the return
 from region enumeration, before the conversion stages begin.
 [Profiled region construction receipt](../evidence/intel-1.0.10072.1125/profiled-mispredict-regions.json)
 
+## Reconstruction 459 · Which inlined branches Intel converts to conditional moves
+
+With the same hot branch profile, Intel made different decisions on two
+small inlined callers. When both paths contained a register move, Intel
+kept the conditional jump. When the taken path went straight to the common
+exit, Intel replaced the jump with a conditional move. This held for all
+16 x86 condition codes. Both shapes passed all nine conversion stages and
+the stack check. The difference arose in the subsequent flag lowering.
+For the two-arm case, the first flag operation needed the branch predicate
+directly, which the lowering routine declined. For the one-arm case, the
+first operation needed the inverse predicate, which the routine could emit.
+
+The stack check counted spill records inside the region. The generated
+prologue and epilogue each had two such records, and the interior had
+zero. A zero stack-instruction limit therefore admitted the one-arm
+conversion, even though the generated code allocated a 24-byte frame.
+With dry-run enabled, the selection counter advanced and the original
+branch remained. With rewriting enabled, the head had a single successor
+with 100,000 executions and zero recorded misses.
+
+Across 96 runs on these constructed functions, the original driver made
+864 stage calls. It declined all 48 two-arm cases. It selected the
+48 one-arm cases and installed 32 of them with rewriting enabled.
+The independent liveness calculation agreed on 384 block and 480
+instruction masks. Intel's x64 encoder emitted the reachable blocks
+through the return. Across 4,096 paired emulated runs, both versions
+produced the expected result, preserved the other general registers,
+returned with the same stack pointer and preserved the stack guards.
+Arithmetic status flags differed in 3,968 pairs. Intel's liveness mask at
+the return marked EFLAGS dead in every function.
+[Intel conversion and encoded function records](../evidence/intel-1.0.10072.1125/profiled-region-conversion.json)
+
+The workspace's x86-64 CPU also executed the saved source and the
+52-byte converted caller for all 16 conditions. Across all 64 combinations
+of the six arithmetic flags and four pairs of register values, both
+versions returned the expected value in all 4,096 comparisons.
+Arithmetic flags differed at return in 4,032 pairs. Every other observed
+flag bit matched. The CPU check runs the recorded bytes as isolated
+functions. Emission of the surrounding Windows image and its unwind
+metadata remains open.
+[x86-64 host comparison](../evidence/intel-1.0.10072.1125/host-profiled-region-returns.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured
    original translation of a function with an absolute table. Check
    the writer's relocation state and output against the pinned replays.
-2. **Apply conversion to a region built from an inlined caller.** Continue
-   the original per-function driver from the return of region enumeration.
-   Verify register liveness, stage decisions and the rewritten machine
-   code on those same blocks. Preserve the observed size and virtual-exit
-   controls.
+2. **Verify the converted caller in a complete PE image.** Follow the
+   original driver through function-wide cleanup, block layout, fixups
+   and PE emission. Check the exception and unwind metadata for the
+   generated stack frame and compare the converted and retained branches
+   against the original source.
    Resume the Windows LBR format comparison from the checkpoint 379 input
    fingerprint when the exact kernel is available.
 3. **Rebuild individual optimizer passes.** Recover enabled-pass order,
