@@ -8136,6 +8136,20 @@ lookups with their retained reference counts. Twelve zero-gate controls
 left the registry empty.
 [Exception writer registry receipt](../evidence/intel-1.0.10072.1125/exception-writer-registry.json)
 
+## Reconstruction 439 · Native dispatch to the registered writers
+
+The binding and state-assignment callers find the source metadata at
+the exact function address and look up its kind in the writer registry.
+They dispatch the six SEH and C++ kinds, and bind the three families to
+distinct scope-kind values. Plain and GS-only metadata skip both passes
+and still select their emitters through the registry.
+
+The 160 replays checked 24 binding, 24 state-assignment and 32 emission
+calls, including argument pointers, missing source records and unknown
+kinds. The dispatch slices stop at the selected native call. The writer
+receipts exercise the corresponding methods through return.
+[Exception writer dispatch receipt](../evidence/intel-1.0.10072.1125/exception-writer-dispatch.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured
