@@ -152,8 +152,12 @@ def located(instructions, start):
 def with_offset(instructions, offset):
     if offset is None:
         return instructions
-    return tuple((opcode, (*operands, (MARKER, 0), (IMMEDIATE, (6 << 56) | offset)))
-                 for opcode, operands in instructions)
+    rows = []
+    for opcode, operands in instructions:
+        if (MARKER, 0) not in operands:
+            operands = (*operands, (MARKER, 0))
+        rows.append((opcode, (*operands, (IMMEDIATE, (6 << 56) | offset))))
+    return tuple(rows)
 
 
 def compare(image):

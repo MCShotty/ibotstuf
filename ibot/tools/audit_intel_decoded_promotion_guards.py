@@ -24,8 +24,8 @@ from .audit_intel_x86_shortening import OPCODE_COUNT
 
 
 class GuardReplay:
-    def __init__(self, image, *, on_rewrite=None):
-        self.builder = TargetVectorProbe(image)
+    def __init__(self, image, *, on_rewrite=None, builder=None):
+        self.builder = TargetVectorProbe(image) if builder is None else builder
         self.rewriter = RewriteProbe(image)
         self.cfg = CallCfgProbe(image)
         self.heap = IntelHeap(image)
@@ -41,7 +41,7 @@ class GuardReplay:
         first, inserted, body = self.rewriter.rewrite("call", (), suffix, offset, 0, transfer=source, generated=generated)
         expected = [located(with_offset(rows, offset), 0x900 + 0x10 * i) for i, rows in enumerate(body)]
         expected[-1] += located(suffix, 0x101)
-        assert (first, *inserted) == tuple(expected)
+        assert (first, *inserted) == tuple(expected), (first, inserted, expected)
         return (first, *inserted)
 
     def replay(self, decoded, opcode, operands, block_count, candidates, admitted):

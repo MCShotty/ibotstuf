@@ -10,7 +10,7 @@ import struct
 
 import capstone
 import pefile
-from unicorn import UC_PROT_READ
+from unicorn import UC_PROT_EXEC, UC_PROT_READ
 from unicorn.x86_const import UC_X86_REG_R12, UC_X86_REG_R13, UC_X86_REG_RAX, UC_X86_REG_RBX, UC_X86_REG_RCX, UC_X86_REG_RDX
 
 from .audit_intel_branch_fixup import ASSEMBLER, BIND, BOUND, FRAGMENT, BranchFixupProbe
@@ -38,13 +38,12 @@ RANGES = {
     "report_unrecognized_absolute_fixup": (0x158CA6, 0x158D47),
 }
 TARGETS = {FIRST_SYMBOL: FIRST - BASES[0], SECOND_SYMBOL: SECOND - BASES[0]}
+MOV64RI = 0x9EE
 
 
-class AbsoluteGuardWriter(BranchFixupProbe):
-    code_ranges = {**BranchFixupProbe.code_ranges, **RANGES}
-
-    def __init__(self, image):
-        super().__init__(image)
+class OriginalAddressAnnotationReader:
+    def install_address_annotation_reader(self, image):
+        map_ranges(self.machine, image, RANGES.values(), UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
         map_ranges(self.machine, image, ((WRITER_NAME_PTR, WRITER_NAME_PTR + len(NAME) + 1),), UC_PROT_READ,
                    reuse_pages=True)
 
@@ -68,6 +67,12 @@ class AbsoluteGuardWriter(BranchFixupProbe):
             self.machine.mem_write(entry + 16, NAME + b"\0")
             self.put(table + slot * 8, "Q", entry)
             self.put(table + 72 + slot * 4, "I", digest)
+
+
+class AbsoluteGuardWriter(OriginalAddressAnnotationReader, BranchFixupProbe):
+    def __init__(self, image):
+        super().__init__(image)
+        self.install_address_annotation_reader(image)
 
     def resolve(self, opcode, operands, code, fixup, source, target, annotated, enabled, registered):
         self.cursor, self.allocations, self.locked = HEAP, {}, False
@@ -110,14 +115,13 @@ class AbsoluteGuardWriter(BranchFixupProbe):
 class RelocationReplay:
     def __init__(self, image):
         self.encoder, self.writer, self.relocator = EmissionProbe(image), AbsoluteGuardWriter(image), RuntimeRelocationProbe(image)
-        self.opcode = 0x9EE
-        assert self.encoder.opcode_name(self.opcode) == "MOV64ri"
+        assert self.encoder.opcode_name(MOV64RI) == "MOV64ri"
         self.disassembly = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
         self.disassembly.detail = True
         self.totals, self.witnesses, self.digest = Counter(), {}, hashlib.sha256()
 
     def replay(self, decoded, operands, candidate):
-        self.encoder.set_instruction(self.opcode, (operands[0], (SYMBOL, EXPRESSION)))
+        self.encoder.set_instruction(MOV64RI, (operands[0], (SYMBOL, EXPRESSION)))
         code, fixup = self.encoder.encode()
         assert (fixup.kind, fixup.offset, fixup.addend, len(code)) == (4, 2, 0, 10)
         source = decoded.address - FUNCTION_ADDRESS
@@ -126,7 +130,7 @@ class RelocationReplay:
         field = source + fixup.offset
         expected = code[:fixup.offset] + expected_field
         for annotated, enabled, registered in ((True, True, True), (True, False, True), (False, False, True), (True, True, False)):
-            span, rows, diagnostics = self.writer.resolve(self.opcode, operands, code, fixup, source, target,
+            span, rows, diagnostics = self.writer.resolve(MOV64RI, operands, code, fixup, source, target,
                                                          annotated, enabled, registered)
             assert span == expected
             accepted = annotated and registered

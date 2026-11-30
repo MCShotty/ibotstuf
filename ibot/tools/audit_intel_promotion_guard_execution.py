@@ -3,7 +3,6 @@
 import argparse
 from collections import Counter
 import hashlib
-from itertools import product
 import json
 from pathlib import Path
 import struct
@@ -17,6 +16,7 @@ from ibot.reference.function_order import ProfiledFunction
 from .audit_intel_branch_layout import RIP_METHODS
 from .audit_intel_decoded_call_promotion import MODULE_RVA, call_operands, compare as compare_selection
 from .audit_intel_decoded_promotion_guards import GuardReplay
+from .audit_intel_guard_address_annotation import TAG
 from .audit_intel_icp_builders import EXPRESSION
 from .audit_intel_icp_call_candidates import HEAP
 from .audit_intel_icp_index_vector import DESTINATIONS, IMMEDIATE, MARKER, SYMBOL
@@ -56,7 +56,7 @@ def observe(path, image):
     return ranges
 
 
-def source_fixture(binary, decoded):
+def source_program(binary, decoded):
     prefix = decoded.address - FUNCTION_ADDRESS - 2
     caller = b"\x90" * prefix + b"\xeb\x00" + binary + b"\xc3"
     code = bytearray(caller.ljust(0xF0, b"\xcc"))
@@ -64,11 +64,16 @@ def source_fixture(binary, decoded):
         offset = rva - MODULE_RVA
         helper = b"\xb9" + struct.pack("<I", mark) + b"\x31\xd2\xc3"
         code[offset:offset + len(helper)] = helper
+    return bytes(code), len(caller)
+
+
+def source_fixture(binary, decoded):
+    code, size = source_program(binary, decoded)
     source, _, raw, overlay = source_image(code, 1, 0x1000, 0x200)
     struct.pack_into("<I", source, NT + 0x28, MODULE_RVA)
     struct.pack_into("<I", source, NT + 0x50, STATIC_RVA)
     struct.pack_into("<I", source, SECTION_TABLE + 12, MODULE_RVA)
-    return bytes(code), len(caller), (source, STATIC_RVA, raw, overlay)
+    return code, size, (source, STATIC_RVA, raw, overlay)
 
 
 def execute(base, code, output, decoded, target, calls):
@@ -115,10 +120,12 @@ def execute(base, code, output, decoded, target, calls):
 
 
 class ExecutionProbe:
+    writer_class = ModuleRelocationWriter
+
     def __init__(self, image):
         self.encoder, self.pe_writer = EmissionProbe(image), StaticEmissionProbe(image)
         self.opcodes = {self.encoder.opcode_name(i): i for i in range(OPCODE_COUNT)}
-        self.writer = ModuleRelocationWriter(image, self.opcodes["CALL64pcrel32"], extra_opcodes=(self.opcodes["LEA64r"],))
+        self.writer = self.writer_class(image, self.opcodes["CALL64pcrel32"], extra_opcodes=(self.opcodes["LEA64r"],))
         self.disassembly = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
         self.disassembly.detail = True
         self.registers = {name.lower(): i for i, name in enumerate(decode_aliases(image)[0])}
@@ -163,10 +170,28 @@ class ExecutionProbe:
                     transfers[key, len(body)] = destination, opcode, code, fixup, condition
                     if name == "LEA64r":
                         relative_operands[key, len(body)] = tuple(ops)
+                    if fixup.kind == 4:
+                        annotation, = (value for kind, value in raw[len(ops):] if kind == IMMEDIATE and value >> 56 == TAG)
+                        source_owner = annotation & ((1 << 56) - 1)
+                        owner = writer.reserve(16)
+                        writer.put(owner, "QB", *builder.get(source_owner, "QB"))
+                        relative_operands[key, len(body)] = (*ops, (MARKER, 0), (IMMEDIATE, (TAG << 56) | owner))
                 body.append((opcode, code))
             bodies[key] = 1, tuple(body)
         return writer.write_with_fixups(layout, fragments, bodies, transfers, original_targets=originals,
                                        translated_rva=STATIC_RVA, relative_operands=relative_operands)
+
+    def verify_at_base(self, base, source, decoded, output, preferred):
+        calls = {inst.address: "direct" if bytes(inst.bytes)[0] == 0xE8 else "indirect"
+                 for inst in self.disassembly.disasm(output, STATIC_RVA) if inst.mnemonic == "call"}
+        assert len(calls) == len(preferred) + 1
+        for mark, target in enumerate(TARGETS.values(), 1):
+            before, native = execute(base, source, b"", decoded, target, {decoded.address - BASES[0]: "indirect"})
+            after, promoted = execute(base, source, output, decoded, target, calls)
+            assert native == "indirect" and promoted == ("direct" if target in preferred else "indirect")
+            assert before == after and after[2:4] == (mark, 0)
+            self.totals.update(execution_pairs=1, direct_paths=promoted == "direct", fallback_paths=promoted == "indirect")
+        return calls
 
     def replay(self, decoded, builder, built, rewritten, repair, admitted, relative):
         if not relative or any(not row.symbol for row in admitted):
@@ -183,15 +208,9 @@ class ExecutionProbe:
         )
         assert entry == MODULE_RVA and static_rva == STATIC_RVA
         preferred = {TARGETS[row.symbol] for row in admitted}
-        calls = {inst.address: "direct" if bytes(inst.bytes)[0] == 0xE8 else "indirect"
-                 for inst in self.disassembly.disasm(output, static_rva) if inst.mnemonic == "call"}
-        assert len(calls) == len(admitted) + 1 and len(translated.original_fixups) == 2 * len(admitted)
-        for base, (mark, target) in product(BASES, enumerate(TARGETS.values(), 1)):
-            before, native = execute(base, source, b"", decoded, target, {decoded.address - BASES[0]: "indirect"})
-            after, promoted = execute(base, source, output, decoded, target, calls)
-            assert native == "indirect" and promoted == ("direct" if target in preferred else "indirect")
-            assert before == after and after[2:4] == (mark, 0)
-            self.totals.update(execution_pairs=1, direct_paths=promoted == "direct", fallback_paths=promoted == "indirect")
+        assert len(translated.original_fixups) == 2 * len(admitted)
+        for base in BASES:
+            calls = self.verify_at_base(base, source, decoded, output, preferred)
         self.totals.update(images=1, original_fixups=len(translated.original_fixups), local_fixups=len(translated.fixups))
         self.digest.update(bytes.fromhex(image_hash))
         self.witnesses.setdefault(f"{binary.hex()}_{len(admitted)}", dict(source=decoded, calls=calls, targets=sorted(preferred),

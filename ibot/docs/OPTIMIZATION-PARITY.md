@@ -7412,11 +7412,26 @@ the original base plus the recorded RVA. The replay supplied the source
 symbol and copied the annotation owner into the writer context.
 [Absolute guard relocation receipt](../evidence/intel-1.0.10072.1125/guard-absolute-relocation.json)
 
+## Reconstruction 393 · Default guards execute after runtime relocation
+
+Intel's rewrite retained `NeedOriginalAddress` while adding the source
+offset annotation. The harness now submits the absolute loads to the
+final fixup queue. Its first combined replay had also sent those loads
+to branch relaxation, which triggered Intel's diagnostic.
+
+The native writer produced 60 absolute address relocations, 60 calls
+into the source image, and 120 local branch fixups across 36 translations.
+The runtime relocator applied all three on private buffers. The 216
+execution pairs matched at both load bases, including 120 direct calls
+and 96 indirect fallbacks. The fixture defines the source symbol RVAs
+and the three helper bodies.
+[Default guard execution receipt](../evidence/intel-1.0.10072.1125/default-guard-execution.json)
+
 ## Rebuild order
 
-1. **Execute the complete default guard.** Preserve the original-address
-   annotation through rewriting and apply the absolute and relative
-   records together before executing the direct and fallback paths.
+1. **Execute numeric-target guards.** Follow calls promoted under
+   `icp-for-original-call` when the target retains its sampled address
+   and when the target address moves before reuse.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

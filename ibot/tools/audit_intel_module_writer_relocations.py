@@ -86,9 +86,10 @@ class ModuleRelocationWriter(NativeBranchResolver, NativeBranchLayout, ModuleByt
                 self.machine.mem_write(instruction, bytes(self.machine.mem_read(raw, 32)))
                 assert instruction in codes
                 codes[instruction] = descriptor
-                group.append(instruction)
                 ordered.append(instruction)
-                self.coordinates[instruction] = i, len(group) - 1
+                if fixup.kind != 4:
+                    self.coordinates[instruction] = i, len(group)
+                    group.append(instruction)
             if group:
                 head = self.reserve(NODE_SIZE * (1 + len(group)))
                 put_address_tree(self, head, ((instruction, 0) for instruction in group))
@@ -141,7 +142,8 @@ class ModuleRelocationWriter(NativeBranchResolver, NativeBranchLayout, ModuleByt
                           ((UC_X86_REG_RAX, queue), (UC_X86_REG_RDX, 0), (UC_X86_REG_RBX, FRAME + 0x2A0)))
         finally:
             self.put(CONTROLLER + 0x90, "Q", saved_base)
-        assert len(self.diagnostics) == previous and self.local_resolutions == len(expected) + len(expected_original)
+        relative = len(expected) + sum(row[0] == 1 for row in expected_original)
+        assert len(self.diagnostics) == previous and self.local_resolutions == relative
         actual = tuple(self.data_rows(WRITER + 0xF0))
         original = tuple(self.data_rows(WRITER + 0xD8))
         assert (actual, original) == (expected, expected_original), (actual, original, expected, expected_original)
@@ -200,7 +202,7 @@ def relocation_model(layout, bodies, transfers, optional_alignments, original_ta
                     field, addend, kind = fixup.offset, fixup.addend, 1
                 if target in original_targets:
                     assert kind == 1 and opcode not in branch_kind
-                    original_rows.append((1, 0, 1, original_targets[target], start, start + field, -addend))
+                    original_rows.append((int(fixup.kind != 4), 0, 1, original_targets[target], start, start + field, -addend))
                 else:
                     rows.append((kind, 1, 1, positions[target], start, start + field, -addend))
             replacement.append((opcode, data))
