@@ -1,0 +1,1029 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "components": [
+    "pic-index-execution.json",
+    "pic-load-relocation.json",
+    "pic-table-emission.json"
+  ],
+  "fixtures": [
+    "original-image-based LEA, signed or zero-extending input loads, and native selected index guards",
+    "source base and translated table locations supplied to native writers",
+    "two original bases and two translated text offsets with private execution"
+  ],
+  "comparison": {
+    "totals": {
+      "execution_pairs": 2784,
+      "direct_cases": 2112,
+      "fallback_cases": 672,
+      "translations": 528,
+      "table_entries": 1392,
+      "guard_branches": 1056,
+      "load_fixups": 528,
+      "original_image_references": 528,
+      "widened_source_loads": 176
+    },
+    "witnesses": {
+      "movsxd_69632_3_3": {
+        "source_load": "movsxd",
+        "selected": [
+          0,
+          1,
+          2
+        ],
+        "targets": [
+          64,
+          80,
+          96
+        ],
+        "translated_rva": 69632,
+        "table_offset": 56,
+        "load_fixups": [
+          [
+            4,
+            1,
+            1,
+            56,
+            25,
+            29,
+            0
+          ]
+        ],
+        "table_fixups": [
+          [
+            5,
+            1,
+            1,
+            38,
+            56,
+            56,
+            0
+          ],
+          [
+            5,
+            1,
+            1,
+            44,
+            60,
+            60,
+            0
+          ],
+          [
+            5,
+            1,
+            1,
+            50,
+            64,
+            64,
+            0
+          ]
+        ],
+        "original_base_fixups": [
+          [
+            1,
+            0,
+            1,
+            0,
+            18,
+            21,
+            4
+          ]
+        ]
+      },
+      "movsxd_90112_3_3": {
+        "source_load": "movsxd",
+        "selected": [
+          0,
+          1,
+          2
+        ],
+        "targets": [
+          64,
+          80,
+          96
+        ],
+        "translated_rva": 90112,
+        "table_offset": 56,
+        "load_fixups": [
+          [
+            4,
+            1,
+            1,
+            56,
+            25,
+            29,
+            0
+          ]
+        ],
+        "table_fixups": [
+          [
+            5,
+            1,
+            1,
+            38,
+            56,
+            56,
+            0
+          ],
+          [
+            5,
+            1,
+            1,
+            44,
+            60,
+            60,
+            0
+          ],
+          [
+            5,
+            1,
+            1,
+            50,
+            64,
+            64,
+            0
+          ]
+        ],
+        "original_base_fixups": [
+          [
+            1,
+            0,
+            1,
+            0,
+            18,
+            21,
+            4
+          ]
+        ]
+      },
+      "movsxd_69632_3_2": {
+        "source_load": "movsxd",
+        "selected": [
+          0,
+          1
+        ],
+        "targets": [
+          64,
+          80,
+          96
+        ],
+        "translated_rva": 69632,
+        "table_offset": 50,
+        "load_fixups": [
+          [
+            4,
+            1,
+            1,
+            50,
+            19,
+            23,
+            0
+          ]
+        ],
+        "table_fixups": [
+          [
+            5,
+            1,
+            1,
+            32,
+            50,
+            50,
+            0
+          ],
+          [
+            5,
+            1,
+            1,
+            38,
+            54,
+            54,
+            0
+          ],
+          [
+            5,
+            1,
+            1,
+            44,
+            58,
+            58,
+            0
+          ]
+        ],
+        "original_base_fixups": [
+          [
+            1,
+            0,
+            1,
+            0,
+            12,
+            15,
+            4
+          ]
+        ]
+      },
+      "movsxd_90112_3_2": {
+        "source_load": "movsxd",
+        "selected": [
+          0,
+          1
+        ],
+        "targets": [
+          64,
+          80,
+          96
+        ],
+        "translated_rva": 90112,
+        "table_offset": 50,
+        "load_fixups": [
+          [
+            4,
+            1,
+            1,
+            50,
+            19,
+            23,
+            0
+          ]
+        ],
+        "table_fixups": [
+          [
+            5,
+            1,
+            1,
+            32,
+            50,
+            50,
+            0
+          ],
+          [
+            5,
+            1,
+            1,
+            38,
+            54,
+            54,
+            0
+          ],
+          [
+            5,
+            1,
+            1,
+            44,
+            58,
+            58,
+            0
+          ]
+        ],
+        "original_base_fixups": [
+          [
+            1,
+            0,
+            1,
+            0,
+            12,
+            15,
+            4
+          ]
+        ]
+      },
+      "movsxd_69632_3_1": {
+        "source_load": "movsxd",
+        "selected": [
+          1
+        ],
+        "targets": [
+          96,
+          64,
+          96
+        ],
+        "translated_rva": 69632,
+        "table_offset": 38,
+        "load_fixups": [
+          [
+            4,
+            1,
+            1,
+            38,
+            13,
+            17,
+            0
+          ]
+        ],
+        "table_fixups": [
+          [
+            5,
+            1,
+            1,
+            26,
+            38,
+            38,
+            0
+          ],
+          [
+            5,
+            1,
+            1,
+            32,
+            42,
+            42,
+            0
+          ],
+          [
+            5,
+            1,
+            1,
+            26,
+            46,
+            46,
+            0
+          ]
+        ],
+        "original_base_fixups": [
+          [
+            1,
+            0,
+            1,
+            0,
+            6,
+            9,
+            4
+          ]
+        ]
+      },
+      "movsxd_90112_3_1": {
+        "source_load": "movsxd",
+        "selected": [
+          1
+        ],
+        "targets": [
+          96,
+          64,
+          96
+        ],
+        "translated_rva": 90112,
+        "table_offset": 38,
+        "load_fixups": [
+          [
+            4,
+            1,
+            1,
+            38,
+            13,
+            17,
+            0
+          ]
+        ],
+        "table_fixups": [
+          [
+            5,
+            1,
+            1,
+            26,
+            38,
+            38,
+            0
+          ],
+          [
+            5,
+            1,
+            1,
+            32,
+            42,
+            42,
+            0
+          ],
+          [
+            5,
+            1,
+            1,
+            26,
+            46,
+            46,
+            0
+          ]
+        ],
+        "original_base_fixups": [
+          [
+            1,
+            0,
+            1,
+            0,
+            6,
+            9,
+            4
+          ]
+        ]
+      },
+      "movsxd_69632_2_2": {
+        "source_load": "movsxd",
+        "selected": [
+          0,
+          1
+        ],
+        "targets": [
+          64,
+          80
+        ],
+        "translated_rva": 69632,
+        "table_offset": 44,
+        "load_fixups": [
+          [
+            4,
+            1,
+            1,
+            44,
+            19,
+            23,
+            0
+          ]
+        ],
+        "table_fixups": [
+          [
+            5,
+            1,
+            1,
+            32,
+            44,
+            44,
+            0
+          ],
+          [
+            5,
+            1,
+            1,
+            38,
+            48,
+            48,
+            0
+          ]
+        ],
+        "original_base_fixups": [
+          [
+            1,
+            0,
+            1,
+            0,
+            12,
+            15,
+            4
+          ]
+        ]
+      },
+      "movsxd_90112_2_2": {
+        "source_load": "movsxd",
+        "selected": [
+          0,
+          1
+        ],
+        "targets": [
+          64,
+          80
+        ],
+        "translated_rva": 90112,
+        "table_offset": 44,
+        "load_fixups": [
+          [
+            4,
+            1,
+            1,
+            44,
+            19,
+            23,
+            0
+          ]
+        ],
+        "table_fixups": [
+          [
+            5,
+            1,
+            1,
+            32,
+            44,
+            44,
+            0
+          ],
+          [
+            5,
+            1,
+            1,
+            38,
+            48,
+            48,
+            0
+          ]
+        ],
+        "original_base_fixups": [
+          [
+            1,
+            0,
+            1,
+            0,
+            12,
+            15,
+            4
+          ]
+        ]
+      },
+      "mov_69632_3_3": {
+        "source_load": "mov",
+        "selected": [
+          0,
+          1,
+          2
+        ],
+        "targets": [
+          64,
+          80,
+          96
+        ],
+        "translated_rva": 69632,
+        "table_offset": 56,
+        "load_fixups": [
+          [
+            4,
+            1,
+            1,
+            56,
+            25,
+            29,
+            0
+          ]
+        ],
+        "table_fixups": [
+          [
+            5,
+            1,
+            1,
+            38,
+            56,
+            56,
+            0
+          ],
+          [
+            5,
+            1,
+            1,
+            44,
+            60,
+            60,
+            0
+          ],
+          [
+            5,
+            1,
+            1,
+            50,
+            64,
+            64,
+            0
+          ]
+        ],
+        "original_base_fixups": [
+          [
+            1,
+            0,
+            1,
+            0,
+            18,
+            21,
+            4
+          ]
+        ]
+      },
+      "mov_90112_3_3": {
+        "source_load": "mov",
+        "selected": [
+          0,
+          1,
+          2
+        ],
+        "targets": [
+          64,
+          80,
+          96
+        ],
+        "translated_rva": 90112,
+        "table_offset": 56,
+        "load_fixups": [
+          [
+            4,
+            1,
+            1,
+            56,
+            25,
+            29,
+            0
+          ]
+        ],
+        "table_fixups": [
+          [
+            5,
+            1,
+            1,
+            38,
+            56,
+            56,
+            0
+          ],
+          [
+            5,
+            1,
+            1,
+            44,
+            60,
+            60,
+            0
+          ],
+          [
+            5,
+            1,
+            1,
+            50,
+            64,
+            64,
+            0
+          ]
+        ],
+        "original_base_fixups": [
+          [
+            1,
+            0,
+            1,
+            0,
+            18,
+            21,
+            4
+          ]
+        ]
+      },
+      "mov_69632_3_2": {
+        "source_load": "mov",
+        "selected": [
+          0,
+          1
+        ],
+        "targets": [
+          64,
+          80,
+          96
+        ],
+        "translated_rva": 69632,
+        "table_offset": 50,
+        "load_fixups": [
+          [
+            4,
+            1,
+            1,
+            50,
+            19,
+            23,
+            0
+          ]
+        ],
+        "table_fixups": [
+          [
+            5,
+            1,
+            1,
+            32,
+            50,
+            50,
+            0
+          ],
+          [
+            5,
+            1,
+            1,
+            38,
+            54,
+            54,
+            0
+          ],
+          [
+            5,
+            1,
+            1,
+            44,
+            58,
+            58,
+            0
+          ]
+        ],
+        "original_base_fixups": [
+          [
+            1,
+            0,
+            1,
+            0,
+            12,
+            15,
+            4
+          ]
+        ]
+      },
+      "mov_90112_3_2": {
+        "source_load": "mov",
+        "selected": [
+          0,
+          1
+        ],
+        "targets": [
+          64,
+          80,
+          96
+        ],
+        "translated_rva": 90112,
+        "table_offset": 50,
+        "load_fixups": [
+          [
+            4,
+            1,
+            1,
+            50,
+            19,
+            23,
+            0
+          ]
+        ],
+        "table_fixups": [
+          [
+            5,
+            1,
+            1,
+            32,
+            50,
+            50,
+            0
+          ],
+          [
+            5,
+            1,
+            1,
+            38,
+            54,
+            54,
+            0
+          ],
+          [
+            5,
+            1,
+            1,
+            44,
+            58,
+            58,
+            0
+          ]
+        ],
+        "original_base_fixups": [
+          [
+            1,
+            0,
+            1,
+            0,
+            12,
+            15,
+            4
+          ]
+        ]
+      },
+      "mov_69632_3_1": {
+        "source_load": "mov",
+        "selected": [
+          1
+        ],
+        "targets": [
+          96,
+          64,
+          96
+        ],
+        "translated_rva": 69632,
+        "table_offset": 38,
+        "load_fixups": [
+          [
+            4,
+            1,
+            1,
+            38,
+            13,
+            17,
+            0
+          ]
+        ],
+        "table_fixups": [
+          [
+            5,
+            1,
+            1,
+            26,
+            38,
+            38,
+            0
+          ],
+          [
+            5,
+            1,
+            1,
+            32,
+            42,
+            42,
+            0
+          ],
+          [
+            5,
+            1,
+            1,
+            26,
+            46,
+            46,
+            0
+          ]
+        ],
+        "original_base_fixups": [
+          [
+            1,
+            0,
+            1,
+            0,
+            6,
+            9,
+            4
+          ]
+        ]
+      },
+      "mov_90112_3_1": {
+        "source_load": "mov",
+        "selected": [
+          1
+        ],
+        "targets": [
+          96,
+          64,
+          96
+        ],
+        "translated_rva": 90112,
+        "table_offset": 38,
+        "load_fixups": [
+          [
+            4,
+            1,
+            1,
+            38,
+            13,
+            17,
+            0
+          ]
+        ],
+        "table_fixups": [
+          [
+            5,
+            1,
+            1,
+            26,
+            38,
+            38,
+            0
+          ],
+          [
+            5,
+            1,
+            1,
+            32,
+            42,
+            42,
+            0
+          ],
+          [
+            5,
+            1,
+            1,
+            26,
+            46,
+            46,
+            0
+          ]
+        ],
+        "original_base_fixups": [
+          [
+            1,
+            0,
+            1,
+            0,
+            6,
+            9,
+            4
+          ]
+        ]
+      },
+      "mov_69632_2_2": {
+        "source_load": "mov",
+        "selected": [
+          0,
+          1
+        ],
+        "targets": [
+          64,
+          80
+        ],
+        "translated_rva": 69632,
+        "table_offset": 44,
+        "load_fixups": [
+          [
+            4,
+            1,
+            1,
+            44,
+            19,
+            23,
+            0
+          ]
+        ],
+        "table_fixups": [
+          [
+            5,
+            1,
+            1,
+            32,
+            44,
+            44,
+            0
+          ],
+          [
+            5,
+            1,
+            1,
+            38,
+            48,
+            48,
+            0
+          ]
+        ],
+        "original_base_fixups": [
+          [
+            1,
+            0,
+            1,
+            0,
+            12,
+            15,
+            4
+          ]
+        ]
+      },
+      "mov_90112_2_2": {
+        "source_load": "mov",
+        "selected": [
+          0,
+          1
+        ],
+        "targets": [
+          64,
+          80
+        ],
+        "translated_rva": 90112,
+        "table_offset": 44,
+        "load_fixups": [
+          [
+            4,
+            1,
+            1,
+            44,
+            19,
+            23,
+            0
+          ]
+        ],
+        "table_fixups": [
+          [
+            5,
+            1,
+            1,
+            32,
+            44,
+            44,
+            0
+          ],
+          [
+            5,
+            1,
+            1,
+            38,
+            48,
+            48,
+            0
+          ]
+        ],
+        "original_base_fixups": [
+          [
+            1,
+            0,
+            1,
+            0,
+            12,
+            15,
+            4
+          ]
+        ]
+      }
+    },
+    "result_sha256": "23ea549c1b1fdf7eb9a069ec1c21b5a2f6ee49f85da101294fefec7a2ed991c7"
+  }
+}

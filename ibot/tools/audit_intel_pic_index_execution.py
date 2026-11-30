@@ -75,7 +75,7 @@ class PicIndexExecution:
         self.table_writer, self.runtime = PicDataWriter(image), RuntimeRelocationProbe(image)
         self.totals, self.witnesses, self.digest = Counter(), {}, hashlib.sha256()
 
-    def write(self, builder, guards, fallback, source, selected, targets):
+    def write(self, builder, guards, fallback, source, selected, targets, *, translated_rva=STATIC_RVA, image_base_anchor=False):
         writer = self.writer
         cases = tuple(dict.fromkeys(targets))
         fragments = {FUNCTION: (0,) * (len(guards) + len(cases) + 2)}
@@ -88,7 +88,8 @@ class PicIndexExecution:
         fallback_key = layout[len(guards)]
         case_blocks = dict(zip(cases, layout[len(guards) + 1:-1], strict=True))
         table_key = layout[-1]
-        bodies, transfers, relative = {}, {}, {}
+        bodies, transfers, relative, originals = {}, {}, {}, {}
+        indexed_load = None
         case_by_symbol = {group.symbol: case for group, case in selected}
         for block, instructions in zip((*guard_blocks, fallback_key), (*guards, fallback), strict=True):
             body = []
@@ -99,8 +100,16 @@ class PicIndexExecution:
                 code, fixup = self.encoder.encode()
                 assert code
                 if fixup:
-                    if name == "LEA64r":
+                    if name == "MOVSX64rm32":
+                        assert image_base_anchor and fixup.kind == 0x84
+                        indexed_load = operands, code, fixup, sum(len(prior) for _, prior in body)
+                        body.append((opcode, code))
+                        continue
+                    elif name == "LEA64r":
                         destination, condition = table_key, None
+                        if image_base_anchor:
+                            destination = BASES[0], 0
+                            originals[destination] = 0
                         relative[block, ordinal] = operands
                     else:
                         assert name == "JCC_1" and operands[0][0] == SYMBOL
@@ -114,9 +123,12 @@ class PicIndexExecution:
             assert source[offset] == 0xB8 and source[offset + 5] == 0xC3
             bodies[key] = 1, ((self.opcodes["MOV32ri"], source[offset:offset + 5]), (self.opcodes["RET64"], b"\xc3"))
         bodies[table_key] = 1, ((self.opcodes["NOOP"], bytes(4 * len(targets))),)
-        result = writer.write_with_fixups(layout, fragments, bodies, transfers, translated_rva=STATIC_RVA, relative_operands=relative)
-        assert not result.original_fixups and len(result.fixups) == len(guards) + 1
-        return result, result.positions[fallback_key], result.positions[table_key], {i: result.positions[k] for i, k in case_blocks.items()}
+        result = writer.write_with_fixups(layout, fragments, bodies, transfers, original_targets=originals,
+                                          translated_rva=translated_rva, relative_operands=relative)
+        assert len(result.original_fixups) == int(image_base_anchor) and len(result.fixups) == len(guards) + int(not image_base_anchor)
+        assert bool(indexed_load) == image_base_anchor
+        destinations = {i: result.positions[k] for i, k in case_blocks.items()}
+        return result, result.positions[fallback_key], result.positions[table_key], destinations, indexed_load
 
     def replay(self, builder, built, fallback, original, index, targets, selected):
         load, jump = fallback[1], fallback[-1]
@@ -125,7 +137,7 @@ class PicIndexExecution:
         text, table = original
         guards = tuple(code for _, code in built[:-1])
         chosen = tuple((row, targets[row.indices[0]]) for row in selected)
-        image, fallback_offset, table_offset, destinations = self.write(builder, guards, fallback, text, chosen, targets)
+        image, fallback_offset, table_offset, destinations, _ = self.write(builder, guards, fallback, text, chosen, targets)
         entries = tuple((LAYOUT_BASE + destinations[case], LAYOUT_BASE + table_offset) for case in targets)
         assert len(targets) == len(table) // 4 or len(targets) == 2
         staged, values, table_fixups = self.table_writer.emit_pic(entries, table_offset, 0x100)

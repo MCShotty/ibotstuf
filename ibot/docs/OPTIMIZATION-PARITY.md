@@ -7610,11 +7610,27 @@ and recorded its unsigned low word. The runtime rejected all 72
 such records at the tested base separations.
 [Displaced PIC load relocation receipt](../evidence/intel-1.0.10072.1125/pic-load-relocation.json)
 
+## Reconstruction 406 · Image-base-relative PIC switch execution
+
+The native writer and runtime relocator kept the LEA pointed at the
+original image base. Runtime kind 4 moved the indexed load to the
+translated table, and kind 5 made each entry resolve to its translated
+case. The fixture supplies the placed labels for the original base,
+table and cases.
+
+All 2,784 original and translated execution pairs agreed across 528
+translations at two original bases and two translated offsets. The
+2,112 guard hits skipped the fetch sequence. The 672 fallback cases
+used the relocated table. In 176 translations the native front end
+widened a source `MOV32` to a signed load. The runs checked return
+values, stack and nonvolatile registers.
+[Image-base-relative PIC execution receipt](../evidence/intel-1.0.10072.1125/pic-image-base-execution.json)
+
 ## Rebuild order
 
-1. **Execute image-base-relative PIC switches.** Combine the original
-   LEA base with the indexed load and table entry fixups. Compare the
-   emitted guards and the fallback on both load and placement changes.
+1. **Execute target-address PIC switch guards.** Follow the fetch that
+   produces the jump address through address materialization, guard
+   branches and the original indirect fallback.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
