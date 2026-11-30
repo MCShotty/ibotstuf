@@ -128,7 +128,8 @@ class SplitMeasurementProbe(FragmentEmissionProbe, ColdSplitProbe):
         table, = self.get(analysis, "Q")
         target, = struct.unpack("<Q", read_rva(image, table + 0x48, 8))
         self.put(table + 0x48, "Q", target - image.OPTIONAL_HEADER.ImageBase)
-        self.machine.mem_map(0x2204000, 0x1000, UC_PROT_READ | UC_PROT_WRITE)
+        if not any(start <= 0x2204000 <= end for start, end, _ in self.machine.mem_regions()):
+            self.machine.mem_map(0x2204000, 0x1000, UC_PROT_READ | UC_PROT_WRITE)
 
     def measure(self, uc, address, size, data):
         assert uc.reg_read(UC_X86_REG_RCX) == CONTEXT and uc.reg_read(UC_X86_REG_R8) == FUNCTION

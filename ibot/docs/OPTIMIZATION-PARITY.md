@@ -8311,6 +8311,30 @@ writers updated the block objects produced by the original CFG builder.
 The numbers describe these stages before later flow repair or layout.
 [Secondary entry profile receipt](../evidence/intel-1.0.10072.1125/secondary-entry-profiles.json)
 
+## Reconstruction 449 · Branch counts and entry points after CFG normalization
+
+Given the raw writer's two slots for a branch to the next instruction,
+the ordinary normalizer removed the jump and merged `(34, 3)` and
+`(0, 0)` into `(34, 0)`. It also reset an unknown miss count to zero.
+The destination still listed the source twice in its predecessor vector.
+A second normalization left that state intact. With Intel's type-nine
+dynamic-branch annotation on the jump, each pass counted the duplicate
+and retained the jump and both slots. Branches with distinct destinations
+kept their counts and misses.
+
+Removing the only NOP in a block preserved the empty block and its entry
+ordinal when an external reference had registered that offset. With only
+a local label, Intel retired the block and forwarded its incoming edge.
+A profile record arriving at the same offset did not give it entry status.
+
+The replay ran normalization twice on each of 104 graphs. It verified
+18 ordinary merges, 18 preserved dynamic pairs and 36 distinct pairs.
+Of 16 NOP removals, eight retained an empty secondary entry and eight
+retired the block. The native CFG builder, raw profile writers and
+normalizer shared the same block objects. The replay invokes these
+workers separately and omits intervening profile finalization.
+[Secondary entry normalization receipt](../evidence/intel-1.0.10072.1125/secondary-entry-normalization.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured

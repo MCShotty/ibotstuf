@@ -51,8 +51,8 @@ RANGES = {
 }
 METHODS = (*ALIGN_METHODS, (VTABLE, 0x68, 0x39A110), (VTABLE, 0x478, 0x39E120))
 ARENA = 0x5720000
-PRIMARY, NEW_SYMBOLS, KEY, BLOCK_VECTOR, BLOCK_INDEX, BLOCK_SYMBOLS, RESULT = (
-    ARENA + offset for offset in (0, 0x100, 0x300, 0xD00, 0xD80, 0xE00, 0xF40)
+PRIMARY, NEW_SYMBOLS, KEY, BLOCK_INDEX, BLOCK_SYMBOLS, RESULT = (
+    ARENA + offset for offset in (0, 0x100, 0x300, 0xD80, 0xE00, 0xF40)
 )
 BODIES = (bytes.fromhex("48 89 c8 48 89 d0 48 89 c1 c3"), bytes.fromhex("48 89 c8 90 48 89 d0 48 89 c1 c3"))
 
@@ -159,7 +159,7 @@ class SecondaryBlockProbe(ReferenceQueueProbe):
         cfi = self.reserve(0x28)
         self.put(owner + 0x388, "2Q", cfi, 0)
         put_address_tree(self, cfi, ())
-        self.put(owner + 0x3E0, "Q2I", BLOCK_VECTOR, 0, 4)
+        self.put(owner + 0x3E0, "Q2I", owner + 0x3F0, 0, 0)
         self.put(owner + 0x420, "Q2I", BLOCK_INDEX, 0, 4)
         self.put(owner + 0x2A8, "Q3I", BLOCK_SYMBOLS, 0, 0, 16)
         self.put(BLOCK_SYMBOLS, "32Q", *((EMPTY, 0) * 16))
@@ -173,7 +173,8 @@ class SecondaryBlockProbe(ReferenceQueueProbe):
         assert self.machine.reg_read(x86.UC_X86_REG_RIP) == PARTITIONED
         heads = sorted(labels)
         assert self.get(owner + 0x3E8, "I") == self.get(owner + 0x428, "I") == self.get(owner + 0x2B0, "I") == (len(heads),)
-        blocks = self.get(BLOCK_VECTOR, f"{len(heads)}Q")
+        storage, = self.get(owner + 0x3E0, "Q")
+        blocks = self.get(storage, f"{len(heads)}Q")
         slots = dict(self.get(BLOCK_SYMBOLS + 16 * index, "2Q") for index in range(16))
         output = []
         for i, (head, block) in enumerate(zip(heads, blocks, strict=True)):
