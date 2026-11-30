@@ -7675,11 +7675,28 @@ including 64 repeated entries and 128 negative words. The runtime
 replayed those fixups at two bases for 1,024 matching writes.
 [PIC table lowering receipt](../evidence/intel-1.0.10072.1125/pic-table-lowering.json)
 
+## Reconstruction 410 · Eight-byte table items and module output
+
+The absolute table path lowers to opcode `0x4d74` and stages an
+eight-byte slot with fixup `0x527`. The append worker copies the
+placeholder into the module buffer before resolution. All 288
+late writes reached the per-instruction buffers. The copied slots
+stayed zero through the observed writer span.
+
+With the relocation flag clear, the writer logged a diagnostic and
+emitted 144 kind-zero rows in the layout vector. The native relocator
+rejected that vector in all 192 replays that supplied it, in both
+runtime and static modes. Setting the flag suppressed those rows and
+the relocator left the copied placeholders intact. The fixture supplies
+placed case symbols and exercises both membership outcomes in the
+writer's symbol map.
+[Absolute table output receipt](../evidence/intel-1.0.10072.1125/absolute-table-output.json)
+
 ## Rebuild order
 
-1. **Recover absolute table output.** Trace the native eight-byte data
-   form through address binding and final emission. Check where its
-   placed addresses enter the module output.
+1. **Compose the native PIC table lowerer with guard execution.** Use
+   the bound table and native alignment during translated switch
+   execution. Check both index and target-address promotion paths.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

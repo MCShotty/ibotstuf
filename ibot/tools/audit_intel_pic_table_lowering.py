@@ -62,8 +62,8 @@ class NativePicTableLowerer(PicDataWriter):
         assert self.locked and uc.reg_read(x86.UC_X86_REG_RCX) == BINARY_CONTEXT + 0x328
         self.locked = False
 
-    def lower_table(self, labels, placed_cases, bias, prefix, capacity, asm_flag):
-        assert prefix % 8 == 0
+    def lower_table(self, labels, placed_cases, bias, prefix, capacity, asm_flag, *, pic=True, layout_base=LAYOUT_BASE):
+        assert prefix % 8 == 0 and (pic or not bias)
         padding = (FunctionData(2, 0, LABELS, (0x9090909090909090,) * (prefix // 8)),) if prefix else ()
         self.put(FRAME + 0x3B8, "Q", FUNCTION - 0x28)
         self.lower(padding, capacity=len(padding) + bool(capacity), first_block=0, asm_flag=asm_flag)
@@ -75,13 +75,13 @@ class NativePicTableLowerer(PicDataWriter):
         self.put(anchor + 0x18, "Q", ORIGINAL_BASE)
         self.put(table + 0x58, "q", bias)
         self.put(table + 0x68, "Q", anchor if bias else 0)
-        self.put(table + 0x80, "B", 1)
+        self.put(table + 0x80, "B", int(pic))
         target_symbols = {}
         for source_label, offset in zip(labels, placed_cases, strict=True):
             if source_label not in target_symbols:
                 target_symbols[source_label] = self.reserve(0x30)
-                self.put(target_symbols[source_label] + 0x18, "Q", LAYOUT_BASE + offset)
-            assert self.get(target_symbols[source_label] + 0x18, "Q") == (LAYOUT_BASE + offset,)
+                self.put(target_symbols[source_label] + 0x18, "Q", layout_base + offset)
+            assert self.get(target_symbols[source_label] + 0x18, "Q") == (layout_base + offset,)
         targets = tuple(target_symbols[label] for label in labels)
         positions = self.reserve(8 * len(targets))
         self.put(positions, f"{len(targets)}Q", *targets)
@@ -119,9 +119,10 @@ class NativePicTableLowerer(PicDataWriter):
         begin, end, limit = self.get(block, "3Q")
         assert end == begin + 32 * len(targets) <= limit
         instructions = tuple(range(begin, end, 32))
+        expected_opcode = PIC_OPCODE if pic else 0x4D74
         for instruction, target in zip(instructions, targets, strict=True):
             opcode, flags, location, operand, count, capacity = self.get(instruction, "2I2Q2I")
-            assert (opcode, flags, location) == (PIC_OPCODE, 0, 0) and count == 2 <= capacity
+            assert (opcode, flags, location) == (expected_opcode, 0, 0) and count == 2 <= capacity
             for i, symbol in enumerate((target, anchor if bias else section_label)):
                 kind, pointer = self.get(operand + 16 * i, "B7xQ")
                 assert kind == SYMBOL and EXPRESSIONS <= pointer < EXPRESSIONS + 0x1000

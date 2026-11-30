@@ -14,7 +14,7 @@ from unicorn.x86_const import UC_X86_REG_R13, UC_X86_REG_R15, UC_X86_REG_RAX, UC
 from ibot.reference.translation_metadata import apply_runtime_relocations
 from .audit_intel_function_data import CONTROLLER, DATA_BLOCKS, FUNCTION, LABELS, META_HEAD, METADATA, FunctionData
 from .audit_intel_function_data_emission import (
-    APPEND, APPENDED, BY_INSTRUCTION, EXTRA_LABELS, LAYOUT_BASE, PREPARE, PREPARED, RESOLVE, RESOLVED, WRITER,
+    APPEND, APPENDED, BY_INSTRUCTION, EXTRA_LABELS, LAYOUT_BASE, PREPARE, PREPARED, RELOCATION_FLAG, RESOLVE, RESOLVED, WRITER,
     FunctionDataEmissionProbe,
 )
 from .audit_intel_icp_index_vector import SYMBOL
@@ -78,11 +78,20 @@ class PicDataWriter(FunctionDataEmissionProbe):
         return self.emit_pic_block(block, instructions, prefix, capacity)
 
     def emit_pic_block(self, block, instructions, prefix, capacity, *, leading_block=None):
+        data, fields = self.resolve_table_block(block, instructions, prefix, capacity, 4, PIC_FIXUP, leading_block=leading_block)
+        assert not self.diagnostics and not self.data_rows(WRITER + 0xD8), (
+            tuple(map(hex, self.diagnostics)), self.data_rows(WRITER + 0xD8), len(instructions), prefix,
+        )
+        values = tuple(self.get(field, "i")[0] for field in fields)
+        return data, values, tuple(self.data_rows(WRITER + 0xF0))
+
+    def resolve_table_block(self, block, instructions, prefix, capacity, width, fixup_kind, *, leading_block=None,
+                            layout_base=LAYOUT_BASE, relocation_flag=0):
         num_entries = len(instructions)
         self.put(FUNCTION + 0x2B, "B", 1)
         self.machine.mem_write(WRITER, bytes(0x1A0))
         self.put(CONTROLLER + 0x90, "Q", ORIGINAL_BASE)
-        self.put(CONTROLLER + 0x2B0, "2Q", LAYOUT_BASE, LAYOUT_BASE)
+        self.put(CONTROLLER + 0x2B0, "2Q", layout_base, layout_base)
         self.put(CONTROLLER + 0x300, "3Q", 0, 0, 0)
         for slot, head in ((0x248, EXTRA_LABELS), (0x358, BY_INSTRUCTION)):
             self.put(CONTROLLER + slot, "2Q", head, 0)
@@ -93,7 +102,7 @@ class PicDataWriter(FunctionDataEmissionProbe):
         self.diagnostics = []
         self.run_span(PREPARE, PREPARED, ((UC_X86_REG_RDI, begin), (UC_X86_REG_R13, FRAME + 0x2A0)))
         descriptor = self.read_tree(META_HEAD)[block]
-        assert self.get(descriptor + 0x10, "Q") == (4 * num_entries,)
+        assert self.get(descriptor + 0x10, "Q") == (width * num_entries,)
         pending = self.read_tree(BY_INSTRUCTION)
         assert self.pointers(CONTROLLER + 0x300) == instructions
         supplied_bytes = prefix if leading_block is None else 0
@@ -108,23 +117,21 @@ class PicDataWriter(FunctionDataEmissionProbe):
         self.put(FRAME + 0x230, "Q", block)
         self.run_span(APPEND, APPENDED, ((UC_X86_REG_R13, prefix), (UC_X86_REG_R15, 0)))
         storage, end, _ = self.get(WRITER + 0x20, "3Q")
-        assert end - storage == prefix + 4 * num_entries
+        assert end - storage == prefix + width * num_entries
         data = bytes(self.machine.mem_read(storage, end - storage))
-        assert data == b"\x90" * prefix + bytes(4 * num_entries)
+        assert data == b"\x90" * prefix + bytes(width * num_entries)
 
         fields = []
         for i, instruction in enumerate(instructions):
-            fixup, count, _, site, width = self.get(pending[instruction], "QII2Q")
-            assert (count, width) == (1, 4)
-            assert self.get(fixup, "2QI") == (instruction, LAYOUT_BASE + prefix + 4 * i, PIC_FIXUP)
+            fixup, count, _, site, size = self.get(pending[instruction], "QII2Q")
+            assert (count, size) == (1, width)
+            assert self.get(fixup, "2QI") == (instruction, layout_base + prefix + width * i, fixup_kind)
             fields.append(site)
         queue, = self.get(CONTROLLER + 0x300, "Q")
+        self.put(RELOCATION_FLAG, "B", relocation_flag)
         self.run_span(RESOLVE, RESOLVED, ((UC_X86_REG_RAX, queue), (UC_X86_REG_RDX, 0), (UC_X86_REG_RBX, FRAME + 0x2A0)))
-        assert not self.diagnostics and not self.data_rows(WRITER + 0xD8), (
-            tuple(map(hex, self.diagnostics)), self.data_rows(WRITER + 0xD8), num_entries, prefix,
-        )
-        values = tuple(self.get(field, "i")[0] for field in fields)
-        return data, values, tuple(self.data_rows(WRITER + 0xF0))
+        assert bytes(self.machine.mem_read(storage, len(data))) == data
+        return data, tuple(fields)
 
 
 def compare(image):
