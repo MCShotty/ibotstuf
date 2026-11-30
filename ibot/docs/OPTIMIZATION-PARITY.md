@@ -8061,6 +8061,19 @@ validation branches. The ownership checks covered 15 replacements of
 an existing object and 360 releases.
 [SEH lifting receipt](../evidence/intel-1.0.10072.1125/seh-lift.json)
 
+## Reconstruction 434 · SEH scope boundary labels
+
+The native SEH binder uses the exact label for the start. For an end
+that falls between decoded instructions, it uses the first instruction
+after that boundary. A scope with a zero landing-pad RVA stores the
+bound end label in its landing-pad slot. An explicit landing-pad RVA
+gets its own label lookup.
+
+The 72 replays checked 264 scopes, including 128 ends advanced to the
+next instruction and 168 inherited landing-pad labels. A control with
+no following instruction reached the native missing-boundary diagnostic.
+[SEH writer binding receipt](../evidence/intel-1.0.10072.1125/seh-writer-binding.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured
