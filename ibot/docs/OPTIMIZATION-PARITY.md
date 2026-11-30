@@ -8360,6 +8360,33 @@ returned graph and checked its instructions, edge weights, block counts,
 source offsets and surviving entry ordinals.
 [Secondary entry finalization receipt](../evidence/intel-1.0.10072.1125/secondary-entry-finalization.json)
 
+## Reconstruction 451 · Original block order, emitted bytes and execution
+
+On the same ten-byte conditional function, the default small-function
+layout worker put the arm with 17 recorded traversals immediately after
+the entry. Intel swapped the two arms and inverted `JNE` to `JE`.
+The arm starting at source offset six moved to output offset two, and the
+other arm moved from two to six. With 73 external entries and fall-through
+inference enabled, the other arm received 56 traversals. The worker
+kept the original order and emitted the original ten bytes.
+
+The duplicate-destination function shrank from six bytes to four when
+the branch disappeared. Its primary entry and the secondary entry at
+source offset two then shared output offset zero. In the NOP example,
+the normalizer removed the instruction, but four-byte alignment on the
+following block caused the writer to emit a one-byte NOP in the same
+position. That function's output bytes matched its input.
+
+Across 216 layouts of three x64 functions, 42 changed block order and
+114 changed the emitted bytes. The original profile, normalization,
+ordering and branch-repair workers shared the same CFG. Separate native
+encoder, displacement and padding replays consumed the result. Source
+and output matched in 1,728 emulated execution comparisons covering both
+values of the zero flag and two register patterns. Half of those checks
+started at registered secondary entries. Both runs matched the native
+branch targets, return address, stack and general-purpose registers.
+[Secondary entry layout and execution receipt](../evidence/intel-1.0.10072.1125/secondary-entry-layout.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured

@@ -25,6 +25,7 @@ from .audit_intel_x86_emission import BACKEND_VTABLE, BACKEND_DATA, SHARED_PAGES
 
 
 BIND, BOUND = 0x157412, 0x157030
+CHECK_QUEUE = 0x157A79
 EVALUATE = 0x30AB30
 RANGES = {
     "bind_branch_fixup_address": (BIND, 0x157441),
@@ -89,7 +90,7 @@ class NativeBranchResolver:
 
 
 class BranchFixupProbe(NativeBranchResolver, BranchLayoutProbe):
-    code_ranges = {**BranchLayoutProbe.code_ranges, **RANGES}
+    code_ranges = {**BranchLayoutProbe.code_ranges, **RANGES, "check_pending_fixup_index": (CHECK_QUEUE, RESOLVE)}
 
     def __init__(self, image):
         super().__init__(image)
@@ -125,13 +126,12 @@ class BranchFixupProbe(NativeBranchResolver, BranchLayoutProbe):
                 pending.append(instruction)
                 locations.append((descriptor, branch, short, start, target_address))
                 relative += field_offset - addend
-        assert pending
-        queue = self.reserve(8 * len(pending))
-        self.put(queue, f"{len(pending)}Q", *pending)
+        queue = self.reserve(8 * len(pending)) if pending else 0
+        if pending:
+            self.put(queue, f"{len(pending)}Q", *pending)
         self.put(CONTROLLER + 0x300, "3Q", queue, queue + 8 * len(pending), queue + 8 * len(pending))
         self.local_resolutions = 0
-        self.run_span(RESOLVE, RESOLVED,
-                      ((UC_X86_REG_RAX, queue), (UC_X86_REG_RDX, 0), (UC_X86_REG_RBX, FRAME + 0x2A0)))
+        self.run_span(CHECK_QUEUE, RESOLVED, ((UC_X86_REG_RDX, 0), (UC_X86_REG_RBX, FRAME + 0x2A0)))
         assert not self.diagnostics and self.local_resolutions == len(pending)
         assert self.data_rows(WRITER + 0xF0) == predicted_rows and not self.data_rows(WRITER + 0xD8)
         fixed = []
