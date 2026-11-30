@@ -8047,6 +8047,20 @@ forms. The fixtures used supplied block and symbol placements and
 covered cold code on either side of the hot code.
 [FH3 split metadata receipt](../evidence/intel-1.0.10072.1125/fh3-split-metadata.json)
 
+## Reconstruction 433 · Windows SEH scope validation and lifting
+
+The GS SEH reader requires a positive scope count and nonempty ranges
+contained within the enclosing runtime function. A filter value of `1`
+requires a nonzero landing-pad RVA. Accepted records stay in source
+order. The loader expands each 16-byte scope to a 48-byte owned record
+and copies the three GS words after the final scope.
+
+The 45 replays checked 369 scope records, including nested and reordered
+ranges. Eight rejected fixtures exercised each of the five native
+validation branches. The ownership checks covered 15 replacements of
+an existing object and 360 releases.
+[SEH lifting receipt](../evidence/intel-1.0.10072.1125/seh-lift.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured
