@@ -7989,6 +7989,20 @@ The 128 replays matched 17,728 output bytes, 1,344 relocation positions,
 two buffers. The fixtures supply the hot and cold block placements.
 [FH4 split metadata receipt](../evidence/intel-1.0.10072.1125/fh4-split-metadata.json)
 
+## Reconstruction 429 · FH3 admission and metadata ownership
+
+Intel's `CXXFH3` selects the GS path when the low 29 bits of the magic
+word equal `0x19930522`. The native loader preserves the entire header
+word, reads fixed-width unwind, try, and handler records, and keeps IP
+rows in the half-open runtime-function range in source order. Duplicate
+IP entries and zero action RVAs survive lifting.
+
+The 192 ordinary and GS lifetimes checked 480 unwind actions, 384
+handler records, 256 retained IP rows and 640 filtered rows. Native
+cleanup released all 1,600 allocations. Eight mismatched magic values
+took the rejection branch before the supplied enclosing reader ran.
+[FH3 lifting receipt](../evidence/intel-1.0.10072.1125/fh3-lift.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured
