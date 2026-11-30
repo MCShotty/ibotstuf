@@ -7849,6 +7849,21 @@ still reached the writer. Both drivers rejected all 40 layouts that
 retained an absolute table.
 [Absolute owner handoff receipt](../evidence/intel-1.0.10072.1125/absolute-owner-handoff.json)
 
+## Reconstruction 421 · FH4 header and split-function map admission
+
+The original `EH::CXXFH4` methods validate and expand the source header.
+The first byte controls the optional compressed BBT and catch-frame
+fields and the unwind and try-map RVAs. Intel's length and shift tables
+decode unsigned integers from one through five bytes. For a separated
+function, the reader selects the first run of metadata with a matching
+function RVA, including when the split map repeats the key.
+
+Across 340 accepted headers the methods selected the expected IP-to-state
+map and expanded the optional fields. Sixteen rejection cases reached
+all twelve header or extent assertions. The tested map extents must be
+strictly below the image size. These replays end before entry lifting.
+[FH4 header receipt](../evidence/intel-1.0.10072.1125/fh4-header.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured
