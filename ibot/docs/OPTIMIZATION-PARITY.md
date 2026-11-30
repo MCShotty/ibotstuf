@@ -8272,6 +8272,24 @@ two x64 instruction sequences, temporary symbol identities and source-offset
 annotations. This replay ends before the builder adds successor edges.
 [Secondary entry block receipt](../evidence/intel-1.0.10072.1125/secondary-entry-blocks.json)
 
+## Reconstruction 447 · Complete initial graphs for secondary entries
+
+Intel's CFG builder adds recorded taken edges first, then inferred
+fall-through edges. A conditional branch to the very next instruction
+produced two successor slots pointing to the same block. A branch over a
+secondary entry left that entry in the layout with zero local predecessors
+and a valid external entry ordinal. Both behaviors matter when attaching
+branch counts to the graph.
+
+The original builder returned success on all 50 runs across five x64
+functions. All 40 taken edges and 82 fall-through edges agreed with an
+independent disassembly, including backward branches. The replay verified
+both directions of every edge, all 152 block extents and layout positions,
+and all 60 secondary entry ordinals after Intel released the decoded
+instruction tree. It supplies branch records from native decoding and
+uses one fragment with empty exception and unwind data.
+[Secondary entry CFG receipt](../evidence/intel-1.0.10072.1125/secondary-entry-cfg.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured

@@ -14,7 +14,7 @@ from unicorn import x86_const as x86
 
 from .audit_intel_function_data import FunctionDataProbe
 from .audit_intel_icp_block_materialization import RANGES as BLOCK_RANGES
-from .audit_intel_icp_index_vector import CONTEXT, IMMEDIATE, MARKER
+from .audit_intel_icp_index_vector import ASM_INFO, CONTEXT, EXPRESSION_HELPER, EXPRESSIONS, IMMEDIATE, MARKER, SYMBOL
 from .audit_intel_icp_jump_validation import BC, ENTRY_SP, RAW, RETURN, TABLE
 from .audit_intel_icp_method_pairing import put_address_tree
 from .audit_intel_icp_source_rewrite import RANGES as ANNOTATION_RANGES
@@ -51,8 +51,8 @@ RANGES = {
 }
 METHODS = (*ALIGN_METHODS, (VTABLE, 0x68, 0x39A110), (VTABLE, 0x478, 0x39E120))
 ARENA = 0x5720000
-PRIMARY, NEW_SYMBOLS, KEY, INSTRUCTIONS, OPERANDS, CFI, BLOCK_VECTOR, BLOCK_INDEX, BLOCK_SYMBOLS, RESULT = (
-    ARENA + offset for offset in (0, 0x100, 0x300, 0x400, 0x800, 0xC00, 0xD00, 0xD80, 0xE00, 0xF40)
+PRIMARY, NEW_SYMBOLS, KEY, BLOCK_VECTOR, BLOCK_INDEX, BLOCK_SYMBOLS, RESULT = (
+    ARENA + offset for offset in (0, 0x100, 0x300, 0xD00, 0xD80, 0xE00, 0xF40)
 )
 BODIES = (bytes.fromhex("48 89 c8 48 89 d0 48 89 c1 c3"), bytes.fromhex("48 89 c8 90 48 89 d0 48 89 c1 c3"))
 
@@ -123,29 +123,42 @@ class SecondaryBlockProbe(ReferenceQueueProbe):
         assert self.get(owner + 0xE8, "I") == (len(set(requested)),)
         return owner, labels
 
-    def prepare_rows(self, decoder, registers, owner, start, body):
+    def prepare_rows(self, decoder, registers, owner, start, body, *, branch_labels=None):
         decoder.load(bytes(self.machine.mem_read(RAW + start - TABLE, len(body))))
+        if branch_labels is not None:
+            self.put(CONTEXT + 0xB8, "Q", ASM_INFO)
+            self.put(CONTEXT + 0xE8, "2Q", EXPRESSIONS, EXPRESSIONS + 0x800)
+            self.put(CONTEXT + 0x138, "Q", 0)
         rows, offset = {}, 0
         while offset < len(body):
             status, decoded = decoder.decode(offset, len(body) - offset, start)
             assert status == 0 and decoded.address == start + offset
             row = lift_instruction(decoded, registers)
-            operands = (*row.operands, (MARKER, 0), (IMMEDIATE, (6 << 56) | offset))
+            operands = row.operands
+            if branch_labels is not None and decoded.kind in (2, 3):
+                symbol = branch_labels[decoded.target - start]
+                expression = self.invoke(EXPRESSION_HELPER, symbol, 0, CONTEXT)
+                assert self.get(expression + 0x10, "Q") == (symbol,) and operands[0] == (SYMBOL, decoded.target)
+                operands = ((SYMBOL, expression), *operands[1:])
+            operands = (*operands, (MARKER, 0), (IMMEDIATE, (6 << 56) | offset))
             rows[offset] = (row.opcode, 0, row.location, operands)
             offset += decoded.size
         assert offset == len(body)
-        fields = put_address_tree(self, INSTRUCTIONS, ((key, 0) for key in rows), stride=0x60)
-        for index, (key, (name, flags, location, operands)) in enumerate(rows.items()):
-            self.put_instruction(fields[key], OPERANDS + 0x60 * index, self.opcodes[name], flags, location, operands)
-        self.put(owner + 0x2F0, "2Q", INSTRUCTIONS, len(rows))
+        head, *nodes = (self.reserve(0x48) for _ in range(len(rows) + 1))
+        fields = put_address_tree(self, head, ((key, 0) for key in rows), stride=0x50)
+        assert nodes == [field - 0x28 for field in fields.values()]
+        for key, (name, flags, location, operands) in rows.items():
+            self.put_instruction(fields[key], self.reserve(16 * len(operands)), self.opcodes[name], flags, location, operands)
+        self.put(owner + 0x2F0, "2Q", head, len(rows))
         return rows
 
     def partition(self, owner, labels, rows, preserve):
         self.put(owner + 0x2B, "B", 1)
         self.put(owner + 0xF8, "B", 1)
         self.put(BC + 0x3E8, "Q", BUILDER)
-        self.put(owner + 0x388, "Q", CFI)
-        put_address_tree(self, CFI, ())
+        cfi = self.reserve(0x28)
+        self.put(owner + 0x388, "2Q", cfi, 0)
+        put_address_tree(self, cfi, ())
         self.put(owner + 0x3E0, "Q2I", BLOCK_VECTOR, 0, 4)
         self.put(owner + 0x420, "Q2I", BLOCK_INDEX, 0, 4)
         self.put(owner + 0x2A8, "Q3I", BLOCK_SYMBOLS, 0, 0, 16)
