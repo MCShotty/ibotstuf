@@ -27,6 +27,7 @@ from .audit_intel_runtime_relocations import RuntimeRelocationProbe
 
 PIC_OPCODE, PIC_FIXUP = 0x4D73, 0x526
 INIT_OPCODES = (0x152665, 0x15267D)
+QUEUE_TEST = (0x1579E6, 0x157A01)
 ORIGINAL_BASE = LAYOUT_BASE - 0x2000
 RANGES = {
     "set_jump_table_data_opcodes": INIT_OPCODES,
@@ -51,7 +52,7 @@ def observe(path, image):
 
 
 class PicDataWriter(FunctionDataEmissionProbe):
-    code_ranges = {**FunctionDataEmissionProbe.code_ranges, **RANGES}
+    code_ranges = {**FunctionDataEmissionProbe.code_ranges, **RANGES, "skip_empty_fixup_vector": QUEUE_TEST}
 
     def load_items(self, entries):
         self.put(FRAME + 0x3B8, "Q", FUNCTION - 0x28)
@@ -86,7 +87,7 @@ class PicDataWriter(FunctionDataEmissionProbe):
         values = tuple(self.get(field, "i")[0] for field in fields)
         return data, values, tuple(self.data_rows(WRITER + 0xF0))
 
-    def prepare_tables(self, layout_base):
+    def prepare_tables(self, layout_base, *, block_vector=DATA_BLOCKS):
         self.put(FUNCTION + 0x2B, "B", 1)
         self.machine.mem_write(WRITER, bytes(0x1A0))
         self.put(CONTROLLER + 0x90, "Q", ORIGINAL_BASE)
@@ -95,7 +96,7 @@ class PicDataWriter(FunctionDataEmissionProbe):
         for slot, head in ((0x248, EXTRA_LABELS), (0x358, BY_INSTRUCTION)):
             self.put(CONTROLLER + slot, "2Q", head, 0)
             put_address_tree(self, head, ())
-        begin, end, _ = self.get(DATA_BLOCKS, "3Q")
+        begin, end, _ = self.get(block_vector, "3Q")
         self.put(CONTROLLER + 0x228, "2Q", begin, end)
         self.put(FRAME + 0x290, "2Q", end, METADATA)
         self.diagnostics = []
@@ -103,9 +104,13 @@ class PicDataWriter(FunctionDataEmissionProbe):
         return self.read_tree(META_HEAD), self.read_tree(BY_INSTRUCTION)
 
     def resolve_table_items(self, relocation_flag):
-        queue, = self.get(CONTROLLER + 0x300, "Q")
-        self.put(RELOCATION_FLAG, "B", relocation_flag)
-        self.run_span(RESOLVE, RESOLVED, ((UC_X86_REG_RAX, queue), (UC_X86_REG_RDX, 0), (UC_X86_REG_RBX, FRAME + 0x2A0)))
+        queue, end = self.get(CONTROLLER + 0x300, "2Q")
+        if relocation_flag is not None:
+            self.put(RELOCATION_FLAG, "B", relocation_flag)
+        if queue == end:
+            self.run_span(QUEUE_TEST[0], RESOLVED)
+        else:
+            self.run_span(RESOLVE, RESOLVED, ((UC_X86_REG_RAX, queue), (UC_X86_REG_RDX, 0), (UC_X86_REG_RBX, FRAME + 0x2A0)))
 
     def resolve_table_block(self, block, instructions, prefix, capacity, width, fixup_kind, *, leading_block=None,
                             leading_bytes=None, layout_base=LAYOUT_BASE, relocation_flag=0):

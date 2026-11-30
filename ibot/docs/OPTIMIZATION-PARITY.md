@@ -7796,6 +7796,22 @@ metadata index triggers an assertion. When the fixture lets the handler
 return, the native map inserts index zero for that function.
 [Function table traversal receipt](../evidence/intel-1.0.10072.1125/function-table-walk.json)
 
+## Reconstruction 418 · Owner selection through relocation and output
+
+The native function walk now passes its actual block pointers to the
+writer. The replay initializes relocation state with Intel's initializer
+before resolving the table fixups. Native code skips the resolution loop
+when the pending vector is empty. The harness now includes that guard.
+
+The 64 layouts covered 96 emitted tables and 16 empty table queues.
+With all absolute-table owners excluded, both writers accepted the
+remaining payload. Whenever an absolute table survived, its kind-zero
+rows stopped the normal writer before the thunk call and the static
+writer before the payload copy. All 64 normal rejections retained
+earlier PIC writes in their private buffers. The fixture supplies the
+function states, bound case symbols, and a leading block.
+[Owner-selected table output receipt](../evidence/intel-1.0.10072.1125/function-table-handoff.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured

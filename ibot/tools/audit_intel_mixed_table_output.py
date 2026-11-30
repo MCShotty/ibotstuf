@@ -14,8 +14,8 @@ from unicorn import x86_const as x86
 
 from ibot.reference.translation_metadata import apply_runtime_relocations
 from .audit_intel_block_alignment import DEFAULT_THRESHOLD, NOP_BYTES, NOP_TABLE, OPTIONS_GLOBAL, PAD, PADDED
-from .audit_intel_function_data import CONTROLLER
-from .audit_intel_function_data_emission import APPEND, APPENDED, FIRST_SYMBOL_MAP, POINTER_FIXUP, WRITER
+from .audit_intel_function_data import CONTROLLER, DATA_BLOCKS
+from .audit_intel_function_data_emission import APPEND, APPENDED, FIRST_SYMBOL_MAP, POINTER_FIXUP, RELOCATION_FLAG, WRITER
 from .audit_intel_icp_method_pairing import NODE_SIZE, put_address_tree
 from .audit_intel_icp_profile_attachment import FRAME
 from .audit_intel_optimized_static_execution import BASES
@@ -44,9 +44,13 @@ class MixedTableWriter(NativePicTableLowerer):
 
     def write(self, records, prefix, capacity, flag):
         lowered, leading = self.lower_tables(records, prefix, len(records) if capacity else 0, 0)
+        return self.emit_lowered(tuple(sorted(records)), lowered, leading, prefix, capacity, flag)
+
+    def emit_lowered(self, records, lowered, leading, prefix, capacity, flag, *, block_vector=DATA_BLOCKS):
+        effective_flag = self.get(RELOCATION_FLAG, "B")[0] if flag is None else flag
         original_map, = self.get(CONTROLLER + 0x338, "Q")
         symbols = self.read_tree(original_map)
-        for record, (_, instructions) in zip(sorted(records), lowered, strict=True):
+        for record, (_, instructions) in zip(records, lowered, strict=True):
             if record.pic:
                 continue
             for instruction in instructions:
@@ -58,7 +62,7 @@ class MixedTableWriter(NativePicTableLowerer):
         self.put(CONTROLLER + 0x328, "4Q", FIRST_SYMBOL_MAP, 0, second, len(symbols))
         put_address_tree(self, FIRST_SYMBOL_MAP, ())
         put_address_tree(self, second, symbols.items())
-        descriptors, pending = self.prepare_tables(LAYOUT_BASE)
+        descriptors, pending = self.prepare_tables(LAYOUT_BASE, block_vector=block_vector)
         assert self.pointers(CONTROLLER + 0x300) == tuple(inst for _, group in lowered for inst in group)
 
         storage = self.reserve(capacity) if capacity else 0
@@ -73,7 +77,7 @@ class MixedTableWriter(NativePicTableLowerer):
             assert self.machine.reg_read(x86.UC_X86_REG_R13) == prefix
 
         code, fields, expected_rows, data_offsets = bytearray(b"\x90" * prefix), [], [], []
-        for record, (block, instructions) in zip(sorted(records), lowered, strict=True):
+        for record, (block, instructions) in zip(records, lowered, strict=True):
             width, fixup_kind = (4, PIC_FIXUP) if record.pic else (8, POINTER_FIXUP)
             gap = (-len(code)) % 8
             descriptor = descriptors[block]
@@ -100,7 +104,7 @@ class MixedTableWriter(NativePicTableLowerer):
                     expected_rows.append((5 if record.bias else 6, 1, 1, case, offset, offset, 0 if record.bias else start))
                 else:
                     fields.append((site, "Q", LAYOUT_BASE + case))
-                    if not flag:
+                    if not effective_flag:
                         expected_rows.append((0, 1, 1, case, offset, offset, 0))
         assert not self.diagnostics
         self.resolve_table_items(flag)
