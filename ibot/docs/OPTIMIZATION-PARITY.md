@@ -7881,6 +7881,24 @@ the historical work. Symbol binding and output serialization follow
 this loader.
 [FH4 lifting receipt](../evidence/intel-1.0.10072.1125/fh4-lift.json)
 
+## Reconstruction 423 · FH4 continuation and block-state binding
+
+Intel's `FH4Writer` accumulates source IP deltas and resolves each
+address to a local label. It binds catch continuations to labels and
+registers missing secondary entries in the function and binary context.
+The replay supplies the local labels and names for those data objects.
+
+For block states, the original worker advances through the IP map when
+the block's label matches the current entry. It uses the last state of
+consecutive rows with the same label and carries that state to subsequent
+blocks. It starts at state `-1`. The tests covered duplicate states,
+unmatched labels and different block orders.
+
+The native replays checked 96 IP labels, 180 catch continuation symbols,
+60 new secondary entries and 720 block-state assignments. The lifted
+object's shared reference counts returned to their initial values.
+[FH4 writer binding receipt](../evidence/intel-1.0.10072.1125/fh4-writer-binding.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured
