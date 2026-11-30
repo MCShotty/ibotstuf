@@ -75,7 +75,8 @@ class PicIndexExecution:
         self.table_writer, self.runtime = PicDataWriter(image), RuntimeRelocationProbe(image)
         self.totals, self.witnesses, self.digest = Counter(), {}, hashlib.sha256()
 
-    def write(self, builder, guards, fallback, source, selected, targets, *, translated_rva=STATIC_RVA, image_base_anchor=False):
+    def write(self, builder, guards, fallback, source, selected, targets, *, translated_rva=STATIC_RVA,
+              image_base_anchor=False, address_guard_location=None):
         writer = self.writer
         cases = tuple(dict.fromkeys(targets))
         fragments = {FUNCTION: (0,) * (len(guards) + len(cases) + 2)}
@@ -93,7 +94,7 @@ class PicIndexExecution:
         case_by_symbol = {group.symbol: case for group, case in selected}
         for block, instructions in zip((*guard_blocks, fallback_key), (*guards, fallback), strict=True):
             body = []
-            for ordinal, (name, _, _, raw) in enumerate(instructions):
+            for ordinal, (name, _, location, raw) in enumerate(instructions):
                 operands = raw[:raw.index((MARKER, 0))] if (MARKER, 0) in raw else raw
                 opcode = self.opcodes[name]
                 self.encoder.set_instruction(opcode, tuple((kind, EXPRESSION if kind == SYMBOL else value) for kind, value in operands))
@@ -107,7 +108,11 @@ class PicIndexExecution:
                         continue
                     elif name == "LEA64r":
                         destination, condition = table_key, None
-                        if image_base_anchor:
+                        if location == address_guard_location:
+                            kind, expression_location, symbol = builder.get(operands[4][1], "B7xQQ")
+                            assert operands[4][0] == SYMBOL and (kind, expression_location) == (2, 0)
+                            destination = case_blocks[case_by_symbol[symbol]]
+                        elif image_base_anchor:
                             destination = BASES[0], 0
                             originals[destination] = 0
                         relative[block, ordinal] = operands
@@ -125,7 +130,7 @@ class PicIndexExecution:
         bodies[table_key] = 1, ((self.opcodes["NOOP"], bytes(4 * len(targets))),)
         result = writer.write_with_fixups(layout, fragments, bodies, transfers, original_targets=originals,
                                           translated_rva=translated_rva, relative_operands=relative)
-        assert len(result.original_fixups) == int(image_base_anchor) and len(result.fixups) == len(guards) + int(not image_base_anchor)
+        assert len(result.original_fixups) == int(image_base_anchor) and len(result.fixups) == len(transfers) - len(originals)
         assert bool(indexed_load) == image_base_anchor
         destinations = {i: result.positions[k] for i, k in case_blocks.items()}
         return result, result.positions[fallback_key], result.positions[table_key], destinations, indexed_load

@@ -7626,11 +7626,27 @@ widened a source `MOV32` to a signed load. The runs checked return
 values, stack and nonvolatile registers.
 [Image-base-relative PIC execution receipt](../evidence/intel-1.0.10072.1125/pic-image-base-execution.json)
 
+## Reconstruction 407 · Target-address PIC guards with RIP-relative loads
+
+With target-address mode enabled, Intel kept the table load and
+address calculation ahead of the guards. Each guard loaded one
+translated case address with RIP-relative `LEA`, compared it with
+the computed jump address, and branched on equality. A miss took the
+original register jump. Both entries for a repeated case could reach
+the same guard.
+
+The native scratch selector reused the index in 144 of 384 translations.
+The fixture supplies index liveness and the placed case labels. All
+2,048 execution pairs agreed at two image bases, including 1,856
+guard hits and 192 fallbacks. The replay uses signed loads with zero
+indexed displacement and checks the relocated guard addresses.
+[PIC target-address execution receipt](../evidence/intel-1.0.10072.1125/pic-target-execution.json)
+
 ## Rebuild order
 
-1. **Execute target-address PIC switch guards.** Follow the fetch that
-   produces the jump address through address materialization, guard
-   branches and the original indirect fallback.
+1. **Recover absolute case address emission.** Trace `Mov64ImmToReg`
+   through placement and the late writer. Verify the output for a
+   local translated label and the conditions that produce a diagnostic.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with

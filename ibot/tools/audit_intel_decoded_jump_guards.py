@@ -41,12 +41,14 @@ class DecodedJumpGuards:
         self.cfg, self.heap = JumpCfgProbe(image), IntelHeap(image)
         self.totals, self.witnesses, self.digest = Counter(), {}, hashlib.sha256()
 
-    def build_target_guards(self, transfer, index, selected, relative):
+    def build_target_guards(self, transfer, index, selected, relative, *, scratch=None):
         builder = self.target_builder
         builder.put_instruction(SOURCE, OPERANDS, *transfer)
         source_register = transfer[3][0]
         assert source_register[0] == REGISTER
-        scratch = next(register for register in (index, R10, R11) if register != source_register[1])
+        if scratch is None:
+            scratch = next(register for register in (index, R10, R11) if register != source_register[1])
+        assert scratch and scratch != source_register[1]
         targets = tuple((row.symbol, 0) for row in selected)
         builder.index_lookups = 0
         built = builder.run_targets(targets, (), relative, index_register=scratch)
