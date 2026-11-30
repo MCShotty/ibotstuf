@@ -8198,6 +8198,22 @@ cases kept the original directory. Code placement and the original PE
 sections are supplied by the fixtures.
 [Native exception directory receipt](../evidence/intel-1.0.10072.1125/native-exception-directory.json)
 
+## Reconstruction 443 · Table classification from a data reference
+
+The binary context constructor clears the source relocation flag. The
+x64 data-reference resolver runs the jump-table classifier only when
+that flag is set. It registers a table only when the classifier returns
+the PIC kind and the caller permits registration. A recognized absolute
+table resolves through the ordinary data lookup. That lookup also returns
+the byte offset for references inside the data object.
+
+All 76 replays matched. The classifier recognized eight absolute and
+eight PIC candidates, and the resolver registered four permitted PIC
+tables. The replays use native classification, registration and symbol
+resolution with supplied section data and relocation entries. Normal
+production output for an absolute table still requires a captured case.
+[Reference table resolution receipt](../evidence/intel-1.0.10072.1125/reference-table-resolution.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured
