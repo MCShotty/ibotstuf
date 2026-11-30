@@ -7914,6 +7914,26 @@ byte can skip cloning. The fixtures supply the source descriptor bytes,
 the handler-function entries and the assembler symbol service.
 [FH4 type preparation receipt](../evidence/intel-1.0.10072.1125/fh4-type-data.json)
 
+## Reconstruction 425 · Catch records after symbol placement
+
+The original `FH4Writer` stages each catch with its encoded length and
+the offsets of its 32-bit reference fields. For catches with one or two
+continuations it sets flag `0x08` in the expanded record and emits those
+continuations as image RVAs. The source table retains its original bytes.
+
+Native replay reproduced the historical typed catch byte-for-byte with
+supplied placements. The source header `0x22` becomes `0x2a`, the type
+and handler RVAs are 64 and 27, and both continuation RVAs are 4. An
+exact source-function entry supplies its placed symbol in preference to
+the caller's fallback symbol. When the writer's reference-tracking mode
+is set, the type retains its source RVA and the writer tracks the other
+reference fields for the final copy.
+
+The 160 replays checked 960 catches, 14,560 staged bytes, 2,560 reference
+fields and 480 expanded-header updates across both personality forms and
+all five compressed widths for adjectives and stack slots.
+[FH4 catch emission receipt](../evidence/intel-1.0.10072.1125/fh4-catch-emission.json) · [Historical typed catch](../evidence/historical-chapters/TYPED-FH4-EMISSION-20261030.md)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured

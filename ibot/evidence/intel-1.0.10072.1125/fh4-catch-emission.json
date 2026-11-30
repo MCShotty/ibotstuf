@@ -1,0 +1,350 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "write_fh4_catch_records": {
+      "start_rva": 1201744,
+      "end_rva": 1203570,
+      "sha256": "bc7dde01e7eac85ab125b87779ad6678a06523d6a48045e25f8c1d4a4c78d97f",
+      "instructions": 472
+    },
+    "resolve_fh4_output_rva": {
+      "start_rva": 1169376,
+      "end_rva": 1169813,
+      "sha256": "35568b9c56dcb53be95f949e8526bd5e82cd826e98221304290888aa48482ba2",
+      "instructions": 109
+    },
+    "track_writable_rva_field": {
+      "start_rva": 1172016,
+      "end_rva": 1172519,
+      "sha256": "34169ed24308cf51c57f36e58a3f61f1c18a580283714a11923de6522bc7cea7",
+      "instructions": 146
+    }
+  },
+  "components": [
+    "fh4-type-data.json"
+  ],
+  "fixtures": [
+    "native lifted and bound catches with prepared type records",
+    "supplied symbol placements and exact function entries",
+    "native catch staging rows and writer reference-field collection"
+  ],
+  "comparison": {
+    "totals": {
+      "replays": 160,
+      "catches": 960,
+      "encoded_bytes": 14560,
+      "rva_fields": 2560,
+      "tracked_fields": 960,
+      "normalized_headers": 480
+    },
+    "witnesses": [
+      {
+        "gs": false,
+        "writer_mode": false,
+        "covered": [],
+        "exact_handler": true,
+        "layout": [
+          6442516480,
+          27,
+          [
+            4,
+            4
+          ]
+        ],
+        "optional_value": 0,
+        "records": [
+          {
+            "source_header": 34,
+            "encoded": "2a400000001b0000000400000004000000",
+            "fields": [
+              1,
+              5,
+              9,
+              13
+            ]
+          },
+          {
+            "source_header": 0,
+            "encoded": "001b000000",
+            "fields": [
+              1
+            ]
+          },
+          {
+            "source_header": 31,
+            "encoded": "1f0040010000001b00000004000000",
+            "fields": [
+              2,
+              7,
+              11
+            ]
+          },
+          {
+            "source_header": 7,
+            "encoded": "070040000000001b000000",
+            "fields": [
+              2,
+              7
+            ]
+          },
+          {
+            "source_header": 21,
+            "encoded": "1d00001b00000004000000",
+            "fields": [
+              3,
+              7
+            ]
+          },
+          {
+            "source_header": 35,
+            "encoded": "2b00400100001b0000000400000004000000",
+            "fields": [
+              2,
+              6,
+              10,
+              14
+            ]
+          }
+        ],
+        "tracked_fields": []
+      },
+      {
+        "gs": false,
+        "writer_mode": false,
+        "covered": [],
+        "exact_handler": true,
+        "layout": [
+          6442516480,
+          27,
+          [
+            4,
+            4
+          ]
+        ],
+        "optional_value": 268435456,
+        "records": [
+          {
+            "source_header": 34,
+            "encoded": "2a400000001b0000000400000004000000",
+            "fields": [
+              1,
+              5,
+              9,
+              13
+            ]
+          },
+          {
+            "source_header": 0,
+            "encoded": "001b000000",
+            "fields": [
+              1
+            ]
+          },
+          {
+            "source_header": 31,
+            "encoded": "1f0f00000010400100000f000000101b00000004000000",
+            "fields": [
+              6,
+              15,
+              19
+            ]
+          },
+          {
+            "source_header": 7,
+            "encoded": "070f00000010400000000f000000101b000000",
+            "fields": [
+              6,
+              15
+            ]
+          },
+          {
+            "source_header": 21,
+            "encoded": "1d0f000000100f000000101b00000004000000",
+            "fields": [
+              11,
+              15
+            ]
+          },
+          {
+            "source_header": 35,
+            "encoded": "2b0f00000010400100001b0000000400000004000000",
+            "fields": [
+              6,
+              10,
+              14,
+              18
+            ]
+          }
+        ],
+        "tracked_fields": []
+      },
+      {
+        "gs": false,
+        "writer_mode": true,
+        "covered": [],
+        "exact_handler": true,
+        "layout": [
+          6442516480,
+          27,
+          [
+            4,
+            4
+          ]
+        ],
+        "optional_value": 0,
+        "records": [
+          {
+            "source_header": 34,
+            "encoded": "2a004800001b0000000400000004000000",
+            "fields": [
+              1,
+              5,
+              9,
+              13
+            ]
+          },
+          {
+            "source_header": 0,
+            "encoded": "001b000000",
+            "fields": [
+              1
+            ]
+          },
+          {
+            "source_header": 31,
+            "encoded": "1f0000490000001b00000004000000",
+            "fields": [
+              2,
+              7,
+              11
+            ]
+          },
+          {
+            "source_header": 7,
+            "encoded": "070000480000001b000000",
+            "fields": [
+              2,
+              7
+            ]
+          },
+          {
+            "source_header": 21,
+            "encoded": "1d00001b00000004000000",
+            "fields": [
+              3,
+              7
+            ]
+          },
+          {
+            "source_header": 35,
+            "encoded": "2b00004900001b0000000400000004000000",
+            "fields": [
+              2,
+              6,
+              10,
+              14
+            ]
+          }
+        ],
+        "tracked_fields": [
+          5,
+          9,
+          13,
+          53,
+          111,
+          115,
+          163,
+          211,
+          215,
+          266,
+          270,
+          274
+        ]
+      },
+      {
+        "gs": false,
+        "writer_mode": true,
+        "covered": [],
+        "exact_handler": true,
+        "layout": [
+          6442516480,
+          27,
+          [
+            4,
+            4
+          ]
+        ],
+        "optional_value": 268435456,
+        "records": [
+          {
+            "source_header": 34,
+            "encoded": "2a004800001b0000000400000004000000",
+            "fields": [
+              1,
+              5,
+              9,
+              13
+            ]
+          },
+          {
+            "source_header": 0,
+            "encoded": "001b000000",
+            "fields": [
+              1
+            ]
+          },
+          {
+            "source_header": 31,
+            "encoded": "1f0f00000010004900000f000000101b00000004000000",
+            "fields": [
+              6,
+              15,
+              19
+            ]
+          },
+          {
+            "source_header": 7,
+            "encoded": "070f00000010004800000f000000101b000000",
+            "fields": [
+              6,
+              15
+            ]
+          },
+          {
+            "source_header": 21,
+            "encoded": "1d0f000000100f000000101b00000004000000",
+            "fields": [
+              11,
+              15
+            ]
+          },
+          {
+            "source_header": 35,
+            "encoded": "2b0f00000010004900001b0000000400000004000000",
+            "fields": [
+              6,
+              10,
+              14,
+              18
+            ]
+          }
+        ],
+        "tracked_fields": [
+          5,
+          9,
+          13,
+          53,
+          119,
+          123,
+          171,
+          219,
+          223,
+          270,
+          274,
+          278
+        ]
+      }
+    ],
+    "result_sha256": "9c151d2ded2e915e81a59afd18f9b382ee1008f37786874d349c04b18726e58e"
+  }
+}

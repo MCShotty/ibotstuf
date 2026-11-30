@@ -87,11 +87,12 @@ class FH4TypeProbe(FH4BindingProbe):
         self.symbols.append(symbol)
         vm.reg_write(x86.UC_X86_REG_RAX, symbol)
 
-    def prepare_types(self, data, sources, *, gs, mode, covered, slots):
-        catches = tuple(Catch(0x22, HANDLER, type_rva=rva, continuations=(7, 32)) if rva else Catch(0, HANDLER) for rva in sources)
+    def prepare_types(self, data, catches, *, gs, mode, covered, slots):
+        sources = tuple(catch.type_rva for catch in catches)
+        targets = {target - (FUNCTION if catch.flags & 8 else 0) for catch in catches for target in catch.continuations}
         self.replay(None, ((*STATE, catches),), (), split=False, gs=gs, function=FUNCTION)
         obj, control = self.read(OUT, "2Q")
-        self.seed_associations({7, 32}, FUNCTION, {7, 32})
+        self.seed_associations(targets, FUNCTION, targets)
         self.put(SP, "Q", RETURN)
         assert not self.run(BIND, RETURN, WRITER, OWNER, OUT, 0)
         self.put(WRITER + 0x40, "B", mode)
@@ -154,7 +155,8 @@ def compare(image):
         data = {rva: struct.pack("<2Q", IMAGE + 0x1500, 0x1234) + b"x" * length + b"\0"
                 for rva, length in zip(TYPES, lengths, strict=True)}
         sources = (*order, 0, *order[::-1])
-        records, reused = probe.prepare_types(data, sources, gs=gs, mode=mode, covered=covered, slots=slots)
+        catches = tuple(Catch(0x22, HANDLER, type_rva=rva, continuations=(7, 32)) if rva else Catch(0, HANDLER) for rva in sources)
+        records, reused = probe.prepare_types(data, catches, gs=gs, mode=mode, covered=covered, slots=slots)
         totals.update(cases=1, typed_catches=4, cloned_records=len(records), cache_hits=reused,
                       cloned_bytes=sum(len(record) // 2 for _, record in records))
         witness = dict(name_lengths=lengths, gs=gs, writer_mode=mode, covered=covered, order=order, unwind_slots=slots,
