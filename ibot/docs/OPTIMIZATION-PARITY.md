@@ -7766,11 +7766,26 @@ accepted queues copied the relocated payload. The replay compared the
 private PE bytes and preserved the overlay in both layouts.
 [Mixed table writer handoff receipt](../evidence/intel-1.0.10072.1125/mixed-table-handoff.json)
 
+## Reconstruction 416 · Absolute relocation state initialization
+
+The relocation state starts in the zero-filled portion of `.data`.
+The native initializer clears both the absolute relocation byte and
+its neighbor with one word store. The direct-reference audit in PE
+unwind-described code found five byte checks and that single store.
+Both writer guards and two section-processing gates read the absolute
+relocation byte. A separate allocation gate reads the adjacent byte.
+
+The branch replay covered nine combinations of supplied values and
+confirmed the two bytes control independent decisions. The native
+initializer cleared both after every run. A producer for a nonzero
+absolute relocation byte remains unverified for this Intel build.
+[Absolute relocation state receipt](../evidence/intel-1.0.10072.1125/absolute-relocation-state.json)
+
 ## Rebuild order
 
-1. **Trace the absolute relocation state.** Identify the inputs that
-   reach the alternate flag path in an original translation. Follow
-   the absolute table records through that handoff.
+1. **Verify a production absolute-table handoff.** Locate a captured
+   original translation of a function with an absolute table. Check
+   the writer's relocation state and output against the pinned replays.
 2. **Restore profile and layout.** Keep profile data separate from graph
    edits and preserve unknown counts. Check profile attachment, block and
    function ordering, and actual branch displacements on small cases with
