@@ -60,9 +60,9 @@ def sources(prefix, entry):
     return {CALLEE: CALLEE_BODY, CALLER: prologue + b"\xe8" + struct.pack("<i", disp) + b"\xc3"}, call_at
 
 
-def samples(call_at, entry, variant, external):
+def samples(call_at, entry, variant, external, caller_entries):
     callee, caller = (start - MODULE_BASES[0] for start in (CALLEE, CALLER))
-    rows = [(1, 0, 0x1000, caller, 73, 0), (1, 0, 0x2000, callee, external, 0),
+    rows = [(1, 0, 0x1000, caller, caller_entries, 0), (1, 0, 0x2000, callee, external, 0),
             (0, 0, callee, callee + 6, 17, 3)]
     weights = {"missing": (), "zero": ((0, 0),), "sampled": ((5, 1), (12, 2)), "above_entry": ((85, 1), (12, 2))}[variant]
     rows.extend((0, 0, caller + call_at, callee + entry, n, miss) for n, miss in weights)
@@ -131,18 +131,16 @@ class ModuleProfileProbe(ProfileLayoutProbe):
         self.put(node + 0x18 + 8, "2Q", storage, storage + 0x100)
         assert self.invoke(ALLOCATOR, BUILDER, 0) == node + 0x18
 
-    def build_module(self, decoder, registers, disassembly, bodies, call_at, entry):
+    def build_module(self, decoder, registers, disassembly, bodies, call_at, entry, registered):
         self.prepare_owners(bodies)
         callee = self.functions[CALLEE]
         self.created = []
-        if entry:
-            self.resolve_cross_reference(CALLEE + entry)
-            self.verify_queue((CALLEE + entry,))
-            self.drain()
-            assert self.visits == [(callee, entry)] and not self.warnings and not self.created
-            self.call_symbol = self.labels[callee, entry][1]
-        else:
-            self.call_symbol = self.primary[CALLEE]
+        for off in registered:
+            self.resolve_cross_reference(CALLEE + off)
+        self.verify_queue(tuple(CALLEE + off for off in registered))
+        self.drain()
+        assert self.visits == [(callee, off) for off in registered] and not self.warnings and not self.created
+        self.call_symbol = self.labels[callee, entry][1] if entry else self.primary[CALLEE]
         self.graphs = {}
         for start, body in bodies.items():
             owner, labels = self.functions[start], self.local[start]
@@ -150,13 +148,14 @@ class ModuleProfileProbe(ProfileLayoutProbe):
                                      call_symbols={CALLEE + entry: self.call_symbol}, expression_arena=self.reserve(0x800))
             self.seed_finalizer(owner, labels, rows)
             partition = self.partition(owner, labels, rows, True)
-            requested = (entry,) if entry and start == CALLEE else ()
+            requested = registered if start == CALLEE else ()
             graph, _ = self.finish(owner, body, requested, rows, partition, expected_edges(disassembly, body, start, partition))
             self.graphs[start] = partition, graph
             self.prepare_normalizer(owner)
             self.put(owner + 0x1A8, "Q", U64_MAX)
             self.put(owner + 0x2D0, "Q2I", owner + 0x2E0, 0, 0)
-        assert self.invoke(ORDINAL, callee, self.call_symbol) == int(bool(entry))
+        ordinal = sorted(registered).index(entry) + 1 if entry else 0
+        assert self.invoke(ORDINAL, callee, self.call_symbol) == ordinal
         block, = self.vector(self.owner + 0x3E0)
         begin, end = self.get(block, "2Q")
         calls = [p for p in range(begin, end, 32) if self.instruction(p)[0] == "CALL64pcrel32"]
@@ -184,11 +183,14 @@ class ModuleProfileProbe(ProfileLayoutProbe):
         else:
             self.visited.append((site, None))
 
-    def profile(self, decoder, registers, disassembly, prefix, entry, variant, external, infer):
+    def profile(self, decoder, registers, disassembly, prefix, entry, variant, external, infer, *,
+                caller_entries=73, registered=None):
         bodies, call_at = sources(prefix, entry)
-        self.build_module(decoder, registers, disassembly, bodies, call_at, entry)
+        if registered is None:
+            registered = (entry,) if entry else ()
+        self.build_module(decoder, registers, disassembly, bodies, call_at, entry, registered)
         self.prepare_allocator()
-        records = samples(call_at, entry, variant, external)
+        records = samples(call_at, entry, variant, external, caller_entries)
         extent = CALLER - CALLEE + len(bodies[CALLER])
         engine, self.outgoing, incoming = self.prepare_attachment(CALLEE, extent, records)
         self.configure_finalizer(engine, infer)
@@ -209,7 +211,7 @@ class ModuleProfileProbe(ProfileLayoutProbe):
             assert state["quality_bits"] == 0x3F800000 and state["profile_flags"] == 1 and state["function_count"] == count
             states[start] = state
         assert self.read_count() == expected
-        assert states[CALLER]["block_counts"] == [max(73, expected or 0)] and states[CALLEE]["function_count"] == external + (
+        assert states[CALLER]["block_counts"] == [max(caller_entries, expected or 0)] and states[CALLEE]["function_count"] == external + (
             (expected or 0) if entry == 0 else 0)
         assert states[CALLEE]["blocks"][0]["successors"][0] == (6, 17, 3)
         return bodies, call_at, states, expected

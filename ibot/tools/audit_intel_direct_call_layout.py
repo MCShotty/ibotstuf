@@ -40,6 +40,7 @@ from .audit_intel_x86_shortening import BUILDER, SUBTARGET, map_ranges
 
 class CallLayoutProbe(NativeFunctionOrderPipeline, NativeCallGraphBuilder, ModuleProfileProbe):
     heap_size, max_allocation_size = 0x50000, 0x20000
+    install_encoder = initialize_encoder
     context = BC
     stack_pointer = 0x672F008
 
@@ -48,7 +49,7 @@ class CallLayoutProbe(NativeFunctionOrderPipeline, NativeCallGraphBuilder, Modul
         self.machine.mem_map(self.stack_pointer & -0x10000, 0x10000, UC_PROT_READ | UC_PROT_WRITE)
         self.install_call_graph_builder(image)
         self.install_function_order_pipeline(image)
-        initialize_encoder(self, image)
+        self.install_encoder(image)
         map_ranges(self.machine, image, (*SUPPORT, *CALL_RANGES.values(), *SIZE_RANGES.values(), TRAVERSAL_RANGES["destroy_heap"]), UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
         map_ranges(self.machine, image, ((CALL_PROFILE_NAME, CALL_PROFILE_NAME + 12),), UC_PROT_READ, reuse_pages=True)
         fill = EMISSION_SERVICES["zero"]

@@ -8466,15 +8466,39 @@ written by the nested call. The writer's symbol and block tables were
 reconstructed from the ordering output.
 [Direct-call layout and execution receipt](../evidence/intel-1.0.10072.1125/direct-call-layout.json)
 
+## Reconstruction 455 · Inliner decisions on jointly profiled functions
+
+With the original inliner enabled, a primary call in a block counted 73
+times was inlined with an absent, zero or positive call-site `Count`.
+For 17 sampled calls, Intel's own report recorded 73 from block execution
+and 17 from the instruction. For a missing or explicit zero sample it
+recorded 73 and zero. A block with zero executions kept its call.
+The pass subtracted the block count from the callee function count,
+with a floor of zero.
+
+Registering a secondary entry also prevented inlining a call to the
+**primary** entry of this ten-byte callee. Its candidate summary compared
+the number of secondary entries with zero before measuring instructions.
+For calls to an interior entry, the call visitor also checked the
+nonzero ordinal returned by the native symbol lookup.
+
+The complete original pass visited both functions in 192 runs. It inlined
+24 sites, including four with a missing call count and four with an
+explicit zero. It preserved all 64 primary calls to callees with secondary
+entries and all 96 interior calls. The extra-entry controls registered
+an independent reference to a callee block. Both schedule directions used
+the same original objects from raw-profile attachment through cloning.
+[Direct-call inlining receipt](../evidence/intel-1.0.10072.1125/direct-call-inlining.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured
    original translation of a function with an absolute table. Check
    the writer's relocation state and output against the pinned replays.
-2. **Connect direct-call profiles to inlining.** The original two-function
-   CFGs now reach default HFSort and direct-call emission. Trace the
-   inliner's own decisions on those CFGs for absent, zero and positive
-   site counts, including calls to registered secondary entries.
+2. **Connect the inlined graphs to emission.** The original inliner now
+   consumes both profiled CFGs and distinguishes primary and secondary
+   callees. Carry its cloned blocks through ordering, fixups and the PE
+   writer, alongside controls that retain the call.
    Resume the Windows LBR format comparison from the checkpoint 379 input
    fingerprint when the exact kernel is available.
 3. **Rebuild individual optimizer passes.** Recover enabled-pass order,
