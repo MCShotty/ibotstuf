@@ -61,3 +61,22 @@ def inline_callee_charge(entry_count, returned_block_count):
     if entry_count == UNKNOWN_COUNT:
         return requested, entry_count
     return requested, max(0, entry_count - requested)
+
+
+def remaining_inline_block_profile(entry_count: int, returned_block_count: int, executions: int,
+                                   edges: tuple[tuple[int, int], ...]) -> tuple[int, tuple[tuple[int, int], ...]]:
+    """Scale one original callee block and its (count, miss) edges after an inline."""
+    requested, _ = inline_callee_charge(entry_count, returned_block_count)
+    if not requested or entry_count in (0, UNKNOWN_COUNT):
+        return executions, edges
+    # The DLL converts both operands to binary64 before subtracting and dividing.
+    entry = float(entry_count)
+    fraction = (entry - float(min(requested, entry_count))) / entry
+
+    def scale(count: int) -> int:
+        value = float(count) * fraction
+        # Rounding to 2**64 reaches CVTTSD2SI's indefinite result in this binary.
+        return 1 << 63 if value >= 1 << 64 else int(value)
+
+    return (scale(0 if executions == UNKNOWN_COUNT else executions),
+            tuple((n if n == UNKNOWN_COUNT else scale(n), m if m == UNKNOWN_COUNT else scale(m)) for n, m in edges))

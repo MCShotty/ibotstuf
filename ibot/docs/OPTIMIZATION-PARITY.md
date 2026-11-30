@@ -8517,15 +8517,49 @@ relative dispatcher order. It supplies both retained source extents and
 the writer's symbol tables.
 [Inlined caller emission and execution receipt](../evidence/intel-1.0.10072.1125/inlined-call-emission.json)
 
+## Reconstruction 457 · How inlining changes misprediction optimization
+
+The inliner updates the profile of the original callee as well as the
+clone. With 200,000 callee entries, a 100,000-execution caller and
+10,000 mispredictions, each copy retained 5,000 misses. Both fell below
+Intel's 10,000-miss minimum. Raising the input to 20,001 misses gave
+each copy 10,000 after truncation. Both then passed the profile checks.
+In another case a 200,000-execution caller inlined a callee with 100,000
+entries and 5,000 misses. The clone reached 10,000 and the original
+callee's known counts fell to zero.
+
+Intel built a postdominator tree directly from each function's surviving
+blocks. The original callee had two independent returns, so its branch
+had a virtual exit. Inlining joined both arms at the caller's continuation.
+Of 28 branches that passed the profile checks, 17 reached the selector's
+virtual-exit path and 11 reached its real-join path. The replay observed
+the selector through that decision. Region construction and code generation
+for these same branches remain open.
+
+The branch's two outgoing counts supplied a 32-bit denominator. Intel
+admitted 10,000 misses out of 200,000 traversals at the five-percent
+boundary and declined 10,000 out of 200,001. In a separate profile,
+inferring 200,000 fall-throughs grew the denominator from 100,000 to
+300,000 and changed the decision. An unknown miss count remained unknown
+through scaling and failed the profile checks.
+
+The connected runs covered 44 constructed modules, 88 native postdominator
+trees and 242 visited blocks. The reconstruction also implements the
+residual block and edge calculation. Nine arithmetic controls checked
+unknown values and binary64 rounding against the original routine,
+including a function that retained one entry while its block count
+rounded to zero.
+[Profiled branch and postdominator receipt](../evidence/intel-1.0.10072.1125/profiled-mispredict-branches.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured
    original translation of a function with an absolute table. Check
    the writer's relocation state and output against the pinned replays.
-2. **Trace misprediction optimization between inlining and layout.** The
-   profiled caller and callee now reach emitted code on both inliner
-   outcomes. Apply the native misprediction pass to the same branch and
-   its clone, including hardware-profile thresholds and region selection.
+2. **Carry the selected branch into region construction.** Follow
+   the caller's shared continuation through region membership, instruction
+   legality, conversion and layout on the original inlined blocks. Keep a
+   two-return callee as a control for the virtual-exit path.
    Resume the Windows LBR format comparison from the checkpoint 379 input
    fingerprint when the exact kernel is available.
 3. **Rebuild individual optimizer passes.** Recover enabled-pass order,

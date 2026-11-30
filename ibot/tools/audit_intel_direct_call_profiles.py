@@ -60,10 +60,10 @@ def sources(prefix, entry):
     return {CALLEE: CALLEE_BODY, CALLER: prologue + b"\xe8" + struct.pack("<i", disp) + b"\xc3"}, call_at
 
 
-def samples(call_at, entry, variant, external, caller_entries):
+def samples(call_at, entry, variant, external, caller_entries, taken_profile):
     callee, caller = (start - MODULE_BASES[0] for start in (CALLEE, CALLER))
     rows = [(1, 0, 0x1000, caller, caller_entries, 0), (1, 0, 0x2000, callee, external, 0),
-            (0, 0, callee, callee + 6, 17, 3)]
+            (0, 0, callee, callee + 6, *taken_profile)]
     weights = {"missing": (), "zero": ((0, 0),), "sampled": ((5, 1), (12, 2)), "above_entry": ((85, 1), (12, 2))}[variant]
     rows.extend((0, 0, caller + call_at, callee + entry, n, miss) for n, miss in weights)
     return rows
@@ -184,13 +184,13 @@ class ModuleProfileProbe(ProfileLayoutProbe):
             self.visited.append((site, None))
 
     def profile(self, decoder, registers, disassembly, prefix, entry, variant, external, infer, *,
-                caller_entries=73, registered=None):
+                caller_entries=73, registered=None, taken_profile=(17, 3)):
         bodies, call_at = sources(prefix, entry)
         if registered is None:
             registered = (entry,) if entry else ()
         self.build_module(decoder, registers, disassembly, bodies, call_at, entry, registered)
         self.prepare_allocator()
-        records = samples(call_at, entry, variant, external, caller_entries)
+        records = samples(call_at, entry, variant, external, caller_entries, taken_profile)
         extent = CALLER - CALLEE + len(bodies[CALLER])
         engine, self.outgoing, incoming = self.prepare_attachment(CALLEE, extent, records)
         self.configure_finalizer(engine, infer)
@@ -213,7 +213,7 @@ class ModuleProfileProbe(ProfileLayoutProbe):
         assert self.read_count() == expected
         assert states[CALLER]["block_counts"] == [max(caller_entries, expected or 0)] and states[CALLEE]["function_count"] == external + (
             (expected or 0) if entry == 0 else 0)
-        assert states[CALLEE]["blocks"][0]["successors"][0] == (6, 17, 3)
+        assert states[CALLEE]["blocks"][0]["successors"][0] == (6, *taken_profile)
         return bodies, call_at, states, expected
 
 
