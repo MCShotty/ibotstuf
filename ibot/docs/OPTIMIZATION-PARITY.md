@@ -8214,6 +8214,30 @@ resolution with supplied section data and relocation entries. Normal
 production output for an absolute table still requires a captured case.
 [Reference table resolution receipt](../evidence/intel-1.0.10072.1125/reference-table-resolution.json)
 
+## Reconstruction 444 · Entry points for references into other functions
+
+The native resolver queues references into another function's code. The
+post-decode worker skips zero addresses, references to the same function,
+and addresses outside a known function. For a target inside another
+function it registers a secondary entry at the target offset. References
+to a function's start use the existing entry. The alternate context flag
+allows references from an ignored source to reach these rules.
+
+All 32 replays checked the resolver's 288 queued references, plus 64
+controls. The worker called the secondary-entry routine 120 times and
+created 72 new associations. It warned on 36 references into unrelated
+fragments and retained eligible entries. A second pass through each
+drained queue left its entries intact. The fixtures supply source
+extents and labels. The replay records the warning condition before
+formatting it.
+[Interprocedural reference receipt](../evidence/intel-1.0.10072.1125/interprocedural-references.json)
+
+The matching upstream BOLT resolver names the registration gate
+`IsPCRel`. Its reference worker names the ignored-source override
+`HasBATSection`. These source names identify the corresponding policy
+in the replay. The Intel binary supplies the measured decisions.
+[Upstream data reference resolver](https://github.com/llvm/llvm-project/blob/f7fe6f1a86f3ad5e773a22e301b844ac08938c83/bolt/lib/Core/BinaryContext.cpp#L621-L651) · [Upstream queue policy](https://github.com/llvm/llvm-project/blob/f7fe6f1a86f3ad5e773a22e301b844ac08938c83/bolt/lib/Core/BinaryContext.cpp#L1587-L1611)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured
