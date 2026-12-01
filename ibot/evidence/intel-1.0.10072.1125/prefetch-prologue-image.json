@@ -1,0 +1,3330 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "setting": {
+    "name": "Settings::DoRemovePrefetch",
+    "value": 0,
+    "initialized_rva": 418096,
+    "value_width": 4
+  },
+  "gate": {
+    "start": 1532877,
+    "admitted": 1532897,
+    "skipped": 1533006,
+    "instructions": 4,
+    "slot": 624,
+    "width": 4
+  },
+  "totals": {
+    "images": 24,
+    "functions": 48,
+    "native_prefetch_runs": 18,
+    "modified_blocks": 36,
+    "copied_source_records": 48,
+    "changed_prologue_offsets": 34
+  },
+  "cases": [
+    {
+      "shape": "before",
+      "policy": "default",
+      "allocation": 40,
+      "reversed_layout": false,
+      "source_header": "0109010009420000",
+      "worker_entries": [],
+      "modified_blocks": 0,
+      "consumed": 0,
+      "functions": [
+        {
+          "source": 5369233440,
+          "boundaries": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              14,
+              14
+            ],
+            [
+              19,
+              19
+            ],
+            [
+              23,
+              23
+            ],
+            [
+              24,
+              24
+            ]
+          ],
+          "hints": [
+            [
+              0,
+              0,
+              "PREFETCHT0",
+              24
+            ],
+            [
+              14,
+              14,
+              "PREFETCHT2",
+              40
+            ]
+          ],
+          "remapped_header": "0109010009420000",
+          "source_row": [
+            524320,
+            524344,
+            1048848
+          ],
+          "emitted_row": [
+            1572864,
+            1572888,
+            1572924
+          ],
+          "source_text": "0f184c48184883ec28b8110000000f185c48284883c428c3",
+          "emitted_text": "0f184c48184883ec28b8110000000f185c48284883c428c3"
+        },
+        {
+          "source": 5369233504,
+          "boundaries": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              14,
+              14
+            ],
+            [
+              19,
+              19
+            ],
+            [
+              23,
+              23
+            ],
+            [
+              24,
+              24
+            ]
+          ],
+          "hints": [
+            [
+              0,
+              0,
+              "PREFETCHT0",
+              24
+            ],
+            [
+              14,
+              14,
+              "PREFETCHT2",
+              40
+            ]
+          ],
+          "remapped_header": "0109010009420000",
+          "source_row": [
+            524384,
+            524408,
+            1048864
+          ],
+          "emitted_row": [
+            1572888,
+            1572912,
+            1572944
+          ],
+          "source_text": "0f184c48184883ec28b81d0000000f185c48284883c428c3",
+          "emitted_text": "0f184c48184883ec28b81d0000000f185c48284883c428c3"
+        }
+      ],
+      "file_sha256": "acc90d4adcbf3ed504f0b99acb06255d731f3705a63a42f6ee90a334dd181ff8"
+    },
+    {
+      "shape": "before",
+      "policy": "default",
+      "allocation": 72,
+      "reversed_layout": true,
+      "source_header": "0109010009820000",
+      "worker_entries": [],
+      "modified_blocks": 0,
+      "consumed": 0,
+      "functions": [
+        {
+          "source": 5369233440,
+          "boundaries": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              14,
+              14
+            ],
+            [
+              19,
+              19
+            ],
+            [
+              23,
+              23
+            ],
+            [
+              24,
+              24
+            ]
+          ],
+          "hints": [
+            [
+              0,
+              0,
+              "PREFETCHT0",
+              24
+            ],
+            [
+              14,
+              14,
+              "PREFETCHT2",
+              40
+            ]
+          ],
+          "remapped_header": "0109010009820000",
+          "source_row": [
+            524320,
+            524344,
+            1048848
+          ],
+          "emitted_row": [
+            1572888,
+            1572912,
+            1572924
+          ],
+          "source_text": "0f184c48184883ec48b8110000000f185c48284883c448c3",
+          "emitted_text": "0f184c48184883ec48b8110000000f185c48284883c448c3"
+        },
+        {
+          "source": 5369233504,
+          "boundaries": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              14,
+              14
+            ],
+            [
+              19,
+              19
+            ],
+            [
+              23,
+              23
+            ],
+            [
+              24,
+              24
+            ]
+          ],
+          "hints": [
+            [
+              0,
+              0,
+              "PREFETCHT0",
+              24
+            ],
+            [
+              14,
+              14,
+              "PREFETCHT2",
+              40
+            ]
+          ],
+          "remapped_header": "0109010009820000",
+          "source_row": [
+            524384,
+            524408,
+            1048864
+          ],
+          "emitted_row": [
+            1572864,
+            1572888,
+            1572944
+          ],
+          "source_text": "0f184c48184883ec48b81d0000000f185c48284883c448c3",
+          "emitted_text": "0f184c48184883ec48b81d0000000f185c48284883c448c3"
+        }
+      ],
+      "file_sha256": "737236a6a8c18b48e6a1e56aa1d5ec946e1706035009575d58b13d9823024f9b"
+    },
+    {
+      "shape": "before",
+      "policy": "remove",
+      "allocation": 40,
+      "reversed_layout": false,
+      "source_header": "0109010009420000",
+      "worker_entries": [
+        [
+          5369233440,
+          0,
+          0
+        ],
+        [
+          5369233504,
+          1,
+          0
+        ]
+      ],
+      "modified_blocks": 2,
+      "consumed": 0,
+      "functions": [
+        {
+          "source": 5369233440,
+          "boundaries": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              14,
+              9
+            ],
+            [
+              19,
+              9
+            ],
+            [
+              23,
+              13
+            ],
+            [
+              24,
+              14
+            ]
+          ],
+          "hints": [],
+          "remapped_header": "0104010004420000",
+          "source_row": [
+            524320,
+            524344,
+            1048848
+          ],
+          "emitted_row": [
+            1572864,
+            1572878,
+            1572904
+          ],
+          "source_text": "0f184c48184883ec28b8110000000f185c48284883c428c3",
+          "emitted_text": "4883ec28b8110000004883c428c3"
+        },
+        {
+          "source": 5369233504,
+          "boundaries": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              14,
+              9
+            ],
+            [
+              19,
+              9
+            ],
+            [
+              23,
+              13
+            ],
+            [
+              24,
+              14
+            ]
+          ],
+          "hints": [],
+          "remapped_header": "0104010004420000",
+          "source_row": [
+            524384,
+            524408,
+            1048864
+          ],
+          "emitted_row": [
+            1572878,
+            1572892,
+            1572924
+          ],
+          "source_text": "0f184c48184883ec28b81d0000000f185c48284883c428c3",
+          "emitted_text": "4883ec28b81d0000004883c428c3"
+        }
+      ],
+      "file_sha256": "45986058e0b1354e834b27f01cd77fa7e6e999aa507435fa9dfad1a37fbf6367"
+    },
+    {
+      "shape": "before",
+      "policy": "remove",
+      "allocation": 72,
+      "reversed_layout": true,
+      "source_header": "0109010009820000",
+      "worker_entries": [
+        [
+          5369233440,
+          0,
+          0
+        ],
+        [
+          5369233504,
+          1,
+          0
+        ]
+      ],
+      "modified_blocks": 2,
+      "consumed": 0,
+      "functions": [
+        {
+          "source": 5369233440,
+          "boundaries": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              14,
+              9
+            ],
+            [
+              19,
+              9
+            ],
+            [
+              23,
+              13
+            ],
+            [
+              24,
+              14
+            ]
+          ],
+          "hints": [],
+          "remapped_header": "0104010004820000",
+          "source_row": [
+            524320,
+            524344,
+            1048848
+          ],
+          "emitted_row": [
+            1572878,
+            1572892,
+            1572904
+          ],
+          "source_text": "0f184c48184883ec48b8110000000f185c48284883c448c3",
+          "emitted_text": "4883ec48b8110000004883c448c3"
+        },
+        {
+          "source": 5369233504,
+          "boundaries": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              14,
+              9
+            ],
+            [
+              19,
+              9
+            ],
+            [
+              23,
+              13
+            ],
+            [
+              24,
+              14
+            ]
+          ],
+          "hints": [],
+          "remapped_header": "0104010004820000",
+          "source_row": [
+            524384,
+            524408,
+            1048864
+          ],
+          "emitted_row": [
+            1572864,
+            1572878,
+            1572924
+          ],
+          "source_text": "0f184c48184883ec48b81d0000000f185c48284883c448c3",
+          "emitted_text": "4883ec48b81d0000004883c448c3"
+        }
+      ],
+      "file_sha256": "0b452030d282474f27bf0a0045ec58a435daa50908483ec20830be69096344e8"
+    },
+    {
+      "shape": "before",
+      "policy": "retarget",
+      "allocation": 40,
+      "reversed_layout": false,
+      "source_header": "0109010009420000",
+      "worker_entries": [
+        [
+          5369233440,
+          0,
+          0
+        ],
+        [
+          5369233504,
+          1,
+          2
+        ]
+      ],
+      "modified_blocks": 2,
+      "consumed": 4,
+      "functions": [
+        {
+          "source": 5369233440,
+          "boundaries": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              9,
+              12
+            ],
+            [
+              14,
+              17
+            ],
+            [
+              19,
+              25
+            ],
+            [
+              23,
+              29
+            ],
+            [
+              24,
+              30
+            ]
+          ],
+          "hints": [
+            [
+              0,
+              0,
+              "PREFETCHT0",
+              2048
+            ],
+            [
+              14,
+              17,
+              "PREFETCHT2",
+              2048
+            ]
+          ],
+          "remapped_header": "010c01000c420000",
+          "source_row": [
+            524320,
+            524344,
+            1048848
+          ],
+          "emitted_row": [
+            1572864,
+            1572894,
+            1572936
+          ],
+          "source_text": "0f184c48184883ec28b8110000000f185c48284883c428c3",
+          "emitted_text": "0f188c48000800004883ec28b8110000000f189c48000800004883c428c3"
+        },
+        {
+          "source": 5369233504,
+          "boundaries": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              9,
+              12
+            ],
+            [
+              14,
+              17
+            ],
+            [
+              19,
+              25
+            ],
+            [
+              23,
+              29
+            ],
+            [
+              24,
+              30
+            ]
+          ],
+          "hints": [
+            [
+              0,
+              0,
+              "PREFETCHT0",
+              2048
+            ],
+            [
+              14,
+              17,
+              "PREFETCHT2",
+              2048
+            ]
+          ],
+          "remapped_header": "010c01000c420000",
+          "source_row": [
+            524384,
+            524408,
+            1048864
+          ],
+          "emitted_row": [
+            1572894,
+            1572924,
+            1572956
+          ],
+          "source_text": "0f184c48184883ec28b81d0000000f185c48284883c428c3",
+          "emitted_text": "0f188c48000800004883ec28b81d0000000f189c48000800004883c428c3"
+        }
+      ],
+      "file_sha256": "b1a3312c954430cdff753ce25db05519a78c9fc3a8ea6efeadc7059e31b916a5"
+    },
+    {
+      "shape": "before",
+      "policy": "retarget",
+      "allocation": 72,
+      "reversed_layout": true,
+      "source_header": "0109010009820000",
+      "worker_entries": [
+        [
+          5369233440,
+          0,
+          0
+        ],
+        [
+          5369233504,
+          1,
+          2
+        ]
+      ],
+      "modified_blocks": 2,
+      "consumed": 4,
+      "functions": [
+        {
+          "source": 5369233440,
+          "boundaries": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              9,
+              12
+            ],
+            [
+              14,
+              17
+            ],
+            [
+              19,
+              25
+            ],
+            [
+              23,
+              29
+            ],
+            [
+              24,
+              30
+            ]
+          ],
+          "hints": [
+            [
+              0,
+              0,
+              "PREFETCHT0",
+              2048
+            ],
+            [
+              14,
+              17,
+              "PREFETCHT2",
+              2048
+            ]
+          ],
+          "remapped_header": "010c01000c820000",
+          "source_row": [
+            524320,
+            524344,
+            1048848
+          ],
+          "emitted_row": [
+            1572894,
+            1572924,
+            1572936
+          ],
+          "source_text": "0f184c48184883ec48b8110000000f185c48284883c448c3",
+          "emitted_text": "0f188c48000800004883ec48b8110000000f189c48000800004883c448c3"
+        },
+        {
+          "source": 5369233504,
+          "boundaries": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              9,
+              12
+            ],
+            [
+              14,
+              17
+            ],
+            [
+              19,
+              25
+            ],
+            [
+              23,
+              29
+            ],
+            [
+              24,
+              30
+            ]
+          ],
+          "hints": [
+            [
+              0,
+              0,
+              "PREFETCHT0",
+              2048
+            ],
+            [
+              14,
+              17,
+              "PREFETCHT2",
+              2048
+            ]
+          ],
+          "remapped_header": "010c01000c820000",
+          "source_row": [
+            524384,
+            524408,
+            1048864
+          ],
+          "emitted_row": [
+            1572864,
+            1572894,
+            1572956
+          ],
+          "source_text": "0f184c48184883ec48b81d0000000f185c48284883c448c3",
+          "emitted_text": "0f188c48000800004883ec48b81d0000000f189c48000800004883c448c3"
+        }
+      ],
+      "file_sha256": "a8d80a1066723ae6f41674840830db9a2423deace82b4bbb1234aa6098a4f1d1"
+    },
+    {
+      "shape": "before",
+      "policy": "mixed",
+      "allocation": 40,
+      "reversed_layout": false,
+      "source_header": "0109010009420000",
+      "worker_entries": [
+        [
+          5369233440,
+          0,
+          0
+        ],
+        [
+          5369233504,
+          1,
+          2
+        ]
+      ],
+      "modified_blocks": 2,
+      "consumed": 4,
+      "functions": [
+        {
+          "source": 5369233440,
+          "boundaries": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              9,
+              12
+            ],
+            [
+              14,
+              17
+            ],
+            [
+              19,
+              17
+            ],
+            [
+              23,
+              21
+            ],
+            [
+              24,
+              22
+            ]
+          ],
+          "hints": [
+            [
+              0,
+              0,
+              "PREFETCHT0",
+              2048
+            ]
+          ],
+          "remapped_header": "010c01000c420000",
+          "source_row": [
+            524320,
+            524344,
+            1048848
+          ],
+          "emitted_row": [
+            1572864,
+            1572886,
+            1572920
+          ],
+          "source_text": "0f184c48184883ec28b8110000000f185c48284883c428c3",
+          "emitted_text": "0f188c48000800004883ec28b8110000004883c428c3"
+        },
+        {
+          "source": 5369233504,
+          "boundaries": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              14,
+              9
+            ],
+            [
+              19,
+              14
+            ],
+            [
+              23,
+              18
+            ],
+            [
+              24,
+              19
+            ]
+          ],
+          "hints": [
+            [
+              14,
+              9,
+              "PREFETCHT2",
+              127
+            ]
+          ],
+          "remapped_header": "0104010004420000",
+          "source_row": [
+            524384,
+            524408,
+            1048864
+          ],
+          "emitted_row": [
+            1572886,
+            1572905,
+            1572940
+          ],
+          "source_text": "0f184c48184883ec28b81d0000000f185c48284883c428c3",
+          "emitted_text": "4883ec28b81d0000000f185c487f4883c428c3"
+        }
+      ],
+      "file_sha256": "46c219c007f518cc0c2191c10c20e75072dd561a129346c23ffde1d0f878c5cd"
+    },
+    {
+      "shape": "before",
+      "policy": "mixed",
+      "allocation": 72,
+      "reversed_layout": true,
+      "source_header": "0109010009820000",
+      "worker_entries": [
+        [
+          5369233440,
+          0,
+          0
+        ],
+        [
+          5369233504,
+          1,
+          2
+        ]
+      ],
+      "modified_blocks": 2,
+      "consumed": 4,
+      "functions": [
+        {
+          "source": 5369233440,
+          "boundaries": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              9,
+              12
+            ],
+            [
+              14,
+              17
+            ],
+            [
+              19,
+              17
+            ],
+            [
+              23,
+              21
+            ],
+            [
+              24,
+              22
+            ]
+          ],
+          "hints": [
+            [
+              0,
+              0,
+              "PREFETCHT0",
+              2048
+            ]
+          ],
+          "remapped_header": "010c01000c820000",
+          "source_row": [
+            524320,
+            524344,
+            1048848
+          ],
+          "emitted_row": [
+            1572883,
+            1572905,
+            1572920
+          ],
+          "source_text": "0f184c48184883ec48b8110000000f185c48284883c448c3",
+          "emitted_text": "0f188c48000800004883ec48b8110000004883c448c3"
+        },
+        {
+          "source": 5369233504,
+          "boundaries": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              14,
+              9
+            ],
+            [
+              19,
+              14
+            ],
+            [
+              23,
+              18
+            ],
+            [
+              24,
+              19
+            ]
+          ],
+          "hints": [
+            [
+              14,
+              9,
+              "PREFETCHT2",
+              127
+            ]
+          ],
+          "remapped_header": "0104010004820000",
+          "source_row": [
+            524384,
+            524408,
+            1048864
+          ],
+          "emitted_row": [
+            1572864,
+            1572883,
+            1572940
+          ],
+          "source_text": "0f184c48184883ec48b81d0000000f185c48284883c448c3",
+          "emitted_text": "4883ec48b81d0000000f185c487f4883c448c3"
+        }
+      ],
+      "file_sha256": "3b85296dd4f087581c121094cbc26805fa2ba8dded6f23d38215954ead17d59f"
+    },
+    {
+      "shape": "after",
+      "policy": "default",
+      "allocation": 40,
+      "reversed_layout": false,
+      "source_header": "0109010004420000",
+      "worker_entries": [],
+      "modified_blocks": 0,
+      "consumed": 0,
+      "functions": [
+        {
+          "source": 5369233440,
+          "boundaries": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              14,
+              14
+            ],
+            [
+              19,
+              19
+            ],
+            [
+              23,
+              23
+            ],
+            [
+              24,
+              24
+            ]
+          ],
+          "hints": [
+            [
+              4,
+              4,
+              "PREFETCHT1",
+              32
+            ],
+            [
+              14,
+              14,
+              "PREFETCHT2",
+              40
+            ]
+          ],
+          "remapped_header": "0109010004420000",
+          "source_row": [
+            524320,
+            524344,
+            1048848
+          ],
+          "emitted_row": [
+            1572864,
+            1572888,
+            1572924
+          ],
+          "source_text": "4883ec280f18544820b8110000000f185c48284883c428c3",
+          "emitted_text": "4883ec280f18544820b8110000000f185c48284883c428c3"
+        },
+        {
+          "source": 5369233504,
+          "boundaries": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              14,
+              14
+            ],
+            [
+              19,
+              19
+            ],
+            [
+              23,
+              23
+            ],
+            [
+              24,
+              24
+            ]
+          ],
+          "hints": [
+            [
+              4,
+              4,
+              "PREFETCHT1",
+              32
+            ],
+            [
+              14,
+              14,
+              "PREFETCHT2",
+              40
+            ]
+          ],
+          "remapped_header": "0109010004420000",
+          "source_row": [
+            524384,
+            524408,
+            1048864
+          ],
+          "emitted_row": [
+            1572888,
+            1572912,
+            1572944
+          ],
+          "source_text": "4883ec280f18544820b81d0000000f185c48284883c428c3",
+          "emitted_text": "4883ec280f18544820b81d0000000f185c48284883c428c3"
+        }
+      ],
+      "file_sha256": "86023805f445c6b99d109a35d9fd462e061d61a2680c5b87baaa1aa66ea9d21f"
+    },
+    {
+      "shape": "after",
+      "policy": "default",
+      "allocation": 72,
+      "reversed_layout": true,
+      "source_header": "0109010004820000",
+      "worker_entries": [],
+      "modified_blocks": 0,
+      "consumed": 0,
+      "functions": [
+        {
+          "source": 5369233440,
+          "boundaries": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              14,
+              14
+            ],
+            [
+              19,
+              19
+            ],
+            [
+              23,
+              23
+            ],
+            [
+              24,
+              24
+            ]
+          ],
+          "hints": [
+            [
+              4,
+              4,
+              "PREFETCHT1",
+              32
+            ],
+            [
+              14,
+              14,
+              "PREFETCHT2",
+              40
+            ]
+          ],
+          "remapped_header": "0109010004820000",
+          "source_row": [
+            524320,
+            524344,
+            1048848
+          ],
+          "emitted_row": [
+            1572888,
+            1572912,
+            1572924
+          ],
+          "source_text": "4883ec480f18544820b8110000000f185c48284883c448c3",
+          "emitted_text": "4883ec480f18544820b8110000000f185c48284883c448c3"
+        },
+        {
+          "source": 5369233504,
+          "boundaries": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              14,
+              14
+            ],
+            [
+              19,
+              19
+            ],
+            [
+              23,
+              23
+            ],
+            [
+              24,
+              24
+            ]
+          ],
+          "hints": [
+            [
+              4,
+              4,
+              "PREFETCHT1",
+              32
+            ],
+            [
+              14,
+              14,
+              "PREFETCHT2",
+              40
+            ]
+          ],
+          "remapped_header": "0109010004820000",
+          "source_row": [
+            524384,
+            524408,
+            1048864
+          ],
+          "emitted_row": [
+            1572864,
+            1572888,
+            1572944
+          ],
+          "source_text": "4883ec480f18544820b81d0000000f185c48284883c448c3",
+          "emitted_text": "4883ec480f18544820b81d0000000f185c48284883c448c3"
+        }
+      ],
+      "file_sha256": "8b102dd6da3ffb3b6446044f617e674e842b0ab6198a7394bf724d1948a44a4a"
+    },
+    {
+      "shape": "after",
+      "policy": "remove",
+      "allocation": 40,
+      "reversed_layout": false,
+      "source_header": "0109010004420000",
+      "worker_entries": [
+        [
+          5369233440,
+          0,
+          0
+        ],
+        [
+          5369233504,
+          1,
+          0
+        ]
+      ],
+      "modified_blocks": 2,
+      "consumed": 0,
+      "functions": [
+        {
+          "source": 5369233440,
+          "boundaries": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              14,
+              9
+            ],
+            [
+              19,
+              9
+            ],
+            [
+              23,
+              13
+            ],
+            [
+              24,
+              14
+            ]
+          ],
+          "hints": [],
+          "remapped_header": "0104010004420000",
+          "source_row": [
+            524320,
+            524344,
+            1048848
+          ],
+          "emitted_row": [
+            1572864,
+            1572878,
+            1572904
+          ],
+          "source_text": "4883ec280f18544820b8110000000f185c48284883c428c3",
+          "emitted_text": "4883ec28b8110000004883c428c3"
+        },
+        {
+          "source": 5369233504,
+          "boundaries": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              14,
+              9
+            ],
+            [
+              19,
+              9
+            ],
+            [
+              23,
+              13
+            ],
+            [
+              24,
+              14
+            ]
+          ],
+          "hints": [],
+          "remapped_header": "0104010004420000",
+          "source_row": [
+            524384,
+            524408,
+            1048864
+          ],
+          "emitted_row": [
+            1572878,
+            1572892,
+            1572924
+          ],
+          "source_text": "4883ec280f18544820b81d0000000f185c48284883c428c3",
+          "emitted_text": "4883ec28b81d0000004883c428c3"
+        }
+      ],
+      "file_sha256": "9d54950aae9a4ddec06b1b66206c2aacc985a557e551bb233c9404bf2691d2f2"
+    },
+    {
+      "shape": "after",
+      "policy": "remove",
+      "allocation": 72,
+      "reversed_layout": true,
+      "source_header": "0109010004820000",
+      "worker_entries": [
+        [
+          5369233440,
+          0,
+          0
+        ],
+        [
+          5369233504,
+          1,
+          0
+        ]
+      ],
+      "modified_blocks": 2,
+      "consumed": 0,
+      "functions": [
+        {
+          "source": 5369233440,
+          "boundaries": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              14,
+              9
+            ],
+            [
+              19,
+              9
+            ],
+            [
+              23,
+              13
+            ],
+            [
+              24,
+              14
+            ]
+          ],
+          "hints": [],
+          "remapped_header": "0104010004820000",
+          "source_row": [
+            524320,
+            524344,
+            1048848
+          ],
+          "emitted_row": [
+            1572878,
+            1572892,
+            1572904
+          ],
+          "source_text": "4883ec480f18544820b8110000000f185c48284883c448c3",
+          "emitted_text": "4883ec48b8110000004883c448c3"
+        },
+        {
+          "source": 5369233504,
+          "boundaries": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              14,
+              9
+            ],
+            [
+              19,
+              9
+            ],
+            [
+              23,
+              13
+            ],
+            [
+              24,
+              14
+            ]
+          ],
+          "hints": [],
+          "remapped_header": "0104010004820000",
+          "source_row": [
+            524384,
+            524408,
+            1048864
+          ],
+          "emitted_row": [
+            1572864,
+            1572878,
+            1572924
+          ],
+          "source_text": "4883ec480f18544820b81d0000000f185c48284883c448c3",
+          "emitted_text": "4883ec48b81d0000004883c448c3"
+        }
+      ],
+      "file_sha256": "380540bfc288cff8d0d7afa79a77a5bc5b05474e57d1d78cf7655c7adf09ccc7"
+    },
+    {
+      "shape": "after",
+      "policy": "retarget",
+      "allocation": 40,
+      "reversed_layout": false,
+      "source_header": "0109010004420000",
+      "worker_entries": [
+        [
+          5369233440,
+          0,
+          0
+        ],
+        [
+          5369233504,
+          1,
+          2
+        ]
+      ],
+      "modified_blocks": 2,
+      "consumed": 4,
+      "functions": [
+        {
+          "source": 5369233440,
+          "boundaries": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              9,
+              12
+            ],
+            [
+              14,
+              17
+            ],
+            [
+              19,
+              25
+            ],
+            [
+              23,
+              29
+            ],
+            [
+              24,
+              30
+            ]
+          ],
+          "hints": [
+            [
+              4,
+              4,
+              "PREFETCHT1",
+              2048
+            ],
+            [
+              14,
+              17,
+              "PREFETCHT2",
+              2048
+            ]
+          ],
+          "remapped_header": "010c010004420000",
+          "source_row": [
+            524320,
+            524344,
+            1048848
+          ],
+          "emitted_row": [
+            1572864,
+            1572894,
+            1572936
+          ],
+          "source_text": "4883ec280f18544820b8110000000f185c48284883c428c3",
+          "emitted_text": "4883ec280f18944800080000b8110000000f189c48000800004883c428c3"
+        },
+        {
+          "source": 5369233504,
+          "boundaries": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              9,
+              12
+            ],
+            [
+              14,
+              17
+            ],
+            [
+              19,
+              25
+            ],
+            [
+              23,
+              29
+            ],
+            [
+              24,
+              30
+            ]
+          ],
+          "hints": [
+            [
+              4,
+              4,
+              "PREFETCHT1",
+              2048
+            ],
+            [
+              14,
+              17,
+              "PREFETCHT2",
+              2048
+            ]
+          ],
+          "remapped_header": "010c010004420000",
+          "source_row": [
+            524384,
+            524408,
+            1048864
+          ],
+          "emitted_row": [
+            1572894,
+            1572924,
+            1572956
+          ],
+          "source_text": "4883ec280f18544820b81d0000000f185c48284883c428c3",
+          "emitted_text": "4883ec280f18944800080000b81d0000000f189c48000800004883c428c3"
+        }
+      ],
+      "file_sha256": "d9fbf0b066a1693a0768420a3d8b8fd027680f0347c6934b9649bfb563f38790"
+    },
+    {
+      "shape": "after",
+      "policy": "retarget",
+      "allocation": 72,
+      "reversed_layout": true,
+      "source_header": "0109010004820000",
+      "worker_entries": [
+        [
+          5369233440,
+          0,
+          0
+        ],
+        [
+          5369233504,
+          1,
+          2
+        ]
+      ],
+      "modified_blocks": 2,
+      "consumed": 4,
+      "functions": [
+        {
+          "source": 5369233440,
+          "boundaries": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              9,
+              12
+            ],
+            [
+              14,
+              17
+            ],
+            [
+              19,
+              25
+            ],
+            [
+              23,
+              29
+            ],
+            [
+              24,
+              30
+            ]
+          ],
+          "hints": [
+            [
+              4,
+              4,
+              "PREFETCHT1",
+              2048
+            ],
+            [
+              14,
+              17,
+              "PREFETCHT2",
+              2048
+            ]
+          ],
+          "remapped_header": "010c010004820000",
+          "source_row": [
+            524320,
+            524344,
+            1048848
+          ],
+          "emitted_row": [
+            1572894,
+            1572924,
+            1572936
+          ],
+          "source_text": "4883ec480f18544820b8110000000f185c48284883c448c3",
+          "emitted_text": "4883ec480f18944800080000b8110000000f189c48000800004883c448c3"
+        },
+        {
+          "source": 5369233504,
+          "boundaries": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              9,
+              12
+            ],
+            [
+              14,
+              17
+            ],
+            [
+              19,
+              25
+            ],
+            [
+              23,
+              29
+            ],
+            [
+              24,
+              30
+            ]
+          ],
+          "hints": [
+            [
+              4,
+              4,
+              "PREFETCHT1",
+              2048
+            ],
+            [
+              14,
+              17,
+              "PREFETCHT2",
+              2048
+            ]
+          ],
+          "remapped_header": "010c010004820000",
+          "source_row": [
+            524384,
+            524408,
+            1048864
+          ],
+          "emitted_row": [
+            1572864,
+            1572894,
+            1572956
+          ],
+          "source_text": "4883ec480f18544820b81d0000000f185c48284883c448c3",
+          "emitted_text": "4883ec480f18944800080000b81d0000000f189c48000800004883c448c3"
+        }
+      ],
+      "file_sha256": "e2759e5dcbda730cc429ccc98b6e97b5e1f2f42bd9f52a80196681d43bd308ea"
+    },
+    {
+      "shape": "after",
+      "policy": "mixed",
+      "allocation": 40,
+      "reversed_layout": false,
+      "source_header": "0109010004420000",
+      "worker_entries": [
+        [
+          5369233440,
+          0,
+          0
+        ],
+        [
+          5369233504,
+          1,
+          2
+        ]
+      ],
+      "modified_blocks": 2,
+      "consumed": 4,
+      "functions": [
+        {
+          "source": 5369233440,
+          "boundaries": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              9,
+              12
+            ],
+            [
+              14,
+              17
+            ],
+            [
+              19,
+              17
+            ],
+            [
+              23,
+              21
+            ],
+            [
+              24,
+              22
+            ]
+          ],
+          "hints": [
+            [
+              4,
+              4,
+              "PREFETCHT1",
+              2048
+            ]
+          ],
+          "remapped_header": "010c010004420000",
+          "source_row": [
+            524320,
+            524344,
+            1048848
+          ],
+          "emitted_row": [
+            1572864,
+            1572886,
+            1572920
+          ],
+          "source_text": "4883ec280f18544820b8110000000f185c48284883c428c3",
+          "emitted_text": "4883ec280f18944800080000b8110000004883c428c3"
+        },
+        {
+          "source": 5369233504,
+          "boundaries": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              14,
+              9
+            ],
+            [
+              19,
+              14
+            ],
+            [
+              23,
+              18
+            ],
+            [
+              24,
+              19
+            ]
+          ],
+          "hints": [
+            [
+              14,
+              9,
+              "PREFETCHT2",
+              127
+            ]
+          ],
+          "remapped_header": "0104010004420000",
+          "source_row": [
+            524384,
+            524408,
+            1048864
+          ],
+          "emitted_row": [
+            1572886,
+            1572905,
+            1572940
+          ],
+          "source_text": "4883ec280f18544820b81d0000000f185c48284883c428c3",
+          "emitted_text": "4883ec28b81d0000000f185c487f4883c428c3"
+        }
+      ],
+      "file_sha256": "41f773145172b4454c37d01583f6dc90cf20cee73e2ff9d598752e7e201a6331"
+    },
+    {
+      "shape": "after",
+      "policy": "mixed",
+      "allocation": 72,
+      "reversed_layout": true,
+      "source_header": "0109010004820000",
+      "worker_entries": [
+        [
+          5369233440,
+          0,
+          0
+        ],
+        [
+          5369233504,
+          1,
+          2
+        ]
+      ],
+      "modified_blocks": 2,
+      "consumed": 4,
+      "functions": [
+        {
+          "source": 5369233440,
+          "boundaries": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              9,
+              12
+            ],
+            [
+              14,
+              17
+            ],
+            [
+              19,
+              17
+            ],
+            [
+              23,
+              21
+            ],
+            [
+              24,
+              22
+            ]
+          ],
+          "hints": [
+            [
+              4,
+              4,
+              "PREFETCHT1",
+              2048
+            ]
+          ],
+          "remapped_header": "010c010004820000",
+          "source_row": [
+            524320,
+            524344,
+            1048848
+          ],
+          "emitted_row": [
+            1572883,
+            1572905,
+            1572920
+          ],
+          "source_text": "4883ec480f18544820b8110000000f185c48284883c448c3",
+          "emitted_text": "4883ec480f18944800080000b8110000004883c448c3"
+        },
+        {
+          "source": 5369233504,
+          "boundaries": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              14,
+              9
+            ],
+            [
+              19,
+              14
+            ],
+            [
+              23,
+              18
+            ],
+            [
+              24,
+              19
+            ]
+          ],
+          "hints": [
+            [
+              14,
+              9,
+              "PREFETCHT2",
+              127
+            ]
+          ],
+          "remapped_header": "0104010004820000",
+          "source_row": [
+            524384,
+            524408,
+            1048864
+          ],
+          "emitted_row": [
+            1572864,
+            1572883,
+            1572940
+          ],
+          "source_text": "4883ec480f18544820b81d0000000f185c48284883c448c3",
+          "emitted_text": "4883ec48b81d0000000f185c487f4883c448c3"
+        }
+      ],
+      "file_sha256": "6f40c38b4f39bd63923a984503d66173b299a7a5d2772db2a481234269dc0622"
+    },
+    {
+      "shape": "both",
+      "policy": "default",
+      "allocation": 40,
+      "reversed_layout": false,
+      "source_header": "010e010009420000",
+      "worker_entries": [],
+      "modified_blocks": 0,
+      "consumed": 0,
+      "functions": [
+        {
+          "source": 5369233440,
+          "boundaries": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              14,
+              14
+            ],
+            [
+              19,
+              19
+            ],
+            [
+              24,
+              24
+            ],
+            [
+              28,
+              28
+            ],
+            [
+              29,
+              29
+            ]
+          ],
+          "hints": [
+            [
+              0,
+              0,
+              "PREFETCHT0",
+              24
+            ],
+            [
+              9,
+              9,
+              "PREFETCHT1",
+              32
+            ],
+            [
+              19,
+              19,
+              "PREFETCHT2",
+              40
+            ]
+          ],
+          "remapped_header": "010e010009420000",
+          "source_row": [
+            524320,
+            524349,
+            1048848
+          ],
+          "emitted_row": [
+            1572864,
+            1572893,
+            1572936
+          ],
+          "source_text": "0f184c48184883ec280f18544820b8110000000f185c48284883c428c3",
+          "emitted_text": "0f184c48184883ec280f18544820b8110000000f185c48284883c428c3"
+        },
+        {
+          "source": 5369233504,
+          "boundaries": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              14,
+              14
+            ],
+            [
+              19,
+              19
+            ],
+            [
+              24,
+              24
+            ],
+            [
+              28,
+              28
+            ],
+            [
+              29,
+              29
+            ]
+          ],
+          "hints": [
+            [
+              0,
+              0,
+              "PREFETCHT0",
+              24
+            ],
+            [
+              9,
+              9,
+              "PREFETCHT1",
+              32
+            ],
+            [
+              19,
+              19,
+              "PREFETCHT2",
+              40
+            ]
+          ],
+          "remapped_header": "010e010009420000",
+          "source_row": [
+            524384,
+            524413,
+            1048864
+          ],
+          "emitted_row": [
+            1572893,
+            1572922,
+            1572956
+          ],
+          "source_text": "0f184c48184883ec280f18544820b81d0000000f185c48284883c428c3",
+          "emitted_text": "0f184c48184883ec280f18544820b81d0000000f185c48284883c428c3"
+        }
+      ],
+      "file_sha256": "90ae010cf6d5bfd5e3a3c12fb63239c1c3466c86cd0324bb919a0a46caa968f2"
+    },
+    {
+      "shape": "both",
+      "policy": "default",
+      "allocation": 72,
+      "reversed_layout": true,
+      "source_header": "010e010009820000",
+      "worker_entries": [],
+      "modified_blocks": 0,
+      "consumed": 0,
+      "functions": [
+        {
+          "source": 5369233440,
+          "boundaries": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              14,
+              14
+            ],
+            [
+              19,
+              19
+            ],
+            [
+              24,
+              24
+            ],
+            [
+              28,
+              28
+            ],
+            [
+              29,
+              29
+            ]
+          ],
+          "hints": [
+            [
+              0,
+              0,
+              "PREFETCHT0",
+              24
+            ],
+            [
+              9,
+              9,
+              "PREFETCHT1",
+              32
+            ],
+            [
+              19,
+              19,
+              "PREFETCHT2",
+              40
+            ]
+          ],
+          "remapped_header": "010e010009820000",
+          "source_row": [
+            524320,
+            524349,
+            1048848
+          ],
+          "emitted_row": [
+            1572893,
+            1572922,
+            1572936
+          ],
+          "source_text": "0f184c48184883ec480f18544820b8110000000f185c48284883c448c3",
+          "emitted_text": "0f184c48184883ec480f18544820b8110000000f185c48284883c448c3"
+        },
+        {
+          "source": 5369233504,
+          "boundaries": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              14,
+              14
+            ],
+            [
+              19,
+              19
+            ],
+            [
+              24,
+              24
+            ],
+            [
+              28,
+              28
+            ],
+            [
+              29,
+              29
+            ]
+          ],
+          "hints": [
+            [
+              0,
+              0,
+              "PREFETCHT0",
+              24
+            ],
+            [
+              9,
+              9,
+              "PREFETCHT1",
+              32
+            ],
+            [
+              19,
+              19,
+              "PREFETCHT2",
+              40
+            ]
+          ],
+          "remapped_header": "010e010009820000",
+          "source_row": [
+            524384,
+            524413,
+            1048864
+          ],
+          "emitted_row": [
+            1572864,
+            1572893,
+            1572956
+          ],
+          "source_text": "0f184c48184883ec480f18544820b81d0000000f185c48284883c448c3",
+          "emitted_text": "0f184c48184883ec480f18544820b81d0000000f185c48284883c448c3"
+        }
+      ],
+      "file_sha256": "3967e1d295d217e54377c5a65b948d7ffe25e335cb92fa5b7c47778c462d4500"
+    },
+    {
+      "shape": "both",
+      "policy": "remove",
+      "allocation": 40,
+      "reversed_layout": false,
+      "source_header": "010e010009420000",
+      "worker_entries": [
+        [
+          5369233440,
+          0,
+          0
+        ],
+        [
+          5369233504,
+          1,
+          0
+        ]
+      ],
+      "modified_blocks": 2,
+      "consumed": 0,
+      "functions": [
+        {
+          "source": 5369233440,
+          "boundaries": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              14,
+              4
+            ],
+            [
+              19,
+              9
+            ],
+            [
+              24,
+              9
+            ],
+            [
+              28,
+              13
+            ],
+            [
+              29,
+              14
+            ]
+          ],
+          "hints": [],
+          "remapped_header": "0104010004420000",
+          "source_row": [
+            524320,
+            524349,
+            1048848
+          ],
+          "emitted_row": [
+            1572864,
+            1572878,
+            1572904
+          ],
+          "source_text": "0f184c48184883ec280f18544820b8110000000f185c48284883c428c3",
+          "emitted_text": "4883ec28b8110000004883c428c3"
+        },
+        {
+          "source": 5369233504,
+          "boundaries": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              14,
+              4
+            ],
+            [
+              19,
+              9
+            ],
+            [
+              24,
+              9
+            ],
+            [
+              28,
+              13
+            ],
+            [
+              29,
+              14
+            ]
+          ],
+          "hints": [],
+          "remapped_header": "0104010004420000",
+          "source_row": [
+            524384,
+            524413,
+            1048864
+          ],
+          "emitted_row": [
+            1572878,
+            1572892,
+            1572924
+          ],
+          "source_text": "0f184c48184883ec280f18544820b81d0000000f185c48284883c428c3",
+          "emitted_text": "4883ec28b81d0000004883c428c3"
+        }
+      ],
+      "file_sha256": "a712a886a0ec06a9b5a6612d94a22e53af03d097b07fec9860dc7ce5b934e842"
+    },
+    {
+      "shape": "both",
+      "policy": "remove",
+      "allocation": 72,
+      "reversed_layout": true,
+      "source_header": "010e010009820000",
+      "worker_entries": [
+        [
+          5369233440,
+          0,
+          0
+        ],
+        [
+          5369233504,
+          1,
+          0
+        ]
+      ],
+      "modified_blocks": 2,
+      "consumed": 0,
+      "functions": [
+        {
+          "source": 5369233440,
+          "boundaries": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              14,
+              4
+            ],
+            [
+              19,
+              9
+            ],
+            [
+              24,
+              9
+            ],
+            [
+              28,
+              13
+            ],
+            [
+              29,
+              14
+            ]
+          ],
+          "hints": [],
+          "remapped_header": "0104010004820000",
+          "source_row": [
+            524320,
+            524349,
+            1048848
+          ],
+          "emitted_row": [
+            1572878,
+            1572892,
+            1572904
+          ],
+          "source_text": "0f184c48184883ec480f18544820b8110000000f185c48284883c448c3",
+          "emitted_text": "4883ec48b8110000004883c448c3"
+        },
+        {
+          "source": 5369233504,
+          "boundaries": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              14,
+              4
+            ],
+            [
+              19,
+              9
+            ],
+            [
+              24,
+              9
+            ],
+            [
+              28,
+              13
+            ],
+            [
+              29,
+              14
+            ]
+          ],
+          "hints": [],
+          "remapped_header": "0104010004820000",
+          "source_row": [
+            524384,
+            524413,
+            1048864
+          ],
+          "emitted_row": [
+            1572864,
+            1572878,
+            1572924
+          ],
+          "source_text": "0f184c48184883ec480f18544820b81d0000000f185c48284883c448c3",
+          "emitted_text": "4883ec48b81d0000004883c448c3"
+        }
+      ],
+      "file_sha256": "fc7e9dd31c12153bae68d293d35c0aa39b3b27ace99329ca63b8209fb3a621a2"
+    },
+    {
+      "shape": "both",
+      "policy": "retarget",
+      "allocation": 40,
+      "reversed_layout": false,
+      "source_header": "010e010009420000",
+      "worker_entries": [
+        [
+          5369233440,
+          0,
+          0
+        ],
+        [
+          5369233504,
+          1,
+          3
+        ]
+      ],
+      "modified_blocks": 2,
+      "consumed": 6,
+      "functions": [
+        {
+          "source": 5369233440,
+          "boundaries": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              9,
+              12
+            ],
+            [
+              14,
+              20
+            ],
+            [
+              19,
+              25
+            ],
+            [
+              24,
+              33
+            ],
+            [
+              28,
+              37
+            ],
+            [
+              29,
+              38
+            ]
+          ],
+          "hints": [
+            [
+              0,
+              0,
+              "PREFETCHT0",
+              2048
+            ],
+            [
+              9,
+              12,
+              "PREFETCHT1",
+              2048
+            ],
+            [
+              19,
+              25,
+              "PREFETCHT2",
+              2048
+            ]
+          ],
+          "remapped_header": "011401000c420000",
+          "source_row": [
+            524320,
+            524349,
+            1048848
+          ],
+          "emitted_row": [
+            1572864,
+            1572902,
+            1572952
+          ],
+          "source_text": "0f184c48184883ec280f18544820b8110000000f185c48284883c428c3",
+          "emitted_text": "0f188c48000800004883ec280f18944800080000b8110000000f189c48000800004883c428c3"
+        },
+        {
+          "source": 5369233504,
+          "boundaries": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              9,
+              12
+            ],
+            [
+              14,
+              20
+            ],
+            [
+              19,
+              25
+            ],
+            [
+              24,
+              33
+            ],
+            [
+              28,
+              37
+            ],
+            [
+              29,
+              38
+            ]
+          ],
+          "hints": [
+            [
+              0,
+              0,
+              "PREFETCHT0",
+              2048
+            ],
+            [
+              9,
+              12,
+              "PREFETCHT1",
+              2048
+            ],
+            [
+              19,
+              25,
+              "PREFETCHT2",
+              2048
+            ]
+          ],
+          "remapped_header": "011401000c420000",
+          "source_row": [
+            524384,
+            524413,
+            1048864
+          ],
+          "emitted_row": [
+            1572902,
+            1572940,
+            1572972
+          ],
+          "source_text": "0f184c48184883ec280f18544820b81d0000000f185c48284883c428c3",
+          "emitted_text": "0f188c48000800004883ec280f18944800080000b81d0000000f189c48000800004883c428c3"
+        }
+      ],
+      "file_sha256": "19430fac751c8f390970172b76931c712bcec91fadbe8d7580dedc906fec4e1e"
+    },
+    {
+      "shape": "both",
+      "policy": "retarget",
+      "allocation": 72,
+      "reversed_layout": true,
+      "source_header": "010e010009820000",
+      "worker_entries": [
+        [
+          5369233440,
+          0,
+          0
+        ],
+        [
+          5369233504,
+          1,
+          3
+        ]
+      ],
+      "modified_blocks": 2,
+      "consumed": 6,
+      "functions": [
+        {
+          "source": 5369233440,
+          "boundaries": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              9,
+              12
+            ],
+            [
+              14,
+              20
+            ],
+            [
+              19,
+              25
+            ],
+            [
+              24,
+              33
+            ],
+            [
+              28,
+              37
+            ],
+            [
+              29,
+              38
+            ]
+          ],
+          "hints": [
+            [
+              0,
+              0,
+              "PREFETCHT0",
+              2048
+            ],
+            [
+              9,
+              12,
+              "PREFETCHT1",
+              2048
+            ],
+            [
+              19,
+              25,
+              "PREFETCHT2",
+              2048
+            ]
+          ],
+          "remapped_header": "011401000c820000",
+          "source_row": [
+            524320,
+            524349,
+            1048848
+          ],
+          "emitted_row": [
+            1572902,
+            1572940,
+            1572952
+          ],
+          "source_text": "0f184c48184883ec480f18544820b8110000000f185c48284883c448c3",
+          "emitted_text": "0f188c48000800004883ec480f18944800080000b8110000000f189c48000800004883c448c3"
+        },
+        {
+          "source": 5369233504,
+          "boundaries": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              9,
+              12
+            ],
+            [
+              14,
+              20
+            ],
+            [
+              19,
+              25
+            ],
+            [
+              24,
+              33
+            ],
+            [
+              28,
+              37
+            ],
+            [
+              29,
+              38
+            ]
+          ],
+          "hints": [
+            [
+              0,
+              0,
+              "PREFETCHT0",
+              2048
+            ],
+            [
+              9,
+              12,
+              "PREFETCHT1",
+              2048
+            ],
+            [
+              19,
+              25,
+              "PREFETCHT2",
+              2048
+            ]
+          ],
+          "remapped_header": "011401000c820000",
+          "source_row": [
+            524384,
+            524413,
+            1048864
+          ],
+          "emitted_row": [
+            1572864,
+            1572902,
+            1572972
+          ],
+          "source_text": "0f184c48184883ec480f18544820b81d0000000f185c48284883c448c3",
+          "emitted_text": "0f188c48000800004883ec480f18944800080000b81d0000000f189c48000800004883c448c3"
+        }
+      ],
+      "file_sha256": "68676423161440c05f6181e1b5e3494fe19b20c885f6124db72200e8b4bf11bf"
+    },
+    {
+      "shape": "both",
+      "policy": "mixed",
+      "allocation": 40,
+      "reversed_layout": false,
+      "source_header": "010e010009420000",
+      "worker_entries": [
+        [
+          5369233440,
+          0,
+          0
+        ],
+        [
+          5369233504,
+          1,
+          3
+        ]
+      ],
+      "modified_blocks": 2,
+      "consumed": 4,
+      "functions": [
+        {
+          "source": 5369233440,
+          "boundaries": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              14,
+              17
+            ],
+            [
+              19,
+              22
+            ],
+            [
+              24,
+              22
+            ],
+            [
+              28,
+              26
+            ],
+            [
+              29,
+              27
+            ]
+          ],
+          "hints": [
+            [
+              0,
+              0,
+              "PREFETCHT0",
+              127
+            ],
+            [
+              9,
+              9,
+              "PREFETCHT1",
+              2048
+            ]
+          ],
+          "remapped_header": "0111010009420000",
+          "source_row": [
+            524320,
+            524349,
+            1048848
+          ],
+          "emitted_row": [
+            1572864,
+            1572891,
+            1572928
+          ],
+          "source_text": "0f184c48184883ec280f18544820b8110000000f185c48284883c428c3",
+          "emitted_text": "0f184c487f4883ec280f18944800080000b8110000004883c428c3"
+        },
+        {
+          "source": 5369233504,
+          "boundaries": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              14,
+              14
+            ],
+            [
+              19,
+              19
+            ],
+            [
+              24,
+              19
+            ],
+            [
+              28,
+              23
+            ],
+            [
+              29,
+              24
+            ]
+          ],
+          "hints": [
+            [
+              0,
+              0,
+              "PREFETCHT0",
+              24
+            ],
+            [
+              9,
+              9,
+              "PREFETCHT1",
+              32
+            ]
+          ],
+          "remapped_header": "010e010009420000",
+          "source_row": [
+            524384,
+            524413,
+            1048864
+          ],
+          "emitted_row": [
+            1572891,
+            1572915,
+            1572948
+          ],
+          "source_text": "0f184c48184883ec280f18544820b81d0000000f185c48284883c428c3",
+          "emitted_text": "0f184c48184883ec280f18544820b81d0000004883c428c3"
+        }
+      ],
+      "file_sha256": "f78aefc0302eec438159cd2c124ec13fcc509dba38fb298f66ccda118d1936a8"
+    },
+    {
+      "shape": "both",
+      "policy": "mixed",
+      "allocation": 72,
+      "reversed_layout": true,
+      "source_header": "010e010009820000",
+      "worker_entries": [
+        [
+          5369233440,
+          0,
+          0
+        ],
+        [
+          5369233504,
+          1,
+          3
+        ]
+      ],
+      "modified_blocks": 2,
+      "consumed": 4,
+      "functions": [
+        {
+          "source": 5369233440,
+          "boundaries": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              14,
+              17
+            ],
+            [
+              19,
+              22
+            ],
+            [
+              24,
+              22
+            ],
+            [
+              28,
+              26
+            ],
+            [
+              29,
+              27
+            ]
+          ],
+          "hints": [
+            [
+              0,
+              0,
+              "PREFETCHT0",
+              127
+            ],
+            [
+              9,
+              9,
+              "PREFETCHT1",
+              2048
+            ]
+          ],
+          "remapped_header": "0111010009820000",
+          "source_row": [
+            524320,
+            524349,
+            1048848
+          ],
+          "emitted_row": [
+            1572888,
+            1572915,
+            1572928
+          ],
+          "source_text": "0f184c48184883ec480f18544820b8110000000f185c48284883c448c3",
+          "emitted_text": "0f184c487f4883ec480f18944800080000b8110000004883c448c3"
+        },
+        {
+          "source": 5369233504,
+          "boundaries": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              14,
+              14
+            ],
+            [
+              19,
+              19
+            ],
+            [
+              24,
+              19
+            ],
+            [
+              28,
+              23
+            ],
+            [
+              29,
+              24
+            ]
+          ],
+          "hints": [
+            [
+              0,
+              0,
+              "PREFETCHT0",
+              24
+            ],
+            [
+              9,
+              9,
+              "PREFETCHT1",
+              32
+            ]
+          ],
+          "remapped_header": "010e010009820000",
+          "source_row": [
+            524384,
+            524413,
+            1048864
+          ],
+          "emitted_row": [
+            1572864,
+            1572888,
+            1572948
+          ],
+          "source_text": "0f184c48184883ec480f18544820b81d0000000f185c48284883c448c3",
+          "emitted_text": "0f184c48184883ec480f18544820b81d0000004883c448c3"
+        }
+      ],
+      "file_sha256": "7f95d641aade199b8b95f529b378f91ad9ef36b42ddb5a00650f4b3d6ad61dfa"
+    }
+  ],
+  "fixtures": [
+    "ordinary x64 frames, a single decoded block per function and supplied heat and physical function order",
+    "native prefetch pass on the lifted rows, native encoder, module writer and plain PE metadata writer",
+    "source and emitted code and copied unwind bytes read back from the final PE"
+  ]
+}

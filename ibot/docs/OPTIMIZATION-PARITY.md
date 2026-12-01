@@ -9160,14 +9160,54 @@ caller controls. The eight direct callee controls bypassed both edits
 and preserved the expected state.
 [Host results and restore controls](../evidence/intel-1.0.10072.1125/host-sibling-loop-image.json)
 
+## Reconstruction 477 · Prologue prefetch policy and Windows unwind offsets
+
+Intel’s constructor disables prefetch removal. When enabled, its
+worker applied the ordinary hint policy inside a Windows stack
+prologue. With a leading five-byte hint and a four-byte
+`sub rsp, 40`, removing the hint moved the end of the allocation
+from offset 9 to offset 4. Retargeting the hint to displacement
+2,048 enlarged the hint to eight bytes and moved the allocation end
+to offset 12. A hint after the allocation changed the prologue length
+while leaving the allocation end at offset 4.
+
+Across 24 constructed PEs, the native x86 decoder, prefetch pass,
+encoder, module writer and plain unwind writer produced 48 functions.
+All 48 translated unwind records retained the source bytes. In 34
+functions, the emitted instruction boundaries required a change to
+`SizeOfProlog`, an operation’s `CodeOffset`, or both. The fixtures
+supply a single block per function and both physical function orders.
+The populated mixed policy uses one native cursor across the functions.
+[Native decisions, instruction positions and serialized records](../evidence/intel-1.0.10072.1125/prefetch-prologue-image.json)
+
+Wine 10’s exported `RtlVirtualUnwind` returned the wrong caller state
+in 28 of 528 translated instruction-boundary checks across two image
+bases. At offset 4 after removal of a leading hint, the allocation had
+executed while the copied record still placed it at offset 9. In the
+two-hint removal case, the stale prologue length also covered the
+`ret` at offset 13, after the epilogue had already restored the stack.
+The reference now remaps the prologue size and each operation header
+from the measured instruction ends. The same code and remapped records
+gave the expected caller state in all 528 checks. All 608 source checks
+passed. This comparison ran the Wine API in x64 emulation.
+[Wine results at each mismatched position](../evidence/intel-1.0.10072.1125/wine-prefetch-unwind.json) · [Unwind offset model](../reference/windows_unwind.py)
+
+Three recovered chapters include the original prologue experiment, the
+earlier independent repair and the handler-bearing follow-up. Their
+additions and later edits were recovered from thread history. The
+older build recorded six bad positions for its 40-byte removal cases.
+The current build reproduced those same six across two functions at
+one load base. The packaged DLL and historical DLL have separate hashes.
+[Original experiment](../evidence/historical-chapters/PREFETCH-PROLOGUE-20261108.md) · [Earlier port](../evidence/historical-chapters/PREFETCH-PROLOGUE-PORT-20261108.md) · [Handler cases](../evidence/historical-chapters/PREFETCH-EH-20261108.md)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured
    original translation of a function with an absolute table. Check
    the writer's relocation state and output against the pinned replays.
-2. **Trace optimization inside a Windows prologue.** Follow the optional
-   prefetch pass from decoded source hints through final instructions and
-   compare the unwind offsets with the emitted stack operations.
+2. **Trace automatic vectorizer admission.** Follow one decoded counted
+   loop through induction discovery, helper selection and the production
+   cost checks with vectorization explicitly enabled.
    Verify Windows exception dispatch separately against the recorded
    instruction offsets when a Windows runtime is available.
    Resume the Windows LBR format comparison from the checkpoint 379 input

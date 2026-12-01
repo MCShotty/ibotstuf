@@ -72,6 +72,36 @@
       "original_path": "/workspace/ibot/docs/NORMALIZED-INLINE-STAGES-20261108.md",
       "recorded_text_sha256": "25976f24656e961ee086a668882ed2a9bd25ec9dd2da0f05ae8e1f4104fcb0af",
       "bytes": 5463
+    },
+    "PREFETCH-EH-20261108.md": {
+      "source_turn": "01a1ba82-b82d-75ca-91af-585f63dc69d9",
+      "source_item": "exec-42b47c22-adb5-4a3f-9b28-b125f3c79176",
+      "recorded_edits": [
+        "exec-80db466a-44aa-4e21-9210-44964d6f5271"
+      ],
+      "original_path": "/workspace/ibot/docs/PREFETCH-EH-20261108.md",
+      "recorded_text_sha256": "5cd62cd540e6bb22b2c5e4d95cf9fb22d396c82fa8a6f057f704b09682218d48",
+      "bytes": 4489
+    },
+    "PREFETCH-PROLOGUE-PORT-20261108.md": {
+      "source_turn": "01a1ba04-016c-7207-af9d-6d0b21992c70",
+      "source_item": "exec-baca4dbf-33c1-4830-942e-5a2ef3bd5ad7",
+      "recorded_edits": [
+        "exec-22a19812-22e7-4b06-8f59-30cbf36b2563"
+      ],
+      "original_path": "/workspace/ibot/docs/PREFETCH-PROLOGUE-PORT-20261108.md",
+      "recorded_text_sha256": "e12cb1784150482ba2d9f7f63e4f822ccc73b2277c27f9c11c9ed3e696b38821",
+      "bytes": 5058
+    },
+    "PREFETCH-PROLOGUE-20261108.md": {
+      "source_turn": "01a1b97a-ec97-72a6-81af-601284d9b942",
+      "source_item": "exec-6af29323-a351-4e37-a5eb-ca0669edd26b",
+      "recorded_edits": [
+        "exec-42b47c22-adb5-4a3f-9b28-b125f3c79176"
+      ],
+      "original_path": "/workspace/ibot/docs/PREFETCH-PROLOGUE-20261108.md",
+      "recorded_text_sha256": "ccacbed643525785ea2bfc480ea94c9213d17c785626002f05418d480201da3e",
+      "bytes": 7253
     }
   },
   "checkpoint_364": {
