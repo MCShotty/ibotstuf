@@ -9654,14 +9654,41 @@ original caller hands to later control-flow processing. The later
 treatment of that set is examined separately.
 [Source offsets, original caller paths and per-visit set contents](../evidence/intel-1.0.10072.1125/packaged-unknown-jumps.json)
 
+## Reconstruction 492 · CFG edges from unknown indirect jumps
+
+With Intel's constructor default for `strict`, the control-flow binder
+added **zero edges from the unknown-jump set**, even when it had all
+570 candidate case offsets from the eight referenced tables. The
+disassembler populated the jump set and the original binder consumed
+the same function object. Both routines entered with empty registered
+table lists. The candidate destinations were supplied separately so that
+the test could distinguish the effect of the option from missing data.
+
+With `strict` enabled explicitly, the binder paired each recorded jump
+with every supplied candidate in the same function. It skipped the
+function-end offset. Each pair contains two 32-bit function-relative
+offsets. The order of every pair matched the two nested tree walks.
+
+| Routine | Source jumps | Candidate case offsets | Edges at the default | Edges with `strict` | Edges to another table's cases |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Fill | 8 | 353 | 0 | 2,824 | 1,815 |
+| Copy | 10 | 217 | 0 | 2,170 | 1,024 |
+
+An empty candidate set produced zero new edges under both settings.
+At both source image bases the original method ran from entry to return
+and preserved a preexisting edge. Its default and explicit settings
+describe this binder's treatment of supplied target sets. How the
+separate data-reference path processes the source `LEA` remains open.
+[Input sets, control-flow counts and hashes of the complete ordered edge lists](../evidence/intel-1.0.10072.1125/packaged-unknown-edges.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.
    The packaged memory routines supply real absolute-switch inputs.
-   Trace how control-flow construction consumes the recorded jump
-   offsets and how the separate data-reference path handles each table address.
+   Trace how the separate RIP-relative data-reference path handles each
+   table address and whether it can produce a table registration.
 2. **Trace automatic vectorizer admission.** Follow the selected caller
    and its generated helper through the full pass with Intel's arithmetic
    defaults. The generated helper's counter propagation has been traced
