@@ -72,9 +72,9 @@ class VectorizerDriverReturnProbe(VectorizerCallerEmissionProbe):
         else:
             self.selected.append(key)
 
-    def check_return(self, taken_exit, load):
+    def check_return(self, taken_exit, load, *, count_mode="typed"):
         self.visited, self.selected = [], []
-        blocks, original_symbol, final_symbol = self.lower_caller(taken_exit, load)
+        blocks, original_symbol, final_symbol = self.lower_caller(taken_exit, load, count_mode=count_mode)
         helper_blocks = self.pointer_vector(self.final_helper + 0x3E0)
         rows = tuple(self.read_block_code(block) for block in (*blocks, *helper_blocks))
         edges = tuple(self.pointer_vector(block + 0x28) for block in (*blocks, *helper_blocks))

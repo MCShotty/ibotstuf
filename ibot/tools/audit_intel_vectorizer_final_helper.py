@@ -104,10 +104,10 @@ class VectorizerFinalHelperProbe(VectorizerCalleeRecurrenceProbe):
         assert count == 1 and self.read_tree(head) == {self.helper: self.final_helper}
         self.cache_hits += 1
 
-    def check_final_helper(self, taken_exit, load):
+    def check_final_helper(self, taken_exit, load, *, count_mode="typed"):
         self.helper_load = load
         self.body_rows, self.final_helper, self.cache_hits = (), 0, 0
-        self.check_nested(taken_exit, "typed")
+        self.check_nested(taken_exit, count_mode)
         self.preheader = self.pointer_vector(self.clone + 0x3E0)[0]
         self.preheader_predecessors, self.stack_ops = [], []
         self.machine.ctl_flush_tb()

@@ -37,6 +37,12 @@ def observe(path, image):
 
 def prepare_blocks(probe, encoder, taken_exit):
     probe.check_return(taken_exit, "VMOVSSrm")
+    prepared = measure_blocks(probe, encoder)
+    assert len(prepared) == 9 and sum(len(block.branches) for block in prepared) == 8
+    return prepared
+
+
+def measure_blocks(probe, encoder):
     probe.repair_branches(probe.function)
     blocks = probe.pointer_vector(probe.function + 0x3E0)
     labels = {probe.get(block + 0x70, "Q")[0]: index for index, block in enumerate(blocks)}
@@ -58,7 +64,6 @@ def prepare_blocks(probe, encoder, taken_exit):
                 native_bytes, _ = encoder.encode()
                 length += len(native_bytes)
         prepared.append(Block(length, tuple(branches)))
-    assert len(prepared) == 9 and sum(len(block.branches) for block in prepared) == 8
     return tuple(prepared)
 
 
@@ -68,8 +73,8 @@ def check_layout(writer, decoder, original, taken_exit, alignment, start_short):
     expected, padding, predicted_changes, _ = model(blocks)
     fixed, changes, layout = writer.fix_branches(blocks, prefix=0, fragment_offset=0)
     assert layout == expected and changes == predicted_changes
-    assert len(fixed) == writer.local_resolutions == 8
     expected_branches = tuple((block_no, branch) for block_no, block in enumerate(blocks) for branch in block.branches)
+    assert len(fixed) == writer.local_resolutions == len(expected_branches)
     rows = []
     for (block_no, request), (code, address, target, short, kind) in zip(expected_branches, fixed, strict=True):
         instruction, = decoder.disasm(code, address)

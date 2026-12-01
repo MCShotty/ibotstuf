@@ -47,12 +47,13 @@
     "original latch operand, or a control calling Intel's relinker on the latch",
     "the two component controls disable addition flattening to expose the count builders",
     "second control supplying native i64 at both count builder calls",
+    "relinked_default corrects only the latch operand and uses Intel's arithmetic defaults",
     "stop at nested return, unresolved type lookup, or completed scaffold"
   ],
-  "cases": 6,
+  "cases": 8,
   "original_returns": 2,
-  "identified_recurrences": 4,
-  "scaffolds": 2,
+  "identified_recurrences": 6,
+  "scaffolds": 4,
   "witnesses": [
     {
       "taken_exit": false,
@@ -163,6 +164,47 @@
       "guard": {
         "register": 412,
         "width": 8,
+        "compare_opcode": "CMP64ri32",
+        "branch_condition": 6
+      },
+      "blocks": 8
+    },
+    {
+      "taken_exit": false,
+      "mode": "relinked_default",
+      "stop_rva": 3435679,
+      "backedge_count": [
+        "add",
+        [
+          [
+            "integer",
+            64,
+            18446744073709551615
+          ],
+          [
+            "extend",
+            64,
+            [
+              "register",
+              404
+            ]
+          ]
+        ]
+      ],
+      "recurrence_registers": [
+        400
+      ],
+      "unrecognized_registers": [
+        28
+      ],
+      "latch_matches": [
+        true
+      ],
+      "count_builders": [],
+      "guard": {
+        "register": 404,
+        "width": 8,
+        "compare_opcode": "CMP32ri",
         "branch_condition": 6
       },
       "blocks": 8
@@ -276,6 +318,47 @@
       "guard": {
         "register": 412,
         "width": 8,
+        "compare_opcode": "CMP64ri32",
+        "branch_condition": 6
+      },
+      "blocks": 8
+    },
+    {
+      "taken_exit": true,
+      "mode": "relinked_default",
+      "stop_rva": 3435679,
+      "backedge_count": [
+        "add",
+        [
+          [
+            "integer",
+            64,
+            18446744073709551615
+          ],
+          [
+            "extend",
+            64,
+            [
+              "register",
+              404
+            ]
+          ]
+        ]
+      ],
+      "recurrence_registers": [
+        400
+      ],
+      "unrecognized_registers": [
+        28
+      ],
+      "latch_matches": [
+        true
+      ],
+      "count_builders": [],
+      "guard": {
+        "register": 404,
+        "width": 8,
+        "compare_opcode": "CMP32ri",
         "branch_condition": 6
       },
       "blocks": 8

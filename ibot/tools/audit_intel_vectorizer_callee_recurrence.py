@@ -32,7 +32,7 @@ RANGES = {
 }
 CODE = (0x278000, 0x27B000, 0x27F000, 0x28E000, 0x2C3000, 0x33A000, 0x33D000, 0x3A5000, 0xACB000)
 REBASED_SLOTS = {0x1753540: 0x5421E0, 0x1753548: 0x542260, 0x17535A8: 0x2787E0}
-MODES = ("original", "relinked", "typed")
+MODES = ("original", "relinked", "typed", "relinked_default")
 
 
 def observe(path, image):
@@ -54,6 +54,7 @@ def observe(path, image):
                           "original latch operand, or a control calling Intel's relinker on the latch",
                           "the two component controls disable addition flattening to expose the count builders",
                           "second control supplying native i64 at both count builder calls",
+                          "relinked_default corrects only the latch operand and uses Intel's arithmetic defaults",
                           "stop at nested return, unresolved type lookup, or completed scaffold"])
 
 
@@ -135,7 +136,8 @@ class VectorizerCalleeRecurrenceProbe(VectorizerCalleeCloneProbe):
         self.predicates.clear()
         self.derived.clear()
         self.unknown_recurrences, self.materializations, self.matches = [], [], []
-        self.check_clone(taken_exit, 0x600, 9600, zero_option=None if mode == "original" else ADDOPS_INLINE_THRESHOLD)
+        old_threshold = mode in ("relinked", "typed")
+        self.check_clone(taken_exit, 0x600, 9600, zero_option=ADDOPS_INLINE_THRESHOLD if old_threshold else None)
         self.nested = True
         blocks = self.pointer_vector(self.clone + 0x3E0)
         lifted = self.read_tree(self.get(self.module, "Q")[0])[self.clone]
@@ -157,7 +159,8 @@ class VectorizerCalleeRecurrenceProbe(VectorizerCalleeCloneProbe):
         assert self.get(self.integer_type, "QI") == (compiler, 0x400D)
         self.recurrences.clear()
         self.machine.ctl_flush_tb()
-        self.machine.emu_start(NESTED_LOWER, SCAFFOLD_RETURN if self.supply_type else NESTED_RETURN, count=3_000_000)
+        builds_scaffold = mode in ("typed", "relinked_default")
+        self.machine.emu_start(NESTED_LOWER, SCAFFOLD_RETURN if builds_scaffold else NESTED_RETURN, count=3_000_000)
         stop = self.machine.reg_read(x86.UC_X86_REG_RIP)
         backedges = None if mode == "original" else ("add", (("integer", 64, MASK64), ("extend", 64, ("register", 404))))
         assert self.predicates == [33, 33] and self.counts[1:] == [backedges]
@@ -177,13 +180,19 @@ class VectorizerCalleeRecurrenceProbe(VectorizerCalleeCloneProbe):
                                                fixture_type_bits=None, inferred_type_bits=None)]
         else:
             assert stop == SCAFFOLD_RETURN and after[:len(blocks)] == blocks and len(after) == 8
-            assert self.builder_calls == [dict(source=source, destination=dest, immediate=step, fixture_type_bits=64)
-                                          for source, dest, step in ((404, 408, -1), (408, 412, 1))]
-            assert self.materializations == [(412, False), (412, True)]
+            trip = 404
+            if self.supply_type:
+                trip = 412
+                assert self.builder_calls == [dict(source=source, destination=dest, immediate=step, fixture_type_bits=64)
+                                              for source, dest, step in ((404, 408, -1), (408, 412, 1))]
+            else:
+                assert not self.builder_calls
+            assert self.materializations == [(trip, False), (trip, True)]
             compare, branch = self.read_block_code(after[0])[-2:]
-            assert compare == Row("CMP64ri32", 0, ((REGISTER, 412), (IMMEDIATE, 8)))
+            opcode = "CMP64ri32" if self.supply_type else "CMP32ri"
+            assert compare == Row(opcode, 0, ((REGISTER, trip), (IMMEDIATE, 8)))
             assert branch.opcode == "JCC_1" and branch.operands[0][0] == SYMBOL and branch.operands[1] == (IMMEDIATE, 6)
-            guard = dict(register=412, width=8, branch_condition=6)
+            guard = dict(register=trip, width=8, compare_opcode=opcode, branch_condition=6)
         assert not self.locked
         return dict(taken_exit=taken_exit, mode=mode, stop_rva=stop, backedge_count=backedges,
                     recurrence_registers=found, unrecognized_registers=self.unknown_recurrences,

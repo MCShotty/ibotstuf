@@ -33,7 +33,7 @@ def original_rows(probe):
     source, = probe.pointer_vector(probe.helper + 0x3E0)
     final, = probe.pointer_vector(probe.final_helper + 0x3E0)
     helpers = probe.read_block_code(source), probe.read_block_code(final)
-    source_symbol, final_symbol = (probe.calls(caller_rows[i][:3]) for i in (2, 8))
+    source_symbol, final_symbol = (probe.calls(caller_rows[i][:3]) for i in (2, -1))
     source_literal, = {row_symbol(probe, row) for row in helpers[0] if row.opcode == "VMOVSSrm"}
     assert {row_symbol(probe, row) for row in helpers[1] if row.opcode == "VBROADCASTSSYrm"} == {source_literal}
     assert final_symbol == probe.registered_symbol(probe.final_helper)[0]
@@ -73,36 +73,42 @@ def check_records(decoder, regions, data):
     return len(actual.layout), len(actual.trampolines)
 
 
+def check_buffers(probe, encoder, writer, decoder, blocks, taken_exit):
+    names = ("source_helper", "final_helper", "literal")
+    witnesses = []
+    caller_rows, helpers, symbols = original_rows(probe)
+    for alignment, (direction, placements) in product((0, 64), LAYOUTS.items()):
+        layout = check_layout(writer, decoder, blocks, taken_exit, alignment, True)
+        addresses = dict(zip(names, placements[2:], strict=True))
+        targets = {symbol: (name, addresses[name]) for name, symbol in zip(names, symbols, strict=True)}
+        fragments = (*caller_rows, *helpers)
+        starts = (*layout["offsets"], placements[2], placements[3])
+        parts = [emit_rows(probe, encoder, decoder, rows, address, targets)
+                 for rows, address in zip(fragments, starts, strict=True)]
+        inputs = tuple(item for part, rows in zip(parts, fragments, strict=True)
+                       for item in symbolic_inputs(decoder, part, rows))
+        layout_rows, old_rows = writer.apply_symbols(probe.opcodes, inputs, addresses, "mixed")
+        assert (len(layout_rows), len(old_rows)) == (len(layout["fixups"]) + 6, 32)
+        rows = tuple(layout_rows), tuple(old_rows), ()
+        data = writer.serialize(rows, (), (None, None), 16)
+        caller = place_caller(parts[:len(blocks)], layout)
+        helper_regions = tuple((part["address"], bytes.fromhex(part["code"])) for part in parts[-2:])
+        regions = ((0, caller), *helper_regions)
+        new_count, old_count = check_records(decoder, regions, data)
+        witnesses.append(dict(taken_exit=taken_exit, alignment=alignment, literal_placement=direction,
+                              caller_bytes=len(caller), helper_bytes=[len(code) for _, code in helper_regions],
+                              new_image_rows=new_count, original_image_rows=old_count,
+                              metadata_bytes=len(data), metadata_sha256=hashlib.sha256(data).hexdigest()))
+    return witnesses
+
+
 def compare(probe, encoder, writer):
     decoder = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
     decoder.detail = True
-    names = ("source_helper", "final_helper", "literal")
     witnesses = []
     for taken_exit in (False, True):
         blocks = prepare_blocks(probe, encoder, taken_exit)
-        caller_rows, helpers, symbols = original_rows(probe)
-        for alignment, (direction, placements) in product((0, 64), LAYOUTS.items()):
-            layout = check_layout(writer, decoder, blocks, taken_exit, alignment, True)
-            addresses = dict(zip(names, placements[2:], strict=True))
-            targets = {symbol: (name, addresses[name]) for name, symbol in zip(names, symbols, strict=True)}
-            fragments = (*caller_rows, *helpers)
-            starts = (*layout["offsets"], placements[2], placements[3])
-            parts = [emit_rows(probe, encoder, decoder, rows, address, targets)
-                     for rows, address in zip(fragments, starts, strict=True)]
-            inputs = tuple(item for part, rows in zip(parts, fragments, strict=True)
-                           for item in symbolic_inputs(decoder, part, rows))
-            layout_rows, old_rows = writer.apply_symbols(probe.opcodes, inputs, addresses, "mixed")
-            assert (len(layout_rows), len(old_rows)) == (14, 32)
-            rows = tuple(layout_rows), tuple(old_rows), ()
-            data = writer.serialize(rows, (), (None, None), 16)
-            caller = place_caller(parts[:len(blocks)], layout)
-            helper_regions = tuple((part["address"], bytes.fromhex(part["code"])) for part in parts[-2:])
-            regions = ((0, caller), *helper_regions)
-            new_count, old_count = check_records(decoder, regions, data)
-            witnesses.append(dict(taken_exit=taken_exit, alignment=alignment, literal_placement=direction,
-                                  caller_bytes=len(caller), helper_bytes=[len(code) for _, code in helper_regions],
-                                  new_image_rows=new_count, original_image_rows=old_count,
-                                  metadata_bytes=len(data), metadata_sha256=hashlib.sha256(data).hexdigest()))
+        witnesses.extend(check_buffers(probe, encoder, writer, decoder, blocks, taken_exit))
     return dict(buffers=len(witnesses), relocations=sum(row["new_image_rows"] + row["original_image_rows"]
                                                        for row in witnesses), witnesses=witnesses)
 

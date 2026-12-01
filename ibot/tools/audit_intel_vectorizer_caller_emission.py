@@ -83,8 +83,8 @@ class VectorizerCallerEmissionProbe(VectorizerFinalHelperProbe):
         assert tuple(locations) == CALL_LOCATIONS and len(set(targets)) == 1
         return targets[0]
 
-    def lower_caller(self, taken_exit, load):
-        self.check_final_helper(taken_exit, load)
+    def lower_caller(self, taken_exit, load, *, count_mode="typed"):
+        self.check_final_helper(taken_exit, load, count_mode=count_mode)
         self.nested = False
         self.results, self.invalidations, self.materializations = [], [], []
         self.preheader_predecessors, self.stack_ops = [], []
@@ -102,18 +102,26 @@ class VectorizerCallerEmissionProbe(VectorizerFinalHelperProbe):
         assert stop == ADVANCE and not self.locked, (taken_exit, load, hex(stop))
         assert self.results == [1] and self.invalidations == [1]
         assert self.get(self.active_plan + 8, "I") == (0,) and self.get(self.plan_cache + 8, "I") == (1,)
-        assert self.preheader_predecessors == [1]
-        saves = [("save", 0x85240F, register) for register in SAVED]
-        restores = [("restore", site, register) for site in (0x852D21, 0x852780) for register in reversed(SAVED)]
+        if count_mode == "relinked_default":
+            saved, save_sites = SAVED[:4], (0x85240F, 0x8522D0)
+            assert not self.preheader_predecessors and not self.builder_calls
+            trip = self.register_ids["R10"]
+            caller_blocks = 10
+        else:
+            saved, save_sites = SAVED, (0x85240F,)
+            assert self.preheader_predecessors == [1]
+            first, second = self.builder_calls
+            assert first["source"] == self.register_ids["R10"] and first["inferred_type_bits"] == 64 and first["immediate"] == -1
+            assert second["source"] == first["destination"] and second["fixture_type_bits"] == 64 and second["immediate"] == 1
+            trip = second["destination"]
+            caller_blocks = 9
+        saves = [("save", site, register) for site in save_sites for register in saved]
+        restores = [("restore", site, register) for site in (0x852D21, 0x852780) for register in reversed(saved)]
         assert self.stack_ops == [*saves, *restores]
-        first, second = self.builder_calls
-        assert first["source"] == self.register_ids["R10"] and first["inferred_type_bits"] == 64 and first["immediate"] == -1
-        assert second["source"] == first["destination"] and second["fixture_type_bits"] == 64 and second["immediate"] == 1
-        trip = second["destination"]
         assert self.materializations == [(trip, False), (trip, True)]
 
         blocks = self.pointer_vector(self.function + 0x3E0)
-        assert len(blocks) == 9 and blocks[:4] == source
+        assert len(blocks) == caller_blocks and blocks[:4] == source
         assert self.read_block_code(blocks[2]) == source_rows
         packed = self.read_block_code(blocks[-1])
         assert self.calls(packed) == final_symbol and self.calls(packed) != original_symbol

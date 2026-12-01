@@ -4754,6 +4754,10 @@ it from its cache, and built the eight-block scaffold with a width-eight
 guard. These controls stop before the nested body emitter.
 [Vectorizer callee recurrence receipt](../evidence/intel-1.0.10072.1125/vectorizer-callee-recurrence.json)
 
+The two type controls above used an addition-flattening limit of zero.
+Reconstruction 481 followed the same relinked counter with Intel's
+default limit and observed a 32-bit guard on register 404.
+
 ## Reconstruction 230 · Final helper and call lookup
 
 With the latch and type controls from checkpoint 229, the original
@@ -6576,7 +6580,7 @@ the pass return values and verifies their ordering and cleanup.
 | `0x1763a4` | NOP removal | On | Opcode classification and erasure before normalization and inlining. [Early CFG and inlining](../evidence/intel-1.0.10072.1125/inline-early-cfg.json) |
 | `0x17641e` | Prefetch removal | Off | Serial scheduling, hint recognition, indexed policy and rewrites. [Prefetch](../evidence/intel-1.0.10072.1125/prefetch.json) |
 | `0x1764b5` | Non-temporal stores | Off | Loop eligibility, cloning, aligned guard and emitted replacements. [Pass](../evidence/intel-1.0.10072.1125/ntstore.json) · [Loop and emission](../evidence/intel-1.0.10072.1125/ntstore-loop.json) |
-| `0x17659a` | Vectorization | Off | Changed caller and helper through driver return, branch repair, emission and metadata, with controlled recurrence and bound inputs. [Driver return](../evidence/intel-1.0.10072.1125/vectorizer-driver-return.json) · [Emitted metadata](../evidence/intel-1.0.10072.1125/vectorizer-translation-metadata.json) |
+| `0x17659a` | Vectorization | Off | A selected source loop emitted and executed packed loads with native count and type selection. A signature-matching caller and its generated helper reached driver return and serialized metadata with one explicit relink of the helper counter. [Packed execution](../evidence/intel-1.0.10072.1125/host-vectorizer-trip-count.json) · [Caller and helper](../evidence/intel-1.0.10072.1125/vectorizer-default-pipeline.json) |
 | `0x176611` | Early CFG normalization | On | Empty-block forwarding and successor repair before the inliner. [Early CFG](../evidence/intel-1.0.10072.1125/inline-early-cfg.json) |
 | `0x176683` | Compare-exchange peeking | Off | Locked candidate scan, profile and flag gates, worker and encoded paths. [Candidates](../evidence/intel-1.0.10072.1125/peek-cmpxchg-candidates.json) · [Encoding](../evidence/intel-1.0.10072.1125/peek-cmpxchg-encoding.json) |
 | `0x176868` | Indirect call promotion | On | Profile attachment, guard selection, call and jump-table CFG rewriting and fixups. [Call CFG](../evidence/intel-1.0.10072.1125/icp-call-cfg.json) · [Jump-table CFG](../evidence/intel-1.0.10072.1125/icp-jump-cfg.json) |
@@ -9300,6 +9304,39 @@ memory-read offsets and widths. The replay starts with one selected
 loop in the driver. Automatic selection and lowering of the generated
 helper remain separate work. [Hardware results](../evidence/intel-1.0.10072.1125/host-vectorizer-trip-count.json)
 
+## Reconstruction 481 · How far the generated helper gets with one counter correction
+
+Four callers satisfied Intel's selection signature, each with three calls
+to one helper. The cases covered both source exit polarities and helpers
+with 16 integer or 16 floating-point literal loads. With Intel's
+addition-flattening default, the unmodified nested worker returned zero
+in all four. The helper latch still read the preheader's counter.
+
+In each paired control we used Intel's own operand rewriter once to
+connect the latch increment to the header phi. The original analyzer then
+recognized induction on register 400. Its derived count used the
+zero-extended virtual bound 404. The resulting width-eight guard was
+`CMP32ri 404, 8`. The caller used its physical R10 bound. Both stages
+completed with zero immediate count-builder calls and zero supplied
+types. The earlier controls had introduced a 64-bit temporary to carry
+the helper count. [Nested guard and paired runs](../evidence/intel-1.0.10072.1125/vectorizer-callee-recurrence.json)
+
+All four controlled drivers returned and released the compiler and module.
+The caller kept the original helper on the scalar path and referenced
+the final helper at the three packed call sites. Intel produced ten caller
+blocks, saving RCX, RDI, RDX and RSI on either entry path and restoring
+them on either exit. The floating-point helper contained 16 broadcasts
+and 16 vector moves. The integer helper contained 16 placeholder rows.
+The caller also retained its two previously identified placeholder rows.
+
+For the floating-point case, eight metadata buffers covered both exit
+polarities, two alignments, and forward and backward literal placement.
+Each buffer described nine local branches, six calls and 32 literal
+references. All 376 serialized references matched decoded instructions
+and their targets. The single explicit latch relink remains the
+intervention in these four completed signature-matching passes.
+[Pass returns, code layout and metadata](../evidence/intel-1.0.10072.1125/vectorizer-default-pipeline.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured
@@ -9307,8 +9344,8 @@ helper remain separate work. [Hardware results](../evidence/intel-1.0.10072.1125
    the writer's relocation state and output against the pinned replays.
 2. **Trace automatic vectorizer admission.** Follow the selected caller
    and its generated helper through the full pass with Intel's arithmetic
-   defaults. Determine how the helper's latch acquires its counter when
-   induction is discovered automatically.
+   defaults. Check the initialization of options actually read on the
+   unmodified helper path and trace how its latch gets the incoming counter.
    Verify Windows exception dispatch separately against the recorded
    instruction offsets when a Windows runtime is available.
    Resume the Windows LBR format comparison from the checkpoint 379 input
