@@ -9514,11 +9514,44 @@ surviving object's identity and the complete set of released allocations.
 These are synthetic function bodies and exception records.
 [Filter decisions, input hashes and positive controls](../evidence/intel-1.0.10072.1125/preset-function-filter.json)
 
+## Reconstruction 487 · Four real switch tables in the packaged PE
+
+We used the packaged DLL as a source image and compared four of its
+compiled switches with the original translator's table reader. The
+source range checks supplied the bounds. We executed the original
+switch instructions for all 56 table entries and two out-of-range
+indices per switch, at two image bases. All 128 dispatches reached
+the expected instruction address.
+
+| Table encoding and location | Entries | Intel's behavior with relocation lookup off |
+| --- | ---: | --- |
+| Signed offsets from the table, in `.rdata` | 4 and 31 | The classifier returned the position-independent table kind. The reader recovered every destination in order. |
+| Offsets from the image base, inline in `.text` | 15 and 6 | The classifier skipped the executable section. Given those same tables directly, the reader recovered every destination in order. |
+
+Changing only the section's code bit reversed each classification.
+With relocation lookup enabled and only the PE base-relocation entries
+available, the reader accepted zero entries. None of the four tables
+has a base relocation covering one of its words. These cases establish
+how the reader handles the program's actual switch bytes under the two
+supplied relocation settings.
+
+The entire PE contains 107,147 relocated 64-bit words. Of their
+destinations, 49,367 are starts in the Windows runtime-function table,
+21,249 are other executable addresses, and 36,531 are in non-executable
+sections. Zero point strictly inside any of the 91,464 recorded
+runtime-function extents. GNU objdump independently reproduced every
+relocation location and every start and end in that table. Functions
+outside its coverage remain candidates. The production writer's behavior
+on an absolute switch table still needs an original translated image.
+[Source switch destinations, classifier decisions and PE directory counts](../evidence/intel-1.0.10072.1125/packaged-switch-tables.json)
+
 ## Rebuild order
 
-1. **Verify a production absolute-table handoff.** Locate a captured
-   original translation of a function with an absolute table. Check
-   the writer's relocation state and output against the pinned replays.
+1. **Verify a production absolute-table handoff.** Locate an original
+   source-to-translation pair with an absolute table and compare the
+   writer's relocation state and output with the pinned replays.
+   The packaged PE's executable destinations outside the Windows
+   runtime-function extents are one remaining lead.
 2. **Trace automatic vectorizer admission.** Follow the selected caller
    and its generated helper through the full pass with Intel's arithmetic
    defaults. The generated helper's counter propagation has been traced
