@@ -17,8 +17,7 @@ from ibot.reference.alignment import AlignmentOptions
 from . import audit_intel_block_alignment_selection as align
 from .audit_intel_direct_call_layout import encode_module
 from .audit_intel_direct_call_profiles import CALLEE, CALLER
-from .audit_intel_icp_jump_validation import BC, RETURN, TABLE
-from .audit_intel_icp_method_pairing import put_address_tree
+from .audit_intel_icp_jump_validation import RETURN, TABLE
 from .audit_intel_inlined_call_emission import place_blocks, repair_blocks
 from .audit_intel_module_writer_layout import FRAGMENT_MODE
 from .audit_intel_module_writer_relocations import ModuleRelocationWriter, check_linked_bytes
@@ -27,17 +26,15 @@ from .audit_intel_pass_dispatch import REFERENCE_SHA256, observe_instruction_ran
 from .audit_intel_profiled_region_conversion import AFTER_REGION, ProfiledConversionProbe
 from .audit_intel_secondary_entry_layout import REGISTERS, STACK, STOP
 from .audit_intel_static_exception_directory import IMAGE_STATE, StaticExceptionDirectoryProbe
-from .audit_intel_thunk_function_records import RECORD_SIZE
 from .audit_intel_x86_emission import EmissionProbe
 from .audit_intel_x86_native_decode import NativeX86Decoder
 from .audit_intel_x86_register_aliases import decode_aliases
 from .audit_intel_x86_shortening import OPCODE_COUNT, VTABLE, map_ranges
+from .profiled_plain_unwind import PlainUnwindWriter
 
 
 END_DRIVER = 0x36A38E
-METADATA_LOOP, METADATA_NEXT, METADATA_KEY, METADATA_FOUND, METADATA_DONE = (
-    0x15A2CF, 0x15A330, 0x15A46F, 0x15A4C9, 0x15A81C,
-)
+METADATA_LOOP, METADATA_NEXT, METADATA_FOUND = 0x15A2CF, 0x15A330, 0x15A4C9
 RANGES = {
     "finish_region_loop_and_retire_unreachable_blocks": (AFTER_REGION, 0x36A159),
     "destroy_region_and_return_from_driver": (0x36A159, END_DRIVER),
@@ -129,72 +126,52 @@ def place_functions(probe, writer, encoder, shape):
                      caller_retired=[probe.owned.index(b) for b in probe.vector(caller + 0x3F0)])
 
 
-def empty_source_metadata(probe, source_pe):
-    directory = source_pe.OPTIONAL_HEADER.DATA_DIRECTORY[pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_EXCEPTION"]]
-    assert (directory.VirtualAddress, directory.Size) == (0, 0)
-    addresses = tuple(probe.functions)
-    frame, controller, writer, records, metadata, tree = (probe.reserve(n) for n in
-                                                          (0x410, 0x240, 0x80, len(addresses) * RECORD_SIZE, 0x10, 0x40))
-    put_address_tree(probe, tree, ())
-    probe.put(metadata, "Q", tree)
-    probe.put(frame + 0x3C8, "Q", metadata)
-    probe.put(frame + 0x3E0, "Q", controller)
-    probe.put(controller + 0x20, "Q", writer)
-    probe.put(controller + 0x90, "Q", source_pe.OPTIONAL_HEADER.ImageBase)
-    probe.put(controller + 0x220, "Q", BC)
-    probe.put(writer + 0x60, "2Q", records, records + len(addresses) * RECORD_SIZE)
-    for i, address in enumerate(addresses):
-        probe.put(records + i * RECORD_SIZE + 8, "I", address - source_pe.OPTIONAL_HEADER.ImageBase)
-    visited = []
-
-    def check_key(vm, site, size, data):
-        owner = vm.reg_read(x86.UC_X86_REG_RSI) + 0x28
-        address, = probe.get(owner + 0x60, "Q")
-        assert owner == probe.functions[address]
-        visited.append(address)
-
-    vm = probe.machine
-    vm.hook_add(UC_HOOK_CODE, check_key, begin=METADATA_KEY, end=METADATA_KEY)
-    vm.reg_write(x86.UC_X86_REG_RBP, frame)
-    vm.reg_write(x86.UC_X86_REG_RSP, probe.stack_pointer)
-    vm.emu_start(METADATA_LOOP, METADATA_DONE, count=10_000)
-    assert vm.reg_read(x86.UC_X86_REG_RIP) == METADATA_DONE and tuple(visited) == addresses
-    bounds = [probe.get(records + RECORD_SIZE * i + 0x58, "4I") for i in range(len(visited))]
-    assert bounds == [(0, 0, 0, 0)] * len(visited)
-    return bounds
-
-
-def emit_image(probe, writer, translated, source, cs):
+def emit_image(probe, writer, translated, source, cs, *, source_layout=None, unwind=None):
     offsets = {a: a - TABLE for a in source}
     baseline = (b"\x90" * offsets[CALLEE] + source[CALLEE]).ljust(offsets[CALLER], b"\x90") + source[CALLER]
-    raw_source, static_rva, raw, _ = source_image(baseline, 1, SECTION_ALIGNMENT, FILE_ALIGNMENT, entry_offset=offsets[CALLER])
-    bounds = empty_source_metadata(probe, pefile.PE(data=bytes(raw_source), fast_load=True))
+    if source_layout is None:
+        source_layout = source_image(baseline, 1, SECTION_ALIGNMENT, FILE_ALIGNMENT, entry_offset=offsets[CALLER])
+    raw_source, static_rva, raw, _ = source_layout
+    source_pe = pefile.PE(data=bytes(raw_source), fast_load=True)
+    if unwind is None:
+        unwind = PlainUnwindWriter(probe, source_pe, static_rva)
+        assert not unwind.source_rows
+    metadata = unwind.emit(translated)
     extents = [(a - BASES[0], a - BASES[0] + len(body)) for a, body in source.items()]
-    assert writer.size_check(extents, len(translated.code))["accepted"]
-    result = writer.write_image(raw_source, translated.code, static_rva, raw, FILE_ALIGNMENT, SECTION_ALIGNMENT, True,
-                                fixups=(translated.fixups, translated.original_fixups), exception_words=(), exception_ranges=bounds)
+    assert writer.size_check(extents, len(metadata.payload))["accepted"]
+    result = writer.write_image(raw_source, metadata.payload, static_rva, raw, FILE_ALIGNMENT, SECTION_ALIGNMENT, True,
+                                fixups=(translated.fixups, translated.original_fixups), exception_words=metadata.references,
+                                exception_ranges=metadata.bounds)
     assert result["status"] == "appended"
-    directory = writer.collect_directory([], b"", [], bounds, active=True, rva=static_rva, payload_size=len(translated.code),
-                                         file_alignment=FILE_ALIGNMENT, section_alignment=SECTION_ALIGNMENT)
+    directory = writer.collect_directory(metadata.source_rows, b"", metadata.translated_rows, metadata.bounds, active=True,
+                                         rva=static_rva, payload_size=len(metadata.payload), file_alignment=FILE_ALIGNMENT,
+                                         section_alignment=SECTION_ALIGNMENT)
     state, = writer.get(IMAGE_STATE, "Q")
     _, data = writer.get_current_image(state)
     final = pefile.PE(data=data)
-    assert not hasattr(final, "DIRECTORY_ENTRY_EXCEPTION") and directory["enabled"] and directory["emitted_rows"] == 0
+    found = [(e.struct.BeginAddress, e.struct.EndAddress, e.struct.UnwindData) for e in getattr(final, "DIRECTORY_ENTRY_EXCEPTION", ())]
+    assert found == sorted(metadata.source_rows + metadata.translated_rows)
+    assert directory["enabled"] and directory["emitted_rows"] == len(found)
     assert final.OPTIONAL_HEADER.AddressOfEntryPoint == CALLER - BASES[0]
-    assert len(final.sections) == 2 and final.sections[1].Name.rstrip(b"\0") == b".static"
+    section = final.get_section_by_rva(static_rva)
+    assert section.Name.rstrip(b"\0") == b".static" and section.Misc_VirtualSize == len(metadata.payload)
+    assert len(final.sections) == len(source_pe.sections) + 1 + bool(found)
     assert final.get_data(SECTION_ALIGNMENT, len(baseline)) == baseline
     emitted = final.get_data(static_rva, len(translated.code))
     check_linked_bytes(cs, translated, emitted, static_rva)
-    assert hashlib.sha256(data).hexdigest() == result["file_sha256"] == directory["file_sha256"]
-    return final, emitted, result["file_sha256"]
+    assert hashlib.sha256(data).hexdigest() == directory["file_sha256"]
+    return final, emitted, directory["file_sha256"], metadata
 
 
 def check_execution(pe, positions, condition, shape, installed):
     compared = changed = 0
+    static, = (s for s in pe.sections if s.Name.rstrip(b"\0") == b".static")
     stack = bytes(range(32)) + struct.pack("<Q", STOP) + bytes(range(40, 72))
     for base in BASES:
         vm = Uc(UC_ARCH_X86, UC_MODE_64)
         for section in pe.sections:
+            if not section.Characteristics & 0x20000000:
+                continue
             vm.mem_map(base + section.VirtualAddress, 0x1000, UC_PROT_READ | UC_PROT_EXEC)
             vm.mem_write(base + section.VirtualAddress, section.get_data())
         vm.mem_map(STACK - 0x1000, 0x2000, UC_PROT_READ | UC_PROT_WRITE)
@@ -209,7 +186,7 @@ def check_execution(pe, positions, condition, shape, installed):
                     expected = values[taken_register if taken else x86.UC_X86_REG_RDX]
                 else:
                     expected = values[x86.UC_X86_REG_RDX if taken else x86.UC_X86_REG_RCX]
-                for output, entry in enumerate((fn - BASES[0], pe.sections[1].VirtualAddress + positions[fn, 0])):
+                for output, entry in enumerate((fn - BASES[0], static.VirtualAddress + positions[fn, 0])):
                     vm.mem_write(STACK - 32, stack)
                     for register, value in values.items():
                         vm.reg_write(register, value)
@@ -248,7 +225,7 @@ def compare(image):
         converted = probe.run_conversion(shape, cc, control)
         cleanup = finish_driver(probe, converted)
         translated, placement = place_functions(probe, writer, encoder, shape)
-        pe, code, image_hash = emit_image(probe, directory, translated, source, cs)
+        pe, code, image_hash, metadata = emit_image(probe, directory, translated, source, cs)
         caller_start = translated.positions[CALLER, 0]
         assert all(offset < caller_start for (fn, _), offset in translated.positions.items() if fn == CALLEE)
         caller_code = code[caller_start:]
@@ -260,11 +237,13 @@ def compare(image):
         compared, changed = check_execution(pe, translated.positions, cc, shape, installed)
         totals.update(images=1, converted_callers=installed, reachability_scans=cleanup["reachability_scan"],
                       retired_by_driver=len(cleanup["retired"]), empty_blocks_forwarded=placement["late_forwarded"][CALLER],
-                      native_fixups=len(translated.fixups), source_metadata_lookups=len(source), emitted_unwind_rows=0,
+                      native_fixups=len(translated.fixups), source_metadata_lookups=len(source), emitted_unwind_rows=len(metadata.translated_rows),
+                      metadata_alignment_bytes=metadata.padding,
                       execution_pairs=compared, differing_return_status_flags=changed)
         record = dict(condition=cc, shape=shape, control=control, installed=installed, cleanup=cleanup, placement=placement,
                       static_code=code.hex(), converted_section_rva=pe.sections[1].VirtualAddress, caller_section_offset=caller_start,
-                      caller_size=len(caller_code), fixups=translated.fixups, image_sha256=image_hash, executions=compared, flags_changed=changed)
+                      caller_size=len(caller_code), metadata_padding=metadata.padding, fixups=translated.fixups,
+                      image_sha256=image_hash, executions=compared, flags_changed=changed)
         digest.update(json.dumps(record, sort_keys=True).encode("ascii"))
         if cc == 5:
             witnesses.append(record)

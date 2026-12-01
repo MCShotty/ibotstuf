@@ -8651,17 +8651,58 @@ exception handling enabled, the native metadata loop looked up each
 function's source address and skipped both. The final directory writer
 emitted zero runtime-function rows, including for the caller with the
 new 24-byte frame.
+
+Correction from reconstruction 461. The first replay entered the
+metadata loop after the native four-byte alignment step. Replaying
+from RVA `0x15a1cd` added three zero bytes after the code in each of
+the 48 one-arm images, 144 bytes in total. The two-arm images already
+ended on that boundary. The updated receipt includes the corrected
+section sizes and PE hashes. All 24,576 execution comparisons and the
+instruction bytes at both function entries still match the original run.
 [Converted PE, cleanup and execution records](../evidence/intel-1.0.10072.1125/profiled-region-image.json)
+
+## Reconstruction 461 · Which unwind record covers the converted caller
+
+When the source caller had a Windows runtime-function entry, Intel's
+plain writer emitted a new entry covering all 52 bytes of the converted
+caller. It copied the four source unwind bytes, `01 03 00 00`, which
+describe a three-byte prologue, zero unwind operations and no frame
+register. At ten instruction boundaries from caller offset 8 through 46,
+the translated stack pointer was 24 bytes below its entry value.
+It had returned to its entry value at the `ret` at offset 51. The
+source caller kept the entry value at every observed instruction.
+The copied header contains no operation for the extra 24 bytes.
+
+Source-record ownership determined which translated functions got
+entries. With a callee entry alone, Intel converted the caller and
+emitted a translated entry only for the callee. With entries for both,
+the final PE contained both original rows and both translated rows.
+In the recorded JNE example, the converted caller occupies RVAs
+`0x180009` through `0x18003c` inclusive, and its unwind record starts
+at `0x18005c`. Dry-run and the two-arm control kept their conditional
+jumps and held the entry stack depth at every caller instruction.
+
+Across 18 constructed images, Intel's source-table reader found the
+same extents at two load bases. The replay supplied plain-kind source
+records keyed by those addresses and pointing to the PE's unwind bytes.
+Intel's registry, function binding, metadata writer and final directory
+builder produced 24 translated entries alongside the 24 original entries.
+All 18 files grew from 512 to 1,024 bytes of PE headers when the new
+directory section was added. Across 4,608 paired x64 emulations, the
+source and translated functions returned the expected value and stack pointer.
+The instruction-boundary observations cover ordinary execution. Windows
+exception dispatch from inside the converted caller remains untested.
+[Source entries, emitted PE rows and instruction-by-instruction stack depths](../evidence/intel-1.0.10072.1125/profiled-region-unwind.json)
 
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured
    original translation of a function with an absolute table. Check
    the writer's relocation state and output against the pinned replays.
-2. **Trace a source unwind record through conversion.** Start with
-   a caller that has a Windows runtime-function entry. Verify how Intel
-   places the translated entry and whether its unwind codes account for
-   the temporary stack allocation inside the converted region.
+2. **Trace conversion with a source stack allocation.** Use a caller
+   with a stack-adjusting prologue and matching Windows unwind codes.
+   Compare the emitted caller's stack depth and recovery from inside
+   the converted region against the final PE directory.
    Resume the Windows LBR format comparison from the checkpoint 379 input
    fingerprint when the exact kernel is available.
 3. **Rebuild individual optimizer passes.** Recover enabled-pass order,

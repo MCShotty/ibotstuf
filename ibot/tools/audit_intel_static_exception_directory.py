@@ -16,6 +16,7 @@ from .audit_intel_icp_profile_attachment import FRAME
 from .audit_intel_pass_dispatch import REFERENCE_SHA256, observe_instruction_ranges, rip_target
 from .audit_intel_pass_gates import OPTIONS_GLOBAL
 from .audit_intel_static_image_emission import EMITTED, NT, SECTION_TABLE, StaticEmissionProbe, align, image_code, pe_fixture
+from .audit_intel_static_image_header_growth import SORT as SORT_SECTIONS, SORT_END as SORT_SECTIONS_END
 from .audit_intel_thunk_function_records import RECORD_SIZE, VTABLE
 from .audit_intel_x86_shortening import map_ranges
 
@@ -89,7 +90,7 @@ def exception_fixture(source_count, file_alignment, section_alignment):
 class StaticExceptionDirectoryProbe(StaticEmissionProbe):
     def __init__(self, image):
         super().__init__(image)
-        map_ranges(self.machine, image, (*RANGES.values(), (DONE, DONE + 1)), UC_PROT_READ | UC_PROT_EXEC,
+        map_ranges(self.machine, image, (*RANGES.values(), (DONE, DONE + 1), (SORT_SECTIONS, SORT_SECTIONS_END)), UC_PROT_READ | UC_PROT_EXEC,
                    reuse_pages=True)
         map_ranges(self.machine, image, ((SECTION_NAME, SECTION_NAME + 16),), UC_PROT_READ, reuse_pages=True)
         self.machine.hook_add(UC_HOOK_CODE, self.record_sort, begin=SORT, end=SORT)
@@ -138,26 +139,48 @@ class StaticExceptionDirectoryProbe(StaticEmissionProbe):
         rows = original + translated if active else []
         assert self.sort_input == (rows if active else None)
         directory_rva, directory_size = 0, 0
-        if active and original:
-            expected[SECTION_TABLE:SECTION_TABLE + 8] = b".pdata0\0"
         if rows:
+            previous_pe = pefile.PE(data=previous, fast_load=True)
+            if original:
+                old_directory = previous_pe.OPTIONAL_HEADER.DATA_DIRECTORY[3]
+                old_section = previous_pe.get_section_by_rva(old_directory.VirtualAddress)
+                name_offset = old_section.get_file_offset()
+                expected[name_offset:name_offset + 8] = b".pdata0\0"
             count, = struct.unpack_from("<H", expected, NT + 6)
             directory_rva = rva + align(payload_size, section_alignment)
             directory_size = len(rows) * 12
             capacity = align(directory_size, file_alignment)
             final_extent = directory_rva + align(directory_size, section_alignment)
-            raw_bytes = output[length:length + directory_size]
+            extents = [(s.PointerToRawData, s.SizeOfRawData) for s in previous_pe.sections]
+            raw_end = max(start + size for start, size in extents)
+            headers = align(SECTION_TABLE + (count + 1) * 40, file_alignment)
+            raw = raw_end
+            if headers > previous_pe.OPTIONAL_HEADER.SizeOfHeaders:
+                shift = align(raw_end - min(start for start, _ in extents), file_alignment)
+                raw += shift
+                expected.extend(bytes(align(length, file_alignment) + shift + capacity - length))
+                for i, (start, size) in enumerate(extents):
+                    struct.pack_into("<I", expected, SECTION_TABLE + i * 40 + 0x14, start + shift)
+                    expected[start + shift:start + shift + size] = previous[start:start + size]
+                overlay = previous[raw_end:]
+                expected[raw:raw + len(overlay)] = overlay
+                expected[raw:raw + capacity] = bytes(capacity)
+                struct.pack_into("<I", expected, NT + 0x54, headers)
+            else:
+                expected[raw:raw] = bytes(capacity)
+                expected.extend(bytes(align(len(expected), file_alignment) - len(expected)))
+            raw_bytes = output[raw:raw + directory_size]
             actual_rows = list(struct.iter_unpack("<3I", raw_bytes))
             assert sorted(actual_rows) == sorted(rows)
             assert [row[0] for row in actual_rows] == sorted(row[0] for row in rows)
             if len(rows) <= 32:
                 assert actual_rows == sorted(rows, key=lambda row: row[0])
-            expected.extend(raw_bytes + bytes(capacity - directory_size))
+            expected[raw:raw + directory_size] = raw_bytes
             struct.pack_into("<H", expected, NT + 6, count + 1)
             struct.pack_into("<I", expected, NT + 0x50, final_extent)
             struct.pack_into("<2I", expected, NT + 0xA0, directory_rva, directory_size)
             struct.pack_into("<8s4I12xI", expected, SECTION_TABLE + count * 40, b".pdata", directory_size,
-                             directory_rva, capacity, length, 0x40000040)
+                             directory_rva, capacity, raw, 0x40000040)
         assert output == expected
         assert (image in self.allocations) == (not rows)
         return dict(enabled=active, existing_rows=len(original), existing_trailing_bytes=len(tail),

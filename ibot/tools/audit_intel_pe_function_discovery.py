@@ -44,21 +44,22 @@ def observe(path, image):
     return ranges
 
 
-def exception_image(original, rows, *, unwind_records=()):
-    source, translated_rva, raw, overlay = source_image(original, 2, TEXT_RVA, FILE_ALIGNMENT,
-                                                      entry_offset=SOURCE_OFFSETS[1])
-    assert len(rows) * 12 < XDATA_RVA - PDATA_RVA
+def exception_image(original, rows, *, unwind_records=(), text_rva=TEXT_RVA, entry_offset=SOURCE_OFFSETS[1]):
+    source, translated_rva, raw, overlay = source_image(original, 2, text_rva, FILE_ALIGNMENT, entry_offset=entry_offset)
+    pdata_rva = 2 * text_rva
+    header_offset = XDATA_RVA - PDATA_RVA
+    assert len(rows) * 12 < header_offset
     data = bytearray(FILE_ALIGNMENT)
     for i, row in enumerate(rows):
         struct.pack_into("<3I", data, i * 12, *row)
-    data[XDATA_RVA - PDATA_RVA:XDATA_RVA - PDATA_RVA + 4] = b"\x01\0\0\0"
+    data[header_offset:header_offset + 4] = b"\x01\0\0\0"
     for rva, record in unwind_records:
-        offset = rva - PDATA_RVA
-        assert XDATA_RVA - PDATA_RVA + 4 <= offset <= len(data) - len(record)
+        offset = rva - pdata_rva
+        assert header_offset + 4 <= offset <= len(data) - len(record)
         data[offset:offset + len(record)] = record
     source[raw:raw] = data
-    struct.pack_into("<2I", source, NT + 0xA0, PDATA_RVA, len(rows) * 12)
-    struct.pack_into("<8s4I12xI", source, SECTION_TABLE + 40, b".pdata", len(data), PDATA_RVA, len(data), raw, 0x40000040)
+    struct.pack_into("<2I", source, NT + 0xA0, pdata_rva, len(rows) * 12)
+    struct.pack_into("<8s4I12xI", source, SECTION_TABLE + 40, b".pdata", len(data), pdata_rva, len(data), raw, 0x40000040)
     return source, translated_rva, raw + FILE_ALIGNMENT, overlay
 
 
@@ -95,7 +96,11 @@ class FunctionDiscoveryProbe(NativeX86Decoder):
         self.vm.mem_write(loaded, bytes(0x4000))
         self.vm.mem_write(loaded, bytes(source[:pe.OPTIONAL_HEADER.SizeOfHeaders]))
         for section in pe.sections:
-            self.vm.mem_write(loaded + section.VirtualAddress, bytes(section.get_data()))
+            address, content = loaded + section.VirtualAddress, bytes(section.get_data())
+            for page in range(address & -0x1000, address + len(content), 0x1000):
+                if not any(begin <= page <= end for begin, end, _ in self.vm.mem_regions()):
+                    self.vm.mem_map(page, 0x1000, UC_PROT_READ | UC_PROT_WRITE)
+            self.vm.mem_write(address, content)
         start = loaded + pe.sections[0].VirtualAddress
         end = start + pe.sections[0].Misc_VirtualSize
         self.cursor, self.allocations = HEAP, set()

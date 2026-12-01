@@ -59,10 +59,11 @@
       "native_fixups": 272,
       "source_metadata_lookups": 192,
       "emitted_unwind_rows": 0,
+      "metadata_alignment_bytes": 144,
       "execution_pairs": 24576,
       "differing_return_status_flags": 4032
     },
-    "result_sha256": "c5545c733d9c182eb11cfe22d115660b00b6e763704842cb308b82afd2a850b4",
+    "result_sha256": "918b5cf461562d9a5e2445c2115b1ea165c8d47f5f32cc75343b5600669f2a7d",
     "witnesses": [
       {
         "condition": 5,
@@ -127,6 +128,7 @@
         "converted_section_rva": 1048576,
         "caller_section_offset": 9,
         "caller_size": 52,
+        "metadata_padding": 3,
         "fixups": [
           [
             3,
@@ -147,7 +149,7 @@
             1
           ]
         ],
-        "image_sha256": "d23c7fccc59fecfdf44269fdefde115a68f8ddf4966fa20e90d5be5c85e7d45c",
+        "image_sha256": "16abe0537d6f42b1f53f875fc5d728ff3984019fc7f3694bb8d68db6d51cc8df",
         "executions": 256,
         "flags_changed": 124
       },
@@ -215,6 +217,7 @@
         "converted_section_rva": 1048576,
         "caller_section_offset": 9,
         "caller_size": 12,
+        "metadata_padding": 3,
         "fixups": [
           [
             3,
@@ -253,7 +256,7 @@
             1
           ]
         ],
-        "image_sha256": "79f0c077afdd2e32c87d1f5168335d16952e0333ce3a0c03037943db1a0e0afe",
+        "image_sha256": "96b83b0a60e8e1224fd73878dc16b56907fc94583b8d312d9aeb4a790e1b8f99",
         "executions": 256,
         "flags_changed": 0
       },
@@ -320,6 +323,7 @@
         "converted_section_rva": 1048576,
         "caller_section_offset": 9,
         "caller_size": 52,
+        "metadata_padding": 3,
         "fixups": [
           [
             3,
@@ -340,7 +344,7 @@
             1
           ]
         ],
-        "image_sha256": "d23c7fccc59fecfdf44269fdefde115a68f8ddf4966fa20e90d5be5c85e7d45c",
+        "image_sha256": "16abe0537d6f42b1f53f875fc5d728ff3984019fc7f3694bb8d68db6d51cc8df",
         "executions": 256,
         "flags_changed": 124
       },
@@ -402,6 +406,7 @@
         "converted_section_rva": 1048576,
         "caller_section_offset": 10,
         "caller_size": 14,
+        "metadata_padding": 0,
         "fixups": [
           [
             3,
@@ -493,6 +498,7 @@
         "converted_section_rva": 1048576,
         "caller_section_offset": 10,
         "caller_size": 14,
+        "metadata_padding": 0,
         "fixups": [
           [
             3,
@@ -584,6 +590,7 @@
         "converted_section_rva": 1048576,
         "caller_section_offset": 10,
         "caller_size": 14,
+        "metadata_padding": 0,
         "fixups": [
           [
             3,
