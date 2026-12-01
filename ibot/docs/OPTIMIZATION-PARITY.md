@@ -9439,6 +9439,43 @@ bodies. This establishes the DLL's behavior once its startup and
 dispatcher are entered. Service-side workload selection is a separate
 stage. [Lookup outcomes, settings and pass order](../evidence/intel-1.0.10072.1125/application-dispatch.json)
 
+## Reconstruction 485 · Which modules the shipped presets propose
+
+Intel's default settings propose the main executable first. The only
+additional configured name is `nvwgf2umx.dll`, NVIDIA's user-mode
+graphics driver. When Intel can read the PCI device list, it includes
+the driver if an enumerated name contains `VEN_10DE`. If it cannot
+open the PCI key, it includes the configured driver. An accessible
+empty key and an accessible list containing only other vendors both
+produce the main executable alone under the defaults.
+
+We ran the DLL's name builder after each of the 57 shipped presets and
+one unlisted program had published its settings. Four simulated PCI
+inventories yielded 232 ordered lists. All 232 matched the reference.
+
+| Settings used by the name builder | Shipped names | Result |
+| --- | ---: | --- |
+| Main executable and default driver setting | 47 | Main executable first, then the driver when included |
+| Main executable with an empty configured list | 1 | Main executable alone for `ibtpgo_test` |
+| Exclude executable, select engine DLLs and the driver | 6 | Engine names in configured order, then the driver when included |
+| Exclude executable with an empty configured list | 3 | Empty for all four inventories |
+
+The unlisted program used the defaults. For `NarakaBladepoint`, for
+example, Intel proposed `UnityPlayer.dll` and `UnityPlayer_LVB.dll`
+even with an empty PCI list. With an NVIDIA entry, it also proposed the
+driver. Across all 58 applications, 196 lists contained the main image,
+108 contained the driver, and 12 were empty.
+
+Additional controls confirmed that the PCI vendor marker can occur
+inside a name and that its comparison is case-sensitive. Duplicate
+module names are removed by exact byte comparison in first-seen order.
+The replay supplies the process descriptor's stem and extension and
+the read-only Windows registry responses. The observation ends when
+the DLL finishes constructing the candidate names. Whether an image
+is present and receives an optimization is decided downstream.
+[Native outputs and registry observations](../evidence/intel-1.0.10072.1125/profile-module-names.json)
+· [Reference implementation](../reference/application_profiles.py)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured
