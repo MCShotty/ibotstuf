@@ -55,20 +55,24 @@ def assembly(cases, callee=False, *, secondary=False):
 
 
 @contextmanager
-def compiled_entries(cases, callee, secondary):
+def compiled_pairs(code, count):
     with TemporaryDirectory() as tmp:
         source, library = Path(tmp) / "callers.S", Path(tmp) / "callers.so"
-        source.write_text(assembly(cases, callee, secondary=secondary))
+        source.write_text(code)
         subprocess.run(["cc", "-shared", "-nostdlib", "-o", library, source], check=True)
         native = ctypes.CDLL(str(library))
         pairs = []
-        for i in range(len(cases)):
+        for i in range(count):
             pair = [getattr(native, f"{version}_{i}") for version in ("source", "output")]
             for fn in pair:
                 fn.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
                 fn.restype = None
             pairs.append(pair)
         yield pairs
+
+
+def compiled_entries(cases, callee, secondary):
+    return compiled_pairs(assembly(cases, callee, secondary=secondary), len(cases))
 
 
 def exercise(cases, callee, *, secondary=False):

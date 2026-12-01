@@ -44,6 +44,24 @@ def object_call(trial):
     return offset
 
 
+def finish_surviving_call(probe, entry):
+    probe.inline(False)
+    assert probe.clone_count == 0 and probe.entry_ordinals == [int(entry != 0)] and CALLEE not in probe.candidates
+    assert probe.stats == (0, 0, 0, 0, 0)
+    for fn, owner in probe.functions.items():
+        region = probe.regions(owner, 10, 2)
+        assert region["regions"] == 0
+        if fn == CALLEE:
+            probe.setup_conversion(dry_run=False, stack_limit=DEFAULT_OPTIONS.max_stack_instructions)
+        else:
+            callback = probe.machine.reg_read(x86.UC_X86_REG_R14)
+            probe.put(callback + 0x18, "Q", probe.pipeline)
+        cleanup = image_writer.finish_driver(probe, dict(selected_for_rewrite=False, installed=False), start=FINISHED)
+        assert not cleanup["retired"] and cleanup["region_and_function_counters"] == (0, 0)
+    for owner in probe.functions.values():
+        place_blocks(probe, owner)
+
+
 def prepare_call(image, decoder, regs, cs, condition, prefix, variant, external, *, entry=0, backedges=9_999,
                  callee_scalar=None, loop_jump=None):
     join = (bytes.fromhex(PAIRS[0][0]) if callee_scalar is None else callee_scalar) + padding(3)
@@ -72,21 +90,7 @@ def prepare_call(image, decoder, regs, cs, condition, prefix, variant, external,
     callee_count = states[CALLEE]["function_count"]
     assert states[CALLER]["block_counts"] == [head_count] * len(heads) + [0]
     assert callee_count == external + ((count or 0) if entry == 0 else 0)
-    probe.inline(False)
-    assert probe.clone_count == 0 and probe.entry_ordinals == [int(entry != 0)] and CALLEE not in probe.candidates
-    assert probe.stats == (0, 0, 0, 0, 0)
-    for fn, owner in probe.functions.items():
-        region = probe.regions(owner, 10, 2)
-        assert region["regions"] == 0
-        if fn == CALLEE:
-            probe.setup_conversion(dry_run=False, stack_limit=DEFAULT_OPTIONS.max_stack_instructions)
-        else:
-            callback = probe.machine.reg_read(x86.UC_X86_REG_R14)
-            probe.put(callback + 0x18, "Q", probe.pipeline)
-        cleanup = image_writer.finish_driver(probe, dict(selected_for_rewrite=False, installed=False), start=FINISHED)
-        assert not cleanup["retired"] and cleanup["region_and_function_counters"] == (0, 0)
-    for owner in probe.functions.values():
-        place_blocks(probe, owner)
+    finish_surviving_call(probe, entry)
     return probe, raw, dict(source_call_offset=call_at, erased_caller_offsets=erased, removed_slots_before_call=removed_slots,
                             call_annotation=count, inlined=False, registered_secondary_offset=6,
                             callee_count=callee_count, caller_head_count=head_count)

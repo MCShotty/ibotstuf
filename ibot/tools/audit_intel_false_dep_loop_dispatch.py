@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter
+from contextlib import nullcontext
 import hashlib
 from itertools import product
 import json
@@ -38,7 +39,7 @@ RANGES = {
 }
 
 
-def run_dispatch(probe, image, context, functions):
+def run_dispatch(probe, image, context, functions, *, process_regions=None):
     vm = probe.machine
     spans = (*loops.CODE, *worker.RANGES.values(), *callees.RANGES.values(), *RANGES.values(), (PASS, DONE + 1))
     map_ranges(vm, image, spans, UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
@@ -95,20 +96,30 @@ def run_dispatch(probe, image, context, functions):
             scans.append(labels[vm.reg_read(x86.UC_X86_REG_RDI)])
         else:
             admitted.append(nodes[vm.reg_read(x86.UC_X86_REG_R12)])
-            vm.emu_stop()
+            if process_regions is None:
+                vm.emu_stop()
 
     sites = (loops.DISCOVER, ROOTS, CALL_ROOT, worker.ENTRY, worker.PROFILE, worker.SCAN, worker.ACCEPT)
     hooks = [vm.hook_add(UC_HOOK_CODE, trace, begin=s, end=s) for s in sites]
-    for reg, value in ((x86.UC_X86_REG_RSP, probe.stack_pointer), (x86.UC_X86_REG_RCX, probe.reserve(0x20)),
-                       (x86.UC_X86_REG_RDX, probe.reserve(0x20)), (x86.UC_X86_REG_R8, context)):
-        vm.reg_write(reg, value)
-    vm.ctl_flush_tb()
-    vm.emu_start(PASS, DONE, count=1_000_000)
-    assert vm.reg_read(x86.UC_X86_REG_RIP) == (worker.ACCEPT if admitted else DONE)
-    for hook in hooks:
-        vm.hook_del(hook)
-    assert discovered == sorted(functions) and [fn for fn, _ in forests] == discovered
-    assert dispatched == [(fn, root["header"]) for fn, forest in forests for root in forest]
+    worker_services = process_regions(probe) if process_regions is not None else nullcontext()
+    try:
+        with worker_services:
+            for reg, value in ((x86.UC_X86_REG_RSP, probe.stack_pointer), (x86.UC_X86_REG_RCX, probe.reserve(0x20)),
+                               (x86.UC_X86_REG_RDX, probe.reserve(0x20)), (x86.UC_X86_REG_R8, context)):
+                vm.reg_write(reg, value)
+            vm.ctl_flush_tb()
+            vm.emu_start(PASS, DONE, count=1_000_000 if process_regions is None else 24_000_000)
+            assert vm.reg_read(x86.UC_X86_REG_RIP) == (worker.ACCEPT if admitted and process_regions is None else DONE)
+    finally:
+        for hook in hooks:
+            vm.hook_del(hook)
+    assert discovered == sorted(functions)
+    visited_functions = [fn for fn, _ in forests]
+    expected_roots = [(fn, root["header"]) for fn, forest in forests for root in forest]
+    if admitted and process_regions is None:
+        assert visited_functions == discovered[:len(visited_functions)] and dispatched == expected_roots[:len(dispatched)]
+    else:
+        assert visited_functions == discovered and dispatched == expected_roots
     return dict(discovered=discovered, forests=forests, dispatched=dispatched, visited=visited,
                 passed_profile=profiles, scanned=scans, reached_graph=admitted)
 

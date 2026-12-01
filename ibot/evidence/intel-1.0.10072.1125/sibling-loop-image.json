@@ -1,0 +1,2897 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "find_first_occupied_region": {
+      "start_rva": 3582417,
+      "end_rva": 3582515,
+      "sha256": "fb2c6c4c799e1f515a64967ce722633028fe944a3fa3e42823c509e7130d3749",
+      "instructions": 24
+    },
+    "count_worker_result": {
+      "start_rva": 3582658,
+      "end_rva": 3582690,
+      "sha256": "cdb251c67cf9b4b7944cc2c17e07f8ef820dbdfc06b0f8fbdfe054add0361376",
+      "instructions": 7
+    },
+    "skip_empty_slots_and_advance_function": {
+      "start_rva": 3582984,
+      "end_rva": 3583066,
+      "sha256": "8f7e86c1f0411c2e86cc28ccb3d0f3d515495e9f1b0fe2221a7881b6e175ff3f",
+      "instructions": 19
+    }
+  },
+  "totals": {
+    "images": 16,
+    "discovered": 32,
+    "admitted": 24,
+    "rewritten": 16,
+    "two_rewrites": 4,
+    "one_rewrite": 8,
+    "zero_rewrites": 4,
+    "forward_calls": 4,
+    "backward_calls": 12,
+    "fixups": 96
+  },
+  "cases": [
+    {
+      "condition": 4,
+      "backedges": [
+        9999,
+        9999
+      ],
+      "first_move": "R8",
+      "second_self_merge": false,
+      "external_callee_entries": 999983,
+      "profile": {
+        "call_offset": 19,
+        "second_header": 39,
+        "counts": [
+          99999,
+          99999,
+          90000,
+          99999,
+          0
+        ],
+        "callee_count": 1000000
+      },
+      "discovery": [
+        39,
+        0
+      ],
+      "admitted": [],
+      "workers": [],
+      "rewritten": 0,
+      "object_call_offsets": [
+        17,
+        17
+      ],
+      "arc": {
+        "caller": 1,
+        "callee": 0,
+        "weight": 99999.0,
+        "probability": 0.099999,
+        "average_offset": 17.0
+      },
+      "function_order": [
+        "callee",
+        "caller"
+      ],
+      "hot_sizes": {
+        "callee": 10,
+        "caller": 51
+      },
+      "transfers": [
+        {
+          "owner": "callee",
+          "offset": 0,
+          "target": 61,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            1
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 27,
+          "target": 0,
+          "mnemonic": "call",
+          "displacement_width": 4,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 40,
+          "target": 10,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 57,
+          "target": 45,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 59,
+          "target": 66,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            1
+          ]
+        },
+        {
+          "owner": "callee",
+          "offset": 64,
+          "target": 2,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            1,
+            0
+          ]
+        }
+      ],
+      "restores": [],
+      "source_text": "74044889d090c5f259d14d89c9c390909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090904883ec284889c84d39c8c5ea2ac84d89c0eb00e8a8ffffff4883c4284983ea0175de4d89c0eb00c5e22ae2c5da59dc4983eb0175f24d89c94d89c94d89c94d89c9c3",
+      "output_text": "753bc5f259d14d89c9c34883ec284889c84d39c8c5ea2ac84d89c0e8e0ffffff4883c4284983ea0175e04d89c0c5e22ae2c5da59dc4983eb0175f2eb054889d0ebc04d89c94d89c94d89c94d89c9c3",
+      "source_entry": 64,
+      "output_entry": 10,
+      "source_callee_entry": 0,
+      "output_callee_entry": 0,
+      "source_secondary_entry": 6,
+      "output_secondary_entry": 2,
+      "image_sha256": "62d46d2841254363d98130582544efd3b25cc950e99bf404c9fd84efaec5206d"
+    },
+    {
+      "condition": 4,
+      "backedges": [
+        9999,
+        10000
+      ],
+      "first_move": "R8",
+      "second_self_merge": false,
+      "external_callee_entries": 999983,
+      "profile": {
+        "call_offset": 19,
+        "second_header": 39,
+        "counts": [
+          99999,
+          99999,
+          90000,
+          100000,
+          0
+        ],
+        "callee_count": 1000000
+      },
+      "discovery": [
+        39,
+        0
+      ],
+      "admitted": [
+        39
+      ],
+      "workers": [
+        {
+          "table_slot": 27,
+          "header": 39,
+          "count_before": 0,
+          "scores": [
+            {
+              "complete": true,
+              "steps": 2,
+              "path": [
+                [
+                  "caller",
+                  43,
+                  "VMULSSrr"
+                ],
+                [
+                  "caller",
+                  39,
+                  "VCVTSI2SSrr"
+                ]
+              ]
+            },
+            {
+              "complete": true,
+              "steps": 0,
+              "path": []
+            }
+          ],
+          "edit": [
+            "caller",
+            39,
+            "VCVTSI2SSrr"
+          ],
+          "count_after": 1
+        }
+      ],
+      "rewritten": 1,
+      "object_call_offsets": [
+        17,
+        17
+      ],
+      "arc": {
+        "caller": 1,
+        "callee": 0,
+        "weight": 99999.0,
+        "probability": 0.099999,
+        "average_offset": 17.0
+      },
+      "function_order": [
+        "callee",
+        "caller"
+      ],
+      "hot_sizes": {
+        "callee": 10,
+        "caller": 55
+      },
+      "transfers": [
+        {
+          "owner": "callee",
+          "offset": 0,
+          "target": 65,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            1
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 27,
+          "target": 0,
+          "mnemonic": "call",
+          "displacement_width": 4,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 40,
+          "target": 10,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 61,
+          "target": 45,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 63,
+          "target": 70,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            1
+          ]
+        },
+        {
+          "owner": "callee",
+          "offset": 68,
+          "target": 2,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            1,
+            0
+          ]
+        }
+      ],
+      "restores": [
+        [
+          49,
+          "xmm4, xmm3, xmm4",
+          "c5e210e4"
+        ]
+      ],
+      "source_text": "74044889d090c5f259d14d89c9c390909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090904883ec284889c84d39c8c5ea2ac84d89c0eb00e8a8ffffff4883c4284983ea0175de4d89c0eb00c5e22ae2c5da59dc4983eb0175f24d89c94d89c94d89c94d89c9c3",
+      "output_text": "753fc5f259d14d89c9c34883ec284889c84d39c8c5ea2ac84d89c0e8e0ffffff4883c4284983ea0175e04d89c0c5822ae2c5e210e4c5da59dc4983eb0175eeeb054889d0ebbc4d89c94d89c94d89c94d89c9c3",
+      "source_entry": 64,
+      "output_entry": 10,
+      "source_callee_entry": 0,
+      "output_callee_entry": 0,
+      "source_secondary_entry": 6,
+      "output_secondary_entry": 2,
+      "image_sha256": "d35a8eeb45ba468d2064419bd78be780c4229093fac56fda937025d9151a5fb2"
+    },
+    {
+      "condition": 4,
+      "backedges": [
+        10000,
+        9999
+      ],
+      "first_move": "R8",
+      "second_self_merge": false,
+      "external_callee_entries": 999983,
+      "profile": {
+        "call_offset": 19,
+        "second_header": 39,
+        "counts": [
+          100000,
+          100000,
+          90000,
+          99999,
+          0
+        ],
+        "callee_count": 1000000
+      },
+      "discovery": [
+        39,
+        0
+      ],
+      "admitted": [
+        0
+      ],
+      "workers": [
+        {
+          "table_slot": 14,
+          "header": 0,
+          "count_before": 0,
+          "scores": [
+            {
+              "complete": true,
+              "steps": 2,
+              "path": [
+                [
+                  "callee",
+                  6,
+                  "VMULSSrr"
+                ],
+                [
+                  "caller",
+                  10,
+                  "VCVTSI2SSrr"
+                ]
+              ]
+            },
+            {
+              "complete": true,
+              "steps": 0,
+              "path": []
+            }
+          ],
+          "edit": [
+            "caller",
+            10,
+            "VCVTSI2SSrr"
+          ],
+          "count_after": 1
+        }
+      ],
+      "rewritten": 1,
+      "object_call_offsets": [
+        21,
+        21
+      ],
+      "arc": {
+        "caller": 1,
+        "callee": 0,
+        "weight": 100000.0,
+        "probability": 0.1,
+        "average_offset": 21.0
+      },
+      "function_order": [
+        "caller",
+        "callee"
+      ],
+      "hot_sizes": {
+        "caller": 55,
+        "callee": 10
+      },
+      "transfers": [
+        {
+          "owner": "caller",
+          "offset": 21,
+          "target": 55,
+          "mnemonic": "call",
+          "displacement_width": 4,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 34,
+          "target": 0,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 51,
+          "target": 39,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 53,
+          "target": 66,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            1
+          ]
+        },
+        {
+          "owner": "callee",
+          "offset": 55,
+          "target": 79,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            1
+          ]
+        },
+        {
+          "owner": "callee",
+          "offset": 82,
+          "target": 58,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            1,
+            0
+          ]
+        }
+      ],
+      "restores": [
+        [
+          14,
+          "xmm1, xmm2, xmm1",
+          "c5ea10c9"
+        ]
+      ],
+      "source_text": "74044889d090c5f259d14d89c9c390909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090904883ec284889c84d39c8c5ea2ac84d89c0eb00e8a8ffffff4883c4284983ea0175de4d89c0eb00c5e22ae2c5da59dc4983eb0175f24d89c94d89c94d89c94d89c9c3",
+      "output_text": "4883ec284889c84d39c8c5822ac8c5ea10c94d89c0e81d0000004883c4284983ea0175dc4d89c0c5e22ae2c5da59dc4983eb0175f2eb0b751690c5f259d14d89c9c34d89c94d89c94d89c94d89c9c34889d0ebe6",
+      "source_entry": 64,
+      "output_entry": 0,
+      "source_callee_entry": 0,
+      "output_callee_entry": 55,
+      "source_secondary_entry": 6,
+      "output_secondary_entry": 58,
+      "image_sha256": "9614e511ec752c14ee4b4a1419330040ca4f582358088a83d3193d39397c3675"
+    },
+    {
+      "condition": 4,
+      "backedges": [
+        10000,
+        10000
+      ],
+      "first_move": "R8",
+      "second_self_merge": false,
+      "external_callee_entries": 999983,
+      "profile": {
+        "call_offset": 19,
+        "second_header": 39,
+        "counts": [
+          100000,
+          100000,
+          90000,
+          100000,
+          0
+        ],
+        "callee_count": 1000000
+      },
+      "discovery": [
+        39,
+        0
+      ],
+      "admitted": [
+        39,
+        0
+      ],
+      "workers": [
+        {
+          "table_slot": 14,
+          "header": 0,
+          "count_before": 0,
+          "scores": [
+            {
+              "complete": true,
+              "steps": 2,
+              "path": [
+                [
+                  "callee",
+                  6,
+                  "VMULSSrr"
+                ],
+                [
+                  "caller",
+                  10,
+                  "VCVTSI2SSrr"
+                ]
+              ]
+            },
+            {
+              "complete": true,
+              "steps": 0,
+              "path": []
+            }
+          ],
+          "edit": [
+            "caller",
+            10,
+            "VCVTSI2SSrr"
+          ],
+          "count_after": 1
+        },
+        {
+          "table_slot": 27,
+          "header": 39,
+          "count_before": 1,
+          "scores": [
+            {
+              "complete": true,
+              "steps": 2,
+              "path": [
+                [
+                  "caller",
+                  43,
+                  "VMULSSrr"
+                ],
+                [
+                  "caller",
+                  39,
+                  "VCVTSI2SSrr"
+                ]
+              ]
+            },
+            {
+              "complete": true,
+              "steps": 0,
+              "path": []
+            }
+          ],
+          "edit": [
+            "caller",
+            39,
+            "VCVTSI2SSrr"
+          ],
+          "count_after": 2
+        }
+      ],
+      "rewritten": 2,
+      "object_call_offsets": [
+        21,
+        21
+      ],
+      "arc": {
+        "caller": 1,
+        "callee": 0,
+        "weight": 100000.0,
+        "probability": 0.1,
+        "average_offset": 21.0
+      },
+      "function_order": [
+        "caller",
+        "callee"
+      ],
+      "hot_sizes": {
+        "caller": 59,
+        "callee": 10
+      },
+      "transfers": [
+        {
+          "owner": "caller",
+          "offset": 21,
+          "target": 59,
+          "mnemonic": "call",
+          "displacement_width": 4,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 34,
+          "target": 0,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 55,
+          "target": 39,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 57,
+          "target": 70,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            1
+          ]
+        },
+        {
+          "owner": "callee",
+          "offset": 59,
+          "target": 83,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            1
+          ]
+        },
+        {
+          "owner": "callee",
+          "offset": 86,
+          "target": 62,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            1,
+            0
+          ]
+        }
+      ],
+      "restores": [
+        [
+          14,
+          "xmm1, xmm2, xmm1",
+          "c5ea10c9"
+        ],
+        [
+          43,
+          "xmm4, xmm3, xmm4",
+          "c5e210e4"
+        ]
+      ],
+      "source_text": "74044889d090c5f259d14d89c9c390909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090904883ec284889c84d39c8c5ea2ac84d89c0eb00e8a8ffffff4883c4284983ea0175de4d89c0eb00c5e22ae2c5da59dc4983eb0175f24d89c94d89c94d89c94d89c9c3",
+      "output_text": "4883ec284889c84d39c8c5822ac8c5ea10c94d89c0e8210000004883c4284983ea0175dc4d89c0c5822ae2c5e210e4c5da59dc4983eb0175eeeb0b751690c5f259d14d89c9c34d89c94d89c94d89c94d89c9c34889d0ebe6",
+      "source_entry": 64,
+      "output_entry": 0,
+      "source_callee_entry": 0,
+      "output_callee_entry": 59,
+      "source_secondary_entry": 6,
+      "output_secondary_entry": 62,
+      "image_sha256": "abc70c36e83a32f3a132847447942f26beedac3027139368a681b0f7b3a0fbbc"
+    },
+    {
+      "condition": 4,
+      "backedges": [
+        10000,
+        10000
+      ],
+      "first_move": "R8",
+      "second_self_merge": false,
+      "external_callee_entries": 999984,
+      "profile": {
+        "call_offset": 19,
+        "second_header": 39,
+        "counts": [
+          100000,
+          100000,
+          90000,
+          100000,
+          0
+        ],
+        "callee_count": 1000001
+      },
+      "discovery": [
+        39,
+        0
+      ],
+      "admitted": [
+        39,
+        0
+      ],
+      "workers": [
+        {
+          "table_slot": 14,
+          "header": 0,
+          "count_before": 0,
+          "scores": [
+            {
+              "complete": true,
+              "steps": 2,
+              "path": [
+                [
+                  "callee",
+                  6,
+                  "VMULSSrr"
+                ],
+                [
+                  "caller",
+                  10,
+                  "VCVTSI2SSrr"
+                ]
+              ]
+            },
+            {
+              "complete": true,
+              "steps": 0,
+              "path": []
+            }
+          ],
+          "edit": [
+            "caller",
+            10,
+            "VCVTSI2SSrr"
+          ],
+          "count_after": 1
+        },
+        {
+          "table_slot": 27,
+          "header": 39,
+          "count_before": 1,
+          "scores": [
+            {
+              "complete": true,
+              "steps": 2,
+              "path": [
+                [
+                  "caller",
+                  43,
+                  "VMULSSrr"
+                ],
+                [
+                  "caller",
+                  39,
+                  "VCVTSI2SSrr"
+                ]
+              ]
+            },
+            {
+              "complete": true,
+              "steps": 0,
+              "path": []
+            }
+          ],
+          "edit": [
+            "caller",
+            39,
+            "VCVTSI2SSrr"
+          ],
+          "count_after": 2
+        }
+      ],
+      "rewritten": 2,
+      "object_call_offsets": [
+        21,
+        21
+      ],
+      "arc": {
+        "caller": 1,
+        "callee": 0,
+        "weight": 100000.0,
+        "probability": 0.0999999000001,
+        "average_offset": 21.0
+      },
+      "function_order": [
+        "callee",
+        "caller"
+      ],
+      "hot_sizes": {
+        "callee": 10,
+        "caller": 59
+      },
+      "transfers": [
+        {
+          "owner": "callee",
+          "offset": 0,
+          "target": 69,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            1
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 31,
+          "target": 0,
+          "mnemonic": "call",
+          "displacement_width": 4,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 44,
+          "target": 10,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 65,
+          "target": 49,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 67,
+          "target": 74,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            1
+          ]
+        },
+        {
+          "owner": "callee",
+          "offset": 72,
+          "target": 2,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            1,
+            0
+          ]
+        }
+      ],
+      "restores": [
+        [
+          24,
+          "xmm1, xmm2, xmm1",
+          "c5ea10c9"
+        ],
+        [
+          53,
+          "xmm4, xmm3, xmm4",
+          "c5e210e4"
+        ]
+      ],
+      "source_text": "74044889d090c5f259d14d89c9c390909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090904883ec284889c84d39c8c5ea2ac84d89c0eb00e8a8ffffff4883c4284983ea0175de4d89c0eb00c5e22ae2c5da59dc4983eb0175f24d89c94d89c94d89c94d89c9c3",
+      "output_text": "7543c5f259d14d89c9c34883ec284889c84d39c8c5822ac8c5ea10c94d89c0e8dcffffff4883c4284983ea0175dc4d89c0c5822ae2c5e210e4c5da59dc4983eb0175eeeb054889d0ebb84d89c94d89c94d89c94d89c9c3",
+      "source_entry": 64,
+      "output_entry": 10,
+      "source_callee_entry": 0,
+      "output_callee_entry": 0,
+      "source_secondary_entry": 6,
+      "output_secondary_entry": 2,
+      "image_sha256": "7e375c8d0b12d6bc228f6059a75504465ea4a1a243710c509c99daa641c5bb8c"
+    },
+    {
+      "condition": 4,
+      "backedges": [
+        10000,
+        10000
+      ],
+      "first_move": "R8",
+      "second_self_merge": true,
+      "external_callee_entries": 999984,
+      "profile": {
+        "call_offset": 19,
+        "second_header": 39,
+        "counts": [
+          100000,
+          100000,
+          90000,
+          100000,
+          0
+        ],
+        "callee_count": 1000001
+      },
+      "discovery": [
+        39,
+        0
+      ],
+      "admitted": [
+        39,
+        0
+      ],
+      "workers": [
+        {
+          "table_slot": 14,
+          "header": 0,
+          "count_before": 0,
+          "scores": [
+            {
+              "complete": true,
+              "steps": 2,
+              "path": [
+                [
+                  "callee",
+                  6,
+                  "VMULSSrr"
+                ],
+                [
+                  "caller",
+                  10,
+                  "VCVTSI2SSrr"
+                ]
+              ]
+            },
+            {
+              "complete": true,
+              "steps": 0,
+              "path": []
+            }
+          ],
+          "edit": [
+            "caller",
+            10,
+            "VCVTSI2SSrr"
+          ],
+          "count_after": 1
+        },
+        {
+          "table_slot": 27,
+          "header": 39,
+          "count_before": 1,
+          "scores": [
+            {
+              "complete": true,
+              "steps": 0,
+              "path": []
+            }
+          ],
+          "edit": null,
+          "count_after": 1
+        }
+      ],
+      "rewritten": 1,
+      "object_call_offsets": [
+        21,
+        21
+      ],
+      "arc": {
+        "caller": 1,
+        "callee": 0,
+        "weight": 100000.0,
+        "probability": 0.0999999000001,
+        "average_offset": 21.0
+      },
+      "function_order": [
+        "callee",
+        "caller"
+      ],
+      "hot_sizes": {
+        "callee": 10,
+        "caller": 55
+      },
+      "transfers": [
+        {
+          "owner": "callee",
+          "offset": 0,
+          "target": 65,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            1
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 31,
+          "target": 0,
+          "mnemonic": "call",
+          "displacement_width": 4,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 44,
+          "target": 10,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 61,
+          "target": 49,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 63,
+          "target": 70,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            1
+          ]
+        },
+        {
+          "owner": "callee",
+          "offset": 68,
+          "target": 2,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            1,
+            0
+          ]
+        }
+      ],
+      "restores": [
+        [
+          24,
+          "xmm1, xmm2, xmm1",
+          "c5ea10c9"
+        ]
+      ],
+      "source_text": "74044889d090c5f259d14d89c9c390909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090904883ec284889c84d39c8c5ea2ac84d89c0eb00e8a8ffffff4883c4284983ea0175de4d89c0eb00c5da2ae2c5da59dc4983eb0175f24d89c94d89c94d89c94d89c9c3",
+      "output_text": "753fc5f259d14d89c9c34883ec284889c84d39c8c5822ac8c5ea10c94d89c0e8dcffffff4883c4284983ea0175dc4d89c0c5da2ae2c5da59dc4983eb0175f2eb054889d0ebbc4d89c94d89c94d89c94d89c9c3",
+      "source_entry": 64,
+      "output_entry": 10,
+      "source_callee_entry": 0,
+      "output_callee_entry": 0,
+      "source_secondary_entry": 6,
+      "output_secondary_entry": 2,
+      "image_sha256": "8f9bb98e7643b924be6e7cb2e97f6d170fe6dc84bb5c7c0bcbe8ee6281c6bfdf"
+    },
+    {
+      "condition": 4,
+      "backedges": [
+        10000,
+        10000
+      ],
+      "first_move": "R9",
+      "second_self_merge": false,
+      "external_callee_entries": 999984,
+      "profile": {
+        "call_offset": 19,
+        "second_header": 39,
+        "counts": [
+          100000,
+          100000,
+          90000,
+          100000,
+          0
+        ],
+        "callee_count": 1000001
+      },
+      "discovery": [
+        39,
+        0
+      ],
+      "admitted": [
+        39,
+        0
+      ],
+      "workers": [
+        {
+          "table_slot": 14,
+          "header": 0,
+          "count_before": 0,
+          "scores": [
+            {
+              "complete": true,
+              "steps": 4,
+              "path": [
+                [
+                  "callee",
+                  10,
+                  "MOV64rr"
+                ],
+                [
+                  "caller",
+                  14,
+                  "MOV64rr"
+                ]
+              ]
+            }
+          ],
+          "edit": null,
+          "count_after": 0
+        },
+        {
+          "table_slot": 27,
+          "header": 39,
+          "count_before": 0,
+          "scores": [
+            {
+              "complete": true,
+              "steps": 2,
+              "path": [
+                [
+                  "caller",
+                  43,
+                  "VMULSSrr"
+                ],
+                [
+                  "caller",
+                  39,
+                  "VCVTSI2SSrr"
+                ]
+              ]
+            },
+            {
+              "complete": true,
+              "steps": 0,
+              "path": []
+            }
+          ],
+          "edit": [
+            "caller",
+            39,
+            "VCVTSI2SSrr"
+          ],
+          "count_after": 1
+        }
+      ],
+      "rewritten": 1,
+      "object_call_offsets": [
+        17,
+        17
+      ],
+      "arc": {
+        "caller": 1,
+        "callee": 0,
+        "weight": 100000.0,
+        "probability": 0.0999999000001,
+        "average_offset": 17.0
+      },
+      "function_order": [
+        "callee",
+        "caller"
+      ],
+      "hot_sizes": {
+        "callee": 10,
+        "caller": 55
+      },
+      "transfers": [
+        {
+          "owner": "callee",
+          "offset": 0,
+          "target": 65,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            1
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 27,
+          "target": 0,
+          "mnemonic": "call",
+          "displacement_width": 4,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 40,
+          "target": 10,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 61,
+          "target": 45,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 63,
+          "target": 70,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            1
+          ]
+        },
+        {
+          "owner": "callee",
+          "offset": 68,
+          "target": 2,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            1,
+            0
+          ]
+        }
+      ],
+      "restores": [
+        [
+          49,
+          "xmm4, xmm3, xmm4",
+          "c5e210e4"
+        ]
+      ],
+      "source_text": "74044889d090c5f259d14d89c9c390909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090904883ec284889c84d39c8c5ea2ac84d89c9eb00e8a8ffffff4883c4284983ea0175de4d89c0eb00c5e22ae2c5da59dc4983eb0175f24d89c94d89c94d89c94d89c9c3",
+      "output_text": "753fc5f259d14d89c9c34883ec284889c84d39c8c5ea2ac84d89c9e8e0ffffff4883c4284983ea0175e04d89c0c5822ae2c5e210e4c5da59dc4983eb0175eeeb054889d0ebbc4d89c94d89c94d89c94d89c9c3",
+      "source_entry": 64,
+      "output_entry": 10,
+      "source_callee_entry": 0,
+      "output_callee_entry": 0,
+      "source_secondary_entry": 6,
+      "output_secondary_entry": 2,
+      "image_sha256": "2364860693222c94a48733ced958d4772c230a09621e040cf463407a8d3c5abe"
+    },
+    {
+      "condition": 4,
+      "backedges": [
+        10000,
+        10000
+      ],
+      "first_move": "R9",
+      "second_self_merge": true,
+      "external_callee_entries": 999984,
+      "profile": {
+        "call_offset": 19,
+        "second_header": 39,
+        "counts": [
+          100000,
+          100000,
+          90000,
+          100000,
+          0
+        ],
+        "callee_count": 1000001
+      },
+      "discovery": [
+        39,
+        0
+      ],
+      "admitted": [
+        39,
+        0
+      ],
+      "workers": [
+        {
+          "table_slot": 14,
+          "header": 0,
+          "count_before": 0,
+          "scores": [
+            {
+              "complete": true,
+              "steps": 4,
+              "path": [
+                [
+                  "callee",
+                  10,
+                  "MOV64rr"
+                ],
+                [
+                  "caller",
+                  14,
+                  "MOV64rr"
+                ]
+              ]
+            }
+          ],
+          "edit": null,
+          "count_after": 0
+        },
+        {
+          "table_slot": 27,
+          "header": 39,
+          "count_before": 0,
+          "scores": [
+            {
+              "complete": true,
+              "steps": 0,
+              "path": []
+            }
+          ],
+          "edit": null,
+          "count_after": 0
+        }
+      ],
+      "rewritten": 0,
+      "object_call_offsets": [
+        17,
+        17
+      ],
+      "arc": {
+        "caller": 1,
+        "callee": 0,
+        "weight": 100000.0,
+        "probability": 0.0999999000001,
+        "average_offset": 17.0
+      },
+      "function_order": [
+        "callee",
+        "caller"
+      ],
+      "hot_sizes": {
+        "callee": 10,
+        "caller": 51
+      },
+      "transfers": [
+        {
+          "owner": "callee",
+          "offset": 0,
+          "target": 61,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            1
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 27,
+          "target": 0,
+          "mnemonic": "call",
+          "displacement_width": 4,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 40,
+          "target": 10,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 57,
+          "target": 45,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 59,
+          "target": 66,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            1
+          ]
+        },
+        {
+          "owner": "callee",
+          "offset": 64,
+          "target": 2,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            1,
+            0
+          ]
+        }
+      ],
+      "restores": [],
+      "source_text": "74044889d090c5f259d14d89c9c390909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090904883ec284889c84d39c8c5ea2ac84d89c9eb00e8a8ffffff4883c4284983ea0175de4d89c0eb00c5da2ae2c5da59dc4983eb0175f24d89c94d89c94d89c94d89c9c3",
+      "output_text": "753bc5f259d14d89c9c34883ec284889c84d39c8c5ea2ac84d89c9e8e0ffffff4883c4284983ea0175e04d89c0c5da2ae2c5da59dc4983eb0175f2eb054889d0ebc04d89c94d89c94d89c94d89c9c3",
+      "source_entry": 64,
+      "output_entry": 10,
+      "source_callee_entry": 0,
+      "output_callee_entry": 0,
+      "source_secondary_entry": 6,
+      "output_secondary_entry": 2,
+      "image_sha256": "e5e9839e6d0c0ae1dc5d593225cba88f88653d893ac23814689e655c6a81d5fe"
+    },
+    {
+      "condition": 5,
+      "backedges": [
+        9999,
+        9999
+      ],
+      "first_move": "R8",
+      "second_self_merge": false,
+      "external_callee_entries": 999983,
+      "profile": {
+        "call_offset": 19,
+        "second_header": 39,
+        "counts": [
+          99999,
+          99999,
+          90000,
+          99999,
+          0
+        ],
+        "callee_count": 1000000
+      },
+      "discovery": [
+        39,
+        0
+      ],
+      "admitted": [],
+      "workers": [],
+      "rewritten": 0,
+      "object_call_offsets": [
+        17,
+        17
+      ],
+      "arc": {
+        "caller": 1,
+        "callee": 0,
+        "weight": 99999.0,
+        "probability": 0.099999,
+        "average_offset": 17.0
+      },
+      "function_order": [
+        "callee",
+        "caller"
+      ],
+      "hot_sizes": {
+        "callee": 10,
+        "caller": 51
+      },
+      "transfers": [
+        {
+          "owner": "callee",
+          "offset": 0,
+          "target": 61,
+          "mnemonic": "je",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            1
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 27,
+          "target": 0,
+          "mnemonic": "call",
+          "displacement_width": 4,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 40,
+          "target": 10,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 57,
+          "target": 45,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 59,
+          "target": 66,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            1
+          ]
+        },
+        {
+          "owner": "callee",
+          "offset": 64,
+          "target": 2,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            1,
+            0
+          ]
+        }
+      ],
+      "restores": [],
+      "source_text": "75044889d090c5f259d14d89c9c390909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090904883ec284889c84d39c8c5ea2ac84d89c0eb00e8a8ffffff4883c4284983ea0175de4d89c0eb00c5e22ae2c5da59dc4983eb0175f24d89c94d89c94d89c94d89c9c3",
+      "output_text": "743bc5f259d14d89c9c34883ec284889c84d39c8c5ea2ac84d89c0e8e0ffffff4883c4284983ea0175e04d89c0c5e22ae2c5da59dc4983eb0175f2eb054889d0ebc04d89c94d89c94d89c94d89c9c3",
+      "source_entry": 64,
+      "output_entry": 10,
+      "source_callee_entry": 0,
+      "output_callee_entry": 0,
+      "source_secondary_entry": 6,
+      "output_secondary_entry": 2,
+      "image_sha256": "d1f7879673dad6693a901dc704d488bfe3f05a89661cb77e61f0728e94e294fe"
+    },
+    {
+      "condition": 5,
+      "backedges": [
+        9999,
+        10000
+      ],
+      "first_move": "R8",
+      "second_self_merge": false,
+      "external_callee_entries": 999983,
+      "profile": {
+        "call_offset": 19,
+        "second_header": 39,
+        "counts": [
+          99999,
+          99999,
+          90000,
+          100000,
+          0
+        ],
+        "callee_count": 1000000
+      },
+      "discovery": [
+        39,
+        0
+      ],
+      "admitted": [
+        39
+      ],
+      "workers": [
+        {
+          "table_slot": 27,
+          "header": 39,
+          "count_before": 0,
+          "scores": [
+            {
+              "complete": true,
+              "steps": 2,
+              "path": [
+                [
+                  "caller",
+                  43,
+                  "VMULSSrr"
+                ],
+                [
+                  "caller",
+                  39,
+                  "VCVTSI2SSrr"
+                ]
+              ]
+            },
+            {
+              "complete": true,
+              "steps": 0,
+              "path": []
+            }
+          ],
+          "edit": [
+            "caller",
+            39,
+            "VCVTSI2SSrr"
+          ],
+          "count_after": 1
+        }
+      ],
+      "rewritten": 1,
+      "object_call_offsets": [
+        17,
+        17
+      ],
+      "arc": {
+        "caller": 1,
+        "callee": 0,
+        "weight": 99999.0,
+        "probability": 0.099999,
+        "average_offset": 17.0
+      },
+      "function_order": [
+        "callee",
+        "caller"
+      ],
+      "hot_sizes": {
+        "callee": 10,
+        "caller": 55
+      },
+      "transfers": [
+        {
+          "owner": "callee",
+          "offset": 0,
+          "target": 65,
+          "mnemonic": "je",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            1
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 27,
+          "target": 0,
+          "mnemonic": "call",
+          "displacement_width": 4,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 40,
+          "target": 10,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 61,
+          "target": 45,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 63,
+          "target": 70,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            1
+          ]
+        },
+        {
+          "owner": "callee",
+          "offset": 68,
+          "target": 2,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            1,
+            0
+          ]
+        }
+      ],
+      "restores": [
+        [
+          49,
+          "xmm4, xmm3, xmm4",
+          "c5e210e4"
+        ]
+      ],
+      "source_text": "75044889d090c5f259d14d89c9c390909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090904883ec284889c84d39c8c5ea2ac84d89c0eb00e8a8ffffff4883c4284983ea0175de4d89c0eb00c5e22ae2c5da59dc4983eb0175f24d89c94d89c94d89c94d89c9c3",
+      "output_text": "743fc5f259d14d89c9c34883ec284889c84d39c8c5ea2ac84d89c0e8e0ffffff4883c4284983ea0175e04d89c0c5822ae2c5e210e4c5da59dc4983eb0175eeeb054889d0ebbc4d89c94d89c94d89c94d89c9c3",
+      "source_entry": 64,
+      "output_entry": 10,
+      "source_callee_entry": 0,
+      "output_callee_entry": 0,
+      "source_secondary_entry": 6,
+      "output_secondary_entry": 2,
+      "image_sha256": "2d747093b74693cdb329f972f7f54be75b446db26bdd46117f6b622f4f327965"
+    },
+    {
+      "condition": 5,
+      "backedges": [
+        10000,
+        9999
+      ],
+      "first_move": "R8",
+      "second_self_merge": false,
+      "external_callee_entries": 999983,
+      "profile": {
+        "call_offset": 19,
+        "second_header": 39,
+        "counts": [
+          100000,
+          100000,
+          90000,
+          99999,
+          0
+        ],
+        "callee_count": 1000000
+      },
+      "discovery": [
+        39,
+        0
+      ],
+      "admitted": [
+        0
+      ],
+      "workers": [
+        {
+          "table_slot": 14,
+          "header": 0,
+          "count_before": 0,
+          "scores": [
+            {
+              "complete": true,
+              "steps": 2,
+              "path": [
+                [
+                  "callee",
+                  6,
+                  "VMULSSrr"
+                ],
+                [
+                  "caller",
+                  10,
+                  "VCVTSI2SSrr"
+                ]
+              ]
+            },
+            {
+              "complete": true,
+              "steps": 0,
+              "path": []
+            }
+          ],
+          "edit": [
+            "caller",
+            10,
+            "VCVTSI2SSrr"
+          ],
+          "count_after": 1
+        }
+      ],
+      "rewritten": 1,
+      "object_call_offsets": [
+        21,
+        21
+      ],
+      "arc": {
+        "caller": 1,
+        "callee": 0,
+        "weight": 100000.0,
+        "probability": 0.1,
+        "average_offset": 21.0
+      },
+      "function_order": [
+        "caller",
+        "callee"
+      ],
+      "hot_sizes": {
+        "caller": 55,
+        "callee": 10
+      },
+      "transfers": [
+        {
+          "owner": "caller",
+          "offset": 21,
+          "target": 55,
+          "mnemonic": "call",
+          "displacement_width": 4,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 34,
+          "target": 0,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 51,
+          "target": 39,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 53,
+          "target": 66,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            1
+          ]
+        },
+        {
+          "owner": "callee",
+          "offset": 55,
+          "target": 79,
+          "mnemonic": "je",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            1
+          ]
+        },
+        {
+          "owner": "callee",
+          "offset": 82,
+          "target": 58,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            1,
+            0
+          ]
+        }
+      ],
+      "restores": [
+        [
+          14,
+          "xmm1, xmm2, xmm1",
+          "c5ea10c9"
+        ]
+      ],
+      "source_text": "75044889d090c5f259d14d89c9c390909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090904883ec284889c84d39c8c5ea2ac84d89c0eb00e8a8ffffff4883c4284983ea0175de4d89c0eb00c5e22ae2c5da59dc4983eb0175f24d89c94d89c94d89c94d89c9c3",
+      "output_text": "4883ec284889c84d39c8c5822ac8c5ea10c94d89c0e81d0000004883c4284983ea0175dc4d89c0c5e22ae2c5da59dc4983eb0175f2eb0b741690c5f259d14d89c9c34d89c94d89c94d89c94d89c9c34889d0ebe6",
+      "source_entry": 64,
+      "output_entry": 0,
+      "source_callee_entry": 0,
+      "output_callee_entry": 55,
+      "source_secondary_entry": 6,
+      "output_secondary_entry": 58,
+      "image_sha256": "09e252c381aea9527f5552ae8d9e0956c939ba4231e29413eb2753a45553a589"
+    },
+    {
+      "condition": 5,
+      "backedges": [
+        10000,
+        10000
+      ],
+      "first_move": "R8",
+      "second_self_merge": false,
+      "external_callee_entries": 999983,
+      "profile": {
+        "call_offset": 19,
+        "second_header": 39,
+        "counts": [
+          100000,
+          100000,
+          90000,
+          100000,
+          0
+        ],
+        "callee_count": 1000000
+      },
+      "discovery": [
+        39,
+        0
+      ],
+      "admitted": [
+        39,
+        0
+      ],
+      "workers": [
+        {
+          "table_slot": 14,
+          "header": 0,
+          "count_before": 0,
+          "scores": [
+            {
+              "complete": true,
+              "steps": 2,
+              "path": [
+                [
+                  "callee",
+                  6,
+                  "VMULSSrr"
+                ],
+                [
+                  "caller",
+                  10,
+                  "VCVTSI2SSrr"
+                ]
+              ]
+            },
+            {
+              "complete": true,
+              "steps": 0,
+              "path": []
+            }
+          ],
+          "edit": [
+            "caller",
+            10,
+            "VCVTSI2SSrr"
+          ],
+          "count_after": 1
+        },
+        {
+          "table_slot": 27,
+          "header": 39,
+          "count_before": 1,
+          "scores": [
+            {
+              "complete": true,
+              "steps": 2,
+              "path": [
+                [
+                  "caller",
+                  43,
+                  "VMULSSrr"
+                ],
+                [
+                  "caller",
+                  39,
+                  "VCVTSI2SSrr"
+                ]
+              ]
+            },
+            {
+              "complete": true,
+              "steps": 0,
+              "path": []
+            }
+          ],
+          "edit": [
+            "caller",
+            39,
+            "VCVTSI2SSrr"
+          ],
+          "count_after": 2
+        }
+      ],
+      "rewritten": 2,
+      "object_call_offsets": [
+        21,
+        21
+      ],
+      "arc": {
+        "caller": 1,
+        "callee": 0,
+        "weight": 100000.0,
+        "probability": 0.1,
+        "average_offset": 21.0
+      },
+      "function_order": [
+        "caller",
+        "callee"
+      ],
+      "hot_sizes": {
+        "caller": 59,
+        "callee": 10
+      },
+      "transfers": [
+        {
+          "owner": "caller",
+          "offset": 21,
+          "target": 59,
+          "mnemonic": "call",
+          "displacement_width": 4,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 34,
+          "target": 0,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 55,
+          "target": 39,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 57,
+          "target": 70,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            1
+          ]
+        },
+        {
+          "owner": "callee",
+          "offset": 59,
+          "target": 83,
+          "mnemonic": "je",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            1
+          ]
+        },
+        {
+          "owner": "callee",
+          "offset": 86,
+          "target": 62,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            1,
+            0
+          ]
+        }
+      ],
+      "restores": [
+        [
+          14,
+          "xmm1, xmm2, xmm1",
+          "c5ea10c9"
+        ],
+        [
+          43,
+          "xmm4, xmm3, xmm4",
+          "c5e210e4"
+        ]
+      ],
+      "source_text": "75044889d090c5f259d14d89c9c390909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090904883ec284889c84d39c8c5ea2ac84d89c0eb00e8a8ffffff4883c4284983ea0175de4d89c0eb00c5e22ae2c5da59dc4983eb0175f24d89c94d89c94d89c94d89c9c3",
+      "output_text": "4883ec284889c84d39c8c5822ac8c5ea10c94d89c0e8210000004883c4284983ea0175dc4d89c0c5822ae2c5e210e4c5da59dc4983eb0175eeeb0b741690c5f259d14d89c9c34d89c94d89c94d89c94d89c9c34889d0ebe6",
+      "source_entry": 64,
+      "output_entry": 0,
+      "source_callee_entry": 0,
+      "output_callee_entry": 59,
+      "source_secondary_entry": 6,
+      "output_secondary_entry": 62,
+      "image_sha256": "6290d3b48d51ff8a86d8997b5dc9f9683391b47bbe5abc7331f084f9f6172f16"
+    },
+    {
+      "condition": 5,
+      "backedges": [
+        10000,
+        10000
+      ],
+      "first_move": "R8",
+      "second_self_merge": false,
+      "external_callee_entries": 999984,
+      "profile": {
+        "call_offset": 19,
+        "second_header": 39,
+        "counts": [
+          100000,
+          100000,
+          90000,
+          100000,
+          0
+        ],
+        "callee_count": 1000001
+      },
+      "discovery": [
+        39,
+        0
+      ],
+      "admitted": [
+        39,
+        0
+      ],
+      "workers": [
+        {
+          "table_slot": 14,
+          "header": 0,
+          "count_before": 0,
+          "scores": [
+            {
+              "complete": true,
+              "steps": 2,
+              "path": [
+                [
+                  "callee",
+                  6,
+                  "VMULSSrr"
+                ],
+                [
+                  "caller",
+                  10,
+                  "VCVTSI2SSrr"
+                ]
+              ]
+            },
+            {
+              "complete": true,
+              "steps": 0,
+              "path": []
+            }
+          ],
+          "edit": [
+            "caller",
+            10,
+            "VCVTSI2SSrr"
+          ],
+          "count_after": 1
+        },
+        {
+          "table_slot": 27,
+          "header": 39,
+          "count_before": 1,
+          "scores": [
+            {
+              "complete": true,
+              "steps": 2,
+              "path": [
+                [
+                  "caller",
+                  43,
+                  "VMULSSrr"
+                ],
+                [
+                  "caller",
+                  39,
+                  "VCVTSI2SSrr"
+                ]
+              ]
+            },
+            {
+              "complete": true,
+              "steps": 0,
+              "path": []
+            }
+          ],
+          "edit": [
+            "caller",
+            39,
+            "VCVTSI2SSrr"
+          ],
+          "count_after": 2
+        }
+      ],
+      "rewritten": 2,
+      "object_call_offsets": [
+        21,
+        21
+      ],
+      "arc": {
+        "caller": 1,
+        "callee": 0,
+        "weight": 100000.0,
+        "probability": 0.0999999000001,
+        "average_offset": 21.0
+      },
+      "function_order": [
+        "callee",
+        "caller"
+      ],
+      "hot_sizes": {
+        "callee": 10,
+        "caller": 59
+      },
+      "transfers": [
+        {
+          "owner": "callee",
+          "offset": 0,
+          "target": 69,
+          "mnemonic": "je",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            1
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 31,
+          "target": 0,
+          "mnemonic": "call",
+          "displacement_width": 4,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 44,
+          "target": 10,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 65,
+          "target": 49,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 67,
+          "target": 74,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            1
+          ]
+        },
+        {
+          "owner": "callee",
+          "offset": 72,
+          "target": 2,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            1,
+            0
+          ]
+        }
+      ],
+      "restores": [
+        [
+          24,
+          "xmm1, xmm2, xmm1",
+          "c5ea10c9"
+        ],
+        [
+          53,
+          "xmm4, xmm3, xmm4",
+          "c5e210e4"
+        ]
+      ],
+      "source_text": "75044889d090c5f259d14d89c9c390909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090904883ec284889c84d39c8c5ea2ac84d89c0eb00e8a8ffffff4883c4284983ea0175de4d89c0eb00c5e22ae2c5da59dc4983eb0175f24d89c94d89c94d89c94d89c9c3",
+      "output_text": "7443c5f259d14d89c9c34883ec284889c84d39c8c5822ac8c5ea10c94d89c0e8dcffffff4883c4284983ea0175dc4d89c0c5822ae2c5e210e4c5da59dc4983eb0175eeeb054889d0ebb84d89c94d89c94d89c94d89c9c3",
+      "source_entry": 64,
+      "output_entry": 10,
+      "source_callee_entry": 0,
+      "output_callee_entry": 0,
+      "source_secondary_entry": 6,
+      "output_secondary_entry": 2,
+      "image_sha256": "90453c8ebca538ccf5247138fa2303c6f6ef8dec6096f1cc59ff0adb454595b1"
+    },
+    {
+      "condition": 5,
+      "backedges": [
+        10000,
+        10000
+      ],
+      "first_move": "R8",
+      "second_self_merge": true,
+      "external_callee_entries": 999984,
+      "profile": {
+        "call_offset": 19,
+        "second_header": 39,
+        "counts": [
+          100000,
+          100000,
+          90000,
+          100000,
+          0
+        ],
+        "callee_count": 1000001
+      },
+      "discovery": [
+        39,
+        0
+      ],
+      "admitted": [
+        39,
+        0
+      ],
+      "workers": [
+        {
+          "table_slot": 14,
+          "header": 0,
+          "count_before": 0,
+          "scores": [
+            {
+              "complete": true,
+              "steps": 2,
+              "path": [
+                [
+                  "callee",
+                  6,
+                  "VMULSSrr"
+                ],
+                [
+                  "caller",
+                  10,
+                  "VCVTSI2SSrr"
+                ]
+              ]
+            },
+            {
+              "complete": true,
+              "steps": 0,
+              "path": []
+            }
+          ],
+          "edit": [
+            "caller",
+            10,
+            "VCVTSI2SSrr"
+          ],
+          "count_after": 1
+        },
+        {
+          "table_slot": 27,
+          "header": 39,
+          "count_before": 1,
+          "scores": [
+            {
+              "complete": true,
+              "steps": 0,
+              "path": []
+            }
+          ],
+          "edit": null,
+          "count_after": 1
+        }
+      ],
+      "rewritten": 1,
+      "object_call_offsets": [
+        21,
+        21
+      ],
+      "arc": {
+        "caller": 1,
+        "callee": 0,
+        "weight": 100000.0,
+        "probability": 0.0999999000001,
+        "average_offset": 21.0
+      },
+      "function_order": [
+        "callee",
+        "caller"
+      ],
+      "hot_sizes": {
+        "callee": 10,
+        "caller": 55
+      },
+      "transfers": [
+        {
+          "owner": "callee",
+          "offset": 0,
+          "target": 65,
+          "mnemonic": "je",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            1
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 31,
+          "target": 0,
+          "mnemonic": "call",
+          "displacement_width": 4,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 44,
+          "target": 10,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 61,
+          "target": 49,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 63,
+          "target": 70,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            1
+          ]
+        },
+        {
+          "owner": "callee",
+          "offset": 68,
+          "target": 2,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            1,
+            0
+          ]
+        }
+      ],
+      "restores": [
+        [
+          24,
+          "xmm1, xmm2, xmm1",
+          "c5ea10c9"
+        ]
+      ],
+      "source_text": "75044889d090c5f259d14d89c9c390909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090904883ec284889c84d39c8c5ea2ac84d89c0eb00e8a8ffffff4883c4284983ea0175de4d89c0eb00c5da2ae2c5da59dc4983eb0175f24d89c94d89c94d89c94d89c9c3",
+      "output_text": "743fc5f259d14d89c9c34883ec284889c84d39c8c5822ac8c5ea10c94d89c0e8dcffffff4883c4284983ea0175dc4d89c0c5da2ae2c5da59dc4983eb0175f2eb054889d0ebbc4d89c94d89c94d89c94d89c9c3",
+      "source_entry": 64,
+      "output_entry": 10,
+      "source_callee_entry": 0,
+      "output_callee_entry": 0,
+      "source_secondary_entry": 6,
+      "output_secondary_entry": 2,
+      "image_sha256": "c5e1eb80183d26b3ee4c5f0a66bdf893a165c582bfff0b8b8607577e06b8dc7f"
+    },
+    {
+      "condition": 5,
+      "backedges": [
+        10000,
+        10000
+      ],
+      "first_move": "R9",
+      "second_self_merge": false,
+      "external_callee_entries": 999984,
+      "profile": {
+        "call_offset": 19,
+        "second_header": 39,
+        "counts": [
+          100000,
+          100000,
+          90000,
+          100000,
+          0
+        ],
+        "callee_count": 1000001
+      },
+      "discovery": [
+        39,
+        0
+      ],
+      "admitted": [
+        39,
+        0
+      ],
+      "workers": [
+        {
+          "table_slot": 14,
+          "header": 0,
+          "count_before": 0,
+          "scores": [
+            {
+              "complete": true,
+              "steps": 4,
+              "path": [
+                [
+                  "callee",
+                  10,
+                  "MOV64rr"
+                ],
+                [
+                  "caller",
+                  14,
+                  "MOV64rr"
+                ]
+              ]
+            }
+          ],
+          "edit": null,
+          "count_after": 0
+        },
+        {
+          "table_slot": 27,
+          "header": 39,
+          "count_before": 0,
+          "scores": [
+            {
+              "complete": true,
+              "steps": 2,
+              "path": [
+                [
+                  "caller",
+                  43,
+                  "VMULSSrr"
+                ],
+                [
+                  "caller",
+                  39,
+                  "VCVTSI2SSrr"
+                ]
+              ]
+            },
+            {
+              "complete": true,
+              "steps": 0,
+              "path": []
+            }
+          ],
+          "edit": [
+            "caller",
+            39,
+            "VCVTSI2SSrr"
+          ],
+          "count_after": 1
+        }
+      ],
+      "rewritten": 1,
+      "object_call_offsets": [
+        17,
+        17
+      ],
+      "arc": {
+        "caller": 1,
+        "callee": 0,
+        "weight": 100000.0,
+        "probability": 0.0999999000001,
+        "average_offset": 17.0
+      },
+      "function_order": [
+        "callee",
+        "caller"
+      ],
+      "hot_sizes": {
+        "callee": 10,
+        "caller": 55
+      },
+      "transfers": [
+        {
+          "owner": "callee",
+          "offset": 0,
+          "target": 65,
+          "mnemonic": "je",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            1
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 27,
+          "target": 0,
+          "mnemonic": "call",
+          "displacement_width": 4,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 40,
+          "target": 10,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 61,
+          "target": 45,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 63,
+          "target": 70,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            1
+          ]
+        },
+        {
+          "owner": "callee",
+          "offset": 68,
+          "target": 2,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            1,
+            0
+          ]
+        }
+      ],
+      "restores": [
+        [
+          49,
+          "xmm4, xmm3, xmm4",
+          "c5e210e4"
+        ]
+      ],
+      "source_text": "75044889d090c5f259d14d89c9c390909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090904883ec284889c84d39c8c5ea2ac84d89c9eb00e8a8ffffff4883c4284983ea0175de4d89c0eb00c5e22ae2c5da59dc4983eb0175f24d89c94d89c94d89c94d89c9c3",
+      "output_text": "743fc5f259d14d89c9c34883ec284889c84d39c8c5ea2ac84d89c9e8e0ffffff4883c4284983ea0175e04d89c0c5822ae2c5e210e4c5da59dc4983eb0175eeeb054889d0ebbc4d89c94d89c94d89c94d89c9c3",
+      "source_entry": 64,
+      "output_entry": 10,
+      "source_callee_entry": 0,
+      "output_callee_entry": 0,
+      "source_secondary_entry": 6,
+      "output_secondary_entry": 2,
+      "image_sha256": "eff5c65a9031f022399798821c094c5ca0092097832c01c19fe52ee51fee9c37"
+    },
+    {
+      "condition": 5,
+      "backedges": [
+        10000,
+        10000
+      ],
+      "first_move": "R9",
+      "second_self_merge": true,
+      "external_callee_entries": 999984,
+      "profile": {
+        "call_offset": 19,
+        "second_header": 39,
+        "counts": [
+          100000,
+          100000,
+          90000,
+          100000,
+          0
+        ],
+        "callee_count": 1000001
+      },
+      "discovery": [
+        39,
+        0
+      ],
+      "admitted": [
+        39,
+        0
+      ],
+      "workers": [
+        {
+          "table_slot": 14,
+          "header": 0,
+          "count_before": 0,
+          "scores": [
+            {
+              "complete": true,
+              "steps": 4,
+              "path": [
+                [
+                  "callee",
+                  10,
+                  "MOV64rr"
+                ],
+                [
+                  "caller",
+                  14,
+                  "MOV64rr"
+                ]
+              ]
+            }
+          ],
+          "edit": null,
+          "count_after": 0
+        },
+        {
+          "table_slot": 27,
+          "header": 39,
+          "count_before": 0,
+          "scores": [
+            {
+              "complete": true,
+              "steps": 0,
+              "path": []
+            }
+          ],
+          "edit": null,
+          "count_after": 0
+        }
+      ],
+      "rewritten": 0,
+      "object_call_offsets": [
+        17,
+        17
+      ],
+      "arc": {
+        "caller": 1,
+        "callee": 0,
+        "weight": 100000.0,
+        "probability": 0.0999999000001,
+        "average_offset": 17.0
+      },
+      "function_order": [
+        "callee",
+        "caller"
+      ],
+      "hot_sizes": {
+        "callee": 10,
+        "caller": 51
+      },
+      "transfers": [
+        {
+          "owner": "callee",
+          "offset": 0,
+          "target": 61,
+          "mnemonic": "je",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            1
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 27,
+          "target": 0,
+          "mnemonic": "call",
+          "displacement_width": 4,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 40,
+          "target": 10,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 57,
+          "target": 45,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 59,
+          "target": 66,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            1
+          ]
+        },
+        {
+          "owner": "callee",
+          "offset": 64,
+          "target": 2,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            1,
+            0
+          ]
+        }
+      ],
+      "restores": [],
+      "source_text": "75044889d090c5f259d14d89c9c390909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090909090904883ec284889c84d39c8c5ea2ac84d89c9eb00e8a8ffffff4883c4284983ea0175de4d89c0eb00c5da2ae2c5da59dc4983eb0175f24d89c94d89c94d89c94d89c9c3",
+      "output_text": "743bc5f259d14d89c9c34883ec284889c84d39c8c5ea2ac84d89c9e8e0ffffff4883c4284983ea0175e04d89c0c5da2ae2c5da59dc4983eb0175f2eb054889d0ebc04d89c94d89c94d89c94d89c9c3",
+      "source_entry": 64,
+      "output_entry": 10,
+      "source_callee_entry": 0,
+      "output_callee_entry": 0,
+      "source_secondary_entry": 6,
+      "output_secondary_entry": 2,
+      "image_sha256": "86bc00b0cd45f3352e27b26a222e4c713c57162a47e94b4dcc04e444f29aa089"
+    }
+  ]
+}

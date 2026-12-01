@@ -9123,14 +9123,51 @@ The shared decoder adapter now carries the source register of
 encoder, decoder, operand adapter and encoder again. Capstone confirmed
 the source and destination of each encoding.
 
+## Reconstruction 476 · Two hot loops in one function
+
+One invocation of Intel’s dependency pass can rewrite both loops. On
+these inputs, Intel discovered the second loop first. It admitted each
+loop independently at 10,000 backedges, then processed the occupied
+slots of its per-function table in ascending address order. The first
+loop occupied slot 14 and the second occupied slot 27. Each worker
+returning success incremented the same count. When the first worker
+found only an uneditable cycle of register moves, the second still
+ran and rewrote its conversion. When the second conversion merged
+from its own destination, its baseline had no qualifying cycle.
+
+Sixteen two-function images covered both branch conditions, independent
+backedge counts of 9,999 and 10,000, and both hot-loop rejections. Of 32
+discovered loops, 24 reached the worker and 16 received an edit. Four
+images had two edits, eight had one and four had zero. The portable
+selection model matched every baseline and trial path, each worker
+result, and every instruction after each region. Both split trials
+placed the direct call at caller offset 17 or 21 according to whether
+the first conversion received a four-byte lane restore. The second
+restore came after the call. The final PE writer resolved 96 transfers,
+including both loop backedges in each image and forward and backward
+calls across the function-order threshold.
+[Dispatcher, region slots, model comparisons and linked PE text](../evidence/intel-1.0.10072.1125/sibling-loop-image.json)
+
+On an AVX x86-64 Linux host, the source and translated code matched
+an independent register and floating-point calculation in 30,720 paired
+executions. The test entered the caller, primary callee and separately
+registered interior callee 10,240 times each. It checked both loop
+counters, all 256 bits of five vector registers, the return and input
+registers, stack depth, six arithmetic flags and the full MXCSR across
+four rounding modes. Replacing either restore with a four-byte NOP
+corrupted only the predicted pair’s upper scalar lanes in all four
+caller controls. The eight direct callee controls bypassed both edits
+and preserved the expected state.
+[Host results and restore controls](../evidence/intel-1.0.10072.1125/host-sibling-loop-image.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured
    original translation of a function with an absolute table. Check
    the writer's relocation state and output against the pinned replays.
-2. **Trace several hot loops in one function.** Follow the full dispatcher
-   across sibling regions, check its rewrite count and place the
-   resulting code through the image writer.
+2. **Trace optimization inside a Windows prologue.** Follow the optional
+   prefetch pass from decoded source hints through final instructions and
+   compare the unwind offsets with the emitted stack operations.
    Verify Windows exception dispatch separately against the recorded
    instruction offsets when a Windows runtime is available.
    Resume the Windows LBR format comparison from the checkpoint 379 input
