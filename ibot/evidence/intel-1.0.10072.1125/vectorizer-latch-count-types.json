@@ -21,7 +21,7 @@
     }
   },
   "fixtures": [
-    "the admitted latch-tested loop from the compare placement audit",
+    "the admitted latch-tested loop with scev-addops-inline-threshold set to zero",
     "unmodified lowering stopped after the virtual source type lookup",
     "paired control supplying the original i64 type to the immediate builder for the virtual source",
     "stop after native scaffold construction in the typed control"

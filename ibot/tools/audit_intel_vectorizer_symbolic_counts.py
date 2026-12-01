@@ -19,8 +19,10 @@ from .audit_intel_x86_shortening import MASK64, map_ranges
 
 
 HUGE_EXPRESSION, ARITH_DEPTH = 0x2214258, 0x22136F0
+ADDOPS_INLINE_THRESHOLD = 0x22144F8
 OPTIONS = {
     "scev-mulops-inline-threshold": (0x218BCB, 0x218BFD, 0x2214178, 32),
+    "scev-addops-inline-threshold": (0x218CDB, 0x218D0D, ADDOPS_INLINE_THRESHOLD, 500),
     "scalar-evolution-max-scev-compare-depth": (0x218DEB, 0x218E1D, 0x22138B8, 32),
     "scalar-evolution-max-arith-depth": (0x21911B, 0x21914D, ARITH_DEPTH, 32),
     "scalar-evolution-max-add-rec-size": (0x21944B, 0x21947D, 0x2213ED8, 8),

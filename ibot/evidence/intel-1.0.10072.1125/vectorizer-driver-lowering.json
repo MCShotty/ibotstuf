@@ -28,6 +28,7 @@
     "supplied selection of one decoded latch loop with a separate entry predecessor",
     "native driver compiler context, main value, primitive types, and constants",
     "actual caller constructs the backend and invokes filter, lowering, and plan cleanup",
+    "addition flattening disabled for the two-immediate count-builder controls",
     "the typed control supplies the original i64 type at the second immediate builder call"
   ],
   "totals": {

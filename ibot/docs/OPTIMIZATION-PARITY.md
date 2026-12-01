@@ -4548,8 +4548,9 @@ count directly from the original exit analysis is a separate open step.
 
 The option initializers set the arithmetic depth to 32, the large
 expression threshold to 4096, and the recurrence coefficient limit to
-eight. The receipt records these and the related multiplication, range,
-and comparison defaults from their original stores.
+eight. Reconstruction 480 recovered a further default of 500 for
+flattening nested additions. The planner results below also reproduced
+with that default.
 
 With the initialized settings, the original planner admitted all 16
 zero-start loops with an independent `RCX` bound. It calculated the
@@ -4609,8 +4610,8 @@ backedges. The count builder emits a subtraction by one and then an
 addition by one. The second instruction uses the first instruction's
 virtual destination as its source.
 
-The original caller supplies a null type argument to both immediate
-builder calls. In all four unmodified replays, the native register-class
+With addition flattening disabled, the original caller supplies a null type
+argument to both immediate builder calls. In all four such replays, the native register-class
 lookup returned the original i64 type for the physical bound register
 and returned null for the virtual source. Those replays stop at the
 lookup return. Reconstruction 479 later checked the caller's register
@@ -4670,8 +4671,9 @@ backend.
 
 Four unsigned relational controls passed the loop checks, reached an
 unknown backedge count, and returned zero without changing the graph.
-Four equality-based controls reached the same unresolved virtual type
-as checkpoint 222, using the native caller and compiler context.
+Four equality-based controls with addition flattening disabled reached
+the same unresolved virtual type as checkpoint 222, using the native
+caller and compiler context.
 
 With the explicit i64 type control, all four paired lowerings succeeded.
 The caller removed the cached plan after each success. Native branch
@@ -9252,29 +9254,61 @@ returned a null type, including every ID from the x86 virtual-register
 threshold of 400 through 65,535. These counts apply to the immediate
 builder's integer lookup. [Class descriptors, members and exhaustive replay](../evidence/intel-1.0.10072.1125/vectorizer-count-source-types.json)
 
-Twelve selected source loops reached that same table through Intel's
-loop checks and count builder. They used either R8 or R10 as the bound,
+Twelve selected source loops reached that same table with addition
+flattening disabled. They used either R8 or R10 as the bound,
 both exit polarities, and three preheader definitions. A register copy,
 a sign-extended 32-bit move of 16 and a 64-bit move of 16 all produced
 the symbolic backedge count `bound - 1`. The first count instruction
 used the physical bound, inferred i64 and wrote virtual register 400.
 The second used register 400 and supplied no type. We observed its null
-lookup return in all twelve cases. Changing how the source set the bound
-did not supply the missing type on this path. This narrows the next
-search to an original recipe that carries a type or avoids that lookup.
+lookup return in all twelve cases. Reconstruction 480 traced the same
+inputs with the option value installed by the packaged DLL.
 [Count-source replay](../tools/audit_intel_vectorizer_count_source_types.py)
+
+## Reconstruction 480 · Intel's default folds the trip count and emits the packed loop
+
+Intel initializes `scev-addops-inline-threshold` to **500**. The earlier
+replay omitted its startup store and left the option at zero. This
+changed whether the count builder needed a virtual-register type.
+For a latch tested after a unit increment, Intel derived `bound - 1`
+backedges. Computing the trip count added one. Both additions had two
+operands. The native routine flattens the nested addition when each
+operand count is at most the threshold. The constants then cancel and
+the result is the original physical bound.
+[Initializer and folding branches](../evidence/intel-1.0.10072.1125/vectorizer-trip-count.json)
+
+The replay used 12 selected decoded loops, two physical bound registers,
+both exit polarities, and bounds set by a register copy or either form
+of a move of the constant 16. At limits zero and one, both count
+instructions reached the earlier path and the second lookup returned a
+null type. At limits two and 500 all 24 workers completed, used the
+physical bound directly and invalidated the cached plan. The original
+returned byte-identical code for the two successful settings on every
+input. No type, recurrence or count was supplied by the fixture.
+The source and translated functions were independently branch-repaired
+and encoded. The translated guard selected the scalar path through eight
+and the packed path above eight. [Native decisions and emitted code](../evidence/intel-1.0.10072.1125/vectorizer-trip-count.json)
+
+We executed the 12 source and translated pairs on an x86-64 AVX host.
+All **3,792 paired executions** returned the expected counter. In
+2,688 cases the last load left all eight expected input words in YMM0,
+directly observing packed execution. The remaining cases ended with
+the scalar bypass or scalar remainder. The load result serves as an
+execution witness in these fixtures. The original counted loop only
+returns its counter. A separate 44-case emulated trace checked all
+memory-read offsets and widths. The replay starts with one selected
+loop in the driver. Automatic selection and lowering of the generated
+helper remain separate work. [Hardware results](../evidence/intel-1.0.10072.1125/host-vectorizer-trip-count.json)
 
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured
    original translation of a function with an absolute table. Check
    the writer's relocation state and output against the pinned replays.
-2. **Trace automatic vectorizer admission.** Follow one decoded counted
-   loop whose latch naturally reads its header phi through induction
-   discovery and the production cost checks with vectorization explicitly
-   enabled. Follow an original recipe that already carries its operand
-   type, or that emits the trip count without querying a virtual register
-   in the physical integer classes.
+2. **Trace automatic vectorizer admission.** Follow the selected caller
+   and its generated helper through the full pass with Intel's arithmetic
+   defaults. Determine how the helper's latch acquires its counter when
+   induction is discovered automatically.
    Verify Windows exception dispatch separately against the recorded
    instruction offsets when a Windows runtime is available.
    Resume the Windows LBR format comparison from the checkpoint 379 input

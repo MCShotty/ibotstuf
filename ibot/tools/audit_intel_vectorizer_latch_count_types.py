@@ -17,6 +17,7 @@ from .audit_intel_pass_dispatch import REFERENCE_SHA256, observe_instruction_ran
 from .audit_intel_vectorizer_lowering_body import SCAFFOLD_RETURN
 from .audit_intel_vectorizer_lowering_plan import VectorizerLoweringPlanProbe
 from .audit_intel_vectorizer_lowering_scaffold import MATERIALIZE
+from .audit_intel_vectorizer_symbolic_counts import ADDOPS_INLINE_THRESHOLD
 from .audit_intel_vectorizer_test_placement import VectorizerTestPlacementProbe
 from .audit_intel_x86_register_aliases import REGISTER_COUNT
 from .audit_intel_x86_shortening import MASK64
@@ -40,7 +41,7 @@ def observe(path, image):
         row = instructions[site]
         assert (row.mnemonic, row.op_str) == (mnemonic, operands), hex(site)
     return dict(ranges=ranges, fixtures=[
-        "the admitted latch-tested loop from the compare placement audit",
+        "the admitted latch-tested loop with scev-addops-inline-threshold set to zero",
         "unmodified lowering stopped after the virtual source type lookup",
         "paired control supplying the original i64 type to the immediate builder for the virtual source",
         "stop after native scaffold construction in the typed control",
@@ -92,7 +93,7 @@ class VectorizerLatchCountProbe(VectorizerTestPlacementProbe):
     def run_latch_scaffold(self, bound, taken_exit, supply_type):
         self.bound = bound
         self.load = "VMOVSSrm"
-        self.seed_arithmetic_defaults()
+        self.seed_arithmetic_defaults(ADDOPS_INLINE_THRESHOLD)
         self.builder_calls.clear()
         self.supply_type = supply_type
         self.counts.clear()

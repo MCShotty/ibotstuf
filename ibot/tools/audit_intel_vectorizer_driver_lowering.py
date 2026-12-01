@@ -18,6 +18,7 @@ from .audit_intel_vectorizer_entry_values import VectorizerEntryValueProbe
 from .audit_intel_vectorizer_latch_count_types import TYPE_RESOLVED
 from .audit_intel_vectorizer_loop_filter import FILTER, GATES
 from .audit_intel_vectorizer_preheader_saves import VectorizerPreheaderSaveProbe
+from .audit_intel_vectorizer_symbolic_counts import ADDOPS_INLINE_THRESHOLD
 from .audit_intel_x86_shortening import MASK64
 
 
@@ -43,6 +44,7 @@ def observe(path, image):
         "supplied selection of one decoded latch loop with a separate entry predecessor",
         "native driver compiler context, main value, primitive types, and constants",
         "actual caller constructs the backend and invokes filter, lowering, and plan cleanup",
+        "addition flattening disabled for the two-immediate count-builder controls",
         "the typed control supplies the original i64 type at the second immediate builder call",
     ])
 
@@ -97,8 +99,8 @@ class VectorizerDriverLoweringProbe(VectorizerPreheaderSaveProbe, VectorizerDriv
         assert self.get(value, "B") == (0x1D,)
         self.materializations.append((self.get(value + 0x114, "I")[0], bool(cached)))
 
-    def run_driver(self, bound, taken_exit, mode):
-        self.seed_arithmetic_defaults()
+    def run_selected_loop(self, bound, taken_exit, condition, *, zero_option=None, supply_type=False):
+        self.seed_arithmetic_defaults(zero_option)
         self.counts.clear()
         self.derived.clear()
         self.predicates.clear()
@@ -111,8 +113,7 @@ class VectorizerDriverLoweringProbe(VectorizerPreheaderSaveProbe, VectorizerDriv
         self.results, self.invalidations, self.materializations = [], [], []
         self.backend, self.plan_cache = 0, 0
         self.has_entry = True
-        self.bound, self.load, self.supply_type = bound, "VMOVSSrm", mode == "typed"
-        condition = (7 if taken_exit else 6) if mode == "unknown" else (4 if taken_exit else 5)
+        self.bound, self.load, self.supply_type = bound, "VMOVSSrm", supply_type
         prefix = (self.row("MOV64rr", 0x104, "RBX", "RCX"), self.row("MOV64rr", 0x108, bound, "RDX"))
         module, _, self.setup_backend, loop, self.lifted = self.prepare_plan_loop(
             "invariant_register", condition, taken_exit, 2, 1, "linear", entry_rows=prefix,
@@ -138,8 +139,14 @@ class VectorizerDriverLoweringProbe(VectorizerPreheaderSaveProbe, VectorizerDriv
             self.machine.reg_write(register, value)
         self.machine.ctl_flush_tb()
         self.machine.emu_start(FILTER, ADVANCE, count=6_000_000)
-        assert self.machine.reg_read(x86.UC_X86_REG_RIP) == (TYPE_RESOLVED if mode == "untyped" else ADVANCE)
         assert self.gates == [(loop, gate) for gate in GATES.values()] and not self.locked and self.backend
+        return function, blocks, source
+
+    def run_driver(self, bound, taken_exit, mode):
+        condition = (7 if taken_exit else 6) if mode == "unknown" else (4 if taken_exit else 5)
+        function, blocks, source = self.run_selected_loop(bound, taken_exit, condition, zero_option=ADDOPS_INLINE_THRESHOLD,
+                                                          supply_type=mode == "typed")
+        assert self.machine.reg_read(x86.UC_X86_REG_RIP) == (TYPE_RESOLVED if mode == "untyped" else ADVANCE)
         after = self.pointer_vector(function + 0x3E0)
         plan_count, = self.get(self.plan_cache + 8, "I")
         if mode == "unknown":

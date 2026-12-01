@@ -7,6 +7,12 @@
       "sha256": "fe49b880a35b2225385fedca46036c652c91783512d60a0b04f5728f53f0c936",
       "instructions": 9
     },
+    "scev-addops-inline-threshold": {
+      "start_rva": 2198747,
+      "end_rva": 2198807,
+      "sha256": "3ab1ed570ac7fa7f0886bc6793fd113312117fd1a91937d033eed1d0e06674a9",
+      "instructions": 9
+    },
     "scalar-evolution-max-scev-compare-depth": {
       "start_rva": 2199019,
       "end_rva": 2199079,
@@ -54,6 +60,10 @@
     "scev-mulops-inline-threshold": {
       "storage": 35733880,
       "initial_value": 32
+    },
+    "scev-addops-inline-threshold": {
+      "storage": 35734776,
+      "initial_value": 500
     },
     "scalar-evolution-max-scev-compare-depth": {
       "storage": 35731640,

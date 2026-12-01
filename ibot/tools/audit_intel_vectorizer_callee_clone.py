@@ -163,13 +163,13 @@ class VectorizerCalleeCloneProbe(VectorizerSignatureDriverProbe):
         self.nested_loop = uc.reg_read(x86.UC_X86_REG_RDX)
         uc.emu_stop()
 
-    def check_clone(self, taken_exit, address, profile):
+    def check_clone(self, taken_exit, address, profile, *, zero_option=None):
         self.lift_order, self.differences = [], []
         self.admitted, self.requests, self.clone, self.nested_loop = False, 0, 0, 0
         self.gates.clear()
         self.counts.clear()
         self.load = "VMOVSSrm"
-        self.seed_arithmetic_defaults()
+        self.seed_arithmetic_defaults(zero_option)
         self.function, blocks = self.prepare_signature("exact", taken_exit)
         source, = self.pointer_vector(self.helper + 0x3E0)
         source_body = self.read_block_code(source)

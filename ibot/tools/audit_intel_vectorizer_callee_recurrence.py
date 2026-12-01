@@ -19,6 +19,7 @@ from .audit_intel_vectorizer_deferred_joins import VectorizerDeferredJoinProbe
 from .audit_intel_vectorizer_driver_lowering import CONTEXT_STACK
 from .audit_intel_vectorizer_latch_count_types import TYPE_RESOLVED
 from .audit_intel_vectorizer_lowering_body import SCAFFOLD_RETURN
+from .audit_intel_vectorizer_symbolic_counts import ADDOPS_INLINE_THRESHOLD
 from .audit_intel_x86_shortening import MASK64, map_ranges
 
 
@@ -51,6 +52,7 @@ def observe(path, image):
                 support={hex(page): hashlib.sha256(read_rva(image, page, 0x1000)).hexdigest() for page in CODE},
                 fixtures=["original generated helper from the callee clone replay",
                           "original latch operand, or a control calling Intel's relinker on the latch",
+                          "the two component controls disable addition flattening to expose the count builders",
                           "second control supplying native i64 at both count builder calls",
                           "stop at nested return, unresolved type lookup, or completed scaffold"])
 
@@ -133,7 +135,7 @@ class VectorizerCalleeRecurrenceProbe(VectorizerCalleeCloneProbe):
         self.predicates.clear()
         self.derived.clear()
         self.unknown_recurrences, self.materializations, self.matches = [], [], []
-        self.check_clone(taken_exit, 0x600, 9600)
+        self.check_clone(taken_exit, 0x600, 9600, zero_option=None if mode == "original" else ADDOPS_INLINE_THRESHOLD)
         self.nested = True
         blocks = self.pointer_vector(self.clone + 0x3E0)
         lifted = self.read_tree(self.get(self.module, "Q")[0])[self.clone]

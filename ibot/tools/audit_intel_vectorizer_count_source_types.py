@@ -148,7 +148,7 @@ def main():
     result = dict(sha256=digest, ranges=ranges, class_table=table, loop_count=len(witnesses),
                   fixtures=["original x86 class-table initialization stores and four integer class masks",
                             "component calls for every distinct 16-bit immediate-builder source",
-                            "selected decoded counted loops with native lifting, analysis and count emission",
+                            "selected decoded counted loops with addition flattening disabled to measure both type lookups",
                             "read-only observation through the original second type lookup return"],
                   witnesses=witnesses)
     args.out.write_text(json.dumps(result, indent=2) + "\n")

@@ -45,6 +45,7 @@
   "fixtures": [
     "original generated helper from the callee clone replay",
     "original latch operand, or a control calling Intel's relinker on the latch",
+    "the two component controls disable addition flattening to expose the count builders",
     "second control supplying native i64 at both count builder calls",
     "stop at nested return, unresolved type lookup, or completed scaffold"
   ],
