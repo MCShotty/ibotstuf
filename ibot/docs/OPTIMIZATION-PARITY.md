@@ -8694,15 +8694,43 @@ The instruction-boundary observations cover ordinary execution. Windows
 exception dispatch from inside the converted caller remains untested.
 [Source entries, emitted PE rows and instruction-by-instruction stack depths](../evidence/intel-1.0.10072.1125/profiled-region-unwind.json)
 
+## Reconstruction 462 · Branch conversion inside an existing Windows stack frame
+
+Intel installed the conditional move in callers whose prologues reserved
+40, 72 or 120 bytes. Each source caller reserved Windows shadow space,
+compared two registers, called the conditional callee, restored its stack
+and returned. The six converted callers each occupied 63 bytes. Their
+maximum stack depths were 64, 96 and 144 bytes respectively. The native
+writer copied each source `UWOP_ALLOC_SMALL` record byte for byte to the
+translated caller. Its allocation still described 40, 72 or 120 bytes.
+
+The replay placed a known return address on the stack. At every body
+instruction it read the allocation from the PE and checked the actual
+eight bytes at the resulting return-address slot. At ten instruction
+starts per converted caller, that slot was 24 bytes below the saved
+return address and contained a different value. In the dry-run and
+two-arm controls the recorded allocation located the saved return address
+at every body instruction. This checks the serialized operation against
+live stack contents in x64 emulation. Windows exception dispatch remains
+open.
+
+All 4,608 source and translated execution pairs agreed on the return value,
+general registers, stack pointer and return flags. The cases covered both
+outcomes of JE and JNE, two load bases, three source allocations and all
+64 initial arithmetic-flag combinations. The source and translated
+epilogues both executed the same `add rsp` immediately before returning.
+[Frame sizes, PE unwind bytes and return-slot checks](../evidence/intel-1.0.10072.1125/profiled-stack-allocation.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured
    original translation of a function with an absolute table. Check
    the writer's relocation state and output against the pinned replays.
-2. **Trace conversion with a source stack allocation.** Use a caller
-   with a stack-adjusting prologue and matching Windows unwind codes.
-   Compare the emitted caller's stack depth and recovery from inside
-   the converted region against the final PE directory.
+2. **Follow the converted caller through the false-dependency pass.**
+   Intel enables this pass by default after block reordering. Trace its
+   decisions on the generated register spills and reloads before hot/cold
+   splitting. Verify Windows exception dispatch separately against the
+   recorded instruction offsets when a Windows runtime is available.
    Resume the Windows LBR format comparison from the checkpoint 379 input
    fingerprint when the exact kernel is available.
 3. **Rebuild individual optimizer passes.** Recover enabled-pass order,

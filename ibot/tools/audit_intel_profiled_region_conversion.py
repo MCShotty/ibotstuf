@@ -195,8 +195,8 @@ class ProfiledConversionProbe(ProfiledRegionProbe):
             self.analysis, = self.get(self.get(self.manager + 0x68, "Q")[0] + 0x30, "Q")
             assert self.get(self.analysis + 0x18, "Q") == (self.function,)
             live.DevectorNativeLivenessProbe.record_refined(self, vm, site, 0, None)
-            terminal, = self.get(self.owned[1], "Q")
-            opcode, _, _, operands = self.instruction(terminal)
+            _, terminal_end = self.get(self.owned[1], "2Q")
+            opcode, _, _, operands = self.instruction(terminal_end - 32)
             assert opcode == "RET64" and operands[-1][1] >> 56 == STATE_TAG
             live_mask = self.bits((operands[-1][1] & ((1 << 56) - 1)) + 8)
             self.return_flags_live = self.names.index("EFLAGS") in live_mask
@@ -246,7 +246,7 @@ class ProfiledConversionProbe(ProfiledRegionProbe):
             received = {0x369F6F: self.stage_results, 0x369FB8: self.stack_results, 0x36A00E: self.lowered}
             received[site].append(bool(vm.reg_read(x86.UC_X86_REG_RAX) & 0xFF))
 
-    def run_conversion(self, shape, condition, control):
+    def run_conversion(self, shape, condition, control, *, head_prefix=("MOV64rr",)):
         stack_low, dry = control == "zero_stack_limit", control == "dry_run"
         self.setup_conversion(dry_run=dry, stack_limit=0 if stack_low else DEFAULT_OPTIONS.max_stack_instructions)
         self.machine.emu_start(FINISHED, AFTER_REGION, count=3_000_000)
@@ -266,16 +266,18 @@ class ProfiledConversionProbe(ProfiledRegionProbe):
         output = tuple(self.instruction(row) for row in range(start, end, 32))
         opcodes = [row[0] for row in output]
         edges = tuple(self.owned.index(b) for b in self.pointer_vector(head + 0x28))
+        assert tuple(opcodes[:len(head_prefix)]) == head_prefix
+        region_output = output[len(head_prefix):]
         if installed:
-            expected = ["MOV64rr", "LEA64r", "MOV64mr", "MOV64mr", "SETCCm", "ADD8mi", "SETCCm",
-                        "CMOV64rr", "NOOP", "MOV64rm", "MOV64rm", "LEA64r"]
-            assert opcodes == expected and output[1:] == self.rewrite_input and edges == (3,)
-            assert output[4][3][-1][1] == condition and output[7][3][2][1] == self.names.index("RDX")
-            assert [row[3][4][1] for row in (output[1], output[-1])] == [-24, 24]
+            expected = ["LEA64r", "MOV64mr", "MOV64mr", "SETCCm", "ADD8mi", "SETCCm", "CMOV64rr",
+                        "NOOP", "MOV64rm", "MOV64rm", "LEA64r"]
+            assert [row[0] for row in region_output] == expected and region_output == self.rewrite_input and edges == (3,)
+            assert region_output[3][3][-1][1] == condition and region_output[6][3][2][1] == self.names.index("RDX")
+            assert [row[3][4][1] for row in (region_output[0], region_output[-1])] == [-24, 24]
             prof, length = self.get(head + 0x38, "QI")
             assert length == 1 and self.get(prof, "2Q") == (100_000, 0)
         else:
-            assert opcodes == ["MOV64rr", "JCC_1"] and edges == (3, 2) and not self.rewrite_input
+            assert [row[0] for row in region_output] == ["JCC_1"] and edges == (3, 2) and not self.rewrite_input
         assert len(self.checks) == 1 and len(self.owners) == self.checks[0][1]
         return dict(stages=self.steps, stack_gate=self.stack_results[0], counted_stack_records=self.member_spills,
                     prologue_epilogue_stack_records=self.boundary_spills, lowering=self.lowered, flag_formulas=self.formulas,

@@ -1,0 +1,909 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "components": [
+    "profiled-region-unwind.json",
+    "profiled-region-conversion.json"
+  ],
+  "fixtures": [
+    "source caller with Windows shadow space, an explicit compare and one UWOP_ALLOC_SMALL",
+    "native source table scan followed by supplied plain-kind source metadata",
+    "source and translated callers executed with aligned call sites, both compare outcomes and two PE bases",
+    "body return slot checked against the saved return address using the serialized allocation opcode"
+  ],
+  "comparison": {
+    "totals": {
+      "images": 18,
+      "converted_callers": 6,
+      "source_rows": 18,
+      "translated_rows": 18,
+      "original_directory_scans": 36,
+      "copied_bytes": 144,
+      "paired_returns_and_flags": 4608,
+      "displaced_instruction_offsets": 60
+    },
+    "result_sha256": "bd629ef4799f3924482e89556ab0b4819b902116c7de7e3b94bd81c04cc95dfa",
+    "witnesses": [
+      {
+        "allocation": 40,
+        "condition": 5,
+        "shape": "triangle",
+        "control": "default",
+        "source_code": "4883ec284889c84d39c8e8b1ffffff4883c428c3",
+        "translated_code": "4883ec284889c84d39c8488d6424e848891c2448894c24080f9544241180442411000f94442410480f44c290488b4c2408488b1c24488d6424184883c428c3",
+        "unwind_bytes": "0104010004420000",
+        "source_row": [
+          524384,
+          524404,
+          1048836
+        ],
+        "translated_row": [
+          1572873,
+          1572936,
+          1572948
+        ],
+        "installed": true,
+        "source": {
+          "described_allocation": 40,
+          "code_size": 20,
+          "depths": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              40
+            ],
+            [
+              7,
+              40
+            ],
+            [
+              10,
+              40
+            ],
+            [
+              15,
+              40
+            ],
+            [
+              19,
+              0
+            ]
+          ],
+          "return_slot_deltas": [
+            [
+              4,
+              0
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              10,
+              0
+            ]
+          ],
+          "displaced_offsets": []
+        },
+        "translated": {
+          "described_allocation": 40,
+          "code_size": 63,
+          "depths": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              40
+            ],
+            [
+              7,
+              40
+            ],
+            [
+              10,
+              40
+            ],
+            [
+              15,
+              64
+            ],
+            [
+              19,
+              64
+            ],
+            [
+              24,
+              64
+            ],
+            [
+              29,
+              64
+            ],
+            [
+              34,
+              64
+            ],
+            [
+              39,
+              64
+            ],
+            [
+              43,
+              64
+            ],
+            [
+              44,
+              64
+            ],
+            [
+              49,
+              64
+            ],
+            [
+              53,
+              64
+            ],
+            [
+              58,
+              40
+            ],
+            [
+              62,
+              0
+            ]
+          ],
+          "return_slot_deltas": [
+            [
+              4,
+              0
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              10,
+              0
+            ],
+            [
+              15,
+              -24
+            ],
+            [
+              19,
+              -24
+            ],
+            [
+              24,
+              -24
+            ],
+            [
+              29,
+              -24
+            ],
+            [
+              34,
+              -24
+            ],
+            [
+              39,
+              -24
+            ],
+            [
+              43,
+              -24
+            ],
+            [
+              44,
+              -24
+            ],
+            [
+              49,
+              -24
+            ],
+            [
+              53,
+              -24
+            ]
+          ],
+          "displaced_offsets": [
+            15,
+            19,
+            24,
+            29,
+            34,
+            39,
+            43,
+            44,
+            49,
+            53
+          ]
+        },
+        "paired_returns_and_flags": 256,
+        "file_sha256": "68a9adade14340d1c4cabc211cbde06455ce7a0e690bab8ea1ea28db91d92883"
+      },
+      {
+        "allocation": 40,
+        "condition": 5,
+        "shape": "triangle",
+        "control": "dry_run",
+        "source_code": "4883ec284889c84d39c8e8b1ffffff4883c428c3",
+        "translated_code": "4883ec284889c84d39c874054883c428c34889d090ebf5",
+        "unwind_bytes": "0104010004420000",
+        "source_row": [
+          524384,
+          524404,
+          1048836
+        ],
+        "translated_row": [
+          1572873,
+          1572896,
+          1572908
+        ],
+        "installed": false,
+        "source": {
+          "described_allocation": 40,
+          "code_size": 20,
+          "depths": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              40
+            ],
+            [
+              7,
+              40
+            ],
+            [
+              10,
+              40
+            ],
+            [
+              15,
+              40
+            ],
+            [
+              19,
+              0
+            ]
+          ],
+          "return_slot_deltas": [
+            [
+              4,
+              0
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              10,
+              0
+            ]
+          ],
+          "displaced_offsets": []
+        },
+        "translated": {
+          "described_allocation": 40,
+          "code_size": 23,
+          "depths": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              40
+            ],
+            [
+              7,
+              40
+            ],
+            [
+              10,
+              40
+            ],
+            [
+              12,
+              40
+            ],
+            [
+              16,
+              0
+            ],
+            [
+              17,
+              40
+            ],
+            [
+              20,
+              40
+            ],
+            [
+              21,
+              40
+            ]
+          ],
+          "return_slot_deltas": [
+            [
+              4,
+              0
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              10,
+              0
+            ],
+            [
+              17,
+              0
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              21,
+              0
+            ]
+          ],
+          "displaced_offsets": []
+        },
+        "paired_returns_and_flags": 256,
+        "file_sha256": "20356282493abb73153399a1df5a3374f420da27d9de7377639881d773c50696"
+      },
+      {
+        "allocation": 40,
+        "condition": 5,
+        "shape": "diamond",
+        "control": "default",
+        "source_code": "4883ec284889c84d39c8e8b1ffffff4883c428c3",
+        "translated_code": "4883ec284889c84d39c874084889d04883c428c34889c8ebf6",
+        "unwind_bytes": "0104010004420000",
+        "source_row": [
+          524384,
+          524404,
+          1048836
+        ],
+        "translated_row": [
+          1572874,
+          1572899,
+          1572912
+        ],
+        "installed": false,
+        "source": {
+          "described_allocation": 40,
+          "code_size": 20,
+          "depths": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              40
+            ],
+            [
+              7,
+              40
+            ],
+            [
+              10,
+              40
+            ],
+            [
+              15,
+              40
+            ],
+            [
+              19,
+              0
+            ]
+          ],
+          "return_slot_deltas": [
+            [
+              4,
+              0
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              10,
+              0
+            ]
+          ],
+          "displaced_offsets": []
+        },
+        "translated": {
+          "described_allocation": 40,
+          "code_size": 25,
+          "depths": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              40
+            ],
+            [
+              7,
+              40
+            ],
+            [
+              10,
+              40
+            ],
+            [
+              12,
+              40
+            ],
+            [
+              15,
+              40
+            ],
+            [
+              19,
+              0
+            ],
+            [
+              20,
+              40
+            ],
+            [
+              23,
+              40
+            ]
+          ],
+          "return_slot_deltas": [
+            [
+              4,
+              0
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              10,
+              0
+            ],
+            [
+              12,
+              0
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              23,
+              0
+            ]
+          ],
+          "displaced_offsets": []
+        },
+        "paired_returns_and_flags": 256,
+        "file_sha256": "8a39921cf548d4a633de5af3b1b399a721cb063d4d5cdd499d77fc304271917b"
+      },
+      {
+        "allocation": 72,
+        "condition": 5,
+        "shape": "triangle",
+        "control": "default",
+        "source_code": "4883ec484889c84d39c8e8b1ffffff4883c448c3",
+        "translated_code": "4883ec484889c84d39c8488d6424e848891c2448894c24080f9544241180442411000f94442410480f44c290488b4c2408488b1c24488d6424184883c448c3",
+        "unwind_bytes": "0104010004820000",
+        "source_row": [
+          524384,
+          524404,
+          1048836
+        ],
+        "translated_row": [
+          1572873,
+          1572936,
+          1572948
+        ],
+        "installed": true,
+        "source": {
+          "described_allocation": 72,
+          "code_size": 20,
+          "depths": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              72
+            ],
+            [
+              7,
+              72
+            ],
+            [
+              10,
+              72
+            ],
+            [
+              15,
+              72
+            ],
+            [
+              19,
+              0
+            ]
+          ],
+          "return_slot_deltas": [
+            [
+              4,
+              0
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              10,
+              0
+            ]
+          ],
+          "displaced_offsets": []
+        },
+        "translated": {
+          "described_allocation": 72,
+          "code_size": 63,
+          "depths": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              72
+            ],
+            [
+              7,
+              72
+            ],
+            [
+              10,
+              72
+            ],
+            [
+              15,
+              96
+            ],
+            [
+              19,
+              96
+            ],
+            [
+              24,
+              96
+            ],
+            [
+              29,
+              96
+            ],
+            [
+              34,
+              96
+            ],
+            [
+              39,
+              96
+            ],
+            [
+              43,
+              96
+            ],
+            [
+              44,
+              96
+            ],
+            [
+              49,
+              96
+            ],
+            [
+              53,
+              96
+            ],
+            [
+              58,
+              72
+            ],
+            [
+              62,
+              0
+            ]
+          ],
+          "return_slot_deltas": [
+            [
+              4,
+              0
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              10,
+              0
+            ],
+            [
+              15,
+              -24
+            ],
+            [
+              19,
+              -24
+            ],
+            [
+              24,
+              -24
+            ],
+            [
+              29,
+              -24
+            ],
+            [
+              34,
+              -24
+            ],
+            [
+              39,
+              -24
+            ],
+            [
+              43,
+              -24
+            ],
+            [
+              44,
+              -24
+            ],
+            [
+              49,
+              -24
+            ],
+            [
+              53,
+              -24
+            ]
+          ],
+          "displaced_offsets": [
+            15,
+            19,
+            24,
+            29,
+            34,
+            39,
+            43,
+            44,
+            49,
+            53
+          ]
+        },
+        "paired_returns_and_flags": 256,
+        "file_sha256": "c5794efc25d5c44b8d69a5dd3b8577d46f09098a947631906a8fe75ee2d9dd40"
+      },
+      {
+        "allocation": 120,
+        "condition": 5,
+        "shape": "triangle",
+        "control": "default",
+        "source_code": "4883ec784889c84d39c8e8b1ffffff4883c478c3",
+        "translated_code": "4883ec784889c84d39c8488d6424e848891c2448894c24080f9544241180442411000f94442410480f44c290488b4c2408488b1c24488d6424184883c478c3",
+        "unwind_bytes": "0104010004e20000",
+        "source_row": [
+          524384,
+          524404,
+          1048836
+        ],
+        "translated_row": [
+          1572873,
+          1572936,
+          1572948
+        ],
+        "installed": true,
+        "source": {
+          "described_allocation": 120,
+          "code_size": 20,
+          "depths": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              120
+            ],
+            [
+              7,
+              120
+            ],
+            [
+              10,
+              120
+            ],
+            [
+              15,
+              120
+            ],
+            [
+              19,
+              0
+            ]
+          ],
+          "return_slot_deltas": [
+            [
+              4,
+              0
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              10,
+              0
+            ]
+          ],
+          "displaced_offsets": []
+        },
+        "translated": {
+          "described_allocation": 120,
+          "code_size": 63,
+          "depths": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              120
+            ],
+            [
+              7,
+              120
+            ],
+            [
+              10,
+              120
+            ],
+            [
+              15,
+              144
+            ],
+            [
+              19,
+              144
+            ],
+            [
+              24,
+              144
+            ],
+            [
+              29,
+              144
+            ],
+            [
+              34,
+              144
+            ],
+            [
+              39,
+              144
+            ],
+            [
+              43,
+              144
+            ],
+            [
+              44,
+              144
+            ],
+            [
+              49,
+              144
+            ],
+            [
+              53,
+              144
+            ],
+            [
+              58,
+              120
+            ],
+            [
+              62,
+              0
+            ]
+          ],
+          "return_slot_deltas": [
+            [
+              4,
+              0
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              10,
+              0
+            ],
+            [
+              15,
+              -24
+            ],
+            [
+              19,
+              -24
+            ],
+            [
+              24,
+              -24
+            ],
+            [
+              29,
+              -24
+            ],
+            [
+              34,
+              -24
+            ],
+            [
+              39,
+              -24
+            ],
+            [
+              43,
+              -24
+            ],
+            [
+              44,
+              -24
+            ],
+            [
+              49,
+              -24
+            ],
+            [
+              53,
+              -24
+            ]
+          ],
+          "displaced_offsets": [
+            15,
+            19,
+            24,
+            29,
+            34,
+            39,
+            43,
+            44,
+            49,
+            53
+          ]
+        },
+        "paired_returns_and_flags": 256,
+        "file_sha256": "90d869a7d94c29142e5c9a2b47b27be3d9067d265c07e9c26cefb73469a26f6a"
+      }
+    ]
+  }
+}

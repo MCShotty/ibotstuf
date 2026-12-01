@@ -184,8 +184,8 @@ class ModuleProfileProbe(ProfileLayoutProbe):
             self.visited.append((site, None))
 
     def profile(self, decoder, registers, disassembly, prefix, entry, variant, external, infer, *,
-                caller_entries=73, registered=None, taken_profile=(17, 3), callee_body=CALLEE_BODY):
-        bodies, call_at = sources(prefix, entry, callee_body)
+                caller_entries=73, registered=None, taken_profile=(17, 3), callee_body=CALLEE_BODY, source_module=None):
+        bodies, call_at = sources(prefix, entry, callee_body) if source_module is None else source_module
         if registered is None:
             registered = (entry,) if entry else ()
         self.build_module(decoder, registers, disassembly, bodies, call_at, entry, registered)

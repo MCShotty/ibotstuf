@@ -29,11 +29,10 @@ from .audit_intel_x86_shortening import OPCODE_COUNT
 from .profiled_plain_unwind import PlainUnwindWriter, RANGES
 
 
-def source_with_metadata(bodies, covered):
-    # Both sources keep RSP fixed at their instruction boundaries. The caller starts with a three-byte register move.
+def source_with_metadata(bodies, covered, *, caller_header=bytes.fromhex("01030000")):
     code = (b"\x90" * (CALLEE - TABLE) + bodies[CALLEE]).ljust(CALLER - TABLE, b"\x90") + bodies[CALLER]
     xdata = 2 * SECTION_ALIGNMENT + 0x100
-    headers = {CALLEE: bytes.fromhex("01000000"), CALLER: bytes.fromhex("01030000")}
+    headers = {CALLEE: bytes.fromhex("01000000"), CALLER: caller_header}
     rows = [(fn - BASES[0], fn - BASES[0] + len(bodies[fn]), xdata + 4 * int(fn == CALLER)) for fn in covered]
     layout = exception_image(code, rows, unwind_records=[(xdata + 4, headers[CALLER])],
                              text_rva=SECTION_ALIGNMENT, entry_offset=CALLER - TABLE)

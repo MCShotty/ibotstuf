@@ -53,10 +53,18 @@ def lift_instruction(decoded, registers):
     if opcode == 822:
         assert kind == 8 and size == 1 and target is None and not operands
         return Row("RET64", address)
-    if opcode == 499:
+    if opcode in (145, 499):
         assert kind == 0 and size == 3 and target is None and len(operands) == 2
         assert all(tag == 2 and width == 64 for tag, _, width in operands)
-        return Row("MOV64rr", address, tuple((REGISTER, registers[REG64[index].upper()]) for _, index, _ in operands))
+        name = "CMP64rr" if opcode == 145 else "MOV64rr"
+        return Row(name, address, tuple((REGISTER, registers[REG64[index].upper()]) for _, index, _ in operands))
+    if opcode in (10, 908):
+        assert kind == 0 and size == 4 and target is None
+        (tag, reg, width), (immediate, value, bits) = operands
+        assert (tag, width, immediate, bits) == (2, 64, 1, 8)
+        register = (REGISTER, registers[REG64[reg].upper()])
+        name = "ADD64ri8" if opcode == 10 else "SUB64ri8"
+        return Row(name, address, (register, register, (IMMEDIATE, value)))
     assert target is not None and len(operands) == 1
     (tag, displacement, _), = operands
     assert tag == 1 and target == address + size + displacement
