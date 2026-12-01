@@ -139,6 +139,17 @@ class ModuleNameProbe(ApplicationDispatchProbe):
         return dict(names=actual, registry_events=self.events)
 
 
+def make_replay(path, image, probe_type=ModuleNameProbe):
+    _, startup_imports, initialized = observe_startup(path, image)
+    _, applications, indices, literals = observe_options(path, image)
+    ranges, strings, imports = observe(path, image, indices)
+    _, sites, defaults = observe_sequence(path, image, observe_dispatch(path))
+    sequence = SequenceProbe(image, sites, SEQUENCE_RANGES.values())
+    calls = tuple(site for site, row in sites.items() if row["option_slot"] is None or defaults[row["option_slot"]]["value"])
+    probe = probe_type(image, applications, indices, literals, startup_imports, defaults, initialized, strings, imports)
+    return probe, applications, sequence, calls, ranges, imports
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("dll", type=Path)
@@ -148,13 +159,7 @@ def main():
     if digest != REFERENCE_SHA256:
         raise ValueError(f"Unexpected Intel reference SHA-256 {digest}")
     image = pefile.PE(str(args.dll), fast_load=True)
-    _, startup_imports, initialized = observe_startup(args.dll, image)
-    _, applications, indices, literals = observe_options(args.dll, image)
-    ranges, strings, imports = observe(args.dll, image, indices)
-    _, sites, defaults = observe_sequence(args.dll, image, observe_dispatch(args.dll))
-    sequence = SequenceProbe(image, sites, SEQUENCE_RANGES.values())
-    calls = tuple(site for site, row in sites.items() if row["option_slot"] is None or defaults[row["option_slot"]]["value"])
-    probe = ModuleNameProbe(image, applications, indices, literals, startup_imports, defaults, initialized, strings, imports)
+    probe, applications, sequence, calls, ranges, imports = make_replay(args.dll, image)
     cases = []
     for row in [*applications, None]:
         key = row["name"] if row else "RenderLab"

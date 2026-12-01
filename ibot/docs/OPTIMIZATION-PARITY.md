@@ -9476,6 +9476,44 @@ is present and receives an optimization is decided downstream.
 [Native outputs and registry observations](../evidence/intel-1.0.10072.1125/profile-module-names.json)
 · [Reference implementation](../reference/application_profiles.py)
 
+## Reconstruction 486 · Which function exclusions the shipped presets reach
+
+Two of the 57 shipped presets enable `DoSpecFilter`, `FarCry6` and
+`NarakaBladepoint`. The setting has two effects. It can mark a function
+when its decoded size disagrees with its Windows exception record. It
+also enables a second worker that checks signatures selected by the
+module name. A preset can trigger the first effect even when none of
+its proposed modules selects a signature.
+
+We passed the names and settings published for all 57 presets and one
+unlisted program to the original filter. With empty and NVIDIA-present
+PCI inventories, this produced 168 module runs. Each began with the
+same nine functions. One had a decoded size of 14 bytes and an exception
+extent of 16 ending in a return. One was an exact-length control, and
+the other seven contained exact copies of the compiled signature patterns
+with their required function lengths.
+
+| Shipped configuration | What happened to those functions |
+| --- | --- |
+| `FarCry6` | Removed the short descriptor from every proposed module. In `FC_m64d3d12.dll` it also removed the 702-byte signature match. |
+| `NarakaBladepoint` | Removed the short descriptor from every proposed module. Its Unity and driver names selected zero signatures. |
+| `oriwotw` | Proposed `GameAssembly.dll` with the filter off. All six exact GameAssembly matches survived. |
+| Other presets and the unlisted program | Every proposed module retained all nine functions. |
+
+All runs reconciled the short descriptor to 16 bytes. Eight then
+removed it, and two also removed the Far Cry match, once per PCI
+inventory. **1,502 of 1,512 function instances survived.** In separate
+positive controls, enabling the worker explicitly removed all six
+matches from each GameAssembly spelling and one from the Far Cry DLL.
+
+The startup and filter replays exchange the module names and the two
+published setting values. Within each filter replay, Intel's own
+instructions carry one function index through boundary reconciliation,
+flagged-function removal and signature matching. The audit checks each
+surviving object's identity and the complete set of released allocations.
+These are synthetic function bodies and exception records.
+[Filter decisions, input hashes and positive controls](../evidence/intel-1.0.10072.1125/preset-function-filter.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured
@@ -9491,10 +9529,11 @@ is present and receives an optimization is decided downstream.
    instruction offsets when a Windows runtime is available.
    Resume the Windows LBR format comparison from the checkpoint 379 input
    fingerprint when the exact kernel is available.
-3. **Rebuild individual optimizer passes.** Recover enabled-pass order,
-   admission rules, and negative cases before reintroducing inlining,
-   register and memory transformations, and vector lowering. Compare each
-   output with a captured original run identified by its binary hash.
+3. **Compose the default passes.** The 13-call default sequence and the
+   application callbacks are established. Carry the admitted functions
+   and their profiles through the remaining boundaries between inlining,
+   register and memory transformations, layout and emission. Compare the
+   resulting image with a captured original run identified by its hash.
 4. **Verify image emission.** Check PE relocations, branch fixups, and
    exception and unwind metadata before composing the passes on an
    executable image. Preserve source, fixtures, and results in each
