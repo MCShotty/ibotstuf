@@ -26,7 +26,7 @@ from .audit_intel_profiled_module_execution import (
 )
 from .audit_intel_static_image_emission import StaticEmissionProbe
 from .audit_intel_x86_emission import EmissionProbe
-from .audit_intel_x86_native_decode import NativeX86Decoder, REG64
+from .audit_intel_x86_native_decode import NativeX86Decoder, REG32, REG64
 from .audit_intel_x86_register_aliases import decode_aliases
 from .audit_package_block_counts import BlockCountProbe
 
@@ -65,6 +65,14 @@ def lift_instruction(decoded, registers):
         register = (REGISTER, registers[REG64[reg].upper()])
         name = "ADD64ri8" if opcode == 10 else "SUB64ri8"
         return Row(name, address, (register, register, (IMMEDIATE, value)))
+    if opcode in (1058, 1363):
+        assert kind == 0 and target is None and size in (4, 5)
+        is_convert = opcode == 1058
+        expected = ((4, 128), (4, 128), (2 if is_convert else 4, 32))
+        assert tuple((tag, bits) for tag, _, bits in operands) == expected
+        assert all(0 <= reg < 16 for _, reg, _ in operands)
+        names = (f"XMM{reg}" if tag == 4 else REG32[reg].upper() for tag, reg, _ in operands)
+        return Row("VCVTSI2SSrr" if is_convert else "VMULSSrr", address, tuple((REGISTER, registers[n]) for n in names))
     assert target is not None and len(operands) == 1
     (tag, displacement, _), = operands
     assert tag == 1 and target == address + size + displacement

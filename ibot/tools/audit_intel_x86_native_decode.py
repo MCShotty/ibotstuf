@@ -176,6 +176,11 @@ class NativeX86Decoder:
                 value, width, lanes = self.get(operand + 0x10, "IIH")
                 if width == 64 and (value < len(REG64) or value == 126):
                     width = 8 * lanes.bit_count()
+            elif tag == 4 and opcode in (1058, 1363):
+                value, capacity, mask = self.get(operand + 0x10, "IIQ")
+                assert capacity == 512
+                lanes, = self.get(mask + 0x10, "Q")
+                width = 8 * lanes.bit_count()
             elif tag == 6 and (include_memory or (kind in (4, 12) and opcode in (79, 386))):
                 value, width = self.memory_address(operand), self.get(operand + 0x4C, "I")[0]
             else:

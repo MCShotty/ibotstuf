@@ -8778,15 +8778,47 @@ The receipt records each scan position, index ordinal and stage reached
 for JE and JNE on the supplied function bodies and branch samples.
 [Converted and branch-retaining loop traces](../evidence/intel-1.0.10072.1125/converted-loop-dependencies.json)
 
+## Reconstruction 465 · A scalar AVX rewrite at the original defaults
+
+Intel rewrote a scalar conversion and multiply in a decoded, inlined
+counting loop with 10,000 backedges. The two instructions used each
+other's result as a register input. When the branch profile contained
+zero mispredictions, the earlier pass found no region to convert. The
+dependency scorer then traced a two-instruction cycle, removed the
+merge-source dependency in a trial, and measured an empty path.
+
+Intel changed `vcvtsi2ss xmm1,xmm2,eax` to `vcvtsi2ss xmm1,xmm15,eax`.
+It inserted `vmovss xmm1,xmm2,xmm1` immediately before the multiply.
+That move takes the new low 32 bits from XMM1 and restores bits 32
+through 127 from XMM2. Intel made the equivalent edit for XMM9 and XMM7.
+The original x86 emitter produced the bytes of all three instructions.
+
+Of 24 profiled runs, eight produced that rewrite. Four used the original
+defaults and four held conditional conversion in dry-run mode. With
+22,224 sampled callee mispredictions and the conversion installed, all
+four qualifying loops stopped at its generated stack adjustment. The
+other 12 runs had 9,999 backedges and stopped before instruction scanning.
+[Native scores, selected registers and emitted bytes](../evidence/intel-1.0.10072.1125/profiled-scalar-merge.json)
+
+On a Linux x86-64 AVX CPU, the source and emitted join instructions
+produced identical contents in all three 256-bit registers and identical
+MXCSR state in 1,440 paired executions. The inputs covered four rounding
+modes, ten signed integers, distinct upper-lane patterns and one, two
+or seven loop iterations. Removing just Intel's recovery move changed
+the destination's upper 96 XMM bits in every case while the low scalar
+results still matched.
+[Host vector-lane and floating-point status comparisons](../evidence/intel-1.0.10072.1125/host-scalar-merge-lanes.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured
    original translation of a function with an absolute table. Check
    the writer's relocation state and output against the pinned replays.
-2. **Verify a dependency rewrite in the profiled caller.** Put a scalar
-   AVX merge-source dependency in the loop and compare the original
-   pass with the conditional conversion installed and held in dry-run
-   mode. Verify the selected register, recovery instruction and output lanes.
+2. **Follow the rewritten loop through final placement.** Carry the
+   scalar edit and the retained-branch and converted controls through
+   hot/cold splitting, branch repair and final image emission. Check
+   loop trips, branch targets and observable vector state in the resulting
+   caller.
    Verify Windows exception dispatch separately against the recorded
    instruction offsets when a Windows runtime is available.
    Resume the Windows LBR format comparison from the checkpoint 379 input

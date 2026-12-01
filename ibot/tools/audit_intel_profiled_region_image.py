@@ -46,7 +46,7 @@ RANGES = {
 FILE_ALIGNMENT, SECTION_ALIGNMENT = 0x200, TABLE - BASES[0]
 
 
-def finish_driver(probe, converted):
+def finish_driver(probe, converted, *, start=AFTER_REGION):
     vm, owner, blocks = probe.machine, probe.functions[CALLER], probe.owned
     result_pointer, = probe.get(vm.reg_read(x86.UC_X86_REG_RSP) + 0x20, "Q")
     entered = []
@@ -61,7 +61,7 @@ def finish_driver(probe, converted):
         vm.hook_add(UC_HOOK_CODE, trace, begin=site, end=site)
     map_ranges(vm, probe.image, RANGES.values(), UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
     vm.ctl_flush_tb()
-    vm.emu_start(AFTER_REGION, RETURN, count=1_000_000)
+    vm.emu_start(start, RETURN, count=1_000_000)
     assert vm.reg_read(x86.UC_X86_REG_RIP) == RETURN and vm.reg_read(x86.UC_X86_REG_RSP) == probe.stack_pointer + 8
     assert vm.reg_read(x86.UC_X86_REG_RAX) == result_pointer and probe.get(result_pointer, "Q") == (0,)
     probe.restore_state_services()

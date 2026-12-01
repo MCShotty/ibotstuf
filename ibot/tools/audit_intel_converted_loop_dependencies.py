@@ -33,7 +33,8 @@ from .audit_intel_direct_call_profiles import CALLEE, CALLER, samples
 from .audit_intel_icp_jump_validation import BC
 from .audit_intel_inlined_call_emission import place_blocks
 from .audit_intel_pass_dispatch import REFERENCE_SHA256, observe_instruction_ranges
-from .audit_intel_profiled_region_conversion import ProfiledConversionProbe
+from .audit_intel_profiled_mispredict_regions import FINISHED
+from .audit_intel_profiled_region_conversion import DEFAULT_OPTIONS as CONVERSION_OPTIONS, ProfiledConversionProbe
 from .audit_intel_profiled_region_image import finish_driver
 from .audit_intel_profiled_stack_allocation import source_module
 from .audit_intel_secondary_entry_profiles import MODULE_BASES
@@ -64,8 +65,11 @@ def prepare_worker(probe):
                chain, uses, flow, reads, writes, seeds, recovery_scan, lanes, recovery, scalar, changes, predecessors)
     map_ranges(vm, probe.image, [r for module in modules for r in module.RANGES.values()],
                UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
+    bitmap, bits, _ = scalar.register_class(probe.image)
     map_ranges(vm, probe.image, (offsets.PUSH_TABLE, offsets.POP_TABLE, *references.TABLES,
-                                *scalar.DATA, writes.EMPTY_PAIR), UC_PROT_READ, reuse_pages=True)
+                                *scalar.DATA, writes.EMPTY_PAIR, (scalar.CLASS_ROW, scalar.CLASS_ROW + 32),
+                                (bitmap, bitmap + len(bits))), UC_PROT_READ, reuse_pages=True)
+    probe.put(scalar.CLASS_ROW + 8, "Q", bitmap)
     # Intel's default initializers temporarily use this VM before the live worker resumes.
     saved = vm.context_save()
     for key, option in admission.OPTIONS.items():
@@ -164,7 +168,7 @@ def dependency_pass(probe):
     return report
 
 
-def counted_module(image, decoder, regs, disasm, condition, backedges, join_bytes, control):
+def counted_module(image, decoder, regs, disasm, condition, backedges, join_bytes, control, *, sampled_misses=22_224):
     source, call_at = source_module(40, condition, "triangle")
     assert source[CALLEE][-1:] == source[CALLER][-1:] == b"\xc3"
     source[CALLEE] = source[CALLEE][:-1] + join_bytes + b"\xc3"
@@ -173,7 +177,7 @@ def counted_module(image, decoder, regs, disasm, condition, backedges, join_byte
     source[CALLER] = body + b"\x75" + struct.pack("b", -exit_pc) + b"\xc3"
     probe = ProfiledConversionProbe(image)
     probe.build_module(decoder, regs, disasm, source, call_at, 0, (), caller_heads=(exit_pc,))
-    records = samples(call_at, 0, "missing", 200_000, 90_000, (200_000, 22_224))
+    records = samples(call_at, 0, "missing", 200_000, 90_000, (200_000, sampled_misses))
     rva = CALLER - MODULE_BASES[0]
     records.append((0, 0, rva + len(body), rva, backedges, 0))
     states, call_count = probe.apply_profile(source, call_at, records, False)
@@ -184,9 +188,16 @@ def counted_module(image, decoder, regs, disasm, condition, backedges, join_byte
     probe.inline(False)
     assert probe.clone_count == 1
     region = probe.regions(probe.functions[CALLER], 10, 2)
-    assert region["regions"] == 1 and region["stage_blocks"] == [3] and region["endpoints"] == [0, 4]
-    converted = probe.run_conversion("triangle", condition, control, head_prefix=("SUB64ri8", "MOV64rr", "CMP64rr"))
-    cleanup = finish_driver(probe, converted)
+    if region["regions"]:
+        assert region["regions"] == 1 and region["stage_blocks"] == [3] and region["endpoints"] == [0, 4]
+        converted = probe.run_conversion("triangle", condition, control, head_prefix=("SUB64ri8", "MOV64rr", "CMP64rr"))
+        cleanup = finish_driver(probe, converted)
+    else:
+        assert sampled_misses == 0 and not region["stage_blocks"]
+        probe.setup_conversion(dry_run=control == "dry_run", stack_limit=CONVERSION_OPTIONS.max_stack_instructions)
+        converted = dict(selected_for_rewrite=False, installed=False)
+        cleanup = finish_driver(probe, converted, start=FINISHED)
+        assert not probe.steps
     orders = {fn: place_blocks(probe, owner)[0] for fn, owner in probe.functions.items()}
     info = dict(condition=condition, backedges=backedges, caller_bytes=source[CALLER].hex(),
                 callee_bytes=source[CALLEE].hex(), function_entries=caller["function_count"],
