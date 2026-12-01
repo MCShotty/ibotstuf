@@ -1,0 +1,5580 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "find_outgoing_marker_and_check_loop_predecessors": {
+      "start_rva": 3621503,
+      "end_rva": 3621581,
+      "sha256": "eec57ed7443159901f2a42e4bbb97598e1d398661d81a79c9994186b6447a46c",
+      "instructions": 19
+    },
+    "return_from_read_collection": {
+      "start_rva": 3591545,
+      "end_rva": 3591563,
+      "sha256": "93187983c90b6e5adf44f0dc9a933d93529f283c45f6657d5a66c1ccd2542573",
+      "instructions": 4
+    },
+    "classify_each_instruction_on_selected_cycle": {
+      "start_rva": 3591781,
+      "end_rva": 3591831,
+      "sha256": "6ce8bf5955159d2ae9419f54121baa5363730722b0f61173ffa9752175b78e97",
+      "instructions": 10
+    },
+    "compare_trial_and_call_recovery": {
+      "start_rva": 3592313,
+      "end_rva": 3592400,
+      "sha256": "23374dc89ad292a496f7604e0a441eb2995db4fcdcf90a8cb80e87b1dd644f9d",
+      "instructions": 19
+    }
+  },
+  "totals": {
+    "full_cases": 24,
+    "region_indices": 352,
+    "postdominator_instructions": 132,
+    "failed_marker": 16,
+    "baselines": 8,
+    "uneditable_move_cycles": 4,
+    "rewrites": 4,
+    "cross_function_rewrites": 2,
+    "admission_controls": 4
+  },
+  "cases": [
+    {
+      "condition": 4,
+      "loop_jump": null,
+      "convert_in": "caller",
+      "caller_move": "R8",
+      "target_offset": 0,
+      "backedges": 10000,
+      "profile": "sampled",
+      "source_call_offset": 17,
+      "erased_caller_offsets": [],
+      "removed_slots_before_call": 0,
+      "call_annotation": 17,
+      "inlined": false,
+      "registered_secondary_offset": 6,
+      "callee_count": 1000007,
+      "caller_head_count": 100000,
+      "loop_blocks": [
+        [
+          "caller",
+          0
+        ]
+      ],
+      "loop_counts": [
+        10000,
+        90000,
+        0
+      ],
+      "entered_graph": true,
+      "postdominators": [
+        29,
+        30,
+        28,
+        24,
+        16
+      ],
+      "region": {
+        "owned_blocks": [
+          [
+            "callee",
+            0
+          ],
+          [
+            "callee",
+            2
+          ],
+          [
+            "callee",
+            6
+          ],
+          [
+            "caller",
+            0
+          ]
+        ],
+        "loop_predecessors": [
+          [
+            "caller",
+            0
+          ]
+        ],
+        "indexed": [
+          [
+            2,
+            "caller",
+            0,
+            0,
+            "SUB64ri8"
+          ],
+          [
+            3,
+            "caller",
+            0,
+            4,
+            "MOV64rr"
+          ],
+          [
+            4,
+            "caller",
+            0,
+            7,
+            "CMP64rr"
+          ],
+          [
+            5,
+            "caller",
+            0,
+            10,
+            "VCVTSI2SSrr"
+          ],
+          [
+            6,
+            "caller",
+            0,
+            14,
+            "MOV64rr"
+          ],
+          [
+            7,
+            "caller",
+            0,
+            17,
+            "CALL64pcrel32"
+          ],
+          [
+            8,
+            "caller",
+            0,
+            22,
+            "ADD64ri8"
+          ],
+          [
+            9,
+            "caller",
+            0,
+            26,
+            "SUB64ri8"
+          ],
+          [
+            10,
+            "caller",
+            0,
+            30,
+            "JCC_1"
+          ],
+          [
+            11,
+            "callee",
+            0,
+            0,
+            "JCC_1"
+          ],
+          [
+            12,
+            "callee",
+            2,
+            2,
+            "MOV64rr"
+          ],
+          [
+            13,
+            "callee",
+            6,
+            6,
+            "VMULSSrr"
+          ],
+          [
+            14,
+            "callee",
+            6,
+            10,
+            "MOV64rr"
+          ],
+          [
+            15,
+            "callee",
+            6,
+            13,
+            "RET64"
+          ]
+        ],
+        "call_record": {
+          "caller_block_offset": 0,
+          "call_offset": 17,
+          "return_block_offset": 6,
+          "return_offset": 13,
+          "return_opcode": "RET64",
+          "nonreturning_blocks": []
+        }
+      },
+      "stages": [
+        "copy_graph",
+        "index_instructions",
+        "optimize_region",
+        "collect_stack_references",
+        "seed_resources",
+        "solve_definitions",
+        "collect_reads"
+      ],
+      "stack_flow": [
+        16,
+        true
+      ],
+      "definitions": [
+        51,
+        true
+      ],
+      "outgoing_marker": [
+        "callee",
+        6
+      ],
+      "marker_accepted": false,
+      "read_complete": false,
+      "scores": [],
+      "candidates": [],
+      "score_gate": null,
+      "changed": false
+    },
+    {
+      "condition": 4,
+      "loop_jump": null,
+      "convert_in": "caller",
+      "caller_move": "R9",
+      "target_offset": 0,
+      "backedges": 10000,
+      "profile": "sampled",
+      "source_call_offset": 17,
+      "erased_caller_offsets": [],
+      "removed_slots_before_call": 0,
+      "call_annotation": 17,
+      "inlined": false,
+      "registered_secondary_offset": 6,
+      "callee_count": 1000007,
+      "caller_head_count": 100000,
+      "loop_blocks": [
+        [
+          "caller",
+          0
+        ]
+      ],
+      "loop_counts": [
+        10000,
+        90000,
+        0
+      ],
+      "entered_graph": true,
+      "postdominators": [
+        29,
+        30,
+        28,
+        24,
+        16
+      ],
+      "region": {
+        "owned_blocks": [
+          [
+            "callee",
+            0
+          ],
+          [
+            "callee",
+            2
+          ],
+          [
+            "callee",
+            6
+          ],
+          [
+            "caller",
+            0
+          ]
+        ],
+        "loop_predecessors": [
+          [
+            "caller",
+            0
+          ]
+        ],
+        "indexed": [
+          [
+            2,
+            "caller",
+            0,
+            0,
+            "SUB64ri8"
+          ],
+          [
+            3,
+            "caller",
+            0,
+            4,
+            "MOV64rr"
+          ],
+          [
+            4,
+            "caller",
+            0,
+            7,
+            "CMP64rr"
+          ],
+          [
+            5,
+            "caller",
+            0,
+            10,
+            "VCVTSI2SSrr"
+          ],
+          [
+            6,
+            "caller",
+            0,
+            14,
+            "MOV64rr"
+          ],
+          [
+            7,
+            "caller",
+            0,
+            17,
+            "CALL64pcrel32"
+          ],
+          [
+            8,
+            "caller",
+            0,
+            22,
+            "ADD64ri8"
+          ],
+          [
+            9,
+            "caller",
+            0,
+            26,
+            "SUB64ri8"
+          ],
+          [
+            10,
+            "caller",
+            0,
+            30,
+            "JCC_1"
+          ],
+          [
+            11,
+            "callee",
+            0,
+            0,
+            "JCC_1"
+          ],
+          [
+            12,
+            "callee",
+            2,
+            2,
+            "MOV64rr"
+          ],
+          [
+            13,
+            "callee",
+            6,
+            6,
+            "VMULSSrr"
+          ],
+          [
+            14,
+            "callee",
+            6,
+            10,
+            "MOV64rr"
+          ],
+          [
+            15,
+            "callee",
+            6,
+            13,
+            "RET64"
+          ]
+        ],
+        "call_record": {
+          "caller_block_offset": 0,
+          "call_offset": 17,
+          "return_block_offset": 6,
+          "return_offset": 13,
+          "return_opcode": "RET64",
+          "nonreturning_blocks": []
+        }
+      },
+      "stages": [
+        "copy_graph",
+        "index_instructions",
+        "optimize_region",
+        "collect_stack_references",
+        "seed_resources",
+        "solve_definitions",
+        "collect_reads"
+      ],
+      "stack_flow": [
+        16,
+        true
+      ],
+      "definitions": [
+        51,
+        true
+      ],
+      "outgoing_marker": [
+        "callee",
+        6
+      ],
+      "marker_accepted": false,
+      "read_complete": false,
+      "scores": [],
+      "candidates": [],
+      "score_gate": null,
+      "changed": false
+    },
+    {
+      "condition": 4,
+      "loop_jump": null,
+      "convert_in": "callee",
+      "caller_move": "R8",
+      "target_offset": 0,
+      "backedges": 10000,
+      "profile": "sampled",
+      "source_call_offset": 13,
+      "erased_caller_offsets": [],
+      "removed_slots_before_call": 0,
+      "call_annotation": 17,
+      "inlined": false,
+      "registered_secondary_offset": 6,
+      "callee_count": 1000007,
+      "caller_head_count": 100000,
+      "loop_blocks": [
+        [
+          "caller",
+          0
+        ]
+      ],
+      "loop_counts": [
+        10000,
+        90000,
+        0
+      ],
+      "entered_graph": true,
+      "postdominators": [
+        61,
+        62,
+        60,
+        56,
+        48,
+        32
+      ],
+      "region": {
+        "owned_blocks": [
+          [
+            "callee",
+            0
+          ],
+          [
+            "callee",
+            2
+          ],
+          [
+            "callee",
+            6
+          ],
+          [
+            "caller",
+            0
+          ]
+        ],
+        "loop_predecessors": [
+          [
+            "caller",
+            0
+          ]
+        ],
+        "indexed": [
+          [
+            2,
+            "caller",
+            0,
+            0,
+            "SUB64ri8"
+          ],
+          [
+            3,
+            "caller",
+            0,
+            4,
+            "MOV64rr"
+          ],
+          [
+            4,
+            "caller",
+            0,
+            7,
+            "CMP64rr"
+          ],
+          [
+            5,
+            "caller",
+            0,
+            10,
+            "MOV64rr"
+          ],
+          [
+            6,
+            "caller",
+            0,
+            13,
+            "CALL64pcrel32"
+          ],
+          [
+            7,
+            "caller",
+            0,
+            18,
+            "ADD64ri8"
+          ],
+          [
+            8,
+            "caller",
+            0,
+            22,
+            "SUB64ri8"
+          ],
+          [
+            9,
+            "caller",
+            0,
+            26,
+            "JCC_1"
+          ],
+          [
+            10,
+            "callee",
+            0,
+            0,
+            "JCC_1"
+          ],
+          [
+            11,
+            "callee",
+            2,
+            2,
+            "MOV64rr"
+          ],
+          [
+            12,
+            "callee",
+            6,
+            6,
+            "VCVTSI2SSrr"
+          ],
+          [
+            13,
+            "callee",
+            6,
+            10,
+            "VMULSSrr"
+          ],
+          [
+            14,
+            "callee",
+            6,
+            14,
+            "MOV64rr"
+          ],
+          [
+            15,
+            "callee",
+            6,
+            17,
+            "RET64"
+          ]
+        ],
+        "call_record": {
+          "caller_block_offset": 0,
+          "call_offset": 13,
+          "return_block_offset": 6,
+          "return_offset": 17,
+          "return_opcode": "RET64",
+          "nonreturning_blocks": []
+        }
+      },
+      "stages": [
+        "copy_graph",
+        "index_instructions",
+        "optimize_region",
+        "collect_stack_references",
+        "seed_resources",
+        "solve_definitions",
+        "collect_reads"
+      ],
+      "stack_flow": [
+        16,
+        true
+      ],
+      "definitions": [
+        52,
+        true
+      ],
+      "outgoing_marker": [
+        "callee",
+        6
+      ],
+      "marker_accepted": false,
+      "read_complete": false,
+      "scores": [],
+      "candidates": [],
+      "score_gate": null,
+      "changed": false
+    },
+    {
+      "condition": 4,
+      "loop_jump": null,
+      "convert_in": "callee",
+      "caller_move": "R9",
+      "target_offset": 0,
+      "backedges": 10000,
+      "profile": "sampled",
+      "source_call_offset": 13,
+      "erased_caller_offsets": [],
+      "removed_slots_before_call": 0,
+      "call_annotation": 17,
+      "inlined": false,
+      "registered_secondary_offset": 6,
+      "callee_count": 1000007,
+      "caller_head_count": 100000,
+      "loop_blocks": [
+        [
+          "caller",
+          0
+        ]
+      ],
+      "loop_counts": [
+        10000,
+        90000,
+        0
+      ],
+      "entered_graph": true,
+      "postdominators": [
+        61,
+        62,
+        60,
+        56,
+        48,
+        32
+      ],
+      "region": {
+        "owned_blocks": [
+          [
+            "callee",
+            0
+          ],
+          [
+            "callee",
+            2
+          ],
+          [
+            "callee",
+            6
+          ],
+          [
+            "caller",
+            0
+          ]
+        ],
+        "loop_predecessors": [
+          [
+            "caller",
+            0
+          ]
+        ],
+        "indexed": [
+          [
+            2,
+            "caller",
+            0,
+            0,
+            "SUB64ri8"
+          ],
+          [
+            3,
+            "caller",
+            0,
+            4,
+            "MOV64rr"
+          ],
+          [
+            4,
+            "caller",
+            0,
+            7,
+            "CMP64rr"
+          ],
+          [
+            5,
+            "caller",
+            0,
+            10,
+            "MOV64rr"
+          ],
+          [
+            6,
+            "caller",
+            0,
+            13,
+            "CALL64pcrel32"
+          ],
+          [
+            7,
+            "caller",
+            0,
+            18,
+            "ADD64ri8"
+          ],
+          [
+            8,
+            "caller",
+            0,
+            22,
+            "SUB64ri8"
+          ],
+          [
+            9,
+            "caller",
+            0,
+            26,
+            "JCC_1"
+          ],
+          [
+            10,
+            "callee",
+            0,
+            0,
+            "JCC_1"
+          ],
+          [
+            11,
+            "callee",
+            2,
+            2,
+            "MOV64rr"
+          ],
+          [
+            12,
+            "callee",
+            6,
+            6,
+            "VCVTSI2SSrr"
+          ],
+          [
+            13,
+            "callee",
+            6,
+            10,
+            "VMULSSrr"
+          ],
+          [
+            14,
+            "callee",
+            6,
+            14,
+            "MOV64rr"
+          ],
+          [
+            15,
+            "callee",
+            6,
+            17,
+            "RET64"
+          ]
+        ],
+        "call_record": {
+          "caller_block_offset": 0,
+          "call_offset": 13,
+          "return_block_offset": 6,
+          "return_offset": 17,
+          "return_opcode": "RET64",
+          "nonreturning_blocks": []
+        }
+      },
+      "stages": [
+        "copy_graph",
+        "index_instructions",
+        "optimize_region",
+        "collect_stack_references",
+        "seed_resources",
+        "solve_definitions",
+        "collect_reads"
+      ],
+      "stack_flow": [
+        16,
+        true
+      ],
+      "definitions": [
+        52,
+        true
+      ],
+      "outgoing_marker": [
+        "callee",
+        6
+      ],
+      "marker_accepted": false,
+      "read_complete": false,
+      "scores": [],
+      "candidates": [],
+      "score_gate": null,
+      "changed": false
+    },
+    {
+      "condition": 4,
+      "loop_jump": "before_call",
+      "convert_in": "caller",
+      "caller_move": "R8",
+      "target_offset": 0,
+      "backedges": 10000,
+      "profile": "sampled",
+      "source_call_offset": 19,
+      "erased_caller_offsets": [],
+      "removed_slots_before_call": 0,
+      "call_annotation": 17,
+      "inlined": false,
+      "registered_secondary_offset": 6,
+      "callee_count": 1000007,
+      "caller_head_count": 100000,
+      "loop_blocks": [
+        [
+          "caller",
+          0
+        ],
+        [
+          "caller",
+          19
+        ]
+      ],
+      "loop_counts": [
+        10000,
+        90000,
+        0
+      ],
+      "entered_graph": true,
+      "postdominators": [
+        29,
+        30,
+        28,
+        24,
+        16
+      ],
+      "region": {
+        "owned_blocks": [
+          [
+            "callee",
+            0
+          ],
+          [
+            "callee",
+            2
+          ],
+          [
+            "callee",
+            6
+          ],
+          [
+            "caller",
+            0
+          ],
+          [
+            "caller",
+            19
+          ]
+        ],
+        "loop_predecessors": [
+          [
+            "caller",
+            19
+          ]
+        ],
+        "indexed": [
+          [
+            2,
+            "caller",
+            0,
+            0,
+            "SUB64ri8"
+          ],
+          [
+            3,
+            "caller",
+            0,
+            4,
+            "MOV64rr"
+          ],
+          [
+            4,
+            "caller",
+            0,
+            7,
+            "CMP64rr"
+          ],
+          [
+            5,
+            "caller",
+            0,
+            10,
+            "VCVTSI2SSrr"
+          ],
+          [
+            6,
+            "caller",
+            0,
+            14,
+            "MOV64rr"
+          ],
+          [
+            7,
+            "caller",
+            0,
+            17,
+            "JMP_1"
+          ],
+          [
+            8,
+            "caller",
+            19,
+            19,
+            "CALL64pcrel32"
+          ],
+          [
+            9,
+            "caller",
+            19,
+            24,
+            "ADD64ri8"
+          ],
+          [
+            10,
+            "caller",
+            19,
+            28,
+            "SUB64ri8"
+          ],
+          [
+            11,
+            "caller",
+            19,
+            32,
+            "JCC_1"
+          ],
+          [
+            12,
+            "callee",
+            0,
+            0,
+            "JCC_1"
+          ],
+          [
+            13,
+            "callee",
+            2,
+            2,
+            "MOV64rr"
+          ],
+          [
+            14,
+            "callee",
+            6,
+            6,
+            "VMULSSrr"
+          ],
+          [
+            15,
+            "callee",
+            6,
+            10,
+            "MOV64rr"
+          ],
+          [
+            16,
+            "callee",
+            6,
+            13,
+            "RET64"
+          ]
+        ],
+        "call_record": {
+          "caller_block_offset": 19,
+          "call_offset": 19,
+          "return_block_offset": 6,
+          "return_offset": 13,
+          "return_opcode": "RET64",
+          "nonreturning_blocks": []
+        }
+      },
+      "stages": [
+        "copy_graph",
+        "index_instructions",
+        "optimize_region",
+        "collect_stack_references",
+        "seed_resources",
+        "solve_definitions",
+        "collect_reads",
+        "score_baseline",
+        "find_candidate",
+        "find_candidate",
+        "score_trial",
+        "recover"
+      ],
+      "stack_flow": [
+        17,
+        true
+      ],
+      "definitions": [
+        54,
+        true
+      ],
+      "outgoing_marker": [
+        "caller",
+        19
+      ],
+      "marker_accepted": true,
+      "read_complete": true,
+      "scores": [
+        {
+          "stage": "baseline",
+          "complete": true,
+          "path": [
+            [
+              "callee",
+              6,
+              6,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              10,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        },
+        {
+          "stage": "trial",
+          "complete": true,
+          "path": []
+        }
+      ],
+      "candidates": [
+        [
+          [
+            "callee",
+            6,
+            6,
+            "VMULSSrr"
+          ],
+          false
+        ],
+        [
+          [
+            "caller",
+            0,
+            10,
+            "VCVTSI2SSrr"
+          ],
+          true
+        ]
+      ],
+      "score_gate": {
+        "baseline": 2,
+        "trial": 0,
+        "bound": 170
+      },
+      "changed": true
+    },
+    {
+      "condition": 4,
+      "loop_jump": "before_call",
+      "convert_in": "caller",
+      "caller_move": "R9",
+      "target_offset": 0,
+      "backedges": 10000,
+      "profile": "sampled",
+      "source_call_offset": 19,
+      "erased_caller_offsets": [],
+      "removed_slots_before_call": 0,
+      "call_annotation": 17,
+      "inlined": false,
+      "registered_secondary_offset": 6,
+      "callee_count": 1000007,
+      "caller_head_count": 100000,
+      "loop_blocks": [
+        [
+          "caller",
+          0
+        ],
+        [
+          "caller",
+          19
+        ]
+      ],
+      "loop_counts": [
+        10000,
+        90000,
+        0
+      ],
+      "entered_graph": true,
+      "postdominators": [
+        29,
+        30,
+        28,
+        24,
+        16
+      ],
+      "region": {
+        "owned_blocks": [
+          [
+            "callee",
+            0
+          ],
+          [
+            "callee",
+            2
+          ],
+          [
+            "callee",
+            6
+          ],
+          [
+            "caller",
+            0
+          ],
+          [
+            "caller",
+            19
+          ]
+        ],
+        "loop_predecessors": [
+          [
+            "caller",
+            19
+          ]
+        ],
+        "indexed": [
+          [
+            2,
+            "caller",
+            0,
+            0,
+            "SUB64ri8"
+          ],
+          [
+            3,
+            "caller",
+            0,
+            4,
+            "MOV64rr"
+          ],
+          [
+            4,
+            "caller",
+            0,
+            7,
+            "CMP64rr"
+          ],
+          [
+            5,
+            "caller",
+            0,
+            10,
+            "VCVTSI2SSrr"
+          ],
+          [
+            6,
+            "caller",
+            0,
+            14,
+            "MOV64rr"
+          ],
+          [
+            7,
+            "caller",
+            0,
+            17,
+            "JMP_1"
+          ],
+          [
+            8,
+            "caller",
+            19,
+            19,
+            "CALL64pcrel32"
+          ],
+          [
+            9,
+            "caller",
+            19,
+            24,
+            "ADD64ri8"
+          ],
+          [
+            10,
+            "caller",
+            19,
+            28,
+            "SUB64ri8"
+          ],
+          [
+            11,
+            "caller",
+            19,
+            32,
+            "JCC_1"
+          ],
+          [
+            12,
+            "callee",
+            0,
+            0,
+            "JCC_1"
+          ],
+          [
+            13,
+            "callee",
+            2,
+            2,
+            "MOV64rr"
+          ],
+          [
+            14,
+            "callee",
+            6,
+            6,
+            "VMULSSrr"
+          ],
+          [
+            15,
+            "callee",
+            6,
+            10,
+            "MOV64rr"
+          ],
+          [
+            16,
+            "callee",
+            6,
+            13,
+            "RET64"
+          ]
+        ],
+        "call_record": {
+          "caller_block_offset": 19,
+          "call_offset": 19,
+          "return_block_offset": 6,
+          "return_offset": 13,
+          "return_opcode": "RET64",
+          "nonreturning_blocks": []
+        }
+      },
+      "stages": [
+        "copy_graph",
+        "index_instructions",
+        "optimize_region",
+        "collect_stack_references",
+        "seed_resources",
+        "solve_definitions",
+        "collect_reads",
+        "score_baseline",
+        "find_candidate",
+        "find_candidate"
+      ],
+      "stack_flow": [
+        17,
+        true
+      ],
+      "definitions": [
+        54,
+        true
+      ],
+      "outgoing_marker": [
+        "caller",
+        19
+      ],
+      "marker_accepted": true,
+      "read_complete": true,
+      "scores": [
+        {
+          "stage": "baseline",
+          "complete": true,
+          "path": [
+            [
+              "callee",
+              6,
+              10,
+              "MOV64rr"
+            ],
+            [
+              "caller",
+              0,
+              14,
+              "MOV64rr"
+            ]
+          ]
+        }
+      ],
+      "candidates": [
+        [
+          [
+            "callee",
+            6,
+            10,
+            "MOV64rr"
+          ],
+          false
+        ],
+        [
+          [
+            "caller",
+            0,
+            14,
+            "MOV64rr"
+          ],
+          false
+        ]
+      ],
+      "score_gate": null,
+      "changed": false
+    },
+    {
+      "condition": 4,
+      "loop_jump": "before_call",
+      "convert_in": "callee",
+      "caller_move": "R8",
+      "target_offset": 0,
+      "backedges": 10000,
+      "profile": "sampled",
+      "source_call_offset": 15,
+      "erased_caller_offsets": [],
+      "removed_slots_before_call": 0,
+      "call_annotation": 17,
+      "inlined": false,
+      "registered_secondary_offset": 6,
+      "callee_count": 1000007,
+      "caller_head_count": 100000,
+      "loop_blocks": [
+        [
+          "caller",
+          0
+        ],
+        [
+          "caller",
+          15
+        ]
+      ],
+      "loop_counts": [
+        10000,
+        90000,
+        0
+      ],
+      "entered_graph": true,
+      "postdominators": [
+        61,
+        62,
+        60,
+        56,
+        48,
+        32
+      ],
+      "region": {
+        "owned_blocks": [
+          [
+            "callee",
+            0
+          ],
+          [
+            "callee",
+            2
+          ],
+          [
+            "callee",
+            6
+          ],
+          [
+            "caller",
+            0
+          ],
+          [
+            "caller",
+            15
+          ]
+        ],
+        "loop_predecessors": [
+          [
+            "caller",
+            15
+          ]
+        ],
+        "indexed": [
+          [
+            2,
+            "caller",
+            0,
+            0,
+            "SUB64ri8"
+          ],
+          [
+            3,
+            "caller",
+            0,
+            4,
+            "MOV64rr"
+          ],
+          [
+            4,
+            "caller",
+            0,
+            7,
+            "CMP64rr"
+          ],
+          [
+            5,
+            "caller",
+            0,
+            10,
+            "MOV64rr"
+          ],
+          [
+            6,
+            "caller",
+            0,
+            13,
+            "JMP_1"
+          ],
+          [
+            7,
+            "caller",
+            15,
+            15,
+            "CALL64pcrel32"
+          ],
+          [
+            8,
+            "caller",
+            15,
+            20,
+            "ADD64ri8"
+          ],
+          [
+            9,
+            "caller",
+            15,
+            24,
+            "SUB64ri8"
+          ],
+          [
+            10,
+            "caller",
+            15,
+            28,
+            "JCC_1"
+          ],
+          [
+            11,
+            "callee",
+            0,
+            0,
+            "JCC_1"
+          ],
+          [
+            12,
+            "callee",
+            2,
+            2,
+            "MOV64rr"
+          ],
+          [
+            13,
+            "callee",
+            6,
+            6,
+            "VCVTSI2SSrr"
+          ],
+          [
+            14,
+            "callee",
+            6,
+            10,
+            "VMULSSrr"
+          ],
+          [
+            15,
+            "callee",
+            6,
+            14,
+            "MOV64rr"
+          ],
+          [
+            16,
+            "callee",
+            6,
+            17,
+            "RET64"
+          ]
+        ],
+        "call_record": {
+          "caller_block_offset": 15,
+          "call_offset": 15,
+          "return_block_offset": 6,
+          "return_offset": 17,
+          "return_opcode": "RET64",
+          "nonreturning_blocks": []
+        }
+      },
+      "stages": [
+        "copy_graph",
+        "index_instructions",
+        "optimize_region",
+        "collect_stack_references",
+        "seed_resources",
+        "solve_definitions",
+        "collect_reads",
+        "score_baseline",
+        "find_candidate",
+        "find_candidate",
+        "score_trial",
+        "recover"
+      ],
+      "stack_flow": [
+        17,
+        true
+      ],
+      "definitions": [
+        55,
+        true
+      ],
+      "outgoing_marker": [
+        "caller",
+        15
+      ],
+      "marker_accepted": true,
+      "read_complete": true,
+      "scores": [
+        {
+          "stage": "baseline",
+          "complete": true,
+          "path": [
+            [
+              "callee",
+              6,
+              10,
+              "VMULSSrr"
+            ],
+            [
+              "callee",
+              6,
+              6,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        },
+        {
+          "stage": "trial",
+          "complete": true,
+          "path": []
+        }
+      ],
+      "candidates": [
+        [
+          [
+            "callee",
+            6,
+            10,
+            "VMULSSrr"
+          ],
+          false
+        ],
+        [
+          [
+            "callee",
+            6,
+            6,
+            "VCVTSI2SSrr"
+          ],
+          true
+        ]
+      ],
+      "score_gate": {
+        "baseline": 2,
+        "trial": 0,
+        "bound": 170
+      },
+      "changed": true
+    },
+    {
+      "condition": 4,
+      "loop_jump": "before_call",
+      "convert_in": "callee",
+      "caller_move": "R9",
+      "target_offset": 0,
+      "backedges": 10000,
+      "profile": "sampled",
+      "source_call_offset": 15,
+      "erased_caller_offsets": [],
+      "removed_slots_before_call": 0,
+      "call_annotation": 17,
+      "inlined": false,
+      "registered_secondary_offset": 6,
+      "callee_count": 1000007,
+      "caller_head_count": 100000,
+      "loop_blocks": [
+        [
+          "caller",
+          0
+        ],
+        [
+          "caller",
+          15
+        ]
+      ],
+      "loop_counts": [
+        10000,
+        90000,
+        0
+      ],
+      "entered_graph": true,
+      "postdominators": [
+        61,
+        62,
+        60,
+        56,
+        48,
+        32
+      ],
+      "region": {
+        "owned_blocks": [
+          [
+            "callee",
+            0
+          ],
+          [
+            "callee",
+            2
+          ],
+          [
+            "callee",
+            6
+          ],
+          [
+            "caller",
+            0
+          ],
+          [
+            "caller",
+            15
+          ]
+        ],
+        "loop_predecessors": [
+          [
+            "caller",
+            15
+          ]
+        ],
+        "indexed": [
+          [
+            2,
+            "caller",
+            0,
+            0,
+            "SUB64ri8"
+          ],
+          [
+            3,
+            "caller",
+            0,
+            4,
+            "MOV64rr"
+          ],
+          [
+            4,
+            "caller",
+            0,
+            7,
+            "CMP64rr"
+          ],
+          [
+            5,
+            "caller",
+            0,
+            10,
+            "MOV64rr"
+          ],
+          [
+            6,
+            "caller",
+            0,
+            13,
+            "JMP_1"
+          ],
+          [
+            7,
+            "caller",
+            15,
+            15,
+            "CALL64pcrel32"
+          ],
+          [
+            8,
+            "caller",
+            15,
+            20,
+            "ADD64ri8"
+          ],
+          [
+            9,
+            "caller",
+            15,
+            24,
+            "SUB64ri8"
+          ],
+          [
+            10,
+            "caller",
+            15,
+            28,
+            "JCC_1"
+          ],
+          [
+            11,
+            "callee",
+            0,
+            0,
+            "JCC_1"
+          ],
+          [
+            12,
+            "callee",
+            2,
+            2,
+            "MOV64rr"
+          ],
+          [
+            13,
+            "callee",
+            6,
+            6,
+            "VCVTSI2SSrr"
+          ],
+          [
+            14,
+            "callee",
+            6,
+            10,
+            "VMULSSrr"
+          ],
+          [
+            15,
+            "callee",
+            6,
+            14,
+            "MOV64rr"
+          ],
+          [
+            16,
+            "callee",
+            6,
+            17,
+            "RET64"
+          ]
+        ],
+        "call_record": {
+          "caller_block_offset": 15,
+          "call_offset": 15,
+          "return_block_offset": 6,
+          "return_offset": 17,
+          "return_opcode": "RET64",
+          "nonreturning_blocks": []
+        }
+      },
+      "stages": [
+        "copy_graph",
+        "index_instructions",
+        "optimize_region",
+        "collect_stack_references",
+        "seed_resources",
+        "solve_definitions",
+        "collect_reads",
+        "score_baseline",
+        "find_candidate",
+        "find_candidate"
+      ],
+      "stack_flow": [
+        17,
+        true
+      ],
+      "definitions": [
+        55,
+        true
+      ],
+      "outgoing_marker": [
+        "caller",
+        15
+      ],
+      "marker_accepted": true,
+      "read_complete": true,
+      "scores": [
+        {
+          "stage": "baseline",
+          "complete": true,
+          "path": [
+            [
+              "callee",
+              6,
+              14,
+              "MOV64rr"
+            ],
+            [
+              "caller",
+              0,
+              10,
+              "MOV64rr"
+            ]
+          ]
+        }
+      ],
+      "candidates": [
+        [
+          [
+            "callee",
+            6,
+            14,
+            "MOV64rr"
+          ],
+          false
+        ],
+        [
+          [
+            "caller",
+            0,
+            10,
+            "MOV64rr"
+          ],
+          false
+        ]
+      ],
+      "score_gate": null,
+      "changed": false
+    },
+    {
+      "condition": 4,
+      "loop_jump": "after_call",
+      "convert_in": "caller",
+      "caller_move": "R8",
+      "target_offset": 0,
+      "backedges": 10000,
+      "profile": "sampled",
+      "source_call_offset": 17,
+      "erased_caller_offsets": [],
+      "removed_slots_before_call": 0,
+      "call_annotation": 17,
+      "inlined": false,
+      "registered_secondary_offset": 6,
+      "callee_count": 1000007,
+      "caller_head_count": 100000,
+      "loop_blocks": [
+        [
+          "caller",
+          0
+        ],
+        [
+          "caller",
+          24
+        ]
+      ],
+      "loop_counts": [
+        10000,
+        90000,
+        0
+      ],
+      "entered_graph": true,
+      "postdominators": [
+        29,
+        30,
+        28,
+        24,
+        16
+      ],
+      "region": {
+        "owned_blocks": [
+          [
+            "callee",
+            0
+          ],
+          [
+            "callee",
+            2
+          ],
+          [
+            "callee",
+            6
+          ],
+          [
+            "caller",
+            0
+          ],
+          [
+            "caller",
+            24
+          ]
+        ],
+        "loop_predecessors": [
+          [
+            "caller",
+            24
+          ]
+        ],
+        "indexed": [
+          [
+            2,
+            "caller",
+            0,
+            0,
+            "SUB64ri8"
+          ],
+          [
+            3,
+            "caller",
+            0,
+            4,
+            "MOV64rr"
+          ],
+          [
+            4,
+            "caller",
+            0,
+            7,
+            "CMP64rr"
+          ],
+          [
+            5,
+            "caller",
+            0,
+            10,
+            "VCVTSI2SSrr"
+          ],
+          [
+            6,
+            "caller",
+            0,
+            14,
+            "MOV64rr"
+          ],
+          [
+            7,
+            "caller",
+            0,
+            17,
+            "CALL64pcrel32"
+          ],
+          [
+            8,
+            "caller",
+            0,
+            22,
+            "JMP_1"
+          ],
+          [
+            9,
+            "caller",
+            24,
+            24,
+            "ADD64ri8"
+          ],
+          [
+            10,
+            "caller",
+            24,
+            28,
+            "SUB64ri8"
+          ],
+          [
+            11,
+            "caller",
+            24,
+            32,
+            "JCC_1"
+          ],
+          [
+            12,
+            "callee",
+            0,
+            0,
+            "JCC_1"
+          ],
+          [
+            13,
+            "callee",
+            2,
+            2,
+            "MOV64rr"
+          ],
+          [
+            14,
+            "callee",
+            6,
+            6,
+            "VMULSSrr"
+          ],
+          [
+            15,
+            "callee",
+            6,
+            10,
+            "MOV64rr"
+          ],
+          [
+            16,
+            "callee",
+            6,
+            13,
+            "RET64"
+          ]
+        ],
+        "call_record": {
+          "caller_block_offset": 0,
+          "call_offset": 17,
+          "return_block_offset": 6,
+          "return_offset": 13,
+          "return_opcode": "RET64",
+          "nonreturning_blocks": []
+        }
+      },
+      "stages": [
+        "copy_graph",
+        "index_instructions",
+        "optimize_region",
+        "collect_stack_references",
+        "seed_resources",
+        "solve_definitions",
+        "collect_reads"
+      ],
+      "stack_flow": [
+        17,
+        true
+      ],
+      "definitions": [
+        55,
+        true
+      ],
+      "outgoing_marker": [
+        "callee",
+        6
+      ],
+      "marker_accepted": false,
+      "read_complete": false,
+      "scores": [],
+      "candidates": [],
+      "score_gate": null,
+      "changed": false
+    },
+    {
+      "condition": 4,
+      "loop_jump": "after_call",
+      "convert_in": "caller",
+      "caller_move": "R9",
+      "target_offset": 0,
+      "backedges": 10000,
+      "profile": "sampled",
+      "source_call_offset": 17,
+      "erased_caller_offsets": [],
+      "removed_slots_before_call": 0,
+      "call_annotation": 17,
+      "inlined": false,
+      "registered_secondary_offset": 6,
+      "callee_count": 1000007,
+      "caller_head_count": 100000,
+      "loop_blocks": [
+        [
+          "caller",
+          0
+        ],
+        [
+          "caller",
+          24
+        ]
+      ],
+      "loop_counts": [
+        10000,
+        90000,
+        0
+      ],
+      "entered_graph": true,
+      "postdominators": [
+        29,
+        30,
+        28,
+        24,
+        16
+      ],
+      "region": {
+        "owned_blocks": [
+          [
+            "callee",
+            0
+          ],
+          [
+            "callee",
+            2
+          ],
+          [
+            "callee",
+            6
+          ],
+          [
+            "caller",
+            0
+          ],
+          [
+            "caller",
+            24
+          ]
+        ],
+        "loop_predecessors": [
+          [
+            "caller",
+            24
+          ]
+        ],
+        "indexed": [
+          [
+            2,
+            "caller",
+            0,
+            0,
+            "SUB64ri8"
+          ],
+          [
+            3,
+            "caller",
+            0,
+            4,
+            "MOV64rr"
+          ],
+          [
+            4,
+            "caller",
+            0,
+            7,
+            "CMP64rr"
+          ],
+          [
+            5,
+            "caller",
+            0,
+            10,
+            "VCVTSI2SSrr"
+          ],
+          [
+            6,
+            "caller",
+            0,
+            14,
+            "MOV64rr"
+          ],
+          [
+            7,
+            "caller",
+            0,
+            17,
+            "CALL64pcrel32"
+          ],
+          [
+            8,
+            "caller",
+            0,
+            22,
+            "JMP_1"
+          ],
+          [
+            9,
+            "caller",
+            24,
+            24,
+            "ADD64ri8"
+          ],
+          [
+            10,
+            "caller",
+            24,
+            28,
+            "SUB64ri8"
+          ],
+          [
+            11,
+            "caller",
+            24,
+            32,
+            "JCC_1"
+          ],
+          [
+            12,
+            "callee",
+            0,
+            0,
+            "JCC_1"
+          ],
+          [
+            13,
+            "callee",
+            2,
+            2,
+            "MOV64rr"
+          ],
+          [
+            14,
+            "callee",
+            6,
+            6,
+            "VMULSSrr"
+          ],
+          [
+            15,
+            "callee",
+            6,
+            10,
+            "MOV64rr"
+          ],
+          [
+            16,
+            "callee",
+            6,
+            13,
+            "RET64"
+          ]
+        ],
+        "call_record": {
+          "caller_block_offset": 0,
+          "call_offset": 17,
+          "return_block_offset": 6,
+          "return_offset": 13,
+          "return_opcode": "RET64",
+          "nonreturning_blocks": []
+        }
+      },
+      "stages": [
+        "copy_graph",
+        "index_instructions",
+        "optimize_region",
+        "collect_stack_references",
+        "seed_resources",
+        "solve_definitions",
+        "collect_reads"
+      ],
+      "stack_flow": [
+        17,
+        true
+      ],
+      "definitions": [
+        55,
+        true
+      ],
+      "outgoing_marker": [
+        "callee",
+        6
+      ],
+      "marker_accepted": false,
+      "read_complete": false,
+      "scores": [],
+      "candidates": [],
+      "score_gate": null,
+      "changed": false
+    },
+    {
+      "condition": 4,
+      "loop_jump": "after_call",
+      "convert_in": "callee",
+      "caller_move": "R8",
+      "target_offset": 0,
+      "backedges": 10000,
+      "profile": "sampled",
+      "source_call_offset": 13,
+      "erased_caller_offsets": [],
+      "removed_slots_before_call": 0,
+      "call_annotation": 17,
+      "inlined": false,
+      "registered_secondary_offset": 6,
+      "callee_count": 1000007,
+      "caller_head_count": 100000,
+      "loop_blocks": [
+        [
+          "caller",
+          0
+        ],
+        [
+          "caller",
+          20
+        ]
+      ],
+      "loop_counts": [
+        10000,
+        90000,
+        0
+      ],
+      "entered_graph": true,
+      "postdominators": [
+        61,
+        62,
+        60,
+        56,
+        48,
+        32
+      ],
+      "region": {
+        "owned_blocks": [
+          [
+            "callee",
+            0
+          ],
+          [
+            "callee",
+            2
+          ],
+          [
+            "callee",
+            6
+          ],
+          [
+            "caller",
+            0
+          ],
+          [
+            "caller",
+            20
+          ]
+        ],
+        "loop_predecessors": [
+          [
+            "caller",
+            20
+          ]
+        ],
+        "indexed": [
+          [
+            2,
+            "caller",
+            0,
+            0,
+            "SUB64ri8"
+          ],
+          [
+            3,
+            "caller",
+            0,
+            4,
+            "MOV64rr"
+          ],
+          [
+            4,
+            "caller",
+            0,
+            7,
+            "CMP64rr"
+          ],
+          [
+            5,
+            "caller",
+            0,
+            10,
+            "MOV64rr"
+          ],
+          [
+            6,
+            "caller",
+            0,
+            13,
+            "CALL64pcrel32"
+          ],
+          [
+            7,
+            "caller",
+            0,
+            18,
+            "JMP_1"
+          ],
+          [
+            8,
+            "caller",
+            20,
+            20,
+            "ADD64ri8"
+          ],
+          [
+            9,
+            "caller",
+            20,
+            24,
+            "SUB64ri8"
+          ],
+          [
+            10,
+            "caller",
+            20,
+            28,
+            "JCC_1"
+          ],
+          [
+            11,
+            "callee",
+            0,
+            0,
+            "JCC_1"
+          ],
+          [
+            12,
+            "callee",
+            2,
+            2,
+            "MOV64rr"
+          ],
+          [
+            13,
+            "callee",
+            6,
+            6,
+            "VCVTSI2SSrr"
+          ],
+          [
+            14,
+            "callee",
+            6,
+            10,
+            "VMULSSrr"
+          ],
+          [
+            15,
+            "callee",
+            6,
+            14,
+            "MOV64rr"
+          ],
+          [
+            16,
+            "callee",
+            6,
+            17,
+            "RET64"
+          ]
+        ],
+        "call_record": {
+          "caller_block_offset": 0,
+          "call_offset": 13,
+          "return_block_offset": 6,
+          "return_offset": 17,
+          "return_opcode": "RET64",
+          "nonreturning_blocks": []
+        }
+      },
+      "stages": [
+        "copy_graph",
+        "index_instructions",
+        "optimize_region",
+        "collect_stack_references",
+        "seed_resources",
+        "solve_definitions",
+        "collect_reads"
+      ],
+      "stack_flow": [
+        17,
+        true
+      ],
+      "definitions": [
+        56,
+        true
+      ],
+      "outgoing_marker": [
+        "callee",
+        6
+      ],
+      "marker_accepted": false,
+      "read_complete": false,
+      "scores": [],
+      "candidates": [],
+      "score_gate": null,
+      "changed": false
+    },
+    {
+      "condition": 4,
+      "loop_jump": "after_call",
+      "convert_in": "callee",
+      "caller_move": "R9",
+      "target_offset": 0,
+      "backedges": 10000,
+      "profile": "sampled",
+      "source_call_offset": 13,
+      "erased_caller_offsets": [],
+      "removed_slots_before_call": 0,
+      "call_annotation": 17,
+      "inlined": false,
+      "registered_secondary_offset": 6,
+      "callee_count": 1000007,
+      "caller_head_count": 100000,
+      "loop_blocks": [
+        [
+          "caller",
+          0
+        ],
+        [
+          "caller",
+          20
+        ]
+      ],
+      "loop_counts": [
+        10000,
+        90000,
+        0
+      ],
+      "entered_graph": true,
+      "postdominators": [
+        61,
+        62,
+        60,
+        56,
+        48,
+        32
+      ],
+      "region": {
+        "owned_blocks": [
+          [
+            "callee",
+            0
+          ],
+          [
+            "callee",
+            2
+          ],
+          [
+            "callee",
+            6
+          ],
+          [
+            "caller",
+            0
+          ],
+          [
+            "caller",
+            20
+          ]
+        ],
+        "loop_predecessors": [
+          [
+            "caller",
+            20
+          ]
+        ],
+        "indexed": [
+          [
+            2,
+            "caller",
+            0,
+            0,
+            "SUB64ri8"
+          ],
+          [
+            3,
+            "caller",
+            0,
+            4,
+            "MOV64rr"
+          ],
+          [
+            4,
+            "caller",
+            0,
+            7,
+            "CMP64rr"
+          ],
+          [
+            5,
+            "caller",
+            0,
+            10,
+            "MOV64rr"
+          ],
+          [
+            6,
+            "caller",
+            0,
+            13,
+            "CALL64pcrel32"
+          ],
+          [
+            7,
+            "caller",
+            0,
+            18,
+            "JMP_1"
+          ],
+          [
+            8,
+            "caller",
+            20,
+            20,
+            "ADD64ri8"
+          ],
+          [
+            9,
+            "caller",
+            20,
+            24,
+            "SUB64ri8"
+          ],
+          [
+            10,
+            "caller",
+            20,
+            28,
+            "JCC_1"
+          ],
+          [
+            11,
+            "callee",
+            0,
+            0,
+            "JCC_1"
+          ],
+          [
+            12,
+            "callee",
+            2,
+            2,
+            "MOV64rr"
+          ],
+          [
+            13,
+            "callee",
+            6,
+            6,
+            "VCVTSI2SSrr"
+          ],
+          [
+            14,
+            "callee",
+            6,
+            10,
+            "VMULSSrr"
+          ],
+          [
+            15,
+            "callee",
+            6,
+            14,
+            "MOV64rr"
+          ],
+          [
+            16,
+            "callee",
+            6,
+            17,
+            "RET64"
+          ]
+        ],
+        "call_record": {
+          "caller_block_offset": 0,
+          "call_offset": 13,
+          "return_block_offset": 6,
+          "return_offset": 17,
+          "return_opcode": "RET64",
+          "nonreturning_blocks": []
+        }
+      },
+      "stages": [
+        "copy_graph",
+        "index_instructions",
+        "optimize_region",
+        "collect_stack_references",
+        "seed_resources",
+        "solve_definitions",
+        "collect_reads"
+      ],
+      "stack_flow": [
+        17,
+        true
+      ],
+      "definitions": [
+        56,
+        true
+      ],
+      "outgoing_marker": [
+        "callee",
+        6
+      ],
+      "marker_accepted": false,
+      "read_complete": false,
+      "scores": [],
+      "candidates": [],
+      "score_gate": null,
+      "changed": false
+    },
+    {
+      "condition": 5,
+      "loop_jump": null,
+      "convert_in": "caller",
+      "caller_move": "R8",
+      "target_offset": 0,
+      "backedges": 10000,
+      "profile": "sampled",
+      "source_call_offset": 17,
+      "erased_caller_offsets": [],
+      "removed_slots_before_call": 0,
+      "call_annotation": 17,
+      "inlined": false,
+      "registered_secondary_offset": 6,
+      "callee_count": 1000007,
+      "caller_head_count": 100000,
+      "loop_blocks": [
+        [
+          "caller",
+          0
+        ]
+      ],
+      "loop_counts": [
+        10000,
+        90000,
+        0
+      ],
+      "entered_graph": true,
+      "postdominators": [
+        29,
+        30,
+        28,
+        24,
+        16
+      ],
+      "region": {
+        "owned_blocks": [
+          [
+            "callee",
+            0
+          ],
+          [
+            "callee",
+            2
+          ],
+          [
+            "callee",
+            6
+          ],
+          [
+            "caller",
+            0
+          ]
+        ],
+        "loop_predecessors": [
+          [
+            "caller",
+            0
+          ]
+        ],
+        "indexed": [
+          [
+            2,
+            "caller",
+            0,
+            0,
+            "SUB64ri8"
+          ],
+          [
+            3,
+            "caller",
+            0,
+            4,
+            "MOV64rr"
+          ],
+          [
+            4,
+            "caller",
+            0,
+            7,
+            "CMP64rr"
+          ],
+          [
+            5,
+            "caller",
+            0,
+            10,
+            "VCVTSI2SSrr"
+          ],
+          [
+            6,
+            "caller",
+            0,
+            14,
+            "MOV64rr"
+          ],
+          [
+            7,
+            "caller",
+            0,
+            17,
+            "CALL64pcrel32"
+          ],
+          [
+            8,
+            "caller",
+            0,
+            22,
+            "ADD64ri8"
+          ],
+          [
+            9,
+            "caller",
+            0,
+            26,
+            "SUB64ri8"
+          ],
+          [
+            10,
+            "caller",
+            0,
+            30,
+            "JCC_1"
+          ],
+          [
+            11,
+            "callee",
+            0,
+            0,
+            "JCC_1"
+          ],
+          [
+            12,
+            "callee",
+            2,
+            2,
+            "MOV64rr"
+          ],
+          [
+            13,
+            "callee",
+            6,
+            6,
+            "VMULSSrr"
+          ],
+          [
+            14,
+            "callee",
+            6,
+            10,
+            "MOV64rr"
+          ],
+          [
+            15,
+            "callee",
+            6,
+            13,
+            "RET64"
+          ]
+        ],
+        "call_record": {
+          "caller_block_offset": 0,
+          "call_offset": 17,
+          "return_block_offset": 6,
+          "return_offset": 13,
+          "return_opcode": "RET64",
+          "nonreturning_blocks": []
+        }
+      },
+      "stages": [
+        "copy_graph",
+        "index_instructions",
+        "optimize_region",
+        "collect_stack_references",
+        "seed_resources",
+        "solve_definitions",
+        "collect_reads"
+      ],
+      "stack_flow": [
+        16,
+        true
+      ],
+      "definitions": [
+        51,
+        true
+      ],
+      "outgoing_marker": [
+        "callee",
+        6
+      ],
+      "marker_accepted": false,
+      "read_complete": false,
+      "scores": [],
+      "candidates": [],
+      "score_gate": null,
+      "changed": false
+    },
+    {
+      "condition": 5,
+      "loop_jump": null,
+      "convert_in": "caller",
+      "caller_move": "R9",
+      "target_offset": 0,
+      "backedges": 10000,
+      "profile": "sampled",
+      "source_call_offset": 17,
+      "erased_caller_offsets": [],
+      "removed_slots_before_call": 0,
+      "call_annotation": 17,
+      "inlined": false,
+      "registered_secondary_offset": 6,
+      "callee_count": 1000007,
+      "caller_head_count": 100000,
+      "loop_blocks": [
+        [
+          "caller",
+          0
+        ]
+      ],
+      "loop_counts": [
+        10000,
+        90000,
+        0
+      ],
+      "entered_graph": true,
+      "postdominators": [
+        29,
+        30,
+        28,
+        24,
+        16
+      ],
+      "region": {
+        "owned_blocks": [
+          [
+            "callee",
+            0
+          ],
+          [
+            "callee",
+            2
+          ],
+          [
+            "callee",
+            6
+          ],
+          [
+            "caller",
+            0
+          ]
+        ],
+        "loop_predecessors": [
+          [
+            "caller",
+            0
+          ]
+        ],
+        "indexed": [
+          [
+            2,
+            "caller",
+            0,
+            0,
+            "SUB64ri8"
+          ],
+          [
+            3,
+            "caller",
+            0,
+            4,
+            "MOV64rr"
+          ],
+          [
+            4,
+            "caller",
+            0,
+            7,
+            "CMP64rr"
+          ],
+          [
+            5,
+            "caller",
+            0,
+            10,
+            "VCVTSI2SSrr"
+          ],
+          [
+            6,
+            "caller",
+            0,
+            14,
+            "MOV64rr"
+          ],
+          [
+            7,
+            "caller",
+            0,
+            17,
+            "CALL64pcrel32"
+          ],
+          [
+            8,
+            "caller",
+            0,
+            22,
+            "ADD64ri8"
+          ],
+          [
+            9,
+            "caller",
+            0,
+            26,
+            "SUB64ri8"
+          ],
+          [
+            10,
+            "caller",
+            0,
+            30,
+            "JCC_1"
+          ],
+          [
+            11,
+            "callee",
+            0,
+            0,
+            "JCC_1"
+          ],
+          [
+            12,
+            "callee",
+            2,
+            2,
+            "MOV64rr"
+          ],
+          [
+            13,
+            "callee",
+            6,
+            6,
+            "VMULSSrr"
+          ],
+          [
+            14,
+            "callee",
+            6,
+            10,
+            "MOV64rr"
+          ],
+          [
+            15,
+            "callee",
+            6,
+            13,
+            "RET64"
+          ]
+        ],
+        "call_record": {
+          "caller_block_offset": 0,
+          "call_offset": 17,
+          "return_block_offset": 6,
+          "return_offset": 13,
+          "return_opcode": "RET64",
+          "nonreturning_blocks": []
+        }
+      },
+      "stages": [
+        "copy_graph",
+        "index_instructions",
+        "optimize_region",
+        "collect_stack_references",
+        "seed_resources",
+        "solve_definitions",
+        "collect_reads"
+      ],
+      "stack_flow": [
+        16,
+        true
+      ],
+      "definitions": [
+        51,
+        true
+      ],
+      "outgoing_marker": [
+        "callee",
+        6
+      ],
+      "marker_accepted": false,
+      "read_complete": false,
+      "scores": [],
+      "candidates": [],
+      "score_gate": null,
+      "changed": false
+    },
+    {
+      "condition": 5,
+      "loop_jump": null,
+      "convert_in": "callee",
+      "caller_move": "R8",
+      "target_offset": 0,
+      "backedges": 10000,
+      "profile": "sampled",
+      "source_call_offset": 13,
+      "erased_caller_offsets": [],
+      "removed_slots_before_call": 0,
+      "call_annotation": 17,
+      "inlined": false,
+      "registered_secondary_offset": 6,
+      "callee_count": 1000007,
+      "caller_head_count": 100000,
+      "loop_blocks": [
+        [
+          "caller",
+          0
+        ]
+      ],
+      "loop_counts": [
+        10000,
+        90000,
+        0
+      ],
+      "entered_graph": true,
+      "postdominators": [
+        61,
+        62,
+        60,
+        56,
+        48,
+        32
+      ],
+      "region": {
+        "owned_blocks": [
+          [
+            "callee",
+            0
+          ],
+          [
+            "callee",
+            2
+          ],
+          [
+            "callee",
+            6
+          ],
+          [
+            "caller",
+            0
+          ]
+        ],
+        "loop_predecessors": [
+          [
+            "caller",
+            0
+          ]
+        ],
+        "indexed": [
+          [
+            2,
+            "caller",
+            0,
+            0,
+            "SUB64ri8"
+          ],
+          [
+            3,
+            "caller",
+            0,
+            4,
+            "MOV64rr"
+          ],
+          [
+            4,
+            "caller",
+            0,
+            7,
+            "CMP64rr"
+          ],
+          [
+            5,
+            "caller",
+            0,
+            10,
+            "MOV64rr"
+          ],
+          [
+            6,
+            "caller",
+            0,
+            13,
+            "CALL64pcrel32"
+          ],
+          [
+            7,
+            "caller",
+            0,
+            18,
+            "ADD64ri8"
+          ],
+          [
+            8,
+            "caller",
+            0,
+            22,
+            "SUB64ri8"
+          ],
+          [
+            9,
+            "caller",
+            0,
+            26,
+            "JCC_1"
+          ],
+          [
+            10,
+            "callee",
+            0,
+            0,
+            "JCC_1"
+          ],
+          [
+            11,
+            "callee",
+            2,
+            2,
+            "MOV64rr"
+          ],
+          [
+            12,
+            "callee",
+            6,
+            6,
+            "VCVTSI2SSrr"
+          ],
+          [
+            13,
+            "callee",
+            6,
+            10,
+            "VMULSSrr"
+          ],
+          [
+            14,
+            "callee",
+            6,
+            14,
+            "MOV64rr"
+          ],
+          [
+            15,
+            "callee",
+            6,
+            17,
+            "RET64"
+          ]
+        ],
+        "call_record": {
+          "caller_block_offset": 0,
+          "call_offset": 13,
+          "return_block_offset": 6,
+          "return_offset": 17,
+          "return_opcode": "RET64",
+          "nonreturning_blocks": []
+        }
+      },
+      "stages": [
+        "copy_graph",
+        "index_instructions",
+        "optimize_region",
+        "collect_stack_references",
+        "seed_resources",
+        "solve_definitions",
+        "collect_reads"
+      ],
+      "stack_flow": [
+        16,
+        true
+      ],
+      "definitions": [
+        52,
+        true
+      ],
+      "outgoing_marker": [
+        "callee",
+        6
+      ],
+      "marker_accepted": false,
+      "read_complete": false,
+      "scores": [],
+      "candidates": [],
+      "score_gate": null,
+      "changed": false
+    },
+    {
+      "condition": 5,
+      "loop_jump": null,
+      "convert_in": "callee",
+      "caller_move": "R9",
+      "target_offset": 0,
+      "backedges": 10000,
+      "profile": "sampled",
+      "source_call_offset": 13,
+      "erased_caller_offsets": [],
+      "removed_slots_before_call": 0,
+      "call_annotation": 17,
+      "inlined": false,
+      "registered_secondary_offset": 6,
+      "callee_count": 1000007,
+      "caller_head_count": 100000,
+      "loop_blocks": [
+        [
+          "caller",
+          0
+        ]
+      ],
+      "loop_counts": [
+        10000,
+        90000,
+        0
+      ],
+      "entered_graph": true,
+      "postdominators": [
+        61,
+        62,
+        60,
+        56,
+        48,
+        32
+      ],
+      "region": {
+        "owned_blocks": [
+          [
+            "callee",
+            0
+          ],
+          [
+            "callee",
+            2
+          ],
+          [
+            "callee",
+            6
+          ],
+          [
+            "caller",
+            0
+          ]
+        ],
+        "loop_predecessors": [
+          [
+            "caller",
+            0
+          ]
+        ],
+        "indexed": [
+          [
+            2,
+            "caller",
+            0,
+            0,
+            "SUB64ri8"
+          ],
+          [
+            3,
+            "caller",
+            0,
+            4,
+            "MOV64rr"
+          ],
+          [
+            4,
+            "caller",
+            0,
+            7,
+            "CMP64rr"
+          ],
+          [
+            5,
+            "caller",
+            0,
+            10,
+            "MOV64rr"
+          ],
+          [
+            6,
+            "caller",
+            0,
+            13,
+            "CALL64pcrel32"
+          ],
+          [
+            7,
+            "caller",
+            0,
+            18,
+            "ADD64ri8"
+          ],
+          [
+            8,
+            "caller",
+            0,
+            22,
+            "SUB64ri8"
+          ],
+          [
+            9,
+            "caller",
+            0,
+            26,
+            "JCC_1"
+          ],
+          [
+            10,
+            "callee",
+            0,
+            0,
+            "JCC_1"
+          ],
+          [
+            11,
+            "callee",
+            2,
+            2,
+            "MOV64rr"
+          ],
+          [
+            12,
+            "callee",
+            6,
+            6,
+            "VCVTSI2SSrr"
+          ],
+          [
+            13,
+            "callee",
+            6,
+            10,
+            "VMULSSrr"
+          ],
+          [
+            14,
+            "callee",
+            6,
+            14,
+            "MOV64rr"
+          ],
+          [
+            15,
+            "callee",
+            6,
+            17,
+            "RET64"
+          ]
+        ],
+        "call_record": {
+          "caller_block_offset": 0,
+          "call_offset": 13,
+          "return_block_offset": 6,
+          "return_offset": 17,
+          "return_opcode": "RET64",
+          "nonreturning_blocks": []
+        }
+      },
+      "stages": [
+        "copy_graph",
+        "index_instructions",
+        "optimize_region",
+        "collect_stack_references",
+        "seed_resources",
+        "solve_definitions",
+        "collect_reads"
+      ],
+      "stack_flow": [
+        16,
+        true
+      ],
+      "definitions": [
+        52,
+        true
+      ],
+      "outgoing_marker": [
+        "callee",
+        6
+      ],
+      "marker_accepted": false,
+      "read_complete": false,
+      "scores": [],
+      "candidates": [],
+      "score_gate": null,
+      "changed": false
+    },
+    {
+      "condition": 5,
+      "loop_jump": "before_call",
+      "convert_in": "caller",
+      "caller_move": "R8",
+      "target_offset": 0,
+      "backedges": 10000,
+      "profile": "sampled",
+      "source_call_offset": 19,
+      "erased_caller_offsets": [],
+      "removed_slots_before_call": 0,
+      "call_annotation": 17,
+      "inlined": false,
+      "registered_secondary_offset": 6,
+      "callee_count": 1000007,
+      "caller_head_count": 100000,
+      "loop_blocks": [
+        [
+          "caller",
+          0
+        ],
+        [
+          "caller",
+          19
+        ]
+      ],
+      "loop_counts": [
+        10000,
+        90000,
+        0
+      ],
+      "entered_graph": true,
+      "postdominators": [
+        29,
+        30,
+        28,
+        24,
+        16
+      ],
+      "region": {
+        "owned_blocks": [
+          [
+            "callee",
+            0
+          ],
+          [
+            "callee",
+            2
+          ],
+          [
+            "callee",
+            6
+          ],
+          [
+            "caller",
+            0
+          ],
+          [
+            "caller",
+            19
+          ]
+        ],
+        "loop_predecessors": [
+          [
+            "caller",
+            19
+          ]
+        ],
+        "indexed": [
+          [
+            2,
+            "caller",
+            0,
+            0,
+            "SUB64ri8"
+          ],
+          [
+            3,
+            "caller",
+            0,
+            4,
+            "MOV64rr"
+          ],
+          [
+            4,
+            "caller",
+            0,
+            7,
+            "CMP64rr"
+          ],
+          [
+            5,
+            "caller",
+            0,
+            10,
+            "VCVTSI2SSrr"
+          ],
+          [
+            6,
+            "caller",
+            0,
+            14,
+            "MOV64rr"
+          ],
+          [
+            7,
+            "caller",
+            0,
+            17,
+            "JMP_1"
+          ],
+          [
+            8,
+            "caller",
+            19,
+            19,
+            "CALL64pcrel32"
+          ],
+          [
+            9,
+            "caller",
+            19,
+            24,
+            "ADD64ri8"
+          ],
+          [
+            10,
+            "caller",
+            19,
+            28,
+            "SUB64ri8"
+          ],
+          [
+            11,
+            "caller",
+            19,
+            32,
+            "JCC_1"
+          ],
+          [
+            12,
+            "callee",
+            0,
+            0,
+            "JCC_1"
+          ],
+          [
+            13,
+            "callee",
+            2,
+            2,
+            "MOV64rr"
+          ],
+          [
+            14,
+            "callee",
+            6,
+            6,
+            "VMULSSrr"
+          ],
+          [
+            15,
+            "callee",
+            6,
+            10,
+            "MOV64rr"
+          ],
+          [
+            16,
+            "callee",
+            6,
+            13,
+            "RET64"
+          ]
+        ],
+        "call_record": {
+          "caller_block_offset": 19,
+          "call_offset": 19,
+          "return_block_offset": 6,
+          "return_offset": 13,
+          "return_opcode": "RET64",
+          "nonreturning_blocks": []
+        }
+      },
+      "stages": [
+        "copy_graph",
+        "index_instructions",
+        "optimize_region",
+        "collect_stack_references",
+        "seed_resources",
+        "solve_definitions",
+        "collect_reads",
+        "score_baseline",
+        "find_candidate",
+        "find_candidate",
+        "score_trial",
+        "recover"
+      ],
+      "stack_flow": [
+        17,
+        true
+      ],
+      "definitions": [
+        54,
+        true
+      ],
+      "outgoing_marker": [
+        "caller",
+        19
+      ],
+      "marker_accepted": true,
+      "read_complete": true,
+      "scores": [
+        {
+          "stage": "baseline",
+          "complete": true,
+          "path": [
+            [
+              "callee",
+              6,
+              6,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              10,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        },
+        {
+          "stage": "trial",
+          "complete": true,
+          "path": []
+        }
+      ],
+      "candidates": [
+        [
+          [
+            "callee",
+            6,
+            6,
+            "VMULSSrr"
+          ],
+          false
+        ],
+        [
+          [
+            "caller",
+            0,
+            10,
+            "VCVTSI2SSrr"
+          ],
+          true
+        ]
+      ],
+      "score_gate": {
+        "baseline": 2,
+        "trial": 0,
+        "bound": 170
+      },
+      "changed": true
+    },
+    {
+      "condition": 5,
+      "loop_jump": "before_call",
+      "convert_in": "caller",
+      "caller_move": "R9",
+      "target_offset": 0,
+      "backedges": 10000,
+      "profile": "sampled",
+      "source_call_offset": 19,
+      "erased_caller_offsets": [],
+      "removed_slots_before_call": 0,
+      "call_annotation": 17,
+      "inlined": false,
+      "registered_secondary_offset": 6,
+      "callee_count": 1000007,
+      "caller_head_count": 100000,
+      "loop_blocks": [
+        [
+          "caller",
+          0
+        ],
+        [
+          "caller",
+          19
+        ]
+      ],
+      "loop_counts": [
+        10000,
+        90000,
+        0
+      ],
+      "entered_graph": true,
+      "postdominators": [
+        29,
+        30,
+        28,
+        24,
+        16
+      ],
+      "region": {
+        "owned_blocks": [
+          [
+            "callee",
+            0
+          ],
+          [
+            "callee",
+            2
+          ],
+          [
+            "callee",
+            6
+          ],
+          [
+            "caller",
+            0
+          ],
+          [
+            "caller",
+            19
+          ]
+        ],
+        "loop_predecessors": [
+          [
+            "caller",
+            19
+          ]
+        ],
+        "indexed": [
+          [
+            2,
+            "caller",
+            0,
+            0,
+            "SUB64ri8"
+          ],
+          [
+            3,
+            "caller",
+            0,
+            4,
+            "MOV64rr"
+          ],
+          [
+            4,
+            "caller",
+            0,
+            7,
+            "CMP64rr"
+          ],
+          [
+            5,
+            "caller",
+            0,
+            10,
+            "VCVTSI2SSrr"
+          ],
+          [
+            6,
+            "caller",
+            0,
+            14,
+            "MOV64rr"
+          ],
+          [
+            7,
+            "caller",
+            0,
+            17,
+            "JMP_1"
+          ],
+          [
+            8,
+            "caller",
+            19,
+            19,
+            "CALL64pcrel32"
+          ],
+          [
+            9,
+            "caller",
+            19,
+            24,
+            "ADD64ri8"
+          ],
+          [
+            10,
+            "caller",
+            19,
+            28,
+            "SUB64ri8"
+          ],
+          [
+            11,
+            "caller",
+            19,
+            32,
+            "JCC_1"
+          ],
+          [
+            12,
+            "callee",
+            0,
+            0,
+            "JCC_1"
+          ],
+          [
+            13,
+            "callee",
+            2,
+            2,
+            "MOV64rr"
+          ],
+          [
+            14,
+            "callee",
+            6,
+            6,
+            "VMULSSrr"
+          ],
+          [
+            15,
+            "callee",
+            6,
+            10,
+            "MOV64rr"
+          ],
+          [
+            16,
+            "callee",
+            6,
+            13,
+            "RET64"
+          ]
+        ],
+        "call_record": {
+          "caller_block_offset": 19,
+          "call_offset": 19,
+          "return_block_offset": 6,
+          "return_offset": 13,
+          "return_opcode": "RET64",
+          "nonreturning_blocks": []
+        }
+      },
+      "stages": [
+        "copy_graph",
+        "index_instructions",
+        "optimize_region",
+        "collect_stack_references",
+        "seed_resources",
+        "solve_definitions",
+        "collect_reads",
+        "score_baseline",
+        "find_candidate",
+        "find_candidate"
+      ],
+      "stack_flow": [
+        17,
+        true
+      ],
+      "definitions": [
+        54,
+        true
+      ],
+      "outgoing_marker": [
+        "caller",
+        19
+      ],
+      "marker_accepted": true,
+      "read_complete": true,
+      "scores": [
+        {
+          "stage": "baseline",
+          "complete": true,
+          "path": [
+            [
+              "callee",
+              6,
+              10,
+              "MOV64rr"
+            ],
+            [
+              "caller",
+              0,
+              14,
+              "MOV64rr"
+            ]
+          ]
+        }
+      ],
+      "candidates": [
+        [
+          [
+            "callee",
+            6,
+            10,
+            "MOV64rr"
+          ],
+          false
+        ],
+        [
+          [
+            "caller",
+            0,
+            14,
+            "MOV64rr"
+          ],
+          false
+        ]
+      ],
+      "score_gate": null,
+      "changed": false
+    },
+    {
+      "condition": 5,
+      "loop_jump": "before_call",
+      "convert_in": "callee",
+      "caller_move": "R8",
+      "target_offset": 0,
+      "backedges": 10000,
+      "profile": "sampled",
+      "source_call_offset": 15,
+      "erased_caller_offsets": [],
+      "removed_slots_before_call": 0,
+      "call_annotation": 17,
+      "inlined": false,
+      "registered_secondary_offset": 6,
+      "callee_count": 1000007,
+      "caller_head_count": 100000,
+      "loop_blocks": [
+        [
+          "caller",
+          0
+        ],
+        [
+          "caller",
+          15
+        ]
+      ],
+      "loop_counts": [
+        10000,
+        90000,
+        0
+      ],
+      "entered_graph": true,
+      "postdominators": [
+        61,
+        62,
+        60,
+        56,
+        48,
+        32
+      ],
+      "region": {
+        "owned_blocks": [
+          [
+            "callee",
+            0
+          ],
+          [
+            "callee",
+            2
+          ],
+          [
+            "callee",
+            6
+          ],
+          [
+            "caller",
+            0
+          ],
+          [
+            "caller",
+            15
+          ]
+        ],
+        "loop_predecessors": [
+          [
+            "caller",
+            15
+          ]
+        ],
+        "indexed": [
+          [
+            2,
+            "caller",
+            0,
+            0,
+            "SUB64ri8"
+          ],
+          [
+            3,
+            "caller",
+            0,
+            4,
+            "MOV64rr"
+          ],
+          [
+            4,
+            "caller",
+            0,
+            7,
+            "CMP64rr"
+          ],
+          [
+            5,
+            "caller",
+            0,
+            10,
+            "MOV64rr"
+          ],
+          [
+            6,
+            "caller",
+            0,
+            13,
+            "JMP_1"
+          ],
+          [
+            7,
+            "caller",
+            15,
+            15,
+            "CALL64pcrel32"
+          ],
+          [
+            8,
+            "caller",
+            15,
+            20,
+            "ADD64ri8"
+          ],
+          [
+            9,
+            "caller",
+            15,
+            24,
+            "SUB64ri8"
+          ],
+          [
+            10,
+            "caller",
+            15,
+            28,
+            "JCC_1"
+          ],
+          [
+            11,
+            "callee",
+            0,
+            0,
+            "JCC_1"
+          ],
+          [
+            12,
+            "callee",
+            2,
+            2,
+            "MOV64rr"
+          ],
+          [
+            13,
+            "callee",
+            6,
+            6,
+            "VCVTSI2SSrr"
+          ],
+          [
+            14,
+            "callee",
+            6,
+            10,
+            "VMULSSrr"
+          ],
+          [
+            15,
+            "callee",
+            6,
+            14,
+            "MOV64rr"
+          ],
+          [
+            16,
+            "callee",
+            6,
+            17,
+            "RET64"
+          ]
+        ],
+        "call_record": {
+          "caller_block_offset": 15,
+          "call_offset": 15,
+          "return_block_offset": 6,
+          "return_offset": 17,
+          "return_opcode": "RET64",
+          "nonreturning_blocks": []
+        }
+      },
+      "stages": [
+        "copy_graph",
+        "index_instructions",
+        "optimize_region",
+        "collect_stack_references",
+        "seed_resources",
+        "solve_definitions",
+        "collect_reads",
+        "score_baseline",
+        "find_candidate",
+        "find_candidate",
+        "score_trial",
+        "recover"
+      ],
+      "stack_flow": [
+        17,
+        true
+      ],
+      "definitions": [
+        55,
+        true
+      ],
+      "outgoing_marker": [
+        "caller",
+        15
+      ],
+      "marker_accepted": true,
+      "read_complete": true,
+      "scores": [
+        {
+          "stage": "baseline",
+          "complete": true,
+          "path": [
+            [
+              "callee",
+              6,
+              10,
+              "VMULSSrr"
+            ],
+            [
+              "callee",
+              6,
+              6,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        },
+        {
+          "stage": "trial",
+          "complete": true,
+          "path": []
+        }
+      ],
+      "candidates": [
+        [
+          [
+            "callee",
+            6,
+            10,
+            "VMULSSrr"
+          ],
+          false
+        ],
+        [
+          [
+            "callee",
+            6,
+            6,
+            "VCVTSI2SSrr"
+          ],
+          true
+        ]
+      ],
+      "score_gate": {
+        "baseline": 2,
+        "trial": 0,
+        "bound": 170
+      },
+      "changed": true
+    },
+    {
+      "condition": 5,
+      "loop_jump": "before_call",
+      "convert_in": "callee",
+      "caller_move": "R9",
+      "target_offset": 0,
+      "backedges": 10000,
+      "profile": "sampled",
+      "source_call_offset": 15,
+      "erased_caller_offsets": [],
+      "removed_slots_before_call": 0,
+      "call_annotation": 17,
+      "inlined": false,
+      "registered_secondary_offset": 6,
+      "callee_count": 1000007,
+      "caller_head_count": 100000,
+      "loop_blocks": [
+        [
+          "caller",
+          0
+        ],
+        [
+          "caller",
+          15
+        ]
+      ],
+      "loop_counts": [
+        10000,
+        90000,
+        0
+      ],
+      "entered_graph": true,
+      "postdominators": [
+        61,
+        62,
+        60,
+        56,
+        48,
+        32
+      ],
+      "region": {
+        "owned_blocks": [
+          [
+            "callee",
+            0
+          ],
+          [
+            "callee",
+            2
+          ],
+          [
+            "callee",
+            6
+          ],
+          [
+            "caller",
+            0
+          ],
+          [
+            "caller",
+            15
+          ]
+        ],
+        "loop_predecessors": [
+          [
+            "caller",
+            15
+          ]
+        ],
+        "indexed": [
+          [
+            2,
+            "caller",
+            0,
+            0,
+            "SUB64ri8"
+          ],
+          [
+            3,
+            "caller",
+            0,
+            4,
+            "MOV64rr"
+          ],
+          [
+            4,
+            "caller",
+            0,
+            7,
+            "CMP64rr"
+          ],
+          [
+            5,
+            "caller",
+            0,
+            10,
+            "MOV64rr"
+          ],
+          [
+            6,
+            "caller",
+            0,
+            13,
+            "JMP_1"
+          ],
+          [
+            7,
+            "caller",
+            15,
+            15,
+            "CALL64pcrel32"
+          ],
+          [
+            8,
+            "caller",
+            15,
+            20,
+            "ADD64ri8"
+          ],
+          [
+            9,
+            "caller",
+            15,
+            24,
+            "SUB64ri8"
+          ],
+          [
+            10,
+            "caller",
+            15,
+            28,
+            "JCC_1"
+          ],
+          [
+            11,
+            "callee",
+            0,
+            0,
+            "JCC_1"
+          ],
+          [
+            12,
+            "callee",
+            2,
+            2,
+            "MOV64rr"
+          ],
+          [
+            13,
+            "callee",
+            6,
+            6,
+            "VCVTSI2SSrr"
+          ],
+          [
+            14,
+            "callee",
+            6,
+            10,
+            "VMULSSrr"
+          ],
+          [
+            15,
+            "callee",
+            6,
+            14,
+            "MOV64rr"
+          ],
+          [
+            16,
+            "callee",
+            6,
+            17,
+            "RET64"
+          ]
+        ],
+        "call_record": {
+          "caller_block_offset": 15,
+          "call_offset": 15,
+          "return_block_offset": 6,
+          "return_offset": 17,
+          "return_opcode": "RET64",
+          "nonreturning_blocks": []
+        }
+      },
+      "stages": [
+        "copy_graph",
+        "index_instructions",
+        "optimize_region",
+        "collect_stack_references",
+        "seed_resources",
+        "solve_definitions",
+        "collect_reads",
+        "score_baseline",
+        "find_candidate",
+        "find_candidate"
+      ],
+      "stack_flow": [
+        17,
+        true
+      ],
+      "definitions": [
+        55,
+        true
+      ],
+      "outgoing_marker": [
+        "caller",
+        15
+      ],
+      "marker_accepted": true,
+      "read_complete": true,
+      "scores": [
+        {
+          "stage": "baseline",
+          "complete": true,
+          "path": [
+            [
+              "callee",
+              6,
+              14,
+              "MOV64rr"
+            ],
+            [
+              "caller",
+              0,
+              10,
+              "MOV64rr"
+            ]
+          ]
+        }
+      ],
+      "candidates": [
+        [
+          [
+            "callee",
+            6,
+            14,
+            "MOV64rr"
+          ],
+          false
+        ],
+        [
+          [
+            "caller",
+            0,
+            10,
+            "MOV64rr"
+          ],
+          false
+        ]
+      ],
+      "score_gate": null,
+      "changed": false
+    },
+    {
+      "condition": 5,
+      "loop_jump": "after_call",
+      "convert_in": "caller",
+      "caller_move": "R8",
+      "target_offset": 0,
+      "backedges": 10000,
+      "profile": "sampled",
+      "source_call_offset": 17,
+      "erased_caller_offsets": [],
+      "removed_slots_before_call": 0,
+      "call_annotation": 17,
+      "inlined": false,
+      "registered_secondary_offset": 6,
+      "callee_count": 1000007,
+      "caller_head_count": 100000,
+      "loop_blocks": [
+        [
+          "caller",
+          0
+        ],
+        [
+          "caller",
+          24
+        ]
+      ],
+      "loop_counts": [
+        10000,
+        90000,
+        0
+      ],
+      "entered_graph": true,
+      "postdominators": [
+        29,
+        30,
+        28,
+        24,
+        16
+      ],
+      "region": {
+        "owned_blocks": [
+          [
+            "callee",
+            0
+          ],
+          [
+            "callee",
+            2
+          ],
+          [
+            "callee",
+            6
+          ],
+          [
+            "caller",
+            0
+          ],
+          [
+            "caller",
+            24
+          ]
+        ],
+        "loop_predecessors": [
+          [
+            "caller",
+            24
+          ]
+        ],
+        "indexed": [
+          [
+            2,
+            "caller",
+            0,
+            0,
+            "SUB64ri8"
+          ],
+          [
+            3,
+            "caller",
+            0,
+            4,
+            "MOV64rr"
+          ],
+          [
+            4,
+            "caller",
+            0,
+            7,
+            "CMP64rr"
+          ],
+          [
+            5,
+            "caller",
+            0,
+            10,
+            "VCVTSI2SSrr"
+          ],
+          [
+            6,
+            "caller",
+            0,
+            14,
+            "MOV64rr"
+          ],
+          [
+            7,
+            "caller",
+            0,
+            17,
+            "CALL64pcrel32"
+          ],
+          [
+            8,
+            "caller",
+            0,
+            22,
+            "JMP_1"
+          ],
+          [
+            9,
+            "caller",
+            24,
+            24,
+            "ADD64ri8"
+          ],
+          [
+            10,
+            "caller",
+            24,
+            28,
+            "SUB64ri8"
+          ],
+          [
+            11,
+            "caller",
+            24,
+            32,
+            "JCC_1"
+          ],
+          [
+            12,
+            "callee",
+            0,
+            0,
+            "JCC_1"
+          ],
+          [
+            13,
+            "callee",
+            2,
+            2,
+            "MOV64rr"
+          ],
+          [
+            14,
+            "callee",
+            6,
+            6,
+            "VMULSSrr"
+          ],
+          [
+            15,
+            "callee",
+            6,
+            10,
+            "MOV64rr"
+          ],
+          [
+            16,
+            "callee",
+            6,
+            13,
+            "RET64"
+          ]
+        ],
+        "call_record": {
+          "caller_block_offset": 0,
+          "call_offset": 17,
+          "return_block_offset": 6,
+          "return_offset": 13,
+          "return_opcode": "RET64",
+          "nonreturning_blocks": []
+        }
+      },
+      "stages": [
+        "copy_graph",
+        "index_instructions",
+        "optimize_region",
+        "collect_stack_references",
+        "seed_resources",
+        "solve_definitions",
+        "collect_reads"
+      ],
+      "stack_flow": [
+        17,
+        true
+      ],
+      "definitions": [
+        55,
+        true
+      ],
+      "outgoing_marker": [
+        "callee",
+        6
+      ],
+      "marker_accepted": false,
+      "read_complete": false,
+      "scores": [],
+      "candidates": [],
+      "score_gate": null,
+      "changed": false
+    },
+    {
+      "condition": 5,
+      "loop_jump": "after_call",
+      "convert_in": "caller",
+      "caller_move": "R9",
+      "target_offset": 0,
+      "backedges": 10000,
+      "profile": "sampled",
+      "source_call_offset": 17,
+      "erased_caller_offsets": [],
+      "removed_slots_before_call": 0,
+      "call_annotation": 17,
+      "inlined": false,
+      "registered_secondary_offset": 6,
+      "callee_count": 1000007,
+      "caller_head_count": 100000,
+      "loop_blocks": [
+        [
+          "caller",
+          0
+        ],
+        [
+          "caller",
+          24
+        ]
+      ],
+      "loop_counts": [
+        10000,
+        90000,
+        0
+      ],
+      "entered_graph": true,
+      "postdominators": [
+        29,
+        30,
+        28,
+        24,
+        16
+      ],
+      "region": {
+        "owned_blocks": [
+          [
+            "callee",
+            0
+          ],
+          [
+            "callee",
+            2
+          ],
+          [
+            "callee",
+            6
+          ],
+          [
+            "caller",
+            0
+          ],
+          [
+            "caller",
+            24
+          ]
+        ],
+        "loop_predecessors": [
+          [
+            "caller",
+            24
+          ]
+        ],
+        "indexed": [
+          [
+            2,
+            "caller",
+            0,
+            0,
+            "SUB64ri8"
+          ],
+          [
+            3,
+            "caller",
+            0,
+            4,
+            "MOV64rr"
+          ],
+          [
+            4,
+            "caller",
+            0,
+            7,
+            "CMP64rr"
+          ],
+          [
+            5,
+            "caller",
+            0,
+            10,
+            "VCVTSI2SSrr"
+          ],
+          [
+            6,
+            "caller",
+            0,
+            14,
+            "MOV64rr"
+          ],
+          [
+            7,
+            "caller",
+            0,
+            17,
+            "CALL64pcrel32"
+          ],
+          [
+            8,
+            "caller",
+            0,
+            22,
+            "JMP_1"
+          ],
+          [
+            9,
+            "caller",
+            24,
+            24,
+            "ADD64ri8"
+          ],
+          [
+            10,
+            "caller",
+            24,
+            28,
+            "SUB64ri8"
+          ],
+          [
+            11,
+            "caller",
+            24,
+            32,
+            "JCC_1"
+          ],
+          [
+            12,
+            "callee",
+            0,
+            0,
+            "JCC_1"
+          ],
+          [
+            13,
+            "callee",
+            2,
+            2,
+            "MOV64rr"
+          ],
+          [
+            14,
+            "callee",
+            6,
+            6,
+            "VMULSSrr"
+          ],
+          [
+            15,
+            "callee",
+            6,
+            10,
+            "MOV64rr"
+          ],
+          [
+            16,
+            "callee",
+            6,
+            13,
+            "RET64"
+          ]
+        ],
+        "call_record": {
+          "caller_block_offset": 0,
+          "call_offset": 17,
+          "return_block_offset": 6,
+          "return_offset": 13,
+          "return_opcode": "RET64",
+          "nonreturning_blocks": []
+        }
+      },
+      "stages": [
+        "copy_graph",
+        "index_instructions",
+        "optimize_region",
+        "collect_stack_references",
+        "seed_resources",
+        "solve_definitions",
+        "collect_reads"
+      ],
+      "stack_flow": [
+        17,
+        true
+      ],
+      "definitions": [
+        55,
+        true
+      ],
+      "outgoing_marker": [
+        "callee",
+        6
+      ],
+      "marker_accepted": false,
+      "read_complete": false,
+      "scores": [],
+      "candidates": [],
+      "score_gate": null,
+      "changed": false
+    },
+    {
+      "condition": 5,
+      "loop_jump": "after_call",
+      "convert_in": "callee",
+      "caller_move": "R8",
+      "target_offset": 0,
+      "backedges": 10000,
+      "profile": "sampled",
+      "source_call_offset": 13,
+      "erased_caller_offsets": [],
+      "removed_slots_before_call": 0,
+      "call_annotation": 17,
+      "inlined": false,
+      "registered_secondary_offset": 6,
+      "callee_count": 1000007,
+      "caller_head_count": 100000,
+      "loop_blocks": [
+        [
+          "caller",
+          0
+        ],
+        [
+          "caller",
+          20
+        ]
+      ],
+      "loop_counts": [
+        10000,
+        90000,
+        0
+      ],
+      "entered_graph": true,
+      "postdominators": [
+        61,
+        62,
+        60,
+        56,
+        48,
+        32
+      ],
+      "region": {
+        "owned_blocks": [
+          [
+            "callee",
+            0
+          ],
+          [
+            "callee",
+            2
+          ],
+          [
+            "callee",
+            6
+          ],
+          [
+            "caller",
+            0
+          ],
+          [
+            "caller",
+            20
+          ]
+        ],
+        "loop_predecessors": [
+          [
+            "caller",
+            20
+          ]
+        ],
+        "indexed": [
+          [
+            2,
+            "caller",
+            0,
+            0,
+            "SUB64ri8"
+          ],
+          [
+            3,
+            "caller",
+            0,
+            4,
+            "MOV64rr"
+          ],
+          [
+            4,
+            "caller",
+            0,
+            7,
+            "CMP64rr"
+          ],
+          [
+            5,
+            "caller",
+            0,
+            10,
+            "MOV64rr"
+          ],
+          [
+            6,
+            "caller",
+            0,
+            13,
+            "CALL64pcrel32"
+          ],
+          [
+            7,
+            "caller",
+            0,
+            18,
+            "JMP_1"
+          ],
+          [
+            8,
+            "caller",
+            20,
+            20,
+            "ADD64ri8"
+          ],
+          [
+            9,
+            "caller",
+            20,
+            24,
+            "SUB64ri8"
+          ],
+          [
+            10,
+            "caller",
+            20,
+            28,
+            "JCC_1"
+          ],
+          [
+            11,
+            "callee",
+            0,
+            0,
+            "JCC_1"
+          ],
+          [
+            12,
+            "callee",
+            2,
+            2,
+            "MOV64rr"
+          ],
+          [
+            13,
+            "callee",
+            6,
+            6,
+            "VCVTSI2SSrr"
+          ],
+          [
+            14,
+            "callee",
+            6,
+            10,
+            "VMULSSrr"
+          ],
+          [
+            15,
+            "callee",
+            6,
+            14,
+            "MOV64rr"
+          ],
+          [
+            16,
+            "callee",
+            6,
+            17,
+            "RET64"
+          ]
+        ],
+        "call_record": {
+          "caller_block_offset": 0,
+          "call_offset": 13,
+          "return_block_offset": 6,
+          "return_offset": 17,
+          "return_opcode": "RET64",
+          "nonreturning_blocks": []
+        }
+      },
+      "stages": [
+        "copy_graph",
+        "index_instructions",
+        "optimize_region",
+        "collect_stack_references",
+        "seed_resources",
+        "solve_definitions",
+        "collect_reads"
+      ],
+      "stack_flow": [
+        17,
+        true
+      ],
+      "definitions": [
+        56,
+        true
+      ],
+      "outgoing_marker": [
+        "callee",
+        6
+      ],
+      "marker_accepted": false,
+      "read_complete": false,
+      "scores": [],
+      "candidates": [],
+      "score_gate": null,
+      "changed": false
+    },
+    {
+      "condition": 5,
+      "loop_jump": "after_call",
+      "convert_in": "callee",
+      "caller_move": "R9",
+      "target_offset": 0,
+      "backedges": 10000,
+      "profile": "sampled",
+      "source_call_offset": 13,
+      "erased_caller_offsets": [],
+      "removed_slots_before_call": 0,
+      "call_annotation": 17,
+      "inlined": false,
+      "registered_secondary_offset": 6,
+      "callee_count": 1000007,
+      "caller_head_count": 100000,
+      "loop_blocks": [
+        [
+          "caller",
+          0
+        ],
+        [
+          "caller",
+          20
+        ]
+      ],
+      "loop_counts": [
+        10000,
+        90000,
+        0
+      ],
+      "entered_graph": true,
+      "postdominators": [
+        61,
+        62,
+        60,
+        56,
+        48,
+        32
+      ],
+      "region": {
+        "owned_blocks": [
+          [
+            "callee",
+            0
+          ],
+          [
+            "callee",
+            2
+          ],
+          [
+            "callee",
+            6
+          ],
+          [
+            "caller",
+            0
+          ],
+          [
+            "caller",
+            20
+          ]
+        ],
+        "loop_predecessors": [
+          [
+            "caller",
+            20
+          ]
+        ],
+        "indexed": [
+          [
+            2,
+            "caller",
+            0,
+            0,
+            "SUB64ri8"
+          ],
+          [
+            3,
+            "caller",
+            0,
+            4,
+            "MOV64rr"
+          ],
+          [
+            4,
+            "caller",
+            0,
+            7,
+            "CMP64rr"
+          ],
+          [
+            5,
+            "caller",
+            0,
+            10,
+            "MOV64rr"
+          ],
+          [
+            6,
+            "caller",
+            0,
+            13,
+            "CALL64pcrel32"
+          ],
+          [
+            7,
+            "caller",
+            0,
+            18,
+            "JMP_1"
+          ],
+          [
+            8,
+            "caller",
+            20,
+            20,
+            "ADD64ri8"
+          ],
+          [
+            9,
+            "caller",
+            20,
+            24,
+            "SUB64ri8"
+          ],
+          [
+            10,
+            "caller",
+            20,
+            28,
+            "JCC_1"
+          ],
+          [
+            11,
+            "callee",
+            0,
+            0,
+            "JCC_1"
+          ],
+          [
+            12,
+            "callee",
+            2,
+            2,
+            "MOV64rr"
+          ],
+          [
+            13,
+            "callee",
+            6,
+            6,
+            "VCVTSI2SSrr"
+          ],
+          [
+            14,
+            "callee",
+            6,
+            10,
+            "VMULSSrr"
+          ],
+          [
+            15,
+            "callee",
+            6,
+            14,
+            "MOV64rr"
+          ],
+          [
+            16,
+            "callee",
+            6,
+            17,
+            "RET64"
+          ]
+        ],
+        "call_record": {
+          "caller_block_offset": 0,
+          "call_offset": 13,
+          "return_block_offset": 6,
+          "return_offset": 17,
+          "return_opcode": "RET64",
+          "nonreturning_blocks": []
+        }
+      },
+      "stages": [
+        "copy_graph",
+        "index_instructions",
+        "optimize_region",
+        "collect_stack_references",
+        "seed_resources",
+        "solve_definitions",
+        "collect_reads"
+      ],
+      "stack_flow": [
+        17,
+        true
+      ],
+      "definitions": [
+        56,
+        true
+      ],
+      "outgoing_marker": [
+        "callee",
+        6
+      ],
+      "marker_accepted": false,
+      "read_complete": false,
+      "scores": [],
+      "candidates": [],
+      "score_gate": null,
+      "changed": false
+    },
+    {
+      "condition": 4,
+      "loop_jump": "before_call",
+      "convert_in": "caller",
+      "caller_move": "R8",
+      "target_offset": 0,
+      "backedges": 9999,
+      "profile": "sampled",
+      "source_call_offset": 19,
+      "erased_caller_offsets": [],
+      "removed_slots_before_call": 0,
+      "call_annotation": 17,
+      "inlined": false,
+      "registered_secondary_offset": 6,
+      "callee_count": 1000007,
+      "caller_head_count": 99999,
+      "loop_blocks": [
+        [
+          "caller",
+          0
+        ],
+        [
+          "caller",
+          19
+        ]
+      ],
+      "loop_counts": [
+        9999,
+        90000,
+        0
+      ],
+      "entered_graph": false,
+      "postdominators": [],
+      "region": null,
+      "stages": [],
+      "stack_flow": null,
+      "definitions": null,
+      "outgoing_marker": null,
+      "marker_accepted": null,
+      "read_complete": null,
+      "scores": [],
+      "candidates": [],
+      "score_gate": null,
+      "changed": null
+    },
+    {
+      "condition": 4,
+      "loop_jump": "before_call",
+      "convert_in": "caller",
+      "caller_move": "R8",
+      "target_offset": 6,
+      "backedges": 10000,
+      "profile": "sampled",
+      "source_call_offset": 19,
+      "erased_caller_offsets": [],
+      "removed_slots_before_call": 0,
+      "call_annotation": 17,
+      "inlined": false,
+      "registered_secondary_offset": 6,
+      "callee_count": 999990,
+      "caller_head_count": 100000,
+      "loop_blocks": [
+        [
+          "caller",
+          0
+        ],
+        [
+          "caller",
+          19
+        ]
+      ],
+      "loop_counts": [
+        10000,
+        90000,
+        0
+      ],
+      "entered_graph": false,
+      "postdominators": [],
+      "region": null,
+      "stages": [],
+      "stack_flow": null,
+      "definitions": null,
+      "outgoing_marker": null,
+      "marker_accepted": null,
+      "read_complete": null,
+      "scores": [],
+      "candidates": [],
+      "score_gate": null,
+      "changed": null
+    },
+    {
+      "condition": 5,
+      "loop_jump": "before_call",
+      "convert_in": "caller",
+      "caller_move": "R8",
+      "target_offset": 0,
+      "backedges": 9999,
+      "profile": "sampled",
+      "source_call_offset": 19,
+      "erased_caller_offsets": [],
+      "removed_slots_before_call": 0,
+      "call_annotation": 17,
+      "inlined": false,
+      "registered_secondary_offset": 6,
+      "callee_count": 1000007,
+      "caller_head_count": 99999,
+      "loop_blocks": [
+        [
+          "caller",
+          0
+        ],
+        [
+          "caller",
+          19
+        ]
+      ],
+      "loop_counts": [
+        9999,
+        90000,
+        0
+      ],
+      "entered_graph": false,
+      "postdominators": [],
+      "region": null,
+      "stages": [],
+      "stack_flow": null,
+      "definitions": null,
+      "outgoing_marker": null,
+      "marker_accepted": null,
+      "read_complete": null,
+      "scores": [],
+      "candidates": [],
+      "score_gate": null,
+      "changed": null
+    },
+    {
+      "condition": 5,
+      "loop_jump": "before_call",
+      "convert_in": "caller",
+      "caller_move": "R8",
+      "target_offset": 6,
+      "backedges": 10000,
+      "profile": "sampled",
+      "source_call_offset": 19,
+      "erased_caller_offsets": [],
+      "removed_slots_before_call": 0,
+      "call_annotation": 17,
+      "inlined": false,
+      "registered_secondary_offset": 6,
+      "callee_count": 999990,
+      "caller_head_count": 100000,
+      "loop_blocks": [
+        [
+          "caller",
+          0
+        ],
+        [
+          "caller",
+          19
+        ]
+      ],
+      "loop_counts": [
+        10000,
+        90000,
+        0
+      ],
+      "entered_graph": false,
+      "postdominators": [],
+      "region": null,
+      "stages": [],
+      "stack_flow": null,
+      "definitions": null,
+      "outgoing_marker": null,
+      "marker_accepted": null,
+      "read_complete": null,
+      "scores": [],
+      "candidates": [],
+      "score_gate": null,
+      "changed": null
+    }
+  ],
+  "fixtures": [
+    "unmodified decoded calls, independent entry at callee+6, and supplied branch counts",
+    "native postdominators, copied call/return graph, ordinal map, stack/definition solvers and scorer",
+    "supplied operand adapter, allocation, annotation-name and memory services",
+    "all instruction operands and source locations checked after the worker returns"
+  ]
+}

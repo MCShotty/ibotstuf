@@ -44,24 +44,34 @@ def object_call(trial):
     return offset
 
 
-def prepare_call(image, decoder, regs, cs, condition, prefix, variant, external, *, entry=0, backedges=9_999):
-    join = bytes.fromhex(PAIRS[0][0]) + padding(3)
-    raw, call_at, branch_pc, exit_pc = counted_source(condition, join, b"", padding(12), call_prefix=prefix, call_entry=entry)
+def prepare_call(image, decoder, regs, cs, condition, prefix, variant, external, *, entry=0, backedges=9_999,
+                 callee_scalar=None, loop_jump=None):
+    join = (bytes.fromhex(PAIRS[0][0]) if callee_scalar is None else callee_scalar) + padding(3)
+    raw, call_at, branch_pc, exit_pc = counted_source(condition, join, b"", padding(12), call_prefix=prefix,
+                                                     call_entry=entry, loop_jump=loop_jump)
+    jump_pc = {"before_call": call_at - 2, "after_call": call_at + 5, None: None}[loop_jump]
+    heads = (exit_pc,) if jump_pc is None else (jump_pc + 2, exit_pc)
     probe = ProfiledConversionProbe(image)
     # The independently registered entry at +6 keeps the callee out of the inliner.
-    probe.build_module(decoder, regs, cs, raw, call_at, entry, (6,), caller_heads=(exit_pc,))
+    probe.build_module(decoder, regs, cs, raw, call_at, entry, (6,), caller_heads=heads)
     before = probe.call_instruction
+    block, = (b for b in probe.vector(probe.functions[CALLER] + 0x3E0) if before in range(*probe.get(b, "2Q"), 32))
+    block_offset, = probe.get(block + 0x80, "I")
     records = samples(call_at, entry, variant, external, 90_000, (external, 0))
     rva = CALLER - MODULE_BASES[0]
     records.append((0, 0, rva + branch_pc, rva, backedges, 0))
+    head_count = 90_000 + backedges
+    if jump_pc is not None:
+        assert raw[CALLER][jump_pc:jump_pc + 2] == b"\xeb\x00"
+        records.append((0, 0, rva + jump_pc, rva + jump_pc + 2, head_count, 0))
     states, count = probe.apply_profile(raw, call_at, records, False, remove_nops=True)
     erased = states[CALLER]["early_nop_removal"]["erased_offsets"]
     assert erased == [i.address for i in cs.disasm(raw[CALLER], 0) if i.mnemonic == "nop"]
-    removed_slots = sum(offset < call_at for offset in erased)
+    removed_slots = sum(block_offset <= offset < call_at for offset in erased)
     assert before - probe.call_instruction == 32 * removed_slots and probe.read_count() == count
-    head_count, exit_count = states[CALLER]["block_counts"]
     callee_count = states[CALLEE]["function_count"]
-    assert (head_count, exit_count, callee_count) == (90_000 + backedges, 0, external + ((count or 0) if entry == 0 else 0))
+    assert states[CALLER]["block_counts"] == [head_count] * len(heads) + [0]
+    assert callee_count == external + ((count or 0) if entry == 0 else 0)
     probe.inline(False)
     assert probe.clone_count == 0 and probe.entry_ordinals == [int(entry != 0)] and CALLEE not in probe.candidates
     assert probe.stats == (0, 0, 0, 0, 0)

@@ -8994,15 +8994,45 @@ helper returns. The last observed stage on the admitted path is entry
 to graph construction.
 [Native call resolution, scanned instructions and recorded return sites](../evidence/intel-1.0.10072.1125/split-call-admission.json)
 
+## Reconstruction 472 · How a surviving call changes the dependency decision
+
+Intel accepted the checkpoint 471 primary call and indexed the caller
+and callee. The next decision depended on the outgoing block marker
+at the loop header's last instruction. With the call in the header,
+the marker pointed to the callee's return block. Intel's register-read
+collector required a predecessor of the loop header inside the loop.
+It returned before scoring in all 16 cases with a single loop block
+or a jump immediately after the call.
+
+Moving a two-byte jump to immediately before the call put the call in
+the block that branches back to the header. The outgoing marker now
+matched that block and Intel scored all eight cases. With a register
+self-copy in R8 in the caller and R9 in the callee, the baseline cycle
+contained the callee multiply and the scalar conversion. Intel tried
+XMM15 as the conversion's merge source, reduced the selected cycle
+from two instructions to zero, and installed a `VMOVSS` lane restore.
+It rewrote the caller when the conversion preceded the call and the
+callee when the conversion accompanied the multiply there.
+
+Changing only the caller self-copy from R8 to R9 produced a different
+two-instruction baseline cycle, through the two R9 moves. Intel checked
+both moves, found neither eligible for its scalar rewrite and ended
+the pass. The choice held for JE and JNE. Across 24 admitted cases,
+the replay checked 132 callee instruction postdominator masks, 352
+instruction ordinals, every selected cycle and every final instruction.
+Four additional controls covered the 9,999-backedge threshold case and
+calls directly to the registered secondary entry.
+[Native graph, marker checks, baseline and trial paths, and selected edits](../evidence/intel-1.0.10072.1125/split-call-dependencies.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured
    original translation of a function with an absolute table. Check
    the writer's relocation state and output against the pinned replays.
-2. **Recover the dependency score across the admitted primary call.**
-   Follow the checkpoint 471 call and return through instruction
-   indexing and cycle scoring. Check any resulting rewrite through
-   final placement.
+2. **Verify the cross-function rewrite through final placement.**
+   Follow the checkpoint 472 caller and callee edits through split
+   measurements and PE relocation. Compare execution from the caller
+   and both registered callee entry points.
    Verify Windows exception dispatch separately against the recorded
    instruction offsets when a Windows runtime is available.
    Resume the Windows LBR format comparison from the checkpoint 379 input
