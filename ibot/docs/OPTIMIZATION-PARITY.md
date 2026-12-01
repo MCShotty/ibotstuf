@@ -2125,20 +2125,22 @@ region and uses Intel's default memory-address conversion.
 
 ## Reconstruction 91 · False-dependency admission
 
-The false-dependency breaker defaults to 10,000 function executions,
+The false-dependency breaker defaults to a minimum count of 10,000,
 15 for the minimum chain-length reduction, and 65,536 maximum
-iterations. Register recovery is enabled. The worker visits child
-functions first and considers the parent only when every child's first
-block has a count of zero and the parent meets its execution threshold.
+iterations. Register recovery is enabled. Reconstruction 463 traced
+the caller and corrected the meaning of the count in this section.
+The worker visits child loops first and considers the parent loop when
+every child's header block has a count of zero and the parent's summed
+backedge count reaches the threshold.
 
-The instruction scan checks blocks assigned to the current function.
+The instruction scan checks blocks assigned to the current loop.
 It rejects an unknown block count, a return, a tail-call annotation, or
 a call that fails validation. In a nonzero-count block, a call needs
 exactly one symbol operand before annotations. A zero-count block skips
 that call-form check. The replay supplies the result at the later
 symbol-resolution boundary.
 
-The native replay matched 4,608 function visits over 1,728 trees. Of
+The native replay matched 4,608 worker visits over 1,728 trees. Of
 1,776 visits that passed the profile gate, 1,203 reached dependency graph
 construction. The fixtures supply block ownership, decoded instructions,
 and profile counts.
@@ -8721,16 +8723,46 @@ outcomes of JE and JNE, two load bases, three source allocations and all
 epilogues both executed the same `add rsp` immediately before returning.
 [Frame sizes, PE unwind bytes and return-slot checks](../evidence/intel-1.0.10072.1125/profiled-stack-allocation.json)
 
+## Reconstruction 463 · The false-dependency pass counts loop backedges
+
+The 10,000 threshold in reconstruction 91 applies to the summed backedge
+count of a natural loop. Intel's pass first discovers the loops in each
+function, then visits the roots of each loop tree. A control with one
+function entry and 10,000 backedges reached dependency-graph construction.
+A control with 200,000 function entries and 9,999 backedges stopped before
+scanning a single instruction. The original admission replay still
+produces the same 4,608 worker visits. Its field names and description now
+identify the loop being visited.
+
+For a nested loop, the worker visits the child first. An outer loop with
+10,000 backedges reached the graph when the inner header had zero visits.
+Changing that header count to one, with zero inner backedges, caused both
+loops to finish without entering the graph. Raising the inner backedge
+count to 10,000 admitted the child. In the admitted outer and inner
+controls the scan visited only the two blocks owned by that loop.
+
+The same module pass ran after block reordering on 12 caller/callee
+fixtures from reconstruction 462. It analyzed all 24 functions,
+including four callers with an installed conditional move. All their
+loop trees were empty. The worker made zero instruction scans and the
+80 ordered blocks retained their instructions and successors. Together
+with 12 loop controls, the replay observed 16 worker visits, eight
+instruction scans and six entries to dependency-graph construction.
+The positive controls stop at graph entry. The acyclic controls run
+through the last function before the pass writes its diagnostic.
+[Function traversal, loop counts and graph admission](../evidence/intel-1.0.10072.1125/false-dep-loop-dispatch.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured
    original translation of a function with an absolute table. Check
    the writer's relocation state and output against the pinned replays.
-2. **Follow the converted caller through the false-dependency pass.**
-   Intel enables this pass by default after block reordering. Trace its
-   decisions on the generated register spills and reloads before hot/cold
-   splitting. Verify Windows exception dispatch separately against the
-   recorded instruction offsets when a Windows runtime is available.
+2. **Put the conversion inside an admitted loop.** Follow a profiled
+   conditional move inside a loop with at least 10,000 backedges. Trace
+   its generated instructions through dependency-graph construction,
+   candidate scoring and any rewrite before hot/cold splitting.
+   Verify Windows exception dispatch separately against the recorded
+   instruction offsets when a Windows runtime is available.
    Resume the Windows LBR format comparison from the checkpoint 379 input
    fingerprint when the exact kernel is available.
 3. **Rebuild individual optimizer passes.** Recover enabled-pass order,

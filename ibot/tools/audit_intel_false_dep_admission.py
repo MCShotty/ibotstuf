@@ -51,7 +51,7 @@ OPTIONS = {
     "no_register_recovery": Option("false-dep-break-no-recover", 0x212C68, 0x212CA8, 0x2209850, 1),
 }
 RANGES = {
-    "function_profile_and_instruction_scan": (ENTRY, ACCEPT + 2),
+    "loop_profile_and_instruction_scan": (ENTRY, ACCEPT + 2),
     "reject_owned_block_path": (REJECT, 0x3772AD),
     "release_provisional_call_map": (CLEANUP, 0x377EDC),
     "check_direct_call_form": (CALL_FORM, RESOLVE_CALL + 3),
@@ -96,7 +96,7 @@ def observe(path, image):
         inst = instructions[site]
         assert (inst.mnemonic, inst.op_str) == (mnemonic, operands), hex(site)
     return dict(ranges=ranges, options={opt.name: getattr(DEFAULT_OPTIONS, key) for key, opt in OPTIONS.items()},
-                synthetic_inputs=["function nesting, block ownership and profile counts", "decoded instructions and symbolic call outcomes",
+                synthetic_inputs=["supplied loop nesting, block ownership, backedge counts and child header counts", "decoded instructions and symbolic call outcomes",
                                   "graph construction boundary and standard runtime services"])
 
 
@@ -136,22 +136,22 @@ class FalseDependencyAdmissionProbe(IndexVectorProbe):
         assert uc.reg_read(UC_X86_REG_RCX) == 0
 
     def note_entry(self, uc, address, size, data):
-        self.entries.append(self.function_ids[uc.reg_read(UC_X86_REG_RDX)])
+        self.entries.append(self.loop_ids[uc.reg_read(UC_X86_REG_RDX)])
 
     def note_profile(self, uc, address, size, data):
-        self.profile.append(self.function_ids[uc.reg_read(UC_X86_REG_R12)])
+        self.profile.append(self.loop_ids[uc.reg_read(UC_X86_REG_R12)])
 
     def note_instruction(self, uc, address, size, data):
         self.checked.append(self.instructions[uc.reg_read(UC_X86_REG_RBX)][0])
 
     def graph_boundary(self, uc, address, size, data):
-        self.outcomes.append((self.function_ids[uc.reg_read(UC_X86_REG_R12)], True))
+        self.outcomes.append((self.loop_ids[uc.reg_read(UC_X86_REG_R12)], True))
         uc.reg_write(UC_X86_REG_R14, 0)
         uc.reg_write(UC_X86_REG_RSI, 0)
         uc.reg_write(UC_X86_REG_RIP, CLEANUP)
 
     def note_rejection(self, uc, address, size, data):
-        self.outcomes.append((self.function_ids[uc.reg_read(UC_X86_REG_R12)], False))
+        self.outcomes.append((self.loop_ids[uc.reg_read(UC_X86_REG_R12)], False))
 
     def resolve_call(self, uc, address, size, data):
         key, resolved = self.instructions[uc.reg_read(UC_X86_REG_R11)]
@@ -159,20 +159,20 @@ class FalseDependencyAdmissionProbe(IndexVectorProbe):
         uc.reg_write(UC_X86_REG_RAX, int(resolved))
         uc.reg_write(UC_X86_REG_RIP, RETURN_CALL)
 
-    def scan(self, tree, counts, functions, threshold):
+    def scan(self, tree, counts, loop_blocks, threshold):
         self.entries, self.profile, self.checked, self.outcomes, self.calls = [], [], [], [], []
         self.put(OPTIONS["min_execution_count"].value, "I", threshold)
-        function_ptrs = tuple(ARENA + 0x1000 + i * 0x180 for i in range(len(tree)))
-        self.function_ids = {pointer: i for i, pointer in enumerate(function_ptrs)}
+        loop_ptrs = tuple(ARENA + 0x1000 + i * 0x180 for i in range(len(tree)))
+        self.loop_ids = {pointer: i for i, pointer in enumerate(loop_ptrs)}
         owners = OWNER_TABLE + 0x20
         for bucket in range(BUCKETS):
             self.put(owners + 16 * bucket, "2Q", EMPTY_KEY, 0)
         assigned, block_index = 0, 0
         self.instructions = {}
-        for label, (pointer, count, children, blocks) in enumerate(zip(function_ptrs, counts, tree, functions, strict=True)):
+        for label, (pointer, count, children, blocks) in enumerate(zip(loop_ptrs, counts, tree, loop_blocks, strict=True)):
             self.put(pointer + 0x98, "Q", count)
             self.put(pointer + 8, "2Q", pointer + 0xC0, pointer + 0xC0 + 8 * len(children))
-            self.put(pointer + 0xC0, f"{len(children)}Q", *(function_ptrs[child] for child in children))
+            self.put(pointer + 0xC0, f"{len(children)}Q", *(loop_ptrs[child] for child in children))
             self.put(pointer + 0x20, "2Q", pointer + 0x100, pointer + 0x100 + 8 * len(blocks))
             for block_number, block in enumerate(blocks):
                 address = ARENA + 0x2000 + 0x100 * block_index
@@ -195,11 +195,11 @@ class FalseDependencyAdmissionProbe(IndexVectorProbe):
                     self.put_instruction(inst, operands + 64 * index, CODE[row.opcode], row.flags, row.location, row.operands)
                     self.instructions[inst] = (label, block_number, index), resolved
         self.put(OWNER_TABLE, "Q3I", owners, assigned, 0, BUCKETS)
-        self.call(ENTRY, ((UC_X86_REG_RCX, CONTEXT), (UC_X86_REG_RDX, function_ptrs[0])), count=85_000)
+        self.call(ENTRY, ((UC_X86_REG_RCX, CONTEXT), (UC_X86_REG_RDX, loop_ptrs[0])), count=85_000)
         return self.entries, self.profile, self.checked, self.calls, self.outcomes
 
 
-def expected_scan(tree, counts, functions, threshold):
+def expected_scan(tree, counts, loop_blocks, threshold):
     entries, profile, checked, calls, outcomes = [], [], [], [], []
     options = replace(DEFAULT_OPTIONS, min_execution_count=threshold)
 
@@ -207,10 +207,10 @@ def expected_scan(tree, counts, functions, threshold):
         entries.append(label)
         for child in tree[label]:
             visit(child)
-        if not false_dependency_profile_eligible(counts[label], (functions[i][0].count for i in tree[label]), options):
+        if not false_dependency_profile_eligible(counts[label], (loop_blocks[i][0].count for i in tree[label]), options):
             return
         profile.append(label)
-        for block_number, block in enumerate(functions[label]):
+        for block_number, block in enumerate(loop_blocks[label]):
             if not block.owned:
                 continue
             if block.count == UNKNOWN_COUNT:
@@ -239,7 +239,7 @@ def expected_scan(tree, counts, functions, threshold):
 def compare(image):
     probe = FalseDependencyAdmissionProbe(image)
     digest = hashlib.sha256()
-    totals = dict(trees=0, function_visits=0, passed_profile=0, admitted_to_graph=0, failed_code_scan=0,
+    totals = dict(trees=0, loop_visits=0, passed_profile=0, admitted_to_graph=0, failed_code_scan=0,
                   native_instruction_checks=0, symbol_resolution_handoffs=0, child_profile_failures=0)
     symbol = (SYMBOL, 0x10000)
     nop = (Instruction("NOOP", 0, 0x10, ()), True)
@@ -253,22 +253,22 @@ def compare(image):
                 (malformed,), (indirect_jump,))
     trees = (((),), ((1, 2), (), ()), ((1, 2), (3,), (), ()))
     minimum = DEFAULT_OPTIONS.min_execution_count
-    for tree, threshold, entry, child_count, pattern_index, owned in product(
+    for tree, threshold, backedges, child_count, pattern_index, owned in product(
         trees, (0, minimum, 0xFFFFFFFF), (0, minimum - 1, minimum, UNKNOWN_COUNT),
         (0, 1, UNKNOWN_COUNT), range(len(patterns)), (False, True),
     ):
-        counts = tuple(entry if label % 2 == 0 else minimum * 2 for label in range(len(tree)))
-        functions = tuple(
-            (Block(entry if label == 0 else child_count if label == 1 else 1, owned, patterns[(pattern_index + label) % len(patterns)]),
+        counts = tuple(backedges if label % 2 == 0 else minimum * 2 for label in range(len(tree)))
+        loop_blocks = tuple(
+            (Block(backedges if label == 0 else child_count if label == 1 else 1, owned, patterns[(pattern_index + label) % len(patterns)]),
              Block(1, True, (nop,))) for label in range(len(tree))
         )
-        actual = probe.scan(tree, counts, functions, threshold)
-        expected = expected_scan(tree, counts, functions, threshold)
-        assert actual == expected, (tree, counts, functions, threshold, actual, expected)
+        actual = probe.scan(tree, counts, loop_blocks, threshold)
+        expected = expected_scan(tree, counts, loop_blocks, threshold)
+        assert actual == expected, (tree, counts, loop_blocks, threshold, actual, expected)
         entries, profile, rows, calls, outcomes = actual
         digest.update(json.dumps(actual).encode())
         totals["trees"] += 1
-        totals["function_visits"] += len(entries)
+        totals["loop_visits"] += len(entries)
         totals["passed_profile"] += len(profile)
         totals["admitted_to_graph"] += sum(success for _, success in outcomes)
         totals["failed_code_scan"] += sum(not success for _, success in outcomes)

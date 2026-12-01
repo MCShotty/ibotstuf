@@ -1,7 +1,7 @@
 {
   "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
   "ranges": {
-    "function_profile_and_instruction_scan": {
+    "loop_profile_and_instruction_scan": {
       "start_rva": 3632864,
       "end_rva": 3633386,
       "sha256": "b9cf849c4f8375f90d90fceeb63037bb86815067fda5a2f7efeb0df7bc491197",
@@ -105,13 +105,13 @@
     "false-dep-break-no-recover": false
   },
   "synthetic_inputs": [
-    "function nesting, block ownership and profile counts",
+    "supplied loop nesting, block ownership, backedge counts and child header counts",
     "decoded instructions and symbolic call outcomes",
     "graph construction boundary and standard runtime services"
   ],
   "comparison": {
     "trees": 1728,
-    "function_visits": 4608,
+    "loop_visits": 4608,
     "passed_profile": 1776,
     "admitted_to_graph": 1203,
     "failed_code_scan": 573,

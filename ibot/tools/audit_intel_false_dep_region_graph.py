@@ -151,18 +151,18 @@ def compare(image):
         ((BlockSpec(("nop",), (1,)), BlockSpec(("nop",), (0,))), (14000, (1 << 64) - 1), False),
         ((BlockSpec(("nop",), (1,)), BlockSpec((), (0,))), (14000, 14000), False),
     )
-    for (number, (graph, counts, rewrite_fixture)), membership, function_count, no_recovery in product(
+    for (number, (graph, counts, rewrite_fixture)), membership, loop_backedges, no_recovery in product(
         enumerate(fixtures), ("all", "entry", "first_latch", "none"), (9999, 10000, 30000), (False, True)
     ):
         latches = predecessor_blocks(graph, 0)
         members = {"all": tuple(range(len(graph))), "entry": (0,), "first_latch": latches[:1], "none": ()}[membership]
-        actual = probe.construct(graph, rows, counts, members, function_count, no_recovery, 2)
-        valid = false_dependency_profile_eligible(function_count, ()) and all(
+        actual = probe.construct(graph, rows, counts, members, loop_backedges, no_recovery, 2)
+        valid = false_dependency_profile_eligible(loop_backedges, ()) and all(
             not block.owned or (count != (1 << 64) - 1 and block.instructions and "return" not in block.instructions
                                 and (not count or "indirect" not in block.instructions))
             for block, count in zip(graph, counts, strict=True)
         )
-        assert (actual is not None) == valid, (number, function_count, membership, actual)
+        assert (actual is not None) == valid, (number, loop_backedges, membership, actual)
         optimization = None
         if valid:
             assert actual is not None
@@ -191,7 +191,7 @@ def compare(image):
                 totals["optimized"] += 1
                 totals["rewrites"] += changed
         totals["cases"] += 1
-        digest.update(json.dumps((number, membership, function_count, no_recovery, actual is not None, optimization)).encode())
+        digest.update(json.dumps((number, membership, loop_backedges, no_recovery, actual is not None, optimization)).encode())
     return dict(**totals, result_sha256=digest.hexdigest())
 
 

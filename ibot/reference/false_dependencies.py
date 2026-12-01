@@ -135,6 +135,7 @@ class CalleeExit(Enum):
 
 def false_dependency_profile_eligible(count: int, child_entry_counts: Iterable[int],
                                       options: FalseDependencyOptions = DEFAULT_OPTIONS) -> bool:
+    """Compare a loop's backedge count and the header-block counts of its direct child loops."""
     return count >= options.min_execution_count and all(value == 0 for value in child_entry_counts)
 
 
