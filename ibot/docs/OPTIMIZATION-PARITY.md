@@ -9575,6 +9575,34 @@ classifier result alone cannot establish reachability. The physical
 word counts also include slots beyond individual dispatch range checks.
 [Real table bytes, jump sites, destinations and native results](../evidence/intel-1.0.10072.1125/packaged-absolute-tables.json)
 
+## Reconstruction 489 · Which absolute switch slots execute
+
+The packaged fill and copy routines both ran from entry to return in
+private emulated memory. **11,480 calls** covered two image bases,
+all lengths from zero through 384, larger size boundaries, and all
+sixteen source and destination alignments for selected lengths. The
+original size thresholds were 131,072 bytes for fill and 65,536 bytes
+for copy. We supplied CPU-mode cache values zero and two to exercise
+both paths. Every return pointer and full destination buffer matched
+the byte operation, including the surrounding untouched bytes.
+
+The routines executed **21,476 absolute dispatches**. Every recorded
+pointer read led directly to its stored case address. At each image
+base they used the same 515 distinct slots across all eight referenced
+tables. They visited 17 of the 18 indexed jump sites. The four pointers
+at the end of `_RDATA` received zero reads in these calls.
+
+| Routine | Reached slots per table, in address order | Physical words per table |
+| --- | --- | --- |
+| Fill | 7, 128, 2, 176 | 8, 136, 17, 192 |
+| Copy | 7, 177, 15, 3 | 8, 184, 16, 9 |
+
+For example, the fill routine entered the 16-byte alignment step at
+an address that was already eight-byte aligned. It used indices zero
+and eight in that table. Differences between the physical and observed
+counts are specific to the tested inputs and paths.
+[Per-site dispatches, observed indices and source checks](../evidence/intel-1.0.10072.1125/packaged-switch-execution.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate an original

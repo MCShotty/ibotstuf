@@ -140,16 +140,21 @@ class AbsoluteSourceProbe(PackagedTableProbe):
         return dict(image_base=image_base, relocation_lookup=use_relocations, classifier_kind=kind, destination_count=len(native))
 
 
-def audit(dll):
-    digest = hashlib.sha256(dll.read_bytes()).hexdigest()
-    if digest != REFERENCE_SHA256:
-        raise ValueError(f"Unexpected Intel reference SHA-256 {digest}")
-    image = pefile.PE(str(dll), fast_load=True)
+def source_tables(dll, image):
     instructions, ranges = observe_instruction_ranges(dll, image, ROUTINES)
     functions, _, slots, directory = image_directories(dll, image)
     tables, summary = find_tables(image, functions, slots, instructions)
     assert directory["relocated_targets"]["strictly_inside_unwind_function"] == 0
     assert directory["relocated_targets"]["other_executable_address"] == summary["outside_unwind_relocations"]
+    return instructions, ranges, tables, summary
+
+
+def audit(dll):
+    digest = hashlib.sha256(dll.read_bytes()).hexdigest()
+    if digest != REFERENCE_SHA256:
+        raise ValueError(f"Unexpected Intel reference SHA-256 {digest}")
+    image = pefile.PE(str(dll), fast_load=True)
+    _, ranges, tables, summary = source_tables(dll, image)
     preferred = image.OPTIONAL_HEADER.ImageBase
     probe = AbsoluteSourceProbe(image)
     results = []
