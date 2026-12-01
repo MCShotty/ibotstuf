@@ -248,6 +248,10 @@ class ProfiledConversionProbe(ProfiledRegionProbe):
 
     def run_conversion(self, shape, condition, control, *, head_prefix=("MOV64rr",)):
         stack_low, dry = control == "zero_stack_limit", control == "dry_run"
+        head = self.owned[0]
+        original_edges = tuple(self.owned.index(b) for b in self.pointer_vector(head + 0x28))
+        execution_count, = self.get(head + 0x98, "Q")
+        assert len(original_edges) == 2
         self.setup_conversion(dry_run=dry, stack_limit=0 if stack_low else DEFAULT_OPTIONS.max_stack_instructions)
         self.machine.emu_start(FINISHED, AFTER_REGION, count=3_000_000)
         assert self.machine.reg_read(x86.UC_X86_REG_RIP) == AFTER_REGION
@@ -261,7 +265,6 @@ class ProfiledConversionProbe(ProfiledRegionProbe):
         eligible = triangle
         installed = eligible and not dry
         assert self.rewritten == int(installed) and self.get(self.stats, "I") == (int(eligible),)
-        head = self.owned[0]
         start, end = self.get(head, "2Q")
         output = tuple(self.instruction(row) for row in range(start, end, 32))
         opcodes = [row[0] for row in output]
@@ -271,13 +274,13 @@ class ProfiledConversionProbe(ProfiledRegionProbe):
         if installed:
             expected = ["LEA64r", "MOV64mr", "MOV64mr", "SETCCm", "ADD8mi", "SETCCm", "CMOV64rr",
                         "NOOP", "MOV64rm", "MOV64rm", "LEA64r"]
-            assert [row[0] for row in region_output] == expected and region_output == self.rewrite_input and edges == (3,)
+            assert [row[0] for row in region_output] == expected and region_output == self.rewrite_input and edges == original_edges[:1]
             assert region_output[3][3][-1][1] == condition and region_output[6][3][2][1] == self.names.index("RDX")
             assert [row[3][4][1] for row in (region_output[0], region_output[-1])] == [-24, 24]
             prof, length = self.get(head + 0x38, "QI")
-            assert length == 1 and self.get(prof, "2Q") == (100_000, 0)
+            assert length == 1 and self.get(prof, "2Q") == (execution_count, 0)
         else:
-            assert [row[0] for row in region_output] == ["JCC_1"] and edges == (3, 2) and not self.rewrite_input
+            assert [row[0] for row in region_output] == ["JCC_1"] and edges == original_edges and not self.rewrite_input
         assert len(self.checks) == 1 and len(self.owners) == self.checks[0][1]
         return dict(stages=self.steps, stack_gate=self.stack_results[0], counted_stack_records=self.member_spills,
                     prologue_epilogue_stack_records=self.boundary_spills, lowering=self.lowered, flag_formulas=self.formulas,

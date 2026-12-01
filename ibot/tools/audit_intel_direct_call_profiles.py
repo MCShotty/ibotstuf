@@ -131,8 +131,15 @@ class ModuleProfileProbe(ProfileLayoutProbe):
         self.put(node + 0x18 + 8, "2Q", storage, storage + 0x100)
         assert self.invoke(ALLOCATOR, BUILDER, 0) == node + 0x18
 
-    def build_module(self, decoder, registers, disassembly, bodies, call_at, entry, registered):
+    def build_module(self, decoder, registers, disassembly, bodies, call_at, entry, registered, *, caller_heads=()):
         self.prepare_owners(bodies)
+        caller = self.functions[CALLER]
+        for offset in caller_heads:
+            assert 0 < offset < len(bodies[CALLER]) and offset not in self.local[CALLER]
+            symbol = self.reserve(0x28)
+            self.put(KEY, "I", offset)
+            self.put(self.invoke(INSERT_LABEL, caller + 0x2E0, KEY), "Q", symbol)
+            self.local[CALLER][offset] = symbol
         callee = self.functions[CALLEE]
         self.created = []
         for off in registered:
@@ -156,9 +163,10 @@ class ModuleProfileProbe(ProfileLayoutProbe):
             self.put(owner + 0x2D0, "Q2I", owner + 0x2E0, 0, 0)
         ordinal = sorted(registered).index(entry) + 1 if entry else 0
         assert self.invoke(ORDINAL, callee, self.call_symbol) == ordinal
-        block, = self.vector(self.owner + 0x3E0)
-        begin, end = self.get(block, "2Q")
-        calls = [p for p in range(begin, end, 32) if self.instruction(p)[0] == "CALL64pcrel32"]
+        calls = []
+        for block in self.vector(caller + 0x3E0):
+            begin, end = self.get(block, "2Q")
+            calls.extend(p for p in range(begin, end, 32) if self.instruction(p)[0] == "CALL64pcrel32")
         self.call_instruction, = calls
         _, _, actual_pc, operands = self.instruction(self.call_instruction)
         assert actual_pc == CALLER + call_at and operands[0][0] == SYMBOL
@@ -189,8 +197,15 @@ class ModuleProfileProbe(ProfileLayoutProbe):
         if registered is None:
             registered = (entry,) if entry else ()
         self.build_module(decoder, registers, disassembly, bodies, call_at, entry, registered)
-        self.prepare_allocator()
         records = samples(call_at, entry, variant, external, caller_entries, taken_profile)
+        states, expected = self.apply_profile(bodies, call_at, records, infer)
+        assert states[CALLER]["block_counts"] == [max(caller_entries, expected or 0)] and states[CALLEE]["function_count"] == external + (
+            (expected or 0) if entry == 0 else 0)
+        assert states[CALLEE]["blocks"][0]["successors"][0] == (6, *taken_profile)
+        return bodies, call_at, states, expected
+
+    def apply_profile(self, bodies, call_at, records, infer):
+        self.prepare_allocator()
         extent = CALLER - CALLEE + len(bodies[CALLER])
         engine, self.outgoing, incoming = self.prepare_attachment(CALLEE, extent, records)
         self.configure_finalizer(engine, infer)
@@ -211,10 +226,7 @@ class ModuleProfileProbe(ProfileLayoutProbe):
             assert state["quality_bits"] == 0x3F800000 and state["profile_flags"] == 1 and state["function_count"] == count
             states[start] = state
         assert self.read_count() == expected
-        assert states[CALLER]["block_counts"] == [max(caller_entries, expected or 0)] and states[CALLEE]["function_count"] == external + (
-            (expected or 0) if entry == 0 else 0)
-        assert states[CALLEE]["blocks"][0]["successors"][0] == (6, *taken_profile)
-        return bodies, call_at, states, expected
+        return states, expected
 
 
 def compare(image):

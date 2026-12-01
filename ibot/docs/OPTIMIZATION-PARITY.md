@@ -8752,15 +8752,41 @@ The positive controls stop at graph entry. The acyclic controls run
 through the last function before the pass writes its diagnostic.
 [Function traversal, loop counts and graph admission](../evidence/intel-1.0.10072.1125/false-dep-loop-dispatch.json)
 
+## Reconstruction 464 · How a converted loop reaches the dependency scorer
+
+Intel inlined a conditional assignment into a counting loop, converted its
+branch to a conditional move and reordered its blocks. The dependency pass
+then analyzed the same function. The input supplied 90,000 function entries
+and either 9,999, 10,000 or 10,001 taken backedges. Intel assigned the sum
+to the header. At 9,999 backedges it skipped the instruction scan in all
+eight cases, including four with an installed conditional move.
+
+At and above the threshold, the instructions left at the inlined callee's
+return mattered. In eight cases inlining removed the return and left an
+empty block where its paths rejoined. The dependency worker stopped at that
+block. Keeping one NOP before the return let eight loops reach graph
+construction. Intel indexed 112 instructions across those loops.
+
+In each of the four converted cases Intel indexed 18 instructions, including
+the conditional move. Its stack-offset analysis completed. Its separate
+stack-reference collector then rejected the generated `lea rsp,[rsp-24]`
+at the start of the conversion's temporary frame. The region returned
+before baseline scoring. With conversion held in dry-run mode, the collector
+accepted all four corresponding loops and the scorer returned an empty
+dependency path. The pass made zero instruction edits across the 24 cases.
+The receipt records each scan position, index ordinal and stage reached
+for JE and JNE on the supplied function bodies and branch samples.
+[Converted and branch-retaining loop traces](../evidence/intel-1.0.10072.1125/converted-loop-dependencies.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured
    original translation of a function with an absolute table. Check
    the writer's relocation state and output against the pinned replays.
-2. **Put the conversion inside an admitted loop.** Follow a profiled
-   conditional move inside a loop with at least 10,000 backedges. Trace
-   its generated instructions through dependency-graph construction,
-   candidate scoring and any rewrite before hot/cold splitting.
+2. **Verify a dependency rewrite in the profiled caller.** Put a scalar
+   AVX merge-source dependency in the loop and compare the original
+   pass with the conditional conversion installed and held in dry-run
+   mode. Verify the selected register, recovery instruction and output lanes.
    Verify Windows exception dispatch separately against the recorded
    instruction offsets when a Windows runtime is available.
    Resume the Windows LBR format comparison from the checkpoint 379 input

@@ -69,7 +69,8 @@ def finish_driver(probe, converted):
     assert entered == ([0x36A137, 0x36A143, 0x36A152] if selected else [])
     survivors = [blocks.index(b) for b in probe.vector(owner + 0x3E0)]
     retired = [blocks.index(b) for b in probe.vector(owner + 0x3F0)]
-    assert survivors == ([0, 1, 3] if installed else [0, 1, 2, 3]) and retired == ([2] if installed else [])
+    expected_retired = sorted(set(probe.staged)) if installed else []
+    assert retired == expected_retired and survivors == [i for i in range(len(blocks)) if i not in expected_retired]
     assert marked == (survivors if selected else [])
     assert list(probe.vector(owner + 0x410)) == [blocks[i] for i in survivors]
     assert all(probe.get(blocks[i] + 0xC1, "B") == (0,) for i in retired)
