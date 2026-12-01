@@ -8966,15 +8966,43 @@ entered the callee through its final relative call and returned through
 its counting loop.
 [Hardware comparisons through the surviving call](../evidence/intel-1.0.10072.1125/host-split-direct-call-image.json)
 
+## Reconstruction 471 · Which surviving calls enter the dependency graph
+
+At 9,999 loop backedges the dependency pass skipped the caller's
+instructions in all 16 cases. At 10,000 and 10,001 it looked up the
+target of every surviving direct call. Both target symbols resolved to
+the same function. All 16 calls to its primary entry returned ordinal
+zero and reached graph construction. All 16 calls directly to the
+registered entry six bytes later returned ordinal one. The worker
+stopped at the call before examining the callee's loop information.
+
+For a primary call the original code checked the empty callee loop
+list, recorded the call at caller offset 13 and identified the return
+at callee offset 17 in the block starting at offset six. It then scanned
+the rest of the caller's loop. The distinction held for JE and JNE,
+with three NOPs removed or a three-byte register move retained, and
+with a missing call count or 17 sampled calls. Those 17 samples increased
+the callee's primary entry count only when they targeted that entry.
+
+Checkpoint 97 tested the callee resolver with supplied symbol and
+block records. These 48 cases reach it through native decoding,
+secondary entry registration, profile application, inlining decisions,
+block ordering and loop discovery. The shared replay now maps the
+entire 1,084-byte call helper. The audit checks those bytes against
+the pinned DLL and reads the actual provisional record before the
+helper returns. The last observed stage on the admitted path is entry
+to graph construction.
+[Native call resolution, scanned instructions and recorded return sites](../evidence/intel-1.0.10072.1125/split-call-admission.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured
    original translation of a function with an absolute table. Check
    the writer's relocation state and output against the pinned replays.
-2. **Recover the dependency decision across a surviving call.** Raise
-   the backedge count to the 10,000 admission threshold on the
-   checkpoint 470 graph. Follow the callee's register effects into the
-   caller's dependency score and check any rewrite through final placement.
+2. **Recover the dependency score across the admitted primary call.**
+   Follow the checkpoint 471 call and return through instruction
+   indexing and cycle scoring. Check any resulting rewrite through
+   final placement.
    Verify Windows exception dispatch separately against the recorded
    instruction offsets when a Windows runtime is available.
    Resume the Windows LBR format comparison from the checkpoint 379 input

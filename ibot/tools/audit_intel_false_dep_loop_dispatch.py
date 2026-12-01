@@ -14,6 +14,7 @@ from unicorn import x86_const as x86
 
 from ibot.reference.control_flow import Block, Edge, EdgeKind, Graph
 from . import audit_intel_false_dep_admission as worker
+from . import audit_intel_false_dep_callee_admission as callees
 from . import audit_intel_loop_analysis as loops
 from .audit_intel_direct_call_profiles import CALLEE, CALLER
 from .audit_intel_icp_jump_validation import BC
@@ -39,13 +40,13 @@ RANGES = {
 
 def run_dispatch(probe, image, context, functions):
     vm = probe.machine
-    spans = (*loops.CODE, *worker.RANGES.values(), *RANGES.values(), (PASS, DONE + 1))
+    spans = (*loops.CODE, *worker.RANGES.values(), *callees.RANGES.values(), *RANGES.values(), (PASS, DONE + 1))
     map_ranges(vm, image, spans, UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
-    map_ranges(vm, image, loops.DATA, UC_PROT_READ, reuse_pages=True)
+    map_ranges(vm, image, (*loops.DATA, callees.EMPTY_PAIR), UC_PROT_READ, reuse_pages=True)
     # The loop routines share pages with the allocation services supplied by both probe types.
     for address in (0x281280, 0x281290):
         vm.mem_write(address, b"\xc3")
-    for table, slot, method in worker.METHODS:
+    for table, slot, method in (*worker.METHODS, *callees.METHODS):
         probe.put(table + slot, "Q", method)
     threshold = worker.OPTIONS["min_execution_count"]
     if not any(lo <= threshold.value <= hi for lo, hi, _ in vm.mem_regions()):

@@ -44,27 +44,26 @@ def object_call(trial):
     return offset
 
 
-def compare(image, decoder, encoder, regs, cs, condition, prefix, variant, external):
+def prepare_call(image, decoder, regs, cs, condition, prefix, variant, external, *, entry=0, backedges=9_999):
     join = bytes.fromhex(PAIRS[0][0]) + padding(3)
-    raw, call_at, branch_pc, exit_pc = counted_source(condition, join, b"", padding(12), call_prefix=prefix)
+    raw, call_at, branch_pc, exit_pc = counted_source(condition, join, b"", padding(12), call_prefix=prefix, call_entry=entry)
     probe = ProfiledConversionProbe(image)
-    # The registered entry at +6 makes the inliner preserve the call to the primary entry.
-    probe.build_module(decoder, regs, cs, raw, call_at, 0, (6,), caller_heads=(exit_pc,))
+    # The independently registered entry at +6 keeps the callee out of the inliner.
+    probe.build_module(decoder, regs, cs, raw, call_at, entry, (6,), caller_heads=(exit_pc,))
     before = probe.call_instruction
-    records = samples(call_at, 0, variant, external, 90_000, (external, 0))
+    records = samples(call_at, entry, variant, external, 90_000, (external, 0))
     rva = CALLER - MODULE_BASES[0]
-    records.append((0, 0, rva + branch_pc, rva, 9_999, 0))
+    records.append((0, 0, rva + branch_pc, rva, backedges, 0))
     states, count = probe.apply_profile(raw, call_at, records, False, remove_nops=True)
     erased = states[CALLER]["early_nop_removal"]["erased_offsets"]
     assert erased == [i.address for i in cs.disasm(raw[CALLER], 0) if i.mnemonic == "nop"]
-    compact_offset = call_at - len(erased)
-    removed_slots = len(erased)
+    removed_slots = sum(offset < call_at for offset in erased)
     assert before - probe.call_instruction == 32 * removed_slots and probe.read_count() == count
     head_count, exit_count = states[CALLER]["block_counts"]
     callee_count = states[CALLEE]["function_count"]
-    assert (head_count, exit_count, callee_count) == (99_999, 0, external + (count or 0))
+    assert (head_count, exit_count, callee_count) == (90_000 + backedges, 0, external + ((count or 0) if entry == 0 else 0))
     probe.inline(False)
-    assert probe.clone_count == 0 and probe.entry_ordinals == [0] and CALLEE not in probe.candidates
+    assert probe.clone_count == 0 and probe.entry_ordinals == [int(entry != 0)] and CALLEE not in probe.candidates
     assert probe.stats == (0, 0, 0, 0, 0)
     for fn, owner in probe.functions.items():
         region = probe.regions(owner, 10, 2)
@@ -78,6 +77,18 @@ def compare(image, decoder, encoder, regs, cs, condition, prefix, variant, exter
         assert not cleanup["retired"] and cleanup["region_and_function_counters"] == (0, 0)
     for owner in probe.functions.values():
         place_blocks(probe, owner)
+    return probe, raw, dict(source_call_offset=call_at, erased_caller_offsets=erased, removed_slots_before_call=removed_slots,
+                            call_annotation=count, inlined=False, registered_secondary_offset=6,
+                            callee_count=callee_count, caller_head_count=head_count)
+
+
+def compare(image, decoder, encoder, regs, cs, condition, prefix, variant, external):
+    probe, raw, profile = prepare_call(image, decoder, regs, cs, condition, prefix, variant, external)
+    call_at = profile["source_call_offset"]
+    removed_offsets = set(profile["erased_caller_offsets"])
+    removed_bytes = sum(i.size for i in cs.disasm(raw[CALLER][:call_at], 0) if i.address in removed_offsets)
+    compact_offset = call_at - removed_bytes
+    head_count, callee_count = profile["caller_head_count"], profile["callee_count"]
     dependencies = dependency_pass(probe)
     assert dependencies["loop_counts"] == (9_999, 90_000, 0) and not dependencies["passed_backedge_gate"]
     split = ProfiledSplitProbe(image)
@@ -109,8 +120,7 @@ def compare(image, decoder, encoder, regs, cs, condition, prefix, variant, exter
     displacement = int.from_bytes(code[site + 1:site + 5], "little", signed=True)
     assert code[site] == 0xE8 and displacement == target - site - 5 and (displacement > 0) == merged
     return dict(condition=condition, call_prefix=prefix.hex(), other_callee_entries=external, profile=variant,
-                source_call_offset=call_at, erased_caller_offsets=erased, removed_slots_before_call=removed_slots,
-                call_annotation=count, inlined=False, registered_secondary_offset=6, callee_count=callee_count, caller_head_count=head_count,
+                **profile,
                 graph_arc=arc._asdict(), graph_hot_sizes={NAMES[fn]: sizes[fn] for fn in order},
                 clusters=clusters, function_order=[NAMES[fn] for fn in order], retained=True, extents=extents,
                 split_measurements={NAMES[fn]: [dict(hot=t["hot"], cold=t["cold"], relocations=t["branch_relocations"])

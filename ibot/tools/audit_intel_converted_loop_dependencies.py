@@ -168,15 +168,15 @@ def dependency_pass(probe):
     return report
 
 
-def counted_source(condition, join_bytes, loop_code, exit_code, *, call_prefix=b""):
+def counted_source(condition, join_bytes, loop_code, exit_code, *, call_prefix=b"", call_entry=0):
     source, call_at = source_module(40, condition, "triangle")
     assert source[CALLEE][-1:] == source[CALLER][-1:] == b"\xc3"
     source[CALLEE] = source[CALLEE][:-1] + join_bytes + b"\xc3"
-    if call_prefix:
+    if call_prefix or call_entry:
         prefix = source[CALLER][:call_at] + call_prefix
         suffix = source[CALLER][call_at + 5:]
         call_at = len(prefix)
-        source[CALLER] = prefix + b"\xe8" + struct.pack("<i", CALLEE - CALLER - call_at - 5) + suffix
+        source[CALLER] = prefix + b"\xe8" + struct.pack("<i", CALLEE + call_entry - CALLER - call_at - 5) + suffix
     body = source[CALLER][:-1] + loop_code + bytes.fromhex("4983ea01")  # sub r10, 1
     exit_pc = len(body) + 2
     source[CALLER] = body + b"\x75" + struct.pack("b", -exit_pc) + exit_code + b"\xc3"
