@@ -8834,8 +8834,8 @@ The replay covered JE and JNE, 28 callers and 56 native size measurements.
 Intel retained 14 splits and rolled back 14. The split worker received
 an address-preserving snapshot of the post-dependency caller. The replay
 checked every instruction, operand, weighted edge and block count at
-that handoff. It records the assembler's measured ranges and relocation
-fields before the final PE writer.
+that handoff. The source NOPs were preserved for this size comparison.
+Checkpoint 469 runs Intel's earlier NOP-removal worker on the same loop shape.
 [Hot and cold sizes, branch encodings and final fragment assignments](../evidence/intel-1.0.10072.1125/profiled-scalar-split.json)
 
 ## Reconstruction 467 · Executing the complete caller after fragment placement
@@ -8897,15 +8897,48 @@ the accumulator and flags that the source caller sets before calling.
 They verified the incoming arithmetic flags and loop counter on return.
 [Hardware comparisons for both entries](../evidence/intel-1.0.10072.1125/host-competing-scalar-fragments.json)
 
+## Reconstruction 469 · How early NOP removal changes the split decision
+
+The original NOP worker now runs after profile attachment and before
+inlining. It erased 104 source instructions across 20 constructed PE
+images. Each erased instruction was identified by its decoder address,
+including instructions in unexecuted blocks whose profile-offset
+annotation had been cleared. Both functions kept their block counts,
+weighted edges and surviving instruction offsets through early
+normalization.
+
+Removing the single NOP in the callee's cold arm reduced its original
+hot size from 17 to 16 bytes. The proposed hot size was 15 bytes. Both
+rounded to 16, so Intel rolled the split back. A three-byte
+`mov r9,r9` in the hot join survived cleanup. The original and proposed
+sizes became 19 and 18, which rounded to 20 and 18. Intel kept the split.
+
+The caller's eight-byte exit gave a second control. Eight single-byte
+NOPs disappeared entirely. Two register moves and two NOPs left six
+bytes. Without the extra join move, these two inputs produced original
+hot sizes of 40 and 46 against the same 43-byte proposal on the scalar
+rewrite path. On the branch-conversion path the sizes were 76 and 82
+against an 80-byte proposal. In both cases the first caller rolled back
+and the second kept its split.
+[Removed source offsets, split measurements and final PE encodings](../evidence/intel-1.0.10072.1125/early-cleanup-scalar-image.json)
+
+Intel retained 24 of the 40 function splits. Eight images kept both
+splits, eight kept one and four rolled both back. Ten callers contained
+the scalar AVX recovery and ten contained the conditional move. The
+final writer emitted eight four-byte displacements across the 92
+branches. All 7,680 caller and 7,680 direct callee execution comparisons
+matched on the Linux x86-64 AVX host.
+[Hardware comparisons after early cleanup](../evidence/intel-1.0.10072.1125/host-early-cleanup-scalar-image.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured
    original translation of a function with an absolute table. Check
    the writer's relocation state and output against the pinned replays.
-2. **Connect early NOP removal to the measured split.** Run Intel's
-   enabled NOP worker before inlining these functions. Check which
-   split decisions survive the change in emitted size, then execute
-   both entries after the final writer places their fragments.
+2. **Follow a surviving direct call across split functions.** Register
+   a secondary entry so the original inliner keeps the call. Pass its
+   weighted arc through HFSort, resolve the call after fragment placement
+   and compare execution through the callee reached by that call.
    Verify Windows exception dispatch separately against the recorded
    instruction offsets when a Windows runtime is available.
    Resume the Windows LBR format comparison from the checkpoint 379 input

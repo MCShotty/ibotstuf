@@ -169,7 +169,7 @@ def dependency_pass(probe):
 
 
 def counted_module(image, decoder, regs, disasm, condition, backedges, join_bytes, control, *,
-                   sampled_misses=22_224, exit_nops=0, loop_code=b"", exit_code=b""):
+                   sampled_misses=22_224, exit_nops=0, loop_code=b"", exit_code=b"", remove_nops=False):
     source, call_at = source_module(40, condition, "triangle")
     assert source[CALLEE][-1:] == source[CALLER][-1:] == b"\xc3"
     source[CALLEE] = source[CALLEE][:-1] + join_bytes + b"\xc3"
@@ -181,7 +181,7 @@ def counted_module(image, decoder, regs, disasm, condition, backedges, join_byte
     records = samples(call_at, 0, "missing", 200_000, 90_000, (200_000, sampled_misses))
     rva = CALLER - MODULE_BASES[0]
     records.append((0, 0, rva + len(body), rva, backedges, 0))
-    states, call_count = probe.apply_profile(source, call_at, records, False)
+    states, call_count = probe.apply_profile(source, call_at, records, False, remove_nops=remove_nops)
     caller = states[CALLER]
     assert call_count is None and caller["function_count"] == 90_000
     assert caller["block_counts"] == [90_000 + backedges, 0]
@@ -204,6 +204,9 @@ def counted_module(image, decoder, regs, disasm, condition, backedges, join_byte
                 callee_bytes=source[CALLEE].hex(), function_entries=caller["function_count"],
                 head_count=caller["block_counts"][0], conversion_installed=converted["installed"],
                 retired=cleanup["retired"], caller_layout=[cleanup["surviving"][i] for i in orders[CALLER]])
+    if remove_nops:
+        info["early_nop_removal"] = {name: states[fn]["early_nop_removal"] for fn, name in ((CALLEE, "callee"), (CALLER, "caller"))}
+        info["conversion_head"] = converted.get("head", [])
     return probe, info
 
 

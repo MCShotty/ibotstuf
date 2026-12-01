@@ -249,6 +249,9 @@ class ProfiledConversionProbe(ProfiledRegionProbe):
     def run_conversion(self, shape, condition, control, *, head_prefix=("MOV64rr",)):
         stack_low, dry = control == "zero_stack_limit", control == "dry_run"
         head = self.owned[0]
+        if shape == "triangle":
+            arm, = self.staged
+            arm_nops = [row.opcode for row in self.read_block_code(self.owned[arm]) if row.opcode == "NOOP"]
         original_edges = tuple(self.owned.index(b) for b in self.pointer_vector(head + 0x28))
         execution_count, = self.get(head + 0x98, "Q")
         assert len(original_edges) == 2
@@ -273,7 +276,7 @@ class ProfiledConversionProbe(ProfiledRegionProbe):
         region_output = output[len(head_prefix):]
         if installed:
             expected = ["LEA64r", "MOV64mr", "MOV64mr", "SETCCm", "ADD8mi", "SETCCm", "CMOV64rr",
-                        "NOOP", "MOV64rm", "MOV64rm", "LEA64r"]
+                        *arm_nops, "MOV64rm", "MOV64rm", "LEA64r"]
             assert [row[0] for row in region_output] == expected and region_output == self.rewrite_input and edges == original_edges[:1]
             assert region_output[3][3][-1][1] == condition and region_output[6][3][2][1] == self.names.index("RDX")
             assert [row[3][4][1] for row in (region_output[0], region_output[-1])] == [-24, 24]

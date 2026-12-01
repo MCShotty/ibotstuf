@@ -1,0 +1,45 @@
+{
+  "receipt_sha256": "052fb3b678d64464d03855bec00b0420fa8e4e5b4ccb90b61695bd2b6f093f61",
+  "platform": "Linux x86-64 AVX",
+  "pe_fixtures": 20,
+  "matched_entry_executions": 15360,
+  "caller": {
+    "matched_caller_executions": 7680,
+    "retained_split_comparisons": 4608,
+    "rolled_back_split_comparisons": 3072,
+    "taken_source_condition": 3840,
+    "fallthrough_source_condition": 3840,
+    "supplied_trip_counts": [
+      1,
+      2,
+      7
+    ],
+    "total_requested_iterations_per_version": 25600,
+    "rounding_modes": 4,
+    "compared": [
+      "return value, four input registers and exhausted loop counter",
+      "return stack depth",
+      "six arithmetic flags",
+      "complete YMM1, YMM2 and YMM15",
+      "MXCSR"
+    ]
+  },
+  "callee": {
+    "matched_callee_executions": 7680,
+    "taken_source_condition": 3840,
+    "fallthrough_source_condition": 3840,
+    "preserved_loop_counter_inputs": [
+      1,
+      2,
+      7
+    ],
+    "rounding_modes": 4,
+    "compared": [
+      "return value, four input registers and unchanged R10",
+      "return stack depth",
+      "six incoming arithmetic flags",
+      "complete YMM1, YMM2 and YMM15",
+      "MXCSR"
+    ]
+  }
+}

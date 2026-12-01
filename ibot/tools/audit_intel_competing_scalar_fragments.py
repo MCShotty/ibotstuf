@@ -64,21 +64,16 @@ def padding(length):
     return bytes.fromhex("4d89c9") * copies + b"\x90" * single
 
 
-def compare(image, decoder, encoder, regs, cs, condition, hot, cold, misses):
-    probe, info = counted_module(image, decoder, regs, cs, condition, 10_000, bytes.fromhex(PAIRS[0][0]), "default",
-                                 sampled_misses=misses, loop_code=padding(hot), exit_code=padding(cold))
-    dependencies = dependency_pass(probe)
-    assert info["conversion_installed"] == bool(misses) and dependencies["changed"] == (misses == 0)
+def finish_module(image, probe, info, encoder, cs):
     splitter = ProfiledSplitProbe(image)
     splitter.import_functions(probe, (CALLEE, CALLER))
     trials = {fn: splitter.run(fn) for fn in (CALLEE, CALLER)}
-    assert all(trial["retained"] for trial in trials.values())
     adopt_split(probe, splitter)
     writer = DistanceWriter(image, probe.opcodes["CALL64pcrel32"])
     output, sizes, tags = link(probe, image, encoder, writer=writer)
     extents = [(NAMES[fn], tag, start, stop) for (fn, tag), (start, stop) in
                sorted(output.metadata.items(), key=lambda item: item[1][0])]
-    assert [row[:2] for row in extents] == [("callee", 0), ("caller", 0), ("callee", 1), ("caller", 1)]
+    assert [row[:2] for row in extents] == [(NAMES[fn], tag) for tag in (0, 1) for fn in (CALLEE, CALLER) if tag in tags[fn]]
     assert extents[0][2] == 0 and extents[-1][3] == len(output.code)
     assert all(a[3] == b[2] for a, b in zip(extents, extents[1:]))
     raw = {CALLEE: bytes.fromhex(info["callee_bytes"]), CALLER: bytes.fromhex(info["caller_bytes"])}
@@ -110,16 +105,27 @@ def compare(image, decoder, encoder, regs, cs, condition, hot, cold, misses):
     for fn, trial in trials.items():
         before, proposed = trial["measured"]
         crossings = [b for b in branches if b["owner"] == NAMES[fn] and b["fragments"][0] != b["fragments"][1]]
-        assert len(crossings) == len(proposed["branch_relocations"]) and not before["branch_relocations"]
+        proposals = len(proposed["branch_relocations"])
+        assert len(crossings) == (proposals if trial["retained"] else 0) and not before["branch_relocations"]
         assert all(r["kind"] == 136 for r in proposed["branch_relocations"])
         measured[NAMES[fn]] = dict(original_hot=before["hot"], proposed_hot=proposed["hot"], proposed_cold=proposed["cold"],
-                                   proposed_crossings=len(crossings), graph_hot_size=sizes[fn], fragment_tags=tags[fn])
-    return dict(condition=condition, loop_padding=hot, exit_padding=cold, sampled_mispredictions=misses,
-                converted=info["conversion_installed"], scalar_rewritten=dependencies["changed"], retained=True,
-                split_measurements=measured, extents=extents, iterations=writer.iterations, reencodings=output.branch_changes,
+                                   proposed_crossings=proposals, graph_hot_size=sizes[fn], fragment_tags=tags[fn])
+    return dict(retained=trials[CALLER]["retained"], split_measurements=measured, extents=extents,
+                iterations=writer.iterations, reencodings=output.branch_changes,
                 source_text=original.hex(), output_text=code.hex(), source_entry=CALLER - CALLEE,
                 output_entry=output.positions[CALLER, 0], source_callee_entry=0, output_callee_entry=output.positions[CALLEE, 0],
                 linked_branches=branches, image_sha256=digest)
+
+
+def compare(image, decoder, encoder, regs, cs, condition, hot, cold, misses):
+    probe, info = counted_module(image, decoder, regs, cs, condition, 10_000, bytes.fromhex(PAIRS[0][0]), "default",
+                                 sampled_misses=misses, loop_code=padding(hot), exit_code=padding(cold))
+    dependencies = dependency_pass(probe)
+    assert info["conversion_installed"] == bool(misses) and dependencies["changed"] == (misses == 0)
+    result = finish_module(image, probe, info, encoder, cs)
+    assert all(1 in row["fragment_tags"] for row in result["split_measurements"].values())
+    return dict(condition=condition, loop_padding=hot, exit_padding=cold, sampled_mispredictions=misses,
+                converted=info["conversion_installed"], scalar_rewritten=dependencies["changed"], **result)
 
 
 def audit(dll):

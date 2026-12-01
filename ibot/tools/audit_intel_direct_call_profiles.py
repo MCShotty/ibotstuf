@@ -204,7 +204,7 @@ class ModuleProfileProbe(ProfileLayoutProbe):
         assert states[CALLEE]["blocks"][0]["successors"][0] == (6, *taken_profile)
         return bodies, call_at, states, expected
 
-    def apply_profile(self, bodies, call_at, records, infer):
+    def apply_profile(self, bodies, call_at, records, infer, *, remove_nops=False):
         self.prepare_allocator()
         extent = CALLER - CALLEE + len(bodies[CALLER])
         engine, self.outgoing, incoming = self.prepare_attachment(CALLEE, extent, records)
@@ -221,8 +221,24 @@ class ModuleProfileProbe(ProfileLayoutProbe):
         for start, body in bodies.items():
             self.active_owner = owner = self.functions[start]
             count = sum(n for source, (n, _) in incoming[start].items() if not start <= source < start + len(body))
-            assert self.normalize_native(owner, False) == (0, 0, 0)
+            previous = self.state() if remove_nops else None
+            if remove_nops:
+                # An unexecuted block can lose its profile-offset annotation while retaining its decoder PC.
+                erased = [r[2] - start for b in self.vector(owner + 0x3E0)
+                          for p in range(*self.get(b, "2Q"), 32) if (r := self.instruction(p))[0] == "NOOP"]
+            changed, removed_blocks, duplicates = self.normalize_native(owner, remove_nops)
+            assert (removed_blocks, duplicates) == (0, 0)
             state = self.state()
+            if remove_nops:
+                offsets, blocks = [], []
+                for block, locations in zip(previous["blocks"], previous["offsets"], strict=True):
+                    rows = list(zip(block["code"], locations, strict=True))
+                    offsets.append([loc for name, loc in rows if name != "NOOP"])
+                    blocks.append(dict(block, code=[name for name, _ in rows if name != "NOOP"]))
+                assert state == dict(previous, blocks=blocks, offsets=offsets) and changed == int(bool(erased))
+                state["early_nop_removal"] = dict(changed_functions=changed, erased_offsets=erased)
+            else:
+                assert changed == 0
             assert state["quality_bits"] == 0x3F800000 and state["profile_flags"] == 1 and state["function_count"] == count
             states[start] = state
         assert self.read_count() == expected
