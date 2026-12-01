@@ -9407,6 +9407,38 @@ The discrepancy was observed under explicit preselection. The original
 collector declined all eight fill fixtures.
 [7,584 hardware comparisons and fill examples](../evidence/intel-1.0.10072.1125/host-vectorizer-observable-outputs.json)
 
+## Reconstruction 484 · How executable names affect the default pass sequence
+
+The original DLL built its 57-entry application table, extracted the key
+from the main module path and published the selected settings. We tested
+each compiled name with two spellings and six unlisted names. On these
+ASCII paths Intel used the final filename, removed the last extension
+when it matched `.exe` case-insensitively, and preserved other extensions.
+For example, `ordinary.app.EXE` became `ordinary.app`, while
+`ordinary.exe.config` retained its full filename.
+
+| Lookup outcome | Paths | Native startup behavior |
+| --- | ---: | --- |
+| Recognized, with a callback | 44 | Marked the name as recognized, published the options, then ran the selected callback |
+| Recognized, without a callback | 70 | Marked the name as recognized and published the options |
+| Unlisted | 6 | Left the recognition flag clear and published the options |
+
+All 120 resulting configurations dispatched the same **13 default pass
+calls**, for 1,560 calls in total. We watched the value storage for all
+20 dispatcher settings. There were zero writes to those values during
+lookup and callback execution. Some callbacks changed module lists,
+function filters or thread settings, which can change the work presented
+to those passes. The optional vectorizer remained off. `Cinebench.exe`
+was one of the six unlisted names.
+
+The replay supplies the main module path and ASCII conversions at the
+Windows API boundary and starts with the recovered option defaults.
+Intel's code performs the path handling, hash lookup, callback writes
+and pass dispatch. The dispatcher uses successful stand-ins for the pass
+bodies. This establishes the DLL's behavior once its startup and
+dispatcher are entered. Service-side workload selection is a separate
+stage. [Lookup outcomes, settings and pass order](../evidence/intel-1.0.10072.1125/application-dispatch.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured
