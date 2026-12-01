@@ -9545,13 +9545,44 @@ outside its coverage remain candidates. The production writer's behavior
 on an absolute switch table still needs an original translated image.
 [Source switch destinations, classifier decisions and PE directory counts](../evidence/intel-1.0.10072.1125/packaged-switch-tables.json)
 
+## Reconstruction 488 · Absolute switch tables in the packaged memory routines
+
+The 21,249 relocated words outside Windows runtime-function extents
+point to 2,620 distinct executable addresses. One read-only section,
+`_RDATA`, contains 574 relocated pointers to 574 distinct instructions
+inside a byte-fill routine and a byte-copy routine. Both are leaf
+routines outside the recorded unwind extents.
+
+In those two routines, **18 indexed indirect jumps use eight absolute
+table bases**. Each loads a table address relative to the instruction
+pointer, then jumps through an eight-byte slot. The eight referenced
+regions contain 570 consecutive relocated words in total. Four more
+words at the end of the section point into the copy routine. None of
+the 18 jumps references that ninth base.
+
+| Source routine | Referenced tables | Physical words in those tables | Indexed jump sites |
+| --- | ---: | ---: | ---: |
+| Byte fill | 4 | 353 | 8 |
+| Byte copy | 4 | 217 | 10 |
+
+We gave Intel's original reader the PE words, their virtual addresses,
+the two routine extents, and a data window for each pointer group.
+At the preferred base and a second base, with relocation lookup both
+off and on, the classifier returned its absolute-table kind in all
+36 cases. The reader returned all 2,296 expected destinations in order.
+This includes the four-word group with no observed reference, so the
+classifier result alone cannot establish reachability. The physical
+word counts also include slots beyond individual dispatch range checks.
+[Real table bytes, jump sites, destinations and native results](../evidence/intel-1.0.10072.1125/packaged-absolute-tables.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.
-   The packaged PE's executable destinations outside the Windows
-   runtime-function extents are one remaining lead.
+   The packaged memory routines supply real absolute-switch inputs.
+   Trace their register-based table addressing through the instruction
+   decoder and registration path before comparing writer output.
 2. **Trace automatic vectorizer admission.** Follow the selected caller
    and its generated helper through the full pass with Intel's arithmetic
    defaults. The generated helper's counter propagation has been traced
