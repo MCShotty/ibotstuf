@@ -89,19 +89,23 @@ class TripCountProbe(BoundSourceProbe):
         opcodes = [self.opcode_name(self.get(self.get(node + 0x38, "Q")[0], "I")[0]) for node in (entry, step)]
         assert opcodes == ["XOR64rr", "ADD64ri8"]
 
-    def emit(self, function, success):
+    def encode_function(self, function):
         self.repair_branches(function)
         blocks = self.pointer_vector(function + 0x3E0)
         assert blocks == self.pointer_vector(function + 0x410)
         graph = self.describe_graph(blocks, ())
         assert balanced_stack(graph)
         layout, decoded, raw = encode_graph(graph, self.emitter, self.decoder, self.opcodes)
-        packed = [i for block in decoded for i in block if i.mnemonic == "vmovdqu"]
-        scalar = [i for block in decoded for i in block if i.mnemonic == "vmovss"]
-        assert len(packed) == int(success) and len(scalar) == 1
         image = bytearray(b"\x90" * max(offset + len(body) for offset, body in zip(layout, raw, strict=True)))
         for offset, body in zip(layout, raw, strict=True):
             image[offset:offset + len(body)] = body
+        return layout, decoded, raw, bytes(image)
+
+    def emit(self, function, success):
+        layout, decoded, raw, image = self.encode_function(function)
+        packed = [i for block in decoded for i in block if i.mnemonic == "vmovdqu"]
+        scalar = [i for block in decoded for i in block if i.mnemonic == "vmovss"]
+        assert len(packed) == int(success) and len(scalar) == 1
         replays = []
         if success:
             counts = SAMPLE_COUNTS if self.source == "MOV64rr" else (16,)

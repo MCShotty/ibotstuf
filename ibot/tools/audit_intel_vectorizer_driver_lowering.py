@@ -16,7 +16,7 @@ from .audit_intel_pass_dispatch import REFERENCE_SHA256, observe_instruction_ran
 from .audit_intel_vectorizer_driver_context import VectorizerDriverContextProbe
 from .audit_intel_vectorizer_entry_values import VectorizerEntryValueProbe
 from .audit_intel_vectorizer_latch_count_types import TYPE_RESOLVED
-from .audit_intel_vectorizer_loop_filter import FILTER, GATES
+from .audit_intel_vectorizer_loop_filter import EMPTY, FILTER, GATES
 from .audit_intel_vectorizer_preheader_saves import VectorizerPreheaderSaveProbe
 from .audit_intel_vectorizer_symbolic_counts import ADDOPS_INLINE_THRESHOLD
 from .audit_intel_x86_shortening import MASK64
@@ -139,7 +139,11 @@ class VectorizerDriverLoweringProbe(VectorizerPreheaderSaveProbe, VectorizerDriv
             self.machine.reg_write(register, value)
         self.machine.ctl_flush_tb()
         self.machine.emu_start(FILTER, ADVANCE, count=6_000_000)
-        assert self.gates == [(loop, gate) for gate in GATES.values()] and not self.locked and self.backend
+        assert not self.locked
+        if self.machine.reg_read(x86.UC_X86_REG_RIP) == EMPTY:
+            assert not self.backend and not self.results
+        else:
+            assert self.gates == [(loop, gate) for gate in GATES.values()] and self.backend
         return function, blocks, source
 
     def run_driver(self, bound, taken_exit, mode):

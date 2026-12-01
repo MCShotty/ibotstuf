@@ -248,6 +248,9 @@ def encode_graph(graph, encoder, decoder, opcodes):
             data, fixup = encode(row)
             target = next((layout[value] for kind, value in row.operands if kind == SYMBOL), None)
             assert (fixup is None) == (target is None)
+            if not data:
+                assert row.opcode == "PHI" and fixup is None
+                continue
             if fixup:
                 delta = target - address - len(data)
                 assert fixup == BranchFixup(6, 1, -1) and -128 <= delta <= 127

@@ -99,10 +99,10 @@ class BoundSourceProbe(VectorizerDriverLoweringProbe):
         self.machine.hook_add(UC_HOOK_CODE, self.record_info, begin=REGISTER_TYPE, end=REGISTER_TYPE)
 
     def prepare_plan_loop(self, *args, entry_rows=(), **kwargs):
-        base, bound = entry_rows
+        base, bound, *following = entry_rows
         if self.source != "MOV64rr":
             bound = Row(self.source, bound.location, (bound.operands[0], (IMMEDIATE, 16)))
-        return super().prepare_plan_loop(*args, entry_rows=(base, bound), **kwargs)
+        return super().prepare_plan_loop(*args, entry_rows=(base, bound, *following), **kwargs)
 
     def record_info(self, machine, address, size, user_data):
         if self.lookup_pending:

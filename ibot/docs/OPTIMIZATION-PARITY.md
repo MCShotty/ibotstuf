@@ -6580,7 +6580,7 @@ the pass return values and verifies their ordering and cleanup.
 | `0x1763a4` | NOP removal | On | Opcode classification and erasure before normalization and inlining. [Early CFG and inlining](../evidence/intel-1.0.10072.1125/inline-early-cfg.json) |
 | `0x17641e` | Prefetch removal | Off | Serial scheduling, hint recognition, indexed policy and rewrites. [Prefetch](../evidence/intel-1.0.10072.1125/prefetch.json) |
 | `0x1764b5` | Non-temporal stores | Off | Loop eligibility, cloning, aligned guard and emitted replacements. [Pass](../evidence/intel-1.0.10072.1125/ntstore.json) · [Loop and emission](../evidence/intel-1.0.10072.1125/ntstore-loop.json) |
-| `0x17659a` | Vectorization | Off | A selected source loop emitted and executed packed loads with native count and type selection. A signature-matching caller and its generated helper reached driver return and serialized metadata with one explicit relink of the helper counter. [Packed execution](../evidence/intel-1.0.10072.1125/host-vectorizer-trip-count.json) · [Caller and helper](../evidence/intel-1.0.10072.1125/vectorizer-default-pipeline.json) |
+| `0x17659a` | Vectorization | Off | A selected loop emitted and executed packed loads. A signature-matching caller reached serialization after one helper-counter relink. Native selection declined all eight tested fill loops. Bypassing selection produced missing stores on the packed path. [Packed execution](../evidence/intel-1.0.10072.1125/host-vectorizer-trip-count.json) · [Caller and helper](../evidence/intel-1.0.10072.1125/vectorizer-default-pipeline.json) · [Observable outputs](../evidence/intel-1.0.10072.1125/host-vectorizer-observable-outputs.json) |
 | `0x176611` | Early CFG normalization | On | Empty-block forwarding and successor repair before the inliner. [Early CFG](../evidence/intel-1.0.10072.1125/inline-early-cfg.json) |
 | `0x176683` | Compare-exchange peeking | Off | Locked candidate scan, profile and flag gates, worker and encoded paths. [Candidates](../evidence/intel-1.0.10072.1125/peek-cmpxchg-candidates.json) · [Encoding](../evidence/intel-1.0.10072.1125/peek-cmpxchg-encoding.json) |
 | `0x176868` | Indirect call promotion | On | Profile attachment, guard selection, call and jump-table CFG rewriting and fixups. [Call CFG](../evidence/intel-1.0.10072.1125/icp-call-cfg.json) · [Jump-table CFG](../evidence/intel-1.0.10072.1125/icp-jump-cfg.json) |
@@ -9377,6 +9377,36 @@ constructors. The addition-flattening limit from checkpoint 480 was
 never read during this rejected helper's count analysis.
 [Option values and per-stage read counts](../tools/audit_intel_vectorizer_helper_propagation.py)
 
+## Reconstruction 483 · The original selector and the effects of packed lowering on memory
+
+We ran Intel's automatic candidate collector on 24 decoded functions.
+Each had five blocks, with the loop header and latch in separate blocks.
+The collector inspected all five predecessor entries in each function,
+found zero self-predecessors and selected zero heads. The source cases
+varied the output operation, physical bound register and exit polarity.
+We then supplied the loop head in a fresh replay to measure what the
+downstream filter and worker do on those same inputs. This distinction
+matters for a generic optimizer that might broaden Intel's selection.
+[Collector verdicts, gates and encoded functions](../evidence/intel-1.0.10072.1125/vectorizer-observable-outputs.json)
+
+| What the source code does | Result after supplying the loop head | Cases |
+| --- | --- | ---: |
+| Write the final counter, or reload the final input word and write it | Packed load loop with its scalar exit | 8 |
+| Return the bits of the float loaded inside the loop, or store that value on exit | The loop-output gate retains byte-identical scalar code | 8 |
+| Fill a byte or 32-bit array with 90 | The worker reports success. The packed body's store becomes opcode zero and encodes to zero bytes. | 8 |
+
+On AVX hardware we ran all 24 source and post-driver pairs for 79
+positive counts and four input alignments. We compared the return value
+and every byte in both buffers, including the untouched regions. All
+5,056 pairs in the first two rows agreed. For the fills, all 256 pairs
+through eight elements agreed. Above eight, **2,272 fill pairs produced
+different buffers**. At nine elements the translated loop wrote only the
+ninth. At sixteen it wrote none. In every case the full eight-element
+groups were left untouched and the scalar remainder was stored correctly.
+The discrepancy was observed under explicit preselection. The original
+collector declined all eight fill fixtures.
+[7,584 hardware comparisons and fill examples](../evidence/intel-1.0.10072.1125/host-vectorizer-observable-outputs.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured
@@ -9386,8 +9416,8 @@ never read during this rejected helper's count analysis.
    and its generated helper through the full pass with Intel's arithmetic
    defaults. The generated helper's counter propagation has been traced
    to the original normal rejection. Compare the sparse virtual-register
-   path with physical-register handling and test the admitted worker on
-   a loop whose output can be checked in memory.
+   path with physical-register handling. Trace which memory outputs
+   survive on a source loop that also satisfies automatic selection.
    Verify Windows exception dispatch separately against the recorded
    instruction offsets when a Windows runtime is available.
    Resume the Windows LBR format comparison from the checkpoint 379 input
