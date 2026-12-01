@@ -55,19 +55,24 @@ def fragment_ids(probe):
 def link(probe, image, encoder, *, writer=None):
     if writer is None:
         writer = ModuleRelocationWriter(image, probe.opcodes["CALL64pcrel32"])
+    output, sizes, tags, order, _ = link_split_module(probe, encoder, writer, ())
+    assert order == (CALLEE, CALLER) and not probe.graph.arcs
+    return output, sizes, tags
+
+
+def link_split_module(probe, encoder, writer, calls):
     writer.put(FRAGMENT_MODE, "I", 1)
     bodies, _, _ = encode_module(probe, encoder)
     tags = fragment_ids(probe)
     # HFSort's default graph builder measures only hot blocks at this point in the original pipeline.
     sizes = {fn: sum(len(data) for (owner, i), (_, rows) in bodies.items() if owner == fn and tags[fn][i] == 0
                      for _, data in rows) for fn in probe.functions}
-    order, _ = probe.order_functions(sizes, (), writer)
-    assert order == (CALLEE, CALLER) and not probe.graph.arcs
+    order, clusters = probe.order_functions(sizes, calls, writer)
     for fn, owner in probe.functions.items():
         blocks = probe.vector(owner + 0x410)
         before = sum(row.opcode.startswith("JMP_") for b in blocks for row in probe.read_block_code(b))
         repair_blocks(probe, owner)
-        if fn == CALLER:
+        if fn == CALLER and not calls:
             after = sum(row.opcode.startswith("JMP_") for b in blocks for row in probe.read_block_code(b))
             assert before - after == int(all(tag == 0 for tag in tags[CALLER]))
         assert probe.normalize_native(owner, False) == (0, 0, 0)
@@ -78,7 +83,7 @@ def link(probe, image, encoder, *, writer=None):
     assert not warnings
     output = writer.write_with_fixups(layout, tags, bodies, transfers)
     assert len(output.fixups) == len(transfers) and not output.original_fixups
-    return output, sizes, tags
+    return output, sizes, tags, order, clusters
 
 
 def check_branches(pe, output, tags, code, cs):
@@ -89,12 +94,15 @@ def check_branches(pe, output, tags, code, cs):
     for kind, _, _, target, start, field, width in output.fixups:
         assert (kind, width) in ((3, 1), (1, 4)) and target in by_offset
         row, = cs.disasm(code[start:field + width], static.VirtualAddress + start)
-        assert row.mnemonic in ("je", "jne", "jmp") and row.operands[0].imm == static.VirtualAddress + target
+        assert row.mnemonic in ("je", "jne", "jmp", "call") and row.operands[0].imm == static.VirtualAddress + target
         assert row.size == field + width - start and row.encoding.imm_size == width
         assert int.from_bytes(code[field:field + width], "little", signed=True) == target - field - width
         source_fn, source_index = by_offset[max(o for o in by_offset if o <= start)]
         dest_fn, dest_index = by_offset[target]
-        assert dest_fn == source_fn
+        if row.mnemonic == "call":
+            assert (source_fn, dest_fn, kind, width) == (CALLER, CALLEE, 1, 4)
+        else:
+            assert dest_fn == source_fn
         branches.append(dict(owner="caller" if source_fn == CALLER else "callee", offset=start, target=target,
                              mnemonic=row.mnemonic, displacement_width=width,
                              fragments=(tags[source_fn][source_index], tags[dest_fn][dest_index])))

@@ -168,19 +168,29 @@ def dependency_pass(probe):
     return report
 
 
-def counted_module(image, decoder, regs, disasm, condition, backedges, join_bytes, control, *,
-                   sampled_misses=22_224, exit_nops=0, loop_code=b"", exit_code=b"", remove_nops=False):
+def counted_source(condition, join_bytes, loop_code, exit_code, *, call_prefix=b""):
     source, call_at = source_module(40, condition, "triangle")
     assert source[CALLEE][-1:] == source[CALLER][-1:] == b"\xc3"
     source[CALLEE] = source[CALLEE][:-1] + join_bytes + b"\xc3"
+    if call_prefix:
+        prefix = source[CALLER][:call_at] + call_prefix
+        suffix = source[CALLER][call_at + 5:]
+        call_at = len(prefix)
+        source[CALLER] = prefix + b"\xe8" + struct.pack("<i", CALLEE - CALLER - call_at - 5) + suffix
     body = source[CALLER][:-1] + loop_code + bytes.fromhex("4983ea01")  # sub r10, 1
     exit_pc = len(body) + 2
-    source[CALLER] = body + b"\x75" + struct.pack("b", -exit_pc) + exit_code + b"\x90" * exit_nops + b"\xc3"
+    source[CALLER] = body + b"\x75" + struct.pack("b", -exit_pc) + exit_code + b"\xc3"
+    return source, call_at, len(body), exit_pc
+
+
+def counted_module(image, decoder, regs, disasm, condition, backedges, join_bytes, control, *,
+                   sampled_misses=22_224, exit_nops=0, loop_code=b"", exit_code=b"", remove_nops=False):
+    source, call_at, branch_pc, exit_pc = counted_source(condition, join_bytes, loop_code, exit_code + b"\x90" * exit_nops)
     probe = ProfiledConversionProbe(image)
     probe.build_module(decoder, regs, disasm, source, call_at, 0, (), caller_heads=(exit_pc,))
     records = samples(call_at, 0, "missing", 200_000, 90_000, (200_000, sampled_misses))
     rva = CALLER - MODULE_BASES[0]
-    records.append((0, 0, rva + len(body), rva, backedges, 0))
+    records.append((0, 0, rva + branch_pc, rva, backedges, 0))
     states, call_count = probe.apply_profile(source, call_at, records, False, remove_nops=remove_nops)
     caller = states[CALLER]
     assert call_count is None and caller["function_count"] == 90_000

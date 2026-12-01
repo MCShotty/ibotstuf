@@ -163,16 +163,22 @@ class ModuleProfileProbe(ProfileLayoutProbe):
             self.put(owner + 0x2D0, "Q2I", owner + 0x2E0, 0, 0)
         ordinal = sorted(registered).index(entry) + 1 if entry else 0
         assert self.invoke(ORDINAL, callee, self.call_symbol) == ordinal
-        calls = []
-        for block in self.vector(caller + 0x3E0):
-            begin, end = self.get(block, "2Q")
-            calls.extend(p for p in range(begin, end, 32) if self.instruction(p)[0] == "CALL64pcrel32")
-        self.call_instruction, = calls
+        self.call_instruction = self.find_call(caller, CALLER + call_at)
         _, _, actual_pc, operands = self.instruction(self.call_instruction)
         assert actual_pc == CALLER + call_at and operands[0][0] == SYMBOL
         assert self.get(operands[0][1] + 0x10, "Q") == (self.call_symbol,)
         transfer, = disassembly.disasm(bodies[CALLER][call_at:], actual_pc, count=1)
         assert transfer.mnemonic == "call" and transfer.operands[0].imm == CALLEE + entry
+
+    def find_call(self, owner, pc):
+        matches = []
+        for b in self.vector(owner + 0x3E0):
+            for p in range(*self.get(b, "2Q"), 32):
+                opcode, _, location, _ = self.instruction(p)
+                if opcode == "CALL64pcrel32" and location == pc:
+                    matches.append(p)
+        row, = matches
+        return row
 
     def read_count(self):
         operands = self.instruction(self.call_instruction)[3]
@@ -237,6 +243,8 @@ class ModuleProfileProbe(ProfileLayoutProbe):
                     blocks.append(dict(block, code=[name for name, _ in rows if name != "NOOP"]))
                 assert state == dict(previous, blocks=blocks, offsets=offsets) and changed == int(bool(erased))
                 state["early_nop_removal"] = dict(changed_functions=changed, erased_offsets=erased)
+                if start == CALLER:
+                    self.call_instruction = self.find_call(owner, CALLER + call_at)
             else:
                 assert changed == 0
             assert state["quality_bits"] == 0x3F800000 and state["profile_flags"] == 1 and state["function_count"] == count

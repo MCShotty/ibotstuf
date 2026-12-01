@@ -8930,15 +8930,51 @@ branches. All 7,680 caller and 7,680 direct callee execution comparisons
 matched on the Linux x86-64 AVX host.
 [Hardware comparisons after early cleanup](../evidence/intel-1.0.10072.1125/host-early-cleanup-scalar-image.json)
 
+## Reconstruction 470 · A surviving direct call after splitting and HFSort
+
+Registering the hot join at callee offset six as a secondary entry
+made the inliner preserve the call to the primary entry. Both functions
+then went through the misprediction driver and retained their hot/cold
+splits. The caller had 9,999 backedges, below the dependency worker's
+admission threshold. Its hot block had 99,999 executions.
+
+HFSort gave the call edge weight 99,999 with a missing call annotation,
+an explicit zero or 17 sampled calls. The callee's entry count supplied
+the denominator. At 999,990 entries the probability was exactly 0.1.
+HFSort merged the pair, placed the caller first, and emitted a forward
+call with displacement +12. At 999,991 entries it kept the functions
+separate and placed the callee first. The call then used displacement
+−29 for the ten-byte caller prefix. With external entries fixed at
+999,990, adding 17 sampled calls changed the denominator to 1,000,007
+and also reversed the call.
+
+The call graph used the offset after early cleanup. Three NOPs and
+`mov r9,r9` each put the source call at byte 13. The NOPs disappeared
+and gave HFSort offset 10. The move survived and gave offset 13. Both
+split size measurements carried the call as an unresolved four-byte
+field. Final PE placement resolved it to the translated callee entry.
+The audit now finds the original call by its decoder address after NOP
+removal compacts the instruction vector. All 12 compacted sites preserved
+their original call annotations, including the missing and zero cases.
+[Measured calls, graph weights, placements and final PE displacements](../evidence/intel-1.0.10072.1125/split-direct-call-image.json)
+
+The 36 constructed images contained 18 forward and 18 backward calls.
+All 180 final transfers reached the expected blocks. Execution on the
+Linux x86-64 AVX host matched for 13,824 original/translated caller
+pairs and 13,824 independent callee pairs. Each translated caller
+entered the callee through its final relative call and returned through
+its counting loop.
+[Hardware comparisons through the surviving call](../evidence/intel-1.0.10072.1125/host-split-direct-call-image.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured
    original translation of a function with an absolute table. Check
    the writer's relocation state and output against the pinned replays.
-2. **Follow a surviving direct call across split functions.** Register
-   a secondary entry so the original inliner keeps the call. Pass its
-   weighted arc through HFSort, resolve the call after fragment placement
-   and compare execution through the callee reached by that call.
+2. **Recover the dependency decision across a surviving call.** Raise
+   the backedge count to the 10,000 admission threshold on the
+   checkpoint 470 graph. Follow the callee's register effects into the
+   caller's dependency score and check any rewrite through final placement.
    Verify Windows exception dispatch separately against the recorded
    instruction offsets when a Windows runtime is available.
    Resume the Windows LBR format comparison from the checkpoint 379 input

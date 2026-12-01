@@ -23,6 +23,7 @@ from .audit_intel_module_writer_layout import FRAGMENT_MODE
 from .audit_intel_module_writer_relocations import ModuleRelocationWriter, check_linked_bytes
 from .audit_intel_optimized_static_execution import BASES, source_image
 from .audit_intel_pass_dispatch import REFERENCE_SHA256, observe_instruction_ranges
+from .audit_intel_profiled_mispredict_regions import FINISHED
 from .audit_intel_profiled_region_conversion import AFTER_REGION, ProfiledConversionProbe
 from .audit_intel_secondary_entry_layout import REGISTERS, STACK, STOP
 from .audit_intel_static_exception_directory import IMAGE_STATE, StaticExceptionDirectoryProbe
@@ -47,7 +48,8 @@ FILE_ALIGNMENT, SECTION_ALIGNMENT = 0x200, TABLE - BASES[0]
 
 
 def finish_driver(probe, converted, *, start=AFTER_REGION):
-    vm, owner, blocks = probe.machine, probe.functions[CALLER], probe.owned
+    vm, owner, blocks = probe.machine, probe.region_owner, probe.owned
+    stats = probe.get(vm.reg_read(x86.UC_X86_REG_R14) + 0x20, "Q")[0] if start == FINISHED else probe.stats
     result_pointer, = probe.get(vm.reg_read(x86.UC_X86_REG_RSP) + 0x20, "Q")
     entered = []
     marked = []
@@ -57,14 +59,16 @@ def finish_driver(probe, converted, *, start=AFTER_REGION):
         if site == 0x36A143:
             marked.extend(i for i, block in enumerate(blocks) if probe.get(block + 0xC1, "B")[0])
 
-    for site in (0x36A137, 0x36A143, 0x36A152):
-        vm.hook_add(UC_HOOK_CODE, trace, begin=site, end=site)
+    hooks = [vm.hook_add(UC_HOOK_CODE, trace, begin=site, end=site) for site in (0x36A137, 0x36A143, 0x36A152)]
     map_ranges(vm, probe.image, RANGES.values(), UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
     vm.ctl_flush_tb()
     vm.emu_start(start, RETURN, count=1_000_000)
+    for hook in hooks:
+        vm.hook_del(hook)
     assert vm.reg_read(x86.UC_X86_REG_RIP) == RETURN and vm.reg_read(x86.UC_X86_REG_RSP) == probe.stack_pointer + 8
     assert vm.reg_read(x86.UC_X86_REG_RAX) == result_pointer and probe.get(result_pointer, "Q") == (0,)
-    probe.restore_state_services()
+    if getattr(probe, "state_hooks", ()):
+        probe.restore_state_services()
     selected, installed = converted["selected_for_rewrite"], converted["installed"]
     assert entered == ([0x36A137, 0x36A143, 0x36A152] if selected else [])
     survivors = [blocks.index(b) for b in probe.vector(owner + 0x3E0)]
@@ -74,9 +78,9 @@ def finish_driver(probe, converted, *, start=AFTER_REGION):
     assert marked == (survivors if selected else [])
     assert list(probe.vector(owner + 0x410)) == [blocks[i] for i in survivors]
     assert all(probe.get(blocks[i] + 0xC1, "B") == (0,) for i in retired)
-    assert probe.get(probe.stats, "2I") == (int(selected), int(selected))
+    assert probe.get(stats, "2I") == (int(selected), int(selected))
     return dict(reachability_scan=bool(entered), marked=marked, surviving=survivors, retired=retired,
-                region_and_function_counters=probe.get(probe.stats, "2I"))
+                region_and_function_counters=probe.get(stats, "2I"))
 
 
 def align_functions(probe):
