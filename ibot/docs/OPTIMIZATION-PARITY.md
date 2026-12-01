@@ -9024,15 +9024,43 @@ Four additional controls covered the 9,999-backedge threshold case and
 calls directly to the registered secondary entry.
 [Native graph, marker checks, baseline and trial paths, and selected edits](../evidence/intel-1.0.10072.1125/split-call-dependencies.json)
 
+## Reconstruction 473 · Executing the cross-function edit at three entries
+
+The original splitter retained both functions' hot/cold layouts in 24
+constructed PE images. Eight images carried the scalar rewrite through
+final placement, four in the caller and four in the callee. When Intel
+rewrote the caller, it emitted `vcvtsi2ss xmm1,xmm15,eax` followed by
+`vmovss xmm1,xmm2,xmm1`. Both split measurements, HFSort and the final
+writer placed the call at caller offset 21. The equivalent unedited
+caller used offset 17. Branch repair removed the two-byte jump that
+had supplied the block boundary during dependency analysis.
+
+At 100,000 caller-block executions and 1,000,000 total callee entries,
+HFSort merged the two functions. One additional callee entry separated
+them. All 120 final transfers reached their recorded targets. Resolving
+the registered secondary symbol after placement led to the first
+instruction of the translated callee join in every image.
+[Split measurements, linked instructions and all three PE entry offsets](../evidence/intel-1.0.10072.1125/split-call-dependency-image.json)
+
+On the Linux x86-64 AVX host, the original and translated code matched
+in 9,216 caller runs, 9,216 direct primary callee runs and 9,216 direct
+secondary callee runs. The comparisons covered three full vector
+registers, integer results, arithmetic flags, return stack depth and
+MXCSR under all four rounding modes. In a separate control, replacing
+just the lane restore with a four-byte NOP changed bits 32 through 127
+of YMM1 and YMM2 in all eight executions that reached it. The four
+direct callee executions that bypassed a caller-side edit matched.
+[Hardware comparisons and the lane-recovery control](../evidence/intel-1.0.10072.1125/host-split-call-dependency-image.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured
    original translation of a function with an absolute table. Check
    the writer's relocation state and output against the pinned replays.
-2. **Verify the cross-function rewrite through final placement.**
-   Follow the checkpoint 472 caller and callee edits through split
-   measurements and PE relocation. Compare execution from the caller
-   and both registered callee entry points.
+2. **Recover how the scorer chooses between equally long cycles.**
+   Determine the order in which the original resource table supplies
+   candidate cycles and check the score comparison when a simulated
+   rewrite leaves a second cycle of the same length.
    Verify Windows exception dispatch separately against the recorded
    instruction offsets when a Windows runtime is available.
    Resume the Windows LBR format comparison from the checkpoint 379 input

@@ -1,0 +1,67 @@
+{
+  "receipt_sha256": "cbecc3caa37d8ae2b8d4e19cf3d5eca16babb0d0cb9d6c2f3a8388e028956c01",
+  "platform": "Linux x86-64 AVX",
+  "pe_fixtures": 24,
+  "recovery_controls": {
+    "substituted_instruction": "VMOVSS replaced by a same-size NOP in one caller and one callee",
+    "detected_upper_lane_differences": 8,
+    "entries_bypassing_the_edit": 4,
+    "affected_bits": "bits 32 through 127 of YMM1 and YMM2"
+  },
+  "matched_entry_executions": 27648,
+  "caller": {
+    "matched_caller_executions": 9216,
+    "retained_split_comparisons": 9216,
+    "rolled_back_split_comparisons": 0,
+    "taken_source_condition": 4608,
+    "fallthrough_source_condition": 4608,
+    "supplied_trip_counts": [
+      1,
+      2,
+      7
+    ],
+    "total_requested_iterations_per_version": 30720,
+    "rounding_modes": 4,
+    "compared": [
+      "return value, four input registers and exhausted loop counter",
+      "return stack depth",
+      "six arithmetic flags",
+      "complete YMM1, YMM2 and YMM15",
+      "MXCSR"
+    ]
+  },
+  "callee": {
+    "matched_callee_executions": 9216,
+    "taken_source_condition": 4608,
+    "fallthrough_source_condition": 4608,
+    "preserved_loop_counter_inputs": [
+      1,
+      2,
+      7
+    ],
+    "rounding_modes": 4,
+    "compared": [
+      "return value, four input registers and unchanged R10",
+      "return stack depth",
+      "six incoming arithmetic flags",
+      "complete YMM1, YMM2 and YMM15",
+      "MXCSR"
+    ]
+  },
+  "secondary": {
+    "matched_secondary_executions": 9216,
+    "preserved_loop_counter_inputs": [
+      1,
+      2,
+      7
+    ],
+    "rounding_modes": 4,
+    "compared": [
+      "incoming accumulator, four input registers and unchanged R10",
+      "return stack depth",
+      "six incoming arithmetic flags",
+      "complete YMM1, YMM2 and YMM15",
+      "MXCSR"
+    ]
+  }
+}
