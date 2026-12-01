@@ -9603,14 +9603,40 @@ and eight in that table. Differences between the physical and observed
 counts are specific to the tested inputs and paths.
 [Per-site dispatches, observed indices and source checks](../evidence/intel-1.0.10072.1125/packaged-switch-execution.json)
 
+## Reconstruction 490 · Instruction-level admission of the packaged switches
+
+Intel's x86 analyzer declined **all 18 absolute jump sites** in the
+packaged fill and copy routines at both source image bases. Their `LEA`
+loads the table address into R10 or R11, and their `JMP` reads a pointer
+at that register plus an index times eight. The analyzer extracted the
+base and index from the jump, compared the base register with RIP,
+and returned kind zero. Its caller received a null memory-instruction
+pointer and took the zero-result exit in all 36 replays.
+
+Each preceding instruction was decoded at its actual location. The
+source `LEA` and `JMP` re-encoded byte for byte. For this form the
+intervening records were opaque. Read hooks confirmed that the analyzer
+consulted zero preceding instruction records or operands. This explains
+how the table reader in checkpoint 488 can recognize the pointers while
+the instruction analyzer declines the jumps that use them.
+
+The four relative switches from checkpoint 487 provided controls. All
+eight replays read the preceding add, load and address definition in
+reverse order, returned kind three, and passed the caller's first check.
+All four instructions in each control re-encoded to the original bytes.
+These results establish the first instruction-level decision. The
+caller's handling of a zero result and the separate resolution of a
+reference to the table address are the next parts of this path.
+[Per-jump decoded registers, predecessor reads and native caller decisions](../evidence/intel-1.0.10072.1125/packaged-switch-discovery.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.
    The packaged memory routines supply real absolute-switch inputs.
-   Trace their register-based table addressing through the instruction
-   decoder and registration path before comparing writer output.
+   Trace how the containing function records a declined jump and how
+   the separate data-reference path handles its table address.
 2. **Trace automatic vectorizer admission.** Follow the selected caller
    and its generated helper through the full pass with Intel's arithmetic
    defaults. The generated helper's counter propagation has been traced
