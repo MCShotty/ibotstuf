@@ -73,6 +73,13 @@ def lift_instruction(decoded, registers):
         assert all(0 <= reg < 16 for _, reg, _ in operands)
         names = (f"XMM{reg}" if tag == 4 else REG32[reg].upper() for tag, reg, _ in operands)
         return Row("VCVTSI2SSrr" if is_convert else "VMULSSrr", address, tuple((REGISTER, registers[n]) for n in names))
+    if opcode == 1081:
+        assert kind == 0 and size in (4, 5) and target is None
+        (dest_tag, dest, width), (source_tag, source, source_width) = operands
+        assert (dest_tag, source_tag, source_width) == (2, 4, 32) and width in (32, 64)
+        assert 0 <= dest < 16 and 0 <= source < 16
+        name, registers_by_number = ("VCVTTSS2SIrr", REG32) if width == 32 else ("VCVTTSS2SI64rr", REG64)
+        return Row(name, address, ((REGISTER, registers[registers_by_number[dest].upper()]), (REGISTER, registers[f"XMM{source}"])))
     assert target is not None and len(operands) == 1
     (tag, displacement, _), = operands
     assert tag == 1 and target == address + size + displacement

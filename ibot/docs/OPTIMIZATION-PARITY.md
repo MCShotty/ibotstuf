@@ -9087,15 +9087,50 @@ distinct keys. The earlier whole-region scoring replay now supplies
 the independently predicted order to the reference scorer.
 [Resource table reconstruction](../reference/dependency_resource_order.py) · [Portable regression checks](../tests/test_dependency_resources.py)
 
+## Reconstruction 475 · Which scalar edit wins when several conversions qualify
+
+Intel scans the instructions on the original longest cycle. For a
+conversion, it finds the instruction that last wrote the register
+supplying the upper lanes. A trial requires that writer to belong to
+the selected cycle. The trial removes only this conversion's read of
+that register. A successful recovery returns immediately and the
+dispatcher advances to the next region. A rejected trial advances to
+the next instruction on the original cycle.
+
+Across eight loops with two independent editable cycles, Intel always
+rewrote the conversion using XMM3 and left the XMM2 conversion alone.
+Reversing either the caller's conversions or the callee's multiplies
+preserved that choice. Connecting the same operations into one
+four-instruction cycle changed the chosen conversion and reduced the
+trial score to zero. Adding a separate two-instruction cycle left a trial
+score of two. At the explicit minimum-reduction setting of 100, Intel
+tried both conversions on the four-instruction cycle, rejected both
+trials and left all three conversions in their original form.
+
+In two other loops, the callee conversion participated in the winning
+cycle through its integer input. Its upper lanes came from a multiply
+outside the cycle. Intel skipped this conversion, reached a caller
+conversion whose merge writer was on the cycle and rewrote the caller.
+The portable model starts from the reaching definitions, decoded register
+reads and block order. It reproduced the collected reads, every baseline
+and trial path and iteration count, and all 22 edits in 30 loops. Ten
+restores moved past one or two independent conversions.
+[Scalar selection and recovery model](../reference/scalar_dependency_rewrite.py) · [Native paths, merge writers, edge cuts and emitted instructions](../evidence/intel-1.0.10072.1125/scalar-candidate-selection.json)
+
+The shared decoder adapter now carries the source register of
+`VCVTTSS2SI` into the optimizer. All 512 VEX register encodings across
+32-bit and 64-bit integer destinations round-tripped through Intel's
+encoder, decoder, operand adapter and encoder again. Capstone confirmed
+the source and destination of each encoding.
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured
    original translation of a function with an absolute table. Check
    the writer's relocation state and output against the pinned replays.
-2. **Trace loops with multiple editable cycles.** Check which conversion
-   the original worker rewrites first and whether it revisits the other
-   candidate after recovery. Compare its choices with the reconstructed
-   resource order and final instruction stream.
+2. **Trace several hot loops in one function.** Follow the full dispatcher
+   across sibling regions, check its rewrite count and place the
+   resulting code through the image writer.
    Verify Windows exception dispatch separately against the recorded
    instruction offsets when a Windows runtime is available.
    Resume the Windows LBR format comparison from the checkpoint 379 input

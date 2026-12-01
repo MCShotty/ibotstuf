@@ -1,0 +1,3914 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "classify_candidate_and_resolve_reaching_merge_writer": {
+      "start_rva": 3591744,
+      "end_rva": 3592077,
+      "sha256": "181cea404024e06d98ad1efcdca44a2ea110d9d1810640052e92e9d15c8ef990",
+      "instructions": 85
+    },
+    "test_writer_in_baseline_path": {
+      "start_rva": 3592077,
+      "end_rva": 3592153,
+      "sha256": "53090971827ac1d625b505369a87f18375efd1a04b009df2517fb2756b01a47b",
+      "instructions": 17
+    },
+    "cut_only_the_selected_register_read": {
+      "start_rva": 3592226,
+      "end_rva": 3592288,
+      "sha256": "4fbb3298e413e284388cbe9b517a535735fd58e32554c811357ae39e91c3b237",
+      "instructions": 13
+    },
+    "copy_trial_choose_recovery_and_advance_candidate": {
+      "start_rva": 3592288,
+      "end_rva": 3592448,
+      "sha256": "8c0ddbd0099b8b46127ad92296369469b15c158c4f702ba9f994a358943c5565",
+      "instructions": 34
+    },
+    "count_rewritten_regions": {
+      "start_rva": 3582658,
+      "end_rva": 3582686,
+      "sha256": "4a31f5631a680cb4282050a873f62b481b0459d0ef9eb86063f89285336c3a8e",
+      "instructions": 6
+    },
+    "advance_to_next_owned_region": {
+      "start_rva": 3582984,
+      "end_rva": 3583048,
+      "sha256": "02cc16207cdb9773750035a84e92672b57bcf8ebaf7a284d5710312784bdb56e",
+      "instructions": 15
+    }
+  },
+  "decoded_truncations": {
+    "gpr32": 256,
+    "gpr64": 256,
+    "encodings_sha256": "9b65d57483fe0b1d0d08136c0d6d635c383681d3a8833190e6b170be82a8cb32"
+  },
+  "totals": {
+    "loops": 30,
+    "rewrites": 22,
+    "delayed": 10,
+    "trials": 30,
+    "rejected_merge_writers": 6,
+    "multiple_trials": 4,
+    "instructions_after_recovery": 154
+  },
+  "cases": [
+    {
+      "shape": "independent",
+      "condition": 4,
+      "reverse_caller": false,
+      "reverse_callee": false,
+      "min_chain_reduction": 15,
+      "collection_steps": 21,
+      "scores": [
+        {
+          "complete": true,
+          "iterations": 4,
+          "path": [
+            [
+              "callee",
+              6,
+              10,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              14,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        },
+        {
+          "complete": true,
+          "iterations": 2,
+          "path": [
+            [
+              "callee",
+              6,
+              6,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              10,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        }
+      ],
+      "merge_writers": [
+        {
+          "reader": [
+            "caller",
+            0,
+            14,
+            "VCVTSI2SSrr"
+          ],
+          "writer": [
+            "callee",
+            6,
+            10,
+            "VMULSSrr"
+          ],
+          "on_baseline": true
+        }
+      ],
+      "cuts": [
+        [
+          [
+            "caller",
+            0,
+            14,
+            "VCVTSI2SSrr"
+          ],
+          "ZMM3"
+        ]
+      ],
+      "comparisons": [
+        {
+          "baseline": 2,
+          "trial": 2,
+          "bound": 170
+        }
+      ],
+      "selected_edit": {
+        "selected": [
+          "caller",
+          0,
+          14,
+          "VCVTSI2SSrr"
+        ],
+        "delayed_over": [],
+        "restore": "VMOVSSrr"
+      },
+      "final_scalars": [
+        [
+          "callee",
+          "vmulss",
+          "xmm2, xmm1, xmm1",
+          "c5f259d1"
+        ],
+        [
+          "callee",
+          "vmulss",
+          "xmm3, xmm4, xmm4",
+          "c5da59dc"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm1, xmm2, eax",
+          "c5ea2ac8"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm4, xmm15, edx",
+          "c5822ae2"
+        ],
+        [
+          "caller",
+          "vmovss",
+          "xmm4, xmm3, xmm4",
+          "c5e210e4"
+        ]
+      ],
+      "optimized_regions": 1
+    },
+    {
+      "shape": "independent",
+      "condition": 4,
+      "reverse_caller": false,
+      "reverse_callee": true,
+      "min_chain_reduction": 15,
+      "collection_steps": 21,
+      "scores": [
+        {
+          "complete": true,
+          "iterations": 4,
+          "path": [
+            [
+              "callee",
+              6,
+              6,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              14,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        },
+        {
+          "complete": true,
+          "iterations": 2,
+          "path": [
+            [
+              "callee",
+              6,
+              10,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              10,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        }
+      ],
+      "merge_writers": [
+        {
+          "reader": [
+            "caller",
+            0,
+            14,
+            "VCVTSI2SSrr"
+          ],
+          "writer": [
+            "callee",
+            6,
+            6,
+            "VMULSSrr"
+          ],
+          "on_baseline": true
+        }
+      ],
+      "cuts": [
+        [
+          [
+            "caller",
+            0,
+            14,
+            "VCVTSI2SSrr"
+          ],
+          "ZMM3"
+        ]
+      ],
+      "comparisons": [
+        {
+          "baseline": 2,
+          "trial": 2,
+          "bound": 170
+        }
+      ],
+      "selected_edit": {
+        "selected": [
+          "caller",
+          0,
+          14,
+          "VCVTSI2SSrr"
+        ],
+        "delayed_over": [],
+        "restore": "VMOVSSrr"
+      },
+      "final_scalars": [
+        [
+          "callee",
+          "vmulss",
+          "xmm3, xmm4, xmm4",
+          "c5da59dc"
+        ],
+        [
+          "callee",
+          "vmulss",
+          "xmm2, xmm1, xmm1",
+          "c5f259d1"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm1, xmm2, eax",
+          "c5ea2ac8"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm4, xmm15, edx",
+          "c5822ae2"
+        ],
+        [
+          "caller",
+          "vmovss",
+          "xmm4, xmm3, xmm4",
+          "c5e210e4"
+        ]
+      ],
+      "optimized_regions": 1
+    },
+    {
+      "shape": "independent",
+      "condition": 4,
+      "reverse_caller": true,
+      "reverse_callee": false,
+      "min_chain_reduction": 15,
+      "collection_steps": 21,
+      "scores": [
+        {
+          "complete": true,
+          "iterations": 4,
+          "path": [
+            [
+              "callee",
+              6,
+              10,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              10,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        },
+        {
+          "complete": true,
+          "iterations": 2,
+          "path": [
+            [
+              "callee",
+              6,
+              6,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              14,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        }
+      ],
+      "merge_writers": [
+        {
+          "reader": [
+            "caller",
+            0,
+            10,
+            "VCVTSI2SSrr"
+          ],
+          "writer": [
+            "callee",
+            6,
+            10,
+            "VMULSSrr"
+          ],
+          "on_baseline": true
+        }
+      ],
+      "cuts": [
+        [
+          [
+            "caller",
+            0,
+            10,
+            "VCVTSI2SSrr"
+          ],
+          "ZMM3"
+        ]
+      ],
+      "comparisons": [
+        {
+          "baseline": 2,
+          "trial": 2,
+          "bound": 170
+        }
+      ],
+      "selected_edit": {
+        "selected": [
+          "caller",
+          0,
+          10,
+          "VCVTSI2SSrr"
+        ],
+        "delayed_over": [
+          "VCVTSI2SSrr"
+        ],
+        "restore": "VMOVSSrr"
+      },
+      "final_scalars": [
+        [
+          "callee",
+          "vmulss",
+          "xmm2, xmm1, xmm1",
+          "c5f259d1"
+        ],
+        [
+          "callee",
+          "vmulss",
+          "xmm3, xmm4, xmm4",
+          "c5da59dc"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm4, xmm15, edx",
+          "c5822ae2"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm1, xmm2, eax",
+          "c5ea2ac8"
+        ],
+        [
+          "caller",
+          "vmovss",
+          "xmm4, xmm3, xmm4",
+          "c5e210e4"
+        ]
+      ],
+      "optimized_regions": 1
+    },
+    {
+      "shape": "independent",
+      "condition": 4,
+      "reverse_caller": true,
+      "reverse_callee": true,
+      "min_chain_reduction": 15,
+      "collection_steps": 21,
+      "scores": [
+        {
+          "complete": true,
+          "iterations": 4,
+          "path": [
+            [
+              "callee",
+              6,
+              6,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              10,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        },
+        {
+          "complete": true,
+          "iterations": 2,
+          "path": [
+            [
+              "callee",
+              6,
+              10,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              14,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        }
+      ],
+      "merge_writers": [
+        {
+          "reader": [
+            "caller",
+            0,
+            10,
+            "VCVTSI2SSrr"
+          ],
+          "writer": [
+            "callee",
+            6,
+            6,
+            "VMULSSrr"
+          ],
+          "on_baseline": true
+        }
+      ],
+      "cuts": [
+        [
+          [
+            "caller",
+            0,
+            10,
+            "VCVTSI2SSrr"
+          ],
+          "ZMM3"
+        ]
+      ],
+      "comparisons": [
+        {
+          "baseline": 2,
+          "trial": 2,
+          "bound": 170
+        }
+      ],
+      "selected_edit": {
+        "selected": [
+          "caller",
+          0,
+          10,
+          "VCVTSI2SSrr"
+        ],
+        "delayed_over": [
+          "VCVTSI2SSrr"
+        ],
+        "restore": "VMOVSSrr"
+      },
+      "final_scalars": [
+        [
+          "callee",
+          "vmulss",
+          "xmm3, xmm4, xmm4",
+          "c5da59dc"
+        ],
+        [
+          "callee",
+          "vmulss",
+          "xmm2, xmm1, xmm1",
+          "c5f259d1"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm4, xmm15, edx",
+          "c5822ae2"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm1, xmm2, eax",
+          "c5ea2ac8"
+        ],
+        [
+          "caller",
+          "vmovss",
+          "xmm4, xmm3, xmm4",
+          "c5e210e4"
+        ]
+      ],
+      "optimized_regions": 1
+    },
+    {
+      "shape": "independent",
+      "condition": 5,
+      "reverse_caller": false,
+      "reverse_callee": false,
+      "min_chain_reduction": 15,
+      "collection_steps": 21,
+      "scores": [
+        {
+          "complete": true,
+          "iterations": 4,
+          "path": [
+            [
+              "callee",
+              6,
+              10,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              14,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        },
+        {
+          "complete": true,
+          "iterations": 2,
+          "path": [
+            [
+              "callee",
+              6,
+              6,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              10,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        }
+      ],
+      "merge_writers": [
+        {
+          "reader": [
+            "caller",
+            0,
+            14,
+            "VCVTSI2SSrr"
+          ],
+          "writer": [
+            "callee",
+            6,
+            10,
+            "VMULSSrr"
+          ],
+          "on_baseline": true
+        }
+      ],
+      "cuts": [
+        [
+          [
+            "caller",
+            0,
+            14,
+            "VCVTSI2SSrr"
+          ],
+          "ZMM3"
+        ]
+      ],
+      "comparisons": [
+        {
+          "baseline": 2,
+          "trial": 2,
+          "bound": 170
+        }
+      ],
+      "selected_edit": {
+        "selected": [
+          "caller",
+          0,
+          14,
+          "VCVTSI2SSrr"
+        ],
+        "delayed_over": [],
+        "restore": "VMOVSSrr"
+      },
+      "final_scalars": [
+        [
+          "callee",
+          "vmulss",
+          "xmm2, xmm1, xmm1",
+          "c5f259d1"
+        ],
+        [
+          "callee",
+          "vmulss",
+          "xmm3, xmm4, xmm4",
+          "c5da59dc"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm1, xmm2, eax",
+          "c5ea2ac8"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm4, xmm15, edx",
+          "c5822ae2"
+        ],
+        [
+          "caller",
+          "vmovss",
+          "xmm4, xmm3, xmm4",
+          "c5e210e4"
+        ]
+      ],
+      "optimized_regions": 1
+    },
+    {
+      "shape": "independent",
+      "condition": 5,
+      "reverse_caller": false,
+      "reverse_callee": true,
+      "min_chain_reduction": 15,
+      "collection_steps": 21,
+      "scores": [
+        {
+          "complete": true,
+          "iterations": 4,
+          "path": [
+            [
+              "callee",
+              6,
+              6,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              14,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        },
+        {
+          "complete": true,
+          "iterations": 2,
+          "path": [
+            [
+              "callee",
+              6,
+              10,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              10,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        }
+      ],
+      "merge_writers": [
+        {
+          "reader": [
+            "caller",
+            0,
+            14,
+            "VCVTSI2SSrr"
+          ],
+          "writer": [
+            "callee",
+            6,
+            6,
+            "VMULSSrr"
+          ],
+          "on_baseline": true
+        }
+      ],
+      "cuts": [
+        [
+          [
+            "caller",
+            0,
+            14,
+            "VCVTSI2SSrr"
+          ],
+          "ZMM3"
+        ]
+      ],
+      "comparisons": [
+        {
+          "baseline": 2,
+          "trial": 2,
+          "bound": 170
+        }
+      ],
+      "selected_edit": {
+        "selected": [
+          "caller",
+          0,
+          14,
+          "VCVTSI2SSrr"
+        ],
+        "delayed_over": [],
+        "restore": "VMOVSSrr"
+      },
+      "final_scalars": [
+        [
+          "callee",
+          "vmulss",
+          "xmm3, xmm4, xmm4",
+          "c5da59dc"
+        ],
+        [
+          "callee",
+          "vmulss",
+          "xmm2, xmm1, xmm1",
+          "c5f259d1"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm1, xmm2, eax",
+          "c5ea2ac8"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm4, xmm15, edx",
+          "c5822ae2"
+        ],
+        [
+          "caller",
+          "vmovss",
+          "xmm4, xmm3, xmm4",
+          "c5e210e4"
+        ]
+      ],
+      "optimized_regions": 1
+    },
+    {
+      "shape": "independent",
+      "condition": 5,
+      "reverse_caller": true,
+      "reverse_callee": false,
+      "min_chain_reduction": 15,
+      "collection_steps": 21,
+      "scores": [
+        {
+          "complete": true,
+          "iterations": 4,
+          "path": [
+            [
+              "callee",
+              6,
+              10,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              10,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        },
+        {
+          "complete": true,
+          "iterations": 2,
+          "path": [
+            [
+              "callee",
+              6,
+              6,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              14,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        }
+      ],
+      "merge_writers": [
+        {
+          "reader": [
+            "caller",
+            0,
+            10,
+            "VCVTSI2SSrr"
+          ],
+          "writer": [
+            "callee",
+            6,
+            10,
+            "VMULSSrr"
+          ],
+          "on_baseline": true
+        }
+      ],
+      "cuts": [
+        [
+          [
+            "caller",
+            0,
+            10,
+            "VCVTSI2SSrr"
+          ],
+          "ZMM3"
+        ]
+      ],
+      "comparisons": [
+        {
+          "baseline": 2,
+          "trial": 2,
+          "bound": 170
+        }
+      ],
+      "selected_edit": {
+        "selected": [
+          "caller",
+          0,
+          10,
+          "VCVTSI2SSrr"
+        ],
+        "delayed_over": [
+          "VCVTSI2SSrr"
+        ],
+        "restore": "VMOVSSrr"
+      },
+      "final_scalars": [
+        [
+          "callee",
+          "vmulss",
+          "xmm2, xmm1, xmm1",
+          "c5f259d1"
+        ],
+        [
+          "callee",
+          "vmulss",
+          "xmm3, xmm4, xmm4",
+          "c5da59dc"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm4, xmm15, edx",
+          "c5822ae2"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm1, xmm2, eax",
+          "c5ea2ac8"
+        ],
+        [
+          "caller",
+          "vmovss",
+          "xmm4, xmm3, xmm4",
+          "c5e210e4"
+        ]
+      ],
+      "optimized_regions": 1
+    },
+    {
+      "shape": "independent",
+      "condition": 5,
+      "reverse_caller": true,
+      "reverse_callee": true,
+      "min_chain_reduction": 15,
+      "collection_steps": 21,
+      "scores": [
+        {
+          "complete": true,
+          "iterations": 4,
+          "path": [
+            [
+              "callee",
+              6,
+              6,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              10,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        },
+        {
+          "complete": true,
+          "iterations": 2,
+          "path": [
+            [
+              "callee",
+              6,
+              10,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              14,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        }
+      ],
+      "merge_writers": [
+        {
+          "reader": [
+            "caller",
+            0,
+            10,
+            "VCVTSI2SSrr"
+          ],
+          "writer": [
+            "callee",
+            6,
+            6,
+            "VMULSSrr"
+          ],
+          "on_baseline": true
+        }
+      ],
+      "cuts": [
+        [
+          [
+            "caller",
+            0,
+            10,
+            "VCVTSI2SSrr"
+          ],
+          "ZMM3"
+        ]
+      ],
+      "comparisons": [
+        {
+          "baseline": 2,
+          "trial": 2,
+          "bound": 170
+        }
+      ],
+      "selected_edit": {
+        "selected": [
+          "caller",
+          0,
+          10,
+          "VCVTSI2SSrr"
+        ],
+        "delayed_over": [
+          "VCVTSI2SSrr"
+        ],
+        "restore": "VMOVSSrr"
+      },
+      "final_scalars": [
+        [
+          "callee",
+          "vmulss",
+          "xmm3, xmm4, xmm4",
+          "c5da59dc"
+        ],
+        [
+          "callee",
+          "vmulss",
+          "xmm2, xmm1, xmm1",
+          "c5f259d1"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm4, xmm15, edx",
+          "c5822ae2"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm1, xmm2, eax",
+          "c5ea2ac8"
+        ],
+        [
+          "caller",
+          "vmovss",
+          "xmm4, xmm3, xmm4",
+          "c5e210e4"
+        ]
+      ],
+      "optimized_regions": 1
+    },
+    {
+      "shape": "ring",
+      "condition": 4,
+      "reverse_caller": false,
+      "reverse_callee": false,
+      "min_chain_reduction": 15,
+      "collection_steps": 21,
+      "scores": [
+        {
+          "complete": true,
+          "iterations": 8,
+          "path": [
+            [
+              "callee",
+              6,
+              10,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              10,
+              "VCVTSI2SSrr"
+            ],
+            [
+              "callee",
+              6,
+              6,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              14,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        },
+        {
+          "complete": true,
+          "iterations": 0,
+          "path": []
+        }
+      ],
+      "merge_writers": [
+        {
+          "reader": [
+            "caller",
+            0,
+            10,
+            "VCVTSI2SSrr"
+          ],
+          "writer": [
+            "callee",
+            6,
+            6,
+            "VMULSSrr"
+          ],
+          "on_baseline": true
+        }
+      ],
+      "cuts": [
+        [
+          [
+            "caller",
+            0,
+            10,
+            "VCVTSI2SSrr"
+          ],
+          "ZMM2"
+        ]
+      ],
+      "comparisons": [
+        {
+          "baseline": 4,
+          "trial": 0,
+          "bound": 340
+        }
+      ],
+      "selected_edit": {
+        "selected": [
+          "caller",
+          0,
+          10,
+          "VCVTSI2SSrr"
+        ],
+        "delayed_over": [
+          "VCVTSI2SSrr"
+        ],
+        "restore": "VMOVSSrr"
+      },
+      "final_scalars": [
+        [
+          "callee",
+          "vmulss",
+          "xmm2, xmm4, xmm4",
+          "c5da59d4"
+        ],
+        [
+          "callee",
+          "vmulss",
+          "xmm3, xmm1, xmm1",
+          "c5f259d9"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm1, xmm15, eax",
+          "c5822ac8"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm4, xmm3, edx",
+          "c5e22ae2"
+        ],
+        [
+          "caller",
+          "vmovss",
+          "xmm1, xmm2, xmm1",
+          "c5ea10c9"
+        ]
+      ],
+      "optimized_regions": 1
+    },
+    {
+      "shape": "ring",
+      "condition": 4,
+      "reverse_caller": false,
+      "reverse_callee": true,
+      "min_chain_reduction": 15,
+      "collection_steps": 21,
+      "scores": [
+        {
+          "complete": true,
+          "iterations": 8,
+          "path": [
+            [
+              "callee",
+              6,
+              6,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              10,
+              "VCVTSI2SSrr"
+            ],
+            [
+              "callee",
+              6,
+              10,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              14,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        },
+        {
+          "complete": true,
+          "iterations": 0,
+          "path": []
+        }
+      ],
+      "merge_writers": [
+        {
+          "reader": [
+            "caller",
+            0,
+            10,
+            "VCVTSI2SSrr"
+          ],
+          "writer": [
+            "callee",
+            6,
+            10,
+            "VMULSSrr"
+          ],
+          "on_baseline": true
+        }
+      ],
+      "cuts": [
+        [
+          [
+            "caller",
+            0,
+            10,
+            "VCVTSI2SSrr"
+          ],
+          "ZMM2"
+        ]
+      ],
+      "comparisons": [
+        {
+          "baseline": 4,
+          "trial": 0,
+          "bound": 340
+        }
+      ],
+      "selected_edit": {
+        "selected": [
+          "caller",
+          0,
+          10,
+          "VCVTSI2SSrr"
+        ],
+        "delayed_over": [
+          "VCVTSI2SSrr"
+        ],
+        "restore": "VMOVSSrr"
+      },
+      "final_scalars": [
+        [
+          "callee",
+          "vmulss",
+          "xmm3, xmm1, xmm1",
+          "c5f259d9"
+        ],
+        [
+          "callee",
+          "vmulss",
+          "xmm2, xmm4, xmm4",
+          "c5da59d4"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm1, xmm15, eax",
+          "c5822ac8"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm4, xmm3, edx",
+          "c5e22ae2"
+        ],
+        [
+          "caller",
+          "vmovss",
+          "xmm1, xmm2, xmm1",
+          "c5ea10c9"
+        ]
+      ],
+      "optimized_regions": 1
+    },
+    {
+      "shape": "ring",
+      "condition": 4,
+      "reverse_caller": true,
+      "reverse_callee": false,
+      "min_chain_reduction": 15,
+      "collection_steps": 21,
+      "scores": [
+        {
+          "complete": true,
+          "iterations": 8,
+          "path": [
+            [
+              "callee",
+              6,
+              10,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              14,
+              "VCVTSI2SSrr"
+            ],
+            [
+              "callee",
+              6,
+              6,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              10,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        },
+        {
+          "complete": true,
+          "iterations": 0,
+          "path": []
+        }
+      ],
+      "merge_writers": [
+        {
+          "reader": [
+            "caller",
+            0,
+            14,
+            "VCVTSI2SSrr"
+          ],
+          "writer": [
+            "callee",
+            6,
+            6,
+            "VMULSSrr"
+          ],
+          "on_baseline": true
+        }
+      ],
+      "cuts": [
+        [
+          [
+            "caller",
+            0,
+            14,
+            "VCVTSI2SSrr"
+          ],
+          "ZMM2"
+        ]
+      ],
+      "comparisons": [
+        {
+          "baseline": 4,
+          "trial": 0,
+          "bound": 340
+        }
+      ],
+      "selected_edit": {
+        "selected": [
+          "caller",
+          0,
+          14,
+          "VCVTSI2SSrr"
+        ],
+        "delayed_over": [],
+        "restore": "VMOVSSrr"
+      },
+      "final_scalars": [
+        [
+          "callee",
+          "vmulss",
+          "xmm2, xmm4, xmm4",
+          "c5da59d4"
+        ],
+        [
+          "callee",
+          "vmulss",
+          "xmm3, xmm1, xmm1",
+          "c5f259d9"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm4, xmm3, edx",
+          "c5e22ae2"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm1, xmm15, eax",
+          "c5822ac8"
+        ],
+        [
+          "caller",
+          "vmovss",
+          "xmm1, xmm2, xmm1",
+          "c5ea10c9"
+        ]
+      ],
+      "optimized_regions": 1
+    },
+    {
+      "shape": "ring",
+      "condition": 4,
+      "reverse_caller": true,
+      "reverse_callee": true,
+      "min_chain_reduction": 15,
+      "collection_steps": 21,
+      "scores": [
+        {
+          "complete": true,
+          "iterations": 8,
+          "path": [
+            [
+              "callee",
+              6,
+              6,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              14,
+              "VCVTSI2SSrr"
+            ],
+            [
+              "callee",
+              6,
+              10,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              10,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        },
+        {
+          "complete": true,
+          "iterations": 0,
+          "path": []
+        }
+      ],
+      "merge_writers": [
+        {
+          "reader": [
+            "caller",
+            0,
+            14,
+            "VCVTSI2SSrr"
+          ],
+          "writer": [
+            "callee",
+            6,
+            10,
+            "VMULSSrr"
+          ],
+          "on_baseline": true
+        }
+      ],
+      "cuts": [
+        [
+          [
+            "caller",
+            0,
+            14,
+            "VCVTSI2SSrr"
+          ],
+          "ZMM2"
+        ]
+      ],
+      "comparisons": [
+        {
+          "baseline": 4,
+          "trial": 0,
+          "bound": 340
+        }
+      ],
+      "selected_edit": {
+        "selected": [
+          "caller",
+          0,
+          14,
+          "VCVTSI2SSrr"
+        ],
+        "delayed_over": [],
+        "restore": "VMOVSSrr"
+      },
+      "final_scalars": [
+        [
+          "callee",
+          "vmulss",
+          "xmm3, xmm1, xmm1",
+          "c5f259d9"
+        ],
+        [
+          "callee",
+          "vmulss",
+          "xmm2, xmm4, xmm4",
+          "c5da59d4"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm4, xmm3, edx",
+          "c5e22ae2"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm1, xmm15, eax",
+          "c5822ac8"
+        ],
+        [
+          "caller",
+          "vmovss",
+          "xmm1, xmm2, xmm1",
+          "c5ea10c9"
+        ]
+      ],
+      "optimized_regions": 1
+    },
+    {
+      "shape": "ring",
+      "condition": 5,
+      "reverse_caller": false,
+      "reverse_callee": false,
+      "min_chain_reduction": 15,
+      "collection_steps": 21,
+      "scores": [
+        {
+          "complete": true,
+          "iterations": 8,
+          "path": [
+            [
+              "callee",
+              6,
+              10,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              10,
+              "VCVTSI2SSrr"
+            ],
+            [
+              "callee",
+              6,
+              6,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              14,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        },
+        {
+          "complete": true,
+          "iterations": 0,
+          "path": []
+        }
+      ],
+      "merge_writers": [
+        {
+          "reader": [
+            "caller",
+            0,
+            10,
+            "VCVTSI2SSrr"
+          ],
+          "writer": [
+            "callee",
+            6,
+            6,
+            "VMULSSrr"
+          ],
+          "on_baseline": true
+        }
+      ],
+      "cuts": [
+        [
+          [
+            "caller",
+            0,
+            10,
+            "VCVTSI2SSrr"
+          ],
+          "ZMM2"
+        ]
+      ],
+      "comparisons": [
+        {
+          "baseline": 4,
+          "trial": 0,
+          "bound": 340
+        }
+      ],
+      "selected_edit": {
+        "selected": [
+          "caller",
+          0,
+          10,
+          "VCVTSI2SSrr"
+        ],
+        "delayed_over": [
+          "VCVTSI2SSrr"
+        ],
+        "restore": "VMOVSSrr"
+      },
+      "final_scalars": [
+        [
+          "callee",
+          "vmulss",
+          "xmm2, xmm4, xmm4",
+          "c5da59d4"
+        ],
+        [
+          "callee",
+          "vmulss",
+          "xmm3, xmm1, xmm1",
+          "c5f259d9"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm1, xmm15, eax",
+          "c5822ac8"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm4, xmm3, edx",
+          "c5e22ae2"
+        ],
+        [
+          "caller",
+          "vmovss",
+          "xmm1, xmm2, xmm1",
+          "c5ea10c9"
+        ]
+      ],
+      "optimized_regions": 1
+    },
+    {
+      "shape": "ring",
+      "condition": 5,
+      "reverse_caller": false,
+      "reverse_callee": true,
+      "min_chain_reduction": 15,
+      "collection_steps": 21,
+      "scores": [
+        {
+          "complete": true,
+          "iterations": 8,
+          "path": [
+            [
+              "callee",
+              6,
+              6,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              10,
+              "VCVTSI2SSrr"
+            ],
+            [
+              "callee",
+              6,
+              10,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              14,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        },
+        {
+          "complete": true,
+          "iterations": 0,
+          "path": []
+        }
+      ],
+      "merge_writers": [
+        {
+          "reader": [
+            "caller",
+            0,
+            10,
+            "VCVTSI2SSrr"
+          ],
+          "writer": [
+            "callee",
+            6,
+            10,
+            "VMULSSrr"
+          ],
+          "on_baseline": true
+        }
+      ],
+      "cuts": [
+        [
+          [
+            "caller",
+            0,
+            10,
+            "VCVTSI2SSrr"
+          ],
+          "ZMM2"
+        ]
+      ],
+      "comparisons": [
+        {
+          "baseline": 4,
+          "trial": 0,
+          "bound": 340
+        }
+      ],
+      "selected_edit": {
+        "selected": [
+          "caller",
+          0,
+          10,
+          "VCVTSI2SSrr"
+        ],
+        "delayed_over": [
+          "VCVTSI2SSrr"
+        ],
+        "restore": "VMOVSSrr"
+      },
+      "final_scalars": [
+        [
+          "callee",
+          "vmulss",
+          "xmm3, xmm1, xmm1",
+          "c5f259d9"
+        ],
+        [
+          "callee",
+          "vmulss",
+          "xmm2, xmm4, xmm4",
+          "c5da59d4"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm1, xmm15, eax",
+          "c5822ac8"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm4, xmm3, edx",
+          "c5e22ae2"
+        ],
+        [
+          "caller",
+          "vmovss",
+          "xmm1, xmm2, xmm1",
+          "c5ea10c9"
+        ]
+      ],
+      "optimized_regions": 1
+    },
+    {
+      "shape": "ring",
+      "condition": 5,
+      "reverse_caller": true,
+      "reverse_callee": false,
+      "min_chain_reduction": 15,
+      "collection_steps": 21,
+      "scores": [
+        {
+          "complete": true,
+          "iterations": 8,
+          "path": [
+            [
+              "callee",
+              6,
+              10,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              14,
+              "VCVTSI2SSrr"
+            ],
+            [
+              "callee",
+              6,
+              6,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              10,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        },
+        {
+          "complete": true,
+          "iterations": 0,
+          "path": []
+        }
+      ],
+      "merge_writers": [
+        {
+          "reader": [
+            "caller",
+            0,
+            14,
+            "VCVTSI2SSrr"
+          ],
+          "writer": [
+            "callee",
+            6,
+            6,
+            "VMULSSrr"
+          ],
+          "on_baseline": true
+        }
+      ],
+      "cuts": [
+        [
+          [
+            "caller",
+            0,
+            14,
+            "VCVTSI2SSrr"
+          ],
+          "ZMM2"
+        ]
+      ],
+      "comparisons": [
+        {
+          "baseline": 4,
+          "trial": 0,
+          "bound": 340
+        }
+      ],
+      "selected_edit": {
+        "selected": [
+          "caller",
+          0,
+          14,
+          "VCVTSI2SSrr"
+        ],
+        "delayed_over": [],
+        "restore": "VMOVSSrr"
+      },
+      "final_scalars": [
+        [
+          "callee",
+          "vmulss",
+          "xmm2, xmm4, xmm4",
+          "c5da59d4"
+        ],
+        [
+          "callee",
+          "vmulss",
+          "xmm3, xmm1, xmm1",
+          "c5f259d9"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm4, xmm3, edx",
+          "c5e22ae2"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm1, xmm15, eax",
+          "c5822ac8"
+        ],
+        [
+          "caller",
+          "vmovss",
+          "xmm1, xmm2, xmm1",
+          "c5ea10c9"
+        ]
+      ],
+      "optimized_regions": 1
+    },
+    {
+      "shape": "ring",
+      "condition": 5,
+      "reverse_caller": true,
+      "reverse_callee": true,
+      "min_chain_reduction": 15,
+      "collection_steps": 21,
+      "scores": [
+        {
+          "complete": true,
+          "iterations": 8,
+          "path": [
+            [
+              "callee",
+              6,
+              6,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              14,
+              "VCVTSI2SSrr"
+            ],
+            [
+              "callee",
+              6,
+              10,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              10,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        },
+        {
+          "complete": true,
+          "iterations": 0,
+          "path": []
+        }
+      ],
+      "merge_writers": [
+        {
+          "reader": [
+            "caller",
+            0,
+            14,
+            "VCVTSI2SSrr"
+          ],
+          "writer": [
+            "callee",
+            6,
+            10,
+            "VMULSSrr"
+          ],
+          "on_baseline": true
+        }
+      ],
+      "cuts": [
+        [
+          [
+            "caller",
+            0,
+            14,
+            "VCVTSI2SSrr"
+          ],
+          "ZMM2"
+        ]
+      ],
+      "comparisons": [
+        {
+          "baseline": 4,
+          "trial": 0,
+          "bound": 340
+        }
+      ],
+      "selected_edit": {
+        "selected": [
+          "caller",
+          0,
+          14,
+          "VCVTSI2SSrr"
+        ],
+        "delayed_over": [],
+        "restore": "VMOVSSrr"
+      },
+      "final_scalars": [
+        [
+          "callee",
+          "vmulss",
+          "xmm3, xmm1, xmm1",
+          "c5f259d9"
+        ],
+        [
+          "callee",
+          "vmulss",
+          "xmm2, xmm4, xmm4",
+          "c5da59d4"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm4, xmm3, edx",
+          "c5e22ae2"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm1, xmm15, eax",
+          "c5822ac8"
+        ],
+        [
+          "caller",
+          "vmovss",
+          "xmm1, xmm2, xmm1",
+          "c5ea10c9"
+        ]
+      ],
+      "optimized_regions": 1
+    },
+    {
+      "shape": "ring-and-pair",
+      "condition": 4,
+      "reverse_caller": false,
+      "reverse_callee": false,
+      "min_chain_reduction": 15,
+      "collection_steps": 26,
+      "scores": [
+        {
+          "complete": true,
+          "iterations": 10,
+          "path": [
+            [
+              "callee",
+              6,
+              10,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              10,
+              "VCVTSI2SSrr"
+            ],
+            [
+              "callee",
+              6,
+              6,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              14,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        },
+        {
+          "complete": true,
+          "iterations": 2,
+          "path": [
+            [
+              "callee",
+              6,
+              14,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              18,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        }
+      ],
+      "merge_writers": [
+        {
+          "reader": [
+            "caller",
+            0,
+            10,
+            "VCVTSI2SSrr"
+          ],
+          "writer": [
+            "callee",
+            6,
+            6,
+            "VMULSSrr"
+          ],
+          "on_baseline": true
+        }
+      ],
+      "cuts": [
+        [
+          [
+            "caller",
+            0,
+            10,
+            "VCVTSI2SSrr"
+          ],
+          "ZMM2"
+        ]
+      ],
+      "comparisons": [
+        {
+          "baseline": 4,
+          "trial": 2,
+          "bound": 340
+        }
+      ],
+      "selected_edit": {
+        "selected": [
+          "caller",
+          0,
+          10,
+          "VCVTSI2SSrr"
+        ],
+        "delayed_over": [
+          "VCVTSI2SSrr",
+          "VCVTSI2SSrr"
+        ],
+        "restore": "VMOVSSrr"
+      },
+      "final_scalars": [
+        [
+          "callee",
+          "vmulss",
+          "xmm2, xmm4, xmm4",
+          "c5da59d4"
+        ],
+        [
+          "callee",
+          "vmulss",
+          "xmm3, xmm1, xmm1",
+          "c5f259d9"
+        ],
+        [
+          "callee",
+          "vmulss",
+          "xmm5, xmm6, xmm6",
+          "c5ca59ee"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm1, xmm15, eax",
+          "c5822ac8"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm4, xmm3, edx",
+          "c5e22ae2"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm6, xmm5, eax",
+          "c5d22af0"
+        ],
+        [
+          "caller",
+          "vmovss",
+          "xmm1, xmm2, xmm1",
+          "c5ea10c9"
+        ]
+      ],
+      "optimized_regions": 1
+    },
+    {
+      "shape": "ring-and-pair",
+      "condition": 4,
+      "reverse_caller": false,
+      "reverse_callee": false,
+      "min_chain_reduction": 100,
+      "collection_steps": 26,
+      "scores": [
+        {
+          "complete": true,
+          "iterations": 10,
+          "path": [
+            [
+              "callee",
+              6,
+              10,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              10,
+              "VCVTSI2SSrr"
+            ],
+            [
+              "callee",
+              6,
+              6,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              14,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        },
+        {
+          "complete": true,
+          "iterations": 2,
+          "path": [
+            [
+              "callee",
+              6,
+              14,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              18,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        },
+        {
+          "complete": true,
+          "iterations": 2,
+          "path": [
+            [
+              "callee",
+              6,
+              14,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              18,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        }
+      ],
+      "merge_writers": [
+        {
+          "reader": [
+            "caller",
+            0,
+            10,
+            "VCVTSI2SSrr"
+          ],
+          "writer": [
+            "callee",
+            6,
+            6,
+            "VMULSSrr"
+          ],
+          "on_baseline": true
+        },
+        {
+          "reader": [
+            "caller",
+            0,
+            14,
+            "VCVTSI2SSrr"
+          ],
+          "writer": [
+            "callee",
+            6,
+            10,
+            "VMULSSrr"
+          ],
+          "on_baseline": true
+        }
+      ],
+      "cuts": [
+        [
+          [
+            "caller",
+            0,
+            10,
+            "VCVTSI2SSrr"
+          ],
+          "ZMM2"
+        ],
+        [
+          [
+            "caller",
+            0,
+            14,
+            "VCVTSI2SSrr"
+          ],
+          "ZMM3"
+        ]
+      ],
+      "comparisons": [
+        {
+          "baseline": 4,
+          "trial": 2,
+          "bound": 0
+        },
+        {
+          "baseline": 4,
+          "trial": 2,
+          "bound": 0
+        }
+      ],
+      "selected_edit": null,
+      "final_scalars": [
+        [
+          "callee",
+          "vmulss",
+          "xmm2, xmm4, xmm4",
+          "c5da59d4"
+        ],
+        [
+          "callee",
+          "vmulss",
+          "xmm3, xmm1, xmm1",
+          "c5f259d9"
+        ],
+        [
+          "callee",
+          "vmulss",
+          "xmm5, xmm6, xmm6",
+          "c5ca59ee"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm1, xmm2, eax",
+          "c5ea2ac8"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm4, xmm3, edx",
+          "c5e22ae2"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm6, xmm5, eax",
+          "c5d22af0"
+        ]
+      ],
+      "optimized_regions": 0
+    },
+    {
+      "shape": "ring-and-pair",
+      "condition": 4,
+      "reverse_caller": true,
+      "reverse_callee": false,
+      "min_chain_reduction": 15,
+      "collection_steps": 26,
+      "scores": [
+        {
+          "complete": true,
+          "iterations": 10,
+          "path": [
+            [
+              "callee",
+              6,
+              10,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              18,
+              "VCVTSI2SSrr"
+            ],
+            [
+              "callee",
+              6,
+              6,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              14,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        },
+        {
+          "complete": true,
+          "iterations": 2,
+          "path": [
+            [
+              "callee",
+              6,
+              14,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              10,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        }
+      ],
+      "merge_writers": [
+        {
+          "reader": [
+            "caller",
+            0,
+            18,
+            "VCVTSI2SSrr"
+          ],
+          "writer": [
+            "callee",
+            6,
+            6,
+            "VMULSSrr"
+          ],
+          "on_baseline": true
+        }
+      ],
+      "cuts": [
+        [
+          [
+            "caller",
+            0,
+            18,
+            "VCVTSI2SSrr"
+          ],
+          "ZMM2"
+        ]
+      ],
+      "comparisons": [
+        {
+          "baseline": 4,
+          "trial": 2,
+          "bound": 340
+        }
+      ],
+      "selected_edit": {
+        "selected": [
+          "caller",
+          0,
+          18,
+          "VCVTSI2SSrr"
+        ],
+        "delayed_over": [],
+        "restore": "VMOVSSrr"
+      },
+      "final_scalars": [
+        [
+          "callee",
+          "vmulss",
+          "xmm2, xmm4, xmm4",
+          "c5da59d4"
+        ],
+        [
+          "callee",
+          "vmulss",
+          "xmm3, xmm1, xmm1",
+          "c5f259d9"
+        ],
+        [
+          "callee",
+          "vmulss",
+          "xmm5, xmm6, xmm6",
+          "c5ca59ee"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm6, xmm5, eax",
+          "c5d22af0"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm4, xmm3, edx",
+          "c5e22ae2"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm1, xmm15, eax",
+          "c5822ac8"
+        ],
+        [
+          "caller",
+          "vmovss",
+          "xmm1, xmm2, xmm1",
+          "c5ea10c9"
+        ]
+      ],
+      "optimized_regions": 1
+    },
+    {
+      "shape": "ring-and-pair",
+      "condition": 4,
+      "reverse_caller": true,
+      "reverse_callee": false,
+      "min_chain_reduction": 100,
+      "collection_steps": 26,
+      "scores": [
+        {
+          "complete": true,
+          "iterations": 10,
+          "path": [
+            [
+              "callee",
+              6,
+              10,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              18,
+              "VCVTSI2SSrr"
+            ],
+            [
+              "callee",
+              6,
+              6,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              14,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        },
+        {
+          "complete": true,
+          "iterations": 2,
+          "path": [
+            [
+              "callee",
+              6,
+              14,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              10,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        },
+        {
+          "complete": true,
+          "iterations": 2,
+          "path": [
+            [
+              "callee",
+              6,
+              14,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              10,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        }
+      ],
+      "merge_writers": [
+        {
+          "reader": [
+            "caller",
+            0,
+            18,
+            "VCVTSI2SSrr"
+          ],
+          "writer": [
+            "callee",
+            6,
+            6,
+            "VMULSSrr"
+          ],
+          "on_baseline": true
+        },
+        {
+          "reader": [
+            "caller",
+            0,
+            14,
+            "VCVTSI2SSrr"
+          ],
+          "writer": [
+            "callee",
+            6,
+            10,
+            "VMULSSrr"
+          ],
+          "on_baseline": true
+        }
+      ],
+      "cuts": [
+        [
+          [
+            "caller",
+            0,
+            18,
+            "VCVTSI2SSrr"
+          ],
+          "ZMM2"
+        ],
+        [
+          [
+            "caller",
+            0,
+            14,
+            "VCVTSI2SSrr"
+          ],
+          "ZMM3"
+        ]
+      ],
+      "comparisons": [
+        {
+          "baseline": 4,
+          "trial": 2,
+          "bound": 0
+        },
+        {
+          "baseline": 4,
+          "trial": 2,
+          "bound": 0
+        }
+      ],
+      "selected_edit": null,
+      "final_scalars": [
+        [
+          "callee",
+          "vmulss",
+          "xmm2, xmm4, xmm4",
+          "c5da59d4"
+        ],
+        [
+          "callee",
+          "vmulss",
+          "xmm3, xmm1, xmm1",
+          "c5f259d9"
+        ],
+        [
+          "callee",
+          "vmulss",
+          "xmm5, xmm6, xmm6",
+          "c5ca59ee"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm6, xmm5, eax",
+          "c5d22af0"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm4, xmm3, edx",
+          "c5e22ae2"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm1, xmm2, eax",
+          "c5ea2ac8"
+        ]
+      ],
+      "optimized_regions": 0
+    },
+    {
+      "shape": "ring-and-pair",
+      "condition": 5,
+      "reverse_caller": false,
+      "reverse_callee": false,
+      "min_chain_reduction": 15,
+      "collection_steps": 26,
+      "scores": [
+        {
+          "complete": true,
+          "iterations": 10,
+          "path": [
+            [
+              "callee",
+              6,
+              10,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              10,
+              "VCVTSI2SSrr"
+            ],
+            [
+              "callee",
+              6,
+              6,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              14,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        },
+        {
+          "complete": true,
+          "iterations": 2,
+          "path": [
+            [
+              "callee",
+              6,
+              14,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              18,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        }
+      ],
+      "merge_writers": [
+        {
+          "reader": [
+            "caller",
+            0,
+            10,
+            "VCVTSI2SSrr"
+          ],
+          "writer": [
+            "callee",
+            6,
+            6,
+            "VMULSSrr"
+          ],
+          "on_baseline": true
+        }
+      ],
+      "cuts": [
+        [
+          [
+            "caller",
+            0,
+            10,
+            "VCVTSI2SSrr"
+          ],
+          "ZMM2"
+        ]
+      ],
+      "comparisons": [
+        {
+          "baseline": 4,
+          "trial": 2,
+          "bound": 340
+        }
+      ],
+      "selected_edit": {
+        "selected": [
+          "caller",
+          0,
+          10,
+          "VCVTSI2SSrr"
+        ],
+        "delayed_over": [
+          "VCVTSI2SSrr",
+          "VCVTSI2SSrr"
+        ],
+        "restore": "VMOVSSrr"
+      },
+      "final_scalars": [
+        [
+          "callee",
+          "vmulss",
+          "xmm2, xmm4, xmm4",
+          "c5da59d4"
+        ],
+        [
+          "callee",
+          "vmulss",
+          "xmm3, xmm1, xmm1",
+          "c5f259d9"
+        ],
+        [
+          "callee",
+          "vmulss",
+          "xmm5, xmm6, xmm6",
+          "c5ca59ee"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm1, xmm15, eax",
+          "c5822ac8"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm4, xmm3, edx",
+          "c5e22ae2"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm6, xmm5, eax",
+          "c5d22af0"
+        ],
+        [
+          "caller",
+          "vmovss",
+          "xmm1, xmm2, xmm1",
+          "c5ea10c9"
+        ]
+      ],
+      "optimized_regions": 1
+    },
+    {
+      "shape": "ring-and-pair",
+      "condition": 5,
+      "reverse_caller": false,
+      "reverse_callee": false,
+      "min_chain_reduction": 100,
+      "collection_steps": 26,
+      "scores": [
+        {
+          "complete": true,
+          "iterations": 10,
+          "path": [
+            [
+              "callee",
+              6,
+              10,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              10,
+              "VCVTSI2SSrr"
+            ],
+            [
+              "callee",
+              6,
+              6,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              14,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        },
+        {
+          "complete": true,
+          "iterations": 2,
+          "path": [
+            [
+              "callee",
+              6,
+              14,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              18,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        },
+        {
+          "complete": true,
+          "iterations": 2,
+          "path": [
+            [
+              "callee",
+              6,
+              14,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              18,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        }
+      ],
+      "merge_writers": [
+        {
+          "reader": [
+            "caller",
+            0,
+            10,
+            "VCVTSI2SSrr"
+          ],
+          "writer": [
+            "callee",
+            6,
+            6,
+            "VMULSSrr"
+          ],
+          "on_baseline": true
+        },
+        {
+          "reader": [
+            "caller",
+            0,
+            14,
+            "VCVTSI2SSrr"
+          ],
+          "writer": [
+            "callee",
+            6,
+            10,
+            "VMULSSrr"
+          ],
+          "on_baseline": true
+        }
+      ],
+      "cuts": [
+        [
+          [
+            "caller",
+            0,
+            10,
+            "VCVTSI2SSrr"
+          ],
+          "ZMM2"
+        ],
+        [
+          [
+            "caller",
+            0,
+            14,
+            "VCVTSI2SSrr"
+          ],
+          "ZMM3"
+        ]
+      ],
+      "comparisons": [
+        {
+          "baseline": 4,
+          "trial": 2,
+          "bound": 0
+        },
+        {
+          "baseline": 4,
+          "trial": 2,
+          "bound": 0
+        }
+      ],
+      "selected_edit": null,
+      "final_scalars": [
+        [
+          "callee",
+          "vmulss",
+          "xmm2, xmm4, xmm4",
+          "c5da59d4"
+        ],
+        [
+          "callee",
+          "vmulss",
+          "xmm3, xmm1, xmm1",
+          "c5f259d9"
+        ],
+        [
+          "callee",
+          "vmulss",
+          "xmm5, xmm6, xmm6",
+          "c5ca59ee"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm1, xmm2, eax",
+          "c5ea2ac8"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm4, xmm3, edx",
+          "c5e22ae2"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm6, xmm5, eax",
+          "c5d22af0"
+        ]
+      ],
+      "optimized_regions": 0
+    },
+    {
+      "shape": "ring-and-pair",
+      "condition": 5,
+      "reverse_caller": true,
+      "reverse_callee": false,
+      "min_chain_reduction": 15,
+      "collection_steps": 26,
+      "scores": [
+        {
+          "complete": true,
+          "iterations": 10,
+          "path": [
+            [
+              "callee",
+              6,
+              10,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              18,
+              "VCVTSI2SSrr"
+            ],
+            [
+              "callee",
+              6,
+              6,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              14,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        },
+        {
+          "complete": true,
+          "iterations": 2,
+          "path": [
+            [
+              "callee",
+              6,
+              14,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              10,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        }
+      ],
+      "merge_writers": [
+        {
+          "reader": [
+            "caller",
+            0,
+            18,
+            "VCVTSI2SSrr"
+          ],
+          "writer": [
+            "callee",
+            6,
+            6,
+            "VMULSSrr"
+          ],
+          "on_baseline": true
+        }
+      ],
+      "cuts": [
+        [
+          [
+            "caller",
+            0,
+            18,
+            "VCVTSI2SSrr"
+          ],
+          "ZMM2"
+        ]
+      ],
+      "comparisons": [
+        {
+          "baseline": 4,
+          "trial": 2,
+          "bound": 340
+        }
+      ],
+      "selected_edit": {
+        "selected": [
+          "caller",
+          0,
+          18,
+          "VCVTSI2SSrr"
+        ],
+        "delayed_over": [],
+        "restore": "VMOVSSrr"
+      },
+      "final_scalars": [
+        [
+          "callee",
+          "vmulss",
+          "xmm2, xmm4, xmm4",
+          "c5da59d4"
+        ],
+        [
+          "callee",
+          "vmulss",
+          "xmm3, xmm1, xmm1",
+          "c5f259d9"
+        ],
+        [
+          "callee",
+          "vmulss",
+          "xmm5, xmm6, xmm6",
+          "c5ca59ee"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm6, xmm5, eax",
+          "c5d22af0"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm4, xmm3, edx",
+          "c5e22ae2"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm1, xmm15, eax",
+          "c5822ac8"
+        ],
+        [
+          "caller",
+          "vmovss",
+          "xmm1, xmm2, xmm1",
+          "c5ea10c9"
+        ]
+      ],
+      "optimized_regions": 1
+    },
+    {
+      "shape": "ring-and-pair",
+      "condition": 5,
+      "reverse_caller": true,
+      "reverse_callee": false,
+      "min_chain_reduction": 100,
+      "collection_steps": 26,
+      "scores": [
+        {
+          "complete": true,
+          "iterations": 10,
+          "path": [
+            [
+              "callee",
+              6,
+              10,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              18,
+              "VCVTSI2SSrr"
+            ],
+            [
+              "callee",
+              6,
+              6,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              14,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        },
+        {
+          "complete": true,
+          "iterations": 2,
+          "path": [
+            [
+              "callee",
+              6,
+              14,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              10,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        },
+        {
+          "complete": true,
+          "iterations": 2,
+          "path": [
+            [
+              "callee",
+              6,
+              14,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              10,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        }
+      ],
+      "merge_writers": [
+        {
+          "reader": [
+            "caller",
+            0,
+            18,
+            "VCVTSI2SSrr"
+          ],
+          "writer": [
+            "callee",
+            6,
+            6,
+            "VMULSSrr"
+          ],
+          "on_baseline": true
+        },
+        {
+          "reader": [
+            "caller",
+            0,
+            14,
+            "VCVTSI2SSrr"
+          ],
+          "writer": [
+            "callee",
+            6,
+            10,
+            "VMULSSrr"
+          ],
+          "on_baseline": true
+        }
+      ],
+      "cuts": [
+        [
+          [
+            "caller",
+            0,
+            18,
+            "VCVTSI2SSrr"
+          ],
+          "ZMM2"
+        ],
+        [
+          [
+            "caller",
+            0,
+            14,
+            "VCVTSI2SSrr"
+          ],
+          "ZMM3"
+        ]
+      ],
+      "comparisons": [
+        {
+          "baseline": 4,
+          "trial": 2,
+          "bound": 0
+        },
+        {
+          "baseline": 4,
+          "trial": 2,
+          "bound": 0
+        }
+      ],
+      "selected_edit": null,
+      "final_scalars": [
+        [
+          "callee",
+          "vmulss",
+          "xmm2, xmm4, xmm4",
+          "c5da59d4"
+        ],
+        [
+          "callee",
+          "vmulss",
+          "xmm3, xmm1, xmm1",
+          "c5f259d9"
+        ],
+        [
+          "callee",
+          "vmulss",
+          "xmm5, xmm6, xmm6",
+          "c5ca59ee"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm6, xmm5, eax",
+          "c5d22af0"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm4, xmm3, edx",
+          "c5e22ae2"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm1, xmm2, eax",
+          "c5ea2ac8"
+        ]
+      ],
+      "optimized_regions": 0
+    },
+    {
+      "shape": "off-path",
+      "condition": 4,
+      "reverse_caller": false,
+      "reverse_callee": false,
+      "min_chain_reduction": 15,
+      "collection_steps": 17,
+      "scores": [
+        {
+          "complete": true,
+          "iterations": 2,
+          "path": [
+            [
+              "callee",
+              6,
+              6,
+              "VCVTTSS2SIrr"
+            ],
+            [
+              "caller",
+              0,
+              10,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        }
+      ],
+      "merge_writers": [
+        {
+          "reader": [
+            "caller",
+            0,
+            10,
+            "VCVTSI2SSrr"
+          ],
+          "writer": [
+            "callee",
+            6,
+            10,
+            "VMULSSrr"
+          ],
+          "on_baseline": false
+        }
+      ],
+      "cuts": [],
+      "comparisons": [],
+      "selected_edit": null,
+      "final_scalars": [
+        [
+          "callee",
+          "vcvttss2si",
+          "r11d, xmm1",
+          "c57a2cd9"
+        ],
+        [
+          "callee",
+          "vmulss",
+          "xmm2, xmm7, xmm7",
+          "c5c259d7"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm1, xmm2, r11d",
+          "c4c16a2acb"
+        ]
+      ],
+      "optimized_regions": 0
+    },
+    {
+      "shape": "off-path",
+      "condition": 5,
+      "reverse_caller": false,
+      "reverse_callee": false,
+      "min_chain_reduction": 15,
+      "collection_steps": 17,
+      "scores": [
+        {
+          "complete": true,
+          "iterations": 2,
+          "path": [
+            [
+              "callee",
+              6,
+              6,
+              "VCVTTSS2SIrr"
+            ],
+            [
+              "caller",
+              0,
+              10,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        }
+      ],
+      "merge_writers": [
+        {
+          "reader": [
+            "caller",
+            0,
+            10,
+            "VCVTSI2SSrr"
+          ],
+          "writer": [
+            "callee",
+            6,
+            10,
+            "VMULSSrr"
+          ],
+          "on_baseline": false
+        }
+      ],
+      "cuts": [],
+      "comparisons": [],
+      "selected_edit": null,
+      "final_scalars": [
+        [
+          "callee",
+          "vcvttss2si",
+          "r11d, xmm1",
+          "c57a2cd9"
+        ],
+        [
+          "callee",
+          "vmulss",
+          "xmm2, xmm7, xmm7",
+          "c5c259d7"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm1, xmm2, r11d",
+          "c4c16a2acb"
+        ]
+      ],
+      "optimized_regions": 0
+    },
+    {
+      "shape": "unwritten",
+      "condition": 4,
+      "reverse_caller": false,
+      "reverse_callee": false,
+      "min_chain_reduction": 15,
+      "collection_steps": 16,
+      "scores": [
+        {
+          "complete": true,
+          "iterations": 2,
+          "path": [
+            [
+              "callee",
+              6,
+              6,
+              "VCVTTSS2SIrr"
+            ],
+            [
+              "caller",
+              0,
+              10,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        }
+      ],
+      "merge_writers": [
+        {
+          "reader": [
+            "caller",
+            0,
+            10,
+            "VCVTSI2SSrr"
+          ],
+          "writer": "anchor",
+          "on_baseline": false
+        }
+      ],
+      "cuts": [],
+      "comparisons": [],
+      "selected_edit": null,
+      "final_scalars": [
+        [
+          "callee",
+          "vcvttss2si",
+          "r11d, xmm1",
+          "c57a2cd9"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm1, xmm2, r11d",
+          "c4c16a2acb"
+        ]
+      ],
+      "optimized_regions": 0
+    },
+    {
+      "shape": "unwritten",
+      "condition": 5,
+      "reverse_caller": false,
+      "reverse_callee": false,
+      "min_chain_reduction": 15,
+      "collection_steps": 16,
+      "scores": [
+        {
+          "complete": true,
+          "iterations": 2,
+          "path": [
+            [
+              "callee",
+              6,
+              6,
+              "VCVTTSS2SIrr"
+            ],
+            [
+              "caller",
+              0,
+              10,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        }
+      ],
+      "merge_writers": [
+        {
+          "reader": [
+            "caller",
+            0,
+            10,
+            "VCVTSI2SSrr"
+          ],
+          "writer": "anchor",
+          "on_baseline": false
+        }
+      ],
+      "cuts": [],
+      "comparisons": [],
+      "selected_edit": null,
+      "final_scalars": [
+        [
+          "callee",
+          "vcvttss2si",
+          "r11d, xmm1",
+          "c57a2cd9"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm1, xmm2, r11d",
+          "c4c16a2acb"
+        ]
+      ],
+      "optimized_regions": 0
+    },
+    {
+      "shape": "skip-then-recover",
+      "condition": 4,
+      "reverse_caller": false,
+      "reverse_callee": false,
+      "min_chain_reduction": 15,
+      "collection_steps": 20,
+      "scores": [
+        {
+          "complete": true,
+          "iterations": 4,
+          "path": [
+            [
+              "callee",
+              6,
+              14,
+              "VCVTSI2SSrr"
+            ],
+            [
+              "callee",
+              6,
+              6,
+              "VCVTTSS2SIrr"
+            ],
+            [
+              "caller",
+              0,
+              14,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              10,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        },
+        {
+          "complete": true,
+          "iterations": 0,
+          "path": []
+        }
+      ],
+      "merge_writers": [
+        {
+          "reader": [
+            "callee",
+            6,
+            14,
+            "VCVTSI2SSrr"
+          ],
+          "writer": [
+            "callee",
+            6,
+            10,
+            "VMULSSrr"
+          ],
+          "on_baseline": false
+        },
+        {
+          "reader": [
+            "caller",
+            0,
+            10,
+            "VCVTSI2SSrr"
+          ],
+          "writer": [
+            "callee",
+            6,
+            14,
+            "VCVTSI2SSrr"
+          ],
+          "on_baseline": true
+        }
+      ],
+      "cuts": [
+        [
+          [
+            "caller",
+            0,
+            10,
+            "VCVTSI2SSrr"
+          ],
+          "ZMM1"
+        ]
+      ],
+      "comparisons": [
+        {
+          "baseline": 4,
+          "trial": 0,
+          "bound": 340
+        }
+      ],
+      "selected_edit": {
+        "selected": [
+          "caller",
+          0,
+          10,
+          "VCVTSI2SSrr"
+        ],
+        "delayed_over": [],
+        "restore": "VMOVSSrr"
+      },
+      "final_scalars": [
+        [
+          "callee",
+          "vcvttss2si",
+          "r11d, xmm3",
+          "c57a2cdb"
+        ],
+        [
+          "callee",
+          "vmulss",
+          "xmm2, xmm7, xmm7",
+          "c5c259d7"
+        ],
+        [
+          "callee",
+          "vcvtsi2ss",
+          "xmm1, xmm2, r11d",
+          "c4c16a2acb"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm4, xmm15, eax",
+          "c5822ae0"
+        ],
+        [
+          "caller",
+          "vmovss",
+          "xmm4, xmm1, xmm4",
+          "c5f210e4"
+        ],
+        [
+          "caller",
+          "vmulss",
+          "xmm3, xmm4, xmm4",
+          "c5da59dc"
+        ]
+      ],
+      "optimized_regions": 1
+    },
+    {
+      "shape": "skip-then-recover",
+      "condition": 5,
+      "reverse_caller": false,
+      "reverse_callee": false,
+      "min_chain_reduction": 15,
+      "collection_steps": 20,
+      "scores": [
+        {
+          "complete": true,
+          "iterations": 4,
+          "path": [
+            [
+              "callee",
+              6,
+              14,
+              "VCVTSI2SSrr"
+            ],
+            [
+              "callee",
+              6,
+              6,
+              "VCVTTSS2SIrr"
+            ],
+            [
+              "caller",
+              0,
+              14,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              10,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        },
+        {
+          "complete": true,
+          "iterations": 0,
+          "path": []
+        }
+      ],
+      "merge_writers": [
+        {
+          "reader": [
+            "callee",
+            6,
+            14,
+            "VCVTSI2SSrr"
+          ],
+          "writer": [
+            "callee",
+            6,
+            10,
+            "VMULSSrr"
+          ],
+          "on_baseline": false
+        },
+        {
+          "reader": [
+            "caller",
+            0,
+            10,
+            "VCVTSI2SSrr"
+          ],
+          "writer": [
+            "callee",
+            6,
+            14,
+            "VCVTSI2SSrr"
+          ],
+          "on_baseline": true
+        }
+      ],
+      "cuts": [
+        [
+          [
+            "caller",
+            0,
+            10,
+            "VCVTSI2SSrr"
+          ],
+          "ZMM1"
+        ]
+      ],
+      "comparisons": [
+        {
+          "baseline": 4,
+          "trial": 0,
+          "bound": 340
+        }
+      ],
+      "selected_edit": {
+        "selected": [
+          "caller",
+          0,
+          10,
+          "VCVTSI2SSrr"
+        ],
+        "delayed_over": [],
+        "restore": "VMOVSSrr"
+      },
+      "final_scalars": [
+        [
+          "callee",
+          "vcvttss2si",
+          "r11d, xmm3",
+          "c57a2cdb"
+        ],
+        [
+          "callee",
+          "vmulss",
+          "xmm2, xmm7, xmm7",
+          "c5c259d7"
+        ],
+        [
+          "callee",
+          "vcvtsi2ss",
+          "xmm1, xmm2, r11d",
+          "c4c16a2acb"
+        ],
+        [
+          "caller",
+          "vcvtsi2ss",
+          "xmm4, xmm15, eax",
+          "c5822ae0"
+        ],
+        [
+          "caller",
+          "vmovss",
+          "xmm4, xmm1, xmm4",
+          "c5f210e4"
+        ],
+        [
+          "caller",
+          "vmulss",
+          "xmm3, xmm4, xmm4",
+          "c5da59dc"
+        ]
+      ],
+      "optimized_regions": 1
+    }
+  ],
+  "fixtures": [
+    "profiled, decoded caller/callee with an independently registered callee entry",
+    "native reaching definitions, normalized register reads and block order as portable model inputs",
+    "independent crossing-use collection, baseline, trial scores, selection and every final instruction"
+  ]
+}
