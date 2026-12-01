@@ -147,11 +147,14 @@ class ProfiledConversionProbe(ProfiledRegionProbe):
             self.put(rows + 24 * reg, "3Q", cursor, end, end)
             cursor = (end + 7) & -8
         assert cursor <= rows + 0x20000
-        self.owners, self.checks = [], []
+        self.owners, self.checks, self.state_hooks = [], [], []
         for site in STATE_SERVICES:
-            map_ranges(vm, image, [(site, site + 1)], UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
+            if not any(start <= site <= end for start, end, _ in vm.mem_regions()):
+                map_ranges(vm, image, [(site, site + 1)], UC_PROT_READ | UC_PROT_EXEC)
+            original = bytes(vm.mem_read(site, 1))
             vm.mem_write(site, b"\xc3")
-            vm.hook_add(UC_HOOK_CODE, self.state_service, begin=site, end=site)
+            hook = vm.hook_add(UC_HOOK_CODE, self.state_service, begin=site, end=site)
+            self.state_hooks.append((site, original, hook))
         saved = vm.context_save()
         for at, target in stores:
             vm.emu_start(at, at + 7, count=1)
@@ -179,6 +182,13 @@ class ProfiledConversionProbe(ProfiledRegionProbe):
                      0x1161DD7, 0x36A00E, REWRITE):
             vm.hook_add(UC_HOOK_CODE, self.trace_conversion, begin=site, end=site)
         vm.ctl_flush_tb()
+
+    def restore_state_services(self):
+        for site, original, hook in self.state_hooks:
+            self.machine.hook_del(hook)
+            self.machine.mem_write(site, original)
+        self.state_hooks.clear()
+        self.machine.ctl_flush_tb()
 
     def trace_conversion(self, vm, site, _size, _data):
         if site == AFTER_REFINE:

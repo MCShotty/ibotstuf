@@ -1,0 +1,622 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "finish_region_loop_and_retire_unreachable_blocks": {
+      "start_rva": 3580197,
+      "end_rva": 3580249,
+      "sha256": "c0be1e7fe88fde47f44ab25a9f13f6458618cc659d9c3559f6cdf6ad8be2068b",
+      "instructions": 14
+    },
+    "destroy_region_and_return_from_driver": {
+      "start_rva": 3580249,
+      "end_rva": 3580814,
+      "sha256": "e068b4bbef8db8c75eb4a57cfc2234654e913ada39e000f94b0ccba2c9ab60fa",
+      "instructions": 151
+    },
+    "mark_reachable_from_function_entries": {
+      "start_rva": 2740864,
+      "end_rva": 2741713,
+      "sha256": "0366c4e407b6ef00527345e54efc7152cca6923978df96914ba8e6906f45c548",
+      "instructions": 208
+    },
+    "destroy_selected_region": {
+      "start_rva": 8750176,
+      "end_rva": 8750508,
+      "sha256": "ee7c3cbca1112850f8300b79494cbce44c98ab65daa1bf279b67eba4ba1259c3",
+      "instructions": 84
+    },
+    "release_owned_region_nodes": {
+      "start_rva": 8759248,
+      "end_rva": 8759381,
+      "sha256": "02c3d1708066ca94921fa0e3325bba917aaf68795496b0d984c251fcce382d50",
+      "instructions": 35
+    },
+    "find_original_function_and_its_source_exception_record": {
+      "start_rva": 1417935,
+      "end_rva": 1418441,
+      "sha256": "a4947ef85dc5a34d3e43f509564a6652db746bfd672d3328cff6d369b722f850",
+      "instructions": 104
+    }
+  },
+  "components": [
+    "profiled-region-conversion.json",
+    "inlined-call-emission.json",
+    "native-exception-directory.json"
+  ],
+  "fixtures": [
+    "two constructed source functions with no input exception directory",
+    "original function objects from raw counts through conversion, cleanup, layout and final alignment",
+    "assembled block records and an empty source metadata index derived from the input PE",
+    "native section and exception directory writers with both source and translated RVAs executed in emulation"
+  ],
+  "comparison": {
+    "totals": {
+      "images": 96,
+      "converted_callers": 32,
+      "reachability_scans": 48,
+      "retired_by_driver": 32,
+      "empty_blocks_forwarded": 48,
+      "native_fixups": 272,
+      "source_metadata_lookups": 192,
+      "emitted_unwind_rows": 0,
+      "execution_pairs": 24576,
+      "differing_return_status_flags": 4032
+    },
+    "result_sha256": "c5545c733d9c182eb11cfe22d115660b00b6e763704842cb308b82afd2a850b4",
+    "witnesses": [
+      {
+        "condition": 5,
+        "shape": "triangle",
+        "control": "default",
+        "installed": true,
+        "cleanup": {
+          "reachability_scan": true,
+          "marked": [
+            0,
+            1,
+            3
+          ],
+          "surviving": [
+            0,
+            1,
+            3
+          ],
+          "retired": [
+            2
+          ],
+          "region_and_function_counters": [
+            1,
+            1
+          ]
+        },
+        "placement": {
+          "block_order": {
+            "5369233440": [
+              0,
+              2,
+              1
+            ],
+            "5369233504": [
+              0,
+              2,
+              1
+            ]
+          },
+          "hfsort_sizes": {
+            "5369233440": 7,
+            "5369233504": 52
+          },
+          "function_order": [
+            5369233440,
+            5369233504
+          ],
+          "late_forwarded": {
+            "5369233440": 0,
+            "5369233504": 1
+          },
+          "caller_final_layout": [
+            0,
+            1
+          ],
+          "caller_retired": [
+            2,
+            3
+          ]
+        },
+        "static_code": "7401c34889d090ebf94889c8488d6424e848891c2448894c24080f9544241180442411000f94442410480f44c290488b4c2408488b1c24488d642418c3",
+        "converted_section_rva": 1048576,
+        "caller_section_offset": 9,
+        "caller_size": 52,
+        "fixups": [
+          [
+            3,
+            1,
+            1,
+            3,
+            0,
+            1,
+            1
+          ],
+          [
+            3,
+            1,
+            1,
+            2,
+            7,
+            8,
+            1
+          ]
+        ],
+        "image_sha256": "d23c7fccc59fecfdf44269fdefde115a68f8ddf4966fa20e90d5be5c85e7d45c",
+        "executions": 256,
+        "flags_changed": 124
+      },
+      {
+        "condition": 5,
+        "shape": "triangle",
+        "control": "dry_run",
+        "installed": false,
+        "cleanup": {
+          "reachability_scan": true,
+          "marked": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "surviving": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "retired": [],
+          "region_and_function_counters": [
+            1,
+            1
+          ]
+        },
+        "placement": {
+          "block_order": {
+            "5369233440": [
+              0,
+              2,
+              1
+            ],
+            "5369233504": [
+              0,
+              3,
+              1,
+              2
+            ]
+          },
+          "hfsort_sizes": {
+            "5369233440": 7,
+            "5369233504": 10
+          },
+          "function_order": [
+            5369233440,
+            5369233504
+          ],
+          "late_forwarded": {
+            "5369233440": 0,
+            "5369233504": 1
+          },
+          "caller_final_layout": [
+            0,
+            1,
+            2
+          ],
+          "caller_retired": [
+            3
+          ]
+        },
+        "static_code": "7401c34889d090ebf94889c87401c34889d090ebf9",
+        "converted_section_rva": 1048576,
+        "caller_section_offset": 9,
+        "caller_size": 12,
+        "fixups": [
+          [
+            3,
+            1,
+            1,
+            3,
+            0,
+            1,
+            1
+          ],
+          [
+            3,
+            1,
+            1,
+            2,
+            7,
+            8,
+            1
+          ],
+          [
+            3,
+            1,
+            1,
+            15,
+            12,
+            13,
+            1
+          ],
+          [
+            3,
+            1,
+            1,
+            14,
+            19,
+            20,
+            1
+          ]
+        ],
+        "image_sha256": "79f0c077afdd2e32c87d1f5168335d16952e0333ce3a0c03037943db1a0e0afe",
+        "executions": 256,
+        "flags_changed": 0
+      },
+      {
+        "condition": 5,
+        "shape": "triangle",
+        "control": "zero_stack_limit",
+        "installed": true,
+        "cleanup": {
+          "reachability_scan": true,
+          "marked": [
+            0,
+            1,
+            3
+          ],
+          "surviving": [
+            0,
+            1,
+            3
+          ],
+          "retired": [
+            2
+          ],
+          "region_and_function_counters": [
+            1,
+            1
+          ]
+        },
+        "placement": {
+          "block_order": {
+            "5369233440": [
+              0,
+              2,
+              1
+            ],
+            "5369233504": [
+              0,
+              2,
+              1
+            ]
+          },
+          "hfsort_sizes": {
+            "5369233440": 7,
+            "5369233504": 52
+          },
+          "function_order": [
+            5369233440,
+            5369233504
+          ],
+          "late_forwarded": {
+            "5369233440": 0,
+            "5369233504": 1
+          },
+          "caller_final_layout": [
+            0,
+            1
+          ],
+          "caller_retired": [
+            2,
+            3
+          ]
+        },
+        "static_code": "7401c34889d090ebf94889c8488d6424e848891c2448894c24080f9544241180442411000f94442410480f44c290488b4c2408488b1c24488d642418c3",
+        "converted_section_rva": 1048576,
+        "caller_section_offset": 9,
+        "caller_size": 52,
+        "fixups": [
+          [
+            3,
+            1,
+            1,
+            3,
+            0,
+            1,
+            1
+          ],
+          [
+            3,
+            1,
+            1,
+            2,
+            7,
+            8,
+            1
+          ]
+        ],
+        "image_sha256": "d23c7fccc59fecfdf44269fdefde115a68f8ddf4966fa20e90d5be5c85e7d45c",
+        "executions": 256,
+        "flags_changed": 124
+      },
+      {
+        "condition": 5,
+        "shape": "diamond",
+        "control": "default",
+        "installed": false,
+        "cleanup": {
+          "reachability_scan": false,
+          "marked": [],
+          "surviving": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "retired": [],
+          "region_and_function_counters": [
+            0,
+            0
+          ]
+        },
+        "placement": {
+          "block_order": {
+            "5369233440": [
+              0,
+              2,
+              1
+            ],
+            "5369233504": [
+              0,
+              3,
+              1,
+              2
+            ]
+          },
+          "hfsort_sizes": {
+            "5369233440": 10,
+            "5369233504": 12
+          },
+          "function_order": [
+            5369233440,
+            5369233504
+          ],
+          "late_forwarded": {
+            "5369233440": 0,
+            "5369233504": 0
+          },
+          "caller_final_layout": [
+            0,
+            3,
+            1,
+            2
+          ],
+          "caller_retired": []
+        },
+        "static_code": "74044889d0c34889c8c34889c874044889d0c34889c8ebfa",
+        "converted_section_rva": 1048576,
+        "caller_section_offset": 10,
+        "caller_size": 14,
+        "fixups": [
+          [
+            3,
+            1,
+            1,
+            6,
+            0,
+            1,
+            1
+          ],
+          [
+            3,
+            1,
+            1,
+            19,
+            13,
+            14,
+            1
+          ],
+          [
+            3,
+            1,
+            1,
+            18,
+            22,
+            23,
+            1
+          ]
+        ],
+        "image_sha256": "d17eb721b0d06fd773af48315f60324a7a727b5c3f18159799d073cb6be993a9",
+        "executions": 256,
+        "flags_changed": 0
+      },
+      {
+        "condition": 5,
+        "shape": "diamond",
+        "control": "dry_run",
+        "installed": false,
+        "cleanup": {
+          "reachability_scan": false,
+          "marked": [],
+          "surviving": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "retired": [],
+          "region_and_function_counters": [
+            0,
+            0
+          ]
+        },
+        "placement": {
+          "block_order": {
+            "5369233440": [
+              0,
+              2,
+              1
+            ],
+            "5369233504": [
+              0,
+              3,
+              1,
+              2
+            ]
+          },
+          "hfsort_sizes": {
+            "5369233440": 10,
+            "5369233504": 12
+          },
+          "function_order": [
+            5369233440,
+            5369233504
+          ],
+          "late_forwarded": {
+            "5369233440": 0,
+            "5369233504": 0
+          },
+          "caller_final_layout": [
+            0,
+            3,
+            1,
+            2
+          ],
+          "caller_retired": []
+        },
+        "static_code": "74044889d0c34889c8c34889c874044889d0c34889c8ebfa",
+        "converted_section_rva": 1048576,
+        "caller_section_offset": 10,
+        "caller_size": 14,
+        "fixups": [
+          [
+            3,
+            1,
+            1,
+            6,
+            0,
+            1,
+            1
+          ],
+          [
+            3,
+            1,
+            1,
+            19,
+            13,
+            14,
+            1
+          ],
+          [
+            3,
+            1,
+            1,
+            18,
+            22,
+            23,
+            1
+          ]
+        ],
+        "image_sha256": "d17eb721b0d06fd773af48315f60324a7a727b5c3f18159799d073cb6be993a9",
+        "executions": 256,
+        "flags_changed": 0
+      },
+      {
+        "condition": 5,
+        "shape": "diamond",
+        "control": "zero_stack_limit",
+        "installed": false,
+        "cleanup": {
+          "reachability_scan": false,
+          "marked": [],
+          "surviving": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "retired": [],
+          "region_and_function_counters": [
+            0,
+            0
+          ]
+        },
+        "placement": {
+          "block_order": {
+            "5369233440": [
+              0,
+              2,
+              1
+            ],
+            "5369233504": [
+              0,
+              3,
+              1,
+              2
+            ]
+          },
+          "hfsort_sizes": {
+            "5369233440": 10,
+            "5369233504": 12
+          },
+          "function_order": [
+            5369233440,
+            5369233504
+          ],
+          "late_forwarded": {
+            "5369233440": 0,
+            "5369233504": 0
+          },
+          "caller_final_layout": [
+            0,
+            3,
+            1,
+            2
+          ],
+          "caller_retired": []
+        },
+        "static_code": "74044889d0c34889c8c34889c874044889d0c34889c8ebfa",
+        "converted_section_rva": 1048576,
+        "caller_section_offset": 10,
+        "caller_size": 14,
+        "fixups": [
+          [
+            3,
+            1,
+            1,
+            6,
+            0,
+            1,
+            1
+          ],
+          [
+            3,
+            1,
+            1,
+            19,
+            13,
+            14,
+            1
+          ],
+          [
+            3,
+            1,
+            1,
+            18,
+            22,
+            23,
+            1
+          ]
+        ],
+        "image_sha256": "d17eb721b0d06fd773af48315f60324a7a727b5c3f18159799d073cb6be993a9",
+        "executions": 256,
+        "flags_changed": 0
+      }
+    ]
+  }
+}

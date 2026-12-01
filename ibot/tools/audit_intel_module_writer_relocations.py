@@ -212,17 +212,13 @@ def relocation_model(layout, bodies, transfers, optional_alignments, original_ta
     return updated, positions, changes, tuple(rows), tuple(original_rows)
 
 
-def write_linked_image(writer, decoder, translated, baseline, extents, *, sections=1, entry_offset=0, source_layout=None,
-                       section_alignment=0x1000):
-    output, original_rva, static_rva, image_hash = write_and_read(
-        writer, translated.code, translated.fixups, baseline, extents, sections, section_alignment, 0x200,
-        entry_offset=entry_offset, source_layout=source_layout, original_fixups=translated.original_fixups,
-    )
+def check_linked_bytes(decoder, translated, output, static_rva):
     expected = bytearray(translated.code)
     for kind, _, _, dst, start, field, width in translated.fixups:
         struct.pack_into("<b" if kind == 3 else "<i", expected, field, dst - field - width)
         instruction, = decoder.disasm(output[start:field + width], static_rva + start)
-        assert instruction.size == field + width - start and instruction.mnemonic in ("jne", "je", "jmp", "call")
+        assert instruction.size == field + width - start
+        assert instruction.mnemonic.startswith("j") or instruction.mnemonic == "call"
         assert int(instruction.op_str, 16) == static_rva + dst
     for kind, _, _, dst, start, field, width in translated.original_fixups:
         assert kind == 1 and width == 4
@@ -236,6 +232,15 @@ def write_linked_image(writer, decoder, translated, baseline, extents, *, sectio
         else:
             assert int(instruction.op_str, 16) == dst
     assert output == expected
+
+
+def write_linked_image(writer, decoder, translated, baseline, extents, *, sections=1, entry_offset=0, source_layout=None,
+                       section_alignment=0x1000):
+    output, original_rva, static_rva, image_hash = write_and_read(
+        writer, translated.code, translated.fixups, baseline, extents, sections, section_alignment, 0x200,
+        entry_offset=entry_offset, source_layout=source_layout, original_fixups=translated.original_fixups,
+    )
+    check_linked_bytes(decoder, translated, output, static_rva)
     return output, original_rva, static_rva, image_hash
 
 

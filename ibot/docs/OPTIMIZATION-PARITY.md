@@ -8622,16 +8622,46 @@ functions. Emission of the surrounding Windows image and its unwind
 metadata remains open.
 [x86-64 host comparison](../evidence/intel-1.0.10072.1125/host-profiled-region-returns.json)
 
+## Reconstruction 460 · The converted caller in Intel's static PE writer
+
+After the per-function driver installed the conditional move, it walked
+the caller again and retired the original move block. The block orderer
+placed the shared exit between the head and the return. After branch
+repair, late normalization forwarded that empty exit to the return.
+This left two blocks and a 52-byte caller in the emitted PE. Dry-run
+also ran the reachability walk and incremented the function counter.
+It kept all four blocks at that point. Late normalization subsequently
+forwarded the empty exit, leaving a 12-byte caller with a conditional
+jump. The two-arm control retained its 14-byte branched caller.
+
+The replay carried the original blocks through HFSort, branch repair,
+late normalization and final block alignment. The module writer resolved
+the remaining branches and the static writer appended the translated
+code. Both functions were called at their source and translated RVAs
+from the emitted image at two load bases. The PE entry point still
+points to the source caller. These comparisons explicitly enter each
+version and check both the return value and the rest of the registers.
+The 96 images covered all 16 conditions and 272 resolved branch
+fixups. All 24,576 emulated execution pairs returned the expected
+value and stack pointer. The converted caller changed arithmetic flags
+at return in 4,032 pairs.
+
+The source PE in this checkpoint has no exception directory. With
+exception handling enabled, the native metadata loop looked up each
+function's source address and skipped both. The final directory writer
+emitted zero runtime-function rows, including for the caller with the
+new 24-byte frame.
+[Converted PE, cleanup and execution records](../evidence/intel-1.0.10072.1125/profiled-region-image.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured
    original translation of a function with an absolute table. Check
    the writer's relocation state and output against the pinned replays.
-2. **Verify the converted caller in a complete PE image.** Follow the
-   original driver through function-wide cleanup, block layout, fixups
-   and PE emission. Check the exception and unwind metadata for the
-   generated stack frame and compare the converted and retained branches
-   against the original source.
+2. **Trace a source unwind record through conversion.** Start with
+   a caller that has a Windows runtime-function entry. Verify how Intel
+   places the translated entry and whether its unwind codes account for
+   the temporary stack allocation inside the converted region.
    Resume the Windows LBR format comparison from the checkpoint 379 input
    fingerprint when the exact kernel is available.
 3. **Rebuild individual optimizer passes.** Recover enabled-pass order,
