@@ -101,6 +101,7 @@
       4
     ]
   ],
+  "runtime_terminal_trap": 1,
   "builder_methods": {
     "28987184": 3817216,
     "28988120": 3805296,

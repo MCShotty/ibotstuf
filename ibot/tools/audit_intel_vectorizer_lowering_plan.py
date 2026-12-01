@@ -15,6 +15,7 @@ from unicorn.x86_const import UC_X86_REG_RAX, UC_X86_REG_RCX
 from .audit_intel_icp_index_vector import IMMEDIATE, REGISTER, SYMBOL
 from .audit_intel_inline_clone_worker import Row
 from .audit_intel_pass_dispatch import REFERENCE_SHA256, observe_instruction_ranges, read_rva
+from .audit_intel_profile_branch_cleanup import TERMINAL_TRAP
 from .audit_intel_vectorizer_lift_memory import Address
 from .audit_intel_vectorizer_lowering_counts import VectorizerLoweringCountProbe
 from .audit_intel_x86_shortening import MASK64, RETURN, VTABLE, map_ranges
@@ -43,7 +44,7 @@ CODE = (
     (0xB07000, 0xB08000), (0xB0A000, 0xB0B000), (0xB0F000, 0xB11000),
 )
 DATA = ((0x18CE000, 0x18CF000), (0x18EF000, 0x18F0000))
-ZERO_DATA = ((0x22045A0, 1), (0x2213610, 1), (0x22136F0, 4), (0x2213C38, 4), (0x2214258, 4))
+ZERO_DATA = ((TERMINAL_TRAP, 1), (0x2213610, 1), (0x22136F0, 4), (0x2213C38, 4), (0x2214258, 4))
 METHODS = {VTABLE + 0x1A0: 0x3A3F00, VTABLE + 0x548: 0x3A1070, VTABLE + 0x920: 0x39DE90}
 NORMALIZED = {4: (32, 33), 5: (33, 32), 12: (40, 39)}
 
@@ -70,7 +71,7 @@ def observe(path, image):
         assert unpack("<Q", read_rva(image, slot, 8)) == (image.OPTIONAL_HEADER.ImageBase + target,)
     return dict(ranges=ranges, support={hex(start): hashlib.sha256(read_rva(image, start, end - start)).hexdigest()
                                        for start, end in (*CODE, *DATA)},
-                zero_initialized_data=ZERO_DATA, builder_methods=METHODS,
+                zero_initialized_data=ZERO_DATA, runtime_terminal_trap=1, builder_methods=METHODS,
                 fixtures=["original lifts and natural loops with decoded compare and conditional branch variants",
                           "compiler and temporary storage and an initially empty plan cache",
                           "fresh loop expression state for each of two original eligibility calls",
@@ -89,6 +90,8 @@ class VectorizerLoweringPlanProbe(VectorizerLoweringCountProbe):
             if not any(start <= page <= end for start, end, _ in self.machine.mem_regions()):
                 self.machine.mem_map(page, 4096, UC_PROT_READ)
             self.machine.mem_write(address, bytes(size))
+        # Intel's option constructor at 0x20bfb8 enables the terminal-trap classifier.
+        self.put(TERMINAL_TRAP, "B", 1)
         self.builds, self.counts, self.derived, self.predicates = 0, [], [], []
         self.machine.hook_add(UC_HOOK_CODE, self.record_build, begin=BUILD, end=BUILD)
         for site in (COUNT, RELATED_COUNT):

@@ -9337,6 +9337,46 @@ and their targets. The single explicit latch relink remains the
 intervention in these four completed signature-matching passes.
 [Pass returns, code layout and metadata](../evidence/intel-1.0.10072.1125/vectorizer-default-pipeline.json)
 
+## Reconstruction 482 · The latch's register map and its add disagree on the second sweep
+
+Intel revisits the generated helper's latch in all three register sweeps.
+The helper starts at zero. Its header phi merges that initial value with
+the counter returned by the latch. The trace follows virtual register
+400 through the original lift, with no edits to the helper or its
+operands. Both caller exit polarities and both helper load types produced
+the same sequence.
+
+| After this step | Header outgoing value | Latch incoming value | Input actually read by the latch add |
+| --- | --- | --- | --- |
+| Initial lift | Entry XOR | Unset | Entry XOR |
+| First latch refresh | Entry XOR | Entry XOR | Entry XOR |
+| Second header refresh | Header phi | Entry XOR | Entry XOR |
+| Second latch refresh | Header phi | Header phi | Entry XOR |
+| Third sweep and lift return | Header phi | Header phi | Entry XOR |
+
+On each latch refresh the original code clears the incoming map cell at
+`0x82d7d2` and copies its predecessor's value at `0x82dc76`. In sweeps
+one and two that changes the cell. Intel finds key 400 in the latch's
+local set and takes the branch at `0x82de42`, preserving the latch add
+as the outgoing definition. In the third sweep it sees that the incoming
+value already matches. The only operand-rewriter call for register 400
+targets the header in sweep two. At lift return the latch add is still
+on the entry XOR's use list and the header phi has zero uses. All eight
+nested workers returned zero with the same four blocks and an unknown
+backedge count. [Native register trace and normal returns](../evidence/intel-1.0.10072.1125/vectorizer-helper-propagation.json)
+
+The replay also corrected a second startup value. Intel's constructor
+sets `terminal-trap` to one. The original helper lift read it three
+times and the nested count analysis read it once. We executed the
+constructor's store in four cases and repeated each with the old zero
+setting. All eight register traces matched. Across the four writable PE
+sections, the lift read only this flag, the stack cookie and the
+instruction serial. The count analysis also read the ISA feature mask
+and four scalar-evolution limits. All four limits matched their
+constructors. The addition-flattening limit from checkpoint 480 was
+never read during this rejected helper's count analysis.
+[Option values and per-stage read counts](../tools/audit_intel_vectorizer_helper_propagation.py)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured
@@ -9344,8 +9384,10 @@ intervention in these four completed signature-matching passes.
    the writer's relocation state and output against the pinned replays.
 2. **Trace automatic vectorizer admission.** Follow the selected caller
    and its generated helper through the full pass with Intel's arithmetic
-   defaults. Check the initialization of options actually read on the
-   unmodified helper path and trace how its latch gets the incoming counter.
+   defaults. The generated helper's counter propagation has been traced
+   to the original normal rejection. Compare the sparse virtual-register
+   path with physical-register handling and test the admitted worker on
+   a loop whose output can be checked in memory.
    Verify Windows exception dispatch separately against the recorded
    instruction offsets when a Windows runtime is available.
    Resume the Windows LBR format comparison from the checkpoint 379 input
