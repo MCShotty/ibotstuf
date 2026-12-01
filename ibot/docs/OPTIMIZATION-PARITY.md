@@ -4613,8 +4613,8 @@ The original caller supplies a null type argument to both immediate
 builder calls. In all four unmodified replays, the native register-class
 lookup returned the original i64 type for the physical bound register
 and returned null for the virtual source. Those replays stop at the
-lookup return. The actual caller context for typing that virtual source
-remains open.
+lookup return. Reconstruction 479 later checked the caller's register
+table and every 16-bit source ID accepted by that lookup.
 
 Four paired controls supplied the original i64 type to the second
 call. The native scaffold then used the resulting trip count for the
@@ -9236,6 +9236,34 @@ including 53 recovered at this checkpoint. Twelve have surviving edits
 without a complete base in the file-change records reviewed.
 [Recovered helper chapter](../evidence/historical-chapters/VECTOR-UNREPAIRED-HELPER-20261108.md) · [Historical chapter index](../evidence/historical-chapters/index.json)
 
+## Reconstruction 479 · Which count sources Intel can type from the x86 register table
+
+The immediate count builder accepts a 16-bit source register ID. When
+the caller leaves the type empty, the builder probes four integer
+register classes. Intel's register-info initialization installed the
+table at RVA `0x1758880` and set the physical register count to 388.
+For each class, its membership bitmap matched its separately stored
+list of register IDs.
+
+We ran the original lookup for all 65,536 source IDs. It recognized 36
+8-bit registers, 32 16-bit registers, 32 32-bit registers and 33 64-bit
+registers. The largest ID in those sets was 371. All 65,403 other IDs
+returned a null type, including every ID from the x86 virtual-register
+threshold of 400 through 65,535. These counts apply to the immediate
+builder's integer lookup. [Class descriptors, members and exhaustive replay](../evidence/intel-1.0.10072.1125/vectorizer-count-source-types.json)
+
+Twelve selected source loops reached that same table through Intel's
+loop checks and count builder. They used either R8 or R10 as the bound,
+both exit polarities, and three preheader definitions. A register copy,
+a sign-extended 32-bit move of 16 and a 64-bit move of 16 all produced
+the symbolic backedge count `bound - 1`. The first count instruction
+used the physical bound, inferred i64 and wrote virtual register 400.
+The second used register 400 and supplied no type. We observed its null
+lookup return in all twelve cases. Changing how the source set the bound
+did not supply the missing type on this path. This narrows the next
+search to an original recipe that carries a type or avoids that lookup.
+[Count-source replay](../tools/audit_intel_vectorizer_count_source_types.py)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured
@@ -9244,7 +9272,9 @@ without a complete base in the file-change records reviewed.
 2. **Trace automatic vectorizer admission.** Follow one decoded counted
    loop whose latch naturally reads its header phi through induction
    discovery and the production cost checks with vectorization explicitly
-   enabled. Verify where the bound type originates on that path.
+   enabled. Follow an original recipe that already carries its operand
+   type, or that emits the trip count without querying a virtual register
+   in the physical integer classes.
    Verify Windows exception dispatch separately against the recorded
    instruction offsets when a Windows runtime is available.
    Resume the Windows LBR format comparison from the checkpoint 379 input
