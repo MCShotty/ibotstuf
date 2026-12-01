@@ -168,13 +168,14 @@ def dependency_pass(probe):
     return report
 
 
-def counted_module(image, decoder, regs, disasm, condition, backedges, join_bytes, control, *, sampled_misses=22_224):
+def counted_module(image, decoder, regs, disasm, condition, backedges, join_bytes, control, *,
+                   sampled_misses=22_224, exit_nops=0):
     source, call_at = source_module(40, condition, "triangle")
     assert source[CALLEE][-1:] == source[CALLER][-1:] == b"\xc3"
     source[CALLEE] = source[CALLEE][:-1] + join_bytes + b"\xc3"
     body = source[CALLER][:-1] + bytes.fromhex("4983ea01")  # sub r10, 1
     exit_pc = len(body) + 2
-    source[CALLER] = body + b"\x75" + struct.pack("b", -exit_pc) + b"\xc3"
+    source[CALLER] = body + b"\x75" + struct.pack("b", -exit_pc) + b"\x90" * exit_nops + b"\xc3"
     probe = ProfiledConversionProbe(image)
     probe.build_module(decoder, regs, disasm, source, call_at, 0, (), caller_heads=(exit_pc,))
     records = samples(call_at, 0, "missing", 200_000, 90_000, (200_000, sampled_misses))

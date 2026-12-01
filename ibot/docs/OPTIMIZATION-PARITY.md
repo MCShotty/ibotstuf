@@ -8809,16 +8809,44 @@ the destination's upper 96 XMM bits in every case while the low scalar
 results still matched.
 [Host vector-lane and floating-point status comparisons](../evidence/intel-1.0.10072.1125/host-scalar-merge-lanes.json)
 
+## Reconstruction 466 · When Intel keeps the hot/cold split after scalar recovery
+
+With the scalar dependency rewritten, Intel first measured 41 hot bytes.
+Its default `profile2` strategy assigned the unsampled branch arm and
+exit to a cold fragment. The original assembler then measured 43 hot and
+10 cold bytes. The trial needed three cross-fragment branches with
+four-byte relative fixups. Intel rolled it back.
+
+Padding only the cold exit exposed the exact decision. Three extra NOPs
+raised the original hot size to 44 bytes. The proposed 43 hot bytes also
+rounded to 44 at the two-byte comparison alignment, and Intel rolled the
+split back. Four NOPs raised the original size to 45 bytes and Intel kept
+the split at 43 hot and 14 cold. The AVX conversion, recovery move and
+multiply stayed together and retained their operands.
+
+When Intel had already converted the branch to a conditional move, the
+trial moved only the exit. The original hot size started at 77 bytes,
+and the proposed hot size was 81 with one cross-fragment jump. Five
+extra NOPs tied the rounded sizes. Six were enough to retain 81 hot
+and seven cold bytes.
+
+The replay covered JE and JNE, 28 callers and 56 native size measurements.
+Intel retained 14 splits and rolled back 14. The split worker received
+an address-preserving snapshot of the post-dependency caller. The replay
+checked every instruction, operand, weighted edge and block count at
+that handoff. It records the assembler's measured ranges and relocation
+fields before the final PE writer.
+[Hot and cold sizes, branch encodings and final fragment assignments](../evidence/intel-1.0.10072.1125/profiled-scalar-split.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured
    original translation of a function with an absolute table. Check
    the writer's relocation state and output against the pinned replays.
-2. **Follow the rewritten loop through final placement.** Carry the
-   scalar edit and the retained-branch and converted controls through
-   hot/cold splitting, branch repair and final image emission. Check
-   loop trips, branch targets and observable vector state in the resulting
-   caller.
+2. **Verify the final image for retained and rolled-back splits.**
+   Carry the splitter's actual fragment vectors and repaired branches into
+   the module writer. Check the cross-fragment targets, loop trips and
+   observable vector state of the complete emitted caller.
    Verify Windows exception dispatch separately against the recorded
    instruction offsets when a Windows runtime is available.
    Resume the Windows LBR format comparison from the checkpoint 379 input
