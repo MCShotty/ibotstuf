@@ -1,14 +1,24 @@
 # Historical iBOT research review
 
 The review indexed 240 task turns, including 234 from the original research
-and recovery period. Those turns reference 78 old chapter paths. I recovered
-twelve chapters from recorded additions, snapshots and edits and kept their
-wording and source provenance. The searchable history reached the checkpoint
-236 handoff. A later history read recovered the Windows producer chapter.
-The original source checkout, DLL, kernel, captured graphs, and
-compiled cores remain unavailable. The new official Intel DLL provides a
-separate reference for checking specific behaviors.
+and recovery period. They reference the parity document and 77 technical
+chapters. We recovered complete text for 65 technical chapters. The other
+12 appear only in edits in the file-change records reviewed. The index
+names them individually and records the byte count, SHA-256 and source
+event for each complete chapter. The original source checkout, DLL,
+kernel, captured graphs and compiled cores remain unavailable. The packaged
+Intel DLL provides a separate reference for checking specific behaviors.
 [Chapter index and receipts](../evidence/historical-chapters/index.json)
+
+Checkpoint 478 recovered 53 chapters from recorded additions and their
+subsequent edits. Each edit matched the preceding text at its recorded
+line positions. The previously recovered CDSort chapter was also missing
+a later clarification. Each of its 82 graph cases was invoked once and
+included both disclosed backend paths. Checkpoint 478 compared another
+recovered observation directly with the packaged build. The helper's
+latch retained the same incorrect counter input in both builds. The
+packaged build scanned all 17 lifted header instructions when passed a
+null prior value. [Original CDSort chapter](../evidence/historical-chapters/CDSORT-20261031.md) · [Original helper chapter](../evidence/historical-chapters/VECTOR-UNREPAIRED-HELPER-20261108.md) · [Packaged helper replay](../evidence/intel-1.0.10072.1125/vectorizer-virtual-counter.json)
 
 | Work reviewed | What the original record established | Status on the current reference |
 | --- | --- | --- |
@@ -44,11 +54,12 @@ identities. I matched those values to the previously saved pins. The audit
 file and original filesystem are unavailable for an independent rerun.
 [Recorded verifier receipts](../evidence/historical-chapters/index.json)
 
-## Checks on the official reference
+## Initial checks on the official reference
 
-The installer, extracted DLL, and both reconstruction archives match the
-previously recorded SHA-256 values. The four offline graph regressions pass.
-The 23-site dispatcher audit regenerates the saved JSON byte for byte.
+At the initial review, the installer, extracted DLL and both reconstruction
+archives matched their recorded SHA-256 values. Four offline graph regressions
+passed and the 23-site dispatcher audit regenerated its saved JSON byte for
+byte. Later comparisons appear in the parity document. [Optimization parity](OPTIMIZATION-PARITY.md)
 
 The newly verified worker selects empty instruction vectors, copies both
 profile words during forwarding, and calls branch repair for duplicate

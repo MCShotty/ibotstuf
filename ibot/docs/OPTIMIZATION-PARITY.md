@@ -9200,14 +9200,51 @@ The current build reproduced those same six across two functions at
 one load base. The packaged DLL and historical DLL have separate hashes.
 [Original experiment](../evidence/historical-chapters/PREFETCH-PROLOGUE-20261108.md) · [Earlier port](../evidence/historical-chapters/PREFETCH-PROLOGUE-PORT-20261108.md) · [Handler cases](../evidence/historical-chapters/PREFETCH-EH-20261108.md)
 
+## Reconstruction 478 · How the vectorizer loses the generated helper's counter
+
+The packaged DLL generated a four-block helper with a counter initialized
+by `XOR` in the preheader and incremented by `ADD` in the latch. During
+lifting, Intel constructed a header phi, the value that merges the entry
+counter with its value on the next iteration. Its constructor passed the
+header, a null prior value, the new phi and register 400 to the native
+use rewriter. The call returned to RVA `0x82e952`. The rewriter visited
+all 17 lifted instructions then present in the header. The phi had yet
+to be inserted and no operand there matched. The latch still read the
+preheader XOR. The nested count analysis returned normally with an
+unknown backedge count and the same four blocks, for both caller branch
+polarities. [Constructor call, register scan and nested results](../evidence/intel-1.0.10072.1125/vectorizer-virtual-counter.json)
+
+Eight fresh constructions each had one further component call after
+lifting. Giving the rewriter the latch changed the ADD input to the
+counter phi in all four latch controls. With a known prior XOR, Intel
+found the ADD through that value's use list. With a null prior value, it
+matched the counter register on the first latch instruction. On the
+completed header the same choices changed only the phi's entry operand
+or both incoming operands, respectively. Neither header control reached
+the latch. The audit checked the written operand slots and the reverse
+use lists for the XOR, ADD and phi. These controlled calls establish
+how the component selects operands. Automatic admission of a helper
+that reaches vector lowering remains open. [Native component audit](../tools/audit_intel_vectorizer_virtual_counter.py)
+
+The recovered checkpoint 375 records the same constructor arguments and
+latch input on the earlier Intel DLL, with the call returning to RVA
+`0x7f4632`. It describes the null-value branch as cleanup. On the
+packaged DLL that branch selects the register scan measured above. The
+earlier binary is unavailable for rechecking that branch. The historical
+index now contains complete reports for 65 of 77 named technical chapters,
+including 53 recovered at this checkpoint. Twelve have surviving edits
+without a complete base in the file-change records reviewed.
+[Recovered helper chapter](../evidence/historical-chapters/VECTOR-UNREPAIRED-HELPER-20261108.md) · [Historical chapter index](../evidence/historical-chapters/index.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured
    original translation of a function with an absolute table. Check
    the writer's relocation state and output against the pinned replays.
 2. **Trace automatic vectorizer admission.** Follow one decoded counted
-   loop through induction discovery, helper selection and the production
-   cost checks with vectorization explicitly enabled.
+   loop whose latch naturally reads its header phi through induction
+   discovery and the production cost checks with vectorization explicitly
+   enabled. Verify where the bound type originates on that path.
    Verify Windows exception dispatch separately against the recorded
    instruction offsets when a Windows runtime is available.
    Resume the Windows LBR format comparison from the checkpoint 379 input

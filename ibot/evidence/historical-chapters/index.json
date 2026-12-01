@@ -16,8 +16,12 @@
       "source_turn": "01a190bf-ffc1-76a9-8673-45069fb32507",
       "source_item": "exec-48d1fbbd-3b37-49c8-9d96-ee1f42f4c302",
       "original_path": "/workspace/ibot/docs/CDSORT-20261031.md",
-      "recorded_text_sha256": "5e058929dd3ea416355cd7253e754650387f8262bdef8c5bc25eb8b1c72ccba5",
-      "bytes": 10002
+      "recorded_text_sha256": "afa278ddcbde24a019916990d99a2dcd7dc4c4d407e76265bdfd7d7b74b6f5f5",
+      "bytes": 10031,
+      "addition_text_sha256": "5e058929dd3ea416355cd7253e754650387f8262bdef8c5bc25eb8b1c72ccba5",
+      "recorded_edits": [
+        "exec-ee13c9b6-1b61-40a2-81a9-af702fdba5c6"
+      ]
     },
     "COMPETING-INLINE-FRONTIER-20261030.md": {
       "source_turn": "01a18c1d-1b24-7299-a28a-e4b08679e4f3",
@@ -102,6 +106,409 @@
       "original_path": "/workspace/ibot/docs/PREFETCH-PROLOGUE-20261108.md",
       "recorded_text_sha256": "ccacbed643525785ea2bfc480ea94c9213d17c785626002f05418d480201da3e",
       "bytes": 7253
+    },
+    "ASYMMETRIC-MISPREDICT-20261107.md": {
+      "source_turn": "01a1b75f-b3d0-7361-8044-44bc96d081ed",
+      "source_item": "exec-8ee1ab72-d78c-462b-9ae2-dfdce82dc0b2",
+      "original_path": "/workspace/ibot/docs/ASYMMETRIC-MISPREDICT-20261107.md",
+      "recorded_text_sha256": "e782a6bce3c4971a3d704a65c523aae4be5954ffc220850589ff818bb2fa6157",
+      "bytes": 4236,
+      "addition_text_sha256": "eef0b8f2624ee733941862122e659f25cc35b9c9eed99978a4fbd0e42aa59b8e",
+      "recorded_edits": [
+        "exec-8d635513-8d51-43e9-85d5-756640ad733d"
+      ]
+    },
+    "BRANCH-ANALYSIS-20261031.md": {
+      "source_turn": "01a191a6-e134-758e-a83d-9421585289a2",
+      "source_item": "exec-c8a50187-3d1b-4d5a-8360-f44953ad0a26",
+      "original_path": "/workspace/ibot/docs/BRANCH-ANALYSIS-20261031.md",
+      "recorded_text_sha256": "b92d43ad8104e87501cbf9010cd7046d2db22af195a4632ef8b852af06b44220",
+      "bytes": 7454
+    },
+    "CACHE-CALL-GRAPH-20261030.md": {
+      "source_turn": "01a18d8d-9cb8-72ac-ac28-5b20701265ee",
+      "source_item": "exec-ee265ff9-629c-49e0-bc30-38388f411a46",
+      "original_path": "/workspace/ibot/docs/CACHE-CALL-GRAPH-20261030.md",
+      "recorded_text_sha256": "e88e53781c1fdaf7dd03556e8e8d553741944de46876ce426479f1e06aeaa15a",
+      "bytes": 8100,
+      "addition_text_sha256": "da8c59aba4d4ed7e63eedf8a5588067a58322c5953e1c26225b1b02bb936e83a",
+      "recorded_edits": [
+        "exec-0502e354-7b3b-4b7d-ab03-64add5aca402"
+      ]
+    },
+    "CACHE-SCHEDULING-20261030.md": {
+      "source_turn": "01a18d9a-056a-745b-9715-fe7c799e875e",
+      "source_item": "exec-299a4fac-54aa-4b72-ba79-fb33d8aeea54",
+      "original_path": "/workspace/ibot/docs/CACHE-SCHEDULING-20261030.md",
+      "recorded_text_sha256": "a102772d53d65b6e5a7330386640f235ae2e60c497b18bfb08871183b27dfaae",
+      "bytes": 6725,
+      "addition_text_sha256": "32a0a32245874407f8f1b23e56294338847963cc8e479917dd30a3ac020c3006",
+      "recorded_edits": [
+        "exec-8b5a4390-c13d-41df-a831-a61305962902"
+      ]
+    },
+    "CACHE-SPLIT-SCORES-20261030.md": {
+      "source_turn": "01a18d4b-2f38-75fa-a31c-0356e4d520fa",
+      "source_item": "exec-fd35c2ba-7532-4f51-8554-632175350786",
+      "original_path": "/workspace/ibot/docs/CACHE-SPLIT-SCORES-20261030.md",
+      "recorded_text_sha256": "f04338fa3b15b33d8ef1e6753c2d750cde00d650eda3d1a11e24af5ef40f0673",
+      "bytes": 9421
+    },
+    "CLUSTER-SORT-20261031.md": {
+      "source_turn": "01a19102-7ccf-72c7-adf7-ee85e7bbec39",
+      "source_item": "exec-d195b498-ee23-44de-b80a-5e830fec856c",
+      "original_path": "/workspace/ibot/docs/CLUSTER-SORT-20261031.md",
+      "recorded_text_sha256": "57f6db772defb46fa6593f2f3b595ae6cf82ebbcc5d8a3be492bbb7fbc9e6a6c",
+      "bytes": 9754
+    },
+    "COMPACT-ALIGNMENT-20261030.md": {
+      "source_turn": "01a18d09-fbbb-772f-b9f2-6c7a78d6c507",
+      "source_item": "exec-ea0bc203-e025-4608-a1cf-18f8127740d5",
+      "original_path": "/workspace/ibot/docs/COMPACT-ALIGNMENT-20261030.md",
+      "recorded_text_sha256": "2c17db51aff2d5dc066141c580eeba309d5aff3fa49b982cbbd0497cbd0ea629",
+      "bytes": 8608
+    },
+    "CONDITIONAL-FRAME-FRONTIER-20261030.md": {
+      "source_turn": "01a18c0c-ec48-7328-a620-b30e1e323863",
+      "source_item": "exec-92547840-a541-45b0-891d-ff3f190c7e3c",
+      "original_path": "/workspace/ibot/docs/CONDITIONAL-FRAME-FRONTIER-20261030.md",
+      "recorded_text_sha256": "65b460ceba171693fe591fb8ae6762eefeba40702dab454b3a0b5c407bd25f22",
+      "bytes": 5852
+    },
+    "ETW-BUFFER-PROCESSOR-20261107.md": {
+      "source_turn": "01a1b7a1-19f8-7093-aff9-0caac8687001",
+      "source_item": "exec-f72b943b-241d-4915-aa6d-1ca3f94273a5",
+      "original_path": "/workspace/ibot/docs/ETW-BUFFER-PROCESSOR-20261107.md",
+      "recorded_text_sha256": "548973052584df8a436e75fcf175139c32b82def02f3e83ad5a35d1c12e1c472",
+      "bytes": 6728
+    },
+    "EXISTING-HANDLER-TARGETS-20261030.md": {
+      "source_turn": "01a18cb8-f3b7-74af-bd5a-159669d2e710",
+      "source_item": "exec-c3667dee-3656-49f2-8f6e-c6f8bc32416d",
+      "original_path": "/workspace/ibot/docs/EXISTING-HANDLER-TARGETS-20261030.md",
+      "recorded_text_sha256": "379aa3f5e64d573d7abb7326bad73ccb91a251945210176418659422eec4441a",
+      "bytes": 7527
+    },
+    "FILE-BACKED-HANDLERS-20261030.md": {
+      "source_turn": "01a18cee-3720-72f9-9b59-b8c3c2d20f16",
+      "source_item": "exec-077da174-92cb-4f11-9e54-8622b5b36a16",
+      "original_path": "/workspace/ibot/docs/FILE-BACKED-HANDLERS-20261030.md",
+      "recorded_text_sha256": "110a5fa569a838bcc6c58e74ffe5e314de825da8939a44df98f39a5800a409fe",
+      "bytes": 5807
+    },
+    "FUNCTION-ORDER-PIPELINE-20261030.md": {
+      "source_turn": "01a18da5-e9ee-776b-9ef7-4e97059eef4f",
+      "source_item": "exec-d5a90c0a-8eca-4142-bbbe-9aaf58303972",
+      "original_path": "/workspace/ibot/docs/FUNCTION-ORDER-PIPELINE-20261030.md",
+      "recorded_text_sha256": "2cf756f69049b09515cd5ae88dbf15e235cc138a380248b4c30c321043c1c1bd",
+      "bytes": 8678
+    },
+    "GS-NOEH-PIPELINE-20261030.md": {
+      "source_turn": "01a18ca3-94f0-7608-b2b3-6b74e39645ac",
+      "source_item": "exec-cdc62834-9293-4da9-9838-dfd8eec8b5e3",
+      "original_path": "/workspace/ibot/docs/GS-NOEH-PIPELINE-20261030.md",
+      "recorded_text_sha256": "ec18548c6f811f3cc21b6f983d7d26ed9539e2986f49b1c1913f685533c92bde",
+      "bytes": 5341
+    },
+    "HANDLER-DEFAULT-OPTIMIZATION-20261030.md": {
+      "source_turn": "01a18c51-0941-74cb-bbff-6b0d6374cdf1",
+      "source_item": "exec-e8ac353a-a4a7-436c-8f37-d19e1e36070c",
+      "original_path": "/workspace/ibot/docs/HANDLER-DEFAULT-OPTIMIZATION-20261030.md",
+      "recorded_text_sha256": "6a18e4201187339947b1e0863f6329b8d57290b4b952267332179d1e182e3d3d",
+      "bytes": 5362
+    },
+    "HANDLER-IMAGE-EMISSION-20261030.md": {
+      "source_turn": "01a18c72-d8c5-7178-937b-808254801fa4",
+      "source_item": "exec-233e1d93-9753-4b36-84c4-7b642815879c",
+      "original_path": "/workspace/ibot/docs/HANDLER-IMAGE-EMISSION-20261030.md",
+      "recorded_text_sha256": "1c12fe9a5944766164da48843a18e80ccc764db697d4aab3b27c54a42197a2f4",
+      "bytes": 6675
+    },
+    "HANDLER-PREPARATION-REGISTRY-20261030.md": {
+      "source_turn": "01a18c3d-19e5-77fe-b7bb-352fbe4c3d9d",
+      "source_item": "exec-78105782-41ab-4f45-aeee-51081b882620",
+      "original_path": "/workspace/ibot/docs/HANDLER-PREPARATION-REGISTRY-20261030.md",
+      "recorded_text_sha256": "519adf21dd82151881c6212ef4ca254b5fd1981279696d2e33e3d49166a386a9",
+      "bytes": 5407
+    },
+    "HELPER-INDUCTION-20261101.md": {
+      "source_turn": "01a19481-f573-74c3-a71b-7df3f99b33f4",
+      "source_item": "exec-2db8bc87-35cd-4eb1-aefc-15a52bb33799",
+      "original_path": "/workspace/ibot/docs/HELPER-INDUCTION-20261101.md",
+      "recorded_text_sha256": "82405115104ef878945ca2e5fb9ce49c30442fe19833509555ac9a583950a1a8",
+      "bytes": 7040,
+      "addition_text_sha256": "91ff7d4f03552bc0047af3d5bc2e7e5ba8a84b3b58610839cb1ea6c1a3a094f1",
+      "recorded_edits": [
+        "exec-e4d272f5-9d65-4581-a811-d62de427e649"
+      ]
+    },
+    "INDIRECT-TABLE-PROMOTION-20261031.md": {
+      "source_turn": "01a19273-17fc-7761-a188-1ad276354ad0",
+      "source_item": "exec-a734ce33-7a95-4646-a9a7-2c3421c37113",
+      "original_path": "/workspace/ibot/docs/INDIRECT-TABLE-PROMOTION-20261031.md",
+      "recorded_text_sha256": "d5811230ee48b770a06e1c36d0eaf9fbb24ccb4f90f62cbd05c7bb75d1b80b78",
+      "bytes": 10482
+    },
+    "LEAVE-TAIL-ADMISSION-20261030.md": {
+      "source_turn": "01a18ba8-3503-708c-a64c-0a8de2eecf84",
+      "source_item": "exec-1fd17753-310a-4d53-ad2f-d9ac1c5fbd1b",
+      "original_path": "/workspace/ibot/docs/LEAVE-TAIL-ADMISSION-20261030.md",
+      "recorded_text_sha256": "dc9ab41af1af1a498c6948a87117cd365d573b70feb72a376e7e7ebfc962c545",
+      "bytes": 2768
+    },
+    "LIVENESS-COMPOSITION-20261031.md": {
+      "source_turn": "01a192f3-01ad-71a7-8ccb-77acec35f74d",
+      "source_item": "exec-4cb38896-bac4-4a5c-9034-a16c5fd0a01e",
+      "original_path": "/workspace/ibot/docs/LIVENESS-COMPOSITION-20261031.md",
+      "recorded_text_sha256": "b5e392a7e9ecaea6b0399c60694a74bbbcb669226adace4b9a4a6a273bd99669",
+      "bytes": 8668
+    },
+    "LTO-NAMES-20261031.md": {
+      "source_turn": "01a1915b-5265-72c9-bf8a-93a8d3a9993e",
+      "source_item": "exec-26d79426-cf5d-4f16-91a7-0ce61f8a32ca",
+      "original_path": "/workspace/ibot/docs/LTO-NAMES-20261031.md",
+      "recorded_text_sha256": "e0a589776e4fe9f8507e4bd6781d3a2cbbf92333f19b98792563e37034b80280",
+      "bytes": 5553
+    },
+    "METADATA-ASSOCIATION-20261030.md": {
+      "source_turn": "01a18d00-3052-76e7-b270-6b017ecc5891",
+      "source_item": "exec-4812096a-dc6a-48df-a81b-1f3bf6b6e212",
+      "original_path": "/workspace/ibot/docs/METADATA-ASSOCIATION-20261030.md",
+      "recorded_text_sha256": "57f0b54ad1cf581f201b31f1b389c7805bda6dbeacde781451db479146cfb25f",
+      "bytes": 6811
+    },
+    "MISPREDICT-GATE-PORT-20261107.md": {
+      "source_turn": "01a1b777-e149-773e-902d-719e147efb2f",
+      "source_item": "exec-01600fdb-edce-4086-aca5-96449c5a1bcd",
+      "original_path": "/workspace/ibot/docs/MISPREDICT-GATE-PORT-20261107.md",
+      "recorded_text_sha256": "a7c45fe9042dbce0bdc7de327ca30273e98759ff99a95465ceadcce7568affa5",
+      "bytes": 5128
+    },
+    "NORMALIZATION-PRODUCERS-20261031.md": {
+      "source_turn": "01a191fc-5de3-7400-bc99-48f1a1847fe5",
+      "source_item": "exec-1fa11c1d-3573-4b12-9255-64cd7384affa",
+      "original_path": "/workspace/ibot/docs/NORMALIZATION-PRODUCERS-20261031.md",
+      "recorded_text_sha256": "42f3a4ac681c426d9a2409fe6078d3a268e015c1dec9b4437dd77d0d4dc7da9a",
+      "bytes": 6332
+    },
+    "ORDER-ALIAS-20261031.md": {
+      "source_turn": "01a190ed-f5af-77d4-a0e9-7d70bb8f817f",
+      "source_item": "exec-465eebf4-92e1-498a-bc45-d8cb7d128fbd",
+      "original_path": "/workspace/ibot/docs/ORDER-ALIAS-20261031.md",
+      "recorded_text_sha256": "fadfae09bfb82660010d38fe0e4e45f13d5a014010e5b9d8f4fc4d636f8820dd",
+      "bytes": 8831
+    },
+    "ORDER-POLICIES-20261030.md": {
+      "source_turn": "01a18db5-8b26-75ed-9bda-ecc39aa11c87",
+      "source_item": "exec-10b99135-3611-4798-a2ff-f04f5f419feb",
+      "original_path": "/workspace/ibot/docs/ORDER-POLICIES-20261030.md",
+      "recorded_text_sha256": "7f8a2fef95e95b6c8603d25f4492f5aaea0330b41de8869d8f47de38a43be912",
+      "bytes": 9461
+    },
+    "ORDERED-VECTOR-IMAGE-20261107.md": {
+      "source_turn": "01a1b686-027e-76b8-9522-b4da9482a29d",
+      "source_item": "exec-2cdf8678-e6e9-4180-b3ae-5c265fe89c2b",
+      "original_path": "/workspace/ibot/docs/ORDERED-VECTOR-IMAGE-20261107.md",
+      "recorded_text_sha256": "e9facadcca44f685929186cea19e8f44ece2d9af558a20e97487cafb2ea08ae7",
+      "bytes": 5485
+    },
+    "OUTPUT-RECORDS-20261031.md": {
+      "source_turn": "01a19290-eae0-70ff-a4bd-7ad835397fd3",
+      "source_item": "exec-bf785343-a3b6-443f-a6c1-b63256baf12d",
+      "original_path": "/workspace/ibot/docs/OUTPUT-RECORDS-20261031.md",
+      "recorded_text_sha256": "435f5e989839ba7e3ddf27de1730056373cb34c214e17da7b96182a94a9662d5",
+      "bytes": 6779
+    },
+    "PETTIS-HANSEN-20261031.md": {
+      "source_turn": "01a190f5-659d-76c5-bab3-3368b0039631",
+      "source_item": "exec-d82ba487-16f4-4169-a024-dd231dc36a58",
+      "original_path": "/workspace/ibot/docs/PETTIS-HANSEN-20261031.md",
+      "recorded_text_sha256": "b4f25602d4c3bc91e417654ec372ae736a4698e0fdd3bec32b8dec08bd004efe",
+      "bytes": 10506
+    },
+    "POSTORDER-NORMALIZATION-20261031.md": {
+      "source_turn": "01a191da-dacf-755d-bb3c-f953e0c0ecff",
+      "source_item": "exec-bc3e0e58-95a3-4956-a771-6878b30b80b3",
+      "original_path": "/workspace/ibot/docs/POSTORDER-NORMALIZATION-20261031.md",
+      "recorded_text_sha256": "341ccbe2bb41fe0e880583ef08608c5b48c4c234e1ffe0134e9f9060ce2efa8f",
+      "bytes": 7998
+    },
+    "PREFIX-CFG-FRONTIER-20261030.md": {
+      "source_turn": "01a18bf8-41fd-7345-80ed-322956251335",
+      "source_item": "exec-4e6485b7-581f-4d9f-aa52-6e77f06ae295",
+      "original_path": "/workspace/ibot/docs/PREFIX-CFG-FRONTIER-20261030.md",
+      "recorded_text_sha256": "c9c1fd1d63e386ebe03270006c319dd97ce9edf949fefbed404edcbd7b539aa8",
+      "bytes": 4586
+    },
+    "PROFILE-MAP-GROWTH-20261107.md": {
+      "source_turn": "01a1b745-a3ae-75fa-9003-fe70209230e4",
+      "source_item": "exec-68261a94-09c3-4c28-acb8-3754438c6699",
+      "original_path": "/workspace/ibot/docs/PROFILE-MAP-GROWTH-20261107.md",
+      "recorded_text_sha256": "52b4878e1b9307e63a5bee9f105dde87090ca3bc5b78a4624cf2ad141e7171db",
+      "bytes": 5708
+    },
+    "RANDOM-PIPELINE-20261031.md": {
+      "source_turn": "01a19143-685c-704b-8731-bbd76441ccff",
+      "source_item": "exec-9f88aa87-0692-44b2-9de0-311d4ef0cffb",
+      "original_path": "/workspace/ibot/docs/RANDOM-PIPELINE-20261031.md",
+      "recorded_text_sha256": "6d17cb7b6055af6913c0df476198586ebbc19f102c1ec4d07656a7608fc47030",
+      "bytes": 8992
+    },
+    "REGISTER-FALLBACK-20261031.md": {
+      "source_turn": "01a192ce-5a9e-7032-abb4-952a21bd9243",
+      "source_item": "exec-d407ef25-4078-4d62-bd28-5f8bf8a8552d",
+      "original_path": "/workspace/ibot/docs/REGISTER-FALLBACK-20261031.md",
+      "recorded_text_sha256": "82538b5dddd0ae0b15fd257becb59df24fd702cdea6f7b3c4bf46f1948555638",
+      "bytes": 7392
+    },
+    "SHARED-HANDLER-PIPELINE-20261030.md": {
+      "source_turn": "01a18cac-8743-7453-87ba-4c8560979528",
+      "source_item": "exec-d7d0b7e1-f1b9-43fc-8edf-89114202938d",
+      "original_path": "/workspace/ibot/docs/SHARED-HANDLER-PIPELINE-20261030.md",
+      "recorded_text_sha256": "5c0b72bf8295b7a82e43ac4465eaf5d9f08ec0841d566dde57128f5548013bdf",
+      "bytes": 7702
+    },
+    "SOURCE-DISCOVERY-READER-20261030.md": {
+      "source_turn": "01a18cbf-7a0b-75b5-acb9-e59bbf9e1f54",
+      "source_item": "exec-47fd6e3e-66ff-488b-940c-d65aace4bddb",
+      "original_path": "/workspace/ibot/docs/SOURCE-DISCOVERY-READER-20261030.md",
+      "recorded_text_sha256": "1ac153c63c33c34e0012f2ee5cd6affbb1e6baa19eb4fca94c012dae424a762c",
+      "bytes": 6699
+    },
+    "SOURCE-FILE-READER-20261030.md": {
+      "source_turn": "01a18cdc-9437-705a-a145-ae36d0923ab4",
+      "source_item": "exec-ee1ca6b0-3b1d-47f7-b14b-416ba72ae4c8",
+      "original_path": "/workspace/ibot/docs/SOURCE-FILE-READER-20261030.md",
+      "recorded_text_sha256": "e21ea7be90aeb440d0acced089c9e1dacb1b43aad062d02a72d14b6ec2fc7657",
+      "bytes": 5043
+    },
+    "SOURCE-PREFIX-LOOP-20261030.md": {
+      "source_turn": "01a18cce-3a8a-7153-b3cb-21932fb0942d",
+      "source_item": "exec-d5765ecc-f383-46ed-9659-2043a7be2f3f",
+      "original_path": "/workspace/ibot/docs/SOURCE-PREFIX-LOOP-20261030.md",
+      "recorded_text_sha256": "e01a759fdaff766416ed330f8f72cead92f03ae6b6f18ac221ee180e5e713013",
+      "bytes": 6375,
+      "addition_text_sha256": "2bd1e424be9b39a4937c050060fe5b4fb043f1c053e1c589be7fc969f946eb3a",
+      "recorded_edits": [
+        "exec-22627f05-cac8-4c65-94e6-592613ffb5f9"
+      ]
+    },
+    "SPLIT-STRATEGIES-20261030.md": {
+      "source_turn": "01a18d22-ca47-70d0-8806-527a5e8cef27",
+      "source_item": "exec-3c1c9bb9-2a68-4f31-9140-6f733ff2e5ea",
+      "original_path": "/workspace/ibot/docs/SPLIT-STRATEGIES-20261030.md",
+      "recorded_text_sha256": "9cf2aab429cb4d6f8b7bfd216844a5e5acbd981d391e81ad147146c976965ff1",
+      "bytes": 10384
+    },
+    "TABLE-NORMALIZATION-20261031.md": {
+      "source_turn": "01a19207-dfc0-705f-935a-03050f6853bf",
+      "source_item": "exec-898c0f65-f6fd-40b0-b3c6-c209524510c1",
+      "original_path": "/workspace/ibot/docs/TABLE-NORMALIZATION-20261031.md",
+      "recorded_text_sha256": "6563eae1a2d433232fac134d424c5d11e7c978704dbaa75e7664187de44ae00f",
+      "bytes": 7081
+    },
+    "TABLE-SEH-PIPELINE-20261030.md": {
+      "source_turn": "01a18c8f-d35c-73dd-9125-6cfe1386e384",
+      "source_item": "exec-e290a722-3d5a-449e-a3c9-f357bc394459",
+      "original_path": "/workspace/ibot/docs/TABLE-SEH-PIPELINE-20261030.md",
+      "recorded_text_sha256": "4e1bfe48f5378e36cc3b198fa60c636c933e70f8b6a5495d057bfe0fb24b8cd8",
+      "bytes": 6141
+    },
+    "USER-ORDER-READ-20261031.md": {
+      "source_turn": "01a1914c-5993-77f5-a855-c9c2253b758f",
+      "source_item": "exec-0bf35662-8e5a-44f6-86e8-347137d72337",
+      "original_path": "/workspace/ibot/docs/USER-ORDER-READ-20261031.md",
+      "recorded_text_sha256": "adb334af22591ad02264cf20bd54902f4ce34258526307900bf118bf37077d31",
+      "bytes": 7474
+    },
+    "VECTOR-EXIT-CONDITIONS-20261031.md": {
+      "source_turn": "01a19322-cbd3-76e3-b35e-e712e9cb9b16",
+      "source_item": "exec-ad8d48d2-80ad-4710-bc4e-cb9b3e341461",
+      "original_path": "/workspace/ibot/docs/VECTOR-EXIT-CONDITIONS-20261031.md",
+      "recorded_text_sha256": "39c510da46a546c9bc3c8347a7d2e2684b48ceb9d7fc3f460028ce4a493135e5",
+      "bytes": 9585,
+      "addition_text_sha256": "d222534561882fa78ccb36bab68280f177d029a8e0b9e9fc2991469a9778829d",
+      "recorded_edits": [
+        "exec-3c2afa5f-654c-42bb-a65a-b2b27fc53251"
+      ]
+    },
+    "VECTOR-HEADER-PHI-ROUTE-20261107.md": {
+      "source_turn": "01a1b444-9ca4-70c6-b00f-f3bd71d5b3ef",
+      "source_item": "exec-79672468-3adb-43d6-b709-de9a48e1ab1c",
+      "original_path": "/workspace/ibot/docs/VECTOR-HEADER-PHI-ROUTE-20261107.md",
+      "recorded_text_sha256": "2ea825e6091c5d1821724460eeb32765f86c790b99324f9f35ca66d06d9cdbc1",
+      "bytes": 3880
+    },
+    "VECTOR-HELPER-ENCODING-20261101.md": {
+      "source_turn": "01a194ef-bbdb-7796-a0b2-5550cad4721e",
+      "source_item": "exec-db5423a4-ed7d-4f2c-8aeb-4deecdb023c8",
+      "original_path": "/workspace/ibot/docs/VECTOR-HELPER-ENCODING-20261101.md",
+      "recorded_text_sha256": "6b4332282a9a5122035b07ff09289ef74b7391ef00a05ceac5630fc195b7e033",
+      "bytes": 4133
+    },
+    "VECTOR-INDUCTION-DESCRIPTORS-20261107.md": {
+      "source_turn": "01a1b499-ec1e-7582-a7d2-e8cc7be4b15c",
+      "source_item": "exec-2564e402-2529-4019-9a47-14dd42850f61",
+      "original_path": "/workspace/ibot/docs/VECTOR-INDUCTION-DESCRIPTORS-20261107.md",
+      "recorded_text_sha256": "12928a092624d28a1e59515ab61618d0857201eddcd94af172a6f8e293682482",
+      "bytes": 5645
+    },
+    "VECTOR-LOOP-COUNTS-20261031.md": {
+      "source_turn": "01a1930f-1fd9-721c-a5bc-c065ae2d0684",
+      "source_item": "exec-ddc69fa4-b8e1-4523-971c-0cbdd749f348",
+      "original_path": "/workspace/ibot/docs/VECTOR-LOOP-COUNTS-20261031.md",
+      "recorded_text_sha256": "c21dd16a685e9c2db8f632361af502a499766b10cdf368215716ae4232c7f9ad",
+      "bytes": 8685
+    },
+    "VECTOR-PREPARATION-20261101.md": {
+      "source_turn": "01a1944e-fa45-779c-83c6-92d1d17ca360",
+      "source_item": "exec-3c2afa5f-654c-42bb-a65a-b2b27fc53251",
+      "original_path": "/workspace/ibot/docs/VECTOR-PREPARATION-20261101.md",
+      "recorded_text_sha256": "b173dad21ea7336751a21e69b85ac2d1f29f7d2e0561eb930ae7805e2cd4bc63",
+      "bytes": 9424,
+      "addition_text_sha256": "4159e820488abfb21153cb212800dd9b18002e0185f79b01646c0aaea5592c22",
+      "recorded_edits": [
+        "exec-2db8bc87-35cd-4eb1-aefc-15a52bb33799"
+      ]
+    },
+    "VECTOR-SIZE-REPLAY-20261107.md": {
+      "source_turn": "01a1b6c3-a52e-7786-ae9a-5a33dde91083",
+      "source_item": "exec-8914c5c4-b9f1-4e02-8af8-8bcfb2dad648",
+      "original_path": "/workspace/ibot/docs/VECTOR-SIZE-REPLAY-20261107.md",
+      "recorded_text_sha256": "c423dac3272f088ed8cc876b406a06c14d21a9e484bdc7a478f37c766858fd7d",
+      "bytes": 3184
+    },
+    "VECTOR-STORE-TYPE-GATE-20261107.md": {
+      "source_turn": "01a1b4a9-a6ec-76b6-b46c-1349c0e08f75",
+      "source_item": "exec-35a63b63-ce40-4d11-b7a0-5eebb068b234",
+      "original_path": "/workspace/ibot/docs/VECTOR-STORE-TYPE-GATE-20261107.md",
+      "recorded_text_sha256": "3a63005bdba9a6e28f942bc58883de01e53b7f130cf9e05c567bd0359c806982",
+      "bytes": 5604
+    },
+    "VECTOR-UNREPAIRED-HELPER-20261108.md": {
+      "source_turn": "01a1ba1b-01f5-7486-b237-23afd506e422",
+      "source_item": "exec-56925cdb-e3dd-41f2-8106-4ea79a633dae",
+      "original_path": "/workspace/ibot/docs/VECTOR-UNREPAIRED-HELPER-20261108.md",
+      "recorded_text_sha256": "b527ada7248ec9f58be475a2c67bdf152c19c9624eefcbfa801875ec67c61529",
+      "bytes": 5184
+    },
+    "VECTOR-WORKER-SETUP-20261101.md": {
+      "source_turn": "01a194a1-1e7c-7643-8029-67e5eec737c6",
+      "source_item": "exec-f1ccecfd-9c1f-42b0-8bad-0e84e441f233",
+      "original_path": "/workspace/ibot/docs/VECTOR-WORKER-SETUP-20261101.md",
+      "recorded_text_sha256": "06ffc46c709145e65b48a3ddebab877794a91851283e20eccaa3c4dbc0090a05",
+      "bytes": 3981
+    },
+    "WINDOWS-PRODUCER-ACCESS-20261107.md": {
+      "source_turn": "01a1b6a9-ee80-7756-a5b3-00e55e6f7f22",
+      "source_item": "exec-06b33922-4b4c-4986-b31b-80812f9fe645",
+      "original_path": "/workspace/ibot/docs/WINDOWS-PRODUCER-ACCESS-20261107.md",
+      "recorded_text_sha256": "1fc59f016d3a1562af117bd848e0975d3fe5cd80af65dd341eff843c5927fda3",
+      "bytes": 2675,
+      "addition_text_sha256": "6f478f227fd766c29277f27d2449900fd83e69a956b140ece8686ebdde469302",
+      "recorded_edits": [
+        "exec-04d843eb-4e14-4760-bc11-9e483bb139cd"
+      ]
     }
   },
   "checkpoint_364": {
@@ -129,5 +536,23 @@
       "elapsed_seconds": 39.01209776200267,
       "source_item": "exec-6404586c-70e0-4032-9772-0e131ae267e3"
     }
+  },
+  "chapter_recovery": {
+    "reviewed_chapter_paths": 77,
+    "complete_chapters": 65,
+    "update_only_in_file_changes": [
+      "BLOCK-SIZE-POLICY-20261107.md",
+      "CACHE-LATE-PHASE-20261030.md",
+      "CFG-PREFETCH-20261027.md",
+      "FUNCTION-SPLITTING-20261027.md",
+      "INITIAL-PASS-ORDER-20261029.md",
+      "LATE-NORMALIZATION-CONTRACT-20261029.md",
+      "NATIVE-CANONICAL-INDUCTION-20261107.md",
+      "NATIVE-MISPREDICTION-INPUT-20261029.md",
+      "PROMOTION-EMISSION-20261031.md",
+      "VECTOR-DEFAULT-ORDER-20261107.md",
+      "VECTOR-KEYSET-20261101.md",
+      "VIRTUAL-USE-REPLACEMENT-20261101.md"
+    ]
   }
 }
