@@ -9052,15 +9052,50 @@ of YMM1 and YMM2 in all eight executions that reached it. The four
 direct callee executions that bypassed a caller-side edit matched.
 [Hardware comparisons and the lane-recovery control](../evidence/intel-1.0.10072.1125/host-split-call-dependency-image.json)
 
+## Reconstruction 474 · When Intel rewrites a loop whose longest cycle stays the same
+
+Two independent two-instruction cycles crossed the same call. One used
+the scalar conversion and multiply. The other used the caller's and
+callee's R9 moves. Intel visited the register reads in ascending hash
+table slot order and retained the first maximum-length cycle. With
+XMM3 as the scalar merge register, its ZMM3 parent occupied slot 9
+and R9 occupied slot 33. Intel selected the scalar cycle. With XMM2
+instead, ZMM2 occupied slot 56. Intel selected the R9 moves, found
+neither editable and ended the pass. The read discovery order was the
+same in both cases, with the scalar read arriving second.
+
+At the original default of 15, Intel rewrote the conversion in six
+of twelve loops. In each rewrite the trial's longest cycle still
+contained the two R9 moves. The native comparison accepted a trial
+score of 2 against a bound of 170, computed as `2 × (100 − 15)`.
+Intel emitted the XMM15 conversion and a `VMOVSS` restore using the
+actual merge register. In six controls, setting the option to 99
+accepted a trial of 2 at the exact bound of 2. Setting it to 100
+rejected the same trial and accepted a trial of zero when the R9
+cycle was absent. Both conditional branch directions gave the same
+decisions. Checkpoint 94 isolated this comparison. These loops trace
+both input scores from the decoded instructions through the edit.
+[Native cycle choices, threshold comparisons and emitted scalar instructions](../evidence/intel-1.0.10072.1125/false-dep-resource-order.json)
+
+The reference now reconstructs resource order from the insertions.
+Intel hashes the low 16 bits of a register or stack key and compares
+stack offsets across all 32 bits. Stack offsets 65,536 bytes apart can
+therefore collide and occupy distinct slots. The model matched 524
+native hash results and the full native table after each of 847
+insertions across 18 sequences, including growth at 48, 96 and 192
+distinct keys. The earlier whole-region scoring replay now supplies
+the independently predicted order to the reference scorer.
+[Resource table reconstruction](../reference/dependency_resource_order.py) · [Portable regression checks](../tests/test_dependency_resources.py)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured
    original translation of a function with an absolute table. Check
    the writer's relocation state and output against the pinned replays.
-2. **Recover how the scorer chooses between equally long cycles.**
-   Determine the order in which the original resource table supplies
-   candidate cycles and check the score comparison when a simulated
-   rewrite leaves a second cycle of the same length.
+2. **Trace loops with multiple editable cycles.** Check which conversion
+   the original worker rewrites first and whether it revisits the other
+   candidate after recovery. Compare its choices with the reconstructed
+   resource order and final instruction stream.
    Verify Windows exception dispatch separately against the recorded
    instruction offsets when a Windows runtime is available.
    Resume the Windows LBR format comparison from the checkpoint 379 input

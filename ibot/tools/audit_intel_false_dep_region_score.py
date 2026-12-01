@@ -11,6 +11,7 @@ import pefile
 from unicorn import UC_PROT_EXEC, UC_PROT_READ
 from unicorn.x86_const import UC_X86_REG_R8, UC_X86_REG_RCX, UC_X86_REG_RDX
 
+from ibot.reference.dependency_resource_order import dependency_resource_buckets
 from ibot.reference.false_dependencies import DependencyDefinition, DependencyState, DependencyUse, score_false_dependency_region
 from .audit_intel_false_dep_chain_components import ChainComponentsProbe
 from .audit_intel_false_dep_chain_score import EVAL, chain_operations
@@ -62,7 +63,9 @@ class RegionScoreProbe(ChainComponentsProbe):
             self.call(INSERT_USE, ((UC_X86_REG_RCX, CHAIN), (UC_X86_REG_RDX, key), (UC_X86_REG_R8, READER)), count=50_000)
         reads = self.chain_results(1)[2]
         assert reads == {resource: {reader} for resource in resources}
-        return tuple(reads)
+        predicted_order = tuple(key for key in dependency_resource_buckets(resources) if key is not None)
+        assert tuple(reads) == predicted_order
+        return predicted_order
 
     def evaluate(self, graph, rows, counts, incoming, resources, reader, refs, cuts, budget, iterations):
         self.heap_cursor, self.allocations = HEAP, {}

@@ -1,0 +1,2316 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "hash_resource": {
+      "start_rva": 3583520,
+      "end_rva": 3583683,
+      "sha256": "64a5f69c75d3d7540a22e01cf2b90d2a7d8fde7dedab8b471757d520f2092bc0",
+      "instructions": 42
+    },
+    "hash_eight_byte_resource_components": {
+      "start_rva": 2879952,
+      "end_rva": 2880064,
+      "sha256": "3f317567b241c5e2b35f0a5f7d565c5dde50b3198b450a23e0becfab52cc9e1e",
+      "instructions": 32
+    },
+    "grow_resource_map": {
+      "start_rva": 3621056,
+      "end_rva": 3621303,
+      "sha256": "208f8febedadba253bf289ea77ed32704e1392c6e95ff31a6a79b8fb3575aca8",
+      "instructions": 71
+    },
+    "move_resource_map": {
+      "start_rva": 3620464,
+      "end_rva": 3621054,
+      "sha256": "b3b4d544560b6e70cd7aebf8e436e366664053eba5e1d8285ee3fdd253f588cb",
+      "instructions": 168
+    },
+    "probe_resource_key_and_advance": {
+      "start_rva": 3641609,
+      "end_rva": 3641854,
+      "sha256": "2525adcaaa8e4e3a618b366fe9c9042afcf380c1571b4d97b4fa8b261813e022",
+      "instructions": 78
+    },
+    "choose_resource_table_capacity": {
+      "start_rva": 3641308,
+      "end_rva": 3641403,
+      "sha256": "4e19be545047132049fe347d4aa33ca65a9a144fcd79dd9ea771581ccebbc4ed",
+      "instructions": 26
+    },
+    "score_current_resource": {
+      "start_rva": 3629447,
+      "end_rva": 3629556,
+      "sha256": "d325eb82602bef7c1ddc77d32ee77380bc14526d00aee07da4778d11f95d30af",
+      "instructions": 30
+    },
+    "advance_to_next_resource": {
+      "start_rva": 3629922,
+      "end_rva": 3630023,
+      "sha256": "06b9304a5703fa9070f9e9b6a4348776fb770af72c73a7fb03194d4a32abd3ce",
+      "instructions": 34
+    },
+    "default_reduction_gate": {
+      "start_rva": 3592313,
+      "end_rva": 3592339,
+      "sha256": "7ad378dbd4a8b1239b710a33de23883aa5f5b57c045ee0545584adabbd34dc06",
+      "instructions": 5
+    }
+  },
+  "resource_tables": {
+    "hashes": 524,
+    "sequences": 18,
+    "insertions_checked": 847,
+    "capacity_changes": [
+      [
+        1,
+        0,
+        64,
+        17
+      ],
+      [
+        48,
+        64,
+        128,
+        4
+      ],
+      [
+        96,
+        128,
+        256,
+        4
+      ],
+      [
+        192,
+        256,
+        512,
+        4
+      ]
+    ],
+    "result_sha256": "e745a1211023268ceaa7df3b436a05c1e768671f1f0af4d3a50546e670069fff"
+  },
+  "totals": {
+    "cases": 18,
+    "default_cases": 12,
+    "rewrites": 10,
+    "tied_scores_committed": 8,
+    "default_tied_scores_committed": 6,
+    "tied_scores_rejected": 2,
+    "move_cycles_first": 6,
+    "equal_gate_accepted": 4
+  },
+  "cases": [
+    {
+      "condition": 4,
+      "merge_register": "XMM2",
+      "caller_move": "R9",
+      "min_chain_reduction": 15,
+      "source_scalar": [
+        "c5ea2ac8",
+        "c5f259d1"
+      ],
+      "discovery": [
+        [
+          0,
+          120
+        ],
+        [
+          0,
+          249
+        ],
+        [
+          0,
+          120
+        ],
+        [
+          0,
+          121
+        ]
+      ],
+      "physical_buckets": [
+        [
+          28,
+          0,
+          121
+        ],
+        [
+          33,
+          0,
+          120
+        ],
+        [
+          56,
+          0,
+          249
+        ]
+      ],
+      "evaluations": [
+        [
+          [
+            0,
+            121
+          ],
+          [
+            0,
+            120
+          ],
+          [
+            0,
+            249
+          ]
+        ]
+      ],
+      "scores": [
+        {
+          "stage": "baseline",
+          "complete": true,
+          "path": [
+            [
+              "callee",
+              6,
+              10,
+              "MOV64rr"
+            ],
+            [
+              "caller",
+              0,
+              14,
+              "MOV64rr"
+            ]
+          ]
+        }
+      ],
+      "native_comparison": null,
+      "changed": false,
+      "final_scalar_instructions": [
+        [
+          "vcvtsi2ss",
+          "xmm1, xmm2, eax",
+          "c5ea2ac8"
+        ],
+        [
+          "vmulss",
+          "xmm2, xmm1, xmm1",
+          "c5f259d1"
+        ]
+      ]
+    },
+    {
+      "condition": 4,
+      "merge_register": "XMM3",
+      "caller_move": "R9",
+      "min_chain_reduction": 15,
+      "source_scalar": [
+        "c5e22ac8",
+        "c5f259d9"
+      ],
+      "discovery": [
+        [
+          0,
+          120
+        ],
+        [
+          0,
+          250
+        ],
+        [
+          0,
+          120
+        ],
+        [
+          0,
+          121
+        ]
+      ],
+      "physical_buckets": [
+        [
+          9,
+          0,
+          250
+        ],
+        [
+          28,
+          0,
+          121
+        ],
+        [
+          33,
+          0,
+          120
+        ]
+      ],
+      "evaluations": [
+        [
+          [
+            0,
+            250
+          ],
+          [
+            0,
+            121
+          ],
+          [
+            0,
+            120
+          ]
+        ],
+        [
+          [
+            0,
+            250
+          ],
+          [
+            0,
+            121
+          ],
+          [
+            0,
+            120
+          ]
+        ]
+      ],
+      "scores": [
+        {
+          "stage": "baseline",
+          "complete": true,
+          "path": [
+            [
+              "callee",
+              6,
+              6,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              10,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        },
+        {
+          "stage": "trial",
+          "complete": true,
+          "path": [
+            [
+              "callee",
+              6,
+              10,
+              "MOV64rr"
+            ],
+            [
+              "caller",
+              0,
+              14,
+              "MOV64rr"
+            ]
+          ]
+        }
+      ],
+      "native_comparison": {
+        "baseline": 2,
+        "trial": 2,
+        "bound": 170
+      },
+      "changed": true,
+      "final_scalar_instructions": [
+        [
+          "vcvtsi2ss",
+          "xmm1, xmm15, eax",
+          "c5822ac8"
+        ],
+        [
+          "vmovss",
+          "xmm1, xmm3, xmm1",
+          "c5e210c9"
+        ],
+        [
+          "vmulss",
+          "xmm3, xmm1, xmm1",
+          "c5f259d9"
+        ]
+      ]
+    },
+    {
+      "condition": 4,
+      "merge_register": "XMM4",
+      "caller_move": "R9",
+      "min_chain_reduction": 15,
+      "source_scalar": [
+        "c5da2ac8",
+        "c5f259e1"
+      ],
+      "discovery": [
+        [
+          0,
+          120
+        ],
+        [
+          0,
+          251
+        ],
+        [
+          0,
+          120
+        ],
+        [
+          0,
+          121
+        ]
+      ],
+      "physical_buckets": [
+        [
+          28,
+          0,
+          121
+        ],
+        [
+          33,
+          0,
+          120
+        ],
+        [
+          34,
+          0,
+          251
+        ]
+      ],
+      "evaluations": [
+        [
+          [
+            0,
+            121
+          ],
+          [
+            0,
+            120
+          ],
+          [
+            0,
+            251
+          ]
+        ]
+      ],
+      "scores": [
+        {
+          "stage": "baseline",
+          "complete": true,
+          "path": [
+            [
+              "callee",
+              6,
+              10,
+              "MOV64rr"
+            ],
+            [
+              "caller",
+              0,
+              14,
+              "MOV64rr"
+            ]
+          ]
+        }
+      ],
+      "native_comparison": null,
+      "changed": false,
+      "final_scalar_instructions": [
+        [
+          "vcvtsi2ss",
+          "xmm1, xmm4, eax",
+          "c5da2ac8"
+        ],
+        [
+          "vmulss",
+          "xmm4, xmm1, xmm1",
+          "c5f259e1"
+        ]
+      ]
+    },
+    {
+      "condition": 4,
+      "merge_register": "XMM5",
+      "caller_move": "R9",
+      "min_chain_reduction": 15,
+      "source_scalar": [
+        "c5d22ac8",
+        "c5f259e9"
+      ],
+      "discovery": [
+        [
+          0,
+          120
+        ],
+        [
+          0,
+          252
+        ],
+        [
+          0,
+          120
+        ],
+        [
+          0,
+          121
+        ]
+      ],
+      "physical_buckets": [
+        [
+          24,
+          0,
+          252
+        ],
+        [
+          28,
+          0,
+          121
+        ],
+        [
+          33,
+          0,
+          120
+        ]
+      ],
+      "evaluations": [
+        [
+          [
+            0,
+            252
+          ],
+          [
+            0,
+            121
+          ],
+          [
+            0,
+            120
+          ]
+        ],
+        [
+          [
+            0,
+            252
+          ],
+          [
+            0,
+            121
+          ],
+          [
+            0,
+            120
+          ]
+        ]
+      ],
+      "scores": [
+        {
+          "stage": "baseline",
+          "complete": true,
+          "path": [
+            [
+              "callee",
+              6,
+              6,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              10,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        },
+        {
+          "stage": "trial",
+          "complete": true,
+          "path": [
+            [
+              "callee",
+              6,
+              10,
+              "MOV64rr"
+            ],
+            [
+              "caller",
+              0,
+              14,
+              "MOV64rr"
+            ]
+          ]
+        }
+      ],
+      "native_comparison": {
+        "baseline": 2,
+        "trial": 2,
+        "bound": 170
+      },
+      "changed": true,
+      "final_scalar_instructions": [
+        [
+          "vcvtsi2ss",
+          "xmm1, xmm15, eax",
+          "c5822ac8"
+        ],
+        [
+          "vmovss",
+          "xmm1, xmm5, xmm1",
+          "c5d210c9"
+        ],
+        [
+          "vmulss",
+          "xmm5, xmm1, xmm1",
+          "c5f259e9"
+        ]
+      ]
+    },
+    {
+      "condition": 4,
+      "merge_register": "XMM6",
+      "caller_move": "R9",
+      "min_chain_reduction": 15,
+      "source_scalar": [
+        "c5ca2ac8",
+        "c5f259f1"
+      ],
+      "discovery": [
+        [
+          0,
+          120
+        ],
+        [
+          0,
+          253
+        ],
+        [
+          0,
+          120
+        ],
+        [
+          0,
+          121
+        ]
+      ],
+      "physical_buckets": [
+        [
+          27,
+          0,
+          253
+        ],
+        [
+          28,
+          0,
+          121
+        ],
+        [
+          33,
+          0,
+          120
+        ]
+      ],
+      "evaluations": [
+        [
+          [
+            0,
+            253
+          ],
+          [
+            0,
+            121
+          ],
+          [
+            0,
+            120
+          ]
+        ],
+        [
+          [
+            0,
+            253
+          ],
+          [
+            0,
+            121
+          ],
+          [
+            0,
+            120
+          ]
+        ]
+      ],
+      "scores": [
+        {
+          "stage": "baseline",
+          "complete": true,
+          "path": [
+            [
+              "callee",
+              6,
+              6,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              10,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        },
+        {
+          "stage": "trial",
+          "complete": true,
+          "path": [
+            [
+              "callee",
+              6,
+              10,
+              "MOV64rr"
+            ],
+            [
+              "caller",
+              0,
+              14,
+              "MOV64rr"
+            ]
+          ]
+        }
+      ],
+      "native_comparison": {
+        "baseline": 2,
+        "trial": 2,
+        "bound": 170
+      },
+      "changed": true,
+      "final_scalar_instructions": [
+        [
+          "vcvtsi2ss",
+          "xmm1, xmm15, eax",
+          "c5822ac8"
+        ],
+        [
+          "vmovss",
+          "xmm1, xmm6, xmm1",
+          "c5ca10c9"
+        ],
+        [
+          "vmulss",
+          "xmm6, xmm1, xmm1",
+          "c5f259f1"
+        ]
+      ]
+    },
+    {
+      "condition": 4,
+      "merge_register": "XMM7",
+      "caller_move": "R9",
+      "min_chain_reduction": 15,
+      "source_scalar": [
+        "c5c22ac8",
+        "c5f259f9"
+      ],
+      "discovery": [
+        [
+          0,
+          120
+        ],
+        [
+          0,
+          254
+        ],
+        [
+          0,
+          120
+        ],
+        [
+          0,
+          121
+        ]
+      ],
+      "physical_buckets": [
+        [
+          28,
+          0,
+          121
+        ],
+        [
+          33,
+          0,
+          120
+        ],
+        [
+          35,
+          0,
+          254
+        ]
+      ],
+      "evaluations": [
+        [
+          [
+            0,
+            121
+          ],
+          [
+            0,
+            120
+          ],
+          [
+            0,
+            254
+          ]
+        ]
+      ],
+      "scores": [
+        {
+          "stage": "baseline",
+          "complete": true,
+          "path": [
+            [
+              "callee",
+              6,
+              10,
+              "MOV64rr"
+            ],
+            [
+              "caller",
+              0,
+              14,
+              "MOV64rr"
+            ]
+          ]
+        }
+      ],
+      "native_comparison": null,
+      "changed": false,
+      "final_scalar_instructions": [
+        [
+          "vcvtsi2ss",
+          "xmm1, xmm7, eax",
+          "c5c22ac8"
+        ],
+        [
+          "vmulss",
+          "xmm7, xmm1, xmm1",
+          "c5f259f9"
+        ]
+      ]
+    },
+    {
+      "condition": 5,
+      "merge_register": "XMM2",
+      "caller_move": "R9",
+      "min_chain_reduction": 15,
+      "source_scalar": [
+        "c5ea2ac8",
+        "c5f259d1"
+      ],
+      "discovery": [
+        [
+          0,
+          120
+        ],
+        [
+          0,
+          249
+        ],
+        [
+          0,
+          120
+        ],
+        [
+          0,
+          121
+        ]
+      ],
+      "physical_buckets": [
+        [
+          28,
+          0,
+          121
+        ],
+        [
+          33,
+          0,
+          120
+        ],
+        [
+          56,
+          0,
+          249
+        ]
+      ],
+      "evaluations": [
+        [
+          [
+            0,
+            121
+          ],
+          [
+            0,
+            120
+          ],
+          [
+            0,
+            249
+          ]
+        ]
+      ],
+      "scores": [
+        {
+          "stage": "baseline",
+          "complete": true,
+          "path": [
+            [
+              "callee",
+              6,
+              10,
+              "MOV64rr"
+            ],
+            [
+              "caller",
+              0,
+              14,
+              "MOV64rr"
+            ]
+          ]
+        }
+      ],
+      "native_comparison": null,
+      "changed": false,
+      "final_scalar_instructions": [
+        [
+          "vcvtsi2ss",
+          "xmm1, xmm2, eax",
+          "c5ea2ac8"
+        ],
+        [
+          "vmulss",
+          "xmm2, xmm1, xmm1",
+          "c5f259d1"
+        ]
+      ]
+    },
+    {
+      "condition": 5,
+      "merge_register": "XMM3",
+      "caller_move": "R9",
+      "min_chain_reduction": 15,
+      "source_scalar": [
+        "c5e22ac8",
+        "c5f259d9"
+      ],
+      "discovery": [
+        [
+          0,
+          120
+        ],
+        [
+          0,
+          250
+        ],
+        [
+          0,
+          120
+        ],
+        [
+          0,
+          121
+        ]
+      ],
+      "physical_buckets": [
+        [
+          9,
+          0,
+          250
+        ],
+        [
+          28,
+          0,
+          121
+        ],
+        [
+          33,
+          0,
+          120
+        ]
+      ],
+      "evaluations": [
+        [
+          [
+            0,
+            250
+          ],
+          [
+            0,
+            121
+          ],
+          [
+            0,
+            120
+          ]
+        ],
+        [
+          [
+            0,
+            250
+          ],
+          [
+            0,
+            121
+          ],
+          [
+            0,
+            120
+          ]
+        ]
+      ],
+      "scores": [
+        {
+          "stage": "baseline",
+          "complete": true,
+          "path": [
+            [
+              "callee",
+              6,
+              6,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              10,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        },
+        {
+          "stage": "trial",
+          "complete": true,
+          "path": [
+            [
+              "callee",
+              6,
+              10,
+              "MOV64rr"
+            ],
+            [
+              "caller",
+              0,
+              14,
+              "MOV64rr"
+            ]
+          ]
+        }
+      ],
+      "native_comparison": {
+        "baseline": 2,
+        "trial": 2,
+        "bound": 170
+      },
+      "changed": true,
+      "final_scalar_instructions": [
+        [
+          "vcvtsi2ss",
+          "xmm1, xmm15, eax",
+          "c5822ac8"
+        ],
+        [
+          "vmovss",
+          "xmm1, xmm3, xmm1",
+          "c5e210c9"
+        ],
+        [
+          "vmulss",
+          "xmm3, xmm1, xmm1",
+          "c5f259d9"
+        ]
+      ]
+    },
+    {
+      "condition": 5,
+      "merge_register": "XMM4",
+      "caller_move": "R9",
+      "min_chain_reduction": 15,
+      "source_scalar": [
+        "c5da2ac8",
+        "c5f259e1"
+      ],
+      "discovery": [
+        [
+          0,
+          120
+        ],
+        [
+          0,
+          251
+        ],
+        [
+          0,
+          120
+        ],
+        [
+          0,
+          121
+        ]
+      ],
+      "physical_buckets": [
+        [
+          28,
+          0,
+          121
+        ],
+        [
+          33,
+          0,
+          120
+        ],
+        [
+          34,
+          0,
+          251
+        ]
+      ],
+      "evaluations": [
+        [
+          [
+            0,
+            121
+          ],
+          [
+            0,
+            120
+          ],
+          [
+            0,
+            251
+          ]
+        ]
+      ],
+      "scores": [
+        {
+          "stage": "baseline",
+          "complete": true,
+          "path": [
+            [
+              "callee",
+              6,
+              10,
+              "MOV64rr"
+            ],
+            [
+              "caller",
+              0,
+              14,
+              "MOV64rr"
+            ]
+          ]
+        }
+      ],
+      "native_comparison": null,
+      "changed": false,
+      "final_scalar_instructions": [
+        [
+          "vcvtsi2ss",
+          "xmm1, xmm4, eax",
+          "c5da2ac8"
+        ],
+        [
+          "vmulss",
+          "xmm4, xmm1, xmm1",
+          "c5f259e1"
+        ]
+      ]
+    },
+    {
+      "condition": 5,
+      "merge_register": "XMM5",
+      "caller_move": "R9",
+      "min_chain_reduction": 15,
+      "source_scalar": [
+        "c5d22ac8",
+        "c5f259e9"
+      ],
+      "discovery": [
+        [
+          0,
+          120
+        ],
+        [
+          0,
+          252
+        ],
+        [
+          0,
+          120
+        ],
+        [
+          0,
+          121
+        ]
+      ],
+      "physical_buckets": [
+        [
+          24,
+          0,
+          252
+        ],
+        [
+          28,
+          0,
+          121
+        ],
+        [
+          33,
+          0,
+          120
+        ]
+      ],
+      "evaluations": [
+        [
+          [
+            0,
+            252
+          ],
+          [
+            0,
+            121
+          ],
+          [
+            0,
+            120
+          ]
+        ],
+        [
+          [
+            0,
+            252
+          ],
+          [
+            0,
+            121
+          ],
+          [
+            0,
+            120
+          ]
+        ]
+      ],
+      "scores": [
+        {
+          "stage": "baseline",
+          "complete": true,
+          "path": [
+            [
+              "callee",
+              6,
+              6,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              10,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        },
+        {
+          "stage": "trial",
+          "complete": true,
+          "path": [
+            [
+              "callee",
+              6,
+              10,
+              "MOV64rr"
+            ],
+            [
+              "caller",
+              0,
+              14,
+              "MOV64rr"
+            ]
+          ]
+        }
+      ],
+      "native_comparison": {
+        "baseline": 2,
+        "trial": 2,
+        "bound": 170
+      },
+      "changed": true,
+      "final_scalar_instructions": [
+        [
+          "vcvtsi2ss",
+          "xmm1, xmm15, eax",
+          "c5822ac8"
+        ],
+        [
+          "vmovss",
+          "xmm1, xmm5, xmm1",
+          "c5d210c9"
+        ],
+        [
+          "vmulss",
+          "xmm5, xmm1, xmm1",
+          "c5f259e9"
+        ]
+      ]
+    },
+    {
+      "condition": 5,
+      "merge_register": "XMM6",
+      "caller_move": "R9",
+      "min_chain_reduction": 15,
+      "source_scalar": [
+        "c5ca2ac8",
+        "c5f259f1"
+      ],
+      "discovery": [
+        [
+          0,
+          120
+        ],
+        [
+          0,
+          253
+        ],
+        [
+          0,
+          120
+        ],
+        [
+          0,
+          121
+        ]
+      ],
+      "physical_buckets": [
+        [
+          27,
+          0,
+          253
+        ],
+        [
+          28,
+          0,
+          121
+        ],
+        [
+          33,
+          0,
+          120
+        ]
+      ],
+      "evaluations": [
+        [
+          [
+            0,
+            253
+          ],
+          [
+            0,
+            121
+          ],
+          [
+            0,
+            120
+          ]
+        ],
+        [
+          [
+            0,
+            253
+          ],
+          [
+            0,
+            121
+          ],
+          [
+            0,
+            120
+          ]
+        ]
+      ],
+      "scores": [
+        {
+          "stage": "baseline",
+          "complete": true,
+          "path": [
+            [
+              "callee",
+              6,
+              6,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              10,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        },
+        {
+          "stage": "trial",
+          "complete": true,
+          "path": [
+            [
+              "callee",
+              6,
+              10,
+              "MOV64rr"
+            ],
+            [
+              "caller",
+              0,
+              14,
+              "MOV64rr"
+            ]
+          ]
+        }
+      ],
+      "native_comparison": {
+        "baseline": 2,
+        "trial": 2,
+        "bound": 170
+      },
+      "changed": true,
+      "final_scalar_instructions": [
+        [
+          "vcvtsi2ss",
+          "xmm1, xmm15, eax",
+          "c5822ac8"
+        ],
+        [
+          "vmovss",
+          "xmm1, xmm6, xmm1",
+          "c5ca10c9"
+        ],
+        [
+          "vmulss",
+          "xmm6, xmm1, xmm1",
+          "c5f259f1"
+        ]
+      ]
+    },
+    {
+      "condition": 5,
+      "merge_register": "XMM7",
+      "caller_move": "R9",
+      "min_chain_reduction": 15,
+      "source_scalar": [
+        "c5c22ac8",
+        "c5f259f9"
+      ],
+      "discovery": [
+        [
+          0,
+          120
+        ],
+        [
+          0,
+          254
+        ],
+        [
+          0,
+          120
+        ],
+        [
+          0,
+          121
+        ]
+      ],
+      "physical_buckets": [
+        [
+          28,
+          0,
+          121
+        ],
+        [
+          33,
+          0,
+          120
+        ],
+        [
+          35,
+          0,
+          254
+        ]
+      ],
+      "evaluations": [
+        [
+          [
+            0,
+            121
+          ],
+          [
+            0,
+            120
+          ],
+          [
+            0,
+            254
+          ]
+        ]
+      ],
+      "scores": [
+        {
+          "stage": "baseline",
+          "complete": true,
+          "path": [
+            [
+              "callee",
+              6,
+              10,
+              "MOV64rr"
+            ],
+            [
+              "caller",
+              0,
+              14,
+              "MOV64rr"
+            ]
+          ]
+        }
+      ],
+      "native_comparison": null,
+      "changed": false,
+      "final_scalar_instructions": [
+        [
+          "vcvtsi2ss",
+          "xmm1, xmm7, eax",
+          "c5c22ac8"
+        ],
+        [
+          "vmulss",
+          "xmm7, xmm1, xmm1",
+          "c5f259f9"
+        ]
+      ]
+    },
+    {
+      "condition": 4,
+      "merge_register": "XMM3",
+      "caller_move": "R9",
+      "min_chain_reduction": 99,
+      "source_scalar": [
+        "c5e22ac8",
+        "c5f259d9"
+      ],
+      "discovery": [
+        [
+          0,
+          120
+        ],
+        [
+          0,
+          250
+        ],
+        [
+          0,
+          120
+        ],
+        [
+          0,
+          121
+        ]
+      ],
+      "physical_buckets": [
+        [
+          9,
+          0,
+          250
+        ],
+        [
+          28,
+          0,
+          121
+        ],
+        [
+          33,
+          0,
+          120
+        ]
+      ],
+      "evaluations": [
+        [
+          [
+            0,
+            250
+          ],
+          [
+            0,
+            121
+          ],
+          [
+            0,
+            120
+          ]
+        ],
+        [
+          [
+            0,
+            250
+          ],
+          [
+            0,
+            121
+          ],
+          [
+            0,
+            120
+          ]
+        ]
+      ],
+      "scores": [
+        {
+          "stage": "baseline",
+          "complete": true,
+          "path": [
+            [
+              "callee",
+              6,
+              6,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              10,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        },
+        {
+          "stage": "trial",
+          "complete": true,
+          "path": [
+            [
+              "callee",
+              6,
+              10,
+              "MOV64rr"
+            ],
+            [
+              "caller",
+              0,
+              14,
+              "MOV64rr"
+            ]
+          ]
+        }
+      ],
+      "native_comparison": {
+        "baseline": 2,
+        "trial": 2,
+        "bound": 2
+      },
+      "changed": true,
+      "final_scalar_instructions": [
+        [
+          "vcvtsi2ss",
+          "xmm1, xmm15, eax",
+          "c5822ac8"
+        ],
+        [
+          "vmovss",
+          "xmm1, xmm3, xmm1",
+          "c5e210c9"
+        ],
+        [
+          "vmulss",
+          "xmm3, xmm1, xmm1",
+          "c5f259d9"
+        ]
+      ]
+    },
+    {
+      "condition": 4,
+      "merge_register": "XMM3",
+      "caller_move": "R9",
+      "min_chain_reduction": 100,
+      "source_scalar": [
+        "c5e22ac8",
+        "c5f259d9"
+      ],
+      "discovery": [
+        [
+          0,
+          120
+        ],
+        [
+          0,
+          250
+        ],
+        [
+          0,
+          120
+        ],
+        [
+          0,
+          121
+        ]
+      ],
+      "physical_buckets": [
+        [
+          9,
+          0,
+          250
+        ],
+        [
+          28,
+          0,
+          121
+        ],
+        [
+          33,
+          0,
+          120
+        ]
+      ],
+      "evaluations": [
+        [
+          [
+            0,
+            250
+          ],
+          [
+            0,
+            121
+          ],
+          [
+            0,
+            120
+          ]
+        ],
+        [
+          [
+            0,
+            250
+          ],
+          [
+            0,
+            121
+          ],
+          [
+            0,
+            120
+          ]
+        ]
+      ],
+      "scores": [
+        {
+          "stage": "baseline",
+          "complete": true,
+          "path": [
+            [
+              "callee",
+              6,
+              6,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              10,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        },
+        {
+          "stage": "trial",
+          "complete": true,
+          "path": [
+            [
+              "callee",
+              6,
+              10,
+              "MOV64rr"
+            ],
+            [
+              "caller",
+              0,
+              14,
+              "MOV64rr"
+            ]
+          ]
+        }
+      ],
+      "native_comparison": {
+        "baseline": 2,
+        "trial": 2,
+        "bound": 0
+      },
+      "changed": false,
+      "final_scalar_instructions": [
+        [
+          "vcvtsi2ss",
+          "xmm1, xmm3, eax",
+          "c5e22ac8"
+        ],
+        [
+          "vmulss",
+          "xmm3, xmm1, xmm1",
+          "c5f259d9"
+        ]
+      ]
+    },
+    {
+      "condition": 4,
+      "merge_register": "XMM3",
+      "caller_move": "R8",
+      "min_chain_reduction": 100,
+      "source_scalar": [
+        "c5e22ac8",
+        "c5f259d9"
+      ],
+      "discovery": [
+        [
+          0,
+          120
+        ],
+        [
+          0,
+          119
+        ],
+        [
+          0,
+          250
+        ],
+        [
+          0,
+          119
+        ],
+        [
+          0,
+          120
+        ],
+        [
+          0,
+          121
+        ]
+      ],
+      "physical_buckets": [
+        [
+          9,
+          0,
+          250
+        ],
+        [
+          28,
+          0,
+          121
+        ],
+        [
+          33,
+          0,
+          120
+        ],
+        [
+          56,
+          0,
+          119
+        ]
+      ],
+      "evaluations": [
+        [
+          [
+            0,
+            250
+          ],
+          [
+            0,
+            121
+          ],
+          [
+            0,
+            120
+          ],
+          [
+            0,
+            119
+          ]
+        ],
+        [
+          [
+            0,
+            250
+          ],
+          [
+            0,
+            121
+          ],
+          [
+            0,
+            120
+          ],
+          [
+            0,
+            119
+          ]
+        ]
+      ],
+      "scores": [
+        {
+          "stage": "baseline",
+          "complete": true,
+          "path": [
+            [
+              "callee",
+              6,
+              6,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              10,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        },
+        {
+          "stage": "trial",
+          "complete": true,
+          "path": []
+        }
+      ],
+      "native_comparison": {
+        "baseline": 2,
+        "trial": 0,
+        "bound": 0
+      },
+      "changed": true,
+      "final_scalar_instructions": [
+        [
+          "vcvtsi2ss",
+          "xmm1, xmm15, eax",
+          "c5822ac8"
+        ],
+        [
+          "vmovss",
+          "xmm1, xmm3, xmm1",
+          "c5e210c9"
+        ],
+        [
+          "vmulss",
+          "xmm3, xmm1, xmm1",
+          "c5f259d9"
+        ]
+      ]
+    },
+    {
+      "condition": 5,
+      "merge_register": "XMM3",
+      "caller_move": "R9",
+      "min_chain_reduction": 99,
+      "source_scalar": [
+        "c5e22ac8",
+        "c5f259d9"
+      ],
+      "discovery": [
+        [
+          0,
+          120
+        ],
+        [
+          0,
+          250
+        ],
+        [
+          0,
+          120
+        ],
+        [
+          0,
+          121
+        ]
+      ],
+      "physical_buckets": [
+        [
+          9,
+          0,
+          250
+        ],
+        [
+          28,
+          0,
+          121
+        ],
+        [
+          33,
+          0,
+          120
+        ]
+      ],
+      "evaluations": [
+        [
+          [
+            0,
+            250
+          ],
+          [
+            0,
+            121
+          ],
+          [
+            0,
+            120
+          ]
+        ],
+        [
+          [
+            0,
+            250
+          ],
+          [
+            0,
+            121
+          ],
+          [
+            0,
+            120
+          ]
+        ]
+      ],
+      "scores": [
+        {
+          "stage": "baseline",
+          "complete": true,
+          "path": [
+            [
+              "callee",
+              6,
+              6,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              10,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        },
+        {
+          "stage": "trial",
+          "complete": true,
+          "path": [
+            [
+              "callee",
+              6,
+              10,
+              "MOV64rr"
+            ],
+            [
+              "caller",
+              0,
+              14,
+              "MOV64rr"
+            ]
+          ]
+        }
+      ],
+      "native_comparison": {
+        "baseline": 2,
+        "trial": 2,
+        "bound": 2
+      },
+      "changed": true,
+      "final_scalar_instructions": [
+        [
+          "vcvtsi2ss",
+          "xmm1, xmm15, eax",
+          "c5822ac8"
+        ],
+        [
+          "vmovss",
+          "xmm1, xmm3, xmm1",
+          "c5e210c9"
+        ],
+        [
+          "vmulss",
+          "xmm3, xmm1, xmm1",
+          "c5f259d9"
+        ]
+      ]
+    },
+    {
+      "condition": 5,
+      "merge_register": "XMM3",
+      "caller_move": "R9",
+      "min_chain_reduction": 100,
+      "source_scalar": [
+        "c5e22ac8",
+        "c5f259d9"
+      ],
+      "discovery": [
+        [
+          0,
+          120
+        ],
+        [
+          0,
+          250
+        ],
+        [
+          0,
+          120
+        ],
+        [
+          0,
+          121
+        ]
+      ],
+      "physical_buckets": [
+        [
+          9,
+          0,
+          250
+        ],
+        [
+          28,
+          0,
+          121
+        ],
+        [
+          33,
+          0,
+          120
+        ]
+      ],
+      "evaluations": [
+        [
+          [
+            0,
+            250
+          ],
+          [
+            0,
+            121
+          ],
+          [
+            0,
+            120
+          ]
+        ],
+        [
+          [
+            0,
+            250
+          ],
+          [
+            0,
+            121
+          ],
+          [
+            0,
+            120
+          ]
+        ]
+      ],
+      "scores": [
+        {
+          "stage": "baseline",
+          "complete": true,
+          "path": [
+            [
+              "callee",
+              6,
+              6,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              10,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        },
+        {
+          "stage": "trial",
+          "complete": true,
+          "path": [
+            [
+              "callee",
+              6,
+              10,
+              "MOV64rr"
+            ],
+            [
+              "caller",
+              0,
+              14,
+              "MOV64rr"
+            ]
+          ]
+        }
+      ],
+      "native_comparison": {
+        "baseline": 2,
+        "trial": 2,
+        "bound": 0
+      },
+      "changed": false,
+      "final_scalar_instructions": [
+        [
+          "vcvtsi2ss",
+          "xmm1, xmm3, eax",
+          "c5e22ac8"
+        ],
+        [
+          "vmulss",
+          "xmm3, xmm1, xmm1",
+          "c5f259d9"
+        ]
+      ]
+    },
+    {
+      "condition": 5,
+      "merge_register": "XMM3",
+      "caller_move": "R8",
+      "min_chain_reduction": 100,
+      "source_scalar": [
+        "c5e22ac8",
+        "c5f259d9"
+      ],
+      "discovery": [
+        [
+          0,
+          120
+        ],
+        [
+          0,
+          119
+        ],
+        [
+          0,
+          250
+        ],
+        [
+          0,
+          119
+        ],
+        [
+          0,
+          120
+        ],
+        [
+          0,
+          121
+        ]
+      ],
+      "physical_buckets": [
+        [
+          9,
+          0,
+          250
+        ],
+        [
+          28,
+          0,
+          121
+        ],
+        [
+          33,
+          0,
+          120
+        ],
+        [
+          56,
+          0,
+          119
+        ]
+      ],
+      "evaluations": [
+        [
+          [
+            0,
+            250
+          ],
+          [
+            0,
+            121
+          ],
+          [
+            0,
+            120
+          ],
+          [
+            0,
+            119
+          ]
+        ],
+        [
+          [
+            0,
+            250
+          ],
+          [
+            0,
+            121
+          ],
+          [
+            0,
+            120
+          ],
+          [
+            0,
+            119
+          ]
+        ]
+      ],
+      "scores": [
+        {
+          "stage": "baseline",
+          "complete": true,
+          "path": [
+            [
+              "callee",
+              6,
+              6,
+              "VMULSSrr"
+            ],
+            [
+              "caller",
+              0,
+              10,
+              "VCVTSI2SSrr"
+            ]
+          ]
+        },
+        {
+          "stage": "trial",
+          "complete": true,
+          "path": []
+        }
+      ],
+      "native_comparison": {
+        "baseline": 2,
+        "trial": 0,
+        "bound": 0
+      },
+      "changed": true,
+      "final_scalar_instructions": [
+        [
+          "vcvtsi2ss",
+          "xmm1, xmm15, eax",
+          "c5822ac8"
+        ],
+        [
+          "vmovss",
+          "xmm1, xmm3, xmm1",
+          "c5e210c9"
+        ],
+        [
+          "vmulss",
+          "xmm3, xmm1, xmm1",
+          "c5f259d9"
+        ]
+      ]
+    }
+  ],
+  "fixtures": [
+    "native resource hashing, insertion, growth and iteration on register and signed stack keys",
+    "same profiled caller and callee shapes with a competing R9 cycle and a scalar merge cycle",
+    "original scoring, recovery, and final instruction verification under default and explicit thresholds"
+  ]
+}
