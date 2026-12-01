@@ -21,7 +21,7 @@ from .audit_intel_module_writer_layout import FRAGMENT_MODE
 from .audit_intel_module_writer_relocations import ModuleRelocationWriter
 from .audit_intel_pass_dispatch import REFERENCE_SHA256
 from .audit_intel_profiled_scalar_merge import PAIRS
-from .audit_intel_profiled_scalar_split import ProfiledSplitProbe, copy_data, instructions, weighted_edges
+from .audit_intel_profiled_scalar_split import REFERENCE_ARENA, ProfiledSplitProbe, copy_data, instructions, weighted_edges
 from .audit_intel_split_branch_sizing import EXPRESSIONS
 from .audit_intel_static_exception_directory import StaticExceptionDirectoryProbe
 from .audit_intel_x86_emission import EmissionProbe
@@ -30,22 +30,21 @@ from .audit_intel_x86_register_aliases import decode_aliases
 
 
 def adopt_split(probe, split):
-    callee = probe.functions[CALLEE]
+    def state(vm, owner):
+        start, count = vm.get(owner + 0x410, "QI")
+        return [(b, vm.get(b + 0x70, "Q"), vm.get(b + 0x98, "Q"), vm.get(b + 0xBC, "I"),
+                 instructions(vm, b), weighted_edges(vm, b)) for b in vm.get(start, f"{count}Q")]
 
-    def callee_state():
-        return [(b, instructions(probe, b), weighted_edges(probe, b)) for b in probe.vector(callee + 0x410)]
-
-    original = callee_state()
-    assert split.owner == probe.functions[CALLER] and probe.get(split.owner + 0xA0, "Q") == (BC,)
+    expected = {fn: state(split if fn in split.owners else probe, owner) for fn, owner in probe.functions.items()}
     for base, size in ((type(probe).heap_base, type(probe).heap_size), (probe.heap_base, probe.heap_cursor - probe.heap_base),
-                       (split.heap_base, split.heap_cursor - split.heap_base), (split.owner, 0x490), (EXPRESSIONS, 0x2000)):
+                       (split.heap_base, split.heap_cursor - split.heap_base), (REFERENCE_ARENA, 0x2000), (EXPRESSIONS, 0x2000)):
         copy_data(probe, split, base, size)
-    probe.put(split.owner + 0xA0, "Q", BC)
+    for fn, owner in split.owners.items():
+        assert owner == probe.functions[fn] and probe.get(owner + 0xA0, "Q") == (BC,)
+        copy_data(probe, split, owner, 0x490)
+        probe.put(owner + 0xA0, "Q", BC)
     probe.allocations = dict(split.allocations)
-    assert callee_state() == original and probe.vector(split.owner + 0x410) == split.layout()
-    for b in split.layout():
-        assert probe.get(b + 0xBC, "I") == split.get(b + 0xBC, "I")
-        assert instructions(probe, b) == instructions(split, b) and weighted_edges(probe, b) == weighted_edges(split, b)
+    assert {fn: state(probe, owner) for fn, owner in probe.functions.items()} == expected
 
 
 def fragment_ids(probe):
@@ -53,8 +52,9 @@ def fragment_ids(probe):
             for fn, owner in probe.functions.items()}
 
 
-def link(probe, image, encoder):
-    writer = ModuleRelocationWriter(image, probe.opcodes["CALL64pcrel32"])
+def link(probe, image, encoder, *, writer=None):
+    if writer is None:
+        writer = ModuleRelocationWriter(image, probe.opcodes["CALL64pcrel32"])
     writer.put(FRAGMENT_MODE, "I", 1)
     bodies, _, _ = encode_module(probe, encoder)
     tags = fragment_ids(probe)
@@ -87,9 +87,11 @@ def check_branches(pe, output, tags, code, cs):
     assert len(by_offset) == len(output.positions)
     branches = []
     for kind, _, _, target, start, field, width in output.fixups:
-        assert kind == 3 and width == 1 and target in by_offset
+        assert (kind, width) in ((3, 1), (1, 4)) and target in by_offset
         row, = cs.disasm(code[start:field + width], static.VirtualAddress + start)
         assert row.mnemonic in ("je", "jne", "jmp") and row.operands[0].imm == static.VirtualAddress + target
+        assert row.size == field + width - start and row.encoding.imm_size == width
+        assert int.from_bytes(code[field:field + width], "little", signed=True) == target - field - width
         source_fn, source_index = by_offset[max(o for o in by_offset if o <= start)]
         dest_fn, dest_index = by_offset[target]
         assert dest_fn == source_fn
@@ -104,7 +106,7 @@ def compare(image, decoder, encoder, regs, cs, condition, padding, control, miss
                                   sampled_misses=misses, exit_nops=padding)
     dependencies = dependency_pass(source)
     split = ProfiledSplitProbe(image)
-    split.import_caller(source)
+    split.import_functions(source)
     trial = split.run()
     adopt_split(source, split)
     output, sizes, tags = link(source, image, encoder)
@@ -114,6 +116,7 @@ def compare(image, decoder, encoder, regs, cs, condition, padding, control, miss
     original = pe.get_data(source_start, CALLER - CALLEE + len(raw[CALLER]))
     assert original[:len(raw[CALLEE])] == raw[CALLEE] and original[CALLER - CALLEE:] == raw[CALLER]
     branches = check_branches(pe, output, tags, emitted, cs)
+    assert all(b["displacement_width"] == 1 for b in branches)
     entry = output.positions[CALLER, 0]
     opcodes = [i.mnemonic for i in cs.disasm(emitted[entry:], entry)]
     assert opcodes.count("vmovss") == int(dependencies["changed"])

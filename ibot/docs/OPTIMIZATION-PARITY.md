@@ -8864,15 +8864,48 @@ equally and included 2,304 comparisons apiece for retained and
 rolled-back splits.
 [Complete caller execution on an AVX CPU](../evidence/intel-1.0.10072.1125/host-profiled-scalar-image.json)
 
+## Reconstruction 468 · Branch distances with two independently split functions
+
+Intel split the caller and callee in the same measurement context. The
+writer placed the callee's hot fragment first, then the caller's hot
+fragment, then their two cold fragments in the same order. Both functions
+retained their split in all 24 constructed images. This series preserved
+the source NOPs to vary distances by one byte. Half the callers contained
+the recovered AVX dependency rewrite and half contained the conditional
+move produced by branch conversion.
+
+The forward comparison uses the distance from the start of the source
+block. At 84 bytes of caller exit padding, Intel measured a block span
+of 127 and emitted a short conditional branch with displacement +115.
+One more byte raised the span to 128. Intel widened the branch, whose
+final displacement was +116. For the backward caller jump, an initial
+span of −128 stayed short and −129 widened to a final displacement of
+−132. Those signed spans came from the live operands at the two native
+comparison instructions.
+
+Changing only the caller's hot length also changed the callee's code.
+At 35 and 36 added caller bytes the callee's backward jump crossed its
+limit. At 38 and 39 added bytes its forward conditional crossed its
+limit. Intel widened 26 of 120 branches across the series. All 96
+cross-fragment destinations resolved to the intended blocks in the PE.
+[Native sizes, branch comparisons and final encodings](../evidence/intel-1.0.10072.1125/competing-scalar-fragments.json)
+
+Both function entries were executed separately on a Linux x86-64 AVX
+CPU. All 9,216 original/translated caller comparisons and all 9,216
+direct callee comparisons matched. The direct callee checks supplied
+the accumulator and flags that the source caller sets before calling.
+They verified the incoming arithmetic flags and loop counter on return.
+[Hardware comparisons for both entries](../evidence/intel-1.0.10072.1125/host-competing-scalar-fragments.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured
    original translation of a function with an absolute table. Check
    the writer's relocation state and output against the pinned replays.
-2. **Exercise competing fragments from multiple functions.** Run the
-   splitter on both functions and place their hot and cold fragments
-   together. Move the target across the signed short-branch limit and
-   check the complete caller after the final writer widens the transfer.
+2. **Connect early NOP removal to the measured split.** Run Intel's
+   enabled NOP worker before inlining these functions. Check which
+   split decisions survive the change in emitted size, then execute
+   both entries after the final writer places their fragments.
    Verify Windows exception dispatch separately against the recorded
    instruction offsets when a Windows runtime is available.
    Resume the Windows LBR format comparison from the checkpoint 379 input

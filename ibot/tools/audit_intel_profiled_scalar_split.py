@@ -18,6 +18,7 @@ from . import audit_intel_cold_function_split as cold, audit_intel_inline_late_c
 from . import audit_intel_ntstore_loop as branch_support, audit_intel_split_branch_sizing as sizing
 from .audit_intel_converted_loop_dependencies import counted_module, dependency_pass
 from .audit_intel_direct_call_profiles import CALLER
+from .audit_intel_interprocedural_references import ARENA as REFERENCE_ARENA
 from .audit_intel_pass_dispatch import REFERENCE_SHA256, observe_instruction_ranges
 from .audit_intel_profiled_scalar_merge import PAIRS
 from .audit_intel_split_fragment_emission import ALIGN_BLOCKS, ASSEMBLER
@@ -64,28 +65,33 @@ def copy_data(destination, source, start, size):
 
 
 class ProfiledSplitProbe(sizing.BranchSplitProbe):
-    def import_caller(self, source):
-        self.owner = source.functions[CALLER]
-        self.ids = {b: i for i, b in enumerate(source.owned)}
+    def import_functions(self, source, functions=(CALLER,)):
+        self.owners = {fn: source.functions[fn] for fn in functions}
+        self.block_ids = {}
         initial = type(source)
         copy_data(self, source, initial.heap_base, initial.heap_size)
+        # Secondary block labels and their aliases live outside both allocation heaps.
+        copy_data(self, source, REFERENCE_ARENA, 0x2000)
         if source.heap_base != initial.heap_base:
             copy_data(self, source, source.heap_base, source.heap_cursor - source.heap_base)
-        copy_data(self, source, self.owner, 0x490)
         self.allocations = dict(source.allocations)
         self.heap_cursor = self.heap_base = 0x16000000
         self.heap_size = 0x200000
         self.machine.mem_map(self.heap_base, self.heap_size, UC_PROT_READ | UC_PROT_WRITE)
-        order = self.layout()
-        assert order == source.vector(self.owner + 0x410)
-        for b in order:
-            assert self.get(b + 0x68, "Q") == (self.owner,)
-            assert instructions(self, b) == instructions(source, b) and weighted_edges(self, b) == weighted_edges(source, b)
-            assert self.get(b + 0x98, "Q") == source.get(b + 0x98, "Q")
-        # Bind the copied function to the measurement VM's object-file factory and cold section.
-        self.put(self.owner + 0xA0, "Q", cold.CONTEXT)
-        self.machine.mem_write(self.owner + 0x130, b".text.cold\0")
-        self.put(self.owner + 0x140, "2Q", 10, 15)
+        for fn, owner in self.owners.items():
+            copy_data(self, source, owner, 0x490)
+            owned = source.owned if fn == CALLER else source.vector(owner + 0x3E0)
+            self.block_ids[fn] = {b: i for i, b in enumerate(owned)}
+            self.owner = owner
+            assert self.layout() == source.vector(owner + 0x410)
+            for b in self.layout():
+                assert self.get(b + 0x68, "Q") == (owner,)
+                assert instructions(self, b) == instructions(source, b) and weighted_edges(self, b) == weighted_edges(source, b)
+                assert self.get(b + 0x98, "Q") == source.get(b + 0x98, "Q")
+            # Bind each copied function to the same measurement VM's object-file factory.
+            self.put(owner + 0xA0, "Q", cold.CONTEXT)
+            self.machine.mem_write(owner + 0x130, b".text.cold\0")
+            self.put(owner + 0x140, "2Q", 10, 15)
         self.put(sizing.EMIT_CONTEXT + 0xE8, "2Q", sizing.EXPRESSIONS, sizing.EXPRESSIONS + 0x2000)
         self.put(ALIGN_BLOCKS, "B", 0)
         map_ranges(self.machine, self.image, (*repair.RANGES.values(), *branch_support.RANGES.values()),
@@ -124,8 +130,10 @@ class ProfiledSplitProbe(sizing.BranchSplitProbe):
         self.trials.append(dict(hot=hot, cold=cold_size, fragments=fragments, block_order=[self.ids[b] for b in order],
                                 block_ranges=spans, branch_relocations=relocations))
 
-    def run(self):
+    def run(self, fn=CALLER):
+        self.owner, self.ids = self.owners[fn], self.block_ids[fn]
         self.trials, self.locked = [], False
+        initial_metrics = self.get(cold.METRICS + 0x10, "2Q")
         before = {b: weighted_edges(self, b) for b in self.layout()}
         self.call(cold.SPLIT, ((x86.UC_X86_REG_RCX, cold.METRICS), (x86.UC_X86_REG_RDX, self.owner),
                                (x86.UC_X86_REG_R8, cold.STRATEGY)), count=2_000_000)
@@ -135,7 +143,9 @@ class ProfiledSplitProbe(sizing.BranchSplitProbe):
         initial, trial = self.trials
         keep = cold_split_size_improves(initial["hot"], trial["hot"], 2, 0)
         assert final == (trial["fragments"] if keep else initial["fragments"])
-        assert self.get(cold.METRICS + 0x10, "2Q") == ((trial["hot"], trial["cold"]) if keep else (0, 0))
+        recorded = self.get(cold.METRICS + 0x10, "2Q")
+        assert tuple(end - start for end, start in zip(recorded, initial_metrics)) == (
+            (trial["hot"], trial["cold"]) if keep else (0, 0))
         return dict(measured=self.trials, retained=keep, final_fragments=final, final_order=[self.ids[b] for b in order])
 
 
@@ -147,7 +157,7 @@ def compare(image, decoder, regs, cs, condition, padding, control, misses):
     converted = info["conversion_installed"]
     assert dependencies["changed"] == (not converted)
     probe = ProfiledSplitProbe(image)
-    probe.import_caller(source)
+    probe.import_functions(source)
     result = probe.run()
     initial, trial = result["measured"]
     assert (initial["hot"], initial["cold"]) == ((77 if converted else 41) + padding, 0)
