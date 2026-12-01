@@ -47,30 +47,31 @@ def weighted_edges(probe, block):
                   for i, b in enumerate(probe.get(targets, f"{count}Q")))
 
 
-class ProfiledSplitProbe(sizing.BranchSplitProbe):
-    def copy_data(self, source, start, size):
-        # Preserve addresses, including pointers inside expressions and instruction annotations.
-        end = start + size
-        mapped = tuple(self.machine.mem_regions())
-        page = start & -4096
-        while page < end:
-            if extent := next((hi + 1 for lo, hi, _ in mapped if lo <= page <= hi), None):
-                page = extent
-            else:
-                following = min((lo for lo, _, _ in mapped if lo > page), default=end)
-                extent = min(following, (end + 4095) & -4096)
-                self.machine.mem_map(page, (extent - page + 4095) & -4096, UC_PROT_READ | UC_PROT_WRITE)
-                page = extent
-        self.machine.mem_write(start, bytes(source.machine.mem_read(start, size)))
+def copy_data(destination, source, start, size):
+    # Preserve addresses, including pointers inside expressions and instruction annotations.
+    end = start + size
+    mapped = tuple(destination.machine.mem_regions())
+    page = start & -4096
+    while page < end:
+        if extent := next((hi + 1 for lo, hi, _ in mapped if lo <= page <= hi), None):
+            page = extent
+        else:
+            following = min((lo for lo, _, _ in mapped if lo > page), default=end)
+            extent = min(following, (end + 4095) & -4096)
+            destination.machine.mem_map(page, (extent - page + 4095) & -4096, UC_PROT_READ | UC_PROT_WRITE)
+            page = extent
+    destination.machine.mem_write(start, bytes(source.machine.mem_read(start, size)))
 
+
+class ProfiledSplitProbe(sizing.BranchSplitProbe):
     def import_caller(self, source):
         self.owner = source.functions[CALLER]
         self.ids = {b: i for i, b in enumerate(source.owned)}
         initial = type(source)
-        self.copy_data(source, initial.heap_base, initial.heap_size)
+        copy_data(self, source, initial.heap_base, initial.heap_size)
         if source.heap_base != initial.heap_base:
-            self.copy_data(source, source.heap_base, source.heap_cursor - source.heap_base)
-        self.copy_data(source, self.owner, 0x490)
+            copy_data(self, source, source.heap_base, source.heap_cursor - source.heap_base)
+        copy_data(self, source, self.owner, 0x490)
         self.allocations = dict(source.allocations)
         self.heap_cursor = self.heap_base = 0x16000000
         self.heap_size = 0x200000

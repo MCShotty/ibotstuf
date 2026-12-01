@@ -8838,15 +8838,41 @@ that handoff. It records the assembler's measured ranges and relocation
 fields before the final PE writer.
 [Hot and cold sizes, branch encodings and final fragment assignments](../evidence/intel-1.0.10072.1125/profiled-scalar-split.json)
 
+## Reconstruction 467 · Executing the complete caller after fragment placement
+
+The module writer received the caller's actual split layout, instructions
+and profile edges. After a rollback, Intel's branch repair removed the
+redundant transfers left by the trial. After a retained split, it preserved
+the transfers that crossed the caller's logical fragments. The fixture
+used a single-fragment callee as the other function in the module.
+
+The splitter had charged four-byte relative fixups for the cross-fragment
+branches. Final placement brought their targets within short-branch range
+in the appended PE section. Across 12 images, all 58 final branch targets
+resolved to the intended blocks. All 14 cross-fragment transfers used
+signed one-byte displacements. Six callers retained the split and six
+rolled back. Eight contained Intel's scalar AVX recovery sequence.
+[PE hashes, function entries, fragment tags and resolved branches](../evidence/intel-1.0.10072.1125/profiled-scalar-image.json)
+
+The hardware replay called the source and translated bytes extracted
+from those PEs, using Windows argument registers, shadow space and loop
+counts of one, two and seven. All 4,608 paired executions on Linux
+x86-64 AVX matched on the return value, input registers, exhausted
+counter, return stack depth, six arithmetic flags, three full YMM
+registers and MXCSR. The runs exercised both source branch outcomes
+equally and included 2,304 comparisons apiece for retained and
+rolled-back splits.
+[Complete caller execution on an AVX CPU](../evidence/intel-1.0.10072.1125/host-profiled-scalar-image.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate a captured
    original translation of a function with an absolute table. Check
    the writer's relocation state and output against the pinned replays.
-2. **Verify the final image for retained and rolled-back splits.**
-   Carry the splitter's actual fragment vectors and repaired branches into
-   the module writer. Check the cross-fragment targets, loop trips and
-   observable vector state of the complete emitted caller.
+2. **Exercise competing fragments from multiple functions.** Run the
+   splitter on both functions and place their hot and cold fragments
+   together. Move the target across the signed short-branch limit and
+   check the complete caller after the final writer widens the transfer.
    Verify Windows exception dispatch separately against the recorded
    instruction offsets when a Windows runtime is available.
    Resume the Windows LBR format comparison from the checkpoint 379 input
