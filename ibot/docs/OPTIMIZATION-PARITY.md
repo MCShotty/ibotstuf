@@ -9629,14 +9629,39 @@ caller's handling of a zero result and the separate resolution of a
 reference to the table address are the next parts of this path.
 [Per-jump decoded registers, predecessor reads and native caller decisions](../evidence/intel-1.0.10072.1125/packaged-switch-discovery.json)
 
+## Reconstruction 491 · Where the disassembler records a declined jump
+
+The disassembler records **the offset of the jump instruction within
+its function** when the x86 classifier returns zero. The packaged fill
+routine accumulated eight offsets and the copy routine ten. This code
+path preserves the function's eligibility flag and registers zero tables.
+The first fill record, for example, is offset `0x43`, the position of the
+indexed jump in the routine. Its table is at image RVA `0x2369240`.
+
+The replay started at the disassembler's indirect-branch predicate and
+executed both nested callers, native iterator creation and destruction,
+result dispatch, set insertion and tree balancing. It reached the next
+instruction in the disassembler with the stack restored. Each source
+jump was visited twice at both image bases with the eligibility flag
+initially clear and set. Across **144 visits**, 72 first visits inserted
+an offset and 72 repeat visits found the existing node. All 72 address-load
+controls bypassed the classifier. The entire function record was checked
+after each visit, as were all links and retained allocations in its set.
+
+The inputs supplied the decoded instruction and preceding instruction
+offsets in a private function record. This establishes which state the
+original caller hands to later control-flow processing. The later
+treatment of that set is examined separately.
+[Source offsets, original caller paths and per-visit set contents](../evidence/intel-1.0.10072.1125/packaged-unknown-jumps.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.
    The packaged memory routines supply real absolute-switch inputs.
-   Trace how the containing function records a declined jump and how
-   the separate data-reference path handles its table address.
+   Trace how control-flow construction consumes the recorded jump
+   offsets and how the separate data-reference path handles each table address.
 2. **Trace automatic vectorizer admission.** Follow the selected caller
    and its generated helper through the full pass with Intel's arithmetic
    defaults. The generated helper's counter propagation has been traced

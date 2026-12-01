@@ -1,0 +1,1775 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "fill": {
+      "start_rva": 24292000,
+      "end_rva": 24294532,
+      "sha256": "0e7c3626df3c97bf442829fb610f8749822b3a3553010168cbb44460f2735bb6",
+      "instructions": 553
+    },
+    "copy": {
+      "start_rva": 24294544,
+      "end_rva": 24298810,
+      "sha256": "1ec834621a697b9f4a06756e06b379ffa3b054011eaf0be7ff8b399093f16efd",
+      "instructions": 952
+    },
+    "disassembler_source_location": {
+      "start_rva": 2759200,
+      "end_rva": 2759251,
+      "sha256": "5da97ca30623cb80f377da67cdae013a48d8ecfcc086a553520277fab5882874",
+      "instructions": 10
+    },
+    "advance_source_offset_by_decoded_size": {
+      "start_rva": 2762785,
+      "end_rva": 2762816,
+      "sha256": "f21c3cab91292a851260797c51ee40d8d1ce92e6771c2df5da2186b5d4e0b3e5",
+      "instructions": 5
+    },
+    "indirect_jump_and_owner_call": {
+      "start_rva": 2762045,
+      "end_rva": 2762088,
+      "sha256": "9affeb9d23ab9c8b15eff03f769208edc18e3ae45cb158140657d4b6cebf2e99",
+      "instructions": 9
+    },
+    "classify_jump_in_function": {
+      "start_rva": 2716496,
+      "end_rva": 2717084,
+      "sha256": "a79c839a8dd771fd809fd7a6b58a2c5c94d22ed924ab5f368b79fd3a8c3b74ab",
+      "instructions": 156
+    },
+    "return_unrecognized": {
+      "start_rva": 2717597,
+      "end_rva": 2717604,
+      "sha256": "ccbf66db803df4713d01818ef19cec92f0670d57c3b14dfee620578917670090",
+      "instructions": 2
+    },
+    "return_from_classifier_driver": {
+      "start_rva": 2720879,
+      "end_rva": 2720899,
+      "sha256": "bc09412545aa6324ff6a33c5461e2d277f260ed9be8bf177fce4272c95cf75a3",
+      "instructions": 10
+    },
+    "dispatch_function_result": {
+      "start_rva": 2766880,
+      "end_rva": 2766961,
+      "sha256": "b1784afa9deee19901f70d9c700090a88222bbbff3eb74d9e388c8f01afadc36",
+      "instructions": 19
+    },
+    "record_unknown_offset_and_return": {
+      "start_rva": 2767287,
+      "end_rva": 2767323,
+      "sha256": "2d81dbeac13e0719dd88b94ac465af758328139a6a647da94e8df9d8f32528d4",
+      "instructions": 10
+    },
+    "insert_unique_offset": {
+      "start_rva": 2788656,
+      "end_rva": 2788912,
+      "sha256": "1fcfdf0bb2495541e9b6ed4163ef0dc9baceb5896a3d16b6c0c75371fd0c6642",
+      "instructions": 69
+    },
+    "rebalance_new_node": {
+      "start_rva": 1503584,
+      "end_rva": 1504114,
+      "sha256": "3f14b785049a7cf893ef8bbec0ff94c6d33ab957db4b1d6a1e875b1ddc2c3f89",
+      "instructions": 153
+    },
+    "clone_iterator": {
+      "start_rva": 2690688,
+      "end_rva": 2690742,
+      "sha256": "e03360bb3393e7c5b07a32a77c6db75c4328a1e9c96d2fd1d882bf24e2094c8a",
+      "instructions": 17
+    },
+    "destroy_iterator": {
+      "start_rva": 2690816,
+      "end_rva": 2690859,
+      "sha256": "5ea9be04936e99db549a7d911d61a226eace35ecc8918b4c55c46735f719143c",
+      "instructions": 13
+    },
+    "dereference_iterator": {
+      "start_rva": 2690784,
+      "end_rva": 2690793,
+      "sha256": "3ca52a6757ab7396f23177ad1ca28e8aea26678dc1cc012d606c1fef62230b5c",
+      "instructions": 3
+    },
+    "indirect_branch": {
+      "start_rva": 3776736,
+      "end_rva": 3776747,
+      "sha256": "e8c3f08fd9cee5940b3174477bbf412ec575c08a8581fb456930773a83464037",
+      "instructions": 3
+    },
+    "indirect_descriptor": {
+      "start_rva": 2995856,
+      "end_rva": 2995883,
+      "sha256": "9cca182bae70ac7422293f2d0b41343ce9c1516b15c61731b3f48dfe59c3adb7",
+      "instructions": 9
+    }
+  },
+  "zero_result_destination_rva": 2767287,
+  "cases": [
+    {
+      "owner": "fill",
+      "image_base": 6442450944,
+      "simple_on_entry": true,
+      "recorded_offsets": [
+        67,
+        113,
+        799,
+        914,
+        2261,
+        2363,
+        2440,
+        2528
+      ],
+      "visits": [
+        {
+          "source_rva": 24292044,
+          "offset": 44,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24292086,
+          "offset": 86,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24292765,
+          "offset": 765,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24292891,
+          "offset": 891,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24294251,
+          "offset": 2251,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24294353,
+          "offset": 2353,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24294429,
+          "offset": 2429,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24294517,
+          "offset": 2517,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24292067,
+          "offset": 67,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 1
+        },
+        {
+          "source_rva": 24292113,
+          "offset": 113,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 2
+        },
+        {
+          "source_rva": 24292799,
+          "offset": 799,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 3
+        },
+        {
+          "source_rva": 24292914,
+          "offset": 914,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 4
+        },
+        {
+          "source_rva": 24294261,
+          "offset": 2261,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 5
+        },
+        {
+          "source_rva": 24294363,
+          "offset": 2363,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 6
+        },
+        {
+          "source_rva": 24294440,
+          "offset": 2440,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 7
+        },
+        {
+          "source_rva": 24294528,
+          "offset": 2528,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 8
+        },
+        {
+          "source_rva": 24294528,
+          "offset": 2528,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 8
+        },
+        {
+          "source_rva": 24294440,
+          "offset": 2440,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 8
+        },
+        {
+          "source_rva": 24294363,
+          "offset": 2363,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 8
+        },
+        {
+          "source_rva": 24294261,
+          "offset": 2261,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 8
+        },
+        {
+          "source_rva": 24292914,
+          "offset": 914,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 8
+        },
+        {
+          "source_rva": 24292799,
+          "offset": 799,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 8
+        },
+        {
+          "source_rva": 24292113,
+          "offset": 113,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 8
+        },
+        {
+          "source_rva": 24292067,
+          "offset": 67,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 8
+        }
+      ]
+    },
+    {
+      "owner": "fill",
+      "image_base": 6442450944,
+      "simple_on_entry": false,
+      "recorded_offsets": [
+        67,
+        113,
+        799,
+        914,
+        2261,
+        2363,
+        2440,
+        2528
+      ],
+      "visits": [
+        {
+          "source_rva": 24292044,
+          "offset": 44,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24292086,
+          "offset": 86,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24292765,
+          "offset": 765,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24292891,
+          "offset": 891,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24294251,
+          "offset": 2251,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24294353,
+          "offset": 2353,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24294429,
+          "offset": 2429,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24294517,
+          "offset": 2517,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24292067,
+          "offset": 67,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 1
+        },
+        {
+          "source_rva": 24292113,
+          "offset": 113,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 2
+        },
+        {
+          "source_rva": 24292799,
+          "offset": 799,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 3
+        },
+        {
+          "source_rva": 24292914,
+          "offset": 914,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 4
+        },
+        {
+          "source_rva": 24294261,
+          "offset": 2261,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 5
+        },
+        {
+          "source_rva": 24294363,
+          "offset": 2363,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 6
+        },
+        {
+          "source_rva": 24294440,
+          "offset": 2440,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 7
+        },
+        {
+          "source_rva": 24294528,
+          "offset": 2528,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 8
+        },
+        {
+          "source_rva": 24294528,
+          "offset": 2528,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 8
+        },
+        {
+          "source_rva": 24294440,
+          "offset": 2440,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 8
+        },
+        {
+          "source_rva": 24294363,
+          "offset": 2363,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 8
+        },
+        {
+          "source_rva": 24294261,
+          "offset": 2261,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 8
+        },
+        {
+          "source_rva": 24292914,
+          "offset": 914,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 8
+        },
+        {
+          "source_rva": 24292799,
+          "offset": 799,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 8
+        },
+        {
+          "source_rva": 24292113,
+          "offset": 113,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 8
+        },
+        {
+          "source_rva": 24292067,
+          "offset": 67,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 8
+        }
+      ]
+    },
+    {
+      "owner": "copy",
+      "image_base": 6442450944,
+      "simple_on_entry": true,
+      "recorded_offsets": [
+        35,
+        83,
+        101,
+        2352,
+        2387,
+        3609,
+        3715,
+        3846,
+        3967,
+        4180
+      ],
+      "visits": [
+        {
+          "source_rva": 24294560,
+          "offset": 16,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24294601,
+          "offset": 57,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24294631,
+          "offset": 87,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24296855,
+          "offset": 2311,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24296900,
+          "offset": 2356,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24298137,
+          "offset": 3593,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24298225,
+          "offset": 3681,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24298377,
+          "offset": 3833,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24298496,
+          "offset": 3952,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24298711,
+          "offset": 4167,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24294579,
+          "offset": 35,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 1
+        },
+        {
+          "source_rva": 24294627,
+          "offset": 83,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 2
+        },
+        {
+          "source_rva": 24294645,
+          "offset": 101,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 3
+        },
+        {
+          "source_rva": 24296896,
+          "offset": 2352,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 4
+        },
+        {
+          "source_rva": 24296931,
+          "offset": 2387,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 5
+        },
+        {
+          "source_rva": 24298153,
+          "offset": 3609,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 6
+        },
+        {
+          "source_rva": 24298259,
+          "offset": 3715,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 7
+        },
+        {
+          "source_rva": 24298390,
+          "offset": 3846,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 8
+        },
+        {
+          "source_rva": 24298511,
+          "offset": 3967,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 9
+        },
+        {
+          "source_rva": 24298724,
+          "offset": 4180,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 10
+        },
+        {
+          "source_rva": 24298724,
+          "offset": 4180,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 10
+        },
+        {
+          "source_rva": 24298511,
+          "offset": 3967,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 10
+        },
+        {
+          "source_rva": 24298390,
+          "offset": 3846,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 10
+        },
+        {
+          "source_rva": 24298259,
+          "offset": 3715,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 10
+        },
+        {
+          "source_rva": 24298153,
+          "offset": 3609,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 10
+        },
+        {
+          "source_rva": 24296931,
+          "offset": 2387,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 10
+        },
+        {
+          "source_rva": 24296896,
+          "offset": 2352,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 10
+        },
+        {
+          "source_rva": 24294645,
+          "offset": 101,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 10
+        },
+        {
+          "source_rva": 24294627,
+          "offset": 83,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 10
+        },
+        {
+          "source_rva": 24294579,
+          "offset": 35,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 10
+        }
+      ]
+    },
+    {
+      "owner": "copy",
+      "image_base": 6442450944,
+      "simple_on_entry": false,
+      "recorded_offsets": [
+        35,
+        83,
+        101,
+        2352,
+        2387,
+        3609,
+        3715,
+        3846,
+        3967,
+        4180
+      ],
+      "visits": [
+        {
+          "source_rva": 24294560,
+          "offset": 16,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24294601,
+          "offset": 57,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24294631,
+          "offset": 87,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24296855,
+          "offset": 2311,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24296900,
+          "offset": 2356,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24298137,
+          "offset": 3593,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24298225,
+          "offset": 3681,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24298377,
+          "offset": 3833,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24298496,
+          "offset": 3952,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24298711,
+          "offset": 4167,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24294579,
+          "offset": 35,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 1
+        },
+        {
+          "source_rva": 24294627,
+          "offset": 83,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 2
+        },
+        {
+          "source_rva": 24294645,
+          "offset": 101,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 3
+        },
+        {
+          "source_rva": 24296896,
+          "offset": 2352,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 4
+        },
+        {
+          "source_rva": 24296931,
+          "offset": 2387,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 5
+        },
+        {
+          "source_rva": 24298153,
+          "offset": 3609,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 6
+        },
+        {
+          "source_rva": 24298259,
+          "offset": 3715,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 7
+        },
+        {
+          "source_rva": 24298390,
+          "offset": 3846,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 8
+        },
+        {
+          "source_rva": 24298511,
+          "offset": 3967,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 9
+        },
+        {
+          "source_rva": 24298724,
+          "offset": 4180,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 10
+        },
+        {
+          "source_rva": 24298724,
+          "offset": 4180,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 10
+        },
+        {
+          "source_rva": 24298511,
+          "offset": 3967,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 10
+        },
+        {
+          "source_rva": 24298390,
+          "offset": 3846,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 10
+        },
+        {
+          "source_rva": 24298259,
+          "offset": 3715,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 10
+        },
+        {
+          "source_rva": 24298153,
+          "offset": 3609,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 10
+        },
+        {
+          "source_rva": 24296931,
+          "offset": 2387,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 10
+        },
+        {
+          "source_rva": 24296896,
+          "offset": 2352,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 10
+        },
+        {
+          "source_rva": 24294645,
+          "offset": 101,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 10
+        },
+        {
+          "source_rva": 24294627,
+          "offset": 83,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 10
+        },
+        {
+          "source_rva": 24294579,
+          "offset": 35,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 10
+        }
+      ]
+    },
+    {
+      "owner": "fill",
+      "image_base": 8858370048,
+      "simple_on_entry": true,
+      "recorded_offsets": [
+        67,
+        113,
+        799,
+        914,
+        2261,
+        2363,
+        2440,
+        2528
+      ],
+      "visits": [
+        {
+          "source_rva": 24292044,
+          "offset": 44,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24292086,
+          "offset": 86,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24292765,
+          "offset": 765,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24292891,
+          "offset": 891,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24294251,
+          "offset": 2251,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24294353,
+          "offset": 2353,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24294429,
+          "offset": 2429,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24294517,
+          "offset": 2517,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24292067,
+          "offset": 67,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 1
+        },
+        {
+          "source_rva": 24292113,
+          "offset": 113,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 2
+        },
+        {
+          "source_rva": 24292799,
+          "offset": 799,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 3
+        },
+        {
+          "source_rva": 24292914,
+          "offset": 914,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 4
+        },
+        {
+          "source_rva": 24294261,
+          "offset": 2261,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 5
+        },
+        {
+          "source_rva": 24294363,
+          "offset": 2363,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 6
+        },
+        {
+          "source_rva": 24294440,
+          "offset": 2440,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 7
+        },
+        {
+          "source_rva": 24294528,
+          "offset": 2528,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 8
+        },
+        {
+          "source_rva": 24294528,
+          "offset": 2528,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 8
+        },
+        {
+          "source_rva": 24294440,
+          "offset": 2440,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 8
+        },
+        {
+          "source_rva": 24294363,
+          "offset": 2363,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 8
+        },
+        {
+          "source_rva": 24294261,
+          "offset": 2261,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 8
+        },
+        {
+          "source_rva": 24292914,
+          "offset": 914,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 8
+        },
+        {
+          "source_rva": 24292799,
+          "offset": 799,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 8
+        },
+        {
+          "source_rva": 24292113,
+          "offset": 113,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 8
+        },
+        {
+          "source_rva": 24292067,
+          "offset": 67,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 8
+        }
+      ]
+    },
+    {
+      "owner": "fill",
+      "image_base": 8858370048,
+      "simple_on_entry": false,
+      "recorded_offsets": [
+        67,
+        113,
+        799,
+        914,
+        2261,
+        2363,
+        2440,
+        2528
+      ],
+      "visits": [
+        {
+          "source_rva": 24292044,
+          "offset": 44,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24292086,
+          "offset": 86,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24292765,
+          "offset": 765,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24292891,
+          "offset": 891,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24294251,
+          "offset": 2251,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24294353,
+          "offset": 2353,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24294429,
+          "offset": 2429,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24294517,
+          "offset": 2517,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24292067,
+          "offset": 67,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 1
+        },
+        {
+          "source_rva": 24292113,
+          "offset": 113,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 2
+        },
+        {
+          "source_rva": 24292799,
+          "offset": 799,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 3
+        },
+        {
+          "source_rva": 24292914,
+          "offset": 914,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 4
+        },
+        {
+          "source_rva": 24294261,
+          "offset": 2261,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 5
+        },
+        {
+          "source_rva": 24294363,
+          "offset": 2363,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 6
+        },
+        {
+          "source_rva": 24294440,
+          "offset": 2440,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 7
+        },
+        {
+          "source_rva": 24294528,
+          "offset": 2528,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 8
+        },
+        {
+          "source_rva": 24294528,
+          "offset": 2528,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 8
+        },
+        {
+          "source_rva": 24294440,
+          "offset": 2440,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 8
+        },
+        {
+          "source_rva": 24294363,
+          "offset": 2363,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 8
+        },
+        {
+          "source_rva": 24294261,
+          "offset": 2261,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 8
+        },
+        {
+          "source_rva": 24292914,
+          "offset": 914,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 8
+        },
+        {
+          "source_rva": 24292799,
+          "offset": 799,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 8
+        },
+        {
+          "source_rva": 24292113,
+          "offset": 113,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 8
+        },
+        {
+          "source_rva": 24292067,
+          "offset": 67,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 8
+        }
+      ]
+    },
+    {
+      "owner": "copy",
+      "image_base": 8858370048,
+      "simple_on_entry": true,
+      "recorded_offsets": [
+        35,
+        83,
+        101,
+        2352,
+        2387,
+        3609,
+        3715,
+        3846,
+        3967,
+        4180
+      ],
+      "visits": [
+        {
+          "source_rva": 24294560,
+          "offset": 16,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24294601,
+          "offset": 57,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24294631,
+          "offset": 87,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24296855,
+          "offset": 2311,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24296900,
+          "offset": 2356,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24298137,
+          "offset": 3593,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24298225,
+          "offset": 3681,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24298377,
+          "offset": 3833,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24298496,
+          "offset": 3952,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24298711,
+          "offset": 4167,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24294579,
+          "offset": 35,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 1
+        },
+        {
+          "source_rva": 24294627,
+          "offset": 83,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 2
+        },
+        {
+          "source_rva": 24294645,
+          "offset": 101,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 3
+        },
+        {
+          "source_rva": 24296896,
+          "offset": 2352,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 4
+        },
+        {
+          "source_rva": 24296931,
+          "offset": 2387,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 5
+        },
+        {
+          "source_rva": 24298153,
+          "offset": 3609,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 6
+        },
+        {
+          "source_rva": 24298259,
+          "offset": 3715,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 7
+        },
+        {
+          "source_rva": 24298390,
+          "offset": 3846,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 8
+        },
+        {
+          "source_rva": 24298511,
+          "offset": 3967,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 9
+        },
+        {
+          "source_rva": 24298724,
+          "offset": 4180,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 10
+        },
+        {
+          "source_rva": 24298724,
+          "offset": 4180,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 10
+        },
+        {
+          "source_rva": 24298511,
+          "offset": 3967,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 10
+        },
+        {
+          "source_rva": 24298390,
+          "offset": 3846,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 10
+        },
+        {
+          "source_rva": 24298259,
+          "offset": 3715,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 10
+        },
+        {
+          "source_rva": 24298153,
+          "offset": 3609,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 10
+        },
+        {
+          "source_rva": 24296931,
+          "offset": 2387,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 10
+        },
+        {
+          "source_rva": 24296896,
+          "offset": 2352,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 10
+        },
+        {
+          "source_rva": 24294645,
+          "offset": 101,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 10
+        },
+        {
+          "source_rva": 24294627,
+          "offset": 83,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 10
+        },
+        {
+          "source_rva": 24294579,
+          "offset": 35,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 10
+        }
+      ]
+    },
+    {
+      "owner": "copy",
+      "image_base": 8858370048,
+      "simple_on_entry": false,
+      "recorded_offsets": [
+        35,
+        83,
+        101,
+        2352,
+        2387,
+        3609,
+        3715,
+        3846,
+        3967,
+        4180
+      ],
+      "visits": [
+        {
+          "source_rva": 24294560,
+          "offset": 16,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24294601,
+          "offset": 57,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24294631,
+          "offset": 87,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24296855,
+          "offset": 2311,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24296900,
+          "offset": 2356,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24298137,
+          "offset": 3593,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24298225,
+          "offset": 3681,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24298377,
+          "offset": 3833,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24298496,
+          "offset": 3952,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24298711,
+          "offset": 4167,
+          "classifier_entered": false,
+          "inserted": false,
+          "set_size": 0
+        },
+        {
+          "source_rva": 24294579,
+          "offset": 35,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 1
+        },
+        {
+          "source_rva": 24294627,
+          "offset": 83,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 2
+        },
+        {
+          "source_rva": 24294645,
+          "offset": 101,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 3
+        },
+        {
+          "source_rva": 24296896,
+          "offset": 2352,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 4
+        },
+        {
+          "source_rva": 24296931,
+          "offset": 2387,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 5
+        },
+        {
+          "source_rva": 24298153,
+          "offset": 3609,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 6
+        },
+        {
+          "source_rva": 24298259,
+          "offset": 3715,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 7
+        },
+        {
+          "source_rva": 24298390,
+          "offset": 3846,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 8
+        },
+        {
+          "source_rva": 24298511,
+          "offset": 3967,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 9
+        },
+        {
+          "source_rva": 24298724,
+          "offset": 4180,
+          "classifier_entered": true,
+          "inserted": true,
+          "set_size": 10
+        },
+        {
+          "source_rva": 24298724,
+          "offset": 4180,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 10
+        },
+        {
+          "source_rva": 24298511,
+          "offset": 3967,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 10
+        },
+        {
+          "source_rva": 24298390,
+          "offset": 3846,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 10
+        },
+        {
+          "source_rva": 24298259,
+          "offset": 3715,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 10
+        },
+        {
+          "source_rva": 24298153,
+          "offset": 3609,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 10
+        },
+        {
+          "source_rva": 24296931,
+          "offset": 2387,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 10
+        },
+        {
+          "source_rva": 24296896,
+          "offset": 2352,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 10
+        },
+        {
+          "source_rva": 24294645,
+          "offset": 101,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 10
+        },
+        {
+          "source_rva": 24294627,
+          "offset": 83,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 10
+        },
+        {
+          "source_rva": 24294579,
+          "offset": 35,
+          "classifier_entered": true,
+          "inserted": false,
+          "set_size": 10
+        }
+      ]
+    }
+  ],
+  "transfer_visits": 144,
+  "unique_insertions": 72,
+  "address_load_controls": 72,
+  "fixtures": [
+    "packaged source bytes and rebased source addresses with a byte-checked MC instruction",
+    "private function and context, x86 target tag 0x26 and eight-byte pointer width",
+    "preceding instruction offsets in their native tree, with no predecessor dereferences",
+    "original iterator construction and destruction, case dispatch, insertion and tree balancing with private heap storage"
+  ]
+}

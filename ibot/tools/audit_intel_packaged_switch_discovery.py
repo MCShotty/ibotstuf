@@ -90,6 +90,15 @@ class CallerAdmission:
                     dereferenced_positions=self.dereferences, preceding_records_read=sorted(self.prefix_reads), caller_rva=final)
 
 
+def absolute_jump_record(intel, row):
+    ((tag, memory, width),) = row.operands
+    assert (row.kind, row.opcode, tag, width) == (12, 386, 6, 64)
+    assert memory.base in ("r10", "r11") and memory.index and (memory.scale, memory.displacement, memory.segment) == (8, 0, None)
+    operands = (intel.register(memory.base), (IMMEDIATE, memory.scale), intel.register(memory.index),
+                (IMMEDIATE, memory.displacement), intel.register(memory.segment))
+    return intel.opcodes["JMP64m"], operands
+
+
 def replay(source, intel, caller, instructions, base, first, jump, owner_start, absolute):
     end = jump + instructions[jump].size
     raw = source.get_data(first, end - first)
@@ -100,12 +109,8 @@ def replay(source, intel, caller, instructions, base, first, jump, owner_start, 
         status, row = intel.decoder.decode(offset, end - pc, base + first, include_memory=True)
         assert status == 0 and (row.address, row.size) == (base + pc, instructions[pc].size)
         if absolute and pc == jump:
-            ((tag, memory, width),) = row.operands
-            assert (row.kind, row.opcode, tag, width) == (12, 386, 6, 64)
-            assert memory.base in ("r10", "r11") and memory.index and (memory.scale, memory.displacement, memory.segment) == (8, 0, None)
-            operands = (intel.register(memory.base), (IMMEDIATE, memory.scale), intel.register(memory.index),
-                        (IMMEDIATE, memory.displacement), intel.register(memory.segment))
-            record = intel.opcodes["JMP64m"], operands
+            memory = row.operands[0][1]
+            record = absolute_jump_record(intel, row)
         elif pc in (first, jump) or not absolute:
             record = intel.ir(row)
             if row.opcode == 10 and instructions[pc].opcode[0] == 0x03:
