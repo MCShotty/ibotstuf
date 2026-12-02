@@ -239,12 +239,12 @@ def compare_case(dispatcher, case, settings, late_setting):
     return source, observed, run
 
 
-def prepare_dispatcher(dll):
+def prepare_dispatcher(dll, *, dispatcher_type=ModuleDispatcher, module_type=ModuleProbe):
     dispatch = observe_dispatch(dll)
     image = pefile.PE(str(dll), fast_load=True)
     _, sites, defaults = observe(dll, image, dispatch)
-    dispatcher = ModuleDispatcher(image, sites, RANGES.values())
-    dispatcher.module = ModuleProbe(image)
+    dispatcher = dispatcher_type(image, sites, RANGES.values())
+    dispatcher.module = module_type(image)
     dispatcher.slots = {row["name"].removeprefix("Settings::"): slot for slot, row in defaults.items()}
     return dispatch["sha256"], dispatcher
 

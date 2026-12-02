@@ -11166,6 +11166,30 @@ counts, edge counts and misses, physical layout and owned-block order.
 The original x86 NOP predicate accepted seven of its 19,817 opcode IDs.
 [Portable module passes](../reference/inline_module.py) · [Native comparisons and four worked examples](../evidence/intel-1.0.10072.1125/dispatched-inlining.json) · [Replay](../tools/audit_intel_dispatched_inlining.py)
 
+## Reconstruction 546 · Inlining changes default function placement
+
+The default function-order pass now consumes the call instructions and
+entry counts that the inliner leaves in the module. At the native
+`ReorderFunctions` dispatch site we ran Intel's graph builder, HFSort and
+index assignment on those same function objects. We also passed the
+published indices through Intel's writer to check the final order.
+
+For three functions A, B and C with entry counts 14, 250 and 720,
+disabling inlining left two calls from A to B and one from A to C.
+HFSort grouped A and B, and the writer emitted **C, A, B**. With inlining
+enabled, all three calls disappeared. A shrank from 19 to 13 bytes.
+B and C retained 174 and 682 executions respectively. HFSort formed
+three separate clusters and the writer emitted **C, B, A**.
+
+Toggling only inlining changed the surviving call arcs or their weights
+and offsets in **179 of 192 pairs**, and changed the final function order
+in **80 pairs**. The portable reconstruction matched the native writer
+in all 408 configurations, which produced all six orders. The comparison
+covers direct calls, single-fragment functions and quality-one profiles.
+It also includes missing entry counts and functions excluded from the
+ordering graph.
+[Portable placement](../reference/decoded_function_order.py) · [Native orders and paired inputs](../evidence/intel-1.0.10072.1125/inlined-function-placement.json) · [Replay](../tools/audit_intel_inlined_function_placement.py)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -11178,9 +11202,10 @@ The original x86 NOP predicate accepted seven of its 19,817 opcode IDs.
    Checkpoint 544 provides a portable dispatcher for all 23 pass sites
    and runs the recovered wait and alignment workers through it.
    Checkpoint 545 connects NOP removal, both CFG cleanups and ordinary
-   direct inlining on one decoded module. Continue connecting the default
-   workers on that module and compare the
-   composed image with a captured original run identified by its hash.
+   direct inlining on one decoded module. Checkpoint 546 connects the
+   surviving calls and counts to HFSort and the writer's function order.
+   Continue connecting the default workers on that module and compare
+   the composed image with a captured original run identified by its hash.
 2. **Trace automatic vectorizer admission.** Checkpoints 497–498 trace
    the generated counter from module construction to the nested count
    decision. Checkpoint 506 follows both nested outcomes through final

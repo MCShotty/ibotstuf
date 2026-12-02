@@ -1,0 +1,54 @@
+import unittest
+
+from ibot.reference.control_flow import UNKNOWN_COUNT
+from ibot.reference.decoded_function_order import dispatch_ordered_inlining, order_decoded_functions
+from ibot.reference.decoded_module import DecodedBlock, DecodedFunction
+from ibot.reference.inline_module import DirectTarget
+from ibot.reference.inline_traversal import InlineInstruction
+from ibot.reference.x86_shortening import Instruction
+
+
+def instruction(name, *operands):
+    return Instruction(name, 0, 0, operands)
+
+
+def descriptor(row):
+    return InlineInstruction({"CALL64pcrel32": 5, "RET64": 1, "NOOP": 1}[row.opcode],
+                             calls=row.opcode == "CALL64pcrel32", returns=row.opcode == "RET64")
+
+
+def function(count, *instructions):
+    block = DecodedBlock(30, instructions, count)
+    return DecodedFunction(30, (block,), (30,), count)
+
+
+class DecodedFunctionOrderTest(unittest.TestCase):
+    def test_offsets_follow_physical_code_and_unknown_block_weight_is_one(self):
+        call = instruction("CALL64pcrel32", (5, 12))
+        ret = instruction("RET64")
+        last = DecodedBlock(17, (call, ret), 3)
+        first = DecodedBlock(91, (instruction("NOOP"), call), UNKNOWN_COUNT)
+        root = DecodedFunction(91, (last, first), (91, 17), 5)
+        source = {424: function(4, ret), 200: function(UNKNOWN_COUNT, ret), 100: root}
+        result = order_decoded_functions(source, {12: DirectTarget(424)}, descriptor)
+        self.assertEqual(result.node_addresses, (100, 424))
+        arc, = result.graph.arcs
+        self.assertEqual((arc.weight, arc.average_offset), (4, (1 + 3 * 6) / 4))
+        self.assertEqual(result.graph.nodes, ((12, 5), (1, 4)))
+        self.assertIsNone(result.placement.indices[200])
+        self.assertEqual(result.emission.emitted[-1], 200)
+
+    def test_function_order_consumes_live_entry_counts_and_surviving_calls(self):
+        call, ret = instruction("CALL64pcrel32", (5, 12)), instruction("RET64")
+        source = {100: function(8, call, ret), 700: function(6, ret)}
+        symbols = {12: DirectTarget(700)}
+        on = dispatch_ordered_inlining(source, symbols, descriptor)
+        off = dispatch_ordered_inlining(source, symbols, descriptor, {"DoInline": 0})
+        self.assertEqual(on.ordering.graph.nodes, ((1, 8), (1, 0)))
+        self.assertEqual(on.ordering.graph.arcs, ())
+        self.assertEqual(off.ordering.graph.nodes, ((6, 8), (1, 6)))
+        self.assertEqual(off.ordering.graph.arcs[0].weight, 8)
+        disabled = dispatch_ordered_inlining(source, symbols, descriptor, {"FunctionReorder": 0})
+        self.assertIsNone(disabled.ordering)
+        self.assertEqual(disabled.module.functions, on.module.functions)
+        self.assertEqual(disabled.emit_order, (100, 700))

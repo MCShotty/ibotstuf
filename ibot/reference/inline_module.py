@@ -37,7 +37,8 @@ class InlineResult(NamedTuple):
     clones: tuple[InlineSite, ...]
 
 
-def _target(instruction, symbols):
+def direct_call_target(instruction: Instruction, symbols: Mapping[int, DirectTarget]) -> DirectTarget | None:
+    """Resolve a direct call with one plain-symbol operand, ignoring trailing annotations."""
     if instruction.opcode == "CALL64pcrel32" and prime_operand_count(instruction.operands) == 1:
         kind, symbol = instruction.operands[0]
         if kind == SYMBOL:
@@ -54,7 +55,7 @@ def _function_order(functions, symbols, top_down):
         blocks = {b.label: b for b in function.blocks}
         for label in function.layout:
             for instruction in blocks[label].code:
-                target = _target(instruction, symbols)
+                target = direct_call_target(instruction, symbols)
                 if target is not None and target.function in functions:
                     targets[target.function] = None
                     outgoing.setdefault(target.function, {})
@@ -115,7 +116,7 @@ def inline_single_block_calls(
             cursor = 0
             while cursor < len(code):
                 row = code[cursor]
-                target = _target(row, symbols)
+                target = direct_call_target(row, symbols)
                 if target is None or target.function not in current:
                     cursor += 1
                     continue

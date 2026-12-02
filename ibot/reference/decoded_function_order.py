@@ -1,0 +1,92 @@
+"""Place decoded, single-fragment functions using the current direct-call graph."""
+
+from collections.abc import Callable, Collection, Mapping
+from typing import NamedTuple
+
+from .control_flow import UNKNOWN_COUNT
+from .decoded_module import DecodedFunction
+from .function_order import (
+    CallGraph, CallSample, FunctionCluster, FunctionEmissionOrder, FunctionNode, FunctionPlacement, ProfiledFunction,
+    assign_function_indices, function_emission_order, hfsort_layout, normalize_call_graph,
+)
+from .inline_module import DirectTarget, DispatchedInlining, direct_call_target, dispatch_decoded_inlining
+from .inline_traversal import InlineInstruction
+from .pass_dispatch import DEFAULT_SETTINGS, PassSite
+from .x86_shortening import Instruction
+
+
+class DecodedOrder(NamedTuple):
+    node_addresses: tuple[int, ...]
+    graph: CallGraph
+    clusters: tuple[FunctionCluster, ...]
+    placement: FunctionPlacement
+    emission: FunctionEmissionOrder
+
+
+def order_decoded_functions(
+    functions: Mapping[int, DecodedFunction], symbols: Mapping[int, DirectTarget],
+    describe: Callable[[Instruction], InlineInstruction], *, graph_members: Collection[int] | None = None,
+) -> DecodedOrder:
+    """Apply default HFSort to single-fragment functions with current, quality-one profiles.
+
+    Graph membership describes the decoded state accepted by Intel's graph
+    predicate. Functions without an entry count are omitted from the graph.
+    An unknown block count contributes a weight of one to a surviving call.
+    """
+    members = functions.keys() if graph_members is None else graph_members
+    admitted = {a for a in members if a in functions and functions[a].count != UNKNOWN_COUNT}
+    ordinals, sizes, calls = {}, {}, []
+
+    def node(address):
+        return ordinals.setdefault(address, len(ordinals))
+
+    for address in sorted(admitted):
+        caller = node(address)
+        function = functions[address]
+        by_label = {b.label: b for b in function.blocks}
+        offset = 0
+        for label in function.layout:
+            block = by_label[label]
+            for row in block.code:
+                target = direct_call_target(row, symbols)
+                if target is not None and target.function in admitted and target.function != address:
+                    weight = 1 if block.count == UNKNOWN_COUNT else block.count
+                    calls.append(CallSample(caller, node(target.function), weight, offset))
+                info = describe(row)
+                if not info.pseudo:
+                    offset += info.size
+        sizes[address] = offset
+    addresses = tuple(ordinals)
+    nodes = tuple(FunctionNode(sizes[a], functions[a].count) for a in addresses)
+    graph = normalize_call_graph(nodes, calls)
+    clusters = hfsort_layout(graph).clusters
+    profiles = tuple(ProfiledFunction(a, None, f.count, 1.0) for a, f in functions.items())
+    placement = assign_function_indices(graph, clusters, addresses, profiles)
+    return DecodedOrder(addresses, graph, clusters, placement, function_emission_order(placement.indices, ()))
+
+
+class OrderedInlining(NamedTuple):
+    module: DispatchedInlining
+    ordering: DecodedOrder | None
+    emit_order: tuple[int, ...]
+
+
+def dispatch_ordered_inlining(
+    functions: Mapping[int, DecodedFunction], symbols: Mapping[int, DirectTarget],
+    describe: Callable[[Instruction], InlineInstruction], settings: Mapping[str, int] = DEFAULT_SETTINGS, *,
+    top_down: bool = False, cascade: bool = True, graph_members: Collection[int] | None = None,
+    on_pass: Callable[[PassSite, Mapping[int, DecodedFunction]], None] | None = None,
+) -> OrderedInlining:
+    """Build placement at the ReorderFunctions site from the instructions and counts left by the earlier passes."""
+    ordering = None
+
+    def visit(site, current):
+        nonlocal ordering
+        if site.name == "ReorderFunctions":
+            ordering = order_decoded_functions(current, symbols, describe, graph_members=graph_members)
+        if on_pass is not None:
+            on_pass(site, current)
+
+    result = dispatch_decoded_inlining(functions, symbols, describe, settings, top_down=top_down,
+                                       cascade=cascade, on_pass=visit)
+    return OrderedInlining(result, ordering, ordering.emission.emitted if ordering is not None else tuple(sorted(functions)))
