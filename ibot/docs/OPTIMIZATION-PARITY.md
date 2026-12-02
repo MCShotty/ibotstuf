@@ -12455,6 +12455,31 @@ block-order and split workers. The default misprediction and false
 dependency workers occupy intervening pass sites in the full dispatcher.
 [Fragment measurement](../reference/decoded_split.py) · [Native and portable section comparison](../tools/audit_intel_packaged_inline_split.py) · [Section hashes, block ranges and relocation targets](../evidence/intel-1.0.10072.1125/packaged-inline-split.json)
 
+## Reconstruction 592 · Branch conversion and dependency breaking on the inlined graphs
+
+Intel’s misprediction worker visited all 170 post-inline blocks across
+the five profiles, including 67 conditional branches. The highest
+measured block count was 704, below its default minimum of 1,000.
+The worker selected zero regions. After block ordering, Intel’s
+false-dependency pass built the natural-loop forests for all ten
+function visits and found zero loop roots. Its dependency-rewrite worker
+therefore had no loop to process. With both intervening passes included,
+the splitter reproduced every byte and relocation in checkpoint 591.
+
+Four modeled controls tested the caller’s entry branch at +0x0d. The
+controls scaled the measured flow at every block and edge and assigned
+mispredictions to that branch’s taken edge. With 140,800 entries, Intel
+declined 9,999 misses and admitted 10,000. With 200,640 entries, it
+declined 10,031 misses and admitted 10,032, exactly five percent.
+Both admitted cases reached the region finder. The two paths had no
+common in-function join, so the worker installed zero conversions.
+
+The five original profiles used observed execution counts. Their input
+miss counts were zero. The four threshold controls use explicitly
+modeled miss counts. The comparison follows the pinned DLL from inlining
+through split measurement on the same decoded objects.
+[Default workers and threshold controls](../tools/audit_intel_packaged_inline_passes.py) · [Per-function decisions and trial section hashes](../evidence/intel-1.0.10072.1125/packaged-inline-passes.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -12595,8 +12620,9 @@ dependency workers occupy intervening pass sites in the full dispatcher.
    the two admitted functions and restores tail edges to the portable graph.
    Checkpoint 590 verifies the earlier default inliner's eight copies
    across five workloads. Checkpoint 591 matches both ExtTSP placements
-   and every trial section on those graphs. Verify the intervening
-   default workers and the final linked layout.
+   and every trial section on those graphs. Checkpoint 592 follows the
+   intervening misprediction and false-dependency workers. Verify the
+   final function placement and linked layout on the resulting fragments.
    Checkpoint 579 discovers the switch extent and its case table directly
    from a sampled PE using the original exception-index behavior.
    Checkpoint 561 joins local and original
