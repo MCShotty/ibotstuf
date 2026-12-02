@@ -81,7 +81,7 @@ class SelectedOutputProbe(VectorizerDriverReturnProbe):
         assert count == 1 and list(self.read_tree(head)) == [0x500]
         checks = [name for _, name in self.gates]
         assert len({loop for loop, _ in self.gates}) == 1
-        returned = output != "iteration_count"
+        returned = self.filter_results == [EMPTY]
         if returned:
             assert self.filter_results == [EMPTY] and checks == list(GATES.values())[:3]
             assert self.machine.reg_read(x86.UC_X86_REG_RIP) == RETURN
@@ -145,6 +145,7 @@ def audit(dll):
                     probe.build(output, taken_exit, load)
                     source = encode_placements(probe, encoder, writer, decoder, taken_exit, ("forward",))["forward"]
                 row = probe.run_driver(output, taken_exit, load)
+                assert row["driver_returned"] == (output != "iteration_count")
                 if row["driver_returned"]:
                     images = encode_placements(probe, encoder, writer, decoder, taken_exit, PLACEMENTS)
                     assert source == images["forward"] and source["caller"] != images["backward"]["caller"]

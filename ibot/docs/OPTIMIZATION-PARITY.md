@@ -10117,6 +10117,33 @@ matched, including on the unaligned inputs and across width-eight
 boundaries.
 [Hardware input, output and exit-store comparisons](../evidence/intel-1.0.10072.1125/host-vectorizer-selected-outputs.json)
 
+## Reconstruction 508 · Three calls share their helper's return-register budget
+
+Ten callers satisfied Intel's automatic selection signature. Each made
+three calls to the same helper, which defined RCX, RDX and XMM0. A caller
+that read RCX after the first call, RDX after the second and XMM0 after
+the third failed the numerical limit at its first call. The worker saw
+three distinct consumed result registers on the shared helper. Changing
+the last read to RCX gave counts of two, two and two and the caller
+reached lowering. Reading XMM0 and YMM0 at different sites counted as
+one vector register. Both branch directions agreed.
+
+The separate output check ran on 66 fully lifted three-call graphs and
+admitted 42. With the same three result reads spread over helper A,
+helper B and helper A, the checks saw two, one and two. Distinct symbols
+resolving to the same function preserved the shared count. An already
+lifted second caller could add a distinct register to the first helper's
+count. A use after the loop in the function being analyzed rejected that
+helper before the numeric check. This cross-caller test supplied the two
+lifted callers to the gate. The normal module driver's order of lifting
+and reusing functions is a separate question.
+
+The portable check now follows the resolved callee at each call. It
+reads the attached consumers of that callee's actual exit definitions
+and returns the sequence of counts up to Intel's first rejection.
+All 66 direct checks and ten automatically selected callers matched.
+[Portable call-output rule](../reference/vector_call_outputs.py) · [Native counts, alias cases and driver outcomes](../evidence/intel-1.0.10072.1125/vectorizer-shared-call-outputs.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -10131,8 +10158,10 @@ boundaries.
    decision. Checkpoint 506 follows both nested outcomes through final
    helper registration. Checkpoint 507 verifies an ordinary scalar
    return and its memory writes when an exit consumes a loop result.
-   Identify which automatically selected paths publish executable packed
-   code without changing the generated counter.
+   Checkpoint 508 identifies shared result-register counts across calls.
+   Check which uses persist between visits in the module driver and which
+   automatically selected paths publish executable packed code with the
+   generated counter intact.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.
