@@ -46,7 +46,7 @@ DATA = (
 )
 GENERATED_NAMES = {
     0x1EE5BE0: "vector.body", 0x1EF5040: "index.next", 0x1F247D0: "Initial VPlan",
-    0x1F33A68: "middle.block", 0x1F384B0: "vector.ph",
+    0x1F33A68: "middle.block", 0x1F384B0: "vector.ph", 0x1F39720: "vector.latch",
 }
 STRINGS = tuple((address, address + 64) for address in GENERATED_NAMES)
 ZERO_DATA = 0x2229338

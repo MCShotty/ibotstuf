@@ -10322,6 +10322,36 @@ observations end immediately after the successful check. Packed-body
 publication for this helper remains open.
 [Source shapes, exact flag consumers, recurrence and native count results](../evidence/intel-1.0.10072.1125/vectorizer-helper-topology.json)
 
+## Reconstruction 515 · Intel imports a two-return helper into an eight-lane vector plan
+
+Twelve generated helpers with their original counters reached Intel's
+vector plan builder. Both width arguments specified eight fixed lanes.
+The builder opened one trial starting at eight with an exclusive upper
+bound of sixteen. The same call and trial occurred in the four call-free
+loops from checkpoint 510 that went on to emit a packed load. The eight
+scalar controls completed their driver visits without requesting a plan.
+
+The initial plan contained eight objects. The `vector.ph` preheader
+led into the `vector loop` region, which contained `vector.body` and
+`vector.latch`. The region led to `middle.block`, whose two successors
+were the original exit and `scalar.ph`. Intel also kept a separate
+reference to the original preheader. Both references pointed to the
+expected source blocks in every case. The replay's data map previously
+left the latch name empty. The shared harness now reads `vector.latch`
+from the official DLL.
+
+For the two-return helper, Intel queued four source blocks and imported
+the header into `vector.body`. The plan's induction entry pointed to the
+header's merged value for virtual register 400. Each load entry pointed
+to the lifted instruction for one exact source load, in order. Moving
+the loads between the header and its two arms changed the number imported
+from the header to one, six or ten. All **68 source-to-plan load links**
+matched across both branch directions. These observations stop as Intel
+begins processing the first arm. The call-free control imported its one
+source block, identified RAX as its induction register, and returned the
+packed `VMOVDQUYrm` body.
+[Plan graph, source block bindings, width trials and instruction-by-instruction links](../evidence/intel-1.0.10072.1125/vectorizer-initial-plan.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -10342,9 +10372,10 @@ publication for this helper remains open.
    a call-free sibling with its original counter. Checkpoint 511 traces
    three omitted fill stores through the same automatic route. Checkpoints
    512–513 reproduce the x86 opcode rules and establish the rounding of a
-   naturally widened conversion. Checkpoint 514 identifies a generated
-   two-return helper whose original virtual counter passes the nested
-   count check. Trace that shape through the remaining lowering decisions.
+   naturally widened conversion. Checkpoints 514–515 follow a generated
+   two-return helper from native count recognition through the first
+   block of its eight-lane plan. Recover how the planner handles the
+   helper's two arms and whether it publishes the resulting body.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.

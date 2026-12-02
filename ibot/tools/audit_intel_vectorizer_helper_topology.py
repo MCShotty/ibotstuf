@@ -43,6 +43,8 @@ RANGES = {
 
 
 class HelperTopologyProbe(RegistrationProbe):
+    shapes = SHAPES
+
     def __init__(self, image):
         super().__init__(image)
         for site in (FLAG_USERS, COUNT_RETURN, COUNT_ACCEPTED):
@@ -82,7 +84,7 @@ class HelperTopologyProbe(RegistrationProbe):
         self.write_block_code(caller[2], (self.row("CMP64rr", 0x12C, "RCX", "RDX"), *operations), 0)
         leaf, = self.pointer_vector(self.helper + 0x3E0)
         loads = self.read_block_code(leaf)[:-1]
-        widths, edges, order = SHAPES[shape]
+        widths, edges, order = self.shapes[shape]
         assert len(loads) == sum(widths) == 16 and {row.opcode for row in loads} == {"VMOVSSrm"}
         incoming = tuple(tuple(i for i, successors in enumerate(edges) if j in successors) for j in range(len(edges)))
         owner, blocks = self.prepare_graph(edges, incoming, tuple(range(len(edges))), ())

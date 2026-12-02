@@ -32,7 +32,8 @@
     "32460864": "index.next",
     "32655312": "Initial VPlan",
     "32717416": "middle.block",
-    "32736432": "vector.ph"
+    "32736432": "vector.ph",
+    "32741152": "vector.latch"
   },
   "fixture_methods": {
     "28764320": 3455200,
@@ -82,7 +83,8 @@
     "0x1ef5040": "88998e5118d1c7b9030280e91eb0f6fe00d46ab67e529f3fe4b796303d16637d",
     "0x1f247d0": "5cc8f1cab74b752f2bd498c1e939216ef305f8db3fa02e34550ddf8d1450cf26",
     "0x1f33a68": "60b02e7c47c4877dc420bcf65c9d21b369bfa071f4fec790ad918002d0e46af2",
-    "0x1f384b0": "a77e8f1e043ee594917d6d81dd2c3f81da086e294b205d8a13813c02b459fd79"
+    "0x1f384b0": "a77e8f1e043ee594917d6d81dd2c3f81da086e294b205d8a13813c02b459fd79",
+    "0x1f39720": "c9920de2f51de347dff6dd65843de69d0e499cd7dd05d3ae439c0d1246923c73"
   },
   "fixtures": [
     "decoded and lifted loops supplied to the original lowering routine",
