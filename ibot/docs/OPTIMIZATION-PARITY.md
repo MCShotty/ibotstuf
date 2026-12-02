@@ -11190,6 +11190,30 @@ It also includes missing entry counts and functions excluded from the
 ordering graph.
 [Portable placement](../reference/decoded_function_order.py) · [Native orders and paired inputs](../evidence/intel-1.0.10072.1125/inlined-function-placement.json) · [Replay](../tools/audit_intel_inlined_function_placement.py)
 
+## Reconstruction 547 · Relocated direct calls after inlining and HFSort
+
+The reconstructed writer now emits a closed set of single-fragment
+functions with resolved direct calls. It uses their final order and
+16-byte function starts to calculate each call displacement and its
+section-relative relocation record. In a module ordered C, A, B, calls
+at offsets 22 and 27 reached B at 48. The call at offset 32 reached C
+at zero. Intel's encoder, fixup resolver and static PE writer produced
+the same instruction bytes and relocation fields.
+
+All **192 PE sections** matched byte for byte across six function orders
+and two PE alignment configurations. There were 320 forward and 176
+backward calls. Inlining removed every call in 28 sections. A separate
+assembly of all 576 function bodies also matched the instructions and
+their offsets.
+
+On Linux x86-64 we called all three entries with 96 register patterns.
+The source, Intel's emitted section, the portable output and the
+independently assembled output agreed in **55,296 four-way comparisons**.
+The checks covered the arithmetic result, preserved argument registers,
+stack balance and five arithmetic flags. The Windows PE section was
+read back from Intel's writer before its bytes were executed on the host.
+[Portable call layout and relocations](../reference/direct_call_image.py) · [PE bytes, call directions and hardware results](../evidence/intel-1.0.10072.1125/inlined-call-image.json) · [Replay](../tools/audit_intel_inlined_call_image.py)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -11204,7 +11228,8 @@ ordering graph.
    Checkpoint 545 connects NOP removal, both CFG cleanups and ordinary
    direct inlining on one decoded module. Checkpoint 546 connects the
    surviving calls and counts to HFSort and the writer's function order.
-   Continue connecting the default workers on that module and compare
+   Checkpoint 547 follows that composition through PE section emission
+   and hardware execution. Continue connecting the default workers and compare
    the composed image with a captured original run identified by its hash.
 2. **Trace automatic vectorizer admission.** Checkpoints 497–498 trace
    the generated counter from module construction to the nested count
