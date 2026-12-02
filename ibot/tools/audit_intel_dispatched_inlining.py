@@ -78,7 +78,7 @@ class ModuleProbe(NativeEarlyCFG, InlineMultiblockPassProbe):
         self.put(stream + 0x10, "3Q", buffer, buffer + 0x1000, buffer)
 
         groups = []
-        for owner, symbol, size, count in zip(self.functions, symbols, (5, 1, 1), (100, 40, 11), strict=True):
+        for owner, symbol, size, count in zip(self.functions, symbols, (len(case.layout), 1, 1), (100, 40, 11), strict=True):
             labels = (symbol, *(self.reserve(0x28) for _ in range(size - 1)))
             blocks = self.setup_function(owner, labels, count, 1.0)
             groups.append(blocks)
@@ -91,13 +91,14 @@ class ModuleProbe(NativeEarlyCFG, InlineMultiblockPassProbe):
         self.block_ids = {ptr: (f, i) for f, group in enumerate(groups) for i, ptr in enumerate(group)}
         root = groups[0]
         layout, = self.get(self.functions[0] + 0x410, "Q")
-        self.put(layout, "5Q", *(root[i] for i in case.layout))
+        self.put(layout, f"{len(root)}Q", *(root[i] for i in case.layout))
         for position, i in enumerate(case.layout):
             self.put(root[i] + 0xA4, "I", position)
         self.put(root[1] + 0xB0, "B", int(case.padding == "anchor"))
         self.put(self.functions[0] + 0xFE, "B", int(case.padding == "preserve"))
         padding = ((ADD,) if case.padding == "add" else ()) + (NOOP,) * 3
         root_code = [(MOV,), padding, *((self.make_call(site, symbols),) for site in (22, 4, 15))]
+        root_code.extend((ADD,) for _ in root[5:])
         root_code[case.layout[-1]] += (RET,)
         helper = (NOOP, ADD) + ((self.make_call(4, symbols),) if case.nested else ()) + (RET,)
         leaf = (NOOP,) + ((ADD,) if case.leaf_add else ()) + (RET,)

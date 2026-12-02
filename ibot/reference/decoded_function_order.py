@@ -4,6 +4,7 @@ from collections.abc import Callable, Collection, Mapping
 from typing import NamedTuple
 
 from .control_flow import UNKNOWN_COUNT
+from .decoded_block_layout import place_profiled_blocks, repair_fallthroughs
 from .decoded_module import DecodedFunction
 from .function_order import (
     CallGraph, CallSample, FunctionCluster, FunctionEmissionOrder, FunctionNode, FunctionPlacement, ProfiledFunction,
@@ -75,10 +76,15 @@ def dispatch_ordered_inlining(
     functions: Mapping[int, DecodedFunction], symbols: Mapping[int, DirectTarget],
     describe: Callable[[Instruction], InlineInstruction], settings: Mapping[str, int] = DEFAULT_SETTINGS, *,
     top_down: bool = False, cascade: bool = True, graph_members: Collection[int] | None = None,
+    block_symbols: Mapping[int, Mapping[int, int]] | None = None,
     on_pass: Callable[[PassSite, Mapping[int, DecodedFunction]], None] | None = None,
 ) -> OrderedInlining:
-    """Build placement at the ReorderFunctions site from the instructions and counts left by the earlier passes."""
+    """Build placement at ReorderFunctions. Supply block symbols to run block ordering and fallthrough repair."""
     ordering = None
+    workers = {}
+    if block_symbols is not None:
+        workers["ReorderBasicBlocks"] = lambda fs: {a: place_profiled_blocks(f, describe) for a, f in fs.items()}
+        workers["FixupBranches"] = lambda fs: {a: repair_fallthroughs(f, block_symbols[a]) for a, f in fs.items()}
 
     def visit(site, current):
         nonlocal ordering
@@ -88,5 +94,5 @@ def dispatch_ordered_inlining(
             on_pass(site, current)
 
     result = dispatch_decoded_inlining(functions, symbols, describe, settings, top_down=top_down,
-                                       cascade=cascade, on_pass=visit)
+                                       cascade=cascade, on_pass=visit, additional_workers=workers)
     return OrderedInlining(result, ordering, ordering.emission.emitted if ordering is not None else tuple(sorted(functions)))

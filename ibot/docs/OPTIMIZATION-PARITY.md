@@ -11214,6 +11214,32 @@ stack balance and five arithmetic flags. The Windows PE section was
 read back from Intel's writer before its bytes were executed on the host.
 [Portable call layout and relocations](../reference/direct_call_image.py) · [PE bytes, call directions and hardware results](../evidence/intel-1.0.10072.1125/inlined-call-image.json) · [Replay](../tools/audit_intel_inlined_call_image.py)
 
+## Reconstruction 548 · Block placement and branch repair around HFSort
+
+Seven default pass sites now work on the same decoded module. The block
+ordering worker reads the physical order left by cleanup and inlining.
+On an 11-block caller, keeping a padding block selected ExtTSP. Removing
+its NOPs let early CFG cleanup delete that block. With 10 surviving
+blocks, the same worker selected precise TSP and produced a different
+layout. Both versions followed the original sequence of arithmetic and
+calls after branch repair.
+
+HFSort measures call offsets **before branch repair**. In one case the
+block order changed from 0, 4, 2, 3 to 0, 2, 3, 4. HFSort recorded a
+weighted mean offset of 3 bytes for one call edge. Repair inserted short
+jumps from block 0 to block 4 and from block 4 to block 2. Running the
+native graph builder again on the repaired instructions measured 5 bytes
+for that edge. The published placement used 3.
+
+The native and portable modules matched at **779 pass boundaries in 121
+configurations**. The caller ran precise TSP 92 times and ExtTSP 10
+times. The remaining controls skipped block ordering or lacked a known
+entry count. The final graphs contained 73 short jumps. Remeasurement
+covered 102 native graphs, and 18 configurations had a different call
+offset after repair. The composed branch tests cover single fragments
+with ordinary fallthrough edges.
+[Portable block placement and repair](../reference/decoded_block_layout.py) · [Native layouts, measured offsets and reconstructed paths](../evidence/intel-1.0.10072.1125/profiled-block-placement.json) · [Replay](../tools/audit_intel_profiled_block_placement.py)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -11229,7 +11255,9 @@ read back from Intel's writer before its bytes were executed on the host.
    direct inlining on one decoded module. Checkpoint 546 connects the
    surviving calls and counts to HFSort and the writer's function order.
    Checkpoint 547 follows that composition through PE section emission
-   and hardware execution. Continue connecting the default workers and compare
+   and hardware execution. Checkpoint 548 adds both default block-order
+   solvers and branch repair to the shared module. Carry the repaired
+   local jumps through emission, connect the other default workers and compare
    the composed image with a captured original run identified by its hash.
 2. **Trace automatic vectorizer admission.** Checkpoints 497–498 trace
    the generated counter from module construction to the nested count

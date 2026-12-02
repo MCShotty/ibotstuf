@@ -83,7 +83,8 @@ def compare_graph(native, reconstructed):
         assert all(left == right or math.isnan(left) and math.isnan(right) for left, right in zip(measured, row, strict=True))
 
 
-def compare_case(dispatcher, writer, case, entries, states, settings):
+def compare_case(dispatcher, writer, case, entries, states, settings, *, block_symbols=None, describe=descriptor,
+                 extra_sites=()):
     module = dispatcher.module
     module.prepare_profile(case, entries, states)
     source = module.snapshot()
@@ -93,12 +94,13 @@ def compare_case(dispatcher, writer, case, entries, states, settings):
     assert not errors
 
     def observe(site, current):
-        if site.call_rva in STAGES or site.call_rva == ORDER:
-            assert current == dispatcher.snapshots[site.call_rva], (case, entries, states, site)
+        if site.call_rva in STAGES or site.call_rva == ORDER or site.call_rva in extra_sites:
+            assert current == dispatcher.snapshots[site.call_rva], (case, entries, states, site,
+                                                                   current, dispatcher.snapshots[site.call_rva])
 
     admitted = {address for address, state in zip(ADDRESSES, states, strict=True) if state == 2}
-    result = dispatch_ordered_inlining(source, SYMBOLS, descriptor, settings, top_down=case.top_down, cascade=case.cascade,
-                                       graph_members=admitted, on_pass=observe)
+    result = dispatch_ordered_inlining(source, SYMBOLS, describe, settings, top_down=case.top_down, cascade=case.cascade,
+                                       graph_members=admitted, block_symbols=block_symbols, on_pass=observe)
     assert result.module.functions == module.snapshot()
     assert [site.call_rva for site in result.module.dispatch.calls] == [site for op, site in timeline if op == "run"]
     ordering = result.ordering

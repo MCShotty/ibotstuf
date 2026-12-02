@@ -163,6 +163,7 @@ def dispatch_decoded_inlining(
     describe: Callable[[Instruction], InlineInstruction], settings: Mapping[str, int] = DEFAULT_SETTINGS, *,
     top_down: bool = False, cascade: bool = True, retained_named_tags: frozenset[int] = frozenset(),
     on_pass: Callable[[PassSite, Mapping[int, DecodedFunction]], None] | None = None,
+    additional_workers: Mapping[str, Callable[[dict[int, DecodedFunction]], dict[int, DecodedFunction]]] | None = None,
 ) -> DispatchedInlining:
     """Run NOP removal, both CFG cleanups and ordinary one-block inlining in module dispatch order.
 
@@ -182,6 +183,8 @@ def dispatch_decoded_inlining(
             inlining = inline_single_block_calls(current, symbols, describe, top_down=top_down, cascade=cascade,
                                                  retained_named_tags=retained_named_tags)
             current = inlining.functions
+        elif additional_workers is not None and site.name in additional_workers:
+            current = additional_workers[site.name](current)
         if on_pass is not None:
             on_pass(site, current)
 
