@@ -1,0 +1,1743 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "reuse_compare_or_check_equality_and_integer_type": {
+      "start_rva": 3442348,
+      "end_rva": 3442485,
+      "sha256": "2bd5b3fd027dd5b1cb05f14607a74edce9070d7fd51e32efb970886689b0a5f5",
+      "instructions": 29
+    },
+    "insert_lifted_compare_and_connect_branch_flags": {
+      "start_rva": 3442485,
+      "end_rva": 3442611,
+      "sha256": "06cbb24e8c9b304c1d418850df505ea7f6715bfe1a5551764150aebb5f13ca8a",
+      "instructions": 25
+    },
+    "store_existing_selector": {
+      "start_rva": 3442727,
+      "end_rva": 3442734,
+      "sha256": "bb446f2afbda90a47f028060c6154129279abd0dcd9e854b30fe965c3b2b2a55",
+      "instructions": 1
+    },
+    "build_register_immediate_compare": {
+      "start_rva": 3817536,
+      "end_rva": 3817844,
+      "sha256": "aabc23add664cb3431f365883fc0f31bbbd2e1e1b6ccdc99ca3450cdcc65b296",
+      "instructions": 73
+    },
+    "classify_integer_compare": {
+      "start_rva": 3185840,
+      "end_rva": 3185884,
+      "sha256": "a77a696632f454eb68b08cc8dd291ab13becf12ee05cc6c6ca78b76514a98965",
+      "instructions": 12
+    },
+    "classify_scalar_float_compare": {
+      "start_rva": 3789776,
+      "end_rva": 3789821,
+      "sha256": "c284fba191058d1e270d8e5ed95da3fc801498a09944f9e3cd863ceefbf06d6e",
+      "instructions": 18
+    },
+    "match_comiss": {
+      "start_rva": 3183312,
+      "end_rva": 3183331,
+      "sha256": "a225df5327e8fbe9dc2c4f031df4dcb743c915206a77830598ef56cc2e511f8b",
+      "instructions": 8
+    },
+    "match_vucomiss": {
+      "start_rva": 3178416,
+      "end_rva": 3178450,
+      "sha256": "0a0f395a695390810d9717c953c54bb5542c1cd1793e0cadf62805860f5d6445",
+      "instructions": 14
+    }
+  },
+  "opcode_count": 19817,
+  "reused_forms": {
+    "integer": [
+      [
+        1254,
+        "CMP16i16"
+      ],
+      [
+        1255,
+        "CMP16mi"
+      ],
+      [
+        1256,
+        "CMP16mi8"
+      ],
+      [
+        1257,
+        "CMP16mr"
+      ],
+      [
+        1258,
+        "CMP16ri"
+      ],
+      [
+        1259,
+        "CMP16ri8"
+      ],
+      [
+        1260,
+        "CMP16rm"
+      ],
+      [
+        1261,
+        "CMP16rr"
+      ],
+      [
+        1262,
+        "CMP16rr_REV"
+      ],
+      [
+        1263,
+        "CMP32i32"
+      ],
+      [
+        1264,
+        "CMP32mi"
+      ],
+      [
+        1265,
+        "CMP32mi8"
+      ],
+      [
+        1266,
+        "CMP32mr"
+      ],
+      [
+        1267,
+        "CMP32ri"
+      ],
+      [
+        1268,
+        "CMP32ri8"
+      ],
+      [
+        1269,
+        "CMP32rm"
+      ],
+      [
+        1270,
+        "CMP32rr"
+      ],
+      [
+        1271,
+        "CMP32rr_REV"
+      ],
+      [
+        1272,
+        "CMP64i32"
+      ],
+      [
+        1273,
+        "CMP64mi32"
+      ],
+      [
+        1274,
+        "CMP64mi8"
+      ],
+      [
+        1275,
+        "CMP64mr"
+      ],
+      [
+        1276,
+        "CMP64ri32"
+      ],
+      [
+        1277,
+        "CMP64ri8"
+      ],
+      [
+        1278,
+        "CMP64rm"
+      ],
+      [
+        1279,
+        "CMP64rr"
+      ],
+      [
+        1280,
+        "CMP64rr_REV"
+      ],
+      [
+        1281,
+        "CMP8i8"
+      ],
+      [
+        1282,
+        "CMP8mi"
+      ],
+      [
+        1283,
+        "CMP8mi8"
+      ],
+      [
+        1284,
+        "CMP8mr"
+      ],
+      [
+        1285,
+        "CMP8ri"
+      ],
+      [
+        1286,
+        "CMP8ri8"
+      ],
+      [
+        1287,
+        "CMP8rm"
+      ],
+      [
+        1288,
+        "CMP8rr"
+      ],
+      [
+        1289,
+        "CMP8rr_REV"
+      ]
+    ],
+    "floating_point": [
+      [
+        1324,
+        "COMISSrm"
+      ],
+      [
+        1326,
+        "COMISSrr"
+      ],
+      [
+        19383,
+        "VUCOMISSZrm"
+      ],
+      [
+        19385,
+        "VUCOMISSZrr"
+      ],
+      [
+        19387,
+        "VUCOMISSZrrb"
+      ],
+      [
+        19388,
+        "VUCOMISSrm"
+      ],
+      [
+        19390,
+        "VUCOMISSrr"
+      ]
+    ]
+  },
+  "builder_controls": [
+    {
+      "bits": 8,
+      "register": 54,
+      "immediate": 0,
+      "instruction": null
+    },
+    {
+      "bits": 8,
+      "register": 65590,
+      "immediate": 0,
+      "instruction": null
+    },
+    {
+      "bits": 8,
+      "register": 54,
+      "immediate": 1,
+      "instruction": null
+    },
+    {
+      "bits": 8,
+      "register": 65590,
+      "immediate": 1,
+      "instruction": null
+    },
+    {
+      "bits": 8,
+      "register": 54,
+      "immediate": 2147483647,
+      "instruction": null
+    },
+    {
+      "bits": 8,
+      "register": 65590,
+      "immediate": 2147483647,
+      "instruction": null
+    },
+    {
+      "bits": 8,
+      "register": 54,
+      "immediate": 2147483648,
+      "instruction": null
+    },
+    {
+      "bits": 8,
+      "register": 65590,
+      "immediate": 2147483648,
+      "instruction": null
+    },
+    {
+      "bits": 8,
+      "register": 54,
+      "immediate": 4294967295,
+      "instruction": null
+    },
+    {
+      "bits": 8,
+      "register": 65590,
+      "immediate": 4294967295,
+      "instruction": null
+    },
+    {
+      "bits": 8,
+      "register": 54,
+      "immediate": 4294967296,
+      "instruction": null
+    },
+    {
+      "bits": 8,
+      "register": 65590,
+      "immediate": 4294967296,
+      "instruction": null
+    },
+    {
+      "bits": 8,
+      "register": 54,
+      "immediate": 18446744071562067967,
+      "instruction": null
+    },
+    {
+      "bits": 8,
+      "register": 65590,
+      "immediate": 18446744071562067967,
+      "instruction": null
+    },
+    {
+      "bits": 8,
+      "register": 54,
+      "immediate": 18446744071562067968,
+      "instruction": null
+    },
+    {
+      "bits": 8,
+      "register": 65590,
+      "immediate": 18446744071562067968,
+      "instruction": null
+    },
+    {
+      "bits": 8,
+      "register": 54,
+      "immediate": 18446744073709551615,
+      "instruction": null
+    },
+    {
+      "bits": 8,
+      "register": 65590,
+      "immediate": 18446744073709551615,
+      "instruction": null
+    },
+    {
+      "bits": 16,
+      "register": 54,
+      "immediate": 0,
+      "instruction": null
+    },
+    {
+      "bits": 16,
+      "register": 65590,
+      "immediate": 0,
+      "instruction": null
+    },
+    {
+      "bits": 16,
+      "register": 54,
+      "immediate": 1,
+      "instruction": null
+    },
+    {
+      "bits": 16,
+      "register": 65590,
+      "immediate": 1,
+      "instruction": null
+    },
+    {
+      "bits": 16,
+      "register": 54,
+      "immediate": 2147483647,
+      "instruction": null
+    },
+    {
+      "bits": 16,
+      "register": 65590,
+      "immediate": 2147483647,
+      "instruction": null
+    },
+    {
+      "bits": 16,
+      "register": 54,
+      "immediate": 2147483648,
+      "instruction": null
+    },
+    {
+      "bits": 16,
+      "register": 65590,
+      "immediate": 2147483648,
+      "instruction": null
+    },
+    {
+      "bits": 16,
+      "register": 54,
+      "immediate": 4294967295,
+      "instruction": null
+    },
+    {
+      "bits": 16,
+      "register": 65590,
+      "immediate": 4294967295,
+      "instruction": null
+    },
+    {
+      "bits": 16,
+      "register": 54,
+      "immediate": 4294967296,
+      "instruction": null
+    },
+    {
+      "bits": 16,
+      "register": 65590,
+      "immediate": 4294967296,
+      "instruction": null
+    },
+    {
+      "bits": 16,
+      "register": 54,
+      "immediate": 18446744071562067967,
+      "instruction": null
+    },
+    {
+      "bits": 16,
+      "register": 65590,
+      "immediate": 18446744071562067967,
+      "instruction": null
+    },
+    {
+      "bits": 16,
+      "register": 54,
+      "immediate": 18446744071562067968,
+      "instruction": null
+    },
+    {
+      "bits": 16,
+      "register": 65590,
+      "immediate": 18446744071562067968,
+      "instruction": null
+    },
+    {
+      "bits": 16,
+      "register": 54,
+      "immediate": 18446744073709551615,
+      "instruction": null
+    },
+    {
+      "bits": 16,
+      "register": 65590,
+      "immediate": 18446744073709551615,
+      "instruction": null
+    },
+    {
+      "bits": 32,
+      "register": 54,
+      "immediate": 0,
+      "instruction": [
+        "CMP32ri",
+        0,
+        0,
+        [
+          [
+            1,
+            54
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "bits": 32,
+      "register": 65590,
+      "immediate": 0,
+      "instruction": [
+        "CMP32ri",
+        0,
+        0,
+        [
+          [
+            1,
+            54
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "bits": 32,
+      "register": 54,
+      "immediate": 1,
+      "instruction": [
+        "CMP32ri",
+        0,
+        0,
+        [
+          [
+            1,
+            54
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "bits": 32,
+      "register": 65590,
+      "immediate": 1,
+      "instruction": [
+        "CMP32ri",
+        0,
+        0,
+        [
+          [
+            1,
+            54
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "bits": 32,
+      "register": 54,
+      "immediate": 2147483647,
+      "instruction": [
+        "CMP32ri",
+        0,
+        0,
+        [
+          [
+            1,
+            54
+          ],
+          [
+            2,
+            2147483647
+          ]
+        ]
+      ]
+    },
+    {
+      "bits": 32,
+      "register": 65590,
+      "immediate": 2147483647,
+      "instruction": [
+        "CMP32ri",
+        0,
+        0,
+        [
+          [
+            1,
+            54
+          ],
+          [
+            2,
+            2147483647
+          ]
+        ]
+      ]
+    },
+    {
+      "bits": 32,
+      "register": 54,
+      "immediate": 2147483648,
+      "instruction": [
+        "CMP32ri",
+        0,
+        0,
+        [
+          [
+            1,
+            54
+          ],
+          [
+            2,
+            2147483648
+          ]
+        ]
+      ]
+    },
+    {
+      "bits": 32,
+      "register": 65590,
+      "immediate": 2147483648,
+      "instruction": [
+        "CMP32ri",
+        0,
+        0,
+        [
+          [
+            1,
+            54
+          ],
+          [
+            2,
+            2147483648
+          ]
+        ]
+      ]
+    },
+    {
+      "bits": 32,
+      "register": 54,
+      "immediate": 4294967295,
+      "instruction": [
+        "CMP32ri",
+        0,
+        0,
+        [
+          [
+            1,
+            54
+          ],
+          [
+            2,
+            4294967295
+          ]
+        ]
+      ]
+    },
+    {
+      "bits": 32,
+      "register": 65590,
+      "immediate": 4294967295,
+      "instruction": [
+        "CMP32ri",
+        0,
+        0,
+        [
+          [
+            1,
+            54
+          ],
+          [
+            2,
+            4294967295
+          ]
+        ]
+      ]
+    },
+    {
+      "bits": 32,
+      "register": 54,
+      "immediate": 4294967296,
+      "instruction": null
+    },
+    {
+      "bits": 32,
+      "register": 65590,
+      "immediate": 4294967296,
+      "instruction": null
+    },
+    {
+      "bits": 32,
+      "register": 54,
+      "immediate": 18446744071562067967,
+      "instruction": null
+    },
+    {
+      "bits": 32,
+      "register": 65590,
+      "immediate": 18446744071562067967,
+      "instruction": null
+    },
+    {
+      "bits": 32,
+      "register": 54,
+      "immediate": 18446744071562067968,
+      "instruction": [
+        "CMP32ri",
+        0,
+        0,
+        [
+          [
+            1,
+            54
+          ],
+          [
+            2,
+            -2147483648
+          ]
+        ]
+      ]
+    },
+    {
+      "bits": 32,
+      "register": 65590,
+      "immediate": 18446744071562067968,
+      "instruction": [
+        "CMP32ri",
+        0,
+        0,
+        [
+          [
+            1,
+            54
+          ],
+          [
+            2,
+            -2147483648
+          ]
+        ]
+      ]
+    },
+    {
+      "bits": 32,
+      "register": 54,
+      "immediate": 18446744073709551615,
+      "instruction": [
+        "CMP32ri",
+        0,
+        0,
+        [
+          [
+            1,
+            54
+          ],
+          [
+            2,
+            -1
+          ]
+        ]
+      ]
+    },
+    {
+      "bits": 32,
+      "register": 65590,
+      "immediate": 18446744073709551615,
+      "instruction": [
+        "CMP32ri",
+        0,
+        0,
+        [
+          [
+            1,
+            54
+          ],
+          [
+            2,
+            -1
+          ]
+        ]
+      ]
+    },
+    {
+      "bits": 64,
+      "register": 54,
+      "immediate": 0,
+      "instruction": [
+        "CMP64ri32",
+        0,
+        0,
+        [
+          [
+            1,
+            54
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "bits": 64,
+      "register": 65590,
+      "immediate": 0,
+      "instruction": [
+        "CMP64ri32",
+        0,
+        0,
+        [
+          [
+            1,
+            54
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "bits": 64,
+      "register": 54,
+      "immediate": 1,
+      "instruction": [
+        "CMP64ri32",
+        0,
+        0,
+        [
+          [
+            1,
+            54
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "bits": 64,
+      "register": 65590,
+      "immediate": 1,
+      "instruction": [
+        "CMP64ri32",
+        0,
+        0,
+        [
+          [
+            1,
+            54
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "bits": 64,
+      "register": 54,
+      "immediate": 2147483647,
+      "instruction": [
+        "CMP64ri32",
+        0,
+        0,
+        [
+          [
+            1,
+            54
+          ],
+          [
+            2,
+            2147483647
+          ]
+        ]
+      ]
+    },
+    {
+      "bits": 64,
+      "register": 65590,
+      "immediate": 2147483647,
+      "instruction": [
+        "CMP64ri32",
+        0,
+        0,
+        [
+          [
+            1,
+            54
+          ],
+          [
+            2,
+            2147483647
+          ]
+        ]
+      ]
+    },
+    {
+      "bits": 64,
+      "register": 54,
+      "immediate": 2147483648,
+      "instruction": [
+        "CMP64ri32",
+        0,
+        0,
+        [
+          [
+            1,
+            54
+          ],
+          [
+            2,
+            2147483648
+          ]
+        ]
+      ]
+    },
+    {
+      "bits": 64,
+      "register": 65590,
+      "immediate": 2147483648,
+      "instruction": [
+        "CMP64ri32",
+        0,
+        0,
+        [
+          [
+            1,
+            54
+          ],
+          [
+            2,
+            2147483648
+          ]
+        ]
+      ]
+    },
+    {
+      "bits": 64,
+      "register": 54,
+      "immediate": 4294967295,
+      "instruction": [
+        "CMP64ri32",
+        0,
+        0,
+        [
+          [
+            1,
+            54
+          ],
+          [
+            2,
+            4294967295
+          ]
+        ]
+      ]
+    },
+    {
+      "bits": 64,
+      "register": 65590,
+      "immediate": 4294967295,
+      "instruction": [
+        "CMP64ri32",
+        0,
+        0,
+        [
+          [
+            1,
+            54
+          ],
+          [
+            2,
+            4294967295
+          ]
+        ]
+      ]
+    },
+    {
+      "bits": 64,
+      "register": 54,
+      "immediate": 4294967296,
+      "instruction": null
+    },
+    {
+      "bits": 64,
+      "register": 65590,
+      "immediate": 4294967296,
+      "instruction": null
+    },
+    {
+      "bits": 64,
+      "register": 54,
+      "immediate": 18446744071562067967,
+      "instruction": null
+    },
+    {
+      "bits": 64,
+      "register": 65590,
+      "immediate": 18446744071562067967,
+      "instruction": null
+    },
+    {
+      "bits": 64,
+      "register": 54,
+      "immediate": 18446744071562067968,
+      "instruction": [
+        "CMP64ri32",
+        0,
+        0,
+        [
+          [
+            1,
+            54
+          ],
+          [
+            2,
+            -2147483648
+          ]
+        ]
+      ]
+    },
+    {
+      "bits": 64,
+      "register": 65590,
+      "immediate": 18446744071562067968,
+      "instruction": [
+        "CMP64ri32",
+        0,
+        0,
+        [
+          [
+            1,
+            54
+          ],
+          [
+            2,
+            -2147483648
+          ]
+        ]
+      ]
+    },
+    {
+      "bits": 64,
+      "register": 54,
+      "immediate": 18446744073709551615,
+      "instruction": [
+        "CMP64ri32",
+        0,
+        0,
+        [
+          [
+            1,
+            54
+          ],
+          [
+            2,
+            -1
+          ]
+        ]
+      ]
+    },
+    {
+      "bits": 64,
+      "register": 65590,
+      "immediate": 18446744073709551615,
+      "instruction": [
+        "CMP64ri32",
+        0,
+        0,
+        [
+          [
+            1,
+            54
+          ],
+          [
+            2,
+            -1
+          ]
+        ]
+      ]
+    }
+  ],
+  "planner_actions": {
+    "leave": 20,
+    "insert_zero_compare": 4,
+    "reuse": 8
+  },
+  "host_pairs": 3200,
+  "fixtures": [
+    "decoded scalar helpers admitted by the original caller and nested count checks",
+    "original planner visit, instruction insertion and lifted flags use through the end of that visit",
+    "actual scalar pre- and post-preparation instruction sequences on the Linux x86-64 host"
+  ],
+  "cases": [
+    {
+      "producer": "ADD32ri8",
+      "condition": 2,
+      "bits": 32,
+      "type_kind": 13,
+      "action": "leave",
+      "selector": null,
+      "inserted": [],
+      "consumed_call_results": [
+        1,
+        1,
+        1
+      ],
+      "branch_flag_source": "ADD32ri8",
+      "source": "83c101720331c0c3b801000000c3",
+      "prepared": "83c101720331c0c3b801000000c3",
+      "host_pairs": 100,
+      "taken": 30
+    },
+    {
+      "producer": "ADD32ri8",
+      "condition": 4,
+      "bits": 32,
+      "type_kind": 13,
+      "action": "insert_zero_compare",
+      "selector": 32,
+      "inserted": [
+        [
+          "CMP32ri",
+          0,
+          0,
+          [
+            [
+              1,
+              54
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        ]
+      ],
+      "consumed_call_results": [
+        1,
+        1,
+        1
+      ],
+      "branch_flag_source": "CMP32ri",
+      "source": "83c101740331c0c3b801000000c3",
+      "prepared": "83c10181f900000000740331c0c3b801000000c3",
+      "host_pairs": 100,
+      "taken": 30
+    },
+    {
+      "producer": "ADD32ri8",
+      "condition": 5,
+      "bits": 32,
+      "type_kind": 13,
+      "action": "leave",
+      "selector": null,
+      "inserted": [],
+      "consumed_call_results": [
+        1,
+        1,
+        1
+      ],
+      "branch_flag_source": "ADD32ri8",
+      "source": "83c101750331c0c3b801000000c3",
+      "prepared": "83c101750331c0c3b801000000c3",
+      "host_pairs": 100,
+      "taken": 70
+    },
+    {
+      "producer": "ADD32ri8",
+      "condition": 10,
+      "bits": 32,
+      "type_kind": 13,
+      "action": "leave",
+      "selector": null,
+      "inserted": [],
+      "consumed_call_results": [
+        1,
+        1,
+        1
+      ],
+      "branch_flag_source": "ADD32ri8",
+      "source": "83c1017a0331c0c3b801000000c3",
+      "prepared": "83c1017a0331c0c3b801000000c3",
+      "host_pairs": 100,
+      "taken": 50
+    },
+    {
+      "producer": "ADD64ri8",
+      "condition": 2,
+      "bits": 64,
+      "type_kind": 13,
+      "action": "leave",
+      "selector": null,
+      "inserted": [],
+      "consumed_call_results": [
+        1,
+        1,
+        1
+      ],
+      "branch_flag_source": "ADD64ri8",
+      "source": "4883c101720331c0c3b801000000c3",
+      "prepared": "4883c101720331c0c3b801000000c3",
+      "host_pairs": 100,
+      "taken": 10
+    },
+    {
+      "producer": "ADD64ri8",
+      "condition": 4,
+      "bits": 64,
+      "type_kind": 13,
+      "action": "insert_zero_compare",
+      "selector": 32,
+      "inserted": [
+        [
+          "CMP64ri32",
+          0,
+          0,
+          [
+            [
+              1,
+              54
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        ]
+      ],
+      "consumed_call_results": [
+        1,
+        1,
+        1
+      ],
+      "branch_flag_source": "CMP64ri32",
+      "source": "4883c101740331c0c3b801000000c3",
+      "prepared": "4883c1014881f900000000740331c0c3b801000000c3",
+      "host_pairs": 100,
+      "taken": 10
+    },
+    {
+      "producer": "ADD64ri8",
+      "condition": 5,
+      "bits": 64,
+      "type_kind": 13,
+      "action": "leave",
+      "selector": null,
+      "inserted": [],
+      "consumed_call_results": [
+        1,
+        1,
+        1
+      ],
+      "branch_flag_source": "ADD64ri8",
+      "source": "4883c101750331c0c3b801000000c3",
+      "prepared": "4883c101750331c0c3b801000000c3",
+      "host_pairs": 100,
+      "taken": 90
+    },
+    {
+      "producer": "ADD64ri8",
+      "condition": 10,
+      "bits": 64,
+      "type_kind": 13,
+      "action": "leave",
+      "selector": null,
+      "inserted": [],
+      "consumed_call_results": [
+        1,
+        1,
+        1
+      ],
+      "branch_flag_source": "ADD64ri8",
+      "source": "4883c1017a0331c0c3b801000000c3",
+      "prepared": "4883c1017a0331c0c3b801000000c3",
+      "host_pairs": 100,
+      "taken": 50
+    },
+    {
+      "producer": "AND32ri",
+      "condition": 2,
+      "bits": 32,
+      "type_kind": 13,
+      "action": "leave",
+      "selector": null,
+      "inserted": [],
+      "consumed_call_results": [
+        1,
+        1,
+        1
+      ],
+      "branch_flag_source": "AND32ri",
+      "source": "81e101000000720331c0c3b801000000c3",
+      "prepared": "81e101000000720331c0c3b801000000c3",
+      "host_pairs": 100,
+      "taken": 0
+    },
+    {
+      "producer": "AND32ri",
+      "condition": 4,
+      "bits": 32,
+      "type_kind": 13,
+      "action": "insert_zero_compare",
+      "selector": 32,
+      "inserted": [
+        [
+          "CMP32ri",
+          0,
+          0,
+          [
+            [
+              1,
+              54
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        ]
+      ],
+      "consumed_call_results": [
+        1,
+        1,
+        1
+      ],
+      "branch_flag_source": "CMP32ri",
+      "source": "81e101000000740331c0c3b801000000c3",
+      "prepared": "81e10100000081f900000000740331c0c3b801000000c3",
+      "host_pairs": 100,
+      "taken": 50
+    },
+    {
+      "producer": "AND32ri",
+      "condition": 5,
+      "bits": 32,
+      "type_kind": 13,
+      "action": "leave",
+      "selector": null,
+      "inserted": [],
+      "consumed_call_results": [
+        1,
+        1,
+        1
+      ],
+      "branch_flag_source": "AND32ri",
+      "source": "81e101000000750331c0c3b801000000c3",
+      "prepared": "81e101000000750331c0c3b801000000c3",
+      "host_pairs": 100,
+      "taken": 50
+    },
+    {
+      "producer": "AND32ri",
+      "condition": 10,
+      "bits": 32,
+      "type_kind": 13,
+      "action": "leave",
+      "selector": null,
+      "inserted": [],
+      "consumed_call_results": [
+        1,
+        1,
+        1
+      ],
+      "branch_flag_source": "AND32ri",
+      "source": "81e1010000007a0331c0c3b801000000c3",
+      "prepared": "81e1010000007a0331c0c3b801000000c3",
+      "host_pairs": 100,
+      "taken": 50
+    },
+    {
+      "producer": "SUB64ri8",
+      "condition": 2,
+      "bits": 64,
+      "type_kind": 13,
+      "action": "leave",
+      "selector": null,
+      "inserted": [],
+      "consumed_call_results": [
+        1,
+        1,
+        1
+      ],
+      "branch_flag_source": "SUB64ri8",
+      "source": "4883e901720331c0c3b801000000c3",
+      "prepared": "4883e901720331c0c3b801000000c3",
+      "host_pairs": 100,
+      "taken": 10
+    },
+    {
+      "producer": "SUB64ri8",
+      "condition": 4,
+      "bits": 64,
+      "type_kind": 13,
+      "action": "insert_zero_compare",
+      "selector": 32,
+      "inserted": [
+        [
+          "CMP64ri32",
+          0,
+          0,
+          [
+            [
+              1,
+              54
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        ]
+      ],
+      "consumed_call_results": [
+        1,
+        1,
+        1
+      ],
+      "branch_flag_source": "CMP64ri32",
+      "source": "4883e901740331c0c3b801000000c3",
+      "prepared": "4883e9014881f900000000740331c0c3b801000000c3",
+      "host_pairs": 100,
+      "taken": 10
+    },
+    {
+      "producer": "SUB64ri8",
+      "condition": 5,
+      "bits": 64,
+      "type_kind": 13,
+      "action": "leave",
+      "selector": null,
+      "inserted": [],
+      "consumed_call_results": [
+        1,
+        1,
+        1
+      ],
+      "branch_flag_source": "SUB64ri8",
+      "source": "4883e901750331c0c3b801000000c3",
+      "prepared": "4883e901750331c0c3b801000000c3",
+      "host_pairs": 100,
+      "taken": 90
+    },
+    {
+      "producer": "SUB64ri8",
+      "condition": 10,
+      "bits": 64,
+      "type_kind": 13,
+      "action": "leave",
+      "selector": null,
+      "inserted": [],
+      "consumed_call_results": [
+        1,
+        1,
+        1
+      ],
+      "branch_flag_source": "SUB64ri8",
+      "source": "4883e9017a0331c0c3b801000000c3",
+      "prepared": "4883e9017a0331c0c3b801000000c3",
+      "host_pairs": 100,
+      "taken": 50
+    },
+    {
+      "producer": "CMP32rr",
+      "condition": 2,
+      "bits": 32,
+      "type_kind": 13,
+      "action": "reuse",
+      "selector": 36,
+      "inserted": [],
+      "consumed_call_results": [
+        0,
+        0,
+        0
+      ],
+      "branch_flag_source": "CMP32rr",
+      "source": "39d1720331c0c3b801000000c3",
+      "prepared": "39d1720331c0c3b801000000c3",
+      "host_pairs": 100,
+      "taken": 39
+    },
+    {
+      "producer": "CMP32rr",
+      "condition": 4,
+      "bits": 32,
+      "type_kind": 13,
+      "action": "reuse",
+      "selector": 32,
+      "inserted": [],
+      "consumed_call_results": [
+        0,
+        0,
+        0
+      ],
+      "branch_flag_source": "CMP32rr",
+      "source": "39d1740331c0c3b801000000c3",
+      "prepared": "39d1740331c0c3b801000000c3",
+      "host_pairs": 100,
+      "taken": 22
+    },
+    {
+      "producer": "CMP32rr",
+      "condition": 5,
+      "bits": 32,
+      "type_kind": 13,
+      "action": "reuse",
+      "selector": 33,
+      "inserted": [],
+      "consumed_call_results": [
+        0,
+        0,
+        0
+      ],
+      "branch_flag_source": "CMP32rr",
+      "source": "39d1750331c0c3b801000000c3",
+      "prepared": "39d1750331c0c3b801000000c3",
+      "host_pairs": 100,
+      "taken": 78
+    },
+    {
+      "producer": "CMP32rr",
+      "condition": 10,
+      "bits": 32,
+      "type_kind": 13,
+      "action": "reuse",
+      "selector": 0,
+      "inserted": [],
+      "consumed_call_results": [
+        0,
+        0,
+        0
+      ],
+      "branch_flag_source": "CMP32rr",
+      "source": "39d17a0331c0c3b801000000c3",
+      "prepared": "39d17a0331c0c3b801000000c3",
+      "host_pairs": 100,
+      "taken": 59
+    },
+    {
+      "producer": "CMP64rr",
+      "condition": 2,
+      "bits": 64,
+      "type_kind": 2,
+      "action": "reuse",
+      "selector": 36,
+      "inserted": [],
+      "consumed_call_results": [
+        0,
+        0,
+        0
+      ],
+      "branch_flag_source": "CMP64rr",
+      "source": "4839d1720331c0c3b801000000c3",
+      "prepared": "4839d1720331c0c3b801000000c3",
+      "host_pairs": 100,
+      "taken": 45
+    },
+    {
+      "producer": "CMP64rr",
+      "condition": 4,
+      "bits": 64,
+      "type_kind": 2,
+      "action": "reuse",
+      "selector": 32,
+      "inserted": [],
+      "consumed_call_results": [
+        0,
+        0,
+        0
+      ],
+      "branch_flag_source": "CMP64rr",
+      "source": "4839d1740331c0c3b801000000c3",
+      "prepared": "4839d1740331c0c3b801000000c3",
+      "host_pairs": 100,
+      "taken": 10
+    },
+    {
+      "producer": "CMP64rr",
+      "condition": 5,
+      "bits": 64,
+      "type_kind": 2,
+      "action": "reuse",
+      "selector": 33,
+      "inserted": [],
+      "consumed_call_results": [
+        0,
+        0,
+        0
+      ],
+      "branch_flag_source": "CMP64rr",
+      "source": "4839d1750331c0c3b801000000c3",
+      "prepared": "4839d1750331c0c3b801000000c3",
+      "host_pairs": 100,
+      "taken": 90
+    },
+    {
+      "producer": "CMP64rr",
+      "condition": 10,
+      "bits": 64,
+      "type_kind": 2,
+      "action": "reuse",
+      "selector": 0,
+      "inserted": [],
+      "consumed_call_results": [
+        0,
+        0,
+        0
+      ],
+      "branch_flag_source": "CMP64rr",
+      "source": "4839d17a0331c0c3b801000000c3",
+      "prepared": "4839d17a0331c0c3b801000000c3",
+      "host_pairs": 100,
+      "taken": 59
+    },
+    {
+      "producer": "TEST32rr",
+      "condition": 2,
+      "bits": 32,
+      "type_kind": 2,
+      "action": "leave",
+      "selector": null,
+      "inserted": [],
+      "consumed_call_results": [
+        0,
+        0,
+        0
+      ],
+      "branch_flag_source": "TEST32rr",
+      "source": "85d1720331c0c3b801000000c3",
+      "prepared": "85d1720331c0c3b801000000c3",
+      "host_pairs": 100,
+      "taken": 0
+    },
+    {
+      "producer": "TEST32rr",
+      "condition": 4,
+      "bits": 32,
+      "type_kind": 2,
+      "action": "leave",
+      "selector": null,
+      "inserted": [],
+      "consumed_call_results": [
+        0,
+        0,
+        0
+      ],
+      "branch_flag_source": "TEST32rr",
+      "source": "85d1740331c0c3b801000000c3",
+      "prepared": "85d1740331c0c3b801000000c3",
+      "host_pairs": 100,
+      "taken": 59
+    },
+    {
+      "producer": "TEST32rr",
+      "condition": 5,
+      "bits": 32,
+      "type_kind": 2,
+      "action": "leave",
+      "selector": null,
+      "inserted": [],
+      "consumed_call_results": [
+        0,
+        0,
+        0
+      ],
+      "branch_flag_source": "TEST32rr",
+      "source": "85d1750331c0c3b801000000c3",
+      "prepared": "85d1750331c0c3b801000000c3",
+      "host_pairs": 100,
+      "taken": 41
+    },
+    {
+      "producer": "TEST32rr",
+      "condition": 10,
+      "bits": 32,
+      "type_kind": 2,
+      "action": "leave",
+      "selector": null,
+      "inserted": [],
+      "consumed_call_results": [
+        0,
+        0,
+        0
+      ],
+      "branch_flag_source": "TEST32rr",
+      "source": "85d17a0331c0c3b801000000c3",
+      "prepared": "85d17a0331c0c3b801000000c3",
+      "host_pairs": 100,
+      "taken": 82
+    },
+    {
+      "producer": "TEST64rr",
+      "condition": 2,
+      "bits": 64,
+      "type_kind": 2,
+      "action": "leave",
+      "selector": null,
+      "inserted": [],
+      "consumed_call_results": [
+        0,
+        0,
+        0
+      ],
+      "branch_flag_source": "TEST64rr",
+      "source": "4885d1720331c0c3b801000000c3",
+      "prepared": "4885d1720331c0c3b801000000c3",
+      "host_pairs": 100,
+      "taken": 0
+    },
+    {
+      "producer": "TEST64rr",
+      "condition": 4,
+      "bits": 64,
+      "type_kind": 2,
+      "action": "leave",
+      "selector": null,
+      "inserted": [],
+      "consumed_call_results": [
+        0,
+        0,
+        0
+      ],
+      "branch_flag_source": "TEST64rr",
+      "source": "4885d1740331c0c3b801000000c3",
+      "prepared": "4885d1740331c0c3b801000000c3",
+      "host_pairs": 100,
+      "taken": 51
+    },
+    {
+      "producer": "TEST64rr",
+      "condition": 5,
+      "bits": 64,
+      "type_kind": 2,
+      "action": "leave",
+      "selector": null,
+      "inserted": [],
+      "consumed_call_results": [
+        0,
+        0,
+        0
+      ],
+      "branch_flag_source": "TEST64rr",
+      "source": "4885d1750331c0c3b801000000c3",
+      "prepared": "4885d1750331c0c3b801000000c3",
+      "host_pairs": 100,
+      "taken": 49
+    },
+    {
+      "producer": "TEST64rr",
+      "condition": 10,
+      "bits": 64,
+      "type_kind": 2,
+      "action": "leave",
+      "selector": null,
+      "inserted": [],
+      "consumed_call_results": [
+        0,
+        0,
+        0
+      ],
+      "branch_flag_source": "TEST64rr",
+      "source": "4885d17a0331c0c3b801000000c3",
+      "prepared": "4885d17a0331c0c3b801000000c3",
+      "host_pairs": 100,
+      "taken": 82
+    }
+  ]
+}

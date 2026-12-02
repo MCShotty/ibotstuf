@@ -10957,6 +10957,33 @@ returned 1.0. The receipt gives the observed scalar decision and packed
 mask for less, equal, greater and unordered for each branch.
 [Portable condition mapping](../reference/vector_masks.py) · [Native planner and emitter, encoded helpers and hardware outcomes](../evidence/intel-1.0.10072.1125/vectorizer-branch-predicates.json)
 
+## Reconstruction 538 · Integer flags and comparison insertion before vectorization
+
+Intel's planner reuses the existing flags definition for 36 integer
+compare forms and seven scalar floating-point compare forms. We checked
+both classifiers across all 19,817 machine opcodes in the pinned DLL.
+For these 43 forms it writes the branch selector to the lifted comparison,
+including a zero selector for a parity branch.
+
+For other producers the planner requests a comparison against zero when
+the branch is `JE` and the producer has an integer result. In the working
+copy this inserted `CMP32ri` after a 32-bit add or AND and `CMP64ri32` after
+a 64-bit add or subtract. Intel connected the new comparison to the
+arithmetic result and a lifted zero constant, then redirected the
+branch's flags operand and its corresponding use-list entry. The two
+`TEST` forms had result type kind 2 and kept their original flags.
+The register/immediate builder accepted 32- and 64-bit widths and both
+unsigned and sign-extended 32-bit immediate representations in 72
+independent builder controls.
+
+Across 32 admitted helpers the planner inserted four comparisons, reused
+eight and left twenty flag definitions untouched. We encoded the original
+and prepared scalar branches using Intel's emitter. On x86-64 all **3,200
+branch decisions** agreed with one another and with the integer flags
+calculated from the inputs. These measurements cover the scalar preparation
+stage of the working copy.
+[Portable preparation and builder rules](../reference/vector_masks.py) · [Native classification, use-list checks, encoded branches and hardware results](../evidence/intel-1.0.10072.1125/vectorizer-integer-predicates.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -10998,6 +11025,8 @@ mask for less, equal, greater and unordered for each branch.
    the scalar byte stores and packed groups that retain their original
    destination bytes. Checkpoint 537 follows all 16 floating-point branch
    conditions through packed helper publication and hardware execution.
+   Checkpoint 538 identifies which integer flag definitions the planner
+   keeps and when it inserts a comparison against zero in the working copy.
    An exploratory replay of the integer-comparison
    helper stopped during preheader insertion-point selection. Its broadcast
    and publication in the original compiler remain unverified.
