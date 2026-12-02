@@ -11466,6 +11466,36 @@ contains one translated caller. Its surviving calls still refer to
 original targets in this comparison.
 [Assembler input, machine traces and hardware replay](../tools/audit_intel_multiblock_caller_image.py) · [PE bytes, counts and nested return witness](../evidence/intel-1.0.10072.1125/multiblock-caller-image.json)
 
+## Reconstruction 557 · The two addresses of a promoted function
+
+A promoted call needs the source function’s address for its pointer
+comparison even if Intel also emits a translated copy of that function.
+The writer’s instruction scan replaces the comparison operand with a
+separately interned symbol. For example, the guard used
+`OriginalAddressAt0x140010300`, whose value was the source address
+`0x140010300`. The direct CALL at the same site kept its original
+function symbol. Intel’s writer had registered that function symbol
+against the emitted function’s primary entry.
+
+The original map builder recorded the first physical block and the
+first function name for each included function, plus the label of
+every physical block. Supplying a second function name did not add a
+second primary entry. The scan reused the source-address symbol when
+several guards compared against the same address. A RIP-relative
+guard also registered a source data record and entered the placement
+queue. The absolute immediate bypassed that queue. A present
+`NeedOriginalAddress` annotation triggered the absolute rewrite for
+both Boolean values. Removing the annotation preserved the input operand.
+
+Across 40 modules and 2,604 decoded instructions, the DLL rewrote 140
+absolute and 112 RIP-relative guard operands. Of those 252 guards,
+148 referred to functions also registered for emission. All 176
+surviving direct CALLs retained their function symbols, including 112
+to registered functions. The comparison checks the writer before final
+addresses are assigned. It supplies a COFF context, source function
+addresses and the set of functions selected for emission.
+[Portable guard operand rule](../reference/direct_call_image.py) · [Native writer scan](../tools/audit_intel_guard_writer_symbols.py) · [Symbol names, addresses and counts](../evidence/intel-1.0.10072.1125/guard-writer-symbols.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -11495,9 +11525,11 @@ original targets in this comparison.
    routes. Checkpoint 555 extends the composed inliner to branching
    callees and verifies the caller and callee profiles. Checkpoint 556
    executes those paths in the emitted PE and at two runtime placements.
-   Bind calls to other translated functions in the same guarded module,
-   then compare the composed image with a captured original run identified
-   by its hash.
+   Checkpoint 557 distinguishes the source-address guard alias from the
+   translated callee’s primary symbol. Bind those symbols through final
+   emission and execute calls between translated functions in one guarded
+   module, then compare the composed image with a captured original run
+   identified by its hash.
 2. **Trace automatic vectorizer admission.** Checkpoints 497–498 trace
    the generated counter from module construction to the nested count
    decision. Checkpoint 506 follows both nested outcomes through final

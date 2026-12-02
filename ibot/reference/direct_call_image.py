@@ -40,6 +40,18 @@ class _BlockBody(NamedTuple):
     branches: tuple[_Branch, ...]
 
 
+def original_guard_operand(row: Instruction, address_tag: int | None) -> int | None:
+    """Find the function symbol replaced by an original-address alias in these x86 guards."""
+    operands = row.operands[:prime_operand_count(row.operands)]
+    if (row.opcode == "MOV64ri" and len(operands) == 2 and operands[1][0] == SYMBOL
+            and address_tag is not None and annotation_value(row, address_tag) is not None):
+        return 1
+    if (row.opcode == "LEA64r" and len(operands) == 6 and operands[1] == (REGISTER, RIP)
+            and operands[4][0] == SYMBOL):
+        return 4
+    return None
+
+
 def _block_bodies(function, symbols, block_symbols, encode_fixed, source_rvas, address_tag):
     blocks = {b.label: b for b in function.blocks}
     positions = {block_symbols[label]: i for i, label in enumerate(function.layout)} if block_symbols is not None else {}
@@ -73,15 +85,14 @@ def _block_bodies(function, symbols, block_symbols, encode_fixed, source_rvas, a
                 continue
             referenced = [i for i, (kind, value) in enumerate(operands) if kind == SYMBOL and value in source_rvas]
             if referenced:
-                index, = referenced
-                absolute = row.opcode == "MOV64ri" and index == 1 and len(operands) == 2
-                relative = row.opcode == "LEA64r" and index == 4 and len(operands) == 6 and operands[1] == (REGISTER, RIP)
-                if not relative and not (absolute and address_tag is not None and annotation_value(row, address_tag) is not None):
+                index = original_guard_operand(row, address_tag)
+                if referenced != [index]:
                     raise ValueError("Expected an original-address load or RIP-relative guard reference")
                 source = source_rvas[operands[index][1]]
                 zero = row._replace(operands=(*operands[:index], (IMMEDIATE, 0), *operands[index + 1:]))
                 data = encode_fixed(zero)
-                field = at + len(data) - (8 if absolute else 4)
+                relative = index == 4
+                field = at + len(data) - (4 if relative else 8)
                 originals.append((int(relative), 0, 1, source, at, field, 4 if relative else 0))
             else:
                 data = encode_fixed(row)
