@@ -1,6 +1,6 @@
 """Run iBOT's ordinary direct-call inlining on decoded, single-block returning callees."""
 
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import replace
 from typing import NamedTuple
 
@@ -46,7 +46,7 @@ def direct_call_target(instruction: Instruction, symbols: Mapping[int, DirectTar
     return None
 
 
-def _function_order(functions, symbols, top_down):
+def _function_order(functions, symbols, top_down, indirect_symbols):
     # Intel creates nodes on first encounter while scanning the address-ordered functions and their physical layouts.
     outgoing = {}
     for address in sorted(functions):
@@ -56,9 +56,16 @@ def _function_order(functions, symbols, top_down):
         for label in function.layout:
             for instruction in blocks[label].code:
                 target = direct_call_target(instruction, symbols)
-                if target is not None and target.function in functions:
-                    targets[target.function] = None
-                    outgoing.setdefault(target.function, {})
+                if target is not None:
+                    destinations = (target,)
+                elif indirect_symbols is not None and instruction.opcode in ("CALL64r", "CALL64m"):
+                    destinations = (symbols[s] for s in indirect_symbols(instruction) if s in symbols)
+                else:
+                    continue
+                for destination in destinations:
+                    if destination.function in functions:
+                        targets[destination.function] = None
+                        outgoing.setdefault(destination.function, {})
     stack, state, postorder = list(outgoing), {}, []
     while stack:
         address = stack.pop()
@@ -92,6 +99,7 @@ def inline_single_block_calls(
     functions: Mapping[int, DecodedFunction], symbols: Mapping[int, DirectTarget],
     describe: Callable[[Instruction], InlineInstruction], *, top_down: bool = False, cascade: bool = True,
     retained_named_tags: frozenset[int] = frozenset(),
+    indirect_symbols: Callable[[Instruction], Sequence[int]] | None = None,
 ) -> InlineResult:
     """Inline ordinary calls to returning one-block bodies, using the module's live profile counts.
 
@@ -100,7 +108,7 @@ def inline_single_block_calls(
     assigned to NeedOriginalAddress and InlineStack in the current annotation registry.
     """
     current = dict(functions)
-    order = _function_order(current, symbols, top_down)
+    order = _function_order(current, symbols, top_down, indirect_symbols)
     summaries = {addr: _summary(f, describe) for addr, f in current.items()}
     keep = retained_named_tags | {4}
     pops, clones = [], []
@@ -162,6 +170,7 @@ def dispatch_decoded_inlining(
     functions: Mapping[int, DecodedFunction], symbols: Mapping[int, DirectTarget],
     describe: Callable[[Instruction], InlineInstruction], settings: Mapping[str, int] = DEFAULT_SETTINGS, *,
     top_down: bool = False, cascade: bool = True, retained_named_tags: frozenset[int] = frozenset(),
+    indirect_symbols: Callable[[Instruction], Sequence[int]] | None = None,
     on_pass: Callable[[PassSite, Mapping[int, DecodedFunction]], None] | None = None,
     additional_workers: Mapping[str, Callable[[dict[int, DecodedFunction]], dict[int, DecodedFunction]]] | None = None,
 ) -> DispatchedInlining:
@@ -181,7 +190,7 @@ def dispatch_decoded_inlining(
             current = {address: normalize_decoded_function(f) for address, f in current.items()}
         elif site.name == "AngelFireInliner":
             inlining = inline_single_block_calls(current, symbols, describe, top_down=top_down, cascade=cascade,
-                                                 retained_named_tags=retained_named_tags)
+                                                 retained_named_tags=retained_named_tags, indirect_symbols=indirect_symbols)
             current = inlining.functions
         elif additional_workers is not None and site.name in additional_workers:
             current = additional_workers[site.name](current)

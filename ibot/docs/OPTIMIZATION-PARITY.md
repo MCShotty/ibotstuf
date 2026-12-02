@@ -11307,6 +11307,33 @@ block. The comparison checked instruction operands, block counts,
 successor order and edge profiles after each site.
 [Portable rewrite](../reference/decoded_call_promotion.py) · [Results and per-site examples](../evidence/intel-1.0.10072.1125/selected-call-rewrites.json) · [Native replay](../tools/audit_intel_selected_call_rewrites.py)
 
+## Reconstruction 552 · Complete promotion and inliner passes on one module
+
+Intel's complete promotion pass at `0x359b60` and its complete inliner
+at `0x3657c0` now run successively on the same compiler objects. The
+native dispatcher controls both passes, NOP removal and the two CFG
+cleanups. The portable dispatcher matches all **588 enabled boundaries
+in 124 five-function modules**, including the instruction operands,
+both block orders, edge profiles, callee entry counts and clone order.
+Seventy-six modules put two profiled calls in one original block.
+
+The full pass exposed behavior outside the isolated rewrite. An
+otherwise eligible call can retain `ByTargetOrIndex` when its target
+frequencies fail. An admitted prefix also gets `JTIndexRegByTarget`,
+including when both scratch registers are occupied. After a successful
+rewrite Intel runs liveness on the function. Removing its temporary
+annotations leaves an operand delimiter. Surviving indirect call
+profiles also contribute edges to the inliner's function schedule.
+
+Intel made 294 rewrites and 316 inline clones across the matrix. In
+one default configuration three source calls produced five clones.
+Giving the first target an indirect call of its own left three direct
+calls to that target in the caller and two clones of the other target.
+With promotion disabled the original indirect instructions survived.
+The composed inliner currently handles ordinary calls to returning
+single-block callees. The output compared here ends at decoded code.
+[Portable module pass](../reference/indirect_call_module.py) · [Per-configuration witnesses](../evidence/intel-1.0.10072.1125/dispatched-call-promotion.json) · [Native dispatcher replay](../tools/audit_intel_dispatched_call_promotion.py)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -11328,8 +11355,10 @@ successor order and edge profiles after each site.
    PE section and executes all three entries. Checkpoint 550 connects
    the module-wide indirect-call budget to individual call eligibility.
    Checkpoint 551 reproduces the selected MC and CFG rewrites on the
-   shared decoded representation. Connect their inliner handoff and
-   multiblock callees to this path, then compare the
+   shared decoded representation. Checkpoint 552 joins the complete
+   original promotion and inliner passes, including surviving indirect
+   call-graph edges. Connect guarded callers to downstream layout and
+   emission, extend the composed inliner to multiblock callees, then compare the
    composed image with a captured original run identified by its hash.
 2. **Trace automatic vectorizer admission.** Checkpoints 497–498 trace
    the generated counter from module construction to the nested count

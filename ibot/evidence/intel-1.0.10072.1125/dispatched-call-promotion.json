@@ -1,0 +1,296 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "full_native_passes": {
+    "indirect_call_promotion": "0x359b60",
+    "inliner": "0x3657c0"
+  },
+  "scope": [
+    "constructed x86-64 modules with two profiled callers and three potential callees",
+    "original dispatcher gates invoked the full promotion and inline passes and both CFG cleanups",
+    "other dispatcher workers return success; the fixture supplies compiler inputs and runtime services",
+    "module and register metadata, temporary labels, and heap addresses have fixture identities",
+    "new native and portable labels are associated by source site and builder output ordinal"
+  ],
+  "totals": {
+    "modules": 124,
+    "compared_boundaries": 588,
+    "native_rewrites": 294,
+    "native_clones": 316,
+    "joined_source_modules": 76,
+    "preserved_direct_calls": 112,
+    "remaining_indirect_calls": 704
+  },
+  "results_sha256": "37354081a1d607a2c189f4a695fa286541ba8b88a391dcc53e9c602df7ef5049",
+  "witnesses": {
+    "balanced-defaults-nonleaf=0-numeric=0": {
+      "rewritten_locations": [
+        4161,
+        4097,
+        4129
+      ],
+      "inliner_order": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cloned_locations": [
+        4097,
+        4129,
+        4129,
+        4097,
+        4161
+      ],
+      "remaining_direct_calls": 0,
+      "helper_counts": [
+        492,
+        852,
+        1500
+      ]
+    },
+    "balanced-defaults-nonleaf=1-numeric=0": {
+      "rewritten_locations": [
+        4161,
+        4097,
+        4129
+      ],
+      "inliner_order": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cloned_locations": [
+        4129,
+        4097
+      ],
+      "remaining_direct_calls": 3,
+      "helper_counts": [
+        1500,
+        852,
+        1500
+      ]
+    },
+    "numeric-defaults-nonleaf=0-numeric=0": {
+      "rewritten_locations": [
+        4225,
+        4161,
+        4097,
+        4129
+      ],
+      "inliner_order": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cloned_locations": [
+        4097,
+        4129,
+        4161,
+        4129,
+        4225,
+        4225
+      ],
+      "remaining_direct_calls": 0,
+      "helper_counts": [
+        1187,
+        1180,
+        1500
+      ]
+    },
+    "numeric-defaults-nonleaf=1-numeric=0": {
+      "rewritten_locations": [
+        4225,
+        4161,
+        4097,
+        4129
+      ],
+      "inliner_order": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cloned_locations": [
+        4097,
+        4129,
+        4225
+      ],
+      "remaining_direct_calls": 3,
+      "helper_counts": [
+        1500,
+        1180,
+        1500
+      ]
+    },
+    "cutoff-defaults-nonleaf=0-numeric=0": {
+      "rewritten_locations": [],
+      "inliner_order": [
+        0,
+        3,
+        1,
+        2,
+        4
+      ],
+      "cloned_locations": [],
+      "remaining_direct_calls": 0,
+      "helper_counts": [
+        1500,
+        1500,
+        1500
+      ]
+    },
+    "cutoff-defaults-nonleaf=1-numeric=0": {
+      "rewritten_locations": [],
+      "inliner_order": [
+        0,
+        3,
+        1,
+        2,
+        4
+      ],
+      "cloned_locations": [],
+      "remaining_direct_calls": 0,
+      "helper_counts": [
+        1500,
+        1500,
+        1500
+      ]
+    },
+    "balanced-DoICP=0-nonleaf=1-numeric=0": {
+      "rewritten_locations": [],
+      "inliner_order": [
+        0,
+        4,
+        1,
+        2,
+        3
+      ],
+      "cloned_locations": [],
+      "remaining_direct_calls": 0,
+      "helper_counts": [
+        1500,
+        1500,
+        1500
+      ]
+    },
+    "balanced-DoInline=0-nonleaf=1-numeric=0": {
+      "rewritten_locations": [
+        4161,
+        4097,
+        4129
+      ],
+      "inliner_order": [],
+      "cloned_locations": [],
+      "remaining_direct_calls": 5,
+      "helper_counts": [
+        1500,
+        1500,
+        1500
+      ]
+    },
+    "balanced-DoICP=0-DoInline=0-nonleaf=1-numeric=0": {
+      "rewritten_locations": [],
+      "inliner_order": [],
+      "cloned_locations": [],
+      "remaining_direct_calls": 0,
+      "helper_counts": [
+        1500,
+        1500,
+        1500
+      ]
+    },
+    "balanced-DoNormalizeCFG=0-nonleaf=1-numeric=0": {
+      "rewritten_locations": [
+        4161,
+        4097,
+        4129
+      ],
+      "inliner_order": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cloned_locations": [
+        4129,
+        4097
+      ],
+      "remaining_direct_calls": 3,
+      "helper_counts": [
+        1500,
+        852,
+        1500
+      ]
+    },
+    "balanced-DoRemoveNops=0-nonleaf=1-numeric=0": {
+      "rewritten_locations": [
+        4161,
+        4097,
+        4129
+      ],
+      "inliner_order": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cloned_locations": [
+        4129,
+        4097
+      ],
+      "remaining_direct_calls": 3,
+      "helper_counts": [
+        1500,
+        852,
+        1500
+      ]
+    },
+    "balanced-StaticBT=256-nonleaf=1-numeric=0": {
+      "rewritten_locations": [
+        4161,
+        4097,
+        4129
+      ],
+      "inliner_order": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cloned_locations": [
+        4129,
+        4097
+      ],
+      "remaining_direct_calls": 3,
+      "helper_counts": [
+        1500,
+        852,
+        1500
+      ]
+    },
+    "balanced-StaticBT=1-DoInline=0-nonleaf=1-numeric=0": {
+      "rewritten_locations": [
+        4161,
+        4097,
+        4129
+      ],
+      "inliner_order": [],
+      "cloned_locations": [],
+      "remaining_direct_calls": 5,
+      "helper_counts": [
+        1500,
+        1500,
+        1500
+      ]
+    }
+  }
+}

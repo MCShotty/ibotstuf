@@ -142,7 +142,7 @@ class NativeSiteScan:
                 step += 1
             self.put(table + 8 * slot, "Q", entry)
             self.put(table + 72 + 4 * slot, "I", h)
-        self.put(self.builder + 0x70, "Q4I", table, 8, 2, 0, 16)
+        self.put(self.builder + 0x70, "Q4I", table, 8, len(self.annotation_names), 0, 16)
 
     def program(self, groups, disabled=()):
         self.cursor, self.locked, self.heap_sizes = ARENA, False, {}

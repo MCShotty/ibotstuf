@@ -1,0 +1,149 @@
+"""Apply Intel's ordinary indirect-call promotion and direct inlining to a decoded module."""
+
+from collections.abc import Callable, Mapping
+from dataclasses import replace
+from itertools import count
+from typing import NamedTuple
+
+from .callsite_selection import CallSite, CallSiteProfile, HotCallSites, plan_profiled_calls
+from .control_flow import UNKNOWN_COUNT
+from .decoded_call_promotion import annotation_value, call_scratch_register, rewrite_profiled_call, set_annotation
+from .decoded_module import DecodedFunction
+from .inline_module import DirectTarget, DispatchedInlining, dispatch_decoded_inlining
+from .inline_traversal import InlineInstruction
+from .pass_dispatch import DEFAULT_SETTINGS, PassSite
+from .promotion import CallProfileEntry, block_admits_promotion, call_promotion_candidates
+from .x86_shortening import ANNOTATION_MARKER, Instruction, prime_operand_count
+
+
+class PromotionTags(NamedTuple):
+    call_profile: int
+    do_icp: int
+    original_address: int
+    by_target_or_index: int
+    jt_index_by_target: int
+
+
+class SourceCall(NamedTuple):
+    function: int
+    block: int
+    index: int
+
+
+class ModuleCallPromotion(NamedTuple):
+    functions: dict[int, DecodedFunction]
+    selection: HotCallSites
+    targets: dict[SourceCall, tuple[CallProfileEntry, ...]]
+    generated: dict[SourceCall, tuple[int, ...]]
+
+
+def promote_module_calls(
+    functions: Mapping[int, DecodedFunction], profiles: Mapping[int, tuple[CallProfileEntry, ...]],
+    tags: PromotionTags, *, percentage: int = 99, original_calls: bool = False, relative: bool = False,
+) -> ModuleCallPromotion:
+    """Scan attached CallProfile owners at pass entry, then rewrite ordinary calls.
+
+    Source coordinates refer to owned blocks and instruction indices at entry.
+    Generated labels are fresh across the module. Equal-weight sites share
+    the cutoff, independent of the concrete allocation addresses used to break ties.
+    """
+    locations, candidates = {}, {}
+    largest = max((*functions, 0))
+    ordinal = 0
+    for address in sorted(functions):
+        function = functions[address]
+        for block in function.blocks:
+            largest = max(largest, block.label)
+            for index, row in enumerate(block.code):
+                for kind, operand in row.operands:
+                    if kind == 5:
+                        largest = max(largest, operand)
+                ordinal += 1
+                if not function.eligible or function.count == UNKNOWN_COUNT or row.opcode not in ("CALL64r", "CALL64m"):
+                    continue
+                annotation = annotation_value(row, tags.call_profile)
+                if annotation is None:
+                    continue
+                entries = profiles[annotation]
+                for entry in entries:
+                    largest = max(largest, entry.symbol)
+                site = CallSite(address, ordinal)
+                locations[site] = SourceCall(address, block.label, index)
+                candidates[site] = CallSiteProfile(block.count, entries)
+    selection, plans = plan_profiled_calls(functions, candidates, percentage=percentage, original_calls=original_calls)
+    labels = count(largest + 1)
+    current = dict(functions)
+    split = {}
+    generated = {}
+    for site, location in locations.items():
+        address, original_block, source_index = location
+        function = current[address]
+        # A previous rewrite in this block moved the unprocessed suffix to its continuation.
+        label, consumed = split.get((address, original_block), (original_block, 0))
+        index = source_index - consumed
+        position = next(i for i, b in enumerate(function.blocks) if b.label == label)
+        block = function.blocks[position]
+        row = block.code[index]
+        original = row
+        if site in selection.marked:
+            row = set_annotation(row, tags.do_icp, 1)
+        ranked = call_promotion_candidates(candidates[site].entries, original_calls=original_calls)
+        total = sum(target.count for target in ranked) & UNKNOWN_COUNT
+        if total and selection.admits(site) and block_admits_promotion(block.count):
+            row = set_annotation(row, tags.by_target_or_index, 0)
+            if plans[site]:
+                row = set_annotation(row, tags.jt_index_by_target, 0)
+        if row != original:
+            marked = replace(block, code=(*block.code[:index], row, *block.code[index + 1:]))
+            function = replace(function, blocks=(*function.blocks[:position], marked, *function.blocks[position + 1:]))
+        if plans[site] and call_scratch_register(row) is not None:
+            new = tuple(next(labels) for _ in range(2 * len(plans[site]) + 1))
+            function = rewrite_profiled_call(function, label, index, ranked, len(plans[site]), new,
+                                             relative=relative, call_profile_tag=tags.call_profile,
+                                             original_address_tag=tags.original_address)
+            split[address, original_block] = new[-1], source_index + 1
+            generated[location] = new
+        current[address] = function
+    # Each successful rewrite reruns liveness on this function. Erasing the
+    # temporary annotation at pass exit leaves its MC operand delimiter.
+    for address in {site.function for site in generated}:
+        function = current[address]
+        blocks = []
+        for block in function.blocks:
+            code = tuple(row._replace(operands=(*row.operands, (ANNOTATION_MARKER, 0)))
+                         if prime_operand_count(row.operands) == len(row.operands) else row for row in block.code)
+            blocks.append(replace(block, code=code))
+        current[address] = replace(function, blocks=tuple(blocks))
+    return ModuleCallPromotion(current, selection, {locations[site]: entries for site, entries in plans.items()}, generated)
+
+
+class DispatchedPromotion(NamedTuple):
+    module: DispatchedInlining
+    promotion: ModuleCallPromotion | None
+
+
+def dispatch_promoted_inlining(
+    functions: Mapping[int, DecodedFunction], symbols: Mapping[int, DirectTarget],
+    describe: Callable[[Instruction], InlineInstruction], profiles: Mapping[int, tuple[CallProfileEntry, ...]],
+    tags: PromotionTags, settings: Mapping[str, int] = DEFAULT_SETTINGS, *, percentage: int = 99,
+    original_calls: bool = False, top_down: bool = False, cascade: bool = True,
+    retained_named_tags: frozenset[int] = frozenset(),
+    on_pass: Callable[[PassSite, Mapping[int, DecodedFunction]], None] | None = None,
+) -> DispatchedPromotion:
+    promotion = None
+
+    def promote(module):
+        nonlocal promotion
+        promotion = promote_module_calls(module, profiles, tags, percentage=percentage, original_calls=original_calls,
+                                         relative=bool(settings.get("StaticBT", 0) & 0xff))
+        return promotion.functions
+
+    def indirect_symbols(row):
+        annotation = annotation_value(row, tags.call_profile)
+        return () if annotation is None else tuple(entry.symbol for entry in profiles[annotation] if entry.symbol)
+
+    result = dispatch_decoded_inlining(functions, symbols, describe, settings, top_down=top_down, cascade=cascade,
+                                       retained_named_tags=retained_named_tags | {tags.original_address},
+                                       indirect_symbols=indirect_symbols, on_pass=on_pass,
+                                       additional_workers={"IndirectCallPromotion": promote})
+    return DispatchedPromotion(result, promotion)
