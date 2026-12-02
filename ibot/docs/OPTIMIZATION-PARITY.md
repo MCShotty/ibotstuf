@@ -11063,6 +11063,30 @@ loaded two and a left shift of 33, the scalar instruction produced four
 and the packed instruction produced zero in every lane.
 [Native trace and AVX2 replay](../tools/audit_intel_vectorizer_integer_masks.py) · [Published helper bytes and measured masks](../evidence/intel-1.0.10072.1125/vectorizer-integer-masks.json)
 
+## Reconstruction 542 · Which integer values survive successive helper calls
+
+In eight automatically generated callers, Intel saved `RSI`, `YMM2` and
+`YMM3` around each of three calls. Each save took 72 bytes on the stack
+and the registers came back in reverse order. The published add and AND
+helpers left `YMM1` filled with ones. The next call read that value whenever
+its source integer came from an incoming register.
+
+For a scalar `ADD 1` followed by `JNE`, an initial `ECX` of zero became
+one, two and three across the three calls. In the packed caller, the
+first call added one to each independently seeded `YMM1` lane. On calls
+two and three, every input was `0xffffffff`, so the sum and mask were
+zero in all eight lanes. The incoming `ECX` stayed zero. Changing the
+source to a locally loaded two made all three packed calls produce the
+same mask of three in every lane.
+
+The AVX2 replay measured **1,344 scalar and packed call-position pairs**.
+It captured the helper's four vector registers before the caller restored
+the saved values and checked them again after the restore. All 448
+uninterrupted three-call controls matched the observed sequences at the
+last return. All 3,136 caller executions returned to the original stack
+pointer. The comparison ends before the caller's following loop arithmetic.
+[Caller replay](../tools/audit_intel_vectorizer_integer_calls.py) · [Relocated call instructions and per-call register measurements](../evidence/intel-1.0.10072.1125/vectorizer-integer-calls.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -11111,7 +11135,9 @@ and the packed instruction produced zero in every lane.
    Checkpoint 540 recovers the integer comparison selector and the two
    broadcasts used when widening register and immediate operands.
    Checkpoint 541 verifies the packed machine operations and both branch
-   masks in published helpers for four 32-bit arithmetic forms. For a
+   masks in published helpers for four 32-bit arithmetic forms. Checkpoint
+   542 measures the saved registers and inputs to each of three consecutive
+   calls in the add and AND cases. For a
    standalone scalar comparison imported as an external value, tracing
    still ends during preheader insertion-point selection.
 3. **Verify a production absolute-table handoff.** Locate an original
