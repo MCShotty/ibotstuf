@@ -12125,6 +12125,29 @@ zero to 524,289, including either side of the 8,192-, 16,384-, 65,536-,
 131,072- and 524,288-byte boundaries. The copy buffers were disjoint.
 [Reconstructed CPU selection](../reference/memory_dispatch.py) · [Original resolver comparison](../tools/audit_intel_memory_dispatch.py) · [Hardware buffer checks](../tools/check_memory_dispatch.c) · [Target addresses, feature words, cache controls and results](../evidence/intel-1.0.10072.1125/memory-dispatch.json)
 
+## Reconstruction 581 · From CPUID and OS register state to the selected memory implementation
+
+The original initializer produced feature word `0x7fcec79ffffff` from
+CPUID and XCR0 read on the workspace’s Intel Xeon Platinum 8573C.
+Its 17 memory-dispatch bits selected the full fill and copy bodies.
+Keeping the CPU bits fixed and clearing either XMM or YMM state in
+XCR0 switched both operations to the intermediate bodies.
+
+The reconstruction now computes those 17 bits from the recorded Intel
+CPUID inputs. The initializer requires FXSAVE/FXRSTOR support before
+recording eight features in the SSE and scalar group. It records F16C,
+AVX, FMA and AVX2 separately after checking OSXSAVE and both state
+bits. BMI1 and BMI2 contribute one shared bit only when both are
+present. Extended CPUID supplies the LZCNT bit.
+
+All 5,704 changed-input controls matched the original initializer on
+every dispatch bit and on both selected function addresses. They include
+448 single-bit changes, 4,096 combinations of the legacy and scalar
+inputs, 128 combinations of AVX and OS state, eight BMI and LZCNT
+combinations, and 1,024 mixed cases. These comparisons preserve the
+measured Intel vendor, processor signature and available CPUID leaves.
+[Recovered feature mapping](../reference/memory_dispatch.py) · [Recorded workspace CPUID and XCR0](../tools/fixtures/xeon-8573c-memory-cpuid.json) · [Original initializer replay](../tools/audit_intel_memory_cpu_features.py) · [Changed bits, selected implementations and counts](../evidence/intel-1.0.10072.1125/memory-cpu-features.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the

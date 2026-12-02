@@ -1,0 +1,438 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "collect_cpu_features": {
+      "start_rva": 2116640,
+      "end_rva": 2120330,
+      "sha256": "f03078d938c8b5bdf1f6cf8fbbecdeed50eb16117c81b13f9941d8ba0c7d92ba",
+      "instructions": 898
+    }
+  },
+  "snapshot_sha256": "1372a0af4fd102a131138e121c600d87c43f1be495d53f9894f229c199406071",
+  "snapshot": {
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "register_order": [
+      "eax",
+      "ebx",
+      "ecx",
+      "edx"
+    ],
+    "leaves": [
+      [
+        0,
+        0,
+        28,
+        1970169159,
+        1818588270,
+        1231384169
+      ],
+      [
+        1,
+        0,
+        788210,
+        329728,
+        4294586883,
+        529267711
+      ],
+      [
+        7,
+        0,
+        0,
+        4055838651,
+        4284230,
+        536870928
+      ],
+      [
+        7,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        20,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        25,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        36,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        2147483649,
+        0,
+        0,
+        0,
+        289,
+        739248128
+      ],
+      [
+        2147483656,
+        0,
+        3029294,
+        0,
+        0,
+        0
+      ]
+    ],
+    "xcr0": 231
+  },
+  "observed": {
+    "word": 2248417426276351,
+    "dispatch_bits": 10330094,
+    "tier": "full",
+    "xgetbv_calls": 1
+  },
+  "queried": [
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      7,
+      0
+    ],
+    [
+      2147483649,
+      0
+    ],
+    [
+      2147483656,
+      0
+    ],
+    [
+      20,
+      0
+    ],
+    [
+      7,
+      1
+    ]
+  ],
+  "first_order_changes": [
+    {
+      "register": [
+        1,
+        0,
+        2
+      ],
+      "toggle_bit": 0,
+      "changed_dispatch_bits": 128,
+      "word": 2248417426276223,
+      "dispatch_bits": 10329966,
+      "tier": "intermediate",
+      "xgetbv_calls": 1
+    },
+    {
+      "register": [
+        1,
+        0,
+        2
+      ],
+      "toggle_bit": 9,
+      "changed_dispatch_bits": 256,
+      "word": 2248417426276095,
+      "dispatch_bits": 10329838,
+      "tier": "intermediate",
+      "xgetbv_calls": 1
+    },
+    {
+      "register": [
+        1,
+        0,
+        2
+      ],
+      "toggle_bit": 12,
+      "changed_dispatch_bits": 262144,
+      "word": 2248417426014207,
+      "dispatch_bits": 10067950,
+      "tier": "intermediate",
+      "xgetbv_calls": 1
+    },
+    {
+      "register": [
+        1,
+        0,
+        2
+      ],
+      "toggle_bit": 19,
+      "changed_dispatch_bits": 512,
+      "word": 2248417426275839,
+      "dispatch_bits": 10329582,
+      "tier": "intermediate",
+      "xgetbv_calls": 1
+    },
+    {
+      "register": [
+        1,
+        0,
+        2
+      ],
+      "toggle_bit": 20,
+      "changed_dispatch_bits": 1024,
+      "word": 2248417426275327,
+      "dispatch_bits": 10329070,
+      "tier": "intermediate",
+      "xgetbv_calls": 1
+    },
+    {
+      "register": [
+        1,
+        0,
+        2
+      ],
+      "toggle_bit": 22,
+      "changed_dispatch_bits": 2048,
+      "word": 2248417426274303,
+      "dispatch_bits": 10328046,
+      "tier": "intermediate",
+      "xgetbv_calls": 1
+    },
+    {
+      "register": [
+        1,
+        0,
+        2
+      ],
+      "toggle_bit": 23,
+      "changed_dispatch_bits": 4096,
+      "word": 2248417426272255,
+      "dispatch_bits": 10325998,
+      "tier": "intermediate",
+      "xgetbv_calls": 1
+    },
+    {
+      "register": [
+        1,
+        0,
+        2
+      ],
+      "toggle_bit": 27,
+      "changed_dispatch_bits": 8749056,
+      "word": 1724069405425663,
+      "dispatch_bits": 1581038,
+      "tier": "intermediate",
+      "xgetbv_calls": 0
+    },
+    {
+      "register": [
+        1,
+        0,
+        2
+      ],
+      "toggle_bit": 28,
+      "changed_dispatch_bits": 65536,
+      "word": 2037311193677823,
+      "dispatch_bits": 10264558,
+      "tier": "intermediate",
+      "xgetbv_calls": 1
+    },
+    {
+      "register": [
+        1,
+        0,
+        2
+      ],
+      "toggle_bit": 29,
+      "changed_dispatch_bits": 32768,
+      "word": 2248417426243583,
+      "dispatch_bits": 10297326,
+      "tier": "intermediate",
+      "xgetbv_calls": 1
+    },
+    {
+      "register": [
+        1,
+        0,
+        3
+      ],
+      "toggle_bit": 0,
+      "changed_dispatch_bits": 2,
+      "word": 2248417426276349,
+      "dispatch_bits": 10330092,
+      "tier": "baseline",
+      "xgetbv_calls": 1
+    },
+    {
+      "register": [
+        1,
+        0,
+        3
+      ],
+      "toggle_bit": 15,
+      "changed_dispatch_bits": 4,
+      "word": 2248417426276347,
+      "dispatch_bits": 10330090,
+      "tier": "baseline",
+      "xgetbv_calls": 1
+    },
+    {
+      "register": [
+        1,
+        0,
+        3
+      ],
+      "toggle_bit": 23,
+      "changed_dispatch_bits": 8,
+      "word": 2248417426276343,
+      "dispatch_bits": 10330086,
+      "tier": "baseline",
+      "xgetbv_calls": 1
+    },
+    {
+      "register": [
+        1,
+        0,
+        3
+      ],
+      "toggle_bit": 24,
+      "changed_dispatch_bits": 8160,
+      "word": 2248383066505231,
+      "dispatch_bits": 10321934,
+      "tier": "baseline",
+      "xgetbv_calls": 1
+    },
+    {
+      "register": [
+        1,
+        0,
+        3
+      ],
+      "toggle_bit": 25,
+      "changed_dispatch_bits": 32,
+      "word": 2248417426276319,
+      "dispatch_bits": 10330062,
+      "tier": "baseline",
+      "xgetbv_calls": 1
+    },
+    {
+      "register": [
+        1,
+        0,
+        3
+      ],
+      "toggle_bit": 26,
+      "changed_dispatch_bits": 64,
+      "word": 2248417426276287,
+      "dispatch_bits": 10330030,
+      "tier": "baseline",
+      "xgetbv_calls": 1
+    },
+    {
+      "register": [
+        7,
+        0,
+        1
+      ],
+      "toggle_bit": 3,
+      "changed_dispatch_bits": 524288,
+      "word": 2248417425752063,
+      "dispatch_bits": 9805806,
+      "tier": "intermediate",
+      "xgetbv_calls": 1
+    },
+    {
+      "register": [
+        7,
+        0,
+        1
+      ],
+      "toggle_bit": 5,
+      "changed_dispatch_bits": 8388608,
+      "word": 2248417417887743,
+      "dispatch_bits": 1941486,
+      "tier": "intermediate",
+      "xgetbv_calls": 1
+    },
+    {
+      "register": [
+        7,
+        0,
+        1
+      ],
+      "toggle_bit": 8,
+      "changed_dispatch_bits": 524288,
+      "word": 2248417425752063,
+      "dispatch_bits": 9805806,
+      "tier": "intermediate",
+      "xgetbv_calls": 1
+    },
+    {
+      "register": [
+        2147483649,
+        0,
+        2
+      ],
+      "toggle_bit": 5,
+      "changed_dispatch_bits": 1048576,
+      "word": 2248417425227775,
+      "dispatch_bits": 9281518,
+      "tier": "intermediate",
+      "xgetbv_calls": 1
+    },
+    {
+      "register": [
+        null,
+        0,
+        0
+      ],
+      "toggle_bit": 1,
+      "changed_dispatch_bits": 8749056,
+      "word": 1724069405425663,
+      "dispatch_bits": 1581038,
+      "tier": "intermediate",
+      "xgetbv_calls": 1
+    },
+    {
+      "register": [
+        null,
+        0,
+        0
+      ],
+      "toggle_bit": 2,
+      "changed_dispatch_bits": 8749056,
+      "word": 1724069405425663,
+      "dispatch_bits": 1581038,
+      "tier": "intermediate",
+      "xgetbv_calls": 1
+    }
+  ],
+  "groups": {
+    "legacy_and_scalar": 4096,
+    "avx_and_os_state": 128,
+    "bmi_and_lzcnt": 8
+  },
+  "mixed": 1024,
+  "verified_controls": 5704,
+  "by_tier": {
+    "intermediate": 235,
+    "full": 429,
+    "baseline": 5040
+  },
+  "result_sha256": "119cf0c453405b2dadc94b393cde5ac3ce749c855ff4e6e61e6e2ee2521af676",
+  "scope": [
+    "measured CPUID and XCR0 of the workspace Intel Xeon, replayed with its vendor, signature and leaf availability",
+    "only feature bits used by the two internal memory dispatchers modeled",
+    "both original cached targets checked after each cold CPUID replay"
+  ]
+}
