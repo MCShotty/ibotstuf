@@ -10632,6 +10632,26 @@ All case positions, table values, return checks and slot-read checks
 matched on replay, including the 2,700 source/output pairs on hardware.
 [Portable table writer](../reference/jump_tables.py) · [Padding bytes, table layouts and relocation checks](../evidence/intel-1.0.10072.1125/relative-table-layout.json)
 
+## Reconstruction 526 · Where the selected helper looks for its branch comparison
+
+At the second arm, Intel's operand resolver first looked for a packed
+value for part zero, then for its first scalar lane. Neither table held
+the `CMP64rr` comparison in any of the twelve selected helpers. Its
+plan value carried the original lifted comparison and had no defining
+recipe. Intel passed that original value to its broadcast materializer.
+The materializer selected the plan's `vector.ph` preheader. In all
+twelve clones that mapped to machine block 8, which contained the
+fourteen trip-count and setup instructions. The trace ends at that
+mapping, before a broadcast of the comparison or a body publication.
+
+The packed-value table held exactly the 8, 11 or 13 literal loads
+already emitted for the header and first arm. All **128 native lookups**
+returned their own generated packed move, including a pointer to the
+matching instruction in the working block. Each move wrote `YMM0`
+from the temporary produced by its source load's broadcast. The shared
+destination register therefore did not merge the loads' plan identities.
+[Native lookup results, original comparison path and preheader mapping](../evidence/intel-1.0.10072.1125/vectorizer-mask-operand.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -10661,8 +10681,9 @@ matched on replay, including the 2,700 source/output pairs on hardware.
    517 follows both arms and their join through the end of source-block
    import. Checkpoint 518 follows the selected plan through emission of
    the header and first arm. Checkpoint 519 recovers both mask builders
-   and executes their encoded instructions. Trace comparison
-   materialization in the complete helper and check body publication.
+   and executes their encoded instructions. Checkpoint 526 follows the
+   integer comparison to the broadcast preheader. Follow a comparison
+   with a packed defining recipe through both arms and check publication.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.

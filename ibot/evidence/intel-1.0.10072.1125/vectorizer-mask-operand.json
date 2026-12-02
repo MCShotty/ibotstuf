@@ -1,0 +1,1465 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "reuse_the_packed_value_for_this_part": {
+      "start_rva": 2581723,
+      "end_rva": 2581885,
+      "sha256": "668f35fdb2c2615b8f36ff05a6e6e4d18000e9bd9c82cd371da30680550dc065",
+      "instructions": 46
+    },
+    "query_first_scalar_lane_and_underlying_value": {
+      "start_rva": 2581885,
+      "end_rva": 2582014,
+      "sha256": "7aa78155373391fe1e135e46b2bcf821bb6e4df358147750febcac7c754ca5d7",
+      "instructions": 36
+    },
+    "select_single_successor_and_its_predecessor": {
+      "start_rva": 2610580,
+      "end_rva": 2610655,
+      "sha256": "a450c7e740703c1ca3aad50480b6944a360be8b7832b6c5f683d47506babbe13",
+      "instructions": 19
+    },
+    "use_selected_block_mapping": {
+      "start_rva": 2610989,
+      "end_rva": 2611024,
+      "sha256": "eee4417c3f522ba838346ee8484a8b51e94f5ebd939d35218263189e3eeee3f6",
+      "instructions": 7
+    },
+    "build_broadcast_of_underlying_value": {
+      "start_rva": 2611094,
+      "end_rva": 2611136,
+      "sha256": "653ee1989fd8116d1121700f5daa8e1acd81fd2f6ec75131548ee2f0030b1538",
+      "instructions": 9
+    },
+    "save_current_builder_location": {
+      "start_rva": 5540096,
+      "end_rva": 5540179,
+      "sha256": "0cd3a97461c105c26ab485ff9b95228ea63b5d52c3c78bccdde05b247cfc68fb",
+      "instructions": 27
+    }
+  },
+  "selected_helpers": 12,
+  "native_cached_load_queries": 128,
+  "cases": [
+    {
+      "header_loads": 1,
+      "branch_condition": 4,
+      "caller_taken_exit": false,
+      "vector_entries": 8,
+      "scalar_entries": 3,
+      "cached_loads": [
+        {
+          "source": [
+            1,
+            0
+          ],
+          "emitted_instruction": 1,
+          "temporary": 433
+        },
+        {
+          "source": [
+            2,
+            0
+          ],
+          "emitted_instruction": 3,
+          "temporary": 437
+        },
+        {
+          "source": [
+            2,
+            1
+          ],
+          "emitted_instruction": 5,
+          "temporary": 441
+        },
+        {
+          "source": [
+            2,
+            2
+          ],
+          "emitted_instruction": 7,
+          "temporary": 445
+        },
+        {
+          "source": [
+            2,
+            3
+          ],
+          "emitted_instruction": 9,
+          "temporary": 449
+        },
+        {
+          "source": [
+            2,
+            4
+          ],
+          "emitted_instruction": 11,
+          "temporary": 453
+        },
+        {
+          "source": [
+            2,
+            5
+          ],
+          "emitted_instruction": 13,
+          "temporary": 457
+        },
+        {
+          "source": [
+            2,
+            6
+          ],
+          "emitted_instruction": 15,
+          "temporary": 461
+        }
+      ],
+      "comparison_in_vector_table": false,
+      "comparison_in_scalar_table": false,
+      "source": "CMP64rr",
+      "part": 0,
+      "first_lane": 0,
+      "defining_recipe": false,
+      "selected_plan_block": "vector.ph",
+      "mapped_machine_block": 8,
+      "mapped_machine_instructions": [
+        "PUSH64r",
+        "PUSH64r",
+        "MOV32ri",
+        "MOV32rr",
+        "MOV32ri",
+        "DIV32r",
+        "MOV32rr",
+        "POP64r",
+        "POP64r",
+        "MOV32rr",
+        "SUB32rr",
+        "IMUL32rri",
+        "MOV32ri",
+        "MOV32rr"
+      ]
+    },
+    {
+      "header_loads": 1,
+      "branch_condition": 4,
+      "caller_taken_exit": true,
+      "vector_entries": 8,
+      "scalar_entries": 3,
+      "cached_loads": [
+        {
+          "source": [
+            1,
+            0
+          ],
+          "emitted_instruction": 1,
+          "temporary": 433
+        },
+        {
+          "source": [
+            2,
+            0
+          ],
+          "emitted_instruction": 3,
+          "temporary": 437
+        },
+        {
+          "source": [
+            2,
+            1
+          ],
+          "emitted_instruction": 5,
+          "temporary": 441
+        },
+        {
+          "source": [
+            2,
+            2
+          ],
+          "emitted_instruction": 7,
+          "temporary": 445
+        },
+        {
+          "source": [
+            2,
+            3
+          ],
+          "emitted_instruction": 9,
+          "temporary": 449
+        },
+        {
+          "source": [
+            2,
+            4
+          ],
+          "emitted_instruction": 11,
+          "temporary": 453
+        },
+        {
+          "source": [
+            2,
+            5
+          ],
+          "emitted_instruction": 13,
+          "temporary": 457
+        },
+        {
+          "source": [
+            2,
+            6
+          ],
+          "emitted_instruction": 15,
+          "temporary": 461
+        }
+      ],
+      "comparison_in_vector_table": false,
+      "comparison_in_scalar_table": false,
+      "source": "CMP64rr",
+      "part": 0,
+      "first_lane": 0,
+      "defining_recipe": false,
+      "selected_plan_block": "vector.ph",
+      "mapped_machine_block": 8,
+      "mapped_machine_instructions": [
+        "PUSH64r",
+        "PUSH64r",
+        "MOV32ri",
+        "MOV32rr",
+        "MOV32ri",
+        "DIV32r",
+        "MOV32rr",
+        "POP64r",
+        "POP64r",
+        "MOV32rr",
+        "SUB32rr",
+        "IMUL32rri",
+        "MOV32ri",
+        "MOV32rr"
+      ]
+    },
+    {
+      "header_loads": 1,
+      "branch_condition": 5,
+      "caller_taken_exit": false,
+      "vector_entries": 8,
+      "scalar_entries": 3,
+      "cached_loads": [
+        {
+          "source": [
+            1,
+            0
+          ],
+          "emitted_instruction": 1,
+          "temporary": 433
+        },
+        {
+          "source": [
+            2,
+            0
+          ],
+          "emitted_instruction": 3,
+          "temporary": 437
+        },
+        {
+          "source": [
+            2,
+            1
+          ],
+          "emitted_instruction": 5,
+          "temporary": 441
+        },
+        {
+          "source": [
+            2,
+            2
+          ],
+          "emitted_instruction": 7,
+          "temporary": 445
+        },
+        {
+          "source": [
+            2,
+            3
+          ],
+          "emitted_instruction": 9,
+          "temporary": 449
+        },
+        {
+          "source": [
+            2,
+            4
+          ],
+          "emitted_instruction": 11,
+          "temporary": 453
+        },
+        {
+          "source": [
+            2,
+            5
+          ],
+          "emitted_instruction": 13,
+          "temporary": 457
+        },
+        {
+          "source": [
+            2,
+            6
+          ],
+          "emitted_instruction": 15,
+          "temporary": 461
+        }
+      ],
+      "comparison_in_vector_table": false,
+      "comparison_in_scalar_table": false,
+      "source": "CMP64rr",
+      "part": 0,
+      "first_lane": 0,
+      "defining_recipe": false,
+      "selected_plan_block": "vector.ph",
+      "mapped_machine_block": 8,
+      "mapped_machine_instructions": [
+        "PUSH64r",
+        "PUSH64r",
+        "MOV32ri",
+        "MOV32rr",
+        "MOV32ri",
+        "DIV32r",
+        "MOV32rr",
+        "POP64r",
+        "POP64r",
+        "MOV32rr",
+        "SUB32rr",
+        "IMUL32rri",
+        "MOV32ri",
+        "MOV32rr"
+      ]
+    },
+    {
+      "header_loads": 1,
+      "branch_condition": 5,
+      "caller_taken_exit": true,
+      "vector_entries": 8,
+      "scalar_entries": 3,
+      "cached_loads": [
+        {
+          "source": [
+            1,
+            0
+          ],
+          "emitted_instruction": 1,
+          "temporary": 433
+        },
+        {
+          "source": [
+            2,
+            0
+          ],
+          "emitted_instruction": 3,
+          "temporary": 437
+        },
+        {
+          "source": [
+            2,
+            1
+          ],
+          "emitted_instruction": 5,
+          "temporary": 441
+        },
+        {
+          "source": [
+            2,
+            2
+          ],
+          "emitted_instruction": 7,
+          "temporary": 445
+        },
+        {
+          "source": [
+            2,
+            3
+          ],
+          "emitted_instruction": 9,
+          "temporary": 449
+        },
+        {
+          "source": [
+            2,
+            4
+          ],
+          "emitted_instruction": 11,
+          "temporary": 453
+        },
+        {
+          "source": [
+            2,
+            5
+          ],
+          "emitted_instruction": 13,
+          "temporary": 457
+        },
+        {
+          "source": [
+            2,
+            6
+          ],
+          "emitted_instruction": 15,
+          "temporary": 461
+        }
+      ],
+      "comparison_in_vector_table": false,
+      "comparison_in_scalar_table": false,
+      "source": "CMP64rr",
+      "part": 0,
+      "first_lane": 0,
+      "defining_recipe": false,
+      "selected_plan_block": "vector.ph",
+      "mapped_machine_block": 8,
+      "mapped_machine_instructions": [
+        "PUSH64r",
+        "PUSH64r",
+        "MOV32ri",
+        "MOV32rr",
+        "MOV32ri",
+        "DIV32r",
+        "MOV32rr",
+        "POP64r",
+        "POP64r",
+        "MOV32rr",
+        "SUB32rr",
+        "IMUL32rri",
+        "MOV32ri",
+        "MOV32rr"
+      ]
+    },
+    {
+      "header_loads": 6,
+      "branch_condition": 4,
+      "caller_taken_exit": false,
+      "vector_entries": 11,
+      "scalar_entries": 3,
+      "cached_loads": [
+        {
+          "source": [
+            1,
+            0
+          ],
+          "emitted_instruction": 1,
+          "temporary": 433
+        },
+        {
+          "source": [
+            1,
+            1
+          ],
+          "emitted_instruction": 3,
+          "temporary": 437
+        },
+        {
+          "source": [
+            1,
+            2
+          ],
+          "emitted_instruction": 5,
+          "temporary": 441
+        },
+        {
+          "source": [
+            1,
+            3
+          ],
+          "emitted_instruction": 7,
+          "temporary": 445
+        },
+        {
+          "source": [
+            1,
+            4
+          ],
+          "emitted_instruction": 9,
+          "temporary": 449
+        },
+        {
+          "source": [
+            1,
+            5
+          ],
+          "emitted_instruction": 11,
+          "temporary": 453
+        },
+        {
+          "source": [
+            2,
+            0
+          ],
+          "emitted_instruction": 13,
+          "temporary": 457
+        },
+        {
+          "source": [
+            2,
+            1
+          ],
+          "emitted_instruction": 15,
+          "temporary": 461
+        },
+        {
+          "source": [
+            2,
+            2
+          ],
+          "emitted_instruction": 17,
+          "temporary": 465
+        },
+        {
+          "source": [
+            2,
+            3
+          ],
+          "emitted_instruction": 19,
+          "temporary": 469
+        },
+        {
+          "source": [
+            2,
+            4
+          ],
+          "emitted_instruction": 21,
+          "temporary": 473
+        }
+      ],
+      "comparison_in_vector_table": false,
+      "comparison_in_scalar_table": false,
+      "source": "CMP64rr",
+      "part": 0,
+      "first_lane": 0,
+      "defining_recipe": false,
+      "selected_plan_block": "vector.ph",
+      "mapped_machine_block": 8,
+      "mapped_machine_instructions": [
+        "PUSH64r",
+        "PUSH64r",
+        "MOV32ri",
+        "MOV32rr",
+        "MOV32ri",
+        "DIV32r",
+        "MOV32rr",
+        "POP64r",
+        "POP64r",
+        "MOV32rr",
+        "SUB32rr",
+        "IMUL32rri",
+        "MOV32ri",
+        "MOV32rr"
+      ]
+    },
+    {
+      "header_loads": 6,
+      "branch_condition": 4,
+      "caller_taken_exit": true,
+      "vector_entries": 11,
+      "scalar_entries": 3,
+      "cached_loads": [
+        {
+          "source": [
+            1,
+            0
+          ],
+          "emitted_instruction": 1,
+          "temporary": 433
+        },
+        {
+          "source": [
+            1,
+            1
+          ],
+          "emitted_instruction": 3,
+          "temporary": 437
+        },
+        {
+          "source": [
+            1,
+            2
+          ],
+          "emitted_instruction": 5,
+          "temporary": 441
+        },
+        {
+          "source": [
+            1,
+            3
+          ],
+          "emitted_instruction": 7,
+          "temporary": 445
+        },
+        {
+          "source": [
+            1,
+            4
+          ],
+          "emitted_instruction": 9,
+          "temporary": 449
+        },
+        {
+          "source": [
+            1,
+            5
+          ],
+          "emitted_instruction": 11,
+          "temporary": 453
+        },
+        {
+          "source": [
+            2,
+            0
+          ],
+          "emitted_instruction": 13,
+          "temporary": 457
+        },
+        {
+          "source": [
+            2,
+            1
+          ],
+          "emitted_instruction": 15,
+          "temporary": 461
+        },
+        {
+          "source": [
+            2,
+            2
+          ],
+          "emitted_instruction": 17,
+          "temporary": 465
+        },
+        {
+          "source": [
+            2,
+            3
+          ],
+          "emitted_instruction": 19,
+          "temporary": 469
+        },
+        {
+          "source": [
+            2,
+            4
+          ],
+          "emitted_instruction": 21,
+          "temporary": 473
+        }
+      ],
+      "comparison_in_vector_table": false,
+      "comparison_in_scalar_table": false,
+      "source": "CMP64rr",
+      "part": 0,
+      "first_lane": 0,
+      "defining_recipe": false,
+      "selected_plan_block": "vector.ph",
+      "mapped_machine_block": 8,
+      "mapped_machine_instructions": [
+        "PUSH64r",
+        "PUSH64r",
+        "MOV32ri",
+        "MOV32rr",
+        "MOV32ri",
+        "DIV32r",
+        "MOV32rr",
+        "POP64r",
+        "POP64r",
+        "MOV32rr",
+        "SUB32rr",
+        "IMUL32rri",
+        "MOV32ri",
+        "MOV32rr"
+      ]
+    },
+    {
+      "header_loads": 6,
+      "branch_condition": 5,
+      "caller_taken_exit": false,
+      "vector_entries": 11,
+      "scalar_entries": 3,
+      "cached_loads": [
+        {
+          "source": [
+            1,
+            0
+          ],
+          "emitted_instruction": 1,
+          "temporary": 433
+        },
+        {
+          "source": [
+            1,
+            1
+          ],
+          "emitted_instruction": 3,
+          "temporary": 437
+        },
+        {
+          "source": [
+            1,
+            2
+          ],
+          "emitted_instruction": 5,
+          "temporary": 441
+        },
+        {
+          "source": [
+            1,
+            3
+          ],
+          "emitted_instruction": 7,
+          "temporary": 445
+        },
+        {
+          "source": [
+            1,
+            4
+          ],
+          "emitted_instruction": 9,
+          "temporary": 449
+        },
+        {
+          "source": [
+            1,
+            5
+          ],
+          "emitted_instruction": 11,
+          "temporary": 453
+        },
+        {
+          "source": [
+            2,
+            0
+          ],
+          "emitted_instruction": 13,
+          "temporary": 457
+        },
+        {
+          "source": [
+            2,
+            1
+          ],
+          "emitted_instruction": 15,
+          "temporary": 461
+        },
+        {
+          "source": [
+            2,
+            2
+          ],
+          "emitted_instruction": 17,
+          "temporary": 465
+        },
+        {
+          "source": [
+            2,
+            3
+          ],
+          "emitted_instruction": 19,
+          "temporary": 469
+        },
+        {
+          "source": [
+            2,
+            4
+          ],
+          "emitted_instruction": 21,
+          "temporary": 473
+        }
+      ],
+      "comparison_in_vector_table": false,
+      "comparison_in_scalar_table": false,
+      "source": "CMP64rr",
+      "part": 0,
+      "first_lane": 0,
+      "defining_recipe": false,
+      "selected_plan_block": "vector.ph",
+      "mapped_machine_block": 8,
+      "mapped_machine_instructions": [
+        "PUSH64r",
+        "PUSH64r",
+        "MOV32ri",
+        "MOV32rr",
+        "MOV32ri",
+        "DIV32r",
+        "MOV32rr",
+        "POP64r",
+        "POP64r",
+        "MOV32rr",
+        "SUB32rr",
+        "IMUL32rri",
+        "MOV32ri",
+        "MOV32rr"
+      ]
+    },
+    {
+      "header_loads": 6,
+      "branch_condition": 5,
+      "caller_taken_exit": true,
+      "vector_entries": 11,
+      "scalar_entries": 3,
+      "cached_loads": [
+        {
+          "source": [
+            1,
+            0
+          ],
+          "emitted_instruction": 1,
+          "temporary": 433
+        },
+        {
+          "source": [
+            1,
+            1
+          ],
+          "emitted_instruction": 3,
+          "temporary": 437
+        },
+        {
+          "source": [
+            1,
+            2
+          ],
+          "emitted_instruction": 5,
+          "temporary": 441
+        },
+        {
+          "source": [
+            1,
+            3
+          ],
+          "emitted_instruction": 7,
+          "temporary": 445
+        },
+        {
+          "source": [
+            1,
+            4
+          ],
+          "emitted_instruction": 9,
+          "temporary": 449
+        },
+        {
+          "source": [
+            1,
+            5
+          ],
+          "emitted_instruction": 11,
+          "temporary": 453
+        },
+        {
+          "source": [
+            2,
+            0
+          ],
+          "emitted_instruction": 13,
+          "temporary": 457
+        },
+        {
+          "source": [
+            2,
+            1
+          ],
+          "emitted_instruction": 15,
+          "temporary": 461
+        },
+        {
+          "source": [
+            2,
+            2
+          ],
+          "emitted_instruction": 17,
+          "temporary": 465
+        },
+        {
+          "source": [
+            2,
+            3
+          ],
+          "emitted_instruction": 19,
+          "temporary": 469
+        },
+        {
+          "source": [
+            2,
+            4
+          ],
+          "emitted_instruction": 21,
+          "temporary": 473
+        }
+      ],
+      "comparison_in_vector_table": false,
+      "comparison_in_scalar_table": false,
+      "source": "CMP64rr",
+      "part": 0,
+      "first_lane": 0,
+      "defining_recipe": false,
+      "selected_plan_block": "vector.ph",
+      "mapped_machine_block": 8,
+      "mapped_machine_instructions": [
+        "PUSH64r",
+        "PUSH64r",
+        "MOV32ri",
+        "MOV32rr",
+        "MOV32ri",
+        "DIV32r",
+        "MOV32rr",
+        "POP64r",
+        "POP64r",
+        "MOV32rr",
+        "SUB32rr",
+        "IMUL32rri",
+        "MOV32ri",
+        "MOV32rr"
+      ]
+    },
+    {
+      "header_loads": 10,
+      "branch_condition": 4,
+      "caller_taken_exit": false,
+      "vector_entries": 13,
+      "scalar_entries": 3,
+      "cached_loads": [
+        {
+          "source": [
+            1,
+            0
+          ],
+          "emitted_instruction": 1,
+          "temporary": 433
+        },
+        {
+          "source": [
+            1,
+            1
+          ],
+          "emitted_instruction": 3,
+          "temporary": 437
+        },
+        {
+          "source": [
+            1,
+            2
+          ],
+          "emitted_instruction": 5,
+          "temporary": 441
+        },
+        {
+          "source": [
+            1,
+            3
+          ],
+          "emitted_instruction": 7,
+          "temporary": 445
+        },
+        {
+          "source": [
+            1,
+            4
+          ],
+          "emitted_instruction": 9,
+          "temporary": 449
+        },
+        {
+          "source": [
+            1,
+            5
+          ],
+          "emitted_instruction": 11,
+          "temporary": 453
+        },
+        {
+          "source": [
+            1,
+            6
+          ],
+          "emitted_instruction": 13,
+          "temporary": 457
+        },
+        {
+          "source": [
+            1,
+            7
+          ],
+          "emitted_instruction": 15,
+          "temporary": 461
+        },
+        {
+          "source": [
+            1,
+            8
+          ],
+          "emitted_instruction": 17,
+          "temporary": 465
+        },
+        {
+          "source": [
+            1,
+            9
+          ],
+          "emitted_instruction": 19,
+          "temporary": 469
+        },
+        {
+          "source": [
+            2,
+            0
+          ],
+          "emitted_instruction": 21,
+          "temporary": 473
+        },
+        {
+          "source": [
+            2,
+            1
+          ],
+          "emitted_instruction": 23,
+          "temporary": 477
+        },
+        {
+          "source": [
+            2,
+            2
+          ],
+          "emitted_instruction": 25,
+          "temporary": 481
+        }
+      ],
+      "comparison_in_vector_table": false,
+      "comparison_in_scalar_table": false,
+      "source": "CMP64rr",
+      "part": 0,
+      "first_lane": 0,
+      "defining_recipe": false,
+      "selected_plan_block": "vector.ph",
+      "mapped_machine_block": 8,
+      "mapped_machine_instructions": [
+        "PUSH64r",
+        "PUSH64r",
+        "MOV32ri",
+        "MOV32rr",
+        "MOV32ri",
+        "DIV32r",
+        "MOV32rr",
+        "POP64r",
+        "POP64r",
+        "MOV32rr",
+        "SUB32rr",
+        "IMUL32rri",
+        "MOV32ri",
+        "MOV32rr"
+      ]
+    },
+    {
+      "header_loads": 10,
+      "branch_condition": 4,
+      "caller_taken_exit": true,
+      "vector_entries": 13,
+      "scalar_entries": 3,
+      "cached_loads": [
+        {
+          "source": [
+            1,
+            0
+          ],
+          "emitted_instruction": 1,
+          "temporary": 433
+        },
+        {
+          "source": [
+            1,
+            1
+          ],
+          "emitted_instruction": 3,
+          "temporary": 437
+        },
+        {
+          "source": [
+            1,
+            2
+          ],
+          "emitted_instruction": 5,
+          "temporary": 441
+        },
+        {
+          "source": [
+            1,
+            3
+          ],
+          "emitted_instruction": 7,
+          "temporary": 445
+        },
+        {
+          "source": [
+            1,
+            4
+          ],
+          "emitted_instruction": 9,
+          "temporary": 449
+        },
+        {
+          "source": [
+            1,
+            5
+          ],
+          "emitted_instruction": 11,
+          "temporary": 453
+        },
+        {
+          "source": [
+            1,
+            6
+          ],
+          "emitted_instruction": 13,
+          "temporary": 457
+        },
+        {
+          "source": [
+            1,
+            7
+          ],
+          "emitted_instruction": 15,
+          "temporary": 461
+        },
+        {
+          "source": [
+            1,
+            8
+          ],
+          "emitted_instruction": 17,
+          "temporary": 465
+        },
+        {
+          "source": [
+            1,
+            9
+          ],
+          "emitted_instruction": 19,
+          "temporary": 469
+        },
+        {
+          "source": [
+            2,
+            0
+          ],
+          "emitted_instruction": 21,
+          "temporary": 473
+        },
+        {
+          "source": [
+            2,
+            1
+          ],
+          "emitted_instruction": 23,
+          "temporary": 477
+        },
+        {
+          "source": [
+            2,
+            2
+          ],
+          "emitted_instruction": 25,
+          "temporary": 481
+        }
+      ],
+      "comparison_in_vector_table": false,
+      "comparison_in_scalar_table": false,
+      "source": "CMP64rr",
+      "part": 0,
+      "first_lane": 0,
+      "defining_recipe": false,
+      "selected_plan_block": "vector.ph",
+      "mapped_machine_block": 8,
+      "mapped_machine_instructions": [
+        "PUSH64r",
+        "PUSH64r",
+        "MOV32ri",
+        "MOV32rr",
+        "MOV32ri",
+        "DIV32r",
+        "MOV32rr",
+        "POP64r",
+        "POP64r",
+        "MOV32rr",
+        "SUB32rr",
+        "IMUL32rri",
+        "MOV32ri",
+        "MOV32rr"
+      ]
+    },
+    {
+      "header_loads": 10,
+      "branch_condition": 5,
+      "caller_taken_exit": false,
+      "vector_entries": 13,
+      "scalar_entries": 3,
+      "cached_loads": [
+        {
+          "source": [
+            1,
+            0
+          ],
+          "emitted_instruction": 1,
+          "temporary": 433
+        },
+        {
+          "source": [
+            1,
+            1
+          ],
+          "emitted_instruction": 3,
+          "temporary": 437
+        },
+        {
+          "source": [
+            1,
+            2
+          ],
+          "emitted_instruction": 5,
+          "temporary": 441
+        },
+        {
+          "source": [
+            1,
+            3
+          ],
+          "emitted_instruction": 7,
+          "temporary": 445
+        },
+        {
+          "source": [
+            1,
+            4
+          ],
+          "emitted_instruction": 9,
+          "temporary": 449
+        },
+        {
+          "source": [
+            1,
+            5
+          ],
+          "emitted_instruction": 11,
+          "temporary": 453
+        },
+        {
+          "source": [
+            1,
+            6
+          ],
+          "emitted_instruction": 13,
+          "temporary": 457
+        },
+        {
+          "source": [
+            1,
+            7
+          ],
+          "emitted_instruction": 15,
+          "temporary": 461
+        },
+        {
+          "source": [
+            1,
+            8
+          ],
+          "emitted_instruction": 17,
+          "temporary": 465
+        },
+        {
+          "source": [
+            1,
+            9
+          ],
+          "emitted_instruction": 19,
+          "temporary": 469
+        },
+        {
+          "source": [
+            2,
+            0
+          ],
+          "emitted_instruction": 21,
+          "temporary": 473
+        },
+        {
+          "source": [
+            2,
+            1
+          ],
+          "emitted_instruction": 23,
+          "temporary": 477
+        },
+        {
+          "source": [
+            2,
+            2
+          ],
+          "emitted_instruction": 25,
+          "temporary": 481
+        }
+      ],
+      "comparison_in_vector_table": false,
+      "comparison_in_scalar_table": false,
+      "source": "CMP64rr",
+      "part": 0,
+      "first_lane": 0,
+      "defining_recipe": false,
+      "selected_plan_block": "vector.ph",
+      "mapped_machine_block": 8,
+      "mapped_machine_instructions": [
+        "PUSH64r",
+        "PUSH64r",
+        "MOV32ri",
+        "MOV32rr",
+        "MOV32ri",
+        "DIV32r",
+        "MOV32rr",
+        "POP64r",
+        "POP64r",
+        "MOV32rr",
+        "SUB32rr",
+        "IMUL32rri",
+        "MOV32ri",
+        "MOV32rr"
+      ]
+    },
+    {
+      "header_loads": 10,
+      "branch_condition": 5,
+      "caller_taken_exit": true,
+      "vector_entries": 13,
+      "scalar_entries": 3,
+      "cached_loads": [
+        {
+          "source": [
+            1,
+            0
+          ],
+          "emitted_instruction": 1,
+          "temporary": 433
+        },
+        {
+          "source": [
+            1,
+            1
+          ],
+          "emitted_instruction": 3,
+          "temporary": 437
+        },
+        {
+          "source": [
+            1,
+            2
+          ],
+          "emitted_instruction": 5,
+          "temporary": 441
+        },
+        {
+          "source": [
+            1,
+            3
+          ],
+          "emitted_instruction": 7,
+          "temporary": 445
+        },
+        {
+          "source": [
+            1,
+            4
+          ],
+          "emitted_instruction": 9,
+          "temporary": 449
+        },
+        {
+          "source": [
+            1,
+            5
+          ],
+          "emitted_instruction": 11,
+          "temporary": 453
+        },
+        {
+          "source": [
+            1,
+            6
+          ],
+          "emitted_instruction": 13,
+          "temporary": 457
+        },
+        {
+          "source": [
+            1,
+            7
+          ],
+          "emitted_instruction": 15,
+          "temporary": 461
+        },
+        {
+          "source": [
+            1,
+            8
+          ],
+          "emitted_instruction": 17,
+          "temporary": 465
+        },
+        {
+          "source": [
+            1,
+            9
+          ],
+          "emitted_instruction": 19,
+          "temporary": 469
+        },
+        {
+          "source": [
+            2,
+            0
+          ],
+          "emitted_instruction": 21,
+          "temporary": 473
+        },
+        {
+          "source": [
+            2,
+            1
+          ],
+          "emitted_instruction": 23,
+          "temporary": 477
+        },
+        {
+          "source": [
+            2,
+            2
+          ],
+          "emitted_instruction": 25,
+          "temporary": 481
+        }
+      ],
+      "comparison_in_vector_table": false,
+      "comparison_in_scalar_table": false,
+      "source": "CMP64rr",
+      "part": 0,
+      "first_lane": 0,
+      "defining_recipe": false,
+      "selected_plan_block": "vector.ph",
+      "mapped_machine_block": 8,
+      "mapped_machine_instructions": [
+        "PUSH64r",
+        "PUSH64r",
+        "MOV32ri",
+        "MOV32rr",
+        "MOV32ri",
+        "DIV32r",
+        "MOV32rr",
+        "POP64r",
+        "POP64r",
+        "MOV32rr",
+        "SUB32rr",
+        "IMUL32rri",
+        "MOV32ri",
+        "MOV32rr"
+      ]
+    }
+  ]
+}
