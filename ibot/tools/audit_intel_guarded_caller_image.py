@@ -192,14 +192,21 @@ def run_image(dispatch, writer, encode, describe, case):
         for b in dispatch.boundaries[LATE][f].blocks
         for old, new in zip(placed[b.label].code, b.code)
         if new.opcode in ("JMP_1", "JCC_1") and new.opcode == old.opcode)
-    portable = emit_guarded_call_image({f: final[f]}, [f], {}, encode,
-                                       block_symbols={f: {b.label: b.label for b in final[f].blocks}},
+    source, extents, order = source_section(vm, encode)
+    results = write_caller_image(vm, writer, encode, final[f], source, extents)
+    return source, order, *results, stats
+
+
+def write_caller_image(vm, writer, encode, caller, source, extents):
+    """Compare a complete translated caller with Intel's local, original and static image records."""
+    f = vm.owners[0]
+    portable = emit_guarded_call_image({f: caller}, [f], {}, encode,
+                                       block_symbols={f: {b.label: b.label for b in caller.blocks}},
                                        source_rvas=SYMBOL_RVAS, original_address_tag=ADDRESS_TAG)
     native = writer.write_blocks(vm, vm.writer_blocks(), SYMBOL_RVAS)
-    assert native.code == portable.image.unrelocated, (case, native.code.hex(), portable.image.unrelocated.hex())
-    assert native.fixups == portable.image.relocations, (case, native.fixups, portable.image.relocations)
-    assert native.original_fixups == portable.original_relocations, (case, native.original_fixups, portable.original_relocations)
-    source, extents, order = source_section(vm, encode)
+    assert native.code == portable.image.unrelocated, (native.code.hex(), portable.image.unrelocated.hex())
+    assert native.fixups == portable.image.relocations, (native.fixups, portable.image.relocations)
+    assert native.original_fixups == portable.original_relocations, (native.original_fixups, portable.original_relocations)
     pe, _, raw, overlay = source_image(source, 1, 0x1000, 0x1000)
     struct.pack_into("<I", pe, NT + 0x28, MODULE_RVA)
     struct.pack_into("<I", pe, NT + 0x50, STATIC_RVA)
@@ -209,7 +216,20 @@ def run_image(dispatch, writer, encode, describe, case):
     expected_static = bytearray(portable.image.code)
     assert apply_runtime_relocations(expected_static, (), portable.original_relocations, 0, rva, static=True)
     assert rva == STATIC_RVA and static == expected_static
-    return source, order, native, portable, static, pe_hash, stats
+    return native, portable, static, pe_hash
+
+
+def runtime_copies(writer, native, portable, base):
+    """Relocate Intel and portable output at both independently executed placements."""
+    linked = []
+    for offset in (0x2000, 0x3000):
+        destination = base + MODULE_RVA + offset
+        ok, actual = writer.relocator.apply(native.fixups, native.original_fixups, base, destination, body=native.code)
+        expected = bytearray(portable.image.code)
+        assert apply_runtime_relocations(expected, (), portable.original_relocations, base, destination)
+        assert ok and actual == expected
+        linked.append(bytes(expected) if offset == 0x3000 else actual)
+    return linked
 
 
 def expected_paths(dispatch):
@@ -294,7 +314,7 @@ class HostRuns:
         self.rows = []
         self.calls = 0
 
-    def add(self, index, source, native, portable, static, order):
+    def add(self, index, source, native, portable, static, order, *, branching=False, backedge=False, nested=False):
         start = HOST_SECTION + HOST_STRIDE * index
         payloads = [(0, source), (0x2000, native), (0x3000, portable)]
         if static is not None:
@@ -303,7 +323,9 @@ class HostRuns:
             path = self.directory / f"payload-{index}-{offset}.bin"
             path.write_bytes(code)
             self.lines.extend((f".org {index * HOST_STRIDE + offset}", f'.incbin "{path}"'))
-        self.rows.append("{" + f"{start}ULL, " + "{" + ",".join(map(str, order)) + "}, " + str(int(static is not None)) + "}")
+        modes = (static is not None, branching, backedge, nested)
+        self.rows.append("{" + f"{start}ULL, " + "{" + ",".join(map(str, order)) + "}, " +
+                         ",".join(str(int(flag)) for flag in modes) + "}")
         self.calls += 64 * 4 * len(payloads)
 
     def run(self):
@@ -317,7 +339,7 @@ class HostRuns:
 #include <stdint.h>
 #include <stdio.h>
 extern uint64_t invoke(uintptr_t, uintptr_t *, uint64_t);
-struct test_case { uintptr_t image; unsigned order[3]; unsigned has_static; };
+struct test_case { uintptr_t image; unsigned order[3]; unsigned has_static, branching, backedge, nested; };
 static const struct test_case cases[] = { CASES };
 static const uint64_t seeds[] = { 0, 1, UINT64_C(0xef80faceff335577), UINT64_MAX };
 int main(void) {
@@ -331,7 +353,17 @@ int main(void) {
             table[3] = c->image + 0x680;
             for (unsigned s = 0; s < 4; ++s) {
                 uint64_t want = seeds[s];
-                for (unsigned j = 0; j < 3; ++j) want = 5 * want + indices[c->order[j]] + 1;
+                for (unsigned j = 0; j < 3; ++j) {
+                    unsigned target = indices[c->order[j]];
+                    if (target == 0 && c->branching) {
+                        unsigned high = want & 1;
+                        want = 5 * want + (high ? 5 : 1);
+                        if (high && c->nested) want = 5 * want + 2;
+                        if (high && c->backedge) want = 5 * want + 1;
+                    } else {
+                        want = 5 * want + target + 1;
+                    }
+                }
                 const unsigned offsets[] = {0, 0x2000, 0x3000, 0x1000};
                 for (unsigned v = 0; v < 3 + c->has_static; ++v) {
                     if (invoke(c->image + offsets[v], table, seeds[s]) != want) {
@@ -382,14 +414,7 @@ def audit(dll):
         for i, case in enumerate(cases()):
             source, order, native, portable, static, pe_hash, stats = run_image(dispatch, writer, encode, describe, case)
             base = HOST_SECTION + i * HOST_STRIDE - MODULE_RVA
-            linked = []
-            for offset in (0x2000, 0x3000):
-                destination = base + MODULE_RVA + offset
-                ok, actual = writer.relocator.apply(native.fixups, native.original_fixups, base, destination, body=native.code)
-                expected = bytearray(portable.image.code)
-                assert apply_runtime_relocations(expected, (), portable.original_relocations, base, destination)
-                assert ok and actual == expected
-                linked.append(bytes(expected) if offset == 0x3000 else actual)
+            linked = runtime_copies(writer, native, portable, base)
             absolute = sum(row[0] == 0 for row in native.original_fixups)
             hot = expected_paths(dispatch)
             route_counts, witness = trace_calls(source, linked[0], base, MODULE_RVA + 0x2000, order, hot, encode)

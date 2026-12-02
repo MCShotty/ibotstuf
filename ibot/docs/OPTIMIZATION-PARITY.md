@@ -11436,6 +11436,36 @@ and disabled-pass controls. Tail calls and dynamic jump tables still
 need a composed comparison.
 [Decoded clone](../reference/inline_cfg.py) · [Module inliner](../reference/inline_module.py) · [Original-DLL comparison](../tools/audit_intel_promoted_multiblock_inlining.py) · [Measured profiles and CFG controls](../evidence/intel-1.0.10072.1125/promoted-multiblock-inlining.json)
 
+## Reconstruction 556 · Executing branching inline copies in the emitted PE
+
+One invocation exercised an entry backedge and a nested helper after Intel
+copied them into the caller. Starting with zero, the first inlined call
+took the even arm and returned one. The next inlined call took the odd
+arm, computed ten, ran the copied helper to get 52, and followed the
+backedge. The even arm then produced 261. The third call fell back
+through the original function pointer and returned 1,307. The recorded
+instruction trace locates both bit tests and the nested arithmetic inside
+the translated caller. Separate traces visit the same source helpers
+through surviving direct calls and indirect fallbacks.
+
+Across 34 synthetic images, the reconstructed caller matched Intel’s
+unrelocated code, all 546 local and 182 original-image relocation
+records, all 34 static PE sections and 68 runtime bindings. There were
+84 multiblock substitutions in the emitted callers. Instruction tracing
+followed 4,352 runtime invocations and 2,176 static invocations. The runtime
+cases hit both sides of the copied bit test, including 1,407 odd and
+1,680 even evaluations. The paths include a shared return, two separate
+returns, a disconnected component and a nested call on a backedge.
+
+Linux x86-64 hardware executed 30,464 entries across the unmodified
+source, Intel’s relocated caller, the reconstructed caller and the
+position-independent static sections. Each caller was tested with all
+64 three-pointer combinations and four initial values. Each return
+matched an independent arithmetic calculation. The emitted section
+contains one translated caller. Its surviving calls still refer to
+original targets in this comparison.
+[Assembler input, machine traces and hardware replay](../tools/audit_intel_multiblock_caller_image.py) · [PE bytes, counts and nested return witness](../evidence/intel-1.0.10072.1125/multiblock-caller-image.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -11463,10 +11493,11 @@ need a composed comparison.
    both block-order solvers and branch repair. Checkpoint 554 takes a
    three-call caller through final emission and executes both output
    routes. Checkpoint 555 extends the composed inliner to branching
-   callees and verifies the caller and callee profiles. Execute those
-   paths in the emitted image, bind calls to other translated functions
-   in the same guarded module, then compare
-   the composed image with a captured original run identified by its hash.
+   callees and verifies the caller and callee profiles. Checkpoint 556
+   executes those paths in the emitted PE and at two runtime placements.
+   Bind calls to other translated functions in the same guarded module,
+   then compare the composed image with a captured original run identified
+   by its hash.
 2. **Trace automatic vectorizer admission.** Checkpoints 497–498 trace
    the generated counter from module construction to the nested count
    decision. Checkpoint 506 follows both nested outcomes through final
