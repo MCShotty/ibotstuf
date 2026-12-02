@@ -10524,6 +10524,33 @@ and reached the newly placed case or default block. The relocation
 state of a production translation with an absolute table is still open.
 [Repaired guard bytes, case addresses, relocation rows and output-driver results](../evidence/intel-1.0.10072.1125/profiled-switch-output.json)
 
+## Reconstruction 522 · Conditional branch repair at fragment boundaries
+
+After block placement, Intel can reverse an ordinary x86 conditional
+branch for two reasons. When the original taken block is next in the
+same fragment, it becomes the fallthrough. When neither successor is
+next and only the original fallthrough belongs to the source fragment,
+Intel reverses the condition to branch to that local successor and adds
+an unconditional jump to the other fragment. A successor at the start
+of the next fragment still needs an explicit transfer.
+
+The conditional instruction keeps its original short or near form and
+its source location. A required trailing jump starts as a short jump.
+Later branch relaxation can widen it. Sample and misprediction counts
+stay with their destinations when the successor order swaps, including
+zero and the all-ones unknown count.
+
+The portable repair matched Intel's worker in **3,120 cases** across all
+16 conditions and 15 layouts. These included 240 branches with an old
+target symbol after a CFG change. A second pass produced the same
+instruction rows and edge profiles in every case. Running Intel's
+encoded branches in x64 emulation for all 32 combinations of the five
+condition flags selected the expected successor in **15,360 executions**.
+The same portable rule also matched the repaired guard and both profile
+edges in all 24 measured layouts of the compiled switch from checkpoint
+521. This covers ordinary reversible branches with two distinct successors.
+[Portable branch repair](../reference/branch_repair.py) · [Original worker results and encoded branches](../evidence/intel-1.0.10072.1125/fragment-branch-repair.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -10531,7 +10558,9 @@ state of a production translation with an absolute table is still open.
    inlined waits, selected alignment and both output routes for an
    acyclic promoted caller. Checkpoints 504–505 trace a surviving
    indirect fallback inside a hot loop through admission, scalar
-   recovery and both final writers. Compare the composed image with
+   recovery and both final writers. Checkpoint 522 reproduces conditional
+   branch repair within a fragment and across fragment boundaries.
+   Compare the composed image with
    a captured original run identified by its hash.
 2. **Trace automatic vectorizer admission.** Checkpoints 497–498 trace
    the generated counter from module construction to the nested count

@@ -12,6 +12,8 @@ import pefile
 from unicorn import Uc, UC_ARCH_X86, UC_HOOK_CODE, UC_HOOK_MEM_READ, UC_MODE_64, UC_PROT_EXEC, UC_PROT_READ, UC_PROT_WRITE
 from unicorn import x86_const as x86
 
+from ibot.reference.branch_repair import repair_conditional
+from ibot.reference.control_flow import Edge, EdgeKind
 from .audit_intel_absolute_table_output import resolve_absolute_table
 from .audit_intel_compiled_absolute_switch import CompiledAbsoluteSwitch, WALK_SP, build
 from .audit_intel_compiled_switch_output import bound_cases
@@ -219,6 +221,17 @@ def audit(dll):
                 assert next_block in (s.default, s.dispatch)
                 mnemonic, target = ("jbe", s.dispatch) if next_block == s.default else ("ja", s.default)
                 assert emitted["branches"] == [dict(offset=s.guard, mnemonic=mnemonic, target=emitted["placed"][target])]
+                guard = s.blocks[0][-1]
+                branch = repair_conditional(
+                    guard.operands[1][1], Edge(s.default, EdgeKind.TAKEN, arcs[0, s.default], 0),
+                    Edge(s.dispatch, EdgeKind.FALLTHROUGH, arcs[0, s.dispatch], 0),
+                    source=0, next_block=next_block, fragments=dict.fromkeys(offsets, 0),
+                )
+                _, repaired_rows, repaired_edges, _ = graph[0]
+                assert branch.jump_target is None and repaired_rows[-1].operands == (
+                    (SYMBOL, offsets.index(branch.taken.target)), (IMMEDIATE, branch.condition))
+                assert repaired_edges == tuple((offsets.index(edge.target), edge.samples, edge.misses)
+                                               for edge in (branch.taken, branch.fallthrough))
                 leading = emitted["code"].ljust(prefix, b"\0")
                 writer.invoke(INIT_RELOCATION_STATE)
                 assert writer.get(RELOCATION_FLAG, "2B") == (0, 0)
