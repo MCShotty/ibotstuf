@@ -12268,6 +12268,34 @@ supplied to an admitted function. A production profile for this function and
 its final linked layout remain unverified.
 [Native callback and scope writer replay](../tools/audit_intel_packaged_profiled_scopes.py) · [Full graph, counts and selected orders](../evidence/intel-1.0.10072.1125/packaged-profiled-scopes.json)
 
+## Reconstruction 586 · Reordering Intel’s numerical scoring routine from measured calls
+
+The packaged ExtTSP solver called its distance-scoring routine 756 times
+while computing the five layouts in checkpoint 585. Instruction tracing
+recorded the input registers, returned double and block transitions on every
+call. The solver supplied 235 distinct argument combinations. Every call
+visited the same seven of the routine's 11 blocks.
+
+Given those measured counts, Intel's default block-ordering pass put all
+seven blocks consecutively. Its branch-repair pass removed two unconditional
+jumps from that path. Replaying the 756 calls counted 1,512 unconditional
+jumps in the original code and zero in the reordered code. The entire
+function occupied 146 bytes in both layouts, including its cold arithmetic
+and return paths.
+
+The routine reads the double constant 1.0 through a RIP-relative address.
+The portable writer now binds this operand for six scalar integer and
+floating-point load forms. It matched Intel's fixup bytes with the literal
+on either side of the instruction for all six. For the complete function,
+the six local branches and the relocated load produced the same bytes as
+Intel's encoder and branch writer at both tested placements.
+
+On x86-64 hardware, the packaged and reconstructed functions returned
+identical double-precision bits for all 756 recorded calls and 280 additional
+cases, including out-of-range distances and unsigned values above
+`INT64_MAX`. The hardware runner used the Windows x64 calling convention.
+[Portable image writer](../reference/direct_call_image.py) · [Trace, native fixup and hardware comparison](../tools/audit_intel_profiled_distance_score.py) · [Measured counts and output hashes](../evidence/intel-1.0.10072.1125/profiled-distance-score.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -12399,6 +12427,8 @@ its final linked layout remain unverified.
    profiled section from raw compiler-produced functions and PE data.
    Checkpoint 578 supplies the original CFG edge order, corrects three
    cold layouts and verifies the default solver cutoff on compiled switches.
+   Checkpoint 586 follows measured numerical calls through default ordering,
+   branch repair, RIP-relative scalar loads and hardware execution.
    Checkpoint 579 discovers the switch extent and its case table directly
    from a sampled PE using the original exception-index behavior.
    Checkpoint 561 joins local and original

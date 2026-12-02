@@ -22,6 +22,9 @@ class GuardedCallImage(NamedTuple):
     original_relocations: tuple[tuple[int, ...], ...]
 
 
+_SCALAR_MEMORY_LOADS = frozenset(("MOV8rm", "MOV16rm", "MOV32rm", "MOV64rm", "MOVSSrm", "MOVSDrm"))
+
+
 class _Branch(NamedTuple):
     target: int
     condition: int | None
@@ -86,8 +89,12 @@ def _block_bodies(function, symbols, block_symbols, encode_fixed, source_rvas, a
             referenced = [i for i, (kind, value) in enumerate(operands) if kind == SYMBOL and value in source_rvas]
             if referenced:
                 index = original_guard_operand(row, address_tag)
+                if (row.opcode in _SCALAR_MEMORY_LOADS and len(operands) == 6
+                        and operands[1:4] == ((REGISTER, RIP), (IMMEDIATE, 1), (REGISTER, 0))
+                        and operands[4][0] == SYMBOL):
+                    index = 4
                 if referenced != [index]:
-                    raise ValueError("Expected an original-address load or RIP-relative guard reference")
+                    raise ValueError("Expected an original-address load or RIP-relative memory reference")
                 source = source_rvas[operands[index][1]]
                 zero = row._replace(operands=(*operands[:index], (IMMEDIATE, 0), *operands[index + 1:]))
                 data = encode_fixed(zero)
@@ -150,8 +157,8 @@ def emit_guarded_call_image(
 
     A secondary public symbol names its owned block through secondary_entries.
     Other local function symbols resolve to the primary entry. An external direct
-    call or guard load can name a symbol in source_rvas. The original addresses
-    become concrete when the consumer supplies both image bases.
+    call, guard load or scalar RIP-relative load can name a symbol in source_rvas.
+    The original addresses become concrete when the consumer supplies both image bases.
     """
     if len(order) != len(functions) or set(order) != set(functions):
         raise ValueError("The emission order must contain each function once")

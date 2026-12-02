@@ -19,6 +19,25 @@ def encode_fixed(row):
 
 
 class DirectCallImageTest(unittest.TestCase):
+    def test_scalar_rip_load_relocation_names_the_original_literal(self):
+        operands = ((1, 135), (1, 58), (2, 1), (1, 0), (5, 91), (1, 0))
+        load = Instruction("MOVSDrm", 0, 12, operands)
+        ret = Instruction("RET64", 0, 20, ())
+
+        def encode(row):
+            if row == ret:
+                return b"\xc3"
+            self.assertEqual(row.operands[4], (2, 0))
+            return bytes.fromhex("f20f100500000000")
+
+        def build(row):
+            fn = DecodedFunction(2, (DecodedBlock(2, (row, ret), 7),), (2,), 7)
+            return emit_guarded_call_image({1: fn}, (1,), {}, encode, source_rvas={91: 0x4140}, original_address_tag=None)
+
+        self.assertEqual(build(load).original_relocations, ((1, 0, 1, 0x4140, 0, 4, 4),))
+        with self.assertRaisesRegex(ValueError, "original-address load"):
+            build(load._replace(operands=(operands[0], (1, 51), *operands[2:])))
+
     def test_presence_of_original_address_tag_controls_absolute_guard_fixup(self):
         tag = 0x74
         load = Instruction("MOV64ri", 0, 29, ((1, 0x79), (5, 17), (6, 0)))

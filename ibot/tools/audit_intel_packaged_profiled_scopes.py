@@ -88,8 +88,7 @@ class PackagedCFG(EntryCFGProbe):
                      for node, part in zip(graph, partition, strict=True))
 
 
-def read_source(image, record, tool, opcodes):
-    begin, end, *_, scopes = record
+def read_source(image, begin, end, boundary_rvas, tool, opcodes):
     origin = image.OPTIONAL_HEADER.ImageBase + begin
     raw = image.get_data(begin, end - begin)
     rows = decode_source(tool, raw, origin)
@@ -97,7 +96,7 @@ def read_source(image, record, tool, opcodes):
     native.load(raw)
     md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
     md.detail = True
-    heads = {0, *(x - begin for scope in scopes for x in (scope.begin, scope.end, scope.landing) if x)}
+    heads = {0, *(rva - begin for rva in boundary_rvas)}
     canonical_changes = []
     for row, asm in zip(rows, md.disasm(raw, origin), strict=True):
         offset = row.address - origin
@@ -240,8 +239,9 @@ def audit(dll):
     base = image.OPTIONAL_HEADER.ImageBase
     record = next(r for r in records(image) if r[0] == FUNCTION_RVA)
     layout, writer = PackagedLayout(image), SEHImageProbe(image)
+    boundaries = {x for s in record[-1] for x in (s.begin, s.end, s.landing) if x}
     with TemporaryDirectory() as temp:
-        blocks, source = read_source(image, record, build_encoder(Path(temp)), layout.opcodes)
+        blocks, source = read_source(image, record[0], record[1], boundaries, build_encoder(Path(temp)), layout.opcodes)
     heads = tuple(block.offset for block in blocks)
     source.update(block_offsets=heads, source_rows=record[-1],
                   block_sizes=[sum(len(r.encoded) for r in b.rows) for b in blocks],
