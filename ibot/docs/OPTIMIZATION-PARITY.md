@@ -6596,9 +6596,9 @@ the pass return values and verifies their ordering and cleanup.
 | `0x17705a` | Data reordering | Off | Section selection, packing and relocation updates. [Driver](../evidence/intel-1.0.10072.1125/reorder-data-driver.json) |
 | `0x177117` | De-vectorization | Off | Scheduled pass through loop and graph edits on supplied analysis inputs. [Pass](../evidence/intel-1.0.10072.1125/devector-pass.json) |
 | `0x177194` | Re-vectorization | Off | Scheduled changes and counters on supplied analysis inputs. [Pass](../evidence/intel-1.0.10072.1125/revector-pass.json) |
-| `0x17720d` | TPAUSE | On | Scheduled first-wait replacement in each block and instruction encoding. [Pass](../evidence/intel-1.0.10072.1125/tpause.json) |
+| `0x17720d` | TPAUSE | On | First-wait replacement in each block, instruction encoding and its effect on the following Aligner. [Pass](../evidence/intel-1.0.10072.1125/tpause.json) · [Wait and alignment](../evidence/intel-1.0.10072.1125/wait-alignment-pipeline.json) |
 | `0x177286` | Static fence replacement | Off | Function selection by count and first-fence replacement. [Serialize](../evidence/intel-1.0.10072.1125/serialize-pass.json) |
-| `0x17731e` | Aligner | On | Profile-driven alignment selection, placement and padding bytes. [Selection](../evidence/intel-1.0.10072.1125/block-alignment-selection.json) · [Writers](../evidence/intel-1.0.10072.1125/alignment-pipeline.json) · [Branch integration](../evidence/intel-1.0.10072.1125/aligned-branch-layout.json) |
+| `0x17731e` | Aligner | On | Profile-driven alignment selection, placement and padding bytes. [Selection](../evidence/intel-1.0.10072.1125/block-alignment-selection.json) · [Writers](../evidence/intel-1.0.10072.1125/alignment-pipeline.json) · [Branch integration](../evidence/intel-1.0.10072.1125/aligned-branch-layout.json) · [After wait replacement](../evidence/intel-1.0.10072.1125/wait-alignment-pipeline.json) |
 
 ## Reconstruction 342 · Profile-driven block alignment
 
@@ -9838,10 +9838,41 @@ The portable implementation matched 1,322 preceding allocations and
 recorded register streams and the counter and bound from every run.
 [Module allocator](../reference/vector_registers.py) · [Native construction, instruction operands and count results](../evidence/intel-1.0.10072.1125/vectorizer-temporary-allocation.json)
 
+## Reconstruction 499 · Wait replacement changes the next pass's padding budget
+
+The last two passes enabled by default share a function's instruction
+list. Intel's wait worker replaces the first `TPAUSE` in each block
+with `PAUSE`. The Aligner then measures the rewritten block. A shorter
+instruction can therefore change both the block's size and its address.
+
+In one profiled function, four `MOV` instructions occupied the first
+12 bytes. The hot block had 1,100 executions against 100 function
+entries and contained one four-byte `TPAUSE ECX`. With alignment alone,
+the Aligner allowed four bytes of padding, the writer placed the block
+at offset 16, and the function occupied 21 bytes. With both defaults,
+`PAUSE` occupied two bytes. The Aligner still requested a 16-byte
+boundary, but its two-byte budget could no longer cover the four-byte
+gap. The writer placed the block at offset 12 and the function occupied
+15 bytes. With two consecutive waits, Intel replaced only the first.
+The resulting six-byte block could still pay for the gap and began at
+offset 16. Its function shrank from 25 to 23 bytes.
+
+Across 48 combinations of block contents, prefix length, execution
+count and profile quality, the replay exercised all four combinations
+of the two pass settings. With alignment enabled, turning on wait
+replacement changed the padding budget in nine cases and the emitted
+block address in two. The portable rewrite, alignment and placement rules matched
+the original on all 192 runs. The replay used Intel's dispatcher gates,
+both native workers on the same function, and its fragment writer.
+The harness supplied the other 11 pass results and delivered the
+function to the two workers.
+[Pass settings, per-block decisions and emitted fragments](../evidence/intel-1.0.10072.1125/wait-alignment-pipeline.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
-   application callbacks are established. Carry the admitted functions
+   application callbacks are established. Checkpoint 499 connects its
+   last two passes on one profiled function. Carry the admitted functions
    and their profiles through the remaining boundaries between inlining,
    register and memory transformations, layout and emission. Compare the
    resulting image with a captured original run identified by its hash.

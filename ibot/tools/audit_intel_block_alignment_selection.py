@@ -87,6 +87,8 @@ def observe(path, image):
 
 
 class BlockAlignmentSelectionProbe(IndexVectorProbe):
+    instruction_forms = INSTRUCTIONS
+
     def __init__(self, image):
         super().__init__(image)
         initialize_encoder(self, image)
@@ -99,7 +101,7 @@ class BlockAlignmentSelectionProbe(IndexVectorProbe):
         self.put(CONTEXT + 0x3E8, "Q", BUILDER)
         self.put(FUNCTION + 0xA0, "Q", CONTEXT)
         opcodes = {self.opcode_name(i): i for i in range(OPCODE_COUNT)}
-        self.opcodes = {token: opcodes[name] for token, (name, _, _) in INSTRUCTIONS.items()}
+        self.opcodes = {token: opcodes[name] for token, (name, _, _) in self.instruction_forms.items()}
 
     def prepare_function(self, rows, count, quality, has_cfg):
         self.heap_cursor, self.allocations = self.heap_base, {}
@@ -120,7 +122,7 @@ class BlockAlignmentSelectionProbe(IndexVectorProbe):
             self.put(block + 0x70, "Q", block + 0xF0)
             self.put(block + 0x90, "2IQ", *INITIAL_ALIGNMENT, count)
             for i, token in enumerate(code):
-                operands = INSTRUCTIONS[token][1]
+                operands = self.instruction_forms[token][1]
                 storage = self.reserve(16 * len(operands)) if operands else 0
                 self.put_instruction(data + 32 * i, storage, self.opcodes[token], 0, 0, operands)
             if index and edge is not None:
