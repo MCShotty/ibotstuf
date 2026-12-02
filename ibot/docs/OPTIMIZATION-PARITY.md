@@ -12334,10 +12334,36 @@ All 60 short jumps and 34 near jumps matched the portable instruction bytes,
 destination address and relocation row. For the other six, the short
 jump’s target preceded the section relocation base. The audit observed
 entry to Intel’s own address-range diagnostic and stopped there. The
-reference reports that placement condition. These are writer fixtures. The
-packaged caller and child have yet to be compared together in a complete
-linked translation.
+reference reports that placement condition. These are writer fixtures.
+Checkpoint 588 follows the packaged caller and child through linked emission.
 [Section writer](../reference/direct_call_image.py) · [Packaged caller trace and native writer replay](../tools/audit_intel_profiled_tail_layout.py) · [Workloads, branch encodings and relocation records](../evidence/intel-1.0.10072.1125/profiled-tail-layout.json)
+
+## Reconstruction 588 · Executing the linked scoring pair in its measured layouts
+
+Both complete scoring functions now pass through Intel’s branch repair,
+section placement and relocation writer together. The portable section
+matched the native writer before relocation and matched its resolved
+instruction bytes at the tested placements. All four layouts had 11
+control-flow relocations and nine references to scoring data.
+
+| Function order supplied to the writer | Section size in either measured caller layout | Tail jumps to the child |
+| --- | ---: | --- |
+| Caller, then distance scorer | 322 bytes | Both short. The final two-byte jump reaches the next instruction, the child entry. |
+| Distance scorer, then caller | 328 bytes | Both five-byte jumps reach the earlier child entry. |
+
+On x86-64 hardware, the packaged pair and all four reconstructed layouts
+returned identical double-precision bits for the 2,094 recorded input
+tuples and 324 boundary cases. A second run gave all six direction and
+branch weights distinct values and changed both distance limits. This
+changed the expected result on every recorded input. All five versions
+again agreed on every result, including 324 cases around the new limits.
+The two runs made 24,180 hardware evaluations.
+
+The harness used the Windows x64 calling convention and read-only copies
+of the eight scoring options and the literal 1.0. Intel’s default block
+pass supplied the two caller orders and the child’s order. The function
+order was supplied to the writer to exercise transfers in both directions.
+[Paired native and portable writers](../tools/audit_intel_linked_scoring_pair.py) · [Hardware runner](../tools/check_linked_scoring_pair.c) · [Section hashes, tail instructions and hardware results](../evidence/intel-1.0.10072.1125/linked-scoring-pair.json)
 
 ## Rebuild order
 
@@ -12474,7 +12500,9 @@ linked translation.
    branch repair, RIP-relative scalar loads and hardware execution.
    Checkpoint 587 follows the caller through measured ordering and verifies
    inter-function tail-jump widths and relocations in the section writer.
-   Compare the complete relocated caller and child on the measured calls.
+   Checkpoint 588 executes the complete relocated pair in both physical
+   orders. Verify which order the function-order pass selects when it
+   encounters these tail calls in a profiled call graph.
    Checkpoint 579 discovers the switch extent and its case table directly
    from a sampled PE using the original exception-index behavior.
    Checkpoint 561 joins local and original
