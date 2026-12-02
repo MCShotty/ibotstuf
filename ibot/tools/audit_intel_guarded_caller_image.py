@@ -124,6 +124,8 @@ def gas(row):
         return "call *" + mem(ops)
     if row.opcode == "CMP64rm":
         return f"cmpq {mem(ops[1:])},{GPRS[ops[0][1]]}"
+    if row.opcode == "BT64ri8":
+        return f"btq ${ops[1][1]},{GPRS[ops[0][1]]}"
     if row.opcode == "MOV64ri" and ops[1][0] == IMMEDIATE:
         return f"movabsq ${ops[1][1]},{GPRS[ops[0][1]]}"
     assert row.opcode == "LEA64r", row

@@ -19,9 +19,8 @@ class DecodedBlockLayoutTest(unittest.TestCase):
                   DecodedBlock(30, (ret,), 4), DecodedBlock(40, (ret,), 6))
         original = DecodedFunction(10, blocks, (10, 20, 30, 40), 10)
         normalized = normalize_decoded_function(original)
-        instruction, other = normalized.blocks[0].code
+        instruction, = normalized.blocks[0].code
         self.assertEqual(instruction, branch._replace(operands=((5, 40), *branch.operands[1:])))
-        self.assertEqual(other, jump)
         self.assertEqual(normalized.blocks[0].successors, (replace(edges[0], target=40), edges[1]))
         self.assertEqual(normalized.layout, (10, 30, 40))
 

@@ -85,6 +85,7 @@ class Normalization:
     graph: Graph
     forwarded: tuple[ForwardedBlock, ...]
     pruned_dangling: tuple[Block, ...] = ()
+    redirected_edges: int = 0
 
 
 def remove_nops(graph: Graph) -> Graph:
@@ -127,7 +128,7 @@ def repair_duplicate_branches(graph: Graph) -> Graph:
 
 
 def normalize(graph: Graph) -> Normalization:
-    """Forward empty blocks in physical order, then repair duplicate branches."""
+    """Forward empty blocks in the supplied block order, then repair duplicate branches."""
     anchors = graph.anchors | {graph.entry}
     anchors |= {
         edge.target
@@ -147,6 +148,7 @@ def normalize(graph: Graph) -> Normalization:
             incoming[edge.target].append((block.label, index))
 
     removed = {}
+    redirected = 0
     dangling = set()
     for block in graph.blocks:
         label = block.label
@@ -171,6 +173,7 @@ def normalize(graph: Graph) -> Normalization:
             edge = outgoing[source][index]
             outgoing[source][index] = replace(edge, target=destination)
             incoming[destination].append(predecessors.popleft())
+            redirected += 1
         if not predecessors:
             incoming[destination].remove((label, 0))
             removed[label] = destination
@@ -191,5 +194,5 @@ def normalize(graph: Graph) -> Normalization:
     )
     pruned = tuple(block for block in graph.blocks if block.label in dangling)
     return Normalization(
-        repair_duplicate_branches(replace(graph, blocks=blocks)), forwarded, pruned,
+        repair_duplicate_branches(replace(graph, blocks=blocks)), forwarded, pruned, redirected,
     )

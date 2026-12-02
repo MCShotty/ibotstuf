@@ -16,7 +16,7 @@ SYMBOL = 5
 
 def place_profiled_blocks(function: DecodedFunction, describe: Callable[[Instruction], InlineInstruction]) -> DecodedFunction:
     """Choose the default strategy for a single-fragment function with a quality-one profile."""
-    if function.count == UNKNOWN_COUNT or len(function.layout) <= 1:
+    if function.count == UNKNOWN_COUNT or function.profile_quality != 1.0 or len(function.layout) <= 1:
         return function
     owned = function.control_flow()
     blocks = {b.label: b for b in owned.blocks}
@@ -50,10 +50,13 @@ def repair_fallthroughs(function: DecodedFunction, symbols: Mapping[int, int]) -
         if following[block.label] == target:
             if old is not None:
                 code = code[:-1]
-        elif old is None:
-            code = (*code, Instruction("JMP_1", 0, 0, ((SYMBOL, symbols[target]),)))
-        elif old.operands[0] != (SYMBOL, symbols[target]):
-            code = (*code[:-1], old._replace(operands=((SYMBOL, symbols[target]), *old.operands[1:])))
+        else:
+            # The inliner gives new blocks their label as their MC symbol.
+            operand = (SYMBOL, symbols.get(target, target))
+            if old is None:
+                code = (*code, Instruction("JMP_1", 0, 0, (operand,)))
+            elif old.operands[0] != operand:
+                code = (*code[:-1], old._replace(operands=(operand, *old.operands[1:])))
         repaired.append(replace(block, code=code) if code != block.code else block)
     blocks = tuple(repaired)
     return replace(function, blocks=blocks) if blocks != function.blocks else function

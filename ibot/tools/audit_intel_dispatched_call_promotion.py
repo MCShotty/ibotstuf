@@ -52,8 +52,16 @@ class NativePromotedInlining(NativePromotionModule):
         super().__init__(image)
         _, use, defined = decode_aliases(image)
         self.aliases = use, defined
-        for rva, callback in ((WORKER, self.visit_function), (CLONE, self.clone), (REWRITE, self.record_labels)):
+        self.in_inliner = False
+        self.cascade = True
+        for rva, callback in ((WORKER, self.visit_function), (CLONE, self.clone), (REWRITE, self.record_labels),
+                              (0x2c5fb6, self.new_inline_block)):
             self.vm.hook_add(UC_HOOK_CODE, callback, begin=self.base + rva, end=self.base + rva)
+
+    def new_inline_block(self, vm, address, size, data):
+        if self.in_inliner:
+            block = vm.reg_read(reg.UC_X86_REG_RAX)
+            self.created.append(self.get(block + 0x70, "Q")[0])
 
     def visit_function(self, vm, address, size, data):
         self.visits.append(vm.reg_read(reg.UC_X86_REG_RDX))
@@ -114,6 +122,7 @@ class NativePromotedInlining(NativePromotionModule):
 
     def fixture(self, pattern, permuted):
         self.visits, self.clones, self.rewrites = [], [], {}
+        self.created = []
         self.weights, self.budget = (), None
         groups = module_inputs(pattern) + (((CALL_REGISTER, 500, None),),) * 3
         self.graph_program(groups, ("rax", "r10", "memory", "both_scratch", "rax", "rax", "rax", "rax"),
@@ -204,11 +213,15 @@ class NativePromotedInlining(NativePromotionModule):
             self.call(REMOVE_NOPS if removing else NORMALIZE, self.nop_settings if removing else self.counters, f)
 
     def inline(self, top_down):
-        for flag, value in ((NON_LEAF, 0), (ALLOW_TAIL, 1), (IGNORE_TRAMPOLINES, 1), (CASCADE, 1), (TOP_DOWN, top_down)):
+        for flag, value in ((NON_LEAF, 0), (ALLOW_TAIL, 1), (IGNORE_TRAMPOLINES, 1), (CASCADE, self.cascade), (TOP_DOWN, top_down)):
             self.put(self.base + flag, "B", value)
         output = self.reserve(8)
         self.put(output, "Q", 1)
-        assert self.call(PASS, 0, output, self.context) == output and self.get(output, "Q") == (0,)
+        self.in_inliner = True
+        try:
+            assert self.call(PASS, 0, output, self.context) == output and self.get(output, "Q") == (0,)
+        finally:
+            self.in_inliner = False
 
     def join_calls(self):
         # Put two differently profiled calls into one original basic block.
@@ -287,7 +300,7 @@ def check_equal(portable, actual, where):
 
 
 def compare_setting(dispatch, pattern, pct, original, settings, permuted, joined, keep, top, *, with_block_layout=False,
-                    describe=descriptor):
+                    describe=descriptor, cascade=True, verify_schedule=None):
     vm = dispatch.module
     vm.fixture(pattern, permuted)
     if joined:
@@ -295,6 +308,7 @@ def compare_setting(dispatch, pattern, pct, original, settings, permuted, joined
     if keep:
         vm.keep_target_call()
     before = vm.snapshot()
+    vm.cascade = cascade
     dispatch.pct, dispatch.original, dispatch.top_down = pct, original, top
     dispatch.boundaries, dispatch.entry = {}, None
     native_settings = {slot: settings.get(name, DEFAULT_SETTINGS[name]) for name, slot in dispatch.slots.items()}
@@ -307,7 +321,8 @@ def compare_setting(dispatch, pattern, pct, original, settings, permuted, joined
             observed[site.call_rva] = module
 
     run = dispatch_promoted_inlining(before, vm.symbols, describe, vm.raw_profiles, vm.tags, settings, percentage=pct,
-                                     original_calls=original, top_down=top, with_block_layout=with_block_layout, on_pass=visit)
+                                     original_calls=original, top_down=top, cascade=cascade, with_block_layout=with_block_layout,
+                                     on_pass=visit)
     assert [s.call_rva for s in run.module.dispatch.calls] == [rva for kind, rva in timeline if kind == "run"]
     assert observed.keys() == dispatch.boundaries.keys()
     labels = {}
@@ -323,6 +338,10 @@ def compare_setting(dispatch, pattern, pct, original, settings, permuted, joined
             labels.update(zip(native, portable, strict=True))
             matched.add(loc)
         assert matched == vm.rewrites.keys(), (matched, vm.rewrites)
+    if run.module.inlining:
+        old_labels = {b.label for f in before.values() for b in f.blocks} | set(labels.values())
+        created = sorted(b.label for f in run.module.inlining.functions.values() for b in f.blocks if b.label not in old_labels)
+        labels.update(zip(vm.created, created, strict=True))
     for rva in observed:
         check_equal(observed[rva], relabel(dispatch.boundaries[rva], labels), (pattern, pct, original, settings, joined, hex(rva)))
     if run.module.inlining:
@@ -330,6 +349,8 @@ def compare_setting(dispatch, pattern, pct, original, settings, permuted, joined
         assert list(inline.order) == vm.visits, ("schedule", inline.order, vm.visits, pattern, pct)
         clones = [(owner, labels.get(block, block), loc, callee) for owner, block, loc, callee in vm.clones]
         assert clones == [s[:4] for s in inline.clones], (clones, inline.clones)
+        if verify_schedule is not None:
+            verify_schedule(inline, labels)
     final = run.module.functions
     rows = [row for f in final.values() for b in f.blocks for row in b.code]
     stats = Counter(modules=1, compared_boundaries=len(observed), native_rewrites=len(vm.rewrites), native_clones=len(vm.clones),

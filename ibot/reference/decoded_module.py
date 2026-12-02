@@ -1,8 +1,10 @@
 """Instructions, control flow and physical block order shared by the offline passes."""
 
-from dataclasses import dataclass, replace
+from collections.abc import Mapping
+from dataclasses import dataclass, field, replace
 
 from .control_flow import Block, Edge, Graph, normalize
+from .guarded_block_layout import JCC, JMP, fix_guarded_branches
 from .x86_shortening import Instruction
 
 
@@ -27,6 +29,7 @@ class DecodedFunction:
     anchors: frozenset[int] = frozenset()
     preserve_nops: bool = False
     eligible: bool = True
+    profile_quality: float = field(default=1.0, repr=False)
 
     def __post_init__(self):
         owned = {b.label for b in self.blocks}
@@ -49,28 +52,25 @@ def remove_decoded_nops(function: DecodedFunction) -> DecodedFunction:
     return replace(function, blocks=blocks) if blocks != function.blocks else function
 
 
-def normalize_decoded_function(function: DecodedFunction) -> DecodedFunction:
-    """Update logical edges and compact the owned and layout vectors independently."""
-    graph = normalize(function.control_flow()).graph
-    surviving = {b.label: b.successors for b in graph.blocks}
+def normalize_decoded_function(function: DecodedFunction, symbols: Mapping[int, int] | None = None) -> DecodedFunction:
+    """Compact both block vectors and repair branches when an edge was redirected or merged."""
+    result = normalize(function.control_flow())
+    surviving = {b.label: b.successors for b in result.graph.blocks}
+    repair = bool(result.redirected_edges)
     blocks = []
     for block in function.blocks:
         if block.label not in surviving:
             continue
         edges = surviving[block.label]
         code = block.code
-        if len(edges) == len(block.successors) and edges != block.successors:
-            # An explicit branch can point through an empty continuation. Forward
-            # the instruction's local label together with this predecessor's edge.
-            forwarded = {old.target: new.target for old, new in zip(block.successors, edges, strict=True)
-                         if old.target != new.target}
-            rows = []
-            for row in code:
-                if row.opcode in ("JMP_1", "JMP_4", "JCC_1", "JCC_4") and row.operands:
-                    kind, symbol = row.operands[0]
-                    if kind == 5 and symbol in forwarded:
-                        row = row._replace(operands=((kind, forwarded[symbol]), *row.operands[1:]))
-                rows.append(row)
-            code = tuple(rows)
+        if len(edges) < len(block.successors):
+            # Both outcomes now reach the same destination. The conditional and
+            # its optional trailing jump are replaced by the ordinary one-edge form.
+            if code and code[-1].opcode in JMP:
+                code = code[:-1]
+            if code and code[-1].opcode in JCC:
+                code = code[:-1]
+            repair = True
         blocks.append(replace(block, code=code, successors=edges))
-    return replace(function, blocks=tuple(blocks), layout=tuple(i for i in function.layout if i in surviving))
+    compact = replace(function, blocks=tuple(blocks), layout=tuple(i for i in function.layout if i in surviving))
+    return fix_guarded_branches(compact, symbols) if repair else compact

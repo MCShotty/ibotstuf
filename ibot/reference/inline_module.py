@@ -1,16 +1,19 @@
-"""Run iBOT's ordinary direct-call inlining on decoded, single-block returning callees."""
+"""Run iBOT's ordinary direct-call inliner on a module of decoded functions."""
 
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import replace
+from itertools import count
 from typing import NamedTuple
 
+from .control_flow import UNKNOWN_COUNT
 from .decoded_module import DecodedFunction, normalize_decoded_function, remove_decoded_nops
+from .inline_cfg import ClonedBlocks, clone_multiblock_call, copy_inline_instruction
 from .inline_heap import InlineBlockHeap
 from .inline_traversal import (
     InlineInstruction, inline_call_eligible, inline_callee_charge, inline_candidate_summary, remaining_inline_block_profile,
 )
 from .pass_dispatch import DEFAULT_SETTINGS, DispatchResult, PassSite, dispatch_passes
-from .x86_shortening import ANNOTATION_MARKER, Instruction, prime_operand_count
+from .x86_shortening import Instruction, prime_operand_count
 
 
 SYMBOL = 5
@@ -87,43 +90,74 @@ def _summary(function, describe):
     )
 
 
-def _copy_instruction(row, retained_tags):
-    end = prime_operand_count(row.operands)
-    if end == len(row.operands) or row.operands[end][0] != ANNOTATION_MARKER:
-        return row
-    tail = tuple(op for op in row.operands[end + 1:] if ((op[1] >> 56) & 0xFF) in retained_tags)
-    return row._replace(operands=(*row.operands[:end + 1], *tail))
+def _remaining_callee(callee, charged_count):
+    charge, left = inline_callee_charge(callee.count, charged_count)
+    if not charge or callee.count in (0, UNKNOWN_COUNT):
+        return charge, callee
+    blocks = []
+    for block in callee.blocks:
+        counts = tuple((UNKNOWN_COUNT if e.samples is None else e.samples,
+                        UNKNOWN_COUNT if e.misses is None else e.misses) for e in block.successors)
+        remaining, outgoing = remaining_inline_block_profile(callee.count, charged_count, block.count, counts)
+        edges = tuple(replace(e, samples=n if e.samples is not None else None, misses=m if e.misses is not None else None)
+                      for e, (n, m) in zip(block.successors, outgoing, strict=True))
+        blocks.append(replace(block, count=remaining, successors=edges))
+    return charge, replace(callee, count=left, blocks=tuple(blocks))
 
 
-def inline_single_block_calls(
+def _single_block_clone(block, cursor, callee, describe, retained):
+    body, = callee.blocks
+    meaningful = [r for r in body.code if not describe(r).pseudo]
+    if body.successors or not meaningful or not describe(meaningful[-1]).returns or any(describe(r).tail for r in meaningful):
+        return None
+    copied = tuple(copy_inline_instruction(r, retained) for r in meaningful if not describe(r).returns)
+    code = (*block.code[:cursor], *copied, *block.code[cursor + 1:])
+    return ClonedBlocks((replace(block, code=code),), (block.label,), block.label, cursor + len(copied))
+
+
+def _label_generator(functions, symbols):
+    largest = max((*functions, *symbols, 0))
+    for function in functions.values():
+        for block in function.blocks:
+            largest = max(largest, block.label)
+            for row in block.code:
+                for kind, symbol in row.operands:
+                    if kind == SYMBOL:
+                        largest = max(largest, symbol)
+    return count(largest + 1).__next__
+
+
+def inline_decoded_calls(
     functions: Mapping[int, DecodedFunction], symbols: Mapping[int, DirectTarget],
     describe: Callable[[Instruction], InlineInstruction], *, top_down: bool = False, cascade: bool = True,
     retained_named_tags: frozenset[int] = frozenset(),
     indirect_symbols: Callable[[Instruction], Sequence[int]] | None = None,
+    multiblock: bool = True,
 ) -> InlineResult:
-    """Inline ordinary calls to returning one-block bodies, using the module's live profile counts.
+    """Inline ordinary calls to returning bodies using the module's live profiles.
 
-    Inputs contain resolved plain-symbol references. The descriptor callback supplies
-    the encoded size and instruction predicates. The named annotation IDs are those
-    assigned to NeedOriginalAddress and InlineStack in the current annotation registry.
+    The descriptor supplies encoded size and instruction predicates. Named
+    annotation IDs refer to NeedOriginalAddress and InlineStack in this module.
+    Multiblock clones use logical branch destinations and fresh local symbols.
     """
     current = dict(functions)
     order = _function_order(current, symbols, top_down, indirect_symbols)
     summaries = {addr: _summary(f, describe) for addr, f in current.items()}
     keep = retained_named_tags | {4}
+    fresh = _label_generator(current, symbols)
     pops, clones = [], []
     for address in order:
         caller = current[address]
         blocks = {b.label: b for b in caller.blocks}
-        heap = InlineBlockHeap(caller.layout, {b.label: b.count for b in caller.blocks})
+        layout = list(caller.layout)
+        counts = {b.label: b.count for b in caller.blocks}
+        heap = InlineBlockHeap(layout, counts)
         while heap:
-            label = heap.pop()
-            block = blocks[label]
+            label, cursor = heap.pop(), 0
             pops.append((address, label))
-            code = list(block.code)
-            cursor = 0
-            while cursor < len(code):
-                row = code[cursor]
+            while cursor < len(blocks[label].code):
+                block = blocks[label]
+                row = block.code[cursor]
                 target = direct_call_target(row, symbols)
                 if target is None or target.function not in current:
                     cursor += 1
@@ -137,27 +171,39 @@ def inline_single_block_calls(
                 ):
                     cursor += 1
                     continue
-                if len(callee.blocks) != 1:
+                if len(callee.blocks) == 1:
+                    result = _single_block_clone(block, cursor, callee, describe, keep)
+                elif multiblock and all(not b.dynamic_branch and not any(describe(r).tail for r in b.code) for b in callee.blocks):
+                    result = clone_multiblock_call(block, cursor, callee, caller.profile_quality, describe, keep, fresh)
+                else:
+                    result = None
+                if result is None:
                     cursor += 1
                     continue
-                body = callee.blocks[0]
-                meaningful = [r for r in body.code if not describe(r).pseudo]
-                if body.successors or not meaningful or not describe(meaningful[-1]).returns or any(describe(r).tail for r in meaningful):
-                    cursor += 1
-                    continue
-                copied = tuple(_copy_instruction(r, keep) for r in meaningful if not describe(r).returns)
-                code[cursor:cursor + 1] = copied
-                cursor += len(copied)
-                charge, left = inline_callee_charge(callee.count, block.count)
-                remaining, _ = remaining_inline_block_profile(callee.count, block.count, body.count, ())
-                current[target.function] = replace(callee, count=left, blocks=(replace(body, count=remaining),))
+                for updated in result.updates:
+                    blocks[updated.label] = updated
+                    counts[updated.label] = updated.count
+                layout.extend(b.label for b in result.updates[1:])
+                charge, current[target.function] = _remaining_callee(callee, counts[result.resume])
                 clones.append(InlineSite(address, label, row.location, target.function, charge, summary[0] - 5))
                 if cascade:
-                    heap.push(label)
-            blocks[label] = replace(block, code=tuple(code))
-        current[address] = replace(caller, blocks=tuple(blocks[b.label] for b in caller.blocks))
+                    for registered in result.registered:
+                        heap.push(registered)
+                label, cursor = result.resume, result.cursor
+        current[address] = replace(caller, blocks=tuple(blocks.values()), layout=tuple(layout))
         summaries[address] = _summary(current[address], describe)
     return InlineResult(current, order, tuple(pops), tuple(clones))
+
+
+def inline_single_block_calls(
+    functions: Mapping[int, DecodedFunction], symbols: Mapping[int, DirectTarget],
+    describe: Callable[[Instruction], InlineInstruction], *, top_down: bool = False, cascade: bool = True,
+    retained_named_tags: frozenset[int] = frozenset(),
+    indirect_symbols: Callable[[Instruction], Sequence[int]] | None = None,
+) -> InlineResult:
+    """Inline only returning single-block bodies using the ordinary module inliner."""
+    return inline_decoded_calls(functions, symbols, describe, top_down=top_down, cascade=cascade,
+                                retained_named_tags=retained_named_tags, indirect_symbols=indirect_symbols, multiblock=False)
 
 
 class DispatchedInlining(NamedTuple):
@@ -173,8 +219,9 @@ def dispatch_decoded_inlining(
     indirect_symbols: Callable[[Instruction], Sequence[int]] | None = None,
     on_pass: Callable[[PassSite, Mapping[int, DecodedFunction]], None] | None = None,
     additional_workers: Mapping[str, Callable[[dict[int, DecodedFunction]], dict[int, DecodedFunction]]] | None = None,
+    block_symbols: Mapping[int, Mapping[int, int]] | None = None,
 ) -> DispatchedInlining:
-    """Run NOP removal, both CFG cleanups and ordinary one-block inlining in module dispatch order.
+    """Run NOP removal, both CFG cleanups and ordinary direct inlining in module dispatch order.
 
     The callback observes the module after each enabled site, including sites
     without an implementation in this composition. Blocks carry decoded code,
@@ -187,10 +234,11 @@ def dispatch_decoded_inlining(
         if site.name == "RemoveNops":
             current = {address: remove_decoded_nops(f) for address, f in current.items()}
         elif site.name == "NormalizeCFG":
-            current = {address: normalize_decoded_function(f) for address, f in current.items()}
+            current = {a: normalize_decoded_function(f, block_symbols[a] if block_symbols is not None else None)
+                       for a, f in current.items()}
         elif site.name == "AngelFireInliner":
-            inlining = inline_single_block_calls(current, symbols, describe, top_down=top_down, cascade=cascade,
-                                                 retained_named_tags=retained_named_tags, indirect_symbols=indirect_symbols)
+            inlining = inline_decoded_calls(current, symbols, describe, top_down=top_down, cascade=cascade,
+                                            retained_named_tags=retained_named_tags, indirect_symbols=indirect_symbols)
             current = inlining.functions
         elif additional_workers is not None and site.name in additional_workers:
             current = additional_workers[site.name](current)

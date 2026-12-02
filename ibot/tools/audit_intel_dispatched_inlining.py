@@ -250,6 +250,14 @@ def prepare_dispatcher(dll, *, dispatcher_type=ModuleDispatcher, module_type=Mod
     return dispatch["sha256"], dispatcher
 
 
+# The original receipt records these quality-one fixtures without a quality field.
+def recorded_function(f):
+    result = asdict(f)
+    assert result.pop("profile_quality") == 1.0
+    result["anchors"] = sorted(f.anchors)
+    return result
+
+
 def audit(dll):
     sha, dispatcher = prepare_dispatcher(dll)
     module = dispatcher.module
@@ -267,7 +275,7 @@ def audit(dll):
             previous = snapshot
         totals.update(modules=1, dispatched_calls=len(run.dispatch.calls), compared_stages=len(stages), clones=len(clones),
                       function_visits=len(module.function_order), heap_pops=len(module.pops))
-        output = [[site, [asdict(f) | {"anchors": sorted(f.anchors)} for f in functions.values()]] for site, functions in stages.items()]
+        output = [[site, [recorded_function(f) for f in functions.values()]] for site, functions in stages.items()]
         digest.update(json.dumps((case, settings, late_setting, output, clones, module.stats), separators=(",", ":")).encode() + b"\n")
         if (not settings and late_setting is None and case.counts == COUNTS[0] and case.cascade and
             ((case.layout == LAYOUTS[0] and case.padding in ("nops", "add") and not case.nested and case.leaf_add and not case.top_down)

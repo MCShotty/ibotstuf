@@ -124,7 +124,8 @@ code establishes scheduling given the layout, counts, and inserted blocks.
 The `inline-cascade` option initializer stores `1` at the same RVA the
 inliner reads before reinsertion. The clone worker registers its first
 block, any continuation it creates by splitting after the CALL, and the
-remaining eligible copies in callee physical order. A callee entry block
+remaining eligible copies in the callee’s stored block order, as verified
+with a different physical order in checkpoint 555. A callee entry block
 with predecessors can cause a split at the CALL before the first registration.
 For a multiblock callee when the CALL is already at block end, the worker
 looks for a successor to reuse. That lookup takes a sole successor or
@@ -11398,6 +11399,43 @@ image. A production image comparison and composed multiblock inlining
 are still open.
 [Portable image emitter](../reference/direct_call_image.py) · [Original passes, PE writer and hardware replay](../tools/audit_intel_guarded_caller_image.py) · [Pointer choices, path traces, section bytes and relocations](../evidence/intel-1.0.10072.1125/guarded-caller-image.json)
 
+## Reconstruction 555 · Multiblock callees inside promoted callers
+
+Intel uses two different profile counts when it inlines a branching callee.
+At one promoted site the call block had 408 samples and its continuation
+had 800. Intel used 408 to scale the copied paths, giving 299 samples to
+one arm and 108 to the other. When it resumed at the continuation, it
+deducted 800 from the original callee, leaving 700 of its 1,500 entry
+samples. The reconstructed inliner matched both updates. Across the
+test set, 144 multiblock clones had different call and continuation counts.
+
+Swapping the callee’s stored block order while keeping the physical order
+fixed changed which copy Intel allocated and queued first. This corrects
+the physical-order claim in checkpoint 5. A callee entry with a backedge
+can require a separate block for the caller’s prefix. A detached block
+without predecessors was skipped, while both blocks of a disconnected
+cycle were copied. The original worker tests for incoming edges even when
+the component cannot be reached from the primary entry.
+
+Late CFG cleanup can also change branches outside the block it forwards.
+Four native controls started with the same neighboring jump. Each removed
+one empty block. Pruning the isolated block alone preserved the jump.
+Redirecting a predecessor or detecting a pair of identical successors
+invoked branch repair for the function and removed the now-redundant jump.
+When both outcomes coincided, Intel kept the arithmetic flag producer and
+replaced the conditional with the single remaining transfer.
+
+The decoded states matched at 632 pass boundaries in 92 synthetic
+five-function modules. Intel made 626 inline substitutions. For all 350
+multiblock substitutions the comparison checked every copied instruction
+and edge, the return cursor, the registration order and the original
+callee’s debited profile. The 350 sites created 132 continuations and
+reused 218. The matrix includes separate returns, a shared return,
+entry backedges, nested calls, partial profiles, both traversal orders
+and disabled-pass controls. Tail calls and dynamic jump tables still
+need a composed comparison.
+[Decoded clone](../reference/inline_cfg.py) · [Module inliner](../reference/inline_module.py) · [Original-DLL comparison](../tools/audit_intel_promoted_multiblock_inlining.py) · [Measured profiles and CFG controls](../evidence/intel-1.0.10072.1125/promoted-multiblock-inlining.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -11424,8 +11462,10 @@ are still open.
    call-graph edges. Checkpoint 553 carries the promoted callers through
    both block-order solvers and branch repair. Checkpoint 554 takes a
    three-call caller through final emission and executes both output
-   routes. Extend the composed inliner to multiblock callees, bind calls
-   to other translated functions in the same guarded module, then compare
+   routes. Checkpoint 555 extends the composed inliner to branching
+   callees and verifies the caller and callee profiles. Execute those
+   paths in the emitted image, bind calls to other translated functions
+   in the same guarded module, then compare
    the composed image with a captured original run identified by its hash.
 2. **Trace automatic vectorizer admission.** Checkpoints 497–498 trace
    the generated counter from module construction to the nested count

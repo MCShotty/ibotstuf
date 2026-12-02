@@ -94,5 +94,5 @@ def dispatch_ordered_inlining(
             on_pass(site, current)
 
     result = dispatch_decoded_inlining(functions, symbols, describe, settings, top_down=top_down,
-                                       cascade=cascade, on_pass=visit, additional_workers=workers)
+                                       cascade=cascade, on_pass=visit, additional_workers=workers, block_symbols=block_symbols)
     return OrderedInlining(result, ordering, ordering.emission.emitted if ordering is not None else tuple(sorted(functions)))
