@@ -1,0 +1,304 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "totals": {
+    "registrations": 8,
+    "unmodified_sources": 4,
+    "relink_controls": 4,
+    "packed_bodies_published": 4,
+    "original_calls_at_registration": 24
+  },
+  "cases": [
+    {
+      "source_helper_load": "MOV64rm",
+      "taken_exit": false,
+      "supplied_latch_relinks": 0,
+      "selected": [
+        1280
+      ],
+      "backedge_count": null,
+      "nested_result": 0,
+      "body_output_writes": 0,
+      "published_block": null,
+      "working_blocks": 4,
+      "functions_before": [
+        1280,
+        1537
+      ],
+      "functions_after": [
+        1280,
+        1537,
+        1538
+      ],
+      "registered_name": "FinalVectorFUNCat0x602",
+      "registered_blocks": 0,
+      "caller_blocks": 4,
+      "caller_graph_unchanged": true,
+      "scalar_calls": 3,
+      "generated_helper_cache_entries": 0
+    },
+    {
+      "source_helper_load": "MOV64rm",
+      "taken_exit": false,
+      "supplied_latch_relinks": 1,
+      "selected": [
+        1280
+      ],
+      "backedge_count": [
+        "add",
+        [
+          [
+            "integer",
+            64,
+            18446744073709551615
+          ],
+          [
+            "extend",
+            64,
+            [
+              "register",
+              404
+            ]
+          ]
+        ]
+      ],
+      "nested_result": 1,
+      "body_output_writes": 1,
+      "published_block": 8,
+      "working_blocks": 9,
+      "functions_before": [
+        1280,
+        1537
+      ],
+      "functions_after": [
+        1280,
+        1537,
+        1538
+      ],
+      "registered_name": "FinalVectorFUNCat0x602",
+      "registered_blocks": 0,
+      "caller_blocks": 4,
+      "caller_graph_unchanged": true,
+      "scalar_calls": 3,
+      "generated_helper_cache_entries": 0
+    },
+    {
+      "source_helper_load": "VMOVSSrm",
+      "taken_exit": false,
+      "supplied_latch_relinks": 0,
+      "selected": [
+        1280
+      ],
+      "backedge_count": null,
+      "nested_result": 0,
+      "body_output_writes": 0,
+      "published_block": null,
+      "working_blocks": 4,
+      "functions_before": [
+        1280,
+        1537
+      ],
+      "functions_after": [
+        1280,
+        1537,
+        1538
+      ],
+      "registered_name": "FinalVectorFUNCat0x602",
+      "registered_blocks": 0,
+      "caller_blocks": 4,
+      "caller_graph_unchanged": true,
+      "scalar_calls": 3,
+      "generated_helper_cache_entries": 0
+    },
+    {
+      "source_helper_load": "VMOVSSrm",
+      "taken_exit": false,
+      "supplied_latch_relinks": 1,
+      "selected": [
+        1280
+      ],
+      "backedge_count": [
+        "add",
+        [
+          [
+            "integer",
+            64,
+            18446744073709551615
+          ],
+          [
+            "extend",
+            64,
+            [
+              "register",
+              404
+            ]
+          ]
+        ]
+      ],
+      "nested_result": 1,
+      "body_output_writes": 1,
+      "published_block": 8,
+      "working_blocks": 9,
+      "functions_before": [
+        1280,
+        1537
+      ],
+      "functions_after": [
+        1280,
+        1537,
+        1538
+      ],
+      "registered_name": "FinalVectorFUNCat0x602",
+      "registered_blocks": 0,
+      "caller_blocks": 4,
+      "caller_graph_unchanged": true,
+      "scalar_calls": 3,
+      "generated_helper_cache_entries": 0
+    },
+    {
+      "source_helper_load": "MOV64rm",
+      "taken_exit": true,
+      "supplied_latch_relinks": 0,
+      "selected": [
+        1280
+      ],
+      "backedge_count": null,
+      "nested_result": 0,
+      "body_output_writes": 0,
+      "published_block": null,
+      "working_blocks": 4,
+      "functions_before": [
+        1280,
+        1537
+      ],
+      "functions_after": [
+        1280,
+        1537,
+        1538
+      ],
+      "registered_name": "FinalVectorFUNCat0x602",
+      "registered_blocks": 0,
+      "caller_blocks": 4,
+      "caller_graph_unchanged": true,
+      "scalar_calls": 3,
+      "generated_helper_cache_entries": 0
+    },
+    {
+      "source_helper_load": "MOV64rm",
+      "taken_exit": true,
+      "supplied_latch_relinks": 1,
+      "selected": [
+        1280
+      ],
+      "backedge_count": [
+        "add",
+        [
+          [
+            "integer",
+            64,
+            18446744073709551615
+          ],
+          [
+            "extend",
+            64,
+            [
+              "register",
+              404
+            ]
+          ]
+        ]
+      ],
+      "nested_result": 1,
+      "body_output_writes": 1,
+      "published_block": 8,
+      "working_blocks": 9,
+      "functions_before": [
+        1280,
+        1537
+      ],
+      "functions_after": [
+        1280,
+        1537,
+        1538
+      ],
+      "registered_name": "FinalVectorFUNCat0x602",
+      "registered_blocks": 0,
+      "caller_blocks": 4,
+      "caller_graph_unchanged": true,
+      "scalar_calls": 3,
+      "generated_helper_cache_entries": 0
+    },
+    {
+      "source_helper_load": "VMOVSSrm",
+      "taken_exit": true,
+      "supplied_latch_relinks": 0,
+      "selected": [
+        1280
+      ],
+      "backedge_count": null,
+      "nested_result": 0,
+      "body_output_writes": 0,
+      "published_block": null,
+      "working_blocks": 4,
+      "functions_before": [
+        1280,
+        1537
+      ],
+      "functions_after": [
+        1280,
+        1537,
+        1538
+      ],
+      "registered_name": "FinalVectorFUNCat0x602",
+      "registered_blocks": 0,
+      "caller_blocks": 4,
+      "caller_graph_unchanged": true,
+      "scalar_calls": 3,
+      "generated_helper_cache_entries": 0
+    },
+    {
+      "source_helper_load": "VMOVSSrm",
+      "taken_exit": true,
+      "supplied_latch_relinks": 1,
+      "selected": [
+        1280
+      ],
+      "backedge_count": [
+        "add",
+        [
+          [
+            "integer",
+            64,
+            18446744073709551615
+          ],
+          [
+            "extend",
+            64,
+            [
+              "register",
+              404
+            ]
+          ]
+        ]
+      ],
+      "nested_result": 1,
+      "body_output_writes": 1,
+      "published_block": 8,
+      "working_blocks": 9,
+      "functions_before": [
+        1280,
+        1537
+      ],
+      "functions_after": [
+        1280,
+        1537,
+        1538
+      ],
+      "registered_name": "FinalVectorFUNCat0x602",
+      "registered_blocks": 0,
+      "caller_blocks": 4,
+      "caller_graph_unchanged": true,
+      "scalar_calls": 3,
+      "generated_helper_cache_entries": 0
+    }
+  ]
+}

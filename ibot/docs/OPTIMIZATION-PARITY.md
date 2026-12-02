@@ -10062,6 +10062,30 @@ arithmetic flags, MXCSR and stack depth. There were 576 comparisons
 for the recovered sequence and 576 for the one-sample case.
 [Hardware register and vector comparisons](../evidence/intel-1.0.10072.1125/host-promoted-loop-recovery.json)
 
+## Reconstruction 506 · Helper registration after the nested vectorizer returns
+
+Intel's optional vectorizer automatically selected four callers with three
+calls apiece. The generated helpers used their original virtual counters.
+In all four cases the nested worker returned zero, left the working helper
+at four blocks and wrote nothing to the packed-body output. The enclosing
+routine continued into ordinary function registration. It added
+`FinalVectorFUNCat0x602` alongside the caller and the working helper.
+
+In four controls the same inputs used the single latch relink from
+checkpoint 481. The worker returned one, grew the working helper to nine
+blocks and published its ninth block exactly once. The enclosing routine
+registered the same final name. At the instant registration returned, each
+new function had zero blocks, all three calls in each source caller still
+targeted the original helper, and the generated-helper cache was empty.
+The two helper load types and both branch directions gave the same result.
+
+This fixes the point at which the two outcomes can be distinguished.
+The packed-body output already differs when nested lowering returns.
+The new function's name alone cannot establish that the caller switched
+to packed code. The continuation of an unmodified caller beyond this
+registration has no verified final image in this replay.
+[Worker publications, function registrations and caller graph comparisons](../evidence/intel-1.0.10072.1125/vectorizer-helper-registration.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -10073,9 +10097,10 @@ for the recovered sequence and 576 for the one-sample case.
    a captured original run identified by its hash.
 2. **Trace automatic vectorizer admission.** Checkpoints 497–498 trace
    the generated counter from module construction to the nested count
-   decision. Follow the effects on memory for a source loop that
-   satisfies automatic selection, including the caller's scalar path
-   when the helper cannot be lowered.
+   decision. Checkpoint 506 follows both nested outcomes through final
+   helper registration. Verify a selected caller's observable writes on
+   a normal driver return and identify which paths publish executable
+   packed code without changing the generated counter.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.
