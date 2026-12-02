@@ -9812,9 +9812,45 @@ helper. How the builder chooses its counter and bound is the next
 question about the unchanged path.
 [Register use lists, native decisions, code hashes and relocation hashes](../evidence/intel-1.0.10072.1125/vectorizer-counter-storage.json)
 
+## Reconstruction 498 · Where the generated counter and bound come from
+
+The x64 module constructor calls the target builder for its first
+temporary register. Intel's implementation returns 400. The constructor
+stores that base in the module's target state and initializes its
+allocation ordinal to zero. Each allocation advances the ordinal by one.
+For an integer type the helper builder computes `400 + 4 × ordinal`.
+It sets the low bit for other type kinds. The instruction builders
+receive the low 16 bits. The helper requests the native i32 type for
+both its counter and its bound.
+
+On a fresh module Intel emitted counter 400 and bound 404. We repeated
+the selected source with 1, 2, 17, 128 and 513 earlier allocations on
+that same module state. Intel's own allocation instructions made every
+reservation. The last case emitted counter 2452 and bound 2456. Across
+both caller exit polarities the native constructor, XOR, increment and
+compare agreed with the portable allocator on every ID. All 12 generated
+helpers still returned an unknown backedge count. This identifies the
+source of register 400 and shows why prior allocations did not reproduce
+the physical-register behavior from checkpoint 497 on these inputs.
+
+The portable implementation matched 1,322 preceding allocations and
+24 helper allocations. The standard-library tests also reproduced the
+recorded register streams and the counter and bound from every run.
+[Module allocator](../reference/vector_registers.py) · [Native construction, instruction operands and count results](../evidence/intel-1.0.10072.1125/vectorizer-temporary-allocation.json)
+
 ## Rebuild order
 
-1. **Verify a production absolute-table handoff.** Locate an original
+1. **Compose the default passes.** The 13-call default sequence and the
+   application callbacks are established. Carry the admitted functions
+   and their profiles through the remaining boundaries between inlining,
+   register and memory transformations, layout and emission. Compare the
+   resulting image with a captured original run identified by its hash.
+2. **Trace automatic vectorizer admission.** Checkpoints 497–498 trace
+   the generated counter from module construction to the nested count
+   decision. Follow the effects on memory for a source loop that
+   satisfies automatic selection, including the caller's scalar path
+   when the helper cannot be lowered.
+3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.
    The packaged memory routines supply real absolute-switch inputs.
@@ -9823,26 +9859,12 @@ question about the unchanged path.
    numeric operand through registration, binding and both output drivers.
    The source of a nonzero absolute relocation flag and the treatment
    of a surviving table in a captured production run remain open.
-2. **Trace automatic vectorizer admission.** Follow the selected caller
-   and its generated helper through the full pass with Intel's arithmetic
-   defaults. The generated helper's counter propagation has been traced
-   to the original normal rejection. Checkpoint 497 distinguishes the
-   virtual and physical paths. Follow counter allocation from the
-   module's x64 register constructor. Trace which memory outputs
-   survive on a source loop that also satisfies automatic selection.
+4. **Verify image emission.** Check PE relocations, branch fixups, and
+   exception and unwind metadata on the composed executable image.
    Verify Windows exception dispatch separately against the recorded
    instruction offsets when a Windows runtime is available.
    Resume the Windows LBR format comparison from the checkpoint 379 input
    fingerprint when the exact kernel is available.
-3. **Compose the default passes.** The 13-call default sequence and the
-   application callbacks are established. Carry the admitted functions
-   and their profiles through the remaining boundaries between inlining,
-   register and memory transformations, layout and emission. Compare the
-   resulting image with a captured original run identified by its hash.
-4. **Verify image emission.** Check PE relocations, branch fixups, and
-   exception and unwind metadata before composing the passes on an
-   executable image. Preserve source, fixtures, and results in each
-   reconstruction checkpoint.
 
 Use any newly obtained Intel build under its own SHA-256. A comparison on
 that build establishes behavior for that version. The pinned input and the
