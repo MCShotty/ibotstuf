@@ -10409,6 +10409,34 @@ import finishes. Publication and execution of this branched helper remain
 open.
 [Both branch directions, all four source blocks and individual recipe operands](../evidence/intel-1.0.10072.1125/vectorizer-plan-arms.json)
 
+## Reconstruction 518 · The selected helper plan emits its first two blocks
+
+Intel recorded width eight in the plan, moved that same plan into its
+candidate list and selected it for machine instruction generation. All
+sixteen source-load recipes and both branch-mask recipes retained their
+identities through selection in all twelve helpers. The emitter received
+the selected plan with a fixed width of eight and one part.
+
+The header and first branch arm wrote into the same newly created machine
+block. Each completed `VMOVSSrm` recipe emitted `VBROADCASTSSYrm` to a
+fresh vector register followed by `VMOVDQUYrr` to `YMM0`. The broadcast
+retained the original RIP-relative address and referenced the same literal
+symbol. Both instructions were inserted ahead of the working block's
+temporary terminator.
+
+| Source loads in header / first arm / second arm | Loads emitted before the second arm's mask | Machine instructions emitted |
+| --- | ---: | ---: |
+| 1 / 7 / 8 | 8 | 16 |
+| 6 / 5 / 5 | 11 | 22 |
+| 10 / 3 / 3 | 13 | 26 |
+
+Each split was replayed with both helper conditions and both caller exit
+directions, for **128 individual loads and 256 emitted instructions**.
+At the next recipe, opcode 70 requested the original `CMP64rr` comparison
+as its first operand. The body output slot still held its entry value.
+This checkpoint covers the working instruction block up to that call.
+[Plan ownership, source locations, temporary registers and emitted instruction counts](../evidence/intel-1.0.10072.1125/vectorizer-plan-emission.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -10434,8 +10462,9 @@ open.
    block of its eight-lane plan. Checkpoint 516 reproduces the
    instruction-use walk at both the output and count checks. Checkpoint
    517 follows both arms and their join through the end of source-block
-   import. Trace the completed plan through selection, machine-code
-   emission and body publication for this helper.
+   import. Checkpoint 518 follows the selected plan through emission of
+   the header and first arm. Trace comparison materialization and the
+   later arm, then check body publication for this helper.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.
