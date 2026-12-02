@@ -110,14 +110,13 @@ class DispatchWriter(NativePicTableLowerer, PicLoadWriter):
             annotation = False
             for ordinal, (kind, value) in enumerate(row.operands):
                 if kind == SYMBOL:
-                    if row.opcode == "JMP64m":
-                        assert ordinal == 3 and value == ("source", 0)
+                    if value == ("source", 0):
+                        assert (row.opcode, ordinal) in (("JMP64m", 3), ("LEA64r", 4))
                         value = self.expression(table_label)
                     else:
                         assert row.opcode == "JCC_1" and isinstance(value, int)
                         value = self.expression(labels[value])
                 elif kind == MARKER:
-                    assert row.opcode == "JMP64m" and ordinal == 5
                     annotation = True
                 elif annotation:
                     assert kind == IMMEDIATE
@@ -125,17 +124,17 @@ class DispatchWriter(NativePicTableLowerer, PicLoadWriter):
                     if tag == 3:
                         assert payload == source_table
                     else:
-                        assert tag in (TAGS[b"JumpTableAddress"], TAGS[b"JTIndexReg"]) and layout.allocations[payload] == 16
+                        assert tag in TAGS.values() and layout.allocations[payload] == 16
                         copy = self.reserve(16)
                         self.machine.mem_write(copy, bytes(layout.machine.mem_read(payload, 16)))
                         value = tag << 56 | copy
                 self.put(operands + 16 * ordinal, "B7xQ", kind, value & MASK64)
         return instructions
 
-    def stage(self, s, bindings, layout, graph, offsets, expected, translated):
+    def stage_blocks(self, s, bindings, layout, graph, offsets, translated, *, pic):
         # Give case blocks and table slots the same symbols. Intel places all their addresses.
         self.put(data.CONTROLLER + 0x218, "Q", data.SECTION)
-        record = TableRecord(s.base + s.table, bindings, s.case_offsets, 0, False)
+        record = TableRecord(s.base + s.table, bindings, s.case_offsets, 0, pic)
         ((table, items),), leading = self.lower_tables((record,), 0, 1, 0, layout_base=translated)
         assert leading is None and self.get(RELOCATION_FLAG, "2B") == (0, 0)
         self.put(data.CONTROLLER + 0x218, "Q", FRAGMENT)
@@ -149,7 +148,8 @@ class DispatchWriter(NativePicTableLowerer, PicLoadWriter):
         labels = [case_symbols[offset] if offset in case_symbols else self.reserve(0x30) for offset in offsets]
         table_label, = self.get(table + 0x70, "Q")
         for label in (*labels, table_label):
-            self.put(label, "QI12xQ", FRAGMENT, 0, 0)
+            has_name = self.get(label + 8, "I")[0] & 1
+            self.put(label, "QI12xQ", FRAGMENT, has_name, 0)
         codes = {layout.opcodes[row.opcode] for _, rows, _, _ in graph for row in rows}
         instruction_descriptors = tuple((DESCRIPTORS - 32 * n, DESCRIPTORS - 32 * n + 32) for n in codes)
         map_ranges(self.machine, self.image, instruction_descriptors, UC_PROT_READ, reuse_pages=True)
@@ -183,22 +183,14 @@ class DispatchWriter(NativePicTableLowerer, PicLoadWriter):
                 node, = self.get(head + 8, "Q")
                 inst, = self.get(node + 0x20, "Q")
                 tracked[original[inst].opcode] = inst
-        assert set(tracked) == {"JCC_1", "JMP64m"} and not self.diagnostics
+        address_instruction = "LEA64r" if pic else "JMP64m"
+        assert set(tracked) == {"JCC_1", address_instruction} and not self.diagnostics
         descriptors, encoded = self.prepare_tables(translated)
         queue = self.pointers(data.CONTROLLER + 0x300)
-        assert queue == (tracked["JCC_1"], tracked["JMP64m"], *items) and not self.diagnostics
-        assert self.get(table_label + 0x18, "Q") == (translated + expected["prefix"],)
-        assert [self.get(label + 0x18, "Q")[0] - translated for label in labels] == [expected["placed"][o] for o in offsets]
-        dispatch = encoded[tracked["JMP64m"]]
-        fixup, count, _, code, length = self.get(dispatch, "QIIQQ")
-        operand, = self.get(tracked["JMP64m"] + 0x10, "Q")
-        expr, = self.get(operand + 3 * 16 + 8, "Q")
-        assert (count, length, self.get(fixup, "QQI")) == (1, 7, (expr, 3, 0x84))
-        assert bytes(self.machine.mem_read(code, length)) == bytes.fromhex("ff24cd00000000")
-        return (*blocks, table), descriptors, encoded, tracked, items, code
+        assert queue == (tracked["JCC_1"], tracked[address_instruction], *items) and not self.diagnostics
+        return (*blocks, table), descriptors, encoded, tracked, items
 
-    def resolve_switch(self, s, bindings, layout, graph, offsets, expected, translated):
-        blocks, descriptors, encoded, tracked, items, code = self.stage(s, bindings, layout, graph, offsets, expected, translated)
+    def append_blocks(self, s, blocks, descriptors):
         self.put(data.CONTROLLER + 0x90, "Q", s.base)
         self.put(FRAME + 0x280, "Q", ASSEMBLER)
         symbols = [(self.get(b + 0x70, "Q")[0], b) for b in blocks]
@@ -216,7 +208,7 @@ class DispatchWriter(NativePicTableLowerer, PicLoadWriter):
             size, start = self.get(descriptors[block] + 0x10, "2Q")
             end, = self.get(WRITER + 0x28, "Q")
             gap = start - (end - output)
-            assert gap == (7 if block == blocks[-1] else 0)
+            assert 0 <= gap < 8 and (not gap or block == blocks[-1])
             if gap:
                 self.run_span(PAD, PADDED, ((x86.UC_X86_REG_R13, end - output), (x86.UC_X86_REG_RCX, descriptors[block])))
                 assert self.get(WRITER + 0x28, "Q") == (end + gap,)
@@ -226,14 +218,29 @@ class DispatchWriter(NativePicTableLowerer, PicLoadWriter):
             self.run_span(APPEND, APPENDED, ((x86.UC_X86_REG_R13, start), (x86.UC_X86_REG_R15, 0)))
             assert self.machine.reg_read(x86.UC_X86_REG_R13) == start + size
         end, = self.get(WRITER + 0x28, "Q")
-        body = bytes(self.machine.mem_read(output, end - output))
-        assert len(body) == expected["prefix"] + 64 and not self.diagnostics
+        assert not self.diagnostics
+        return bytes(self.machine.mem_read(output, end - output))
+
+    def resolve_switch(self, s, bindings, layout, graph, offsets, expected, translated):
+        blocks, descriptors, encoded, tracked, items = self.stage_blocks(s, bindings, layout, graph, offsets, translated, pic=False)
+        labels = [self.get(block + 0x70, "Q")[0] for block in blocks]
+        positions = [self.get(label + 0x18, "Q")[0] - translated for label in labels]
+        assert positions == [*(expected["placed"][o] for o in offsets), expected["prefix"]]
+        dispatch = encoded[tracked["JMP64m"]]
+        fixup, count, _, code, length = self.get(dispatch, "QIIQQ")
+        operand, = self.get(tracked["JMP64m"] + 0x10, "Q")
+        expr, = self.get(operand + 3 * 16 + 8, "Q")
+        assert (count, length, self.get(fixup, "QQI")) == (1, 7, (expr, 3, 0x84))
+        assert bytes(self.machine.mem_read(code, length)) == bytes.fromhex("ff24cd00000000")
+        body = self.append_blocks(s, blocks, descriptors)
+        assert len(body) == expected["prefix"] + 64
         self.local_resolutions = 0
         self.signed_evaluations.clear()
         self.resolve_table_items(None)
         placed = translated + expected["prefix"]
         assert self.signed_evaluations == [(placed, 0)] and not self.locked and not self.offset_diagnostic
         assert bytes(self.machine.mem_read(code, 7)) == bytes.fromhex("ff24cd") + struct.pack("<I", placed)
+        output, = self.get(WRITER + 0x20, "Q")
         assert bytes(self.machine.mem_read(output, len(body))) == body
         words = [self.get(self.get(encoded[inst] + 0x10, "Q")[0], "Q")[0] for inst in items]
         targets = [expected["placed"][o] for o in s.case_offsets]

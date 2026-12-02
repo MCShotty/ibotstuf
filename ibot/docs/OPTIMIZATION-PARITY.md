@@ -10879,6 +10879,33 @@ buffers. Of the 306 rejected runs, 144 retained earlier relocation
 writes. The 36 accepted runs had empty absolute tables.
 [Portable writer](../reference/jump_tables.py) · [Native comparisons and mixed-table results](../evidence/intel-1.0.10072.1125/absolute-table-layout.json)
 
+## Reconstruction 535 · The position-independent switch passes both writers with all ten fixups
+
+Checkpoint 524 supplied two displacements when assembling the placed
+code. This replay passes the short guard and the RIP-relative table
+address load to Intel's writer as symbolic instructions. The writer
+recognizes the x86 `LEA64r` opcode and takes the relative-instruction
+path before the named-data lookup. It queues the guard first, the
+address load second and all eight case slots after them. The copied
+output buffer still has zeros in those ten fields when the native
+resolver finishes computing the displacements in private descriptors.
+
+The two code records specify the distance from the end of the guard
+to its destination and from the end of the address load to the table.
+The eight data records specify the distance from the table to each case.
+Across 36 measured layouts of three compiled PEs, the portable writer
+matched all 360 records and the staged and relocated bytes. The normal
+driver produced the expected output at three load addresses. All 36
+complete static PE hashes matched the existing checkpoint 525 receipts.
+
+All **8,100 emulated calls** reached the expected case or default
+and read the expected table slot when in range. On the x86-64 Linux
+host, all **2,700 source and emitted pairs** returned the expected
+arithmetic result using the Microsoft x64 calling convention. These
+are compiled switch fixtures with measured profiles. The compiler and
+writers ran in private replay contexts.
+[Original instruction ranges, both writers' results and per-layout execution counts](../evidence/intel-1.0.10072.1125/symbolic-pic-writer.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -10935,13 +10962,15 @@ writes. The 36 accepted runs had empty absolute tables.
    queue and identifies the first rejected row at three writer placements.
    Checkpoint 533 traces every located initialization site and the
    address-taking paths inside that state. Checkpoint 534 reproduces
-   its default output for absolute and mixed tables. Compare the observed clear
-   default against a captured production run containing a surviving table.
+   its default output for absolute and mixed tables. Compare the observed
+   clear default against a captured production run containing a surviving table.
 4. **Verify image emission.** Checkpoints 523–525 follow compiler-produced
    position-independent switches through both output drivers and execute
    the profile-selected layouts on the host. The portable writer reproduces
-   alignment and both relative-table relocation types. Check PE relocations, branch fixups, and
-   exception and unwind metadata on the composed executable image.
+   alignment and both relative-table relocation types. Checkpoint 535
+   verifies the guard, table-address load and eight case slots in the
+   same native relocation queue. Check PE relocations, branch fixups,
+   and exception and unwind metadata on the composed executable image.
    Verify Windows exception dispatch separately against the recorded
    instruction offsets when a Windows runtime is available.
    Resume the Windows LBR format comparison from the checkpoint 379 input
