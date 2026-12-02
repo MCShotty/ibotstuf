@@ -9935,13 +9935,44 @@ comparisons and all 768 direct callee comparisons matched for registers,
 flags, stack depth, vector lanes and floating-point control state.
 [Paired hardware executions and image identities](../evidence/intel-1.0.10072.1125/host-profiled-alignment-image.json)
 
+## Reconstruction 502 · When Intel moves a promoted call's fallback out of hot code
+
+The promotion block constructor at RVA `0x35904c` writes `0x0101`
+to each new block at offset `+0xc0`. The earlier promotion replay
+copied instructions, counts and successors into the inliner but left
+both of those bytes zero. The connected replay now reads the fields
+from Intel's actual block vector and preserves them through inlining
+and block ordering. The splitter reads the first byte to determine
+whether a block may move. It separately protects the entry block.
+
+With 100 sampled calls and two selected targets, Intel assigned 70
+and 30 executions to their inlined bodies. It assigned zero to the
+original indirect call and tried moving it to a cold fragment. For
+`call rax` the measured hot size stayed at 51 bytes with the absolute
+guards. Intel restored the original layout. For `call [rax+0x90]`
+the measured hot size fell from 63 to 59 bytes and Intel kept the
+11-byte cold fragment. The corresponding RIP-relative guards reduced
+the hot size from 57 to 53 bytes. A one-byte saving on two other
+call encodings fell within the same two-byte rounding bucket and
+Intel reverted those proposals.
+
+Across 16 native cases there were eight split proposals, two retained
+and six reverted. In each one-target case the fallback had 30 sampled
+executions and Intel took only the original size measurement. Clearing
+just the eligibility byte also suppressed both register-call proposals
+with zero fallback samples. The dependency pass visited 40 functions
+across the native cases and found no loops in these acyclic callers
+and leaves. These sizes come from Intel's object-file measurements
+before the final writer relaxes branches.
+[Native constructor bytes, block counts and both split measurements](../evidence/intel-1.0.10072.1125/promoted-fallback-split.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
    application callbacks are established. Checkpoints 499–501 follow
    inlined waits and a selected alignment through the PE writer. Carry
-   a profile-promoted indirect call and its fallback through the same
-   inlining, dependency, split and placement path. Compare the composed
+   the retained and reverted fallback layouts from checkpoint 502
+   through final placement and execute both target paths. Compare the composed
    image with a captured original run identified by its hash.
 2. **Trace automatic vectorizer admission.** Checkpoints 497–498 trace
    the generated counter from module construction to the nested count

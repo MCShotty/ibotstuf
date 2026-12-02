@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter
+from collections.abc import Mapping
 import gc
 import hashlib
 from itertools import product
@@ -13,7 +14,7 @@ import pefile
 from unicorn import UC_PROT_EXEC, UC_PROT_READ, UC_PROT_WRITE
 from unicorn import x86_const as x86
 
-from ibot.reference.function_splitting import cold_split_size_improves
+from ibot.reference.function_splitting import cold_split_fragments, cold_split_profile_eligible, cold_split_size_improves
 from . import audit_intel_cold_function_split as cold, audit_intel_inline_late_cfg as repair
 from . import audit_intel_ntstore_loop as branch_support, audit_intel_split_branch_sizing as sizing
 from .audit_intel_converted_loop_dependencies import counted_module, dependency_pass
@@ -65,13 +66,14 @@ def copy_data(destination, source, start, size):
 
 
 class ProfiledSplitProbe(sizing.BranchSplitProbe):
-    def import_functions(self, source, functions=(CALLER,)):
-        self.owners = {fn: source.functions[fn] for fn in functions}
+    def import_functions(self, source, functions=(CALLER,), *, extra_regions=((REFERENCE_ARENA, 0x2000),)):
+        self.owners = dict(functions) if isinstance(functions, Mapping) else {fn: source.functions[fn] for fn in functions}
         self.block_ids = {}
         initial = type(source)
         copy_data(self, source, initial.heap_base, initial.heap_size)
         # Secondary block labels and their aliases live outside both allocation heaps.
-        copy_data(self, source, REFERENCE_ARENA, 0x2000)
+        for start, size in extra_regions:
+            copy_data(self, source, start, size)
         if source.heap_base != initial.heap_base:
             copy_data(self, source, source.heap_base, source.heap_cursor - source.heap_base)
         self.allocations = dict(source.allocations)
@@ -134,16 +136,27 @@ class ProfiledSplitProbe(sizing.BranchSplitProbe):
         self.owner, self.ids = self.owners[fn], self.block_ids[fn]
         self.trials, self.locked = [], False
         initial_metrics = self.get(cold.METRICS + 0x10, "2Q")
-        before = {b: weighted_edges(self, b) for b in self.layout()}
+        initial_order = self.layout()
+        before = {b: weighted_edges(self, b) for b in initial_order}
+        counts = tuple(self.get(b + 0x98, "Q")[0] for b in initial_order)
+        initial_tags = tuple(self.get(b + 0xBC, "I")[0] for b in initial_order)
+        samples, quality = self.get(self.owner + 0x1A8, "Qf")
         self.call(cold.SPLIT, ((x86.UC_X86_REG_RCX, cold.METRICS), (x86.UC_X86_REG_RDX, self.owner),
                                (x86.UC_X86_REG_R8, cold.STRATEGY)), count=2_000_000)
         order = self.layout()
-        assert len(self.trials) == 2 and before == {b: weighted_edges(self, b) for b in order}
+        assert bool(self.trials) == cold_split_profile_eligible(samples, quality, counts)
+        assert before == {b: weighted_edges(self, b) for b in order}
         final = tuple(self.get(b + 0xBC, "I")[0] for b in order)
+        recorded = self.get(cold.METRICS + 0x10, "2Q")
+        if len(self.trials) < 2:
+            assert order == initial_order and final == initial_tags and recorded == initial_metrics
+            if self.trials:
+                flags = tuple(bool(self.get(b + 0xC0, "B")[0]) for b in order)
+                assert cold_split_fragments(counts, flags, initial_tags) == final == self.trials[0]["fragments"]
+            return dict(measured=self.trials, retained=False, final_fragments=final, final_order=[self.ids[b] for b in order])
         initial, trial = self.trials
         keep = cold_split_size_improves(initial["hot"], trial["hot"], 2, 0)
         assert final == (trial["fragments"] if keep else initial["fragments"])
-        recorded = self.get(cold.METRICS + 0x10, "2Q")
         assert tuple(end - start for end, start in zip(recorded, initial_metrics)) == (
             (trial["hot"], trial["cold"]) if keep else (0, 0))
         return dict(measured=self.trials, retained=keep, final_fragments=final, final_order=[self.ids[b] for b in order])
