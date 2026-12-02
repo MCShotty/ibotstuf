@@ -11265,6 +11265,27 @@ assembly that independently resolved the symbols at the selected jump
 widths.
 [Portable branch sizing and call binding](../reference/direct_call_image.py) · [PE sections, relocation records and hardware results](../evidence/intel-1.0.10072.1125/repaired-call-image.json) · [Replay](../tools/audit_intel_repaired_call_image.py)
 
+## Reconstruction 550 · Which indirect calls share Intel's promotion budget
+
+Intel's default 99% budget applies across the module. The prepass sums
+the ranked target counts at each site, sorts the sites, writes a
+`DoICP` marker on the selected instructions and queues their functions.
+The worker then checks the block count and target frequencies. In a
+two-function example the sites contributed 990 and 10 samples. Intel
+spent the full budget on the first site, whose block count was 99.
+That block failed the minimum of 100. The second function never entered
+the work set. Raising the percentage to 100 admitted the second call.
+
+The reconstruction matched the original scanner's ordering, budget,
+instruction markers and function sets in **132 constructed modules**.
+The native worker read the markers from those same instructions. Across
+2,262 profiled-call decisions, the two implementations admitted the same
+908 targets. Tests included 257 competing sites, equal-weight ties across
+functions, excluded functions, symbol-less targets, and the 0% setting
+which bypasses the marker check. The comparison also covers binary32
+rounding and the signed conversion at the limit of a 64-bit counter.
+[Portable selection](../reference/callsite_selection.py) · [Decisions and witnesses](../evidence/intel-1.0.10072.1125/module-callsite-selection.json) · [Native replay](../tools/audit_intel_module_callsite_selection.py)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -11283,8 +11304,9 @@ widths.
    and hardware execution. Checkpoint 548 adds both default block-order
    solvers and branch repair to the shared module. Checkpoint 549 carries
    their short and near jumps and the surviving calls through the same
-   PE section and executes all three entries. Connect indirect-call
-   promotion and multiblock inlining to this path, then compare the
+   PE section and executes all three entries. Checkpoint 550 connects
+   the module-wide indirect-call budget to individual call eligibility.
+   Connect the selected rewrites and multiblock inlining to this path, then compare the
    composed image with a captured original run identified by its hash.
 2. **Trace automatic vectorizer admission.** Checkpoints 497–498 trace
    the generated counter from module construction to the nested count
