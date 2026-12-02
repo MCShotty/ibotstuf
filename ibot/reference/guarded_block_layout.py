@@ -1,0 +1,45 @@
+"""Lay out profiled guard blocks and repair ordinary x86 branches in a single fragment."""
+
+from dataclasses import replace
+
+from .branch_repair import repair_conditional
+from .control_flow import EdgeKind
+from .decoded_module import DecodedFunction
+from .x86_shortening import IMMEDIATE, Instruction
+
+
+SYMBOL = 5
+JCC = {"JCC_1", "JCC_4"}
+JMP = {"JMP_1", "JMP_4"}
+
+
+def fix_guarded_branches(function: DecodedFunction) -> DecodedFunction:
+    """Repair decoded branches whose symbol operands identify blocks by label."""
+    following = dict(zip(function.layout, (*function.layout[1:], None), strict=True))
+    fragments = dict.fromkeys(function.layout, 0)
+    blocks = []
+    for block in function.blocks:
+        code, edges = block.code, block.successors
+        if not block.dynamic_branch and len(edges) == 1 and edges[0].kind in (EdgeKind.FALLTHROUGH, EdgeKind.JUMP):
+            if code and code[-1].opcode in JMP:
+                code = code[:-1]
+            target = edges[0].target
+            kind = EdgeKind.FALLTHROUGH
+            if following[block.label] != target:
+                code += (Instruction("JMP_1", 0, 0, ((SYMBOL, target),)),)
+                kind = EdgeKind.JUMP
+            edges = (replace(edges[0], kind=kind),)
+        elif (not block.dynamic_branch and len(edges) == 2 and code
+              and (edges[0].kind, edges[1].kind) == (EdgeKind.TAKEN, EdgeKind.FALLTHROUGH)):
+            last = len(code) - 1 - int(code[-1].opcode in JMP)
+            if last >= 0 and code[last].opcode in JCC:
+                branch = code[last]
+                decision = repair_conditional(branch.operands[1][1], *edges, source=block.label,
+                                              next_block=following[block.label], fragments=fragments)
+                operands = ((SYMBOL, decision.taken.target), (IMMEDIATE, decision.condition), *branch.operands[2:])
+                code = (*code[:last], branch._replace(operands=operands))
+                if decision.jump_target is not None:
+                    code += (Instruction("JMP_1", 0, 0, ((SYMBOL, decision.jump_target),)),)
+                edges = (decision.taken, decision.fallthrough)
+        blocks.append(replace(block, code=code, successors=edges))
+    return replace(function, blocks=tuple(blocks))

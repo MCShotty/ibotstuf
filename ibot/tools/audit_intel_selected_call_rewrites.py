@@ -187,14 +187,16 @@ class NativePromotionModule(NativeSiteScan):
                 start, end = self.get(b, "2Q")
                 rows = tuple(self.read_row(x) for x in range(start, end, 32))
                 succ = self.vector(b + 0x28)
+                conditional = next((r for r in reversed(rows[-2:]) if r.opcode.startswith("JCC_")), None) if len(succ) == 2 else None
                 assert set(self.vector(b + 0x18)) == {p for p in owned if b in self.vector(p + 0x28)}
                 edge_data, n = self.get(b + 0x38, "QI")
                 assert n == len(succ)
                 edges = []
                 for j, target in enumerate(succ):
                     kind = EdgeKind.FALLTHROUGH
-                    if rows and rows[-1].opcode.startswith("JCC_") and rows[-1].operands[0][1] == labels[target]:
-                        kind = EdgeKind.TAKEN
+                    if conditional is not None:
+                        if conditional.operands[0][1] == labels[target]:
+                            kind = EdgeKind.TAKEN
                     elif rows and rows[-1].opcode.startswith("JMP_"):
                         kind = EdgeKind.JUMP
                     edges.append(Edge(labels[target], kind, *self.get(edge_data + 16 * j, "2Q")))

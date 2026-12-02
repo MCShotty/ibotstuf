@@ -8,7 +8,9 @@ from typing import NamedTuple
 from .callsite_selection import CallSite, CallSiteProfile, HotCallSites, plan_profiled_calls
 from .control_flow import UNKNOWN_COUNT
 from .decoded_call_promotion import annotation_value, call_scratch_register, rewrite_profiled_call, set_annotation
+from .decoded_block_layout import place_profiled_blocks
 from .decoded_module import DecodedFunction
+from .guarded_block_layout import fix_guarded_branches
 from .inline_module import DirectTarget, DispatchedInlining, dispatch_decoded_inlining
 from .inline_traversal import InlineInstruction
 from .pass_dispatch import DEFAULT_SETTINGS, PassSite
@@ -126,10 +128,11 @@ def dispatch_promoted_inlining(
     functions: Mapping[int, DecodedFunction], symbols: Mapping[int, DirectTarget],
     describe: Callable[[Instruction], InlineInstruction], profiles: Mapping[int, tuple[CallProfileEntry, ...]],
     tags: PromotionTags, settings: Mapping[str, int] = DEFAULT_SETTINGS, *, percentage: int = 99,
-    original_calls: bool = False, top_down: bool = False, cascade: bool = True,
+    original_calls: bool = False, top_down: bool = False, cascade: bool = True, with_block_layout: bool = False,
     retained_named_tags: frozenset[int] = frozenset(),
     on_pass: Callable[[PassSite, Mapping[int, DecodedFunction]], None] | None = None,
 ) -> DispatchedPromotion:
+    """Run promotion and inlining, optionally placing blocks and repairing branches in each function."""
     promotion = None
 
     def promote(module):
@@ -142,8 +145,12 @@ def dispatch_promoted_inlining(
         annotation = annotation_value(row, tags.call_profile)
         return () if annotation is None else tuple(entry.symbol for entry in profiles[annotation] if entry.symbol)
 
+    workers = {"IndirectCallPromotion": promote}
+    if with_block_layout:
+        workers["ReorderBasicBlocks"] = lambda module: {a: place_profiled_blocks(f, describe) for a, f in module.items()}
+        workers["FixupBranches"] = lambda module: {a: fix_guarded_branches(f) for a, f in module.items()}
     result = dispatch_decoded_inlining(functions, symbols, describe, settings, top_down=top_down, cascade=cascade,
                                        retained_named_tags=retained_named_tags | {tags.original_address},
                                        indirect_symbols=indirect_symbols, on_pass=on_pass,
-                                       additional_workers={"IndirectCallPromotion": promote})
+                                       additional_workers=workers)
     return DispatchedPromotion(result, promotion)

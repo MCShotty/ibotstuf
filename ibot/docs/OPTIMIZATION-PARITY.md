@@ -11334,6 +11334,34 @@ The composed inliner currently handles ordinary calls to returning
 single-block callees. The output compared here ends at decoded code.
 [Portable module pass](../reference/indirect_call_module.py) · [Per-configuration witnesses](../evidence/intel-1.0.10072.1125/dispatched-call-promotion.json) · [Native dispatcher replay](../tools/audit_intel_dispatched_call_promotion.py)
 
+## Reconstruction 553 · Block placement and branch repair after call promotion
+
+Intel's original block-order and branch-fixup passes ran after promotion
+and inlining on the same five-function modules. The reconstructed passes
+matched the decoded instructions, operands, edge counts, predecessors and
+physical order at 872 pass boundaries across 130 modules. The runs
+included 314 promoted calls and 348 inline clones. With the default block
+placement settings the precise solver ran 544 times and ExtTSP ran 76
+times. In one six-block function the precise solver moved the surviving
+indirect fallback to the end. In a sixteen-block caller ExtTSP left one
+of the three indirect fallbacks in the middle. Both orders are recorded.
+
+Across the 130 modules, 86 functions changed order. Branch repair reversed
+22 of the 484 conditional guards. It rebuilt each of 484 surviving local
+jumps, giving the replacement jump a fresh source location and flags of
+zero. The chosen layouts required no trailing jump after a conditional.
+Sixteen additional controls permuted the physical blocks after Intel's
+inliner. The original and reconstructed branch fixups agreed on 71 extra
+jumps where neither successor was next and five obsolete jumps removed
+because the destination became adjacent.
+
+An x86-64 execution check assembled the repaired conditional branches and
+jumps in their measured order. Given each combination of guard outcomes,
+2,660 executions across 172 guarded functions visited the blocks predicted
+by the pre-layout graph. The check isolates control flow. The call bodies
+and target-address comparisons require a separate image execution check.
+[Portable branch repair](../reference/guarded_block_layout.py) · [Native pass comparison and hardware check](../tools/audit_intel_guarded_block_layout.py) · [Counts and layout witnesses](../evidence/intel-1.0.10072.1125/guarded-block-layout.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -11357,9 +11385,11 @@ single-block callees. The output compared here ends at decoded code.
    Checkpoint 551 reproduces the selected MC and CFG rewrites on the
    shared decoded representation. Checkpoint 552 joins the complete
    original promotion and inliner passes, including surviving indirect
-   call-graph edges. Connect guarded callers to downstream layout and
-   emission, extend the composed inliner to multiblock callees, then compare the
-   composed image with a captured original run identified by its hash.
+   call-graph edges. Checkpoint 553 carries the promoted callers through
+   both block-order solvers and branch repair. Connect those same callers
+   to final image emission, extend the composed inliner to multiblock
+   callees, then compare the composed image with a captured original run
+   identified by its hash.
 2. **Trace automatic vectorizer admission.** Checkpoints 497–498 trace
    the generated counter from module construction to the nested count
    decision. Checkpoint 506 follows both nested outcomes through final
