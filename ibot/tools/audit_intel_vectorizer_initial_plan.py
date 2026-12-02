@@ -88,18 +88,26 @@ class PlanTrace:
             "vector.body", "vector.latch"}
         assert set(names.values()) == EXPECTED_EDGES.keys()
 
-    def recipes(self):
+    def recipes(self, block=None, *, mask_names=None):
         p = self.probe
-        head = self.plan_body + 0x80
+        owner = self.plan_body if block is None else block
+        head = owner + 0x80
         link, = p.get(head + 8, "Q")
         result, seen = [], set()
         while link != head:
             assert link not in seen
             seen.add(link)
             recipe = link - 0x48
-            assert p.get(recipe + 0x60, "Q") == (self.plan_body,)
+            assert p.get(recipe + 0x60, "Q") == (owner,)
             kind, = p.get(recipe + 8, "B")
             row = dict(kind=kind, source=None)
+            if mask_names is not None:
+                operands = p.pointer_vector(recipe + 0x20)
+                row["operand_count"] = len(operands)
+                row["mask_operands"] = [dict(index=i, value=mask_names[v])
+                                        for i, v in enumerate(operands) if v in mask_names]
+                if kind == 3:
+                    row["instruction_opcode"], = p.get(recipe + 0xB0, "B")
             if kind == 31:
                 origin, = p.get(recipe + 0xA8, "Q")
                 assert p.get(recipe + 0x98, "Q") == (origin,)

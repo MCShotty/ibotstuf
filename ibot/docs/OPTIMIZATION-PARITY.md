@@ -10383,6 +10383,32 @@ twelve cases with only the latch branch as a consumer, four also had
 the induction operand that Intel accepted.
 [Native collector, per-case outputs and result hashes](../evidence/intel-1.0.10072.1125/vectorizer-terminal-consumers.json)
 
+## Reconstruction 517 · Both arms and their join enter the vector plan
+
+Intel imported all four loop blocks from each of the twelve two-return
+helpers. Their original `CMP64rr` supplied one value to the vector plan.
+The first successor used that value directly. For the other successor
+Intel created a unary operation with opcode 70 and the comparison as
+its sole operand. The two arms carried those exact values to the common
+loop latch, where opcode 29 combined them in predecessor order. Reversing
+the source branch condition preserved these links.
+
+| Source block | Value assigned to incoming paths | Entries observed in its plan block |
+| --- | --- | --- |
+| Loop header | Entry to the region | Induction and literal loads |
+| First arm | Original comparison | Literal loads |
+| Second arm | Result of unary opcode 70 | The unary operation and literal loads |
+| Common latch | Result of binary opcode 29 | The operation combining the two arm values |
+
+Across 48 source blocks, **all 192 load recipes** pointed back to the
+correct source instruction. Each had three direct operands. None of those
+operand slots held the comparison, unary result or join value. The block
+mask table retained the separate assignments for both arms and the latch.
+This records how Intel represents these literal loads when source-block
+import finishes. Publication and execution of this branched helper remain
+open.
+[Both branch directions, all four source blocks and individual recipe operands](../evidence/intel-1.0.10072.1125/vectorizer-plan-arms.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -10406,9 +10432,10 @@ the induction operand that Intel accepted.
    naturally widened conversion. Checkpoints 514–515 follow a generated
    two-return helper from native count recognition through the first
    block of its eight-lane plan. Checkpoint 516 reproduces the
-   instruction-use walk at both the output and count checks. Recover
-   how the planner handles the helper's two arms and whether it
-   publishes the resulting body.
+   instruction-use walk at both the output and count checks. Checkpoint
+   517 follows both arms and their join through the end of source-block
+   import. Trace the completed plan through selection, machine-code
+   emission and body publication for this helper.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.
