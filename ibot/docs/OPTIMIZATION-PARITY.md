@@ -11662,9 +11662,33 @@ An additional 96 direct scalar queries checked the returned values and
 cache contents. The selected helper naturally used eight lanes and one
 part. The other widths, parts and lane populations were controls built
 with Intel's own cache setters. For the original external comparison,
-all twelve plans selected a broadcast in `vector.ph`; the emitted
+all twelve plans selected a broadcast in `vector.ph`. The emitted
 broadcast instruction remains unverified on that path.
 [Operand selection](../reference/vector_plan_operands.py) · [Original lookup and cache replay](../tools/audit_intel_vectorizer_operand_selection.py) · [Results by operand source](../evidence/intel-1.0.10072.1125/vectorizer-operand-selection.json)
+
+## Reconstruction 564 · Which vector-plan results are uniform across lanes
+
+Intel classified the external comparison as uniform in all twelve selected
+plans. All 240 other observed results varied by lane, including the
+complement and join of the branch masks. Having a uniform input was
+insufficient to make either of those two operations uniform.
+
+A replicated recipe carries its own uniform flag. A widened address
+calculation is uniform when every operand is uniform. Intel checked
+nested address calculations recursively and stopped at the first varying
+operand. The three uniform operations among the 256 instruction opcode
+bytes were `ResumePhi` (75), `ComputeReductionResult` (80) and
+`ExtractFromEnd` (81). The recipe IDs, opcode names and classification
+rules match the corresponding LLVM 19.1.7 source.
+
+The reconstructed classifier now feeds the operand selector. In 108
+controlled queries with all eight scalar lanes populated, Intel selected
+48 broadcasts from lane zero and 60 per-lane assemblies anchored at lane
+seven. Moving the varying input from first to last in a nested address
+calculation changed the number of values Intel examined from two to
+fifteen. The independent control over the supplied lane values and
+recipe types verified that the decision follows the defining recipe.
+[Portable classifier](../reference/vector_plan_operands.py) · [Intel replay](../tools/audit_intel_vectorizer_uniformity.py) · [Observed classifications and decisions](../evidence/intel-1.0.10072.1125/vectorizer-uniformity.json) · [LLVM uniformity rule](https://github.com/llvm/llvm-project/blob/llvmorg-19.1.7/llvm/lib/Transforms/Vectorize/VPlan.h#L3808) · [LLVM instruction predicates](https://github.com/llvm/llvm-project/blob/llvmorg-19.1.7/llvm/lib/Transforms/Vectorize/VPlanRecipes.cpp#L682)
 
 ## Rebuild order
 
@@ -11746,8 +11770,9 @@ broadcast instruction remains unverified on that path.
    and register allocation of the four arithmetic mask producers. For a
    standalone scalar comparison imported as an external value, checkpoint
    563 verifies how packed parts, first scalar lanes and the original
-   comparison compete at lookup. Trace the emitted external broadcast
-   beyond selection of the preheader.
+   comparison compete at lookup. Checkpoint 564 recovers the uniformity
+   classifier and its effect on broadcast and per-lane assembly. Trace
+   the emitted external broadcast beyond selection of the preheader.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.

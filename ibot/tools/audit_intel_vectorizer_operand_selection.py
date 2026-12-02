@@ -10,7 +10,7 @@ from pathlib import Path
 import pefile
 from unicorn import x86_const as reg
 
-from ibot.reference.vector_plan_operands import select_vector_operand
+from ibot.reference.vector_plan_operands import UniformityRecipe, is_uniform_plan_value, select_vector_operand
 from .audit_intel_pass_dispatch import REFERENCE_SHA256, observe_instruction_ranges
 from .audit_intel_vectorizer_mask_operand import GET_VALUE, PREHEADER_MAPPING, MaskOperandTrace, value_table
 from .audit_intel_x86_shortening import RETURN
@@ -27,6 +27,25 @@ RANGES = {
     "inspect_scalar_part_and_lane_presence": (0x276c20, SET_VECTOR),
     "write_back_to_selected_packed_part": (0x276e56, 0x276e8b),
 }
+
+
+def read_definitions(probe, value):
+    pending, definitions = [value], {}
+    while pending:
+        key = pending.pop()
+        if key in definitions:
+            continue
+        recipe, = probe.get(key + 0x30, "Q")
+        if recipe:
+            kind, = probe.get(recipe + 8, "B")
+            opcode = probe.get(recipe + 0xb0, "B")[0] if kind == 3 else 0
+            replicated = bool(probe.get(recipe + 0xb0, "B")[0]) if kind == 7 else False
+            operands = tuple(probe.pointer_vector(recipe + 0x20)) if kind == 14 else ()
+            definitions[key] = UniformityRecipe(kind, opcode, replicated, operands)
+            pending.extend(operands)
+        else:
+            definitions[key] = None
+    return definitions
 
 
 class OperandComparison:
@@ -75,7 +94,8 @@ class OperandComparison:
         packed, scalar = self.banks(key)
         underlying, recipe = p.get(key + 0x28, "2Q")
         width, scalable = p.get(self.state, "IB")
-        uniform = bool(self.call(IS_UNIFORM, key) & 255)
+        uniform = is_uniform_plan_value(key, read_definitions(p, key))
+        assert uniform == bool(self.call(IS_UNIFORM, key) & 255)
         pick = select_vector_operand(part, packed, scalar, width=width, scalable=bool(scalable), uniform=uniform, underlying=underlying)
         operation = pick.operation
         if operation == "broadcast_underlying":
@@ -105,16 +125,22 @@ class OperandComparison:
         assert self.banks(key) == before
         self.forced_queries += 1
 
-    def inspect(self, loads, condition, taken_exit):
+    def start(self, loads, condition, taken_exit):
         p, t = self.p, self.trace.trace
         t.inspect(loads, condition, taken_exit)
         self.state = p.machine.reg_read(reg.UC_X86_REG_RCX)
         key = p.machine.reg_read(reg.UC_X86_REG_RDX)
-        underlying, definition = p.get(key + 0x28, "2Q")
-        assert underlying and not definition and p.get(self.state, "IB3xI") == (8, 0, 1)
+        assert p.get(self.state, "IB3xI") == (8, 0, 1)
         self.stack = p.reserve(0x2400) + 0x1808
         self.iteration = self.stack + 0x280
         self.log, self.forced_queries = [], 0
+        return key
+
+    def inspect(self, loads, condition, taken_exit):
+        p, t = self.p, self.trace.trace
+        key = self.start(loads, condition, taken_exit)
+        underlying, definition = p.get(key + 0x28, "2Q")
+        assert underlying and not definition
         packed_keys = [r + 0x70 for b in (1, 2) for r in t.initial[b] if p.get(r + 8, "B") == (36,)]
         packed_values = [self.banks(k)[0][0] for k in packed_keys]
         scalar_keys = sorted(value_table(p, self.state, 0x38, 120))

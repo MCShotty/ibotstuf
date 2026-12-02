@@ -11,6 +11,43 @@ class OperandSelection(NamedTuple):
     anchor_lane: int | None = None
 
 
+class UniformityRecipe(NamedTuple):
+    kind: int
+    opcode: int = 0
+    replicate_uniform: bool = False
+    operands: tuple[int, ...] = ()
+
+
+def is_uniform_plan_value(value: int, definitions: Mapping[int, UniformityRecipe | None]) -> bool:
+    """Classify a plan value before scalar broadcast or per-lane assembly."""
+    pending = [(value, False)]
+    active, uniform = set(), set()
+    while pending:
+        key, finished = pending.pop()
+        if finished:
+            active.remove(key)
+            uniform.add(key)
+            continue
+        if key in uniform:
+            continue
+        recipe = definitions[key]
+        if recipe is not None:
+            if recipe.kind == 14:  # VPWidenGEPRecipe
+                if key in active:
+                    raise ValueError("Widened address recipes contain an operand cycle")
+                active.add(key)
+                pending.append((key, True))
+                pending.extend((operand, False) for operand in reversed(recipe.operands))
+                continue
+            if recipe.kind == 7:  # VPReplicateRecipe
+                if not recipe.replicate_uniform:
+                    return False
+            elif recipe.kind != 3 or recipe.opcode not in (75, 80, 81):
+                return False
+        uniform.add(key)
+    return True
+
+
 def select_vector_operand(part: int, packed: Mapping[int, int], scalar_lanes: Mapping[tuple[int, int], int],
                           *, width: int, scalable: bool, uniform: bool, underlying: int | None) -> OperandSelection:
     """Select a cached value or the materialization step for one unrolled part of a VPValue."""
