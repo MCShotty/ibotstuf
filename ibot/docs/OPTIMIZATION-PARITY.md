@@ -11746,6 +11746,22 @@ archived instruction graphs retain each scalar's input argument and both
 parts' outputs for an independent compiler replay.
 [Portable packing and placement](../reference/vector_plan_operands.py) · [Native lane and PHI replay](../tools/audit_intel_vectorizer_lane_packing.py) · [Results and decoded instruction graphs](../evidence/intel-1.0.10072.1125/vectorizer-lane-packing.json)
 
+## Reconstruction 567 · Independent execution of both packed parts
+
+LLVM 19.1.7 verified all 672 instruction graphs recorded in checkpoint
+566. On x86-64, its JIT compiled the 532 fixed-width graphs. In 6,384
+executions, all 101,472 output lanes matched the independently specified
+input order for the two unrolled parts. The inputs included distinct
+values for neighboring lanes, signed zeros, infinities and NaNs with
+different payloads. The comparison used raw bits for all seven scalar
+types.
+
+The replay transcribed the native instruction order, PHI inputs, insert
+indices and shuffle masks from the archive. The harness added loads and
+stores to observe both parts. The 140 scalable graphs passed LLVM's IR
+verifier. Hardware execution covered the fixed-width graphs.
+[Independent LLVM and x86-64 replay](../tools/check_vector_lane_graphs.py) · [Results by type](../evidence/intel-1.0.10072.1125/host-vector-lane-graphs.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -11831,8 +11847,9 @@ parts' outputs for an independent compiler replay.
    Checkpoint 565 follows typed IR broadcasts through preheader placement,
    constant folding and cache reuse. Checkpoint 566 reproduces the
    per-lane instruction and cache chains for two independent parts,
-   including placement after PHIs. Verify their outputs with an independent
-   LLVM runtime and the standalone comparison in a published machine helper.
+   including placement after PHIs. Checkpoint 567 verifies both outputs
+   on x86-64 for all archived fixed-width graphs. Trace the standalone
+   comparison through publication of a machine helper.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.
