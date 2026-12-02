@@ -10467,6 +10467,37 @@ the complete helper up to its request for the comparison operand.
 Publication of that helper still requires a trace through that request.
 [Original methods, encoded bytes, register assignments and hardware results](../evidence/intel-1.0.10072.1125/vectorizer-mask-builders.json)
 
+## Reconstruction 520 · Measured switch traffic changes the default block layout
+
+On the eight-case Windows PE from checkpoint 495, Intel's default block
+ordering placed the most frequently used case immediately after the
+indirect jump. When out-of-range inputs dominated, it placed the default
+return immediately after the entry comparison. The effect held at both
+image bases. Under balanced traffic Intel put case 4 first.
+
+The original switch ran **1,714 calls** in x64 emulation. Each visit
+and table dispatch was counted, and each return matched the arithmetic
+for the input. Intel's profile reader consumed the measured taken
+branches. The replay supplied the guard's observed fallthrough count,
+the eleven reachable blocks and the eight destinations from Intel's
+table binder to the ordering pass. All 28 reachable instructions
+round-tripped through Intel's decoder and encoder. Only alignment NOPs
+were outside those blocks.
+
+| Traffic on each PE | What the default pass installed |
+| --- | --- |
+| A single case took 65 of 73 calls | That case immediately followed the dispatch block for all eight choices |
+| The default return took 65 of 73 calls | The default block followed the entry guard and preceded the table dispatch |
+| Only case 7 or only the default ran | The unvisited case blocks remained in the installed layout |
+| Case 0 dominated, with the supplied profile-quality field reduced from 1.0 to 0.75 | The ordering callback preserved the input order and skipped its solver |
+
+Intel's ExtTSP solver received the expected encoded sizes, execution
+counts and edge weights on all 24 accepted profiles. Its installed order
+matched the portable solver every time. The twelve workloads produced
+eleven distinct orders. This establishes profile-driven placement before
+branch repair and absolute-table output.
+[Source PE hashes, measured edges, accepted and declined layouts](../evidence/intel-1.0.10072.1125/profiled-switch-layout.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -10503,6 +10534,9 @@ Publication of that helper still requires a trace through that request.
    Both original front-end paths for those source forms are established.
    Checkpoints 495–496 follow a compiler-produced switch from its raw
    numeric operand through registration, binding and both output drivers.
+   Checkpoint 520 measures execution of that switch and obtains actual
+   profile-dependent block orders from the default solver. Carry those
+   placements through branch repair and absolute-table output.
    The source of a nonzero absolute relocation flag and the treatment
    of a surviving table in a captured production run remain open.
 4. **Verify image emission.** Check PE relocations, branch fixups, and
