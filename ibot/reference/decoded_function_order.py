@@ -1,6 +1,6 @@
 """Place decoded, single-fragment functions using the current direct-call graph."""
 
-from collections.abc import Callable, Collection, Mapping
+from collections.abc import Callable, Collection, Mapping, Sequence
 from typing import NamedTuple
 
 from .control_flow import UNKNOWN_COUNT
@@ -13,6 +13,7 @@ from .function_order import (
 from .inline_module import DirectTarget, DispatchedInlining, direct_call_target, dispatch_decoded_inlining
 from .inline_traversal import InlineInstruction
 from .pass_dispatch import DEFAULT_SETTINGS, PassSite
+from .promotion import CallProfileEntry
 from .x86_shortening import Instruction
 
 
@@ -27,12 +28,14 @@ class DecodedOrder(NamedTuple):
 def order_decoded_functions(
     functions: Mapping[int, DecodedFunction], symbols: Mapping[int, DirectTarget],
     describe: Callable[[Instruction], InlineInstruction], *, graph_members: Collection[int] | None = None,
+    indirect_profiles: Callable[[Instruction], Sequence[CallProfileEntry]] | None = None,
 ) -> DecodedOrder:
     """Apply default HFSort to single-fragment functions with current, quality-one profiles.
 
     Graph membership describes the decoded state accepted by Intel's graph
     predicate. Functions without an entry count are omitted from the graph.
-    An unknown block count contributes a weight of one to a surviving call.
+    A direct call uses its block count. Each symbolic target still attached to
+    an indirect call uses its own sample count. An unknown count contributes one.
     """
     members = functions.keys() if graph_members is None else graph_members
     admitted = {a for a in members if a in functions and functions[a].count != UNKNOWN_COUNT}
@@ -50,9 +53,16 @@ def order_decoded_functions(
             block = by_label[label]
             for row in block.code:
                 target = direct_call_target(row, symbols)
-                if target is not None and target.function in admitted and target.function != address:
-                    weight = 1 if block.count == UNKNOWN_COUNT else block.count
-                    calls.append(CallSample(caller, node(target.function), weight, offset))
+                if target is not None:
+                    targets = ((target, block.count),)
+                elif indirect_profiles is not None and row.opcode in ("CALL64r", "CALL64m"):
+                    targets = ((symbols[entry.symbol], entry.count) for entry in indirect_profiles(row)
+                               if entry.symbol and entry.symbol in symbols)
+                else:
+                    targets = ()
+                for destination, count in targets:
+                    if destination.function in admitted and destination.function != address:
+                        calls.append(CallSample(caller, node(destination.function), 1 if count == UNKNOWN_COUNT else count, offset))
                 info = describe(row)
                 if not info.pseudo:
                     offset += info.size
@@ -61,7 +71,7 @@ def order_decoded_functions(
     nodes = tuple(FunctionNode(sizes[a], functions[a].count) for a in addresses)
     graph = normalize_call_graph(nodes, calls)
     clusters = hfsort_layout(graph).clusters
-    profiles = tuple(ProfiledFunction(a, None, f.count, 1.0) for a, f in functions.items())
+    profiles = tuple(ProfiledFunction(a, None, f.count, f.profile_quality) for a, f in functions.items())
     placement = assign_function_indices(graph, clusters, addresses, profiles)
     return DecodedOrder(addresses, graph, clusters, placement, function_emission_order(placement.indices, ()))
 

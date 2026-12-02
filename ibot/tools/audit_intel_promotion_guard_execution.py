@@ -163,7 +163,7 @@ class ExecutionProbe:
                                     function_counts={function: function_count})
 
     def write_functions(self, context, functions, source_symbols, *, primary_symbols=None, fragments=None,
-                        alignments=None, function_counts=None):
+                        alignments=None, function_counts=None, function_indices=None):
         """Pass one module's block vectors and cross-function symbols to the native writer."""
         fragments = fragments if fragments is not None else {f: (0,) * len(bb) for f, bb in functions.items()}
         requests = alignments if alignments is not None else {f: ((1, 0),) * len(bb) for f, bb in functions.items()}
@@ -173,8 +173,13 @@ class ExecutionProbe:
         writer = self.writer
         writer.cursor, writer.allocations = HEAP, {}
         writer.put(FRAGMENT_MODE, "I", 1)
-        profiles = tuple(ProfiledFunction(f, i, counts.get(f, 100), 1.0) for i, f in enumerate(functions))
-        writer.emit(writer.seed_functions(profiles), (), False)
+        indices = {f: i for i, f in enumerate(functions)} if function_indices is None else function_indices
+        assert functions.keys() <= indices.keys()
+        excluded = indices.keys() - functions.keys()
+        profiles = tuple(ProfiledFunction(f, i, counts.get(f, 100), 1.0) for f, i in indices.items())
+        writer.emit(writer.seed_functions(profiles), excluded, function_indices is not None)
+        if excluded:
+            fragments = {**fragments, **dict.fromkeys(excluded, ())}
         layout, diagnostics = writer.flatten(fragments)
         assert not diagnostics
         block_labels = {label: (f, i) for f, blocks in functions.items() for i, (label, _) in enumerate(blocks)}

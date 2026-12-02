@@ -320,7 +320,8 @@ class HostRuns:
         self.rows = []
         self.calls = 0
 
-    def add(self, index, source, native, portable, static, order, *, branching=False, backedge=False, nested=False):
+    def add(self, index, source, native, portable, static, order, *, branching=False, backedge=False, nested=False,
+            caller_offset=0):
         start = HOST_SECTION + HOST_STRIDE * index
         payloads = [(0, source), (0x2000, native), (0x3000, portable)]
         if static is not None:
@@ -331,7 +332,7 @@ class HostRuns:
             self.lines.extend((f".org {index * HOST_STRIDE + offset}", f'.incbin "{path}"'))
         modes = (static is not None, branching, backedge, nested)
         self.rows.append("{" + f"{start}ULL, " + "{" + ",".join(map(str, order)) + "}, " +
-                         ",".join(str(int(flag)) for flag in modes) + "}")
+                         ",".join(str(int(flag)) for flag in (*modes, caller_offset)) + "}")
         self.calls += 64 * 4 * len(payloads)
 
     def run(self):
@@ -345,7 +346,7 @@ class HostRuns:
 #include <stdint.h>
 #include <stdio.h>
 extern uint64_t invoke(uintptr_t, uintptr_t *, uint64_t);
-struct test_case { uintptr_t image; unsigned order[3]; unsigned has_static, branching, backedge, nested; };
+struct test_case { uintptr_t image; unsigned order[3]; unsigned has_static, branching, backedge, nested, caller_offset; };
 static const struct test_case cases[] = { CASES };
 static const uint64_t seeds[] = { 0, 1, UINT64_C(0xef80faceff335577), UINT64_MAX };
 int main(void) {
@@ -372,7 +373,8 @@ int main(void) {
                 }
                 const unsigned offsets[] = {0, 0x2000, 0x3000, 0x1000};
                 for (unsigned v = 0; v < 3 + c->has_static; ++v) {
-                    if (invoke(c->image + offsets[v], table, seeds[s]) != want) {
+                    uintptr_t entry = c->image + offsets[v] + (v ? c->caller_offset : 0);
+                    if (invoke(entry, table, seeds[s]) != want) {
                         fprintf(stderr, "case %u choice %u seed %u version %u\n", n, k, s, v);
                         return 1;
                     }

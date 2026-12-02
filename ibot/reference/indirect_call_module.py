@@ -9,6 +9,7 @@ from .callsite_selection import CallSite, CallSiteProfile, HotCallSites, plan_pr
 from .control_flow import UNKNOWN_COUNT
 from .decoded_call_promotion import annotation_value, call_scratch_register, rewrite_profiled_call, set_annotation
 from .decoded_block_layout import place_profiled_blocks
+from .decoded_function_order import DecodedOrder, order_decoded_functions
 from .decoded_module import DecodedFunction
 from .guarded_block_layout import fix_guarded_branches
 from .inline_module import DirectTarget, DispatchedInlining, dispatch_decoded_inlining
@@ -131,8 +132,9 @@ def dispatch_promoted_inlining(
     original_calls: bool = False, top_down: bool = False, cascade: bool = True, with_block_layout: bool = False,
     retained_named_tags: frozenset[int] = frozenset(),
     on_pass: Callable[[PassSite, Mapping[int, DecodedFunction]], None] | None = None,
+    on_function_order: Callable[[DecodedOrder], None] | None = None,
 ) -> DispatchedPromotion:
-    """Run promotion and inlining, optionally placing blocks and repairing branches in each function."""
+    """Run promotion and inlining, optionally placing blocks and reporting the default HFSort ordering."""
     promotion = None
 
     def promote(module):
@@ -141,11 +143,20 @@ def dispatch_promoted_inlining(
                                          relative=bool(settings.get("StaticBT", 0) & 0xff))
         return promotion.functions
 
-    def indirect_symbols(row):
+    def profile_entries(row):
         annotation = annotation_value(row, tags.call_profile)
-        return () if annotation is None else tuple(entry.symbol for entry in profiles[annotation] if entry.symbol)
+        return () if annotation is None else profiles[annotation]
+
+    def indirect_symbols(row):
+        return tuple(entry.symbol for entry in profile_entries(row) if entry.symbol)
+
+    def order_functions(module):
+        on_function_order(order_decoded_functions(module, symbols, describe, indirect_profiles=profile_entries))
+        return module
 
     workers = {"IndirectCallPromotion": promote}
+    if on_function_order is not None:
+        workers["ReorderFunctions"] = order_functions
     if with_block_layout:
         workers["ReorderBasicBlocks"] = lambda module: {a: place_profiled_blocks(f, describe) for a, f in module.items()}
         workers["FixupBranches"] = lambda module: {a: fix_guarded_branches(f) for a, f in module.items()}

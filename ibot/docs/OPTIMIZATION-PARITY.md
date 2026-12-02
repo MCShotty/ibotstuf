@@ -11525,6 +11525,39 @@ These cases use generated callers, single-fragment functions and ordinary
 primary entries. Comparison against a captured application image is open.
 [Native and reconstructed module comparison](../tools/audit_intel_guarded_module_image.py) · [Section bytes and call destinations](../evidence/intel-1.0.10072.1125/guarded-module-image.json)
 
+## Reconstruction 559 · How promoted calls change the final function order
+
+Enabling indirect-call promotion changed which function occupied the
+first byte of a translated section. In a four-function image with
+inlining disabled, the original caller started at offset zero. Its
+profile credited three callees with 2,010, 810 and 180 samples.
+After promotion, the first two edges had weights of 1,008 and 648.
+The third edge disappeared from the graph. HFSort placed that six-byte
+callee first and the guarded caller at offset six. An indirect fallback
+could still reach the third callee’s original address.
+
+HFSort reads the call instructions that survive promotion, inlining and
+block layout. A surviving direct call contributes the execution count of
+its block. An indirect call with an attached target profile contributes
+each resolved target’s own count at the call’s offset in the current
+layout. The fallback created by promotion has had that profile removed.
+The reconstruction now uses those inputs at the function-order pass and
+checks the writer’s function and block layout against the published indices.
+
+Across 48 HFSort runs, the native and reconstructed call graphs,
+clusters, placement offsets and function indices matched. Sixteen paired
+runs switched promotion on while holding the other settings fixed.
+All 16 changed the graph’s edges or weights and 12 changed the emitted
+function order. In all eight paired inlining comparisons the emitted
+order also changed. Four controls disabled function reordering.
+
+The 52 resulting PE images contained 184 emitted functions. In 24 images,
+the caller’s public entry fell inside the section. All 634 local and 180
+source relocations matched. Across the source and both outputs, 48,640
+calls returned the expected result on Linux x86-64 hardware. These inputs
+use five generated functions and quality-one profiles.
+[Function-order model](../reference/decoded_function_order.py) · [Native pass and writer replay](../tools/audit_intel_guarded_function_order.py) · [Paired graphs, PE hashes and observed transfers](../evidence/intel-1.0.10072.1125/guarded-function-order.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -11557,8 +11590,10 @@ primary entries. Comparison against a captured application image is open.
    Checkpoint 557 distinguishes the source-address guard alias from the
    translated callee’s primary symbol. Checkpoint 558 binds both symbols
    through final emission and executes calls between translated functions
-   in one guarded module. Compare the composed image with a captured
-   original run identified by its hash.
+   in one guarded module. Checkpoint 559 places that module using the
+   surviving call profiles and executes the caller at its assigned entry.
+   Compare the composed image with a captured original run identified by
+   its hash.
 2. **Trace automatic vectorizer admission.** Checkpoints 497–498 trace
    the generated counter from module construction to the nested count
    decision. Checkpoint 506 follows both nested outcomes through final

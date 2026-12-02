@@ -51,7 +51,8 @@ class PublicEntryWriter(AbsoluteGuardModuleWriter):
         block_labels = dict(zip(layout, labels, strict=True))
         self.public = {}
         entries, names = [], []
-        for address, record in self.function_records.items():
+        for address in self.emission.emitted:
+            record = self.function_records[address]
             symbol, vector = self.reserve(0x40) + 8, self.reserve(8)
             self.put(symbol, "QI12xQ", FRAGMENT, 0x1000, original_base + address - BASES[0])
             self.put(vector, "Q", symbol)
@@ -81,7 +82,7 @@ class ModuleExecution(DefaultGuardExecution):
     writer_class = PublicEntryWriter
 
 
-def call_trace(source, output, base, entry, translated, order, predicted, shape, nested, nested_survives):
+def call_trace(source, output, base, entry, translated, order, predicted, shape, nested, nested_survives, *, caller_offset=0):
     machine = Uc(UC_ARCH_X86, UC_MODE_64)
     stack, table, stop = 0x61000000, 0x61002000, 0x61004000
     machine.mem_map(stack, 0x5000)
@@ -124,7 +125,7 @@ def call_trace(source, output, base, entry, translated, order, predicted, shape,
             machine.reg_write(reg.UC_X86_REG_RAX, seed)
             machine.reg_write(reg.UC_X86_REG_RCX, table)
             machine.reg_write(reg.UC_X86_REG_RSP, sp)
-            machine.emu_start(base + entry, stop, count=1024)
+            machine.emu_start(base + entry + caller_offset, stop, count=1024)
             assert pending is None and machine.reg_read(reg.UC_X86_REG_RIP) == stop
             assert machine.reg_read(reg.UC_X86_REG_RSP) == sp + 8 and machine.mem_read(table, len(pointers)) == pointers
             want, expected = seed, []
@@ -152,6 +153,29 @@ def call_trace(source, output, base, entry, translated, order, predicted, shape,
     return totals, witness
 
 
+def emit_module(engine, vm, encode, final, selected, source, extents, *, indices=None):
+    """Bind the selected public functions and check the section against both Intel writers."""
+    vm.prepare_symbols(BASES[0], selected)
+    symbol_stats, _ = vm.rewrite_operands()
+    addresses = {f: BASES[0] + rva for f, rva in vm.rvas.items()}
+    native = engine.write_functions(vm, {addresses[f]: vm.writer_blocks(f) for f in selected}, vm.source_symbols,
+                                    primary_symbols={s: addresses[f] for s, f in vm.primary.items()},
+                                    function_indices=None if indices is None else {addresses[f]: i for f, i in indices.items()},
+                                    function_counts={addresses[f]: final[f].count for f in final})
+    assert engine.writer.emission.emitted == tuple(addresses[f] for f in selected)
+    portable = emit_guarded_call_image({f: final[f] for f in selected}, selected, vm.symbols, encode, alignment=1,
+                                       block_symbols={f: {b.label: b.label for b in final[f].blocks} for f in selected},
+                                       source_rvas=SYMBOL_RVAS, original_address_tag=ADDRESS_TAG)
+    assert native.code == portable.image.unrelocated and native.fixups == portable.image.relocations
+    assert native.original_fixups == portable.original_relocations
+    for f in selected:
+        address = addresses[f]
+        assert native.metadata[address, 0] == portable.image.extents[f]
+        assert engine.writer.get(engine.writer.public[address] + 0x18, "Q") == (LAYOUT_BASE + native.positions[address, 0],)
+    static, pe_hash = write_static_section(engine, native, portable, source, extents)
+    return symbol_stats, native, portable, static, pe_hash
+
+
 def audit(dll):
     sha, dispatcher = prepare_dispatcher(dll, dispatcher_type=LayoutDispatcher, module_type=WriterSymbolModule)
     engine = ModuleExecution(pefile.PE(str(dll), fast_load=True))
@@ -171,22 +195,7 @@ def audit(dll):
                 source, extents, order = assemble_source(vm, directory)
                 root = vm.owners[0]
                 selected = [root, *(f for n, f in enumerate(vm.owners[2:]) if mask & (1 << n))]
-                vm.prepare_symbols(BASES[0], selected)
-                symbol_stats, _ = vm.rewrite_operands()
-                rvas = {f: BASES[0] + vm.rvas[f] for f in selected}
-                native_functions = {rvas[f]: vm.writer_blocks(f) for f in selected}
-                native = engine.write_functions(vm, native_functions, vm.source_symbols,
-                                                primary_symbols={s: rvas[f] for s, f in vm.primary.items()})
-                portable = emit_guarded_call_image({f: final[f] for f in selected}, selected, vm.symbols, encode, alignment=1,
-                                                   block_symbols={f: {b.label: b.label for b in final[f].blocks} for f in selected},
-                                                   source_rvas=SYMBOL_RVAS, original_address_tag=ADDRESS_TAG)
-                assert native.code == portable.image.unrelocated and native.fixups == portable.image.relocations
-                assert native.original_fixups == portable.original_relocations
-                for f in selected:
-                    a = rvas[f]
-                    assert native.metadata[a, 0] == portable.image.extents[f]
-                    assert engine.writer.get(engine.writer.public[a] + 0x18, "Q") == (LAYOUT_BASE + native.positions[a, 0],)
-                static, pe_hash = write_static_section(engine, native, portable, source, extents)
+                symbol_stats, native, portable, static, pe_hash = emit_module(engine, vm, encode, final, selected, source, extents)
                 base = HOST_SECTION + index * HOST_STRIDE - MODULE_RVA
                 intel, reconstructed = runtime_copies(engine, native, portable, base)
                 hot = expected_paths(dispatcher)

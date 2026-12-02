@@ -300,7 +300,7 @@ def check_equal(portable, actual, where):
 
 
 def compare_setting(dispatch, pattern, pct, original, settings, permuted, joined, keep, top, *, with_block_layout=False,
-                    describe=descriptor, cascade=True, verify_schedule=None):
+                    describe=descriptor, cascade=True, verify_schedule=None, on_function_order=None):
     vm = dispatch.module
     vm.fixture(pattern, permuted)
     if joined:
@@ -322,7 +322,7 @@ def compare_setting(dispatch, pattern, pct, original, settings, permuted, joined
 
     run = dispatch_promoted_inlining(before, vm.symbols, describe, vm.raw_profiles, vm.tags, settings, percentage=pct,
                                      original_calls=original, top_down=top, cascade=cascade, with_block_layout=with_block_layout,
-                                     on_pass=visit)
+                                     on_pass=visit, on_function_order=on_function_order)
     assert [s.call_rva for s in run.module.dispatch.calls] == [rva for kind, rva in timeline if kind == "run"]
     assert observed.keys() == dispatch.boundaries.keys()
     labels = {}
