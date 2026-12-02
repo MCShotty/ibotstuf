@@ -10551,6 +10551,34 @@ edges in all 24 measured layouts of the compiled switch from checkpoint
 521. This covers ordinary reversible branches with two distinct successors.
 [Portable branch repair](../reference/branch_repair.py) · [Original worker results and encoded branches](../evidence/intel-1.0.10072.1125/fragment-branch-repair.json)
 
+## Reconstruction 523 · Both output drivers accept the compiled position-independent switch
+
+GCC emitted three dispatch sequences for the same eight-case C switch.
+With a 32-bit index it zero-extended the index either before or after
+the instruction that loads the table address. With a 64-bit index it
+omitted that move. Intel recognized the signed four-byte table in all
+three PEs, bound its eight cases in order and changed its table option
+from the constructor default `basic` to `move`.
+
+The replay kept the compiler's block order, used Intel's encoder to
+retarget the RIP-relative address load and placed the table at offset
+120 in the new PE section. With the original relocation initializer,
+the writer produced eight kind-six rows per image. The normal output
+driver applied them and reached its publication call. The static driver
+wrote the same 152 bytes to its new section. Its table contained the
+eight signed distances from that table to the case blocks.
+
+Across two load addresses, **450 calls into the emitted sections**
+returned the expected results and reached the expected destinations in
+x64 emulation. In-range calls read the appropriate four-byte slot in
+the new section. The 450 original-entry calls read the source table
+when in range. Inputs with nonzero upper bits also distinguished the
+32-bit and 64-bit index contracts. The source sections were linked at
+the reader fixture's addresses, and the replay supplied the output
+placement. Profile-selected placements of these inputs are a separate
+check.
+[Source hashes, classified instructions, writer rows and PE executions](../evidence/intel-1.0.10072.1125/compiled-pic-output.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -10595,7 +10623,8 @@ edges in all 24 measured layouts of the compiled switch from checkpoint
    descriptors, including execution with the descriptor words installed.
    The source of a nonzero absolute relocation flag and the treatment
    of a surviving table in a captured production run remain open.
-4. **Verify image emission.** Check PE relocations, branch fixups, and
+4. **Verify image emission.** Checkpoint 523 follows three compiler-produced
+   position-independent switches through both output drivers. Check PE relocations, branch fixups, and
    exception and unwind metadata on the composed executable image.
    Verify Windows exception dispatch separately against the recorded
    instruction offsets when a Windows runtime is available.
