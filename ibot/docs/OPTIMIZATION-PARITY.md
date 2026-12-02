@@ -12538,6 +12538,37 @@ final branch repair, CFG cleanup, alignment, writer bytes, relocation fields
 and executed results for their selected layouts.
 [Split writer](../reference/split_call_image.py) · [Native writer and hardware comparison](../tools/audit_intel_linked_inline_fragments.py) · [Section hashes, branch widths, relocations and hardware results](../evidence/intel-1.0.10072.1125/linked-inline-fragments.json)
 
+## Reconstruction 595 · Which scoring functions the section scanner discovers
+
+Intel’s default section scan nominated the scoring caller at RVA
+`0x86b6f0`. Its one direct call came from `0x86d523`. Both tail jumps
+to the distance scorer at `0x86b650` entered Intel’s branch-target
+index, but the scorer stayed out of the function-candidate set. Both
+jumps belonged to the same caller. Neither scoring routine has a PE
+exception-table entry.
+
+The scan covered 12,751 contiguous original bytes and 3,420 instructions.
+At two load addresses, the reconstructed pass matched all 14 candidate
+starts and all 366 distinct direct targets. The five solver profiles
+contained 26,979 observed taken direct transfers in this region,
+including all 2,094 calls to the caller and all 756 tails. Each profile
+gave the same candidate set.
+
+| Change to the scanned copy | Distance scorer nominated |
+| --- | --- |
+| Original code and any of the five measured profiles | No |
+| Change one five-byte tail jump into a direct call | Yes, during the first scan |
+| Redirect a jump from another function to the scorer with a profile attached | Yes, during the shared-target pass |
+| Same extra jump with no profile attached | No |
+
+Intel promotes a shared jump target when at least two distinct source
+owners differ from the target’s current owner. It repeats the test after
+adding candidates. A control needed two rounds to discover both new
+starts. All 28 original and reconstructed scans agreed. This is the
+candidate list handed to the decoder. Checkpoint 594 still establishes
+the emitted result when the inliner receives both routines.
+[Reconstructed scanner rules](../reference/direct_function_discovery.py) · [Original scanner replay](../tools/audit_intel_leaf_candidate_discovery.py) · [Candidate sets and measured transfers](../evidence/intel-1.0.10072.1125/leaf-candidate-discovery.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
