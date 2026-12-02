@@ -1,9 +1,12 @@
-// Encode fixed x86-64 MC instructions using upstream LLVM's Windows target.
+// Decode x86-64 code and encode MC instructions using upstream LLVM's Windows target.
 #include "llvm/ADT/SmallVector.h"
+#include "llvm/ADT/StringExtras.h"
 #include "llvm/Config/llvm-config.h"
 #include "llvm/MC/MCAsmInfo.h"
 #include "llvm/MC/MCCodeEmitter.h"
 #include "llvm/MC/MCContext.h"
+#include "llvm/MC/MCDisassembler/MCDisassembler.h"
+#include "llvm/MC/MCExpr.h"
 #include "llvm/MC/MCFixup.h"
 #include "llvm/MC/MCInst.h"
 #include "llvm/MC/MCInstrInfo.h"
@@ -11,6 +14,7 @@
 #include "llvm/MC/MCSubtargetInfo.h"
 #include "llvm/MC/MCTargetOptions.h"
 #include "llvm/MC/TargetRegistry.h"
+#include "llvm/Support/raw_ostream.h"
 #include "llvm/TargetParser/Triple.h"
 
 #include <cstdint>
@@ -22,6 +26,63 @@
 
 extern "C" void LLVMInitializeX86TargetInfo();
 extern "C" void LLVMInitializeX86TargetMC();
+extern "C" void LLVMInitializeX86Disassembler();
+
+static bool writeEncoding(const llvm::MCInst &row, llvm::MCCodeEmitter &emitter,
+                          const llvm::MCSubtargetInfo &subtarget, bool reportFixups = false) {
+    llvm::SmallVector<char, 16> bytes;
+    llvm::SmallVector<llvm::MCFixup, 2> fixups;
+    emitter.encodeInstruction(row, bytes, fixups, subtarget);
+    if ((!fixups.empty() && !reportFixups) || bytes.empty())
+        return false;
+    for (unsigned char byte : bytes)
+        std::cout << std::hex << std::setw(2) << std::setfill('0') << static_cast<unsigned>(byte);
+    std::cout << std::dec;
+    for (const auto &fixup : fixups) {
+        int64_t value;
+        if (!fixup.getValue()->evaluateAsAbsolute(value))
+            return false;
+        std::cout << ',' << fixup.getOffset() << ',' << fixup.getKind() << ',' << value;
+    }
+    std::cout << '\n';
+    return true;
+}
+
+static int decode(llvm::MCDisassembler &decoder, const llvm::MCInstrInfo &instructions,
+                  llvm::MCCodeEmitter &emitter, const llvm::MCSubtargetInfo &subtarget) {
+    std::uint64_t origin;
+    while (std::cin >> origin) {
+        std::string hex, bytes;
+        if (!(std::cin >> hex) || hex.size() % 2 || !llvm::tryGetFromHex(hex, bytes))
+            return 1;
+        auto remaining = llvm::arrayRefFromStringRef(bytes);
+        while (!remaining.empty()) {
+            llvm::MCInst row;
+            std::uint64_t size = 0;
+            if (decoder.getInstruction(row, size, remaining, origin, llvm::nulls()) != llvm::MCDisassembler::Success ||
+                !size || size > remaining.size()) {
+                std::cerr << "Cannot decode instruction at " << origin << '\n';
+                return 1;
+            }
+            std::cout << origin << ' ' << size << ' ' << instructions.getName(row.getOpcode()).str()
+                      << ' ' << row.getFlags() << ' ' << row.getNumOperands();
+            for (const auto &operand : row) {
+                if (operand.isReg())
+                    std::cout << " r " << operand.getReg();
+                else if (operand.isImm())
+                    std::cout << " i " << operand.getImm();
+                else
+                    return 1;
+            }
+            std::cout << ' ';
+            if (!writeEncoding(row, emitter, subtarget, true))
+                return 1;
+            origin += size;
+            remaining = remaining.drop_front(size);
+        }
+    }
+    return std::cin.eof() ? 0 : 1;
+}
 
 int main(int argc, char **argv) {
     if (argc == 2 && std::string(argv[1]) == "--version") {
@@ -49,6 +110,11 @@ int main(int argc, char **argv) {
     std::unique_ptr<llvm::MCSubtargetInfo> subtarget(target->createMCSubtargetInfo(triple, "x86-64", "+avx,+avx2,+fma"));
     llvm::MCContext context(llvm::Triple(triple), assembly.get(), registers.get(), subtarget.get());
     std::unique_ptr<llvm::MCCodeEmitter> emitter(target->createMCCodeEmitter(*instructions, context));
+    if (argc == 2 && std::string(argv[1]) == "--decode") {
+        LLVMInitializeX86Disassembler();
+        std::unique_ptr<llvm::MCDisassembler> decoder(target->createMCDisassembler(*subtarget, context));
+        return decoder ? decode(*decoder, *instructions, *emitter, *subtarget) : 1;
+    }
     std::unordered_map<std::string, unsigned> opcodes;
     for (unsigned i = 0; i < instructions->getNumOpcodes(); ++i)
         opcodes.emplace(instructions->getName(i).str(), i);
@@ -78,16 +144,10 @@ int main(int argc, char **argv) {
             else
                 return 1;
         }
-        llvm::SmallVector<char, 16> bytes;
-        llvm::SmallVector<llvm::MCFixup, 2> fixups;
-        emitter->encodeInstruction(row, bytes, fixups, *subtarget);
-        if (!fixups.empty() || bytes.empty()) {
+        if (!writeEncoding(row, *emitter, *subtarget)) {
             std::cerr << "Expected fixed instruction bytes for " << name << '\n';
             return 1;
         }
-        for (unsigned char byte : bytes)
-            std::cout << std::hex << std::setw(2) << std::setfill('0') << static_cast<unsigned>(byte);
-        std::cout << '\n';
     }
     return std::cin.eof() ? 0 : 1;
 }

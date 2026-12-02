@@ -11964,6 +11964,34 @@ executions, with 8,832 pairs each at the caller, primary callee and
 secondary callee entries.
 [Portable replay](../reference/llvm_split_replay.py) · [Upstream LLVM encoder](../tools/encode_llvm19_x86.cpp) · [Native comparison and hardware replay](../tools/audit_intel_decoded_split_encoder.py) · [Decoded inputs and results](../evidence/intel-1.0.10072.1125/decoded-split-encoder.json)
 
+## Reconstruction 576 · Raw PE instructions through Intel's x86 shortener and encoder
+
+Upstream LLVM decoded 6,907 raw bytes from the packaged fill and copy
+routines and four relative switch sequences. Intel's XED decoder agreed
+on all 1,531 instruction boundaries and 95 direct branch targets at two
+image bases. The comparison also checked 28 RIP-relative references and
+the operands of all 22 indirect jumps. For all 59 opcodes represented,
+the Intel and upstream encoders produced the same instruction bytes and
+resolved direct branches to the same destinations. Intel's shortener
+selected a one-byte displacement opcode for 22 near jumps and 10 near
+conditional branches before final layout.
+
+The encoders shortened 30 source alignment NOPs by 69 bytes in total.
+For a comparison at the original addresses, the reconstructed padding
+writer restored all 30 lengths. It reproduced 27 of the source byte
+sequences exactly. At the other three sites, the compiler had used one
+11-, 13- or 15-byte NOP. The writer produced two NOPs of the same total
+length using feature words `(2, 0)`. Every instruction outside these
+three padding regions matched the packaged bytes after restoring layout.
+
+On x86-64 the packaged and rebuilt routines ran at different linked
+addresses. Return pointers and complete destination buffers agreed in
+1,665 fill pairs and 4,075 copy pairs. Separate emulation at two image
+bases verified 21,476 switch dispatches over 11,480 calls. This comparison
+uses the six known source extents, the original data and switch-table
+destinations. It preserves source positions for the execution checks.
+[Source decoder and branch fields](../reference/llvm_x86_decode.py) · [Intel comparison](../tools/audit_intel_packaged_mc_replay.py) · [Hardware buffer checks](../tools/check_packaged_memory.c) · [Per-range hashes, targets and padding differences](../evidence/intel-1.0.10072.1125/packaged-mc-replay.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -12078,7 +12106,9 @@ secondary callee entries.
    queue and identifies the first rejected row at three writer placements.
    Checkpoint 533 traces every located initialization site and the
    address-taking paths inside that state. Checkpoint 534 reproduces
-   its default output for absolute and mixed tables. Compare the observed
+   its default output for absolute and mixed tables. Checkpoint 576
+   decodes and executes the packaged routines from raw PE bytes and
+   verifies the indirect operands and address references. Compare the observed
    clear default against a captured production run containing a surviving table.
 4. **Verify image emission.** Checkpoints 523–525 follow compiler-produced
    position-independent switches through both output drivers and execute

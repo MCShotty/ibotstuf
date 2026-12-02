@@ -4,7 +4,6 @@ import argparse
 import gc
 import hashlib
 import json
-import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -35,23 +34,11 @@ from .audit_intel_static_exception_directory import StaticExceptionDirectoryProb
 from .audit_intel_x86_emission import EmissionProbe
 from .audit_intel_x86_native_decode import NativeX86Decoder
 from .audit_intel_x86_register_aliases import decode_aliases
+from .llvm19_mc import build_encoder
 
 
 CALL_SYMBOL = 1_000_000
 PRIOR = Path(__file__).resolve().parents[1] / "evidence/intel-1.0.10072.1125/decoded-split-image.json"
-
-
-def build_encoder(directory):
-    source = Path(__file__).with_name("encode_llvm19_x86.cpp")
-    include = os.environ.get("LLVM19_INCLUDE_DIR")
-    if include is None:
-        config = shutil.which("llvm-config-19")
-        include = subprocess.check_output([config, "--includedir"], text=True).strip() if config else "/usr/include/llvm-19"
-    include = Path(include)
-    executable = directory / "encode-mc"
-    subprocess.run(["c++", "-O2", "-std=c++17", "-I", include, "-I", include.parent / "llvm-c-19",
-                    source, "-lLLVM-19", "-o", executable], check=True)
-    return executable
 
 
 def save_function(vm, address):
