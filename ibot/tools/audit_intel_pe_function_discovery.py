@@ -101,13 +101,17 @@ class FunctionDiscoveryProbe(NativeX86Decoder):
                 if not any(begin <= page <= end for begin, end, _ in self.vm.mem_regions()):
                     self.vm.mem_map(page, 0x1000, UC_PROT_READ | UC_PROT_WRITE)
             self.vm.mem_write(address, content)
-        start = loaded + pe.sections[0].VirtualAddress
-        end = start + pe.sections[0].Misc_VirtualSize
+        section = pe.sections[0]
+        return self.discover_mapped(loaded, section, directory.VirtualAddress, directory.Size, enabled)
+
+    def discover_mapped(self, loaded, section, table_rva, table_size, enabled, *, instruction_limit=500_000):
+        start = loaded + section.VirtualAddress
+        end = start + section.Misc_VirtualSize
         self.cursor, self.allocations = HEAP, set()
         stack, frame = STACK + 0x10000, STACK + 0xD000
         self.vm.mem_write(frame, bytes(0x1000))
         tracker, opts, flag = (self.reserve(length) for length in (0xA0, 0x288, 0x38))
-        self.put(tracker + 0x88, "3Q", loaded, loaded + directory.VirtualAddress, directory.Size)
+        self.put(tracker + 0x88, "3Q", loaded, loaded + table_rva, table_size)
         self.put(frame + 0x1D8, "Q", tracker)
         self.put(self.base + OPTIONS_GLOBAL, "Q", opts)
         self.put(opts + 0x280, "Q", flag)
@@ -119,7 +123,7 @@ class FunctionDiscoveryProbe(NativeX86Decoder):
         for register, value in ((UC_X86_REG_RSP, stack), (UC_X86_REG_RBP, frame), (UC_X86_REG_R12, end),
                                 (UC_X86_REG_R13, frame + 0x600), (UC_X86_REG_R15, start), (UC_X86_REG_RSI, frame + 0xC70)):
             self.vm.reg_write(register, value)
-        self.vm.emu_start(self.base + ENTRY, self.base + DONE, count=500_000)
+        self.vm.emu_start(self.base + ENTRY, self.base + DONE, count=instruction_limit)
         assert self.vm.reg_read(UC_X86_REG_RIP) == self.base + DONE
         extents = self.read_index(frame + 0x150)
         assert self.get(frame + 0xB68, "Q") == (len(extents),)

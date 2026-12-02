@@ -55,8 +55,8 @@ def build_pic(directory, index_bits, scheduled, *, source_text=SOURCE, table_slo
     return pe, data, rows, ranges
 
 
-def bind_switch(intel, binder, pe, source, size):
-    entry = pe.OPTIONAL_HEADER.AddressOfEntryPoint
+def bind_switch(intel, binder, pe, source, size, *, start_rva=None):
+    entry = pe.OPTIONAL_HEADER.AddressOfEntryPoint if start_rva is None else start_rva
     code = pe.get_data(entry, size)
     intel.decoder.load(code)
     guard, = (r for r in source.values() if r.mnemonic == "ja")
@@ -159,7 +159,8 @@ def write_translation(intel, tables, normal, static, alignment, pe, original, sw
     assert staged == leading + bytes(4 * len(words))
     ok, runtime = normal.apply(rows, (), options.ImageBase, base, body=staged, exception=0)
     assert ok and runtime == expected
-    status = static.write_image(original, staged, section_rva, pe.get_overlay_data_start_offset(), options.FileAlignment,
+    raw_end = pe.get_overlay_data_start_offset()
+    status = static.write_image(original, staged, section_rva, len(original) if raw_end is None else raw_end, options.FileAlignment,
                                 options.SectionAlignment, False, fixups=(rows, ()), exception_words=(), exception_ranges=())
     assert status["status"] == "appended"
     cell, = static.get(FRAME - 0x10, "Q")

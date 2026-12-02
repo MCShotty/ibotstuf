@@ -12057,6 +12057,38 @@ These comparisons use compiler-produced functions with known extents
 and signed four-byte table-relative entries.
 [Original CFG builder comparison](../tools/intel_switch_cfg.py) · [Reconstructed reader and layout](../reference/raw_pic_layout.py) · [Threshold and historical section checks](../tools/audit_intel_raw_pic_threshold.py) · [All profiles, solver selections and emitted bytes](../evidence/intel-1.0.10072.1125/raw-pic-threshold.json)
 
+## Reconstruction 579 · From a sampled instruction in a stripped PE to its optimized switch
+
+Intel’s exception-based discovery routine read the complete runtime
+function directory of the original `ibtpgo64.dll`. It consumed 91,464
+records, including 28,683 chained records, and produced 62,781 function
+ranges. The reconstruction matched every start and end address across
+all executable sections at two load addresses. The dispatches, default
+targets and case destinations from four previously examined switches
+all resolved to their recorded owners. Neither the fill nor the copy
+routine overlaps an indexed range. Recovering those two leaf functions
+still requires another source of boundaries.
+
+The comparison then started at the entry points of 16 stripped Windows
+images and sampled instructions inside the switch each entry called
+with a tail jump. Each image contained a separate function on either
+side of the switch. The test linked ordinary or chained unwind records
+against the GCC-generated code. With a chained record, a sample in the
+second fragment resolved to the beginning of the whole switch. The
+standalone replay received the PE, its load address, the sampled
+instruction and the absolute block and edge counts. It located both
+the function and its relative case table from those inputs.
+
+The original Intel passes produced 76 output sections with 26 distinct
+byte sequences. All 304 replays, covering two sampled instructions
+and two load addresses per image, matched the complete sections.
+All 5,700 paired x86-64 executions returned the expected value.
+In 128 controls, samples in alignment padding, an unlisted leaf, a
+data table or an image with the exception directory removed had no
+exception-derived owner. The 36 earlier chained-record controls also
+matched, including the gap and embedded-parent cases.
+[Source range lookup and profile replay](../reference/pe_switch_profile.py) · [Original Intel and hardware comparison](../tools/audit_intel_pe_switch_profile.py) · [Complete index hashes, sampled addresses and emitted sections](../evidence/intel-1.0.10072.1125/pe-switch-profile.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -12185,6 +12217,8 @@ and signed four-byte table-relative entries.
    profiled section from raw compiler-produced functions and PE data.
    Checkpoint 578 supplies the original CFG edge order, corrects three
    cold layouts and verifies the default solver cutoff on compiled switches.
+   Checkpoint 579 discovers the switch extent and its case table directly
+   from a sampled PE using the original exception-index behavior.
    Checkpoint 561 joins local and original
    code relocations with plain unwind records on the reordered guarded
    image. Checkpoint 562 verifies plain stack allocation and saved

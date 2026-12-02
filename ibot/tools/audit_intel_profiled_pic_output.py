@@ -29,8 +29,9 @@ from .audit_intel_x86_emission import EXPRESSION
 from .audit_package_profile_records import RecordAttachmentProbe
 
 
-def decode_pic(intel, pe, source, bound):
-    base, entry = pe.OPTIONAL_HEADER.ImageBase, pe.OPTIONAL_HEADER.AddressOfEntryPoint
+def decode_pic(intel, pe, source, bound, *, start_rva=None):
+    base = pe.OPTIONAL_HEADER.ImageBase
+    entry = pe.OPTIONAL_HEADER.AddressOfEntryPoint if start_rva is None else start_rva
     guard, = (r for r in source.values() if r.mnemonic == "ja")
     dispatch = guard.address + guard.size - entry
     cases, default = bound["case_offsets"], bound["fallback"]
