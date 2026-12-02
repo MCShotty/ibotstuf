@@ -10522,6 +10522,9 @@ the repaired switch in isolation. All **1,320 calls** returned the
 expected arithmetic result, read the expected table slot when in range,
 and reached the newly placed case or default block. The relocation
 state of a production translation with an absolute table is still open.
+Checkpoint 532 resolves the symbolic operand of the indirect jump itself.
+The 1,320 execution controls above supplied that operand as a numeric
+table address and submitted only the eight case-slot relocations.
 [Repaired guard bytes, case addresses, relocation rows and output-driver results](../evidence/intel-1.0.10072.1125/profiled-switch-output.json)
 
 ## Reconstruction 522 · Conditional branch repair at fragment boundaries
@@ -10796,6 +10799,38 @@ kept their fill. Both caller variants showed this behavior, including
 the one whose multiplication consumed the differing helper result.
 [Complete linked programs, scalar and packed call targets, output bytes and guard checks](../evidence/intel-1.0.10072.1125/vectorizer-branched-output.json)
 
+## Reconstruction 532 · The symbolic dispatch can fail before the first case slot
+
+Intel's writer registered two instructions in the compiled switch for
+relocation. One was the short conditional guard. For the indexed
+indirect jump it found the symbol in the displacement operand, emitted
+`ff 24 cd 00 00 00 00`, and queued a signed four-byte fixup at byte
+three. All eight case symbols and the dispatch used the same native
+placement. The writer supplied the seven-byte NOP before the table.
+
+The private instruction descriptor received the absolute table address.
+The copied instruction still had a zero displacement. When resolving
+its single-symbol expression, Intel looked for the annotation used by
+its PIC table load, recorded a diagnostic, and continued under the
+replay's returning diagnostic handler. The resulting kind-four layout
+record contained the low 32 bits of the source image base minus the
+writer's layout base. The table's offset of 72 never entered that
+field. The resulting relocation queue contained the guard, the dispatch,
+and eight kind-zero case slots, in that order.
+
+| Writer placement across two input PEs and twelve workloads | Normal and static driver results |
+| --- | --- |
+| New PE section at RVA `0x6000`, 24 layouts | Both applied the guard. Both stopped at the dispatch when the signed four-byte relocation evaluated to `0x100000000`. Neither read a case-slot row. |
+| Equal or lower writer base, 48 placement controls | The normal driver wrote zero into the dispatch displacement. The static driver wrote `0x6000` or `0xc000`. Both then stopped at the first case-slot row. |
+
+Across the 72 layouts the original writer emitted **720 records**.
+Every normal driver stopped before its thunk call, and every static
+driver left the reserved section payload zero. This extends checkpoint
+521 through the dispatch's symbolic fixup using the same repaired
+compiler graphs. A production source and translation pair is still
+needed to establish which form reaches this writer in a deployed run.
+[Native instruction ranges, staged bytes, descriptor addresses and exact rows visited by both output drivers](../evidence/intel-1.0.10072.1125/absolute-dispatch-writer.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -10848,6 +10883,8 @@ the one whose multiplication consumed the differing helper result.
    profile-dependent block orders from the default solver. Checkpoint
    521 carries those placements through branch repair and absolute-table
    descriptors, including execution with the descriptor words installed.
+   Checkpoint 532 verifies the symbolic dispatch in the same relocation
+   queue and identifies the first rejected row at three writer placements.
    The source of a nonzero absolute relocation flag and the treatment
    of a surviving table in a captured production run remain open.
 4. **Verify image emission.** Checkpoints 523–525 follow compiler-produced
