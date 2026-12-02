@@ -11140,6 +11140,32 @@ fragment bytes matched the existing native results. Replacing a wait
 changed the hot block's address in two layouts.
 [Portable pass dispatcher](../reference/pass_dispatch.py) · [Native comparisons and default pass list](../evidence/intel-1.0.10072.1125/pass-dispatch-model.json) · [Matched wait and alignment output](../evidence/intel-1.0.10072.1125/wait-alignment-pipeline.json)
 
+## Reconstruction 545 · NOP removal, CFG cleanup and inlining on one module
+
+The portable dispatcher now carries decoded instructions, edge profiles,
+function counts and both block orders through NOP removal, early CFG
+cleanup, the inliner and late CFG cleanup. The comparison ran Intel's
+dispatcher, the original per-function cleanup workers and the full module
+inliner. The other dispatcher callbacks returned success. The inputs have
+three functions, ordinary direct calls, single-block returning callees
+and fallthrough edges in the caller.
+
+With three equally hot calls, removing the NOP-only block made Intel
+inline source locations 22, 4 and 15 in that order. Keeping an add in
+the block changed the order to 15, 4 and 22. Both cases charged 114
+executions from the block counts and 23 from the call annotations.
+In a nested case the default caller-first order left the two outer calls
+in place. Visiting the leaf first made its caller eligible in time for
+both outer calls to inline. Inlining a return-only helper emptied a
+caller block that the late cleanup then removed.
+
+The native and portable states matched at **3,296 pass boundaries across
+848 modules**, including 2,208 inlined calls and 6,800 block-queue pops.
+The comparisons include every decoded instruction and operand, callee
+counts, edge counts and misses, physical layout and owned-block order.
+The original x86 NOP predicate accepted seven of its 19,817 opcode IDs.
+[Portable module passes](../reference/inline_module.py) · [Native comparisons and four worked examples](../evidence/intel-1.0.10072.1125/dispatched-inlining.json) · [Replay](../tools/audit_intel_dispatched_inlining.py)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -11150,8 +11176,10 @@ changed the hot block's address in two layouts.
    recovery and both final writers. Checkpoint 522 reproduces conditional
    branch repair within a fragment and across fragment boundaries.
    Checkpoint 544 provides a portable dispatcher for all 23 pass sites
-   and runs the recovered wait and alignment workers through it. Continue
-   connecting the default workers on a shared module and compare the
+   and runs the recovered wait and alignment workers through it.
+   Checkpoint 545 connects NOP removal, both CFG cleanups and ordinary
+   direct inlining on one decoded module. Continue connecting the default
+   workers on that module and compare the
    composed image with a captured original run identified by its hash.
 2. **Trace automatic vectorizer admission.** Checkpoints 497–498 trace
    the generated counter from module construction to the nested count
