@@ -10498,6 +10498,32 @@ eleven distinct orders. This establishes profile-driven placement before
 branch repair and absolute-table output.
 [Source PE hashes, measured edges, accepted and declined layouts](../evidence/intel-1.0.10072.1125/profiled-switch-layout.json)
 
+## Reconstruction 521 · Branch repair and table output after the switch cases move
+
+Intel's branch repair kept `JA` when the table dispatch followed the
+entry guard. It changed the guard to `JBE` when the default return
+became the fallthrough block. In all 24 layouts the indirect jump kept
+its index-register and table-address annotations. All eight bound case
+symbols stayed in the order used by the original C switch.
+
+With the 65 bytes of repaired code followed by an eight-byte-aligned
+table at offset 72, Intel's writer put the newly placed case address
+into each of its **192 item descriptors**. The case selected by 65 of
+73 calls moved to offset 14 for each of the eight choices. When the
+default dominated, `JBE` targeted the dispatch at offset 8. Both results
+held at both PE image bases.
+
+The original relocation initializer still produced eight kind-zero
+rows per layout. Both output drivers rejected every queue. The normal
+driver stopped before publishing the code and the static writer left
+its reserved section payload zero. In a separate execution check, the
+replay put Intel's eight descriptor words into the table slots and ran
+the repaired switch in isolation. All **1,320 calls** returned the
+expected arithmetic result, read the expected table slot when in range,
+and reached the newly placed case or default block. The relocation
+state of a production translation with an absolute table is still open.
+[Repaired guard bytes, case addresses, relocation rows and output-driver results](../evidence/intel-1.0.10072.1125/profiled-switch-output.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -10535,8 +10561,9 @@ branch repair and absolute-table output.
    Checkpoints 495–496 follow a compiler-produced switch from its raw
    numeric operand through registration, binding and both output drivers.
    Checkpoint 520 measures execution of that switch and obtains actual
-   profile-dependent block orders from the default solver. Carry those
-   placements through branch repair and absolute-table output.
+   profile-dependent block orders from the default solver. Checkpoint
+   521 carries those placements through branch repair and absolute-table
+   descriptors, including execution with the descriptor words installed.
    The source of a nonzero absolute relocation flag and the treatment
    of a surviving table in a captured production run remain open.
 4. **Verify image emission.** Check PE relocations, branch fixups, and
