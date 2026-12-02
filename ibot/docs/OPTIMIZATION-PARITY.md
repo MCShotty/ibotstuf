@@ -10768,6 +10768,34 @@ register operands in all twelve callers, and matched the native
 builder on 30 element-size and width combinations.
 [Portable register broadcast](../reference/vector_registers.py) · [Matched caller prefixes, concrete arithmetic results and builder decisions](../evidence/intel-1.0.10072.1125/vectorizer-live-result.json)
 
+## Reconstruction 531 · Complete callers through return and destination writes
+
+We linked and ran all the blocks of sixteen source and transformed
+callers, together with both branched helpers. Half the callers read
+the helper result in their multiply and half overwrote it first.
+Intel's branch repair, layout, encoder and fixup routines produced
+the executable bytes. Every transformed caller contained three calls
+to the source helper on the scalar path and three to the generated
+helper on the packed path. Its only destination-byte store was in the
+scalar loop. Two opcode-zero rows in the packed loop emitted zero bytes.
+
+The AVX2/FMA3 host ran **4,352 paired calls** with seventeen positive
+lengths from 1 to 65, four helper literals, two alignments and two
+different initial output bytes. Every call returned the requested
+iteration count. Every scalar source output matched an independent
+calculation using binary32 fused multiply-adds and truncating conversion.
+The input and the bytes surrounding each destination stayed intact.
+
+At lengths through eight, the transformed callers wrote the expected
+bytes. Above eight, each complete group of eight kept its initial bytes
+and the scalar remainder wrote its expected results. All 1,024 pairs
+at lengths through eight matched. All 3,328 longer pairs had different
+destination buffers. At length nine, for example, the first eight bytes
+kept their fill and the ninth matched the source. At sixteen all sixteen
+kept their fill. Both caller variants showed this behavior, including
+the one whose multiplication consumed the differing helper result.
+[Complete linked programs, scalar and packed call targets, output bytes and guard checks](../evidence/intel-1.0.10072.1125/vectorizer-branched-output.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -10804,9 +10832,11 @@ builder on 30 element-size and width combinations.
    executes complete scalar and packed helpers with arithmetic on one
    arm. Checkpoint 529 tracks both returned registers through the
    three-call sequence and the arithmetic that overwrites them.
-   Checkpoint 530 follows a live return into a caller multiply and
-   verifies the changed products on hardware. Trace the live value
-   through the remaining loop and an observable output.
+   Checkpoint 530 follows a live return into a caller multiply.
+   Checkpoint 531 verifies the complete caller through return, including
+   the scalar byte stores and packed groups that retain their original
+   destination bytes. The integer-comparison helper's fallback beyond
+   its broadcast preheader remains open.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.
