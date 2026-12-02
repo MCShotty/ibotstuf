@@ -11992,6 +11992,34 @@ uses the six known source extents, the original data and switch-table
 destinations. It preserves source positions for the execution checks.
 [Source decoder and branch fields](../reference/llvm_x86_decode.py) · [Intel comparison](../tools/audit_intel_packaged_mc_replay.py) · [Hardware buffer checks](../tools/check_packaged_memory.c) · [Per-range hashes, targets and padding differences](../evidence/intel-1.0.10072.1125/packaged-mc-replay.json)
 
+## Reconstruction 577 · From raw switch bytes and measured traffic to Intel's final section
+
+The reconstruction located the case table from the guard, RIP-relative
+address load, signed indexed load, register addition and jump. It read
+the eight signed offsets from the PE data section and found the reachable
+blocks in all three compiler-generated switches. Two used 32-bit indices
+with different instruction schedules. One used a 64-bit index. A separate
+interpreter received only the function bytes and address, the mapped data
+section, and the profile counts and quality. It reproduced the block
+order, resolved guard, padding, and all eight placed table entries.
+
+All 69 resulting 112-byte sections matched the original Intel writer.
+The 23 profiles per binary produced 16 block orders. When cases 0 and 7
+each received 32 calls, case 0 followed the dispatch. Adding one call
+to case 7 moved it to that position in all three builds. When the default
+return dominated a full-quality profile, Intel reversed the guard and
+placed the return on its fallthrough path. The six partial-quality
+comparisons kept the source block order. All tables started at output
+offset 80.
+
+The profiles came from 4,944 executions of the source functions. On
+x86-64 the source and reconstructed sections agreed with the arithmetic
+result in 5,175 paired calls, including indices with nonzero upper bits.
+The verified path covers bounded switches with signed four-byte
+table-relative entries. The function extent and mapped data section are
+inputs to the replay.
+[Raw switch reader and layout](../reference/raw_pic_layout.py) · [Original Intel writer and hardware comparisons](../tools/audit_intel_raw_pic_layout.py) · [Raw inputs, profiles, complete sections and PE hashes](../evidence/intel-1.0.10072.1125/raw-pic-layout.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -12116,7 +12144,9 @@ destinations. It preserves source positions for the execution checks.
    alignment and both relative-table relocation types. Checkpoint 535
    verifies the guard, table-address load and eight case slots in the
    same native relocation queue. Checkpoint 536 binds multiple source
-   table symbols after layout. Checkpoint 561 joins local and original
+   table symbols after layout. Checkpoint 577 reproduces the complete
+   profiled section from raw compiler-produced functions and PE data.
+   Checkpoint 561 joins local and original
    code relocations with plain unwind records on the reordered guarded
    image. Checkpoint 562 verifies plain stack allocation and saved
    registers at every covered instruction of the composed guarded image
