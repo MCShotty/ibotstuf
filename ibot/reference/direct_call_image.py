@@ -101,20 +101,30 @@ def _block_bodies(function, symbols, block_symbols, encode_fixed, source_rvas, a
     return bodies
 
 
-def _jump_layout(bodies):
+def _jump_layout(bodies, block_alignments=None):
+    alignments = block_alignments if block_alignments is not None else [(0, False)] * len(bodies)
     forms = [[branch.short for branch in b.branches] for b in bodies]
     starts, sizes, position = [], [], 0
-    for body in bodies:
+    for body, (boundary, _) in zip(bodies, alignments, strict=True):
         size = len(body.prefix)
         for branch in body.branches:
             size += len(branch.prefix(branch.short)) + (1 if branch.short else 4)
+        if boundary:
+            position += -position % boundary
         starts.append(position)
         sizes.append(size)
         position += size
     changed = True
     while changed:
-        changed, position = False, 0
+        changed, shortened, position = False, False, 0
         for i, body in enumerate(bodies):
+            boundary, optional = alignments[i]
+            if boundary:
+                padding = -position % boundary
+                if not optional or padding <= sizes[i]:
+                    position += padding
+                if position < starts[i] and not shortened:
+                    position = starts[i]
             delta = position - starts[i]
             starts[i] = position
             for j, branch in enumerate(body.branches):
@@ -122,6 +132,7 @@ def _jump_layout(bodies):
                 short = layout_uses_short_branch(position, sizes[i], target)
                 if short != forms[i][j]:
                     forms[i][j], changed = short, True
+                    shortened |= short
                     difference = 3 if branch.condition is None else 4
                     sizes[i] += -difference if short else difference
             position += sizes[i]

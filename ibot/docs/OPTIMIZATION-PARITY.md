@@ -11917,6 +11917,30 @@ modules called the callee's registered secondary entry. Eighteen additional
 graphs checked cold calls and known, zero and unknown block counts.
 [Fragment-aware HFSort input](../reference/decoded_function_order.py) · [Split and placement replay](../tools/audit_intel_decoded_split_order.py) · [Call offsets, sizes and writer orders](../evidence/intel-1.0.10072.1125/decoded-split-order.json)
 
+## Reconstruction 574 · Writing and executing complete hot/cold code sections
+
+The portable writer now places the hot fragments of the caller and callee
+in HFSort order, then their cold fragments. Once those locations are
+known it chooses the final branch widths, inserts alignment padding and
+binds the calls. In one caller, the splitter measured a five-byte jump
+to the cold exit in a separate object section. The final writer placed
+the exit at offset 42 and reached it from offset 25 with `eb 0f`.
+
+All 34 emitted code sections matched Intel byte for byte before relocation
+and again after the original PE writer applied the relocations. The
+comparison covered all 136 fragment extents, 16 calls, 136 short jumps
+and 20 near jumps. Sixteen modules retained a direct call, including
+eight calls to the callee's secondary entry. Eighteen had inlined the
+callee into the caller. The reconstruction took fixed instruction bytes
+and the selected block alignment requests from the pinned Intel backend.
+
+On x86-64, the original source and the independently placed bytes agreed
+in 19,584 paired executions, evenly divided among the caller, primary
+callee and secondary callee entries. The replay checked the complete
+observed register and floating-point state, the return stack depth and
+the expected accumulator for both branch directions.
+[Portable split-section writer](../reference/split_call_image.py) · [Native writer and hardware comparison](../tools/audit_intel_decoded_split_image.py) · [Per-image bytes, positions and relocations](../evidence/intel-1.0.10072.1125/decoded-split-image.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -11955,7 +11979,8 @@ graphs checked cold calls and known, zero and unknown block counts.
    entries after block and function ordering. Checkpoint 572 takes the
    decoded caller through profile admission, branch sizing and the
    default hot/cold split decision. Checkpoint 573 carries those
-   fragments into the default HFSort graph and writer order. Compare
+   fragments into the default HFSort graph and writer order. Checkpoint
+   574 reproduces and executes the resulting split code section. Compare
    the composed image with a captured original run identified by its hash.
 2. **Trace automatic vectorizer admission.** Checkpoints 497–498 trace
    the generated counter from module construction to the nested count
