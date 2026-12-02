@@ -44,6 +44,15 @@ RANGES = {
 }
 
 
+def install_wait_worker(probe, image):
+    ranges = [RANGES[name] for name in ("rewrite_first_tpause_per_block", "is_tpause", "build_pause")]
+    ranges.extend(VECTOR_RANGES[name] for name in ("update_instruction_count", "move_remaining_instructions",
+                                                   "insert_instruction", "copy_instruction", "move_instruction"))
+    map_ranges(probe.machine, image, ranges, UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
+    probe.put(VTABLE + 0x3E0, "Q", IS_TPAUSE)
+    probe.put(VTABLE + 0x78, "Q", BUILD_PAUSE)
+
+
 def observe(path, image):
     instructions, ranges = observe_instruction_ranges(path, image, RANGES)
     assert vtable_class(image, PASS_VTABLE) == ".?AVAngelFireTPause@bolt@llvm@@"

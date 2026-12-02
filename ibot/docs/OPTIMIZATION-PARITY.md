@@ -9868,11 +9868,44 @@ The harness supplied the other 11 pass results and delivered the
 function to the two workers.
 [Pass settings, per-block decisions and emitted fragments](../evidence/intel-1.0.10072.1125/wait-alignment-pipeline.json)
 
+## Reconstruction 500 · An inlined wait changes a branch in the final PE
+
+The full-image replay now carries decoded `TPAUSE` and `PAUSE`
+instructions through inlining, splitting, late wait rewriting and PE
+emission. Intel's x64 decoder and encoder agreed on the bytes for all
+16 register forms of `TPAUSE` and for `PAUSE`.
+
+In one input, the callee contained a wait at `0x14008002e` and the
+caller contained another at `0x140080079`. Inlining copied the callee
+wait into the caller and preserved its source address. Intel's late
+worker rewrote all three instances. The original callee and the inlined
+copy were in hot fragments. The caller's own wait was in its cold
+exit. With consecutive waits it rewrote only the first in each block.
+
+With 28 register self-copies after the exit wait, the three replacements
+saved six instruction bytes. They also changed the native branch
+writer's first forward span from 129 to 125 bytes. It emitted a two-byte
+`JNE` with displacement +113. With the wait pass disabled it emitted
+a six-byte `JNE` with displacement +117. The translated code in the PE
+shrank from 158 to 148 bytes. Two nearby input sizes retained the same
+branch width and shrank by exactly six bytes.
+
+Five source and profile pairs produced ten constructed PE images.
+All ten inlined the call. Six used scalar dependency recovery and four
+converted the profiled branch to a conditional move. Comparing each
+pair verified the same split measurements before the wait pass and all
+52 final branch destinations. These profiles exercised the wait and
+branch-width interaction. Their block counts stayed below the Aligner's
+selection threshold in the full-image replay.
+[Source locations, native pass decisions, branch encodings and paired PE hashes](../evidence/intel-1.0.10072.1125/profiled-wait-image.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
-   application callbacks are established. Checkpoint 499 connects its
-   last two passes on one profiled function. Carry the admitted functions
+   application callbacks are established. Checkpoints 499–500 connect
+   the final two passes and follow inlined waits into a complete PE.
+   Carry a profile that selects block alignment through the same PE
+   writer, including its padding and branch-width decisions. Carry the admitted functions
    and their profiles through the remaining boundaries between inlining,
    register and memory transformations, layout and emission. Compare the
    resulting image with a captured original run identified by its hash.

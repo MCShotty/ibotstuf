@@ -50,6 +50,13 @@ def lift_instruction(decoded, registers):
     if opcode == 554:
         assert kind == 0 and size == 1 and target is None and not operands
         return Row("NOOP", address)
+    if opcode == 591:
+        assert kind == 0 and target is None and not operands
+        return Row("PAUSE", address)
+    if opcode == 940:
+        (tag, index, width), = operands
+        assert kind == 0 and target is None and (tag, width) == (2, 32) and 0 <= index < len(REG32)
+        return Row("TPAUSE", address, ((REGISTER, registers[REG32[index].upper()]),))
     if opcode == 822:
         assert kind == 8 and size == 1 and target is None and not operands
         return Row("RET64", address)

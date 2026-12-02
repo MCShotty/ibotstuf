@@ -27,6 +27,7 @@ from .audit_intel_profiled_mispredict_regions import FINISHED
 from .audit_intel_profiled_region_conversion import AFTER_REGION, ProfiledConversionProbe
 from .audit_intel_secondary_entry_layout import REGISTERS, STACK, STOP
 from .audit_intel_static_exception_directory import IMAGE_STATE, StaticExceptionDirectoryProbe
+from .audit_intel_tpause import WORKER as WAIT_WORKER, install_wait_worker
 from .audit_intel_x86_emission import EmissionProbe
 from .audit_intel_x86_native_decode import NativeX86Decoder
 from .audit_intel_x86_register_aliases import decode_aliases
@@ -103,6 +104,16 @@ def align_functions(probe):
         assert probe.get(stats + 0x40, "Q") == (0,) and [probe.get(b + 0x90, "2I") for b in layout] == before
 
 
+def finish_function_passes(probe, *, wait_enabled=True):
+    if wait_enabled:
+        install_wait_worker(probe, probe.image)
+        stats, callback = probe.reserve(0x20), probe.reserve(0x10)
+        probe.put(callback + 8, "Q", stats)
+        for owner in probe.functions.values():
+            probe.call(WAIT_WORKER, ((x86.UC_X86_REG_RCX, callback), (x86.UC_X86_REG_RDX, owner)), count=120_000)
+    align_functions(probe)
+
+
 def place_functions(probe, writer, encoder, shape):
     original = {a: probe.vector(fn + 0x3E0) for a, fn in probe.functions.items()}
     orders = {a: place_blocks(probe, fn)[0] for a, fn in probe.functions.items()}
@@ -119,7 +130,7 @@ def place_functions(probe, writer, encoder, shape):
         noops, count, duplicate = probe.normalize_native(fn, False)
         assert not noops and not duplicate and count == int(address == CALLER and shape == "triangle")
         forwarded[address] = count
-    align_functions(probe)
+    finish_function_passes(probe)
     bodies, transfers, fragments = encode_module(probe, encoder)
     layout, warnings = writer.flatten(fragments)
     assert not warnings

@@ -21,13 +21,12 @@ from .audit_intel_alignment_pipeline import (
 )
 from .audit_intel_block_alignment_selection import ARENA, FUNCTION, INSTRUCTIONS, OPTION_SITES, STATS
 from .audit_intel_icp_aggressive_index import ECX
-from .audit_intel_icp_index_fetch import RANGES as MC_RANGES
 from .audit_intel_icp_index_vector import REGISTER
 from .audit_intel_pass_dispatch import REFERENCE_SHA256, observe as observe_dispatch
 from .audit_intel_pass_sequence import RANGES as DISPATCH_RANGES, SequenceProbe, observe as observe_sequence
 from .audit_intel_split_fragment_emission import FragmentEmissionProbe
-from .audit_intel_tpause import BUILD_PAUSE, IS_TPAUSE, RANGES as WAIT_RANGES, WORKER as WAIT_WORKER
-from .audit_intel_x86_shortening import VTABLE, map_ranges
+from .audit_intel_tpause import WORKER as WAIT_WORKER, install_wait_worker
+from .audit_intel_x86_shortening import map_ranges
 
 
 WAIT_SITE, ALIGN_SITE = 0x17720D, 0x17731E
@@ -42,12 +41,10 @@ class WaitAlignmentFunction(AlignmentPipelineProbe):
 
     def __init__(self, image):
         super().__init__(image)
-        native = [WAIT_RANGES[n] for n in ('rewrite_first_tpause_per_block', 'is_tpause', 'build_pause')]
-        native.extend(MC_RANGES[n] for n in ('update_instruction_count', 'move_remaining_instructions', 'insert_instruction',
-                                             'copy_instruction', 'move_instruction'))
+        install_wait_worker(self, image)
         constructors = [(init, init + 10) for _, _, _, init in OPTION_SITES]
         constructors.extend((init, init + length) for _, _, _, init, length, _, _ in CALLBACK_OPTIONS)
-        map_ranges(self.machine, image, (*native, *constructors), UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
+        map_ranges(self.machine, image, constructors, UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
         for begin, end in constructors:
             self.machine.emu_start(begin, end, count=1)
             assert self.machine.reg_read(x86.UC_X86_REG_RIP) == end
@@ -55,8 +52,6 @@ class WaitAlignmentFunction(AlignmentPipelineProbe):
             assert self.get(option, 'I') == (value,)
         for _, option, _, _, _, width, value in CALLBACK_OPTIONS:
             assert self.get(option, width) == (value,)
-        self.put(VTABLE + 0x3E0, 'Q', IS_TPAUSE)
-        self.put(VTABLE + 0x78, 'Q', BUILD_PAUSE)
         self.put(WAIT_CALLBACK + 8, 'Q', WAIT_STATS)
         self.put(TARGET + 0x90, 'Q', ENCODER_FACTORY)
 

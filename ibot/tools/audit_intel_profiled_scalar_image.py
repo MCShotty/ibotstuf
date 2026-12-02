@@ -52,15 +52,15 @@ def fragment_ids(probe):
             for fn, owner in probe.functions.items()}
 
 
-def link(probe, image, encoder, *, writer=None):
+def link(probe, image, encoder, *, writer=None, wait_enabled=True):
     if writer is None:
         writer = ModuleRelocationWriter(image, probe.opcodes["CALL64pcrel32"])
-    output, sizes, tags, order, _ = link_split_module(probe, encoder, writer, ())
+    output, sizes, tags, order, _ = link_split_module(probe, encoder, writer, (), wait_enabled=wait_enabled)
     assert order == (CALLEE, CALLER) and not probe.graph.arcs
     return output, sizes, tags
 
 
-def link_split_module(probe, encoder, writer, calls):
+def link_split_module(probe, encoder, writer, calls, *, wait_enabled=True):
     writer.put(FRAGMENT_MODE, "I", 1)
     bodies, _, _ = encode_module(probe, encoder)
     tags = fragment_ids(probe)
@@ -76,7 +76,7 @@ def link_split_module(probe, encoder, writer, calls):
             after = sum(row.opcode.startswith("JMP_") for b in blocks for row in probe.read_block_code(b))
             assert before - after == int(all(tag == 0 for tag in tags[CALLER]))
         assert probe.normalize_native(owner, False) == (0, 0, 0)
-    image_writer.align_functions(probe)
+    image_writer.finish_function_passes(probe, wait_enabled=wait_enabled)
     assert fragment_ids(probe) == tags
     bodies, transfers, _ = encode_module(probe, encoder)
     layout, warnings = writer.flatten(tags)
