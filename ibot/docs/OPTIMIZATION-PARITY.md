@@ -6580,7 +6580,7 @@ the pass return values and verifies their ordering and cleanup.
 | `0x1763a4` | NOP removal | On | Opcode classification and erasure before normalization and inlining. [Early CFG and inlining](../evidence/intel-1.0.10072.1125/inline-early-cfg.json) |
 | `0x17641e` | Prefetch removal | Off | Serial scheduling, hint recognition, indexed policy and rewrites. [Prefetch](../evidence/intel-1.0.10072.1125/prefetch.json) |
 | `0x1764b5` | Non-temporal stores | Off | Loop eligibility, cloning, aligned guard and emitted replacements. [Pass](../evidence/intel-1.0.10072.1125/ntstore.json) · [Loop and emission](../evidence/intel-1.0.10072.1125/ntstore-loop.json) |
-| `0x17659a` | Vectorization | Off | A selected loop emitted and executed packed loads. A signature-matching caller reached serialization after one helper-counter relink. Native selection declined all eight tested fill loops. Bypassing selection produced missing stores on the packed path. [Packed execution](../evidence/intel-1.0.10072.1125/host-vectorizer-trip-count.json) · [Caller and helper](../evidence/intel-1.0.10072.1125/vectorizer-default-pipeline.json) · [Observable outputs](../evidence/intel-1.0.10072.1125/host-vectorizer-observable-outputs.json) |
+| `0x17659a` | Vectorization | Off | A later loop inherited its sibling's signature and executed eight-wide loads with its original counter. A caller with three calls reached serialization after one helper-counter relink. The collector declined the isolated fill loops in checkpoint 483. [Automatic packed execution](../evidence/intel-1.0.10072.1125/host-vectorizer-sibling-selection.json) · [Caller and helper](../evidence/intel-1.0.10072.1125/vectorizer-default-pipeline.json) · [Fill-loop results](../evidence/intel-1.0.10072.1125/host-vectorizer-observable-outputs.json) |
 | `0x176611` | Early CFG normalization | On | Empty-block forwarding and successor repair before the inliner. [Early CFG](../evidence/intel-1.0.10072.1125/inline-early-cfg.json) |
 | `0x176683` | Compare-exchange peeking | Off | Locked candidate scan, profile and flag gates, worker and encoded paths. [Candidates](../evidence/intel-1.0.10072.1125/peek-cmpxchg-candidates.json) · [Encoding](../evidence/intel-1.0.10072.1125/peek-cmpxchg-encoding.json) |
 | `0x176868` | Indirect call promotion | On | Profile attachment, guard selection, call and jump-table CFG rewriting and fixups. [Call CFG](../evidence/intel-1.0.10072.1125/icp-call-cfg.json) · [Jump-table CFG](../evidence/intel-1.0.10072.1125/icp-jump-cfg.json) |
@@ -10176,6 +10176,40 @@ eight-byte count. The two paths used opposite directions for their
 helper calls and literal references.
 [Hardware comparisons for the completed modules](../evidence/intel-1.0.10072.1125/host-vectorizer-caller-order.json)
 
+## Reconstruction 510 · Automatic selection produces executable eight-wide loads
+
+Each source function ran two sequential self-loops. The first called one
+helper three times, computed and stored an output byte per iteration, then
+stored its final integer after the loop. That exit use kept the first loop
+scalar. The second loop loaded one float per iteration and returned its
+count. It contained none of the calls the collector requires.
+
+| Input to Intel's original pass | Heads selected | Outcome |
+| --- | --- | --- |
+| Signature loop visited first | Both | The second loop gained an eight-wide load and a scalar remainder |
+| Load loop visited first | Signature loop | Both loops stayed scalar |
+| Signature loop first, last loaded float also stored on exit | Both | The use outside the second loop kept it scalar |
+
+Both branch directions for each loop gave four modules per row. Reversing
+the collector's order preserved every source machine-code byte, both loops'
+execution order and the output layout. The portable collector predicted
+all 20 selected heads. All twelve original drivers returned and released
+their compiler and module. The four successful workers used the second
+loop's original RAX induction variable and R10 bound. Intel widened the
+load to `VMOVDQUYrm` and retained all three calls in the first loop.
+This route uses the caller's counter and makes zero requests for a
+generated helper. The virtual counter in a generated helper is a separate
+path. [Collector order, gate outcomes, emitted code and branch targets](../evidence/intel-1.0.10072.1125/vectorizer-sibling-selection.json)
+
+All **4,740 source and returned execution pairs** on an x86-64 AVX/FMA3
+CPU matched the independent scalar calculation, including each output byte,
+the integer and count exit stores, and the optional final float. On 200
+runs the last load left eight distinct input words in YMM0. The same
+source at the same loop counts left only its final scalar word. These
+observations cover 79 positive counts and five input alignments, including
+addresses one byte past a 32-byte boundary.
+[Hardware results and register witnesses](../evidence/intel-1.0.10072.1125/host-vectorizer-sibling-selection.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -10192,8 +10226,10 @@ helper calls and literal references.
    return and its memory writes when an exit consumes a loop result.
    Checkpoints 508–509 reproduce shared result-register counts across
    calls and verify their lifetime across normal module-driver visits.
-   Identify which automatically selected paths publish executable packed
-   code with the generated counter intact.
+   Checkpoint 510 verifies automatic selection, lowering and execution of
+   a call-free sibling with its original counter. Determine which observable
+   memory operations this route preserves, and which generated-helper
+   shapes can publish packed code with their virtual counter intact.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.

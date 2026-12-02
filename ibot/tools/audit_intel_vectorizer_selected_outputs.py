@@ -103,7 +103,7 @@ def encode_placements(probe, encoder, writer, decoder, taken_exit, placements):
     # The native branch-repair worker runs on a distinct source graph and on the graph returned by the driver.
     measured = measure_blocks(probe, encoder)
     layout = check_layout(writer, decoder, measured, taken_exit, 1, True)
-    blocks = probe.pointer_vector(probe.function + 0x3E0)
+    blocks = probe.pointer_vector(probe.function + 0x410)
     rows = [tuple(r for r in probe.read_block_code(b) if r.opcode not in ("JMP_1", "JCC_1")) for b in blocks]
     helper, = probe.pointer_vector(probe.helper + 0x3E0)
     helper_rows = probe.read_block_code(helper)

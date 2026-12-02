@@ -44,7 +44,7 @@ def prepare_blocks(probe, encoder, taken_exit):
 
 def measure_blocks(probe, encoder):
     probe.repair_branches(probe.function)
-    blocks = probe.pointer_vector(probe.function + 0x3E0)
+    blocks = probe.pointer_vector(probe.function + 0x410)
     labels = {probe.get(block + 0x70, "Q")[0]: index for index, block in enumerate(blocks)}
     prepared = []
     for block in blocks:

@@ -122,7 +122,12 @@ class VectorizerSignatureDriverProbe(VectorizerDriverLoweringProbe):
     def prepare_signature(self, mode, taken_exit):
         final = (3, 2) if taken_exit else (2, 3)
         edges, incoming = ((1,), (2,), final, ()), ((), (0,), (1, 2), (2,))
-        function, blocks, _, self.context, _ = self.prepare_decoded_blocks(edges, incoming, ((),) * 4)
+        owner, blocks, symbol = self.prepare_signature_graph(edges, incoming)
+        self.write_signature(owner, blocks, symbol, mode, taken_exit, edges)
+        return owner, blocks
+
+    def prepare_signature_graph(self, edges, incoming):
+        function, blocks, _, self.context, _ = self.prepare_decoded_blocks(edges, incoming, ((),) * len(edges))
         registers, = self.get(self.context + 0x3F0, "Q")
         self.put(registers + 0x10, "I", self.register_ids["RIP"])
         tree = self.reserve(0xA60)
@@ -143,15 +148,18 @@ class VectorizerSignatureDriverProbe(VectorizerDriverLoweringProbe):
         helper = (*(load._replace(location=0x220 + i) for i in range(16)), Row("RET64", 0x240))
         self.write_block_code(helper_block, helper, 0)
 
-        self.write_signature(owner, blocks, symbol, mode, taken_exit, edges)
-        return owner, blocks
+        return owner, blocks, symbol
 
     def write_signature(self, owner, blocks, symbol, mode, taken_exit, edges):
+        rows = self.signature_blocks(blocks, symbol, mode, taken_exit, edges)
+        self.write_profiled_blocks(owner, blocks, rows, edges, {2})
+
+    def signature_blocks(self, blocks, symbol, mode, taken_exit, edges):
         entry, target = (self.get(blocks[i] + 0x70, "Q")[0] for i in (1, edges[2][0]))
         counter = (REGISTER, self.register_ids["RAX"])
         increment = Row("ADD64ri8", 0x170, (counter, counter, (IMMEDIATE, 1)))
         signature = self.signature_rows(self.symbolic_reference(symbol, 0), mode)
-        rows = (
+        return (
             (Row("JMP_1", 0xFC, ((SYMBOL, self.symbolic_reference(entry, 0)),)),),
             (self.row("XOR64rr", 0x100, "RAX", "RAX", "RAX"), self.row("MOV64rr", 0x104, "RBX", "RCX"),
              self.row("MOV64rr", 0x108, "R10", "RDX"), self.row("MOV64rr", 0x10C, "RDI", "R8")),
@@ -159,14 +167,16 @@ class VectorizerSignatureDriverProbe(VectorizerDriverLoweringProbe):
              Row("JCC_1", 0x178, ((SYMBOL, self.symbolic_reference(target, 0)), (IMMEDIATE, 4 if taken_exit else 5)))),
             (Row("RET64", 0x180),),
         )
+
+    def write_profiled_blocks(self, owner, blocks, rows, edges, heads):
         self.put(owner + 0x1A8, "Qf", 40_000, 1.0)
         for i, (block, code, successors) in enumerate(zip(blocks, rows, edges, strict=True)):
             self.write_block_code(block, code, 0)
-            self.put(block + 0x98, "Q", 120_000 if i == 2 else 40_000)
+            self.put(block + 0x98, "Q", 120_000 if i in heads else 40_000)
             scores = self.reserve(max(16, 16 * len(successors)))
             self.put(block + 0x38, "QII", scores, len(successors), len(successors))
             for j, successor in enumerate(successors):
-                self.put(scores + j * 16, "2Q", 80_000 if i == successor == 2 else 40_000, 0)
+                self.put(scores + j * 16, "2Q", 80_000 if i == successor and i in heads else 40_000, 0)
         self.prepare_assembler(owner)
 
     def check_signature(self, mode, taken_exit):
