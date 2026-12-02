@@ -113,7 +113,7 @@ def inputs():
             yield case, entries, {"DoInline": inline}
 
 
-def host_rows(lines, idx, source, output, portable, functions, order):
+def host_rows(lines, idx, source, output, portable, functions, order, *, block_symbols=None, local_widths=None):
     prefix = f"image_{idx}"
     for tag, body in (("source", source.code), ("intel", output), ("portable", portable.code)):
         lines.extend((".balign 16", f"{prefix}_{tag}:", ".byte " + ",".join(map(str, body))))
@@ -124,7 +124,20 @@ def host_rows(lines, idx, source, output, portable, functions, order):
 
     for owner in order:
         lines.extend((".balign 16", label(owner) + ":"))
-        lines.extend(gas_instruction(row, label) for row in rows_in_layout(functions[owner]))
+        function = functions[owner]
+        blocks = {b.label: b for b in function.blocks}
+        for key in function.layout:
+            if block_symbols is not None:
+                lines.append(f".L{prefix}_bb_{block_symbols[owner][key]}:")
+            for row in blocks[key].code:
+                if local_widths is None or row.opcode not in ("JMP_1", "JMP_4"):
+                    lines.append(gas_instruction(row, label))
+                    continue
+                (kind, target), = row.operands
+                assert kind == SYMBOL
+                width = local_widths[owner, key]
+                op, field = ("0xeb", ".byte") if width == 1 else ("0xe9", ".long")
+                lines.extend((f".byte {op}", f"{field} .L{prefix}_bb_{target} - . - {width}"))
         lines.append(label(owner) + "_end:")
     for entry, owner in enumerate(ADDRESSES):
         destinations = (f"{prefix}_source+{source.extents[owner][0]}", f"{prefix}_intel+{portable.extents[owner][0]}",
@@ -179,12 +192,13 @@ int main(void) {
 """
 
 
-def execute_host(directory, lines, images):
+def execute_host(directory, lines, images, *, extra_root_adds=None):
     text, symbols, obj = assemble(directory, "closed", lines)
     declarations, entries, gas_bodies = [], [], 0
     for idx, (case, image) in enumerate(images):
         base = symbols[f"image_{idx}_gas"]
-        factors = (int(case.padding == "add") + 2 + (2 * case.nested + 1) * case.leaf_add,
+        extra = extra_root_adds[idx] if extra_root_adds is not None else 0
+        factors = (int(case.padding == "add") + 2 + (2 * case.nested + 1) * case.leaf_add + extra,
                    1 + case.nested * case.leaf_add, int(case.leaf_add))
         for entry, address in enumerate(ADDRESSES):
             label = f"image_{idx}_fn_{address:x}"

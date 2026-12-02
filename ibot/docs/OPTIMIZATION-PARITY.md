@@ -11240,6 +11240,31 @@ offset after repair. The composed branch tests cover single fragments
 with ordinary fallthrough edges.
 [Portable block placement and repair](../reference/decoded_block_layout.py) · [Native layouts, measured offsets and reconstructed paths](../evidence/intel-1.0.10072.1125/profiled-block-placement.json) · [Replay](../tools/audit_intel_profiled_block_placement.py)
 
+## Reconstruction 549 · Repaired jumps and calls in the same PE section
+
+The reconstructed emitter now chooses short or near local jumps before
+placing functions and binding their direct calls. We fed both kinds of
+branch through Intel's fixup queue together, then read the relocated
+bytes back from the static PE writer. The original and reconstructed
+section bytes and relocation records matched in all **72 images**.
+Sixty contained both a local jump and a surviving call.
+
+Intel kept the five-byte near form in four cases where shortening that
+one jump would still fit its signed byte displacement. In one case the
+jump began at section offset 3 and targeted 133. Shortening it would
+also move the target three bytes earlier, leaving a displacement of
+125. Intel's block layout test uses the block start and estimated block
+size to select the form. Reproducing that test kept the same instruction
+and all following offsets.
+
+The 72 images contained 56 short jumps, 96 near jumps and 252 direct
+calls. Across 216 entries and 96 input patterns, **20,736 four-way
+hardware comparisons** matched on Linux x86-64. The four versions were
+the source, Intel's emitted PE section, the portable output and an
+assembly that independently resolved the symbols at the selected jump
+widths.
+[Portable branch sizing and call binding](../reference/direct_call_image.py) · [PE sections, relocation records and hardware results](../evidence/intel-1.0.10072.1125/repaired-call-image.json) · [Replay](../tools/audit_intel_repaired_call_image.py)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -11256,9 +11281,11 @@ with ordinary fallthrough edges.
    surviving calls and counts to HFSort and the writer's function order.
    Checkpoint 547 follows that composition through PE section emission
    and hardware execution. Checkpoint 548 adds both default block-order
-   solvers and branch repair to the shared module. Carry the repaired
-   local jumps through emission, connect the other default workers and compare
-   the composed image with a captured original run identified by its hash.
+   solvers and branch repair to the shared module. Checkpoint 549 carries
+   their short and near jumps and the surviving calls through the same
+   PE section and executes all three entries. Connect indirect-call
+   promotion and multiblock inlining to this path, then compare the
+   composed image with a captured original run identified by its hash.
 2. **Trace automatic vectorizer admission.** Checkpoints 497–498 trace
    the generated counter from module construction to the nested count
    decision. Checkpoint 506 follows both nested outcomes through final

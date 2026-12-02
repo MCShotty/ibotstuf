@@ -32,3 +32,18 @@ class DirectCallImageTest(unittest.TestCase):
         functions = {2: function(35), 7: function()}
         with self.assertRaisesRegex(ValueError, "primary entry"):
             emit_direct_call_image(functions, (2, 7), {35: DirectTarget(7, 1)}, encode_fixed)
+
+    def test_jump_width_uses_block_start_even_for_a_short_reachable_target(self):
+        jump = Instruction("JMP_1", 0, 0, ((5, 700),))
+        nop = Instruction("NOOP", 0, 0, ())
+        ret = Instruction("RET64", 0, 0, ())
+        symbols = {40: {3: 510, 1: 590, 9: 700}}
+        for count, expected_jump in ((124, bytes.fromhex("eb 01")), (125, bytes.fromhex("e9 01000000"))):
+            blocks = (DecodedBlock(3, (nop,) * count + (jump,), 4), DecodedBlock(1, (ret,), 0),
+                      DecodedBlock(9, (ret,), 4))
+            functions = {40: DecodedFunction(3, blocks, (3, 1, 9), 4)}
+            image = emit_direct_call_image(functions, (40,), {}, lambda row: b"\x90" if row == nop else b"\xc3",
+                                           block_symbols=symbols)
+            self.assertEqual(image.code[count:-2], expected_jump)
+            record, = image.relocations
+            self.assertEqual(record[3:], (len(image.code) - 1, count, count + 1, len(expected_jump) - 1))
