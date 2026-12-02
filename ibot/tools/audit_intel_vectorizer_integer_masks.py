@@ -17,6 +17,7 @@ from unicorn import UC_HOOK_CODE, UC_HOOK_MEM_WRITE
 from unicorn import x86_const as x86
 
 from ibot.reference.vector_immediates import immediate_broadcast, keeps_vector_immediate, register_broadcast
+from ibot.reference.vector_integer_recipes import has_packed_accumulator_result
 from ibot.reference.vector_masks import packed_integer_compare
 from ibot.reference.vector_opcodes import lookup_packed_opcode
 from .audit_intel_icp_index_vector import IMMEDIATE, REGISTER
@@ -138,7 +139,8 @@ class IntegerMaskProbe(FloatHelperProbe):
             dest, temporary, gpr = (rows[i].operands[0][1] for i in (2, 1, 0))
             expected = immediate_broadcast(32, 256, dest, temporary, gpr, immediate)
             assert [(r.opcode, r.operands) for r in rows[:-1]] == [(r.opcode, r.operands) for r in expected]
-            assert rows[-1].operands[-1] == (REGISTER, dest)
+            broadcast_index = 1 if has_packed_accumulator_result(name) else -1
+            assert rows[-1].operands[broadcast_index] == (REGISTER, dest)
 
     def complete(self, form, immediate, condition, local_input):
         self.form, self.immediate, self.condition, self.local_input = form, immediate, condition, local_input
@@ -189,7 +191,7 @@ class IntegerMaskProbe(FloatHelperProbe):
         return final
 
 
-def encode_case(probe, encoder, decoder, form, immediate, condition, local_input):
+def encode_case(probe, encoder, decoder, form, immediate, condition, local_input, *, prefix_address=PREFIX):
     final = probe.complete(form, immediate, condition, local_input)
     literal, = {row_symbol(probe, row) for row in final if row.opcode == "VBROADCASTSSYrm"}
     targets = {literal: ("literal", 0)}
@@ -210,12 +212,13 @@ def encode_case(probe, encoder, decoder, form, immediate, condition, local_input
     join_reg = joined.reg_name(joined.operands[0].reg)
     assert neg.reg_name(neg.operands[1].reg) == joined.reg_name(joined.operands[1].reg) == mask_reg
     assert joined.reg_name(joined.operands[2].reg) == neg_reg
-    source_reg = decoded[operator].reg_name(decoded[operator].operands[1].reg)
+    input_index = 2 if has_packed_accumulator_result(form) else 1
+    source_reg = decoded[operator].reg_name(decoded[operator].operands[input_index].reg)
     if not local_input:
         assert final[operator].operands[1] == (REGISTER, probe.register_ids["ECX"]) and source_reg == "ymm1"
         for ins in decoded[:operator]:
             assert not {ins.reg_name(reg) for reg in ins.regs_access()[1]} & {"xmm1", "ymm1", "zmm1"}
-    prefix = emit_rows(probe, encoder, decoder, final[:mask + 1], PREFIX, targets)
+    prefix = emit_rows(probe, encoder, decoder, final[:mask + 1], prefix_address, targets)
     header = probe.pointer_vector(probe.helper + 0x410)[0]
     branch = branch_bytes(probe, encoder, (probe.read_block_code(header)[-1],))
     assert bytes.fromhex(scalar)[offset] == bytes.fromhex(branch)[0] == 0x70 + condition
@@ -228,13 +231,13 @@ def encode_case(probe, encoder, decoder, form, immediate, condition, local_input
                 instructions=len(decoded), redirected_calls=3)
 
 
-def assembly(cases):
+def assembly(cases, *, prefix_address=PREFIX, stride=STRIDE):
     lines = [".text"]
     for i, case in enumerate(cases):
-        for role, offset in (("scalar", SCALAR), ("packed", PACKED), ("branch", FLAGS), ("mask", PREFIX)):
+        for role, offset in (("scalar", SCALAR), ("packed", PACKED), ("branch", FLAGS), ("mask", prefix_address)):
             name = f"{role}_{i}"
             lines.extend((f".globl {name}", f"{name}:", "subq $8,%rsp", "movq %rcx,(%rsp)", "vzeroall",
-                          "vmovdqu (%rdx),%ymm1", "movl %esi,%ecx", f"imulq ${STRIDE},%rdi,%rdi",
+                          "vmovdqu (%rdx),%ymm1", "movl %esi,%ecx", f"imulq ${stride},%rdi,%rdi",
                           f"leaq .Ldata{i}+{offset}(%rip),%r11", "addq %rdi,%r11", "cmpq %r11,%r11",
                           "call *%r11", "movq (%rsp),%r10", "movl %ecx,(%r10)", "movl %eax,4(%r10)",
                           f"vmovdqu %{case['mask_register']},8(%r10)", f"vmovdqu %{case['complement_register']},40(%r10)",
@@ -246,16 +249,18 @@ def assembly(cases):
             lines.extend((f"{cell}:", f".long {word}", f".org {cell}+{SCALAR}", byte_directive(bytes.fromhex(case["scalar"])),
                           f".org {cell}+{PACKED}", byte_directive(bytes.fromhex(case["packed"])), f".org {cell}+{FLAGS}",
                           byte_directive(bytes.fromhex(case["flags_prefix"])), "pushfq", "popq %r9",
-                          byte_directive(bytes.fromhex(case["diagnostic_branch"])), f".org {cell}+{PREFIX}",
-                          byte_directive(bytes.fromhex(case["packed_prefix"])), "ret", f".org {cell}+{STRIDE}"))
+                          byte_directive(bytes.fromhex(case["diagnostic_branch"])), f".org {cell}+{prefix_address}",
+                          byte_directive(bytes.fromhex(case["packed_prefix"])), "ret", f".org {cell}+{stride}"))
     return "\n".join((*lines, '.section .note.GNU-stack,"",@progbits', ""))
 
 
 def calculate(form, value, immediate, *, packed):
-    if form == "ADD32ri8":
+    if form in ("ADD32ri8", "ADD32i32"):
         return (value + immediate) & ALL_BITS
-    if form == "AND32ri":
+    if form in ("AND32ri", "AND32i32"):
         return value & immediate & ALL_BITS
+    if form == "OR32i32":
+        return (value | immediate) & ALL_BITS
     count = immediate & (255 if packed else 31)
     if form == "SHL32ri":
         return (value << count) & ALL_BITS
@@ -280,7 +285,8 @@ def execute(library, index, case):
         scalar, final, diagnostic, prefix = (b.raw for b in buffers)
         source_value = WORDS[j] if local else gpr
         expected = calculate(form, source_value, immediate, packed=False)
-        assert struct.unpack_from("<I", scalar)[0] == expected
+        scalar_offset = 4 if has_packed_accumulator_result(form) else 0
+        assert struct.unpack_from("<I", scalar, scalar_offset)[0] == expected
         zero = True if form.startswith("SH") and immediate % 32 == 0 else expected == 0
         taken = zero == equality
         assert bool(struct.unpack_from("<I", diagnostic, 104)[0] & 64) == zero

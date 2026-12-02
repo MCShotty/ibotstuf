@@ -11762,6 +11762,32 @@ stores to observe both parts. The 140 scalable graphs passed LLVM's IR
 verifier. Hardware execution covered the fixed-width graphs.
 [Independent LLVM and x86-64 replay](../tools/check_vector_lane_graphs.py) · [Results by type](../evidence/intel-1.0.10072.1125/host-vector-lane-graphs.json)
 
+## Reconstruction 568 · Widening arithmetic with an implicit EAX destination
+
+Three x86 instructions have an immediate as their only encoded operand
+and read and write EAX implicitly. Intel's widening worker recognizes
+exactly `ADD32i32`, `AND32i32` and `OR32i32` at its implicit-result
+check. The portable emitter now reproduces their eight-lane add, AND and
+OR for a locally defined accumulator followed by `JNE`. Intel broadcasts
+the immediate into the first source of the packed instruction and places
+the accumulator in the second. The explicit-register add and AND from
+checkpoint 543 use the opposite operand order.
+
+The automatic caller selection also depended on its induction register.
+When the loop used RAX as its counter and the helper defined EAX, the
+counter-use check declined all three callers before requesting a clone.
+With the counter in RSI or R13, Intel published the packed helper and
+redirected the three vector-loop calls. The original scalar encodings
+used opcodes `05`, `25` and `0d`, respectively, followed by the
+four-byte immediate.
+
+The implicit-result classifier matched across all 19,817 opcode IDs.
+The portable emitter matched all 90 instructions across 18 published
+helpers. On x86-64, 1,008 paired runs checked the scalar arithmetic,
+the branch decision, all 8,064 packed lanes and both edge masks.
+Equality branches and incoming accumulators remain outside this result.
+[Portable arithmetic emitter](../reference/vector_integer_recipes.py) · [Original classifier, publication and CPU replay](../tools/audit_intel_vectorizer_accumulators.py) · [Opcode IDs, instruction bytes and lane results](../evidence/intel-1.0.10072.1125/vectorizer-accumulators.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -11848,8 +11874,9 @@ verifier. Hardware execution covered the fixed-width graphs.
    constant folding and cache reuse. Checkpoint 566 reproduces the
    per-lane instruction and cache chains for two independent parts,
    including placement after PHIs. Checkpoint 567 verifies both outputs
-   on x86-64 for all archived fixed-width graphs. Trace the standalone
-   comparison through publication of a machine helper.
+   on x86-64 for all archived fixed-width graphs. Checkpoint 568 recovers
+   and executes the local EAX immediate forms followed by `JNE`. Trace
+   the standalone comparison through publication of a machine helper.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.

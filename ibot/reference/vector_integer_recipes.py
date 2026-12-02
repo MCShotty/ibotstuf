@@ -18,6 +18,11 @@ class IntegerMaskEmission(NamedTuple):
 INT_KIND, FLOAT_KIND = 13, 2
 
 
+def has_packed_accumulator_result(opcode: str) -> bool:
+    """Recognize the widening worker's implicit EAX destination when the MC row has no explicit one."""
+    return opcode in ("ADD32i32", "AND32i32", "OR32i32")
+
+
 def _operation(
     rows: list[Instruction], registers: X86VectorRegisterAllocator, scalar_opcode: str,
     packed_opcode: str, source: int, immediate: int,
@@ -30,7 +35,9 @@ def _operation(
         rows.extend(immediate_broadcast(32, 256, vector, vector, integer, immediate))
         operand = (REGISTER, vector)
     destination = registers.allocate(FLOAT_KIND)
-    rows.append(Instruction(packed_opcode, 0, 0, ((REGISTER, destination), (REGISTER, source), operand)))
+    source_operand = (REGISTER, source)
+    inputs = (operand, source_operand) if has_packed_accumulator_result(scalar_opcode) else (source_operand, operand)
+    rows.append(Instruction(packed_opcode, 0, 0, ((REGISTER, destination), *inputs)))
     return destination
 
 
@@ -43,8 +50,11 @@ def emit_i32_arithmetic_mask(
     The source is the register ID resolved by the plan. A preceding scalar
     VMOVD from XMM to integer supplies a packed register copy at this boundary.
     The allocator is shared with the other recipes in the module.
+    The implicit EAX forms cover the JNE mask with a resolved accumulator input.
     """
-    if opcode not in ("ADD32ri8", "AND32ri", "SHL32ri", "SHR32ri") or condition not in (4, 5):
+    explicit = opcode in ("ADD32ri8", "AND32ri", "SHL32ri", "SHR32ri")
+    accumulator = has_packed_accumulator_result(opcode) and condition == 5
+    if not (explicit or accumulator) or condition not in (4, 5):
         raise NotImplementedError(f"Unmodeled i32 arithmetic branch {opcode}, condition {condition}")
     source = source_register & 0xFFFF
     rows = []

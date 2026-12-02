@@ -11,7 +11,7 @@ import capstone
 import pefile
 from unicorn import x86_const as x86
 
-from ibot.reference.vector_integer_recipes import emit_i32_arithmetic_mask
+from ibot.reference.vector_integer_recipes import emit_i32_arithmetic_mask, has_packed_accumulator_result
 from ibot.reference.vector_registers import X86VectorRegisterAllocator
 from ibot.reference.x86_shortening import Instruction
 from .audit_intel_icp_index_vector import IMMEDIATE, REGISTER
@@ -34,8 +34,13 @@ class RecipeProbe(IntegerMaskProbe):
         scalar, branch = header[-2:]
         copy = header[-3].opcode == "VMOVPDI2DIrr"
         branch_operand, condition = branch.operands[-1]
-        dest, incoming, (kind, immediate) = scalar.operands
-        assert branch_operand == kind == IMMEDIATE and dest == incoming == (REGISTER, self.register_ids["ECX"])
+        if has_packed_accumulator_result(scalar.opcode):
+            (kind, immediate), = scalar.operands
+            dest = incoming = (REGISTER, self.register_ids["EAX"])
+        else:
+            dest, incoming, (kind, immediate) = scalar.operands
+            assert dest == incoming == (REGISTER, self.register_ids["ECX"])
+        assert branch_operand == kind == IMMEDIATE
         if copy:
             assert header[-3].operands == (dest, (REGISTER, self.register_ids["XMM0"]))
             # Upstream vectorization of the scalar load has already assigned its result register.
