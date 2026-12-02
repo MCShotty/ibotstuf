@@ -9708,6 +9708,25 @@ translation containing a registered absolute table would exercise a
 different entry path into the writer.
 [Per-instruction symbol addends, native classifications and registry results](../evidence/intel-1.0.10072.1125/packaged-table-references.json)
 
+## Reconstruction 494 · Portable reconstruction of unknown-jump edges
+
+The offline reconstruction now implements the recovered rule for any
+function's source and candidate offset sets. It preserves existing
+edge order and multiplicity. With `strict` enabled, it visits each
+distinct source and candidate in unsigned order and skips a candidate
+equal to the full function size. Intel stores the low 32 bits of each
+offset in the output. Distinct 64-bit input keys can therefore produce
+identical output pairs, which the reconstruction preserves.
+
+All 16 recorded fill and copy cases matched the original edge-buffer
+hashes using only the Python standard library. A separate comparison
+ran the original binder 44 times on empty, repeated, high-bit and
+function-end inputs with both spare and exhausted output capacity.
+Every emitted word matched. The native vector grew 20 times across
+those cases. One run grew a one-pair vector six times and finished
+with 121 entries. The repository suite now has 50 passing tests.
+[Generic edge binder](../reference/indirect_edges.py) · [Native comparisons and vector growth](../evidence/intel-1.0.10072.1125/unknown-edge-binding.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate an original

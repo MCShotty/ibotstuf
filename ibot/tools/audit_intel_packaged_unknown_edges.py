@@ -10,6 +10,7 @@ import pefile
 from unicorn import UC_HOOK_CODE, UC_PROT_EXEC, UC_PROT_READ, UC_PROT_WRITE
 from unicorn import x86_const as x86
 
+from ibot.reference.indirect_edges import bind_unknown_jump_edges
 from .audit_intel_decoded_jump_labels import BIND, BOUND
 from .audit_intel_decoded_jump_tables import DecodedJumpTables
 from .audit_intel_external_reference_validation import OPTIONS
@@ -62,27 +63,25 @@ class UnknownEdgeBinding:
     def count_event(self, machine, address, size, data):
         self.visits[address] += 1
 
-    def bind(self, tables, start, end, mode, include_candidates):
+    def run_binding(self, candidates, existing, mode, reserve):
+        """Run the original method on the current owner's jump set and read its pair vector."""
         p = self.probe
-        jumps = self.jumps.offsets()
-        by_site = {jump - start: {pc - start for pc in t.targets} for t in tables for _, jump in t.references}
-        assert set(jumps) == by_site.keys()
-        all_targets = sorted(set.union(*by_site.values()))
-        candidates = [*all_targets, end - start] if include_candidates else []
-        # The upper endpoint is a separate input to Intel's explicit exclusion.
-        assert all(0 <= target < end - start for target in all_targets)
+        candidates = set(candidates)
         put_address_tree(p, CANDIDATES, ((target, 0) for target in candidates))
         p.put(OWNER + 0xC0, "2Q", CANDIDATES, len(candidates))
         put_address_tree(p, TABLE_INDEX, ())
         p.put(OWNER + 0x3A8, "2Q", TABLE_INDEX, 0)
         p.put(OWNER + 0x3B8, "Q2I", OWNER + 0x3C8, 0, 1)
-        # Leave an existing, independently identifiable edge ahead of all appended pairs.
-        capacity = 1 + len(jumps) * len(all_targets) + 2
-        assert PAIR_DATA + 8 * capacity < RETURN
-        p.put(OWNER + 0x2C0, "Q2I", PAIR_DATA, 1, capacity)
-        prefix = struct.pack("<2I", 0, jumps[0])
-        tail = b"\xa5" * 8 * (capacity - 1)
-        self.machine.mem_write(PAIR_DATA, prefix + tail)
+        prefix = b"".join(struct.pack("<2I", *pair) for pair in existing)
+        if reserve:
+            assert len(existing) < reserve and PAIR_DATA + 8 * reserve < RETURN
+            storage, capacity = PAIR_DATA, reserve
+        else:
+            capacity = len(existing)
+            storage = p.reserve(len(prefix)) if prefix else OWNER + 0x2D0
+        p.put(OWNER + 0x2C0, "Q2I", storage, len(existing), capacity)
+        if capacity:
+            self.machine.mem_write(storage, prefix + b"\xa5" * (capacity * 8 - len(prefix)))
         p.put(STRICT, "B", 0xA5)
         self.machine.emu_start(DEFAULT_STORE, DEFAULT_STORE + 7, count=1)
         assert self.machine.reg_read(x86.UC_X86_REG_RIP) == DEFAULT_STORE + 7 and p.get(STRICT, "B") == (0,)
@@ -97,19 +96,37 @@ class UnknownEdgeBinding:
         self.machine.reg_write(x86.UC_X86_REG_RCX, OWNER)
         self.machine.emu_start(BIND, RETURN, count=2_000_000)
         assert self.machine.reg_read(x86.UC_X86_REG_RIP) == RETURN and self.machine.reg_read(x86.UC_X86_REG_RSP) == entry_sp + 8
+        final_storage, count, final_capacity = p.get(OWNER + 0x2C0, "Q2I")
+        assert len(existing) <= count <= final_capacity
+        if reserve:
+            assert (final_storage, final_capacity) == (storage, capacity)
+            assert self.machine.mem_read(storage + count * 8, (capacity - count) * 8) == b"\xa5" * ((capacity - count) * 8)
+        elif final_capacity:
+            assert p.allocations[final_storage] >= 8 * final_capacity
+        data = bytes(self.machine.mem_read(final_storage, count * 8))
+        assert data.startswith(prefix)
+        return tuple(struct.iter_unpack("<2I", data)), final_capacity
+
+    def bind(self, tables, start, end, mode, include_candidates):
+        p = self.probe
+        jumps = self.jumps.offsets()
+        by_site = {jump - start: {pc - start for pc in t.targets} for t in tables for _, jump in t.references}
+        assert set(jumps) == by_site.keys()
+        all_targets = sorted(set.union(*by_site.values()))
+        assert all(0 <= target < end - start for target in all_targets)
+        candidates = [*all_targets, end - start] if include_candidates else []
+        prefix = ((0, jumps[0]),)
+        vector, _ = self.run_binding(candidates, prefix, mode, 3 + len(jumps) * len(all_targets))
+        assert vector == bind_unknown_jump_edges(prefix, jumps, candidates, end - start, strict=mode == "strict enabled")
         active = mode == "strict enabled" and include_candidates
-        expected = [(site, target) for site in jumps for target in all_targets] if active else []
+        actual = vector[len(prefix):]
         assert self.visits == {GATE: 1, OUTER: len(jumps) if active else 0, TARGET: len(jumps) * len(candidates) if active else 0,
-                               APPEND: len(expected), FINISHED: 1}
-        assert p.get(OWNER + 0x2C0, "Q2I") == (PAIR_DATA, len(expected) + 1, capacity)
-        buf = bytes(self.machine.mem_read(PAIR_DATA, capacity * 8))
-        end_of_pairs = 8 + len(expected) * 8
-        actual = list(struct.iter_unpack("<2I", buf[8:end_of_pairs]))
-        assert actual == expected and buf[:8] == prefix and buf[end_of_pairs:] == tail[len(expected) * 8:]
+                               APPEND: len(actual), FINISHED: 1}
         assert self.jumps.offsets() == jumps and p.get(OWNER + 0xF8, "B") == (1,) and p.get(OWNER + 0x3B0, "Q") == (0,)
         return dict(mode=mode, supplied_targets=len(candidates), source_jumps=len(jumps), candidate_visits=self.visits[TARGET],
                     edges_appended=len(actual), pairs_outside_source_jumps_table=sum(target not in by_site[site] for site, target in actual),
-                    appended_pairs_sha256=hashlib.sha256(buf[8:end_of_pairs]).hexdigest(), first_pairs=actual[:3], last_pairs=actual[-3:])
+                    appended_pairs_sha256=hashlib.sha256(b"".join(struct.pack("<2I", *pair) for pair in actual)).hexdigest(),
+                    first_pairs=actual[:3], last_pairs=actual[-3:])
 
 
 def audit(dll):
