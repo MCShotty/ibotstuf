@@ -12,6 +12,8 @@ import pefile
 from unicorn import Uc, UC_ARCH_X86, UC_HOOK_CODE, UC_HOOK_MEM_READ, UC_MODE_64, UC_PROT_EXEC, UC_PROT_READ, UC_PROT_WRITE
 from unicorn import x86_const as x86
 
+from ibot.reference.jump_tables import RelativeJumpTable, stage_relative_jump_tables
+from .audit_intel_block_alignment import DEFAULT_THRESHOLD, BlockAlignmentProbe
 from .audit_intel_compiled_absolute_switch import CFLAGS, SOURCE
 from .audit_intel_decoded_jump_labels import DecodedJumpLabels
 from .audit_intel_decoded_jump_tables import DecodedJumpTables
@@ -119,12 +121,14 @@ def bind_switch(intel, binder, pe, source, size):
                 fetch_names=names, fetch_offsets=locations, source_words=signed, marked=marked)
 
 
-def write_translation(intel, tables, normal, static, pe, original, switch):
+def write_translation(intel, tables, normal, static, alignment, pe, original, switch):
     options = pe.OPTIONAL_HEADER
     section_rva = options.SizeOfImage
     base = options.ImageBase + section_rva
     code, lea = bytearray(switch["code"]), switch["lea"]
-    prefix = (len(code) + 7) & -8
+    prefix, gap, effective = alignment.place(len(code), 0, 4 * len(switch["labels"]), 8, optional=False, shortened=False)
+    padding = alignment.pad(len(code), threshold=DEFAULT_THRESHOLD, reserved=8)
+    assert effective == 8 and prefix == len(code) + gap and len(padding) == gap
     opcode, operands = switch["lea_row"]
     encoder = intel.encoder
     encoder.set_instruction(opcode, (*operands[:4], (SYMBOL, EXPRESSION), operands[5]))
@@ -133,7 +137,7 @@ def write_translation(intel, tables, normal, static, pe, original, switch):
     repaired = encoder.apply_fixup(prefix - lea + fix.addend - fix.offset)
     assert len(repaired) == switch["lea_size"]
     code[lea:lea + len(repaired)] = repaired
-    leading = bytes(code).ljust(prefix, b"\0")
+    leading = bytes(code) + padding
     assert leading[:lea] == switch["code"][:lea] and leading[lea + len(repaired):len(code)] == switch["code"][lea + len(repaired):]
     tables.invoke(INIT_RELOCATION_STATE)
     assert tables.get(RELOCATION_FLAG, "2B") == (0, 0)
@@ -145,6 +149,8 @@ def write_translation(intel, tables, normal, static, pe, original, switch):
     assert words == tuple(off - prefix for off in switch["case_offsets"])
     rows = tuple(tables.data_rows(WRITER + 0xF0))
     assert [r[0] for r in rows] == [6] * 8 and not tables.diagnostics and not tables.data_rows(WRITER + 0xD8)
+    portable = stage_relative_jump_tables(bytes(code), (RelativeJumpTable(TABLE, switch["case_offsets"]),))
+    assert (portable.table_offsets, portable.data, portable.relocations) == (((TABLE, prefix),), staged, rows)
     expected = leading + struct.pack("<8i", *words)
     assert staged == leading + bytes(32)
     ok, runtime = normal.apply(rows, (), options.ImageBase, base, body=staged, exception=0)
@@ -159,7 +165,7 @@ def write_translation(intel, tables, normal, static, pe, original, switch):
     section = emitted.sections[-1]
     assert section.Name.rstrip(b"\0") == b".static" and section.VirtualAddress == section_rva
     assert emitted.get_data(section_rva, len(expected)) == expected
-    return emitted, dict(added_rva=section_rva, table_offset=prefix, repaired_lea=repaired.hex(), emitted_words=words,
+    return emitted, dict(added_rva=section_rva, table_offset=prefix, padding=padding.hex(), repaired_lea=repaired.hex(), emitted_words=words,
                          relocations=rows, static_sha256=status["file_sha256"], normal_relocated_bytes=len(runtime))
 
 
@@ -210,13 +216,14 @@ def audit(dll):
     image = pefile.PE(data=data, fast_load=True)
     intel, binder = DecodedJumpTables(image), DecodedJumpLabels(image)
     tables, normal, static = NativePicTableLowerer(image), NormalTableHandoff(image), StaticEmissionProbe(image)
+    alignment = BlockAlignmentProbe(image)
     results = []
     with TemporaryDirectory() as temp:
         for bits, scheduled in ((32, True), (32, False), (64, True)):
             pe, original, source, ranges = build_pic(Path(temp), bits, scheduled)
             size = ranges["choose"]["end_rva"] - ranges["choose"]["start_rva"]
             switch = bind_switch(intel, binder, pe, source, size)
-            emitted, result = write_translation(intel, tables, normal, static, pe, original, switch)
+            emitted, result = write_translation(intel, tables, normal, static, alignment, pe, original, switch)
             runs = [dict(load_base=base, translated=moved, calls=execute(emitted, switch, result, base, moved, bits))
                     for base in (pe.OPTIONAL_HEADER.ImageBase, 0x400000) for moved in (False, True)]
             results.append(dict(index_bits=bits, scheduler_enabled=scheduled, source_sha256=hashlib.sha256(original).hexdigest(),

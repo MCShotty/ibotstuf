@@ -55,6 +55,7 @@
       "emitted": {
         "added_rva": 528384,
         "table_offset": 120,
+        "padding": "0f1f440000",
         "repaired_lea": "4c8d056c000000",
         "emitted_words": [
           -64,
@@ -140,7 +141,7 @@
             120
           ]
         ],
-        "static_sha256": "244e1d1b233236f34f4213f89f380aa0036db16ae921d990c027edb028f0631b",
+        "static_sha256": "5c80826af04c7e619247411e19ea5d3cf497e117eba239e57e21071ddb204556",
         "normal_relocated_bytes": 152
       },
       "runs": [
@@ -216,6 +217,7 @@
       "emitted": {
         "added_rva": 528384,
         "table_offset": 120,
+        "padding": "0f1f440000",
         "repaired_lea": "4c8d056a000000",
         "emitted_words": [
           -64,
@@ -301,7 +303,7 @@
             120
           ]
         ],
-        "static_sha256": "be08272ac1df416e956e85ee69a14942ab06b8ab5474ab220aa9a21e162b81e1",
+        "static_sha256": "8a1c360febb97b364416daf8b7d866c80b73ce20ad2a0f04fe1c935776e2c89d",
         "normal_relocated_bytes": 152
       },
       "runs": [
@@ -375,6 +377,7 @@
       "emitted": {
         "added_rva": 528384,
         "table_offset": 120,
+        "padding": "0f1f440000",
         "repaired_lea": "4c8d056b000000",
         "emitted_words": [
           -64,
@@ -460,7 +463,7 @@
             120
           ]
         ],
-        "static_sha256": "141000f6823ed02cc1210b755cef0e48d233f18cc13a79c4a8939cd464520353",
+        "static_sha256": "ca416fb38223e8097eaff2abd8a2bb01783e6f7ea00570ee276ed619d491c390",
         "normal_relocated_bytes": 152
       },
       "runs": [

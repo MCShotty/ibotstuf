@@ -1,0 +1,315 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "totals": {
+    "layouts": 288,
+    "table_blocks": 864,
+    "empty_tables": 144,
+    "slots": 1872,
+    "repeated_slots": 432,
+    "relocation_runs": 864
+  },
+  "matrix_sha256": "9186ca76e258df3542770e3327e6f5930876e72ebdea38d7de30ea724c5f0ebe",
+  "padding": [
+    {
+      "code_bytes": 0,
+      "table_at": 0,
+      "padding": ""
+    },
+    {
+      "code_bytes": 1,
+      "table_at": 8,
+      "padding": "0f1f8000000000"
+    },
+    {
+      "code_bytes": 2,
+      "table_at": 8,
+      "padding": "660f1f440000"
+    },
+    {
+      "code_bytes": 3,
+      "table_at": 8,
+      "padding": "0f1f440000"
+    },
+    {
+      "code_bytes": 4,
+      "table_at": 8,
+      "padding": "0f1f4000"
+    },
+    {
+      "code_bytes": 5,
+      "table_at": 8,
+      "padding": "0f1f00"
+    },
+    {
+      "code_bytes": 6,
+      "table_at": 8,
+      "padding": "6690"
+    },
+    {
+      "code_bytes": 7,
+      "table_at": 8,
+      "padding": "90"
+    },
+    {
+      "code_bytes": 8,
+      "table_at": 8,
+      "padding": ""
+    },
+    {
+      "code_bytes": 9,
+      "table_at": 16,
+      "padding": "0f1f8000000000"
+    },
+    {
+      "code_bytes": 10,
+      "table_at": 16,
+      "padding": "660f1f440000"
+    },
+    {
+      "code_bytes": 11,
+      "table_at": 16,
+      "padding": "0f1f440000"
+    },
+    {
+      "code_bytes": 12,
+      "table_at": 16,
+      "padding": "0f1f4000"
+    },
+    {
+      "code_bytes": 13,
+      "table_at": 16,
+      "padding": "0f1f00"
+    },
+    {
+      "code_bytes": 14,
+      "table_at": 16,
+      "padding": "6690"
+    },
+    {
+      "code_bytes": 15,
+      "table_at": 16,
+      "padding": "90"
+    }
+  ],
+  "examples": [
+    {
+      "tables": [
+        {
+          "address": 524288,
+          "placed_targets": [],
+          "anchor": "image"
+        },
+        {
+          "address": 524416,
+          "placed_targets": [
+            0,
+            16,
+            0
+          ],
+          "anchor": "table"
+        },
+        {
+          "address": 524544,
+          "placed_targets": [
+            31,
+            4,
+            31,
+            0
+          ],
+          "anchor": "table"
+        }
+      ],
+      "positions": [
+        [
+          524288,
+          8,
+          4,
+          0
+        ],
+        [
+          524416,
+          8,
+          4,
+          0
+        ],
+        [
+          524544,
+          24,
+          4,
+          4
+        ]
+      ],
+      "data": "90909090909090900000000000000000000000000f1f400000000000000000000000000000000000",
+      "rows": [
+        [
+          6,
+          1,
+          1,
+          0,
+          8,
+          8,
+          8
+        ],
+        [
+          6,
+          1,
+          1,
+          16,
+          12,
+          12,
+          8
+        ],
+        [
+          6,
+          1,
+          1,
+          0,
+          16,
+          16,
+          8
+        ],
+        [
+          6,
+          1,
+          1,
+          31,
+          24,
+          24,
+          24
+        ],
+        [
+          6,
+          1,
+          1,
+          4,
+          28,
+          28,
+          24
+        ],
+        [
+          6,
+          1,
+          1,
+          31,
+          32,
+          32,
+          24
+        ],
+        [
+          6,
+          1,
+          1,
+          0,
+          36,
+          36,
+          24
+        ]
+      ]
+    },
+    {
+      "tables": [
+        {
+          "address": 524288,
+          "placed_targets": [
+            7,
+            9
+          ],
+          "anchor": "image"
+        },
+        {
+          "address": 524416,
+          "placed_targets": [
+            7
+          ],
+          "anchor": "table"
+        },
+        {
+          "address": 524544,
+          "placed_targets": [
+            9,
+            7,
+            9
+          ],
+          "anchor": "table"
+        }
+      ],
+      "positions": [
+        [
+          524288,
+          8,
+          4,
+          0
+        ],
+        [
+          524416,
+          16,
+          4,
+          0
+        ],
+        [
+          524544,
+          24,
+          4,
+          4
+        ]
+      ],
+      "data": "90909090909090900000000000000000000000000f1f4000000000000000000000000000",
+      "rows": [
+        [
+          5,
+          1,
+          1,
+          7,
+          8,
+          8,
+          0
+        ],
+        [
+          5,
+          1,
+          1,
+          9,
+          12,
+          12,
+          0
+        ],
+        [
+          6,
+          1,
+          1,
+          7,
+          16,
+          16,
+          16
+        ],
+        [
+          6,
+          1,
+          1,
+          9,
+          24,
+          24,
+          24
+        ],
+        [
+          6,
+          1,
+          1,
+          7,
+          28,
+          28,
+          24
+        ],
+        [
+          6,
+          1,
+          1,
+          9,
+          32,
+          32,
+          24
+        ]
+      ]
+    }
+  ]
+}

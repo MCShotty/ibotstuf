@@ -11,6 +11,7 @@ from tempfile import TemporaryDirectory
 
 import pefile
 
+from .audit_intel_block_alignment import BlockAlignmentProbe
 from .audit_intel_compiled_pic_output import bind_switch, build_pic, execute, write_translation
 from .audit_intel_decoded_jump_labels import DecodedJumpLabels
 from .audit_intel_decoded_jump_tables import DecodedJumpTables
@@ -183,6 +184,7 @@ def audit(dll):
     intel, binder = DecodedJumpTables(image), DecodedJumpLabels(image)
     layout, reader = SwitchLayout(image), RecordAttachmentProbe(image)
     tables, normal, static = NativePicTableLowerer(image), NormalTableHandoff(image), StaticEmissionProbe(image)
+    alignment = BlockAlignmentProbe(image)
     variants, hardware_inputs = [], []
     with TemporaryDirectory() as temp:
         for bits, scheduled in ((32, True), (32, False), (64, True)):
@@ -205,12 +207,12 @@ def audit(dll):
                     assert order[1:3] == (switch.dispatch, switch.case_offsets[hot_case])
                 if name in ("default", "only_default"):
                     assert hot_default
-                emitted, result = write_translation(intel, tables, normal, static, pe, original, moved)
+                emitted, result = write_translation(intel, tables, normal, static, alignment, pe, original, moved)
                 outputs.append(emitted.get_data(result["added_rva"], result["normal_relocated_bytes"]))
                 calls = sum(execute(emitted, moved, result, base, True, bits) for base in (switch.base, 0x400000))
                 profiles.append(dict(workload=name, source_calls=sum(weights), source_order=order, placed_cases=moved["case_offsets"],
                                      placed_default=moved["fallback"], guard=guard, code_bytes=len(moved["code"]),
-                                     table_offset=result["table_offset"], table_words=result["emitted_words"],
+                                     table_offset=result["table_offset"], padding=result["padding"], table_words=result["emitted_words"],
                                      static_sha256=result["static_sha256"], normal_bytes=result["normal_relocated_bytes"],
                                      translated_calls=calls))
             variants.append(dict(index_bits=bits, scheduler_enabled=scheduled, source_sha256=hashlib.sha256(original).hexdigest(),

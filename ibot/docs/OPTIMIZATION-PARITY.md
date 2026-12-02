@@ -10607,6 +10607,31 @@ convention on Linux. The compiler stages exchanged the decoded
 instructions, bound symbols and annotations between replay contexts.
 [Measured layouts, final case positions, signed table words and execution results](../evidence/intel-1.0.10072.1125/profiled-pic-output.json)
 
+## Reconstruction 525 · Portable relative-table output and corrected alignment bytes
+
+The portable writer now accepts placed case offsets, orders tables by
+their source address and aligns each to eight bytes. It preserves
+repeated entries. For tables anchored to themselves it emits kind-six
+relocations. For tables anchored to the original image base it emits
+kind-five relocations. A case at code offset zero gets a relocation.
+An empty table keeps its position and has no slots.
+
+Across 288 layouts, Intel and the portable writer produced identical
+staged bytes, table positions and relocation rows. The comparison covered
+864 table blocks, 1,872 slots and 432 repeated entries. At three relative
+image placements, the two relocation consumers agreed on every byte of
+all 864 outputs.
+
+The replays for checkpoints 523 and 524 had supplied zeros between the
+end of the code and the first table. Intel's block writer fills that
+gap with a multi-byte NOP. The current receipts for all 39 outputs now
+use Intel's placement and padding routines. The input-order builds
+needed a five-byte NOP. The profile-selected builds needed six bytes for
+a 32-bit index and seven for a 64-bit index. The full PE hashes changed.
+All case positions, table values, return checks and slot-read checks
+matched on replay, including the 2,700 source/output pairs on hardware.
+[Portable table writer](../reference/jump_tables.py) · [Padding bytes, table layouts and relocation checks](../evidence/intel-1.0.10072.1125/relative-table-layout.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -10651,9 +10676,10 @@ instructions, bound symbols and annotations between replay contexts.
    descriptors, including execution with the descriptor words installed.
    The source of a nonzero absolute relocation flag and the treatment
    of a surviving table in a captured production run remain open.
-4. **Verify image emission.** Checkpoints 523–524 follow compiler-produced
+4. **Verify image emission.** Checkpoints 523–525 follow compiler-produced
    position-independent switches through both output drivers and execute
-   the profile-selected layouts on the host. Check PE relocations, branch fixups, and
+   the profile-selected layouts on the host. The portable writer reproduces
+   alignment and both relative-table relocation types. Check PE relocations, branch fixups, and
    exception and unwind metadata on the composed executable image.
    Verify Windows exception dispatch separately against the recorded
    instruction offsets when a Windows runtime is available.

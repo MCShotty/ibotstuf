@@ -95,9 +95,10 @@ class NativePicTableLowerer(PicDataWriter):
                 self.put(target_symbols[source_label] + 0x18, "Q", layout_base + offset)
             assert self.get(target_symbols[source_label] + 0x18, "Q") == (layout_base + offset,)
         targets = tuple(target_symbols[label] for label in record.labels)
-        positions = self.reserve(8 * len(targets))
-        self.put(positions, f"{len(targets)}Q", *targets)
-        self.put(table + 0x88, "3Q", positions, positions + 8 * len(targets), positions + 8 * len(targets))
+        if targets:
+            positions = self.reserve(8 * len(targets))
+            self.put(positions, f"{len(targets)}Q", *targets)
+            self.put(table + 0x88, "3Q", positions, positions + 8 * len(targets), positions + 8 * len(targets))
         label_tree = self.reserve(2 * NODE_SIZE)
         put_address_tree(self, label_tree, ((0, section_label),))
         self.put(table + 0xB8, "2Q", label_tree, 1)
