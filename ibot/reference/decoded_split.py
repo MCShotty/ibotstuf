@@ -8,7 +8,7 @@ from .decoded_module import DecodedFunction
 from .function_splitting import (
     cold_split_fragments, cold_split_profile_eligible, cold_split_size_improves, fragment_emission_offsets,
 )
-from .guarded_block_layout import JCC, JMP, fix_guarded_branches
+from .guarded_block_layout import JCC, JMP, SYMBOL, fix_guarded_branches
 from .x86_relaxation import fixup_needs_relaxation
 from .x86_shortening import Instruction
 
@@ -52,6 +52,7 @@ def measure_decoded_fragments(
     Fragment numbers follow physical layout. Fixed sizes include direct calls
     and are zero for non-emitting pseudo instructions. Optional alignments hold
     each block's boundary and maximum padding. Branch offsets are section local.
+    An external branch keeps its symbol as its target and needs a rel32 relocation.
     """
     layout = function.layout
     by_label = dict(zip(layout, fragments, strict=True))
@@ -67,7 +68,9 @@ def measure_decoded_fragments(
         outgoing = []
         for row in blocks[label].code:
             if row.opcode in JCC or row.opcode in JMP:
-                target = positions[row.operands[0][1]]
+                kind, target = row.operands[0]
+                if kind != SYMBOL:
+                    raise ValueError("Expected a symbol for a decoded branch")
                 condition = row.operands[1][1] if row.opcode in JCC else None
                 outgoing.append(_Branch(target, condition, row.opcode.endswith("_4")))
             else:
@@ -79,7 +82,8 @@ def measure_decoded_fragments(
         branches.append(outgoing)
         alignments.append(block_alignments.get(label, (1, 0)) if block_alignments is not None else (1, 0))
 
-    near = [[b.near or fragments[b.target] != fragments[i] for b in row] for i, row in enumerate(branches)]
+    near = [[b.near or b.target not in positions or fragments[positions[b.target]] != fragments[i]
+             for b in row] for i, row in enumerate(branches)]
     while True:
         body_sizes = [prefix + sum(b.size(form) for b, form in zip(row, forms, strict=True))
                       for prefix, row, forms in zip(fixed, branches, near, strict=True)]
@@ -96,10 +100,12 @@ def measure_decoded_fragments(
             for j, branch in enumerate(row):
                 form = near[i][j]
                 end = offset + branch.size(form)
-                if not form and fixup_needs_relaxation(ranges[branch.target][0] - end, True):
+                position = positions.get(branch.target)
+                if not form and position is not None and fixup_needs_relaxation(ranges[position][0] - end, True):
                     near[i][j] = True
                     changed = True
-                measured.append(SplitBranch(layout[i], layout[branch.target], offset, branch.condition, 4 if form else 1))
+                target = branch.target if position is None else layout[position]
+                measured.append(SplitBranch(layout[i], target, offset, branch.condition, 4 if form else 1))
                 offset = end
         if not changed:
             return FragmentMeasurement(lengths[0], sum(lengths[1:]), tuple(ranges), tuple(measured))

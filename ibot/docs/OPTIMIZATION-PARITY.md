@@ -12425,6 +12425,36 @@ splitting. The input consists of two admitted functions decoded from the
 pinned Intel DLL. The profiles came from replaying its layout solver.
 [Decoded inliner](../reference/inline_module.py) · [Multiblock copying](../reference/inline_cfg.py) · [Native and portable replay](../tools/audit_intel_packaged_tail_inlining.py) · [Per-workload results and graph hashes](../evidence/intel-1.0.10072.1125/packaged-tail-inlining.json)
 
+## Reconstruction 591 · Hot and cold code after tail inlining
+
+Intel’s block-order pass selected ExtTSP for all ten post-inline graphs.
+Its splitter then kept a separate cold section for the caller in each of
+the five profiles. The scorer’s remaining entry count was zero, so the
+splitter skipped its measurements. The caller with two copies changed
+layout when the second tail site became the hotter one.
+
+| Solver input in eighths | Caller bytes before splitting | Hot bytes | Cold bytes | Cold blocks |
+| --- | ---: | ---: | ---: | ---: |
+| 0 and 8 | 349 | 193 | 156 | 6 |
+| 1 and 4 | 508 | 323 | 185 | 9 |
+| 7 | 504 | 319 | 185 | 9 |
+
+For the two single-copy profiles, the surviving tail jump crossed from
+the caller’s cold section to the separate scorer. The reconstructed
+split measurement now reserves a four-byte displacement for an unresolved
+external branch and records its symbol. In the split trials Intel emitted
+eight other relocations between hot and cold blocks in each of those
+profiles. The double-copy profiles had thirteen cross-section relocations
+and no surviving transfer to the scorer.
+
+The comparison matched all 4,436 bytes across the ten original and
+proposed measurements, all 230 block ranges and the field position and
+target symbol of all 59 relocations. These are the splitter’s trial
+sections. The test carries the inliner output directly through the
+block-order and split workers. The default misprediction and false
+dependency workers occupy intervening pass sites in the full dispatcher.
+[Fragment measurement](../reference/decoded_split.py) · [Native and portable section comparison](../tools/audit_intel_packaged_inline_split.py) · [Section hashes, block ranges and relocation targets](../evidence/intel-1.0.10072.1125/packaged-inline-split.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -12564,8 +12594,9 @@ pinned Intel DLL. The profiles came from replaying its layout solver.
    orders. Checkpoint 589 verifies the default function-order choice on
    the two admitted functions and restores tail edges to the portable graph.
    Checkpoint 590 verifies the earlier default inliner's eight copies
-   across five workloads. Follow those expanded graphs through block
-   ordering and split measurement.
+   across five workloads. Checkpoint 591 matches both ExtTSP placements
+   and every trial section on those graphs. Verify the intervening
+   default workers and the final linked layout.
    Checkpoint 579 discovers the switch extent and its case table directly
    from a sampled PE using the original exception-index behavior.
    Checkpoint 561 joins local and original

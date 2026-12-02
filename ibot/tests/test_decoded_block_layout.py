@@ -4,11 +4,24 @@ from dataclasses import replace
 from ibot.reference.control_flow import Edge, EdgeKind, UNKNOWN_COUNT
 from ibot.reference.decoded_block_layout import place_profiled_blocks, repair_fallthroughs
 from ibot.reference.decoded_module import DecodedBlock, DecodedFunction, normalize_decoded_function
+from ibot.reference.decoded_split import measure_decoded_fragments
 from ibot.reference.inline_traversal import InlineInstruction
 from ibot.reference.x86_shortening import Instruction
 
 
 class DecodedBlockLayoutTest(unittest.TestCase):
+    def test_split_measurement_widens_external_jumps_and_resolves_local_symbols(self):
+        def jump(target):
+            return Instruction("JMP_1", 0, 0, ((5, target),))
+
+        blocks = (DecodedBlock(10, (jump(300),), 7, (Edge(30, EdgeKind.JUMP, 7, 0),)),
+                  DecodedBlock(20, (jump(999),), 0), DecodedBlock(30, (Instruction("RET64", 0, 0, ()),), 7))
+        function = DecodedFunction(10, blocks, (10, 20, 30), 7)
+        symbols = {10: 100, 20: 200, 30: 300}
+        trial = measure_decoded_fragments(function, (0, 0, 1), lambda row: 1, symbols=symbols)
+        self.assertEqual((trial.hot, trial.cold, trial.ranges), (10, 1, ((0, 5), (5, 10), (0, 1))))
+        self.assertEqual(tuple((b.source, b.target, b.width) for b in trial.branches), ((10, 30, 4), (20, 999, 4)))
+
     def test_forwarded_empty_block_updates_explicit_local_branch(self):
         branch = Instruction("JCC_1", 9, 137, ((5, 20), (2, 5), (6, 0)))
         jump = Instruction("JMP_1", 0, 0, ((5, 30),))
