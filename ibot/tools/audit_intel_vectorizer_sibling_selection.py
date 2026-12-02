@@ -50,6 +50,9 @@ class SiblingSelectionProbe(VectorizerDriverReturnProbe):
         load, = self.uses_of_counter("load_index")
         return (), (load._replace(location=0x1A0),)
 
+    def live_sibling_store(self):
+        return self.store("XMM0", 32, 16, 0x1C4)._replace(opcode="VMOVSSmr")
+
     def build(self, mode, signature_exit, load_exit):
         self.load = "VMOVSSrm"
         self.seed_arithmetic_defaults()
@@ -66,7 +69,7 @@ class SiblingSelectionProbe(VectorizerDriverReturnProbe):
         bridge = (self.store("R11D", 32, 0, 0x180), self.row("XOR64rr", 0x188, "RAX", "RAX", "RAX"), *setup)
         exit_rows = [self.store("RAX", 64, 8, 0x1C0)]
         if mode == "live_last_load":
-            exit_rows.append(self.store("XMM0", 32, 16, 0x1C4)._replace(opcode="VMOVSSmr"))
+            exit_rows.append(self.live_sibling_store())
         rows = (*signature[:3], bridge, body, (*exit_rows, Row("RET64", 0x1C8)))
         self.write_profiled_blocks(self.function, blocks, rows, edges, set(self.roles))
         self.blocks, self.owned_order = blocks, tuple(range(len(blocks)))

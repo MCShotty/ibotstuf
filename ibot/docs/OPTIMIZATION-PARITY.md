@@ -10259,6 +10259,43 @@ membership. Four instructions had a mapping outside that set, namely
 That distinction accounts for the unused byte-store mapping in
 checkpoint 511. [Native membership, complete mapping tables and width comparisons](../evidence/intel-1.0.10072.1125/vectorizer-opcode-policy.json)
 
+## Reconstruction 513 · Packed float-to-int conversion follows the CPU rounding mode
+
+Intel automatically selected a sibling loop that loaded one float and
+either doubled it or converted it to a signed integer. All eight
+signature-first cases with an unused final arithmetic result produced
+packed code. The scalar addition became `vaddps ymm1, ymm0, ymm0`.
+The scalar truncation `vcvttss2si` became `vcvtps2dq ymm0, ymm0`.
+Its intermediate destination carried the ZMM0 register ID. The original
+encoder emitted a 256-bit operation on YMM0. When the function stored
+the final arithmetic result after the loop, all eight cases stayed
+scalar. Scanning the arithmetic loop first also kept it scalar across
+all eight order controls with identical source code. All 24 original
+drivers returned normally.
+[Native selection, register operands and final instruction bytes](../evidence/intel-1.0.10072.1125/vectorizer-sibling-arithmetic.json)
+
+On hardware we captured the result registers under all four MXCSR
+rounding settings. All **37,920 source and returned pairs** agreed on
+the application-visible buffers, exit stores and returned count.
+The 800 final packed additions doubled all eight lanes. The 800 final
+packed conversions exposed 6,400 integer lanes. Of these, 2,025 differed
+from scalar truncation. For example, the source converted 2.75 to 2
+in every mode. The packed instruction produced 3 when rounding to
+nearest or upward and 2 when rounding downward or toward zero.
+
+| CPU rounding mode | Observed packed conversion lanes | Lanes different from scalar truncation |
+| --- | ---: | ---: |
+| Nearest, ties to even | 1,600 | 637 |
+| Downward | 1,600 | 641 |
+| Upward | 1,600 | 747 |
+| Toward zero | 1,600 | 0 |
+
+These register observations came from loops where the converted result
+had no consumer after the loop. The separate live-result controls
+stored the scalar answer in every mode. The harness restored the exact
+host MXCSR after each execution.
+[Per-mode results, eight-lane examples and hardware checks](../evidence/intel-1.0.10072.1125/host-vectorizer-sibling-arithmetic.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -10277,9 +10314,10 @@ checkpoint 511. [Native membership, complete mapping tables and width comparison
    calls and verify their lifetime across normal module-driver visits.
    Checkpoint 510 verifies automatic selection, lowering and execution of
    a call-free sibling with its original counter. Checkpoint 511 traces
-   three omitted fill stores through the same automatic route. Recover
-   the arithmetic mappings that execute on this route, and determine which
-   generated-helper shapes can publish packed code with their virtual counter intact.
+   three omitted fill stores through the same automatic route. Checkpoints
+   512–513 reproduce the x86 opcode rules and establish the rounding of a
+   naturally widened conversion. Determine which generated-helper shapes
+   can publish packed code with their virtual counter intact.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.
