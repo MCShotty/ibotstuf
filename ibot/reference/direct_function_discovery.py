@@ -56,3 +56,20 @@ def direct_function_candidates(section_start, section_end, calls, jumps, *, prof
             seeds.update(added)
             starts = tuple(sorted(seeds))
     return CandidateStarts(call_seeds, tuple(rounds))
+
+
+def profiled_candidate_windows(starts, section_end, exception_extents, incoming):
+    """Return each candidate's decode limit and admission at the raw incoming-address gate."""
+    starts = sorted(set(starts))
+    extents = dict(exception_extents)
+    addresses = None if incoming is None else sorted(incoming)
+    windows = []
+    for i, start in enumerate(starts):
+        following = starts[i + 1] if i + 1 < len(starts) else section_end
+        end = extents.get(start, following)
+        admitted = True
+        if addresses is not None:
+            first = bisect_left(addresses, start)
+            admitted = first < len(addresses) and addresses[first] <= end
+        windows.append((start, end, admitted))
+    return tuple(windows)

@@ -12569,6 +12569,36 @@ candidate list handed to the decoder. Checkpoint 594 still establishes
 the emitted result when the inliner receives both routines.
 [Reconstructed scanner rules](../reference/direct_function_discovery.py) · [Original scanner replay](../tools/audit_intel_leaf_candidate_discovery.py) · [Candidate sets and measured transfers](../evidence/intel-1.0.10072.1125/leaf-candidate-discovery.json)
 
+## Reconstruction 596 · Which candidates become decoded functions
+
+Intel’s decoder accepted the scoring caller in all five profiles. Its
+candidate window extended 192 bytes to the next function start. The
+decoder registered 182 bytes in seven blocks, ending at the second
+tail jump. The ten bytes of alignment padding stayed outside the
+function. Both tail instructions retained their original target and
+measured counts. Following those instructions added no separate entry
+for the scorer.
+
+The comparison began at the section scan and kept Intel’s original
+translator frame alive through the incoming-address test, recursive
+decoding and function-index insertion. An exact PE exception-table
+entry supplied the upper bound where available. For the unlisted
+caller Intel used the next candidate. Of 14 candidates, 11 reached
+the function index in each unmodified profile.
+
+The additional jump from checkpoint 595 gave Intel a separate
+160-byte window for the scorer. The decoder registered 146 bytes in
+11 blocks, preserving both returns and dropping 14 bytes of padding.
+This raised the number of decoded functions to 12. The caller’s
+bytes, block boundaries and Counts were identical in both cases.
+
+At two load addresses the reconstruction matched 290 candidate-window
+decisions and 230 function insertions. For both scoring functions it
+also matched every decoded instruction boundary, direct target and
+initial block Count. These Counts precede expansion of the profile’s
+fallthrough ranges.
+[Candidate-window reconstruction](../reference/direct_function_discovery.py) · [Original scanner and decoder](../tools/audit_intel_leaf_decode_windows.py) · [Admitted functions, extents and Counts](../evidence/intel-1.0.10072.1125/leaf-decode-windows.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
