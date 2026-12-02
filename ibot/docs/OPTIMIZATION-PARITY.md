@@ -11362,6 +11362,42 @@ by the pre-layout graph. The check isolates control flow. The call bodies
 and target-address comparisons require a separate image execution check.
 [Portable branch repair](../reference/guarded_block_layout.py) · [Native pass comparison and hardware check](../tools/audit_intel_guarded_block_layout.py) · [Counts and layout witnesses](../evidence/intel-1.0.10072.1125/guarded-block-layout.json)
 
+## Reconstruction 554 · Executing promoted, inlined and fallback calls in the emitted image
+
+One caller made three indirect calls through a table of function pointers.
+Four possible callees each computed `5 * accumulator + target_number`,
+so the return value identifies the three targets and their execution
+order. In one configuration the first callee called a fifth helper
+before returning, making that callee a nonleaf.
+With Intel's default 99% promotion budget, a single invocation made a
+direct call to that nonleaf, took an indirect fallback at the second
+executed site and ran an inlined body at the third. The recorded pointer
+table and instruction trace reproduce all three decisions.
+
+Running the original passes on this caller exposed a correction to late
+CFG normalization. When Intel forwards a predecessor through an empty
+continuation, it also rewrites the symbol on an explicit jump to that
+continuation. The earlier reconstruction updated only the edge. The
+corrected code matched 78 changed instruction targets across 28 images.
+The writer now handles conditional branches followed by a jump and
+keeps separate records for translated destinations and original-image
+addresses. The absolute-address check uses the presence of the typed
+annotation, including a false value as observed in checkpoint 392.
+Intel emitted 120 short and 15 near conditional branches.
+
+At 186 pass boundaries the decoded graphs agreed. All 28 static PE
+sections matched byte for byte. Intel's runtime relocator matched the
+portable output at 56 placements. Instruction tracing on that output
+observed 1,328 inlined bodies, 832 direct calls and 3,216 indirect calls.
+On Linux x86-64, 25,088 hardware executions matched the expected results
+for every combination of the four targets and four initial accumulators.
+These executed the original caller and both runtime outputs, plus the
+static PE bytes in the position-independent cases. The test covers a
+single translated caller with its external targets in the original
+image. A production image comparison and composed multiblock inlining
+are still open.
+[Portable image emitter](../reference/direct_call_image.py) · [Original passes, PE writer and hardware replay](../tools/audit_intel_guarded_caller_image.py) · [Pointer choices, path traces, section bytes and relocations](../evidence/intel-1.0.10072.1125/guarded-caller-image.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -11386,10 +11422,11 @@ and target-address comparisons require a separate image execution check.
    shared decoded representation. Checkpoint 552 joins the complete
    original promotion and inliner passes, including surviving indirect
    call-graph edges. Checkpoint 553 carries the promoted callers through
-   both block-order solvers and branch repair. Connect those same callers
-   to final image emission, extend the composed inliner to multiblock
-   callees, then compare the composed image with a captured original run
-   identified by its hash.
+   both block-order solvers and branch repair. Checkpoint 554 takes a
+   three-call caller through final emission and executes both output
+   routes. Extend the composed inliner to multiblock callees, bind calls
+   to other translated functions in the same guarded module, then compare
+   the composed image with a captured original run identified by its hash.
 2. **Trace automatic vectorizer admission.** Checkpoints 497–498 trace
    the generated counter from module construction to the nested count
    decision. Checkpoint 506 follows both nested outcomes through final

@@ -1,7 +1,7 @@
 import unittest
 
 from ibot.reference.decoded_module import DecodedBlock, DecodedFunction
-from ibot.reference.direct_call_image import emit_direct_call_image
+from ibot.reference.direct_call_image import emit_direct_call_image, emit_guarded_call_image
 from ibot.reference.inline_module import DirectTarget
 from ibot.reference.x86_shortening import Instruction
 
@@ -19,6 +19,35 @@ def encode_fixed(row):
 
 
 class DirectCallImageTest(unittest.TestCase):
+    def test_presence_of_original_address_tag_controls_absolute_guard_fixup(self):
+        tag = 0x74
+        load = Instruction("MOV64ri", 0, 29, ((1, 0x79), (5, 17), (6, 0)))
+        blank = bytes.fromhex("49ba") + bytes(8)
+
+        def emit(row):
+            fn = DecodedFunction(3, (DecodedBlock(3, (row,), 1),), (3,), 1)
+            return emit_guarded_call_image({18: fn}, (18,), {}, lambda _: blank,
+                                           source_rvas={17: 0x2200}, original_address_tag=tag)
+
+        for value in (0, 1):
+            tagged = load._replace(operands=(*load.operands, (2, (tag << 56) | value)))
+            self.assertEqual(emit(tagged).original_relocations, ((0, 0, 1, 0x2200, 0, 2, 0),))
+        with self.assertRaisesRegex(ValueError, "original-address load"):
+            emit(load)
+
+    def test_near_conditional_and_short_jump_share_a_block(self):
+        conditional = Instruction("JCC_1", 0, 0, ((5, 303), (2, 4)))
+        jump = Instruction("JMP_1", 0, 0, ((5, 202),))
+        nop = Instruction("NOOP", 0, 0, ())
+        ret = Instruction("RET64", 0, 0, ())
+        blocks = (DecodedBlock(1, (conditional, jump), 8), DecodedBlock(2, (nop,) * 128 + (ret,), 4),
+                  DecodedBlock(3, (ret,), 4))
+        fn = DecodedFunction(1, blocks, (1, 2, 3), 8)
+        image = emit_direct_call_image({9: fn}, (9,), {}, lambda r: b"\x90" if r == nop else b"\xc3",
+                                       block_symbols={9: {1: 101, 2: 202, 3: 303}})
+        self.assertEqual(image.code[:8], bytes.fromhex("0f84 83000000 eb00"))
+        self.assertEqual(image.relocations, ((1, 1, 1, 137, 0, 2, 4), (3, 1, 1, 8, 6, 7, 1)))
+
     def test_forward_and_backward_calls_use_section_relative_field_offsets(self):
         functions = {19: function(99), 385: function(99), 82: function()}
         image = emit_direct_call_image(functions, (385, 82, 19), {99: DirectTarget(82)}, encode_fixed)

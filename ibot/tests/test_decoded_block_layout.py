@@ -3,12 +3,28 @@ from dataclasses import replace
 
 from ibot.reference.control_flow import Edge, EdgeKind, UNKNOWN_COUNT
 from ibot.reference.decoded_block_layout import place_profiled_blocks, repair_fallthroughs
-from ibot.reference.decoded_module import DecodedBlock, DecodedFunction
+from ibot.reference.decoded_module import DecodedBlock, DecodedFunction, normalize_decoded_function
 from ibot.reference.inline_traversal import InlineInstruction
 from ibot.reference.x86_shortening import Instruction
 
 
 class DecodedBlockLayoutTest(unittest.TestCase):
+    def test_forwarded_empty_block_updates_explicit_local_branch(self):
+        branch = Instruction("JCC_1", 9, 137, ((5, 20), (2, 5), (6, 0)))
+        jump = Instruction("JMP_1", 0, 0, ((5, 30),))
+        ret = Instruction("RET64", 0, 0, ())
+        edges = (Edge(20, EdgeKind.TAKEN, 6, 1), Edge(30, EdgeKind.FALLTHROUGH, 4, 0))
+        blocks = (DecodedBlock(10, (branch, jump), 10, edges),
+                  DecodedBlock(20, (), 6, (Edge(40, EdgeKind.FALLTHROUGH, 6, 0),)),
+                  DecodedBlock(30, (ret,), 4), DecodedBlock(40, (ret,), 6))
+        original = DecodedFunction(10, blocks, (10, 20, 30, 40), 10)
+        normalized = normalize_decoded_function(original)
+        instruction, other = normalized.blocks[0].code
+        self.assertEqual(instruction, branch._replace(operands=((5, 40), *branch.operands[1:])))
+        self.assertEqual(other, jump)
+        self.assertEqual(normalized.blocks[0].successors, (replace(edges[0], target=40), edges[1]))
+        self.assertEqual(normalized.layout, (10, 30, 40))
+
     def test_solver_and_repair_use_physical_order_and_preserve_owned_edges(self):
         mov = Instruction("MOV64rr", 0, 82, ())
         ret = Instruction("RET64", 0, 17, ())

@@ -286,7 +286,8 @@ def check_equal(portable, actual, where):
     assert portable.keys() == actual.keys()
 
 
-def compare_setting(dispatch, pattern, pct, original, settings, permuted, joined, keep, top, *, with_block_layout=False):
+def compare_setting(dispatch, pattern, pct, original, settings, permuted, joined, keep, top, *, with_block_layout=False,
+                    describe=descriptor):
     vm = dispatch.module
     vm.fixture(pattern, permuted)
     if joined:
@@ -305,7 +306,7 @@ def compare_setting(dispatch, pattern, pct, original, settings, permuted, joined
         if site.call_rva in dispatch.boundaries:
             observed[site.call_rva] = module
 
-    run = dispatch_promoted_inlining(before, vm.symbols, descriptor, vm.raw_profiles, vm.tags, settings, percentage=pct,
+    run = dispatch_promoted_inlining(before, vm.symbols, describe, vm.raw_profiles, vm.tags, settings, percentage=pct,
                                      original_calls=original, top_down=top, with_block_layout=with_block_layout, on_pass=visit)
     assert [s.call_rva for s in run.module.dispatch.calls] == [rva for kind, rva in timeline if kind == "run"]
     assert observed.keys() == dispatch.boundaries.keys()

@@ -11,14 +11,14 @@ from typing import NamedTuple
 
 import capstone
 import pefile
-from unicorn.x86_const import UC_X86_REG_RAX, UC_X86_REG_RBX, UC_X86_REG_RDX
+from unicorn.x86_const import UC_X86_REG_RBX, UC_X86_REG_RDX
 
 from ibot.reference.function_order import ProfiledFunction, function_emission_order
 from .audit_intel_aligned_branch_layout import model as predict_layout
-from .audit_intel_branch_fixup import ASSEMBLER, FRAGMENT, BranchFixupProbe, NativeBranchResolver
+from .audit_intel_branch_fixup import ASSEMBLER, CHECK_QUEUE, FRAGMENT, BranchFixupProbe, NativeBranchResolver
 from .audit_intel_branch_layout import BRANCH_OPCODES, Block, Branch, NativeBranchLayout, branch_encoding
 from .audit_intel_function_data import BINARY_CONTEXT, EXPRESSIONS, MC_CONTEXT
-from .audit_intel_function_data_emission import FIRST_SYMBOL_MAP, LAYOUT_BASE, RESOLVE, RESOLVED
+from .audit_intel_function_data_emission import FIRST_SYMBOL_MAP, LAYOUT_BASE, RESOLVED
 from .audit_intel_function_emission_order import CONTROLLER, ORIGINAL_BASE, WRITER
 from .audit_intel_icp_builders import EXPRESSION
 from .audit_intel_icp_call_candidates import HEAP
@@ -75,6 +75,7 @@ class ModuleRelocationWriter(NativeBranchResolver, NativeBranchLayout, ModuleByt
         self.put(CONTROLLER + 0x328, "4Q", FIRST_SYMBOL_MAP, 0, labels_head, len(labels))
         for i, (key, block) in enumerate(zip(layout, blocks, strict=True)):
             group = []
+            branch_index = 0
             vector, = self.get(block, "Q")
             for (source, ordinal), (target, opcode, data, fixup, condition) in sorted(transfers.items()):
                 if source != key:
@@ -88,8 +89,10 @@ class ModuleRelocationWriter(NativeBranchResolver, NativeBranchLayout, ModuleByt
                 codes[instruction] = descriptor
                 ordered.append(instruction)
                 if fixup.kind != 4:
-                    self.coordinates[instruction] = i, len(group)
                     group.append(instruction)
+                    if opcode in BRANCH_OPCODES[0] or opcode in BRANCH_OPCODES[1]:
+                        self.coordinates[instruction] = i, branch_index
+                        branch_index += 1
             if group:
                 head = self.reserve(NODE_SIZE * (1 + len(group)))
                 put_address_tree(self, head, ((instruction, 0) for instruction in group))
@@ -100,8 +103,9 @@ class ModuleRelocationWriter(NativeBranchResolver, NativeBranchLayout, ModuleByt
             self.seed_original_symbols(targets, original_targets, original_base)
         put_address_tree(self, index, codes.items())
         assert len(ordered) == len(transfers)
-        queue = self.reserve(8 * len(ordered))
-        self.put(queue, f"{len(ordered)}Q", *ordered)
+        queue = self.reserve(8 * len(ordered)) if ordered else 0
+        if ordered:
+            self.put(queue, f"{len(ordered)}Q", *ordered)
         self.put(CONTROLLER + 0x300, "3Q", queue, queue + 8 * len(ordered), queue + 8 * len(ordered))
         return queue
 
@@ -138,8 +142,8 @@ class ModuleRelocationWriter(NativeBranchResolver, NativeBranchLayout, ModuleByt
         self.put(CONTROLLER + 0x90, "Q", original_base)
         self.put(FRAME + 0x280, "Q", ASSEMBLER)
         try:
-            self.run_span(RESOLVE, RESOLVED,
-                          ((UC_X86_REG_RAX, queue), (UC_X86_REG_RDX, 0), (UC_X86_REG_RBX, FRAME + 0x2A0)))
+            assert self.get(CONTROLLER + 0x300, "Q") == (queue,)
+            self.run_span(CHECK_QUEUE, RESOLVED, ((UC_X86_REG_RDX, 0), (UC_X86_REG_RBX, FRAME + 0x2A0)))
         finally:
             self.put(CONTROLLER + 0x90, "Q", saved_base)
         relative = len(expected) + sum(row[0] == 1 for row in expected_original)

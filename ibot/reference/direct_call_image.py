@@ -1,12 +1,13 @@
-"""Lay out single-fragment x86-64 functions and bind direct calls and local jumps."""
+"""Lay out single-fragment x86-64 functions and bind local and original-image references."""
 
 from collections.abc import Callable, Mapping, Sequence
 from typing import NamedTuple
 
+from .decoded_call_promotion import REGISTER, RIP, SYMBOL, annotation_value
 from .decoded_module import DecodedFunction
 from .inline_module import DirectTarget, direct_call_target
 from .x86_relaxation import layout_uses_short_branch, pc_relative_displacement, x86_nop_padding
-from .x86_shortening import Instruction, prime_operand_count
+from .x86_shortening import IMMEDIATE, Instruction, prime_operand_count
 
 
 class DirectCallImage(NamedTuple):
@@ -16,47 +17,86 @@ class DirectCallImage(NamedTuple):
     relocations: tuple[tuple[int, ...], ...]
 
 
+class GuardedCallImage(NamedTuple):
+    image: DirectCallImage
+    original_relocations: tuple[tuple[int, ...], ...]
+
+
+class _Branch(NamedTuple):
+    target: int
+    condition: int | None
+    short: bool
+
+    def prefix(self, short):
+        if self.condition is None:
+            return b"\xeb" if short else b"\xe9"
+        return bytes((0x70 + self.condition,)) if short else bytes((0x0f, 0x80 + self.condition))
+
+
 class _BlockBody(NamedTuple):
     prefix: bytes
     calls: tuple[tuple[int, int], ...]
-    jump: int | None
-    short: bool
+    originals: tuple[tuple[int, ...], ...]
+    branches: tuple[_Branch, ...]
 
 
-def _block_bodies(function, symbols, block_symbols, encode_fixed):
+def _block_bodies(function, symbols, block_symbols, encode_fixed, source_rvas, address_tag):
     blocks = {b.label: b for b in function.blocks}
     positions = {block_symbols[label]: i for i, label in enumerate(function.layout)} if block_symbols is not None else {}
     bodies = []
     for label in function.layout:
-        block = blocks[label]
-        prefix, calls, jump, short = bytearray(), [], None, False
-        for i, row in enumerate(block.code):
+        prefix, calls, originals, branches = bytearray(), [], [], []
+        for row in blocks[label].code:
+            at = len(prefix)
+            operands = row.operands[:prime_operand_count(row.operands)]
+            if row.opcode in ("JMP_1", "JMP_4", "JCC_1", "JCC_4") and block_symbols is not None:
+                conditional = row.opcode.startswith("JCC")
+                if (len(operands) != 1 + int(conditional) or operands[0][0] != SYMBOL or operands[0][1] not in positions
+                        or (conditional and (operands[1][0] != IMMEDIATE or not 0 <= operands[1][1] <= 15))):
+                    raise ValueError("Invalid local branch destination or condition")
+                if branches and (conditional or len(branches) != 1 or branches[0].condition is None):
+                    raise ValueError("A conditional may be followed by one unconditional branch")
+                branches.append(_Branch(positions[operands[0][1]], operands[1][1] if conditional else None,
+                                        row.opcode.endswith("_1")))
+                continue
+            if branches:
+                raise ValueError("Local branches must terminate the block")
             if row.opcode == "CALL64pcrel32":
                 target = direct_call_target(row, symbols)
-                if target is None or target.entry_ordinal:
-                    raise ValueError("The direct call needs a resolved primary entry in this section")
-                calls.append((len(prefix), target.function))
+                if target is not None and not target.entry_ordinal:
+                    calls.append((at, target.function))
+                elif target is None and len(operands) == 1 and operands[0][0] == SYMBOL and operands[0][1] in source_rvas:
+                    originals.append((1, 0, 1, source_rvas[operands[0][1]], at, at + 1, 4))
+                else:
+                    raise ValueError("The direct call needs a resolved primary entry in this section or the source image")
                 prefix.extend(b"\xe8\x00\x00\x00\x00")
-            elif row.opcode in ("JMP_1", "JMP_4") and block_symbols is not None:
-                if i != len(block.code) - 1 or prime_operand_count(row.operands) != 1:
-                    raise ValueError("A local unconditional jump must terminate the block and have one target")
-                kind, symbol = row.operands[0]
-                if kind != 5 or symbol not in positions:
-                    raise ValueError("Unresolved local jump target")
-                jump, short = positions[symbol], row.opcode == "JMP_1"
+                continue
+            referenced = [i for i, (kind, value) in enumerate(operands) if kind == SYMBOL and value in source_rvas]
+            if referenced:
+                index, = referenced
+                absolute = row.opcode == "MOV64ri" and index == 1 and len(operands) == 2
+                relative = row.opcode == "LEA64r" and index == 4 and len(operands) == 6 and operands[1] == (REGISTER, RIP)
+                if not relative and not (absolute and address_tag is not None and annotation_value(row, address_tag) is not None):
+                    raise ValueError("Expected an original-address load or RIP-relative guard reference")
+                source = source_rvas[operands[index][1]]
+                zero = row._replace(operands=(*operands[:index], (IMMEDIATE, 0), *operands[index + 1:]))
+                data = encode_fixed(zero)
+                field = at + len(data) - (8 if absolute else 4)
+                originals.append((int(relative), 0, 1, source, at, field, 4 if relative else 0))
             else:
-                prefix.extend(encode_fixed(row))
-        bodies.append(_BlockBody(bytes(prefix), tuple(calls), jump, short))
+                data = encode_fixed(row)
+            prefix.extend(data)
+        bodies.append(_BlockBody(bytes(prefix), tuple(calls), tuple(originals), tuple(branches)))
     return bodies
 
 
 def _jump_layout(bodies):
-    forms = [b.short for b in bodies]
+    forms = [[branch.short for branch in b.branches] for b in bodies]
     starts, sizes, position = [], [], 0
     for body in bodies:
         size = len(body.prefix)
-        if body.jump is not None:
-            size += 2 if body.short else 5
+        for branch in body.branches:
+            size += len(branch.prefix(branch.short)) + (1 if branch.short else 4)
         starts.append(position)
         sizes.append(size)
         position += size
@@ -66,14 +106,68 @@ def _jump_layout(bodies):
         for i, body in enumerate(bodies):
             delta = position - starts[i]
             starts[i] = position
-            if body.jump is not None:
-                target = starts[body.jump] + (delta if body.jump > i else 0)
+            for j, branch in enumerate(body.branches):
+                target = starts[branch.target] + (delta if branch.target > i else 0)
                 short = layout_uses_short_branch(position, sizes[i], target)
-                if short != forms[i]:
-                    forms[i], changed = short, True
-                    sizes[i] += -3 if short else 3
+                if short != forms[i][j]:
+                    forms[i][j], changed = short, True
+                    difference = 3 if branch.condition is None else 4
+                    sizes[i] += -difference if short else difference
             position += sizes[i]
     return starts, forms
+
+
+def emit_guarded_call_image(
+    functions: Mapping[int, DecodedFunction], order: Sequence[int], symbols: Mapping[int, DirectTarget],
+    encode_fixed: Callable[[Instruction], bytes], *, alignment: int = 16,
+    block_symbols: Mapping[int, Mapping[int, int]] | None = None,
+    source_rvas: Mapping[int, int], original_address_tag: int | None,
+) -> GuardedCallImage:
+    """Produce local bytes and the original-image relocations from ordinary call guards.
+
+    Symbols in the translation resolve to their emitted primary entries. An external
+    direct call or a guard address load can name a symbol in source_rvas. The original
+    addresses become concrete when the consumer supplies both image bases.
+    """
+    if len(order) != len(functions) or set(order) != set(functions):
+        raise ValueError("The emission order must contain each function once")
+    if alignment <= 0 or alignment & (alignment - 1):
+        raise ValueError("The function alignment must be a positive power of two")
+    local_symbols = {symbol: target for symbol, target in symbols.items() if target.function in functions}
+    output, extents, fixups, originals = bytearray(), {}, [], []
+    for address in order:
+        function = functions[address]
+        output.extend(x86_nop_padding(-len(output) % alignment, features=2, tuning=0))
+        start = len(output)
+        if function.layout[0] != function.entry:
+            raise ValueError("The primary entry must be the first emitted block")
+        bodies = _block_bodies(function, local_symbols, block_symbols[address] if block_symbols is not None else None,
+                               encode_fixed, source_rvas, original_address_tag)
+        starts, forms = _jump_layout(bodies)
+        for body, offset, selected in zip(bodies, starts, forms, strict=True):
+            base = start + offset
+            for at, callee in body.calls:
+                fixups.append((base + at, base + at + 1, 4, callee, 0))
+            for kind, src, dst, rva, at, field, addend in body.originals:
+                originals.append((kind, src, dst, rva, base + at, base + field, addend))
+            output.extend(body.prefix)
+            for branch, short in zip(body.branches, selected, strict=True):
+                prefix = branch.prefix(short)
+                width = 1 if short else 4
+                at = len(output)
+                fixups.append((at, at + len(prefix), width, address, starts[branch.target]))
+                output.extend(prefix + bytes(width))
+        extents[address] = (start, len(output))
+    unrelocated = bytes(output)
+    relocations = []
+    for source, field, width, target, offset in fixups:
+        if target not in extents:
+            raise ValueError("The direct call needs a resolved primary entry in this section")
+        destination = extents[target][0] + offset
+        displacement = pc_relative_displacement(destination, field, width)
+        output[field:field + width] = displacement.to_bytes(width, "little", signed=True)
+        relocations.append((3 if width == 1 else 1, 1, 1, destination, source, field, width))
+    return GuardedCallImage(DirectCallImage(unrelocated, bytes(output), extents, tuple(relocations)), tuple(originals))
 
 
 def emit_direct_call_image(
@@ -81,44 +175,6 @@ def emit_direct_call_image(
     encode_fixed: Callable[[Instruction], bytes], *, alignment: int = 16,
     block_symbols: Mapping[int, Mapping[int, int]] | None = None,
 ) -> DirectCallImage:
-    """Emit a closed set of functions with direct calls and position-independent fixed instructions.
-
-    The caller supplies encoded bytes for instructions without relocations.
-    With block symbols, ordinary local jumps are relaxed before binding the
-    calls. Blocks have no internal alignment requests in this composition.
-    Functions start at the given boundary. Gaps use the ten-byte x86 NOP
-    family. The returned layout records are relative to the section start.
-    """
-    if len(order) != len(functions) or set(order) != set(functions):
-        raise ValueError("The emission order must contain each function once")
-    if alignment <= 0 or alignment & (alignment - 1):
-        raise ValueError("The function alignment must be a positive power of two")
-    output, extents, fixups = bytearray(), {}, []
-    for address in order:
-        function = functions[address]
-        output.extend(x86_nop_padding(-len(output) % alignment, features=2, tuning=0))
-        start = len(output)
-        if function.layout[0] != function.entry:
-            raise ValueError("The primary entry must be the first emitted block")
-        bodies = _block_bodies(function, symbols, block_symbols[address] if block_symbols is not None else None, encode_fixed)
-        starts, forms = _jump_layout(bodies)
-        for body, offset, short in zip(bodies, starts, forms, strict=True):
-            for at, callee in body.calls:
-                fixups.append((start + offset + at, 4, callee, 0))
-            output.extend(body.prefix)
-            if body.jump is not None:
-                width = 1 if short else 4
-                fixups.append((len(output), width, address, starts[body.jump]))
-                output.extend((b"\xeb" if short else b"\xe9") + bytes(width))
-        extents[address] = (start, len(output))
-    unrelocated = bytes(output)
-    relocations = []
-    for source, width, target, offset in fixups:
-        if target not in extents:
-            raise ValueError("The direct call needs a resolved primary entry in this section")
-        destination = extents[target][0] + offset
-        field = source + 1
-        displacement = pc_relative_displacement(destination, field, width)
-        output[field:field + width] = displacement.to_bytes(width, "little", signed=True)
-        relocations.append((3 if width == 1 else 1, 1, 1, destination, source, field, width))
-    return DirectCallImage(unrelocated, bytes(output), extents, tuple(relocations))
+    """Emit a closed set of functions with direct calls and position-independent fixed instructions."""
+    return emit_guarded_call_image(functions, order, symbols, encode_fixed, alignment=alignment,
+                                   block_symbols=block_symbols, source_rvas={}, original_address_tag=None).image

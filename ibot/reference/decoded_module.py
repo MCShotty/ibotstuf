@@ -52,6 +52,25 @@ def remove_decoded_nops(function: DecodedFunction) -> DecodedFunction:
 def normalize_decoded_function(function: DecodedFunction) -> DecodedFunction:
     """Update logical edges and compact the owned and layout vectors independently."""
     graph = normalize(function.control_flow()).graph
-    edges = {b.label: b.successors for b in graph.blocks}
-    blocks = tuple(replace(b, successors=edges[b.label]) for b in function.blocks if b.label in edges)
-    return replace(function, blocks=blocks, layout=tuple(i for i in function.layout if i in edges))
+    surviving = {b.label: b.successors for b in graph.blocks}
+    blocks = []
+    for block in function.blocks:
+        if block.label not in surviving:
+            continue
+        edges = surviving[block.label]
+        code = block.code
+        if len(edges) == len(block.successors) and edges != block.successors:
+            # An explicit branch can point through an empty continuation. Forward
+            # the instruction's local label together with this predecessor's edge.
+            forwarded = {old.target: new.target for old, new in zip(block.successors, edges, strict=True)
+                         if old.target != new.target}
+            rows = []
+            for row in code:
+                if row.opcode in ("JMP_1", "JMP_4", "JCC_1", "JCC_4") and row.operands:
+                    kind, symbol = row.operands[0]
+                    if kind == 5 and symbol in forwarded:
+                        row = row._replace(operands=((kind, forwarded[symbol]), *row.operands[1:]))
+                rows.append(row)
+            code = tuple(rows)
+        blocks.append(replace(block, code=code, successors=edges))
+    return replace(function, blocks=tuple(blocks), layout=tuple(i for i in function.layout if i in surviving))
