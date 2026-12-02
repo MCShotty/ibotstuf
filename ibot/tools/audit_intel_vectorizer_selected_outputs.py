@@ -46,12 +46,15 @@ class SelectedOutputProbe(VectorizerDriverReturnProbe):
         self.load, self.helper_load = "VMOVSSrm", load
         self.seed_arithmetic_defaults()
         self.function, blocks = self.prepare_signature("exact", taken_exit)
+        self.write_exit(blocks[-1], output)
+        return blocks
+
+    def write_exit(self, block, output):
         opcode, width, register = EXIT_STORES[output]
         store = self.encode(Address("R9"), True, width, 0x17C, {})
         store = store._replace(opcode=opcode, operands=(*store.operands[:-1], (REGISTER, self.register_ids[register])))
-        ret, = self.read_block_code(blocks[-1])
-        self.write_block_code(blocks[-1], (store, ret), 0)
-        return blocks
+        ret, = self.read_block_code(block)
+        self.write_block_code(block, (store, ret), 0)
 
     def run_driver(self, output, taken_exit, load):
         self.filter_results, self.visited, self.selected, self.lift_order = [], [], [], []

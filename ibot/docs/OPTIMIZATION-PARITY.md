@@ -10144,6 +10144,38 @@ and returns the sequence of counts up to Intel's first rejection.
 All 66 direct checks and ten automatically selected callers matched.
 [Portable call-output rule](../reference/vector_call_outputs.py) · [Native counts, alias cases and driver outcomes](../evidence/intel-1.0.10072.1125/vectorizer-shared-call-outputs.json)
 
+## Reconstruction 509 · An earlier function changes admission for identical code
+
+Intel's vectorizer visited two callers in the same module. The main
+caller read RCX, RDX and RCX across its three calls and stored its
+iteration count on exit. The other caller stored its final computed
+integer, so its own loop stayed scalar. The same main caller and
+helper encoded identically at the comparison placement in all 16
+module configurations.
+
+| Functions visited in order | Helper used by the earlier caller | Earlier result read | Counts at the main caller | Main loop |
+| --- | --- | --- | --- | --- |
+| Main first | — | — | 2, 2, 2 | Reached lowering |
+| Other, then main | Separate function with identical instructions | ECX or XMM0 | 2, 2, 2 | Reached lowering |
+| Other, then main | Same function | ECX | 2, 2, 2 | Reached lowering |
+| Other, then main | Same function | XMM0 | 3 on the first call | Stayed scalar |
+
+The driver lifted the shared helper once and reused the exact same
+three exit definitions on its second visit. The earlier XMM0 consumer
+remained attached, even after the other caller's loop had been rejected.
+The separate-helper controls had different exit definitions. Fourteen
+main loops reached the start of lowering. In the other two modules
+the driver returned normally after visiting both functions and released
+its compiler and module.
+[Function visits, definition reuse, source hash and emitted code](../evidence/intel-1.0.10072.1125/vectorizer-caller-order.json)
+
+The two completed modules covered both source branch directions. All
+790 source-versus-returned executions on AVX/FMA hardware matched the
+independent calculation of every per-iteration byte and the separate
+eight-byte count. The two paths used opposite directions for their
+helper calls and literal references.
+[Hardware comparisons for the completed modules](../evidence/intel-1.0.10072.1125/host-vectorizer-caller-order.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -10158,10 +10190,10 @@ All 66 direct checks and ten automatically selected callers matched.
    decision. Checkpoint 506 follows both nested outcomes through final
    helper registration. Checkpoint 507 verifies an ordinary scalar
    return and its memory writes when an exit consumes a loop result.
-   Checkpoint 508 identifies shared result-register counts across calls.
-   Check which uses persist between visits in the module driver and which
-   automatically selected paths publish executable packed code with the
-   generated counter intact.
+   Checkpoints 508–509 reproduce shared result-register counts across
+   calls and verify their lifetime across normal module-driver visits.
+   Identify which automatically selected paths publish executable packed
+   code with the generated counter intact.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.

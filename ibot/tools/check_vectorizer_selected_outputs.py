@@ -37,7 +37,7 @@ uint32_t quotient_bits(float input) {
 """
 
 
-def regions(image, load):
+def regions(image, load, output):
     entry, leaf, literal = (image[k] for k in ("entry", "helper_address", "literal_address"))
     caller, helper = (bytes.fromhex(image[k]) for k in ("caller", "helper"))
     decoder = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
@@ -46,8 +46,11 @@ def regions(image, load):
     loads = tuple(decoder.disasm(helper, leaf))
     assert sum(i.size for i in scalar) == len(caller) and sum(i.size for i in loads) == len(helper)
     assert len(loads) == 17 and loads[-1].mnemonic == "ret"
-    for i in loads[:-1]:
-        assert i.mnemonic == ("mov" if load == "MOV64rm" else "vmovss")
+    helpers = {"MOV64rm": (("mov", "r8"),), "VMOVSSrm": (("vmovss", "xmm0"),),
+               "mixed integer and scalar float": (("mov", "rcx"), ("mov", "rdx"), ("vmovss", "xmm0"))}
+    forms = helpers[load]
+    for index, i in enumerate(loads[:-1]):
+        assert (i.mnemonic, i.reg_name(i.operands[0].reg)) == forms[index % len(forms)]
         memory = i.operands[1]
         assert memory.type == capstone.x86.X86_OP_MEM and memory.mem.base == capstone.x86.X86_REG_RIP
         assert i.address + i.size + memory.mem.disp == literal
@@ -57,7 +60,8 @@ def regions(image, load):
         if i.group(capstone.CS_GRP_JUMP):
             assert i.operands[0].type == capstone.x86.X86_OP_IMM and i.operands[0].imm in positions
     stores = [i.operands[0] for i in scalar if i.operands and i.operands[0].type == capstone.x86.X86_OP_MEM]
-    assert [(op.mem.base, op.size) for op in stores] == [(capstone.x86.X86_REG_RDI, 1), (capstone.x86.X86_REG_R9, 4)]
+    assert [(op.mem.base, op.size) for op in stores] == [
+        (capstone.x86.X86_REG_RDI, 1), (capstone.x86.X86_REG_R9, 8 if output == "iteration_count" else 4)]
     assert scalar[-1].mnemonic == "ret"
     return sorted(((entry, "entry", caller), (leaf, "helper", helper), (literal, "literal", struct.pack("<2f", 1.75, -0.25))))
 
@@ -71,7 +75,7 @@ def assembly(cases):
                           "mov %rcx, %r9", "mov %rdx, %r8", "mov %rsi, %rdx", "mov %rdi, %rcx",
                           f"call .L{name}_entry", "vzeroupper", "add $32, %rsp", "pop %rbx", "ret",
                           f".size {name}, .-{name}", ".balign 32", f".L{name}_base:"))
-            for offset, label, code in regions(case[field], case["source_helper_load"]):
+            for offset, label, code in regions(case[field], case["source_helper_load"], case["output"]):
                 lines.extend((f".org .L{name}_base+{offset}, 0xcc", f".L{name}_{label}:", byte_directive(code)))
     return "\n".join((*lines, '.section .note.GNU-stack,"",@progbits', ""))
 
@@ -82,8 +86,10 @@ def check(receipt):
     if "fma" not in flags:
         raise RuntimeError("The selected callers use FMA3")
     data = receipt.read_bytes()
-    cases = [c for c in json.loads(data)["cases"] if c["driver_returned"]]
-    assert len(cases) == 8
+    recorded = json.loads(data)
+    cases = [c for c in recorded["cases"] if c["driver_returned"]]
+    total = recorded["totals"]
+    assert cases and len(cases) == total.get("scalar_returns", total.get("normal_returns"))
     totals = Counter()
     with TemporaryDirectory() as temporary:
         path = Path(temporary)
@@ -117,8 +123,11 @@ def check(receipt):
                     expected[offset:offset + count] = bytes(ints[n] & 255 for n in samples[:count])
                     exit_word = bytearray(b"\xB6" * len(last))
                     sample = samples[count - 1]
-                    result = (ints[sample] & 0xFFFFFFFF) if case["output"] == "last_integer" else quotient[sample]
-                    struct.pack_into("<I", exit_word, slot, result)
+                    if case["output"] == "iteration_count":
+                        struct.pack_into("<Q", exit_word, slot, count)
+                    else:
+                        result = {"last_integer": ints[sample] & 0xFFFFFFFF, "last_float": quotient[sample]}[case["output"]]
+                        struct.pack_into("<I", exit_word, slot, result)
                     for fn in functions:
                         ctypes.memmove(inputs, initial, len(initial))
                         ctypes.memset(outputs, 0x69, len(outputs))
@@ -128,11 +137,14 @@ def check(receipt):
                         assert returned == count and inputs.raw == initial and outputs.raw == expected and last.raw == exit_word, (
                             index, case["output"], count, alignment, fn.__name__)
                     totals[case["output"]] += 1
+    exit_size = "four"
+    if "iteration_count" in totals:
+        exit_size = "eight" if len(totals) == 1 else "four- and eight"
     return dict(receipt_sha256=hashlib.sha256(data).hexdigest(), platform="Linux x86-64 AVX and FMA3",
                 source_returned_pairs=sum(totals.values()), by_exit=dict(totals), trip_counts=COUNTS,
                 input_alignments_mod_32=ALIGNMENTS, source_values=DATA,
                 compared=["returned iteration count", "entire input", "all output bytes and surrounding canaries",
-                          "separate four-byte exit result and surrounding canaries"])
+                          f"separate {exit_size}-byte exit result and surrounding canaries"])
 
 
 if __name__ == "__main__":
