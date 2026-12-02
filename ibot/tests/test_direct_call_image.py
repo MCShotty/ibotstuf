@@ -59,8 +59,20 @@ class DirectCallImageTest(unittest.TestCase):
 
     def test_secondary_entry_is_never_silently_linked_to_function_start(self):
         functions = {2: function(35), 7: function()}
-        with self.assertRaisesRegex(ValueError, "primary entry"):
+        with self.assertRaisesRegex(ValueError, "secondary entry"):
             emit_direct_call_image(functions, (2, 7), {35: DirectTarget(7, 1)}, encode_fixed)
+
+    def test_secondary_symbols_with_the_same_ordinal_bind_to_their_own_blocks(self):
+        ret = function().blocks[0]
+        blocks = tuple(DecodedBlock(i, ret.code, ret.count) for i in (10, 20, 30))
+        callee = DecodedFunction(10, blocks, (10, 30, 20), 18)
+        functions = {1: function(35), 2: function(36), 7: callee}
+        entries = {35: DirectTarget(7, 1), 36: DirectTarget(7, 1)}
+        image = emit_direct_call_image(functions, (7, 1, 2), entries, encode_fixed, alignment=1,
+                                       secondary_entries={35: 20, 36: 30})
+        self.assertEqual([r[3] for r in image.relocations], [2, 1])
+        with self.assertRaisesRegex(ValueError, "absent from its function layout"):
+            emit_direct_call_image(functions, (7, 1, 2), entries, encode_fixed, secondary_entries={35: 20, 36: 40})
 
     def test_jump_width_uses_block_start_even_for_a_short_reachable_target(self):
         jump = Instruction("JMP_1", 0, 0, ((5, 700),))

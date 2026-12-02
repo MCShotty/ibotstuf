@@ -210,7 +210,7 @@ def check_image(source, call_at, entry, order, has_call, bodies, transfers, frag
     return CheckedImage(output, binary, image_hash, positions, site, target, distance, comparisons)
 
 
-def compare(image):
+def compare(image, *, on_image=None, register_both=False):
     probe, decoder = CallLayoutProbe(image), NativeX86Decoder(image)
     regs = {name: i for i, name in enumerate(decode_aliases(image)[0])}
     encoder = EmissionProbe(image)
@@ -221,20 +221,24 @@ def compare(image):
     totals, examples, digest = Counter(), [], hashlib.sha256()
     for prefix, entry, variant, external, infer in product((1, 2), (0, 2, 6), ("missing", "zero", "sampled", "above_entry"),
                                                           (23, 180, 12_000), (False, True)):
-        source, call_at, states, count = probe.profile(decoder, regs, cs, prefix, entry, variant, external, infer)
+        registered = (2, 6) if register_both else ((entry,) if entry else ())
+        source, call_at, states, count = probe.profile(decoder, regs, cs, prefix, entry, variant, external, infer,
+                                                      registered=registered)
         probe.active_owner = probe.functions[CALLEE]
         order, blocks = probe.order_blocks(states[CALLEE])
         block_weight, = states[CALLER]["block_counts"]
         writer.put(FRAGMENT_MODE, "I", 1)
         functions, clusters = probe.order_functions({a: len(b) for a, b in source.items()},
                                                     (CallSample(1, 0, block_weight, call_at),), writer)
-        probe.repair_blocks(blocks, (entry,) if entry else ())
+        probe.repair_blocks(blocks, registered)
         probe.call(REPAIR, ((x86.UC_X86_REG_RCX, probe.functions[CALLER]),), count=120_000)
         bodies, transfers, fragments = encode_module(probe, encoder)
         assert len(transfers) == 2
         checked = check_image(
             source, call_at, entry, order, True, bodies, transfers, fragments, writer, pe_writer, cs,
             padding_limits=block_padding_limits(probe))
+        if on_image is not None:
+            on_image(probe, encoder, functions, source, entry, registered, checked)
         distance = checked.displacement
         positions = checked.callee_positions
         totals["execution_pairs"] += checked.comparisons

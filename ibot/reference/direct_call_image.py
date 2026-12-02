@@ -75,12 +75,12 @@ def _block_bodies(function, symbols, block_symbols, encode_fixed, source_rvas, a
                 raise ValueError("Local branches must terminate the block")
             if row.opcode == "CALL64pcrel32":
                 target = direct_call_target(row, symbols)
-                if target is not None and not target.entry_ordinal:
-                    calls.append((at, target.function))
+                if target is not None:
+                    calls.append((at, operands[0][1]))
                 elif target is None and len(operands) == 1 and operands[0][0] == SYMBOL and operands[0][1] in source_rvas:
                     originals.append((1, 0, 1, source_rvas[operands[0][1]], at, at + 1, 4))
                 else:
-                    raise ValueError("The direct call needs a resolved primary entry in this section or the source image")
+                    raise ValueError("The direct call needs a resolved entry in this section or the source image")
                 prefix.extend(b"\xe8\x00\x00\x00\x00")
                 continue
             referenced = [i for i, (kind, value) in enumerate(operands) if kind == SYMBOL and value in source_rvas]
@@ -133,19 +133,21 @@ def emit_guarded_call_image(
     encode_fixed: Callable[[Instruction], bytes], *, alignment: int = 16,
     block_symbols: Mapping[int, Mapping[int, int]] | None = None,
     source_rvas: Mapping[int, int], original_address_tag: int | None,
+    secondary_entries: Mapping[int, int] | None = None,
 ) -> GuardedCallImage:
     """Produce local bytes and the original-image relocations from ordinary call guards.
 
-    Symbols in the translation resolve to their emitted primary entries. An external
-    direct call or a guard address load can name a symbol in source_rvas. The original
-    addresses become concrete when the consumer supplies both image bases.
+    A secondary public symbol names its owned block through secondary_entries.
+    Other local function symbols resolve to the primary entry. An external direct
+    call or guard load can name a symbol in source_rvas. The original addresses
+    become concrete when the consumer supplies both image bases.
     """
     if len(order) != len(functions) or set(order) != set(functions):
         raise ValueError("The emission order must contain each function once")
     if alignment <= 0 or alignment & (alignment - 1):
         raise ValueError("The function alignment must be a positive power of two")
     local_symbols = {symbol: target for symbol, target in symbols.items() if target.function in functions}
-    output, extents, fixups, originals = bytearray(), {}, [], []
+    output, extents, block_positions, fixups, originals = bytearray(), {}, {}, [], []
     for address in order:
         function = functions[address]
         output.extend(x86_nop_padding(-len(output) % alignment, features=2, tuning=0))
@@ -155,10 +157,18 @@ def emit_guarded_call_image(
         bodies = _block_bodies(function, local_symbols, block_symbols[address] if block_symbols is not None else None,
                                encode_fixed, source_rvas, original_address_tag)
         starts, forms = _jump_layout(bodies)
-        for body, offset, selected in zip(bodies, starts, forms, strict=True):
+        for label, body, offset, selected in zip(function.layout, bodies, starts, forms, strict=True):
             base = start + offset
-            for at, callee in body.calls:
-                fixups.append((base + at, base + at + 1, 4, callee, 0))
+            block_positions[address, label] = base
+            for at, symbol in body.calls:
+                callee = local_symbols[symbol]
+                if callee.entry_ordinal:
+                    if secondary_entries is None or symbol not in secondary_entries:
+                        raise ValueError("The direct call needs the registered block for its secondary entry")
+                    entry_label = secondary_entries[symbol]
+                else:
+                    entry_label = functions[callee.function].entry
+                fixups.append((base + at, base + at + 1, 4, callee.function, entry_label))
             for kind, src, dst, rva, at, field, addend in body.originals:
                 originals.append((kind, src, dst, rva, base + at, base + field, addend))
             output.extend(body.prefix)
@@ -166,15 +176,15 @@ def emit_guarded_call_image(
                 prefix = branch.prefix(short)
                 width = 1 if short else 4
                 at = len(output)
-                fixups.append((at, at + len(prefix), width, address, starts[branch.target]))
+                fixups.append((at, at + len(prefix), width, address, function.layout[branch.target]))
                 output.extend(prefix + bytes(width))
         extents[address] = (start, len(output))
     unrelocated = bytes(output)
     relocations = []
-    for source, field, width, target, offset in fixups:
-        if target not in extents:
-            raise ValueError("The direct call needs a resolved primary entry in this section")
-        destination = extents[target][0] + offset
+    for source, field, width, target, label in fixups:
+        if (target, label) not in block_positions:
+            raise ValueError("The registered entry block is absent from its function layout")
+        destination = block_positions[target, label]
         displacement = pc_relative_displacement(destination, field, width)
         output[field:field + width] = displacement.to_bytes(width, "little", signed=True)
         relocations.append((3 if width == 1 else 1, 1, 1, destination, source, field, width))
@@ -185,7 +195,9 @@ def emit_direct_call_image(
     functions: Mapping[int, DecodedFunction], order: Sequence[int], symbols: Mapping[int, DirectTarget],
     encode_fixed: Callable[[Instruction], bytes], *, alignment: int = 16,
     block_symbols: Mapping[int, Mapping[int, int]] | None = None,
+    secondary_entries: Mapping[int, int] | None = None,
 ) -> DirectCallImage:
     """Emit a closed set of functions with direct calls and position-independent fixed instructions."""
     return emit_guarded_call_image(functions, order, symbols, encode_fixed, alignment=alignment,
-                                   block_symbols=block_symbols, source_rvas={}, original_address_tag=None).image
+                                   block_symbols=block_symbols, source_rvas={}, original_address_tag=None,
+                                   secondary_entries=secondary_entries).image

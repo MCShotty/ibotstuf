@@ -11558,6 +11558,33 @@ calls returned the expected result on Linux x86-64 hardware. These inputs
 use five generated functions and quality-one profiles.
 [Function-order model](../reference/decoded_function_order.py) · [Native pass and writer replay](../tools/audit_intel_guarded_function_order.py) · [Paired graphs, PE hashes and observed transfers](../evidence/intel-1.0.10072.1125/guarded-function-order.json)
 
+## Reconstruction 560 · Direct calls to registered entries inside a function
+
+The reconstructed writer now binds a registered secondary symbol to its
+own block after layout. In one two-function PE, the caller targeted
+source offset six in the callee. Intel registered that target as entry
+two. Block reordering put it at output offset two, in the second physical
+block. The reconstructed call and Intel’s call both landed there with
+a displacement of +3. In another case the target moved from source offset
+two to output offset six. That call encoded +7 with the caller first
+and −12 with the callee first.
+
+Across 288 PE images, the two writers agreed on all section bytes, all
+576 local fixups and all function extents. The comparison covered 96
+primary calls and 192 secondary calls. The target moved within the
+callee in 128 cases. In 112, the secondary ordinal differed from the
+block’s final zero-based layout position. Half the images registered
+both interior entries. Each symbol resolved independently when both
+were present.
+
+The source functions went through Intel’s decoder, raw profile
+attachment, block ordering and HFSort. The portable writer took the
+registered symbol and its local block label from the decoded function.
+It shared Intel’s fixed-instruction encodings and independently laid
+out branches, bound call targets and wrote displacements. The source
+and emitted entries agreed in 9,216 paired x86-64 emulations.
+[Portable image writer](../reference/direct_call_image.py) · [Dual-entry comparison](../tools/audit_intel_secondary_call_image.py) · [Entry positions and encoded sections](../evidence/intel-1.0.10072.1125/secondary-call-image.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -11592,8 +11619,9 @@ use five generated functions and quality-one profiles.
    through final emission and executes calls between translated functions
    in one guarded module. Checkpoint 559 places that module using the
    surviving call profiles and executes the caller at its assigned entry.
-   Compare the composed image with a captured original run identified by
-   its hash.
+   Checkpoint 560 binds cross-function calls to registered interior
+   entries after block and function ordering. Compare the composed
+   image with a captured original run identified by its hash.
 2. **Trace automatic vectorizer admission.** Checkpoints 497–498 trace
    the generated counter from module construction to the nested count
    decision. Checkpoint 506 follows both nested outcomes through final
