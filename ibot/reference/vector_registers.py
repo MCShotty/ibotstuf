@@ -1,6 +1,13 @@
-"""Allocate the x64 vectorizer's temporary register operands in module order."""
+"""Temporary registers, broadcasts and memory moves in Intel's x86 vectorizer."""
 
 from dataclasses import dataclass
+
+
+def register_broadcast(element_bits: int, target_bits: int, destination: int, source: int):
+    """Return the register-to-register broadcast selected by the x86 vectorizer."""
+    if element_bits != 32 or (target_bits & 0xFFFFFFFF) != 256:
+        return ()
+    return (("VBROADCASTSSYrr", (destination & 0xFFFF, source & 0xFFFF)),)
 
 
 def vector_memory_opcode(width: int, load: int) -> str | None:

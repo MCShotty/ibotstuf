@@ -31,6 +31,8 @@ ALL_BITS, INFINITY, QUIET_BIT = 0xFFFFFFFF, 0x7F800000, 0x400000
 
 
 class ArithmeticArms(FloatHelperProbe):
+    expected_outputs = ("ZMM1",)
+
     def record_return_count(self, machine, pc, size, data):
         super().record_return_count(machine, pc, size, data)
         stack = machine.reg_read(x86.UC_X86_REG_RSP)
@@ -62,8 +64,9 @@ class ArithmeticArms(FloatHelperProbe):
         self.consumed_registers = []
         result = self.run(f"head_{header}", "branch_and_returns", condition, False)
         assert result["outcome"] == "count_accepted" and not self.fixture_relinks and not self.supply_type
-        assert result["used_call_outputs"] == [1, 1, 1]
-        assert self.consumed_registers == [[self.register_ids["ZMM1"]]] * 3
+        expected = sorted(self.register_ids[name] for name in self.expected_outputs)
+        assert result["used_call_outputs"] == [len(expected)] * 3
+        assert self.consumed_registers == [expected] * 3
         names = {number: name for name, number in self.register_ids.items()}
         consumed = [[names[key] for key in keys] for keys in self.consumed_registers]
         self.preheader = self.pointer_vector(self.clone + 0x3E0)[0]

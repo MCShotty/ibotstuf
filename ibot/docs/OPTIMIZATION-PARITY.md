@@ -10738,6 +10738,36 @@ The generated caller supplied the 256-bit stores and loads seen on
 hardware.
 [Portable spill opcode selection](../reference/vector_registers.py) · [Caller bytes, register checks and native builder decisions](../evidence/intel-1.0.10072.1125/vectorizer-float-calls.json)
 
+## Reconstruction 530 · A live helper result changes the caller's multiplication
+
+The source change was one destination register. Loading the next array
+element into `XMM6` left the helper's return in `XMM0`, where the
+following multiply read it. Intel's output gate counted both `ZMM0`
+and `ZMM1` at all three call sites in each of the twelve callers.
+It accepted the loops and redirected the calls. Both helpers and both
+three-call sequences encoded byte-for-byte identically to checkpoint
+529. In the measured caller prefixes the only changed instruction was
+the array load, in both scalar and packed code.
+
+On the AVX2 host, **768 of 2,376 caller pairs produced different
+low-lane products**. With helper input 1.0 and array element 3.0, a
+scalar `JNE` took the arm returning 2.0. Its caller multiplied to 6.0.
+The generated helper left 1.0 in every lane and its caller multiplied
+to 3.0 in the low lane. All eight packed products matched the value
+actually left by the generated helper times the corresponding array
+element. The run covered 66 finite binary32 inputs including both
+signed zeros, three input vectors, both arm placements, and both
+source conditions. It measured the caller through the multiply and
+the following register copy.
+
+In each completed caller Intel also placed a register broadcast in
+the setup block immediately preceding the vector loop. Its type-size
+query returned 32 bits and the requested vector width was 256. The
+portable broadcast rule matched the native instruction and its
+register operands in all twelve callers, and matched the native
+builder on 30 element-size and width combinations.
+[Portable register broadcast](../reference/vector_registers.py) · [Matched caller prefixes, concrete arithmetic results and builder decisions](../evidence/intel-1.0.10072.1125/vectorizer-live-result.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -10774,7 +10804,9 @@ hardware.
    executes complete scalar and packed helpers with arithmetic on one
    arm. Checkpoint 529 tracks both returned registers through the
    three-call sequence and the arithmetic that overwrites them.
-   Trace a caller that reads an arm-dependent result before that overwrite.
+   Checkpoint 530 follows a live return into a caller multiply and
+   verifies the changed products on hardware. Trace the live value
+   through the remaining loop and an observable output.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.
