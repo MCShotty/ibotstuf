@@ -11847,6 +11847,32 @@ x86-64 calls to the original encoded scalar helpers returned the expected
 value, including inputs equal only in their low 32 bits.
 [Portable exit summaries](../reference/vector_exit_values.py) · [Intel admission and source execution replay](../tools/audit_intel_vectorizer_branch_exits.py) · [Per-case decisions and scalar bytes](../evidence/intel-1.0.10072.1125/vectorizer-branch-exits.json)
 
+## Reconstruction 571 · A scalar entry guard survives vectorization of the loop
+
+Intel kept an integer comparison at the caller's entry while it vectorized
+the loop behind it. All 16 callers published a 39-instruction packed helper.
+Each redirected three calls in the vector loop and kept the three calls in
+the scalar fallback. That decision held when the profile took the bypass
+4,000 times in 40,000 entries and when it took it 39,999 times. For each
+guard the two profiles produced identical caller bytes.
+
+The guard tested either the loop bound or a separate argument, in 32 or
+64 bits, using equality or signed less-than-or-equal. Intel preserved the
+comparison and repaired the branch displacement as the caller grew. In
+the 32-bit equality case, for example, `83 fa 00` still compared EDX with
+zero. Its `74 58` branch to offset 95 became `74 6a` to offset 113.
+
+Across 2,512 executions of original and transformed callers on x86-64,
+all 1,144 bypasses returned zero and left the complete input and output
+buffers untouched. All 1,368 entries returned the requested loop bound.
+The output matched the arithmetic and previously measured store coverage
+for each body. Inputs included 136 zero-length calls and 616 bypasses
+with nonzero high words. This establishes the scalar guard through final
+machine execution. The helper in these callers used its previously
+verified floating-point branch. A standalone integer comparison
+*inside* the helper still needs a published machine-body trace.
+[Intel entry-guard replay](../tools/audit_intel_vectorizer_entry_guard.py) · [Caller bytes, branch targets and hardware results](../evidence/intel-1.0.10072.1125/vectorizer-entry-guard.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -11936,8 +11962,10 @@ value, including inputs equal only in their low 32 bits.
    on x86-64 for all archived fixed-width graphs. Checkpoint 568 recovers
    and executes the local EAX immediate forms followed by `JNE`.
    Checkpoint 570 separates the early return for a consumed EFLAGS output
-   from the selected eight-lane plan for standalone comparisons. Trace
-   the internal comparison through publication of a machine helper.
+   from the selected eight-lane plan for standalone comparisons.
+   Checkpoint 571 follows a scalar integer entry guard through helper
+   publication and execution of the entire caller. Trace the internal
+   comparison through publication of a machine helper.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.

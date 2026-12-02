@@ -24,7 +24,7 @@ from .audit_intel_x86_emission import EmissionProbe
 RANGES = {"lay_out_blocks_and_reencode_branches": LAYOUT_RANGES["branch_layout_until_stable"],
           "write_short_branch_fixups": FIXUP_RANGES["evaluate_and_write_branch_fixups"],
           "write_wide_branch_fixups": FIXUP_RANGES["write_near_branch_and_check_target_maps"]}
-CONDITIONS = {4: "je", 5: "jne", 6: "jbe"}
+CONDITIONS = {4: "je", 5: "jne", 6: "jbe", 14: "jle"}
 
 
 def observe(path, image):

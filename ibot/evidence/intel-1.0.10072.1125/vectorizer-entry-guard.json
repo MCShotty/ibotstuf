@@ -1,0 +1,1593 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "published_helpers": 16,
+  "redirected_calls": 48,
+  "profiled_entries": 40000,
+  "profiled_bypasses": [
+    4000,
+    39999
+  ],
+  "totals": {
+    "executions": 2512,
+    "bypassed": 1144,
+    "entered": 1368,
+    "zero_length": 136,
+    "high_word_bypass": 616,
+    "entered_packed_loop": 456
+  },
+  "cases": [
+    {
+      "mode": "overwritten",
+      "header": 2,
+      "condition": 4,
+      "double_on_taken": true,
+      "consumed_outputs": [
+        [
+          "ZMM1"
+        ],
+        [
+          "ZMM1"
+        ],
+        [
+          "ZMM1"
+        ]
+      ],
+      "source": {
+        "code": "31c083fa0074584831c04889cb4989d24c89c74839d1e805fcffffe800fcffffe8fbfbffffc5fa100483c5fa590c83c5f828d1c4e271b91483c5ea5cd8c4e269a9d9c5e259e2c5da58e3c5da5ee9c57a2cdd44881c074883c0014c39d075b4c3",
+        "offsets": [
+          0,
+          7,
+          19,
+          95
+        ],
+        "calls": [
+          32,
+          32,
+          32
+        ],
+        "byte_store": 82,
+        "zero_byte_rows": []
+      },
+      "returned": {
+        "code": "31c083fa00746a4831c04889cb4989d24c89c74981fa080000000f866c000000e9700000004839d1e8f3f7ffffe8eef7ffffe8e9f7ffffc5fa100483c5fa590c83c5f828d1c4e271b91483c5ea5cd8c4e269a9d9c5e259e2c5da58e3c5da5ee9c57a2cdd44881c074883c0014c39d075b4c34c89c84939f27509415941585e5f59ebee415941585e5f59eb9951575641504151ebee515756415041515052ba000000004c89d048be080000000000000048f7f64989d05a584c89d64c29c64c69ce0100000041b8000000004889c04881ec20000000c5fe7f14244881ec20000000c5fe7f1c24e815f8ffffc5fe6f1c244881c420000000c5fe6f14244881c4200000004881ec20000000c5fe7f14244881ec20000000c5fe7f1c24e8e0f7ffffc5fe6f1c244881c420000000c5fe6f14244881c4200000004881ec20000000c5fe7f14244881ec20000000c5fe7f1c24e8abf7ffffc5fe6f1c244881c420000000c5fe6f14244881c420000000c5fe6f0483c5fc590c83c5fc28d1c5ec5cd8c4e26da8d9c5e459e2c5dc58e3c5dc5ee9c5fd5bd54181c0080000004881c0080000004139f00f84c7feffffe91effffff",
+        "offsets": [
+          0,
+          7,
+          37,
+          113,
+          114,
+          122,
+          131,
+          140,
+          149,
+          206
+        ],
+        "calls": [
+          32,
+          32,
+          32,
+          256,
+          256,
+          256
+        ],
+        "byte_store": 100,
+        "zero_byte_rows": [
+          [
+            9,
+            30,
+            8
+          ],
+          [
+            9,
+            37,
+            0
+          ]
+        ]
+      },
+      "scalar_helper": "c5fa1005d8ffffffc5fa100dd0ffffffc5f258c9c5f82ec1743cc5fa1005beffffffc5fa1005b6ffffffc5fa1005aeffffffc5fa1005a6ffffffc5fa10059effffffc5fa100596ffffffc5fa10058effffff4839c9c3c5fa100582ffffffc5fa10057affffffc5fa100572ffffffc5fa10056affffffc5fa100562ffffffc5fa10055affffffc5fa100552ffffffc5fa58c04839c9c3",
+      "packed_helper": "c4e27d1805f7feffffc5fe6fc0c4e27d180deafeffffc5fe6fc9c5f458c9c5fcc2c900c4e27d1805d4feffffc5fe6fc0c4e27d1805c7feffffc5fe6fc0c4e27d1805bafeffffc5fe6fc0c4e27d1805adfeffffc5fe6fc0c4e27d1805a0feffffc5fe6fc0c4e27d180593feffffc5fe6fc0c4e27d180586feffffc5fe6fc0c5fc58c0c5ed76d2c5f557dac4e27d18056dfeffffc5fe6fc0c4e27d180560feffffc5fe6fc0c4e27d180553feffffc5fe6fc0c4e27d180546feffffc5fe6fc0c4e27d180539feffffc5fe6fc0c4e27d18052cfeffffc5fe6fc0c4e27d18051ffeffffc5fe6fc0c5f556cbc3",
+      "bits": 32,
+      "input": "count",
+      "compare_register": "EDX",
+      "guard_condition": 4,
+      "profiled_bypasses": 4000,
+      "entry_guards": [
+        {
+          "compare": "83fa00",
+          "branch": "7458",
+          "bypass_target": 95,
+          "entered_at": 7
+        },
+        {
+          "compare": "83fa00",
+          "branch": "746a",
+          "bypass_target": 113,
+          "entered_at": 7
+        }
+      ],
+      "hardware": {
+        "executions": 48,
+        "bypassed": 12,
+        "entered": 36,
+        "zero_length": 4,
+        "high_word_bypass": 8,
+        "entered_packed_loop": 12
+      }
+    },
+    {
+      "mode": "overwritten",
+      "header": 2,
+      "condition": 4,
+      "double_on_taken": true,
+      "consumed_outputs": [
+        [
+          "ZMM1"
+        ],
+        [
+          "ZMM1"
+        ],
+        [
+          "ZMM1"
+        ]
+      ],
+      "source": {
+        "code": "31c083fa0074584831c04889cb4989d24c89c74839d1e805fcffffe800fcffffe8fbfbffffc5fa100483c5fa590c83c5f828d1c4e271b91483c5ea5cd8c4e269a9d9c5e259e2c5da58e3c5da5ee9c57a2cdd44881c074883c0014c39d075b4c3",
+        "offsets": [
+          0,
+          7,
+          19,
+          95
+        ],
+        "calls": [
+          32,
+          32,
+          32
+        ],
+        "byte_store": 82,
+        "zero_byte_rows": []
+      },
+      "returned": {
+        "code": "31c083fa00746a4831c04889cb4989d24c89c74981fa080000000f866c000000e9700000004839d1e8f3f7ffffe8eef7ffffe8e9f7ffffc5fa100483c5fa590c83c5f828d1c4e271b91483c5ea5cd8c4e269a9d9c5e259e2c5da58e3c5da5ee9c57a2cdd44881c074883c0014c39d075b4c34c89c84939f27509415941585e5f59ebee415941585e5f59eb9951575641504151ebee515756415041515052ba000000004c89d048be080000000000000048f7f64989d05a584c89d64c29c64c69ce0100000041b8000000004889c04881ec20000000c5fe7f14244881ec20000000c5fe7f1c24e815f8ffffc5fe6f1c244881c420000000c5fe6f14244881c4200000004881ec20000000c5fe7f14244881ec20000000c5fe7f1c24e8e0f7ffffc5fe6f1c244881c420000000c5fe6f14244881c4200000004881ec20000000c5fe7f14244881ec20000000c5fe7f1c24e8abf7ffffc5fe6f1c244881c420000000c5fe6f14244881c420000000c5fe6f0483c5fc590c83c5fc28d1c5ec5cd8c4e26da8d9c5e459e2c5dc58e3c5dc5ee9c5fd5bd54181c0080000004881c0080000004139f00f84c7feffffe91effffff",
+        "offsets": [
+          0,
+          7,
+          37,
+          113,
+          114,
+          122,
+          131,
+          140,
+          149,
+          206
+        ],
+        "calls": [
+          32,
+          32,
+          32,
+          256,
+          256,
+          256
+        ],
+        "byte_store": 100,
+        "zero_byte_rows": [
+          [
+            9,
+            30,
+            8
+          ],
+          [
+            9,
+            37,
+            0
+          ]
+        ]
+      },
+      "scalar_helper": "c5fa1005d8ffffffc5fa100dd0ffffffc5f258c9c5f82ec1743cc5fa1005beffffffc5fa1005b6ffffffc5fa1005aeffffffc5fa1005a6ffffffc5fa10059effffffc5fa100596ffffffc5fa10058effffff4839c9c3c5fa100582ffffffc5fa10057affffffc5fa100572ffffffc5fa10056affffffc5fa100562ffffffc5fa10055affffffc5fa100552ffffffc5fa58c04839c9c3",
+      "packed_helper": "c4e27d1805f7feffffc5fe6fc0c4e27d180deafeffffc5fe6fc9c5f458c9c5fcc2c900c4e27d1805d4feffffc5fe6fc0c4e27d1805c7feffffc5fe6fc0c4e27d1805bafeffffc5fe6fc0c4e27d1805adfeffffc5fe6fc0c4e27d1805a0feffffc5fe6fc0c4e27d180593feffffc5fe6fc0c4e27d180586feffffc5fe6fc0c5fc58c0c5ed76d2c5f557dac4e27d18056dfeffffc5fe6fc0c4e27d180560feffffc5fe6fc0c4e27d180553feffffc5fe6fc0c4e27d180546feffffc5fe6fc0c4e27d180539feffffc5fe6fc0c4e27d18052cfeffffc5fe6fc0c4e27d18051ffeffffc5fe6fc0c5f556cbc3",
+      "bits": 32,
+      "input": "count",
+      "compare_register": "EDX",
+      "guard_condition": 4,
+      "profiled_bypasses": 39999,
+      "entry_guards": [
+        {
+          "compare": "83fa00",
+          "branch": "7458",
+          "bypass_target": 95,
+          "entered_at": 7
+        },
+        {
+          "compare": "83fa00",
+          "branch": "746a",
+          "bypass_target": 113,
+          "entered_at": 7
+        }
+      ],
+      "hardware": {
+        "executions": 48,
+        "bypassed": 12,
+        "entered": 36,
+        "zero_length": 4,
+        "high_word_bypass": 8,
+        "entered_packed_loop": 12
+      }
+    },
+    {
+      "mode": "overwritten",
+      "header": 2,
+      "condition": 4,
+      "double_on_taken": true,
+      "consumed_outputs": [
+        [
+          "ZMM1"
+        ],
+        [
+          "ZMM1"
+        ],
+        [
+          "ZMM1"
+        ]
+      ],
+      "source": {
+        "code": "31c083fa007e584831c04889cb4989d24c89c74839d1e805fcffffe800fcffffe8fbfbffffc5fa100483c5fa590c83c5f828d1c4e271b91483c5ea5cd8c4e269a9d9c5e259e2c5da58e3c5da5ee9c57a2cdd44881c074883c0014c39d075b4c3",
+        "offsets": [
+          0,
+          7,
+          19,
+          95
+        ],
+        "calls": [
+          32,
+          32,
+          32
+        ],
+        "byte_store": 82,
+        "zero_byte_rows": []
+      },
+      "returned": {
+        "code": "31c083fa007e6a4831c04889cb4989d24c89c74981fa080000000f866c000000e9700000004839d1e8f3f7ffffe8eef7ffffe8e9f7ffffc5fa100483c5fa590c83c5f828d1c4e271b91483c5ea5cd8c4e269a9d9c5e259e2c5da58e3c5da5ee9c57a2cdd44881c074883c0014c39d075b4c34c89c84939f27509415941585e5f59ebee415941585e5f59eb9951575641504151ebee515756415041515052ba000000004c89d048be080000000000000048f7f64989d05a584c89d64c29c64c69ce0100000041b8000000004889c04881ec20000000c5fe7f14244881ec20000000c5fe7f1c24e815f8ffffc5fe6f1c244881c420000000c5fe6f14244881c4200000004881ec20000000c5fe7f14244881ec20000000c5fe7f1c24e8e0f7ffffc5fe6f1c244881c420000000c5fe6f14244881c4200000004881ec20000000c5fe7f14244881ec20000000c5fe7f1c24e8abf7ffffc5fe6f1c244881c420000000c5fe6f14244881c420000000c5fe6f0483c5fc590c83c5fc28d1c5ec5cd8c4e26da8d9c5e459e2c5dc58e3c5dc5ee9c5fd5bd54181c0080000004881c0080000004139f00f84c7feffffe91effffff",
+        "offsets": [
+          0,
+          7,
+          37,
+          113,
+          114,
+          122,
+          131,
+          140,
+          149,
+          206
+        ],
+        "calls": [
+          32,
+          32,
+          32,
+          256,
+          256,
+          256
+        ],
+        "byte_store": 100,
+        "zero_byte_rows": [
+          [
+            9,
+            30,
+            8
+          ],
+          [
+            9,
+            37,
+            0
+          ]
+        ]
+      },
+      "scalar_helper": "c5fa1005d8ffffffc5fa100dd0ffffffc5f258c9c5f82ec1743cc5fa1005beffffffc5fa1005b6ffffffc5fa1005aeffffffc5fa1005a6ffffffc5fa10059effffffc5fa100596ffffffc5fa10058effffff4839c9c3c5fa100582ffffffc5fa10057affffffc5fa100572ffffffc5fa10056affffffc5fa100562ffffffc5fa10055affffffc5fa100552ffffffc5fa58c04839c9c3",
+      "packed_helper": "c4e27d1805f7feffffc5fe6fc0c4e27d180deafeffffc5fe6fc9c5f458c9c5fcc2c900c4e27d1805d4feffffc5fe6fc0c4e27d1805c7feffffc5fe6fc0c4e27d1805bafeffffc5fe6fc0c4e27d1805adfeffffc5fe6fc0c4e27d1805a0feffffc5fe6fc0c4e27d180593feffffc5fe6fc0c4e27d180586feffffc5fe6fc0c5fc58c0c5ed76d2c5f557dac4e27d18056dfeffffc5fe6fc0c4e27d180560feffffc5fe6fc0c4e27d180553feffffc5fe6fc0c4e27d180546feffffc5fe6fc0c4e27d180539feffffc5fe6fc0c4e27d18052cfeffffc5fe6fc0c4e27d18051ffeffffc5fe6fc0c5f556cbc3",
+      "bits": 32,
+      "input": "count",
+      "compare_register": "EDX",
+      "guard_condition": 14,
+      "profiled_bypasses": 4000,
+      "entry_guards": [
+        {
+          "compare": "83fa00",
+          "branch": "7e58",
+          "bypass_target": 95,
+          "entered_at": 7
+        },
+        {
+          "compare": "83fa00",
+          "branch": "7e6a",
+          "bypass_target": 113,
+          "entered_at": 7
+        }
+      ],
+      "hardware": {
+        "executions": 60,
+        "bypassed": 24,
+        "entered": 36,
+        "zero_length": 4,
+        "high_word_bypass": 12,
+        "entered_packed_loop": 12
+      }
+    },
+    {
+      "mode": "overwritten",
+      "header": 2,
+      "condition": 4,
+      "double_on_taken": true,
+      "consumed_outputs": [
+        [
+          "ZMM1"
+        ],
+        [
+          "ZMM1"
+        ],
+        [
+          "ZMM1"
+        ]
+      ],
+      "source": {
+        "code": "31c083fa007e584831c04889cb4989d24c89c74839d1e805fcffffe800fcffffe8fbfbffffc5fa100483c5fa590c83c5f828d1c4e271b91483c5ea5cd8c4e269a9d9c5e259e2c5da58e3c5da5ee9c57a2cdd44881c074883c0014c39d075b4c3",
+        "offsets": [
+          0,
+          7,
+          19,
+          95
+        ],
+        "calls": [
+          32,
+          32,
+          32
+        ],
+        "byte_store": 82,
+        "zero_byte_rows": []
+      },
+      "returned": {
+        "code": "31c083fa007e6a4831c04889cb4989d24c89c74981fa080000000f866c000000e9700000004839d1e8f3f7ffffe8eef7ffffe8e9f7ffffc5fa100483c5fa590c83c5f828d1c4e271b91483c5ea5cd8c4e269a9d9c5e259e2c5da58e3c5da5ee9c57a2cdd44881c074883c0014c39d075b4c34c89c84939f27509415941585e5f59ebee415941585e5f59eb9951575641504151ebee515756415041515052ba000000004c89d048be080000000000000048f7f64989d05a584c89d64c29c64c69ce0100000041b8000000004889c04881ec20000000c5fe7f14244881ec20000000c5fe7f1c24e815f8ffffc5fe6f1c244881c420000000c5fe6f14244881c4200000004881ec20000000c5fe7f14244881ec20000000c5fe7f1c24e8e0f7ffffc5fe6f1c244881c420000000c5fe6f14244881c4200000004881ec20000000c5fe7f14244881ec20000000c5fe7f1c24e8abf7ffffc5fe6f1c244881c420000000c5fe6f14244881c420000000c5fe6f0483c5fc590c83c5fc28d1c5ec5cd8c4e26da8d9c5e459e2c5dc58e3c5dc5ee9c5fd5bd54181c0080000004881c0080000004139f00f84c7feffffe91effffff",
+        "offsets": [
+          0,
+          7,
+          37,
+          113,
+          114,
+          122,
+          131,
+          140,
+          149,
+          206
+        ],
+        "calls": [
+          32,
+          32,
+          32,
+          256,
+          256,
+          256
+        ],
+        "byte_store": 100,
+        "zero_byte_rows": [
+          [
+            9,
+            30,
+            8
+          ],
+          [
+            9,
+            37,
+            0
+          ]
+        ]
+      },
+      "scalar_helper": "c5fa1005d8ffffffc5fa100dd0ffffffc5f258c9c5f82ec1743cc5fa1005beffffffc5fa1005b6ffffffc5fa1005aeffffffc5fa1005a6ffffffc5fa10059effffffc5fa100596ffffffc5fa10058effffff4839c9c3c5fa100582ffffffc5fa10057affffffc5fa100572ffffffc5fa10056affffffc5fa100562ffffffc5fa10055affffffc5fa100552ffffffc5fa58c04839c9c3",
+      "packed_helper": "c4e27d1805f7feffffc5fe6fc0c4e27d180deafeffffc5fe6fc9c5f458c9c5fcc2c900c4e27d1805d4feffffc5fe6fc0c4e27d1805c7feffffc5fe6fc0c4e27d1805bafeffffc5fe6fc0c4e27d1805adfeffffc5fe6fc0c4e27d1805a0feffffc5fe6fc0c4e27d180593feffffc5fe6fc0c4e27d180586feffffc5fe6fc0c5fc58c0c5ed76d2c5f557dac4e27d18056dfeffffc5fe6fc0c4e27d180560feffffc5fe6fc0c4e27d180553feffffc5fe6fc0c4e27d180546feffffc5fe6fc0c4e27d180539feffffc5fe6fc0c4e27d18052cfeffffc5fe6fc0c4e27d18051ffeffffc5fe6fc0c5f556cbc3",
+      "bits": 32,
+      "input": "count",
+      "compare_register": "EDX",
+      "guard_condition": 14,
+      "profiled_bypasses": 39999,
+      "entry_guards": [
+        {
+          "compare": "83fa00",
+          "branch": "7e58",
+          "bypass_target": 95,
+          "entered_at": 7
+        },
+        {
+          "compare": "83fa00",
+          "branch": "7e6a",
+          "bypass_target": 113,
+          "entered_at": 7
+        }
+      ],
+      "hardware": {
+        "executions": 60,
+        "bypassed": 24,
+        "entered": 36,
+        "zero_length": 4,
+        "high_word_bypass": 12,
+        "entered_packed_loop": 12
+      }
+    },
+    {
+      "mode": "overwritten",
+      "header": 2,
+      "condition": 4,
+      "double_on_taken": true,
+      "consumed_outputs": [
+        [
+          "ZMM1"
+        ],
+        [
+          "ZMM1"
+        ],
+        [
+          "ZMM1"
+        ]
+      ],
+      "source": {
+        "code": "31c04883fa0074584831c04889cb4989d24c89c74839d1e804fcffffe8fffbffffe8fafbffffc5fa100483c5fa590c83c5f828d1c4e271b91483c5ea5cd8c4e269a9d9c5e259e2c5da58e3c5da5ee9c57a2cdd44881c074883c0014c39d075b4c3",
+        "offsets": [
+          0,
+          8,
+          20,
+          96
+        ],
+        "calls": [
+          32,
+          32,
+          32
+        ],
+        "byte_store": 83,
+        "zero_byte_rows": []
+      },
+      "returned": {
+        "code": "31c04883fa00746a4831c04889cb4989d24c89c74981fa080000000f866c000000e9700000004839d1e8f2f7ffffe8edf7ffffe8e8f7ffffc5fa100483c5fa590c83c5f828d1c4e271b91483c5ea5cd8c4e269a9d9c5e259e2c5da58e3c5da5ee9c57a2cdd44881c074883c0014c39d075b4c34c89c84939f27509415941585e5f59ebee415941585e5f59eb9951575641504151ebee515756415041515052ba000000004c89d048be080000000000000048f7f64989d05a584c89d64c29c64c69ce0100000041b8000000004889c04881ec20000000c5fe7f14244881ec20000000c5fe7f1c24e814f8ffffc5fe6f1c244881c420000000c5fe6f14244881c4200000004881ec20000000c5fe7f14244881ec20000000c5fe7f1c24e8dff7ffffc5fe6f1c244881c420000000c5fe6f14244881c4200000004881ec20000000c5fe7f14244881ec20000000c5fe7f1c24e8aaf7ffffc5fe6f1c244881c420000000c5fe6f14244881c420000000c5fe6f0483c5fc590c83c5fc28d1c5ec5cd8c4e26da8d9c5e459e2c5dc58e3c5dc5ee9c5fd5bd54181c0080000004881c0080000004139f00f84c7feffffe91effffff",
+        "offsets": [
+          0,
+          8,
+          38,
+          114,
+          115,
+          123,
+          132,
+          141,
+          150,
+          207
+        ],
+        "calls": [
+          32,
+          32,
+          32,
+          256,
+          256,
+          256
+        ],
+        "byte_store": 101,
+        "zero_byte_rows": [
+          [
+            9,
+            30,
+            8
+          ],
+          [
+            9,
+            37,
+            0
+          ]
+        ]
+      },
+      "scalar_helper": "c5fa1005d8ffffffc5fa100dd0ffffffc5f258c9c5f82ec1743cc5fa1005beffffffc5fa1005b6ffffffc5fa1005aeffffffc5fa1005a6ffffffc5fa10059effffffc5fa100596ffffffc5fa10058effffff4839c9c3c5fa100582ffffffc5fa10057affffffc5fa100572ffffffc5fa10056affffffc5fa100562ffffffc5fa10055affffffc5fa100552ffffffc5fa58c04839c9c3",
+      "packed_helper": "c4e27d1805f7feffffc5fe6fc0c4e27d180deafeffffc5fe6fc9c5f458c9c5fcc2c900c4e27d1805d4feffffc5fe6fc0c4e27d1805c7feffffc5fe6fc0c4e27d1805bafeffffc5fe6fc0c4e27d1805adfeffffc5fe6fc0c4e27d1805a0feffffc5fe6fc0c4e27d180593feffffc5fe6fc0c4e27d180586feffffc5fe6fc0c5fc58c0c5ed76d2c5f557dac4e27d18056dfeffffc5fe6fc0c4e27d180560feffffc5fe6fc0c4e27d180553feffffc5fe6fc0c4e27d180546feffffc5fe6fc0c4e27d180539feffffc5fe6fc0c4e27d18052cfeffffc5fe6fc0c4e27d18051ffeffffc5fe6fc0c5f556cbc3",
+      "bits": 64,
+      "input": "count",
+      "compare_register": "RDX",
+      "guard_condition": 4,
+      "profiled_bypasses": 4000,
+      "entry_guards": [
+        {
+          "compare": "4883fa00",
+          "branch": "7458",
+          "bypass_target": 96,
+          "entered_at": 8
+        },
+        {
+          "compare": "4883fa00",
+          "branch": "746a",
+          "bypass_target": 114,
+          "entered_at": 8
+        }
+      ],
+      "hardware": {
+        "executions": 40,
+        "bypassed": 4,
+        "entered": 36,
+        "zero_length": 4,
+        "high_word_bypass": 0,
+        "entered_packed_loop": 12
+      }
+    },
+    {
+      "mode": "overwritten",
+      "header": 2,
+      "condition": 4,
+      "double_on_taken": true,
+      "consumed_outputs": [
+        [
+          "ZMM1"
+        ],
+        [
+          "ZMM1"
+        ],
+        [
+          "ZMM1"
+        ]
+      ],
+      "source": {
+        "code": "31c04883fa0074584831c04889cb4989d24c89c74839d1e804fcffffe8fffbffffe8fafbffffc5fa100483c5fa590c83c5f828d1c4e271b91483c5ea5cd8c4e269a9d9c5e259e2c5da58e3c5da5ee9c57a2cdd44881c074883c0014c39d075b4c3",
+        "offsets": [
+          0,
+          8,
+          20,
+          96
+        ],
+        "calls": [
+          32,
+          32,
+          32
+        ],
+        "byte_store": 83,
+        "zero_byte_rows": []
+      },
+      "returned": {
+        "code": "31c04883fa00746a4831c04889cb4989d24c89c74981fa080000000f866c000000e9700000004839d1e8f2f7ffffe8edf7ffffe8e8f7ffffc5fa100483c5fa590c83c5f828d1c4e271b91483c5ea5cd8c4e269a9d9c5e259e2c5da58e3c5da5ee9c57a2cdd44881c074883c0014c39d075b4c34c89c84939f27509415941585e5f59ebee415941585e5f59eb9951575641504151ebee515756415041515052ba000000004c89d048be080000000000000048f7f64989d05a584c89d64c29c64c69ce0100000041b8000000004889c04881ec20000000c5fe7f14244881ec20000000c5fe7f1c24e814f8ffffc5fe6f1c244881c420000000c5fe6f14244881c4200000004881ec20000000c5fe7f14244881ec20000000c5fe7f1c24e8dff7ffffc5fe6f1c244881c420000000c5fe6f14244881c4200000004881ec20000000c5fe7f14244881ec20000000c5fe7f1c24e8aaf7ffffc5fe6f1c244881c420000000c5fe6f14244881c420000000c5fe6f0483c5fc590c83c5fc28d1c5ec5cd8c4e26da8d9c5e459e2c5dc58e3c5dc5ee9c5fd5bd54181c0080000004881c0080000004139f00f84c7feffffe91effffff",
+        "offsets": [
+          0,
+          8,
+          38,
+          114,
+          115,
+          123,
+          132,
+          141,
+          150,
+          207
+        ],
+        "calls": [
+          32,
+          32,
+          32,
+          256,
+          256,
+          256
+        ],
+        "byte_store": 101,
+        "zero_byte_rows": [
+          [
+            9,
+            30,
+            8
+          ],
+          [
+            9,
+            37,
+            0
+          ]
+        ]
+      },
+      "scalar_helper": "c5fa1005d8ffffffc5fa100dd0ffffffc5f258c9c5f82ec1743cc5fa1005beffffffc5fa1005b6ffffffc5fa1005aeffffffc5fa1005a6ffffffc5fa10059effffffc5fa100596ffffffc5fa10058effffff4839c9c3c5fa100582ffffffc5fa10057affffffc5fa100572ffffffc5fa10056affffffc5fa100562ffffffc5fa10055affffffc5fa100552ffffffc5fa58c04839c9c3",
+      "packed_helper": "c4e27d1805f7feffffc5fe6fc0c4e27d180deafeffffc5fe6fc9c5f458c9c5fcc2c900c4e27d1805d4feffffc5fe6fc0c4e27d1805c7feffffc5fe6fc0c4e27d1805bafeffffc5fe6fc0c4e27d1805adfeffffc5fe6fc0c4e27d1805a0feffffc5fe6fc0c4e27d180593feffffc5fe6fc0c4e27d180586feffffc5fe6fc0c5fc58c0c5ed76d2c5f557dac4e27d18056dfeffffc5fe6fc0c4e27d180560feffffc5fe6fc0c4e27d180553feffffc5fe6fc0c4e27d180546feffffc5fe6fc0c4e27d180539feffffc5fe6fc0c4e27d18052cfeffffc5fe6fc0c4e27d18051ffeffffc5fe6fc0c5f556cbc3",
+      "bits": 64,
+      "input": "count",
+      "compare_register": "RDX",
+      "guard_condition": 4,
+      "profiled_bypasses": 39999,
+      "entry_guards": [
+        {
+          "compare": "4883fa00",
+          "branch": "7458",
+          "bypass_target": 96,
+          "entered_at": 8
+        },
+        {
+          "compare": "4883fa00",
+          "branch": "746a",
+          "bypass_target": 114,
+          "entered_at": 8
+        }
+      ],
+      "hardware": {
+        "executions": 40,
+        "bypassed": 4,
+        "entered": 36,
+        "zero_length": 4,
+        "high_word_bypass": 0,
+        "entered_packed_loop": 12
+      }
+    },
+    {
+      "mode": "overwritten",
+      "header": 2,
+      "condition": 4,
+      "double_on_taken": true,
+      "consumed_outputs": [
+        [
+          "ZMM1"
+        ],
+        [
+          "ZMM1"
+        ],
+        [
+          "ZMM1"
+        ]
+      ],
+      "source": {
+        "code": "31c04883fa007e584831c04889cb4989d24c89c74839d1e804fcffffe8fffbffffe8fafbffffc5fa100483c5fa590c83c5f828d1c4e271b91483c5ea5cd8c4e269a9d9c5e259e2c5da58e3c5da5ee9c57a2cdd44881c074883c0014c39d075b4c3",
+        "offsets": [
+          0,
+          8,
+          20,
+          96
+        ],
+        "calls": [
+          32,
+          32,
+          32
+        ],
+        "byte_store": 83,
+        "zero_byte_rows": []
+      },
+      "returned": {
+        "code": "31c04883fa007e6a4831c04889cb4989d24c89c74981fa080000000f866c000000e9700000004839d1e8f2f7ffffe8edf7ffffe8e8f7ffffc5fa100483c5fa590c83c5f828d1c4e271b91483c5ea5cd8c4e269a9d9c5e259e2c5da58e3c5da5ee9c57a2cdd44881c074883c0014c39d075b4c34c89c84939f27509415941585e5f59ebee415941585e5f59eb9951575641504151ebee515756415041515052ba000000004c89d048be080000000000000048f7f64989d05a584c89d64c29c64c69ce0100000041b8000000004889c04881ec20000000c5fe7f14244881ec20000000c5fe7f1c24e814f8ffffc5fe6f1c244881c420000000c5fe6f14244881c4200000004881ec20000000c5fe7f14244881ec20000000c5fe7f1c24e8dff7ffffc5fe6f1c244881c420000000c5fe6f14244881c4200000004881ec20000000c5fe7f14244881ec20000000c5fe7f1c24e8aaf7ffffc5fe6f1c244881c420000000c5fe6f14244881c420000000c5fe6f0483c5fc590c83c5fc28d1c5ec5cd8c4e26da8d9c5e459e2c5dc58e3c5dc5ee9c5fd5bd54181c0080000004881c0080000004139f00f84c7feffffe91effffff",
+        "offsets": [
+          0,
+          8,
+          38,
+          114,
+          115,
+          123,
+          132,
+          141,
+          150,
+          207
+        ],
+        "calls": [
+          32,
+          32,
+          32,
+          256,
+          256,
+          256
+        ],
+        "byte_store": 101,
+        "zero_byte_rows": [
+          [
+            9,
+            30,
+            8
+          ],
+          [
+            9,
+            37,
+            0
+          ]
+        ]
+      },
+      "scalar_helper": "c5fa1005d8ffffffc5fa100dd0ffffffc5f258c9c5f82ec1743cc5fa1005beffffffc5fa1005b6ffffffc5fa1005aeffffffc5fa1005a6ffffffc5fa10059effffffc5fa100596ffffffc5fa10058effffff4839c9c3c5fa100582ffffffc5fa10057affffffc5fa100572ffffffc5fa10056affffffc5fa100562ffffffc5fa10055affffffc5fa100552ffffffc5fa58c04839c9c3",
+      "packed_helper": "c4e27d1805f7feffffc5fe6fc0c4e27d180deafeffffc5fe6fc9c5f458c9c5fcc2c900c4e27d1805d4feffffc5fe6fc0c4e27d1805c7feffffc5fe6fc0c4e27d1805bafeffffc5fe6fc0c4e27d1805adfeffffc5fe6fc0c4e27d1805a0feffffc5fe6fc0c4e27d180593feffffc5fe6fc0c4e27d180586feffffc5fe6fc0c5fc58c0c5ed76d2c5f557dac4e27d18056dfeffffc5fe6fc0c4e27d180560feffffc5fe6fc0c4e27d180553feffffc5fe6fc0c4e27d180546feffffc5fe6fc0c4e27d180539feffffc5fe6fc0c4e27d18052cfeffffc5fe6fc0c4e27d18051ffeffffc5fe6fc0c5f556cbc3",
+      "bits": 64,
+      "input": "count",
+      "compare_register": "RDX",
+      "guard_condition": 14,
+      "profiled_bypasses": 4000,
+      "entry_guards": [
+        {
+          "compare": "4883fa00",
+          "branch": "7e58",
+          "bypass_target": 96,
+          "entered_at": 8
+        },
+        {
+          "compare": "4883fa00",
+          "branch": "7e6a",
+          "bypass_target": 114,
+          "entered_at": 8
+        }
+      ],
+      "hardware": {
+        "executions": 48,
+        "bypassed": 12,
+        "entered": 36,
+        "zero_length": 4,
+        "high_word_bypass": 8,
+        "entered_packed_loop": 12
+      }
+    },
+    {
+      "mode": "overwritten",
+      "header": 2,
+      "condition": 4,
+      "double_on_taken": true,
+      "consumed_outputs": [
+        [
+          "ZMM1"
+        ],
+        [
+          "ZMM1"
+        ],
+        [
+          "ZMM1"
+        ]
+      ],
+      "source": {
+        "code": "31c04883fa007e584831c04889cb4989d24c89c74839d1e804fcffffe8fffbffffe8fafbffffc5fa100483c5fa590c83c5f828d1c4e271b91483c5ea5cd8c4e269a9d9c5e259e2c5da58e3c5da5ee9c57a2cdd44881c074883c0014c39d075b4c3",
+        "offsets": [
+          0,
+          8,
+          20,
+          96
+        ],
+        "calls": [
+          32,
+          32,
+          32
+        ],
+        "byte_store": 83,
+        "zero_byte_rows": []
+      },
+      "returned": {
+        "code": "31c04883fa007e6a4831c04889cb4989d24c89c74981fa080000000f866c000000e9700000004839d1e8f2f7ffffe8edf7ffffe8e8f7ffffc5fa100483c5fa590c83c5f828d1c4e271b91483c5ea5cd8c4e269a9d9c5e259e2c5da58e3c5da5ee9c57a2cdd44881c074883c0014c39d075b4c34c89c84939f27509415941585e5f59ebee415941585e5f59eb9951575641504151ebee515756415041515052ba000000004c89d048be080000000000000048f7f64989d05a584c89d64c29c64c69ce0100000041b8000000004889c04881ec20000000c5fe7f14244881ec20000000c5fe7f1c24e814f8ffffc5fe6f1c244881c420000000c5fe6f14244881c4200000004881ec20000000c5fe7f14244881ec20000000c5fe7f1c24e8dff7ffffc5fe6f1c244881c420000000c5fe6f14244881c4200000004881ec20000000c5fe7f14244881ec20000000c5fe7f1c24e8aaf7ffffc5fe6f1c244881c420000000c5fe6f14244881c420000000c5fe6f0483c5fc590c83c5fc28d1c5ec5cd8c4e26da8d9c5e459e2c5dc58e3c5dc5ee9c5fd5bd54181c0080000004881c0080000004139f00f84c7feffffe91effffff",
+        "offsets": [
+          0,
+          8,
+          38,
+          114,
+          115,
+          123,
+          132,
+          141,
+          150,
+          207
+        ],
+        "calls": [
+          32,
+          32,
+          32,
+          256,
+          256,
+          256
+        ],
+        "byte_store": 101,
+        "zero_byte_rows": [
+          [
+            9,
+            30,
+            8
+          ],
+          [
+            9,
+            37,
+            0
+          ]
+        ]
+      },
+      "scalar_helper": "c5fa1005d8ffffffc5fa100dd0ffffffc5f258c9c5f82ec1743cc5fa1005beffffffc5fa1005b6ffffffc5fa1005aeffffffc5fa1005a6ffffffc5fa10059effffffc5fa100596ffffffc5fa10058effffff4839c9c3c5fa100582ffffffc5fa10057affffffc5fa100572ffffffc5fa10056affffffc5fa100562ffffffc5fa10055affffffc5fa100552ffffffc5fa58c04839c9c3",
+      "packed_helper": "c4e27d1805f7feffffc5fe6fc0c4e27d180deafeffffc5fe6fc9c5f458c9c5fcc2c900c4e27d1805d4feffffc5fe6fc0c4e27d1805c7feffffc5fe6fc0c4e27d1805bafeffffc5fe6fc0c4e27d1805adfeffffc5fe6fc0c4e27d1805a0feffffc5fe6fc0c4e27d180593feffffc5fe6fc0c4e27d180586feffffc5fe6fc0c5fc58c0c5ed76d2c5f557dac4e27d18056dfeffffc5fe6fc0c4e27d180560feffffc5fe6fc0c4e27d180553feffffc5fe6fc0c4e27d180546feffffc5fe6fc0c4e27d180539feffffc5fe6fc0c4e27d18052cfeffffc5fe6fc0c4e27d18051ffeffffc5fe6fc0c5f556cbc3",
+      "bits": 64,
+      "input": "count",
+      "compare_register": "RDX",
+      "guard_condition": 14,
+      "profiled_bypasses": 39999,
+      "entry_guards": [
+        {
+          "compare": "4883fa00",
+          "branch": "7e58",
+          "bypass_target": 96,
+          "entered_at": 8
+        },
+        {
+          "compare": "4883fa00",
+          "branch": "7e6a",
+          "bypass_target": 114,
+          "entered_at": 8
+        }
+      ],
+      "hardware": {
+        "executions": 48,
+        "bypassed": 12,
+        "entered": 36,
+        "zero_length": 4,
+        "high_word_bypass": 8,
+        "entered_packed_loop": 12
+      }
+    },
+    {
+      "mode": "overwritten",
+      "header": 2,
+      "condition": 4,
+      "double_on_taken": true,
+      "consumed_outputs": [
+        [
+          "ZMM1"
+        ],
+        [
+          "ZMM1"
+        ],
+        [
+          "ZMM1"
+        ]
+      ],
+      "source": {
+        "code": "31c04183f90074584831c04889cb4989d24c89c74839d1e804fcffffe8fffbffffe8fafbffffc5fa100483c5fa590c83c5f828d1c4e271b91483c5ea5cd8c4e269a9d9c5e259e2c5da58e3c5da5ee9c57a2cdd44881c074883c0014c39d075b4c3",
+        "offsets": [
+          0,
+          8,
+          20,
+          96
+        ],
+        "calls": [
+          32,
+          32,
+          32
+        ],
+        "byte_store": 83,
+        "zero_byte_rows": []
+      },
+      "returned": {
+        "code": "31c04183f900746a4831c04889cb4989d24c89c74981fa080000000f866c000000e9700000004839d1e8f2f7ffffe8edf7ffffe8e8f7ffffc5fa100483c5fa590c83c5f828d1c4e271b91483c5ea5cd8c4e269a9d9c5e259e2c5da58e3c5da5ee9c57a2cdd44881c074883c0014c39d075b4c34c89c84939f27509415941585e5f59ebee415941585e5f59eb9951575641504151ebee515756415041515052ba000000004c89d048be080000000000000048f7f64989d05a584c89d64c29c64c69ce0100000041b8000000004889c04881ec20000000c5fe7f14244881ec20000000c5fe7f1c24e814f8ffffc5fe6f1c244881c420000000c5fe6f14244881c4200000004881ec20000000c5fe7f14244881ec20000000c5fe7f1c24e8dff7ffffc5fe6f1c244881c420000000c5fe6f14244881c4200000004881ec20000000c5fe7f14244881ec20000000c5fe7f1c24e8aaf7ffffc5fe6f1c244881c420000000c5fe6f14244881c420000000c5fe6f0483c5fc590c83c5fc28d1c5ec5cd8c4e26da8d9c5e459e2c5dc58e3c5dc5ee9c5fd5bd54181c0080000004881c0080000004139f00f84c7feffffe91effffff",
+        "offsets": [
+          0,
+          8,
+          38,
+          114,
+          115,
+          123,
+          132,
+          141,
+          150,
+          207
+        ],
+        "calls": [
+          32,
+          32,
+          32,
+          256,
+          256,
+          256
+        ],
+        "byte_store": 101,
+        "zero_byte_rows": [
+          [
+            9,
+            30,
+            8
+          ],
+          [
+            9,
+            37,
+            0
+          ]
+        ]
+      },
+      "scalar_helper": "c5fa1005d8ffffffc5fa100dd0ffffffc5f258c9c5f82ec1743cc5fa1005beffffffc5fa1005b6ffffffc5fa1005aeffffffc5fa1005a6ffffffc5fa10059effffffc5fa100596ffffffc5fa10058effffff4839c9c3c5fa100582ffffffc5fa10057affffffc5fa100572ffffffc5fa10056affffffc5fa100562ffffffc5fa10055affffffc5fa100552ffffffc5fa58c04839c9c3",
+      "packed_helper": "c4e27d1805f7feffffc5fe6fc0c4e27d180deafeffffc5fe6fc9c5f458c9c5fcc2c900c4e27d1805d4feffffc5fe6fc0c4e27d1805c7feffffc5fe6fc0c4e27d1805bafeffffc5fe6fc0c4e27d1805adfeffffc5fe6fc0c4e27d1805a0feffffc5fe6fc0c4e27d180593feffffc5fe6fc0c4e27d180586feffffc5fe6fc0c5fc58c0c5ed76d2c5f557dac4e27d18056dfeffffc5fe6fc0c4e27d180560feffffc5fe6fc0c4e27d180553feffffc5fe6fc0c4e27d180546feffffc5fe6fc0c4e27d180539feffffc5fe6fc0c4e27d18052cfeffffc5fe6fc0c4e27d18051ffeffffc5fe6fc0c5f556cbc3",
+      "bits": 32,
+      "input": "fourth_argument",
+      "compare_register": "R9D",
+      "guard_condition": 4,
+      "profiled_bypasses": 4000,
+      "entry_guards": [
+        {
+          "compare": "4183f900",
+          "branch": "7458",
+          "bypass_target": 96,
+          "entered_at": 8
+        },
+        {
+          "compare": "4183f900",
+          "branch": "746a",
+          "bypass_target": 114,
+          "entered_at": 8
+        }
+      ],
+      "hardware": {
+        "executions": 264,
+        "bypassed": 120,
+        "entered": 144,
+        "zero_length": 12,
+        "high_word_bypass": 80,
+        "entered_packed_loop": 48
+      }
+    },
+    {
+      "mode": "overwritten",
+      "header": 2,
+      "condition": 4,
+      "double_on_taken": true,
+      "consumed_outputs": [
+        [
+          "ZMM1"
+        ],
+        [
+          "ZMM1"
+        ],
+        [
+          "ZMM1"
+        ]
+      ],
+      "source": {
+        "code": "31c04183f90074584831c04889cb4989d24c89c74839d1e804fcffffe8fffbffffe8fafbffffc5fa100483c5fa590c83c5f828d1c4e271b91483c5ea5cd8c4e269a9d9c5e259e2c5da58e3c5da5ee9c57a2cdd44881c074883c0014c39d075b4c3",
+        "offsets": [
+          0,
+          8,
+          20,
+          96
+        ],
+        "calls": [
+          32,
+          32,
+          32
+        ],
+        "byte_store": 83,
+        "zero_byte_rows": []
+      },
+      "returned": {
+        "code": "31c04183f900746a4831c04889cb4989d24c89c74981fa080000000f866c000000e9700000004839d1e8f2f7ffffe8edf7ffffe8e8f7ffffc5fa100483c5fa590c83c5f828d1c4e271b91483c5ea5cd8c4e269a9d9c5e259e2c5da58e3c5da5ee9c57a2cdd44881c074883c0014c39d075b4c34c89c84939f27509415941585e5f59ebee415941585e5f59eb9951575641504151ebee515756415041515052ba000000004c89d048be080000000000000048f7f64989d05a584c89d64c29c64c69ce0100000041b8000000004889c04881ec20000000c5fe7f14244881ec20000000c5fe7f1c24e814f8ffffc5fe6f1c244881c420000000c5fe6f14244881c4200000004881ec20000000c5fe7f14244881ec20000000c5fe7f1c24e8dff7ffffc5fe6f1c244881c420000000c5fe6f14244881c4200000004881ec20000000c5fe7f14244881ec20000000c5fe7f1c24e8aaf7ffffc5fe6f1c244881c420000000c5fe6f14244881c420000000c5fe6f0483c5fc590c83c5fc28d1c5ec5cd8c4e26da8d9c5e459e2c5dc58e3c5dc5ee9c5fd5bd54181c0080000004881c0080000004139f00f84c7feffffe91effffff",
+        "offsets": [
+          0,
+          8,
+          38,
+          114,
+          115,
+          123,
+          132,
+          141,
+          150,
+          207
+        ],
+        "calls": [
+          32,
+          32,
+          32,
+          256,
+          256,
+          256
+        ],
+        "byte_store": 101,
+        "zero_byte_rows": [
+          [
+            9,
+            30,
+            8
+          ],
+          [
+            9,
+            37,
+            0
+          ]
+        ]
+      },
+      "scalar_helper": "c5fa1005d8ffffffc5fa100dd0ffffffc5f258c9c5f82ec1743cc5fa1005beffffffc5fa1005b6ffffffc5fa1005aeffffffc5fa1005a6ffffffc5fa10059effffffc5fa100596ffffffc5fa10058effffff4839c9c3c5fa100582ffffffc5fa10057affffffc5fa100572ffffffc5fa10056affffffc5fa100562ffffffc5fa10055affffffc5fa100552ffffffc5fa58c04839c9c3",
+      "packed_helper": "c4e27d1805f7feffffc5fe6fc0c4e27d180deafeffffc5fe6fc9c5f458c9c5fcc2c900c4e27d1805d4feffffc5fe6fc0c4e27d1805c7feffffc5fe6fc0c4e27d1805bafeffffc5fe6fc0c4e27d1805adfeffffc5fe6fc0c4e27d1805a0feffffc5fe6fc0c4e27d180593feffffc5fe6fc0c4e27d180586feffffc5fe6fc0c5fc58c0c5ed76d2c5f557dac4e27d18056dfeffffc5fe6fc0c4e27d180560feffffc5fe6fc0c4e27d180553feffffc5fe6fc0c4e27d180546feffffc5fe6fc0c4e27d180539feffffc5fe6fc0c4e27d18052cfeffffc5fe6fc0c4e27d18051ffeffffc5fe6fc0c5f556cbc3",
+      "bits": 32,
+      "input": "fourth_argument",
+      "compare_register": "R9D",
+      "guard_condition": 4,
+      "profiled_bypasses": 39999,
+      "entry_guards": [
+        {
+          "compare": "4183f900",
+          "branch": "7458",
+          "bypass_target": 96,
+          "entered_at": 8
+        },
+        {
+          "compare": "4183f900",
+          "branch": "746a",
+          "bypass_target": 114,
+          "entered_at": 8
+        }
+      ],
+      "hardware": {
+        "executions": 264,
+        "bypassed": 120,
+        "entered": 144,
+        "zero_length": 12,
+        "high_word_bypass": 80,
+        "entered_packed_loop": 48
+      }
+    },
+    {
+      "mode": "overwritten",
+      "header": 2,
+      "condition": 4,
+      "double_on_taken": true,
+      "consumed_outputs": [
+        [
+          "ZMM1"
+        ],
+        [
+          "ZMM1"
+        ],
+        [
+          "ZMM1"
+        ]
+      ],
+      "source": {
+        "code": "31c04183f9007e584831c04889cb4989d24c89c74839d1e804fcffffe8fffbffffe8fafbffffc5fa100483c5fa590c83c5f828d1c4e271b91483c5ea5cd8c4e269a9d9c5e259e2c5da58e3c5da5ee9c57a2cdd44881c074883c0014c39d075b4c3",
+        "offsets": [
+          0,
+          8,
+          20,
+          96
+        ],
+        "calls": [
+          32,
+          32,
+          32
+        ],
+        "byte_store": 83,
+        "zero_byte_rows": []
+      },
+      "returned": {
+        "code": "31c04183f9007e6a4831c04889cb4989d24c89c74981fa080000000f866c000000e9700000004839d1e8f2f7ffffe8edf7ffffe8e8f7ffffc5fa100483c5fa590c83c5f828d1c4e271b91483c5ea5cd8c4e269a9d9c5e259e2c5da58e3c5da5ee9c57a2cdd44881c074883c0014c39d075b4c34c89c84939f27509415941585e5f59ebee415941585e5f59eb9951575641504151ebee515756415041515052ba000000004c89d048be080000000000000048f7f64989d05a584c89d64c29c64c69ce0100000041b8000000004889c04881ec20000000c5fe7f14244881ec20000000c5fe7f1c24e814f8ffffc5fe6f1c244881c420000000c5fe6f14244881c4200000004881ec20000000c5fe7f14244881ec20000000c5fe7f1c24e8dff7ffffc5fe6f1c244881c420000000c5fe6f14244881c4200000004881ec20000000c5fe7f14244881ec20000000c5fe7f1c24e8aaf7ffffc5fe6f1c244881c420000000c5fe6f14244881c420000000c5fe6f0483c5fc590c83c5fc28d1c5ec5cd8c4e26da8d9c5e459e2c5dc58e3c5dc5ee9c5fd5bd54181c0080000004881c0080000004139f00f84c7feffffe91effffff",
+        "offsets": [
+          0,
+          8,
+          38,
+          114,
+          115,
+          123,
+          132,
+          141,
+          150,
+          207
+        ],
+        "calls": [
+          32,
+          32,
+          32,
+          256,
+          256,
+          256
+        ],
+        "byte_store": 101,
+        "zero_byte_rows": [
+          [
+            9,
+            30,
+            8
+          ],
+          [
+            9,
+            37,
+            0
+          ]
+        ]
+      },
+      "scalar_helper": "c5fa1005d8ffffffc5fa100dd0ffffffc5f258c9c5f82ec1743cc5fa1005beffffffc5fa1005b6ffffffc5fa1005aeffffffc5fa1005a6ffffffc5fa10059effffffc5fa100596ffffffc5fa10058effffff4839c9c3c5fa100582ffffffc5fa10057affffffc5fa100572ffffffc5fa10056affffffc5fa100562ffffffc5fa10055affffffc5fa100552ffffffc5fa58c04839c9c3",
+      "packed_helper": "c4e27d1805f7feffffc5fe6fc0c4e27d180deafeffffc5fe6fc9c5f458c9c5fcc2c900c4e27d1805d4feffffc5fe6fc0c4e27d1805c7feffffc5fe6fc0c4e27d1805bafeffffc5fe6fc0c4e27d1805adfeffffc5fe6fc0c4e27d1805a0feffffc5fe6fc0c4e27d180593feffffc5fe6fc0c4e27d180586feffffc5fe6fc0c5fc58c0c5ed76d2c5f557dac4e27d18056dfeffffc5fe6fc0c4e27d180560feffffc5fe6fc0c4e27d180553feffffc5fe6fc0c4e27d180546feffffc5fe6fc0c4e27d180539feffffc5fe6fc0c4e27d18052cfeffffc5fe6fc0c4e27d18051ffeffffc5fe6fc0c5f556cbc3",
+      "bits": 32,
+      "input": "fourth_argument",
+      "compare_register": "R9D",
+      "guard_condition": 14,
+      "profiled_bypasses": 4000,
+      "entry_guards": [
+        {
+          "compare": "4183f900",
+          "branch": "7e58",
+          "bypass_target": 96,
+          "entered_at": 8
+        },
+        {
+          "compare": "4183f900",
+          "branch": "7e6a",
+          "bypass_target": 114,
+          "entered_at": 8
+        }
+      ],
+      "hardware": {
+        "executions": 276,
+        "bypassed": 240,
+        "entered": 36,
+        "zero_length": 24,
+        "high_word_bypass": 120,
+        "entered_packed_loop": 12
+      }
+    },
+    {
+      "mode": "overwritten",
+      "header": 2,
+      "condition": 4,
+      "double_on_taken": true,
+      "consumed_outputs": [
+        [
+          "ZMM1"
+        ],
+        [
+          "ZMM1"
+        ],
+        [
+          "ZMM1"
+        ]
+      ],
+      "source": {
+        "code": "31c04183f9007e584831c04889cb4989d24c89c74839d1e804fcffffe8fffbffffe8fafbffffc5fa100483c5fa590c83c5f828d1c4e271b91483c5ea5cd8c4e269a9d9c5e259e2c5da58e3c5da5ee9c57a2cdd44881c074883c0014c39d075b4c3",
+        "offsets": [
+          0,
+          8,
+          20,
+          96
+        ],
+        "calls": [
+          32,
+          32,
+          32
+        ],
+        "byte_store": 83,
+        "zero_byte_rows": []
+      },
+      "returned": {
+        "code": "31c04183f9007e6a4831c04889cb4989d24c89c74981fa080000000f866c000000e9700000004839d1e8f2f7ffffe8edf7ffffe8e8f7ffffc5fa100483c5fa590c83c5f828d1c4e271b91483c5ea5cd8c4e269a9d9c5e259e2c5da58e3c5da5ee9c57a2cdd44881c074883c0014c39d075b4c34c89c84939f27509415941585e5f59ebee415941585e5f59eb9951575641504151ebee515756415041515052ba000000004c89d048be080000000000000048f7f64989d05a584c89d64c29c64c69ce0100000041b8000000004889c04881ec20000000c5fe7f14244881ec20000000c5fe7f1c24e814f8ffffc5fe6f1c244881c420000000c5fe6f14244881c4200000004881ec20000000c5fe7f14244881ec20000000c5fe7f1c24e8dff7ffffc5fe6f1c244881c420000000c5fe6f14244881c4200000004881ec20000000c5fe7f14244881ec20000000c5fe7f1c24e8aaf7ffffc5fe6f1c244881c420000000c5fe6f14244881c420000000c5fe6f0483c5fc590c83c5fc28d1c5ec5cd8c4e26da8d9c5e459e2c5dc58e3c5dc5ee9c5fd5bd54181c0080000004881c0080000004139f00f84c7feffffe91effffff",
+        "offsets": [
+          0,
+          8,
+          38,
+          114,
+          115,
+          123,
+          132,
+          141,
+          150,
+          207
+        ],
+        "calls": [
+          32,
+          32,
+          32,
+          256,
+          256,
+          256
+        ],
+        "byte_store": 101,
+        "zero_byte_rows": [
+          [
+            9,
+            30,
+            8
+          ],
+          [
+            9,
+            37,
+            0
+          ]
+        ]
+      },
+      "scalar_helper": "c5fa1005d8ffffffc5fa100dd0ffffffc5f258c9c5f82ec1743cc5fa1005beffffffc5fa1005b6ffffffc5fa1005aeffffffc5fa1005a6ffffffc5fa10059effffffc5fa100596ffffffc5fa10058effffff4839c9c3c5fa100582ffffffc5fa10057affffffc5fa100572ffffffc5fa10056affffffc5fa100562ffffffc5fa10055affffffc5fa100552ffffffc5fa58c04839c9c3",
+      "packed_helper": "c4e27d1805f7feffffc5fe6fc0c4e27d180deafeffffc5fe6fc9c5f458c9c5fcc2c900c4e27d1805d4feffffc5fe6fc0c4e27d1805c7feffffc5fe6fc0c4e27d1805bafeffffc5fe6fc0c4e27d1805adfeffffc5fe6fc0c4e27d1805a0feffffc5fe6fc0c4e27d180593feffffc5fe6fc0c4e27d180586feffffc5fe6fc0c5fc58c0c5ed76d2c5f557dac4e27d18056dfeffffc5fe6fc0c4e27d180560feffffc5fe6fc0c4e27d180553feffffc5fe6fc0c4e27d180546feffffc5fe6fc0c4e27d180539feffffc5fe6fc0c4e27d18052cfeffffc5fe6fc0c4e27d18051ffeffffc5fe6fc0c5f556cbc3",
+      "bits": 32,
+      "input": "fourth_argument",
+      "compare_register": "R9D",
+      "guard_condition": 14,
+      "profiled_bypasses": 39999,
+      "entry_guards": [
+        {
+          "compare": "4183f900",
+          "branch": "7e58",
+          "bypass_target": 96,
+          "entered_at": 8
+        },
+        {
+          "compare": "4183f900",
+          "branch": "7e6a",
+          "bypass_target": 114,
+          "entered_at": 8
+        }
+      ],
+      "hardware": {
+        "executions": 276,
+        "bypassed": 240,
+        "entered": 36,
+        "zero_length": 24,
+        "high_word_bypass": 120,
+        "entered_packed_loop": 12
+      }
+    },
+    {
+      "mode": "overwritten",
+      "header": 2,
+      "condition": 4,
+      "double_on_taken": true,
+      "consumed_outputs": [
+        [
+          "ZMM1"
+        ],
+        [
+          "ZMM1"
+        ],
+        [
+          "ZMM1"
+        ]
+      ],
+      "source": {
+        "code": "31c04983f90074584831c04889cb4989d24c89c74839d1e804fcffffe8fffbffffe8fafbffffc5fa100483c5fa590c83c5f828d1c4e271b91483c5ea5cd8c4e269a9d9c5e259e2c5da58e3c5da5ee9c57a2cdd44881c074883c0014c39d075b4c3",
+        "offsets": [
+          0,
+          8,
+          20,
+          96
+        ],
+        "calls": [
+          32,
+          32,
+          32
+        ],
+        "byte_store": 83,
+        "zero_byte_rows": []
+      },
+      "returned": {
+        "code": "31c04983f900746a4831c04889cb4989d24c89c74981fa080000000f866c000000e9700000004839d1e8f2f7ffffe8edf7ffffe8e8f7ffffc5fa100483c5fa590c83c5f828d1c4e271b91483c5ea5cd8c4e269a9d9c5e259e2c5da58e3c5da5ee9c57a2cdd44881c074883c0014c39d075b4c34c89c84939f27509415941585e5f59ebee415941585e5f59eb9951575641504151ebee515756415041515052ba000000004c89d048be080000000000000048f7f64989d05a584c89d64c29c64c69ce0100000041b8000000004889c04881ec20000000c5fe7f14244881ec20000000c5fe7f1c24e814f8ffffc5fe6f1c244881c420000000c5fe6f14244881c4200000004881ec20000000c5fe7f14244881ec20000000c5fe7f1c24e8dff7ffffc5fe6f1c244881c420000000c5fe6f14244881c4200000004881ec20000000c5fe7f14244881ec20000000c5fe7f1c24e8aaf7ffffc5fe6f1c244881c420000000c5fe6f14244881c420000000c5fe6f0483c5fc590c83c5fc28d1c5ec5cd8c4e26da8d9c5e459e2c5dc58e3c5dc5ee9c5fd5bd54181c0080000004881c0080000004139f00f84c7feffffe91effffff",
+        "offsets": [
+          0,
+          8,
+          38,
+          114,
+          115,
+          123,
+          132,
+          141,
+          150,
+          207
+        ],
+        "calls": [
+          32,
+          32,
+          32,
+          256,
+          256,
+          256
+        ],
+        "byte_store": 101,
+        "zero_byte_rows": [
+          [
+            9,
+            30,
+            8
+          ],
+          [
+            9,
+            37,
+            0
+          ]
+        ]
+      },
+      "scalar_helper": "c5fa1005d8ffffffc5fa100dd0ffffffc5f258c9c5f82ec1743cc5fa1005beffffffc5fa1005b6ffffffc5fa1005aeffffffc5fa1005a6ffffffc5fa10059effffffc5fa100596ffffffc5fa10058effffff4839c9c3c5fa100582ffffffc5fa10057affffffc5fa100572ffffffc5fa10056affffffc5fa100562ffffffc5fa10055affffffc5fa100552ffffffc5fa58c04839c9c3",
+      "packed_helper": "c4e27d1805f7feffffc5fe6fc0c4e27d180deafeffffc5fe6fc9c5f458c9c5fcc2c900c4e27d1805d4feffffc5fe6fc0c4e27d1805c7feffffc5fe6fc0c4e27d1805bafeffffc5fe6fc0c4e27d1805adfeffffc5fe6fc0c4e27d1805a0feffffc5fe6fc0c4e27d180593feffffc5fe6fc0c4e27d180586feffffc5fe6fc0c5fc58c0c5ed76d2c5f557dac4e27d18056dfeffffc5fe6fc0c4e27d180560feffffc5fe6fc0c4e27d180553feffffc5fe6fc0c4e27d180546feffffc5fe6fc0c4e27d180539feffffc5fe6fc0c4e27d18052cfeffffc5fe6fc0c4e27d18051ffeffffc5fe6fc0c5f556cbc3",
+      "bits": 64,
+      "input": "fourth_argument",
+      "compare_register": "R9",
+      "guard_condition": 4,
+      "profiled_bypasses": 4000,
+      "entry_guards": [
+        {
+          "compare": "4983f900",
+          "branch": "7458",
+          "bypass_target": 96,
+          "entered_at": 8
+        },
+        {
+          "compare": "4983f900",
+          "branch": "746a",
+          "bypass_target": 114,
+          "entered_at": 8
+        }
+      ],
+      "hardware": {
+        "executions": 256,
+        "bypassed": 40,
+        "entered": 216,
+        "zero_length": 4,
+        "high_word_bypass": 0,
+        "entered_packed_loop": 72
+      }
+    },
+    {
+      "mode": "overwritten",
+      "header": 2,
+      "condition": 4,
+      "double_on_taken": true,
+      "consumed_outputs": [
+        [
+          "ZMM1"
+        ],
+        [
+          "ZMM1"
+        ],
+        [
+          "ZMM1"
+        ]
+      ],
+      "source": {
+        "code": "31c04983f90074584831c04889cb4989d24c89c74839d1e804fcffffe8fffbffffe8fafbffffc5fa100483c5fa590c83c5f828d1c4e271b91483c5ea5cd8c4e269a9d9c5e259e2c5da58e3c5da5ee9c57a2cdd44881c074883c0014c39d075b4c3",
+        "offsets": [
+          0,
+          8,
+          20,
+          96
+        ],
+        "calls": [
+          32,
+          32,
+          32
+        ],
+        "byte_store": 83,
+        "zero_byte_rows": []
+      },
+      "returned": {
+        "code": "31c04983f900746a4831c04889cb4989d24c89c74981fa080000000f866c000000e9700000004839d1e8f2f7ffffe8edf7ffffe8e8f7ffffc5fa100483c5fa590c83c5f828d1c4e271b91483c5ea5cd8c4e269a9d9c5e259e2c5da58e3c5da5ee9c57a2cdd44881c074883c0014c39d075b4c34c89c84939f27509415941585e5f59ebee415941585e5f59eb9951575641504151ebee515756415041515052ba000000004c89d048be080000000000000048f7f64989d05a584c89d64c29c64c69ce0100000041b8000000004889c04881ec20000000c5fe7f14244881ec20000000c5fe7f1c24e814f8ffffc5fe6f1c244881c420000000c5fe6f14244881c4200000004881ec20000000c5fe7f14244881ec20000000c5fe7f1c24e8dff7ffffc5fe6f1c244881c420000000c5fe6f14244881c4200000004881ec20000000c5fe7f14244881ec20000000c5fe7f1c24e8aaf7ffffc5fe6f1c244881c420000000c5fe6f14244881c420000000c5fe6f0483c5fc590c83c5fc28d1c5ec5cd8c4e26da8d9c5e459e2c5dc58e3c5dc5ee9c5fd5bd54181c0080000004881c0080000004139f00f84c7feffffe91effffff",
+        "offsets": [
+          0,
+          8,
+          38,
+          114,
+          115,
+          123,
+          132,
+          141,
+          150,
+          207
+        ],
+        "calls": [
+          32,
+          32,
+          32,
+          256,
+          256,
+          256
+        ],
+        "byte_store": 101,
+        "zero_byte_rows": [
+          [
+            9,
+            30,
+            8
+          ],
+          [
+            9,
+            37,
+            0
+          ]
+        ]
+      },
+      "scalar_helper": "c5fa1005d8ffffffc5fa100dd0ffffffc5f258c9c5f82ec1743cc5fa1005beffffffc5fa1005b6ffffffc5fa1005aeffffffc5fa1005a6ffffffc5fa10059effffffc5fa100596ffffffc5fa10058effffff4839c9c3c5fa100582ffffffc5fa10057affffffc5fa100572ffffffc5fa10056affffffc5fa100562ffffffc5fa10055affffffc5fa100552ffffffc5fa58c04839c9c3",
+      "packed_helper": "c4e27d1805f7feffffc5fe6fc0c4e27d180deafeffffc5fe6fc9c5f458c9c5fcc2c900c4e27d1805d4feffffc5fe6fc0c4e27d1805c7feffffc5fe6fc0c4e27d1805bafeffffc5fe6fc0c4e27d1805adfeffffc5fe6fc0c4e27d1805a0feffffc5fe6fc0c4e27d180593feffffc5fe6fc0c4e27d180586feffffc5fe6fc0c5fc58c0c5ed76d2c5f557dac4e27d18056dfeffffc5fe6fc0c4e27d180560feffffc5fe6fc0c4e27d180553feffffc5fe6fc0c4e27d180546feffffc5fe6fc0c4e27d180539feffffc5fe6fc0c4e27d18052cfeffffc5fe6fc0c4e27d18051ffeffffc5fe6fc0c5f556cbc3",
+      "bits": 64,
+      "input": "fourth_argument",
+      "compare_register": "R9",
+      "guard_condition": 4,
+      "profiled_bypasses": 39999,
+      "entry_guards": [
+        {
+          "compare": "4983f900",
+          "branch": "7458",
+          "bypass_target": 96,
+          "entered_at": 8
+        },
+        {
+          "compare": "4983f900",
+          "branch": "746a",
+          "bypass_target": 114,
+          "entered_at": 8
+        }
+      ],
+      "hardware": {
+        "executions": 256,
+        "bypassed": 40,
+        "entered": 216,
+        "zero_length": 4,
+        "high_word_bypass": 0,
+        "entered_packed_loop": 72
+      }
+    },
+    {
+      "mode": "overwritten",
+      "header": 2,
+      "condition": 4,
+      "double_on_taken": true,
+      "consumed_outputs": [
+        [
+          "ZMM1"
+        ],
+        [
+          "ZMM1"
+        ],
+        [
+          "ZMM1"
+        ]
+      ],
+      "source": {
+        "code": "31c04983f9007e584831c04889cb4989d24c89c74839d1e804fcffffe8fffbffffe8fafbffffc5fa100483c5fa590c83c5f828d1c4e271b91483c5ea5cd8c4e269a9d9c5e259e2c5da58e3c5da5ee9c57a2cdd44881c074883c0014c39d075b4c3",
+        "offsets": [
+          0,
+          8,
+          20,
+          96
+        ],
+        "calls": [
+          32,
+          32,
+          32
+        ],
+        "byte_store": 83,
+        "zero_byte_rows": []
+      },
+      "returned": {
+        "code": "31c04983f9007e6a4831c04889cb4989d24c89c74981fa080000000f866c000000e9700000004839d1e8f2f7ffffe8edf7ffffe8e8f7ffffc5fa100483c5fa590c83c5f828d1c4e271b91483c5ea5cd8c4e269a9d9c5e259e2c5da58e3c5da5ee9c57a2cdd44881c074883c0014c39d075b4c34c89c84939f27509415941585e5f59ebee415941585e5f59eb9951575641504151ebee515756415041515052ba000000004c89d048be080000000000000048f7f64989d05a584c89d64c29c64c69ce0100000041b8000000004889c04881ec20000000c5fe7f14244881ec20000000c5fe7f1c24e814f8ffffc5fe6f1c244881c420000000c5fe6f14244881c4200000004881ec20000000c5fe7f14244881ec20000000c5fe7f1c24e8dff7ffffc5fe6f1c244881c420000000c5fe6f14244881c4200000004881ec20000000c5fe7f14244881ec20000000c5fe7f1c24e8aaf7ffffc5fe6f1c244881c420000000c5fe6f14244881c420000000c5fe6f0483c5fc590c83c5fc28d1c5ec5cd8c4e26da8d9c5e459e2c5dc58e3c5dc5ee9c5fd5bd54181c0080000004881c0080000004139f00f84c7feffffe91effffff",
+        "offsets": [
+          0,
+          8,
+          38,
+          114,
+          115,
+          123,
+          132,
+          141,
+          150,
+          207
+        ],
+        "calls": [
+          32,
+          32,
+          32,
+          256,
+          256,
+          256
+        ],
+        "byte_store": 101,
+        "zero_byte_rows": [
+          [
+            9,
+            30,
+            8
+          ],
+          [
+            9,
+            37,
+            0
+          ]
+        ]
+      },
+      "scalar_helper": "c5fa1005d8ffffffc5fa100dd0ffffffc5f258c9c5f82ec1743cc5fa1005beffffffc5fa1005b6ffffffc5fa1005aeffffffc5fa1005a6ffffffc5fa10059effffffc5fa100596ffffffc5fa10058effffff4839c9c3c5fa100582ffffffc5fa10057affffffc5fa100572ffffffc5fa10056affffffc5fa100562ffffffc5fa10055affffffc5fa100552ffffffc5fa58c04839c9c3",
+      "packed_helper": "c4e27d1805f7feffffc5fe6fc0c4e27d180deafeffffc5fe6fc9c5f458c9c5fcc2c900c4e27d1805d4feffffc5fe6fc0c4e27d1805c7feffffc5fe6fc0c4e27d1805bafeffffc5fe6fc0c4e27d1805adfeffffc5fe6fc0c4e27d1805a0feffffc5fe6fc0c4e27d180593feffffc5fe6fc0c4e27d180586feffffc5fe6fc0c5fc58c0c5ed76d2c5f557dac4e27d18056dfeffffc5fe6fc0c4e27d180560feffffc5fe6fc0c4e27d180553feffffc5fe6fc0c4e27d180546feffffc5fe6fc0c4e27d180539feffffc5fe6fc0c4e27d18052cfeffffc5fe6fc0c4e27d18051ffeffffc5fe6fc0c5f556cbc3",
+      "bits": 64,
+      "input": "fourth_argument",
+      "compare_register": "R9",
+      "guard_condition": 14,
+      "profiled_bypasses": 4000,
+      "entry_guards": [
+        {
+          "compare": "4983f900",
+          "branch": "7e58",
+          "bypass_target": 96,
+          "entered_at": 8
+        },
+        {
+          "compare": "4983f900",
+          "branch": "7e6a",
+          "bypass_target": 114,
+          "entered_at": 8
+        }
+      ],
+      "hardware": {
+        "executions": 264,
+        "bypassed": 120,
+        "entered": 144,
+        "zero_length": 12,
+        "high_word_bypass": 80,
+        "entered_packed_loop": 48
+      }
+    },
+    {
+      "mode": "overwritten",
+      "header": 2,
+      "condition": 4,
+      "double_on_taken": true,
+      "consumed_outputs": [
+        [
+          "ZMM1"
+        ],
+        [
+          "ZMM1"
+        ],
+        [
+          "ZMM1"
+        ]
+      ],
+      "source": {
+        "code": "31c04983f9007e584831c04889cb4989d24c89c74839d1e804fcffffe8fffbffffe8fafbffffc5fa100483c5fa590c83c5f828d1c4e271b91483c5ea5cd8c4e269a9d9c5e259e2c5da58e3c5da5ee9c57a2cdd44881c074883c0014c39d075b4c3",
+        "offsets": [
+          0,
+          8,
+          20,
+          96
+        ],
+        "calls": [
+          32,
+          32,
+          32
+        ],
+        "byte_store": 83,
+        "zero_byte_rows": []
+      },
+      "returned": {
+        "code": "31c04983f9007e6a4831c04889cb4989d24c89c74981fa080000000f866c000000e9700000004839d1e8f2f7ffffe8edf7ffffe8e8f7ffffc5fa100483c5fa590c83c5f828d1c4e271b91483c5ea5cd8c4e269a9d9c5e259e2c5da58e3c5da5ee9c57a2cdd44881c074883c0014c39d075b4c34c89c84939f27509415941585e5f59ebee415941585e5f59eb9951575641504151ebee515756415041515052ba000000004c89d048be080000000000000048f7f64989d05a584c89d64c29c64c69ce0100000041b8000000004889c04881ec20000000c5fe7f14244881ec20000000c5fe7f1c24e814f8ffffc5fe6f1c244881c420000000c5fe6f14244881c4200000004881ec20000000c5fe7f14244881ec20000000c5fe7f1c24e8dff7ffffc5fe6f1c244881c420000000c5fe6f14244881c4200000004881ec20000000c5fe7f14244881ec20000000c5fe7f1c24e8aaf7ffffc5fe6f1c244881c420000000c5fe6f14244881c420000000c5fe6f0483c5fc590c83c5fc28d1c5ec5cd8c4e26da8d9c5e459e2c5dc58e3c5dc5ee9c5fd5bd54181c0080000004881c0080000004139f00f84c7feffffe91effffff",
+        "offsets": [
+          0,
+          8,
+          38,
+          114,
+          115,
+          123,
+          132,
+          141,
+          150,
+          207
+        ],
+        "calls": [
+          32,
+          32,
+          32,
+          256,
+          256,
+          256
+        ],
+        "byte_store": 101,
+        "zero_byte_rows": [
+          [
+            9,
+            30,
+            8
+          ],
+          [
+            9,
+            37,
+            0
+          ]
+        ]
+      },
+      "scalar_helper": "c5fa1005d8ffffffc5fa100dd0ffffffc5f258c9c5f82ec1743cc5fa1005beffffffc5fa1005b6ffffffc5fa1005aeffffffc5fa1005a6ffffffc5fa10059effffffc5fa100596ffffffc5fa10058effffff4839c9c3c5fa100582ffffffc5fa10057affffffc5fa100572ffffffc5fa10056affffffc5fa100562ffffffc5fa10055affffffc5fa100552ffffffc5fa58c04839c9c3",
+      "packed_helper": "c4e27d1805f7feffffc5fe6fc0c4e27d180deafeffffc5fe6fc9c5f458c9c5fcc2c900c4e27d1805d4feffffc5fe6fc0c4e27d1805c7feffffc5fe6fc0c4e27d1805bafeffffc5fe6fc0c4e27d1805adfeffffc5fe6fc0c4e27d1805a0feffffc5fe6fc0c4e27d180593feffffc5fe6fc0c4e27d180586feffffc5fe6fc0c5fc58c0c5ed76d2c5f557dac4e27d18056dfeffffc5fe6fc0c4e27d180560feffffc5fe6fc0c4e27d180553feffffc5fe6fc0c4e27d180546feffffc5fe6fc0c4e27d180539feffffc5fe6fc0c4e27d18052cfeffffc5fe6fc0c4e27d18051ffeffffc5fe6fc0c5f556cbc3",
+      "bits": 64,
+      "input": "fourth_argument",
+      "compare_register": "R9",
+      "guard_condition": 14,
+      "profiled_bypasses": 39999,
+      "entry_guards": [
+        {
+          "compare": "4983f900",
+          "branch": "7e58",
+          "bypass_target": 96,
+          "entered_at": 8
+        },
+        {
+          "compare": "4983f900",
+          "branch": "7e6a",
+          "bypass_target": 114,
+          "entered_at": 8
+        }
+      ],
+      "hardware": {
+        "executions": 264,
+        "bypassed": 120,
+        "entered": 144,
+        "zero_length": 12,
+        "high_word_bypass": 80,
+        "entered_packed_loop": 48
+      }
+    }
+  ],
+  "scope": [
+    "ordinary decoded caller entry with a bypass to the existing return, using the existing three-call loop",
+    "source and full Intel-transformed callers, helper publication, branch repair and final x86 encodings",
+    "the entry guard remains scalar; the inner helper has the previously verified floating-point branch"
+  ]
+}
