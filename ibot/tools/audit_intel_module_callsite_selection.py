@@ -37,6 +37,8 @@ GPRS = (reg.UC_X86_REG_RCX, reg.UC_X86_REG_RDX, reg.UC_X86_REG_R8, reg.UC_X86_RE
 
 
 class NativeSiteScan:
+    annotation_names = ((NAME, b"CallProfile", CALL_PROFILE_TAG), (DO_ICP, b"DoICP", DO_TAG))
+
     def __init__(self, image):
         self.base = base = image.OPTIONAL_HEADER.ImageBase
         self.vm = vm = Uc(UC_ARCH_X86, UC_MODE_64)
@@ -129,7 +131,7 @@ class NativeSiteScan:
 
     def dictionary(self):
         table, key = self.reserve(104), self.reserve(16)
-        for rva, name, tag in ((NAME, b"CallProfile", CALL_PROFILE_TAG), (DO_ICP, b"DoICP", DO_TAG)):
+        for rva, name, tag in self.annotation_names:
             entry = self.reserve(17 + len(name))
             self.put(entry, f"QI4x{len(name)}s", len(name), tag, name)
             self.put(key, "2Q", self.base + rva, len(name))

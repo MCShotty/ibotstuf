@@ -11286,6 +11286,27 @@ which bypasses the marker check. The comparison also covers binary32
 rounding and the signed conversion at the limit of a 64-bit counter.
 [Portable selection](../reference/callsite_selection.py) · [Decisions and witnesses](../evidence/intel-1.0.10072.1125/module-callsite-selection.json) · [Native replay](../tools/audit_intel_module_callsite_selection.py)
 
+## Reconstruction 551 · The marked instructions become guards, calls and fallbacks
+
+The recovered x86 builder and CFG rewrite now operate on the same
+decoded function used by the other portable passes. On the Intel side,
+the scanner marked the original instructions in memory. The target
+builder consumed those instructions, and the original rewrite and
+insertion routines updated both the owned block list and the physical
+layout. The fixture supplied fresh label identities and the order of
+site visits.
+
+All **320 site comparisons across 64 modules** matched, including
+unselected calls and calls that used both scratch registers. Intel
+rewrote 180 calls into 260 symbolic hot arms, 16 numeric hot arms and
+180 indirect fallbacks. Each fallback lost its consumed `CallProfile`.
+The source offset and `DoICP` marker survived when present. Generated
+instructions also inherited the source flags. In 92 cases the
+continuation inherited a successor and its profile from the original
+block. The comparison checked instruction operands, block counts,
+successor order and edge profiles after each site.
+[Portable rewrite](../reference/decoded_call_promotion.py) · [Results and per-site examples](../evidence/intel-1.0.10072.1125/selected-call-rewrites.json) · [Native replay](../tools/audit_intel_selected_call_rewrites.py)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -11306,7 +11327,9 @@ rounding and the signed conversion at the limit of a 64-bit counter.
    their short and near jumps and the surviving calls through the same
    PE section and executes all three entries. Checkpoint 550 connects
    the module-wide indirect-call budget to individual call eligibility.
-   Connect the selected rewrites and multiblock inlining to this path, then compare the
+   Checkpoint 551 reproduces the selected MC and CFG rewrites on the
+   shared decoded representation. Connect their inliner handoff and
+   multiblock callees to this path, then compare the
    composed image with a captured original run identified by its hash.
 2. **Trace automatic vectorizer admission.** Checkpoints 497–498 trace
    the generated counter from module construction to the nested count
