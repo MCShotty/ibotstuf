@@ -10860,6 +10860,25 @@ therefore the observed default at all four entry sites. A computed or
 externally supplied write in a production run remains unverified.
 [Scanned sections, reference sites, original TLS epochs and native cleanup results](../evidence/intel-1.0.10072.1125/writer-state-lifetime.json)
 
+## Reconstruction 534 · Portable staging of absolute and mixed jump tables
+
+The portable writer now stages eight-byte absolute slots alongside
+both four-byte relative formats. It places tables in source-address
+order, preserves repeated targets and queues their relocations after
+the code's fixups. For a symbolic indexed jump into an absolute table
+it reproduces the base-difference field recovered in checkpoint 532.
+The table address still goes into Intel's private instruction descriptor.
+
+Using the two compiled source PEs, the reconstruction matched all
+**720 relocation records and 9,792 staged bytes** across the 72 native
+switch layouts. It also matched Intel on 114 mixed layouts containing
+342 tables and 741 slots. These included empty tables, repeated case
+offsets and all three table encodings. At three runtime placements,
+both consumers agreed on all 342 outcomes and their full output
+buffers. Of the 306 rejected runs, 144 retained earlier relocation
+writes. The 36 accepted runs had empty absolute tables.
+[Portable writer](../reference/jump_tables.py) · [Native comparisons and mixed-table results](../evidence/intel-1.0.10072.1125/absolute-table-layout.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -10915,7 +10934,8 @@ externally supplied write in a production run remains unverified.
    Checkpoint 532 verifies the symbolic dispatch in the same relocation
    queue and identifies the first rejected row at three writer placements.
    Checkpoint 533 traces every located initialization site and the
-   address-taking paths inside that state. Compare the observed clear
+   address-taking paths inside that state. Checkpoint 534 reproduces
+   its default output for absolute and mixed tables. Compare the observed clear
    default against a captured production run containing a surviving table.
 4. **Verify image emission.** Checkpoints 523–525 follow compiler-produced
    position-independent switches through both output drivers and execute
