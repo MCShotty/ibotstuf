@@ -62,6 +62,11 @@ def compare_immediate(selector: int) -> int:
     return 4 if selector == 33 else 0
 
 
+def packed_integer_compare(selector: int, vector_bits: int) -> str | None:
+    """Choose the packed integer comparison for a lifted branch selector and vector width."""
+    return "VPCMPEQDYrr" if (selector, vector_bits) == (32, 256) else None
+
+
 def complement_mask(width, destination, source, temporary):
     """Lower plan opcode 70 with the scratch register supplied by its caller."""
     if width != 256:

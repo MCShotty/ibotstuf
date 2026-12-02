@@ -1,9 +1,28 @@
 import unittest
 
-from ibot.reference.vector_masks import integer_compare_immediate, prepare_branch_comparison, prescan_marks_branch_or_compare
+from ibot.reference.vector_immediates import immediate_broadcast, keeps_vector_immediate, register_broadcast
+from ibot.reference.vector_masks import (
+    integer_compare_immediate, packed_integer_compare, prepare_branch_comparison, prescan_marks_branch_or_compare,
+)
 
 
 class BranchComparisonTests(unittest.TestCase):
+    def test_compare_and_broadcast_read_different_widths(self):
+        wide = (1 << 32) + 256
+        self.assertEqual(packed_integer_compare(32, 256), "VPCMPEQDYrr")
+        self.assertIsNone(packed_integer_compare(32, wide))
+        self.assertIsNone(packed_integer_compare(33, 256))
+        self.assertEqual(register_broadcast(32, wide, 3, 7), register_broadcast(32, 256, 3, 7))
+        self.assertEqual(immediate_broadcast(64, 256, 3, 7, 4, 0), ())
+        rows = immediate_broadcast(32, wide, 0x10003, 7, 4, (1 << 64) - 2)
+        self.assertEqual([r.operands for r in rows], [((1, 4), (2, -2)), ((1, 7), (1, 4)), ((1, 3), (1, 7))])
+
+    def test_immediate_retention_uses_the_machine_name_prefix(self):
+        for opcode in ("SHR32ri", "SHLD32rri8", "VROUNDSSri_Int"):
+            self.assertTrue(keeps_vector_immediate(opcode))
+        for opcode in ("SAR32ri", "VPSLLDYri", "ADD32ri8"):
+            self.assertFalse(keeps_vector_immediate(opcode))
+
     def test_prescan_only_reads_tail_annotations_after_the_marker(self):
         descriptor = 1 << 10
         immediate = (2, 4 << 56)

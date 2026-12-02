@@ -11009,6 +11009,31 @@ including the 3,200 cases from checkpoint 538. This establishes how the
 integer mask enters the vector plan. Its packed machine output remains open.
 [Portable opcode exclusion rule](../reference/vector_masks.py) · [Native lookup results, matched instruction bytes and per-edge masks](../evidence/intel-1.0.10072.1125/vectorizer-comparison-import.json)
 
+## Reconstruction 540 · Packed integer comparison and constant broadcast selection
+
+Intel has a dedicated integer comparison builder outside its regular
+opcode widening table. The emitter passes the lifted predicate and the
+total vector width. Only selector 32 (equality) at 256 bits returns
+`VPCMPEQDYrr`, a comparison of eight pairs of 32-bit integers. All 144
+selector and width controls matched this rule, including high bits in
+either argument.
+
+The emitter checks the scalar machine opcode name when it encounters an
+immediate. Names beginning with `SHL`, `SHR` or `VROUND` keep their
+immediate operand. Both the native and portable classifiers selected
+the same 396 names across all 19,817 opcode IDs. This includes names
+such as `SHLD` that share a prefix. Opcode admission remains a separate
+decision.
+
+For a 32-bit element and a 256-bit target, Intel can broadcast an
+immediate with `MOV32ri`, `VMOVDI2PDIrr` and `VBROADCASTSSYrr`. Its
+register-source builder emits the final broadcast alone. The 336 direct
+builder controls checked the instruction operands, 16-bit register IDs,
+signed immediate representation and that existing instructions survived
+each append. Both broadcast builders read the low 32 bits of target width.
+The comparison selector reads all 64.
+[Portable comparison selector](../reference/vector_masks.py) · [Portable immediate and broadcast rules](../reference/vector_immediates.py) · [Native opcode catalogue and builder outputs](../evidence/intel-1.0.10072.1125/vectorizer-integer-builders.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -11054,6 +11079,8 @@ integer mask enters the vector plan. Its packed machine output remains open.
    keeps and when it inserts a comparison against zero in the working copy.
    Checkpoint 539 follows the original and inserted comparisons through
    the exclusion scan, plan import and both edge masks.
+   Checkpoint 540 recovers the integer comparison selector and the two
+   broadcasts used when widening register and immediate operands.
    An exploratory replay of the integer-comparison
    helper stopped during preheader insertion-point selection. Its broadcast
    and publication in the original compiler remain unverified.
