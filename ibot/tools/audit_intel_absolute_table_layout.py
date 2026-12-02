@@ -11,7 +11,9 @@ from tempfile import TemporaryDirectory
 import capstone
 import pefile
 
-from ibot.reference.jump_tables import AbsoluteJumpTable, RelativeJumpTable, absolute_dispatch_relocation, stage_jump_tables
+from ibot.reference.jump_tables import (
+    AbsoluteJumpTable, RelativeCodeFixup, RelativeJumpTable, absolute_dispatch_relocation, stage_jump_tables,
+)
 from ibot.reference.translation_metadata import apply_runtime_relocations
 from .audit_intel_absolute_dispatch_writer import audit as native_dispatch
 from .audit_intel_compiled_absolute_switch import build
@@ -45,11 +47,11 @@ def compare_dispatch(dll):
             guard, = (i for i in instructions if i.mnemonic in ("ja", "jbe"))
             assert guard.address - translated == case["guard"]["offset"] and guard.imm_size == 1
             guard_rva = guard.address - translated
-            guard_row = (3, 1, 1, case["guard"]["target"], guard_rva, guard_rva + guard.imm_offset, guard.imm_size)
+            guard_fixup = RelativeCodeFixup(guard_rva, guard.imm_offset, guard.imm_size, case["guard"]["target"])
             dispatch_row = absolute_dispatch_relocation(original, translated, jump.address - translated, jump.disp_offset)
             targets = tuple(address - translated for address in case["descriptor_case_addresses"])
             table = AbsoluteJumpTable(sources[case["source_sha256"]], targets)
-            staged = stage_jump_tables(code, (table,), instruction_relocations=(guard_row, dispatch_row))
+            staged = stage_jump_tables(code, (table,), instruction_relocations=(guard_fixup, dispatch_row))
             assert staged.data == body and staged.table_offsets == ((table.source_address, table_at),)
             assert staged.relocations == tuple(tuple(row) for row in case["relocations"])
             totals.update(layouts=1, records=len(staged.relocations), case_slots=len(targets), copied_bytes=len(body))

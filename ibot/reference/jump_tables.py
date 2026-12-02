@@ -20,6 +20,20 @@ class AbsoluteJumpTable:
 
 
 @dataclass(frozen=True, slots=True)
+class JumpTableSymbol:
+    source_address: int
+
+
+@dataclass(frozen=True, slots=True)
+class RelativeCodeFixup:
+    """A local x86 displacement ending the instruction. Field offset is relative to its start."""
+    instruction_offset: int
+    field_offset: int
+    width: int
+    target: int | JumpTableSymbol
+
+
+@dataclass(frozen=True, slots=True)
 class StagedJumpTables:
     data: bytes
     table_offsets: tuple[tuple[int, int], ...]
@@ -42,23 +56,26 @@ def absolute_dispatch_relocation(original_base: int, layout_base: int, instructi
 
 
 def stage_jump_tables(code: bytes, tables: Iterable[RelativeJumpTable | AbsoluteJumpTable], *,
-                      instruction_relocations: Iterable[tuple[int, ...]] = ()) -> StagedJumpTables:
+                      instruction_relocations: Iterable[tuple[int, ...] | RelativeCodeFixup] = ()) -> StagedJumpTables:
     """Append tables in source-address order using the writer's initialized state.
 
     Targets are offsets from the translated base. The writer copies zero
     placeholders for each slot and queues table fixups after code fixups.
-    Absolute tables use eight-byte slots and layout kind zero. Relative
-    tables use four-byte slots anchored to the table or the original image.
+    Absolute slots are eight bytes. Relative slots are four bytes and
+    take either the table or the original image as their anchor.
+    Code fixups can name a table by its source address or a code label by
+    its placed offset. A symbolic code field is copied as a zero placeholder.
+    Already constructed instruction relocation rows retain their supplied bytes.
     """
     data = bytearray(code)
-    offsets, rows = [], list(instruction_relocations)
+    offsets, table_rows = {}, []
     for table in sorted(tables, key=lambda t: t.source_address):
-        if offsets and table.source_address == offsets[-1][0]:
+        if table.source_address in offsets:
             raise ValueError("duplicate source table address")
         # The block writer's x86 NOPs agree with this encoding for all eight possible gaps.
         data.extend(x86_nop_padding((-len(data)) % 8, features=2, tuning=0))
         start = len(data)
-        offsets.append((table.source_address, start))
+        offsets[table.source_address] = start
         if isinstance(table, AbsoluteJumpTable):
             kind, anchor, width = 0, 0, 8
         else:
@@ -68,9 +85,28 @@ def stage_jump_tables(code: bytes, tables: Iterable[RelativeJumpTable | Absolute
             slot = len(data)
             if not 0 <= target <= 0xFFFFFFFF or slot > 0xFFFFFFFF:
                 raise ValueError("jump table layout offset exceeds the PE RVA range")
-            rows.append((kind, 1, 1, target, slot, slot, anchor))
+            table_rows.append((kind, 1, 1, target, slot, slot, anchor))
             data.extend(bytes(width))
-    return StagedJumpTables(bytes(data), tuple(offsets), tuple(rows))
+
+    code_rows = []
+    for fixup in instruction_relocations:
+        if not isinstance(fixup, RelativeCodeFixup):
+            code_rows.append(fixup)
+            continue
+        start, width = fixup.instruction_offset, fixup.width
+        field = start + fixup.field_offset
+        if width not in (1, 4) or not 0 <= start <= field <= 0xFFFFFFFF or field + width > len(code):
+            raise ValueError("invalid local x86 displacement field")
+        target = fixup.target
+        if isinstance(target, JumpTableSymbol):
+            if target.source_address not in offsets:
+                raise ValueError(f"unbound jump table at {target.source_address:#x}")
+            target = offsets[target.source_address]
+        if not 0 <= target <= 0xFFFFFFFF:
+            raise ValueError("local target exceeds the PE RVA range")
+        data[field:field + width] = bytes(width)
+        code_rows.append((3 if width == 1 else 1, 1, 1, target, start, field, width))
+    return StagedJumpTables(bytes(data), tuple(offsets.items()), (*code_rows, *table_rows))
 
 
 def stage_relative_jump_tables(code: bytes, tables: Iterable[RelativeJumpTable]) -> StagedJumpTables:

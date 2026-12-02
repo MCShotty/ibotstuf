@@ -10906,6 +10906,31 @@ are compiled switch fixtures with measured profiles. The compiler and
 writers ran in private replay contexts.
 [Original instruction ranges, both writers' results and per-layout execution counts](../evidence/intel-1.0.10072.1125/symbolic-pic-writer.json)
 
+## Reconstruction 536 · Binding code to jump-table symbols after layout
+
+The portable writer now accepts a table's source address as a symbol
+in a RIP-relative instruction. It lays out all the tables, looks up
+that symbol's final offset and generates its code relocation. It also
+accepts placed code labels for short and near branches. It clears the
+declared displacement fields in the staged bytes and keeps instruction
+fixups in their original order, ahead of the case entries.
+
+In 40 two-table layouts, Intel and the portable writer agreed on all
+**110 code references and 104 case slots**, including every staged byte.
+The fixtures varied the order in which the two tables were supplied,
+the order of the address loads, repeated references and empty tables.
+In 16 layouts an empty first table gave two distinct symbols the same
+final address. Both writers preserved both symbols. The original
+static driver emitted all 40 PE sections. Its normal driver produced
+the same bytes at three image bases. Executing the sections in x64
+emulation verified the actual destination register for all 330 loads.
+
+The compiled single-table switches from checkpoints 532 and 535 also
+replayed through the new interface. All 108 layouts retained their
+recorded relocation rows and staged bytes. The 36 position-independent
+outputs retained their full PE hashes.
+[Portable symbol binding](../reference/jump_tables.py) · [Two-table writer output, emitted bytes and load addresses](../evidence/intel-1.0.10072.1125/symbolic-table-binding.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -10945,8 +10970,9 @@ writers ran in private replay contexts.
    Checkpoint 530 follows a live return into a caller multiply.
    Checkpoint 531 verifies the complete caller through return, including
    the scalar byte stores and packed groups that retain their original
-   destination bytes. The integer-comparison helper's fallback beyond
-   its broadcast preheader remains open.
+   destination bytes. An exploratory replay of the integer-comparison
+   helper stopped during preheader insertion-point selection. Its broadcast
+   and publication in the original compiler remain unverified.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.
@@ -10969,7 +10995,8 @@ writers ran in private replay contexts.
    the profile-selected layouts on the host. The portable writer reproduces
    alignment and both relative-table relocation types. Checkpoint 535
    verifies the guard, table-address load and eight case slots in the
-   same native relocation queue. Check PE relocations, branch fixups,
+   same native relocation queue. Checkpoint 536 binds multiple source
+   table symbols after layout. Check PE relocations, branch fixups,
    and exception and unwind metadata on the composed executable image.
    Verify Windows exception dispatch separately against the recorded
    instruction offsets when a Windows runtime is available.

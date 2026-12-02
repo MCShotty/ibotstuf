@@ -12,7 +12,7 @@ import pefile
 from unicorn import UC_HOOK_CODE
 from unicorn import x86_const as x86
 
-from ibot.reference.jump_tables import RelativeJumpTable, stage_jump_tables
+from ibot.reference.jump_tables import JumpTableSymbol, RelativeCodeFixup, RelativeJumpTable, stage_jump_tables
 from ibot.reference.translation_metadata import apply_runtime_relocations
 from .audit_intel_absolute_dispatch_writer import DispatchWriter
 from .audit_intel_compiled_pic_output import bind_switch, build_pic, execute
@@ -66,7 +66,7 @@ class PicDispatchWriter(DispatchWriter):
         table_label, = self.get(blocks[-1] + 0x70, "Q")
         prefix = self.get(table_label + 0x18, "Q")[0] - translated
         assert prefix == ((len(moved["code"]) + 7) & -8)
-        body = self.append_blocks(switch, blocks, descriptors)
+        body = self.append_blocks(switch.base, blocks, descriptors)
         written = self.get(WRITER + 0x20, "Q")[0]
         guard = encoded[tracked["JCC_1"]]
         address = encoded[tracked["LEA64r"]]
@@ -98,13 +98,11 @@ class PicDispatchWriter(DispatchWriter):
 def verify_outputs(normal, static, pe, original, moved, branch, body, rows, expected, bits):
     options = pe.OPTIONAL_HEADER
     rva = options.SizeOfImage
-    raw_code = bytearray(moved["code"])
-    table = (len(raw_code) + 7) & -8
     guard, lea = branch["offset"], moved["lea"]
-    raw_code[guard + 1] = 0
-    code_rows = ((3, 1, 1, branch["target"], guard, guard + 1, 1), (1, 1, 1, table, lea, lea + 3, 4))
-    staged = stage_jump_tables(raw_code, (RelativeJumpTable(TABLE, moved["case_offsets"]),), instruction_relocations=code_rows)
-    assert (staged.table_offsets, staged.data, staged.relocations) == (((TABLE, table),), body, rows)
+    fixups = (RelativeCodeFixup(guard, 1, 1, branch["target"]), RelativeCodeFixup(lea, 3, 4, JumpTableSymbol(TABLE)))
+    staged = stage_jump_tables(moved["code"], (RelativeJumpTable(TABLE, moved["case_offsets"]),), instruction_relocations=fixups)
+    (table_symbol, table), = staged.table_offsets
+    assert (table_symbol, staged.data, staged.relocations) == (TABLE, body, rows)
     placements = (options.ImageBase, 0x400000, 0x7FF600000000)
     for base in placements:
         portable = bytearray(staged.data)

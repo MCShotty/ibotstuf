@@ -80,6 +80,7 @@ class DispatchWriter(NativePicTableLowerer, PicLoadWriter):
         map_ranges(self.machine, image, constants,
                    UC_PROT_READ, reuse_pages=True)
         self.signed_evaluations = []
+        self.mapped_opcodes = set()
         self.machine.hook_add(UC_HOOK_CODE, self.record_evaluation, begin=0x158C6F, end=0x158C6F)
 
     def record_evaluation(self, machine, pc, size, unused):
@@ -150,30 +151,12 @@ class DispatchWriter(NativePicTableLowerer, PicLoadWriter):
         for label in (*labels, table_label):
             has_name = self.get(label + 8, "I")[0] & 1
             self.put(label, "QI12xQ", FRAGMENT, has_name, 0)
-        codes = {layout.opcodes[row.opcode] for _, rows, _, _ in graph for row in rows}
-        instruction_descriptors = tuple((DESCRIPTORS - 32 * n, DESCRIPTORS - 32 * n + 32) for n in codes)
-        map_ranges(self.machine, self.image, instruction_descriptors, UC_PROT_READ, reuse_pages=True)
-        blocks, original, descriptors = [], {}, self.read_tree(data.META_HEAD)
-        key = self.reserve(8)
+        blocks, original = [], {}
         for (_, rows, _, _), label in zip(graph, labels, strict=True):
-            block, descriptor, head = self.reserve(0xD0), self.reserve(0x40), self.reserve(NODE_SIZE)
-            self.invoke(0x141970, block, data.FUNCTION, label)
-            original.update(self.put_code(block, rows, layout, labels, table_label, s.base + s.table))
-            put_address_tree(self, head, ())
-            self.put(descriptor + 0x20, "2Q", head, 0)
-            self.put(key, "Q", block)
-            slot = self.invoke(0x141110, data.METADATA, key)
-            self.put(slot, "Q", descriptor)
-            descriptors[block] = descriptor
+            block, instructions = self.add_code_block(rows, layout, labels, label, table_label, s.base + s.table)
+            original.update(instructions)
             blocks.append(block)
-        assert self.read_tree(data.META_HEAD) == descriptors
-        order = self.reserve(8 * (len(blocks) + 1))
-        self.put(order, f"{len(blocks) + 1}Q", *blocks, table)
-        self.put(data.DATA_BLOCKS, "3Q", order, order + 8 * (len(blocks) + 1), order + 8 * (len(blocks) + 1))
-        self.put(data.FUNCTION + 0x2B, "B", 1)
-        self.put(FRAME + 0x288, "Q", order + 8 * len(blocks))
-        self.put(FRAME + 0x298, "Q", data.METADATA)
-        self.run_span(CLASSIFY, CLASSIFIED, ((x86.UC_X86_REG_R12, order), (x86.UC_X86_REG_R13, FRAME + 0x2A0)))
+        descriptors, encoded = self.prepare_code_and_tables(blocks, (table,), translated)
         tracked = {}
         for block in blocks:
             head, count = self.get(descriptors[block] + 0x20, "2Q")
@@ -185,13 +168,40 @@ class DispatchWriter(NativePicTableLowerer, PicLoadWriter):
                 tracked[original[inst].opcode] = inst
         address_instruction = "LEA64r" if pic else "JMP64m"
         assert set(tracked) == {"JCC_1", address_instruction} and not self.diagnostics
-        descriptors, encoded = self.prepare_tables(translated)
         queue = self.pointers(data.CONTROLLER + 0x300)
         assert queue == (tracked["JCC_1"], tracked[address_instruction], *items) and not self.diagnostics
         return (*blocks, table), descriptors, encoded, tracked, items
 
-    def append_blocks(self, s, blocks, descriptors):
-        self.put(data.CONTROLLER + 0x90, "Q", s.base)
+    def add_code_block(self, rows, layout, labels, label, table_label, source_table):
+        needed = {layout.opcodes[row.opcode] for row in rows} - self.mapped_opcodes
+        if needed:
+            spans = tuple((DESCRIPTORS - 32 * n, DESCRIPTORS - 32 * n + 32) for n in needed)
+            map_ranges(self.machine, self.image, spans, UC_PROT_READ, reuse_pages=True)
+            self.mapped_opcodes.update(needed)
+        block, descriptor, head = self.reserve(0xD0), self.reserve(0x40), self.reserve(NODE_SIZE)
+        self.invoke(0x141970, block, data.FUNCTION, label)
+        instructions = self.put_code(block, rows, layout, labels, table_label, source_table)
+        put_address_tree(self, head, ())
+        self.put(descriptor + 0x20, "2Q", head, 0)
+        key = self.reserve(8)
+        self.put(key, "Q", block)
+        slot = self.invoke(0x141110, data.METADATA, key)
+        self.put(slot, "Q", descriptor)
+        return block, instructions
+
+    def prepare_code_and_tables(self, blocks, tables, translated):
+        count = len(blocks) + len(tables)
+        order = self.reserve(8 * count)
+        self.put(order, f"{count}Q", *blocks, *tables)
+        self.put(data.DATA_BLOCKS, "3Q", order, order + 8 * count, order + 8 * count)
+        self.put(data.FUNCTION + 0x2B, "B", 1)
+        self.put(FRAME + 0x288, "Q", order + 8 * len(blocks))
+        self.put(FRAME + 0x298, "Q", data.METADATA)
+        self.run_span(CLASSIFY, CLASSIFIED, ((x86.UC_X86_REG_R12, order), (x86.UC_X86_REG_R13, FRAME + 0x2A0)))
+        return self.prepare_tables(translated)
+
+    def append_blocks(self, original_base, blocks, descriptors):
+        self.put(data.CONTROLLER + 0x90, "Q", original_base)
         self.put(FRAME + 0x280, "Q", ASSEMBLER)
         symbols = [(self.get(b + 0x70, "Q")[0], b) for b in blocks]
         symbol_map = self.reserve((len(symbols) + 1) * NODE_SIZE)
@@ -208,7 +218,7 @@ class DispatchWriter(NativePicTableLowerer, PicLoadWriter):
             size, start = self.get(descriptors[block] + 0x10, "2Q")
             end, = self.get(WRITER + 0x28, "Q")
             gap = start - (end - output)
-            assert 0 <= gap < 8 and (not gap or block == blocks[-1])
+            assert 0 <= gap < 8 and (not gap or self.get(descriptors[block], "B3xI") == (1, 8))
             if gap:
                 self.run_span(PAD, PADDED, ((x86.UC_X86_REG_R13, end - output), (x86.UC_X86_REG_RCX, descriptors[block])))
                 assert self.get(WRITER + 0x28, "Q") == (end + gap,)
@@ -232,7 +242,7 @@ class DispatchWriter(NativePicTableLowerer, PicLoadWriter):
         expr, = self.get(operand + 3 * 16 + 8, "Q")
         assert (count, length, self.get(fixup, "QQI")) == (1, 7, (expr, 3, 0x84))
         assert bytes(self.machine.mem_read(code, length)) == bytes.fromhex("ff24cd00000000")
-        body = self.append_blocks(s, blocks, descriptors)
+        body = self.append_blocks(s.base, blocks, descriptors)
         assert len(body) == expected["prefix"] + 64
         self.local_resolutions = 0
         self.signed_evaluations.clear()

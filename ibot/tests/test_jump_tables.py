@@ -1,6 +1,9 @@
 import unittest
 
-from ibot.reference.jump_tables import AbsoluteJumpTable, RelativeJumpTable, absolute_dispatch_relocation, stage_jump_tables
+from ibot.reference.jump_tables import (
+    AbsoluteJumpTable, JumpTableSymbol, RelativeCodeFixup, RelativeJumpTable, absolute_dispatch_relocation,
+    stage_jump_tables,
+)
 from ibot.reference.translation_metadata import apply_runtime_relocations
 
 
@@ -29,3 +32,23 @@ class JumpTableTests(unittest.TestCase):
         self.assertFalse(apply_runtime_relocations(body, staged.relocations, (), 0x400000, 0x406000))
         self.assertEqual(body, staged.data)
         self.assertEqual(absolute_dispatch_relocation(0x406000, 0x400000, 7, 3)[3], 0x6000)
+
+    def test_local_branch_and_table_symbol_bind_after_alignment(self):
+        code = bytes.fromhex("0f85ffffffff 488d05ffffffff c3")
+        tables = (RelativeJumpTable(0x2000, (6,)), RelativeJumpTable(0x1000, (0,)))
+        fixups = (RelativeCodeFixup(0, 2, 4, 13), RelativeCodeFixup(6, 3, 4, JumpTableSymbol(0x2000)))
+        staged = stage_jump_tables(code, iter(tables), instruction_relocations=iter(fixups))
+        self.assertEqual(staged.table_offsets, ((0x1000, 16), (0x2000, 24)))
+        self.assertEqual(staged.relocations[:2], ((1, 1, 1, 13, 0, 2, 4), (1, 1, 1, 24, 6, 9, 4)))
+        self.assertEqual(staged.data[:14], bytes.fromhex("0f8500000000 488d0500000000 c3"))
+        result = bytearray(staged.data)
+        self.assertTrue(apply_runtime_relocations(result, staged.relocations, (), 0, 0x6000))
+        self.assertEqual(result[:14], bytes.fromhex("0f8507000000 488d050b000000 c3"))
+
+    def test_unbound_table_and_invalid_code_fields(self):
+        code = b"\x75\0"
+        with self.assertRaisesRegex(ValueError, "unbound jump table"):
+            stage_jump_tables(code, (), instruction_relocations=(RelativeCodeFixup(0, 1, 1, JumpTableSymbol(9)),))
+        for fixup in (RelativeCodeFixup(0, 1, 4, 0), RelativeCodeFixup(0, 0, 2, 0), RelativeCodeFixup(-1, 1, 1, 0)):
+            with self.subTest(fixup=fixup), self.assertRaisesRegex(ValueError, "displacement field"):
+                stage_jump_tables(code, (), instruction_relocations=(fixup,))
