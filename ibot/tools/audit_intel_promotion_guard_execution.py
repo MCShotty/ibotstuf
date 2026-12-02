@@ -157,23 +157,36 @@ class ExecutionProbe:
 
     def write_blocks(self, context, blocks, source_symbols, *, fragment_ids=None, alignments=None, function_count=100):
         function = BASES[0] + MODULE_RVA
-        fragments = {function: (0,) * len(blocks) if fragment_ids is None else fragment_ids}
-        requests = ((1, 0),) * len(blocks) if alignments is None else alignments
-        assert len(fragments[function]) == len(requests) == len(blocks)
+        fragments = None if fragment_ids is None else {function: fragment_ids}
+        requests = None if alignments is None else {function: alignments}
+        return self.write_functions(context, {function: blocks}, source_symbols, fragments=fragments, alignments=requests,
+                                    function_counts={function: function_count})
+
+    def write_functions(self, context, functions, source_symbols, *, primary_symbols=None, fragments=None,
+                        alignments=None, function_counts=None):
+        """Pass one module's block vectors and cross-function symbols to the native writer."""
+        fragments = fragments if fragments is not None else {f: (0,) * len(bb) for f, bb in functions.items()}
+        requests = alignments if alignments is not None else {f: ((1, 0),) * len(bb) for f, bb in functions.items()}
+        assert functions.keys() == fragments.keys() == requests.keys()
+        assert all(len(blocks) == len(fragments[f]) == len(requests[f]) for f, blocks in functions.items())
+        counts = {} if function_counts is None else function_counts
         writer = self.writer
         writer.cursor, writer.allocations = HEAP, {}
         writer.put(FRAGMENT_MODE, "I", 1)
-        writer.emit(writer.seed_functions((ProfiledFunction(function, 0, function_count, 1.0),)), (), False)
+        profiles = tuple(ProfiledFunction(f, i, counts.get(f, 100), 1.0) for i, f in enumerate(functions))
+        writer.emit(writer.seed_functions(profiles), (), False)
         layout, diagnostics = writer.flatten(fragments)
         assert not diagnostics
-        # Symbol identities follow the function's block vector, including when flattening groups cold fragments.
-        block_labels = {label: (function, i) for i, (label, _) in enumerate(blocks)}
-        assert len(block_labels) == len(blocks)
+        block_labels = {label: (f, i) for f, blocks in functions.items() for i, (label, _) in enumerate(blocks)}
+        assert len(block_labels) == len(layout)
+        for symbol, owner in (primary_symbols or {}).items():
+            assert owner in functions and symbol not in block_labels
+            block_labels[symbol] = owner, 0
         bodies, transfers, originals, relative_operands = {}, {}, {}, {}
         limits = {}
         for key in layout:
-            _, i = key
-            _, instructions = blocks[i]
+            f, i = key
+            _, instructions = functions[f][i]
             body = []
             for opcode, _, raw in instructions:
                 ops = []
@@ -194,7 +207,7 @@ class ExecutionProbe:
                     destination = block_labels.get(symbol)
                     if destination is None:
                         rva = source_symbols[symbol]
-                        destination = BASES[0] + rva, 0
+                        destination = BASES[0] + rva, -1
                         originals[destination] = rva
                     condition = ops[-1][1] if name.startswith("JCC_") else None
                     transfers[key, len(body)] = destination, opcode, code, fixup, condition
@@ -207,7 +220,7 @@ class ExecutionProbe:
                         writer.put(owner, "QB", *context.get(source_owner, "QB"))
                         relative_operands[key, len(body)] = (*ops, (MARKER, 0), (IMMEDIATE, (TAG << 56) | owner))
                 body.append((opcode, code))
-            boundary, budget = requests[i]
+            boundary, budget = requests[f][i]
             bodies[key] = boundary or 1, tuple(body)
             if budget:
                 limits[key] = budget

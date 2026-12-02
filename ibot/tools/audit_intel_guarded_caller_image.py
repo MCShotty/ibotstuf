@@ -89,9 +89,10 @@ class ArithmeticCaller(NativeGuardedLayout):
         self.put(block, "3Q", code, code + 32 + size, code + 32 + size)
         self.source = self.snapshot()
 
-    def writer_blocks(self):
+    def writer_blocks(self, owner=None):
+        owner = self.owners[0] if owner is None else owner
         result = []
-        for b in self.vector(self.owners[0] + 0x410):
+        for b in self.vector(owner + 0x410):
             label, = self.get(b + 0x70, "Q")
             start, end = self.get(b, "2Q")
             rows = []
@@ -207,6 +208,11 @@ def write_caller_image(vm, writer, encode, caller, source, extents):
     assert native.code == portable.image.unrelocated, (native.code.hex(), portable.image.unrelocated.hex())
     assert native.fixups == portable.image.relocations, (native.fixups, portable.image.relocations)
     assert native.original_fixups == portable.original_relocations, (native.original_fixups, portable.original_relocations)
+    static, pe_hash = write_static_section(writer, native, portable, source, extents)
+    return native, portable, static, pe_hash
+
+
+def write_static_section(writer, native, portable, source, extents):
     pe, _, raw, overlay = source_image(source, 1, 0x1000, 0x1000)
     struct.pack_into("<I", pe, NT + 0x28, MODULE_RVA)
     struct.pack_into("<I", pe, NT + 0x50, STATIC_RVA)
@@ -216,7 +222,7 @@ def write_caller_image(vm, writer, encode, caller, source, extents):
     expected_static = bytearray(portable.image.code)
     assert apply_runtime_relocations(expected_static, (), portable.original_relocations, 0, rva, static=True)
     assert rva == STATIC_RVA and static == expected_static
-    return native, portable, static, pe_hash
+    return static, pe_hash
 
 
 def runtime_copies(writer, native, portable, base):

@@ -11496,6 +11496,35 @@ addresses are assigned. It supplies a COFF context, source function
 addresses and the set of functions selected for emission.
 [Portable guard operand rule](../reference/direct_call_image.py) · [Native writer scan](../tools/audit_intel_guard_writer_symbols.py) · [Symbol names, addresses and counts](../evidence/intel-1.0.10072.1125/guard-writer-symbols.json)
 
+## Reconstruction 558 · Calls between translated functions and original fallbacks
+
+With two callees selected for translation, a caller passed three original
+function pointers to Intel’s emitted code. The first two guards matched
+and called the translated first callee. On its second visit that callee
+called the translated second callee. The third site missed its guard
+and called the original second callee through the supplied pointer.
+The caller returned 1,307 with either absolute or RIP-relative guards.
+When the second callee was omitted from translation, the surviving
+direct call inside the first callee reached the original second callee.
+
+The native writer assigned each emitted function’s public symbol the
+address of its first physical block. Its branch labels and the guard’s
+source-address symbol remained distinct. Across 40 modules containing
+96 emitted functions, the reconstruction matched the original writer’s
+section bytes, 672 local fixups, 242 original-address fixups and the
+extent of every function. The comparison covered 64 direct calls bound
+to public symbols, 40 static PE sections and 80 runtime bindings.
+
+Of the calls observed in 5,120 runtime traces, 1,920 went directly from
+the caller to a translated callee, 8,960 used an indirect fallback to an
+original function, and 228 went directly between translated callees.
+Another 2,560 traces checked the position-independent static sections.
+On Linux x86-64 hardware, all 35,840 executions returned the expected
+arithmetic result across the source, Intel output and reconstruction.
+These cases use generated callers, single-fragment functions and ordinary
+primary entries. Comparison against a captured application image is open.
+[Native and reconstructed module comparison](../tools/audit_intel_guarded_module_image.py) · [Section bytes and call destinations](../evidence/intel-1.0.10072.1125/guarded-module-image.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -11526,10 +11555,10 @@ addresses and the set of functions selected for emission.
    callees and verifies the caller and callee profiles. Checkpoint 556
    executes those paths in the emitted PE and at two runtime placements.
    Checkpoint 557 distinguishes the source-address guard alias from the
-   translated callee’s primary symbol. Bind those symbols through final
-   emission and execute calls between translated functions in one guarded
-   module, then compare the composed image with a captured original run
-   identified by its hash.
+   translated callee’s primary symbol. Checkpoint 558 binds both symbols
+   through final emission and executes calls between translated functions
+   in one guarded module. Compare the composed image with a captured
+   original run identified by its hash.
 2. **Trace automatic vectorizer admission.** Checkpoints 497–498 trace
    the generated counter from module construction to the nested count
    decision. Checkpoint 506 follows both nested outcomes through final
