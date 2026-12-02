@@ -42,12 +42,11 @@ def tree(probe, entries):
     return header
 
 
-def bind_for_repair(p, detector, s):
+def copy_table_for_layout(p, detector, s, labels, offsets):
     owned = p.pointer_vector(p.caller + 0x3E0)
     blocks = dict(zip(s.heads, owned, strict=True))
     table_va = s.base + s.table
     original = detector.invoke(LOOKUP, BC, table_va)
-    labels, offsets = bound_cases(detector, table_va, s.jump, s.case_offsets)
     raw, end, _ = detector.get(original + 0xA0, "3Q")
     assert end - raw == 8 * len(labels)
     addresses = detector.get(raw, f"{len(labels)}Q")
@@ -56,7 +55,7 @@ def bind_for_repair(p, detector, s):
     targets = tuple(p.get(blocks[h] + 0x70, "Q")[0] for h in offsets)
     table = p.reserve(0x110)
     p.put(table + 0x30, "Q", table_va)
-    p.put(table + 0x58, "q", *detector.get(original + 0x58, "q"))
+    p.put(table + 0x58, "qIB", *detector.get(original + 0x58, "qIB"))
     p.put(table + 0x70, "QQB", *detector.get(original + 0x70, "QQB"))
     for member, values in ((0x88, targets), (0xA0, addresses)):
         data = p.reserve(8 * len(values))
@@ -66,6 +65,13 @@ def bind_for_repair(p, detector, s):
     p.put(table + 0xE8, "QIIQ", table + 0xF8, 1, 1, p.caller)
     for field in (p.caller + 0x3A8, p.context + 0xE8):
         p.put(field, "2Q", tree(p, [(table_va, table)]), 1)
+    return blocks, table
+
+
+def bind_for_repair(p, detector, s):
+    table_va = s.base + s.table
+    labels, offsets = bound_cases(detector, table_va, s.jump, s.case_offsets)
+    blocks, table = copy_table_for_layout(p, detector, s, labels, offsets)
     transfer = detector.instruction(WALK_SP + 0x40)[3]
     assert transfer[5] == (MARKER, 0) and len(transfer) == 9
     annotations = [transfer[5]]
@@ -89,7 +95,10 @@ def bind_for_repair(p, detector, s):
 
 
 def repair(p, detector, s):
-    labels, blocks, table = bind_for_repair(p, detector, s)
+    return repair_bound_body(p, detector, s, *bind_for_repair(p, detector, s))
+
+
+def repair_bound_body(p, detector, s, labels, blocks, table):
     p.put(p.caller + 0xF8, "B", *detector.get(detector.owner + 0xF8, "B"))
     target = p.reserve(0x40)
     p.put(target + 0x20, "I", 0x26)

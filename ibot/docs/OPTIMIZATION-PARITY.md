@@ -10579,6 +10579,34 @@ placement. Profile-selected placements of these inputs are a separate
 check.
 [Source hashes, classified instructions, writer rows and PE executions](../evidence/intel-1.0.10072.1125/compiled-pic-output.json)
 
+## Reconstruction 524 · Profile-selected switch cases execute from the emitted PE section
+
+Across the same three compiled PEs, 2,571 source calls supplied twelve
+case distributions per binary. The original profile reader consumed
+the taken branches, and the measured entry count supplied the guard's
+fallthrough count. Intel's default ExtTSP pass produced eleven distinct
+orders per binary. Its installed orders matched the portable solver in
+all 36 runs.
+
+When one case took 65 of 73 calls, Intel placed it immediately after
+the dispatch. That put each of the eight possible hot cases at byte 23
+in both 32-bit-index builds and byte 22 in the 64-bit-index build. When
+the default dominated, Intel reversed the guard and placed the default
+return directly after it. The guarded register jump kept its table and
+index annotations through branch repair.
+
+Both original output drivers accepted every placement. The new PE
+sections each contained 112 bytes, including an eight-entry table at
+offset 80 that pointed to the newly placed cases. Across two load
+addresses, all **5,400 emulated calls** reached the correct destination
+and read the expected slot when in range. On the x86-64 host, all
+**2,700 pairs** of calls into the compiled source bytes and the bytes
+from the emitted PE sections returned the expected arithmetic result.
+The host replay called those bytes with the Microsoft x64 calling
+convention on Linux. The compiler stages exchanged the decoded
+instructions, bound symbols and annotations between replay contexts.
+[Measured layouts, final case positions, signed table words and execution results](../evidence/intel-1.0.10072.1125/profiled-pic-output.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -10623,8 +10651,9 @@ check.
    descriptors, including execution with the descriptor words installed.
    The source of a nonzero absolute relocation flag and the treatment
    of a surviving table in a captured production run remain open.
-4. **Verify image emission.** Checkpoint 523 follows three compiler-produced
-   position-independent switches through both output drivers. Check PE relocations, branch fixups, and
+4. **Verify image emission.** Checkpoints 523–524 follow compiler-produced
+   position-independent switches through both output drivers and execute
+   the profile-selected layouts on the host. Check PE relocations, branch fixups, and
    exception and unwind metadata on the composed executable image.
    Verify Windows exception dispatch separately against the recorded
    instruction offsets when a Windows runtime is available.

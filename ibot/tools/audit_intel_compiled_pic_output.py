@@ -112,9 +112,11 @@ def bind_switch(intel, binder, pe, source, size):
     bound_lea = binder.instruction(instructions[0])
     assert bound_lea[0] == names[lea] and bound_lea[3][4][0] == SYMBOL
     assert bound_lea[3][:4] == records[lea][1][:4] and bound_lea[3][5] == records[lea][1][5]
+    marked = {lea_pc: (binder, instructions[0]), locations[load]: (binder, instructions[1]),
+              locations[add]: (intel.classifier, fields[5]), site: (binder, instructions[2])}
     return dict(code=code, labels=labels, case_offsets=slot_offsets, fallback=guard.operands[0].imm - entry,
                 lea=lea_pc, lea_row=(intel.opcodes[bound_lea[0]], bound_lea[3][:6]), lea_size=source[entry + lea_pc].size,
-                fetch_names=names, fetch_offsets=locations, source_words=signed)
+                fetch_names=names, fetch_offsets=locations, source_words=signed, marked=marked)
 
 
 def write_translation(intel, tables, normal, static, pe, original, switch):

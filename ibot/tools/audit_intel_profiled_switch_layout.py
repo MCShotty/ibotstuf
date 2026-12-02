@@ -99,6 +99,13 @@ def decode_switch(detector, native, encoder, opcodes, registers, pe, source, fac
     default = guard.operands[0].imm - entry
     dispatch = guard.address + guard.size - entry
     heads = tuple(sorted((0, dispatch, default, *cases)))
+    blocks, sizes = decode_blocks(native, encoder, opcodes, base, entry, body, source, heads, default,
+                                  lambda insn: machine_row(insn, registers, raw_jump))
+    return Switch(base, entry, body, facts["table_rva"], cases, guard.address - entry, dispatch,
+                  jump_rva - entry, default, heads, blocks, sizes)
+
+
+def decode_blocks(native, encoder, opcodes, base, entry, body, source, heads, default, to_row):
     assert len(set(heads)) == 11
     native.decoder.load(body)
     blocks, sizes, reachable = {}, [], set()
@@ -109,7 +116,7 @@ def decode_switch(detector, native, encoder, opcodes, registers, pe, source, fac
             reachable.add(off)
             status, insn = native.decoder.decode(off, len(body) - off, base + entry, include_memory=True)
             assert status == 0 and insn.address == base + entry + off
-            row = machine_row(insn, registers, raw_jump)
+            row = to_row(insn)
             operands = ((SYMBOL, EXPRESSION), row.operands[1]) if insn.kind == 3 else row.operands
             encoder.set_instruction(opcodes[row.opcode], operands)
             encoded, fixup = encoder.encode()
@@ -126,8 +133,7 @@ def decode_switch(detector, native, encoder, opcodes, registers, pe, source, fac
         blocks[head] = tuple(rows)
         sizes.append(off - head)
     assert all(insn.mnemonic == "nop" for rva, insn in source.items() if rva - entry not in reachable)
-    return Switch(base, entry, body, facts["table_rva"], cases, guard.address - entry, dispatch,
-                  jump_rva - entry, default, heads, blocks, tuple(sizes))
+    return blocks, tuple(sizes)
 
 
 def workloads():
