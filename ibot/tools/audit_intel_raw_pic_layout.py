@@ -1,6 +1,7 @@
 """Compare raw-PE relative switch discovery, profile ordering and final bytes with the original Intel passes."""
 
 import argparse
+from dataclasses import dataclass
 import hashlib
 import json
 from pathlib import Path
@@ -14,20 +15,34 @@ import pefile
 
 from ibot.reference.raw_pic_layout import lay_out_relative_switch, read_relative_switch
 from .audit_intel_block_alignment import BlockAlignmentProbe
+from .audit_intel_compiled_absolute_switch import SOURCE
 from .audit_intel_compiled_pic_output import bind_switch, build_pic, write_translation
 from .audit_intel_decoded_jump_labels import DecodedJumpLabels
 from .audit_intel_decoded_jump_tables import DecodedJumpTables
 from .audit_intel_mixed_table_handoff import NormalTableHandoff
+from .audit_intel_layout_modes import DEFAULT_SMALL_THRESHOLD
 from .audit_intel_pass_dispatch import REFERENCE_SHA256
 from .audit_intel_pic_table_lowering import NativePicTableLowerer
 from .audit_intel_profiled_pic_output import decode_pic, hardware_returns, place, repair_pic
 from .audit_intel_profiled_switch_layout import SourceExecution, SwitchLayout, attach, workloads
 from .audit_intel_static_image_emission import StaticEmissionProbe
 from .audit_package_profile_records import RecordAttachmentProbe
+from .intel_switch_cfg import NativeSwitchCFG
 from .llvm19_mc import build_encoder
 
 
 PRIOR = Path(__file__).resolve().parents[1] / "evidence/intel-1.0.10072.1125/profiled-pic-output.json"
+
+
+@dataclass
+class SwitchBuild:
+    index_bits: int
+    scheduled: bool
+    source_text: str
+    table_slots: int
+    profiles: tuple
+    prior: dict | None = None
+    case_actions: tuple | None = None
 
 
 def distributions():
@@ -45,7 +60,7 @@ def distributions():
             yield name + "_partial", counts, 0.75
 
 
-def audit(dll, directory):
+def audit(dll, directory, builds=None):
     if hashlib.sha256(dll.read_bytes()).hexdigest() != REFERENCE_SHA256:
         raise ValueError("Unexpected Intel reference SHA-256")
     image = pefile.PE(str(dll), fast_load=True)
@@ -57,11 +72,21 @@ def audit(dll, directory):
     layout, reader = SwitchLayout(image), RecordAttachmentProbe(image)
     tables, normal, static = NativePicTableLowerer(image), NormalTableHandoff(image), StaticEmissionProbe(image)
     alignment = BlockAlignmentProbe(image)
-    variants, hardware = [], []
-    for previous in json.loads(PRIOR.read_bytes())["variants"]:
-        bits, scheduled = previous["index_bits"], previous["scheduler_enabled"]
-        pe, original, assembly, ranges = build_pic(directory, bits, scheduled)
-        assert hashlib.sha256(original).hexdigest() == previous["source_sha256"]
+    if builds is None:
+        profiles = tuple((*case, DEFAULT_SMALL_THRESHOLD) for case in distributions())
+        builds = [SwitchBuild(v["index_bits"], v["scheduler_enabled"], SOURCE, 8, profiles, v)
+                  for v in json.loads(PRIOR.read_bytes())["variants"]]
+    else:
+        builds = tuple(builds)
+    cfg = NativeSwitchCFG(intel.decoder) if any(build.prior is None for build in builds) else None
+    variants, hardware, actions = [], [], []
+    for build in builds:
+        bits, scheduled = build.index_bits, build.scheduled
+        pe, original, assembly, ranges = build_pic(directory, bits, scheduled, source_text=build.source_text,
+                                                   table_slots=build.table_slots)
+        source_hash = hashlib.sha256(original).hexdigest()
+        if build.prior is not None:
+            assert source_hash == build.prior["source_sha256"]
         base = pe.OPTIONAL_HEADER.ImageBase
         start = ranges["choose"]["start_rva"]
         size = ranges["choose"]["end_rva"] - start
@@ -74,14 +99,17 @@ def audit(dll, directory):
         assert tuple(source.blocks) == switch.heads
         assert {k: tuple(r.address for r in v) for k, v in source.blocks.items()} == {
             k: tuple(r.location for r in v) for k, v in switch.blocks.items()}
-        emulator = SourceExecution(switch, pe)
-        prior = {profile["workload"]: profile for profile in previous["profiles"]}
+        successors, original_cfg = (None, None) if build.prior is not None else cfg.build(switch, bound["taken_pairs"])
+        emulator = SourceExecution(switch, pe, case_actions=build.case_actions)
+        prior = {p["workload"]: p for p in build.prior["profiles"]} if build.prior is not None else {}
         outputs, profiles = [], []
-        for name, weights, quality in distributions():
+        for name, weights, quality, threshold in build.profiles:
             visits, arcs = emulator.measure(weights)
-            order, positions, staged, predicted = lay_out_relative_switch(source, visits, arcs, quality=quality)
+            order, positions, staged, predicted = lay_out_relative_switch(
+                source, visits, arcs, quality=quality, precise_max_blocks=threshold, table_order_cfg=build.prior is not None)
             # The original profile reader, reorder pass and PE writer start from the independently decoded Intel switch.
-            selected = layout.apply(switch, visits, arcs, attach(reader, switch, arcs), quality)
+            selected = layout.apply(switch, visits, arcs, attach(reader, switch, arcs), quality,
+                                    precise_max_blocks=threshold, dispatch_successors=successors)
             graph, native_order = repair_pic(layout, binder, switch, bound)
             assert tuple(selected["order"]) == native_order == order
             moved, native_positions, branch = place(intel, graph, native_order, bound)
@@ -97,14 +125,22 @@ def audit(dll, directory):
                                  visits=sorted(visits.items()), edges=sorted((a, b, n) for (a, b), n in arcs.items()),
                                  order=order, guard=branch, table_offset=result["table_offset"], signed_table_words=array,
                                  section=predicted.hex(), original_pe_sha256=result["static_sha256"]))
+            if build.prior is None:
+                previous_order = lay_out_relative_switch(source, visits, arcs, quality=quality, precise_max_blocks=threshold,
+                                                         table_order_cfg=True)[0]
+                profiles[-1].update(tsp_threshold=threshold, solver=selected["solver"], table_order_changes_layout=previous_order != order)
             outputs.append(predicted)
         raw_table = pe.get_data(source.table - base, len(source.case_offsets) * 4)
         hardware.append((bits, body, raw_table, outputs))
+        actions.append(build.case_actions)
         data_section = pe.get_section_by_rva(source.table - base)
-        variants.append(dict(index_bits=bits, scheduled=scheduled, source_pe_sha256=previous["source_sha256"], address=source.start,
+        variants.append(dict(index_bits=bits, scheduled=scheduled, source_pe_sha256=source_hash, address=source.start,
                              function=body.hex(), data_address=base + data_section.VirtualAddress,
                              data_section=pe.get_data(data_section.VirtualAddress, data_section.Misc_VirtualSize).hex(),
                              source_case_offsets=source.case_offsets, profiles=profiles))
+        if original_cfg is not None:
+            variants[-1].update(cfg_edge_order="source-target", native_cfg=original_cfg,
+                                source_blocks=len(source.blocks), source_default=source.default, case_actions=list(emulator.actions))
     # Only the raw function, data section and profile are available in the second interpreter.
     isolated = directory / "standalone"
     shutil.copytree(Path(__file__).resolve().parents[1] / "reference", isolated / "ibot/reference",
@@ -112,7 +148,9 @@ def audit(dll, directory):
     inputs = []
     for v in variants:
         raw = {key: v[key] for key in ("address", "function", "data_address", "data_section")}
-        raw["profiles"] = [{key: p[key] for key in ("visits", "edges", "quality")} for p in v["profiles"]]
+        if "cfg_edge_order" in v:
+            raw["cfg_edge_order"] = v["cfg_edge_order"]
+        raw["profiles"] = [{key: p[key] for key in ("visits", "edges", "quality", "tsp_threshold") if key in p} for p in v["profiles"]]
         inputs.append(raw)
     (isolated / "input.json").write_text(json.dumps(dict(variants=inputs)))
     repeated = subprocess.check_output([sys.executable, "-ES", "-m", "ibot.reference.raw_pic_layout", "input.json",
@@ -120,7 +158,7 @@ def audit(dll, directory):
     expected = [[{key: p[key] for key in ("order", "table_offset", "section")} for p in v["profiles"]] for v in variants]
     assert json.loads(repeated) == json.loads(json.dumps(expected))
     return dict(sha256=REFERENCE_SHA256, llvm="19.1.7", variants=variants,
-                hardware_pairs=hardware_returns(directory, hardware), standalone_sha256=hashlib.sha256(repeated).hexdigest(),
+                hardware_pairs=hardware_returns(directory, hardware, case_actions=actions), standalone_sha256=hashlib.sha256(repeated).hexdigest(),
                 scope=["function bytes and extent, PE data at the discovered address, entry counts and observed branch traffic",
                        "unsigned guard, signed four-byte table-relative slots, load and add into the target register",
                        "all output sections compared with Intel's static writer before testing them on x86-64"])

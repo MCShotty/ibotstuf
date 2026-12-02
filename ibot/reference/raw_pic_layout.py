@@ -5,7 +5,7 @@ import struct
 import subprocess
 
 from .control_flow import Edge, EdgeKind
-from .decoded_block_layout import place_profiled_blocks
+from .decoded_block_layout import DEFAULT_PRECISE_MAX_BLOCKS, place_profiled_blocks
 from .decoded_call_promotion import RIP
 from .decoded_module import DecodedBlock, DecodedFunction, X86_NOPS
 from .guarded_block_layout import fix_guarded_branches
@@ -95,7 +95,8 @@ def read_relative_switch(tool, code, start, read_data, register_names):
     return RelativeSwitch(start, table, case_offsets, default, dispatch, lea.address - start, jump.address - start, blocks)
 
 
-def lay_out_relative_switch(source, visits, arcs, *, quality=1.0):
+def lay_out_relative_switch(source, visits, arcs, *, quality=1.0, precise_max_blocks=DEFAULT_PRECISE_MAX_BLOCKS,
+                           table_order_cfg=False):
     """Use the recovered default order, repair the guard and bind every placed table entry."""
     blocks, encodings = [], {}
     for label, rows in source.blocks.items():
@@ -108,11 +109,14 @@ def lay_out_relative_switch(source, visits, arcs, *, quality=1.0):
             branch = code[-1]
             code = (*code[:-1], branch._replace(operands=((5, source.default), branch.operands[1])))
         elif label == source.dispatch:
-            edges = tuple(Edge(dest, EdgeKind.INDIRECT, arcs.get((label, dest), 0)) for dest in dict.fromkeys(source.case_offsets))
+            # The CFG builder sorts and compacts taken pairs before appending edges.
+            # Checkpoint 577 supplied the slot order directly to the ordering pass.
+            destinations = dict.fromkeys(source.case_offsets) if table_order_cfg else sorted(set(source.case_offsets))
+            edges = tuple(Edge(dest, EdgeKind.INDIRECT, arcs.get((label, dest), 0)) for dest in destinations)
         blocks.append(DecodedBlock(label, code, visits.get(label, 0), edges, dynamic_branch=label == source.dispatch))
     labels = tuple(source.blocks)
     fn = DecodedFunction(0, tuple(blocks), labels, visits.get(0, 0), profile_quality=quality)
-    fn = place_profiled_blocks(fn, lambda i: InlineInstruction(len(encodings[i.location])))
+    fn = place_profiled_blocks(fn, lambda i: InlineInstruction(len(encodings[i.location])), precise_max_blocks=precise_max_blocks)
     fn = fix_guarded_branches(fn)
     address = source.start
     image = emit_split_call_image({address: fn}, [address], {}, lambda i: encodings[i.location],
@@ -132,6 +136,7 @@ def lay_out_relative_switch(source, visits, arcs, *, quality=1.0):
 
 
 def replay_captures(tool, variants):
+    """Replay recorded profiles. The first capture format supplied CFG edges in table order."""
     names = subprocess.check_output([tool, "--registers"], text=True).splitlines()
     registers = {int(index): name for index, name in map(str.split, names)}
     results = []
@@ -144,10 +149,16 @@ def replay_captures(tool, variants):
             return data[offset:offset + size] if 0 <= offset <= len(data) - size else b""
 
         source = read_relative_switch(tool, bytes.fromhex(variant["function"]), variant["address"], read_data, registers)
+        edge_order = variant.get("cfg_edge_order", "table")
+        if edge_order not in ("table", "source-target"):
+            raise ValueError(f"Unknown recorded CFG edge order {edge_order}")
         outputs = []
         for profile in variant["profiles"]:
             arcs = {(a, b): count for a, b, count in profile["edges"]}
-            layout, _, staged, code = lay_out_relative_switch(source, dict(profile["visits"]), arcs, quality=profile["quality"])
+            layout, _, staged, code = lay_out_relative_switch(
+                source, dict(profile["visits"]), arcs, quality=profile["quality"],
+                precise_max_blocks=profile.get("tsp_threshold", DEFAULT_PRECISE_MAX_BLOCKS),
+                table_order_cfg=edge_order == "table")
             outputs.append(dict(order=list(layout), table_offset=staged.table_offsets[0][1], section=code.hex()))
         results.append(outputs)
     return results

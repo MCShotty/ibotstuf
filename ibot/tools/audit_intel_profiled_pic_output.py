@@ -34,7 +34,7 @@ def decode_pic(intel, pe, source, bound):
     guard, = (r for r in source.values() if r.mnemonic == "ja")
     dispatch = guard.address + guard.size - entry
     cases, default = bound["case_offsets"], bound["fallback"]
-    heads = tuple(sorted((0, dispatch, default, *cases)))
+    heads = tuple(sorted({0, dispatch, default, *cases}))
     fetches = dict(zip(bound["fetch_offsets"], bound["fetch_names"], strict=True))
     registers = {name.upper(): value for name, value in intel.registers.items()}
 
@@ -133,7 +133,7 @@ def place(intel, graph, order, bound):
     return moved, placed, guard
 
 
-def hardware_returns(directory, variants):
+def hardware_returns(directory, variants, *, case_actions=None):
     """Call the source bytes and the emitted section bytes with the Microsoft x64 ABI."""
     asm = [".text"]
 
@@ -161,7 +161,10 @@ def hardware_returns(directory, variants):
         return entry
 
     pairs = 0
-    for i, (bits, _, _, outputs) in enumerate(variants):
+    for i, (bits, _, table, outputs) in enumerate(variants):
+        case_count = len(table) // 4
+        actions = range(case_count) if case_actions is None or case_actions[i] is None else case_actions[i]
+        assert len(actions) == case_count
         original = exported(f"original_{i}")
         for j in range(len(outputs)):
             placed = exported(f"placed_{i}_{j}")
@@ -170,7 +173,8 @@ def hardware_returns(directory, variants):
                 for value in (0, 1, 0x1234567, 0x80000000, 0xFFFFFFFF):
                     expected = (value + 11, value * 7, value ^ 0x81, value >> 5,
                                 value - 13, value | 0x410, value * value, ~value)
-                    answer = (expected[effective] & 0xFFFFFFFF) if effective < 8 else 0
+                    action = actions[effective] if effective < case_count else None
+                    answer = expected[action] & 0xFFFFFFFF if action is not None else 0
                     assert original(index, value) == placed(index, value) == answer
                     pairs += 1
     return pairs

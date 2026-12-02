@@ -12003,7 +12003,10 @@ interpreter received only the function bytes and address, the mapped data
 section, and the profile counts and quality. It reproduced the block
 order, resolved guard, padding, and all eight placed table entries.
 
-All 69 resulting 112-byte sections matched the original Intel writer.
+All 69 resulting 112-byte sections matched the original Intel writer
+when its layout pass received the dispatch successors in table-slot order.
+Checkpoint 578 follows the original CFG builder and corrects three of
+these layouts.
 The 23 profiles per binary produced 16 block orders. When cases 0 and 7
 each received 32 calls, case 0 followed the dispatch. Adding one call
 to case 7 moved it to that position in all three builds. When the default
@@ -12019,6 +12022,40 @@ The verified path covers bounded switches with signed four-byte
 table-relative entries. The function extent and mapped data section are
 inputs to the replay.
 [Raw switch reader and layout](../reference/raw_pic_layout.py) · [Original Intel writer and hardware comparisons](../tools/audit_intel_raw_pic_layout.py) · [Raw inputs, profiles, complete sections and PE hashes](../evidence/intel-1.0.10072.1125/raw-pic-layout.json)
+
+## Reconstruction 578 · How switch edges reach Intel’s block-ordering cutoff
+
+Intel’s table binder preserves every case slot, including slots that
+share a destination. Its CFG builder sorts the taken branches by source
+instruction offset and then destination offset, removes identical pairs,
+and appends the remaining edges in that order. Across 18 compiled
+Windows functions the original DLL ran 18 sorts, made 444 comparisons,
+and appended 141 edges. When a case shared the default return, both the
+guard and the indirect jump still had an edge to that return.
+
+Replaying all 69 checkpoint 577 sections with the observed CFG order
+changed three. In each one, all 64 calls took the default return, so the
+dispatch and every case body were cold. The first case placed after the
+dispatch changed from case 7 at source offset 48 to case 5 at offset 104.
+The other 66 sections were byte-identical to the previous results.
+
+The default solver uses Precise TSP through ten decoded blocks, including
+ten, and ExtTSP starting at eleven. An eight-slot switch with eight
+distinct case bodies and a separate default had eleven blocks. Sharing
+the last case with the first, or sharing case 5 with the default, reduced
+it to ten. All eight signed table entries survived in both shared cases.
+Of 324 runs at Intel’s default threshold, 225 selected Precise TSP, 63
+selected ExtTSP, and 36 partial-quality profiles kept the source order.
+In 225 further runs only the threshold changed. Switching solvers changed
+the block order and final bytes in 216 of those pairs.
+
+All 549 final sections matched Intel’s writer byte for byte, including
+the guard displacement, padding, and every table entry. Profiles came
+from 39,048 executions of the source functions. The source and rebuilt
+code then returned the expected result in all 41,175 paired x86-64 calls.
+These comparisons use compiler-produced functions with known extents
+and signed four-byte table-relative entries.
+[Original CFG builder comparison](../tools/intel_switch_cfg.py) · [Reconstructed reader and layout](../reference/raw_pic_layout.py) · [Threshold and historical section checks](../tools/audit_intel_raw_pic_threshold.py) · [All profiles, solver selections and emitted bytes](../evidence/intel-1.0.10072.1125/raw-pic-threshold.json)
 
 ## Rebuild order
 
@@ -12146,6 +12183,8 @@ inputs to the replay.
    same native relocation queue. Checkpoint 536 binds multiple source
    table symbols after layout. Checkpoint 577 reproduces the complete
    profiled section from raw compiler-produced functions and PE data.
+   Checkpoint 578 supplies the original CFG edge order, corrects three
+   cold layouts and verifies the default solver cutoff on compiled switches.
    Checkpoint 561 joins local and original
    code relocations with plain unwind records on the reordered guarded
    image. Checkpoint 562 verifies plain stack allocation and saved

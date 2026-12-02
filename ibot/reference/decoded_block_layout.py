@@ -12,16 +12,18 @@ from .x86_shortening import Instruction
 
 
 SYMBOL = 5
+DEFAULT_PRECISE_MAX_BLOCKS = 10
 
 
-def place_profiled_blocks(function: DecodedFunction, describe: Callable[[Instruction], InlineInstruction]) -> DecodedFunction:
-    """Choose the default strategy for a single-fragment function with a quality-one profile."""
+def place_profiled_blocks(function: DecodedFunction, describe: Callable[[Instruction], InlineInstruction], *,
+                          precise_max_blocks: int = DEFAULT_PRECISE_MAX_BLOCKS) -> DecodedFunction:
+    """Select the block-order solver using the configured inclusive TSP threshold."""
     if function.count == UNKNOWN_COUNT or function.profile_quality != 1.0 or len(function.layout) <= 1:
         return function
     owned = function.control_flow()
     blocks = {b.label: b for b in owned.blocks}
     graph = replace(owned, blocks=tuple(blocks[label] for label in function.layout))
-    if len(graph.blocks) <= 10:
+    if len(graph.blocks) <= precise_max_blocks:
         layout = precise_tsp_order(graph)
     else:
         by_label = {b.label: b for b in function.blocks}

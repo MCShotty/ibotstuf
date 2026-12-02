@@ -31,8 +31,8 @@ from .audit_intel_static_image_emission import StaticEmissionProbe
 from .audit_intel_x86_emission import EXPRESSION
 
 
-def build_pic(directory, index_bits, scheduled):
-    source = SOURCE if index_bits == 32 else SOURCE.replace("unsigned index", "unsigned long long index")
+def build_pic(directory, index_bits, scheduled, *, source_text=SOURCE, table_slots=8):
+    source = source_text if index_bits == 32 else source_text.replace("unsigned index", "unsigned long long index")
     (directory / "choose.c").write_text(source)
     flags = [f for f in CFLAGS if f != "-fno-pie"] + ["-fPIC"]
     if not scheduled:
@@ -50,7 +50,7 @@ def build_pic(directory, index_bits, scheduled):
     entry, size = pe.OPTIONAL_HEADER.AddressOfEntryPoint, int(symbol[1], 16)
     assert pe.OPTIONAL_HEADER.ImageBase == base and base + entry == FUNCTION
     section = pe.get_section_by_rva(TABLE - base)
-    assert (section.Name.rstrip(b"\0"), section.Misc_VirtualSize, section.VirtualAddress + base) == (b".rodata", 32, TABLE)
+    assert (section.Name.rstrip(b"\0"), section.Misc_VirtualSize, section.VirtualAddress + base) == (b".rodata", 4 * table_slots, TABLE)
     rows, ranges = observe_instruction_ranges(path, pe, {"choose": (entry, entry + size)})
     return pe, data, rows, ranges
 
@@ -88,8 +88,11 @@ def bind_switch(intel, binder, pe, source, size):
     index = records[load][1][3][1]
     intel.classifier.mark_pic(kind, fields, index=index, lea_register=records[lea][1][0][1],
                               table_displacement=0, self_defined=False, start_address=table)
-    raw = pe.get_data(table - pe.OPTIONAL_HEADER.ImageBase, 32)
-    signed = struct.unpack("<8i", raw)
+    table_rva = table - pe.OPTIONAL_HEADER.ImageBase
+    slot_count = source[entry].operands[1].imm + 1
+    assert source[entry].mnemonic == "cmp" and pe.get_section_by_rva(table_rva).Misc_VirtualSize == 4 * slot_count
+    raw = pe.get_data(table_rva, 4 * slot_count)
+    signed = struct.unpack(f"<{slot_count}i", raw)
     accepted, addresses, fragment = intel.scanner.scan(signed, pic=True, disassembled=boundaries, section_prefix=0)
     assert accepted and fragment == 0 and addresses == tuple(table + word for word in signed)
     registered, _, registered_index, bias, site, instructions = binder.register_decoded(
@@ -97,7 +100,7 @@ def bind_switch(intel, binder, pe, source, size):
     assert registered_index == index and bias == 0 and site == locations[-1]
     entries, queued = binder.populate(registered, True)
     slot_offsets = tuple(a - FUNCTION for a in entries)
-    assert entries == addresses and queued == tuple(sorted(slot_offsets))
+    assert entries == addresses and queued == tuple(sorted(set(slot_offsets)))
     symbols, _, _, edge_vector = binder.setup_labels(entries)
     binder.put(JUMP_TABLES, "B", 0)
     binder.machine.emu_start(0x208F57, 0x208F5E, count=1)
@@ -106,17 +109,18 @@ def bind_switch(intel, binder, pe, source, size):
     binder.bind()
     assert binder.get(JUMP_TABLES, "B") == (2,) and binder.notifications == [2] and binder.lookups == list(entries)
     first, end, _ = binder.get(registered + 0x88, "3Q")
-    assert end - first == 64
-    labels = binder.get(first, "8Q")
+    assert end - first == 8 * slot_count
+    labels = binder.get(first, f"{slot_count}Q")
     assert labels == tuple(symbols[offset] for offset in slot_offsets)
     edge_data, count = binder.get(edge_vector, "QI")
-    assert count == 8 and binder.get(edge_data, "16I") == tuple(v for off in slot_offsets for v in (site, off))
+    taken_pairs = tuple(binder.get(edge_data + 8 * i, "2I") for i in range(count))
+    assert count == slot_count and taken_pairs == tuple((site, off) for off in slot_offsets)
     bound_lea = binder.instruction(instructions[0])
     assert bound_lea[0] == names[lea] and bound_lea[3][4][0] == SYMBOL
     assert bound_lea[3][:4] == records[lea][1][:4] and bound_lea[3][5] == records[lea][1][5]
     marked = {lea_pc: (binder, instructions[0]), locations[load]: (binder, instructions[1]),
               locations[add]: (intel.classifier, fields[5]), site: (binder, instructions[2])}
-    return dict(code=code, labels=labels, case_offsets=slot_offsets, fallback=guard.operands[0].imm - entry,
+    return dict(code=code, labels=labels, case_offsets=slot_offsets, taken_pairs=taken_pairs, fallback=guard.operands[0].imm - entry,
                 lea=lea_pc, lea_row=(intel.opcodes[bound_lea[0]], bound_lea[3][:6]), lea_size=source[entry + lea_pc].size,
                 fetch_names=names, fetch_offsets=locations, source_words=signed, marked=marked)
 
@@ -148,11 +152,11 @@ def write_translation(intel, tables, normal, static, alignment, pe, original, sw
     words = tuple(tables.get(field, "i")[0] for field in fields)
     assert words == tuple(off - prefix for off in switch["case_offsets"])
     rows = tuple(tables.data_rows(WRITER + 0xF0))
-    assert [r[0] for r in rows] == [6] * 8 and not tables.diagnostics and not tables.data_rows(WRITER + 0xD8)
+    assert [r[0] for r in rows] == [6] * len(words) and not tables.diagnostics and not tables.data_rows(WRITER + 0xD8)
     portable = stage_relative_jump_tables(bytes(code), (RelativeJumpTable(TABLE, switch["case_offsets"]),))
     assert (portable.table_offsets, portable.data, portable.relocations) == (((TABLE, prefix),), staged, rows)
-    expected = leading + struct.pack("<8i", *words)
-    assert staged == leading + bytes(32)
+    expected = leading + struct.pack(f"<{len(words)}i", *words)
+    assert staged == leading + bytes(4 * len(words))
     ok, runtime = normal.apply(rows, (), options.ImageBase, base, body=staged, exception=0)
     assert ok and runtime == expected
     status = static.write_image(original, staged, section_rva, pe.get_overlay_data_start_offset(), options.FileAlignment,

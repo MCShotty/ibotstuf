@@ -13,14 +13,17 @@ import pefile
 from unicorn import Uc, UC_ARCH_X86, UC_HOOK_BLOCK, UC_HOOK_CODE, UC_MODE_64, UC_PROT_EXEC, UC_PROT_READ, UC_PROT_WRITE
 from unicorn import x86_const as x86
 
-from ibot.reference.block_order import ExtTSPInputs, ext_tsp_inputs
+from ibot.reference.block_order import ExtTSPInputs, ext_tsp_inputs, precise_tsp_order
 from ibot.reference.ext_tsp import solve_ext_tsp
 from ibot.reference.profile_records import BRANCH
 from .audit_intel_compiled_absolute_switch import CompiledAbsoluteSwitch, build, decode_jump
 from .audit_intel_decoded_jump_tables import DecodedJumpTables
-from .audit_intel_default_block_order import DefaultBlockOrderProbe, EXT_SOLVER, EXT_TSP, INSTALL, RELEASE, profile_graph
+from .audit_intel_default_block_order import (
+    DEFAULT_SMALL_THRESHOLD, DefaultBlockOrderProbe, EXT_SOLVER, EXT_TSP, INSTALL, RELEASE, SOLVE, profile_graph,
+)
 from .audit_intel_icp_index_vector import IMMEDIATE, REGISTER, SYMBOL
 from .audit_intel_inline_clone_worker import Row
+from .audit_intel_layout_modes import SMALL_THRESHOLD
 from .audit_intel_native_decoded_module import JCC_CONDITIONS
 from .audit_intel_pass_dispatch import REFERENCE_SHA256
 from .audit_intel_x86_emission import EXPRESSION, EmissionProbe
@@ -106,7 +109,7 @@ def decode_switch(detector, native, encoder, opcodes, registers, pe, source, fac
 
 
 def decode_blocks(native, encoder, opcodes, base, entry, body, source, heads, default, to_row):
-    assert len(set(heads)) == 11
+    assert len(set(heads)) == len(heads) and heads[0] == 0
     native.decoder.load(body)
     blocks, sizes, reachable = {}, [], set()
     for head in heads:
@@ -146,8 +149,10 @@ def workloads():
 
 
 class SourceExecution:
-    def __init__(self, switch, image):
+    def __init__(self, switch, image, *, case_actions=None):
         self.switch = switch
+        self.actions = tuple(range(len(switch.case_offsets))) if case_actions is None else tuple(case_actions)
+        assert len(self.actions) == len(switch.case_offsets)
         self.vm = Uc(UC_ARCH_X86, UC_MODE_64)
         entry, table = (switch.base + rva for rva in (switch.entry, switch.table))
         self.vm.mem_map(entry & -4096, 4096, UC_PROT_READ | UC_PROT_EXEC)
@@ -163,10 +168,12 @@ class SourceExecution:
 
     def measure(self, weights):
         s, vm = self.switch, self.vm
+        case_count = len(s.case_offsets)
+        assert len(weights) == case_count + 1
         visits, arcs = Counter(), Counter()
         for case, count in enumerate(weights):
             for i in range(count):
-                index = case if case < 8 else (8, 9, 0xFFFFFFFF)[i % 3]
+                index = case if case < case_count else (case_count, case_count + 1, 0xFFFFFFFF)[i % 3]
                 value = (0x80000001 * (i + 1) + (case << 16)) & 0xFFFFFFFF
                 self.path.clear()
                 for r, v in ((x86.UC_X86_REG_RSP, self.sp), (x86.UC_X86_REG_ECX, index), (x86.UC_X86_REG_EDX, value)):
@@ -174,14 +181,20 @@ class SourceExecution:
                 vm.emu_start(s.base + s.entry, self.done, count=32)
                 values = (value + 11, value * 7, value ^ 0x81, value >> 5, value - 13, value | 0x410,
                           value * value, ~value, 0)
-                assert vm.reg_read(x86.UC_X86_REG_RIP) == self.done and vm.reg_read(x86.UC_X86_REG_EAX) == values[case] & 0xFFFFFFFF
-                assert self.path == ([0, s.dispatch, s.case_offsets[case]] if case < 8 else [0, s.default])
+                action = self.actions[case] if case < case_count else None
+                answer = values[action] & 0xFFFFFFFF if action is not None else 0
+                assert vm.reg_read(x86.UC_X86_REG_RIP) == self.done and vm.reg_read(x86.UC_X86_REG_EAX) == answer
+                assert self.path == ([0, s.dispatch, s.case_offsets[case]] if case < case_count else [0, s.default])
                 visits.update(self.path)
                 arcs.update(zip(self.path, self.path[1:]))
         return visits, arcs
 
 
 class SwitchLayout(DefaultBlockOrderProbe):
+    # The forced eleven-block precise solver needs space for its subset tables.
+    heap_size = 0xc0000
+    max_allocation_size = 0x40000
+
     def __init__(self, image):
         super().__init__(image)
         self.machine.hook_add(UC_HOOK_CODE, self.observe_vectors, begin=EXT_SOLVER, end=EXT_SOLVER)
@@ -198,7 +211,8 @@ class SwitchLayout(DefaultBlockOrderProbe):
     def describe_graph(self, blocks, source_labels):
         return super().describe_graph(blocks, (*source_labels, self.table_symbol))
 
-    def apply(self, s, visits, arcs, attached, quality):
+    def apply(self, s, visits, arcs, attached, quality, *, precise_max_blocks=DEFAULT_SMALL_THRESHOLD, dispatch_successors=None):
+        self.put(SMALL_THRESHOLD, "I", precise_max_blocks)
         blocks, labels = self.prepare_function(len(s.heads), quality, visits[0])
         by_head = dict(zip(s.heads, blocks, strict=True))
         self.table_symbol = self.reserve(0x68)
@@ -222,7 +236,7 @@ class SwitchLayout(DefaultBlockOrderProbe):
         default_count = attached.get((s.guard, s.default), 0)
         self.add_edge(blocks[0], by_head[s.default], default_count, 0)
         self.add_edge(blocks[0], by_head[s.dispatch], visits[0] - default_count, 0)
-        for target in s.case_offsets:
+        for target in s.case_offsets if dispatch_successors is None else dispatch_successors:
             self.add_edge(by_head[s.dispatch], by_head[target], attached.get((s.jump, target), 0), 0)
         original = self.describe_graph(blocks, ())
         for i, (count, _, edges, _) in enumerate(original):
@@ -231,12 +245,18 @@ class SwitchLayout(DefaultBlockOrderProbe):
         expected = ext_tsp_inputs(profile_graph(original), s.sizes, tuple(visits[h] for h in s.heads))
         self.inputs = None
         order, changed = self.run_reorder(original, instruction_limit=8_000_000)
-        if quality == 1.0:
+        if quality != 1.0:
+            solver = None
+            assert self.inputs is None and not self.layout_calls and order == tuple(range(len(blocks)))
+        elif len(blocks) <= precise_max_blocks:
+            solver = "Precise TSP"
+            assert self.inputs is None and self.layout_calls == [SOLVE, INSTALL, RELEASE]
+            assert order == precise_tsp_order(profile_graph(original))
+        else:
+            solver = "ExtTSP"
             assert self.inputs == expected and self.layout_calls == [EXT_TSP, EXT_SOLVER, INSTALL, RELEASE]
             assert order == solve_ext_tsp(expected).order
-        else:
-            assert self.inputs is None and not self.layout_calls and order == tuple(range(len(blocks)))
-        return dict(order=[s.heads[i] for i in order], solver="ExtTSP" if self.inputs is not None else None,
+        return dict(order=[s.heads[i] for i in order], solver=solver,
                     changed=bool(changed), block_counts=list(expected.counts),
                     measured_edges=[[a, b, hits] for (a, b), hits in sorted(arcs.items())])
 
