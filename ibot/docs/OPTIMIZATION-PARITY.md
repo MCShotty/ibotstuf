@@ -10002,14 +10002,46 @@ inlined values. All 384 fallback calls returned the changed values
 from the original leaves.
 [Hardware comparisons on pristine and changed leaves](../evidence/intel-1.0.10072.1125/host-promoted-fallback-image.json)
 
+## Reconstruction 504 · A single target sample changes hot-loop admission
+
+The indirect call now sits inside a decoded counted loop. Intel's
+promotion rewrite moved the decrement and conditional branch into the
+shared continuation. Its CFG repair transferred both original edges,
+including their counts, to that block. After inlining and basic-block
+reordering, Intel's loop finder recovered the guard blocks, both
+inlined bodies, the fallback and the continuation as one natural loop.
+
+With 100 entries and 10,000 sampled backedges, the call block had
+10,100 executions. Target counts of 6,060 and 4,040 accounted for all
+of them. The surviving indirect call had count zero. At RVA
+`0x376ad2` Intel accepted that call without resolving a callee, and
+the loop reached dependency graph construction.
+
+Adding one target sample to the second target left the source bytes,
+backedge count, two promoted targets and block order identical. Intel
+scaled the counts of 6,060 and 4,041 to 6,059 and 4,040. That left a
+count of one on the indirect fallback. The dependency worker then
+checked the call operand. Both register and memory forms failed the
+direct-symbol requirement and the worker rejected the whole loop.
+The input profile itself contained only the two known targets.
+
+Eight controls with 9,999 backedges returned before checking the
+call. At 10,000 backedges four cases reached graph construction and
+four failed the call check. The same result held with absolute and
+RIP-relative guards. This checkpoint follows the original admission
+decision up to graph construction.
+[Raw branch records, native loop members, scaled counts and executed checks](../evidence/intel-1.0.10072.1125/promoted-loop-admission.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
    application callbacks are established. Checkpoints 499–503 cover
    inlined waits, selected alignment and both output routes for an
-   acyclic promoted caller. Trace a surviving indirect fallback inside
-   a hot loop through dependency admission. Compare the composed image
-   with a captured original run identified by its hash.
+   acyclic promoted caller. Checkpoint 504 traces a surviving indirect
+   fallback inside a hot loop through dependency admission. Follow an
+   admitted loop through scalar recovery and compare its emitted code
+   with the one-sample rejection. Compare the composed image with a
+   captured original run identified by its hash.
 2. **Trace automatic vectorizer admission.** Checkpoints 497–498 trace
    the generated counter from module construction to the nested count
    decision. Follow the effects on memory for a source loop that
