@@ -11005,8 +11005,8 @@ Across **36 completed plan imports**, 24 masks had an instruction recipe
 and 12 referred back to the scalar definition. We followed the selected
 value to the first successor, its complement to the second, and both
 inputs to the join. All 3,600 scalar branch decisions matched on x86-64,
-including the 3,200 cases from checkpoint 538. This establishes how the
-integer mask enters the vector plan. Its packed machine output remains open.
+including the 3,200 cases from checkpoint 538. Checkpoint 541 follows the
+32-bit arithmetic cases with an instruction recipe through to machine code.
 [Portable opcode exclusion rule](../reference/vector_masks.py) · [Native lookup results, matched instruction bytes and per-edge masks](../evidence/intel-1.0.10072.1125/vectorizer-comparison-import.json)
 
 ## Reconstruction 540 · Packed integer comparison and constant broadcast selection
@@ -11033,6 +11033,35 @@ signed immediate representation and that existing instructions survived
 each append. Both broadcast builders read the low 32 bits of target width.
 The comparison selector reads all 64.
 [Portable comparison selector](../reference/vector_masks.py) · [Portable immediate and broadcast rules](../reference/vector_immediates.py) · [Native opcode catalogue and builder outputs](../evidence/intel-1.0.10072.1125/vectorizer-integer-builders.json)
+
+## Reconstruction 541 · Integer branch masks in the published helper
+
+Intel's automatic vectorizer accepted 40 helpers with a conditional branch
+after a 32-bit add, AND, left shift or logical right shift. Each caller
+retained three scalar calls and redirected its three vector-loop calls to
+the published helper. For `JE`, the emitter broadcast zero, compared it
+with the eight arithmetic results and cached that equality mask. For
+`JNE`, it cached the arithmetic result itself. Adding one to a locally
+loaded two produced a taken scalar branch and a packed `0x00000003` in
+each lane. The opposite edge got `0xfffffffc` and the joined edges got
+`0xffffffff`.
+
+The origin of the integer changes which physical register feeds the
+operation. A locally loaded word supplied all eight lanes. When the
+scalar source read its incoming `ECX`, the published operation instead
+read `YMM1`. The register broadcast for that case was in the working
+clone's vector preheader. Intel copied only the body into the published
+helper. Seeding `ECX` and the eight incoming lanes independently confirmed
+which values the helper used.
+
+The host executed **2,240 paired scalar and packed runs**, covering 17,920
+mask lanes. Of those lanes, 3,948 held values between zero and all ones.
+Each run also checked the scalar branch and the packed mask before its
+complement and join. Scalar and packed shifts kept the same immediate even
+when the two x86 instructions interpret it differently. With a locally
+loaded two and a left shift of 33, the scalar instruction produced four
+and the packed instruction produced zero in every lane.
+[Native trace and AVX2 replay](../tools/audit_intel_vectorizer_integer_masks.py) · [Published helper bytes and measured masks](../evidence/intel-1.0.10072.1125/vectorizer-integer-masks.json)
 
 ## Rebuild order
 
@@ -11081,9 +11110,10 @@ The comparison selector reads all 64.
    the exclusion scan, plan import and both edge masks.
    Checkpoint 540 recovers the integer comparison selector and the two
    broadcasts used when widening register and immediate operands.
-   An exploratory replay of the integer-comparison
-   helper stopped during preheader insertion-point selection. Its broadcast
-   and publication in the original compiler remain unverified.
+   Checkpoint 541 verifies the packed machine operations and both branch
+   masks in published helpers for four 32-bit arithmetic forms. For a
+   standalone scalar comparison imported as an external value, tracing
+   still ends during preheader insertion-point selection.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.

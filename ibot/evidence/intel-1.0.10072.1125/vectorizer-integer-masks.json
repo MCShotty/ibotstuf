@@ -1,0 +1,4230 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "published_helpers": 40,
+  "redirected_calls": 120,
+  "stages": [
+    "original automatic loop and helper selection",
+    "packed recipe result cached and read by the opposite arm",
+    "register assignment, helper publication and redirection of three caller sites",
+    "complete x86-64 scalar and packed helper execution plus independently relocated prefixes"
+  ],
+  "literal_inputs": [
+    0,
+    1,
+    2,
+    3,
+    7,
+    8,
+    31,
+    32,
+    305419896,
+    1431655765,
+    2147483647,
+    2147483648,
+    4294967294,
+    4294967295
+  ],
+  "ecx_inputs": [
+    0,
+    4294967295
+  ],
+  "ymm1_inputs": [
+    [
+      0,
+      1,
+      2,
+      1431655765,
+      2147483648,
+      2147483647,
+      4294967294,
+      4294967295
+    ],
+    [
+      4294967295,
+      4294967294,
+      4294967293,
+      2863311530,
+      2147483647,
+      2147483648,
+      1,
+      0
+    ]
+  ],
+  "hardware": {
+    "pairs": 2240,
+    "scalar_taken": 1120,
+    "lanes": 17920,
+    "partial_mask_lanes": 3948,
+    "mixed_masks": 672
+  },
+  "cases": [
+    {
+      "form": "ADD32ri8",
+      "immediate": 1,
+      "condition": 4,
+      "source_input": "ECX",
+      "packed_operand": "ymm1",
+      "mask_register": "ymm2",
+      "complement_register": "ymm3",
+      "join_register": "ymm2",
+      "compare_requests": [
+        [
+          32,
+          256
+        ]
+      ],
+      "entry_broadcasts": [
+        [
+          "VBROADCASTSSYrr",
+          0,
+          0,
+          [
+            [
+              1,
+              25
+            ],
+            [
+              1,
+              25
+            ]
+          ]
+        ]
+      ],
+      "clone_setup": [
+        {
+          "block": 9,
+          "instruction": 14
+        }
+      ],
+      "recipes": {
+        "ADD32ri8": [
+          "MOV32ri",
+          "VMOVDI2PDIrr",
+          "VBROADCASTSSYrr",
+          "VPADDDYrr"
+        ],
+        "CMP32ri": [
+          "MOV32ri",
+          "VMOVDI2PDIrr",
+          "VBROADCASTSSYrr",
+          "VPCMPEQDYrr"
+        ]
+      },
+      "scalar": "c5fa1005d8ffffffc5fa1005d0ffffffc5fa1005c8ffffffc5fa1005c0ffffffc5fa1005b8ffffffc5fa1005b0ffffff83c101742cc5fa1005a3ffffffc5fa10059bffffffc5fa100593ffffffc5fa10058bffffffc5fa100583ffffff4839c9c3c5fa100577ffffffc5fa10056fffffffc5fa100567ffffffc5fa10055fffffffc5fa100557ffffff4839c9c3",
+      "flags_prefix": "c5fa100578fdffffc5fa100570fdffffc5fa100568fdffffc5fa100560fdffffc5fa100558fdffffc5fa100550fdffff83c101",
+      "diagnostic_branch": "740331c0c3b801000000c3",
+      "packed": "c4e27d1805f7feffffc5fe6fc0c4e27d1805eafeffffc5fe6fc0c4e27d1805ddfeffffc5fe6fc0c4e27d1805d0feffffc5fe6fc0c4e27d1805c3feffffc5fe6fc0c4e27d1805b6feffffc5fe6fc0be01000000c5f96ec6c4e27d18c0c5f5fed0be00000000c5f96ec6c4e27d18c0c5ed76d0c4e27d180585feffffc5fe6fc0c4e27d180578feffffc5fe6fc0c4e27d18056bfeffffc5fe6fc0c4e27d18055efeffffc5fe6fc0c4e27d180551feffffc5fe6fc0c5f576c9c5ed57d9c4e27d18053cfeffffc5fe6fc0c4e27d18052ffeffffc5fe6fc0c4e27d180522feffffc5fe6fc0c4e27d180515feffffc5fe6fc0c4e27d180508feffffc5fe6fc0c5ed56d3c3",
+      "packed_prefix": "c4e27d180517fdffffc5fe6fc0c4e27d18050afdffffc5fe6fc0c4e27d1805fdfcffffc5fe6fc0c4e27d1805f0fcffffc5fe6fc0c4e27d1805e3fcffffc5fe6fc0c4e27d1805d6fcffffc5fe6fc0be01000000c5f96ec6c4e27d18c0c5f5fed0be00000000c5f96ec6c4e27d18c0c5ed76d0",
+      "machine_operation": "vpaddd ymm2, ymm1, ymm0",
+      "instructions": 44,
+      "redirected_calls": 3,
+      "hardware": {
+        "pairs": 56,
+        "scalar_taken": 28,
+        "lanes": 448,
+        "partial_mask_lanes": 0,
+        "mixed_masks": 56
+      },
+      "examples": [
+        {
+          "literal": 2,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 1,
+          "scalar_taken": false,
+          "packed_mask": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4294967295
+          ]
+        },
+        {
+          "literal": 2147483648,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 1,
+          "scalar_taken": false,
+          "packed_mask": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4294967295
+          ]
+        }
+      ]
+    },
+    {
+      "form": "ADD32ri8",
+      "immediate": 1,
+      "condition": 4,
+      "source_input": "literal",
+      "packed_operand": "ymm2",
+      "mask_register": "ymm2",
+      "complement_register": "ymm3",
+      "join_register": "ymm2",
+      "compare_requests": [
+        [
+          32,
+          256
+        ]
+      ],
+      "entry_broadcasts": [],
+      "clone_setup": [],
+      "recipes": {
+        "ADD32ri8": [
+          "MOV32ri",
+          "VMOVDI2PDIrr",
+          "VBROADCASTSSYrr",
+          "VPADDDYrr"
+        ],
+        "CMP32ri": [
+          "MOV32ri",
+          "VMOVDI2PDIrr",
+          "VBROADCASTSSYrr",
+          "VPCMPEQDYrr"
+        ]
+      },
+      "scalar": "c5fa1005d8ffffffc5fa1005d0ffffffc5fa1005c8ffffffc5fa1005c0ffffffc5fa1005b8ffffffc5fa1005b0ffffffc5f97ec183c101742cc5fa10059fffffffc5fa100597ffffffc5fa10058fffffffc5fa100587ffffffc5fa10057fffffff4839c9c3c5fa100573ffffffc5fa10056bffffffc5fa100563ffffffc5fa10055bffffffc5fa100553ffffff4839c9c3",
+      "flags_prefix": "c5fa100578fdffffc5fa100570fdffffc5fa100568fdffffc5fa100560fdffffc5fa100558fdffffc5fa100550fdffffc5f97ec183c101",
+      "diagnostic_branch": "740331c0c3b801000000c3",
+      "packed": "c4e27d1805f7feffffc5fe6fc0c4e27d1805eafeffffc5fe6fc0c4e27d1805ddfeffffc5fe6fc0c4e27d1805d0feffffc5fe6fc0c4e27d1805c3feffffc5fe6fc0c4e27d1805b6feffffc5fe6fc0c5fe6fd0be01000000c5f96ec6c4e27d18c0c5edfed0be00000000c5f96ec6c4e27d18c0c5ed76d0c4e27d180581feffffc5fe6fc0c4e27d180574feffffc5fe6fc0c4e27d180567feffffc5fe6fc0c4e27d18055afeffffc5fe6fc0c4e27d18054dfeffffc5fe6fc0c5f576c9c5ed57d9c4e27d180538feffffc5fe6fc0c4e27d18052bfeffffc5fe6fc0c4e27d18051efeffffc5fe6fc0c4e27d180511feffffc5fe6fc0c4e27d180504feffffc5fe6fc0c5ed56d3c3",
+      "packed_prefix": "c4e27d180517fdffffc5fe6fc0c4e27d18050afdffffc5fe6fc0c4e27d1805fdfcffffc5fe6fc0c4e27d1805f0fcffffc5fe6fc0c4e27d1805e3fcffffc5fe6fc0c4e27d1805d6fcffffc5fe6fc0c5fe6fd0be01000000c5f96ec6c4e27d18c0c5edfed0be00000000c5f96ec6c4e27d18c0c5ed76d0",
+      "machine_operation": "vpaddd ymm2, ymm2, ymm0",
+      "instructions": 45,
+      "redirected_calls": 3,
+      "hardware": {
+        "pairs": 56,
+        "scalar_taken": 4,
+        "lanes": 448,
+        "partial_mask_lanes": 0,
+        "mixed_masks": 0
+      },
+      "examples": [
+        {
+          "literal": 2,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 3,
+          "scalar_taken": false,
+          "packed_mask": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "literal": 2147483648,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 2147483649,
+          "scalar_taken": false,
+          "packed_mask": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "form": "ADD32ri8",
+      "immediate": 1,
+      "condition": 5,
+      "source_input": "ECX",
+      "packed_operand": "ymm1",
+      "mask_register": "ymm2",
+      "complement_register": "ymm3",
+      "join_register": "ymm2",
+      "compare_requests": [],
+      "entry_broadcasts": [
+        [
+          "VBROADCASTSSYrr",
+          0,
+          0,
+          [
+            [
+              1,
+              25
+            ],
+            [
+              1,
+              25
+            ]
+          ]
+        ]
+      ],
+      "clone_setup": [
+        {
+          "block": 9,
+          "instruction": 14
+        }
+      ],
+      "recipes": {
+        "ADD32ri8": [
+          "MOV32ri",
+          "VMOVDI2PDIrr",
+          "VBROADCASTSSYrr",
+          "VPADDDYrr"
+        ]
+      },
+      "scalar": "c5fa1005d8ffffffc5fa1005d0ffffffc5fa1005c8ffffffc5fa1005c0ffffffc5fa1005b8ffffffc5fa1005b0ffffff83c101752cc5fa1005a3ffffffc5fa10059bffffffc5fa100593ffffffc5fa10058bffffffc5fa100583ffffff4839c9c3c5fa100577ffffffc5fa10056fffffffc5fa100567ffffffc5fa10055fffffffc5fa100557ffffff4839c9c3",
+      "flags_prefix": "c5fa100578fdffffc5fa100570fdffffc5fa100568fdffffc5fa100560fdffffc5fa100558fdffffc5fa100550fdffff83c101",
+      "diagnostic_branch": "750331c0c3b801000000c3",
+      "packed": "c4e27d1805f7feffffc5fe6fc0c4e27d1805eafeffffc5fe6fc0c4e27d1805ddfeffffc5fe6fc0c4e27d1805d0feffffc5fe6fc0c4e27d1805c3feffffc5fe6fc0c4e27d1805b6feffffc5fe6fc0be01000000c5f96ec6c4e27d18c0c5f5fed0c4e27d180597feffffc5fe6fc0c4e27d18058afeffffc5fe6fc0c4e27d18057dfeffffc5fe6fc0c4e27d180570feffffc5fe6fc0c4e27d180563feffffc5fe6fc0c5f576c9c5ed57d9c4e27d18054efeffffc5fe6fc0c4e27d180541feffffc5fe6fc0c4e27d180534feffffc5fe6fc0c4e27d180527feffffc5fe6fc0c4e27d18051afeffffc5fe6fc0c5ed56d3c3",
+      "packed_prefix": "c4e27d180517fdffffc5fe6fc0c4e27d18050afdffffc5fe6fc0c4e27d1805fdfcffffc5fe6fc0c4e27d1805f0fcffffc5fe6fc0c4e27d1805e3fcffffc5fe6fc0c4e27d1805d6fcffffc5fe6fc0be01000000c5f96ec6c4e27d18c0c5f5fed0",
+      "machine_operation": "vpaddd ymm2, ymm1, ymm0",
+      "instructions": 40,
+      "redirected_calls": 3,
+      "hardware": {
+        "pairs": 56,
+        "scalar_taken": 28,
+        "lanes": 448,
+        "partial_mask_lanes": 336,
+        "mixed_masks": 56
+      },
+      "examples": [
+        {
+          "literal": 2,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 1,
+          "scalar_taken": true,
+          "packed_mask": [
+            1,
+            2,
+            3,
+            1431655766,
+            2147483649,
+            2147483648,
+            4294967295,
+            0
+          ]
+        },
+        {
+          "literal": 2147483648,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 1,
+          "scalar_taken": true,
+          "packed_mask": [
+            1,
+            2,
+            3,
+            1431655766,
+            2147483649,
+            2147483648,
+            4294967295,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "form": "ADD32ri8",
+      "immediate": 1,
+      "condition": 5,
+      "source_input": "literal",
+      "packed_operand": "ymm2",
+      "mask_register": "ymm2",
+      "complement_register": "ymm3",
+      "join_register": "ymm2",
+      "compare_requests": [],
+      "entry_broadcasts": [],
+      "clone_setup": [],
+      "recipes": {
+        "ADD32ri8": [
+          "MOV32ri",
+          "VMOVDI2PDIrr",
+          "VBROADCASTSSYrr",
+          "VPADDDYrr"
+        ]
+      },
+      "scalar": "c5fa1005d8ffffffc5fa1005d0ffffffc5fa1005c8ffffffc5fa1005c0ffffffc5fa1005b8ffffffc5fa1005b0ffffffc5f97ec183c101752cc5fa10059fffffffc5fa100597ffffffc5fa10058fffffffc5fa100587ffffffc5fa10057fffffff4839c9c3c5fa100573ffffffc5fa10056bffffffc5fa100563ffffffc5fa10055bffffffc5fa100553ffffff4839c9c3",
+      "flags_prefix": "c5fa100578fdffffc5fa100570fdffffc5fa100568fdffffc5fa100560fdffffc5fa100558fdffffc5fa100550fdffffc5f97ec183c101",
+      "diagnostic_branch": "750331c0c3b801000000c3",
+      "packed": "c4e27d1805f7feffffc5fe6fc0c4e27d1805eafeffffc5fe6fc0c4e27d1805ddfeffffc5fe6fc0c4e27d1805d0feffffc5fe6fc0c4e27d1805c3feffffc5fe6fc0c4e27d1805b6feffffc5fe6fc0c5fe6fd0be01000000c5f96ec6c4e27d18c0c5edfed0c4e27d180593feffffc5fe6fc0c4e27d180586feffffc5fe6fc0c4e27d180579feffffc5fe6fc0c4e27d18056cfeffffc5fe6fc0c4e27d18055ffeffffc5fe6fc0c5f576c9c5ed57d9c4e27d18054afeffffc5fe6fc0c4e27d18053dfeffffc5fe6fc0c4e27d180530feffffc5fe6fc0c4e27d180523feffffc5fe6fc0c4e27d180516feffffc5fe6fc0c5ed56d3c3",
+      "packed_prefix": "c4e27d180517fdffffc5fe6fc0c4e27d18050afdffffc5fe6fc0c4e27d1805fdfcffffc5fe6fc0c4e27d1805f0fcffffc5fe6fc0c4e27d1805e3fcffffc5fe6fc0c4e27d1805d6fcffffc5fe6fc0c5fe6fd0be01000000c5f96ec6c4e27d18c0c5edfed0",
+      "machine_operation": "vpaddd ymm2, ymm2, ymm0",
+      "instructions": 41,
+      "redirected_calls": 3,
+      "hardware": {
+        "pairs": 56,
+        "scalar_taken": 52,
+        "lanes": 448,
+        "partial_mask_lanes": 384,
+        "mixed_masks": 0
+      },
+      "examples": [
+        {
+          "literal": 2,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 3,
+          "scalar_taken": true,
+          "packed_mask": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "literal": 2147483648,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 2147483649,
+          "scalar_taken": true,
+          "packed_mask": [
+            2147483649,
+            2147483649,
+            2147483649,
+            2147483649,
+            2147483649,
+            2147483649,
+            2147483649,
+            2147483649
+          ]
+        }
+      ]
+    },
+    {
+      "form": "ADD32ri8",
+      "immediate": -1,
+      "condition": 4,
+      "source_input": "ECX",
+      "packed_operand": "ymm1",
+      "mask_register": "ymm2",
+      "complement_register": "ymm3",
+      "join_register": "ymm2",
+      "compare_requests": [
+        [
+          32,
+          256
+        ]
+      ],
+      "entry_broadcasts": [
+        [
+          "VBROADCASTSSYrr",
+          0,
+          0,
+          [
+            [
+              1,
+              25
+            ],
+            [
+              1,
+              25
+            ]
+          ]
+        ]
+      ],
+      "clone_setup": [
+        {
+          "block": 9,
+          "instruction": 14
+        }
+      ],
+      "recipes": {
+        "ADD32ri8": [
+          "MOV32ri",
+          "VMOVDI2PDIrr",
+          "VBROADCASTSSYrr",
+          "VPADDDYrr"
+        ],
+        "CMP32ri": [
+          "MOV32ri",
+          "VMOVDI2PDIrr",
+          "VBROADCASTSSYrr",
+          "VPCMPEQDYrr"
+        ]
+      },
+      "scalar": "c5fa1005d8ffffffc5fa1005d0ffffffc5fa1005c8ffffffc5fa1005c0ffffffc5fa1005b8ffffffc5fa1005b0ffffff83c1ff742cc5fa1005a3ffffffc5fa10059bffffffc5fa100593ffffffc5fa10058bffffffc5fa100583ffffff4839c9c3c5fa100577ffffffc5fa10056fffffffc5fa100567ffffffc5fa10055fffffffc5fa100557ffffff4839c9c3",
+      "flags_prefix": "c5fa100578fdffffc5fa100570fdffffc5fa100568fdffffc5fa100560fdffffc5fa100558fdffffc5fa100550fdffff83c1ff",
+      "diagnostic_branch": "740331c0c3b801000000c3",
+      "packed": "c4e27d1805f7feffffc5fe6fc0c4e27d1805eafeffffc5fe6fc0c4e27d1805ddfeffffc5fe6fc0c4e27d1805d0feffffc5fe6fc0c4e27d1805c3feffffc5fe6fc0c4e27d1805b6feffffc5fe6fc0beffffffffc5f96ec6c4e27d18c0c5f5fed0be00000000c5f96ec6c4e27d18c0c5ed76d0c4e27d180585feffffc5fe6fc0c4e27d180578feffffc5fe6fc0c4e27d18056bfeffffc5fe6fc0c4e27d18055efeffffc5fe6fc0c4e27d180551feffffc5fe6fc0c5f576c9c5ed57d9c4e27d18053cfeffffc5fe6fc0c4e27d18052ffeffffc5fe6fc0c4e27d180522feffffc5fe6fc0c4e27d180515feffffc5fe6fc0c4e27d180508feffffc5fe6fc0c5ed56d3c3",
+      "packed_prefix": "c4e27d180517fdffffc5fe6fc0c4e27d18050afdffffc5fe6fc0c4e27d1805fdfcffffc5fe6fc0c4e27d1805f0fcffffc5fe6fc0c4e27d1805e3fcffffc5fe6fc0c4e27d1805d6fcffffc5fe6fc0beffffffffc5f96ec6c4e27d18c0c5f5fed0be00000000c5f96ec6c4e27d18c0c5ed76d0",
+      "machine_operation": "vpaddd ymm2, ymm1, ymm0",
+      "instructions": 44,
+      "redirected_calls": 3,
+      "hardware": {
+        "pairs": 56,
+        "scalar_taken": 0,
+        "lanes": 448,
+        "partial_mask_lanes": 0,
+        "mixed_masks": 56
+      },
+      "examples": [
+        {
+          "literal": 2,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 4294967295,
+          "scalar_taken": false,
+          "packed_mask": [
+            0,
+            4294967295,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "literal": 2147483648,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 4294967295,
+          "scalar_taken": false,
+          "packed_mask": [
+            0,
+            4294967295,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "form": "ADD32ri8",
+      "immediate": -1,
+      "condition": 4,
+      "source_input": "literal",
+      "packed_operand": "ymm2",
+      "mask_register": "ymm2",
+      "complement_register": "ymm3",
+      "join_register": "ymm2",
+      "compare_requests": [
+        [
+          32,
+          256
+        ]
+      ],
+      "entry_broadcasts": [],
+      "clone_setup": [],
+      "recipes": {
+        "ADD32ri8": [
+          "MOV32ri",
+          "VMOVDI2PDIrr",
+          "VBROADCASTSSYrr",
+          "VPADDDYrr"
+        ],
+        "CMP32ri": [
+          "MOV32ri",
+          "VMOVDI2PDIrr",
+          "VBROADCASTSSYrr",
+          "VPCMPEQDYrr"
+        ]
+      },
+      "scalar": "c5fa1005d8ffffffc5fa1005d0ffffffc5fa1005c8ffffffc5fa1005c0ffffffc5fa1005b8ffffffc5fa1005b0ffffffc5f97ec183c1ff742cc5fa10059fffffffc5fa100597ffffffc5fa10058fffffffc5fa100587ffffffc5fa10057fffffff4839c9c3c5fa100573ffffffc5fa10056bffffffc5fa100563ffffffc5fa10055bffffffc5fa100553ffffff4839c9c3",
+      "flags_prefix": "c5fa100578fdffffc5fa100570fdffffc5fa100568fdffffc5fa100560fdffffc5fa100558fdffffc5fa100550fdffffc5f97ec183c1ff",
+      "diagnostic_branch": "740331c0c3b801000000c3",
+      "packed": "c4e27d1805f7feffffc5fe6fc0c4e27d1805eafeffffc5fe6fc0c4e27d1805ddfeffffc5fe6fc0c4e27d1805d0feffffc5fe6fc0c4e27d1805c3feffffc5fe6fc0c4e27d1805b6feffffc5fe6fc0c5fe6fd0beffffffffc5f96ec6c4e27d18c0c5edfed0be00000000c5f96ec6c4e27d18c0c5ed76d0c4e27d180581feffffc5fe6fc0c4e27d180574feffffc5fe6fc0c4e27d180567feffffc5fe6fc0c4e27d18055afeffffc5fe6fc0c4e27d18054dfeffffc5fe6fc0c5f576c9c5ed57d9c4e27d180538feffffc5fe6fc0c4e27d18052bfeffffc5fe6fc0c4e27d18051efeffffc5fe6fc0c4e27d180511feffffc5fe6fc0c4e27d180504feffffc5fe6fc0c5ed56d3c3",
+      "packed_prefix": "c4e27d180517fdffffc5fe6fc0c4e27d18050afdffffc5fe6fc0c4e27d1805fdfcffffc5fe6fc0c4e27d1805f0fcffffc5fe6fc0c4e27d1805e3fcffffc5fe6fc0c4e27d1805d6fcffffc5fe6fc0c5fe6fd0beffffffffc5f96ec6c4e27d18c0c5edfed0be00000000c5f96ec6c4e27d18c0c5ed76d0",
+      "machine_operation": "vpaddd ymm2, ymm2, ymm0",
+      "instructions": 45,
+      "redirected_calls": 3,
+      "hardware": {
+        "pairs": 56,
+        "scalar_taken": 4,
+        "lanes": 448,
+        "partial_mask_lanes": 0,
+        "mixed_masks": 0
+      },
+      "examples": [
+        {
+          "literal": 2,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 1,
+          "scalar_taken": false,
+          "packed_mask": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "literal": 2147483648,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 2147483647,
+          "scalar_taken": false,
+          "packed_mask": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "form": "ADD32ri8",
+      "immediate": -1,
+      "condition": 5,
+      "source_input": "ECX",
+      "packed_operand": "ymm1",
+      "mask_register": "ymm2",
+      "complement_register": "ymm3",
+      "join_register": "ymm2",
+      "compare_requests": [],
+      "entry_broadcasts": [
+        [
+          "VBROADCASTSSYrr",
+          0,
+          0,
+          [
+            [
+              1,
+              25
+            ],
+            [
+              1,
+              25
+            ]
+          ]
+        ]
+      ],
+      "clone_setup": [
+        {
+          "block": 9,
+          "instruction": 14
+        }
+      ],
+      "recipes": {
+        "ADD32ri8": [
+          "MOV32ri",
+          "VMOVDI2PDIrr",
+          "VBROADCASTSSYrr",
+          "VPADDDYrr"
+        ]
+      },
+      "scalar": "c5fa1005d8ffffffc5fa1005d0ffffffc5fa1005c8ffffffc5fa1005c0ffffffc5fa1005b8ffffffc5fa1005b0ffffff83c1ff752cc5fa1005a3ffffffc5fa10059bffffffc5fa100593ffffffc5fa10058bffffffc5fa100583ffffff4839c9c3c5fa100577ffffffc5fa10056fffffffc5fa100567ffffffc5fa10055fffffffc5fa100557ffffff4839c9c3",
+      "flags_prefix": "c5fa100578fdffffc5fa100570fdffffc5fa100568fdffffc5fa100560fdffffc5fa100558fdffffc5fa100550fdffff83c1ff",
+      "diagnostic_branch": "750331c0c3b801000000c3",
+      "packed": "c4e27d1805f7feffffc5fe6fc0c4e27d1805eafeffffc5fe6fc0c4e27d1805ddfeffffc5fe6fc0c4e27d1805d0feffffc5fe6fc0c4e27d1805c3feffffc5fe6fc0c4e27d1805b6feffffc5fe6fc0beffffffffc5f96ec6c4e27d18c0c5f5fed0c4e27d180597feffffc5fe6fc0c4e27d18058afeffffc5fe6fc0c4e27d18057dfeffffc5fe6fc0c4e27d180570feffffc5fe6fc0c4e27d180563feffffc5fe6fc0c5f576c9c5ed57d9c4e27d18054efeffffc5fe6fc0c4e27d180541feffffc5fe6fc0c4e27d180534feffffc5fe6fc0c4e27d180527feffffc5fe6fc0c4e27d18051afeffffc5fe6fc0c5ed56d3c3",
+      "packed_prefix": "c4e27d180517fdffffc5fe6fc0c4e27d18050afdffffc5fe6fc0c4e27d1805fdfcffffc5fe6fc0c4e27d1805f0fcffffc5fe6fc0c4e27d1805e3fcffffc5fe6fc0c4e27d1805d6fcffffc5fe6fc0beffffffffc5f96ec6c4e27d18c0c5f5fed0",
+      "machine_operation": "vpaddd ymm2, ymm1, ymm0",
+      "instructions": 40,
+      "redirected_calls": 3,
+      "hardware": {
+        "pairs": 56,
+        "scalar_taken": 56,
+        "lanes": 448,
+        "partial_mask_lanes": 336,
+        "mixed_masks": 56
+      },
+      "examples": [
+        {
+          "literal": 2,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 4294967295,
+          "scalar_taken": true,
+          "packed_mask": [
+            4294967295,
+            0,
+            1,
+            1431655764,
+            2147483647,
+            2147483646,
+            4294967293,
+            4294967294
+          ]
+        },
+        {
+          "literal": 2147483648,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 4294967295,
+          "scalar_taken": true,
+          "packed_mask": [
+            4294967295,
+            0,
+            1,
+            1431655764,
+            2147483647,
+            2147483646,
+            4294967293,
+            4294967294
+          ]
+        }
+      ]
+    },
+    {
+      "form": "ADD32ri8",
+      "immediate": -1,
+      "condition": 5,
+      "source_input": "literal",
+      "packed_operand": "ymm2",
+      "mask_register": "ymm2",
+      "complement_register": "ymm3",
+      "join_register": "ymm2",
+      "compare_requests": [],
+      "entry_broadcasts": [],
+      "clone_setup": [],
+      "recipes": {
+        "ADD32ri8": [
+          "MOV32ri",
+          "VMOVDI2PDIrr",
+          "VBROADCASTSSYrr",
+          "VPADDDYrr"
+        ]
+      },
+      "scalar": "c5fa1005d8ffffffc5fa1005d0ffffffc5fa1005c8ffffffc5fa1005c0ffffffc5fa1005b8ffffffc5fa1005b0ffffffc5f97ec183c1ff752cc5fa10059fffffffc5fa100597ffffffc5fa10058fffffffc5fa100587ffffffc5fa10057fffffff4839c9c3c5fa100573ffffffc5fa10056bffffffc5fa100563ffffffc5fa10055bffffffc5fa100553ffffff4839c9c3",
+      "flags_prefix": "c5fa100578fdffffc5fa100570fdffffc5fa100568fdffffc5fa100560fdffffc5fa100558fdffffc5fa100550fdffffc5f97ec183c1ff",
+      "diagnostic_branch": "750331c0c3b801000000c3",
+      "packed": "c4e27d1805f7feffffc5fe6fc0c4e27d1805eafeffffc5fe6fc0c4e27d1805ddfeffffc5fe6fc0c4e27d1805d0feffffc5fe6fc0c4e27d1805c3feffffc5fe6fc0c4e27d1805b6feffffc5fe6fc0c5fe6fd0beffffffffc5f96ec6c4e27d18c0c5edfed0c4e27d180593feffffc5fe6fc0c4e27d180586feffffc5fe6fc0c4e27d180579feffffc5fe6fc0c4e27d18056cfeffffc5fe6fc0c4e27d18055ffeffffc5fe6fc0c5f576c9c5ed57d9c4e27d18054afeffffc5fe6fc0c4e27d18053dfeffffc5fe6fc0c4e27d180530feffffc5fe6fc0c4e27d180523feffffc5fe6fc0c4e27d180516feffffc5fe6fc0c5ed56d3c3",
+      "packed_prefix": "c4e27d180517fdffffc5fe6fc0c4e27d18050afdffffc5fe6fc0c4e27d1805fdfcffffc5fe6fc0c4e27d1805f0fcffffc5fe6fc0c4e27d1805e3fcffffc5fe6fc0c4e27d1805d6fcffffc5fe6fc0c5fe6fd0beffffffffc5f96ec6c4e27d18c0c5edfed0",
+      "machine_operation": "vpaddd ymm2, ymm2, ymm0",
+      "instructions": 41,
+      "redirected_calls": 3,
+      "hardware": {
+        "pairs": 56,
+        "scalar_taken": 52,
+        "lanes": 448,
+        "partial_mask_lanes": 384,
+        "mixed_masks": 0
+      },
+      "examples": [
+        {
+          "literal": 2,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 1,
+          "scalar_taken": true,
+          "packed_mask": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "literal": 2147483648,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 2147483647,
+          "scalar_taken": true,
+          "packed_mask": [
+            2147483647,
+            2147483647,
+            2147483647,
+            2147483647,
+            2147483647,
+            2147483647,
+            2147483647,
+            2147483647
+          ]
+        }
+      ]
+    },
+    {
+      "form": "AND32ri",
+      "immediate": 7,
+      "condition": 4,
+      "source_input": "ECX",
+      "packed_operand": "ymm1",
+      "mask_register": "ymm2",
+      "complement_register": "ymm3",
+      "join_register": "ymm2",
+      "compare_requests": [
+        [
+          32,
+          256
+        ]
+      ],
+      "entry_broadcasts": [
+        [
+          "VBROADCASTSSYrr",
+          0,
+          0,
+          [
+            [
+              1,
+              25
+            ],
+            [
+              1,
+              25
+            ]
+          ]
+        ]
+      ],
+      "clone_setup": [
+        {
+          "block": 9,
+          "instruction": 14
+        }
+      ],
+      "recipes": {
+        "AND32ri": [
+          "MOV32ri",
+          "VMOVDI2PDIrr",
+          "VBROADCASTSSYrr",
+          "VPANDYrr"
+        ],
+        "CMP32ri": [
+          "MOV32ri",
+          "VMOVDI2PDIrr",
+          "VBROADCASTSSYrr",
+          "VPCMPEQDYrr"
+        ]
+      },
+      "scalar": "c5fa1005d8ffffffc5fa1005d0ffffffc5fa1005c8ffffffc5fa1005c0ffffffc5fa1005b8ffffffc5fa1005b0ffffff81e107000000742cc5fa1005a0ffffffc5fa100598ffffffc5fa100590ffffffc5fa100588ffffffc5fa100580ffffff4839c9c3c5fa100574ffffffc5fa10056cffffffc5fa100564ffffffc5fa10055cffffffc5fa100554ffffff4839c9c3",
+      "flags_prefix": "c5fa100578fdffffc5fa100570fdffffc5fa100568fdffffc5fa100560fdffffc5fa100558fdffffc5fa100550fdffff81e107000000",
+      "diagnostic_branch": "740331c0c3b801000000c3",
+      "packed": "c4e27d1805f7feffffc5fe6fc0c4e27d1805eafeffffc5fe6fc0c4e27d1805ddfeffffc5fe6fc0c4e27d1805d0feffffc5fe6fc0c4e27d1805c3feffffc5fe6fc0c4e27d1805b6feffffc5fe6fc0be07000000c5f96ec6c4e27d18c0c5f5dbd0be00000000c5f96ec6c4e27d18c0c5ed76d0c4e27d180585feffffc5fe6fc0c4e27d180578feffffc5fe6fc0c4e27d18056bfeffffc5fe6fc0c4e27d18055efeffffc5fe6fc0c4e27d180551feffffc5fe6fc0c5f576c9c5ed57d9c4e27d18053cfeffffc5fe6fc0c4e27d18052ffeffffc5fe6fc0c4e27d180522feffffc5fe6fc0c4e27d180515feffffc5fe6fc0c4e27d180508feffffc5fe6fc0c5ed56d3c3",
+      "packed_prefix": "c4e27d180517fdffffc5fe6fc0c4e27d18050afdffffc5fe6fc0c4e27d1805fdfcffffc5fe6fc0c4e27d1805f0fcffffc5fe6fc0c4e27d1805e3fcffffc5fe6fc0c4e27d1805d6fcffffc5fe6fc0be07000000c5f96ec6c4e27d18c0c5f5dbd0be00000000c5f96ec6c4e27d18c0c5ed76d0",
+      "machine_operation": "vpand ymm2, ymm1, ymm0",
+      "instructions": 44,
+      "redirected_calls": 3,
+      "hardware": {
+        "pairs": 56,
+        "scalar_taken": 28,
+        "lanes": 448,
+        "partial_mask_lanes": 0,
+        "mixed_masks": 56
+      },
+      "examples": [
+        {
+          "literal": 2,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 0,
+          "scalar_taken": true,
+          "packed_mask": [
+            4294967295,
+            0,
+            0,
+            0,
+            4294967295,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "literal": 2147483648,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 0,
+          "scalar_taken": true,
+          "packed_mask": [
+            4294967295,
+            0,
+            0,
+            0,
+            4294967295,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "form": "AND32ri",
+      "immediate": 7,
+      "condition": 4,
+      "source_input": "literal",
+      "packed_operand": "ymm2",
+      "mask_register": "ymm2",
+      "complement_register": "ymm3",
+      "join_register": "ymm2",
+      "compare_requests": [
+        [
+          32,
+          256
+        ]
+      ],
+      "entry_broadcasts": [],
+      "clone_setup": [],
+      "recipes": {
+        "AND32ri": [
+          "MOV32ri",
+          "VMOVDI2PDIrr",
+          "VBROADCASTSSYrr",
+          "VPANDYrr"
+        ],
+        "CMP32ri": [
+          "MOV32ri",
+          "VMOVDI2PDIrr",
+          "VBROADCASTSSYrr",
+          "VPCMPEQDYrr"
+        ]
+      },
+      "scalar": "c5fa1005d8ffffffc5fa1005d0ffffffc5fa1005c8ffffffc5fa1005c0ffffffc5fa1005b8ffffffc5fa1005b0ffffffc5f97ec181e107000000742cc5fa10059cffffffc5fa100594ffffffc5fa10058cffffffc5fa100584ffffffc5fa10057cffffff4839c9c3c5fa100570ffffffc5fa100568ffffffc5fa100560ffffffc5fa100558ffffffc5fa100550ffffff4839c9c3",
+      "flags_prefix": "c5fa100578fdffffc5fa100570fdffffc5fa100568fdffffc5fa100560fdffffc5fa100558fdffffc5fa100550fdffffc5f97ec181e107000000",
+      "diagnostic_branch": "740331c0c3b801000000c3",
+      "packed": "c4e27d1805f7feffffc5fe6fc0c4e27d1805eafeffffc5fe6fc0c4e27d1805ddfeffffc5fe6fc0c4e27d1805d0feffffc5fe6fc0c4e27d1805c3feffffc5fe6fc0c4e27d1805b6feffffc5fe6fc0c5fe6fd0be07000000c5f96ec6c4e27d18c0c5eddbd0be00000000c5f96ec6c4e27d18c0c5ed76d0c4e27d180581feffffc5fe6fc0c4e27d180574feffffc5fe6fc0c4e27d180567feffffc5fe6fc0c4e27d18055afeffffc5fe6fc0c4e27d18054dfeffffc5fe6fc0c5f576c9c5ed57d9c4e27d180538feffffc5fe6fc0c4e27d18052bfeffffc5fe6fc0c4e27d18051efeffffc5fe6fc0c4e27d180511feffffc5fe6fc0c4e27d180504feffffc5fe6fc0c5ed56d3c3",
+      "packed_prefix": "c4e27d180517fdffffc5fe6fc0c4e27d18050afdffffc5fe6fc0c4e27d1805fdfcffffc5fe6fc0c4e27d1805f0fcffffc5fe6fc0c4e27d1805e3fcffffc5fe6fc0c4e27d1805d6fcffffc5fe6fc0c5fe6fd0be07000000c5f96ec6c4e27d18c0c5eddbd0be00000000c5f96ec6c4e27d18c0c5ed76d0",
+      "machine_operation": "vpand ymm2, ymm2, ymm0",
+      "instructions": 45,
+      "redirected_calls": 3,
+      "hardware": {
+        "pairs": 56,
+        "scalar_taken": 20,
+        "lanes": 448,
+        "partial_mask_lanes": 0,
+        "mixed_masks": 0
+      },
+      "examples": [
+        {
+          "literal": 2,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 2,
+          "scalar_taken": false,
+          "packed_mask": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "literal": 2147483648,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 0,
+          "scalar_taken": true,
+          "packed_mask": [
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295
+          ]
+        }
+      ]
+    },
+    {
+      "form": "AND32ri",
+      "immediate": 7,
+      "condition": 5,
+      "source_input": "ECX",
+      "packed_operand": "ymm1",
+      "mask_register": "ymm2",
+      "complement_register": "ymm3",
+      "join_register": "ymm2",
+      "compare_requests": [],
+      "entry_broadcasts": [
+        [
+          "VBROADCASTSSYrr",
+          0,
+          0,
+          [
+            [
+              1,
+              25
+            ],
+            [
+              1,
+              25
+            ]
+          ]
+        ]
+      ],
+      "clone_setup": [
+        {
+          "block": 9,
+          "instruction": 14
+        }
+      ],
+      "recipes": {
+        "AND32ri": [
+          "MOV32ri",
+          "VMOVDI2PDIrr",
+          "VBROADCASTSSYrr",
+          "VPANDYrr"
+        ]
+      },
+      "scalar": "c5fa1005d8ffffffc5fa1005d0ffffffc5fa1005c8ffffffc5fa1005c0ffffffc5fa1005b8ffffffc5fa1005b0ffffff81e107000000752cc5fa1005a0ffffffc5fa100598ffffffc5fa100590ffffffc5fa100588ffffffc5fa100580ffffff4839c9c3c5fa100574ffffffc5fa10056cffffffc5fa100564ffffffc5fa10055cffffffc5fa100554ffffff4839c9c3",
+      "flags_prefix": "c5fa100578fdffffc5fa100570fdffffc5fa100568fdffffc5fa100560fdffffc5fa100558fdffffc5fa100550fdffff81e107000000",
+      "diagnostic_branch": "750331c0c3b801000000c3",
+      "packed": "c4e27d1805f7feffffc5fe6fc0c4e27d1805eafeffffc5fe6fc0c4e27d1805ddfeffffc5fe6fc0c4e27d1805d0feffffc5fe6fc0c4e27d1805c3feffffc5fe6fc0c4e27d1805b6feffffc5fe6fc0be07000000c5f96ec6c4e27d18c0c5f5dbd0c4e27d180597feffffc5fe6fc0c4e27d18058afeffffc5fe6fc0c4e27d18057dfeffffc5fe6fc0c4e27d180570feffffc5fe6fc0c4e27d180563feffffc5fe6fc0c5f576c9c5ed57d9c4e27d18054efeffffc5fe6fc0c4e27d180541feffffc5fe6fc0c4e27d180534feffffc5fe6fc0c4e27d180527feffffc5fe6fc0c4e27d18051afeffffc5fe6fc0c5ed56d3c3",
+      "packed_prefix": "c4e27d180517fdffffc5fe6fc0c4e27d18050afdffffc5fe6fc0c4e27d1805fdfcffffc5fe6fc0c4e27d1805f0fcffffc5fe6fc0c4e27d1805e3fcffffc5fe6fc0c4e27d1805d6fcffffc5fe6fc0be07000000c5f96ec6c4e27d18c0c5f5dbd0",
+      "machine_operation": "vpand ymm2, ymm1, ymm0",
+      "instructions": 40,
+      "redirected_calls": 3,
+      "hardware": {
+        "pairs": 56,
+        "scalar_taken": 28,
+        "lanes": 448,
+        "partial_mask_lanes": 336,
+        "mixed_masks": 56
+      },
+      "examples": [
+        {
+          "literal": 2,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 0,
+          "scalar_taken": false,
+          "packed_mask": [
+            0,
+            1,
+            2,
+            5,
+            0,
+            7,
+            6,
+            7
+          ]
+        },
+        {
+          "literal": 2147483648,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 0,
+          "scalar_taken": false,
+          "packed_mask": [
+            0,
+            1,
+            2,
+            5,
+            0,
+            7,
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "form": "AND32ri",
+      "immediate": 7,
+      "condition": 5,
+      "source_input": "literal",
+      "packed_operand": "ymm2",
+      "mask_register": "ymm2",
+      "complement_register": "ymm3",
+      "join_register": "ymm2",
+      "compare_requests": [],
+      "entry_broadcasts": [],
+      "clone_setup": [],
+      "recipes": {
+        "AND32ri": [
+          "MOV32ri",
+          "VMOVDI2PDIrr",
+          "VBROADCASTSSYrr",
+          "VPANDYrr"
+        ]
+      },
+      "scalar": "c5fa1005d8ffffffc5fa1005d0ffffffc5fa1005c8ffffffc5fa1005c0ffffffc5fa1005b8ffffffc5fa1005b0ffffffc5f97ec181e107000000752cc5fa10059cffffffc5fa100594ffffffc5fa10058cffffffc5fa100584ffffffc5fa10057cffffff4839c9c3c5fa100570ffffffc5fa100568ffffffc5fa100560ffffffc5fa100558ffffffc5fa100550ffffff4839c9c3",
+      "flags_prefix": "c5fa100578fdffffc5fa100570fdffffc5fa100568fdffffc5fa100560fdffffc5fa100558fdffffc5fa100550fdffffc5f97ec181e107000000",
+      "diagnostic_branch": "750331c0c3b801000000c3",
+      "packed": "c4e27d1805f7feffffc5fe6fc0c4e27d1805eafeffffc5fe6fc0c4e27d1805ddfeffffc5fe6fc0c4e27d1805d0feffffc5fe6fc0c4e27d1805c3feffffc5fe6fc0c4e27d1805b6feffffc5fe6fc0c5fe6fd0be07000000c5f96ec6c4e27d18c0c5eddbd0c4e27d180593feffffc5fe6fc0c4e27d180586feffffc5fe6fc0c4e27d180579feffffc5fe6fc0c4e27d18056cfeffffc5fe6fc0c4e27d18055ffeffffc5fe6fc0c5f576c9c5ed57d9c4e27d18054afeffffc5fe6fc0c4e27d18053dfeffffc5fe6fc0c4e27d180530feffffc5fe6fc0c4e27d180523feffffc5fe6fc0c4e27d180516feffffc5fe6fc0c5ed56d3c3",
+      "packed_prefix": "c4e27d180517fdffffc5fe6fc0c4e27d18050afdffffc5fe6fc0c4e27d1805fdfcffffc5fe6fc0c4e27d1805f0fcffffc5fe6fc0c4e27d1805e3fcffffc5fe6fc0c4e27d1805d6fcffffc5fe6fc0c5fe6fd0be07000000c5f96ec6c4e27d18c0c5eddbd0",
+      "machine_operation": "vpand ymm2, ymm2, ymm0",
+      "instructions": 41,
+      "redirected_calls": 3,
+      "hardware": {
+        "pairs": 56,
+        "scalar_taken": 36,
+        "lanes": 448,
+        "partial_mask_lanes": 288,
+        "mixed_masks": 0
+      },
+      "examples": [
+        {
+          "literal": 2,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 2,
+          "scalar_taken": true,
+          "packed_mask": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "literal": 2147483648,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 0,
+          "scalar_taken": false,
+          "packed_mask": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "form": "AND32ri",
+      "immediate": 1431655765,
+      "condition": 4,
+      "source_input": "ECX",
+      "packed_operand": "ymm1",
+      "mask_register": "ymm2",
+      "complement_register": "ymm3",
+      "join_register": "ymm2",
+      "compare_requests": [
+        [
+          32,
+          256
+        ]
+      ],
+      "entry_broadcasts": [
+        [
+          "VBROADCASTSSYrr",
+          0,
+          0,
+          [
+            [
+              1,
+              25
+            ],
+            [
+              1,
+              25
+            ]
+          ]
+        ]
+      ],
+      "clone_setup": [
+        {
+          "block": 9,
+          "instruction": 14
+        }
+      ],
+      "recipes": {
+        "AND32ri": [
+          "MOV32ri",
+          "VMOVDI2PDIrr",
+          "VBROADCASTSSYrr",
+          "VPANDYrr"
+        ],
+        "CMP32ri": [
+          "MOV32ri",
+          "VMOVDI2PDIrr",
+          "VBROADCASTSSYrr",
+          "VPCMPEQDYrr"
+        ]
+      },
+      "scalar": "c5fa1005d8ffffffc5fa1005d0ffffffc5fa1005c8ffffffc5fa1005c0ffffffc5fa1005b8ffffffc5fa1005b0ffffff81e155555555742cc5fa1005a0ffffffc5fa100598ffffffc5fa100590ffffffc5fa100588ffffffc5fa100580ffffff4839c9c3c5fa100574ffffffc5fa10056cffffffc5fa100564ffffffc5fa10055cffffffc5fa100554ffffff4839c9c3",
+      "flags_prefix": "c5fa100578fdffffc5fa100570fdffffc5fa100568fdffffc5fa100560fdffffc5fa100558fdffffc5fa100550fdffff81e155555555",
+      "diagnostic_branch": "740331c0c3b801000000c3",
+      "packed": "c4e27d1805f7feffffc5fe6fc0c4e27d1805eafeffffc5fe6fc0c4e27d1805ddfeffffc5fe6fc0c4e27d1805d0feffffc5fe6fc0c4e27d1805c3feffffc5fe6fc0c4e27d1805b6feffffc5fe6fc0be55555555c5f96ec6c4e27d18c0c5f5dbd0be00000000c5f96ec6c4e27d18c0c5ed76d0c4e27d180585feffffc5fe6fc0c4e27d180578feffffc5fe6fc0c4e27d18056bfeffffc5fe6fc0c4e27d18055efeffffc5fe6fc0c4e27d180551feffffc5fe6fc0c5f576c9c5ed57d9c4e27d18053cfeffffc5fe6fc0c4e27d18052ffeffffc5fe6fc0c4e27d180522feffffc5fe6fc0c4e27d180515feffffc5fe6fc0c4e27d180508feffffc5fe6fc0c5ed56d3c3",
+      "packed_prefix": "c4e27d180517fdffffc5fe6fc0c4e27d18050afdffffc5fe6fc0c4e27d1805fdfcffffc5fe6fc0c4e27d1805f0fcffffc5fe6fc0c4e27d1805e3fcffffc5fe6fc0c4e27d1805d6fcffffc5fe6fc0be55555555c5f96ec6c4e27d18c0c5f5dbd0be00000000c5f96ec6c4e27d18c0c5ed76d0",
+      "machine_operation": "vpand ymm2, ymm1, ymm0",
+      "instructions": 44,
+      "redirected_calls": 3,
+      "hardware": {
+        "pairs": 56,
+        "scalar_taken": 28,
+        "lanes": 448,
+        "partial_mask_lanes": 0,
+        "mixed_masks": 56
+      },
+      "examples": [
+        {
+          "literal": 2,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 0,
+          "scalar_taken": true,
+          "packed_mask": [
+            4294967295,
+            0,
+            4294967295,
+            0,
+            4294967295,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "literal": 2147483648,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 0,
+          "scalar_taken": true,
+          "packed_mask": [
+            4294967295,
+            0,
+            4294967295,
+            0,
+            4294967295,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "form": "AND32ri",
+      "immediate": 1431655765,
+      "condition": 4,
+      "source_input": "literal",
+      "packed_operand": "ymm2",
+      "mask_register": "ymm2",
+      "complement_register": "ymm3",
+      "join_register": "ymm2",
+      "compare_requests": [
+        [
+          32,
+          256
+        ]
+      ],
+      "entry_broadcasts": [],
+      "clone_setup": [],
+      "recipes": {
+        "AND32ri": [
+          "MOV32ri",
+          "VMOVDI2PDIrr",
+          "VBROADCASTSSYrr",
+          "VPANDYrr"
+        ],
+        "CMP32ri": [
+          "MOV32ri",
+          "VMOVDI2PDIrr",
+          "VBROADCASTSSYrr",
+          "VPCMPEQDYrr"
+        ]
+      },
+      "scalar": "c5fa1005d8ffffffc5fa1005d0ffffffc5fa1005c8ffffffc5fa1005c0ffffffc5fa1005b8ffffffc5fa1005b0ffffffc5f97ec181e155555555742cc5fa10059cffffffc5fa100594ffffffc5fa10058cffffffc5fa100584ffffffc5fa10057cffffff4839c9c3c5fa100570ffffffc5fa100568ffffffc5fa100560ffffffc5fa100558ffffffc5fa100550ffffff4839c9c3",
+      "flags_prefix": "c5fa100578fdffffc5fa100570fdffffc5fa100568fdffffc5fa100560fdffffc5fa100558fdffffc5fa100550fdffffc5f97ec181e155555555",
+      "diagnostic_branch": "740331c0c3b801000000c3",
+      "packed": "c4e27d1805f7feffffc5fe6fc0c4e27d1805eafeffffc5fe6fc0c4e27d1805ddfeffffc5fe6fc0c4e27d1805d0feffffc5fe6fc0c4e27d1805c3feffffc5fe6fc0c4e27d1805b6feffffc5fe6fc0c5fe6fd0be55555555c5f96ec6c4e27d18c0c5eddbd0be00000000c5f96ec6c4e27d18c0c5ed76d0c4e27d180581feffffc5fe6fc0c4e27d180574feffffc5fe6fc0c4e27d180567feffffc5fe6fc0c4e27d18055afeffffc5fe6fc0c4e27d18054dfeffffc5fe6fc0c5f576c9c5ed57d9c4e27d180538feffffc5fe6fc0c4e27d18052bfeffffc5fe6fc0c4e27d18051efeffffc5fe6fc0c4e27d180511feffffc5fe6fc0c4e27d180504feffffc5fe6fc0c5ed56d3c3",
+      "packed_prefix": "c4e27d180517fdffffc5fe6fc0c4e27d18050afdffffc5fe6fc0c4e27d1805fdfcffffc5fe6fc0c4e27d1805f0fcffffc5fe6fc0c4e27d1805e3fcffffc5fe6fc0c4e27d1805d6fcffffc5fe6fc0c5fe6fd0be55555555c5f96ec6c4e27d18c0c5eddbd0be00000000c5f96ec6c4e27d18c0c5ed76d0",
+      "machine_operation": "vpand ymm2, ymm2, ymm0",
+      "instructions": 45,
+      "redirected_calls": 3,
+      "hardware": {
+        "pairs": 56,
+        "scalar_taken": 20,
+        "lanes": 448,
+        "partial_mask_lanes": 0,
+        "mixed_masks": 0
+      },
+      "examples": [
+        {
+          "literal": 2,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 0,
+          "scalar_taken": true,
+          "packed_mask": [
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295
+          ]
+        },
+        {
+          "literal": 2147483648,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 0,
+          "scalar_taken": true,
+          "packed_mask": [
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295
+          ]
+        }
+      ]
+    },
+    {
+      "form": "AND32ri",
+      "immediate": 1431655765,
+      "condition": 5,
+      "source_input": "ECX",
+      "packed_operand": "ymm1",
+      "mask_register": "ymm2",
+      "complement_register": "ymm3",
+      "join_register": "ymm2",
+      "compare_requests": [],
+      "entry_broadcasts": [
+        [
+          "VBROADCASTSSYrr",
+          0,
+          0,
+          [
+            [
+              1,
+              25
+            ],
+            [
+              1,
+              25
+            ]
+          ]
+        ]
+      ],
+      "clone_setup": [
+        {
+          "block": 9,
+          "instruction": 14
+        }
+      ],
+      "recipes": {
+        "AND32ri": [
+          "MOV32ri",
+          "VMOVDI2PDIrr",
+          "VBROADCASTSSYrr",
+          "VPANDYrr"
+        ]
+      },
+      "scalar": "c5fa1005d8ffffffc5fa1005d0ffffffc5fa1005c8ffffffc5fa1005c0ffffffc5fa1005b8ffffffc5fa1005b0ffffff81e155555555752cc5fa1005a0ffffffc5fa100598ffffffc5fa100590ffffffc5fa100588ffffffc5fa100580ffffff4839c9c3c5fa100574ffffffc5fa10056cffffffc5fa100564ffffffc5fa10055cffffffc5fa100554ffffff4839c9c3",
+      "flags_prefix": "c5fa100578fdffffc5fa100570fdffffc5fa100568fdffffc5fa100560fdffffc5fa100558fdffffc5fa100550fdffff81e155555555",
+      "diagnostic_branch": "750331c0c3b801000000c3",
+      "packed": "c4e27d1805f7feffffc5fe6fc0c4e27d1805eafeffffc5fe6fc0c4e27d1805ddfeffffc5fe6fc0c4e27d1805d0feffffc5fe6fc0c4e27d1805c3feffffc5fe6fc0c4e27d1805b6feffffc5fe6fc0be55555555c5f96ec6c4e27d18c0c5f5dbd0c4e27d180597feffffc5fe6fc0c4e27d18058afeffffc5fe6fc0c4e27d18057dfeffffc5fe6fc0c4e27d180570feffffc5fe6fc0c4e27d180563feffffc5fe6fc0c5f576c9c5ed57d9c4e27d18054efeffffc5fe6fc0c4e27d180541feffffc5fe6fc0c4e27d180534feffffc5fe6fc0c4e27d180527feffffc5fe6fc0c4e27d18051afeffffc5fe6fc0c5ed56d3c3",
+      "packed_prefix": "c4e27d180517fdffffc5fe6fc0c4e27d18050afdffffc5fe6fc0c4e27d1805fdfcffffc5fe6fc0c4e27d1805f0fcffffc5fe6fc0c4e27d1805e3fcffffc5fe6fc0c4e27d1805d6fcffffc5fe6fc0be55555555c5f96ec6c4e27d18c0c5f5dbd0",
+      "machine_operation": "vpand ymm2, ymm1, ymm0",
+      "instructions": 40,
+      "redirected_calls": 3,
+      "hardware": {
+        "pairs": 56,
+        "scalar_taken": 28,
+        "lanes": 448,
+        "partial_mask_lanes": 280,
+        "mixed_masks": 56
+      },
+      "examples": [
+        {
+          "literal": 2,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 0,
+          "scalar_taken": false,
+          "packed_mask": [
+            0,
+            1,
+            0,
+            1431655765,
+            0,
+            1431655765,
+            1431655764,
+            1431655765
+          ]
+        },
+        {
+          "literal": 2147483648,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 0,
+          "scalar_taken": false,
+          "packed_mask": [
+            0,
+            1,
+            0,
+            1431655765,
+            0,
+            1431655765,
+            1431655764,
+            1431655765
+          ]
+        }
+      ]
+    },
+    {
+      "form": "AND32ri",
+      "immediate": 1431655765,
+      "condition": 5,
+      "source_input": "literal",
+      "packed_operand": "ymm2",
+      "mask_register": "ymm2",
+      "complement_register": "ymm3",
+      "join_register": "ymm2",
+      "compare_requests": [],
+      "entry_broadcasts": [],
+      "clone_setup": [],
+      "recipes": {
+        "AND32ri": [
+          "MOV32ri",
+          "VMOVDI2PDIrr",
+          "VBROADCASTSSYrr",
+          "VPANDYrr"
+        ]
+      },
+      "scalar": "c5fa1005d8ffffffc5fa1005d0ffffffc5fa1005c8ffffffc5fa1005c0ffffffc5fa1005b8ffffffc5fa1005b0ffffffc5f97ec181e155555555752cc5fa10059cffffffc5fa100594ffffffc5fa10058cffffffc5fa100584ffffffc5fa10057cffffff4839c9c3c5fa100570ffffffc5fa100568ffffffc5fa100560ffffffc5fa100558ffffffc5fa100550ffffff4839c9c3",
+      "flags_prefix": "c5fa100578fdffffc5fa100570fdffffc5fa100568fdffffc5fa100560fdffffc5fa100558fdffffc5fa100550fdffffc5f97ec181e155555555",
+      "diagnostic_branch": "750331c0c3b801000000c3",
+      "packed": "c4e27d1805f7feffffc5fe6fc0c4e27d1805eafeffffc5fe6fc0c4e27d1805ddfeffffc5fe6fc0c4e27d1805d0feffffc5fe6fc0c4e27d1805c3feffffc5fe6fc0c4e27d1805b6feffffc5fe6fc0c5fe6fd0be55555555c5f96ec6c4e27d18c0c5eddbd0c4e27d180593feffffc5fe6fc0c4e27d180586feffffc5fe6fc0c4e27d180579feffffc5fe6fc0c4e27d18056cfeffffc5fe6fc0c4e27d18055ffeffffc5fe6fc0c5f576c9c5ed57d9c4e27d18054afeffffc5fe6fc0c4e27d18053dfeffffc5fe6fc0c4e27d180530feffffc5fe6fc0c4e27d180523feffffc5fe6fc0c4e27d180516feffffc5fe6fc0c5ed56d3c3",
+      "packed_prefix": "c4e27d180517fdffffc5fe6fc0c4e27d18050afdffffc5fe6fc0c4e27d1805fdfcffffc5fe6fc0c4e27d1805f0fcffffc5fe6fc0c4e27d1805e3fcffffc5fe6fc0c4e27d1805d6fcffffc5fe6fc0c5fe6fd0be55555555c5f96ec6c4e27d18c0c5eddbd0",
+      "machine_operation": "vpand ymm2, ymm2, ymm0",
+      "instructions": 41,
+      "redirected_calls": 3,
+      "hardware": {
+        "pairs": 56,
+        "scalar_taken": 36,
+        "lanes": 448,
+        "partial_mask_lanes": 288,
+        "mixed_masks": 0
+      },
+      "examples": [
+        {
+          "literal": 2,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 0,
+          "scalar_taken": false,
+          "packed_mask": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "literal": 2147483648,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 0,
+          "scalar_taken": false,
+          "packed_mask": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "form": "SHL32ri",
+      "immediate": 3,
+      "condition": 4,
+      "source_input": "ECX",
+      "packed_operand": "ymm1",
+      "mask_register": "ymm2",
+      "complement_register": "ymm3",
+      "join_register": "ymm2",
+      "compare_requests": [
+        [
+          32,
+          256
+        ]
+      ],
+      "entry_broadcasts": [
+        [
+          "VBROADCASTSSYrr",
+          0,
+          0,
+          [
+            [
+              1,
+              25
+            ],
+            [
+              1,
+              25
+            ]
+          ]
+        ]
+      ],
+      "clone_setup": [
+        {
+          "block": 9,
+          "instruction": 14
+        }
+      ],
+      "recipes": {
+        "SHL32ri": [
+          "VPSLLDYri"
+        ],
+        "CMP32ri": [
+          "MOV32ri",
+          "VMOVDI2PDIrr",
+          "VBROADCASTSSYrr",
+          "VPCMPEQDYrr"
+        ]
+      },
+      "scalar": "c5fa1005d8ffffffc5fa1005d0ffffffc5fa1005c8ffffffc5fa1005c0ffffffc5fa1005b8ffffffc5fa1005b0ffffffc1e103742cc5fa1005a3ffffffc5fa10059bffffffc5fa100593ffffffc5fa10058bffffffc5fa100583ffffff4839c9c3c5fa100577ffffffc5fa10056fffffffc5fa100567ffffffc5fa10055fffffffc5fa100557ffffff4839c9c3",
+      "flags_prefix": "c5fa100578fdffffc5fa100570fdffffc5fa100568fdffffc5fa100560fdffffc5fa100558fdffffc5fa100550fdffffc1e103",
+      "diagnostic_branch": "740331c0c3b801000000c3",
+      "packed": "c4e27d1805f7feffffc5fe6fc0c4e27d1805eafeffffc5fe6fc0c4e27d1805ddfeffffc5fe6fc0c4e27d1805d0feffffc5fe6fc0c4e27d1805c3feffffc5fe6fc0c4e27d1805b6feffffc5fe6fc0c5ed72f103be00000000c5f96ec6c4e27d18c0c5ed76d0c4e27d180592feffffc5fe6fc0c4e27d180585feffffc5fe6fc0c4e27d180578feffffc5fe6fc0c4e27d18056bfeffffc5fe6fc0c4e27d18055efeffffc5fe6fc0c5f576c9c5ed57d9c4e27d180549feffffc5fe6fc0c4e27d18053cfeffffc5fe6fc0c4e27d18052ffeffffc5fe6fc0c4e27d180522feffffc5fe6fc0c4e27d180515feffffc5fe6fc0c5ed56d3c3",
+      "packed_prefix": "c4e27d180517fdffffc5fe6fc0c4e27d18050afdffffc5fe6fc0c4e27d1805fdfcffffc5fe6fc0c4e27d1805f0fcffffc5fe6fc0c4e27d1805e3fcffffc5fe6fc0c4e27d1805d6fcffffc5fe6fc0c5ed72f103be00000000c5f96ec6c4e27d18c0c5ed76d0",
+      "machine_operation": "vpslld ymm2, ymm1, 3",
+      "instructions": 41,
+      "redirected_calls": 3,
+      "hardware": {
+        "pairs": 56,
+        "scalar_taken": 28,
+        "lanes": 448,
+        "partial_mask_lanes": 0,
+        "mixed_masks": 56
+      },
+      "examples": [
+        {
+          "literal": 2,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 0,
+          "scalar_taken": true,
+          "packed_mask": [
+            4294967295,
+            0,
+            0,
+            0,
+            4294967295,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "literal": 2147483648,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 0,
+          "scalar_taken": true,
+          "packed_mask": [
+            4294967295,
+            0,
+            0,
+            0,
+            4294967295,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "form": "SHL32ri",
+      "immediate": 3,
+      "condition": 4,
+      "source_input": "literal",
+      "packed_operand": "ymm0",
+      "mask_register": "ymm2",
+      "complement_register": "ymm3",
+      "join_register": "ymm2",
+      "compare_requests": [
+        [
+          32,
+          256
+        ]
+      ],
+      "entry_broadcasts": [],
+      "clone_setup": [],
+      "recipes": {
+        "SHL32ri": [
+          "VPSLLDYri"
+        ],
+        "CMP32ri": [
+          "MOV32ri",
+          "VMOVDI2PDIrr",
+          "VBROADCASTSSYrr",
+          "VPCMPEQDYrr"
+        ]
+      },
+      "scalar": "c5fa1005d8ffffffc5fa1005d0ffffffc5fa1005c8ffffffc5fa1005c0ffffffc5fa1005b8ffffffc5fa1005b0ffffffc5f97ec1c1e103742cc5fa10059fffffffc5fa100597ffffffc5fa10058fffffffc5fa100587ffffffc5fa10057fffffff4839c9c3c5fa100573ffffffc5fa10056bffffffc5fa100563ffffffc5fa10055bffffffc5fa100553ffffff4839c9c3",
+      "flags_prefix": "c5fa100578fdffffc5fa100570fdffffc5fa100568fdffffc5fa100560fdffffc5fa100558fdffffc5fa100550fdffffc5f97ec1c1e103",
+      "diagnostic_branch": "740331c0c3b801000000c3",
+      "packed": "c4e27d1805f7feffffc5fe6fc0c4e27d1805eafeffffc5fe6fc0c4e27d1805ddfeffffc5fe6fc0c4e27d1805d0feffffc5fe6fc0c4e27d1805c3feffffc5fe6fc0c4e27d1805b6feffffc5fe6fc0c5fe6fc0c5ed72f003be00000000c5f96ec6c4e27d18c0c5ed76d0c4e27d18058efeffffc5fe6fc0c4e27d180581feffffc5fe6fc0c4e27d180574feffffc5fe6fc0c4e27d180567feffffc5fe6fc0c4e27d18055afeffffc5fe6fc0c5f576c9c5ed57d9c4e27d180545feffffc5fe6fc0c4e27d180538feffffc5fe6fc0c4e27d18052bfeffffc5fe6fc0c4e27d18051efeffffc5fe6fc0c4e27d180511feffffc5fe6fc0c5ed56d3c3",
+      "packed_prefix": "c4e27d180517fdffffc5fe6fc0c4e27d18050afdffffc5fe6fc0c4e27d1805fdfcffffc5fe6fc0c4e27d1805f0fcffffc5fe6fc0c4e27d1805e3fcffffc5fe6fc0c4e27d1805d6fcffffc5fe6fc0c5fe6fc0c5ed72f003be00000000c5f96ec6c4e27d18c0c5ed76d0",
+      "machine_operation": "vpslld ymm2, ymm0, 3",
+      "instructions": 42,
+      "redirected_calls": 3,
+      "hardware": {
+        "pairs": 56,
+        "scalar_taken": 8,
+        "lanes": 448,
+        "partial_mask_lanes": 0,
+        "mixed_masks": 0
+      },
+      "examples": [
+        {
+          "literal": 2,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 16,
+          "scalar_taken": false,
+          "packed_mask": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "literal": 2147483648,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 0,
+          "scalar_taken": true,
+          "packed_mask": [
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295
+          ]
+        }
+      ]
+    },
+    {
+      "form": "SHL32ri",
+      "immediate": 3,
+      "condition": 5,
+      "source_input": "ECX",
+      "packed_operand": "ymm1",
+      "mask_register": "ymm2",
+      "complement_register": "ymm3",
+      "join_register": "ymm2",
+      "compare_requests": [],
+      "entry_broadcasts": [
+        [
+          "VBROADCASTSSYrr",
+          0,
+          0,
+          [
+            [
+              1,
+              25
+            ],
+            [
+              1,
+              25
+            ]
+          ]
+        ]
+      ],
+      "clone_setup": [
+        {
+          "block": 9,
+          "instruction": 14
+        }
+      ],
+      "recipes": {
+        "SHL32ri": [
+          "VPSLLDYri"
+        ]
+      },
+      "scalar": "c5fa1005d8ffffffc5fa1005d0ffffffc5fa1005c8ffffffc5fa1005c0ffffffc5fa1005b8ffffffc5fa1005b0ffffffc1e103752cc5fa1005a3ffffffc5fa10059bffffffc5fa100593ffffffc5fa10058bffffffc5fa100583ffffff4839c9c3c5fa100577ffffffc5fa10056fffffffc5fa100567ffffffc5fa10055fffffffc5fa100557ffffff4839c9c3",
+      "flags_prefix": "c5fa100578fdffffc5fa100570fdffffc5fa100568fdffffc5fa100560fdffffc5fa100558fdffffc5fa100550fdffffc1e103",
+      "diagnostic_branch": "750331c0c3b801000000c3",
+      "packed": "c4e27d1805f7feffffc5fe6fc0c4e27d1805eafeffffc5fe6fc0c4e27d1805ddfeffffc5fe6fc0c4e27d1805d0feffffc5fe6fc0c4e27d1805c3feffffc5fe6fc0c4e27d1805b6feffffc5fe6fc0c5ed72f103c4e27d1805a4feffffc5fe6fc0c4e27d180597feffffc5fe6fc0c4e27d18058afeffffc5fe6fc0c4e27d18057dfeffffc5fe6fc0c4e27d180570feffffc5fe6fc0c5f576c9c5ed57d9c4e27d18055bfeffffc5fe6fc0c4e27d18054efeffffc5fe6fc0c4e27d180541feffffc5fe6fc0c4e27d180534feffffc5fe6fc0c4e27d180527feffffc5fe6fc0c5ed56d3c3",
+      "packed_prefix": "c4e27d180517fdffffc5fe6fc0c4e27d18050afdffffc5fe6fc0c4e27d1805fdfcffffc5fe6fc0c4e27d1805f0fcffffc5fe6fc0c4e27d1805e3fcffffc5fe6fc0c4e27d1805d6fcffffc5fe6fc0c5ed72f103",
+      "machine_operation": "vpslld ymm2, ymm1, 3",
+      "instructions": 37,
+      "redirected_calls": 3,
+      "hardware": {
+        "pairs": 56,
+        "scalar_taken": 28,
+        "lanes": 448,
+        "partial_mask_lanes": 336,
+        "mixed_masks": 56
+      },
+      "examples": [
+        {
+          "literal": 2,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 0,
+          "scalar_taken": false,
+          "packed_mask": [
+            0,
+            8,
+            16,
+            2863311528,
+            0,
+            4294967288,
+            4294967280,
+            4294967288
+          ]
+        },
+        {
+          "literal": 2147483648,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 0,
+          "scalar_taken": false,
+          "packed_mask": [
+            0,
+            8,
+            16,
+            2863311528,
+            0,
+            4294967288,
+            4294967280,
+            4294967288
+          ]
+        }
+      ]
+    },
+    {
+      "form": "SHL32ri",
+      "immediate": 3,
+      "condition": 5,
+      "source_input": "literal",
+      "packed_operand": "ymm0",
+      "mask_register": "ymm2",
+      "complement_register": "ymm3",
+      "join_register": "ymm2",
+      "compare_requests": [],
+      "entry_broadcasts": [],
+      "clone_setup": [],
+      "recipes": {
+        "SHL32ri": [
+          "VPSLLDYri"
+        ]
+      },
+      "scalar": "c5fa1005d8ffffffc5fa1005d0ffffffc5fa1005c8ffffffc5fa1005c0ffffffc5fa1005b8ffffffc5fa1005b0ffffffc5f97ec1c1e103752cc5fa10059fffffffc5fa100597ffffffc5fa10058fffffffc5fa100587ffffffc5fa10057fffffff4839c9c3c5fa100573ffffffc5fa10056bffffffc5fa100563ffffffc5fa10055bffffffc5fa100553ffffff4839c9c3",
+      "flags_prefix": "c5fa100578fdffffc5fa100570fdffffc5fa100568fdffffc5fa100560fdffffc5fa100558fdffffc5fa100550fdffffc5f97ec1c1e103",
+      "diagnostic_branch": "750331c0c3b801000000c3",
+      "packed": "c4e27d1805f7feffffc5fe6fc0c4e27d1805eafeffffc5fe6fc0c4e27d1805ddfeffffc5fe6fc0c4e27d1805d0feffffc5fe6fc0c4e27d1805c3feffffc5fe6fc0c4e27d1805b6feffffc5fe6fc0c5fe6fc0c5ed72f003c4e27d1805a0feffffc5fe6fc0c4e27d180593feffffc5fe6fc0c4e27d180586feffffc5fe6fc0c4e27d180579feffffc5fe6fc0c4e27d18056cfeffffc5fe6fc0c5f576c9c5ed57d9c4e27d180557feffffc5fe6fc0c4e27d18054afeffffc5fe6fc0c4e27d18053dfeffffc5fe6fc0c4e27d180530feffffc5fe6fc0c4e27d180523feffffc5fe6fc0c5ed56d3c3",
+      "packed_prefix": "c4e27d180517fdffffc5fe6fc0c4e27d18050afdffffc5fe6fc0c4e27d1805fdfcffffc5fe6fc0c4e27d1805f0fcffffc5fe6fc0c4e27d1805e3fcffffc5fe6fc0c4e27d1805d6fcffffc5fe6fc0c5fe6fc0c5ed72f003",
+      "machine_operation": "vpslld ymm2, ymm0, 3",
+      "instructions": 38,
+      "redirected_calls": 3,
+      "hardware": {
+        "pairs": 56,
+        "scalar_taken": 48,
+        "lanes": 448,
+        "partial_mask_lanes": 384,
+        "mixed_masks": 0
+      },
+      "examples": [
+        {
+          "literal": 2,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 16,
+          "scalar_taken": true,
+          "packed_mask": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        {
+          "literal": 2147483648,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 0,
+          "scalar_taken": false,
+          "packed_mask": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "form": "SHL32ri",
+      "immediate": 32,
+      "condition": 4,
+      "source_input": "ECX",
+      "packed_operand": "ymm1",
+      "mask_register": "ymm2",
+      "complement_register": "ymm3",
+      "join_register": "ymm2",
+      "compare_requests": [
+        [
+          32,
+          256
+        ]
+      ],
+      "entry_broadcasts": [
+        [
+          "VBROADCASTSSYrr",
+          0,
+          0,
+          [
+            [
+              1,
+              25
+            ],
+            [
+              1,
+              25
+            ]
+          ]
+        ]
+      ],
+      "clone_setup": [
+        {
+          "block": 9,
+          "instruction": 14
+        }
+      ],
+      "recipes": {
+        "SHL32ri": [
+          "VPSLLDYri"
+        ],
+        "CMP32ri": [
+          "MOV32ri",
+          "VMOVDI2PDIrr",
+          "VBROADCASTSSYrr",
+          "VPCMPEQDYrr"
+        ]
+      },
+      "scalar": "c5fa1005d8ffffffc5fa1005d0ffffffc5fa1005c8ffffffc5fa1005c0ffffffc5fa1005b8ffffffc5fa1005b0ffffffc1e120742cc5fa1005a3ffffffc5fa10059bffffffc5fa100593ffffffc5fa10058bffffffc5fa100583ffffff4839c9c3c5fa100577ffffffc5fa10056fffffffc5fa100567ffffffc5fa10055fffffffc5fa100557ffffff4839c9c3",
+      "flags_prefix": "c5fa100578fdffffc5fa100570fdffffc5fa100568fdffffc5fa100560fdffffc5fa100558fdffffc5fa100550fdffffc1e120",
+      "diagnostic_branch": "740331c0c3b801000000c3",
+      "packed": "c4e27d1805f7feffffc5fe6fc0c4e27d1805eafeffffc5fe6fc0c4e27d1805ddfeffffc5fe6fc0c4e27d1805d0feffffc5fe6fc0c4e27d1805c3feffffc5fe6fc0c4e27d1805b6feffffc5fe6fc0c5ed72f120be00000000c5f96ec6c4e27d18c0c5ed76d0c4e27d180592feffffc5fe6fc0c4e27d180585feffffc5fe6fc0c4e27d180578feffffc5fe6fc0c4e27d18056bfeffffc5fe6fc0c4e27d18055efeffffc5fe6fc0c5f576c9c5ed57d9c4e27d180549feffffc5fe6fc0c4e27d18053cfeffffc5fe6fc0c4e27d18052ffeffffc5fe6fc0c4e27d180522feffffc5fe6fc0c4e27d180515feffffc5fe6fc0c5ed56d3c3",
+      "packed_prefix": "c4e27d180517fdffffc5fe6fc0c4e27d18050afdffffc5fe6fc0c4e27d1805fdfcffffc5fe6fc0c4e27d1805f0fcffffc5fe6fc0c4e27d1805e3fcffffc5fe6fc0c4e27d1805d6fcffffc5fe6fc0c5ed72f120be00000000c5f96ec6c4e27d18c0c5ed76d0",
+      "machine_operation": "vpslld ymm2, ymm1, 0x20",
+      "instructions": 41,
+      "redirected_calls": 3,
+      "hardware": {
+        "pairs": 56,
+        "scalar_taken": 56,
+        "lanes": 448,
+        "partial_mask_lanes": 0,
+        "mixed_masks": 0
+      },
+      "examples": [
+        {
+          "literal": 2,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 0,
+          "scalar_taken": true,
+          "packed_mask": [
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295
+          ]
+        },
+        {
+          "literal": 2147483648,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 0,
+          "scalar_taken": true,
+          "packed_mask": [
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295
+          ]
+        }
+      ]
+    },
+    {
+      "form": "SHL32ri",
+      "immediate": 32,
+      "condition": 4,
+      "source_input": "literal",
+      "packed_operand": "ymm0",
+      "mask_register": "ymm2",
+      "complement_register": "ymm3",
+      "join_register": "ymm2",
+      "compare_requests": [
+        [
+          32,
+          256
+        ]
+      ],
+      "entry_broadcasts": [],
+      "clone_setup": [],
+      "recipes": {
+        "SHL32ri": [
+          "VPSLLDYri"
+        ],
+        "CMP32ri": [
+          "MOV32ri",
+          "VMOVDI2PDIrr",
+          "VBROADCASTSSYrr",
+          "VPCMPEQDYrr"
+        ]
+      },
+      "scalar": "c5fa1005d8ffffffc5fa1005d0ffffffc5fa1005c8ffffffc5fa1005c0ffffffc5fa1005b8ffffffc5fa1005b0ffffffc5f97ec1c1e120742cc5fa10059fffffffc5fa100597ffffffc5fa10058fffffffc5fa100587ffffffc5fa10057fffffff4839c9c3c5fa100573ffffffc5fa10056bffffffc5fa100563ffffffc5fa10055bffffffc5fa100553ffffff4839c9c3",
+      "flags_prefix": "c5fa100578fdffffc5fa100570fdffffc5fa100568fdffffc5fa100560fdffffc5fa100558fdffffc5fa100550fdffffc5f97ec1c1e120",
+      "diagnostic_branch": "740331c0c3b801000000c3",
+      "packed": "c4e27d1805f7feffffc5fe6fc0c4e27d1805eafeffffc5fe6fc0c4e27d1805ddfeffffc5fe6fc0c4e27d1805d0feffffc5fe6fc0c4e27d1805c3feffffc5fe6fc0c4e27d1805b6feffffc5fe6fc0c5fe6fc0c5ed72f020be00000000c5f96ec6c4e27d18c0c5ed76d0c4e27d18058efeffffc5fe6fc0c4e27d180581feffffc5fe6fc0c4e27d180574feffffc5fe6fc0c4e27d180567feffffc5fe6fc0c4e27d18055afeffffc5fe6fc0c5f576c9c5ed57d9c4e27d180545feffffc5fe6fc0c4e27d180538feffffc5fe6fc0c4e27d18052bfeffffc5fe6fc0c4e27d18051efeffffc5fe6fc0c4e27d180511feffffc5fe6fc0c5ed56d3c3",
+      "packed_prefix": "c4e27d180517fdffffc5fe6fc0c4e27d18050afdffffc5fe6fc0c4e27d1805fdfcffffc5fe6fc0c4e27d1805f0fcffffc5fe6fc0c4e27d1805e3fcffffc5fe6fc0c4e27d1805d6fcffffc5fe6fc0c5fe6fc0c5ed72f020be00000000c5f96ec6c4e27d18c0c5ed76d0",
+      "machine_operation": "vpslld ymm2, ymm0, 0x20",
+      "instructions": 42,
+      "redirected_calls": 3,
+      "hardware": {
+        "pairs": 56,
+        "scalar_taken": 56,
+        "lanes": 448,
+        "partial_mask_lanes": 0,
+        "mixed_masks": 0
+      },
+      "examples": [
+        {
+          "literal": 2,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 2,
+          "scalar_taken": true,
+          "packed_mask": [
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295
+          ]
+        },
+        {
+          "literal": 2147483648,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 2147483648,
+          "scalar_taken": true,
+          "packed_mask": [
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295
+          ]
+        }
+      ]
+    },
+    {
+      "form": "SHL32ri",
+      "immediate": 32,
+      "condition": 5,
+      "source_input": "ECX",
+      "packed_operand": "ymm1",
+      "mask_register": "ymm2",
+      "complement_register": "ymm3",
+      "join_register": "ymm2",
+      "compare_requests": [],
+      "entry_broadcasts": [
+        [
+          "VBROADCASTSSYrr",
+          0,
+          0,
+          [
+            [
+              1,
+              25
+            ],
+            [
+              1,
+              25
+            ]
+          ]
+        ]
+      ],
+      "clone_setup": [
+        {
+          "block": 9,
+          "instruction": 14
+        }
+      ],
+      "recipes": {
+        "SHL32ri": [
+          "VPSLLDYri"
+        ]
+      },
+      "scalar": "c5fa1005d8ffffffc5fa1005d0ffffffc5fa1005c8ffffffc5fa1005c0ffffffc5fa1005b8ffffffc5fa1005b0ffffffc1e120752cc5fa1005a3ffffffc5fa10059bffffffc5fa100593ffffffc5fa10058bffffffc5fa100583ffffff4839c9c3c5fa100577ffffffc5fa10056fffffffc5fa100567ffffffc5fa10055fffffffc5fa100557ffffff4839c9c3",
+      "flags_prefix": "c5fa100578fdffffc5fa100570fdffffc5fa100568fdffffc5fa100560fdffffc5fa100558fdffffc5fa100550fdffffc1e120",
+      "diagnostic_branch": "750331c0c3b801000000c3",
+      "packed": "c4e27d1805f7feffffc5fe6fc0c4e27d1805eafeffffc5fe6fc0c4e27d1805ddfeffffc5fe6fc0c4e27d1805d0feffffc5fe6fc0c4e27d1805c3feffffc5fe6fc0c4e27d1805b6feffffc5fe6fc0c5ed72f120c4e27d1805a4feffffc5fe6fc0c4e27d180597feffffc5fe6fc0c4e27d18058afeffffc5fe6fc0c4e27d18057dfeffffc5fe6fc0c4e27d180570feffffc5fe6fc0c5f576c9c5ed57d9c4e27d18055bfeffffc5fe6fc0c4e27d18054efeffffc5fe6fc0c4e27d180541feffffc5fe6fc0c4e27d180534feffffc5fe6fc0c4e27d180527feffffc5fe6fc0c5ed56d3c3",
+      "packed_prefix": "c4e27d180517fdffffc5fe6fc0c4e27d18050afdffffc5fe6fc0c4e27d1805fdfcffffc5fe6fc0c4e27d1805f0fcffffc5fe6fc0c4e27d1805e3fcffffc5fe6fc0c4e27d1805d6fcffffc5fe6fc0c5ed72f120",
+      "machine_operation": "vpslld ymm2, ymm1, 0x20",
+      "instructions": 37,
+      "redirected_calls": 3,
+      "hardware": {
+        "pairs": 56,
+        "scalar_taken": 0,
+        "lanes": 448,
+        "partial_mask_lanes": 0,
+        "mixed_masks": 0
+      },
+      "examples": [
+        {
+          "literal": 2,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 0,
+          "scalar_taken": false,
+          "packed_mask": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "literal": 2147483648,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 0,
+          "scalar_taken": false,
+          "packed_mask": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "form": "SHL32ri",
+      "immediate": 32,
+      "condition": 5,
+      "source_input": "literal",
+      "packed_operand": "ymm0",
+      "mask_register": "ymm2",
+      "complement_register": "ymm3",
+      "join_register": "ymm2",
+      "compare_requests": [],
+      "entry_broadcasts": [],
+      "clone_setup": [],
+      "recipes": {
+        "SHL32ri": [
+          "VPSLLDYri"
+        ]
+      },
+      "scalar": "c5fa1005d8ffffffc5fa1005d0ffffffc5fa1005c8ffffffc5fa1005c0ffffffc5fa1005b8ffffffc5fa1005b0ffffffc5f97ec1c1e120752cc5fa10059fffffffc5fa100597ffffffc5fa10058fffffffc5fa100587ffffffc5fa10057fffffff4839c9c3c5fa100573ffffffc5fa10056bffffffc5fa100563ffffffc5fa10055bffffffc5fa100553ffffff4839c9c3",
+      "flags_prefix": "c5fa100578fdffffc5fa100570fdffffc5fa100568fdffffc5fa100560fdffffc5fa100558fdffffc5fa100550fdffffc5f97ec1c1e120",
+      "diagnostic_branch": "750331c0c3b801000000c3",
+      "packed": "c4e27d1805f7feffffc5fe6fc0c4e27d1805eafeffffc5fe6fc0c4e27d1805ddfeffffc5fe6fc0c4e27d1805d0feffffc5fe6fc0c4e27d1805c3feffffc5fe6fc0c4e27d1805b6feffffc5fe6fc0c5fe6fc0c5ed72f020c4e27d1805a0feffffc5fe6fc0c4e27d180593feffffc5fe6fc0c4e27d180586feffffc5fe6fc0c4e27d180579feffffc5fe6fc0c4e27d18056cfeffffc5fe6fc0c5f576c9c5ed57d9c4e27d180557feffffc5fe6fc0c4e27d18054afeffffc5fe6fc0c4e27d18053dfeffffc5fe6fc0c4e27d180530feffffc5fe6fc0c4e27d180523feffffc5fe6fc0c5ed56d3c3",
+      "packed_prefix": "c4e27d180517fdffffc5fe6fc0c4e27d18050afdffffc5fe6fc0c4e27d1805fdfcffffc5fe6fc0c4e27d1805f0fcffffc5fe6fc0c4e27d1805e3fcffffc5fe6fc0c4e27d1805d6fcffffc5fe6fc0c5fe6fc0c5ed72f020",
+      "machine_operation": "vpslld ymm2, ymm0, 0x20",
+      "instructions": 38,
+      "redirected_calls": 3,
+      "hardware": {
+        "pairs": 56,
+        "scalar_taken": 0,
+        "lanes": 448,
+        "partial_mask_lanes": 0,
+        "mixed_masks": 0
+      },
+      "examples": [
+        {
+          "literal": 2,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 2,
+          "scalar_taken": false,
+          "packed_mask": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "literal": 2147483648,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 2147483648,
+          "scalar_taken": false,
+          "packed_mask": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "form": "SHL32ri",
+      "immediate": 33,
+      "condition": 4,
+      "source_input": "ECX",
+      "packed_operand": "ymm1",
+      "mask_register": "ymm2",
+      "complement_register": "ymm3",
+      "join_register": "ymm2",
+      "compare_requests": [
+        [
+          32,
+          256
+        ]
+      ],
+      "entry_broadcasts": [
+        [
+          "VBROADCASTSSYrr",
+          0,
+          0,
+          [
+            [
+              1,
+              25
+            ],
+            [
+              1,
+              25
+            ]
+          ]
+        ]
+      ],
+      "clone_setup": [
+        {
+          "block": 9,
+          "instruction": 14
+        }
+      ],
+      "recipes": {
+        "SHL32ri": [
+          "VPSLLDYri"
+        ],
+        "CMP32ri": [
+          "MOV32ri",
+          "VMOVDI2PDIrr",
+          "VBROADCASTSSYrr",
+          "VPCMPEQDYrr"
+        ]
+      },
+      "scalar": "c5fa1005d8ffffffc5fa1005d0ffffffc5fa1005c8ffffffc5fa1005c0ffffffc5fa1005b8ffffffc5fa1005b0ffffffc1e121742cc5fa1005a3ffffffc5fa10059bffffffc5fa100593ffffffc5fa10058bffffffc5fa100583ffffff4839c9c3c5fa100577ffffffc5fa10056fffffffc5fa100567ffffffc5fa10055fffffffc5fa100557ffffff4839c9c3",
+      "flags_prefix": "c5fa100578fdffffc5fa100570fdffffc5fa100568fdffffc5fa100560fdffffc5fa100558fdffffc5fa100550fdffffc1e121",
+      "diagnostic_branch": "740331c0c3b801000000c3",
+      "packed": "c4e27d1805f7feffffc5fe6fc0c4e27d1805eafeffffc5fe6fc0c4e27d1805ddfeffffc5fe6fc0c4e27d1805d0feffffc5fe6fc0c4e27d1805c3feffffc5fe6fc0c4e27d1805b6feffffc5fe6fc0c5ed72f121be00000000c5f96ec6c4e27d18c0c5ed76d0c4e27d180592feffffc5fe6fc0c4e27d180585feffffc5fe6fc0c4e27d180578feffffc5fe6fc0c4e27d18056bfeffffc5fe6fc0c4e27d18055efeffffc5fe6fc0c5f576c9c5ed57d9c4e27d180549feffffc5fe6fc0c4e27d18053cfeffffc5fe6fc0c4e27d18052ffeffffc5fe6fc0c4e27d180522feffffc5fe6fc0c4e27d180515feffffc5fe6fc0c5ed56d3c3",
+      "packed_prefix": "c4e27d180517fdffffc5fe6fc0c4e27d18050afdffffc5fe6fc0c4e27d1805fdfcffffc5fe6fc0c4e27d1805f0fcffffc5fe6fc0c4e27d1805e3fcffffc5fe6fc0c4e27d1805d6fcffffc5fe6fc0c5ed72f121be00000000c5f96ec6c4e27d18c0c5ed76d0",
+      "machine_operation": "vpslld ymm2, ymm1, 0x21",
+      "instructions": 41,
+      "redirected_calls": 3,
+      "hardware": {
+        "pairs": 56,
+        "scalar_taken": 28,
+        "lanes": 448,
+        "partial_mask_lanes": 0,
+        "mixed_masks": 0
+      },
+      "examples": [
+        {
+          "literal": 2,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 0,
+          "scalar_taken": true,
+          "packed_mask": [
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295
+          ]
+        },
+        {
+          "literal": 2147483648,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 0,
+          "scalar_taken": true,
+          "packed_mask": [
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295
+          ]
+        }
+      ]
+    },
+    {
+      "form": "SHL32ri",
+      "immediate": 33,
+      "condition": 4,
+      "source_input": "literal",
+      "packed_operand": "ymm0",
+      "mask_register": "ymm2",
+      "complement_register": "ymm3",
+      "join_register": "ymm2",
+      "compare_requests": [
+        [
+          32,
+          256
+        ]
+      ],
+      "entry_broadcasts": [],
+      "clone_setup": [],
+      "recipes": {
+        "SHL32ri": [
+          "VPSLLDYri"
+        ],
+        "CMP32ri": [
+          "MOV32ri",
+          "VMOVDI2PDIrr",
+          "VBROADCASTSSYrr",
+          "VPCMPEQDYrr"
+        ]
+      },
+      "scalar": "c5fa1005d8ffffffc5fa1005d0ffffffc5fa1005c8ffffffc5fa1005c0ffffffc5fa1005b8ffffffc5fa1005b0ffffffc5f97ec1c1e121742cc5fa10059fffffffc5fa100597ffffffc5fa10058fffffffc5fa100587ffffffc5fa10057fffffff4839c9c3c5fa100573ffffffc5fa10056bffffffc5fa100563ffffffc5fa10055bffffffc5fa100553ffffff4839c9c3",
+      "flags_prefix": "c5fa100578fdffffc5fa100570fdffffc5fa100568fdffffc5fa100560fdffffc5fa100558fdffffc5fa100550fdffffc5f97ec1c1e121",
+      "diagnostic_branch": "740331c0c3b801000000c3",
+      "packed": "c4e27d1805f7feffffc5fe6fc0c4e27d1805eafeffffc5fe6fc0c4e27d1805ddfeffffc5fe6fc0c4e27d1805d0feffffc5fe6fc0c4e27d1805c3feffffc5fe6fc0c4e27d1805b6feffffc5fe6fc0c5fe6fc0c5ed72f021be00000000c5f96ec6c4e27d18c0c5ed76d0c4e27d18058efeffffc5fe6fc0c4e27d180581feffffc5fe6fc0c4e27d180574feffffc5fe6fc0c4e27d180567feffffc5fe6fc0c4e27d18055afeffffc5fe6fc0c5f576c9c5ed57d9c4e27d180545feffffc5fe6fc0c4e27d180538feffffc5fe6fc0c4e27d18052bfeffffc5fe6fc0c4e27d18051efeffffc5fe6fc0c4e27d180511feffffc5fe6fc0c5ed56d3c3",
+      "packed_prefix": "c4e27d180517fdffffc5fe6fc0c4e27d18050afdffffc5fe6fc0c4e27d1805fdfcffffc5fe6fc0c4e27d1805f0fcffffc5fe6fc0c4e27d1805e3fcffffc5fe6fc0c4e27d1805d6fcffffc5fe6fc0c5fe6fc0c5ed72f021be00000000c5f96ec6c4e27d18c0c5ed76d0",
+      "machine_operation": "vpslld ymm2, ymm0, 0x21",
+      "instructions": 42,
+      "redirected_calls": 3,
+      "hardware": {
+        "pairs": 56,
+        "scalar_taken": 8,
+        "lanes": 448,
+        "partial_mask_lanes": 0,
+        "mixed_masks": 0
+      },
+      "examples": [
+        {
+          "literal": 2,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 4,
+          "scalar_taken": false,
+          "packed_mask": [
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295
+          ]
+        },
+        {
+          "literal": 2147483648,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 0,
+          "scalar_taken": true,
+          "packed_mask": [
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295
+          ]
+        }
+      ]
+    },
+    {
+      "form": "SHL32ri",
+      "immediate": 33,
+      "condition": 5,
+      "source_input": "ECX",
+      "packed_operand": "ymm1",
+      "mask_register": "ymm2",
+      "complement_register": "ymm3",
+      "join_register": "ymm2",
+      "compare_requests": [],
+      "entry_broadcasts": [
+        [
+          "VBROADCASTSSYrr",
+          0,
+          0,
+          [
+            [
+              1,
+              25
+            ],
+            [
+              1,
+              25
+            ]
+          ]
+        ]
+      ],
+      "clone_setup": [
+        {
+          "block": 9,
+          "instruction": 14
+        }
+      ],
+      "recipes": {
+        "SHL32ri": [
+          "VPSLLDYri"
+        ]
+      },
+      "scalar": "c5fa1005d8ffffffc5fa1005d0ffffffc5fa1005c8ffffffc5fa1005c0ffffffc5fa1005b8ffffffc5fa1005b0ffffffc1e121752cc5fa1005a3ffffffc5fa10059bffffffc5fa100593ffffffc5fa10058bffffffc5fa100583ffffff4839c9c3c5fa100577ffffffc5fa10056fffffffc5fa100567ffffffc5fa10055fffffffc5fa100557ffffff4839c9c3",
+      "flags_prefix": "c5fa100578fdffffc5fa100570fdffffc5fa100568fdffffc5fa100560fdffffc5fa100558fdffffc5fa100550fdffffc1e121",
+      "diagnostic_branch": "750331c0c3b801000000c3",
+      "packed": "c4e27d1805f7feffffc5fe6fc0c4e27d1805eafeffffc5fe6fc0c4e27d1805ddfeffffc5fe6fc0c4e27d1805d0feffffc5fe6fc0c4e27d1805c3feffffc5fe6fc0c4e27d1805b6feffffc5fe6fc0c5ed72f121c4e27d1805a4feffffc5fe6fc0c4e27d180597feffffc5fe6fc0c4e27d18058afeffffc5fe6fc0c4e27d18057dfeffffc5fe6fc0c4e27d180570feffffc5fe6fc0c5f576c9c5ed57d9c4e27d18055bfeffffc5fe6fc0c4e27d18054efeffffc5fe6fc0c4e27d180541feffffc5fe6fc0c4e27d180534feffffc5fe6fc0c4e27d180527feffffc5fe6fc0c5ed56d3c3",
+      "packed_prefix": "c4e27d180517fdffffc5fe6fc0c4e27d18050afdffffc5fe6fc0c4e27d1805fdfcffffc5fe6fc0c4e27d1805f0fcffffc5fe6fc0c4e27d1805e3fcffffc5fe6fc0c4e27d1805d6fcffffc5fe6fc0c5ed72f121",
+      "machine_operation": "vpslld ymm2, ymm1, 0x21",
+      "instructions": 37,
+      "redirected_calls": 3,
+      "hardware": {
+        "pairs": 56,
+        "scalar_taken": 28,
+        "lanes": 448,
+        "partial_mask_lanes": 0,
+        "mixed_masks": 0
+      },
+      "examples": [
+        {
+          "literal": 2,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 0,
+          "scalar_taken": false,
+          "packed_mask": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "literal": 2147483648,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 0,
+          "scalar_taken": false,
+          "packed_mask": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "form": "SHL32ri",
+      "immediate": 33,
+      "condition": 5,
+      "source_input": "literal",
+      "packed_operand": "ymm0",
+      "mask_register": "ymm2",
+      "complement_register": "ymm3",
+      "join_register": "ymm2",
+      "compare_requests": [],
+      "entry_broadcasts": [],
+      "clone_setup": [],
+      "recipes": {
+        "SHL32ri": [
+          "VPSLLDYri"
+        ]
+      },
+      "scalar": "c5fa1005d8ffffffc5fa1005d0ffffffc5fa1005c8ffffffc5fa1005c0ffffffc5fa1005b8ffffffc5fa1005b0ffffffc5f97ec1c1e121752cc5fa10059fffffffc5fa100597ffffffc5fa10058fffffffc5fa100587ffffffc5fa10057fffffff4839c9c3c5fa100573ffffffc5fa10056bffffffc5fa100563ffffffc5fa10055bffffffc5fa100553ffffff4839c9c3",
+      "flags_prefix": "c5fa100578fdffffc5fa100570fdffffc5fa100568fdffffc5fa100560fdffffc5fa100558fdffffc5fa100550fdffffc5f97ec1c1e121",
+      "diagnostic_branch": "750331c0c3b801000000c3",
+      "packed": "c4e27d1805f7feffffc5fe6fc0c4e27d1805eafeffffc5fe6fc0c4e27d1805ddfeffffc5fe6fc0c4e27d1805d0feffffc5fe6fc0c4e27d1805c3feffffc5fe6fc0c4e27d1805b6feffffc5fe6fc0c5fe6fc0c5ed72f021c4e27d1805a0feffffc5fe6fc0c4e27d180593feffffc5fe6fc0c4e27d180586feffffc5fe6fc0c4e27d180579feffffc5fe6fc0c4e27d18056cfeffffc5fe6fc0c5f576c9c5ed57d9c4e27d180557feffffc5fe6fc0c4e27d18054afeffffc5fe6fc0c4e27d18053dfeffffc5fe6fc0c4e27d180530feffffc5fe6fc0c4e27d180523feffffc5fe6fc0c5ed56d3c3",
+      "packed_prefix": "c4e27d180517fdffffc5fe6fc0c4e27d18050afdffffc5fe6fc0c4e27d1805fdfcffffc5fe6fc0c4e27d1805f0fcffffc5fe6fc0c4e27d1805e3fcffffc5fe6fc0c4e27d1805d6fcffffc5fe6fc0c5fe6fc0c5ed72f021",
+      "machine_operation": "vpslld ymm2, ymm0, 0x21",
+      "instructions": 38,
+      "redirected_calls": 3,
+      "hardware": {
+        "pairs": 56,
+        "scalar_taken": 48,
+        "lanes": 448,
+        "partial_mask_lanes": 0,
+        "mixed_masks": 0
+      },
+      "examples": [
+        {
+          "literal": 2,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 4,
+          "scalar_taken": true,
+          "packed_mask": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "literal": 2147483648,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 0,
+          "scalar_taken": false,
+          "packed_mask": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "form": "SHR32ri",
+      "immediate": 3,
+      "condition": 4,
+      "source_input": "ECX",
+      "packed_operand": "ymm1",
+      "mask_register": "ymm2",
+      "complement_register": "ymm3",
+      "join_register": "ymm2",
+      "compare_requests": [
+        [
+          32,
+          256
+        ]
+      ],
+      "entry_broadcasts": [
+        [
+          "VBROADCASTSSYrr",
+          0,
+          0,
+          [
+            [
+              1,
+              25
+            ],
+            [
+              1,
+              25
+            ]
+          ]
+        ]
+      ],
+      "clone_setup": [
+        {
+          "block": 9,
+          "instruction": 14
+        }
+      ],
+      "recipes": {
+        "SHR32ri": [
+          "VPSRLDYri"
+        ],
+        "CMP32ri": [
+          "MOV32ri",
+          "VMOVDI2PDIrr",
+          "VBROADCASTSSYrr",
+          "VPCMPEQDYrr"
+        ]
+      },
+      "scalar": "c5fa1005d8ffffffc5fa1005d0ffffffc5fa1005c8ffffffc5fa1005c0ffffffc5fa1005b8ffffffc5fa1005b0ffffffc1e903742cc5fa1005a3ffffffc5fa10059bffffffc5fa100593ffffffc5fa10058bffffffc5fa100583ffffff4839c9c3c5fa100577ffffffc5fa10056fffffffc5fa100567ffffffc5fa10055fffffffc5fa100557ffffff4839c9c3",
+      "flags_prefix": "c5fa100578fdffffc5fa100570fdffffc5fa100568fdffffc5fa100560fdffffc5fa100558fdffffc5fa100550fdffffc1e903",
+      "diagnostic_branch": "740331c0c3b801000000c3",
+      "packed": "c4e27d1805f7feffffc5fe6fc0c4e27d1805eafeffffc5fe6fc0c4e27d1805ddfeffffc5fe6fc0c4e27d1805d0feffffc5fe6fc0c4e27d1805c3feffffc5fe6fc0c4e27d1805b6feffffc5fe6fc0c5ed72d103be00000000c5f96ec6c4e27d18c0c5ed76d0c4e27d180592feffffc5fe6fc0c4e27d180585feffffc5fe6fc0c4e27d180578feffffc5fe6fc0c4e27d18056bfeffffc5fe6fc0c4e27d18055efeffffc5fe6fc0c5f576c9c5ed57d9c4e27d180549feffffc5fe6fc0c4e27d18053cfeffffc5fe6fc0c4e27d18052ffeffffc5fe6fc0c4e27d180522feffffc5fe6fc0c4e27d180515feffffc5fe6fc0c5ed56d3c3",
+      "packed_prefix": "c4e27d180517fdffffc5fe6fc0c4e27d18050afdffffc5fe6fc0c4e27d1805fdfcffffc5fe6fc0c4e27d1805f0fcffffc5fe6fc0c4e27d1805e3fcffffc5fe6fc0c4e27d1805d6fcffffc5fe6fc0c5ed72d103be00000000c5f96ec6c4e27d18c0c5ed76d0",
+      "machine_operation": "vpsrld ymm2, ymm1, 3",
+      "instructions": 41,
+      "redirected_calls": 3,
+      "hardware": {
+        "pairs": 56,
+        "scalar_taken": 28,
+        "lanes": 448,
+        "partial_mask_lanes": 0,
+        "mixed_masks": 56
+      },
+      "examples": [
+        {
+          "literal": 2,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 0,
+          "scalar_taken": true,
+          "packed_mask": [
+            4294967295,
+            4294967295,
+            4294967295,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "literal": 2147483648,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 0,
+          "scalar_taken": true,
+          "packed_mask": [
+            4294967295,
+            4294967295,
+            4294967295,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "form": "SHR32ri",
+      "immediate": 3,
+      "condition": 4,
+      "source_input": "literal",
+      "packed_operand": "ymm0",
+      "mask_register": "ymm2",
+      "complement_register": "ymm3",
+      "join_register": "ymm2",
+      "compare_requests": [
+        [
+          32,
+          256
+        ]
+      ],
+      "entry_broadcasts": [],
+      "clone_setup": [],
+      "recipes": {
+        "SHR32ri": [
+          "VPSRLDYri"
+        ],
+        "CMP32ri": [
+          "MOV32ri",
+          "VMOVDI2PDIrr",
+          "VBROADCASTSSYrr",
+          "VPCMPEQDYrr"
+        ]
+      },
+      "scalar": "c5fa1005d8ffffffc5fa1005d0ffffffc5fa1005c8ffffffc5fa1005c0ffffffc5fa1005b8ffffffc5fa1005b0ffffffc5f97ec1c1e903742cc5fa10059fffffffc5fa100597ffffffc5fa10058fffffffc5fa100587ffffffc5fa10057fffffff4839c9c3c5fa100573ffffffc5fa10056bffffffc5fa100563ffffffc5fa10055bffffffc5fa100553ffffff4839c9c3",
+      "flags_prefix": "c5fa100578fdffffc5fa100570fdffffc5fa100568fdffffc5fa100560fdffffc5fa100558fdffffc5fa100550fdffffc5f97ec1c1e903",
+      "diagnostic_branch": "740331c0c3b801000000c3",
+      "packed": "c4e27d1805f7feffffc5fe6fc0c4e27d1805eafeffffc5fe6fc0c4e27d1805ddfeffffc5fe6fc0c4e27d1805d0feffffc5fe6fc0c4e27d1805c3feffffc5fe6fc0c4e27d1805b6feffffc5fe6fc0c5fe6fc0c5ed72d003be00000000c5f96ec6c4e27d18c0c5ed76d0c4e27d18058efeffffc5fe6fc0c4e27d180581feffffc5fe6fc0c4e27d180574feffffc5fe6fc0c4e27d180567feffffc5fe6fc0c4e27d18055afeffffc5fe6fc0c5f576c9c5ed57d9c4e27d180545feffffc5fe6fc0c4e27d180538feffffc5fe6fc0c4e27d18052bfeffffc5fe6fc0c4e27d18051efeffffc5fe6fc0c4e27d180511feffffc5fe6fc0c5ed56d3c3",
+      "packed_prefix": "c4e27d180517fdffffc5fe6fc0c4e27d18050afdffffc5fe6fc0c4e27d1805fdfcffffc5fe6fc0c4e27d1805f0fcffffc5fe6fc0c4e27d1805e3fcffffc5fe6fc0c4e27d1805d6fcffffc5fe6fc0c5fe6fc0c5ed72d003be00000000c5f96ec6c4e27d18c0c5ed76d0",
+      "machine_operation": "vpsrld ymm2, ymm0, 3",
+      "instructions": 42,
+      "redirected_calls": 3,
+      "hardware": {
+        "pairs": 56,
+        "scalar_taken": 20,
+        "lanes": 448,
+        "partial_mask_lanes": 0,
+        "mixed_masks": 0
+      },
+      "examples": [
+        {
+          "literal": 2,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 0,
+          "scalar_taken": true,
+          "packed_mask": [
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295
+          ]
+        },
+        {
+          "literal": 2147483648,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 268435456,
+          "scalar_taken": false,
+          "packed_mask": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "form": "SHR32ri",
+      "immediate": 3,
+      "condition": 5,
+      "source_input": "ECX",
+      "packed_operand": "ymm1",
+      "mask_register": "ymm2",
+      "complement_register": "ymm3",
+      "join_register": "ymm2",
+      "compare_requests": [],
+      "entry_broadcasts": [
+        [
+          "VBROADCASTSSYrr",
+          0,
+          0,
+          [
+            [
+              1,
+              25
+            ],
+            [
+              1,
+              25
+            ]
+          ]
+        ]
+      ],
+      "clone_setup": [
+        {
+          "block": 9,
+          "instruction": 14
+        }
+      ],
+      "recipes": {
+        "SHR32ri": [
+          "VPSRLDYri"
+        ]
+      },
+      "scalar": "c5fa1005d8ffffffc5fa1005d0ffffffc5fa1005c8ffffffc5fa1005c0ffffffc5fa1005b8ffffffc5fa1005b0ffffffc1e903752cc5fa1005a3ffffffc5fa10059bffffffc5fa100593ffffffc5fa10058bffffffc5fa100583ffffff4839c9c3c5fa100577ffffffc5fa10056fffffffc5fa100567ffffffc5fa10055fffffffc5fa100557ffffff4839c9c3",
+      "flags_prefix": "c5fa100578fdffffc5fa100570fdffffc5fa100568fdffffc5fa100560fdffffc5fa100558fdffffc5fa100550fdffffc1e903",
+      "diagnostic_branch": "750331c0c3b801000000c3",
+      "packed": "c4e27d1805f7feffffc5fe6fc0c4e27d1805eafeffffc5fe6fc0c4e27d1805ddfeffffc5fe6fc0c4e27d1805d0feffffc5fe6fc0c4e27d1805c3feffffc5fe6fc0c4e27d1805b6feffffc5fe6fc0c5ed72d103c4e27d1805a4feffffc5fe6fc0c4e27d180597feffffc5fe6fc0c4e27d18058afeffffc5fe6fc0c4e27d18057dfeffffc5fe6fc0c4e27d180570feffffc5fe6fc0c5f576c9c5ed57d9c4e27d18055bfeffffc5fe6fc0c4e27d18054efeffffc5fe6fc0c4e27d180541feffffc5fe6fc0c4e27d180534feffffc5fe6fc0c4e27d180527feffffc5fe6fc0c5ed56d3c3",
+      "packed_prefix": "c4e27d180517fdffffc5fe6fc0c4e27d18050afdffffc5fe6fc0c4e27d1805fdfcffffc5fe6fc0c4e27d1805f0fcffffc5fe6fc0c4e27d1805e3fcffffc5fe6fc0c4e27d1805d6fcffffc5fe6fc0c5ed72d103",
+      "machine_operation": "vpsrld ymm2, ymm1, 3",
+      "instructions": 37,
+      "redirected_calls": 3,
+      "hardware": {
+        "pairs": 56,
+        "scalar_taken": 28,
+        "lanes": 448,
+        "partial_mask_lanes": 308,
+        "mixed_masks": 56
+      },
+      "examples": [
+        {
+          "literal": 2,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 0,
+          "scalar_taken": false,
+          "packed_mask": [
+            0,
+            0,
+            0,
+            178956970,
+            268435456,
+            268435455,
+            536870911,
+            536870911
+          ]
+        },
+        {
+          "literal": 2147483648,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 0,
+          "scalar_taken": false,
+          "packed_mask": [
+            0,
+            0,
+            0,
+            178956970,
+            268435456,
+            268435455,
+            536870911,
+            536870911
+          ]
+        }
+      ]
+    },
+    {
+      "form": "SHR32ri",
+      "immediate": 3,
+      "condition": 5,
+      "source_input": "literal",
+      "packed_operand": "ymm0",
+      "mask_register": "ymm2",
+      "complement_register": "ymm3",
+      "join_register": "ymm2",
+      "compare_requests": [],
+      "entry_broadcasts": [],
+      "clone_setup": [],
+      "recipes": {
+        "SHR32ri": [
+          "VPSRLDYri"
+        ]
+      },
+      "scalar": "c5fa1005d8ffffffc5fa1005d0ffffffc5fa1005c8ffffffc5fa1005c0ffffffc5fa1005b8ffffffc5fa1005b0ffffffc5f97ec1c1e903752cc5fa10059fffffffc5fa100597ffffffc5fa10058fffffffc5fa100587ffffffc5fa10057fffffff4839c9c3c5fa100573ffffffc5fa10056bffffffc5fa100563ffffffc5fa10055bffffffc5fa100553ffffff4839c9c3",
+      "flags_prefix": "c5fa100578fdffffc5fa100570fdffffc5fa100568fdffffc5fa100560fdffffc5fa100558fdffffc5fa100550fdffffc5f97ec1c1e903",
+      "diagnostic_branch": "750331c0c3b801000000c3",
+      "packed": "c4e27d1805f7feffffc5fe6fc0c4e27d1805eafeffffc5fe6fc0c4e27d1805ddfeffffc5fe6fc0c4e27d1805d0feffffc5fe6fc0c4e27d1805c3feffffc5fe6fc0c4e27d1805b6feffffc5fe6fc0c5fe6fc0c5ed72d003c4e27d1805a0feffffc5fe6fc0c4e27d180593feffffc5fe6fc0c4e27d180586feffffc5fe6fc0c4e27d180579feffffc5fe6fc0c4e27d18056cfeffffc5fe6fc0c5f576c9c5ed57d9c4e27d180557feffffc5fe6fc0c4e27d18054afeffffc5fe6fc0c4e27d18053dfeffffc5fe6fc0c4e27d180530feffffc5fe6fc0c4e27d180523feffffc5fe6fc0c5ed56d3c3",
+      "packed_prefix": "c4e27d180517fdffffc5fe6fc0c4e27d18050afdffffc5fe6fc0c4e27d1805fdfcffffc5fe6fc0c4e27d1805f0fcffffc5fe6fc0c4e27d1805e3fcffffc5fe6fc0c4e27d1805d6fcffffc5fe6fc0c5fe6fc0c5ed72d003",
+      "machine_operation": "vpsrld ymm2, ymm0, 3",
+      "instructions": 38,
+      "redirected_calls": 3,
+      "hardware": {
+        "pairs": 56,
+        "scalar_taken": 36,
+        "lanes": 448,
+        "partial_mask_lanes": 288,
+        "mixed_masks": 0
+      },
+      "examples": [
+        {
+          "literal": 2,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 0,
+          "scalar_taken": false,
+          "packed_mask": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "literal": 2147483648,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 268435456,
+          "scalar_taken": true,
+          "packed_mask": [
+            268435456,
+            268435456,
+            268435456,
+            268435456,
+            268435456,
+            268435456,
+            268435456,
+            268435456
+          ]
+        }
+      ]
+    },
+    {
+      "form": "SHR32ri",
+      "immediate": 32,
+      "condition": 4,
+      "source_input": "ECX",
+      "packed_operand": "ymm1",
+      "mask_register": "ymm2",
+      "complement_register": "ymm3",
+      "join_register": "ymm2",
+      "compare_requests": [
+        [
+          32,
+          256
+        ]
+      ],
+      "entry_broadcasts": [
+        [
+          "VBROADCASTSSYrr",
+          0,
+          0,
+          [
+            [
+              1,
+              25
+            ],
+            [
+              1,
+              25
+            ]
+          ]
+        ]
+      ],
+      "clone_setup": [
+        {
+          "block": 9,
+          "instruction": 14
+        }
+      ],
+      "recipes": {
+        "SHR32ri": [
+          "VPSRLDYri"
+        ],
+        "CMP32ri": [
+          "MOV32ri",
+          "VMOVDI2PDIrr",
+          "VBROADCASTSSYrr",
+          "VPCMPEQDYrr"
+        ]
+      },
+      "scalar": "c5fa1005d8ffffffc5fa1005d0ffffffc5fa1005c8ffffffc5fa1005c0ffffffc5fa1005b8ffffffc5fa1005b0ffffffc1e920742cc5fa1005a3ffffffc5fa10059bffffffc5fa100593ffffffc5fa10058bffffffc5fa100583ffffff4839c9c3c5fa100577ffffffc5fa10056fffffffc5fa100567ffffffc5fa10055fffffffc5fa100557ffffff4839c9c3",
+      "flags_prefix": "c5fa100578fdffffc5fa100570fdffffc5fa100568fdffffc5fa100560fdffffc5fa100558fdffffc5fa100550fdffffc1e920",
+      "diagnostic_branch": "740331c0c3b801000000c3",
+      "packed": "c4e27d1805f7feffffc5fe6fc0c4e27d1805eafeffffc5fe6fc0c4e27d1805ddfeffffc5fe6fc0c4e27d1805d0feffffc5fe6fc0c4e27d1805c3feffffc5fe6fc0c4e27d1805b6feffffc5fe6fc0c5ed72d120be00000000c5f96ec6c4e27d18c0c5ed76d0c4e27d180592feffffc5fe6fc0c4e27d180585feffffc5fe6fc0c4e27d180578feffffc5fe6fc0c4e27d18056bfeffffc5fe6fc0c4e27d18055efeffffc5fe6fc0c5f576c9c5ed57d9c4e27d180549feffffc5fe6fc0c4e27d18053cfeffffc5fe6fc0c4e27d18052ffeffffc5fe6fc0c4e27d180522feffffc5fe6fc0c4e27d180515feffffc5fe6fc0c5ed56d3c3",
+      "packed_prefix": "c4e27d180517fdffffc5fe6fc0c4e27d18050afdffffc5fe6fc0c4e27d1805fdfcffffc5fe6fc0c4e27d1805f0fcffffc5fe6fc0c4e27d1805e3fcffffc5fe6fc0c4e27d1805d6fcffffc5fe6fc0c5ed72d120be00000000c5f96ec6c4e27d18c0c5ed76d0",
+      "machine_operation": "vpsrld ymm2, ymm1, 0x20",
+      "instructions": 41,
+      "redirected_calls": 3,
+      "hardware": {
+        "pairs": 56,
+        "scalar_taken": 56,
+        "lanes": 448,
+        "partial_mask_lanes": 0,
+        "mixed_masks": 0
+      },
+      "examples": [
+        {
+          "literal": 2,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 0,
+          "scalar_taken": true,
+          "packed_mask": [
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295
+          ]
+        },
+        {
+          "literal": 2147483648,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 0,
+          "scalar_taken": true,
+          "packed_mask": [
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295
+          ]
+        }
+      ]
+    },
+    {
+      "form": "SHR32ri",
+      "immediate": 32,
+      "condition": 4,
+      "source_input": "literal",
+      "packed_operand": "ymm0",
+      "mask_register": "ymm2",
+      "complement_register": "ymm3",
+      "join_register": "ymm2",
+      "compare_requests": [
+        [
+          32,
+          256
+        ]
+      ],
+      "entry_broadcasts": [],
+      "clone_setup": [],
+      "recipes": {
+        "SHR32ri": [
+          "VPSRLDYri"
+        ],
+        "CMP32ri": [
+          "MOV32ri",
+          "VMOVDI2PDIrr",
+          "VBROADCASTSSYrr",
+          "VPCMPEQDYrr"
+        ]
+      },
+      "scalar": "c5fa1005d8ffffffc5fa1005d0ffffffc5fa1005c8ffffffc5fa1005c0ffffffc5fa1005b8ffffffc5fa1005b0ffffffc5f97ec1c1e920742cc5fa10059fffffffc5fa100597ffffffc5fa10058fffffffc5fa100587ffffffc5fa10057fffffff4839c9c3c5fa100573ffffffc5fa10056bffffffc5fa100563ffffffc5fa10055bffffffc5fa100553ffffff4839c9c3",
+      "flags_prefix": "c5fa100578fdffffc5fa100570fdffffc5fa100568fdffffc5fa100560fdffffc5fa100558fdffffc5fa100550fdffffc5f97ec1c1e920",
+      "diagnostic_branch": "740331c0c3b801000000c3",
+      "packed": "c4e27d1805f7feffffc5fe6fc0c4e27d1805eafeffffc5fe6fc0c4e27d1805ddfeffffc5fe6fc0c4e27d1805d0feffffc5fe6fc0c4e27d1805c3feffffc5fe6fc0c4e27d1805b6feffffc5fe6fc0c5fe6fc0c5ed72d020be00000000c5f96ec6c4e27d18c0c5ed76d0c4e27d18058efeffffc5fe6fc0c4e27d180581feffffc5fe6fc0c4e27d180574feffffc5fe6fc0c4e27d180567feffffc5fe6fc0c4e27d18055afeffffc5fe6fc0c5f576c9c5ed57d9c4e27d180545feffffc5fe6fc0c4e27d180538feffffc5fe6fc0c4e27d18052bfeffffc5fe6fc0c4e27d18051efeffffc5fe6fc0c4e27d180511feffffc5fe6fc0c5ed56d3c3",
+      "packed_prefix": "c4e27d180517fdffffc5fe6fc0c4e27d18050afdffffc5fe6fc0c4e27d1805fdfcffffc5fe6fc0c4e27d1805f0fcffffc5fe6fc0c4e27d1805e3fcffffc5fe6fc0c4e27d1805d6fcffffc5fe6fc0c5fe6fc0c5ed72d020be00000000c5f96ec6c4e27d18c0c5ed76d0",
+      "machine_operation": "vpsrld ymm2, ymm0, 0x20",
+      "instructions": 42,
+      "redirected_calls": 3,
+      "hardware": {
+        "pairs": 56,
+        "scalar_taken": 56,
+        "lanes": 448,
+        "partial_mask_lanes": 0,
+        "mixed_masks": 0
+      },
+      "examples": [
+        {
+          "literal": 2,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 2,
+          "scalar_taken": true,
+          "packed_mask": [
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295
+          ]
+        },
+        {
+          "literal": 2147483648,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 2147483648,
+          "scalar_taken": true,
+          "packed_mask": [
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295
+          ]
+        }
+      ]
+    },
+    {
+      "form": "SHR32ri",
+      "immediate": 32,
+      "condition": 5,
+      "source_input": "ECX",
+      "packed_operand": "ymm1",
+      "mask_register": "ymm2",
+      "complement_register": "ymm3",
+      "join_register": "ymm2",
+      "compare_requests": [],
+      "entry_broadcasts": [
+        [
+          "VBROADCASTSSYrr",
+          0,
+          0,
+          [
+            [
+              1,
+              25
+            ],
+            [
+              1,
+              25
+            ]
+          ]
+        ]
+      ],
+      "clone_setup": [
+        {
+          "block": 9,
+          "instruction": 14
+        }
+      ],
+      "recipes": {
+        "SHR32ri": [
+          "VPSRLDYri"
+        ]
+      },
+      "scalar": "c5fa1005d8ffffffc5fa1005d0ffffffc5fa1005c8ffffffc5fa1005c0ffffffc5fa1005b8ffffffc5fa1005b0ffffffc1e920752cc5fa1005a3ffffffc5fa10059bffffffc5fa100593ffffffc5fa10058bffffffc5fa100583ffffff4839c9c3c5fa100577ffffffc5fa10056fffffffc5fa100567ffffffc5fa10055fffffffc5fa100557ffffff4839c9c3",
+      "flags_prefix": "c5fa100578fdffffc5fa100570fdffffc5fa100568fdffffc5fa100560fdffffc5fa100558fdffffc5fa100550fdffffc1e920",
+      "diagnostic_branch": "750331c0c3b801000000c3",
+      "packed": "c4e27d1805f7feffffc5fe6fc0c4e27d1805eafeffffc5fe6fc0c4e27d1805ddfeffffc5fe6fc0c4e27d1805d0feffffc5fe6fc0c4e27d1805c3feffffc5fe6fc0c4e27d1805b6feffffc5fe6fc0c5ed72d120c4e27d1805a4feffffc5fe6fc0c4e27d180597feffffc5fe6fc0c4e27d18058afeffffc5fe6fc0c4e27d18057dfeffffc5fe6fc0c4e27d180570feffffc5fe6fc0c5f576c9c5ed57d9c4e27d18055bfeffffc5fe6fc0c4e27d18054efeffffc5fe6fc0c4e27d180541feffffc5fe6fc0c4e27d180534feffffc5fe6fc0c4e27d180527feffffc5fe6fc0c5ed56d3c3",
+      "packed_prefix": "c4e27d180517fdffffc5fe6fc0c4e27d18050afdffffc5fe6fc0c4e27d1805fdfcffffc5fe6fc0c4e27d1805f0fcffffc5fe6fc0c4e27d1805e3fcffffc5fe6fc0c4e27d1805d6fcffffc5fe6fc0c5ed72d120",
+      "machine_operation": "vpsrld ymm2, ymm1, 0x20",
+      "instructions": 37,
+      "redirected_calls": 3,
+      "hardware": {
+        "pairs": 56,
+        "scalar_taken": 0,
+        "lanes": 448,
+        "partial_mask_lanes": 0,
+        "mixed_masks": 0
+      },
+      "examples": [
+        {
+          "literal": 2,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 0,
+          "scalar_taken": false,
+          "packed_mask": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "literal": 2147483648,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 0,
+          "scalar_taken": false,
+          "packed_mask": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "form": "SHR32ri",
+      "immediate": 32,
+      "condition": 5,
+      "source_input": "literal",
+      "packed_operand": "ymm0",
+      "mask_register": "ymm2",
+      "complement_register": "ymm3",
+      "join_register": "ymm2",
+      "compare_requests": [],
+      "entry_broadcasts": [],
+      "clone_setup": [],
+      "recipes": {
+        "SHR32ri": [
+          "VPSRLDYri"
+        ]
+      },
+      "scalar": "c5fa1005d8ffffffc5fa1005d0ffffffc5fa1005c8ffffffc5fa1005c0ffffffc5fa1005b8ffffffc5fa1005b0ffffffc5f97ec1c1e920752cc5fa10059fffffffc5fa100597ffffffc5fa10058fffffffc5fa100587ffffffc5fa10057fffffff4839c9c3c5fa100573ffffffc5fa10056bffffffc5fa100563ffffffc5fa10055bffffffc5fa100553ffffff4839c9c3",
+      "flags_prefix": "c5fa100578fdffffc5fa100570fdffffc5fa100568fdffffc5fa100560fdffffc5fa100558fdffffc5fa100550fdffffc5f97ec1c1e920",
+      "diagnostic_branch": "750331c0c3b801000000c3",
+      "packed": "c4e27d1805f7feffffc5fe6fc0c4e27d1805eafeffffc5fe6fc0c4e27d1805ddfeffffc5fe6fc0c4e27d1805d0feffffc5fe6fc0c4e27d1805c3feffffc5fe6fc0c4e27d1805b6feffffc5fe6fc0c5fe6fc0c5ed72d020c4e27d1805a0feffffc5fe6fc0c4e27d180593feffffc5fe6fc0c4e27d180586feffffc5fe6fc0c4e27d180579feffffc5fe6fc0c4e27d18056cfeffffc5fe6fc0c5f576c9c5ed57d9c4e27d180557feffffc5fe6fc0c4e27d18054afeffffc5fe6fc0c4e27d18053dfeffffc5fe6fc0c4e27d180530feffffc5fe6fc0c4e27d180523feffffc5fe6fc0c5ed56d3c3",
+      "packed_prefix": "c4e27d180517fdffffc5fe6fc0c4e27d18050afdffffc5fe6fc0c4e27d1805fdfcffffc5fe6fc0c4e27d1805f0fcffffc5fe6fc0c4e27d1805e3fcffffc5fe6fc0c4e27d1805d6fcffffc5fe6fc0c5fe6fc0c5ed72d020",
+      "machine_operation": "vpsrld ymm2, ymm0, 0x20",
+      "instructions": 38,
+      "redirected_calls": 3,
+      "hardware": {
+        "pairs": 56,
+        "scalar_taken": 0,
+        "lanes": 448,
+        "partial_mask_lanes": 0,
+        "mixed_masks": 0
+      },
+      "examples": [
+        {
+          "literal": 2,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 2,
+          "scalar_taken": false,
+          "packed_mask": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "literal": 2147483648,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 2147483648,
+          "scalar_taken": false,
+          "packed_mask": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "form": "SHR32ri",
+      "immediate": 33,
+      "condition": 4,
+      "source_input": "ECX",
+      "packed_operand": "ymm1",
+      "mask_register": "ymm2",
+      "complement_register": "ymm3",
+      "join_register": "ymm2",
+      "compare_requests": [
+        [
+          32,
+          256
+        ]
+      ],
+      "entry_broadcasts": [
+        [
+          "VBROADCASTSSYrr",
+          0,
+          0,
+          [
+            [
+              1,
+              25
+            ],
+            [
+              1,
+              25
+            ]
+          ]
+        ]
+      ],
+      "clone_setup": [
+        {
+          "block": 9,
+          "instruction": 14
+        }
+      ],
+      "recipes": {
+        "SHR32ri": [
+          "VPSRLDYri"
+        ],
+        "CMP32ri": [
+          "MOV32ri",
+          "VMOVDI2PDIrr",
+          "VBROADCASTSSYrr",
+          "VPCMPEQDYrr"
+        ]
+      },
+      "scalar": "c5fa1005d8ffffffc5fa1005d0ffffffc5fa1005c8ffffffc5fa1005c0ffffffc5fa1005b8ffffffc5fa1005b0ffffffc1e921742cc5fa1005a3ffffffc5fa10059bffffffc5fa100593ffffffc5fa10058bffffffc5fa100583ffffff4839c9c3c5fa100577ffffffc5fa10056fffffffc5fa100567ffffffc5fa10055fffffffc5fa100557ffffff4839c9c3",
+      "flags_prefix": "c5fa100578fdffffc5fa100570fdffffc5fa100568fdffffc5fa100560fdffffc5fa100558fdffffc5fa100550fdffffc1e921",
+      "diagnostic_branch": "740331c0c3b801000000c3",
+      "packed": "c4e27d1805f7feffffc5fe6fc0c4e27d1805eafeffffc5fe6fc0c4e27d1805ddfeffffc5fe6fc0c4e27d1805d0feffffc5fe6fc0c4e27d1805c3feffffc5fe6fc0c4e27d1805b6feffffc5fe6fc0c5ed72d121be00000000c5f96ec6c4e27d18c0c5ed76d0c4e27d180592feffffc5fe6fc0c4e27d180585feffffc5fe6fc0c4e27d180578feffffc5fe6fc0c4e27d18056bfeffffc5fe6fc0c4e27d18055efeffffc5fe6fc0c5f576c9c5ed57d9c4e27d180549feffffc5fe6fc0c4e27d18053cfeffffc5fe6fc0c4e27d18052ffeffffc5fe6fc0c4e27d180522feffffc5fe6fc0c4e27d180515feffffc5fe6fc0c5ed56d3c3",
+      "packed_prefix": "c4e27d180517fdffffc5fe6fc0c4e27d18050afdffffc5fe6fc0c4e27d1805fdfcffffc5fe6fc0c4e27d1805f0fcffffc5fe6fc0c4e27d1805e3fcffffc5fe6fc0c4e27d1805d6fcffffc5fe6fc0c5ed72d121be00000000c5f96ec6c4e27d18c0c5ed76d0",
+      "machine_operation": "vpsrld ymm2, ymm1, 0x21",
+      "instructions": 41,
+      "redirected_calls": 3,
+      "hardware": {
+        "pairs": 56,
+        "scalar_taken": 28,
+        "lanes": 448,
+        "partial_mask_lanes": 0,
+        "mixed_masks": 0
+      },
+      "examples": [
+        {
+          "literal": 2,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 0,
+          "scalar_taken": true,
+          "packed_mask": [
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295
+          ]
+        },
+        {
+          "literal": 2147483648,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 0,
+          "scalar_taken": true,
+          "packed_mask": [
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295
+          ]
+        }
+      ]
+    },
+    {
+      "form": "SHR32ri",
+      "immediate": 33,
+      "condition": 4,
+      "source_input": "literal",
+      "packed_operand": "ymm0",
+      "mask_register": "ymm2",
+      "complement_register": "ymm3",
+      "join_register": "ymm2",
+      "compare_requests": [
+        [
+          32,
+          256
+        ]
+      ],
+      "entry_broadcasts": [],
+      "clone_setup": [],
+      "recipes": {
+        "SHR32ri": [
+          "VPSRLDYri"
+        ],
+        "CMP32ri": [
+          "MOV32ri",
+          "VMOVDI2PDIrr",
+          "VBROADCASTSSYrr",
+          "VPCMPEQDYrr"
+        ]
+      },
+      "scalar": "c5fa1005d8ffffffc5fa1005d0ffffffc5fa1005c8ffffffc5fa1005c0ffffffc5fa1005b8ffffffc5fa1005b0ffffffc5f97ec1c1e921742cc5fa10059fffffffc5fa100597ffffffc5fa10058fffffffc5fa100587ffffffc5fa10057fffffff4839c9c3c5fa100573ffffffc5fa10056bffffffc5fa100563ffffffc5fa10055bffffffc5fa100553ffffff4839c9c3",
+      "flags_prefix": "c5fa100578fdffffc5fa100570fdffffc5fa100568fdffffc5fa100560fdffffc5fa100558fdffffc5fa100550fdffffc5f97ec1c1e921",
+      "diagnostic_branch": "740331c0c3b801000000c3",
+      "packed": "c4e27d1805f7feffffc5fe6fc0c4e27d1805eafeffffc5fe6fc0c4e27d1805ddfeffffc5fe6fc0c4e27d1805d0feffffc5fe6fc0c4e27d1805c3feffffc5fe6fc0c4e27d1805b6feffffc5fe6fc0c5fe6fc0c5ed72d021be00000000c5f96ec6c4e27d18c0c5ed76d0c4e27d18058efeffffc5fe6fc0c4e27d180581feffffc5fe6fc0c4e27d180574feffffc5fe6fc0c4e27d180567feffffc5fe6fc0c4e27d18055afeffffc5fe6fc0c5f576c9c5ed57d9c4e27d180545feffffc5fe6fc0c4e27d180538feffffc5fe6fc0c4e27d18052bfeffffc5fe6fc0c4e27d18051efeffffc5fe6fc0c4e27d180511feffffc5fe6fc0c5ed56d3c3",
+      "packed_prefix": "c4e27d180517fdffffc5fe6fc0c4e27d18050afdffffc5fe6fc0c4e27d1805fdfcffffc5fe6fc0c4e27d1805f0fcffffc5fe6fc0c4e27d1805e3fcffffc5fe6fc0c4e27d1805d6fcffffc5fe6fc0c5fe6fc0c5ed72d021be00000000c5f96ec6c4e27d18c0c5ed76d0",
+      "machine_operation": "vpsrld ymm2, ymm0, 0x21",
+      "instructions": 42,
+      "redirected_calls": 3,
+      "hardware": {
+        "pairs": 56,
+        "scalar_taken": 8,
+        "lanes": 448,
+        "partial_mask_lanes": 0,
+        "mixed_masks": 0
+      },
+      "examples": [
+        {
+          "literal": 2,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 1,
+          "scalar_taken": false,
+          "packed_mask": [
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295
+          ]
+        },
+        {
+          "literal": 2147483648,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 1073741824,
+          "scalar_taken": false,
+          "packed_mask": [
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295,
+            4294967295
+          ]
+        }
+      ]
+    },
+    {
+      "form": "SHR32ri",
+      "immediate": 33,
+      "condition": 5,
+      "source_input": "ECX",
+      "packed_operand": "ymm1",
+      "mask_register": "ymm2",
+      "complement_register": "ymm3",
+      "join_register": "ymm2",
+      "compare_requests": [],
+      "entry_broadcasts": [
+        [
+          "VBROADCASTSSYrr",
+          0,
+          0,
+          [
+            [
+              1,
+              25
+            ],
+            [
+              1,
+              25
+            ]
+          ]
+        ]
+      ],
+      "clone_setup": [
+        {
+          "block": 9,
+          "instruction": 14
+        }
+      ],
+      "recipes": {
+        "SHR32ri": [
+          "VPSRLDYri"
+        ]
+      },
+      "scalar": "c5fa1005d8ffffffc5fa1005d0ffffffc5fa1005c8ffffffc5fa1005c0ffffffc5fa1005b8ffffffc5fa1005b0ffffffc1e921752cc5fa1005a3ffffffc5fa10059bffffffc5fa100593ffffffc5fa10058bffffffc5fa100583ffffff4839c9c3c5fa100577ffffffc5fa10056fffffffc5fa100567ffffffc5fa10055fffffffc5fa100557ffffff4839c9c3",
+      "flags_prefix": "c5fa100578fdffffc5fa100570fdffffc5fa100568fdffffc5fa100560fdffffc5fa100558fdffffc5fa100550fdffffc1e921",
+      "diagnostic_branch": "750331c0c3b801000000c3",
+      "packed": "c4e27d1805f7feffffc5fe6fc0c4e27d1805eafeffffc5fe6fc0c4e27d1805ddfeffffc5fe6fc0c4e27d1805d0feffffc5fe6fc0c4e27d1805c3feffffc5fe6fc0c4e27d1805b6feffffc5fe6fc0c5ed72d121c4e27d1805a4feffffc5fe6fc0c4e27d180597feffffc5fe6fc0c4e27d18058afeffffc5fe6fc0c4e27d18057dfeffffc5fe6fc0c4e27d180570feffffc5fe6fc0c5f576c9c5ed57d9c4e27d18055bfeffffc5fe6fc0c4e27d18054efeffffc5fe6fc0c4e27d180541feffffc5fe6fc0c4e27d180534feffffc5fe6fc0c4e27d180527feffffc5fe6fc0c5ed56d3c3",
+      "packed_prefix": "c4e27d180517fdffffc5fe6fc0c4e27d18050afdffffc5fe6fc0c4e27d1805fdfcffffc5fe6fc0c4e27d1805f0fcffffc5fe6fc0c4e27d1805e3fcffffc5fe6fc0c4e27d1805d6fcffffc5fe6fc0c5ed72d121",
+      "machine_operation": "vpsrld ymm2, ymm1, 0x21",
+      "instructions": 37,
+      "redirected_calls": 3,
+      "hardware": {
+        "pairs": 56,
+        "scalar_taken": 28,
+        "lanes": 448,
+        "partial_mask_lanes": 0,
+        "mixed_masks": 0
+      },
+      "examples": [
+        {
+          "literal": 2,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 0,
+          "scalar_taken": false,
+          "packed_mask": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "literal": 2147483648,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 0,
+          "scalar_taken": false,
+          "packed_mask": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "form": "SHR32ri",
+      "immediate": 33,
+      "condition": 5,
+      "source_input": "literal",
+      "packed_operand": "ymm0",
+      "mask_register": "ymm2",
+      "complement_register": "ymm3",
+      "join_register": "ymm2",
+      "compare_requests": [],
+      "entry_broadcasts": [],
+      "clone_setup": [],
+      "recipes": {
+        "SHR32ri": [
+          "VPSRLDYri"
+        ]
+      },
+      "scalar": "c5fa1005d8ffffffc5fa1005d0ffffffc5fa1005c8ffffffc5fa1005c0ffffffc5fa1005b8ffffffc5fa1005b0ffffffc5f97ec1c1e921752cc5fa10059fffffffc5fa100597ffffffc5fa10058fffffffc5fa100587ffffffc5fa10057fffffff4839c9c3c5fa100573ffffffc5fa10056bffffffc5fa100563ffffffc5fa10055bffffffc5fa100553ffffff4839c9c3",
+      "flags_prefix": "c5fa100578fdffffc5fa100570fdffffc5fa100568fdffffc5fa100560fdffffc5fa100558fdffffc5fa100550fdffffc5f97ec1c1e921",
+      "diagnostic_branch": "750331c0c3b801000000c3",
+      "packed": "c4e27d1805f7feffffc5fe6fc0c4e27d1805eafeffffc5fe6fc0c4e27d1805ddfeffffc5fe6fc0c4e27d1805d0feffffc5fe6fc0c4e27d1805c3feffffc5fe6fc0c4e27d1805b6feffffc5fe6fc0c5fe6fc0c5ed72d021c4e27d1805a0feffffc5fe6fc0c4e27d180593feffffc5fe6fc0c4e27d180586feffffc5fe6fc0c4e27d180579feffffc5fe6fc0c4e27d18056cfeffffc5fe6fc0c5f576c9c5ed57d9c4e27d180557feffffc5fe6fc0c4e27d18054afeffffc5fe6fc0c4e27d18053dfeffffc5fe6fc0c4e27d180530feffffc5fe6fc0c4e27d180523feffffc5fe6fc0c5ed56d3c3",
+      "packed_prefix": "c4e27d180517fdffffc5fe6fc0c4e27d18050afdffffc5fe6fc0c4e27d1805fdfcffffc5fe6fc0c4e27d1805f0fcffffc5fe6fc0c4e27d1805e3fcffffc5fe6fc0c4e27d1805d6fcffffc5fe6fc0c5fe6fc0c5ed72d021",
+      "machine_operation": "vpsrld ymm2, ymm0, 0x21",
+      "instructions": 38,
+      "redirected_calls": 3,
+      "hardware": {
+        "pairs": 56,
+        "scalar_taken": 48,
+        "lanes": 448,
+        "partial_mask_lanes": 0,
+        "mixed_masks": 0
+      },
+      "examples": [
+        {
+          "literal": 2,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 1,
+          "scalar_taken": true,
+          "packed_mask": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "literal": 2147483648,
+          "ecx": 0,
+          "ymm1": [
+            0,
+            1,
+            2,
+            1431655765,
+            2147483648,
+            2147483647,
+            4294967294,
+            4294967295
+          ],
+          "scalar_result": 1073741824,
+          "scalar_taken": true,
+          "packed_mask": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}

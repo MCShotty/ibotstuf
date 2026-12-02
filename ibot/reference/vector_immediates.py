@@ -1,5 +1,6 @@
 """x86 immediate and register broadcasts used during iBOT vector instruction emission."""
 
+from .vector_registers import register_broadcast as register_broadcast_operands
 from .x86_shortening import IMMEDIATE, Instruction
 
 
@@ -12,10 +13,9 @@ def keeps_vector_immediate(opcode: str) -> bool:
 
 
 def register_broadcast(element_bits: int, vector_bits: int, destination: int, source: int) -> tuple[Instruction, ...]:
-    if element_bits != 32 or (vector_bits & 0xFFFFFFFF) != 256:
-        return ()
-    operands = ((REGISTER, destination & 0xFFFF), (REGISTER, source & 0xFFFF))
-    return (Instruction("VBROADCASTSSYrr", 0, 0, operands),)
+    selected = register_broadcast_operands(element_bits, vector_bits, destination, source)
+    return tuple(Instruction(opcode, 0, 0, ((REGISTER, dest), (REGISTER, src)))
+                 for opcode, (dest, src) in selected)
 
 
 def immediate_broadcast(element_bits: int, vector_bits: int, destination: int, vector_temp: int,
