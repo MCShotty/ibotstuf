@@ -1,4 +1,4 @@
-"""Place decoded, single-fragment functions using the current direct-call graph."""
+"""Place decoded functions using their current call graph and profile-selected fragments."""
 
 from collections.abc import Callable, Collection, Mapping, Sequence
 from typing import NamedTuple
@@ -8,7 +8,7 @@ from .decoded_block_layout import place_profiled_blocks, repair_fallthroughs
 from .decoded_module import DecodedFunction
 from .function_order import (
     CallGraph, CallSample, FunctionCluster, FunctionEmissionOrder, FunctionNode, FunctionPlacement, ProfiledFunction,
-    assign_function_indices, function_emission_order, hfsort_layout, normalize_call_graph,
+    assign_function_indices, function_emission_order, hfsort_layout, measure_call_graph_block, normalize_call_graph,
 )
 from .inline_module import DirectTarget, DispatchedInlining, direct_call_target, dispatch_decoded_inlining
 from .inline_traversal import InlineInstruction
@@ -29,13 +29,16 @@ def order_decoded_functions(
     functions: Mapping[int, DecodedFunction], symbols: Mapping[int, DirectTarget],
     describe: Callable[[Instruction], InlineInstruction], *, graph_members: Collection[int] | None = None,
     indirect_profiles: Callable[[Instruction], Sequence[CallProfileEntry]] | None = None,
+    block_fragments: Mapping[int, Mapping[int, int]] | None = None,
 ) -> DecodedOrder:
-    """Apply default HFSort to single-fragment functions with current, quality-one profiles.
+    """Apply default HFSort to functions with current, quality-one profiles.
 
     Graph membership describes the decoded state accepted by Intel's graph
     predicate. Functions without an entry count are omitted from the graph.
     A direct call uses its block count. Each symbolic target still attached to
     an indirect call uses its own sample count. An unknown count contributes one.
+    For a split function the default node size counts sampled block bytes
+    while the call walk visits only the primary fragment.
     """
     members = functions.keys() if graph_members is None else graph_members
     admitted = {a for a in members if a in functions and functions[a].count != UNKNOWN_COUNT}
@@ -48,9 +51,18 @@ def order_decoded_functions(
         caller = node(address)
         function = functions[address]
         by_label = {b.label: b for b in function.blocks}
-        offset = 0
+        tags = block_fragments.get(address) if block_fragments is not None else None
+        split = tags is not None and len({tags[label] for label in function.layout}) >= 2
+        offset, size = 0, 0
         for label in function.layout:
             block = by_label[label]
+            fragment = 0 if tags is None else tags[label]
+            measured = measure_call_graph_block(fragment, block.count, use_hot_size=True, has_multiple_fragments=split,
+                                                use_split_hot_size=False)
+            if fragment:
+                if measured:
+                    size += sum(info.size for info in map(describe, block.code) if not info.pseudo)
+                continue
             for row in block.code:
                 target = direct_call_target(row, symbols)
                 if target is not None:
@@ -63,10 +75,12 @@ def order_decoded_functions(
                 for destination, count in targets:
                     if destination.function in admitted and destination.function != address:
                         calls.append(CallSample(caller, node(destination.function), 1 if count == UNKNOWN_COUNT else count, offset))
-                info = describe(row)
-                if not info.pseudo:
-                    offset += info.size
-        sizes[address] = offset
+                if measured:
+                    info = describe(row)
+                    if not info.pseudo:
+                        offset += info.size
+                        size += info.size
+        sizes[address] = size
     addresses = tuple(ordinals)
     nodes = tuple(FunctionNode(sizes[a], functions[a].count) for a in addresses)
     graph = normalize_call_graph(nodes, calls)

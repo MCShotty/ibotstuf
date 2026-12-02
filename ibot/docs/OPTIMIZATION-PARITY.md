@@ -11896,6 +11896,27 @@ cases covered a surviving conditional arm and its conditional-move
 replacement. Fixed instruction widths came from the pinned x86 encoder.
 [Portable split decision and measurement](../reference/decoded_split.py) · [Original splitter replay](../tools/audit_intel_decoded_cold_split.py) · [Sizes, branches and final fragments](../evidence/intel-1.0.10072.1125/decoded-cold-split.json)
 
+## Reconstruction 573 · Carrying a retained split into function ordering
+
+The shared function-ordering code previously counted every decoded byte.
+After Intel split one caller and callee, that calculation gave 40 and 19
+bytes. Intel's HFSort graph used 27 and 14. With the default graph
+settings a split function's size includes blocks with known, positive
+counts. The call walk visits only the primary fragment. In a separate
+three-function case, six samples on a seven-byte cold block raised the
+caller's graph size from 21 to 28. Its direct call added no edge, and the
+primary fragment's call offsets stayed the same.
+
+The reconstruction matched all 32 retained splits in 16 two-function
+modules. It reproduced the executable instructions passed to the graph
+builder, both node sizes, the normalized call edge, the clusters and
+the writer's function order. A call count of 99,999 against 999,990
+callee entries hit the merge threshold of 0.1 exactly. The caller went
+first. Raising the callee count to 999,991 put the callee first. Eight
+modules called the callee's registered secondary entry. Eighteen additional
+graphs checked cold calls and known, zero and unknown block counts.
+[Fragment-aware HFSort input](../reference/decoded_function_order.py) · [Split and placement replay](../tools/audit_intel_decoded_split_order.py) · [Call offsets, sizes and writer orders](../evidence/intel-1.0.10072.1125/decoded-split-order.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -11933,8 +11954,9 @@ replacement. Fixed instruction widths came from the pinned x86 encoder.
    Checkpoint 560 binds cross-function calls to registered interior
    entries after block and function ordering. Checkpoint 572 takes the
    decoded caller through profile admission, branch sizing and the
-   default hot/cold split decision. Compare the composed image with a
-   captured original run identified by its hash.
+   default hot/cold split decision. Checkpoint 573 carries those
+   fragments into the default HFSort graph and writer order. Compare
+   the composed image with a captured original run identified by its hash.
 2. **Trace automatic vectorizer admission.** Checkpoints 497–498 trace
    the generated counter from module construction to the nested count
    decision. Checkpoint 506 follows both nested outcomes through final
