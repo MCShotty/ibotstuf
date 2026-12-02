@@ -9782,6 +9782,36 @@ An original production translation containing an absolute table would
 show which placement and relocation state the full pipeline supplies.
 [Native descriptor values, submitted queues, PE output hashes and executions](../evidence/intel-1.0.10072.1125/compiled-switch-output.json)
 
+## Reconstruction 497 · Physical and virtual counters in the generated vector helper
+
+Intel generated the same six uses of virtual register 400 across the
+initial XOR, latch ADD and compare. We left those operands intact in
+four runs. In twelve controls we changed only their register identifier
+before lifting, using virtual register 408 or one of two unused physical
+registers. The native candidate selector chose the source caller in
+all 16 runs. The helper body varied between integer and floating-point
+loads, with both caller exit polarities.
+
+Both virtual counters received a header phi, the value that joins the
+entry counter with the prior iteration. Intel called its use rewriter
+on the header. The latch's incoming map contained the phi, but its ADD
+still read the entry XOR. All eight nested workers returned zero with
+an unknown backedge count. For R11D and R14D, Intel keyed each value
+by its 64-bit register alias. Its dense-register refresh saw a changed
+input and a live use in the latch. One native write changed the ADD
+operand from the XOR to the phi. The resulting backedge count was the
+zero-extended bound minus one. No type or operand relink was supplied.
+
+All eight physical-register controls completed the native vectorizer
+driver with a ten-block caller and one final helper. For the floating-
+point workload, 16 layouts matched the earlier explicit-latch-relink
+control across 48 emitted code regions and all 16 relocation metadata
+buffers. The integer helper retained its 16 placeholder rows and return.
+The physical register assignment is a controlled change to the original
+helper. How the builder chooses its counter and bound is the next
+question about the unchanged path.
+[Register use lists, native decisions, code hashes and relocation hashes](../evidence/intel-1.0.10072.1125/vectorizer-counter-storage.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate an original
@@ -9796,8 +9826,9 @@ show which placement and relocation state the full pipeline supplies.
 2. **Trace automatic vectorizer admission.** Follow the selected caller
    and its generated helper through the full pass with Intel's arithmetic
    defaults. The generated helper's counter propagation has been traced
-   to the original normal rejection. Compare the sparse virtual-register
-   path with physical-register handling. Trace which memory outputs
+   to the original normal rejection. Checkpoint 497 distinguishes the
+   virtual and physical paths. Follow counter allocation from the
+   module's x64 register constructor. Trace which memory outputs
    survive on a source loop that also satisfies automatic selection.
    Verify Windows exception dispatch separately against the recorded
    instruction offsets when a Windows runtime is available.

@@ -102,7 +102,7 @@ class VectorizerCallerEmissionProbe(VectorizerFinalHelperProbe):
         assert stop == ADVANCE and not self.locked, (taken_exit, load, hex(stop))
         assert self.results == [1] and self.invalidations == [1]
         assert self.get(self.active_plan + 8, "I") == (0,) and self.get(self.plan_cache + 8, "I") == (1,)
-        if count_mode == "relinked_default":
+        if count_mode in ("relinked_default", "physical_counter_default"):
             saved, save_sites = SAVED[:4], (0x85240F, 0x8522D0)
             assert not self.preheader_predecessors and not self.builder_calls
             trip = self.register_ids["R10"]

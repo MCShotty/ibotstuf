@@ -73,7 +73,7 @@ def check_records(decoder, regions, data):
     return len(actual.layout), len(actual.trampolines)
 
 
-def check_buffers(probe, encoder, writer, decoder, blocks, taken_exit):
+def check_buffers(probe, encoder, writer, decoder, blocks, taken_exit, *, region_hashes=False):
     names = ("source_helper", "final_helper", "literal")
     witnesses = []
     caller_rows, helpers, symbols = original_rows(probe)
@@ -99,6 +99,8 @@ def check_buffers(probe, encoder, writer, decoder, blocks, taken_exit):
                               caller_bytes=len(caller), helper_bytes=[len(code) for _, code in helper_regions],
                               new_image_rows=new_count, original_image_rows=old_count,
                               metadata_bytes=len(data), metadata_sha256=hashlib.sha256(data).hexdigest()))
+        if region_hashes:
+            witnesses[-1]["code_sha256"] = [hashlib.sha256(code).hexdigest() for _, code in regions]
     return witnesses
 
 

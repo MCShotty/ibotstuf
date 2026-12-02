@@ -163,7 +163,7 @@ class VectorizerCalleeCloneProbe(VectorizerSignatureDriverProbe):
         self.nested_loop = uc.reg_read(x86.UC_X86_REG_RDX)
         uc.emu_stop()
 
-    def check_clone(self, taken_exit, address, profile, *, zero_option=None):
+    def check_clone(self, taken_exit, address, profile, *, zero_option=None, expected_counter=400):
         self.lift_order, self.differences = [], []
         self.admitted, self.requests, self.clone, self.nested_loop = False, 0, 0, 0
         self.gates.clear()
@@ -218,7 +218,7 @@ class VectorizerCalleeCloneProbe(VectorizerSignatureDriverProbe):
         assert self.read_vector(self.nested_loop + 0x20) == cloned[1:3]
         generated = tuple(self.read_block_code(block) for block in cloned)
         assert generated[1] == source_body[:-1] and generated[3] == (Row("RET64", 0),)
-        counter, bound = (REGISTER, 400), (REGISTER, 404)
+        counter, bound = (REGISTER, expected_counter), (REGISTER, 404)
         assert generated[0] == (Row("XOR32rr", 0, (counter, counter, counter)),)
         increment, compare, backedge = generated[2]
         assert increment == Row("ADD32ri", 0, (counter, counter, (IMMEDIATE, 1)))
