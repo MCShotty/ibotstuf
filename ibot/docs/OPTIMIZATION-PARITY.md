@@ -10437,6 +10437,36 @@ as its first operand. The body output slot still held its entry value.
 This checkpoint covers the working instruction block up to that call.
 [Plan ownership, source locations, temporary registers and emitted instruction counts](../evidence/intel-1.0.10072.1125/vectorizer-plan-emission.json)
 
+## Reconstruction 519 · The x86 instructions for opposite branch masks and their join
+
+The x86 backend implements the second arm's opcode 70 as a bitwise
+complement. `VPCMPEQDYrr` compares a temporary YMM register with itself,
+creating 256 one-bits. `VXORPDYrr` XORs that temporary with the input
+mask. The join's opcode 29 emits `VORPDYrr` on its two input registers.
+Both calls in Intel's recipe dispatcher request 256 bits. At the two
+builder methods, seven other tested width values left the output empty,
+including a 64-bit argument whose low 32 bits equal 256.
+[Portable instruction selection](../reference/vector_masks.py)
+
+The reconstructed operations matched **816 native builder calls** across
+three initial instruction-buffer capacities, sixteen physical register
+assignments and one virtual register assignment. Intel's encoder produced
+the bytes for all sixteen physical assignments. Executing them on an
+AVX2 host gave the following results, including one-bit inputs at every
+position and non-Boolean input bit patterns.
+
+| Encoded operation | Executions | Result in the destination register |
+| --- | ---: | --- |
+| Second arm | 5,168 | Complement of every source bit |
+| Join with two independent inputs | 5,168 | Bitwise OR of both inputs |
+| Join of a mask with its computed complement | 5,168 | All 256 bits set |
+
+MXCSR was preserved in all 15,504 executions. These tests supplied
+register operands at the two builder methods. Checkpoint 518 traces
+the complete helper up to its request for the comparison operand.
+Publication of that helper still requires a trace through that request.
+[Original methods, encoded bytes, register assignments and hardware results](../evidence/intel-1.0.10072.1125/vectorizer-mask-builders.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -10463,8 +10493,9 @@ This checkpoint covers the working instruction block up to that call.
    instruction-use walk at both the output and count checks. Checkpoint
    517 follows both arms and their join through the end of source-block
    import. Checkpoint 518 follows the selected plan through emission of
-   the header and first arm. Trace comparison materialization and the
-   later arm, then check body publication for this helper.
+   the header and first arm. Checkpoint 519 recovers both mask builders
+   and executes their encoded instructions. Trace comparison
+   materialization in the complete helper and check body publication.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.
