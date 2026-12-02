@@ -26,14 +26,26 @@ class BroadcastRecipe(NamedTuple):
     shuffle_mask: tuple[int, ...]
 
 
-def plan_vector_broadcast(width: int, *, scalable: bool, external: bool, current_block: int,
-                          preheader: int | None) -> BroadcastRecipe | None:
-    """Describe the poison-vector insert and shuffle, or scalar identity at fixed width one."""
+class UnplacedBroadcast(NamedTuple):
+    """The selected preheader has no LLVM instruction to insert before."""
+
+    block: int
+
+
+def plan_vector_broadcast(
+    width: int, *, scalable: bool, external: bool, current_block: int, preheader: int | None,
+    preheader_has_terminator: bool = True,
+) -> BroadcastRecipe | UnplacedBroadcast | None:
+    """Describe the placement attempt, the insert and shuffle, or a scalar identity."""
     if width < 1:
         raise ValueError("A vector broadcast needs at least one lane")
     if width == 1 and not scalable:
         return None
-    block = preheader if external and preheader is not None else current_block
+    block = current_block
+    if external and preheader is not None:
+        if not preheader_has_terminator:
+            return UnplacedBroadcast(preheader)
+        block = preheader
     return BroadcastRecipe(block, scalable, 64, 0, (0,) * width)
 
 

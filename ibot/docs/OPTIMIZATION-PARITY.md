@@ -12148,6 +12148,35 @@ combinations, and 1,024 mixed cases. These comparisons preserve the
 measured Intel vendor, processor signature and available CPUID leaves.
 [Recovered feature mapping](../reference/memory_dispatch.py) · [Recorded workspace CPUID and XCR0](../tools/fixtures/xeon-8573c-memory-cpuid.json) · [Original initializer replay](../tools/audit_intel_memory_cpu_features.py) · [Changed bits, selected implementations and counts](../evidence/intel-1.0.10072.1125/memory-cpu-features.json)
 
+## Reconstruction 582 · Where the standalone integer branch loses its broadcast insertion point
+
+The original vectorizer's machine path and its LLVM IR builder gave
+different results for an eight-lane broadcast. In all 48 admitted machine
+helpers, Intel recorded its generated 14-instruction preheader as the
+plan's `vector.ph`. The broadcast routine looked there for an LLVM
+terminator. At the corresponding location in this machine block it read
+the successor-profile count, one. It passed an empty instruction pointer
+to the insertion-point setter. The output slot still held its initial
+value at that call. The replay stops there. The portable model now
+represents a mapped preheader with no IR terminator explicitly.
+
+Computing both comparison operands inside the helper made no difference
+to placement. The trace followed each operand back to a distinct local
+register move in 24 of the admitted cases. The other 24 used incoming
+registers. The 16 helpers that preserved the comparison's flags on both
+returns took the earlier scalar exit. The cases covered 32- and 64-bit
+comparisons, equality and inequality, and both caller exit directions.
+
+In a separate control the same DLL built typed LLVM integer comparisons.
+It inserted the broadcast before the preheader branch when mapped, or
+before the body return when the mapping was pending. All 40 graphs
+restored the builder's original position and reused their first broadcast.
+Across all ten LLVM integer predicates, the transcribed graphs returned
+the expected eight mask bits on all 2,000 x86-64 calls. A published
+machine helper for a preexisting internal integer comparison would require
+evidence of another lowering path.
+[Portable placement decision](../reference/vector_plan_operands.py) · [Original machine and IR builder replay](../tools/audit_intel_vectorizer_compare_placement.py) · [Per-case evidence](../evidence/intel-1.0.10072.1125/vectorizer-compare-placement.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -12245,8 +12274,11 @@ measured Intel vendor, processor signature and available CPUID leaves.
    Checkpoint 570 separates the early return for a consumed EFLAGS output
    from the selected eight-lane plan for standalone comparisons.
    Checkpoint 571 follows a scalar integer entry guard through helper
-   publication and execution of the entire caller. Trace the internal
-   comparison through publication of a machine helper.
+   publication and execution of the entire caller. Checkpoint 582
+   identifies the missing IR terminator in the selected machine preheader
+   for preexisting internal integer comparisons, including locally defined
+   operands. Look for an alternative lowering path in an original
+   translation before attributing a published helper to this form.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.
