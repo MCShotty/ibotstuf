@@ -12365,6 +12365,37 @@ pass supplied the two caller orders and the child’s order. The function
 order was supplied to the writer to exercise transfers in both directions.
 [Paired native and portable writers](../tools/audit_intel_linked_scoring_pair.py) · [Hardware runner](../tools/check_linked_scoring_pair.c) · [Section hashes, tail instructions and hardware results](../evidence/intel-1.0.10072.1125/linked-scoring-pair.json)
 
+## Reconstruction 589 · Tail calls in the default function-order graph
+
+Intel’s default function-order pass placed the caller first and its distance
+scorer second for all five measured workloads. This selects the 322-byte
+layout exercised on hardware in checkpoint 588. The pass ran on the two
+admitted, unsplit functions after block ordering and before branch repair.
+At that point Intel measured the caller at 182 bytes and the child at 146.
+
+The portable call graph had omitted both tagged direct jumps. Intel combined
+their block counts into one caller-to-child edge and used the weighted
+average of the two instruction offsets. Its edge weights were 18, 184, 230,
+319 and 5 across the five workloads. In each case these transfers accounted
+for every observed child entry. HFSort grouped the two functions into one
+cluster. The reconstruction now matches Intel’s graph, clusters, assigned
+indices and final writer order.
+
+One control cleared the two tail annotations while retaining both jump
+instructions and their destination symbols. Intel then formed two clusters.
+For the measured counts the caller still came first. To expose the effect
+on placement, five further profiles gave the child just enough additional
+visits along its measured path to exceed the caller’s sample density. With
+the tail edge present, Intel still selected the 322-byte caller-first layout
+in all five. Clearing the annotations selected the 328-byte child-first
+layout in all five. The complete comparison covers 20 combinations.
+
+The child-density controls are modeled. The five original profiles came from
+executing the packaged solver. The comparison covers function ordering when
+both tail sites reach that pass. Earlier inlining and splitting decisions
+for this pair remain open.
+[Call-graph reconstruction](../reference/decoded_function_order.py) · [Original graph builder, HFSort and writer replay](../tools/audit_intel_profiled_tail_order.py) · [Measured and modeled placement results](../evidence/intel-1.0.10072.1125/profiled-tail-order.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -12501,8 +12532,9 @@ order was supplied to the writer to exercise transfers in both directions.
    Checkpoint 587 follows the caller through measured ordering and verifies
    inter-function tail-jump widths and relocations in the section writer.
    Checkpoint 588 executes the complete relocated pair in both physical
-   orders. Verify which order the function-order pass selects when it
-   encounters these tail calls in a profiled call graph.
+   orders. Checkpoint 589 verifies the default function-order choice on
+   the two admitted functions and restores tail edges to the portable graph.
+   Follow the pair through earlier inlining and splitting decisions.
    Checkpoint 579 discovers the switch extent and its case table directly
    from a sampled PE using the original exception-index behavior.
    Checkpoint 561 joins local and original

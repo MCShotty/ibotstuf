@@ -3,7 +3,7 @@ import unittest
 from ibot.reference.control_flow import UNKNOWN_COUNT
 from ibot.reference.decoded_function_order import dispatch_ordered_inlining, order_decoded_functions
 from ibot.reference.decoded_module import DecodedBlock, DecodedFunction
-from ibot.reference.inline_module import DirectTarget
+from ibot.reference.inline_module import DirectTarget, direct_call_target
 from ibot.reference.inline_traversal import InlineInstruction
 from ibot.reference.x86_shortening import Instruction
 
@@ -23,6 +23,19 @@ def function(count, *instructions):
 
 
 class DecodedFunctionOrderTest(unittest.TestCase):
+    def test_tagged_tail_jumps_contribute_their_block_counts_to_function_order(self):
+        symbols = {12: DirectTarget(424)}
+        for opcode, size in (("JMP_1", 2), ("JMP_4", 5)):
+            jump = instruction(opcode, (5, 12))
+            tail = instruction(opcode, (5, 12), (6, 0), (2, 4 << 56))
+            blocks = (DecodedBlock(7, (jump,), 11), DecodedBlock(8, (tail,), 4))
+            root = DecodedFunction(7, blocks, (7, 8), 15)
+            source = {100: root, 424: function(4, instruction("RET64"))}
+            result = order_decoded_functions(source, symbols, lambda row: InlineInstruction(1 if row.opcode == "RET64" else size))
+            arc, = result.graph.arcs
+            self.assertEqual((arc.weight, arc.average_offset, arc.probability), (4, size, 1.0))
+            self.assertIsNone(direct_call_target(tail, symbols))
+
     def test_offsets_follow_physical_code_and_unknown_block_weight_is_one(self):
         call = instruction("CALL64pcrel32", (5, 12))
         ret = instruction("RET64")

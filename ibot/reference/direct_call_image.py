@@ -5,7 +5,7 @@ from typing import NamedTuple
 
 from .decoded_call_promotion import REGISTER, RIP, SYMBOL, annotation_value
 from .decoded_module import DecodedFunction
-from .inline_module import DirectTarget, direct_call_target
+from .inline_module import TAIL_CALL_TAG, DirectTarget, direct_call_target
 from .x86_relaxation import layout_uses_short_branch, pc_relative_displacement, x86_nop_padding
 from .x86_shortening import IMMEDIATE, Instruction, prime_operand_count
 
@@ -23,7 +23,6 @@ class GuardedCallImage(NamedTuple):
 
 
 _SCALAR_MEMORY_LOADS = frozenset(("MOV8rm", "MOV16rm", "MOV32rm", "MOV64rm", "MOVSSrm", "MOVSDrm"))
-_TAIL_CALL_TAG = 4
 
 
 class _Branch(NamedTuple):
@@ -67,7 +66,7 @@ def _block_bodies(function, symbols, block_symbols, encode_fixed, source_rvas, a
         for row in blocks[label].code:
             at = len(prefix)
             operands = row.operands[:prime_operand_count(row.operands)]
-            tail = row.opcode == "JMP_4" and annotation_value(row, _TAIL_CALL_TAG) is not None
+            tail = row.opcode == "JMP_4" and annotation_value(row, TAIL_CALL_TAG) is not None
             if tail or (block_symbols is not None and row.opcode in ("JMP_1", "JMP_4", "JCC_1", "JCC_4")):
                 conditional = row.opcode.startswith("JCC")
                 if (len(operands) != 1 + int(conditional) or operands[0][0] != SYMBOL

@@ -35,7 +35,7 @@ def order_decoded_functions(
 
     Graph membership describes the decoded state accepted by Intel's graph
     predicate. Functions without an entry count are omitted from the graph.
-    A direct call uses its block count. Each symbolic target still attached to
+    A direct call or tagged tail jump uses its block count. Each symbolic target still attached to
     an indirect call uses its own sample count. An unknown count contributes one.
     For a split function the default node size counts sampled block bytes
     while the call walk visits only the primary fragment.
@@ -64,7 +64,7 @@ def order_decoded_functions(
                     size += sum(info.size for info in map(describe, block.code) if not info.pseudo)
                 continue
             for row in block.code:
-                target = direct_call_target(row, symbols)
+                target = direct_call_target(row, symbols, include_tail_calls=True)
                 if target is not None:
                     targets = ((target, block.count),)
                 elif indirect_profiles is not None and row.opcode in ("CALL64r", "CALL64m"):

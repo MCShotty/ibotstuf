@@ -94,8 +94,7 @@ def decoded_function(blocks, rva, base, order, visits, arcs, sites):
         edges = tuple(Edge(rva + dst, kind, arcs[block.offset, dst], 0)
                       for dst, kind in zip(block.successors, kinds, strict=True))
         decoded.append(DecodedBlock(rva + block.offset, tuple(code), visits[block.offset], edges))
-    fn = DecodedFunction(rva, tuple(decoded), tuple(rva + n for n in order), visits[0])
-    return normalize_decoded_function(fix_guarded_branches(fn)), fixed
+    return DecodedFunction(rva, tuple(decoded), tuple(rva + n for n in order), visits[0]), fixed
 
 
 def prepare_function(layout, blocks, rva, base, visits, edges, sites):
@@ -105,6 +104,7 @@ def prepare_function(layout, blocks, rva, base, visits, edges, sites):
     assert not removed and tuple(blocks[i].offset for i in survivors) == order
     assert all(a == (1, 0) for a in alignments)
     fn, fixed = decoded_function(blocks, rva, base, order, visits, edges, sites)
+    fn = normalize_decoded_function(fix_guarded_branches(fn))
     assert tuple(label - rva for label in fn.layout) == order
     return fn, graph, fixed
 

@@ -6,6 +6,7 @@ from itertools import count
 from typing import NamedTuple
 
 from .control_flow import UNKNOWN_COUNT
+from .decoded_call_promotion import annotation_value
 from .decoded_module import DecodedFunction, normalize_decoded_function, remove_decoded_nops
 from .inline_cfg import ClonedBlocks, clone_multiblock_call, copy_inline_instruction
 from .inline_heap import InlineBlockHeap
@@ -17,6 +18,7 @@ from .x86_shortening import Instruction, prime_operand_count
 
 
 SYMBOL = 5
+TAIL_CALL_TAG = 4
 
 
 class DirectTarget(NamedTuple):
@@ -40,9 +42,12 @@ class InlineResult(NamedTuple):
     clones: tuple[InlineSite, ...]
 
 
-def direct_call_target(instruction: Instruction, symbols: Mapping[int, DirectTarget]) -> DirectTarget | None:
-    """Resolve a direct call with one plain-symbol operand, ignoring trailing annotations."""
-    if instruction.opcode == "CALL64pcrel32" and prime_operand_count(instruction.operands) == 1:
+def direct_call_target(instruction: Instruction, symbols: Mapping[int, DirectTarget], *,
+                       include_tail_calls: bool = False) -> DirectTarget | None:
+    """Resolve a direct call or, for the call graph, a tagged direct tail jump."""
+    tail = (include_tail_calls and instruction.opcode in ("JMP_1", "JMP_4")
+            and annotation_value(instruction, TAIL_CALL_TAG) is not None)
+    if (instruction.opcode == "CALL64pcrel32" or tail) and prime_operand_count(instruction.operands) == 1:
         kind, symbol = instruction.operands[0]
         if kind == SYMBOL:
             return symbols.get(symbol)
@@ -58,7 +63,7 @@ def _function_order(functions, symbols, top_down, indirect_symbols):
         blocks = {b.label: b for b in function.blocks}
         for label in function.layout:
             for instruction in blocks[label].code:
-                target = direct_call_target(instruction, symbols)
+                target = direct_call_target(instruction, symbols, include_tail_calls=True)
                 if target is not None:
                     destinations = (target,)
                 elif indirect_symbols is not None and instruction.opcode in ("CALL64r", "CALL64m"):
