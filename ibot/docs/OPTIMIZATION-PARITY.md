@@ -10831,6 +10831,35 @@ compiler graphs. A production source and translation pair is still
 needed to establish which form reaches this writer in a deployed run.
 [Native instruction ranges, staged bytes, descriptor addresses and exact rows visited by both output drivers](../evidence/intel-1.0.10072.1125/absolute-dispatch-writer.json)
 
+## Reconstruction 533 · The translator and writer share one relocation-state initializer
+
+The translator and three sites in its image writer check the same
+process-wide initialization epoch. Starting from the DLL's own TLS
+template, the first site to run cleared the two state bytes, registered
+one cleanup callback and published the next epoch. When a second thread
+entered, the native C runtime refreshed its thread-local epoch and
+returned. In 48 sequences covering every ordering of the four sites
+and two TLS slot indices, **384 guard visits ran the constructor 48
+times**. Both state bytes stayed zero throughout. Windows lock and
+callback services were recorded at their boundaries under serialized
+thread schedules.
+
+The direct-reference search now covers all **24,450,799 file-backed
+executable bytes**, including code outside the PE unwind table. Checking
+every possible instruction start for RIP-relative operands up to 64
+bytes wide found the same five reads and one zero store as checkpoint
+416. Four instructions take addresses inside the 92-byte state object.
+They pass two vector members to a destructor. On empty and populated
+vectors, all four cleanup wrappers confined their writes to the
+corresponding member.
+
+None of the DLL's 107,147 DIR64 pointers points into that storage.
+One four-byte sequence in the file spells an interior RVA. It decodes
+as `test byte ptr [rdx + 0x25], 2`. The initialized clear state is
+therefore the observed default at all four entry sites. A computed or
+externally supplied write in a production run remains unverified.
+[Scanned sections, reference sites, original TLS epochs and native cleanup results](../evidence/intel-1.0.10072.1125/writer-state-lifetime.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -10885,8 +10914,9 @@ needed to establish which form reaches this writer in a deployed run.
    descriptors, including execution with the descriptor words installed.
    Checkpoint 532 verifies the symbolic dispatch in the same relocation
    queue and identifies the first rejected row at three writer placements.
-   The source of a nonzero absolute relocation flag and the treatment
-   of a surviving table in a captured production run remain open.
+   Checkpoint 533 traces every located initialization site and the
+   address-taking paths inside that state. Compare the observed clear
+   default against a captured production run containing a surviving table.
 4. **Verify image emission.** Checkpoints 523–525 follow compiler-produced
    position-independent switches through both output drivers and execute
    the profile-selected layouts on the host. The portable writer reproduces
