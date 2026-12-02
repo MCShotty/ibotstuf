@@ -1,0 +1,1944 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "check_instruction_for_rip_operand": {
+      "start_rva": 2762080,
+      "end_rva": 2762157,
+      "sha256": "1bca6b4eba57068b3755da2997f5d353d0afa38de4fed2f1e54c2f92a6db08dd",
+      "instructions": 16
+    },
+    "evaluate_reference_for_function": {
+      "start_rva": 2764416,
+      "end_rva": 2764522,
+      "sha256": "88fb4a90201b24eaaf7c6a6a159dced12a699a70a8f46c9ceb8606a1820cf499",
+      "instructions": 28
+    },
+    "check_evaluated_address": {
+      "start_rva": 2765383,
+      "end_rva": 2765393,
+      "sha256": "8af368defa9ba40a141834cb0d88f3b0313918a6feea7a2c5666f16f3c54d0f1",
+      "instructions": 2
+    },
+    "resolve_and_rewrite_reference": {
+      "start_rva": 2765555,
+      "end_rva": 2765658,
+      "sha256": "8dab1383fd25dc88acdd43c349b6184e11e71db13b12aa3e8acc151c04b7d26f",
+      "instructions": 27
+    },
+    "x86_has_rip_operand": {
+      "start_rva": 3797376,
+      "end_rva": 3797421,
+      "sha256": "9a1befc631f0b4263b062795cca0e1b6e192726fb90a27554ba27d1b74ba7241",
+      "instructions": 17
+    },
+    "x86_evaluate_reference_address": {
+      "start_rva": 3799024,
+      "end_rva": 3799153,
+      "sha256": "9d4e14014be830c9a162cec807f20b45f4b27b2697980d6974c01a017aeb1cf3",
+      "instructions": 39
+    },
+    "x86_evaluate_memory": {
+      "start_rva": 3798416,
+      "end_rva": 3798762,
+      "sha256": "1c6efa7aa8cdea7d6191e3ce1a9b26cfc045bcba1c63c1a2dae7d6bd17f9a6d9",
+      "instructions": 97
+    }
+  },
+  "original_sections": [
+    {
+      "base": 6442450944,
+      "rva": 37130240,
+      "size": 5120,
+      "dir64_locations": 574,
+      "loaded_bytes_sha256": "0b84b0ef45759269648c838167fb48e6309f9469342ee4437c4fec326e18a92f"
+    },
+    {
+      "base": 8858370048,
+      "rva": 37130240,
+      "size": 5120,
+      "dir64_locations": 574,
+      "loaded_bytes_sha256": "eaaf1288c62086ae86f2dc88feab81771d6516740e36dde2f228ac3e3d137141"
+    }
+  ],
+  "checked_pairs": 144,
+  "results": [
+    {
+      "base": 6442450944,
+      "lea_rva": 24292086,
+      "jump_rva": 24292113,
+      "table_rva": 37130752,
+      "symbol_extent": "table",
+      "relocation_lookup": false,
+      "data_addend": 0,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24292086,
+      "jump_rva": 24292113,
+      "table_rva": 37130752,
+      "symbol_extent": "section",
+      "relocation_lookup": false,
+      "data_addend": 512,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24292086,
+      "jump_rva": 24292113,
+      "table_rva": 37130752,
+      "symbol_extent": "table",
+      "relocation_lookup": true,
+      "data_addend": 0,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 8,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24292086,
+      "jump_rva": 24292113,
+      "table_rva": 37130752,
+      "symbol_extent": "section",
+      "relocation_lookup": true,
+      "data_addend": 512,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 161,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24292044,
+      "jump_rva": 24292067,
+      "table_rva": 37130816,
+      "symbol_extent": "table",
+      "relocation_lookup": false,
+      "data_addend": 0,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24292044,
+      "jump_rva": 24292067,
+      "table_rva": 37130816,
+      "symbol_extent": "section",
+      "relocation_lookup": false,
+      "data_addend": 576,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24292044,
+      "jump_rva": 24292067,
+      "table_rva": 37130816,
+      "symbol_extent": "table",
+      "relocation_lookup": true,
+      "data_addend": 0,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 136,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24292044,
+      "jump_rva": 24292067,
+      "table_rva": 37130816,
+      "symbol_extent": "section",
+      "relocation_lookup": true,
+      "data_addend": 576,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 153,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24294429,
+      "jump_rva": 24294440,
+      "table_rva": 37130816,
+      "symbol_extent": "table",
+      "relocation_lookup": false,
+      "data_addend": 0,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24294429,
+      "jump_rva": 24294440,
+      "table_rva": 37130816,
+      "symbol_extent": "section",
+      "relocation_lookup": false,
+      "data_addend": 576,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24294429,
+      "jump_rva": 24294440,
+      "table_rva": 37130816,
+      "symbol_extent": "table",
+      "relocation_lookup": true,
+      "data_addend": 0,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 136,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24294429,
+      "jump_rva": 24294440,
+      "table_rva": 37130816,
+      "symbol_extent": "section",
+      "relocation_lookup": true,
+      "data_addend": 576,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 153,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24294517,
+      "jump_rva": 24294528,
+      "table_rva": 37130816,
+      "symbol_extent": "table",
+      "relocation_lookup": false,
+      "data_addend": 0,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24294517,
+      "jump_rva": 24294528,
+      "table_rva": 37130816,
+      "symbol_extent": "section",
+      "relocation_lookup": false,
+      "data_addend": 576,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24294517,
+      "jump_rva": 24294528,
+      "table_rva": 37130816,
+      "symbol_extent": "table",
+      "relocation_lookup": true,
+      "data_addend": 0,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 136,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24294517,
+      "jump_rva": 24294528,
+      "table_rva": 37130816,
+      "symbol_extent": "section",
+      "relocation_lookup": true,
+      "data_addend": 576,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 153,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24292765,
+      "jump_rva": 24292799,
+      "table_rva": 37131904,
+      "symbol_extent": "table",
+      "relocation_lookup": false,
+      "data_addend": 0,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24292765,
+      "jump_rva": 24292799,
+      "table_rva": 37131904,
+      "symbol_extent": "section",
+      "relocation_lookup": false,
+      "data_addend": 1664,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24292765,
+      "jump_rva": 24292799,
+      "table_rva": 37131904,
+      "symbol_extent": "table",
+      "relocation_lookup": true,
+      "data_addend": 0,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 17,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24292765,
+      "jump_rva": 24292799,
+      "table_rva": 37131904,
+      "symbol_extent": "section",
+      "relocation_lookup": true,
+      "data_addend": 1664,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 17,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24292891,
+      "jump_rva": 24292914,
+      "table_rva": 37132048,
+      "symbol_extent": "table",
+      "relocation_lookup": false,
+      "data_addend": 0,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24292891,
+      "jump_rva": 24292914,
+      "table_rva": 37132048,
+      "symbol_extent": "section",
+      "relocation_lookup": false,
+      "data_addend": 1808,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24292891,
+      "jump_rva": 24292914,
+      "table_rva": 37132048,
+      "symbol_extent": "table",
+      "relocation_lookup": true,
+      "data_addend": 0,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 192,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24292891,
+      "jump_rva": 24292914,
+      "table_rva": 37132048,
+      "symbol_extent": "section",
+      "relocation_lookup": true,
+      "data_addend": 1808,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 193,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24294251,
+      "jump_rva": 24294261,
+      "table_rva": 37132048,
+      "symbol_extent": "table",
+      "relocation_lookup": false,
+      "data_addend": 0,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24294251,
+      "jump_rva": 24294261,
+      "table_rva": 37132048,
+      "symbol_extent": "section",
+      "relocation_lookup": false,
+      "data_addend": 1808,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24294251,
+      "jump_rva": 24294261,
+      "table_rva": 37132048,
+      "symbol_extent": "table",
+      "relocation_lookup": true,
+      "data_addend": 0,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 192,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24294251,
+      "jump_rva": 24294261,
+      "table_rva": 37132048,
+      "symbol_extent": "section",
+      "relocation_lookup": true,
+      "data_addend": 1808,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 193,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24294353,
+      "jump_rva": 24294363,
+      "table_rva": 37132048,
+      "symbol_extent": "table",
+      "relocation_lookup": false,
+      "data_addend": 0,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24294353,
+      "jump_rva": 24294363,
+      "table_rva": 37132048,
+      "symbol_extent": "section",
+      "relocation_lookup": false,
+      "data_addend": 1808,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24294353,
+      "jump_rva": 24294363,
+      "table_rva": 37132048,
+      "symbol_extent": "table",
+      "relocation_lookup": true,
+      "data_addend": 0,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 192,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24294353,
+      "jump_rva": 24294363,
+      "table_rva": 37132048,
+      "symbol_extent": "section",
+      "relocation_lookup": true,
+      "data_addend": 1808,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 193,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24294631,
+      "jump_rva": 24294645,
+      "table_rva": 37133584,
+      "symbol_extent": "table",
+      "relocation_lookup": false,
+      "data_addend": 0,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24294631,
+      "jump_rva": 24294645,
+      "table_rva": 37133584,
+      "symbol_extent": "section",
+      "relocation_lookup": false,
+      "data_addend": 3344,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24294631,
+      "jump_rva": 24294645,
+      "table_rva": 37133584,
+      "symbol_extent": "table",
+      "relocation_lookup": true,
+      "data_addend": 0,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 8,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24294631,
+      "jump_rva": 24294645,
+      "table_rva": 37133584,
+      "symbol_extent": "section",
+      "relocation_lookup": true,
+      "data_addend": 3344,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 217,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24294560,
+      "jump_rva": 24294579,
+      "table_rva": 37133648,
+      "symbol_extent": "table",
+      "relocation_lookup": false,
+      "data_addend": 0,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24294560,
+      "jump_rva": 24294579,
+      "table_rva": 37133648,
+      "symbol_extent": "section",
+      "relocation_lookup": false,
+      "data_addend": 3408,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24294560,
+      "jump_rva": 24294579,
+      "table_rva": 37133648,
+      "symbol_extent": "table",
+      "relocation_lookup": true,
+      "data_addend": 0,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 184,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24294560,
+      "jump_rva": 24294579,
+      "table_rva": 37133648,
+      "symbol_extent": "section",
+      "relocation_lookup": true,
+      "data_addend": 3408,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 209,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24294601,
+      "jump_rva": 24294627,
+      "table_rva": 37133648,
+      "symbol_extent": "table",
+      "relocation_lookup": false,
+      "data_addend": 0,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24294601,
+      "jump_rva": 24294627,
+      "table_rva": 37133648,
+      "symbol_extent": "section",
+      "relocation_lookup": false,
+      "data_addend": 3408,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24294601,
+      "jump_rva": 24294627,
+      "table_rva": 37133648,
+      "symbol_extent": "table",
+      "relocation_lookup": true,
+      "data_addend": 0,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 184,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24294601,
+      "jump_rva": 24294627,
+      "table_rva": 37133648,
+      "symbol_extent": "section",
+      "relocation_lookup": true,
+      "data_addend": 3408,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 209,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24298137,
+      "jump_rva": 24298153,
+      "table_rva": 37133648,
+      "symbol_extent": "table",
+      "relocation_lookup": false,
+      "data_addend": 0,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24298137,
+      "jump_rva": 24298153,
+      "table_rva": 37133648,
+      "symbol_extent": "section",
+      "relocation_lookup": false,
+      "data_addend": 3408,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24298137,
+      "jump_rva": 24298153,
+      "table_rva": 37133648,
+      "symbol_extent": "table",
+      "relocation_lookup": true,
+      "data_addend": 0,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 184,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24298137,
+      "jump_rva": 24298153,
+      "table_rva": 37133648,
+      "symbol_extent": "section",
+      "relocation_lookup": true,
+      "data_addend": 3408,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 209,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24298377,
+      "jump_rva": 24298390,
+      "table_rva": 37133648,
+      "symbol_extent": "table",
+      "relocation_lookup": false,
+      "data_addend": 0,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24298377,
+      "jump_rva": 24298390,
+      "table_rva": 37133648,
+      "symbol_extent": "section",
+      "relocation_lookup": false,
+      "data_addend": 3408,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24298377,
+      "jump_rva": 24298390,
+      "table_rva": 37133648,
+      "symbol_extent": "table",
+      "relocation_lookup": true,
+      "data_addend": 0,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 184,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24298377,
+      "jump_rva": 24298390,
+      "table_rva": 37133648,
+      "symbol_extent": "section",
+      "relocation_lookup": true,
+      "data_addend": 3408,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 209,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24298496,
+      "jump_rva": 24298511,
+      "table_rva": 37133648,
+      "symbol_extent": "table",
+      "relocation_lookup": false,
+      "data_addend": 0,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24298496,
+      "jump_rva": 24298511,
+      "table_rva": 37133648,
+      "symbol_extent": "section",
+      "relocation_lookup": false,
+      "data_addend": 3408,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24298496,
+      "jump_rva": 24298511,
+      "table_rva": 37133648,
+      "symbol_extent": "table",
+      "relocation_lookup": true,
+      "data_addend": 0,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 184,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24298496,
+      "jump_rva": 24298511,
+      "table_rva": 37133648,
+      "symbol_extent": "section",
+      "relocation_lookup": true,
+      "data_addend": 3408,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 209,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24298711,
+      "jump_rva": 24298724,
+      "table_rva": 37133648,
+      "symbol_extent": "table",
+      "relocation_lookup": false,
+      "data_addend": 0,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24298711,
+      "jump_rva": 24298724,
+      "table_rva": 37133648,
+      "symbol_extent": "section",
+      "relocation_lookup": false,
+      "data_addend": 3408,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24298711,
+      "jump_rva": 24298724,
+      "table_rva": 37133648,
+      "symbol_extent": "table",
+      "relocation_lookup": true,
+      "data_addend": 0,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 184,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24298711,
+      "jump_rva": 24298724,
+      "table_rva": 37133648,
+      "symbol_extent": "section",
+      "relocation_lookup": true,
+      "data_addend": 3408,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 209,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24296855,
+      "jump_rva": 24296896,
+      "table_rva": 37135120,
+      "symbol_extent": "table",
+      "relocation_lookup": false,
+      "data_addend": 0,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24296855,
+      "jump_rva": 24296896,
+      "table_rva": 37135120,
+      "symbol_extent": "section",
+      "relocation_lookup": false,
+      "data_addend": 4880,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24296855,
+      "jump_rva": 24296896,
+      "table_rva": 37135120,
+      "symbol_extent": "table",
+      "relocation_lookup": true,
+      "data_addend": 0,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 16,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24296855,
+      "jump_rva": 24296896,
+      "table_rva": 37135120,
+      "symbol_extent": "section",
+      "relocation_lookup": true,
+      "data_addend": 4880,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 25,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24296900,
+      "jump_rva": 24296931,
+      "table_rva": 37135248,
+      "symbol_extent": "table",
+      "relocation_lookup": false,
+      "data_addend": 0,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24296900,
+      "jump_rva": 24296931,
+      "table_rva": 37135248,
+      "symbol_extent": "section",
+      "relocation_lookup": false,
+      "data_addend": 5008,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24296900,
+      "jump_rva": 24296931,
+      "table_rva": 37135248,
+      "symbol_extent": "table",
+      "relocation_lookup": true,
+      "data_addend": 0,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 9,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24296900,
+      "jump_rva": 24296931,
+      "table_rva": 37135248,
+      "symbol_extent": "section",
+      "relocation_lookup": true,
+      "data_addend": 5008,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 9,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24298225,
+      "jump_rva": 24298259,
+      "table_rva": 37135248,
+      "symbol_extent": "table",
+      "relocation_lookup": false,
+      "data_addend": 0,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24298225,
+      "jump_rva": 24298259,
+      "table_rva": 37135248,
+      "symbol_extent": "section",
+      "relocation_lookup": false,
+      "data_addend": 5008,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24298225,
+      "jump_rva": 24298259,
+      "table_rva": 37135248,
+      "symbol_extent": "table",
+      "relocation_lookup": true,
+      "data_addend": 0,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 9,
+      "table_registrations": 0
+    },
+    {
+      "base": 6442450944,
+      "lea_rva": 24298225,
+      "jump_rva": 24298259,
+      "table_rva": 37135248,
+      "symbol_extent": "section",
+      "relocation_lookup": true,
+      "data_addend": 5008,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 9,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24292086,
+      "jump_rva": 24292113,
+      "table_rva": 37130752,
+      "symbol_extent": "table",
+      "relocation_lookup": false,
+      "data_addend": 0,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24292086,
+      "jump_rva": 24292113,
+      "table_rva": 37130752,
+      "symbol_extent": "section",
+      "relocation_lookup": false,
+      "data_addend": 512,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24292086,
+      "jump_rva": 24292113,
+      "table_rva": 37130752,
+      "symbol_extent": "table",
+      "relocation_lookup": true,
+      "data_addend": 0,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 8,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24292086,
+      "jump_rva": 24292113,
+      "table_rva": 37130752,
+      "symbol_extent": "section",
+      "relocation_lookup": true,
+      "data_addend": 512,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 161,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24292044,
+      "jump_rva": 24292067,
+      "table_rva": 37130816,
+      "symbol_extent": "table",
+      "relocation_lookup": false,
+      "data_addend": 0,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24292044,
+      "jump_rva": 24292067,
+      "table_rva": 37130816,
+      "symbol_extent": "section",
+      "relocation_lookup": false,
+      "data_addend": 576,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24292044,
+      "jump_rva": 24292067,
+      "table_rva": 37130816,
+      "symbol_extent": "table",
+      "relocation_lookup": true,
+      "data_addend": 0,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 136,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24292044,
+      "jump_rva": 24292067,
+      "table_rva": 37130816,
+      "symbol_extent": "section",
+      "relocation_lookup": true,
+      "data_addend": 576,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 153,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24294429,
+      "jump_rva": 24294440,
+      "table_rva": 37130816,
+      "symbol_extent": "table",
+      "relocation_lookup": false,
+      "data_addend": 0,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24294429,
+      "jump_rva": 24294440,
+      "table_rva": 37130816,
+      "symbol_extent": "section",
+      "relocation_lookup": false,
+      "data_addend": 576,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24294429,
+      "jump_rva": 24294440,
+      "table_rva": 37130816,
+      "symbol_extent": "table",
+      "relocation_lookup": true,
+      "data_addend": 0,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 136,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24294429,
+      "jump_rva": 24294440,
+      "table_rva": 37130816,
+      "symbol_extent": "section",
+      "relocation_lookup": true,
+      "data_addend": 576,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 153,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24294517,
+      "jump_rva": 24294528,
+      "table_rva": 37130816,
+      "symbol_extent": "table",
+      "relocation_lookup": false,
+      "data_addend": 0,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24294517,
+      "jump_rva": 24294528,
+      "table_rva": 37130816,
+      "symbol_extent": "section",
+      "relocation_lookup": false,
+      "data_addend": 576,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24294517,
+      "jump_rva": 24294528,
+      "table_rva": 37130816,
+      "symbol_extent": "table",
+      "relocation_lookup": true,
+      "data_addend": 0,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 136,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24294517,
+      "jump_rva": 24294528,
+      "table_rva": 37130816,
+      "symbol_extent": "section",
+      "relocation_lookup": true,
+      "data_addend": 576,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 153,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24292765,
+      "jump_rva": 24292799,
+      "table_rva": 37131904,
+      "symbol_extent": "table",
+      "relocation_lookup": false,
+      "data_addend": 0,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24292765,
+      "jump_rva": 24292799,
+      "table_rva": 37131904,
+      "symbol_extent": "section",
+      "relocation_lookup": false,
+      "data_addend": 1664,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24292765,
+      "jump_rva": 24292799,
+      "table_rva": 37131904,
+      "symbol_extent": "table",
+      "relocation_lookup": true,
+      "data_addend": 0,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 17,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24292765,
+      "jump_rva": 24292799,
+      "table_rva": 37131904,
+      "symbol_extent": "section",
+      "relocation_lookup": true,
+      "data_addend": 1664,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 17,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24292891,
+      "jump_rva": 24292914,
+      "table_rva": 37132048,
+      "symbol_extent": "table",
+      "relocation_lookup": false,
+      "data_addend": 0,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24292891,
+      "jump_rva": 24292914,
+      "table_rva": 37132048,
+      "symbol_extent": "section",
+      "relocation_lookup": false,
+      "data_addend": 1808,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24292891,
+      "jump_rva": 24292914,
+      "table_rva": 37132048,
+      "symbol_extent": "table",
+      "relocation_lookup": true,
+      "data_addend": 0,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 192,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24292891,
+      "jump_rva": 24292914,
+      "table_rva": 37132048,
+      "symbol_extent": "section",
+      "relocation_lookup": true,
+      "data_addend": 1808,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 193,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24294251,
+      "jump_rva": 24294261,
+      "table_rva": 37132048,
+      "symbol_extent": "table",
+      "relocation_lookup": false,
+      "data_addend": 0,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24294251,
+      "jump_rva": 24294261,
+      "table_rva": 37132048,
+      "symbol_extent": "section",
+      "relocation_lookup": false,
+      "data_addend": 1808,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24294251,
+      "jump_rva": 24294261,
+      "table_rva": 37132048,
+      "symbol_extent": "table",
+      "relocation_lookup": true,
+      "data_addend": 0,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 192,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24294251,
+      "jump_rva": 24294261,
+      "table_rva": 37132048,
+      "symbol_extent": "section",
+      "relocation_lookup": true,
+      "data_addend": 1808,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 193,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24294353,
+      "jump_rva": 24294363,
+      "table_rva": 37132048,
+      "symbol_extent": "table",
+      "relocation_lookup": false,
+      "data_addend": 0,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24294353,
+      "jump_rva": 24294363,
+      "table_rva": 37132048,
+      "symbol_extent": "section",
+      "relocation_lookup": false,
+      "data_addend": 1808,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24294353,
+      "jump_rva": 24294363,
+      "table_rva": 37132048,
+      "symbol_extent": "table",
+      "relocation_lookup": true,
+      "data_addend": 0,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 192,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24294353,
+      "jump_rva": 24294363,
+      "table_rva": 37132048,
+      "symbol_extent": "section",
+      "relocation_lookup": true,
+      "data_addend": 1808,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 193,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24294631,
+      "jump_rva": 24294645,
+      "table_rva": 37133584,
+      "symbol_extent": "table",
+      "relocation_lookup": false,
+      "data_addend": 0,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24294631,
+      "jump_rva": 24294645,
+      "table_rva": 37133584,
+      "symbol_extent": "section",
+      "relocation_lookup": false,
+      "data_addend": 3344,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24294631,
+      "jump_rva": 24294645,
+      "table_rva": 37133584,
+      "symbol_extent": "table",
+      "relocation_lookup": true,
+      "data_addend": 0,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 8,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24294631,
+      "jump_rva": 24294645,
+      "table_rva": 37133584,
+      "symbol_extent": "section",
+      "relocation_lookup": true,
+      "data_addend": 3344,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 217,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24294560,
+      "jump_rva": 24294579,
+      "table_rva": 37133648,
+      "symbol_extent": "table",
+      "relocation_lookup": false,
+      "data_addend": 0,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24294560,
+      "jump_rva": 24294579,
+      "table_rva": 37133648,
+      "symbol_extent": "section",
+      "relocation_lookup": false,
+      "data_addend": 3408,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24294560,
+      "jump_rva": 24294579,
+      "table_rva": 37133648,
+      "symbol_extent": "table",
+      "relocation_lookup": true,
+      "data_addend": 0,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 184,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24294560,
+      "jump_rva": 24294579,
+      "table_rva": 37133648,
+      "symbol_extent": "section",
+      "relocation_lookup": true,
+      "data_addend": 3408,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 209,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24294601,
+      "jump_rva": 24294627,
+      "table_rva": 37133648,
+      "symbol_extent": "table",
+      "relocation_lookup": false,
+      "data_addend": 0,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24294601,
+      "jump_rva": 24294627,
+      "table_rva": 37133648,
+      "symbol_extent": "section",
+      "relocation_lookup": false,
+      "data_addend": 3408,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24294601,
+      "jump_rva": 24294627,
+      "table_rva": 37133648,
+      "symbol_extent": "table",
+      "relocation_lookup": true,
+      "data_addend": 0,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 184,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24294601,
+      "jump_rva": 24294627,
+      "table_rva": 37133648,
+      "symbol_extent": "section",
+      "relocation_lookup": true,
+      "data_addend": 3408,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 209,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24298137,
+      "jump_rva": 24298153,
+      "table_rva": 37133648,
+      "symbol_extent": "table",
+      "relocation_lookup": false,
+      "data_addend": 0,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24298137,
+      "jump_rva": 24298153,
+      "table_rva": 37133648,
+      "symbol_extent": "section",
+      "relocation_lookup": false,
+      "data_addend": 3408,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24298137,
+      "jump_rva": 24298153,
+      "table_rva": 37133648,
+      "symbol_extent": "table",
+      "relocation_lookup": true,
+      "data_addend": 0,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 184,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24298137,
+      "jump_rva": 24298153,
+      "table_rva": 37133648,
+      "symbol_extent": "section",
+      "relocation_lookup": true,
+      "data_addend": 3408,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 209,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24298377,
+      "jump_rva": 24298390,
+      "table_rva": 37133648,
+      "symbol_extent": "table",
+      "relocation_lookup": false,
+      "data_addend": 0,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24298377,
+      "jump_rva": 24298390,
+      "table_rva": 37133648,
+      "symbol_extent": "section",
+      "relocation_lookup": false,
+      "data_addend": 3408,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24298377,
+      "jump_rva": 24298390,
+      "table_rva": 37133648,
+      "symbol_extent": "table",
+      "relocation_lookup": true,
+      "data_addend": 0,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 184,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24298377,
+      "jump_rva": 24298390,
+      "table_rva": 37133648,
+      "symbol_extent": "section",
+      "relocation_lookup": true,
+      "data_addend": 3408,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 209,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24298496,
+      "jump_rva": 24298511,
+      "table_rva": 37133648,
+      "symbol_extent": "table",
+      "relocation_lookup": false,
+      "data_addend": 0,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24298496,
+      "jump_rva": 24298511,
+      "table_rva": 37133648,
+      "symbol_extent": "section",
+      "relocation_lookup": false,
+      "data_addend": 3408,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24298496,
+      "jump_rva": 24298511,
+      "table_rva": 37133648,
+      "symbol_extent": "table",
+      "relocation_lookup": true,
+      "data_addend": 0,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 184,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24298496,
+      "jump_rva": 24298511,
+      "table_rva": 37133648,
+      "symbol_extent": "section",
+      "relocation_lookup": true,
+      "data_addend": 3408,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 209,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24298711,
+      "jump_rva": 24298724,
+      "table_rva": 37133648,
+      "symbol_extent": "table",
+      "relocation_lookup": false,
+      "data_addend": 0,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24298711,
+      "jump_rva": 24298724,
+      "table_rva": 37133648,
+      "symbol_extent": "section",
+      "relocation_lookup": false,
+      "data_addend": 3408,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24298711,
+      "jump_rva": 24298724,
+      "table_rva": 37133648,
+      "symbol_extent": "table",
+      "relocation_lookup": true,
+      "data_addend": 0,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 184,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24298711,
+      "jump_rva": 24298724,
+      "table_rva": 37133648,
+      "symbol_extent": "section",
+      "relocation_lookup": true,
+      "data_addend": 3408,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 209,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24296855,
+      "jump_rva": 24296896,
+      "table_rva": 37135120,
+      "symbol_extent": "table",
+      "relocation_lookup": false,
+      "data_addend": 0,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24296855,
+      "jump_rva": 24296896,
+      "table_rva": 37135120,
+      "symbol_extent": "section",
+      "relocation_lookup": false,
+      "data_addend": 4880,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24296855,
+      "jump_rva": 24296896,
+      "table_rva": 37135120,
+      "symbol_extent": "table",
+      "relocation_lookup": true,
+      "data_addend": 0,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 16,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24296855,
+      "jump_rva": 24296896,
+      "table_rva": 37135120,
+      "symbol_extent": "section",
+      "relocation_lookup": true,
+      "data_addend": 4880,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 25,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24296900,
+      "jump_rva": 24296931,
+      "table_rva": 37135248,
+      "symbol_extent": "table",
+      "relocation_lookup": false,
+      "data_addend": 0,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24296900,
+      "jump_rva": 24296931,
+      "table_rva": 37135248,
+      "symbol_extent": "section",
+      "relocation_lookup": false,
+      "data_addend": 5008,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24296900,
+      "jump_rva": 24296931,
+      "table_rva": 37135248,
+      "symbol_extent": "table",
+      "relocation_lookup": true,
+      "data_addend": 0,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 9,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24296900,
+      "jump_rva": 24296931,
+      "table_rva": 37135248,
+      "symbol_extent": "section",
+      "relocation_lookup": true,
+      "data_addend": 5008,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 9,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24298225,
+      "jump_rva": 24298259,
+      "table_rva": 37135248,
+      "symbol_extent": "table",
+      "relocation_lookup": false,
+      "data_addend": 0,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24298225,
+      "jump_rva": 24298259,
+      "table_rva": 37135248,
+      "symbol_extent": "section",
+      "relocation_lookup": false,
+      "data_addend": 5008,
+      "classifier_kinds": [],
+      "data_reads": 0,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24298225,
+      "jump_rva": 24298259,
+      "table_rva": 37135248,
+      "symbol_extent": "table",
+      "relocation_lookup": true,
+      "data_addend": 0,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 9,
+      "table_registrations": 0
+    },
+    {
+      "base": 8858370048,
+      "lea_rva": 24298225,
+      "jump_rva": 24298259,
+      "table_rva": 37135248,
+      "symbol_extent": "section",
+      "relocation_lookup": true,
+      "data_addend": 5008,
+      "classifier_kinds": [
+        1
+      ],
+      "data_reads": 9,
+      "table_registrations": 0
+    }
+  ],
+  "fixtures": [
+    "complete packaged read-only section at two bases with the PE's own absolute relocation locations and words",
+    "real decoded LEA and JMP operands re-encoded to source bytes before each instruction pair was replayed",
+    "private compiler function and symbol objects, section-wide or separate table-sized data object",
+    "original RIP predicate, effective address arithmetic, resolver, and expression writer through return to the disassembler"
+  ]
+}

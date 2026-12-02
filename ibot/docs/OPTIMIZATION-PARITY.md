@@ -9681,14 +9681,43 @@ describe this binder's treatment of supplied target sets. How the
 separate data-reference path processes the source `LEA` remains open.
 [Input sets, control-flow counts and hashes of the complete ordered edge lists](../evidence/intel-1.0.10072.1125/packaged-unknown-edges.json)
 
+## Reconstruction 493 · How Intel rewrites the packaged table-address loads
+
+Intel's disassembler rewrote the `LEA` at each of the 18 sites as a
+reference to ordinary data. Its own address calculation reached the
+correct one of the eight tables. The symbol writer replaced only the
+displacement operand. With a data symbol at the table start, the new
+operand was that symbol. With a symbol at the section start, it was the
+section symbol plus the actual table offset, ranging from `0x200` to
+`0x1390`. The later register-based `JMP` bypassed this RIP-relative
+rewrite in every pair.
+
+The replay used all 5,120 bytes of `_RDATA` and its 574 original PE
+relocation locations at two source image bases. Across **144 instruction
+pairs**, the two relocation settings took different paths to the same
+data reference. With lookup off, the resolver skipped table classification.
+With lookup on, all 72 calls to the table classifier returned absolute-table
+kind one. Both the global and owner table registries stayed empty in
+every case. The supplied data-object boundaries controlled the choice
+of symbol and addend. The original address evaluator, resolver and
+symbol writer ran together through return to the disassembler.
+
+Together with checkpoints 490–492, this accounts for the data reference
+and the unknown-jump record on these source forms. A production
+translation containing a registered absolute table would exercise a
+different entry path into the writer.
+[Per-instruction symbol addends, native classifications and registry results](../evidence/intel-1.0.10072.1125/packaged-table-references.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.
    The packaged memory routines supply real absolute-switch inputs.
-   Trace how the separate RIP-relative data-reference path handles each
-   table address and whether it can produce a table registration.
+   Both original front-end paths for those source forms are established.
+   Seek an absolute jump form that the original instruction analyzer
+   admits and follow its first registration without supplying a symbol
+   on the jump operand.
 2. **Trace automatic vectorizer admission.** Follow the selected caller
    and its generated helper through the full pass with Intel's arithmetic
    defaults. The generated helper's counter propagation has been traced
