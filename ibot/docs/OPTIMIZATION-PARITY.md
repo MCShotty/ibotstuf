@@ -9899,16 +9899,50 @@ branch-width interaction. Their block counts stayed below the Aligner's
 selection threshold in the full-image replay.
 [Source locations, native pass decisions, branch encodings and paired PE hashes](../evidence/intel-1.0.10072.1125/profiled-wait-image.json)
 
+## Reconstruction 501 · A sampled loop crosses the alignment threshold in the final PE
+
+The full-image replay previously assumed no blocks qualified for
+alignment. It also calculated the writer's initial offsets in Python.
+It now carries the Aligner's exact padding budget to the block writer
+and runs Intel's initial placement loop at RVA `0x1553c9`. That loop
+reads each encoded size and boundary, calculates the gap, and writes
+the block offset and label address before branch relaxation begins.
+
+With 5,000 sampled caller entries and 45,000 loop backedges, the caller
+head executed 50,000 times. It began at byte 18. One more backedge
+raised its count to 50,001. Intel requested a 16-byte boundary and
+moved the same head to byte 32. The source instructions were identical
+in the two runs.
+
+One selected head contained 12 encoded bytes and received a 12-byte
+padding budget. Initial placement put it at byte 32, leaving a 14-byte
+gap. Branch relaxation compared the gap with the block size. At that
+point no branch had shortened and the running offset, 18, was below
+the saved offset, 32. Intel kept the saved position and emitted a
+ten-byte NOP followed by a four-byte NOP. The translated code grew
+from 148 to 162 bytes. In a second input the head itself contained a
+timed wait. Replacing it reduced the requested budget from 15 to 14.
+
+Across 12 constructed PE images, the replay checked 96 block placements
+and 72 branch destinations. Six loop heads qualified and received 78
+padding bytes in total. The native initial offsets, final padding bytes
+and conditional branch that retained the oversized gap are recorded.
+[Recorded profiles, writer decisions and PE bytes](../evidence/intel-1.0.10072.1125/profiled-alignment-image.json)
+
+The four emitted images on either side of the threshold, with the wait
+pass enabled, also ran on the Linux x86-64 AVX host. All 768 caller
+comparisons and all 768 direct callee comparisons matched for registers,
+flags, stack depth, vector lanes and floating-point control state.
+[Paired hardware executions and image identities](../evidence/intel-1.0.10072.1125/host-profiled-alignment-image.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
-   application callbacks are established. Checkpoints 499–500 connect
-   the final two passes and follow inlined waits into a complete PE.
-   Carry a profile that selects block alignment through the same PE
-   writer, including its padding and branch-width decisions. Carry the admitted functions
-   and their profiles through the remaining boundaries between inlining,
-   register and memory transformations, layout and emission. Compare the
-   resulting image with a captured original run identified by its hash.
+   application callbacks are established. Checkpoints 499–501 follow
+   inlined waits and a selected alignment through the PE writer. Carry
+   a profile-promoted indirect call and its fallback through the same
+   inlining, dependency, split and placement path. Compare the composed
+   image with a captured original run identified by its hash.
 2. **Trace automatic vectorizer admission.** Checkpoints 497–498 trace
    the generated counter from module construction to the nested count
    decision. Follow the effects on memory for a source loop that

@@ -1,0 +1,4668 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "initial_block_placement": {
+      "start_rva": 1397705,
+      "end_rva": 1398141,
+      "sha256": "1ca94d1db18069963776154cb7cda22e6e65da42f7ea402bdf44f51efde5b3f8",
+      "instructions": 104
+    },
+    "retain_prior_block_offset": {
+      "start_rva": 1398406,
+      "end_rva": 1398449,
+      "sha256": "ecdea36ffa8899f80908d87a751c18152f83b9cc91971048792fd9741d774745",
+      "instructions": 10
+    }
+  },
+  "totals": {
+    "pe_images": 12,
+    "blocks_placed": 96,
+    "selected_heads": 6,
+    "selected_head_padding": 78,
+    "branches": 72,
+    "retained_initial_gap_above_budget": 1
+  },
+  "cases": [
+    {
+      "backedge_samples": 44999,
+      "head_contains_wait": false,
+      "wait_pass": false,
+      "functions": {
+        "callee": {
+          "function_count": 150001,
+          "quality": 1.0,
+          "has_cfg": true,
+          "blocks": [
+            {
+              "count": 150001,
+              "encoded_size": 2,
+              "preceding_edge": null,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 0,
+              "initial_gap": 0,
+              "initial_size": 2,
+              "oversize_checks": [],
+              "offset": 0,
+              "size": 2,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 0
+            },
+            {
+              "count": 150001,
+              "encoded_size": 13,
+              "preceding_edge": 150001,
+              "prior": [
+                2,
+                0
+              ],
+              "selected": false,
+              "request": [
+                2,
+                0
+              ],
+              "initial_offset": 2,
+              "initial_gap": 0,
+              "initial_size": 13,
+              "oversize_checks": [],
+              "offset": 2,
+              "size": 13,
+              "gap": 0,
+              "effective_boundary": 2,
+              "padding": "",
+              "fragment": 0
+            },
+            {
+              "count": 0,
+              "encoded_size": 5,
+              "preceding_edge": null,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 15,
+              "initial_gap": 0,
+              "initial_size": 5,
+              "oversize_checks": [],
+              "offset": 15,
+              "size": 5,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 0
+            }
+          ]
+        },
+        "caller": {
+          "function_count": 5000,
+          "quality": 1.0,
+          "has_cfg": true,
+          "blocks": [
+            {
+              "count": 49999,
+              "encoded_size": 12,
+              "preceding_edge": null,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 20,
+              "initial_gap": 0,
+              "initial_size": 12,
+              "oversize_checks": [],
+              "offset": 20,
+              "size": 16,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 0
+            },
+            {
+              "count": 49999,
+              "encoded_size": 16,
+              "preceding_edge": 49999,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 32,
+              "initial_gap": 0,
+              "initial_size": 16,
+              "oversize_checks": [],
+              "offset": 36,
+              "size": 16,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 0
+            },
+            {
+              "count": 49999,
+              "encoded_size": 12,
+              "preceding_edge": 49999,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 48,
+              "initial_gap": 0,
+              "initial_size": 12,
+              "oversize_checks": [],
+              "offset": 52,
+              "size": 12,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 0
+            },
+            {
+              "count": 0,
+              "encoded_size": 89,
+              "preceding_edge": 0,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 60,
+              "initial_gap": 0,
+              "initial_size": 89,
+              "oversize_checks": [],
+              "offset": 64,
+              "size": 89,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 1
+            },
+            {
+              "count": 0,
+              "encoded_size": 5,
+              "preceding_edge": null,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 149,
+              "initial_gap": 0,
+              "initial_size": 5,
+              "oversize_checks": [],
+              "offset": 153,
+              "size": 5,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 1
+            }
+          ]
+        }
+      },
+      "emitted_waits": [
+        {
+          "function": "callee",
+          "fragment": 0,
+          "offset": 10,
+          "opcode": "tpause",
+          "operand": "ecx"
+        },
+        {
+          "function": "caller",
+          "fragment": 0,
+          "offset": 48,
+          "opcode": "tpause",
+          "operand": "ecx"
+        },
+        {
+          "function": "caller",
+          "fragment": 1,
+          "offset": 64,
+          "opcode": "tpause",
+          "operand": "ecx"
+        }
+      ],
+      "branches": [
+        {
+          "owner": "callee",
+          "offset": 0,
+          "target": 15,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ],
+          "block_start": 0,
+          "displacement": 13,
+          "encoding": "750d",
+          "writer_comparisons": [
+            [
+              1,
+              15,
+              true
+            ],
+            [
+              2,
+              15,
+              true
+            ]
+          ]
+        },
+        {
+          "owner": "callee",
+          "offset": 18,
+          "target": 2,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ],
+          "block_start": 15,
+          "displacement": -18,
+          "encoding": "ebee",
+          "writer_comparisons": [
+            [
+              1,
+              -18,
+              true
+            ],
+            [
+              2,
+              -18,
+              true
+            ]
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 30,
+          "target": 153,
+          "mnemonic": "jne",
+          "displacement_width": 4,
+          "fragments": [
+            0,
+            1
+          ],
+          "block_start": 20,
+          "displacement": 117,
+          "encoding": "0f8575000000",
+          "writer_comparisons": [
+            [
+              1,
+              129,
+              true
+            ],
+            [
+              2,
+              133,
+              false
+            ]
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 60,
+          "target": 20,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ],
+          "block_start": 52,
+          "displacement": -42,
+          "encoding": "75d6",
+          "writer_comparisons": [
+            [
+              1,
+              -44,
+              true
+            ],
+            [
+              2,
+              -44,
+              true
+            ]
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 62,
+          "target": 64,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            1
+          ],
+          "block_start": 52,
+          "displacement": 0,
+          "encoding": "eb00",
+          "writer_comparisons": [
+            [
+              1,
+              12,
+              true
+            ],
+            [
+              2,
+              12,
+              true
+            ]
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 156,
+          "target": 36,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            1,
+            0
+          ],
+          "block_start": 153,
+          "displacement": -122,
+          "encoding": "eb86",
+          "writer_comparisons": [
+            [
+              1,
+              -122,
+              true
+            ],
+            [
+              2,
+              -122,
+              true
+            ]
+          ]
+        }
+      ],
+      "source_text": "74044889d090c5ea2ac8c5f259d1660faef1c39090909090909090909090909090909090909090909090909090909090909090909090909090909090909090904883ec284889c84d39c8e8b1ffffff4883c4284983ea0175e7660faef14d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c9c3",
+      "code": "750dc5ea2ac8c5f259d1660faef1c34889d0ebee4883ec284889c84d39c80f8575000000c5822ac8c5ea10c9c5f259d1660faef14883c4284983ea0175d6eb00660faef14d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c9c34889d0eb86",
+      "pe_sha256": "54814dab9cb31a9f79c4a49e2df090b68a03bdbd5b8d99f6e5b7ef31e53107e1"
+    },
+    {
+      "backedge_samples": 44999,
+      "head_contains_wait": false,
+      "wait_pass": true,
+      "functions": {
+        "callee": {
+          "function_count": 150001,
+          "quality": 1.0,
+          "has_cfg": true,
+          "blocks": [
+            {
+              "count": 150001,
+              "encoded_size": 2,
+              "preceding_edge": null,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 0,
+              "initial_gap": 0,
+              "initial_size": 2,
+              "oversize_checks": [],
+              "offset": 0,
+              "size": 2,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 0
+            },
+            {
+              "count": 150001,
+              "encoded_size": 11,
+              "preceding_edge": 150001,
+              "prior": [
+                2,
+                0
+              ],
+              "selected": false,
+              "request": [
+                2,
+                0
+              ],
+              "initial_offset": 2,
+              "initial_gap": 0,
+              "initial_size": 11,
+              "oversize_checks": [],
+              "offset": 2,
+              "size": 11,
+              "gap": 0,
+              "effective_boundary": 2,
+              "padding": "",
+              "fragment": 0
+            },
+            {
+              "count": 0,
+              "encoded_size": 5,
+              "preceding_edge": null,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 13,
+              "initial_gap": 0,
+              "initial_size": 5,
+              "oversize_checks": [],
+              "offset": 13,
+              "size": 5,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 0
+            }
+          ]
+        },
+        "caller": {
+          "function_count": 5000,
+          "quality": 1.0,
+          "has_cfg": true,
+          "blocks": [
+            {
+              "count": 49999,
+              "encoded_size": 12,
+              "preceding_edge": null,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 18,
+              "initial_gap": 0,
+              "initial_size": 12,
+              "oversize_checks": [],
+              "offset": 18,
+              "size": 12,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 0
+            },
+            {
+              "count": 49999,
+              "encoded_size": 14,
+              "preceding_edge": 49999,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 30,
+              "initial_gap": 0,
+              "initial_size": 14,
+              "oversize_checks": [],
+              "offset": 30,
+              "size": 14,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 0
+            },
+            {
+              "count": 49999,
+              "encoded_size": 12,
+              "preceding_edge": 49999,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 44,
+              "initial_gap": 0,
+              "initial_size": 12,
+              "oversize_checks": [],
+              "offset": 44,
+              "size": 12,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 0
+            },
+            {
+              "count": 0,
+              "encoded_size": 87,
+              "preceding_edge": 0,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 56,
+              "initial_gap": 0,
+              "initial_size": 87,
+              "oversize_checks": [],
+              "offset": 56,
+              "size": 87,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 1
+            },
+            {
+              "count": 0,
+              "encoded_size": 5,
+              "preceding_edge": null,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 143,
+              "initial_gap": 0,
+              "initial_size": 5,
+              "oversize_checks": [],
+              "offset": 143,
+              "size": 5,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 1
+            }
+          ]
+        }
+      },
+      "emitted_waits": [
+        {
+          "function": "callee",
+          "fragment": 0,
+          "offset": 10,
+          "opcode": "pause",
+          "operand": ""
+        },
+        {
+          "function": "caller",
+          "fragment": 0,
+          "offset": 42,
+          "opcode": "pause",
+          "operand": ""
+        },
+        {
+          "function": "caller",
+          "fragment": 1,
+          "offset": 56,
+          "opcode": "pause",
+          "operand": ""
+        }
+      ],
+      "branches": [
+        {
+          "owner": "callee",
+          "offset": 0,
+          "target": 13,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ],
+          "block_start": 0,
+          "displacement": 11,
+          "encoding": "750b",
+          "writer_comparisons": [
+            [
+              1,
+              13,
+              true
+            ]
+          ]
+        },
+        {
+          "owner": "callee",
+          "offset": 16,
+          "target": 2,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ],
+          "block_start": 13,
+          "displacement": -16,
+          "encoding": "ebf0",
+          "writer_comparisons": [
+            [
+              1,
+              -16,
+              true
+            ]
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 28,
+          "target": 143,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            1
+          ],
+          "block_start": 18,
+          "displacement": 113,
+          "encoding": "7571",
+          "writer_comparisons": [
+            [
+              1,
+              125,
+              true
+            ]
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 52,
+          "target": 18,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ],
+          "block_start": 44,
+          "displacement": -36,
+          "encoding": "75dc",
+          "writer_comparisons": [
+            [
+              1,
+              -38,
+              true
+            ]
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 54,
+          "target": 56,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            1
+          ],
+          "block_start": 44,
+          "displacement": 0,
+          "encoding": "eb00",
+          "writer_comparisons": [
+            [
+              1,
+              12,
+              true
+            ]
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 146,
+          "target": 30,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            1,
+            0
+          ],
+          "block_start": 143,
+          "displacement": -118,
+          "encoding": "eb8a",
+          "writer_comparisons": [
+            [
+              1,
+              -118,
+              true
+            ]
+          ]
+        }
+      ],
+      "source_text": "74044889d090c5ea2ac8c5f259d1660faef1c39090909090909090909090909090909090909090909090909090909090909090909090909090909090909090904883ec284889c84d39c8e8b1ffffff4883c4284983ea0175e7660faef14d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c9c3",
+      "code": "750bc5ea2ac8c5f259d1f390c34889d0ebf04883ec284889c84d39c87571c5822ac8c5ea10c9c5f259d1f3904883c4284983ea0175dceb00f3904d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c9c34889d0eb8a",
+      "pe_sha256": "500628b6f976bd0eed5c095d35e8f1cb6fc166bd13b0cb816fcf42281bd0fedc"
+    },
+    {
+      "backedge_samples": 45000,
+      "head_contains_wait": false,
+      "wait_pass": false,
+      "functions": {
+        "callee": {
+          "function_count": 150000,
+          "quality": 1.0,
+          "has_cfg": true,
+          "blocks": [
+            {
+              "count": 150000,
+              "encoded_size": 2,
+              "preceding_edge": null,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 0,
+              "initial_gap": 0,
+              "initial_size": 2,
+              "oversize_checks": [],
+              "offset": 0,
+              "size": 2,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 0
+            },
+            {
+              "count": 150000,
+              "encoded_size": 13,
+              "preceding_edge": 150000,
+              "prior": [
+                2,
+                0
+              ],
+              "selected": false,
+              "request": [
+                2,
+                0
+              ],
+              "initial_offset": 2,
+              "initial_gap": 0,
+              "initial_size": 13,
+              "oversize_checks": [],
+              "offset": 2,
+              "size": 13,
+              "gap": 0,
+              "effective_boundary": 2,
+              "padding": "",
+              "fragment": 0
+            },
+            {
+              "count": 0,
+              "encoded_size": 5,
+              "preceding_edge": null,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 15,
+              "initial_gap": 0,
+              "initial_size": 5,
+              "oversize_checks": [],
+              "offset": 15,
+              "size": 5,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 0
+            }
+          ]
+        },
+        "caller": {
+          "function_count": 5000,
+          "quality": 1.0,
+          "has_cfg": true,
+          "blocks": [
+            {
+              "count": 50000,
+              "encoded_size": 12,
+              "preceding_edge": null,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 20,
+              "initial_gap": 0,
+              "initial_size": 12,
+              "oversize_checks": [],
+              "offset": 20,
+              "size": 16,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 0
+            },
+            {
+              "count": 50000,
+              "encoded_size": 16,
+              "preceding_edge": 50000,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 32,
+              "initial_gap": 0,
+              "initial_size": 16,
+              "oversize_checks": [],
+              "offset": 36,
+              "size": 16,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 0
+            },
+            {
+              "count": 50000,
+              "encoded_size": 12,
+              "preceding_edge": 50000,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 48,
+              "initial_gap": 0,
+              "initial_size": 12,
+              "oversize_checks": [],
+              "offset": 52,
+              "size": 12,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 0
+            },
+            {
+              "count": 0,
+              "encoded_size": 89,
+              "preceding_edge": 0,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 60,
+              "initial_gap": 0,
+              "initial_size": 89,
+              "oversize_checks": [],
+              "offset": 64,
+              "size": 89,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 1
+            },
+            {
+              "count": 0,
+              "encoded_size": 5,
+              "preceding_edge": null,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 149,
+              "initial_gap": 0,
+              "initial_size": 5,
+              "oversize_checks": [],
+              "offset": 153,
+              "size": 5,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 1
+            }
+          ]
+        }
+      },
+      "emitted_waits": [
+        {
+          "function": "callee",
+          "fragment": 0,
+          "offset": 10,
+          "opcode": "tpause",
+          "operand": "ecx"
+        },
+        {
+          "function": "caller",
+          "fragment": 0,
+          "offset": 48,
+          "opcode": "tpause",
+          "operand": "ecx"
+        },
+        {
+          "function": "caller",
+          "fragment": 1,
+          "offset": 64,
+          "opcode": "tpause",
+          "operand": "ecx"
+        }
+      ],
+      "branches": [
+        {
+          "owner": "callee",
+          "offset": 0,
+          "target": 15,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ],
+          "block_start": 0,
+          "displacement": 13,
+          "encoding": "750d",
+          "writer_comparisons": [
+            [
+              1,
+              15,
+              true
+            ],
+            [
+              2,
+              15,
+              true
+            ]
+          ]
+        },
+        {
+          "owner": "callee",
+          "offset": 18,
+          "target": 2,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ],
+          "block_start": 15,
+          "displacement": -18,
+          "encoding": "ebee",
+          "writer_comparisons": [
+            [
+              1,
+              -18,
+              true
+            ],
+            [
+              2,
+              -18,
+              true
+            ]
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 30,
+          "target": 153,
+          "mnemonic": "jne",
+          "displacement_width": 4,
+          "fragments": [
+            0,
+            1
+          ],
+          "block_start": 20,
+          "displacement": 117,
+          "encoding": "0f8575000000",
+          "writer_comparisons": [
+            [
+              1,
+              129,
+              true
+            ],
+            [
+              2,
+              133,
+              false
+            ]
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 60,
+          "target": 20,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ],
+          "block_start": 52,
+          "displacement": -42,
+          "encoding": "75d6",
+          "writer_comparisons": [
+            [
+              1,
+              -44,
+              true
+            ],
+            [
+              2,
+              -44,
+              true
+            ]
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 62,
+          "target": 64,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            1
+          ],
+          "block_start": 52,
+          "displacement": 0,
+          "encoding": "eb00",
+          "writer_comparisons": [
+            [
+              1,
+              12,
+              true
+            ],
+            [
+              2,
+              12,
+              true
+            ]
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 156,
+          "target": 36,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            1,
+            0
+          ],
+          "block_start": 153,
+          "displacement": -122,
+          "encoding": "eb86",
+          "writer_comparisons": [
+            [
+              1,
+              -122,
+              true
+            ],
+            [
+              2,
+              -122,
+              true
+            ]
+          ]
+        }
+      ],
+      "source_text": "74044889d090c5ea2ac8c5f259d1660faef1c39090909090909090909090909090909090909090909090909090909090909090909090909090909090909090904883ec284889c84d39c8e8b1ffffff4883c4284983ea0175e7660faef14d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c9c3",
+      "code": "750dc5ea2ac8c5f259d1660faef1c34889d0ebee4883ec284889c84d39c80f8575000000c5822ac8c5ea10c9c5f259d1660faef14883c4284983ea0175d6eb00660faef14d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c9c34889d0eb86",
+      "pe_sha256": "54814dab9cb31a9f79c4a49e2df090b68a03bdbd5b8d99f6e5b7ef31e53107e1"
+    },
+    {
+      "backedge_samples": 45000,
+      "head_contains_wait": false,
+      "wait_pass": true,
+      "functions": {
+        "callee": {
+          "function_count": 150000,
+          "quality": 1.0,
+          "has_cfg": true,
+          "blocks": [
+            {
+              "count": 150000,
+              "encoded_size": 2,
+              "preceding_edge": null,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 0,
+              "initial_gap": 0,
+              "initial_size": 2,
+              "oversize_checks": [],
+              "offset": 0,
+              "size": 2,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 0
+            },
+            {
+              "count": 150000,
+              "encoded_size": 11,
+              "preceding_edge": 150000,
+              "prior": [
+                2,
+                0
+              ],
+              "selected": false,
+              "request": [
+                2,
+                0
+              ],
+              "initial_offset": 2,
+              "initial_gap": 0,
+              "initial_size": 11,
+              "oversize_checks": [],
+              "offset": 2,
+              "size": 11,
+              "gap": 0,
+              "effective_boundary": 2,
+              "padding": "",
+              "fragment": 0
+            },
+            {
+              "count": 0,
+              "encoded_size": 5,
+              "preceding_edge": null,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 13,
+              "initial_gap": 0,
+              "initial_size": 5,
+              "oversize_checks": [],
+              "offset": 13,
+              "size": 5,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 0
+            }
+          ]
+        },
+        "caller": {
+          "function_count": 5000,
+          "quality": 1.0,
+          "has_cfg": true,
+          "blocks": [
+            {
+              "count": 50000,
+              "encoded_size": 12,
+              "preceding_edge": null,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 18,
+              "initial_gap": 0,
+              "initial_size": 12,
+              "oversize_checks": [],
+              "offset": 18,
+              "size": 12,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 0
+            },
+            {
+              "count": 50000,
+              "encoded_size": 14,
+              "preceding_edge": 50000,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 30,
+              "initial_gap": 0,
+              "initial_size": 14,
+              "oversize_checks": [],
+              "offset": 30,
+              "size": 14,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 0
+            },
+            {
+              "count": 50000,
+              "encoded_size": 12,
+              "preceding_edge": 50000,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 44,
+              "initial_gap": 0,
+              "initial_size": 12,
+              "oversize_checks": [],
+              "offset": 44,
+              "size": 12,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 0
+            },
+            {
+              "count": 0,
+              "encoded_size": 87,
+              "preceding_edge": 0,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 56,
+              "initial_gap": 0,
+              "initial_size": 87,
+              "oversize_checks": [],
+              "offset": 56,
+              "size": 87,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 1
+            },
+            {
+              "count": 0,
+              "encoded_size": 5,
+              "preceding_edge": null,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 143,
+              "initial_gap": 0,
+              "initial_size": 5,
+              "oversize_checks": [],
+              "offset": 143,
+              "size": 5,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 1
+            }
+          ]
+        }
+      },
+      "emitted_waits": [
+        {
+          "function": "callee",
+          "fragment": 0,
+          "offset": 10,
+          "opcode": "pause",
+          "operand": ""
+        },
+        {
+          "function": "caller",
+          "fragment": 0,
+          "offset": 42,
+          "opcode": "pause",
+          "operand": ""
+        },
+        {
+          "function": "caller",
+          "fragment": 1,
+          "offset": 56,
+          "opcode": "pause",
+          "operand": ""
+        }
+      ],
+      "branches": [
+        {
+          "owner": "callee",
+          "offset": 0,
+          "target": 13,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ],
+          "block_start": 0,
+          "displacement": 11,
+          "encoding": "750b",
+          "writer_comparisons": [
+            [
+              1,
+              13,
+              true
+            ]
+          ]
+        },
+        {
+          "owner": "callee",
+          "offset": 16,
+          "target": 2,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ],
+          "block_start": 13,
+          "displacement": -16,
+          "encoding": "ebf0",
+          "writer_comparisons": [
+            [
+              1,
+              -16,
+              true
+            ]
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 28,
+          "target": 143,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            1
+          ],
+          "block_start": 18,
+          "displacement": 113,
+          "encoding": "7571",
+          "writer_comparisons": [
+            [
+              1,
+              125,
+              true
+            ]
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 52,
+          "target": 18,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ],
+          "block_start": 44,
+          "displacement": -36,
+          "encoding": "75dc",
+          "writer_comparisons": [
+            [
+              1,
+              -38,
+              true
+            ]
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 54,
+          "target": 56,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            1
+          ],
+          "block_start": 44,
+          "displacement": 0,
+          "encoding": "eb00",
+          "writer_comparisons": [
+            [
+              1,
+              12,
+              true
+            ]
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 146,
+          "target": 30,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            1,
+            0
+          ],
+          "block_start": 143,
+          "displacement": -118,
+          "encoding": "eb8a",
+          "writer_comparisons": [
+            [
+              1,
+              -118,
+              true
+            ]
+          ]
+        }
+      ],
+      "source_text": "74044889d090c5ea2ac8c5f259d1660faef1c39090909090909090909090909090909090909090909090909090909090909090909090909090909090909090904883ec284889c84d39c8e8b1ffffff4883c4284983ea0175e7660faef14d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c9c3",
+      "code": "750bc5ea2ac8c5f259d1f390c34889d0ebf04883ec284889c84d39c87571c5822ac8c5ea10c9c5f259d1f3904883c4284983ea0175dceb00f3904d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c9c34889d0eb8a",
+      "pe_sha256": "500628b6f976bd0eed5c095d35e8f1cb6fc166bd13b0cb816fcf42281bd0fedc"
+    },
+    {
+      "backedge_samples": 45001,
+      "head_contains_wait": false,
+      "wait_pass": false,
+      "functions": {
+        "callee": {
+          "function_count": 149999,
+          "quality": 1.0,
+          "has_cfg": true,
+          "blocks": [
+            {
+              "count": 149999,
+              "encoded_size": 2,
+              "preceding_edge": null,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 0,
+              "initial_gap": 0,
+              "initial_size": 2,
+              "oversize_checks": [],
+              "offset": 0,
+              "size": 2,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 0
+            },
+            {
+              "count": 149999,
+              "encoded_size": 13,
+              "preceding_edge": 149999,
+              "prior": [
+                2,
+                0
+              ],
+              "selected": false,
+              "request": [
+                2,
+                0
+              ],
+              "initial_offset": 2,
+              "initial_gap": 0,
+              "initial_size": 13,
+              "oversize_checks": [],
+              "offset": 2,
+              "size": 13,
+              "gap": 0,
+              "effective_boundary": 2,
+              "padding": "",
+              "fragment": 0
+            },
+            {
+              "count": 0,
+              "encoded_size": 5,
+              "preceding_edge": null,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 15,
+              "initial_gap": 0,
+              "initial_size": 5,
+              "oversize_checks": [],
+              "offset": 15,
+              "size": 5,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 0
+            }
+          ]
+        },
+        "caller": {
+          "function_count": 5000,
+          "quality": 1.0,
+          "has_cfg": true,
+          "blocks": [
+            {
+              "count": 50001,
+              "encoded_size": 12,
+              "preceding_edge": null,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": true,
+              "request": [
+                16,
+                12
+              ],
+              "initial_offset": 32,
+              "initial_gap": 12,
+              "initial_size": 12,
+              "oversize_checks": [],
+              "offset": 32,
+              "size": 16,
+              "gap": 12,
+              "effective_boundary": 16,
+              "padding": "662e0f1f8400000000006690",
+              "fragment": 0
+            },
+            {
+              "count": 50000,
+              "encoded_size": 16,
+              "preceding_edge": 50000,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 44,
+              "initial_gap": 0,
+              "initial_size": 16,
+              "oversize_checks": [],
+              "offset": 48,
+              "size": 16,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 0
+            },
+            {
+              "count": 50001,
+              "encoded_size": 12,
+              "preceding_edge": 50000,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 60,
+              "initial_gap": 0,
+              "initial_size": 12,
+              "oversize_checks": [],
+              "offset": 64,
+              "size": 12,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 0
+            },
+            {
+              "count": 0,
+              "encoded_size": 89,
+              "preceding_edge": 0,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 72,
+              "initial_gap": 0,
+              "initial_size": 89,
+              "oversize_checks": [],
+              "offset": 76,
+              "size": 89,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 1
+            },
+            {
+              "count": 0,
+              "encoded_size": 5,
+              "preceding_edge": null,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 161,
+              "initial_gap": 0,
+              "initial_size": 5,
+              "oversize_checks": [],
+              "offset": 165,
+              "size": 5,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 1
+            }
+          ]
+        }
+      },
+      "emitted_waits": [
+        {
+          "function": "callee",
+          "fragment": 0,
+          "offset": 10,
+          "opcode": "tpause",
+          "operand": "ecx"
+        },
+        {
+          "function": "caller",
+          "fragment": 0,
+          "offset": 60,
+          "opcode": "tpause",
+          "operand": "ecx"
+        },
+        {
+          "function": "caller",
+          "fragment": 1,
+          "offset": 76,
+          "opcode": "tpause",
+          "operand": "ecx"
+        }
+      ],
+      "branches": [
+        {
+          "owner": "callee",
+          "offset": 0,
+          "target": 15,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ],
+          "block_start": 0,
+          "displacement": 13,
+          "encoding": "750d",
+          "writer_comparisons": [
+            [
+              1,
+              15,
+              true
+            ],
+            [
+              2,
+              15,
+              true
+            ]
+          ]
+        },
+        {
+          "owner": "callee",
+          "offset": 18,
+          "target": 2,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ],
+          "block_start": 15,
+          "displacement": -18,
+          "encoding": "ebee",
+          "writer_comparisons": [
+            [
+              1,
+              -18,
+              true
+            ],
+            [
+              2,
+              -18,
+              true
+            ]
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 42,
+          "target": 165,
+          "mnemonic": "jne",
+          "displacement_width": 4,
+          "fragments": [
+            0,
+            1
+          ],
+          "block_start": 32,
+          "displacement": 117,
+          "encoding": "0f8575000000",
+          "writer_comparisons": [
+            [
+              1,
+              129,
+              true
+            ],
+            [
+              2,
+              133,
+              false
+            ]
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 72,
+          "target": 32,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ],
+          "block_start": 64,
+          "displacement": -42,
+          "encoding": "75d6",
+          "writer_comparisons": [
+            [
+              1,
+              -44,
+              true
+            ],
+            [
+              2,
+              -44,
+              true
+            ]
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 74,
+          "target": 76,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            1
+          ],
+          "block_start": 64,
+          "displacement": 0,
+          "encoding": "eb00",
+          "writer_comparisons": [
+            [
+              1,
+              12,
+              true
+            ],
+            [
+              2,
+              12,
+              true
+            ]
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 168,
+          "target": 48,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            1,
+            0
+          ],
+          "block_start": 165,
+          "displacement": -122,
+          "encoding": "eb86",
+          "writer_comparisons": [
+            [
+              1,
+              -122,
+              true
+            ],
+            [
+              2,
+              -122,
+              true
+            ]
+          ]
+        }
+      ],
+      "source_text": "74044889d090c5ea2ac8c5f259d1660faef1c39090909090909090909090909090909090909090909090909090909090909090909090909090909090909090904883ec284889c84d39c8e8b1ffffff4883c4284983ea0175e7660faef14d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c9c3",
+      "code": "750dc5ea2ac8c5f259d1660faef1c34889d0ebee662e0f1f84000000000066904883ec284889c84d39c80f8575000000c5822ac8c5ea10c9c5f259d1660faef14883c4284983ea0175d6eb00660faef14d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c9c34889d0eb86",
+      "pe_sha256": "4937b5e4439895b71d126d6b9e11bbadd99742d45cfe287ca2e24aeb2383ab98"
+    },
+    {
+      "backedge_samples": 45001,
+      "head_contains_wait": false,
+      "wait_pass": true,
+      "functions": {
+        "callee": {
+          "function_count": 149999,
+          "quality": 1.0,
+          "has_cfg": true,
+          "blocks": [
+            {
+              "count": 149999,
+              "encoded_size": 2,
+              "preceding_edge": null,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 0,
+              "initial_gap": 0,
+              "initial_size": 2,
+              "oversize_checks": [],
+              "offset": 0,
+              "size": 2,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 0
+            },
+            {
+              "count": 149999,
+              "encoded_size": 11,
+              "preceding_edge": 149999,
+              "prior": [
+                2,
+                0
+              ],
+              "selected": false,
+              "request": [
+                2,
+                0
+              ],
+              "initial_offset": 2,
+              "initial_gap": 0,
+              "initial_size": 11,
+              "oversize_checks": [],
+              "offset": 2,
+              "size": 11,
+              "gap": 0,
+              "effective_boundary": 2,
+              "padding": "",
+              "fragment": 0
+            },
+            {
+              "count": 0,
+              "encoded_size": 5,
+              "preceding_edge": null,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 13,
+              "initial_gap": 0,
+              "initial_size": 5,
+              "oversize_checks": [],
+              "offset": 13,
+              "size": 5,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 0
+            }
+          ]
+        },
+        "caller": {
+          "function_count": 5000,
+          "quality": 1.0,
+          "has_cfg": true,
+          "blocks": [
+            {
+              "count": 50001,
+              "encoded_size": 12,
+              "preceding_edge": null,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": true,
+              "request": [
+                16,
+                12
+              ],
+              "initial_offset": 32,
+              "initial_gap": 14,
+              "initial_size": 12,
+              "oversize_checks": [
+                {
+                  "iteration": 1,
+                  "running": 18,
+                  "prior": 32,
+                  "gap": 14,
+                  "size": 12,
+                  "retained": true
+                }
+              ],
+              "offset": 32,
+              "size": 12,
+              "gap": 14,
+              "effective_boundary": 16,
+              "padding": "662e0f1f8400000000000f1f4000",
+              "fragment": 0
+            },
+            {
+              "count": 50000,
+              "encoded_size": 14,
+              "preceding_edge": 50000,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 44,
+              "initial_gap": 0,
+              "initial_size": 14,
+              "oversize_checks": [],
+              "offset": 44,
+              "size": 14,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 0
+            },
+            {
+              "count": 50001,
+              "encoded_size": 12,
+              "preceding_edge": 50000,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 58,
+              "initial_gap": 0,
+              "initial_size": 12,
+              "oversize_checks": [],
+              "offset": 58,
+              "size": 12,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 0
+            },
+            {
+              "count": 0,
+              "encoded_size": 87,
+              "preceding_edge": 0,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 70,
+              "initial_gap": 0,
+              "initial_size": 87,
+              "oversize_checks": [],
+              "offset": 70,
+              "size": 87,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 1
+            },
+            {
+              "count": 0,
+              "encoded_size": 5,
+              "preceding_edge": null,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 157,
+              "initial_gap": 0,
+              "initial_size": 5,
+              "oversize_checks": [],
+              "offset": 157,
+              "size": 5,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 1
+            }
+          ]
+        }
+      },
+      "emitted_waits": [
+        {
+          "function": "callee",
+          "fragment": 0,
+          "offset": 10,
+          "opcode": "pause",
+          "operand": ""
+        },
+        {
+          "function": "caller",
+          "fragment": 0,
+          "offset": 56,
+          "opcode": "pause",
+          "operand": ""
+        },
+        {
+          "function": "caller",
+          "fragment": 1,
+          "offset": 70,
+          "opcode": "pause",
+          "operand": ""
+        }
+      ],
+      "branches": [
+        {
+          "owner": "callee",
+          "offset": 0,
+          "target": 13,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ],
+          "block_start": 0,
+          "displacement": 11,
+          "encoding": "750b",
+          "writer_comparisons": [
+            [
+              1,
+              13,
+              true
+            ]
+          ]
+        },
+        {
+          "owner": "callee",
+          "offset": 16,
+          "target": 2,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ],
+          "block_start": 13,
+          "displacement": -16,
+          "encoding": "ebf0",
+          "writer_comparisons": [
+            [
+              1,
+              -16,
+              true
+            ]
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 42,
+          "target": 157,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            1
+          ],
+          "block_start": 32,
+          "displacement": 113,
+          "encoding": "7571",
+          "writer_comparisons": [
+            [
+              1,
+              125,
+              true
+            ]
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 66,
+          "target": 32,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ],
+          "block_start": 58,
+          "displacement": -36,
+          "encoding": "75dc",
+          "writer_comparisons": [
+            [
+              1,
+              -38,
+              true
+            ]
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 68,
+          "target": 70,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            1
+          ],
+          "block_start": 58,
+          "displacement": 0,
+          "encoding": "eb00",
+          "writer_comparisons": [
+            [
+              1,
+              12,
+              true
+            ]
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 160,
+          "target": 44,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            1,
+            0
+          ],
+          "block_start": 157,
+          "displacement": -118,
+          "encoding": "eb8a",
+          "writer_comparisons": [
+            [
+              1,
+              -118,
+              true
+            ]
+          ]
+        }
+      ],
+      "source_text": "74044889d090c5ea2ac8c5f259d1660faef1c39090909090909090909090909090909090909090909090909090909090909090909090909090909090909090904883ec284889c84d39c8e8b1ffffff4883c4284983ea0175e7660faef14d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c9c3",
+      "code": "750bc5ea2ac8c5f259d1f390c34889d0ebf0662e0f1f8400000000000f1f40004883ec284889c84d39c87571c5822ac8c5ea10c9c5f259d1f3904883c4284983ea0175dceb00f3904d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c9c34889d0eb8a",
+      "pe_sha256": "0fc1758660300fdeac1b1d4fdfc670bcd38a3b59bd26572b568a23611465be12"
+    },
+    {
+      "backedge_samples": 45000,
+      "head_contains_wait": true,
+      "wait_pass": false,
+      "functions": {
+        "callee": {
+          "function_count": 150000,
+          "quality": 1.0,
+          "has_cfg": true,
+          "blocks": [
+            {
+              "count": 150000,
+              "encoded_size": 2,
+              "preceding_edge": null,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 0,
+              "initial_gap": 0,
+              "initial_size": 2,
+              "oversize_checks": [],
+              "offset": 0,
+              "size": 2,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 0
+            },
+            {
+              "count": 150000,
+              "encoded_size": 13,
+              "preceding_edge": 150000,
+              "prior": [
+                2,
+                0
+              ],
+              "selected": false,
+              "request": [
+                2,
+                0
+              ],
+              "initial_offset": 2,
+              "initial_gap": 0,
+              "initial_size": 13,
+              "oversize_checks": [],
+              "offset": 2,
+              "size": 13,
+              "gap": 0,
+              "effective_boundary": 2,
+              "padding": "",
+              "fragment": 0
+            },
+            {
+              "count": 0,
+              "encoded_size": 5,
+              "preceding_edge": null,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 15,
+              "initial_gap": 0,
+              "initial_size": 5,
+              "oversize_checks": [],
+              "offset": 15,
+              "size": 5,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 0
+            }
+          ]
+        },
+        "caller": {
+          "function_count": 5000,
+          "quality": 1.0,
+          "has_cfg": true,
+          "blocks": [
+            {
+              "count": 50000,
+              "encoded_size": 16,
+              "preceding_edge": null,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 20,
+              "initial_gap": 0,
+              "initial_size": 16,
+              "oversize_checks": [],
+              "offset": 20,
+              "size": 20,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 0
+            },
+            {
+              "count": 50000,
+              "encoded_size": 16,
+              "preceding_edge": 50000,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 36,
+              "initial_gap": 0,
+              "initial_size": 16,
+              "oversize_checks": [],
+              "offset": 40,
+              "size": 16,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 0
+            },
+            {
+              "count": 50000,
+              "encoded_size": 12,
+              "preceding_edge": 50000,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 52,
+              "initial_gap": 0,
+              "initial_size": 12,
+              "oversize_checks": [],
+              "offset": 56,
+              "size": 12,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 0
+            },
+            {
+              "count": 0,
+              "encoded_size": 89,
+              "preceding_edge": 0,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 64,
+              "initial_gap": 0,
+              "initial_size": 89,
+              "oversize_checks": [],
+              "offset": 68,
+              "size": 89,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 1
+            },
+            {
+              "count": 0,
+              "encoded_size": 5,
+              "preceding_edge": null,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 153,
+              "initial_gap": 0,
+              "initial_size": 5,
+              "oversize_checks": [],
+              "offset": 157,
+              "size": 5,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 1
+            }
+          ]
+        }
+      },
+      "emitted_waits": [
+        {
+          "function": "callee",
+          "fragment": 0,
+          "offset": 10,
+          "opcode": "tpause",
+          "operand": "ecx"
+        },
+        {
+          "function": "caller",
+          "fragment": 0,
+          "offset": 30,
+          "opcode": "tpause",
+          "operand": "ecx"
+        },
+        {
+          "function": "caller",
+          "fragment": 0,
+          "offset": 52,
+          "opcode": "tpause",
+          "operand": "ecx"
+        },
+        {
+          "function": "caller",
+          "fragment": 1,
+          "offset": 68,
+          "opcode": "tpause",
+          "operand": "ecx"
+        }
+      ],
+      "branches": [
+        {
+          "owner": "callee",
+          "offset": 0,
+          "target": 15,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ],
+          "block_start": 0,
+          "displacement": 13,
+          "encoding": "750d",
+          "writer_comparisons": [
+            [
+              1,
+              15,
+              true
+            ],
+            [
+              2,
+              15,
+              true
+            ]
+          ]
+        },
+        {
+          "owner": "callee",
+          "offset": 18,
+          "target": 2,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ],
+          "block_start": 15,
+          "displacement": -18,
+          "encoding": "ebee",
+          "writer_comparisons": [
+            [
+              1,
+              -18,
+              true
+            ],
+            [
+              2,
+              -18,
+              true
+            ]
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 34,
+          "target": 157,
+          "mnemonic": "jne",
+          "displacement_width": 4,
+          "fragments": [
+            0,
+            1
+          ],
+          "block_start": 20,
+          "displacement": 117,
+          "encoding": "0f8575000000",
+          "writer_comparisons": [
+            [
+              1,
+              133,
+              true
+            ],
+            [
+              2,
+              137,
+              false
+            ]
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 64,
+          "target": 20,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ],
+          "block_start": 56,
+          "displacement": -46,
+          "encoding": "75d2",
+          "writer_comparisons": [
+            [
+              1,
+              -48,
+              true
+            ],
+            [
+              2,
+              -48,
+              true
+            ]
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 66,
+          "target": 68,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            1
+          ],
+          "block_start": 56,
+          "displacement": 0,
+          "encoding": "eb00",
+          "writer_comparisons": [
+            [
+              1,
+              12,
+              true
+            ],
+            [
+              2,
+              12,
+              true
+            ]
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 160,
+          "target": 40,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            1,
+            0
+          ],
+          "block_start": 157,
+          "displacement": -122,
+          "encoding": "eb86",
+          "writer_comparisons": [
+            [
+              1,
+              -122,
+              true
+            ],
+            [
+              2,
+              -122,
+              true
+            ]
+          ]
+        }
+      ],
+      "source_text": "74044889d090c5ea2ac8c5f259d1660faef1c39090909090909090909090909090909090909090909090909090909090909090909090909090909090909090904883ec284889c84d39c8660faef1e8adffffff4883c4284983ea0175e3660faef14d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c9c3",
+      "code": "750dc5ea2ac8c5f259d1660faef1c34889d0ebee4883ec284889c84d39c8660faef10f8575000000c5822ac8c5ea10c9c5f259d1660faef14883c4284983ea0175d2eb00660faef14d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c9c34889d0eb86",
+      "pe_sha256": "ecc889470375bf40f45992e60367aa58957ce6869033b7aa78f8320da60d0e66"
+    },
+    {
+      "backedge_samples": 45000,
+      "head_contains_wait": true,
+      "wait_pass": true,
+      "functions": {
+        "callee": {
+          "function_count": 150000,
+          "quality": 1.0,
+          "has_cfg": true,
+          "blocks": [
+            {
+              "count": 150000,
+              "encoded_size": 2,
+              "preceding_edge": null,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 0,
+              "initial_gap": 0,
+              "initial_size": 2,
+              "oversize_checks": [],
+              "offset": 0,
+              "size": 2,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 0
+            },
+            {
+              "count": 150000,
+              "encoded_size": 11,
+              "preceding_edge": 150000,
+              "prior": [
+                2,
+                0
+              ],
+              "selected": false,
+              "request": [
+                2,
+                0
+              ],
+              "initial_offset": 2,
+              "initial_gap": 0,
+              "initial_size": 11,
+              "oversize_checks": [],
+              "offset": 2,
+              "size": 11,
+              "gap": 0,
+              "effective_boundary": 2,
+              "padding": "",
+              "fragment": 0
+            },
+            {
+              "count": 0,
+              "encoded_size": 5,
+              "preceding_edge": null,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 13,
+              "initial_gap": 0,
+              "initial_size": 5,
+              "oversize_checks": [],
+              "offset": 13,
+              "size": 5,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 0
+            }
+          ]
+        },
+        "caller": {
+          "function_count": 5000,
+          "quality": 1.0,
+          "has_cfg": true,
+          "blocks": [
+            {
+              "count": 50000,
+              "encoded_size": 14,
+              "preceding_edge": null,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 18,
+              "initial_gap": 0,
+              "initial_size": 14,
+              "oversize_checks": [],
+              "offset": 18,
+              "size": 14,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 0
+            },
+            {
+              "count": 50000,
+              "encoded_size": 14,
+              "preceding_edge": 50000,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 32,
+              "initial_gap": 0,
+              "initial_size": 14,
+              "oversize_checks": [],
+              "offset": 32,
+              "size": 14,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 0
+            },
+            {
+              "count": 50000,
+              "encoded_size": 12,
+              "preceding_edge": 50000,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 46,
+              "initial_gap": 0,
+              "initial_size": 12,
+              "oversize_checks": [],
+              "offset": 46,
+              "size": 12,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 0
+            },
+            {
+              "count": 0,
+              "encoded_size": 87,
+              "preceding_edge": 0,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 58,
+              "initial_gap": 0,
+              "initial_size": 87,
+              "oversize_checks": [],
+              "offset": 58,
+              "size": 87,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 1
+            },
+            {
+              "count": 0,
+              "encoded_size": 5,
+              "preceding_edge": null,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 145,
+              "initial_gap": 0,
+              "initial_size": 5,
+              "oversize_checks": [],
+              "offset": 145,
+              "size": 5,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 1
+            }
+          ]
+        }
+      },
+      "emitted_waits": [
+        {
+          "function": "callee",
+          "fragment": 0,
+          "offset": 10,
+          "opcode": "pause",
+          "operand": ""
+        },
+        {
+          "function": "caller",
+          "fragment": 0,
+          "offset": 28,
+          "opcode": "pause",
+          "operand": ""
+        },
+        {
+          "function": "caller",
+          "fragment": 0,
+          "offset": 44,
+          "opcode": "pause",
+          "operand": ""
+        },
+        {
+          "function": "caller",
+          "fragment": 1,
+          "offset": 58,
+          "opcode": "pause",
+          "operand": ""
+        }
+      ],
+      "branches": [
+        {
+          "owner": "callee",
+          "offset": 0,
+          "target": 13,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ],
+          "block_start": 0,
+          "displacement": 11,
+          "encoding": "750b",
+          "writer_comparisons": [
+            [
+              1,
+              13,
+              true
+            ]
+          ]
+        },
+        {
+          "owner": "callee",
+          "offset": 16,
+          "target": 2,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ],
+          "block_start": 13,
+          "displacement": -16,
+          "encoding": "ebf0",
+          "writer_comparisons": [
+            [
+              1,
+              -16,
+              true
+            ]
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 30,
+          "target": 145,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            1
+          ],
+          "block_start": 18,
+          "displacement": 113,
+          "encoding": "7571",
+          "writer_comparisons": [
+            [
+              1,
+              127,
+              true
+            ]
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 54,
+          "target": 18,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ],
+          "block_start": 46,
+          "displacement": -38,
+          "encoding": "75da",
+          "writer_comparisons": [
+            [
+              1,
+              -40,
+              true
+            ]
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 56,
+          "target": 58,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            1
+          ],
+          "block_start": 46,
+          "displacement": 0,
+          "encoding": "eb00",
+          "writer_comparisons": [
+            [
+              1,
+              12,
+              true
+            ]
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 148,
+          "target": 32,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            1,
+            0
+          ],
+          "block_start": 145,
+          "displacement": -118,
+          "encoding": "eb8a",
+          "writer_comparisons": [
+            [
+              1,
+              -118,
+              true
+            ]
+          ]
+        }
+      ],
+      "source_text": "74044889d090c5ea2ac8c5f259d1660faef1c39090909090909090909090909090909090909090909090909090909090909090909090909090909090909090904883ec284889c84d39c8660faef1e8adffffff4883c4284983ea0175e3660faef14d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c9c3",
+      "code": "750bc5ea2ac8c5f259d1f390c34889d0ebf04883ec284889c84d39c8f3907571c5822ac8c5ea10c9c5f259d1f3904883c4284983ea0175daeb00f3904d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c9c34889d0eb8a",
+      "pe_sha256": "1e297423043eacf0252a13f9445ef45eefec99d6d5790824c4b52b8b55309d3f"
+    },
+    {
+      "backedge_samples": 45001,
+      "head_contains_wait": true,
+      "wait_pass": false,
+      "functions": {
+        "callee": {
+          "function_count": 149999,
+          "quality": 1.0,
+          "has_cfg": true,
+          "blocks": [
+            {
+              "count": 149999,
+              "encoded_size": 2,
+              "preceding_edge": null,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 0,
+              "initial_gap": 0,
+              "initial_size": 2,
+              "oversize_checks": [],
+              "offset": 0,
+              "size": 2,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 0
+            },
+            {
+              "count": 149999,
+              "encoded_size": 13,
+              "preceding_edge": 149999,
+              "prior": [
+                2,
+                0
+              ],
+              "selected": false,
+              "request": [
+                2,
+                0
+              ],
+              "initial_offset": 2,
+              "initial_gap": 0,
+              "initial_size": 13,
+              "oversize_checks": [],
+              "offset": 2,
+              "size": 13,
+              "gap": 0,
+              "effective_boundary": 2,
+              "padding": "",
+              "fragment": 0
+            },
+            {
+              "count": 0,
+              "encoded_size": 5,
+              "preceding_edge": null,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 15,
+              "initial_gap": 0,
+              "initial_size": 5,
+              "oversize_checks": [],
+              "offset": 15,
+              "size": 5,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 0
+            }
+          ]
+        },
+        "caller": {
+          "function_count": 5000,
+          "quality": 1.0,
+          "has_cfg": true,
+          "blocks": [
+            {
+              "count": 50001,
+              "encoded_size": 16,
+              "preceding_edge": null,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": true,
+              "request": [
+                16,
+                15
+              ],
+              "initial_offset": 32,
+              "initial_gap": 12,
+              "initial_size": 16,
+              "oversize_checks": [],
+              "offset": 32,
+              "size": 20,
+              "gap": 12,
+              "effective_boundary": 16,
+              "padding": "662e0f1f8400000000006690",
+              "fragment": 0
+            },
+            {
+              "count": 50000,
+              "encoded_size": 16,
+              "preceding_edge": 50000,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 48,
+              "initial_gap": 0,
+              "initial_size": 16,
+              "oversize_checks": [],
+              "offset": 52,
+              "size": 16,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 0
+            },
+            {
+              "count": 50001,
+              "encoded_size": 12,
+              "preceding_edge": 50000,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 64,
+              "initial_gap": 0,
+              "initial_size": 12,
+              "oversize_checks": [],
+              "offset": 68,
+              "size": 12,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 0
+            },
+            {
+              "count": 0,
+              "encoded_size": 89,
+              "preceding_edge": 0,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 76,
+              "initial_gap": 0,
+              "initial_size": 89,
+              "oversize_checks": [],
+              "offset": 80,
+              "size": 89,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 1
+            },
+            {
+              "count": 0,
+              "encoded_size": 5,
+              "preceding_edge": null,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 165,
+              "initial_gap": 0,
+              "initial_size": 5,
+              "oversize_checks": [],
+              "offset": 169,
+              "size": 5,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 1
+            }
+          ]
+        }
+      },
+      "emitted_waits": [
+        {
+          "function": "callee",
+          "fragment": 0,
+          "offset": 10,
+          "opcode": "tpause",
+          "operand": "ecx"
+        },
+        {
+          "function": "caller",
+          "fragment": 0,
+          "offset": 42,
+          "opcode": "tpause",
+          "operand": "ecx"
+        },
+        {
+          "function": "caller",
+          "fragment": 0,
+          "offset": 64,
+          "opcode": "tpause",
+          "operand": "ecx"
+        },
+        {
+          "function": "caller",
+          "fragment": 1,
+          "offset": 80,
+          "opcode": "tpause",
+          "operand": "ecx"
+        }
+      ],
+      "branches": [
+        {
+          "owner": "callee",
+          "offset": 0,
+          "target": 15,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ],
+          "block_start": 0,
+          "displacement": 13,
+          "encoding": "750d",
+          "writer_comparisons": [
+            [
+              1,
+              15,
+              true
+            ],
+            [
+              2,
+              15,
+              true
+            ]
+          ]
+        },
+        {
+          "owner": "callee",
+          "offset": 18,
+          "target": 2,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ],
+          "block_start": 15,
+          "displacement": -18,
+          "encoding": "ebee",
+          "writer_comparisons": [
+            [
+              1,
+              -18,
+              true
+            ],
+            [
+              2,
+              -18,
+              true
+            ]
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 46,
+          "target": 169,
+          "mnemonic": "jne",
+          "displacement_width": 4,
+          "fragments": [
+            0,
+            1
+          ],
+          "block_start": 32,
+          "displacement": 117,
+          "encoding": "0f8575000000",
+          "writer_comparisons": [
+            [
+              1,
+              133,
+              true
+            ],
+            [
+              2,
+              137,
+              false
+            ]
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 76,
+          "target": 32,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ],
+          "block_start": 68,
+          "displacement": -46,
+          "encoding": "75d2",
+          "writer_comparisons": [
+            [
+              1,
+              -48,
+              true
+            ],
+            [
+              2,
+              -48,
+              true
+            ]
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 78,
+          "target": 80,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            1
+          ],
+          "block_start": 68,
+          "displacement": 0,
+          "encoding": "eb00",
+          "writer_comparisons": [
+            [
+              1,
+              12,
+              true
+            ],
+            [
+              2,
+              12,
+              true
+            ]
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 172,
+          "target": 52,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            1,
+            0
+          ],
+          "block_start": 169,
+          "displacement": -122,
+          "encoding": "eb86",
+          "writer_comparisons": [
+            [
+              1,
+              -122,
+              true
+            ],
+            [
+              2,
+              -122,
+              true
+            ]
+          ]
+        }
+      ],
+      "source_text": "74044889d090c5ea2ac8c5f259d1660faef1c39090909090909090909090909090909090909090909090909090909090909090909090909090909090909090904883ec284889c84d39c8660faef1e8adffffff4883c4284983ea0175e3660faef14d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c9c3",
+      "code": "750dc5ea2ac8c5f259d1660faef1c34889d0ebee662e0f1f84000000000066904883ec284889c84d39c8660faef10f8575000000c5822ac8c5ea10c9c5f259d1660faef14883c4284983ea0175d2eb00660faef14d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c9c34889d0eb86",
+      "pe_sha256": "0f747a4f74bdba9c619ee9ab62b9902c385bb941416a012c060f77a313a29085"
+    },
+    {
+      "backedge_samples": 45001,
+      "head_contains_wait": true,
+      "wait_pass": true,
+      "functions": {
+        "callee": {
+          "function_count": 149999,
+          "quality": 1.0,
+          "has_cfg": true,
+          "blocks": [
+            {
+              "count": 149999,
+              "encoded_size": 2,
+              "preceding_edge": null,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 0,
+              "initial_gap": 0,
+              "initial_size": 2,
+              "oversize_checks": [],
+              "offset": 0,
+              "size": 2,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 0
+            },
+            {
+              "count": 149999,
+              "encoded_size": 11,
+              "preceding_edge": 149999,
+              "prior": [
+                2,
+                0
+              ],
+              "selected": false,
+              "request": [
+                2,
+                0
+              ],
+              "initial_offset": 2,
+              "initial_gap": 0,
+              "initial_size": 11,
+              "oversize_checks": [],
+              "offset": 2,
+              "size": 11,
+              "gap": 0,
+              "effective_boundary": 2,
+              "padding": "",
+              "fragment": 0
+            },
+            {
+              "count": 0,
+              "encoded_size": 5,
+              "preceding_edge": null,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 13,
+              "initial_gap": 0,
+              "initial_size": 5,
+              "oversize_checks": [],
+              "offset": 13,
+              "size": 5,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 0
+            }
+          ]
+        },
+        "caller": {
+          "function_count": 5000,
+          "quality": 1.0,
+          "has_cfg": true,
+          "blocks": [
+            {
+              "count": 50001,
+              "encoded_size": 14,
+              "preceding_edge": null,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": true,
+              "request": [
+                16,
+                14
+              ],
+              "initial_offset": 32,
+              "initial_gap": 14,
+              "initial_size": 14,
+              "oversize_checks": [],
+              "offset": 32,
+              "size": 14,
+              "gap": 14,
+              "effective_boundary": 16,
+              "padding": "662e0f1f8400000000000f1f4000",
+              "fragment": 0
+            },
+            {
+              "count": 50000,
+              "encoded_size": 14,
+              "preceding_edge": 50000,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 46,
+              "initial_gap": 0,
+              "initial_size": 14,
+              "oversize_checks": [],
+              "offset": 46,
+              "size": 14,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 0
+            },
+            {
+              "count": 50001,
+              "encoded_size": 12,
+              "preceding_edge": 50000,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 60,
+              "initial_gap": 0,
+              "initial_size": 12,
+              "oversize_checks": [],
+              "offset": 60,
+              "size": 12,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 0
+            },
+            {
+              "count": 0,
+              "encoded_size": 87,
+              "preceding_edge": 0,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 72,
+              "initial_gap": 0,
+              "initial_size": 87,
+              "oversize_checks": [],
+              "offset": 72,
+              "size": 87,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 1
+            },
+            {
+              "count": 0,
+              "encoded_size": 5,
+              "preceding_edge": null,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 159,
+              "initial_gap": 0,
+              "initial_size": 5,
+              "oversize_checks": [],
+              "offset": 159,
+              "size": 5,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 1
+            }
+          ]
+        }
+      },
+      "emitted_waits": [
+        {
+          "function": "callee",
+          "fragment": 0,
+          "offset": 10,
+          "opcode": "pause",
+          "operand": ""
+        },
+        {
+          "function": "caller",
+          "fragment": 0,
+          "offset": 42,
+          "opcode": "pause",
+          "operand": ""
+        },
+        {
+          "function": "caller",
+          "fragment": 0,
+          "offset": 58,
+          "opcode": "pause",
+          "operand": ""
+        },
+        {
+          "function": "caller",
+          "fragment": 1,
+          "offset": 72,
+          "opcode": "pause",
+          "operand": ""
+        }
+      ],
+      "branches": [
+        {
+          "owner": "callee",
+          "offset": 0,
+          "target": 13,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ],
+          "block_start": 0,
+          "displacement": 11,
+          "encoding": "750b",
+          "writer_comparisons": [
+            [
+              1,
+              13,
+              true
+            ]
+          ]
+        },
+        {
+          "owner": "callee",
+          "offset": 16,
+          "target": 2,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ],
+          "block_start": 13,
+          "displacement": -16,
+          "encoding": "ebf0",
+          "writer_comparisons": [
+            [
+              1,
+              -16,
+              true
+            ]
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 44,
+          "target": 159,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            1
+          ],
+          "block_start": 32,
+          "displacement": 113,
+          "encoding": "7571",
+          "writer_comparisons": [
+            [
+              1,
+              127,
+              true
+            ]
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 68,
+          "target": 32,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ],
+          "block_start": 60,
+          "displacement": -38,
+          "encoding": "75da",
+          "writer_comparisons": [
+            [
+              1,
+              -40,
+              true
+            ]
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 70,
+          "target": 72,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            1
+          ],
+          "block_start": 60,
+          "displacement": 0,
+          "encoding": "eb00",
+          "writer_comparisons": [
+            [
+              1,
+              12,
+              true
+            ]
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 162,
+          "target": 46,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            1,
+            0
+          ],
+          "block_start": 159,
+          "displacement": -118,
+          "encoding": "eb8a",
+          "writer_comparisons": [
+            [
+              1,
+              -118,
+              true
+            ]
+          ]
+        }
+      ],
+      "source_text": "74044889d090c5ea2ac8c5f259d1660faef1c39090909090909090909090909090909090909090909090909090909090909090909090909090909090909090904883ec284889c84d39c8660faef1e8adffffff4883c4284983ea0175e3660faef14d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c9c3",
+      "code": "750bc5ea2ac8c5f259d1f390c34889d0ebf0662e0f1f8400000000000f1f40004883ec284889c84d39c8f3907571c5822ac8c5ea10c9c5f259d1f3904883c4284983ea0175daeb00f3904d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c9c34889d0eb8a",
+      "pe_sha256": "137afad681d79ee26779a188acf30b32939ac22d5672cefb2ff260073a711956"
+    },
+    {
+      "backedge_samples": 45010,
+      "head_contains_wait": true,
+      "wait_pass": false,
+      "functions": {
+        "callee": {
+          "function_count": 149990,
+          "quality": 1.0,
+          "has_cfg": true,
+          "blocks": [
+            {
+              "count": 149990,
+              "encoded_size": 2,
+              "preceding_edge": null,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 0,
+              "initial_gap": 0,
+              "initial_size": 2,
+              "oversize_checks": [],
+              "offset": 0,
+              "size": 2,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 0
+            },
+            {
+              "count": 149990,
+              "encoded_size": 13,
+              "preceding_edge": 149990,
+              "prior": [
+                2,
+                0
+              ],
+              "selected": false,
+              "request": [
+                2,
+                0
+              ],
+              "initial_offset": 2,
+              "initial_gap": 0,
+              "initial_size": 13,
+              "oversize_checks": [],
+              "offset": 2,
+              "size": 13,
+              "gap": 0,
+              "effective_boundary": 2,
+              "padding": "",
+              "fragment": 0
+            },
+            {
+              "count": 0,
+              "encoded_size": 5,
+              "preceding_edge": null,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 15,
+              "initial_gap": 0,
+              "initial_size": 5,
+              "oversize_checks": [],
+              "offset": 15,
+              "size": 5,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 0
+            }
+          ]
+        },
+        "caller": {
+          "function_count": 5000,
+          "quality": 1.0,
+          "has_cfg": true,
+          "blocks": [
+            {
+              "count": 50010,
+              "encoded_size": 16,
+              "preceding_edge": null,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": true,
+              "request": [
+                16,
+                15
+              ],
+              "initial_offset": 32,
+              "initial_gap": 12,
+              "initial_size": 16,
+              "oversize_checks": [],
+              "offset": 32,
+              "size": 20,
+              "gap": 12,
+              "effective_boundary": 16,
+              "padding": "662e0f1f8400000000006690",
+              "fragment": 0
+            },
+            {
+              "count": 50010,
+              "encoded_size": 16,
+              "preceding_edge": 50010,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 48,
+              "initial_gap": 0,
+              "initial_size": 16,
+              "oversize_checks": [],
+              "offset": 52,
+              "size": 16,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 0
+            },
+            {
+              "count": 50010,
+              "encoded_size": 12,
+              "preceding_edge": 50010,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 64,
+              "initial_gap": 0,
+              "initial_size": 12,
+              "oversize_checks": [],
+              "offset": 68,
+              "size": 12,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 0
+            },
+            {
+              "count": 0,
+              "encoded_size": 89,
+              "preceding_edge": 0,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 76,
+              "initial_gap": 0,
+              "initial_size": 89,
+              "oversize_checks": [],
+              "offset": 80,
+              "size": 89,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 1
+            },
+            {
+              "count": 0,
+              "encoded_size": 5,
+              "preceding_edge": null,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 165,
+              "initial_gap": 0,
+              "initial_size": 5,
+              "oversize_checks": [],
+              "offset": 169,
+              "size": 5,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 1
+            }
+          ]
+        }
+      },
+      "emitted_waits": [
+        {
+          "function": "callee",
+          "fragment": 0,
+          "offset": 10,
+          "opcode": "tpause",
+          "operand": "ecx"
+        },
+        {
+          "function": "caller",
+          "fragment": 0,
+          "offset": 42,
+          "opcode": "tpause",
+          "operand": "ecx"
+        },
+        {
+          "function": "caller",
+          "fragment": 0,
+          "offset": 64,
+          "opcode": "tpause",
+          "operand": "ecx"
+        },
+        {
+          "function": "caller",
+          "fragment": 1,
+          "offset": 80,
+          "opcode": "tpause",
+          "operand": "ecx"
+        }
+      ],
+      "branches": [
+        {
+          "owner": "callee",
+          "offset": 0,
+          "target": 15,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ],
+          "block_start": 0,
+          "displacement": 13,
+          "encoding": "750d",
+          "writer_comparisons": [
+            [
+              1,
+              15,
+              true
+            ],
+            [
+              2,
+              15,
+              true
+            ]
+          ]
+        },
+        {
+          "owner": "callee",
+          "offset": 18,
+          "target": 2,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ],
+          "block_start": 15,
+          "displacement": -18,
+          "encoding": "ebee",
+          "writer_comparisons": [
+            [
+              1,
+              -18,
+              true
+            ],
+            [
+              2,
+              -18,
+              true
+            ]
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 46,
+          "target": 169,
+          "mnemonic": "jne",
+          "displacement_width": 4,
+          "fragments": [
+            0,
+            1
+          ],
+          "block_start": 32,
+          "displacement": 117,
+          "encoding": "0f8575000000",
+          "writer_comparisons": [
+            [
+              1,
+              133,
+              true
+            ],
+            [
+              2,
+              137,
+              false
+            ]
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 76,
+          "target": 32,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ],
+          "block_start": 68,
+          "displacement": -46,
+          "encoding": "75d2",
+          "writer_comparisons": [
+            [
+              1,
+              -48,
+              true
+            ],
+            [
+              2,
+              -48,
+              true
+            ]
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 78,
+          "target": 80,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            1
+          ],
+          "block_start": 68,
+          "displacement": 0,
+          "encoding": "eb00",
+          "writer_comparisons": [
+            [
+              1,
+              12,
+              true
+            ],
+            [
+              2,
+              12,
+              true
+            ]
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 172,
+          "target": 52,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            1,
+            0
+          ],
+          "block_start": 169,
+          "displacement": -122,
+          "encoding": "eb86",
+          "writer_comparisons": [
+            [
+              1,
+              -122,
+              true
+            ],
+            [
+              2,
+              -122,
+              true
+            ]
+          ]
+        }
+      ],
+      "source_text": "74044889d090c5ea2ac8c5f259d1660faef1c39090909090909090909090909090909090909090909090909090909090909090909090909090909090909090904883ec284889c84d39c8660faef1e8adffffff4883c4284983ea0175e3660faef14d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c9c3",
+      "code": "750dc5ea2ac8c5f259d1660faef1c34889d0ebee662e0f1f84000000000066904883ec284889c84d39c8660faef10f8575000000c5822ac8c5ea10c9c5f259d1660faef14883c4284983ea0175d2eb00660faef14d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c9c34889d0eb86",
+      "pe_sha256": "0f747a4f74bdba9c619ee9ab62b9902c385bb941416a012c060f77a313a29085"
+    },
+    {
+      "backedge_samples": 45010,
+      "head_contains_wait": true,
+      "wait_pass": true,
+      "functions": {
+        "callee": {
+          "function_count": 149990,
+          "quality": 1.0,
+          "has_cfg": true,
+          "blocks": [
+            {
+              "count": 149990,
+              "encoded_size": 2,
+              "preceding_edge": null,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 0,
+              "initial_gap": 0,
+              "initial_size": 2,
+              "oversize_checks": [],
+              "offset": 0,
+              "size": 2,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 0
+            },
+            {
+              "count": 149990,
+              "encoded_size": 11,
+              "preceding_edge": 149990,
+              "prior": [
+                2,
+                0
+              ],
+              "selected": false,
+              "request": [
+                2,
+                0
+              ],
+              "initial_offset": 2,
+              "initial_gap": 0,
+              "initial_size": 11,
+              "oversize_checks": [],
+              "offset": 2,
+              "size": 11,
+              "gap": 0,
+              "effective_boundary": 2,
+              "padding": "",
+              "fragment": 0
+            },
+            {
+              "count": 0,
+              "encoded_size": 5,
+              "preceding_edge": null,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 13,
+              "initial_gap": 0,
+              "initial_size": 5,
+              "oversize_checks": [],
+              "offset": 13,
+              "size": 5,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 0
+            }
+          ]
+        },
+        "caller": {
+          "function_count": 5000,
+          "quality": 1.0,
+          "has_cfg": true,
+          "blocks": [
+            {
+              "count": 50010,
+              "encoded_size": 14,
+              "preceding_edge": null,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": true,
+              "request": [
+                16,
+                14
+              ],
+              "initial_offset": 32,
+              "initial_gap": 14,
+              "initial_size": 14,
+              "oversize_checks": [],
+              "offset": 32,
+              "size": 14,
+              "gap": 14,
+              "effective_boundary": 16,
+              "padding": "662e0f1f8400000000000f1f4000",
+              "fragment": 0
+            },
+            {
+              "count": 50010,
+              "encoded_size": 14,
+              "preceding_edge": 50010,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 46,
+              "initial_gap": 0,
+              "initial_size": 14,
+              "oversize_checks": [],
+              "offset": 46,
+              "size": 14,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 0
+            },
+            {
+              "count": 50010,
+              "encoded_size": 12,
+              "preceding_edge": 50010,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 60,
+              "initial_gap": 0,
+              "initial_size": 12,
+              "oversize_checks": [],
+              "offset": 60,
+              "size": 12,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 0
+            },
+            {
+              "count": 0,
+              "encoded_size": 87,
+              "preceding_edge": 0,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 72,
+              "initial_gap": 0,
+              "initial_size": 87,
+              "oversize_checks": [],
+              "offset": 72,
+              "size": 87,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 1
+            },
+            {
+              "count": 0,
+              "encoded_size": 5,
+              "preceding_edge": null,
+              "prior": [
+                1,
+                0
+              ],
+              "selected": false,
+              "request": [
+                1,
+                0
+              ],
+              "initial_offset": 159,
+              "initial_gap": 0,
+              "initial_size": 5,
+              "oversize_checks": [],
+              "offset": 159,
+              "size": 5,
+              "gap": 0,
+              "effective_boundary": 1,
+              "padding": "",
+              "fragment": 1
+            }
+          ]
+        }
+      },
+      "emitted_waits": [
+        {
+          "function": "callee",
+          "fragment": 0,
+          "offset": 10,
+          "opcode": "pause",
+          "operand": ""
+        },
+        {
+          "function": "caller",
+          "fragment": 0,
+          "offset": 42,
+          "opcode": "pause",
+          "operand": ""
+        },
+        {
+          "function": "caller",
+          "fragment": 0,
+          "offset": 58,
+          "opcode": "pause",
+          "operand": ""
+        },
+        {
+          "function": "caller",
+          "fragment": 1,
+          "offset": 72,
+          "opcode": "pause",
+          "operand": ""
+        }
+      ],
+      "branches": [
+        {
+          "owner": "callee",
+          "offset": 0,
+          "target": 13,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ],
+          "block_start": 0,
+          "displacement": 11,
+          "encoding": "750b",
+          "writer_comparisons": [
+            [
+              1,
+              13,
+              true
+            ]
+          ]
+        },
+        {
+          "owner": "callee",
+          "offset": 16,
+          "target": 2,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ],
+          "block_start": 13,
+          "displacement": -16,
+          "encoding": "ebf0",
+          "writer_comparisons": [
+            [
+              1,
+              -16,
+              true
+            ]
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 44,
+          "target": 159,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            1
+          ],
+          "block_start": 32,
+          "displacement": 113,
+          "encoding": "7571",
+          "writer_comparisons": [
+            [
+              1,
+              127,
+              true
+            ]
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 68,
+          "target": 32,
+          "mnemonic": "jne",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            0
+          ],
+          "block_start": 60,
+          "displacement": -38,
+          "encoding": "75da",
+          "writer_comparisons": [
+            [
+              1,
+              -40,
+              true
+            ]
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 70,
+          "target": 72,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            0,
+            1
+          ],
+          "block_start": 60,
+          "displacement": 0,
+          "encoding": "eb00",
+          "writer_comparisons": [
+            [
+              1,
+              12,
+              true
+            ]
+          ]
+        },
+        {
+          "owner": "caller",
+          "offset": 162,
+          "target": 46,
+          "mnemonic": "jmp",
+          "displacement_width": 1,
+          "fragments": [
+            1,
+            0
+          ],
+          "block_start": 159,
+          "displacement": -118,
+          "encoding": "eb8a",
+          "writer_comparisons": [
+            [
+              1,
+              -118,
+              true
+            ]
+          ]
+        }
+      ],
+      "source_text": "74044889d090c5ea2ac8c5f259d1660faef1c39090909090909090909090909090909090909090909090909090909090909090909090909090909090909090904883ec284889c84d39c8660faef1e8adffffff4883c4284983ea0175e3660faef14d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c9c3",
+      "code": "750bc5ea2ac8c5f259d1f390c34889d0ebf0662e0f1f8400000000000f1f40004883ec284889c84d39c8f3907571c5822ac8c5ea10c9c5f259d1f3904883c4284983ea0175daeb00f3904d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c94d89c9c34889d0eb8a",
+      "pe_sha256": "137afad681d79ee26779a188acf30b32939ac22d5672cefb2ff260073a711956"
+    }
+  ],
+  "fixtures": [
+    "two original primary functions in a constructed Windows PE, 5,000 sampled caller entries and supplied backedges",
+    "constructor-default alignment with the native encoder, separately checked block lengths and incoming edge counts",
+    "native initial placement begins with encoded block lengths, requested boundaries and zeroed offsets and padding",
+    "native branch relaxation, byte writer and PE fixups with the exact post-pass alignment budget on each block"
+  ]
+}

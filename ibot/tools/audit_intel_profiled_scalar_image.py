@@ -13,7 +13,7 @@ import pefile
 
 from . import audit_intel_profiled_region_image as image_writer
 from .audit_intel_converted_loop_dependencies import counted_module, dependency_pass
-from .audit_intel_direct_call_layout import encode_module
+from .audit_intel_direct_call_layout import block_padding_limits, encode_module
 from .audit_intel_direct_call_profiles import CALLEE, CALLER
 from .audit_intel_icp_jump_validation import BC
 from .audit_intel_inlined_call_emission import repair_blocks
@@ -81,7 +81,7 @@ def link_split_module(probe, encoder, writer, calls, *, wait_enabled=True):
     bodies, transfers, _ = encode_module(probe, encoder)
     layout, warnings = writer.flatten(tags)
     assert not warnings
-    output = writer.write_with_fixups(layout, tags, bodies, transfers)
+    output = writer.write_with_fixups(layout, tags, bodies, transfers, optional_alignments=block_padding_limits(probe))
     assert len(output.fixups) == len(transfers) and not output.original_fixups
     return output, sizes, tags, order, clusters
 

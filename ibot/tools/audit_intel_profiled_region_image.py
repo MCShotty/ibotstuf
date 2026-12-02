@@ -15,7 +15,7 @@ from unicorn import x86_const as x86
 
 from ibot.reference.alignment import AlignmentOptions
 from . import audit_intel_block_alignment_selection as align
-from .audit_intel_direct_call_layout import encode_module
+from .audit_intel_direct_call_layout import block_padding_limits, encode_module
 from .audit_intel_direct_call_profiles import CALLEE, CALLER
 from .audit_intel_icp_jump_validation import RETURN, TABLE
 from .audit_intel_inlined_call_emission import place_blocks, repair_blocks
@@ -101,7 +101,10 @@ def align_functions(probe):
         stats = probe.reserve(0x48)
         probe.call(align.WORKER, ((x86.UC_X86_REG_RCX, stats), (x86.UC_X86_REG_RDX, owner), (x86.UC_X86_REG_R8, 0)),
                    count=100_000)
-        assert probe.get(stats + 0x40, "Q") == (0,) and [probe.get(b + 0x90, "2I") for b in layout] == before
+        selected, = probe.get(stats + 0x40, "Q")
+        assert selected in (0, 1)
+        if not selected:
+            assert [probe.get(b + 0x90, "2I") for b in layout] == before
 
 
 def finish_function_passes(probe, *, wait_enabled=True):
@@ -134,7 +137,7 @@ def place_functions(probe, writer, encoder, shape):
     bodies, transfers, fragments = encode_module(probe, encoder)
     layout, warnings = writer.flatten(fragments)
     assert not warnings
-    out = writer.write_with_fixups(layout, fragments, bodies, transfers)
+    out = writer.write_with_fixups(layout, fragments, bodies, transfers, optional_alignments=block_padding_limits(probe))
     assert len(out.fixups) == len(transfers) and not out.original_fixups
     caller = probe.functions[CALLER]
     return out, dict(block_order=orders, hfsort_sizes=sizes, function_order=function_order, late_forwarded=forwarded,

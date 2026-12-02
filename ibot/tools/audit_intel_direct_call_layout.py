@@ -124,8 +124,7 @@ def encode_module(probe, encoder):
         symbols = {probe.get(block + 0x70, "Q")[0]: (start, i) for i, block in enumerate(blocks)}
         for i, block in enumerate(blocks):
             key = start, i
-            alignment, optional = probe.get(block + 0x90, "2I")
-            assert not optional
+            alignment, = probe.get(block + 0x90, "I")
             encoded = []
             for row, opcode, code, fixup in encode_rows(probe.read_block_code(block), encoder, probe.opcodes):
                 if fixup is not None:
@@ -146,6 +145,16 @@ def encode_module(probe, encoder):
     return bodies, transfers, fragments
 
 
+def block_padding_limits(probe):
+    limits = {}
+    for address, owner in probe.functions.items():
+        for index, block in enumerate(probe.vector(owner + 0x410)):
+            maximum, = probe.get(block + 0x94, "I")
+            if maximum:
+                limits[address, index] = maximum
+    return limits
+
+
 class CheckedImage(NamedTuple):
     translation: FunctionImage
     code: bytes
@@ -157,10 +166,11 @@ class CheckedImage(NamedTuple):
     comparisons: int
 
 
-def check_image(source, call_at, entry, order, has_call, bodies, transfers, fragments, writer, pe_writer, cs):
+def check_image(source, call_at, entry, order, has_call, bodies, transfers, fragments, writer, pe_writer, cs, *,
+                padding_limits=()):
     layout, warnings = writer.flatten(fragments)
     assert not warnings
-    output = writer.write_with_fixups(layout, fragments, bodies, transfers)
+    output = writer.write_with_fixups(layout, fragments, bodies, transfers, optional_alignments=padding_limits)
     source_offsets = {a: a - TABLE for a in source}
     section_rva = TABLE - BASES[0]
     extents = tuple((source_offsets[a], source_offsets[a] + len(body)) for a, body in source.items())
@@ -223,7 +233,8 @@ def compare(image):
         bodies, transfers, fragments = encode_module(probe, encoder)
         assert len(transfers) == 2
         checked = check_image(
-            source, call_at, entry, order, True, bodies, transfers, fragments, writer, pe_writer, cs)
+            source, call_at, entry, order, True, bodies, transfers, fragments, writer, pe_writer, cs,
+            padding_limits=block_padding_limits(probe))
         distance = checked.displacement
         positions = checked.callee_positions
         totals["execution_pairs"] += checked.comparisons

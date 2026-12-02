@@ -64,12 +64,13 @@ def padding(length):
     return bytes.fromhex("4d89c9") * copies + b"\x90" * single
 
 
-def finish_module(image, probe, info, encoder, cs, *, wait_enabled=True):
+def finish_module(image, probe, info, encoder, cs, *, wait_enabled=True, writer=None):
     splitter = ProfiledSplitProbe(image)
     splitter.import_functions(probe, (CALLEE, CALLER))
     trials = {fn: splitter.run(fn) for fn in (CALLEE, CALLER)}
     adopt_split(probe, splitter)
-    writer = DistanceWriter(image, probe.opcodes["CALL64pcrel32"])
+    if writer is None:
+        writer = DistanceWriter(image, probe.opcodes["CALL64pcrel32"])
     output, sizes, tags = link(probe, image, encoder, writer=writer, wait_enabled=wait_enabled)
     extents = [(NAMES[fn], tag, start, stop) for (fn, tag), (start, stop) in
                sorted(output.metadata.items(), key=lambda item: item[1][0])]

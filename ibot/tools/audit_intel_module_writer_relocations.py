@@ -26,7 +26,7 @@ from .audit_intel_icp_index_handoff import HASH_NAME
 from .audit_intel_icp_index_vector import IMMEDIATE, SYMBOL
 from .audit_intel_icp_method_pairing import NODE_SIZE, put_address_tree
 from .audit_intel_icp_profile_attachment import FRAME
-from .audit_intel_module_writer_extents import ModuleByteWriterProbe, instructions
+from .audit_intel_module_writer_extents import ModuleByteWriterProbe, instructions, padding_limit_map
 from .audit_intel_module_writer_layout import FRAGMENT_MODE
 from .audit_intel_optimized_static_execution import BASES, execute, write_and_read
 from .audit_intel_pass_dispatch import REFERENCE_SHA256
@@ -153,11 +153,12 @@ class ModuleRelocationWriter(NativeBranchResolver, NativeBranchLayout, ModuleByt
                          translated_rva=0, relative_operands=None):
         original_targets = original_targets or {}
         original_base = LAYOUT_BASE - translated_rva
-        records = self.prepare_output(layout, bodies, rebase=0, capacity=0x400, optional_alignments=optional_alignments)
+        limits = padding_limit_map(optional_alignments)
+        records = self.prepare_output(layout, bodies, rebase=0, capacity=0x400, optional_alignments=limits)
         queue = self.stage_fixups(layout, records, transfers, original_targets, original_base, relative_operands or {})
         self.append_output()
         updated, positions, changes, expected, expected_original = relocation_model(
-            layout, bodies, transfers, optional_alignments, original_targets,
+            layout, bodies, transfers, {key for key, limit in limits.items() if limit}, original_targets,
         )
         assert self.changes == changes
         fixups, original_fixups = self.resolve_written_fixups(queue, expected, expected_original, original_base)

@@ -16,7 +16,7 @@ from ibot.reference.control_flow import Block, Edge, EdgeKind, Graph
 from ibot.reference.function_order import CallSample
 from ibot.reference.profile_records import U64_MAX
 from .audit_intel_direct_call_inlining import ConnectedInliner
-from .audit_intel_direct_call_layout import check_image, encode_module
+from .audit_intel_direct_call_layout import block_padding_limits, check_image, encode_module
 from .audit_intel_direct_call_profiles import CALLER, CALLEE
 from .audit_intel_icp_jump_validation import BC
 from .audit_intel_inline_late_cfg import REPAIR
@@ -126,7 +126,8 @@ def compare(image):
         for (address, _), (_, instructions) in bodies.items():
             repaired_sizes[address] += sum(len(data) for _, data in instructions)
         checked = check_image(
-            source, call_at, entry, callee_offsets, not inlined, bodies, transfers, fragments, writer, pe_writer, cs)
+            source, call_at, entry, callee_offsets, not inlined, bodies, transfers, fragments, writer, pe_writer, cs,
+            padding_limits=block_padding_limits(probe))
         assert len(probe.graph.arcs) == len(calls) and len(checked.translation.fixups) == len(transfers)
         record = dict(target_entry=entry, registered=registered, samples=variant, caller_entries=caller_count,
                       other_callee_entries=external, infer_fall_throughs=infer, site_count=count, block_count=block_weight,

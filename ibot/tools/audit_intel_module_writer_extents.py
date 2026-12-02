@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter
+from collections.abc import Mapping
 import hashlib
 from itertools import product
 import json
@@ -30,6 +31,7 @@ from .audit_intel_x86_shortening import OPCODE_COUNT, map_ranges
 
 
 APPEND, APPENDED = 0x1569AD, 0x157877
+INITIAL_PLACEMENT = (0x1553C9, PLACE)
 RANGES = {
     "place_global_block_vector": (PLACE, PLACED),
     "append_function_blocks_and_finish_regions": (APPEND, APPENDED),
@@ -51,8 +53,12 @@ def observe(path, image):
     return ranges
 
 
+def padding_limit_map(values):
+    return values if isinstance(values, Mapping) else dict.fromkeys(values, 1)
+
+
 class ModuleByteWriterProbe(ModuleBlockOrderProbe):
-    code_ranges = {**ModuleBlockOrderProbe.code_ranges, **RANGES}
+    code_ranges = {**ModuleBlockOrderProbe.code_ranges, **RANGES, "initial_module_block_positions": INITIAL_PLACEMENT}
 
     def __init__(self, image):
         super().__init__(image)
@@ -62,17 +68,18 @@ class ModuleByteWriterProbe(ModuleBlockOrderProbe):
         self.put(OPTION_RECORDS + 0x170, "i", DEFAULT_THRESHOLD)
 
     def seed_encoded_blocks(self, layout, bodies, optional_alignments):
+        limits = padding_limit_map(optional_alignments)
         begin, end = self.get(CONTROLLER + 0x228, "2Q")
         assert end - begin == 8 * len(layout) and layout
         blocks = self.get(begin, f"{len(layout)}Q")
         descriptors = self.read_tree(self.get(CONTROLLER + 0x368, "Q")[0])
-        instructions, labels, running = [], [], 0
+        instructions, labels = [], []
         for key, block in zip(layout, blocks, strict=True):
             boundary, body = bodies[key]
             vector, label = self.reserve(32 * len(body)), self.reserve(0x28)
             self.put(block, "3Q", vector, vector + 32 * len(body), vector + 32 * len(body))
             self.put(block + 0x68, "2Q", self.function_records[key[0]], label)
-            self.put(block + 0x90, "2I", boundary, int(key in optional_alignments))
+            self.put(block + 0x90, "2I", boundary, limits.get(key, 0))
             self.put(self.function_records[key[0]] + 0x2B, "B", 2)
             size = 0
             for i, (opcode, code) in enumerate(body):
@@ -83,10 +90,8 @@ class ModuleByteWriterProbe(ModuleBlockOrderProbe):
                 self.put(descriptor + 0x10, "3Q", buffer, len(code), len(code))
                 instructions.append((instruction, descriptor))
                 size += len(code)
-            start = align(running, boundary)
-            self.put(descriptors[block] + 4, "2I4x2Q", boundary, start - running, size, start)
+            self.put(descriptors[block] + 4, "2I4x2Q", boundary, 0, size, 0)
             labels.append(label)
-            running = start + size
         head = self.reserve((1 + len(instructions)) * NODE_SIZE)
         put_address_tree(self, head, instructions)
         self.put(CONTROLLER + 0x358, "2Q", head, len(instructions))
@@ -103,6 +108,7 @@ class ModuleByteWriterProbe(ModuleBlockOrderProbe):
         self.put(CONTROLLER + 0x2B0, "2Q", LAYOUT_BASE, LAYOUT_BASE - rebase)
         self.put(FRAME + 0x278, "Q", CONTROLLER + 0x228)
         self.put(FRAME + 0x298, "Q", CONTROLLER + 0x368)
+        self.run_span(*INITIAL_PLACEMENT)
         return records
 
     def append_output(self):

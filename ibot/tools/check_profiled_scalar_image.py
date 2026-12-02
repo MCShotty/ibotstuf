@@ -178,12 +178,16 @@ def recovery_controls(cases):
                 affected_bits="bits 32 through 127 of YMM1 and YMM2")
 
 
-def check(receipt=RECEIPT, *, both_entries=False, all_entries=False, check_recovery=False):
+def require_avx_host():
     if (platform.system(), platform.machine()) != ("Linux", "x86_64"):
         raise RuntimeError("The host replay uses the Linux x86-64 calling convention")
     flags = next(line.split() for line in Path("/proc/cpuinfo").read_text().splitlines() if line.startswith("flags"))
     if "avx" not in flags:
         raise RuntimeError("The emitted instructions require host AVX support")
+
+
+def check(receipt=RECEIPT, *, both_entries=False, all_entries=False, check_recovery=False):
+    require_avx_host()
     data = receipt.read_bytes()
     report = json.loads(data)
     cases = report["cases"]
