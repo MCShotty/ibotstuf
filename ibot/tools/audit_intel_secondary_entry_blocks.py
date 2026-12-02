@@ -145,13 +145,16 @@ class SecondaryBlockProbe(ReferenceQueueProbe):
             rows[offset] = (row.opcode, 0, row.location, operands)
             offset += decoded.size
         assert offset == len(body)
+        self.install_instruction_tree(owner, rows)
+        return rows
+
+    def install_instruction_tree(self, owner, rows):
         head, *nodes = (self.reserve(0x48) for _ in range(len(rows) + 1))
         fields = put_address_tree(self, head, ((key, 0) for key in rows), stride=0x50)
         assert nodes == [field - 0x28 for field in fields.values()]
         for key, (name, flags, location, operands) in rows.items():
             self.put_instruction(fields[key], self.reserve(16 * len(operands)), self.opcodes[name], flags, location, operands)
         self.put(owner + 0x2F0, "2Q", head, len(rows))
-        return rows
 
     def partition(self, owner, labels, rows, preserve):
         self.put(owner + 0x2B, "B", 1)
@@ -173,7 +176,7 @@ class SecondaryBlockProbe(ReferenceQueueProbe):
         for reg, value in ((x86.UC_X86_REG_RSP, ENTRY_SP), (x86.UC_X86_REG_RCX, owner),
                            (x86.UC_X86_REG_RDX, RESULT), (x86.UC_X86_REG_R8, 0)):
             self.machine.reg_write(reg, value)
-        self.machine.emu_start(PARTITION, PARTITIONED, count=60_000)
+        self.machine.emu_start(PARTITION, PARTITIONED, count=max(60_000, 2_000 * len(rows)))
         assert self.machine.reg_read(x86.UC_X86_REG_RIP) == PARTITIONED
         heads = sorted(labels)
         assert self.get(owner + 0x3E8, "I") == self.get(owner + 0x428, "I") == self.get(owner + 0x2B0, "I") == (len(heads),)

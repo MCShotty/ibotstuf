@@ -156,7 +156,7 @@ class EntryCFGProbe(SecondaryBlockProbe):
             original_storage.update((node, self.get(node + 0x38, "Q")[0]))
         assert original_storage <= self.allocations.keys()
         self.pause_at_partition = False
-        self.machine.emu_start(PARTITIONED, RETURN, count=120_000)
+        self.machine.emu_start(PARTITIONED, RETURN, count=max(120_000, 2_000 * len(rows)))
         assert self.machine.reg_read(x86.UC_X86_REG_RIP) == RETURN and self.machine.reg_read(x86.UC_X86_REG_RAX) == RESULT
         assert self.machine.reg_read(x86.UC_X86_REG_RSP) == ENTRY_SP + 8 and self.get(RESULT, "Q") == (0,)
         assert self.get(owner + 0x2B, "B") == (2,) and self.get(owner + 0xF8, "B") == (1,)

@@ -100,7 +100,8 @@ class SEHImageProbe(SEHScopeProbe):
     def emit_scopes(self, scopes, order, *, gs, mode, slots, split, placement, bounds=None, header=None,
                     symbol_rvas=None):
         offsets = OFFSETS if bounds is None else tuple(sorted(bounds))
-        _, (by_block, _), _ = self.assign(scopes, offsets, offsets, offsets[::-1], gs=gs, capacity=16, retain=True)
+        capacity = max(16, 1 << len(offsets).bit_length())
+        _, (by_block, _), _ = self.assign(scopes, offsets, offsets, offsets[::-1], gs=gs, capacity=capacity, retain=True)
         obj, control = self.read(OUT, "2Q")
         rows = self.vector(obj + 0x28, 48, set())
         original_scopes = tuple(self.read(row, "4I") for row in rows)

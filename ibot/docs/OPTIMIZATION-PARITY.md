@@ -12234,6 +12234,40 @@ block-ordering pass selects an affected arrangement from a profile
 remains open. The filter ran with modeled Windows thread services.
 [Portable nesting check](../reference/seh_scopes.py) · [Packaged writer and filter replay](../tools/audit_intel_packaged_seh_layout.py) · [Per-function counts, layout hashes and witnesses](../evidence/intel-1.0.10072.1125/packaged-seh-layout.json)
 
+## Reconstruction 585 · Which layouts the default solver selects for the packaged C-scope function
+
+Intel's default block-ordering callback selected three distinct layouts for
+the function at RVA `0x1710934` across five modeled branch profiles. All
+three placed the same exception filter twice over at least two blocks. The
+quality-0.75 control kept source order and reproduced the four source rows.
+
+The input was the complete 574-byte packaged function. Intel's decoder,
+LLVM 19 and Capstone agreed on all 138 instruction boundaries. Intel's
+partitioner and CFG finalizer produced 19 blocks and 27 ordinary edges from
+the branch and exception labels. The original encoder estimated 573 bytes.
+It omitted one redundant prefix on the opening push. The portable solver
+matched every observed size, block count, edge count and installed order.
+
+Each profile assigned 1,048,576 visits to the primary entry. At decisions
+where both successors could reach a normal return, the indicated share took
+the branch and the rest fell through. The landing pad received zero visits.
+The table counts transfers between blocks that became adjacent in memory.
+
+| Taken share | Adjacent transfers in source order | Adjacent transfers in selected order | Scope rows | Source instructions covered by a repeated filter |
+| ---: | ---: | ---: | ---: | ---: |
+| 0% | 12,582,912 | 13,631,488 | 6 | 18 |
+| 12.5% | 9,257,640 | 10,306,216 | 6 | 18 |
+| 50% | 3,735,552 | 4,784,128 | 6 | 18 |
+| 87.5% | 805,608 | 3,952,384 | 9 | 18 |
+| 100% | 0 | 4,194,304 | 7 | 14 |
+
+The original scope writer and the portable writer agreed on every output
+row. For this comparison each block retained its source width in the new
+order. The audit checked the action sequence at every byte. The counts were
+supplied to an admitted function. A production profile for this function and
+its final linked layout remain unverified.
+[Native callback and scope writer replay](../tools/audit_intel_packaged_profiled_scopes.py) · [Full graph, counts and selected orders](../evidence/intel-1.0.10072.1125/packaged-profiled-scopes.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -12377,8 +12411,9 @@ remains open. The filter ran with modeled Windows thread services.
    including the effect of shared landing blocks in the supplied source
    scopes. Checkpoint 584 covers the 92 packaged C-scope records and
    identifies one function whose filter can run twice after layout.
-   Compare this function's default profile-selected order with those
-   writer outcomes.
+   Checkpoint 585 verifies three affected orders selected by the original
+   default callback on the complete function using modeled profiles.
+   Compare its final linked layout when a matching application profile is available.
    Verify Windows exception dispatch separately against the recorded
    instruction offsets when a Windows runtime is available.
    Resume the Windows LBR format comparison from the checkpoint 379 input

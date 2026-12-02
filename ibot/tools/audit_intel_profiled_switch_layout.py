@@ -190,11 +190,7 @@ class SourceExecution:
         return visits, arcs
 
 
-class SwitchLayout(DefaultBlockOrderProbe):
-    # The forced eleven-block precise solver needs space for its subset tables.
-    heap_size = 0xc0000
-    max_allocation_size = 0x40000
-
+class ObservedBlockLayout(DefaultBlockOrderProbe):
     def __init__(self, image):
         super().__init__(image)
         self.machine.hook_add(UC_HOOK_CODE, self.observe_vectors, begin=EXT_SOLVER, end=EXT_SOLVER)
@@ -207,6 +203,12 @@ class SwitchLayout(DefaultBlockOrderProbe):
             result.append(values if stride == 1 else tuple(zip(values[::3], values[1::3], values[2::3], strict=True)))
         assert self.inputs is None
         self.inputs = ExtTSPInputs(*result)
+
+
+class SwitchLayout(ObservedBlockLayout):
+    # The forced eleven-block precise solver needs space for its subset tables.
+    heap_size = 0xc0000
+    max_allocation_size = 0x40000
 
     def describe_graph(self, blocks, source_labels):
         return super().describe_graph(blocks, (*source_labels, self.table_symbol))
