@@ -10352,6 +10352,37 @@ source block, identified RAX as its induction register, and returned the
 packed `VMOVDQUYrm` body.
 [Plan graph, source block bindings, width trials and instruction-by-instruction links](../evidence/intel-1.0.10072.1125/vectorizer-initial-plan.json)
 
+## Reconstruction 516 · Portable tracing of the instructions that consume a value
+
+Intel uses the same routine to find the instructions that consume a
+callee's return value, a definition in a loop, and the flags that decide
+its exit. The portable implementation follows forwarding definitions
+through their users, even when a forwarding definition itself is detached
+or marked ignored. A terminal instruction contributes once when it is
+attached and visible. Its own users do not extend the search.
+[Portable implementation](../reference/vector_uses.py)
+
+The returned instruction identities matched Intel's set in **6,330
+comparisons**. The component replays included every directed graph on
+two values with every combination of forwarding, attachment and ignore
+flags, followed by larger graphs containing cycles and duplicate uses.
+The remaining comparisons read the live graphs of the 36 helper variants
+from checkpoint 514.
+
+| Input to the comparison | Exact instruction sets checked | Observed result |
+| --- | ---: | --- |
+| Two-value graphs, both roots | 2,048 | Zero to two distinct terminal users |
+| 512 graphs with three to twelve values, every root | 3,834 | Zero to five distinct terminal users |
+| Call results at the native caller's output gate | 140 | 132 empty sets and eight single users |
+| Loop definitions at the same gate | 280 | One to four distinct users |
+| Generated helper's latch flags | 28 | Twelve reached the latch branch alone. Sixteen reached both the latch and the helper branch. |
+
+The port reproduced the extra flag consumer in the helpers that lost
+their count. Counter recognition remained a separate decision. Of the
+twelve cases with only the latch branch as a consumer, four also had
+the induction operand that Intel accepted.
+[Native collector, per-case outputs and result hashes](../evidence/intel-1.0.10072.1125/vectorizer-terminal-consumers.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -10374,8 +10405,10 @@ packed `VMOVDQUYrm` body.
    512–513 reproduce the x86 opcode rules and establish the rounding of a
    naturally widened conversion. Checkpoints 514–515 follow a generated
    two-return helper from native count recognition through the first
-   block of its eight-lane plan. Recover how the planner handles the
-   helper's two arms and whether it publishes the resulting body.
+   block of its eight-lane plan. Checkpoint 516 reproduces the
+   instruction-use walk at both the output and count checks. Recover
+   how the planner handles the helper's two arms and whether it
+   publishes the resulting body.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.
