@@ -11087,6 +11087,32 @@ last return. All 3,136 caller executions returned to the original stack
 pointer. The comparison ends before the caller's following loop arithmetic.
 [Caller replay](../tools/audit_intel_vectorizer_integer_calls.py) · [Relocated call instructions and per-call register measurements](../evidence/intel-1.0.10072.1125/vectorizer-integer-calls.json)
 
+## Reconstruction 543 · Portable emission of 32-bit arithmetic masks
+
+The reconstruction can now generate the instructions that produce the
+branch mask for the four 32-bit arithmetic forms in checkpoint 541. It
+starts from the scalar instruction and branch, the register supplying
+the input, and the module's next temporary-register number. It handles
+the optional move from a vector register, materializes constants,
+widens the arithmetic and returns the register that supplies the mask.
+
+Register allocation order differs from instruction order for a broadcast.
+Intel first reserves the vector temporary, then the integer temporary and
+then the arithmetic destination. The first instruction writes the integer
+temporary. A shift with an immediate uses just one new register. An
+inserted equality comparison reserves three more and consumes the result
+of the widened arithmetic.
+
+We varied the number of preceding loads between two, six and ten. Intel
+entered the first modeled recipe with allocation ordinals 10, 14 and 18.
+Across **48 published helpers**, the portable implementation matched all
+96 native recipes, all 240 instructions including their operands, and all
+192 temporary allocations. Every final mask register matched the one
+Intel's next stage read. For the 16 overlapping cases, the full scalar
+and packed helper bytes also matched checkpoint 541. Intel performed the
+subsequent physical register assignment in this comparison.
+[Portable arithmetic mask emitter](../reference/vector_integer_recipes.py) · [Native rows, register numbers and published helper hashes](../evidence/intel-1.0.10072.1125/vectorizer-integer-recipes.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -11137,7 +11163,8 @@ pointer. The comparison ends before the caller's following loop arithmetic.
    Checkpoint 541 verifies the packed machine operations and both branch
    masks in published helpers for four 32-bit arithmetic forms. Checkpoint
    542 measures the saved registers and inputs to each of three consecutive
-   calls in the add and AND cases. For a
+   calls in the add and AND cases. Checkpoint 543 reproduces the instructions
+   and register allocation of the four arithmetic mask producers. For a
    standalone scalar comparison imported as an external value, tracing
    still ends during preheader insertion-point selection.
 3. **Verify a production absolute-table handoff.** Locate an original
