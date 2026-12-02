@@ -11990,6 +11990,8 @@ addresses. Return pointers and complete destination buffers agreed in
 bases verified 21,476 switch dispatches over 11,480 calls. This comparison
 uses the six known source extents, the original data and switch-table
 destinations. It preserves source positions for the execution checks.
+Checkpoint 580 identifies these fill and copy bodies as the intermediate
+choices in the library’s CPU dispatch.
 [Source decoder and branch fields](../reference/llvm_x86_decode.py) · [Intel comparison](../tools/audit_intel_packaged_mc_replay.py) · [Hardware buffer checks](../tools/check_packaged_memory.c) · [Per-range hashes, targets and padding differences](../evidence/intel-1.0.10072.1125/packaged-mc-replay.json)
 
 ## Reconstruction 577 · From raw switch bytes and measured traffic to Intel's final section
@@ -12088,6 +12090,40 @@ data table or an image with the exception directory removed had no
 exception-derived owner. The 36 earlier chained-record controls also
 matched, including the gap and embedded-parent cases.
 [Source range lookup and profile replay](../reference/pe_switch_profile.py) · [Original Intel and hardware comparison](../tools/audit_intel_pe_switch_profile.py) · [Complete index hashes, sampled addresses and emitted sections](../evidence/intel-1.0.10072.1125/pe-switch-profile.json)
+
+## Reconstruction 580 · CPU selection for the library’s fill and copy routines
+
+The pinned DLL has three implementations apiece for byte fill and byte
+copy. On the first call to either library entry, its resolver reads a
+shared CPU feature word. A zero word triggers CPU detection. With an
+initialized word, Intel chooses the full implementation when all bits
+of `0x9d9fee` are set, the intermediate implementation when all bits of
+`0x6e` are set, and the baseline otherwise. Each entry caches its own
+chosen address. A later call uses that address even if the feature
+word has since changed.
+
+The intermediate choices are the two leaf routines examined in
+checkpoints 488, 489 and 576. Intel’s resolvers take their addresses
+with RIP-relative `LEA` instructions. Across the DLL’s executable sections, no
+five-byte relative call targets either entry. The baseline and full
+choices have separate bodies for each operation.
+
+Intel’s original dispatchers and the reconstruction agreed on 262,144
+selections, covering every combination of the 17 relevant feature bits
+for each operation. Per operation, 126,976 combinations selected the
+baseline, 4,095 selected the intermediate body, and one selected the
+full body. There were 24 further controls for cache reuse and independence.
+Four virtual CPUs ran the original feature initializer with single-threaded
+critical-section callbacks. Each initialized the word once and selected
+the intermediate pair.
+
+All six original bodies also executed on x86-64 hardware through their
+cached library entries. Each body returned the expected pointer and
+left the expected bytes in the full destination buffer in 1,376 calls.
+The 8,256 checks covered 32 destination alignments and byte lengths from
+zero to 524,289, including either side of the 8,192-, 16,384-, 65,536-,
+131,072- and 524,288-byte boundaries. The copy buffers were disjoint.
+[Reconstructed CPU selection](../reference/memory_dispatch.py) · [Original resolver comparison](../tools/audit_intel_memory_dispatch.py) · [Hardware buffer checks](../tools/check_memory_dispatch.c) · [Target addresses, feature words, cache controls and results](../evidence/intel-1.0.10072.1125/memory-dispatch.json)
 
 ## Rebuild order
 
