@@ -10984,6 +10984,31 @@ calculated from the inputs. These measurements cover the scalar preparation
 stage of the working copy.
 [Portable preparation and builder rules](../reference/vector_masks.py) · [Native classification, use-list checks, encoded branches and hardware results](../evidence/intel-1.0.10072.1125/vectorizer-integer-predicates.json)
 
+## Reconstruction 539 · Why identical integer comparisons get different vector plans
+
+Intel scans the original instructions before preparing the branch. One
+part of that scan records each integer compare and each branch that passes
+its tail-call annotation check. It records the lifted instruction's
+identity. When the planner later imports the block, it skips identities
+in that set. The portable rule matched the DLL on all 19,817 unannotated
+opcode IDs, of which 79 were marked, and on 100 operand-annotation controls.
+
+We compared four pairs of helpers. One member of each pair already had
+an explicit compare against zero before `JE`. In the other, Intel inserted
+the same compare after the scan. The final scalar instructions encoded to
+identical bytes in every pair, including both 32- and 64-bit adds. The
+preexisting compare was skipped at import and the branch referred to it
+as an external value. The inserted compare received its own instruction
+recipe, which supplied the mask to both outgoing edges.
+
+Across **36 completed plan imports**, 24 masks had an instruction recipe
+and 12 referred back to the scalar definition. We followed the selected
+value to the first successor, its complement to the second, and both
+inputs to the join. All 3,600 scalar branch decisions matched on x86-64,
+including the 3,200 cases from checkpoint 538. This establishes how the
+integer mask enters the vector plan. Its packed machine output remains open.
+[Portable opcode exclusion rule](../reference/vector_masks.py) · [Native lookup results, matched instruction bytes and per-edge masks](../evidence/intel-1.0.10072.1125/vectorizer-comparison-import.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -11027,6 +11052,8 @@ stage of the working copy.
    conditions through packed helper publication and hardware execution.
    Checkpoint 538 identifies which integer flag definitions the planner
    keeps and when it inserts a comparison against zero in the working copy.
+   Checkpoint 539 follows the original and inserted comparisons through
+   the exclusion scan, plan import and both edge masks.
    An exploratory replay of the integer-comparison
    helper stopped during preheader insertion-point selection. Its broadcast
    and publication in the original compiler remain unverified.
