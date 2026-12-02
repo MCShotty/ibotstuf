@@ -11873,6 +11873,29 @@ verified floating-point branch. A standalone integer comparison
 *inside* the helper still needs a published machine-body trace.
 [Intel entry-guard replay](../tools/audit_intel_vectorizer_entry_guard.py) · [Caller bytes, branch targets and hardware results](../evidence/intel-1.0.10072.1125/vectorizer-entry-guard.json)
 
+## Reconstruction 572 · Predicting hot/cold splits from decoded instructions
+
+The reconstruction now predicts the default splitter's two size measurements
+from the decoded caller. It repairs fallthroughs at fragment boundaries,
+widens jumps that cross sections and recomputes same-section displacements
+after each change in width. It uses the encoded sizes of fixed instructions,
+the sampled block counts and the physical order produced by the earlier
+passes. Measured hot and cold byte totals are outputs of the calculation.
+
+On a caller with a long exit, Intel measured 168 hot bytes before splitting
+and 43 hot plus 130 cold afterward. Adding block alignment raised both hot
+measurements by four bytes. On the smaller caller, a proposed 43 hot bytes
+tied an original 44 after two-byte rounding and Intel rolled it back.
+One extra byte in the original was enough to keep the split.
+
+The portable result matched 44 retained splits, 12 rollbacks, two
+unchanged layouts and two profile rejections across 60 callers. All 114
+measurements, 514 block ranges and 112 cross-section branch relocations
+matched Intel's assembler. Sixteen cases enabled block alignment. The
+cases covered a surviving conditional arm and its conditional-move
+replacement. Fixed instruction widths came from the pinned x86 encoder.
+[Portable split decision and measurement](../reference/decoded_split.py) · [Original splitter replay](../tools/audit_intel_decoded_cold_split.py) · [Sizes, branches and final fragments](../evidence/intel-1.0.10072.1125/decoded-cold-split.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -11908,8 +11931,10 @@ verified floating-point branch. A standalone integer comparison
    in one guarded module. Checkpoint 559 places that module using the
    surviving call profiles and executes the caller at its assigned entry.
    Checkpoint 560 binds cross-function calls to registered interior
-   entries after block and function ordering. Compare the composed
-   image with a captured original run identified by its hash.
+   entries after block and function ordering. Checkpoint 572 takes the
+   decoded caller through profile admission, branch sizing and the
+   default hot/cold split decision. Compare the composed image with a
+   captured original run identified by its hash.
 2. **Trace automatic vectorizer admission.** Checkpoints 497–498 trace
    the generated counter from module construction to the nested count
    decision. Checkpoint 506 follows both nested outcomes through final

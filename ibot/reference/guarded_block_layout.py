@@ -1,4 +1,4 @@
-"""Lay out profiled guard blocks and repair ordinary x86 branches in a single fragment."""
+"""Repair ordinary x86 branches in physical block and fragment order."""
 
 from __future__ import annotations
 
@@ -20,13 +20,15 @@ JCC = {"JCC_1", "JCC_4"}
 JMP = {"JMP_1", "JMP_4"}
 
 
-def fix_guarded_branches(function: DecodedFunction, symbols: Mapping[int, int] | None = None) -> DecodedFunction:
+def fix_guarded_branches(function: DecodedFunction, symbols: Mapping[int, int] | None = None, *,
+                         fragments: Mapping[int, int] | None = None) -> DecodedFunction:
     """Repair ordinary decoded branches with the supplied block symbols or their labels."""
     def symbol(target):
         return target if symbols is None else symbols.get(target, target)
 
     following = dict(zip(function.layout, (*function.layout[1:], None), strict=True))
-    fragments = dict.fromkeys(function.layout, 0)
+    if fragments is None:
+        fragments = dict.fromkeys(function.layout, 0)
     blocks = []
     for block in function.blocks:
         code, edges = block.code, block.successors
@@ -35,7 +37,7 @@ def fix_guarded_branches(function: DecodedFunction, symbols: Mapping[int, int] |
                 code = code[:-1]
             target = edges[0].target
             kind = EdgeKind.FALLTHROUGH
-            if following[block.label] != target:
+            if following[block.label] != target or fragments[block.label] != fragments[target]:
                 code += (Instruction("JMP_1", 0, 0, ((SYMBOL, symbol(target)),)),)
                 kind = EdgeKind.JUMP
             edges = (replace(edges[0], kind=kind),)
