@@ -56,24 +56,33 @@ def observe(path, image):
     return ranges
 
 
-def source_program(binary, decoded):
-    prefix = decoded.address - FUNCTION_ADDRESS - 2
-    caller = b"\x90" * prefix + b"\xeb\x00" + binary + b"\xc3"
+def with_leaf_targets(caller):
+    assert len(caller) <= min(TARGETS.values()) - MODULE_RVA
     code = bytearray(caller.ljust(0xF0, b"\xcc"))
     for mark, rva in enumerate(TARGETS.values(), 1):
         offset = rva - MODULE_RVA
         helper = b"\xb9" + struct.pack("<I", mark) + b"\x31\xd2\xc3"
         code[offset:offset + len(helper)] = helper
-    return bytes(code), len(caller)
+    return bytes(code)
 
 
-def source_fixture(binary, decoded):
-    code, size = source_program(binary, decoded)
+def source_program(binary, decoded):
+    prefix = decoded.address - FUNCTION_ADDRESS - 2
+    caller = b"\x90" * prefix + b"\xeb\x00" + binary + b"\xc3"
+    return with_leaf_targets(caller), len(caller)
+
+
+def source_pe(code):
     source, _, raw, overlay = source_image(code, 1, 0x1000, 0x200)
     struct.pack_into("<I", source, NT + 0x28, MODULE_RVA)
     struct.pack_into("<I", source, NT + 0x50, STATIC_RVA)
     struct.pack_into("<I", source, SECTION_TABLE + 12, MODULE_RVA)
-    return code, size, (source, STATIC_RVA, raw, overlay)
+    return source, STATIC_RVA, raw, overlay
+
+
+def source_fixture(binary, decoded):
+    code, size = source_program(binary, decoded)
+    return code, size, source_pe(code)
 
 
 def execute(base, code, output, decoded, target, calls, *, extra_sections=(), inline_sites=None):

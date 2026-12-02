@@ -96,6 +96,13 @@ def byte_directive(data):
     return ".byte " + ",".join(f"0x{b:02x}" for b in data)
 
 
+def run_fixture(path, assembly, origin, *args):
+    (path / "fixture.S").write_text(assembly)
+    subprocess.run(["cc", "-no-pie", f"-Wl,--section-start=.fixture={origin:#x}", "driver.o", "fixture.S",
+                    "-o", "case"], cwd=path, check=True)
+    subprocess.run([path / "case", *args], cwd=path, check=True)
+
+
 def validate(row, encoding):
     source, output = (bytes.fromhex(raw) for raw in (row["source_section"], encoding["bytes"]))
     call = bytes.fromhex(row["source_call"])
@@ -144,11 +151,7 @@ def exercise(path, row, encoding):
             leaves[off + 1] += delta
         asm = WRAPPER.format(operand=operand, source=byte_directive(leaves), distance=rva_gap,
                              output=byte_directive(output))
-        (path / "fixture.S").write_text(asm)
-        subprocess.run(["cc", "-no-pie", f"-Wl,--section-start=.fixture={origin:#x}", "driver.o", "fixture.S",
-                        "-o", "case"], cwd=path, check=True)
-        subprocess.run([path / "case", hex(origin), hex(origin + rva_gap), str(selected), str(delta)],
-                       cwd=path, check=True)
+        run_fixture(path, asm, origin, hex(origin), hex(origin + rva_gap), str(selected), str(delta))
 
 
 def check(receipt):

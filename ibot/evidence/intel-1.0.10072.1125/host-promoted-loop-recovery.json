@@ -1,0 +1,24 @@
+{
+  "receipt_sha256": "c42c0223428ed4155fdeb1d2bb7e5e5a5152f914a7007ed7b7b8bdbe6dd973f1",
+  "platform": "Linux x86-64 AVX",
+  "totals": {
+    "matched_pairs": 1152,
+    "recovered_pairs": 576,
+    "unmodified_scalar_pairs": 576
+  },
+  "by_route": {
+    "runtime": 576,
+    "static_pe": 576
+  },
+  "trip_counts": [
+    1,
+    2,
+    9
+  ],
+  "rounding_modes": 4,
+  "targets": 3,
+  "observed": [
+    "RAX, RBX, RCX, RDX, R8, six arithmetic flags and stack depth",
+    "all 256 bits of YMM1, YMM2, YMM7, YMM9 and YMM15 and the full MXCSR"
+  ]
+}

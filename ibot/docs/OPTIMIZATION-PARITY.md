@@ -10032,16 +10032,45 @@ RIP-relative guards. This checkpoint follows the original admission
 decision up to graph construction.
 [Raw branch records, native loop members, scaled counts and executed checks](../evidence/intel-1.0.10072.1125/promoted-loop-admission.json)
 
+## Reconstruction 505 · A one-sample remainder changes the emitted scalar loop
+
+An AVX conversion and multiply ran in the continuation of the counted
+loop from checkpoint 504. In eight pairs of profiles, the source bytes,
+two inlined targets and final block order were identical within each
+pair. With zero samples left on the fallback, Intel's dependency
+worker found a cycle from the multiply to the conversion. The trial
+removed the cycle and the worker committed the edit in all eight cases.
+With one sample left on the fallback, admission stopped before the
+worker and both output routes emitted the source scalar instructions.
+
+For the XMM1/XMM2 pair, the conversion originally read XMM2 for its
+upper lanes. In the recovered sequence it read XMM15. Intel inserted
+`vmovss xmm1, xmm2, xmm1` to merge the original upper lanes with
+the new low result before the multiply. The same transformation used
+XMM9 and XMM7 in the second register pair. The emitted caller grew by
+four bytes in the first pair and five in the second. Both register
+and memory indirect calls exhibited the same behavior. The original
+writers produced eight static images and eight runtime translations.
+[Native worker paths, emitted instructions and linked branches](../evidence/intel-1.0.10072.1125/promoted-loop-recovery.json)
+
+All 1,152 source-versus-translation comparisons matched on an AVX
+x86-64 CPU running Linux. The test called the source and translated
+entries directly at two image bases, with three call targets, loop
+counts of 1, 2 and 9, and all four MXCSR rounding modes. It compared
+the full contents of five YMM registers, five integer registers, six
+arithmetic flags, MXCSR and stack depth. There were 576 comparisons
+for the recovered sequence and 576 for the one-sample case.
+[Hardware register and vector comparisons](../evidence/intel-1.0.10072.1125/host-promoted-loop-recovery.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
    application callbacks are established. Checkpoints 499–503 cover
    inlined waits, selected alignment and both output routes for an
-   acyclic promoted caller. Checkpoint 504 traces a surviving indirect
-   fallback inside a hot loop through dependency admission. Follow an
-   admitted loop through scalar recovery and compare its emitted code
-   with the one-sample rejection. Compare the composed image with a
-   captured original run identified by its hash.
+   acyclic promoted caller. Checkpoints 504–505 trace a surviving
+   indirect fallback inside a hot loop through admission, scalar
+   recovery and both final writers. Compare the composed image with
+   a captured original run identified by its hash.
 2. **Trace automatic vectorizer admission.** Checkpoints 497–498 trace
    the generated counter from module construction to the nested count
    decision. Follow the effects on memory for a source loop that

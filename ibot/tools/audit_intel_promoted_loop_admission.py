@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 
 import pefile
-from unicorn import UC_HOOK_CODE
+from unicorn import UC_HOOK_CODE, UC_PROT_EXEC, UC_PROT_READ
 from unicorn import x86_const as x86
 
 from ibot.reference.profile_records import BRANCH, U64_MAX, attach_section
@@ -23,15 +23,16 @@ from .audit_intel_icp_call_candidates import CALL_PROFILE_TAG
 from .audit_intel_icp_index_vector import DESTINATIONS, OPERANDS, SOURCE, SYMBOL
 from .audit_intel_icp_profile_attachment import FIRST_SYMBOL, SECOND_SYMBOL, expected_profile
 from .audit_intel_icp_profile_matching import FUNCTION_ADDRESS
-from .audit_intel_icp_source_rewrite import RewriteProbe, located, with_offset
+from .audit_intel_icp_source_rewrite import BLOCK, RewriteProbe, located, with_offset
 from .audit_intel_icp_target_vector import compare_blocks
 from .audit_intel_icp_targets import TargetSelectorProbe
 from .audit_intel_native_decoded_module import lift_instruction
 from .audit_intel_pass_dispatch import REFERENCE_SHA256, observe_instruction_ranges
 from .audit_intel_promoted_fallback_split import PromotedLayoutProbe, materialized_headers
+from .audit_intel_promotion_guard_execution import TARGETS
 from .audit_intel_x86_native_decode import NativeX86Decoder
 from .audit_intel_x86_register_aliases import decode_aliases
-from .audit_intel_x86_shortening import OPCODE_COUNT
+from .audit_intel_x86_shortening import OPCODE_COUNT, map_ranges
 from .audit_package_block_counts import BlockCountProbe
 from .audit_package_transfer_profiles import NativeTransferProbe
 
@@ -68,12 +69,17 @@ class CountedCaller(PromotedLayoutProbe):
         # In the enclosing function the preheader executes once per entry, separately from the call site.
         self.put(blocks[0] + 0x98, "Q", ENTRIES)
         self.put(self.functions[0] + 0x1A8, "Q", ENTRIES)
+        for owner in self.functions:
+            for block in self.vector(owner + 0x3E0):
+                self.put(block + 0x90, "2I", *self.initial_alignment)
+                if owner != self.functions[0]:
+                    self.put(block + 0xBC, "I2B", *self.headers[0])
         return result, blocks, symbols, helpers
 
 
-def decode_loop(decoder, call):
+def decode_loop(decoder, call, loop_code=b""):
     # jmp head; head: call through operand; sub r8,1; jne head; ret
-    suffix = bytes.fromhex("4983e801")
+    suffix = loop_code + bytes.fromhex("4983e801")
     delta = -(len(call) + len(suffix) + 2)
     program = b"\xeb\x00" + call + suffix + bytes((0x75, delta & 255, 0xc3))
     decoder.load(program)
@@ -83,13 +89,14 @@ def decode_loop(decoder, call):
         assert status == 0 and row.size
         instructions.append(row)
         offset += row.size
-    preheader, site, decrement, backedge, exit_block = instructions
+    preheader, site, *body, backedge, exit_block = instructions
     assert preheader.target == site.address == backedge.target and exit_block.address == backedge.address + backedge.size
-    return program, (preheader, site, decrement, backedge, exit_block)
+    return program, (preheader, site, *body, backedge, exit_block)
 
 
 def profile_site(image, decoded, registers, backedges, extra_sample):
-    preheader, site, _, latch, _ = decoded
+    preheader, site = decoded[:2]
+    latch = decoded[-2]
     visits = ENTRIES + backedges
     first = visits * 3 // 5
     raw = (first, visits - first + extra_sample, 0)
@@ -116,7 +123,7 @@ def profile_site(image, decoded, registers, backedges, extra_sample):
 
 
 def embed_loop(native, rewritten, decoder_rows, outer_labels, flow, opcodes, registers, to_symbol):
-    entry, _, _, _, exit_row = decoder_rows
+    entry, exit_row = decoder_rows[0], decoder_rows[-1]
     n = len(native)
     exit_id = n + 1
     # Preserve native group order after adding the decoded preheader and exit.
@@ -138,12 +145,12 @@ def embed_loop(native, rewritten, decoder_rows, outer_labels, flow, opcodes, reg
     return extended, code, plan
 
 
-def replay(image, form, backedges, extra_sample, relative):
+def replay(image, form, backedges, extra_sample, relative, *, loop_code=b"", after_admission=None):
     decoder = NativeX86Decoder(image)
     names = decode_aliases(image)[0]
     regs = {name: i for i, name in enumerate(names)}
-    program, decoded = decode_loop(decoder, bytes.fromhex(form))
-    _, site, decrement, latch, _ = decoded
+    program, decoded = decode_loop(decoder, bytes.fromhex(form), loop_code)
+    _, site, *body_rows, latch, _exit = decoded
     (opcode, operands), records, selected = profile_site(image, decoded, {s.lower(): i for s, i in regs.items()},
                                                          backedges, extra_sample)
     count = ENTRIES + backedges
@@ -155,12 +162,19 @@ def replay(image, form, backedges, extra_sample, relative):
     compare_blocks(builder, native, targets, operands, (), tail=False, relative=relative, location=site.address)
     head_ref = builder.reserve(0x20)
     builder.put(head_ref, "B7xQQ", 2, 0, native[0][0])
-    sub, jcc = (lift_instruction(row, regs) for row in (decrement, latch))
-    suffix = ((opcodes[sub.opcode], sub.operands),
+    lifted = tuple(lift_instruction(row, regs) for row in body_rows)
+    jcc = lift_instruction(latch, regs)
+    suffix = (*((opcodes[row.opcode], row.operands) for row in lifted),
               (opcodes[jcc.opcode], ((SYMBOL, head_ref), jcc.operands[1])))
     generated = tuple((label, tuple((opcodes[name], tuple((k, v & U64_MAX) for k, v in ops))
                              for name, _, _, ops in instructions)) for label, instructions in native)
     rewriter = RewriteProbe(image)
+    # Use the original constructor's two stores for the source blocks that predate promotion.
+    source_stores = ((0x2C5ECA, 0x2C5ED5), (0x2C5F17, 0x2C5F20))
+    map_ranges(rewriter.machine, image, source_stores, UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
+    rewriter.machine.reg_write(x86.UC_X86_REG_RBX, BLOCK)
+    for start, end in source_stores:
+        rewriter.machine.emu_start(start, end, count=1)
     offset = site.address - FUNCTION_ADDRESS
     first, rest, body = rewriter.rewrite("call", (), suffix, offset, 0, transfer=(opcode, operands), generated=generated)
     rewritten = (first, *rest)
@@ -179,9 +193,12 @@ def replay(image, form, backedges, extra_sample, relative):
         assert cfg.block(flow.continuation) in fixer.get(prev, f"{size}Q")
     outer_labels = tuple(builder.reserve(0x28) for _ in range(2))
     extended, code, plan = embed_loop(native, rewritten, decoded, outer_labels, flow, opcodes, regs, head_ref)
-    # Source entry and exit are live ordinary blocks in this fixture; generated attributes come from the DLL.
-    headers = ((0, 1, 1), *materialized_headers(rewriter), (0, 1, 1))
+    attributes = materialized_headers(rewriter)
+    assert attributes[0] == (0, 1, 1)
+    headers = (attributes[0], *attributes, attributes[0])
     p = CountedCaller(image, headers)
+    p.initial_alignment = rewriter.get(BLOCK + 0x90, "2I")
+    assert p.initial_alignment == (1, 0)
     graph, _, _, symbols = p.run_promoted(builder, extended, code, plan, selected, False)
     order = p.order_caller(symbols)
     owners = {p.get(o - 8, "Q")[0]: o for o in p.functions}
@@ -217,13 +234,17 @@ def replay(image, form, backedges, extra_sample, relative):
         assert gates == expected_gates
     else:
         assert not gates
-    return dict(source_bytes=program.hex(), relative=relative, call=form, entries=ENTRIES, backedges=backedges,
+    record = dict(source_bytes=program.hex(), relative=relative, call=form, entries=ENTRIES, backedges=backedges,
                 extra_target_sample=extra_sample, raw_branch_records=records, selected_counts=[r.count for r in selected],
                 charged_inline_counts=[graph[i][0] for i, (_, rows, _, _) in enumerate(graph)
                                        if any(r.opcode == "MOV32ri" for r in rows)],
                 transferred_continuation_edges=[astuple(e) for e in moved], fallback_block=fallback, fallback_count=graph[fallback][0],
                 ordered_blocks=order, original_loop=forest, instruction_checks=calls, executed_checks=gates,
                 reached_dependency_graph=bool(outcome["reached_graph"]))
+    if after_admission is not None:
+        source_symbols = {sym: TARGETS[row.symbol] for sym, row in zip(symbols[1:], selected, strict=True)}
+        after_admission(p, owners, source_symbols, record)
+    return record
 
 
 def audit(dll):

@@ -49,6 +49,8 @@ def resume_after_split(probe, split):
                  instructions(vm, block), weighted_edges(vm, block)) for block in vm.get(start, f"{size}Q")]
 
     states = {owner: snapshot(split, owner) for owner in split.owners.values()}
+    if probe.heap_base != type(probe).heap_base:
+        copy_data(probe, split, type(probe).heap_base, type(probe).heap_size)
     for base, size in ((probe.heap_base, probe.heap_cursor - probe.heap_base),
                        (split.heap_base, split.heap_size), (EXPRESSIONS, 0x2000)):
         copy_data(probe, split, base, size)
