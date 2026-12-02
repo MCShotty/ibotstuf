@@ -146,18 +146,25 @@ class ExecutionProbe:
         source_symbols = {DESTINATIONS: TARGETS[FIRST_SYMBOL], DESTINATIONS + 0x40: TARGETS[SECOND_SYMBOL]}
         return self.write_blocks(builder, blocks, source_symbols)
 
-    def write_blocks(self, context, blocks, source_symbols):
+    def write_blocks(self, context, blocks, source_symbols, *, fragment_ids=None, alignments=None, function_count=100):
         function = BASES[0] + MODULE_RVA
-        fragments = {function: (0,) * len(blocks)}
+        fragments = {function: (0,) * len(blocks) if fragment_ids is None else fragment_ids}
+        requests = ((1, 0),) * len(blocks) if alignments is None else alignments
+        assert len(fragments[function]) == len(requests) == len(blocks)
         writer = self.writer
         writer.cursor, writer.allocations = HEAP, {}
         writer.put(FRAGMENT_MODE, "I", 1)
-        writer.emit(writer.seed_functions((ProfiledFunction(function, 0, 100, 1.0),)), (), False)
+        writer.emit(writer.seed_functions((ProfiledFunction(function, 0, function_count, 1.0),)), (), False)
         layout, diagnostics = writer.flatten(fragments)
         assert not diagnostics
-        block_labels = {label: key for key, (label, _) in zip(layout, blocks, strict=True)}
+        # Symbol identities follow the function's block vector, including when flattening groups cold fragments.
+        block_labels = {label: (function, i) for i, (label, _) in enumerate(blocks)}
+        assert len(block_labels) == len(blocks)
         bodies, transfers, originals, relative_operands = {}, {}, {}, {}
-        for key, (_, instructions) in zip(layout, blocks, strict=True):
+        limits = {}
+        for key in layout:
+            _, i = key
+            _, instructions = blocks[i]
             body = []
             for opcode, _, raw in instructions:
                 ops = []
@@ -191,9 +198,13 @@ class ExecutionProbe:
                         writer.put(owner, "QB", *context.get(source_owner, "QB"))
                         relative_operands[key, len(body)] = (*ops, (MARKER, 0), (IMMEDIATE, (TAG << 56) | owner))
                 body.append((opcode, code))
-            bodies[key] = 1, tuple(body)
+            boundary, budget = requests[i]
+            bodies[key] = boundary or 1, tuple(body)
+            if budget:
+                limits[key] = budget
         return writer.write_with_fixups(layout, fragments, bodies, transfers, original_targets=originals,
-                                       translated_rva=STATIC_RVA, relative_operands=relative_operands)
+                                       translated_rva=STATIC_RVA, relative_operands=relative_operands,
+                                       optional_alignments=limits)
 
     def verify_at_base(self, base, source, decoded, output, preferred):
         calls = {inst.address: "direct" if bytes(inst.bytes)[0] == 0xE8 else "indirect"

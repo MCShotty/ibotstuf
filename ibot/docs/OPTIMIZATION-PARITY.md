@@ -9966,14 +9966,50 @@ and leaves. These sizes come from Intel's object-file measurements
 before the final writer relaxes branches.
 [Native constructor bytes, block counts and both split measurements](../evidence/intel-1.0.10072.1125/promoted-fallback-split.json)
 
+## Reconstruction 503 · Executing both paths after final output
+
+The original dispatcher selected absolute guard addresses for runtime
+translation and RIP-relative guard addresses for static translation.
+The replay carried checkpoint 502's measured blocks through branch
+repair, late normalization, wait rewriting and alignment. It then
+ran Intel's block writer and used the output driver for each mode.
+The fixture translates the caller and keeps three leaf functions at
+their original addresses. The static PE preserves its source entry
+point. The execution comparison enters the translated caller directly.
+
+In the static PE for the retained split, the writer shortened the
+conditional jump at byte 38 to reach the cold fallback at byte 49.
+After the original six-byte indirect call, a short jump at byte 55
+returns to the shared continuation at byte 23. The complete translated
+caller occupies 57 bytes. The runtime version occupies 63 bytes and
+also uses short jumps in both directions. The splitter's 11-byte cold
+estimate included a long jump during object-file measurement. The
+final cold fragment occupies eight bytes in each output.
+
+Eight static PE images and eight runtime translations covered four
+indirect-call encodings and one or two promoted targets. At two image
+bases, all 96 branch destination checks and all 96 source/translation
+execution pairs matched. Forty-eight calls entered an inlined body and
+48 reached the original indirect call.
+[Dispatcher-selected modes, actual guard fixups, final branch bytes and execution paths](../evidence/intel-1.0.10072.1125/promoted-fallback-image.json)
+
+The same emitted bytes also ran on a Linux x86-64 processor. All 768
+unmodified pairs matched across the measured registers, arithmetic
+flags and stack depth. For a separate path check, the three original
+leaf functions each returned a value 64 higher while the translated
+bytes stayed identical. All 384 selected-target calls returned their
+inlined values. All 384 fallback calls returned the changed values
+from the original leaves.
+[Hardware comparisons on pristine and changed leaves](../evidence/intel-1.0.10072.1125/host-promoted-fallback-image.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
-   application callbacks are established. Checkpoints 499–501 follow
-   inlined waits and a selected alignment through the PE writer. Carry
-   the retained and reverted fallback layouts from checkpoint 502
-   through final placement and execute both target paths. Compare the composed
-   image with a captured original run identified by its hash.
+   application callbacks are established. Checkpoints 499–503 cover
+   inlined waits, selected alignment and both output routes for an
+   acyclic promoted caller. Trace a surviving indirect fallback inside
+   a hot loop through dependency admission. Compare the composed image
+   with a captured original run identified by its hash.
 2. **Trace automatic vectorizer admission.** Checkpoints 497–498 trace
    the generated counter from module construction to the nested count
    decision. Follow the effects on memory for a source loop that
