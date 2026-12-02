@@ -11690,6 +11690,36 @@ fifteen. The independent control over the supplied lane values and
 recipe types verified that the decision follows the defining recipe.
 [Portable classifier](../reference/vector_plan_operands.py) · [Intel replay](../tools/audit_intel_vectorizer_uniformity.py) · [Observed classifications and decisions](../evidence/intel-1.0.10072.1125/vectorizer-uniformity.json) · [LLVM uniformity rule](https://github.com/llvm/llvm-project/blob/llvmorg-19.1.7/llvm/lib/Transforms/Vectorize/VPlan.h#L3808) · [LLVM instruction predicates](https://github.com/llvm/llvm-project/blob/llvmorg-19.1.7/llvm/lib/Transforms/Vectorize/VPlanRecipes.cpp#L682)
 
+## Reconstruction 565 · Emitting and placing a vector broadcast
+
+Intel's VPlan returned the original scalar at fixed width one. For every
+other tested width, its LLVM builder inserted the scalar into lane zero of
+a poison vector, using a 64-bit zero index. It then shuffled from lane
+zero with one zero mask entry per minimum lane. Scalable width one took
+the shuffle path. The mask also remained correct at fixed widths 17 and
+32, beyond the builder's 16-entry inline buffer.
+
+An external function argument with a mapped IR preheader produced
+`broadcast.splatinsert` and `broadcast.splat` immediately before the
+preheader branch. With a pending preheader mapping, the same pair appeared
+before the body return. A value with a defining recipe also used the body.
+The original builder restored its previous insertion point in every case.
+For constant inputs it folded both operations. Reading all the guaranteed
+lanes recovered the original scalar, including floating-point negative
+zero and the tested NaN payloads.
+
+The replay used the original DLL's LLVM context, typed functions,
+arguments, terminators, folders and insertion routines. Across 972
+controls it observed 231 emitted instruction pairs, 660 folded broadcasts
+and 81 scalar identities. All 648 repeat lookups returned the same cached
+value without emitting more instructions. The 5,820 constant-lane reads
+covered five integer widths, float and double. The functions and their
+plan-to-IR block mappings were supplied for this experiment. Checkpoint
+526 identifies a machine block in the corresponding standalone-comparison
+helper. A published helper remains the evidence needed to attribute these
+IR instructions to that particular path.
+[Portable broadcast recipe](../reference/vector_plan_operands.py) · [Original builder and placement replay](../tools/audit_intel_vectorizer_broadcast.py) · [Comparison results](../evidence/intel-1.0.10072.1125/vectorizer-broadcast.json) · [LLVM broadcast builder](https://github.com/llvm/llvm-project/blob/llvmorg-19.1.7/llvm/lib/IR/IRBuilder.cpp#L1199)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -11771,8 +11801,10 @@ recipe types verified that the decision follows the defining recipe.
    standalone scalar comparison imported as an external value, checkpoint
    563 verifies how packed parts, first scalar lanes and the original
    comparison compete at lookup. Checkpoint 564 recovers the uniformity
-   classifier and its effect on broadcast and per-lane assembly. Trace
-   the emitted external broadcast beyond selection of the preheader.
+   classifier and its effect on broadcast and per-lane assembly.
+   Checkpoint 565 follows typed IR broadcasts through preheader placement,
+   constant folding and cache reuse. Verify per-lane packing and the
+   standalone comparison in a published machine helper.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.
