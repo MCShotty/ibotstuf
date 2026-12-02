@@ -35,6 +35,9 @@ PACKED_BODY = ("VMOVDQUYrm", "ADD32ri", "ADD64ri32", "CMP32rr", "JCC_1")
 
 
 class SiblingSelectionProbe(VectorizerDriverReturnProbe):
+    roles = ROLES
+    packed_body = PACKED_BODY
+
     def __init__(self, image):
         super().__init__(image)
         self.machine.hook_add(UC_HOOK_CODE, self.record_candidates, begin=FILTER, end=FILTER)
@@ -42,6 +45,10 @@ class SiblingSelectionProbe(VectorizerDriverReturnProbe):
     def store(self, register, width, displacement, location):
         row = self.encode(Address("R9", displacement=displacement), True, width, location, {})
         return row._replace(operands=(*row.operands[:-1], (REGISTER, self.register_ids[register])))
+
+    def sibling_operations(self):
+        load, = self.uses_of_counter("load_index")
+        return (), (load._replace(location=0x1A0),)
 
     def build(self, mode, signature_exit, load_exit):
         self.load = "VMOVSSrm"
@@ -51,17 +58,17 @@ class SiblingSelectionProbe(VectorizerDriverReturnProbe):
         self.function, blocks, symbol = self.prepare_signature_graph(edges, preds)
         signature = self.signature_blocks(blocks, symbol, "exact", signature_exit, edges)
         counter = (REGISTER, self.register_ids["RAX"])
-        load, = self.uses_of_counter("load_index")
+        setup, operations = self.sibling_operations()
         target, = self.get(blocks[edges[4][0]] + 0x70, "Q")
-        body = (load._replace(location=0x1A0), Row("ADD64ri8", 0x1A8, (counter, counter, (IMMEDIATE, 1))),
+        body = (*operations, Row("ADD64ri8", 0x1A8, (counter, counter, (IMMEDIATE, 1))),
                 self.row("CMP64rr", 0x1AC, "RAX", "R10"),
                 Row("JCC_1", 0x1B0, ((SYMBOL, self.symbolic_reference(target, 0)), (IMMEDIATE, 4 if load_exit else 5))))
-        bridge = (self.store("R11D", 32, 0, 0x180), self.row("XOR64rr", 0x188, "RAX", "RAX", "RAX"))
+        bridge = (self.store("R11D", 32, 0, 0x180), self.row("XOR64rr", 0x188, "RAX", "RAX", "RAX"), *setup)
         exit_rows = [self.store("RAX", 64, 8, 0x1C0)]
         if mode == "live_last_load":
             exit_rows.append(self.store("XMM0", 32, 16, 0x1C4)._replace(opcode="VMOVSSmr"))
         rows = (*signature[:3], bridge, body, (*exit_rows, Row("RET64", 0x1C8)))
-        self.write_profiled_blocks(self.function, blocks, rows, edges, set(ROLES))
+        self.write_profiled_blocks(self.function, blocks, rows, edges, set(self.roles))
         self.blocks, self.owned_order = blocks, tuple(range(len(blocks)))
         if mode == "load_first":
             # Only the owning collection and its IDs change. Keep the separate layout vector and its IDs.
@@ -92,7 +99,7 @@ class SiblingSelectionProbe(VectorizerDriverReturnProbe):
     def record_gate(self, machine, pc, size, data):
         loop = machine.reg_read(x86.UC_X86_REG_RDX)
         member, = self.read_vector(loop + 0x20)
-        self.checks[ROLES[self.blocks.index(member)]].append(GATES[pc])
+        self.checks[self.roles[self.blocks.index(member)]].append(GATES[pc])
 
     def record_lowering(self, machine, pc, size, data):
         loop = machine.reg_read(x86.UC_X86_REG_RDX)
@@ -152,22 +159,22 @@ class SiblingSelectionProbe(VectorizerDriverReturnProbe):
         packed = bool(self.lowered_heads)
         assert packed == (mode == "signature_first") and not self.builder_calls
         if packed:
-            assert self.checks["load"] == list(GATES.values())
+            assert self.checks[self.roles[4]] == list(GATES.values())
             assert self.filter_results == [SURVIVORS] and self.lowered_heads == [4]
             assert self.results == self.invalidations == [1] and len(layout) == 12
             assert self.counts == [("add", (MASK64, ("register", "R10")))]
             assert self.materializations == [(self.register_ids["R10"], False), (self.register_ids["R10"], True)]
             assert layout[:6] == blocks and graph[:3] == original[:3]
-            assert tuple(r.opcode for r in self.read_block_code(layout[-1])) == PACKED_BODY
+            assert tuple(r.opcode for r in self.read_block_code(layout[-1])) == self.packed_body
         else:
             assert self.filter_results == [EMPTY] and self.results == self.invalidations == []
-            assert self.checks.get("load", []) == (list(GATES.values())[:3] if mode == "live_last_load" else [])
+            assert self.checks.get(self.roles[4], []) == (list(GATES.values())[:3] if mode == "live_last_load" else [])
             assert layout == blocks and graph == original
         return dict(mode=mode, signature_taken_exit=signature_exit, load_taken_exit=load_exit,
                     owned_order=self.owned_order, input_layout=list(range(6)), automatically_selected=self.predicted,
                     gates=dict(self.checks), lowered_heads=self.lowered_heads, worker_results=self.results,
                     plan_invalidations=self.invalidations, emitted_blocks=len(layout), generated_helpers=0,
-                    backedge_count=self.counts.copy(), packed_body=PACKED_BODY if packed else (),
+                    backedge_count=self.counts.copy(), packed_body=self.packed_body if packed else (),
                     packed_counter_input="RAX header phi" if packed else None, driver_returned=True)
 
 

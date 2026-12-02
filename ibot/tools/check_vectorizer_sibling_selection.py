@@ -52,7 +52,7 @@ def regions(image, expect_packed):
     return parts
 
 
-def assembly(cases):
+def assembly(cases, inspect_regions=regions):
     lines = [".text"]
     for index, case in enumerate(cases):
         for version in ("source", "returned"):
@@ -62,7 +62,7 @@ def assembly(cases):
                           "mov %rdi, %rcx", f"call .L{name}_entry", "vmovdqu %ymm0, (%r12)", "vzeroupper",
                           "add $40, %rsp", "pop %r12", "pop %rbx", "ret", f".size {name}, .-{name}",
                           ".balign 32", f".L{name}_base:"))
-            for offset, label, code in regions(case[version], version == "returned" and bool(case["lowered_heads"])):
+            for offset, label, code in inspect_regions(case[version], version == "returned" and bool(case["lowered_heads"])):
                 lines.extend((f".org .L{name}_base+{offset}, 0xcc", f".L{name}_{label}:", byte_directive(code)))
     return "\n".join((*lines, '.section .note.GNU-stack,"",@progbits', ""))
 

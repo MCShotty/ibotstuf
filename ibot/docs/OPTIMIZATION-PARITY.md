@@ -6580,7 +6580,7 @@ the pass return values and verifies their ordering and cleanup.
 | `0x1763a4` | NOP removal | On | Opcode classification and erasure before normalization and inlining. [Early CFG and inlining](../evidence/intel-1.0.10072.1125/inline-early-cfg.json) |
 | `0x17641e` | Prefetch removal | Off | Serial scheduling, hint recognition, indexed policy and rewrites. [Prefetch](../evidence/intel-1.0.10072.1125/prefetch.json) |
 | `0x1764b5` | Non-temporal stores | Off | Loop eligibility, cloning, aligned guard and emitted replacements. [Pass](../evidence/intel-1.0.10072.1125/ntstore.json) · [Loop and emission](../evidence/intel-1.0.10072.1125/ntstore-loop.json) |
-| `0x17659a` | Vectorization | Off | A later loop inherited its sibling's signature and executed eight-wide loads with its original counter. A caller with three calls reached serialization after one helper-counter relink. The collector declined the isolated fill loops in checkpoint 483. [Automatic packed execution](../evidence/intel-1.0.10072.1125/host-vectorizer-sibling-selection.json) · [Caller and helper](../evidence/intel-1.0.10072.1125/vectorizer-default-pipeline.json) · [Fill-loop results](../evidence/intel-1.0.10072.1125/host-vectorizer-observable-outputs.json) |
+| `0x17659a` | Vectorization | Off | A later loop inherited its sibling's signature and executed eight-wide loads with its original counter. With a byte, integer or float fill in that position, the packed loop skipped every complete group of eight writes. A caller with three calls reached serialization after one helper-counter relink. [Automatic packed loads](../evidence/intel-1.0.10072.1125/host-vectorizer-sibling-selection.json) · [Automatic fill results](../evidence/intel-1.0.10072.1125/host-vectorizer-sibling-fills.json) · [Caller and helper](../evidence/intel-1.0.10072.1125/vectorizer-default-pipeline.json) |
 | `0x176611` | Early CFG normalization | On | Empty-block forwarding and successor repair before the inliner. [Early CFG](../evidence/intel-1.0.10072.1125/inline-early-cfg.json) |
 | `0x176683` | Compare-exchange peeking | Off | Locked candidate scan, profile and flag gates, worker and encoded paths. [Candidates](../evidence/intel-1.0.10072.1125/peek-cmpxchg-candidates.json) · [Encoding](../evidence/intel-1.0.10072.1125/peek-cmpxchg-encoding.json) |
 | `0x176868` | Indirect call promotion | On | Profile attachment, guard selection, call and jump-table CFG rewriting and fixups. [Call CFG](../evidence/intel-1.0.10072.1125/icp-call-cfg.json) · [Jump-table CFG](../evidence/intel-1.0.10072.1125/icp-jump-cfg.json) |
@@ -10210,6 +10210,35 @@ observations cover 79 positive counts and five input alignments, including
 addresses one byte past a 32-byte boundary.
 [Hardware results and register witnesses](../evidence/intel-1.0.10072.1125/host-vectorizer-sibling-selection.json)
 
+## Reconstruction 511 · Automatically selected fills omit full groups of writes
+
+The isolated fill loops in checkpoint 483 lacked the selection signature.
+Here the original driver selected a fill through the earlier loop in the
+same function. The three fills wrote a constant byte, a 32-bit integer or
+a scalar float to a separate destination. Each variation used both branch
+directions in both loops, with a paired control that reversed collector
+order and preserved source code and layout.
+
+In all twelve signature-first modules the fill passed all four checks.
+The lowering worker returned success and invalidated the plan. The store
+failed the x86 lowering membership check and reached the path with no
+fallback. Intel placed opcode zero in its slot. The encoder produced zero
+bytes for it. The resulting packed loop contained two adds, a compare
+and branches. The scalar loop still contained its store. In all twelve
+fill-first modules the pass returned the original scalar function.
+[Store decisions, original and returned machine code](../evidence/intel-1.0.10072.1125/vectorizer-sibling-fills.json)
+
+Across **9,480 hardware comparisons**, 5,220 destination buffers matched
+their source and 4,260 differed. The differences were confined to the
+automatically lowered fills with more than eight elements. Each complete
+group of eight retained its prior contents, and the scalar remainder was
+written correctly. The rule held for every tested width, value and
+alignment. At nine elements the returned function wrote only the ninth.
+At sixteen it wrote none. At seventeen it wrote only the seventeenth.
+The input, first loop's output, returned count and surrounding bytes
+matched in every case.
+[Full buffers, per-operation totals and examples](../evidence/intel-1.0.10072.1125/host-vectorizer-sibling-fills.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -10227,9 +10256,10 @@ addresses one byte past a 32-byte boundary.
    Checkpoints 508–509 reproduce shared result-register counts across
    calls and verify their lifetime across normal module-driver visits.
    Checkpoint 510 verifies automatic selection, lowering and execution of
-   a call-free sibling with its original counter. Determine which observable
-   memory operations this route preserves, and which generated-helper
-   shapes can publish packed code with their virtual counter intact.
+   a call-free sibling with its original counter. Checkpoint 511 traces
+   three omitted fill stores through the same automatic route. Recover
+   the arithmetic mappings that execute on this route, and determine which
+   generated-helper shapes can publish packed code with their virtual counter intact.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.
