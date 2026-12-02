@@ -1,0 +1,638 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "totals": {
+    "selected": 12,
+    "scalar_returns": 8,
+    "count_controls_admitted": 4
+  },
+  "cases": [
+    {
+      "output": "last_integer",
+      "source_helper_load": "MOV64rm",
+      "taken_exit": false,
+      "automatic_selection": [
+        1280
+      ],
+      "checks": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs"
+      ],
+      "reached_lowering_setup": false,
+      "driver_returned": true,
+      "source_blocks": 4,
+      "original_calls": 3,
+      "original_helper_instructions": 17,
+      "source": {
+        "entry": 256,
+        "caller": "4831c04889cb4989d24c89c7e8ef010000e8ea010000e8e5010000c5fa100483c5fa590c83c5f828d1c4e271b91483c5ea5cd8c4e269a9d9c5e259e2c5da58e3c5da5ee9c57a2cdd44881c074883c0014c39d075b7458919c3",
+        "helper_address": 768,
+        "helper": "4c8b05f90100004c8b05f20100004c8b05eb0100004c8b05e40100004c8b05dd0100004c8b05d60100004c8b05cf0100004c8b05c80100004c8b05c10100004c8b05ba0100004c8b05b30100004c8b05ac0100004c8b05a50100004c8b059e0100004c8b05970100004c8b0590010000c3",
+        "literal_address": 1280,
+        "block_offsets": [
+          0,
+          0,
+          12,
+          85
+        ],
+        "branches": [
+          {
+            "block": 2,
+            "target": 2,
+            "condition": 5,
+            "short": true,
+            "address": 83,
+            "bytes": "75b7"
+          }
+        ],
+        "original_calls": 3,
+        "literal_loads": 16
+      },
+      "returned": {
+        "entry": 1792,
+        "caller": "4831c04889cb4989d24c89c7e86ffbffffe86afbffffe865fbffffc5fa100483c5fa590c83c5f828d1c4e271b91483c5ea5cd8c4e269a9d9c5e259e2c5da58e3c5da5ee9c57a2cdd44881c074883c0014c39d075b7458919c3",
+        "helper_address": 640,
+        "helper": "4c8b0579feffff4c8b0572feffff4c8b056bfeffff4c8b0564feffff4c8b055dfeffff4c8b0556feffff4c8b054ffeffff4c8b0548feffff4c8b0541feffff4c8b053afeffff4c8b0533feffff4c8b052cfeffff4c8b0525feffff4c8b051efeffff4c8b0517feffff4c8b0510feffffc3",
+        "literal_address": 256,
+        "block_offsets": [
+          0,
+          0,
+          12,
+          85
+        ],
+        "branches": [
+          {
+            "block": 2,
+            "target": 2,
+            "condition": 5,
+            "short": true,
+            "address": 83,
+            "bytes": "75b7"
+          }
+        ],
+        "original_calls": 3,
+        "literal_loads": 16
+      },
+      "same_placement_identical": true
+    },
+    {
+      "output": "last_float",
+      "source_helper_load": "MOV64rm",
+      "taken_exit": false,
+      "automatic_selection": [
+        1280
+      ],
+      "checks": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs"
+      ],
+      "reached_lowering_setup": false,
+      "driver_returned": true,
+      "source_blocks": 4,
+      "original_calls": 3,
+      "original_helper_instructions": 17,
+      "source": {
+        "entry": 256,
+        "caller": "4831c04889cb4989d24c89c7e8ef010000e8ea010000e8e5010000c5fa100483c5fa590c83c5f828d1c4e271b91483c5ea5cd8c4e269a9d9c5e259e2c5da58e3c5da5ee9c57a2cdd44881c074883c0014c39d075b7c4c17a1129c3",
+        "helper_address": 768,
+        "helper": "4c8b05f90100004c8b05f20100004c8b05eb0100004c8b05e40100004c8b05dd0100004c8b05d60100004c8b05cf0100004c8b05c80100004c8b05c10100004c8b05ba0100004c8b05b30100004c8b05ac0100004c8b05a50100004c8b059e0100004c8b05970100004c8b0590010000c3",
+        "literal_address": 1280,
+        "block_offsets": [
+          0,
+          0,
+          12,
+          85
+        ],
+        "branches": [
+          {
+            "block": 2,
+            "target": 2,
+            "condition": 5,
+            "short": true,
+            "address": 83,
+            "bytes": "75b7"
+          }
+        ],
+        "original_calls": 3,
+        "literal_loads": 16
+      },
+      "returned": {
+        "entry": 1792,
+        "caller": "4831c04889cb4989d24c89c7e86ffbffffe86afbffffe865fbffffc5fa100483c5fa590c83c5f828d1c4e271b91483c5ea5cd8c4e269a9d9c5e259e2c5da58e3c5da5ee9c57a2cdd44881c074883c0014c39d075b7c4c17a1129c3",
+        "helper_address": 640,
+        "helper": "4c8b0579feffff4c8b0572feffff4c8b056bfeffff4c8b0564feffff4c8b055dfeffff4c8b0556feffff4c8b054ffeffff4c8b0548feffff4c8b0541feffff4c8b053afeffff4c8b0533feffff4c8b052cfeffff4c8b0525feffff4c8b051efeffff4c8b0517feffff4c8b0510feffffc3",
+        "literal_address": 256,
+        "block_offsets": [
+          0,
+          0,
+          12,
+          85
+        ],
+        "branches": [
+          {
+            "block": 2,
+            "target": 2,
+            "condition": 5,
+            "short": true,
+            "address": 83,
+            "bytes": "75b7"
+          }
+        ],
+        "original_calls": 3,
+        "literal_loads": 16
+      },
+      "same_placement_identical": true
+    },
+    {
+      "output": "iteration_count",
+      "source_helper_load": "MOV64rm",
+      "taken_exit": false,
+      "automatic_selection": [
+        1280
+      ],
+      "checks": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "reached_lowering_setup": true,
+      "driver_returned": false,
+      "source_blocks": 4,
+      "original_calls": 3,
+      "original_helper_instructions": 17
+    },
+    {
+      "output": "last_integer",
+      "source_helper_load": "MOV64rm",
+      "taken_exit": true,
+      "automatic_selection": [
+        1280
+      ],
+      "checks": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs"
+      ],
+      "reached_lowering_setup": false,
+      "driver_returned": true,
+      "source_blocks": 4,
+      "original_calls": 3,
+      "original_helper_instructions": 17,
+      "source": {
+        "entry": 256,
+        "caller": "4831c04889cb4989d24c89c7e8ef010000e8ea010000e8e5010000c5fa100483c5fa590c83c5f828d1c4e271b91483c5ea5cd8c4e269a9d9c5e259e2c5da58e3c5da5ee9c57a2cdd44881c074883c0014c39d075b7458919c3",
+        "helper_address": 768,
+        "helper": "4c8b05f90100004c8b05f20100004c8b05eb0100004c8b05e40100004c8b05dd0100004c8b05d60100004c8b05cf0100004c8b05c80100004c8b05c10100004c8b05ba0100004c8b05b30100004c8b05ac0100004c8b05a50100004c8b059e0100004c8b05970100004c8b0590010000c3",
+        "literal_address": 1280,
+        "block_offsets": [
+          0,
+          0,
+          12,
+          85
+        ],
+        "branches": [
+          {
+            "block": 2,
+            "target": 2,
+            "condition": 5,
+            "short": true,
+            "address": 83,
+            "bytes": "75b7"
+          }
+        ],
+        "original_calls": 3,
+        "literal_loads": 16
+      },
+      "returned": {
+        "entry": 1792,
+        "caller": "4831c04889cb4989d24c89c7e86ffbffffe86afbffffe865fbffffc5fa100483c5fa590c83c5f828d1c4e271b91483c5ea5cd8c4e269a9d9c5e259e2c5da58e3c5da5ee9c57a2cdd44881c074883c0014c39d075b7458919c3",
+        "helper_address": 640,
+        "helper": "4c8b0579feffff4c8b0572feffff4c8b056bfeffff4c8b0564feffff4c8b055dfeffff4c8b0556feffff4c8b054ffeffff4c8b0548feffff4c8b0541feffff4c8b053afeffff4c8b0533feffff4c8b052cfeffff4c8b0525feffff4c8b051efeffff4c8b0517feffff4c8b0510feffffc3",
+        "literal_address": 256,
+        "block_offsets": [
+          0,
+          0,
+          12,
+          85
+        ],
+        "branches": [
+          {
+            "block": 2,
+            "target": 2,
+            "condition": 5,
+            "short": true,
+            "address": 83,
+            "bytes": "75b7"
+          }
+        ],
+        "original_calls": 3,
+        "literal_loads": 16
+      },
+      "same_placement_identical": true
+    },
+    {
+      "output": "last_float",
+      "source_helper_load": "MOV64rm",
+      "taken_exit": true,
+      "automatic_selection": [
+        1280
+      ],
+      "checks": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs"
+      ],
+      "reached_lowering_setup": false,
+      "driver_returned": true,
+      "source_blocks": 4,
+      "original_calls": 3,
+      "original_helper_instructions": 17,
+      "source": {
+        "entry": 256,
+        "caller": "4831c04889cb4989d24c89c7e8ef010000e8ea010000e8e5010000c5fa100483c5fa590c83c5f828d1c4e271b91483c5ea5cd8c4e269a9d9c5e259e2c5da58e3c5da5ee9c57a2cdd44881c074883c0014c39d075b7c4c17a1129c3",
+        "helper_address": 768,
+        "helper": "4c8b05f90100004c8b05f20100004c8b05eb0100004c8b05e40100004c8b05dd0100004c8b05d60100004c8b05cf0100004c8b05c80100004c8b05c10100004c8b05ba0100004c8b05b30100004c8b05ac0100004c8b05a50100004c8b059e0100004c8b05970100004c8b0590010000c3",
+        "literal_address": 1280,
+        "block_offsets": [
+          0,
+          0,
+          12,
+          85
+        ],
+        "branches": [
+          {
+            "block": 2,
+            "target": 2,
+            "condition": 5,
+            "short": true,
+            "address": 83,
+            "bytes": "75b7"
+          }
+        ],
+        "original_calls": 3,
+        "literal_loads": 16
+      },
+      "returned": {
+        "entry": 1792,
+        "caller": "4831c04889cb4989d24c89c7e86ffbffffe86afbffffe865fbffffc5fa100483c5fa590c83c5f828d1c4e271b91483c5ea5cd8c4e269a9d9c5e259e2c5da58e3c5da5ee9c57a2cdd44881c074883c0014c39d075b7c4c17a1129c3",
+        "helper_address": 640,
+        "helper": "4c8b0579feffff4c8b0572feffff4c8b056bfeffff4c8b0564feffff4c8b055dfeffff4c8b0556feffff4c8b054ffeffff4c8b0548feffff4c8b0541feffff4c8b053afeffff4c8b0533feffff4c8b052cfeffff4c8b0525feffff4c8b051efeffff4c8b0517feffff4c8b0510feffffc3",
+        "literal_address": 256,
+        "block_offsets": [
+          0,
+          0,
+          12,
+          85
+        ],
+        "branches": [
+          {
+            "block": 2,
+            "target": 2,
+            "condition": 5,
+            "short": true,
+            "address": 83,
+            "bytes": "75b7"
+          }
+        ],
+        "original_calls": 3,
+        "literal_loads": 16
+      },
+      "same_placement_identical": true
+    },
+    {
+      "output": "iteration_count",
+      "source_helper_load": "MOV64rm",
+      "taken_exit": true,
+      "automatic_selection": [
+        1280
+      ],
+      "checks": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "reached_lowering_setup": true,
+      "driver_returned": false,
+      "source_blocks": 4,
+      "original_calls": 3,
+      "original_helper_instructions": 17
+    },
+    {
+      "output": "last_integer",
+      "source_helper_load": "VMOVSSrm",
+      "taken_exit": false,
+      "automatic_selection": [
+        1280
+      ],
+      "checks": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs"
+      ],
+      "reached_lowering_setup": false,
+      "driver_returned": true,
+      "source_blocks": 4,
+      "original_calls": 3,
+      "original_helper_instructions": 17,
+      "source": {
+        "entry": 256,
+        "caller": "4831c04889cb4989d24c89c7e8ef010000e8ea010000e8e5010000c5fa100483c5fa590c83c5f828d1c4e271b91483c5ea5cd8c4e269a9d9c5e259e2c5da58e3c5da5ee9c57a2cdd44881c074883c0014c39d075b7458919c3",
+        "helper_address": 768,
+        "helper": "c5fa1005f8010000c5fa1005f0010000c5fa1005e8010000c5fa1005e0010000c5fa1005d8010000c5fa1005d0010000c5fa1005c8010000c5fa1005c0010000c5fa1005b8010000c5fa1005b0010000c5fa1005a8010000c5fa1005a0010000c5fa100598010000c5fa100590010000c5fa100588010000c5fa100580010000c3",
+        "literal_address": 1280,
+        "block_offsets": [
+          0,
+          0,
+          12,
+          85
+        ],
+        "branches": [
+          {
+            "block": 2,
+            "target": 2,
+            "condition": 5,
+            "short": true,
+            "address": 83,
+            "bytes": "75b7"
+          }
+        ],
+        "original_calls": 3,
+        "literal_loads": 16
+      },
+      "returned": {
+        "entry": 1792,
+        "caller": "4831c04889cb4989d24c89c7e86ffbffffe86afbffffe865fbffffc5fa100483c5fa590c83c5f828d1c4e271b91483c5ea5cd8c4e269a9d9c5e259e2c5da58e3c5da5ee9c57a2cdd44881c074883c0014c39d075b7458919c3",
+        "helper_address": 640,
+        "helper": "c5fa100578feffffc5fa100570feffffc5fa100568feffffc5fa100560feffffc5fa100558feffffc5fa100550feffffc5fa100548feffffc5fa100540feffffc5fa100538feffffc5fa100530feffffc5fa100528feffffc5fa100520feffffc5fa100518feffffc5fa100510feffffc5fa100508feffffc5fa100500feffffc3",
+        "literal_address": 256,
+        "block_offsets": [
+          0,
+          0,
+          12,
+          85
+        ],
+        "branches": [
+          {
+            "block": 2,
+            "target": 2,
+            "condition": 5,
+            "short": true,
+            "address": 83,
+            "bytes": "75b7"
+          }
+        ],
+        "original_calls": 3,
+        "literal_loads": 16
+      },
+      "same_placement_identical": true
+    },
+    {
+      "output": "last_float",
+      "source_helper_load": "VMOVSSrm",
+      "taken_exit": false,
+      "automatic_selection": [
+        1280
+      ],
+      "checks": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs"
+      ],
+      "reached_lowering_setup": false,
+      "driver_returned": true,
+      "source_blocks": 4,
+      "original_calls": 3,
+      "original_helper_instructions": 17,
+      "source": {
+        "entry": 256,
+        "caller": "4831c04889cb4989d24c89c7e8ef010000e8ea010000e8e5010000c5fa100483c5fa590c83c5f828d1c4e271b91483c5ea5cd8c4e269a9d9c5e259e2c5da58e3c5da5ee9c57a2cdd44881c074883c0014c39d075b7c4c17a1129c3",
+        "helper_address": 768,
+        "helper": "c5fa1005f8010000c5fa1005f0010000c5fa1005e8010000c5fa1005e0010000c5fa1005d8010000c5fa1005d0010000c5fa1005c8010000c5fa1005c0010000c5fa1005b8010000c5fa1005b0010000c5fa1005a8010000c5fa1005a0010000c5fa100598010000c5fa100590010000c5fa100588010000c5fa100580010000c3",
+        "literal_address": 1280,
+        "block_offsets": [
+          0,
+          0,
+          12,
+          85
+        ],
+        "branches": [
+          {
+            "block": 2,
+            "target": 2,
+            "condition": 5,
+            "short": true,
+            "address": 83,
+            "bytes": "75b7"
+          }
+        ],
+        "original_calls": 3,
+        "literal_loads": 16
+      },
+      "returned": {
+        "entry": 1792,
+        "caller": "4831c04889cb4989d24c89c7e86ffbffffe86afbffffe865fbffffc5fa100483c5fa590c83c5f828d1c4e271b91483c5ea5cd8c4e269a9d9c5e259e2c5da58e3c5da5ee9c57a2cdd44881c074883c0014c39d075b7c4c17a1129c3",
+        "helper_address": 640,
+        "helper": "c5fa100578feffffc5fa100570feffffc5fa100568feffffc5fa100560feffffc5fa100558feffffc5fa100550feffffc5fa100548feffffc5fa100540feffffc5fa100538feffffc5fa100530feffffc5fa100528feffffc5fa100520feffffc5fa100518feffffc5fa100510feffffc5fa100508feffffc5fa100500feffffc3",
+        "literal_address": 256,
+        "block_offsets": [
+          0,
+          0,
+          12,
+          85
+        ],
+        "branches": [
+          {
+            "block": 2,
+            "target": 2,
+            "condition": 5,
+            "short": true,
+            "address": 83,
+            "bytes": "75b7"
+          }
+        ],
+        "original_calls": 3,
+        "literal_loads": 16
+      },
+      "same_placement_identical": true
+    },
+    {
+      "output": "iteration_count",
+      "source_helper_load": "VMOVSSrm",
+      "taken_exit": false,
+      "automatic_selection": [
+        1280
+      ],
+      "checks": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "reached_lowering_setup": true,
+      "driver_returned": false,
+      "source_blocks": 4,
+      "original_calls": 3,
+      "original_helper_instructions": 17
+    },
+    {
+      "output": "last_integer",
+      "source_helper_load": "VMOVSSrm",
+      "taken_exit": true,
+      "automatic_selection": [
+        1280
+      ],
+      "checks": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs"
+      ],
+      "reached_lowering_setup": false,
+      "driver_returned": true,
+      "source_blocks": 4,
+      "original_calls": 3,
+      "original_helper_instructions": 17,
+      "source": {
+        "entry": 256,
+        "caller": "4831c04889cb4989d24c89c7e8ef010000e8ea010000e8e5010000c5fa100483c5fa590c83c5f828d1c4e271b91483c5ea5cd8c4e269a9d9c5e259e2c5da58e3c5da5ee9c57a2cdd44881c074883c0014c39d075b7458919c3",
+        "helper_address": 768,
+        "helper": "c5fa1005f8010000c5fa1005f0010000c5fa1005e8010000c5fa1005e0010000c5fa1005d8010000c5fa1005d0010000c5fa1005c8010000c5fa1005c0010000c5fa1005b8010000c5fa1005b0010000c5fa1005a8010000c5fa1005a0010000c5fa100598010000c5fa100590010000c5fa100588010000c5fa100580010000c3",
+        "literal_address": 1280,
+        "block_offsets": [
+          0,
+          0,
+          12,
+          85
+        ],
+        "branches": [
+          {
+            "block": 2,
+            "target": 2,
+            "condition": 5,
+            "short": true,
+            "address": 83,
+            "bytes": "75b7"
+          }
+        ],
+        "original_calls": 3,
+        "literal_loads": 16
+      },
+      "returned": {
+        "entry": 1792,
+        "caller": "4831c04889cb4989d24c89c7e86ffbffffe86afbffffe865fbffffc5fa100483c5fa590c83c5f828d1c4e271b91483c5ea5cd8c4e269a9d9c5e259e2c5da58e3c5da5ee9c57a2cdd44881c074883c0014c39d075b7458919c3",
+        "helper_address": 640,
+        "helper": "c5fa100578feffffc5fa100570feffffc5fa100568feffffc5fa100560feffffc5fa100558feffffc5fa100550feffffc5fa100548feffffc5fa100540feffffc5fa100538feffffc5fa100530feffffc5fa100528feffffc5fa100520feffffc5fa100518feffffc5fa100510feffffc5fa100508feffffc5fa100500feffffc3",
+        "literal_address": 256,
+        "block_offsets": [
+          0,
+          0,
+          12,
+          85
+        ],
+        "branches": [
+          {
+            "block": 2,
+            "target": 2,
+            "condition": 5,
+            "short": true,
+            "address": 83,
+            "bytes": "75b7"
+          }
+        ],
+        "original_calls": 3,
+        "literal_loads": 16
+      },
+      "same_placement_identical": true
+    },
+    {
+      "output": "last_float",
+      "source_helper_load": "VMOVSSrm",
+      "taken_exit": true,
+      "automatic_selection": [
+        1280
+      ],
+      "checks": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs"
+      ],
+      "reached_lowering_setup": false,
+      "driver_returned": true,
+      "source_blocks": 4,
+      "original_calls": 3,
+      "original_helper_instructions": 17,
+      "source": {
+        "entry": 256,
+        "caller": "4831c04889cb4989d24c89c7e8ef010000e8ea010000e8e5010000c5fa100483c5fa590c83c5f828d1c4e271b91483c5ea5cd8c4e269a9d9c5e259e2c5da58e3c5da5ee9c57a2cdd44881c074883c0014c39d075b7c4c17a1129c3",
+        "helper_address": 768,
+        "helper": "c5fa1005f8010000c5fa1005f0010000c5fa1005e8010000c5fa1005e0010000c5fa1005d8010000c5fa1005d0010000c5fa1005c8010000c5fa1005c0010000c5fa1005b8010000c5fa1005b0010000c5fa1005a8010000c5fa1005a0010000c5fa100598010000c5fa100590010000c5fa100588010000c5fa100580010000c3",
+        "literal_address": 1280,
+        "block_offsets": [
+          0,
+          0,
+          12,
+          85
+        ],
+        "branches": [
+          {
+            "block": 2,
+            "target": 2,
+            "condition": 5,
+            "short": true,
+            "address": 83,
+            "bytes": "75b7"
+          }
+        ],
+        "original_calls": 3,
+        "literal_loads": 16
+      },
+      "returned": {
+        "entry": 1792,
+        "caller": "4831c04889cb4989d24c89c7e86ffbffffe86afbffffe865fbffffc5fa100483c5fa590c83c5f828d1c4e271b91483c5ea5cd8c4e269a9d9c5e259e2c5da58e3c5da5ee9c57a2cdd44881c074883c0014c39d075b7c4c17a1129c3",
+        "helper_address": 640,
+        "helper": "c5fa100578feffffc5fa100570feffffc5fa100568feffffc5fa100560feffffc5fa100558feffffc5fa100550feffffc5fa100548feffffc5fa100540feffffc5fa100538feffffc5fa100530feffffc5fa100528feffffc5fa100520feffffc5fa100518feffffc5fa100510feffffc5fa100508feffffc5fa100500feffffc3",
+        "literal_address": 256,
+        "block_offsets": [
+          0,
+          0,
+          12,
+          85
+        ],
+        "branches": [
+          {
+            "block": 2,
+            "target": 2,
+            "condition": 5,
+            "short": true,
+            "address": 83,
+            "bytes": "75b7"
+          }
+        ],
+        "original_calls": 3,
+        "literal_loads": 16
+      },
+      "same_placement_identical": true
+    },
+    {
+      "output": "iteration_count",
+      "source_helper_load": "VMOVSSrm",
+      "taken_exit": true,
+      "automatic_selection": [
+        1280
+      ],
+      "checks": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "reached_lowering_setup": true,
+      "driver_returned": false,
+      "source_blocks": 4,
+      "original_calls": 3,
+      "original_helper_instructions": 17
+    }
+  ]
+}

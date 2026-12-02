@@ -10086,6 +10086,37 @@ to packed code. The continuation of an unmodified caller beyond this
 registration has no verified final image in this replay.
 [Worker publications, function registrations and caller graph comparisons](../evidence/intel-1.0.10072.1125/vectorizer-helper-registration.json)
 
+## Reconstruction 507 · An observable exit value keeps a selected loop scalar
+
+Intel's optional vectorizer automatically selected all twelve callers.
+Each loop called one helper three times, computed a floating-point result,
+converted it to an integer and wrote its low byte on every iteration.
+Only the value stored to a separate address on exit varied within each
+group. The same loop either stored its final integer, its final floating-
+point result or its iteration count.
+
+The eight integer and floating-point exits reached the loop-output
+check. Intel rejected the loop there, returned normally and released its
+compiler and module. The caller's four blocks, instruction operands,
+branch counts, and three original calls survived the pass. The four
+iteration-count exits passed all four admission checks and reached the
+start of lowering. Both source branch directions and both helper load
+types followed this rule. The check runs before a packed helper is
+requested, which distinguishes this return from checkpoint 506.
+[Native selection, driver returns, encoded functions and fixups](../evidence/intel-1.0.10072.1125/vectorizer-selected-outputs.json)
+
+We independently assembled the source and returned functions with Intel's
+branch repair, layout, x86 encoder and fixups. At identical placements
+their bytes matched. For hardware execution, the returned functions
+called backward to their helper and read a literal placed below it.
+The source functions used forward references. Across 79 positive trip
+counts and five input alignments, all **3,160 pairs** matched an
+independent scalar FMA calculation. Every output byte, the four-byte exit
+store, their surrounding bytes, the full input and the returned count
+matched, including on the unaligned inputs and across width-eight
+boundaries.
+[Hardware input, output and exit-store comparisons](../evidence/intel-1.0.10072.1125/host-vectorizer-selected-outputs.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -10098,9 +10129,10 @@ registration has no verified final image in this replay.
 2. **Trace automatic vectorizer admission.** Checkpoints 497–498 trace
    the generated counter from module construction to the nested count
    decision. Checkpoint 506 follows both nested outcomes through final
-   helper registration. Verify a selected caller's observable writes on
-   a normal driver return and identify which paths publish executable
-   packed code without changing the generated counter.
+   helper registration. Checkpoint 507 verifies an ordinary scalar
+   return and its memory writes when an exit consumes a loop result.
+   Identify which automatically selected paths publish executable packed
+   code without changing the generated counter.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.

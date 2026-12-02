@@ -22,6 +22,7 @@ LAYOUTS = {
     "forward": (0x1000, 0x2000, 0x4000, 0x6000, 0x8000),
     "backward": (0x6000, 0x8000, 0x2000, 0x4000, 0x1000),
 }
+LITERAL_FIXUPS = {"MOV64rm": 129, "VMOVSSrm": 128, "VBROADCASTSSYrm": 128}
 
 
 def observe(path, image):
@@ -68,7 +69,7 @@ def emit_rows(probe, encoder, decoder, rows, start, targets):
                 operand, = instruction.operands
                 assert instruction.mnemonic == "call" and operand.type == X86_OP_IMM and operand.imm == target
             else:
-                assert row.opcode in ("VMOVSSrm", "VBROADCASTSSYrm") and fixup.kind == 128
+                assert fixup.kind == LITERAL_FIXUPS[row.opcode]
                 memory, = (operand for operand in instruction.operands if operand.type == X86_OP_MEM)
                 assert memory.mem.base == X86_REG_RIP and address + instruction.size + memory.mem.disp == target
             references.append(dict(offset=address - start, target=name, displacement=delta, kind=fixup.kind))
