@@ -1,6 +1,37 @@
-"""Adjust version-one AMD64 unwind offsets using measured instruction boundaries."""
+"""Emit and adjust version-one AMD64 unwind records for translated PE code."""
 
 from collections.abc import Mapping
+import struct
+from typing import NamedTuple
+
+
+class PlainUnwindImage(NamedTuple):
+    payload: bytes
+    word_offsets: tuple[int, ...]
+    metadata_ranges: tuple[tuple[int, int, int, int], ...]
+
+
+def append_plain_unwind(code: bytes, extents: Mapping[int, tuple[int, int]],
+                        headers: Mapping[int, bytes]) -> PlainUnwindImage:
+    """Append single-fragment AMD64 plain unwind records in writer order, keyed by source function."""
+    payload = bytearray(code)
+    payload.extend(bytes(-len(code) % 4))
+    words, ranges = [], []
+    for function, (begin, end) in extents.items():
+        if not 0 <= begin < end <= len(code):
+            raise ValueError("Function extent lies outside the translated code")
+        record = headers.get(function)
+        if record is None:
+            ranges.append((0, 0, 0, 0))
+            continue
+        if len(record) < 4 or record[0] != 1 or len(record) != 4 + 2 * ((record[2] + 1) & ~1):
+            raise ValueError("Expected a complete version-one AMD64 unwind record without a handler")
+        origin = len(payload)
+        payload.extend(struct.pack("<3I", begin, end, origin + 12))
+        payload.extend(record)
+        words.extend((origin, origin + 4, origin + 8))
+        ranges.append((origin, len(payload), origin, origin))
+    return PlainUnwindImage(bytes(payload), tuple(words), tuple(ranges))
 
 
 def remap_prologue_offsets(record: bytes, boundaries: Mapping[int, int]) -> bytes:

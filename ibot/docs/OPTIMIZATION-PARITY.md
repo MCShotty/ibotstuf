@@ -11585,6 +11585,33 @@ out branches, bound call targets and wrote displacements. The source
 and emitted entries agreed in 9,216 paired x86-64 emulations.
 [Portable image writer](../reference/direct_call_image.py) · [Dual-entry comparison](../tools/audit_intel_secondary_call_image.py) · [Entry positions and encoded sections](../evidence/intel-1.0.10072.1125/secondary-call-image.json)
 
+## Reconstruction 561 · Which unwind record owns an inlined instruction
+
+Intel selects the plain AMD64 unwind record by the source address of the
+function it is emitting. After inlining and block placement, the record
+covers that function's final byte range. In one PE, a six-byte helper
+preceded the caller. Two arithmetic instructions copied from another
+helper landed at RVAs `0x30044` and `0x3004f`. Both belonged to the
+caller's published range `[0x30006, 0x30071)`. The separately emitted
+copy of a function kept its own range.
+
+The comparison varied the original exception table independently of
+promotion, inlining, profile counts and the set of emitted functions.
+For eight copied instruction positions, only the callee had a source row.
+Those positions had no translated row. For eight others, only the new
+owner had a source row. Each fell within that owner's translated range.
+Across 64 generated PE images, the reconstruction matched the native
+writer's 112 translated rows, 336 exception references and complete
+relocated section bytes. The original code stayed executable for the
+indirect path. All 8,192 calls through the emitted PE returned the
+expected values and followed the expected transfers in x64 emulation.
+
+The native metadata pass consumed the code writer's live output buffer,
+function index and final extent records. The input to its exception
+registry was a set of plain source records populated from the PE table.
+All source headers in this comparison had zero unwind operations.
+[Portable unwind writer](../reference/windows_unwind.py) · [Native pass and PE comparison](../tools/audit_intel_guarded_module_unwind.py) · [Directory records and instruction positions](../evidence/intel-1.0.10072.1125/guarded-module-unwind.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -11688,8 +11715,10 @@ and emitted entries agreed in 9,216 paired x86-64 emulations.
    alignment and both relative-table relocation types. Checkpoint 535
    verifies the guard, table-address load and eight case slots in the
    same native relocation queue. Checkpoint 536 binds multiple source
-   table symbols after layout. Check PE relocations, branch fixups,
-   and exception and unwind metadata on the composed executable image.
+   table symbols after layout. Checkpoint 561 joins local and original
+   code relocations with plain unwind records on the reordered guarded
+   image. Check stack-changing prologues and language handlers on the
+   composed executable image.
    Verify Windows exception dispatch separately against the recorded
    instruction offsets when a Windows runtime is available.
    Resume the Windows LBR format comparison from the checkpoint 379 input
