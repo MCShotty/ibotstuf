@@ -3,6 +3,16 @@
 from dataclasses import dataclass
 
 
+def vector_memory_opcode(width: int, load: int) -> str | None:
+    """Select the x86 register-memory move from the builder's 32-bit width and byte flag."""
+    width &= 0xFFFFFFFF
+    if width == 256:
+        return "VMOVDQUYrm" if load & 0xFF else "VMOVDQUYmr"
+    if width == 64:
+        return "VMOVQI2PQIrm" if load & 0xFF else "VMOVPDI2DImr"
+    return None
+
+
 @dataclass
 class X86VectorRegisterAllocator:
     next_ordinal: int = 0

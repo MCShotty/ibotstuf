@@ -10709,6 +10709,35 @@ receipt includes both helpers' bytes, input words and individual
 results for four representative values per helper.
 [Original encodings, call-site result counts and hardware outputs](../evidence/intel-1.0.10072.1125/vectorizer-float-execution.json)
 
+## Reconstruction 529 · Caller saves and the first arithmetic after the three generated calls
+
+At each redirected call Intel saved `YMM2` and `YMM3` in two
+32-byte stack slots. It restored them in reverse order. We executed
+the encoded scalar and packed caller instructions through all three
+calls, including their real helper bodies. Distinct bit patterns in
+both saved registers survived every call sequence. All **12,960 stack
+checks** returned to the entry stack depth across the two observation
+points and the two versions.
+
+Immediately after the calls, the low word of `XMM0` differed in
+1,512 of **3,240 caller pairs**. The low word of `XMM1` differed
+in all 3,240. The next three caller instructions loaded from the
+input array, multiplied that value by itself and copied the result.
+Every scalar square and every lane of every packed square matched
+the independent input calculation. The low words agreed in all 3,240
+pairs at that point. This accounts for the fate of the helper's
+different return values in these callers. It also locates precisely
+where the original code overwrote them.
+
+The portable x86 spill-opcode selector matched the original builder on
+50 width and direction combinations. A 256-bit vector uses an unaligned
+packed move, a 64-bit value uses the quadword vector-register move, and
+the other tested widths select no instruction. The builder reads the
+low 32 bits of the width and the low byte of the direction argument.
+The generated caller supplied the 256-bit stores and loads seen on
+hardware.
+[Portable spill opcode selection](../reference/vector_registers.py) · [Caller bytes, register checks and native builder decisions](../evidence/intel-1.0.10072.1125/vectorizer-float-calls.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -10743,7 +10772,9 @@ results for four representative values per helper.
    a floating-point comparison through both arms, final helper publication
    and redirection of the caller's vector-loop calls. Checkpoint 528
    executes complete scalar and packed helpers with arithmetic on one
-   arm. Trace callers that consume an arm's returned value.
+   arm. Checkpoint 529 tracks both returned registers through the
+   three-call sequence and the arithmetic that overwrites them.
+   Trace a caller that reads an arm-dependent result before that overwrite.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.
