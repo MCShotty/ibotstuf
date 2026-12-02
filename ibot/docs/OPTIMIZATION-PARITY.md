@@ -12177,6 +12177,33 @@ machine helper for a preexisting internal integer comparison would require
 evidence of another lowering path.
 [Portable placement decision](../reference/vector_plan_operands.py) · [Original machine and IR builder replay](../tools/audit_intel_vectorizer_compare_placement.py) · [Per-case evidence](../evidence/intel-1.0.10072.1125/vectorizer-compare-placement.json)
 
+## Reconstruction 583 · When reordered exception scopes change handler decisions
+
+The pinned Intel DLL contains an AMD64 C exception handler. Its own PE
+exception directory points directly to that routine in 75 function
+records with 91 scope rows. The replay followed seven of its unconditional
+handlers to the Windows unwind call. A filter from the DLL also returned
+different decisions for two supplied exception codes, selecting its
+recorded landing address for one and continuing the search for the other.
+
+Running that handler on the supplied source scopes and on Intel's output
+revealed an observable consequence of sharing a landing block. All 896
+source/output pairs with separate landing blocks agreed. With shared
+landings, 224 of 896 pairs changed. On one call site the emitted table
+ran a cleanup that the source table skipped. On another it invoked a
+filter that the source table skipped. In 96 pairs the disposition or
+landing changed. In 128 the difference was confined to callbacks. These
+figures describe the four guarded caller fixtures at two load addresses.
+
+The portable scope walker matched the original handler on all 18,089
+invocations. In 768 target unwinds, a destination in another protected
+range with the same action and landing suppressed cleanup. All 1,056
+resumptions after cleanup continued past the completed action. The
+comparison covers the C scope rows of both plain and GS records.
+It observes accepted transfers at the call to `RtlUnwindEx`. Execution of
+the GS wrapper and Windows exception dispatch remain separate checks.
+[Portable scope walker](../reference/seh_dispatch.py) · [Original C handler and writer output replay](../tools/audit_intel_guarded_seh_dispatch.py) · [Source/output decisions and witnesses](../evidence/intel-1.0.10072.1125/guarded-seh-dispatch.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -12316,7 +12343,9 @@ evidence of another lowering path.
    registers at every covered instruction of the composed guarded image
    with Wine. Checkpoint 569 reproduces ordinary and GS scope tables on
    the guarded caller and verifies the returned handler and data pointers.
-   Check the language handler's search and cleanup decisions on those tables.
+   Checkpoint 583 verifies the C handler's search and cleanup decisions,
+   including the effect of shared landing blocks in the supplied source
+   scopes. Check how often these changes occur in the packaged binaries.
    Verify Windows exception dispatch separately against the recorded
    instruction offsets when a Windows runtime is available.
    Resume the Windows LBR format comparison from the checkpoint 379 input
