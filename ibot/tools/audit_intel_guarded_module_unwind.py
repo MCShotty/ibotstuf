@@ -189,16 +189,18 @@ def instruction_owners(vm, selected, native, cs):
     return pcs
 
 
-def guarded_cases(dll, temp):
-    sha, dispatcher = prepare_dispatcher(dll, dispatcher_type=FunctionOrderDispatcher, module_type=FunctionOrderModule)
+def guarded_cases(dll, temp, *, module_type=FunctionOrderModule, cases=None, frame_headers=None, shape="backedge"):
+    sha, dispatcher = prepare_dispatcher(dll, dispatcher_type=FunctionOrderDispatcher, module_type=module_type)
     image = pefile.PE(str(dll), fast_load=True)
     engine, directory, discovery = UnwindExecution(image), StaticExceptionDirectoryProbe(image), FunctionDiscoveryProbe(image)
     vm = dispatcher.module
     encode, describe = encodings(temp)
     cs = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
-    coverage = ((0, 1, 2, 3, 4, 5), (0,), (1, 2, 3), (4, 5))
-    for inline, percentage, vm.root_count, mask, covered in product((False, True), (0, 99), (100, 5000), (3, 7), coverage):
-        vm.shape, vm.nested, vm.swapped, vm.prefix_call = "backedge", True, True, True
+    if cases is None:
+        coverage = ((0, 1, 2, 3, 4, 5), (0,), (1, 2, 3), (4, 5))
+        cases = product((False, True), (0, 99), (100, 5000), (3, 7), coverage)
+    for inline, percentage, vm.root_count, mask, covered in cases:
+        vm.shape, vm.nested, vm.swapped, vm.prefix_call = shape, True, True, True
         settings = dict(DoICP=bool(percentage), DoInline=inline, StaticBT=True, FunctionReorder=True)
         _, _, final = compare_setting(dispatcher, "balanced", percentage, False, settings, True, True, False, False,
                                       with_block_layout=True, describe=describe, verify_schedule=vm.verify_schedule,
@@ -208,6 +210,8 @@ def guarded_cases(dll, temp):
         selected = [f for f in vm.reconstructed.emission.emitted if f in included]
         source, extents, order = assemble_source(vm, temp)
         headers = [bytes((1, 0 if n in (0, 5) else next(cs.disasm(source[a:b], a)).size, 0, 0)) for n, (a, b) in enumerate(extents)]
+        for n, header in (frame_headers or {}).items():
+            headers[n] = header
         _, native, portable, _, _ = emit_module(engine, vm, encode, final, selected, source, extents, indices=vm.placement.indices)
         layout = source_directory(source, extents, covered, headers)
         original, rva, _, _, source_rows = layout

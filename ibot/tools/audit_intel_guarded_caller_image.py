@@ -33,8 +33,8 @@ from .audit_intel_selected_call_rewrites import ADDRESS_TAG, TARGETS
 from .audit_intel_static_image_emission import NT, SECTION_TABLE
 
 
-RAX, RCX, RIP, R10, R11 = 0x33, 0x36, 0x3a, 0x79, 0x7a
-GPRS = {RAX: "%rax", RCX: "%rcx", RIP: "%rip", R10: "%r10", R11: "%r11"}
+RAX, RBX, RCX, RIP, RSP, R10, R11 = 0x33, 0x35, 0x36, 0x3a, 0x3d, 0x79, 0x7a
+GPRS = {RAX: "%rax", RBX: "%rbx", RCX: "%rcx", RIP: "%rip", RSP: "%rsp", R10: "%r10", R11: "%r11"}
 RVA = tuple(MODULE_RVA + 0x300 + i * 0x100 for i in range(4))
 IDENTITY_RVA = MODULE_RVA + 0x680
 SYMBOL_RVAS = dict(zip(TARGETS, RVA[:3], strict=True))
@@ -121,6 +121,13 @@ def gas(row):
 
     if row.opcode in ("RET64", "NOOP"):
         return "ret" if row.opcode == "RET64" else "nop"
+    if row.opcode in ("SUB64ri8", "ADD64ri8"):
+        assert ops[0] == ops[1] and ops[2][0] == IMMEDIATE
+        mnemonic = "subq" if row.opcode == "SUB64ri8" else "addq"
+        return f"{mnemonic} ${ops[2][1]},{GPRS[ops[0][1]]}"
+    if row.opcode in ("PUSH64r", "POP64r"):
+        mnemonic = "pushq" if row.opcode == "PUSH64r" else "popq"
+        return f"{mnemonic} {GPRS[ops[0][1]]}"
     if row.opcode == "CALL64m":
         return "call *" + mem(ops)
     if row.opcode == "CMP64rm":
@@ -151,7 +158,9 @@ def encodings(directory):
         else:
             size = len(encode(row))
         call = row.opcode.startswith("CALL")
-        return InlineInstruction(size, returns=row.opcode == "RET64", calls=call, accesses_stack_pointer=call)
+        push_or_pop = row.opcode in ("PUSH64r", "POP64r")
+        stack = call or push_or_pop or (REGISTER, RSP) in row.operands[:prime_operand_count(row.operands)]
+        return InlineInstruction(size, returns=row.opcode == "RET64", calls=call, push_or_pop=push_or_pop, accesses_stack_pointer=stack)
 
     return encode, describe
 

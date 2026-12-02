@@ -82,20 +82,25 @@ class UnwindProbe:
         return [(i.address, i.mnemonic, depths[i.address]) for i in ins]
 
     def virtual_unwind(self, base, table, pc, depth):
+        registers = tuple(0xC001CAFE00000000 + off for off in PRESERVED)
+        rsp, rip, restored = self.unwind_context(base, table, pc, APP_STACK - depth, registers)
+        assert restored == registers
+        return rsp, rip
+
+    def unwind_context(self, base, table, pc, rsp, saved_registers):
         vm = self.vm
         vm.mem_write(API_STACK, struct.pack("<Q32x4Q", STOP, CONTEXT, HANDLER, FRAME, 0))
         vm.mem_write(CONTEXT, bytes(0x500))
-        self.put(CONTEXT + 0x98, APP_STACK - depth)
+        self.put(CONTEXT + 0x98, rsp)
         self.put(CONTEXT + 0xF8, pc)
-        for offset in PRESERVED:
-            self.put(CONTEXT + offset, 0xC001CAFE00000000 + offset)
+        for offset, value in zip(PRESERVED, saved_registers, strict=True):
+            self.put(CONTEXT + offset, value)
         for reg, value in ((x86.UC_X86_REG_RSP, API_STACK), (x86.UC_X86_REG_RCX, 0), (x86.UC_X86_REG_RDX, base),
                            (x86.UC_X86_REG_R8, pc), (x86.UC_X86_REG_R9, table)):
             vm.reg_write(reg, value)
         vm.emu_start(self.api, STOP, count=10000)
         assert vm.reg_read(x86.UC_X86_REG_RIP) == STOP and vm.reg_read(x86.UC_X86_REG_RAX) == 0
-        assert all(self.word(CONTEXT + off) == 0xC001CAFE00000000 + off for off in PRESERVED)
-        return self.word(CONTEXT + 0x98), self.word(CONTEXT + 0xF8)
+        return self.word(CONTEXT + 0x98), self.word(CONTEXT + 0xF8), tuple(self.word(CONTEXT + off) for off in PRESERVED)
 
 
 def compare(dll, receipt):

@@ -11612,6 +11612,34 @@ registry was a set of plain source records populated from the PE table.
 All source headers in this comparison had zero unwind operations.
 [Portable unwind writer](../reference/windows_unwind.py) · [Native pass and PE comparison](../tools/audit_intel_guarded_module_unwind.py) · [Directory records and instruction positions](../evidence/intel-1.0.10072.1125/guarded-module-unwind.json)
 
+## Reconstruction 562 · Unwinding nested calls through a reordered PE
+
+Wine's AMD64 unwinder recovered the correct caller stack pointer,
+return address and eight nonvolatile integer registers in all 2,896
+distinct machine states. The states came from executing the original
+and translated functions in eight distinct PE files at two load bases.
+In 804 states, `RBX` held a value written by the current function and
+the unwinder restored its caller's value from the stack. Forty states
+occurred inside a third active function.
+
+The source caller and its branching helper each reserved outgoing
+argument space. One pair of prologues allocated 40 and 104 bytes.
+The other saved `RBX` and allocated 32 and 96 bytes. Sixteen combinations
+of profile counts, promotion, inlining and frame shape produced the
+eight files. The generated code and its source retained the same
+prologue instruction boundaries in these cases. The helper had two
+returns and could call another function before restoring its frame.
+
+The replay supplied one loaded image in Wine's module tree.
+`RtlLookupFunctionEntry` found the table in the PE headers and selected
+the record for each executed PC. The checks reached every instruction
+in every published function range, covering 1,096 positions across the
+loads and 4,352 ordinary executions. At range boundaries, 224 of 528
+lookups correctly returned no entry. The reference caller state came
+from the actual call or entry to each function. This exercised Wine 10
+in x64 emulation. Microsoft Windows exception dispatch remains open.
+[Intel PE output](../evidence/intel-1.0.10072.1125/guarded-stack-frames.json) · [Independent lookup and unwind replay](../tools/check_guarded_stack_unwind.py) · [Per-image unwind results](../evidence/intel-1.0.10072.1125/wine-guarded-stack-unwind.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -11717,8 +11745,9 @@ All source headers in this comparison had zero unwind operations.
    same native relocation queue. Checkpoint 536 binds multiple source
    table symbols after layout. Checkpoint 561 joins local and original
    code relocations with plain unwind records on the reordered guarded
-   image. Check stack-changing prologues and language handlers on the
-   composed executable image.
+   image. Checkpoint 562 verifies plain stack allocation and saved
+   registers at every covered instruction of the composed guarded image
+   with Wine. Check language handlers on the composed executable image.
    Verify Windows exception dispatch separately against the recorded
    instruction offsets when a Windows runtime is available.
    Resume the Windows LBR format comparison from the checkpoint 379 input
