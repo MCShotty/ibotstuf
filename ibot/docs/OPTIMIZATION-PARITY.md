@@ -6580,7 +6580,7 @@ the pass return values and verifies their ordering and cleanup.
 | `0x1763a4` | NOP removal | On | Opcode classification and erasure before normalization and inlining. [Early CFG and inlining](../evidence/intel-1.0.10072.1125/inline-early-cfg.json) |
 | `0x17641e` | Prefetch removal | Off | Serial scheduling, hint recognition, indexed policy and rewrites. [Prefetch](../evidence/intel-1.0.10072.1125/prefetch.json) |
 | `0x1764b5` | Non-temporal stores | Off | Loop eligibility, cloning, aligned guard and emitted replacements. [Pass](../evidence/intel-1.0.10072.1125/ntstore.json) · [Loop and emission](../evidence/intel-1.0.10072.1125/ntstore-loop.json) |
-| `0x17659a` | Vectorization | Off | A later loop inherited its sibling's signature and executed eight-wide loads with its original counter. With a byte, integer or float fill in that position, the packed loop skipped every complete group of eight writes. A caller with three calls reached serialization after one helper-counter relink. [Automatic packed loads](../evidence/intel-1.0.10072.1125/host-vectorizer-sibling-selection.json) · [Automatic fill results](../evidence/intel-1.0.10072.1125/host-vectorizer-sibling-fills.json) · [Caller and helper](../evidence/intel-1.0.10072.1125/vectorizer-default-pipeline.json) |
+| `0x17659a` | Vectorization | Off | A later loop inherited its sibling's signature and executed eight-wide loads. Byte, integer and float fills in that position skipped every complete group of eight writes. A generated two-return helper passed the native count check with its original virtual counter. A separate caller reached serialization after one helper-counter relink. [Packed loads](../evidence/intel-1.0.10072.1125/host-vectorizer-sibling-selection.json) · [Fills](../evidence/intel-1.0.10072.1125/host-vectorizer-sibling-fills.json) · [Original helper counter](../evidence/intel-1.0.10072.1125/vectorizer-helper-topology.json) · [Serialized caller](../evidence/intel-1.0.10072.1125/vectorizer-default-pipeline.json) |
 | `0x176611` | Early CFG normalization | On | Empty-block forwarding and successor repair before the inliner. [Early CFG](../evidence/intel-1.0.10072.1125/inline-early-cfg.json) |
 | `0x176683` | Compare-exchange peeking | Off | Locked candidate scan, profile and flag gates, worker and encoded paths. [Candidates](../evidence/intel-1.0.10072.1125/peek-cmpxchg-candidates.json) · [Encoding](../evidence/intel-1.0.10072.1125/peek-cmpxchg-encoding.json) |
 | `0x176868` | Indirect call promotion | On | Profile attachment, guard selection, call and jump-table CFG rewriting and fixups. [Call CFG](../evidence/intel-1.0.10072.1125/icp-call-cfg.json) · [Jump-table CFG](../evidence/intel-1.0.10072.1125/icp-jump-cfg.json) |
@@ -10296,6 +10296,32 @@ stored the scalar answer in every mode. The harness restored the exact
 host MXCSR after each execution.
 [Per-mode results, eight-lane examples and hardware checks](../evidence/intel-1.0.10072.1125/host-vectorizer-sibling-arithmetic.json)
 
+## Reconstruction 514 · A generated helper passes the count check with its original counter
+
+Intel's optional vectorizer selected the original three-call loop in all
+36 decoded-function replays. The callee contained the same sixteen
+literal loads, distributed across two or three linear blocks, two arms
+with a shared return, or two arms with separate returns. In each branched
+shape we varied where the callee set the CPU flags and tested both
+directions of the caller and callee branches.
+
+| Callee shape and flag definitions | Replays | What Intel did |
+| --- | ---: | --- |
+| Two or three blocks in a straight line | 4 | The generated increment read the entry zero. The worker returned with an unknown count. |
+| Either branched shape, compare only before the branch | 8 | The caller stopped at the loop-output check and returned normally. |
+| Two arms share one return, all other flag placements | 12 | The generated increment still read the entry zero. The worker returned with an unknown count. |
+| Two separate returns, branch reads incoming flags | 8 | Intel recognized the counter, but two branches consumed the latch flags. The worker returned with an unknown count. |
+| Two separate returns, compare before the branch and again at each return | 4 | The generated increment read the header's merged counter. Only the latch branch consumed the latch flags. Intel accepted the count. |
+
+In the four accepted cases the original analysis identified register 400
+as the induction variable and derived the number of backedges as the
+64-bit extension of bound register 404 minus one. The count check
+returned one. The source graphs and the generated increment operand
+were observed without a fixture relink or a supplied type. The positive
+observations end immediately after the successful check. Packed-body
+publication for this helper remains open.
+[Source shapes, exact flag consumers, recurrence and native count results](../evidence/intel-1.0.10072.1125/vectorizer-helper-topology.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -10316,8 +10342,9 @@ host MXCSR after each execution.
    a call-free sibling with its original counter. Checkpoint 511 traces
    three omitted fill stores through the same automatic route. Checkpoints
    512–513 reproduce the x86 opcode rules and establish the rounding of a
-   naturally widened conversion. Determine which generated-helper shapes
-   can publish packed code with their virtual counter intact.
+   naturally widened conversion. Checkpoint 514 identifies a generated
+   two-return helper whose original virtual counter passes the nested
+   count check. Trace that shape through the remaining lowering decisions.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.

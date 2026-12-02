@@ -1,0 +1,1482 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "test_generated_helper_count": {
+      "start_rva": 3434586,
+      "end_rva": 3434618,
+      "sha256": "2026a58c59b4bfdea7b76d398092c4248bbed1d55d60ed67b9acb21e2faf0b73",
+      "instructions": 7
+    },
+    "require_one_terminal_flag_user": {
+      "start_rva": 8603206,
+      "end_rva": 8603264,
+      "sha256": "0460a7785bad1851c95953698638eb4c327c7e40db5a7a417b720b534a4d4a72",
+      "instructions": 13
+    },
+    "read_that_user_as_a_branch": {
+      "start_rva": 8603380,
+      "end_rva": 8603413,
+      "sha256": "2aed154fa1e3214f3c9292c873c0b121acbea20e7114ec62e86039b88ee8b22c",
+      "instructions": 7
+    }
+  },
+  "totals": {
+    "worker_declined": 24,
+    "caller_declined": 8,
+    "count_accepted": 4
+  },
+  "cases": [
+    {
+      "shape": "linear_two",
+      "flag_definitions": "incoming",
+      "helper_branch_condition": null,
+      "caller_taken_exit": false,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "used_call_outputs": [
+        0,
+        0,
+        0
+      ],
+      "clone_requests": 1,
+      "nested": {
+        "clone_blocks": 5,
+        "increment_reads": "entry_zero",
+        "header_phi_uses": 0,
+        "unused_counter_phi_inputs": [],
+        "flag_consumers": [
+          [
+            "loop_latch"
+          ]
+        ],
+        "normalized_predicates": [
+          33
+        ],
+        "counter_matches": [
+          false,
+          false
+        ],
+        "recurrence_registers": [],
+        "backedge_count": null,
+        "native_count_accepted": false,
+        "body_writes_at_observation": 0
+      },
+      "outcome": "worker_declined"
+    },
+    {
+      "shape": "linear_two",
+      "flag_definitions": "incoming",
+      "helper_branch_condition": null,
+      "caller_taken_exit": true,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "used_call_outputs": [
+        0,
+        0,
+        0
+      ],
+      "clone_requests": 1,
+      "nested": {
+        "clone_blocks": 5,
+        "increment_reads": "entry_zero",
+        "header_phi_uses": 0,
+        "unused_counter_phi_inputs": [],
+        "flag_consumers": [
+          [
+            "loop_latch"
+          ]
+        ],
+        "normalized_predicates": [
+          33
+        ],
+        "counter_matches": [
+          false,
+          false
+        ],
+        "recurrence_registers": [],
+        "backedge_count": null,
+        "native_count_accepted": false,
+        "body_writes_at_observation": 0
+      },
+      "outcome": "worker_declined"
+    },
+    {
+      "shape": "linear_three",
+      "flag_definitions": "incoming",
+      "helper_branch_condition": null,
+      "caller_taken_exit": false,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "used_call_outputs": [
+        0,
+        0,
+        0
+      ],
+      "clone_requests": 1,
+      "nested": {
+        "clone_blocks": 6,
+        "increment_reads": "entry_zero",
+        "header_phi_uses": 0,
+        "unused_counter_phi_inputs": [],
+        "flag_consumers": [
+          [
+            "loop_latch"
+          ]
+        ],
+        "normalized_predicates": [
+          33
+        ],
+        "counter_matches": [
+          false,
+          false
+        ],
+        "recurrence_registers": [],
+        "backedge_count": null,
+        "native_count_accepted": false,
+        "body_writes_at_observation": 0
+      },
+      "outcome": "worker_declined"
+    },
+    {
+      "shape": "linear_three",
+      "flag_definitions": "incoming",
+      "helper_branch_condition": null,
+      "caller_taken_exit": true,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "used_call_outputs": [
+        0,
+        0,
+        0
+      ],
+      "clone_requests": 1,
+      "nested": {
+        "clone_blocks": 6,
+        "increment_reads": "entry_zero",
+        "header_phi_uses": 0,
+        "unused_counter_phi_inputs": [],
+        "flag_consumers": [
+          [
+            "loop_latch"
+          ]
+        ],
+        "normalized_predicates": [
+          33
+        ],
+        "counter_matches": [
+          false,
+          false
+        ],
+        "recurrence_registers": [],
+        "backedge_count": null,
+        "native_count_accepted": false,
+        "body_writes_at_observation": 0
+      },
+      "outcome": "worker_declined"
+    },
+    {
+      "shape": "diamond",
+      "flag_definitions": "incoming",
+      "helper_branch_condition": 4,
+      "caller_taken_exit": false,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "used_call_outputs": [
+        0,
+        0,
+        0
+      ],
+      "clone_requests": 1,
+      "nested": {
+        "clone_blocks": 7,
+        "increment_reads": "entry_zero",
+        "header_phi_uses": 1,
+        "unused_counter_phi_inputs": [
+          [
+            "entry_zero",
+            "header_phi"
+          ]
+        ],
+        "flag_consumers": [
+          [
+            "helper_branch",
+            "loop_latch"
+          ]
+        ],
+        "normalized_predicates": [],
+        "counter_matches": [
+          false,
+          false
+        ],
+        "recurrence_registers": [],
+        "backedge_count": null,
+        "native_count_accepted": false,
+        "body_writes_at_observation": 0
+      },
+      "outcome": "worker_declined"
+    },
+    {
+      "shape": "diamond",
+      "flag_definitions": "incoming",
+      "helper_branch_condition": 4,
+      "caller_taken_exit": true,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "used_call_outputs": [
+        0,
+        0,
+        0
+      ],
+      "clone_requests": 1,
+      "nested": {
+        "clone_blocks": 7,
+        "increment_reads": "entry_zero",
+        "header_phi_uses": 1,
+        "unused_counter_phi_inputs": [
+          [
+            "entry_zero",
+            "header_phi"
+          ]
+        ],
+        "flag_consumers": [
+          [
+            "helper_branch",
+            "loop_latch"
+          ]
+        ],
+        "normalized_predicates": [],
+        "counter_matches": [
+          false,
+          false
+        ],
+        "recurrence_registers": [],
+        "backedge_count": null,
+        "native_count_accepted": false,
+        "body_writes_at_observation": 0
+      },
+      "outcome": "worker_declined"
+    },
+    {
+      "shape": "diamond",
+      "flag_definitions": "incoming",
+      "helper_branch_condition": 5,
+      "caller_taken_exit": false,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "used_call_outputs": [
+        0,
+        0,
+        0
+      ],
+      "clone_requests": 1,
+      "nested": {
+        "clone_blocks": 7,
+        "increment_reads": "entry_zero",
+        "header_phi_uses": 1,
+        "unused_counter_phi_inputs": [
+          [
+            "header_phi",
+            "entry_zero"
+          ]
+        ],
+        "flag_consumers": [
+          [
+            "helper_branch",
+            "loop_latch"
+          ]
+        ],
+        "normalized_predicates": [],
+        "counter_matches": [
+          false,
+          false
+        ],
+        "recurrence_registers": [],
+        "backedge_count": null,
+        "native_count_accepted": false,
+        "body_writes_at_observation": 0
+      },
+      "outcome": "worker_declined"
+    },
+    {
+      "shape": "diamond",
+      "flag_definitions": "incoming",
+      "helper_branch_condition": 5,
+      "caller_taken_exit": true,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "used_call_outputs": [
+        0,
+        0,
+        0
+      ],
+      "clone_requests": 1,
+      "nested": {
+        "clone_blocks": 7,
+        "increment_reads": "entry_zero",
+        "header_phi_uses": 1,
+        "unused_counter_phi_inputs": [
+          [
+            "header_phi",
+            "entry_zero"
+          ]
+        ],
+        "flag_consumers": [
+          [
+            "helper_branch",
+            "loop_latch"
+          ]
+        ],
+        "normalized_predicates": [],
+        "counter_matches": [
+          false,
+          false
+        ],
+        "recurrence_registers": [],
+        "backedge_count": null,
+        "native_count_accepted": false,
+        "body_writes_at_observation": 0
+      },
+      "outcome": "worker_declined"
+    },
+    {
+      "shape": "diamond",
+      "flag_definitions": "branch",
+      "helper_branch_condition": 4,
+      "caller_taken_exit": false,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs"
+      ],
+      "used_call_outputs": [],
+      "clone_requests": 0,
+      "nested": null,
+      "outcome": "caller_declined"
+    },
+    {
+      "shape": "diamond",
+      "flag_definitions": "branch",
+      "helper_branch_condition": 4,
+      "caller_taken_exit": true,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs"
+      ],
+      "used_call_outputs": [],
+      "clone_requests": 0,
+      "nested": null,
+      "outcome": "caller_declined"
+    },
+    {
+      "shape": "diamond",
+      "flag_definitions": "branch",
+      "helper_branch_condition": 5,
+      "caller_taken_exit": false,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs"
+      ],
+      "used_call_outputs": [],
+      "clone_requests": 0,
+      "nested": null,
+      "outcome": "caller_declined"
+    },
+    {
+      "shape": "diamond",
+      "flag_definitions": "branch",
+      "helper_branch_condition": 5,
+      "caller_taken_exit": true,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs"
+      ],
+      "used_call_outputs": [],
+      "clone_requests": 0,
+      "nested": null,
+      "outcome": "caller_declined"
+    },
+    {
+      "shape": "diamond",
+      "flag_definitions": "returns",
+      "helper_branch_condition": 4,
+      "caller_taken_exit": false,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "used_call_outputs": [
+        0,
+        0,
+        0
+      ],
+      "clone_requests": 1,
+      "nested": {
+        "clone_blocks": 7,
+        "increment_reads": "entry_zero",
+        "header_phi_uses": 1,
+        "unused_counter_phi_inputs": [
+          [
+            "entry_zero",
+            "header_phi"
+          ]
+        ],
+        "flag_consumers": [
+          [
+            "helper_branch",
+            "loop_latch"
+          ]
+        ],
+        "normalized_predicates": [],
+        "counter_matches": [
+          false,
+          false
+        ],
+        "recurrence_registers": [],
+        "backedge_count": null,
+        "native_count_accepted": false,
+        "body_writes_at_observation": 0
+      },
+      "outcome": "worker_declined"
+    },
+    {
+      "shape": "diamond",
+      "flag_definitions": "returns",
+      "helper_branch_condition": 4,
+      "caller_taken_exit": true,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "used_call_outputs": [
+        0,
+        0,
+        0
+      ],
+      "clone_requests": 1,
+      "nested": {
+        "clone_blocks": 7,
+        "increment_reads": "entry_zero",
+        "header_phi_uses": 1,
+        "unused_counter_phi_inputs": [
+          [
+            "entry_zero",
+            "header_phi"
+          ]
+        ],
+        "flag_consumers": [
+          [
+            "helper_branch",
+            "loop_latch"
+          ]
+        ],
+        "normalized_predicates": [],
+        "counter_matches": [
+          false,
+          false
+        ],
+        "recurrence_registers": [],
+        "backedge_count": null,
+        "native_count_accepted": false,
+        "body_writes_at_observation": 0
+      },
+      "outcome": "worker_declined"
+    },
+    {
+      "shape": "diamond",
+      "flag_definitions": "returns",
+      "helper_branch_condition": 5,
+      "caller_taken_exit": false,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "used_call_outputs": [
+        0,
+        0,
+        0
+      ],
+      "clone_requests": 1,
+      "nested": {
+        "clone_blocks": 7,
+        "increment_reads": "entry_zero",
+        "header_phi_uses": 1,
+        "unused_counter_phi_inputs": [
+          [
+            "header_phi",
+            "entry_zero"
+          ]
+        ],
+        "flag_consumers": [
+          [
+            "helper_branch",
+            "loop_latch"
+          ]
+        ],
+        "normalized_predicates": [],
+        "counter_matches": [
+          false,
+          false
+        ],
+        "recurrence_registers": [],
+        "backedge_count": null,
+        "native_count_accepted": false,
+        "body_writes_at_observation": 0
+      },
+      "outcome": "worker_declined"
+    },
+    {
+      "shape": "diamond",
+      "flag_definitions": "returns",
+      "helper_branch_condition": 5,
+      "caller_taken_exit": true,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "used_call_outputs": [
+        0,
+        0,
+        0
+      ],
+      "clone_requests": 1,
+      "nested": {
+        "clone_blocks": 7,
+        "increment_reads": "entry_zero",
+        "header_phi_uses": 1,
+        "unused_counter_phi_inputs": [
+          [
+            "header_phi",
+            "entry_zero"
+          ]
+        ],
+        "flag_consumers": [
+          [
+            "helper_branch",
+            "loop_latch"
+          ]
+        ],
+        "normalized_predicates": [],
+        "counter_matches": [
+          false,
+          false
+        ],
+        "recurrence_registers": [],
+        "backedge_count": null,
+        "native_count_accepted": false,
+        "body_writes_at_observation": 0
+      },
+      "outcome": "worker_declined"
+    },
+    {
+      "shape": "diamond",
+      "flag_definitions": "branch_and_returns",
+      "helper_branch_condition": 4,
+      "caller_taken_exit": false,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "used_call_outputs": [
+        0,
+        0,
+        0
+      ],
+      "clone_requests": 1,
+      "nested": {
+        "clone_blocks": 7,
+        "increment_reads": "entry_zero",
+        "header_phi_uses": 1,
+        "unused_counter_phi_inputs": [
+          [
+            "entry_zero",
+            "header_phi"
+          ]
+        ],
+        "flag_consumers": [
+          [
+            "loop_latch"
+          ]
+        ],
+        "normalized_predicates": [
+          33
+        ],
+        "counter_matches": [
+          false,
+          false
+        ],
+        "recurrence_registers": [],
+        "backedge_count": null,
+        "native_count_accepted": false,
+        "body_writes_at_observation": 0
+      },
+      "outcome": "worker_declined"
+    },
+    {
+      "shape": "diamond",
+      "flag_definitions": "branch_and_returns",
+      "helper_branch_condition": 4,
+      "caller_taken_exit": true,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "used_call_outputs": [
+        0,
+        0,
+        0
+      ],
+      "clone_requests": 1,
+      "nested": {
+        "clone_blocks": 7,
+        "increment_reads": "entry_zero",
+        "header_phi_uses": 1,
+        "unused_counter_phi_inputs": [
+          [
+            "entry_zero",
+            "header_phi"
+          ]
+        ],
+        "flag_consumers": [
+          [
+            "loop_latch"
+          ]
+        ],
+        "normalized_predicates": [
+          33
+        ],
+        "counter_matches": [
+          false,
+          false
+        ],
+        "recurrence_registers": [],
+        "backedge_count": null,
+        "native_count_accepted": false,
+        "body_writes_at_observation": 0
+      },
+      "outcome": "worker_declined"
+    },
+    {
+      "shape": "diamond",
+      "flag_definitions": "branch_and_returns",
+      "helper_branch_condition": 5,
+      "caller_taken_exit": false,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "used_call_outputs": [
+        0,
+        0,
+        0
+      ],
+      "clone_requests": 1,
+      "nested": {
+        "clone_blocks": 7,
+        "increment_reads": "entry_zero",
+        "header_phi_uses": 1,
+        "unused_counter_phi_inputs": [
+          [
+            "header_phi",
+            "entry_zero"
+          ]
+        ],
+        "flag_consumers": [
+          [
+            "loop_latch"
+          ]
+        ],
+        "normalized_predicates": [
+          33
+        ],
+        "counter_matches": [
+          false,
+          false
+        ],
+        "recurrence_registers": [],
+        "backedge_count": null,
+        "native_count_accepted": false,
+        "body_writes_at_observation": 0
+      },
+      "outcome": "worker_declined"
+    },
+    {
+      "shape": "diamond",
+      "flag_definitions": "branch_and_returns",
+      "helper_branch_condition": 5,
+      "caller_taken_exit": true,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "used_call_outputs": [
+        0,
+        0,
+        0
+      ],
+      "clone_requests": 1,
+      "nested": {
+        "clone_blocks": 7,
+        "increment_reads": "entry_zero",
+        "header_phi_uses": 1,
+        "unused_counter_phi_inputs": [
+          [
+            "header_phi",
+            "entry_zero"
+          ]
+        ],
+        "flag_consumers": [
+          [
+            "loop_latch"
+          ]
+        ],
+        "normalized_predicates": [
+          33
+        ],
+        "counter_matches": [
+          false,
+          false
+        ],
+        "recurrence_registers": [],
+        "backedge_count": null,
+        "native_count_accepted": false,
+        "body_writes_at_observation": 0
+      },
+      "outcome": "worker_declined"
+    },
+    {
+      "shape": "separate_returns",
+      "flag_definitions": "incoming",
+      "helper_branch_condition": 4,
+      "caller_taken_exit": false,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "used_call_outputs": [
+        0,
+        0,
+        0
+      ],
+      "clone_requests": 1,
+      "nested": {
+        "clone_blocks": 6,
+        "increment_reads": "header_phi",
+        "header_phi_uses": 2,
+        "unused_counter_phi_inputs": [
+          [
+            "entry_zero",
+            "header_phi"
+          ]
+        ],
+        "flag_consumers": [
+          [
+            "helper_branch",
+            "loop_latch"
+          ]
+        ],
+        "normalized_predicates": [],
+        "counter_matches": [
+          true
+        ],
+        "recurrence_registers": [
+          400
+        ],
+        "backedge_count": null,
+        "native_count_accepted": false,
+        "body_writes_at_observation": 0
+      },
+      "outcome": "worker_declined"
+    },
+    {
+      "shape": "separate_returns",
+      "flag_definitions": "incoming",
+      "helper_branch_condition": 4,
+      "caller_taken_exit": true,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "used_call_outputs": [
+        0,
+        0,
+        0
+      ],
+      "clone_requests": 1,
+      "nested": {
+        "clone_blocks": 6,
+        "increment_reads": "header_phi",
+        "header_phi_uses": 2,
+        "unused_counter_phi_inputs": [
+          [
+            "entry_zero",
+            "header_phi"
+          ]
+        ],
+        "flag_consumers": [
+          [
+            "helper_branch",
+            "loop_latch"
+          ]
+        ],
+        "normalized_predicates": [],
+        "counter_matches": [
+          true
+        ],
+        "recurrence_registers": [
+          400
+        ],
+        "backedge_count": null,
+        "native_count_accepted": false,
+        "body_writes_at_observation": 0
+      },
+      "outcome": "worker_declined"
+    },
+    {
+      "shape": "separate_returns",
+      "flag_definitions": "incoming",
+      "helper_branch_condition": 5,
+      "caller_taken_exit": false,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "used_call_outputs": [
+        0,
+        0,
+        0
+      ],
+      "clone_requests": 1,
+      "nested": {
+        "clone_blocks": 6,
+        "increment_reads": "header_phi",
+        "header_phi_uses": 2,
+        "unused_counter_phi_inputs": [
+          [
+            "header_phi",
+            "entry_zero"
+          ]
+        ],
+        "flag_consumers": [
+          [
+            "helper_branch",
+            "loop_latch"
+          ]
+        ],
+        "normalized_predicates": [],
+        "counter_matches": [
+          true
+        ],
+        "recurrence_registers": [
+          400
+        ],
+        "backedge_count": null,
+        "native_count_accepted": false,
+        "body_writes_at_observation": 0
+      },
+      "outcome": "worker_declined"
+    },
+    {
+      "shape": "separate_returns",
+      "flag_definitions": "incoming",
+      "helper_branch_condition": 5,
+      "caller_taken_exit": true,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "used_call_outputs": [
+        0,
+        0,
+        0
+      ],
+      "clone_requests": 1,
+      "nested": {
+        "clone_blocks": 6,
+        "increment_reads": "header_phi",
+        "header_phi_uses": 2,
+        "unused_counter_phi_inputs": [
+          [
+            "header_phi",
+            "entry_zero"
+          ]
+        ],
+        "flag_consumers": [
+          [
+            "helper_branch",
+            "loop_latch"
+          ]
+        ],
+        "normalized_predicates": [],
+        "counter_matches": [
+          true
+        ],
+        "recurrence_registers": [
+          400
+        ],
+        "backedge_count": null,
+        "native_count_accepted": false,
+        "body_writes_at_observation": 0
+      },
+      "outcome": "worker_declined"
+    },
+    {
+      "shape": "separate_returns",
+      "flag_definitions": "branch",
+      "helper_branch_condition": 4,
+      "caller_taken_exit": false,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs"
+      ],
+      "used_call_outputs": [],
+      "clone_requests": 0,
+      "nested": null,
+      "outcome": "caller_declined"
+    },
+    {
+      "shape": "separate_returns",
+      "flag_definitions": "branch",
+      "helper_branch_condition": 4,
+      "caller_taken_exit": true,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs"
+      ],
+      "used_call_outputs": [],
+      "clone_requests": 0,
+      "nested": null,
+      "outcome": "caller_declined"
+    },
+    {
+      "shape": "separate_returns",
+      "flag_definitions": "branch",
+      "helper_branch_condition": 5,
+      "caller_taken_exit": false,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs"
+      ],
+      "used_call_outputs": [],
+      "clone_requests": 0,
+      "nested": null,
+      "outcome": "caller_declined"
+    },
+    {
+      "shape": "separate_returns",
+      "flag_definitions": "branch",
+      "helper_branch_condition": 5,
+      "caller_taken_exit": true,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs"
+      ],
+      "used_call_outputs": [],
+      "clone_requests": 0,
+      "nested": null,
+      "outcome": "caller_declined"
+    },
+    {
+      "shape": "separate_returns",
+      "flag_definitions": "returns",
+      "helper_branch_condition": 4,
+      "caller_taken_exit": false,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "used_call_outputs": [
+        0,
+        0,
+        0
+      ],
+      "clone_requests": 1,
+      "nested": {
+        "clone_blocks": 6,
+        "increment_reads": "header_phi",
+        "header_phi_uses": 2,
+        "unused_counter_phi_inputs": [
+          [
+            "entry_zero",
+            "header_phi"
+          ]
+        ],
+        "flag_consumers": [
+          [
+            "helper_branch",
+            "loop_latch"
+          ]
+        ],
+        "normalized_predicates": [],
+        "counter_matches": [
+          true
+        ],
+        "recurrence_registers": [
+          400
+        ],
+        "backedge_count": null,
+        "native_count_accepted": false,
+        "body_writes_at_observation": 0
+      },
+      "outcome": "worker_declined"
+    },
+    {
+      "shape": "separate_returns",
+      "flag_definitions": "returns",
+      "helper_branch_condition": 4,
+      "caller_taken_exit": true,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "used_call_outputs": [
+        0,
+        0,
+        0
+      ],
+      "clone_requests": 1,
+      "nested": {
+        "clone_blocks": 6,
+        "increment_reads": "header_phi",
+        "header_phi_uses": 2,
+        "unused_counter_phi_inputs": [
+          [
+            "entry_zero",
+            "header_phi"
+          ]
+        ],
+        "flag_consumers": [
+          [
+            "helper_branch",
+            "loop_latch"
+          ]
+        ],
+        "normalized_predicates": [],
+        "counter_matches": [
+          true
+        ],
+        "recurrence_registers": [
+          400
+        ],
+        "backedge_count": null,
+        "native_count_accepted": false,
+        "body_writes_at_observation": 0
+      },
+      "outcome": "worker_declined"
+    },
+    {
+      "shape": "separate_returns",
+      "flag_definitions": "returns",
+      "helper_branch_condition": 5,
+      "caller_taken_exit": false,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "used_call_outputs": [
+        0,
+        0,
+        0
+      ],
+      "clone_requests": 1,
+      "nested": {
+        "clone_blocks": 6,
+        "increment_reads": "header_phi",
+        "header_phi_uses": 2,
+        "unused_counter_phi_inputs": [
+          [
+            "header_phi",
+            "entry_zero"
+          ]
+        ],
+        "flag_consumers": [
+          [
+            "helper_branch",
+            "loop_latch"
+          ]
+        ],
+        "normalized_predicates": [],
+        "counter_matches": [
+          true
+        ],
+        "recurrence_registers": [
+          400
+        ],
+        "backedge_count": null,
+        "native_count_accepted": false,
+        "body_writes_at_observation": 0
+      },
+      "outcome": "worker_declined"
+    },
+    {
+      "shape": "separate_returns",
+      "flag_definitions": "returns",
+      "helper_branch_condition": 5,
+      "caller_taken_exit": true,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "used_call_outputs": [
+        0,
+        0,
+        0
+      ],
+      "clone_requests": 1,
+      "nested": {
+        "clone_blocks": 6,
+        "increment_reads": "header_phi",
+        "header_phi_uses": 2,
+        "unused_counter_phi_inputs": [
+          [
+            "header_phi",
+            "entry_zero"
+          ]
+        ],
+        "flag_consumers": [
+          [
+            "helper_branch",
+            "loop_latch"
+          ]
+        ],
+        "normalized_predicates": [],
+        "counter_matches": [
+          true
+        ],
+        "recurrence_registers": [
+          400
+        ],
+        "backedge_count": null,
+        "native_count_accepted": false,
+        "body_writes_at_observation": 0
+      },
+      "outcome": "worker_declined"
+    },
+    {
+      "shape": "separate_returns",
+      "flag_definitions": "branch_and_returns",
+      "helper_branch_condition": 4,
+      "caller_taken_exit": false,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "used_call_outputs": [
+        0,
+        0,
+        0
+      ],
+      "clone_requests": 1,
+      "nested": {
+        "clone_blocks": 6,
+        "increment_reads": "header_phi",
+        "header_phi_uses": 2,
+        "unused_counter_phi_inputs": [
+          [
+            "entry_zero",
+            "header_phi"
+          ]
+        ],
+        "flag_consumers": [
+          [
+            "loop_latch"
+          ]
+        ],
+        "normalized_predicates": [
+          33
+        ],
+        "counter_matches": [
+          true
+        ],
+        "recurrence_registers": [
+          400
+        ],
+        "backedge_count": [
+          "add",
+          [
+            [
+              "integer",
+              64,
+              18446744073709551615
+            ],
+            [
+              "extend",
+              64,
+              [
+                "register",
+                404
+              ]
+            ]
+          ]
+        ],
+        "native_count_accepted": true,
+        "body_writes_at_observation": 0
+      },
+      "outcome": "count_accepted"
+    },
+    {
+      "shape": "separate_returns",
+      "flag_definitions": "branch_and_returns",
+      "helper_branch_condition": 4,
+      "caller_taken_exit": true,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "used_call_outputs": [
+        0,
+        0,
+        0
+      ],
+      "clone_requests": 1,
+      "nested": {
+        "clone_blocks": 6,
+        "increment_reads": "header_phi",
+        "header_phi_uses": 2,
+        "unused_counter_phi_inputs": [
+          [
+            "entry_zero",
+            "header_phi"
+          ]
+        ],
+        "flag_consumers": [
+          [
+            "loop_latch"
+          ]
+        ],
+        "normalized_predicates": [
+          33
+        ],
+        "counter_matches": [
+          true
+        ],
+        "recurrence_registers": [
+          400
+        ],
+        "backedge_count": [
+          "add",
+          [
+            [
+              "integer",
+              64,
+              18446744073709551615
+            ],
+            [
+              "extend",
+              64,
+              [
+                "register",
+                404
+              ]
+            ]
+          ]
+        ],
+        "native_count_accepted": true,
+        "body_writes_at_observation": 0
+      },
+      "outcome": "count_accepted"
+    },
+    {
+      "shape": "separate_returns",
+      "flag_definitions": "branch_and_returns",
+      "helper_branch_condition": 5,
+      "caller_taken_exit": false,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "used_call_outputs": [
+        0,
+        0,
+        0
+      ],
+      "clone_requests": 1,
+      "nested": {
+        "clone_blocks": 6,
+        "increment_reads": "header_phi",
+        "header_phi_uses": 2,
+        "unused_counter_phi_inputs": [
+          [
+            "header_phi",
+            "entry_zero"
+          ]
+        ],
+        "flag_consumers": [
+          [
+            "loop_latch"
+          ]
+        ],
+        "normalized_predicates": [
+          33
+        ],
+        "counter_matches": [
+          true
+        ],
+        "recurrence_registers": [
+          400
+        ],
+        "backedge_count": [
+          "add",
+          [
+            [
+              "integer",
+              64,
+              18446744073709551615
+            ],
+            [
+              "extend",
+              64,
+              [
+                "register",
+                404
+              ]
+            ]
+          ]
+        ],
+        "native_count_accepted": true,
+        "body_writes_at_observation": 0
+      },
+      "outcome": "count_accepted"
+    },
+    {
+      "shape": "separate_returns",
+      "flag_definitions": "branch_and_returns",
+      "helper_branch_condition": 5,
+      "caller_taken_exit": true,
+      "gates": [
+        "memory_bases",
+        "counter_uses",
+        "loop_outputs",
+        "carried_phis"
+      ],
+      "used_call_outputs": [
+        0,
+        0,
+        0
+      ],
+      "clone_requests": 1,
+      "nested": {
+        "clone_blocks": 6,
+        "increment_reads": "header_phi",
+        "header_phi_uses": 2,
+        "unused_counter_phi_inputs": [
+          [
+            "header_phi",
+            "entry_zero"
+          ]
+        ],
+        "flag_consumers": [
+          [
+            "loop_latch"
+          ]
+        ],
+        "normalized_predicates": [
+          33
+        ],
+        "counter_matches": [
+          true
+        ],
+        "recurrence_registers": [
+          400
+        ],
+        "backedge_count": [
+          "add",
+          [
+            [
+              "integer",
+              64,
+              18446744073709551615
+            ],
+            [
+              "extend",
+              64,
+              [
+                "register",
+                404
+              ]
+            ]
+          ]
+        ],
+        "native_count_accepted": true,
+        "body_writes_at_observation": 0
+      },
+      "outcome": "count_accepted"
+    }
+  ]
+}
