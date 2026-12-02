@@ -10652,6 +10652,31 @@ from the temporary produced by its source load's broadcast. The shared
 destination register therefore did not merge the loads' plan identities.
 [Native lookup results, original comparison path and preheader mapping](../evidence/intel-1.0.10072.1125/vectorizer-mask-operand.json)
 
+## Reconstruction 527 · Intel publishes a branched helper and calls it from the vector loop
+
+Twelve helpers defined both floating-point operands in the header before
+`VUCOMISS`. The original compiler accepted all twelve, selected eight
+lanes and widened the comparison to `VCMPPS`. A source `JE` selected
+immediate 0 through lifted selector 32. A source `JNE` selected
+immediate 4 through selector 33. This path used the comparison's own
+instruction recipe and recovered its generated result directly from the
+packed-value table. The inputs varied the header length (2, 6 or 10
+loads), the branch condition and the caller's exit layout.
+
+Intel emitted both arms into the same working block. It complemented
+the comparison with `VPCMPEQD` and `VXORPD` and joined the two masks
+with `VORPD`. The published block had 38 instructions. Intel copied
+the 36 instructions preceding the loop test into a one-block helper
+and appended a return. The original module driver then returned with
+**36 calls to the generated helper** across the twelve vector loops.
+All 36 corresponding scalar calls still targeted the source helper.
+Each run created its helper once and reused it at the other two calls.
+The fixture supplied decoded source functions and one shared literal.
+Intel performed admission, count recognition, register assignment and
+publication. Whether the two arms select distinct data at execution
+requires a fixture whose arm values can be distinguished.
+[Portable predicate selection](../reference/vector_masks.py) · [Register assignments, helper contents and caller targets](../evidence/intel-1.0.10072.1125/vectorizer-float-helper.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -10682,8 +10707,10 @@ destination register therefore did not merge the loads' plan identities.
    import. Checkpoint 518 follows the selected plan through emission of
    the header and first arm. Checkpoint 519 recovers both mask builders
    and executes their encoded instructions. Checkpoint 526 follows the
-   integer comparison to the broadcast preheader. Follow a comparison
-   with a packed defining recipe through both arms and check publication.
+   integer comparison to the broadcast preheader. Checkpoint 527 follows
+   a floating-point comparison through both arms, final helper publication
+   and redirection of the caller's vector-loop calls. Compare execution
+   of both helpers with distinguishable input and arm values.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.

@@ -1,0 +1,651 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "read_lifted_selector_and_request_predicate": {
+      "start_rva": 8662993,
+      "end_rva": 8663041,
+      "sha256": "bb17145b18b69cd682fb54e3918cb225f2fe8a6180747620a1cd383a658cc928",
+      "instructions": 10
+    },
+    "map_selector_to_packed_immediate": {
+      "start_rva": 3830416,
+      "end_rva": 3830437,
+      "sha256": "2538a8f055717eda61e998b38457a86cdb018a836bb402753f35005dcec60868",
+      "instructions": 8
+    },
+    "get_operand_for_complement": {
+      "start_rva": 8647344,
+      "end_rva": 8647382,
+      "sha256": "5fa8c7d8e78520eda048ec71e592ccb2d01481fce6f0a744e19913fb12f1204d",
+      "instructions": 11
+    },
+    "request_x86_save_operand": {
+      "start_rva": 3822567,
+      "end_rva": 3822586,
+      "sha256": "4921d92194b70093193ffe5111ae98b8aaa66b8385ac9c28d992994cf007f1b3",
+      "instructions": 3
+    },
+    "build_x86_save_operand": {
+      "start_rva": 3826848,
+      "end_rva": 3826964,
+      "sha256": "44bad90f322008c3bb46b19eafc94efee015563dccc0f3a19018a38b78c7c64d",
+      "instructions": 28
+    },
+    "publish_after_late_lowering": {
+      "start_rva": 3435722,
+      "end_rva": 3435763,
+      "sha256": "f656fa15ba6bc72cd4712979dc5717600cbf78a500d490b243d40965e0e8b86c",
+      "instructions": 10
+    }
+  },
+  "predicate_controls": [
+    [
+      0,
+      0
+    ],
+    [
+      31,
+      0
+    ],
+    [
+      32,
+      0
+    ],
+    [
+      33,
+      4
+    ],
+    [
+      34,
+      0
+    ],
+    [
+      4294967329,
+      0
+    ],
+    [
+      18446744073709551615,
+      0
+    ]
+  ],
+  "completed_helpers": 12,
+  "redirected_calls": 36,
+  "cases": [
+    {
+      "source_loads": [
+        2,
+        7,
+        7
+      ],
+      "branch_condition": 4,
+      "caller_taken_exit": false,
+      "selector": 32,
+      "immediate": 0,
+      "cached_values_at_complement": 10,
+      "virtual_registers": {
+        "compare": 441,
+        "complement": 473,
+        "ones": 477,
+        "joined": 509
+      },
+      "assigned_aliases": {
+        "compare": "ZMM1",
+        "complement": "ZMM3",
+        "ones": "ZMM2",
+        "joined": "ZMM1"
+      },
+      "working_body_index": 10,
+      "output_writes": 1,
+      "working_body_rows": 38,
+      "final_helper_rows": 37,
+      "final_opcodes": {
+        "VBROADCASTSSYrm": 16,
+        "VMOVDQUYrr": 16,
+        "VCMPPSYrri": 1,
+        "VPCMPEQDYrr": 1,
+        "VXORPDYrr": 1,
+        "VORPDYrr": 1,
+        "RET64": 1
+      },
+      "scalar_call_locations": [
+        304,
+        305,
+        306
+      ],
+      "redirected_call_locations": [
+        304,
+        305,
+        306
+      ],
+      "cache_hits": 2
+    },
+    {
+      "source_loads": [
+        2,
+        7,
+        7
+      ],
+      "branch_condition": 4,
+      "caller_taken_exit": true,
+      "selector": 32,
+      "immediate": 0,
+      "cached_values_at_complement": 10,
+      "virtual_registers": {
+        "compare": 441,
+        "complement": 473,
+        "ones": 477,
+        "joined": 509
+      },
+      "assigned_aliases": {
+        "compare": "ZMM1",
+        "complement": "ZMM3",
+        "ones": "ZMM2",
+        "joined": "ZMM1"
+      },
+      "working_body_index": 10,
+      "output_writes": 1,
+      "working_body_rows": 38,
+      "final_helper_rows": 37,
+      "final_opcodes": {
+        "VBROADCASTSSYrm": 16,
+        "VMOVDQUYrr": 16,
+        "VCMPPSYrri": 1,
+        "VPCMPEQDYrr": 1,
+        "VXORPDYrr": 1,
+        "VORPDYrr": 1,
+        "RET64": 1
+      },
+      "scalar_call_locations": [
+        304,
+        305,
+        306
+      ],
+      "redirected_call_locations": [
+        304,
+        305,
+        306
+      ],
+      "cache_hits": 2
+    },
+    {
+      "source_loads": [
+        2,
+        7,
+        7
+      ],
+      "branch_condition": 5,
+      "caller_taken_exit": false,
+      "selector": 33,
+      "immediate": 4,
+      "cached_values_at_complement": 10,
+      "virtual_registers": {
+        "compare": 441,
+        "complement": 473,
+        "ones": 477,
+        "joined": 509
+      },
+      "assigned_aliases": {
+        "compare": "ZMM1",
+        "complement": "ZMM3",
+        "ones": "ZMM2",
+        "joined": "ZMM1"
+      },
+      "working_body_index": 10,
+      "output_writes": 1,
+      "working_body_rows": 38,
+      "final_helper_rows": 37,
+      "final_opcodes": {
+        "VBROADCASTSSYrm": 16,
+        "VMOVDQUYrr": 16,
+        "VCMPPSYrri": 1,
+        "VPCMPEQDYrr": 1,
+        "VXORPDYrr": 1,
+        "VORPDYrr": 1,
+        "RET64": 1
+      },
+      "scalar_call_locations": [
+        304,
+        305,
+        306
+      ],
+      "redirected_call_locations": [
+        304,
+        305,
+        306
+      ],
+      "cache_hits": 2
+    },
+    {
+      "source_loads": [
+        2,
+        7,
+        7
+      ],
+      "branch_condition": 5,
+      "caller_taken_exit": true,
+      "selector": 33,
+      "immediate": 4,
+      "cached_values_at_complement": 10,
+      "virtual_registers": {
+        "compare": 441,
+        "complement": 473,
+        "ones": 477,
+        "joined": 509
+      },
+      "assigned_aliases": {
+        "compare": "ZMM1",
+        "complement": "ZMM3",
+        "ones": "ZMM2",
+        "joined": "ZMM1"
+      },
+      "working_body_index": 10,
+      "output_writes": 1,
+      "working_body_rows": 38,
+      "final_helper_rows": 37,
+      "final_opcodes": {
+        "VBROADCASTSSYrm": 16,
+        "VMOVDQUYrr": 16,
+        "VCMPPSYrri": 1,
+        "VPCMPEQDYrr": 1,
+        "VXORPDYrr": 1,
+        "VORPDYrr": 1,
+        "RET64": 1
+      },
+      "scalar_call_locations": [
+        304,
+        305,
+        306
+      ],
+      "redirected_call_locations": [
+        304,
+        305,
+        306
+      ],
+      "cache_hits": 2
+    },
+    {
+      "source_loads": [
+        6,
+        5,
+        5
+      ],
+      "branch_condition": 4,
+      "caller_taken_exit": false,
+      "selector": 32,
+      "immediate": 0,
+      "cached_values_at_complement": 12,
+      "virtual_registers": {
+        "compare": 457,
+        "complement": 481,
+        "ones": 485,
+        "joined": 509
+      },
+      "assigned_aliases": {
+        "compare": "ZMM1",
+        "complement": "ZMM3",
+        "ones": "ZMM2",
+        "joined": "ZMM1"
+      },
+      "working_body_index": 10,
+      "output_writes": 1,
+      "working_body_rows": 38,
+      "final_helper_rows": 37,
+      "final_opcodes": {
+        "VBROADCASTSSYrm": 16,
+        "VMOVDQUYrr": 16,
+        "VCMPPSYrri": 1,
+        "VPCMPEQDYrr": 1,
+        "VXORPDYrr": 1,
+        "VORPDYrr": 1,
+        "RET64": 1
+      },
+      "scalar_call_locations": [
+        304,
+        305,
+        306
+      ],
+      "redirected_call_locations": [
+        304,
+        305,
+        306
+      ],
+      "cache_hits": 2
+    },
+    {
+      "source_loads": [
+        6,
+        5,
+        5
+      ],
+      "branch_condition": 4,
+      "caller_taken_exit": true,
+      "selector": 32,
+      "immediate": 0,
+      "cached_values_at_complement": 12,
+      "virtual_registers": {
+        "compare": 457,
+        "complement": 481,
+        "ones": 485,
+        "joined": 509
+      },
+      "assigned_aliases": {
+        "compare": "ZMM1",
+        "complement": "ZMM3",
+        "ones": "ZMM2",
+        "joined": "ZMM1"
+      },
+      "working_body_index": 10,
+      "output_writes": 1,
+      "working_body_rows": 38,
+      "final_helper_rows": 37,
+      "final_opcodes": {
+        "VBROADCASTSSYrm": 16,
+        "VMOVDQUYrr": 16,
+        "VCMPPSYrri": 1,
+        "VPCMPEQDYrr": 1,
+        "VXORPDYrr": 1,
+        "VORPDYrr": 1,
+        "RET64": 1
+      },
+      "scalar_call_locations": [
+        304,
+        305,
+        306
+      ],
+      "redirected_call_locations": [
+        304,
+        305,
+        306
+      ],
+      "cache_hits": 2
+    },
+    {
+      "source_loads": [
+        6,
+        5,
+        5
+      ],
+      "branch_condition": 5,
+      "caller_taken_exit": false,
+      "selector": 33,
+      "immediate": 4,
+      "cached_values_at_complement": 12,
+      "virtual_registers": {
+        "compare": 457,
+        "complement": 481,
+        "ones": 485,
+        "joined": 509
+      },
+      "assigned_aliases": {
+        "compare": "ZMM1",
+        "complement": "ZMM3",
+        "ones": "ZMM2",
+        "joined": "ZMM1"
+      },
+      "working_body_index": 10,
+      "output_writes": 1,
+      "working_body_rows": 38,
+      "final_helper_rows": 37,
+      "final_opcodes": {
+        "VBROADCASTSSYrm": 16,
+        "VMOVDQUYrr": 16,
+        "VCMPPSYrri": 1,
+        "VPCMPEQDYrr": 1,
+        "VXORPDYrr": 1,
+        "VORPDYrr": 1,
+        "RET64": 1
+      },
+      "scalar_call_locations": [
+        304,
+        305,
+        306
+      ],
+      "redirected_call_locations": [
+        304,
+        305,
+        306
+      ],
+      "cache_hits": 2
+    },
+    {
+      "source_loads": [
+        6,
+        5,
+        5
+      ],
+      "branch_condition": 5,
+      "caller_taken_exit": true,
+      "selector": 33,
+      "immediate": 4,
+      "cached_values_at_complement": 12,
+      "virtual_registers": {
+        "compare": 457,
+        "complement": 481,
+        "ones": 485,
+        "joined": 509
+      },
+      "assigned_aliases": {
+        "compare": "ZMM1",
+        "complement": "ZMM3",
+        "ones": "ZMM2",
+        "joined": "ZMM1"
+      },
+      "working_body_index": 10,
+      "output_writes": 1,
+      "working_body_rows": 38,
+      "final_helper_rows": 37,
+      "final_opcodes": {
+        "VBROADCASTSSYrm": 16,
+        "VMOVDQUYrr": 16,
+        "VCMPPSYrri": 1,
+        "VPCMPEQDYrr": 1,
+        "VXORPDYrr": 1,
+        "VORPDYrr": 1,
+        "RET64": 1
+      },
+      "scalar_call_locations": [
+        304,
+        305,
+        306
+      ],
+      "redirected_call_locations": [
+        304,
+        305,
+        306
+      ],
+      "cache_hits": 2
+    },
+    {
+      "source_loads": [
+        10,
+        3,
+        3
+      ],
+      "branch_condition": 4,
+      "caller_taken_exit": false,
+      "selector": 32,
+      "immediate": 0,
+      "cached_values_at_complement": 14,
+      "virtual_registers": {
+        "compare": 473,
+        "complement": 489,
+        "ones": 493,
+        "joined": 509
+      },
+      "assigned_aliases": {
+        "compare": "ZMM1",
+        "complement": "ZMM3",
+        "ones": "ZMM2",
+        "joined": "ZMM1"
+      },
+      "working_body_index": 10,
+      "output_writes": 1,
+      "working_body_rows": 38,
+      "final_helper_rows": 37,
+      "final_opcodes": {
+        "VBROADCASTSSYrm": 16,
+        "VMOVDQUYrr": 16,
+        "VCMPPSYrri": 1,
+        "VPCMPEQDYrr": 1,
+        "VXORPDYrr": 1,
+        "VORPDYrr": 1,
+        "RET64": 1
+      },
+      "scalar_call_locations": [
+        304,
+        305,
+        306
+      ],
+      "redirected_call_locations": [
+        304,
+        305,
+        306
+      ],
+      "cache_hits": 2
+    },
+    {
+      "source_loads": [
+        10,
+        3,
+        3
+      ],
+      "branch_condition": 4,
+      "caller_taken_exit": true,
+      "selector": 32,
+      "immediate": 0,
+      "cached_values_at_complement": 14,
+      "virtual_registers": {
+        "compare": 473,
+        "complement": 489,
+        "ones": 493,
+        "joined": 509
+      },
+      "assigned_aliases": {
+        "compare": "ZMM1",
+        "complement": "ZMM3",
+        "ones": "ZMM2",
+        "joined": "ZMM1"
+      },
+      "working_body_index": 10,
+      "output_writes": 1,
+      "working_body_rows": 38,
+      "final_helper_rows": 37,
+      "final_opcodes": {
+        "VBROADCASTSSYrm": 16,
+        "VMOVDQUYrr": 16,
+        "VCMPPSYrri": 1,
+        "VPCMPEQDYrr": 1,
+        "VXORPDYrr": 1,
+        "VORPDYrr": 1,
+        "RET64": 1
+      },
+      "scalar_call_locations": [
+        304,
+        305,
+        306
+      ],
+      "redirected_call_locations": [
+        304,
+        305,
+        306
+      ],
+      "cache_hits": 2
+    },
+    {
+      "source_loads": [
+        10,
+        3,
+        3
+      ],
+      "branch_condition": 5,
+      "caller_taken_exit": false,
+      "selector": 33,
+      "immediate": 4,
+      "cached_values_at_complement": 14,
+      "virtual_registers": {
+        "compare": 473,
+        "complement": 489,
+        "ones": 493,
+        "joined": 509
+      },
+      "assigned_aliases": {
+        "compare": "ZMM1",
+        "complement": "ZMM3",
+        "ones": "ZMM2",
+        "joined": "ZMM1"
+      },
+      "working_body_index": 10,
+      "output_writes": 1,
+      "working_body_rows": 38,
+      "final_helper_rows": 37,
+      "final_opcodes": {
+        "VBROADCASTSSYrm": 16,
+        "VMOVDQUYrr": 16,
+        "VCMPPSYrri": 1,
+        "VPCMPEQDYrr": 1,
+        "VXORPDYrr": 1,
+        "VORPDYrr": 1,
+        "RET64": 1
+      },
+      "scalar_call_locations": [
+        304,
+        305,
+        306
+      ],
+      "redirected_call_locations": [
+        304,
+        305,
+        306
+      ],
+      "cache_hits": 2
+    },
+    {
+      "source_loads": [
+        10,
+        3,
+        3
+      ],
+      "branch_condition": 5,
+      "caller_taken_exit": true,
+      "selector": 33,
+      "immediate": 4,
+      "cached_values_at_complement": 14,
+      "virtual_registers": {
+        "compare": 473,
+        "complement": 489,
+        "ones": 493,
+        "joined": 509
+      },
+      "assigned_aliases": {
+        "compare": "ZMM1",
+        "complement": "ZMM3",
+        "ones": "ZMM2",
+        "joined": "ZMM1"
+      },
+      "working_body_index": 10,
+      "output_writes": 1,
+      "working_body_rows": 38,
+      "final_helper_rows": 37,
+      "final_opcodes": {
+        "VBROADCASTSSYrm": 16,
+        "VMOVDQUYrr": 16,
+        "VCMPPSYrri": 1,
+        "VPCMPEQDYrr": 1,
+        "VXORPDYrr": 1,
+        "VORPDYrr": 1,
+        "RET64": 1
+      },
+      "scalar_call_locations": [
+        304,
+        305,
+        306
+      ],
+      "redirected_call_locations": [
+        304,
+        305,
+        306
+      ],
+      "cache_hits": 2
+    }
+  ]
+}
