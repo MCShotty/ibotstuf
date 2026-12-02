@@ -16,7 +16,8 @@ from .audit_intel_icp_jump_validation import FUNCTION, JumpTableValidationProbe
 from .audit_intel_icp_method_pairing import put_address_tree
 from .audit_intel_optimized_static_execution import BASES
 from .audit_intel_pass_dispatch import REFERENCE_SHA256, observe_instruction_ranges, rip_target
-from .audit_intel_pic_table_lowering import NativePicTableLowerer
+from .audit_intel_pic_index_execution import TABLE_RVA
+from .audit_intel_pic_table_lowering import NativePicTableLowerer, TableRecord
 from .audit_intel_static_exception_words import StaticExceptionProbe
 
 
@@ -42,9 +43,12 @@ def observe(path, image):
     return ranges
 
 
-def resolve_absolute_table(writer, labels, offsets, prefix, capacity, flag, mapped, layout_base):
-    block, instructions, leading = writer.lower_table(labels, offsets, 0, prefix, capacity, 0,
-                                                       pic=False, layout_base=layout_base)
+def resolve_absolute_table(writer, labels, offsets, prefix, capacity, flag, mapped, layout_base, *,
+                           table_address=TABLE_RVA, leading_bytes=None):
+    record = TableRecord(table_address, labels, offsets, 0, False)
+    lowered, leading = writer.lower_tables((record,), prefix, int(bool(capacity)), 0, layout_base=layout_base,
+                                            leading_bytes=leading_bytes)
+    (block, instructions), = lowered
     symbols = []
     for instruction in instructions:
         pointer, = writer.get(instruction + 0x10, "Q")
@@ -55,7 +59,8 @@ def resolve_absolute_table(writer, labels, offsets, prefix, capacity, flag, mapp
     put_address_tree(writer, FIRST_SYMBOL_MAP, ())
     put_address_tree(writer, SECOND_SYMBOL_MAP, ((symbol, 0) for symbol in dict.fromkeys(symbols) if mapped))
     data, fields = writer.resolve_table_block(block, instructions, prefix, capacity, 8, POINTER_FIXUP,
-                                               leading_block=leading, layout_base=layout_base, relocation_flag=flag)
+                                               leading_block=leading, leading_bytes=leading_bytes,
+                                               layout_base=layout_base, relocation_flag=flag)
     values = tuple(writer.get(field, "Q")[0] for field in fields)
     assert not writer.data_rows(WRITER + 0xD8)
     return data, values, tuple(writer.data_rows(WRITER + 0xF0))

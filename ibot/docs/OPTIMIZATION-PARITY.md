@@ -9755,6 +9755,33 @@ in-range execution read the expected eight-byte slot and entered the
 case address later recovered by the optimizer.
 [Compiler inputs, native registration and ordered control-flow edges](../evidence/intel-1.0.10072.1125/compiled-absolute-switch.json)
 
+## Reconstruction 496 · The compiled absolute switch reaches both output drivers
+
+Intel's writer received the eight labels that its disassembler had bound
+on each GCC input. The supplied layout kept the original case offsets
+and placed the 104 source text bytes before the emitted table. Intel's
+relocation initializer cleared the two state bytes. The writer then put
+all eight new case addresses into its item descriptors, left the eight
+output slots zero, and emitted one kind-zero relocation row per slot.
+
+Both output drivers rejected those rows in all four configurations. The
+normal driver returned before its thunk call. The static driver reserved
+a section at RVA `0x6000` in the original compiled PE and left its
+payload zero. As a control, submitting the same staged bytes with an
+empty relocation queue reached the normal thunk call and completed the
+static section copy. The four copied entries passed 220 arithmetic calls
+and dispatched through the original table. The original entry also
+passed all 440 calls made across the eight output buffers.
+
+The static writer moved the 1,813-byte COFF overlay by one file-alignment
+unit. All 51 symbol records remained in the output. The file header kept
+the old symbol-table offset `0xe00` after the table moved to `0x1000`.
+The replay verified both offsets against the compiled `choose` symbol.
+These are private output-driver replays with supplied case placement.
+An original production translation containing an absolute table would
+show which placement and relocation state the full pipeline supplies.
+[Native descriptor values, submitted queues, PE output hashes and executions](../evidence/intel-1.0.10072.1125/compiled-switch-output.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate an original
@@ -9762,9 +9789,10 @@ case address later recovered by the optimizer.
    writer's relocation state and output with the pinned replays.
    The packaged memory routines supply real absolute-switch inputs.
    Both original front-end paths for those source forms are established.
-   Checkpoint 495 supplies a compiler-produced absolute switch that
-   Intel discovers from the numeric instruction operand. Follow those
-   bound case labels through the writer and its output drivers.
+   Checkpoints 495–496 follow a compiler-produced switch from its raw
+   numeric operand through registration, binding and both output drivers.
+   The source of a nonzero absolute relocation flag and the treatment
+   of a surviving table in a captured production run remain open.
 2. **Trace automatic vectorizer admission.** Follow the selected caller
    and its generated helper through the full pass with Intel's arithmetic
    defaults. The generated helper's counter propagation has been traced

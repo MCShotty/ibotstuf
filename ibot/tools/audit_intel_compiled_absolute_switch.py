@@ -87,20 +87,40 @@ def build(directory, base):
     return image, source, facts
 
 
-def execute_source(image, facts):
+def decode_jump(intel, source, facts):
     base = facts["base"]
-    start, end = (base + facts["ranges"]["choose"][k] for k in ("start_rva", "end_rva"))
+    row = source[facts["jump_rva"]]
+    intel.decoder.load(bytes(row.bytes))
+    status, decoded = intel.decoder.decode(0, row.size, base + row.address, include_memory=True)
+    assert status == 0 and (decoded.opcode, decoded.kind) == (386, 12)
+    ((kind, mem, width),) = decoded.operands
+    assert (kind, width, mem.base, mem.segment, mem.scale) == (6, 64, None, None, 8)
+    raw = (intel.register(mem.base), (IMMEDIATE, mem.scale), intel.register(mem.index),
+           (IMMEDIATE, mem.displacement), intel.register(mem.segment))
+    assert intel.encode(JMP64m, raw) == row.bytes and mem.displacement == base + facts["table_rva"]
+    return raw
+
+
+def execute_source(image, facts, *, entry_rva=None):
+    base = facts["base"]
+    start_rva, end_rva = (facts["ranges"]["choose"][k] for k in ("start_rva", "end_rva"))
+    start, length = base + start_rva, end_rva - start_rva
     table = base + facts["table_rva"]
+    entry = start if entry_rva is None else base + entry_rva
+    dispatch = entry + (facts["jump_rva"] - start_rva)
     vm = Uc(UC_ARCH_X86, UC_MODE_64)
-    for address, length, protection in ((start, end - start, UC_PROT_READ | UC_PROT_EXEC), (table, 64, UC_PROT_READ)):
-        vm.mem_map(address & -4096, 4096, protection)
+    visits, reads = [], []
+    for address in dict.fromkeys((start, entry)):
+        assert (address & 4095) + length <= 4096
+        vm.mem_map(address & -4096, 4096, UC_PROT_READ | UC_PROT_EXEC)
         vm.mem_write(address, image.get_data(address - base, length))
+        vm.hook_add(UC_HOOK_CODE, lambda machine, pc, size, data: visits.append(pc), begin=address, end=address + length - 1)
+    vm.mem_map(table & -4096, 4096, UC_PROT_READ)
+    vm.mem_write(table, image.get_data(facts["table_rva"], 64))
     stack, done = 0x7400000, 0x7402000
     vm.mem_map(stack, 4096, UC_PROT_READ | UC_PROT_WRITE)
     sp = stack + 0x808
     vm.mem_write(sp, struct.pack("<Q", done))
-    visits, reads = [], []
-    vm.hook_add(UC_HOOK_CODE, lambda machine, pc, size, data: visits.append(pc), begin=start, end=end - 1)
     vm.hook_add(UC_HOOK_MEM_READ, lambda machine, access, address, size, value, data: reads.append((address, size)), begin=table, end=table + 63)
     runs = 0
     for index in (*range(10), 0xFFFFFFFF):
@@ -111,13 +131,13 @@ def execute_source(image, facts):
             reads.clear()
             for reg, n in ((x86.UC_X86_REG_RSP, sp), (x86.UC_X86_REG_ECX, index), (x86.UC_X86_REG_EDX, value)):
                 vm.reg_write(reg, n)
-            vm.emu_start(start, done, count=64)
+            vm.emu_start(entry, done, count=64)
             assert (vm.reg_read(x86.UC_X86_REG_RIP), vm.reg_read(x86.UC_X86_REG_RSP), vm.reg_read(x86.UC_X86_REG_EAX)) == (done, sp + 8, expected)
             if index < 8:
-                pos = visits.index(base + facts["jump_rva"])
+                pos = visits.index(dispatch)
                 assert reads == [(table + index * 8, 8)] and visits[pos + 1] == facts["targets"][index]
             else:
-                assert not reads and base + facts["jump_rva"] not in visits
+                assert not reads and dispatch not in visits
             runs += 1
     return runs
 
@@ -264,14 +284,7 @@ def audit(dll):
         for base in (0x400000, 0x60000000):
             image, source, facts = build(Path(temp), base)
             facts["completed_source_calls"] = execute_source(image, facts)
-            row = source[facts["jump_rva"]]
-            intel.decoder.load(bytes(row.bytes))
-            status, decoded = intel.decoder.decode(0, row.size, base + row.address, include_memory=True)
-            assert status == 0 and (decoded.opcode, decoded.kind) == (386, 12)
-            ((kind, mem, width),) = decoded.operands
-            assert (kind, width, mem.base, mem.segment, mem.scale) == (6, 64, None, None, 8)
-            raw = (intel.register(mem.base), (IMMEDIATE, mem.scale), intel.register(mem.index), (IMMEDIATE, mem.displacement), intel.register(mem.segment))
-            assert intel.encode(JMP64m, raw) == row.bytes and mem.displacement == base + facts["table_rva"]
+            raw = decode_jump(intel, source, facts)
             builds.append(facts)
             for mode in ("constructor default", "disabled"):
                 for relocations in (False, True):
