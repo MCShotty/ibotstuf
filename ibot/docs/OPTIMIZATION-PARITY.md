@@ -11941,6 +11941,29 @@ observed register and floating-point state, the return stack depth and
 the expected accumulator for both branch directions.
 [Portable split-section writer](../reference/split_call_image.py) · [Native writer and hardware comparison](../tools/audit_intel_decoded_split_image.py) · [Per-image bytes, positions and relocations](../evidence/intel-1.0.10072.1125/decoded-split-image.json)
 
+## Reconstruction 575 · Rebuilding complete split sections with upstream LLVM
+
+Starting with saved decoded instructions and profiles, the reconstruction
+reproduced all 46 original Intel x86-64 code sections byte for byte, both
+before and after relocation. A separate interpreter ran the splitter,
+function ordering and section writer using upstream LLVM 19.1.7 for the
+fixed instructions. The two backends agreed on all 388 register slots.
+The sections used 24 distinct fixed encodings across 15 opcodes. The
+captured inputs still supply block eligibility, registered call entries
+and the final block alignment requests.
+
+Across the 92 functions Intel retained 84 splits and rolled back eight.
+On rollback it restores the fragment numbers immediately, but leaves
+the branch instructions from the last trial in place when HFSort sizes
+the function. In one caller the original hot range measured 41 bytes.
+The rejected split measured 43 hot bytes and 10 cold bytes, and HFSort
+recorded a 43-byte caller. The reconstruction matched each measurement,
+the resulting function sizes and order, and the final repaired bytes.
+On x86-64 the source and resulting code agreed in 26,496 paired
+executions, with 8,832 pairs each at the caller, primary callee and
+secondary callee entries.
+[Portable replay](../reference/llvm_split_replay.py) · [Upstream LLVM encoder](../tools/encode_llvm19_x86.cpp) · [Native comparison and hardware replay](../tools/audit_intel_decoded_split_encoder.py) · [Decoded inputs and results](../evidence/intel-1.0.10072.1125/decoded-split-encoder.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -11980,7 +12003,9 @@ the expected accumulator for both branch directions.
    decoded caller through profile admission, branch sizing and the
    default hot/cold split decision. Checkpoint 573 carries those
    fragments into the default HFSort graph and writer order. Checkpoint
-   574 reproduces and executes the resulting split code section. Compare
+   574 reproduces and executes the resulting split code section.
+   Checkpoint 575 rebuilds it from saved decoded inputs with upstream
+   LLVM and reproduces the function sizes seen after split rollback. Compare
    the composed image with a captured original run identified by its hash.
 2. **Trace automatic vectorizer admission.** Checkpoints 497–498 trace
    the generated counter from module construction to the nested count
