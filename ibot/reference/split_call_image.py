@@ -18,6 +18,11 @@ class SplitCallImage(NamedTuple):
     relocations: tuple[tuple[int, ...], ...]
 
 
+class GuardedSplitCallImage(NamedTuple):
+    image: SplitCallImage
+    original_relocations: tuple[tuple[int, ...], ...]
+
+
 def emit_split_call_image(
     functions: Mapping[int, DecodedFunction], order: Sequence[int], symbols: Mapping[int, DirectTarget],
     encode_fixed: Callable[[Instruction], bytes], *, fragments: Mapping[int, Mapping[int, int]],
@@ -30,27 +35,58 @@ def emit_split_call_image(
     padding budget marks an alignment as optional in the module writer. Calls
     may name either a function's primary block or a registered secondary block.
     """
+    return emit_guarded_split_call_image(functions, order, symbols, encode_fixed, fragments=fragments,
+                                         block_symbols=block_symbols, block_alignments=block_alignments,
+                                         secondary_entries=secondary_entries, source_rvas={}).image
+
+
+def emit_guarded_split_call_image(
+    functions: Mapping[int, DecodedFunction], order: Sequence[int], symbols: Mapping[int, DirectTarget],
+    encode_fixed: Callable[[Instruction], bytes], *, fragments: Mapping[int, Mapping[int, int]],
+    block_symbols: Mapping[int, Mapping[int, int]], block_alignments: Mapping[tuple[int, int], tuple[int, int]],
+    source_rvas: Mapping[int, int], secondary_entries: Mapping[int, int] | None = None,
+    original_address_tag: int | None = None, translated_rva: int | None = None,
+) -> GuardedSplitCallImage:
+    """Bind local transfers after interleaving fragments, and retain fixups into the original image."""
     if len(order) != len(functions) or set(order) != set(functions):
         raise ValueError("The emission order must contain each function once")
+    grouped = [(a, label) for a in order for label in functions[a].layout]
+    group_index = {key: i for i, key in enumerate(grouped)}
+    flat = sorted(grouped, key=lambda key: fragments[key[0]][key[1]])
+    final_index = {key: i for i, key in enumerate(flat)}
+    local_symbols = {symbol: target for symbol, target in symbols.items() if target.function in functions}
+
+    def entry_key(symbol):
+        target = local_symbols[symbol]
+        label = functions[target.function].entry
+        if target.entry_ordinal:
+            if secondary_entries is None or symbol not in secondary_entries:
+                raise ValueError("Missing registered block for a secondary transfer target")
+            label = secondary_entries[symbol]
+        key = target.function, label
+        if key not in group_index:
+            raise ValueError("The registered entry block is absent from its function layout")
+        return key
+
     parsed = {}
     for address in order:
         f = functions[address]
         if f.layout[0] != f.entry or fragments[address][f.entry] != 0:
             raise ValueError("The primary entry must begin the hot fragment")
-        bodies = _block_bodies(f, symbols, block_symbols[address], encode_fixed, {}, None)
+        bodies = _block_bodies(f, local_symbols, block_symbols[address], encode_fixed, source_rvas, original_address_tag,
+                               first_index=len(parsed), entry_index=lambda symbol: group_index[entry_key(symbol)])
         parsed.update(((address, label), body) for label, body in zip(f.layout, bodies, strict=True))
-    flat = sorted(parsed, key=lambda key: fragments[key[0]][key[1]])
-    index = {key: i for i, key in enumerate(flat)}
+
     bodies, alignments = [], []
     for address, label in flat:
         body = parsed[address, label]
-        branches = tuple(b._replace(target=index[address, functions[address].layout[b.target]]) for b in body.branches)
+        branches = tuple(b if b.original_image else b._replace(target=final_index[grouped[b.target]]) for b in body.branches)
         bodies.append(body._replace(branches=branches))
         boundary, maximum = block_alignments.get((address, label), (1, 0))
         alignments.append((boundary, bool(maximum)))
-    starts, forms = _jump_layout(bodies, alignments)
+    starts, forms = _jump_layout(bodies, alignments, translated_rva=translated_rva)
     positions = dict(zip(flat, starts, strict=True))
-    output, relocations, fragment_starts = bytearray(), [], {}
+    output, relocations, originals, fragment_starts = bytearray(), [], [], {}
     for key, body, start, selected in zip(flat, bodies, starts, forms, strict=True):
         address, label = key
         fragment_starts.setdefault((address, fragments[address][label]), start)
@@ -64,19 +100,21 @@ def emit_split_call_image(
         output.extend(x86_nop_padding(gap, features=2, tuning=0))
         output.extend(body.prefix)
         for at, symbol in body.calls:
-            callee = symbols[symbol]
-            if callee.entry_ordinal:
-                if secondary_entries is None or symbol not in secondary_entries:
-                    raise ValueError("Missing registered block for a secondary call target")
-                target = secondary_entries[symbol]
-            else:
-                target = functions[callee.function].entry
-            relocations.append((1, 1, 1, positions[callee.function, target], start + at, start + at + 1, 4))
+            relocations.append((1, 1, 1, positions[entry_key(symbol)], start + at, start + at + 1, 4))
+        for kind, src, dst, rva, at, field, addend in body.originals:
+            originals.append((kind, src, dst, rva, start + at, start + field, addend))
         for branch, short in zip(body.branches, selected, strict=True):
             at = len(output)
             prefix = branch.prefix(short)
             width = 1 if short else 4
-            relocations.append((3 if short else 1, 1, 1, starts[branch.target], at, at + len(prefix), width))
+            field = at + len(prefix)
+            if branch.original_image and not short:
+                originals.append((1, 0, 1, branch.target, at, field, width))
+            else:
+                target = branch.target - translated_rva if branch.original_image else starts[branch.target]
+                if branch.original_image and not 0 <= target <= 0x7fffffff:
+                    raise ValueError("Short tail target is outside Intel's section-relative relocation range")
+                relocations.append((3 if short else 1, 1, 1, target, at, field, width))
             output.extend(prefix + bytes(width))
     unrelocated = bytes(output)
     for _, _, _, target, _, field, width in relocations:
@@ -84,4 +122,5 @@ def emit_split_call_image(
         output[field:field + width] = displacement.to_bytes(width, "little", signed=True)
     ends = (*tuple(fragment_starts.values())[1:], len(output)) if flat else ()
     extents = {key: (start, end) for (key, start), end in zip(fragment_starts.items(), ends, strict=True)}
-    return SplitCallImage(unrelocated, bytes(output), extents, positions, tuple(relocations))
+    image = SplitCallImage(unrelocated, bytes(output), extents, positions, tuple(relocations))
+    return GuardedSplitCallImage(image, tuple(originals))

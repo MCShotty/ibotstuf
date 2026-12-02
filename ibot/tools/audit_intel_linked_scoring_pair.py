@@ -109,13 +109,17 @@ def prepare_function(layout, blocks, rva, base, visits, edges, sites):
     return fn, graph, fixed
 
 
-def native_section(writer, encoder, opcodes, graphs, order, sites, source_rvas, placement, built):
+def native_section(writer, encoder, opcodes, graphs, order, sites, source_rvas, placement, built, *,
+                   fragment_tags=None, expected_tails=2):
     writer.cursor, writer.allocations = HEAP, {}
     writer.put(FRAGMENT_MODE, 'I', 1)
     functions = [ProfiledFunction(ORIGINAL_BASE + addr, index, 100, 1.0) for index, addr in enumerate(order)]
     writer.emit(writer.seed_functions(functions), (), True)
-    layout, _ = writer.flatten({ORIGINAL_BASE + addr: (0,) * len(graphs[addr]) for addr in order})
-    assert layout == tuple((ORIGINAL_BASE + addr, b) for addr in order for b in range(len(graphs[addr])))
+    tags = fragment_tags if fragment_tags is not None else {addr: (0,) * len(graphs[addr]) for addr in order}
+    layout, warnings = writer.flatten({ORIGINAL_BASE + addr: tags[addr] for addr in order})
+    assert not warnings
+    if fragment_tags is None:
+        assert layout == tuple((ORIGINAL_BASE + addr, b) for addr in order for b in range(len(graphs[addr])))
     bodies, transfers, operands, tails = {}, {}, {}, []
     for key in layout:
         address, index = key
@@ -147,7 +151,7 @@ def native_section(writer, encoder, opcodes, graphs, order, sites, source_rvas, 
                 operands[key_row] = ops
             encoded_rows.append((opcode, encoded))
         bodies[key] = (1, tuple(encoded_rows))
-    assert len(tails) == 2
+    assert len(tails) == expected_tails
     records = writer.prepare_output(layout, bodies, rebase=0, capacity=0x400)
     original_base = LAYOUT_BASE - placement
     queue = writer.stage_fixups(layout, records, transfers, source_rvas, original_base, operands)
@@ -166,7 +170,8 @@ def native_section(writer, encoder, opcodes, graphs, order, sites, source_rvas, 
             if (key, j) in tails:
                 displacement = int.from_bytes(code[1:], 'little', signed=True)
                 assert code[0] in (0xeb, 0xe9)
-                assert len(native) + len(code) + displacement == built.image.extents[CHILD][0]
+                extent = CHILD if fragment_tags is None else (CHILD, 0)
+                assert len(native) + len(code) + displacement == built.image.extents[extent][0]
                 tail_jumps.append([len(native), code.hex()])
             native.extend(code)
     portable = bytearray(built.image.code)

@@ -12502,6 +12502,42 @@ checkpoint establishes the physical block order that final writer
 relocations must use.
 [Native placement and writer replay](../tools/audit_intel_packaged_split_placement.py) · [Graph nodes, indices and emitted fragment groups](../evidence/intel-1.0.10072.1125/packaged-split-placement.json)
 
+## Reconstruction 594 · Executing the linked hot and cold fragments
+
+The portable writer reproduced Intel’s complete code section for all five
+post-inline profiles. Three distinct sections resulted. The writer
+interleaved the scorer between the caller’s hot and cold fragments,
+resolved all branches and relocated references to the original scoring
+options and floating-point constant. The reconstructed split writer now
+handles tagged transfers between functions and original data references
+inside cloned blocks.
+
+| Solver input in eighths | Hot caller | Separate scorer | Cold caller | Linked bytes | Data fixups |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0 and 8 | 193 | 146 | 156 | 495 | 10 |
+| 1 and 4 | 323 | 146 | 185 | 654 | 11 |
+| 7 | 323 | 146 | 185 | 654 | 11 |
+
+The seventh-eighths profile produced a different 654-byte section. In
+hot block 3 its unsigned-below branch grew from two bytes in the split
+trial to six in the final linked section. This accounts for the four
+extra hot bytes relative to checkpoint 591. For the two single-copy
+profiles, the surviving five-byte tail jump at section offset 411
+reached the scorer at offset 193.
+
+The packaged pair and all five reconstructed layouts returned identical
+double-precision bits on x86-64 hardware using the Windows x64 calling
+convention. Each layout ran the 2,094 recorded inputs and 324 boundary
+inputs with the default options. A second run changed all six direction
+and branch weights and both distance limits. Every recorded input then
+had a different expected result, and all six layouts agreed again.
+The two runs made 29,016 evaluations.
+
+The comparison starts with the two admitted numerical routines. It covers
+final branch repair, CFG cleanup, alignment, writer bytes, relocation fields
+and executed results for their selected layouts.
+[Split writer](../reference/split_call_image.py) · [Native writer and hardware comparison](../tools/audit_intel_linked_inline_fragments.py) · [Section hashes, branch widths, relocations and hardware results](../evidence/intel-1.0.10072.1125/linked-inline-fragments.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -12644,9 +12680,10 @@ relocations must use.
    across five workloads. Checkpoint 591 matches both ExtTSP placements
    and every trial section on those graphs. Checkpoint 592 follows the
    intervening misprediction and false-dependency workers. Checkpoint
-   593 verifies HFSort and the writer's final fragment order. Follow
-   the remaining transfers and copied data references through final
-   section emission and execution.
+   593 verifies HFSort and the writer's final fragment order. Checkpoint
+   594 reproduces the final linked sections and executes all five layouts
+   with two option sets. Connect the initial module admission and cleanup
+   to these verified stages for a complete default-dispatch replay.
    Checkpoint 579 discovers the switch extent and its case table directly
    from a sampled PE using the original exception-index behavior.
    Checkpoint 561 joins local and original

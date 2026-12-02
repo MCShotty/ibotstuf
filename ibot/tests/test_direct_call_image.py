@@ -1,8 +1,10 @@
 import unittest
 
+from ibot.reference.decoded_call_promotion import RIP
 from ibot.reference.decoded_module import DecodedBlock, DecodedFunction
 from ibot.reference.direct_call_image import emit_direct_call_image, emit_guarded_call_image
 from ibot.reference.inline_module import DirectTarget
+from ibot.reference.split_call_image import emit_guarded_split_call_image
 from ibot.reference.x86_shortening import Instruction
 
 
@@ -19,6 +21,26 @@ def encode_fixed(row):
 
 
 class DirectCallImageTest(unittest.TestCase):
+    def test_split_writer_binds_a_copied_data_load_and_a_tail_across_the_intervening_function(self):
+        local = Instruction("JMP_1", 0, 0, ((5, 22),))
+        target = Instruction("JMP_1", 0, 0, ((5, 99), (6, 0), (2, 4 << 56)))
+        load = Instruction("LEA64r", 0, 99, ((1, 1), (1, RIP), (2, 1), (1, 0), (5, 66), (1, 0)))
+        caller = DecodedFunction(1, (DecodedBlock(1, (local,), 5), DecodedBlock(2, (load, target), 0)), (1, 2), 5)
+
+        def encode(row):
+            if row.opcode == "LEA64r":
+                self.assertEqual(row.operands[4], (2, 0))
+                return bytes.fromhex("488d0500000000")
+            return encode_fixed(row)
+
+        linked = emit_guarded_split_call_image({10: caller, 20: function()}, (10, 20), {99: DirectTarget(20)}, encode,
+                                              fragments={10: {1: 0, 2: 1}, 20: {13: 0}},
+                                              block_symbols={10: {1: 11, 2: 22}, 20: {13: 11}},
+                                              block_alignments={}, source_rvas={66: 0x2000})
+        self.assertEqual(linked.image.extents, {(10, 0): (0, 2), (20, 0): (2, 3), (10, 1): (3, 12)})
+        self.assertEqual(linked.image.code, bytes.fromhex("eb01 c3 488d0500000000 ebf6"))
+        self.assertEqual(linked.original_relocations, ((1, 0, 1, 0x2000, 3, 6, 4),))
+
     def test_local_condition_then_tail_jump_to_original_code(self):
         condition = Instruction("JCC_1", 0, 0, ((5, 99), (2, 4)))
         tail = Instruction("JMP_4", 0, 0, ((5, 91), (6, 0), (2, 4 << 56)))

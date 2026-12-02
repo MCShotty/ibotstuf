@@ -66,7 +66,7 @@ def _block_bodies(function, symbols, block_symbols, encode_fixed, source_rvas, a
         for row in blocks[label].code:
             at = len(prefix)
             operands = row.operands[:prime_operand_count(row.operands)]
-            tail = row.opcode == "JMP_4" and annotation_value(row, TAIL_CALL_TAG) is not None
+            tail = row.opcode in ("JMP_1", "JMP_4") and annotation_value(row, TAIL_CALL_TAG) is not None
             if tail or (block_symbols is not None and row.opcode in ("JMP_1", "JMP_4", "JCC_1", "JCC_4")):
                 conditional = row.opcode.startswith("JCC")
                 if (len(operands) != 1 + int(conditional) or operands[0][0] != SYMBOL
