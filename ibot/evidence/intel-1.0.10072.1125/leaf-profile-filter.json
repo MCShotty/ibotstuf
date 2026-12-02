@@ -1,0 +1,1639 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "default_frequency": 20,
+  "loaded": [
+    5368709120,
+    139637976727552
+  ],
+  "replays": 40,
+  "cases": [
+    {
+      "eighths": 0,
+      "other_owner_jump": false,
+      "ranges_attached": false,
+      "decoded": 11,
+      "after_structural_filter": 11,
+      "retained_rvas": [
+        8828656,
+        8829152,
+        8829536,
+        8831200,
+        8835200,
+        8836192
+      ],
+      "range_edge_writes": 0,
+      "range_edge_executions": 0,
+      "scoring": [
+        {
+          "rva": 8828656,
+          "offsets": [
+            0,
+            15,
+            46,
+            56,
+            83,
+            85,
+            135
+          ],
+          "counts": [
+            184,
+            0,
+            0,
+            0,
+            18,
+            0,
+            18
+          ],
+          "difference_from_measured_visits": [
+            [
+              15,
+              0,
+              166
+            ],
+            [
+              46,
+              0,
+              166
+            ]
+          ],
+          "missing_edge_executions": 332,
+          "maximum": 184,
+          "retained": true
+        }
+      ]
+    },
+    {
+      "eighths": 0,
+      "other_owner_jump": false,
+      "ranges_attached": true,
+      "decoded": 11,
+      "after_structural_filter": 11,
+      "retained_rvas": [
+        8828656,
+        8829152,
+        8829536,
+        8831200,
+        8835200,
+        8836192
+      ],
+      "range_edge_writes": 2,
+      "range_edge_executions": 332,
+      "scoring": [
+        {
+          "rva": 8828656,
+          "offsets": [
+            0,
+            15,
+            46,
+            56,
+            83,
+            85,
+            135
+          ],
+          "counts": [
+            184,
+            166,
+            166,
+            0,
+            18,
+            0,
+            18
+          ],
+          "difference_from_measured_visits": [],
+          "missing_edge_executions": 0,
+          "maximum": 184,
+          "retained": true
+        }
+      ]
+    },
+    {
+      "eighths": 0,
+      "other_owner_jump": true,
+      "ranges_attached": false,
+      "decoded": 12,
+      "after_structural_filter": 12,
+      "retained_rvas": [
+        8828656,
+        8829152,
+        8829536,
+        8831200,
+        8835200,
+        8836192
+      ],
+      "range_edge_writes": 0,
+      "range_edge_executions": 0,
+      "scoring": [
+        {
+          "rva": 8828496,
+          "offsets": [
+            0,
+            12,
+            17,
+            24,
+            45,
+            53,
+            60,
+            81,
+            109,
+            119,
+            145
+          ],
+          "counts": [
+            18,
+            0,
+            18,
+            0,
+            18,
+            18,
+            0,
+            18,
+            0,
+            0,
+            0
+          ],
+          "difference_from_measured_visits": [
+            [
+              12,
+              0,
+              18
+            ],
+            [
+              109,
+              0,
+              18
+            ]
+          ],
+          "missing_edge_executions": 72,
+          "maximum": 18,
+          "retained": false
+        },
+        {
+          "rva": 8828656,
+          "offsets": [
+            0,
+            15,
+            46,
+            56,
+            83,
+            85,
+            135
+          ],
+          "counts": [
+            184,
+            0,
+            0,
+            0,
+            18,
+            0,
+            18
+          ],
+          "difference_from_measured_visits": [
+            [
+              15,
+              0,
+              166
+            ],
+            [
+              46,
+              0,
+              166
+            ]
+          ],
+          "missing_edge_executions": 332,
+          "maximum": 184,
+          "retained": true
+        }
+      ]
+    },
+    {
+      "eighths": 0,
+      "other_owner_jump": true,
+      "ranges_attached": true,
+      "decoded": 12,
+      "after_structural_filter": 12,
+      "retained_rvas": [
+        8828656,
+        8829152,
+        8829536,
+        8831200,
+        8835200,
+        8836192
+      ],
+      "range_edge_writes": 6,
+      "range_edge_executions": 404,
+      "scoring": [
+        {
+          "rva": 8828496,
+          "offsets": [
+            0,
+            12,
+            17,
+            24,
+            45,
+            53,
+            60,
+            81,
+            109,
+            119,
+            145
+          ],
+          "counts": [
+            18,
+            18,
+            18,
+            0,
+            18,
+            18,
+            0,
+            18,
+            18,
+            0,
+            0
+          ],
+          "difference_from_measured_visits": [],
+          "missing_edge_executions": 0,
+          "maximum": 18,
+          "retained": false
+        },
+        {
+          "rva": 8828656,
+          "offsets": [
+            0,
+            15,
+            46,
+            56,
+            83,
+            85,
+            135
+          ],
+          "counts": [
+            184,
+            166,
+            166,
+            0,
+            18,
+            0,
+            18
+          ],
+          "difference_from_measured_visits": [],
+          "missing_edge_executions": 0,
+          "maximum": 184,
+          "retained": true
+        }
+      ]
+    },
+    {
+      "eighths": 1,
+      "other_owner_jump": false,
+      "ranges_attached": false,
+      "decoded": 11,
+      "after_structural_filter": 11,
+      "retained_rvas": [
+        8828656,
+        8829152,
+        8829536,
+        8831200,
+        8835200,
+        8836192
+      ],
+      "range_edge_writes": 0,
+      "range_edge_executions": 0,
+      "scoring": [
+        {
+          "rva": 8828656,
+          "offsets": [
+            0,
+            15,
+            46,
+            56,
+            83,
+            85,
+            135
+          ],
+          "counts": [
+            539,
+            0,
+            0,
+            0,
+            184,
+            129,
+            55
+          ],
+          "difference_from_measured_visits": [
+            [
+              15,
+              0,
+              355
+            ],
+            [
+              46,
+              0,
+              355
+            ]
+          ],
+          "missing_edge_executions": 839,
+          "maximum": 539,
+          "retained": true
+        }
+      ]
+    },
+    {
+      "eighths": 1,
+      "other_owner_jump": false,
+      "ranges_attached": true,
+      "decoded": 11,
+      "after_structural_filter": 11,
+      "retained_rvas": [
+        8828656,
+        8829152,
+        8829536,
+        8831200,
+        8835200,
+        8836192
+      ],
+      "range_edge_writes": 3,
+      "range_edge_executions": 839,
+      "scoring": [
+        {
+          "rva": 8828656,
+          "offsets": [
+            0,
+            15,
+            46,
+            56,
+            83,
+            85,
+            135
+          ],
+          "counts": [
+            539,
+            355,
+            355,
+            0,
+            184,
+            129,
+            55
+          ],
+          "difference_from_measured_visits": [],
+          "missing_edge_executions": 0,
+          "maximum": 539,
+          "retained": true
+        }
+      ]
+    },
+    {
+      "eighths": 1,
+      "other_owner_jump": true,
+      "ranges_attached": false,
+      "decoded": 12,
+      "after_structural_filter": 12,
+      "retained_rvas": [
+        8828496,
+        8828656,
+        8829152,
+        8829536,
+        8831200,
+        8835200,
+        8836192
+      ],
+      "range_edge_writes": 0,
+      "range_edge_executions": 0,
+      "scoring": [
+        {
+          "rva": 8828496,
+          "offsets": [
+            0,
+            12,
+            17,
+            24,
+            45,
+            53,
+            60,
+            81,
+            109,
+            119,
+            145
+          ],
+          "counts": [
+            184,
+            0,
+            184,
+            0,
+            184,
+            184,
+            0,
+            184,
+            0,
+            0,
+            0
+          ],
+          "difference_from_measured_visits": [
+            [
+              12,
+              0,
+              184
+            ],
+            [
+              109,
+              0,
+              184
+            ]
+          ],
+          "missing_edge_executions": 736,
+          "maximum": 184,
+          "retained": true
+        },
+        {
+          "rva": 8828656,
+          "offsets": [
+            0,
+            15,
+            46,
+            56,
+            83,
+            85,
+            135
+          ],
+          "counts": [
+            539,
+            0,
+            0,
+            0,
+            184,
+            129,
+            55
+          ],
+          "difference_from_measured_visits": [
+            [
+              15,
+              0,
+              355
+            ],
+            [
+              46,
+              0,
+              355
+            ]
+          ],
+          "missing_edge_executions": 839,
+          "maximum": 539,
+          "retained": true
+        }
+      ]
+    },
+    {
+      "eighths": 1,
+      "other_owner_jump": true,
+      "ranges_attached": true,
+      "decoded": 12,
+      "after_structural_filter": 12,
+      "retained_rvas": [
+        8828496,
+        8828656,
+        8829152,
+        8829536,
+        8831200,
+        8835200,
+        8836192
+      ],
+      "range_edge_writes": 7,
+      "range_edge_executions": 1575,
+      "scoring": [
+        {
+          "rva": 8828496,
+          "offsets": [
+            0,
+            12,
+            17,
+            24,
+            45,
+            53,
+            60,
+            81,
+            109,
+            119,
+            145
+          ],
+          "counts": [
+            184,
+            184,
+            184,
+            0,
+            184,
+            184,
+            0,
+            184,
+            184,
+            0,
+            0
+          ],
+          "difference_from_measured_visits": [],
+          "missing_edge_executions": 0,
+          "maximum": 184,
+          "retained": true
+        },
+        {
+          "rva": 8828656,
+          "offsets": [
+            0,
+            15,
+            46,
+            56,
+            83,
+            85,
+            135
+          ],
+          "counts": [
+            539,
+            355,
+            355,
+            0,
+            184,
+            129,
+            55
+          ],
+          "difference_from_measured_visits": [],
+          "missing_edge_executions": 0,
+          "maximum": 539,
+          "retained": true
+        }
+      ]
+    },
+    {
+      "eighths": 4,
+      "other_owner_jump": false,
+      "ranges_attached": false,
+      "decoded": 11,
+      "after_structural_filter": 11,
+      "retained_rvas": [
+        8828656,
+        8829152,
+        8829536,
+        8830960,
+        8831200,
+        8835200,
+        8836192
+      ],
+      "range_edge_writes": 0,
+      "range_edge_executions": 0,
+      "scoring": [
+        {
+          "rva": 8828656,
+          "offsets": [
+            0,
+            15,
+            46,
+            56,
+            83,
+            85,
+            135
+          ],
+          "counts": [
+            639,
+            0,
+            0,
+            0,
+            230,
+            178,
+            52
+          ],
+          "difference_from_measured_visits": [
+            [
+              15,
+              0,
+              409
+            ],
+            [
+              46,
+              0,
+              409
+            ]
+          ],
+          "missing_edge_executions": 996,
+          "maximum": 639,
+          "retained": true
+        }
+      ]
+    },
+    {
+      "eighths": 4,
+      "other_owner_jump": false,
+      "ranges_attached": true,
+      "decoded": 11,
+      "after_structural_filter": 11,
+      "retained_rvas": [
+        8828656,
+        8829152,
+        8829536,
+        8830960,
+        8831200,
+        8835200,
+        8836192
+      ],
+      "range_edge_writes": 3,
+      "range_edge_executions": 996,
+      "scoring": [
+        {
+          "rva": 8828656,
+          "offsets": [
+            0,
+            15,
+            46,
+            56,
+            83,
+            85,
+            135
+          ],
+          "counts": [
+            639,
+            409,
+            409,
+            0,
+            230,
+            178,
+            52
+          ],
+          "difference_from_measured_visits": [],
+          "missing_edge_executions": 0,
+          "maximum": 639,
+          "retained": true
+        }
+      ]
+    },
+    {
+      "eighths": 4,
+      "other_owner_jump": true,
+      "ranges_attached": false,
+      "decoded": 12,
+      "after_structural_filter": 12,
+      "retained_rvas": [
+        8828496,
+        8828656,
+        8829152,
+        8829536,
+        8830960,
+        8831200,
+        8835200,
+        8836192
+      ],
+      "range_edge_writes": 0,
+      "range_edge_executions": 0,
+      "scoring": [
+        {
+          "rva": 8828496,
+          "offsets": [
+            0,
+            12,
+            17,
+            24,
+            45,
+            53,
+            60,
+            81,
+            109,
+            119,
+            145
+          ],
+          "counts": [
+            230,
+            0,
+            230,
+            0,
+            230,
+            230,
+            0,
+            230,
+            0,
+            0,
+            0
+          ],
+          "difference_from_measured_visits": [
+            [
+              12,
+              0,
+              230
+            ],
+            [
+              109,
+              0,
+              230
+            ]
+          ],
+          "missing_edge_executions": 920,
+          "maximum": 230,
+          "retained": true
+        },
+        {
+          "rva": 8828656,
+          "offsets": [
+            0,
+            15,
+            46,
+            56,
+            83,
+            85,
+            135
+          ],
+          "counts": [
+            639,
+            0,
+            0,
+            0,
+            230,
+            178,
+            52
+          ],
+          "difference_from_measured_visits": [
+            [
+              15,
+              0,
+              409
+            ],
+            [
+              46,
+              0,
+              409
+            ]
+          ],
+          "missing_edge_executions": 996,
+          "maximum": 639,
+          "retained": true
+        }
+      ]
+    },
+    {
+      "eighths": 4,
+      "other_owner_jump": true,
+      "ranges_attached": true,
+      "decoded": 12,
+      "after_structural_filter": 12,
+      "retained_rvas": [
+        8828496,
+        8828656,
+        8829152,
+        8829536,
+        8830960,
+        8831200,
+        8835200,
+        8836192
+      ],
+      "range_edge_writes": 7,
+      "range_edge_executions": 1916,
+      "scoring": [
+        {
+          "rva": 8828496,
+          "offsets": [
+            0,
+            12,
+            17,
+            24,
+            45,
+            53,
+            60,
+            81,
+            109,
+            119,
+            145
+          ],
+          "counts": [
+            230,
+            230,
+            230,
+            0,
+            230,
+            230,
+            0,
+            230,
+            230,
+            0,
+            0
+          ],
+          "difference_from_measured_visits": [],
+          "missing_edge_executions": 0,
+          "maximum": 230,
+          "retained": true
+        },
+        {
+          "rva": 8828656,
+          "offsets": [
+            0,
+            15,
+            46,
+            56,
+            83,
+            85,
+            135
+          ],
+          "counts": [
+            639,
+            409,
+            409,
+            0,
+            230,
+            178,
+            52
+          ],
+          "difference_from_measured_visits": [],
+          "missing_edge_executions": 0,
+          "maximum": 639,
+          "retained": true
+        }
+      ]
+    },
+    {
+      "eighths": 7,
+      "other_owner_jump": false,
+      "ranges_attached": false,
+      "decoded": 11,
+      "after_structural_filter": 11,
+      "retained_rvas": [
+        8828656,
+        8829152,
+        8829536,
+        8830960,
+        8831200,
+        8835200,
+        8836192
+      ],
+      "range_edge_writes": 0,
+      "range_edge_executions": 0,
+      "scoring": [
+        {
+          "rva": 8828656,
+          "offsets": [
+            0,
+            15,
+            46,
+            56,
+            83,
+            85,
+            135
+          ],
+          "counts": [
+            704,
+            0,
+            0,
+            0,
+            319,
+            144,
+            175
+          ],
+          "difference_from_measured_visits": [
+            [
+              15,
+              0,
+              385
+            ],
+            [
+              46,
+              0,
+              385
+            ]
+          ],
+          "missing_edge_executions": 914,
+          "maximum": 704,
+          "retained": true
+        }
+      ]
+    },
+    {
+      "eighths": 7,
+      "other_owner_jump": false,
+      "ranges_attached": true,
+      "decoded": 11,
+      "after_structural_filter": 11,
+      "retained_rvas": [
+        8828656,
+        8829152,
+        8829536,
+        8830960,
+        8831200,
+        8835200,
+        8836192
+      ],
+      "range_edge_writes": 3,
+      "range_edge_executions": 914,
+      "scoring": [
+        {
+          "rva": 8828656,
+          "offsets": [
+            0,
+            15,
+            46,
+            56,
+            83,
+            85,
+            135
+          ],
+          "counts": [
+            704,
+            385,
+            385,
+            0,
+            319,
+            144,
+            175
+          ],
+          "difference_from_measured_visits": [],
+          "missing_edge_executions": 0,
+          "maximum": 704,
+          "retained": true
+        }
+      ]
+    },
+    {
+      "eighths": 7,
+      "other_owner_jump": true,
+      "ranges_attached": false,
+      "decoded": 12,
+      "after_structural_filter": 12,
+      "retained_rvas": [
+        8828496,
+        8828656,
+        8829152,
+        8829536,
+        8830960,
+        8831200,
+        8835200,
+        8836192
+      ],
+      "range_edge_writes": 0,
+      "range_edge_executions": 0,
+      "scoring": [
+        {
+          "rva": 8828496,
+          "offsets": [
+            0,
+            12,
+            17,
+            24,
+            45,
+            53,
+            60,
+            81,
+            109,
+            119,
+            145
+          ],
+          "counts": [
+            319,
+            0,
+            319,
+            0,
+            319,
+            319,
+            0,
+            319,
+            0,
+            0,
+            0
+          ],
+          "difference_from_measured_visits": [
+            [
+              12,
+              0,
+              319
+            ],
+            [
+              109,
+              0,
+              319
+            ]
+          ],
+          "missing_edge_executions": 1276,
+          "maximum": 319,
+          "retained": true
+        },
+        {
+          "rva": 8828656,
+          "offsets": [
+            0,
+            15,
+            46,
+            56,
+            83,
+            85,
+            135
+          ],
+          "counts": [
+            704,
+            0,
+            0,
+            0,
+            319,
+            144,
+            175
+          ],
+          "difference_from_measured_visits": [
+            [
+              15,
+              0,
+              385
+            ],
+            [
+              46,
+              0,
+              385
+            ]
+          ],
+          "missing_edge_executions": 914,
+          "maximum": 704,
+          "retained": true
+        }
+      ]
+    },
+    {
+      "eighths": 7,
+      "other_owner_jump": true,
+      "ranges_attached": true,
+      "decoded": 12,
+      "after_structural_filter": 12,
+      "retained_rvas": [
+        8828496,
+        8828656,
+        8829152,
+        8829536,
+        8830960,
+        8831200,
+        8835200,
+        8836192
+      ],
+      "range_edge_writes": 7,
+      "range_edge_executions": 2190,
+      "scoring": [
+        {
+          "rva": 8828496,
+          "offsets": [
+            0,
+            12,
+            17,
+            24,
+            45,
+            53,
+            60,
+            81,
+            109,
+            119,
+            145
+          ],
+          "counts": [
+            319,
+            319,
+            319,
+            0,
+            319,
+            319,
+            0,
+            319,
+            319,
+            0,
+            0
+          ],
+          "difference_from_measured_visits": [],
+          "missing_edge_executions": 0,
+          "maximum": 319,
+          "retained": true
+        },
+        {
+          "rva": 8828656,
+          "offsets": [
+            0,
+            15,
+            46,
+            56,
+            83,
+            85,
+            135
+          ],
+          "counts": [
+            704,
+            385,
+            385,
+            0,
+            319,
+            144,
+            175
+          ],
+          "difference_from_measured_visits": [],
+          "missing_edge_executions": 0,
+          "maximum": 704,
+          "retained": true
+        }
+      ]
+    },
+    {
+      "eighths": 8,
+      "other_owner_jump": false,
+      "ranges_attached": false,
+      "decoded": 11,
+      "after_structural_filter": 11,
+      "retained_rvas": [
+        8828656,
+        8829152,
+        8831200,
+        8836192
+      ],
+      "range_edge_writes": 0,
+      "range_edge_executions": 0,
+      "scoring": [
+        {
+          "rva": 8828656,
+          "offsets": [
+            0,
+            15,
+            46,
+            56,
+            83,
+            85,
+            135
+          ],
+          "counts": [
+            28,
+            0,
+            0,
+            0,
+            5,
+            0,
+            5
+          ],
+          "difference_from_measured_visits": [
+            [
+              15,
+              0,
+              23
+            ],
+            [
+              46,
+              0,
+              23
+            ]
+          ],
+          "missing_edge_executions": 46,
+          "maximum": 28,
+          "retained": true
+        }
+      ]
+    },
+    {
+      "eighths": 8,
+      "other_owner_jump": false,
+      "ranges_attached": true,
+      "decoded": 11,
+      "after_structural_filter": 11,
+      "retained_rvas": [
+        8828656,
+        8829152,
+        8831200,
+        8836192
+      ],
+      "range_edge_writes": 2,
+      "range_edge_executions": 46,
+      "scoring": [
+        {
+          "rva": 8828656,
+          "offsets": [
+            0,
+            15,
+            46,
+            56,
+            83,
+            85,
+            135
+          ],
+          "counts": [
+            28,
+            23,
+            23,
+            0,
+            5,
+            0,
+            5
+          ],
+          "difference_from_measured_visits": [],
+          "missing_edge_executions": 0,
+          "maximum": 28,
+          "retained": true
+        }
+      ]
+    },
+    {
+      "eighths": 8,
+      "other_owner_jump": true,
+      "ranges_attached": false,
+      "decoded": 12,
+      "after_structural_filter": 12,
+      "retained_rvas": [
+        8828656,
+        8829152,
+        8831200,
+        8836192
+      ],
+      "range_edge_writes": 0,
+      "range_edge_executions": 0,
+      "scoring": [
+        {
+          "rva": 8828496,
+          "offsets": [
+            0,
+            12,
+            17,
+            24,
+            45,
+            53,
+            60,
+            81,
+            109,
+            119,
+            145
+          ],
+          "counts": [
+            5,
+            0,
+            5,
+            0,
+            5,
+            5,
+            0,
+            5,
+            0,
+            0,
+            0
+          ],
+          "difference_from_measured_visits": [
+            [
+              12,
+              0,
+              5
+            ],
+            [
+              109,
+              0,
+              5
+            ]
+          ],
+          "missing_edge_executions": 20,
+          "maximum": 5,
+          "retained": false
+        },
+        {
+          "rva": 8828656,
+          "offsets": [
+            0,
+            15,
+            46,
+            56,
+            83,
+            85,
+            135
+          ],
+          "counts": [
+            28,
+            0,
+            0,
+            0,
+            5,
+            0,
+            5
+          ],
+          "difference_from_measured_visits": [
+            [
+              15,
+              0,
+              23
+            ],
+            [
+              46,
+              0,
+              23
+            ]
+          ],
+          "missing_edge_executions": 46,
+          "maximum": 28,
+          "retained": true
+        }
+      ]
+    },
+    {
+      "eighths": 8,
+      "other_owner_jump": true,
+      "ranges_attached": true,
+      "decoded": 12,
+      "after_structural_filter": 12,
+      "retained_rvas": [
+        8828656,
+        8829152,
+        8831200,
+        8836192
+      ],
+      "range_edge_writes": 6,
+      "range_edge_executions": 66,
+      "scoring": [
+        {
+          "rva": 8828496,
+          "offsets": [
+            0,
+            12,
+            17,
+            24,
+            45,
+            53,
+            60,
+            81,
+            109,
+            119,
+            145
+          ],
+          "counts": [
+            5,
+            5,
+            5,
+            0,
+            5,
+            5,
+            0,
+            5,
+            5,
+            0,
+            0
+          ],
+          "difference_from_measured_visits": [],
+          "missing_edge_executions": 0,
+          "maximum": 5,
+          "retained": false
+        },
+        {
+          "rva": 8828656,
+          "offsets": [
+            0,
+            15,
+            46,
+            56,
+            83,
+            85,
+            135
+          ],
+          "counts": [
+            28,
+            23,
+            23,
+            0,
+            5,
+            0,
+            5
+          ],
+          "difference_from_measured_visits": [],
+          "missing_edge_executions": 0,
+          "maximum": 28,
+          "retained": true
+        }
+      ]
+    }
+  ],
+  "measured_profiles": [
+    {
+      "eighths": 0,
+      "calls": 184,
+      "tails": [
+        0,
+        18
+      ],
+      "range_rows": [
+        [
+          8828496,
+          8828518,
+          18
+        ],
+        [
+          8828541,
+          8828554,
+          18
+        ],
+        [
+          8828577,
+          8828614,
+          18
+        ],
+        [
+          8828656,
+          8828669,
+          18
+        ],
+        [
+          8828656,
+          8828711,
+          166
+        ],
+        [
+          8828739,
+          8828739,
+          18
+        ],
+        [
+          8828791,
+          8828833,
+          18
+        ]
+      ]
+    },
+    {
+      "eighths": 1,
+      "calls": 539,
+      "tails": [
+        129,
+        55
+      ],
+      "range_rows": [
+        [
+          8828496,
+          8828518,
+          184
+        ],
+        [
+          8828541,
+          8828554,
+          184
+        ],
+        [
+          8828577,
+          8828614,
+          184
+        ],
+        [
+          8828656,
+          8828669,
+          184
+        ],
+        [
+          8828656,
+          8828711,
+          355
+        ],
+        [
+          8828739,
+          8828739,
+          55
+        ],
+        [
+          8828739,
+          8828786,
+          129
+        ],
+        [
+          8828791,
+          8828833,
+          55
+        ]
+      ]
+    },
+    {
+      "eighths": 4,
+      "calls": 639,
+      "tails": [
+        178,
+        52
+      ],
+      "range_rows": [
+        [
+          8828496,
+          8828518,
+          230
+        ],
+        [
+          8828541,
+          8828554,
+          230
+        ],
+        [
+          8828577,
+          8828614,
+          230
+        ],
+        [
+          8828656,
+          8828669,
+          230
+        ],
+        [
+          8828656,
+          8828711,
+          409
+        ],
+        [
+          8828739,
+          8828739,
+          52
+        ],
+        [
+          8828739,
+          8828786,
+          178
+        ],
+        [
+          8828791,
+          8828833,
+          52
+        ]
+      ]
+    },
+    {
+      "eighths": 7,
+      "calls": 704,
+      "tails": [
+        144,
+        175
+      ],
+      "range_rows": [
+        [
+          8828496,
+          8828518,
+          319
+        ],
+        [
+          8828541,
+          8828554,
+          319
+        ],
+        [
+          8828577,
+          8828614,
+          319
+        ],
+        [
+          8828656,
+          8828669,
+          319
+        ],
+        [
+          8828656,
+          8828711,
+          385
+        ],
+        [
+          8828739,
+          8828739,
+          175
+        ],
+        [
+          8828739,
+          8828786,
+          144
+        ],
+        [
+          8828791,
+          8828833,
+          175
+        ]
+      ]
+    },
+    {
+      "eighths": 8,
+      "calls": 28,
+      "tails": [
+        0,
+        5
+      ],
+      "range_rows": [
+        [
+          8828496,
+          8828518,
+          5
+        ],
+        [
+          8828541,
+          8828554,
+          5
+        ],
+        [
+          8828577,
+          8828614,
+          5
+        ],
+        [
+          8828656,
+          8828669,
+          5
+        ],
+        [
+          8828656,
+          8828711,
+          23
+        ],
+        [
+          8828739,
+          8828739,
+          5
+        ],
+        [
+          8828791,
+          8828833,
+          5
+        ]
+      ]
+    }
+  ],
+  "scope": [
+    "Observed taken direct transfers throughout the scanned slice, plus both scoring functions\u2019 returns",
+    "Fallthrough intervals between successive taken transfers inside the scoring pair",
+    "Checked every native successor slot, block maximum, outgoing profile word and removal decision"
+  ]
+}

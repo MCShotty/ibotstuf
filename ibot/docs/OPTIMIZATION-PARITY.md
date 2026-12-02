@@ -12533,9 +12533,10 @@ and branch weights and both distance limits. Every recorded input then
 had a different expected result, and all six layouts agreed again.
 The two runs made 29,016 evaluations.
 
-The comparison starts with the two admitted numerical routines. It covers
+The comparison supplied both numerical routines to the inliner. It covers
 final branch repair, CFG cleanup, alignment, writer bytes, relocation fields
-and executed results for their selected layouts.
+and executed results for their selected layouts. Checkpoints 595–597 trace
+which of those routines Intel actually selects from the original section.
 [Split writer](../reference/split_call_image.py) · [Native writer and hardware comparison](../tools/audit_intel_linked_inline_fragments.py) · [Section hashes, branch widths, relocations and hardware results](../evidence/intel-1.0.10072.1125/linked-inline-fragments.json)
 
 ## Reconstruction 595 · Which scoring functions the section scanner discovers
@@ -12599,6 +12600,39 @@ initial block Count. These Counts precede expansion of the profile’s
 fallthrough ranges.
 [Candidate-window reconstruction](../reference/direct_function_discovery.py) · [Original scanner and decoder](../tools/audit_intel_leaf_decode_windows.py) · [Admitted functions, extents and Counts](../evidence/intel-1.0.10072.1125/leaf-decode-windows.json)
 
+## Reconstruction 597 · Which scoring functions survive the default frequency filter
+
+With the original section bytes, Intel kept the caller in all five solver
+profiles. Its distance scorer had no separate function entry when the
+frequency filter ran. Redirecting a jump from a second function to the
+scorer gave the filter both routines to consider. It kept the scorer in
+three profiles. Intel tests whether the largest block count in the function
+strictly exceeds the default of 20. In these two routines that count
+equalled the independently measured number of entries.
+
+| Solver input in eighths | Caller entries | Distance scorer entries | Scorer kept with the extra jump |
+| ---: | ---: | ---: | --- |
+| 0 | 184 | 18 | No |
+| 1 | 539 | 184 | Yes |
+| 4 | 639 | 230 | Yes |
+| 7 | 704 | 319 | Yes |
+| 8 | 28 | 5 | No |
+
+The five executions yielded 5,423 fallthrough intervals between successive
+taken transfers in the scoring pair. With only taken branches attached,
+the caller’s internal edges lacked 3,127 traversals across the five
+profiles. Adding the measured intervals recovered all 3,127. With both
+functions decoded, the same intervals also recovered 3,024 traversals in
+the scorer. Every internal edge count and every block count in the decoded
+scoring routines then matched independent instruction-level observations.
+
+Across 40 replays at two load addresses, the reconstruction matched every
+range write, successor count, block maximum and retained function in the
+scanned section. Only the scoring pair had fallthrough intervals recorded.
+The naturally retained functions, including the wrapper that calls the
+scoring caller, form the input for the next default-pass comparison.
+[Range expansion and block counts](../reference/decoded_profile_counts.py) · [Original decoder and filter replay](../tools/audit_intel_leaf_profile_filter.py) · [Measured intervals and retained functions](../evidence/intel-1.0.10072.1125/leaf-profile-filter.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -12640,8 +12674,12 @@ fallthrough ranges.
    fragments into the default HFSort graph and writer order. Checkpoint
    574 reproduces and executes the resulting split code section.
    Checkpoint 575 rebuilds it from saved decoded inputs with upstream
-   LLVM and reproduces the function sizes seen after split rollback. Compare
-   the composed image with a captured original run identified by its hash.
+   LLVM and reproduces the function sizes seen after split rollback.
+   Checkpoint 594 executes the linked layout of a supplied pair of Intel
+   scoring functions. Checkpoints 595–597 recover the actual inputs to
+   the default passes for that section. Trace the retained caller and its
+   wrapper through inlining, then compare the composed image with a
+   captured original run identified by its hash.
 2. **Trace automatic vectorizer admission.** Checkpoints 497–498 trace
    the generated counter from module construction to the nested count
    decision. Checkpoint 506 follows both nested outcomes through final
