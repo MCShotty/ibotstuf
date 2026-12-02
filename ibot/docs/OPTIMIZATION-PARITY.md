@@ -11788,6 +11788,37 @@ the branch decision, all 8,064 packed lanes and both edge masks.
 Equality branches and incoming accumulators remain outside this result.
 [Portable arithmetic emitter](../reference/vector_integer_recipes.py) · [Original classifier, publication and CPU replay](../tools/audit_intel_vectorizer_accumulators.py) · [Opcode IDs, instruction bytes and lane results](../evidence/intel-1.0.10072.1125/vectorizer-accumulators.json)
 
+## Reconstruction 569 · Which instructions stay inside a protected call site
+
+In a reordered caller starting at RVA `0x30006`, the first call site's
+protected code occupied two disjoint ranges, `[0x30006, 0x3001b)` and
+`[0x3003c, 0x30053)`. Intel emitted a scope row for each range.
+When two source scopes shared a landing block, Intel used that block's
+combined membership for both actions. An unconditional handler kept the
+literal action value 1. The filter and cleanup routines received their
+placed RVAs.
+
+The portable reconstruction matched all 120 rows from 16 calls to the
+Intel SEH writer. Four guarded PE callers from checkpoint 562 supplied
+the instruction bytes, block boundaries and stack prologues. The test
+supplied source scopes for the three call sites, both ordinary and GS
+handler records, and both separate and shared landing blocks. Each caller
+had 14 blocks, ranging from 4 to 27 bytes. An independent walk of the
+calls and their inlined arithmetic checked the protected actions at all
+1,936 byte positions across the cases. The earlier 128 writer cases also
+compared the portable rows for single and split functions.
+
+The replay linked each emitted record into the PE exception directory
+and ran the caller at two load addresses. Wine returned the expected
+personality and a pointer to the complete scope table at 912 caller
+positions. It withheld the personality at the other 128 positions, all
+in prologues or epilogues. The scope table selected both actions in 272
+shared-landing states. All 4,736 unwound states restored the observed
+caller across 4,096 ordinary executions. This measures Wine's handler
+lookup. Execution of the language handler and Microsoft Windows dispatch
+are separate comparisons.
+[Portable scope placement](../reference/seh_scopes.py) · [Intel scope tables and block extents](../evidence/intel-1.0.10072.1125/guarded-seh-scopes.json) · [Wine handler and frame results](../evidence/intel-1.0.10072.1125/wine-guarded-seh-unwind.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -11904,7 +11935,9 @@ Equality branches and incoming accumulators remain outside this result.
    code relocations with plain unwind records on the reordered guarded
    image. Checkpoint 562 verifies plain stack allocation and saved
    registers at every covered instruction of the composed guarded image
-   with Wine. Check language handlers on the composed executable image.
+   with Wine. Checkpoint 569 reproduces ordinary and GS scope tables on
+   the guarded caller and verifies the returned handler and data pointers.
+   Check the language handler's search and cleanup decisions on those tables.
    Verify Windows exception dispatch separately against the recorded
    instruction offsets when a Windows runtime is available.
    Resume the Windows LBR format comparison from the checkpoint 379 input

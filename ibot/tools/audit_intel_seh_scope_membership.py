@@ -25,7 +25,8 @@ RANGES = {
     "assign_seh_scope_members_and_normalize": (ASSIGN, 0x1202E0),
     "sort_scope_member_pointer_vector": (SORT, 0x120AA9),
 }
-HANDLER_INDEX, MEMBERS, HANDLERS = (WORK + offset for offset in (0x6000, 0x7200, 0x8200))
+# Leave room for sixteen block vectors before the writer's result area at 0x8800.
+HANDLER_INDEX, MEMBERS, HANDLERS = (WORK + offset for offset in (0x6000, 0x7200, 0x6500))
 NO_LABEL = 0xFFFFFFFFFFFFF000
 
 

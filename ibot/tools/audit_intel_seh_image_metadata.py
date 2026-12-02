@@ -12,6 +12,7 @@ import pefile
 from unicorn import UC_HOOK_CODE, UC_PROT_EXEC, UC_PROT_READ, UC_PROT_WRITE
 from unicorn import x86_const as x86
 
+from ibot.reference.seh_scopes import PlacedBlock, Scope, place_seh_scopes
 from .audit_intel_fh3_image_metadata import RANGES as FH3_RANGES
 from .audit_intel_fh3_lift import DROP, vtable_entries
 from .audit_intel_fh4_catch_copy import DESTINATION, RELOCATION_HEADER, RELOCATIONS
@@ -96,8 +97,9 @@ class SEHImageProbe(SEHScopeProbe):
         top = vm.reg_read(x86.UC_X86_REG_RSP)
         assert extent == 0x1178 and STACK <= top - extent < top < STACK + 0x4000
 
-    def emit_scopes(self, scopes, order, *, gs, mode, slots, split, placement):
-        _, (by_block, _), _ = self.assign(scopes, OFFSETS, OFFSETS, OFFSETS[::-1], gs=gs, capacity=16, retain=True)
+    def emit_scopes(self, scopes, order, *, gs, mode, slots, split, placement, bounds=None, header=None):
+        offsets = OFFSETS if bounds is None else tuple(sorted(bounds))
+        _, (by_block, _), _ = self.assign(scopes, offsets, offsets, offsets[::-1], gs=gs, capacity=16, retain=True)
         obj, control = self.read(OUT, "2Q")
         rows = self.vector(obj + 0x28, 48, set())
         original_scopes = tuple(self.read(row, "4I") for row in rows)
@@ -106,18 +108,30 @@ class SEHImageProbe(SEHScopeProbe):
         cold_count = 4 if split else 0
         hot_order, cold_order = order[:len(order) - cold_count], order[len(order) - cold_count:]
         regions = ((hot_start, hot_order), (cold_start, cold_order))
-        positions = {offset: start + index * 8 for start, part in regions for index, offset in enumerate(part)}
+        if bounds is None:
+            positions = {offset: start + index * 8 for start, part in regions for index, offset in enumerate(part)}
+            ends = {offset: start + 4 for offset, start in positions.items()}
+            hot_end = hot_start + 8 * len(hot_order)
+        else:
+            assert not split and set(bounds) == set(order)
+            positions = {offset: pair[0] for offset, pair in bounds.items()}
+            ends = {offset: pair[1] for offset, pair in bounds.items()}
+            assert hot_start == positions[order[0]]
+            hot_end = ends[order[-1]]
         order_ids = {offset: index for index, offset in enumerate(hot_order)}
         order_ids.update((offset, 1 + len(hot_order) + i) for i, offset in enumerate(cold_order))
         for offset, block in self.blocks.items():
             symbol, = self.read(block + 0x70, "Q")
             self.put(symbol + 0x18, "Q", base + positions[offset])
-            self.put(block + 0x78, "2I", 0x20, 0x24)
+            self.put(block + 0x78, "2I", 0x20, 0x20 + ends[offset] - positions[offset])
             self.put(block + 0xA4, "I", order_ids[offset])
             self.put(block + 0xC1, "B", 1)
         self.put(POINTERS, f"{len(order)}Q", *(self.blocks[offset] for offset in order))
 
-        raw_unwind = bytes((9, slots * 2, slots, 0x35 if slots else 0)) + bytes(2 * ((slots + 1) & -2))
+        if header is None:
+            header = bytes((9, slots * 2, slots, 0x35 if slots else 0)) + bytes(2 * ((slots + 1) & -2))
+        assert header[0] == 9 and header[2] == slots and len(header) == 4 + 2 * ((slots + 1) & -2)
+        raw_unwind = header
         raw_unwind += struct.pack("<I", PERSONALITY)
         trailer = struct.pack("<3I", *(GS_DATA if gs else (0, 0, 0)))
         raw_scopes = struct.pack("<I", len(scopes)) + b"".join(struct.pack("<4I", *row) for row in original_scopes)
@@ -147,7 +161,6 @@ class SEHImageProbe(SEHScopeProbe):
             self.put(handle, "Q", symbol)
             self.put(symbol + 0x18, "Q", base + placed)
 
-        hot_end = hot_start + 8 * len(hot_order)
         cold_end = cold_start + 8 * len(cold_order)
         cold_range = (cold_start, cold_end) if split else (0, 0)
         self.put(FUNCTION_LAYOUT + 0x38, "4I", hot_start, hot_end, *cold_range)
@@ -174,11 +187,11 @@ class SEHImageProbe(SEHScopeProbe):
 
         spans = []
         for index, (_, end, action, pad) in enumerate(scopes):
-            landing = pad or min(offset for offset in OFFSETS if offset >= end)
+            landing = pad or min(offset for offset in offsets if offset >= end)
             members = (offset for offset in order if landing in by_block.get(offset, ()))
             for _, group in groupby(enumerate(members), key=lambda item: order_ids[item[1]] - item[0]):
                 part = [offset for _, offset in group]
-                spans.append((positions[part[0]], positions[part[-1]] + 4, action, index, positions[pad] if pad else 0))
+                spans.append((positions[part[0]], ends[part[-1]], action, index, positions[pad] if pad else 0))
         assert tuple(self.read(symbol + 0x18, "Q")[0] - base for symbol in self.ends) == tuple(row[1] for row in spans)
         ordered = sorted(spans, key=lambda row: (row[1], -row[0]))
         kept = [next(group) for _, group in groupby(ordered, key=lambda row: row[:3])]
@@ -205,6 +218,12 @@ class SEHImageProbe(SEHScopeProbe):
         first, last_ref, _ = self.read(RELOCATION_HEADER + 0x38, "3Q")
         references = self.read(first, f"{(last_ref - first) // 4}I")
         assert data == body and references == expected_refs, (data.hex(), body.hex(), references, expected_refs)
+        fragments = tuple([PlacedBlock(k, positions[k], ends[k]) for k in part] for _, part in regions)
+        predicted = place_seh_scopes(tuple(Scope(*row) for row in scopes), offsets, fragments, filters)
+        field = 12 + len(raw_unwind)
+        count, = struct.unpack_from("<I", data, field)
+        assert count == len(predicted)
+        assert tuple(struct.iter_unpack("<4I", data[field + 4:field + 4 + 16 * count])) == predicted
         assert self.read(last, "B") == (0xCC,)
         cold_out, cold_limit, cold_capacity = self.read(OUTPUT_MAPPING, "3Q")
         expected_cold = (COLD_DESTINATION, COLD_DESTINATION + len(cold_row), COLD_DESTINATION + COLD_CAPACITY) if split else (0, 0, 0)
