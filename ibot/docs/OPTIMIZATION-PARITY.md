@@ -12204,6 +12204,36 @@ It observes accepted transfers at the call to `RtlUnwindEx`. Execution of
 the GS wrapper and Windows exception dispatch remain separate checks.
 [Portable scope walker](../reference/seh_dispatch.py) · [Original C handler and writer output replay](../tools/audit_intel_guarded_seh_dispatch.py) · [Source/output decisions and witnesses](../evidence/intel-1.0.10072.1125/guarded-seh-dispatch.json)
 
+## Reconstruction 584 · A repeated filter in one of the packaged DLL’s functions
+
+The DLL contains 92 runtime-function records with the C scope layout.
+Seventy-five name the C handler directly, 16 use its C++ delegate and
+one uses its GS delegate. Their 111 scope rows cover functions containing
+5,377 decoded instructions. Keeping source order reproduced the original
+runtime-function row, unwind header, personality address and scope table
+byte for byte in all 92 records.
+
+The writer processed all 6,294 entry-preserving arrangements of the
+intervals bounded by scope endpoints and landing targets. It emitted
+6,288 tables. Six arrangements reached its assertion that protected
+ranges must be nested or disjoint. The output was still empty in all
+six. The portable writer now reports the same pair of overlapping
+ranges in each case.
+
+One function, at RVA `0x1710934`, accounts for all changes to the
+order or number of active rows. In 36 arrangements a cleanup row
+separated two copies of the same filter. During exception search the
+original C handler skipped the cleanup, called the filter, and called
+it again after it declined. The source called it once. The packaged
+filter executed its thread-data write on each call. Both versions
+continued the search. Across 5,616 paired target-unwind checks on the
+78 layouts with changed rows, the first cleanup decision always matched.
+
+The layouts were supplied to the writer. Whether Intel's default
+block-ordering pass selects an affected arrangement from a profile
+remains open. The filter ran with modeled Windows thread services.
+[Portable nesting check](../reference/seh_scopes.py) · [Packaged writer and filter replay](../tools/audit_intel_packaged_seh_layout.py) · [Per-function counts, layout hashes and witnesses](../evidence/intel-1.0.10072.1125/packaged-seh-layout.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -12345,7 +12375,10 @@ the GS wrapper and Windows exception dispatch remain separate checks.
    the guarded caller and verifies the returned handler and data pointers.
    Checkpoint 583 verifies the C handler's search and cleanup decisions,
    including the effect of shared landing blocks in the supplied source
-   scopes. Check how often these changes occur in the packaged binaries.
+   scopes. Checkpoint 584 covers the 92 packaged C-scope records and
+   identifies one function whose filter can run twice after layout.
+   Compare this function's default profile-selected order with those
+   writer outcomes.
    Verify Windows exception dispatch separately against the recorded
    instruction offsets when a Windows runtime is available.
    Resume the Windows LBR format comparison from the checkpoint 379 input

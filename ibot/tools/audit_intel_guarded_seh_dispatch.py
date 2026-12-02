@@ -71,17 +71,21 @@ class Personality:
             assert reg(x86.UC_X86_REG_CL) == 1 and self.get(DISPATCH + 0x48, 'I') == (index + 1,)
             self.calls.append(('cleanup', index, reg(x86.UC_X86_REG_R8) - self.active_base))
 
-    def check(self, rows, base, table, pc, *, flags=0, target=0, start=0, answer=0, code=0xe0000001):
+    def enter(self, base, table, pc, flags, target, start, answer, code):
         self.code, self.active_base, self.calls, self.landing = code, base, [], None
         self.put(RECORD, '2I', code, flags)
         self.put(FRAME, 'i', answer)
         self.put(DISPATCH, '9QI', base + pc, base, 0, FRAME, base + target, CONTEXT, self.base + PERSONALITY,
                  base + table, HISTORY, start)
-        vm, reg = self.vm, self.vm.reg_read
+        vm = self.vm
         for rn, value in ((x86.UC_X86_REG_RCX, RECORD), (x86.UC_X86_REG_RDX, FRAME), (x86.UC_X86_REG_R8, CONTEXT),
                           (x86.UC_X86_REG_R9, DISPATCH), (x86.UC_X86_REG_RSP, STACK)):
             vm.reg_write(rn, value)
         vm.emu_start(self.base + PERSONALITY, STOP, count=10_000)
+
+    def check(self, rows, base, table, pc, *, flags=0, target=0, start=0, answer=0, code=0xe0000001):
+        self.enter(base, table, pc, flags, target, start, answer, code)
+        reg = self.vm.reg_read
         if self.landing is None:
             assert reg(x86.UC_X86_REG_RIP) == STOP
             result = {0: 'continue_execution', 1: 'continue_search'}[reg(x86.UC_X86_REG_EAX)]

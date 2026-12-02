@@ -97,7 +97,8 @@ class SEHImageProbe(SEHScopeProbe):
         top = vm.reg_read(x86.UC_X86_REG_RSP)
         assert extent == 0x1178 and STACK <= top - extent < top < STACK + 0x4000
 
-    def emit_scopes(self, scopes, order, *, gs, mode, slots, split, placement, bounds=None, header=None):
+    def emit_scopes(self, scopes, order, *, gs, mode, slots, split, placement, bounds=None, header=None,
+                    symbol_rvas=None):
         offsets = OFFSETS if bounds is None else tuple(sorted(bounds))
         _, (by_block, _), _ = self.assign(scopes, offsets, offsets, offsets[::-1], gs=gs, capacity=16, retain=True)
         obj, control = self.read(OUT, "2Q")
@@ -130,7 +131,7 @@ class SEHImageProbe(SEHScopeProbe):
 
         if header is None:
             header = bytes((9, slots * 2, slots, 0x35 if slots else 0)) + bytes(2 * ((slots + 1) & -2))
-        assert header[0] == 9 and header[2] == slots and len(header) == 4 + 2 * ((slots + 1) & -2)
+        assert header[0] in (9, 17, 25) and header[2] == slots and len(header) == 4 + 2 * ((slots + 1) & -2)
         raw_unwind = header
         raw_unwind += struct.pack("<I", PERSONALITY)
         trailer = struct.pack("<3I", *(GS_DATA if gs else (0, 0, 0)))
@@ -149,8 +150,11 @@ class SEHImageProbe(SEHScopeProbe):
         assert self.read(RESULT, "3Q") == (0, 0, 0)
         assert tuple(self.read(row + 0x20, "Q")[0] for row in rows) == tuple(cached if raw[2] == LOCAL_FILTER else 0 for raw in original_scopes)
 
-        filters = {1: 1, LOCAL_FILTER: hot_start + 0x240, EXACT_FILTER: hot_start + 0x210}
-        personality = hot_start + 0x1F0
+        addresses = {LOCAL_FILTER: hot_start + 0x240, EXACT_FILTER: hot_start + 0x210, PERSONALITY: hot_start + 0x1F0}
+        if symbol_rvas is not None:
+            addresses.update(symbol_rvas)
+        filters = {1: 1, LOCAL_FILTER: addresses[LOCAL_FILTER], EXACT_FILTER: addresses[EXACT_FILTER]}
+        personality = addresses[PERSONALITY]
         self.put(cached + 0x18, "Q", base + filters[LOCAL_FILTER])
         fn_rvas = (PERSONALITY, EXACT_FILTER)
         entries = put_address_tree(self, PLACEMENT_TREE, ((IMAGE + rva, 0) for rva in fn_rvas), stride=0x480)
