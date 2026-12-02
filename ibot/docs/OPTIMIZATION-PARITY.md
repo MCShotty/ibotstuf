@@ -11113,6 +11113,33 @@ and packed helper bytes also matched checkpoint 541. Intel performed the
 subsequent physical register assignment in this comparison.
 [Portable arithmetic mask emitter](../reference/vector_integer_recipes.py) · [Native rows, register numbers and published helper hashes](../evidence/intel-1.0.10072.1125/vectorizer-integer-recipes.json)
 
+## Reconstruction 544 · Portable dispatch of the module optimization passes
+
+The reconstruction now dispatches pass implementations in Intel's order
+using the 20 constructor settings. The default configuration invokes 13
+sites, including indirect call promotion, inlining, basic-block and
+function ordering, and alignment. The forward vectorizer is an opt-in
+pass. Enabling every setting invokes all 23 sites. Clearing every setting
+still invokes branch fixup.
+
+We changed settings inside the supplied pass callbacks to measure when
+the original dispatcher reads them. Disabling normalization during its
+early invocation suppressed its late invocation. Disabling data ordering
+inside MAPAdder still let ReorderData run, even when MAPAdder returned an
+error. They share a single settings check. Changing `StaticBT` inside
+indirect call promotion affected the later serialization pass. The
+promotion pass had already read its own copy of the low byte.
+
+The portable and native dispatchers agreed across **1,028 configurations
+and 20,940 pass calls**, including 903 changes made during calls and
+20,666 supplied errors. This comparison covers scheduling, error handling
+and settings. The wait-replacement and alignment implementations also ran
+through the portable dispatcher on the same decoded function. Across 192
+layouts, the instruction streams, block addresses, alignment budgets and
+fragment bytes matched the existing native results. Replacing a wait
+changed the hot block's address in two layouts.
+[Portable pass dispatcher](../reference/pass_dispatch.py) · [Native comparisons and default pass list](../evidence/intel-1.0.10072.1125/pass-dispatch-model.json) · [Matched wait and alignment output](../evidence/intel-1.0.10072.1125/wait-alignment-pipeline.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -11122,8 +11149,10 @@ subsequent physical register assignment in this comparison.
    indirect fallback inside a hot loop through admission, scalar
    recovery and both final writers. Checkpoint 522 reproduces conditional
    branch repair within a fragment and across fragment boundaries.
-   Compare the composed image with
-   a captured original run identified by its hash.
+   Checkpoint 544 provides a portable dispatcher for all 23 pass sites
+   and runs the recovered wait and alignment workers through it. Continue
+   connecting the default workers on a shared module and compare the
+   composed image with a captured original run identified by its hash.
 2. **Trace automatic vectorizer admission.** Checkpoints 497–498 trace
    the generated counter from module construction to the nested count
    decision. Checkpoint 506 follows both nested outcomes through final

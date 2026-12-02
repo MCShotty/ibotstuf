@@ -14,6 +14,7 @@ from unicorn import x86_const as x86
 
 from ibot.reference.alignment import AlignmentBlock, AlignmentOptions, select_block_alignments
 from ibot.reference.function_splitting import fragment_emission_offsets
+from ibot.reference.pass_dispatch import dispatch_passes
 from ibot.reference.wait_instructions import replace_first_tpause
 from ibot.reference.x86_shortening import Instruction
 from .audit_intel_alignment_pipeline import (
@@ -95,6 +96,11 @@ class DefaultSuffixDispatcher(SequenceProbe):
         super().run_pass(machine, address, size, data)
 
 
+def alignment_blocks(rows, instructions):
+    return tuple(AlignmentBlock(freq, tuple(FORMS[TOKENS[r.opcode]][2] for r in block), edge)
+                 for (freq, _, edge), block in zip(rows, instructions, strict=True))
+
+
 def replay(dispatcher, emitter, decoder, defaults, repeats, hot, count, quality, wait_on, align_on):
     function = dispatcher.function
     rows = ((100, 'm' * repeats, None), (count, hot, 100), (100, 'r', 0))
@@ -109,15 +115,24 @@ def replay(dispatcher, emitter, decoder, defaults, repeats, hot, count, quality,
     assert function.order == selected == [site for site, enabled in ((WAIT_SITE, wait_on), (ALIGN_SITE, align_on)) if enabled]
     if wait_on and align_on:
         assert calls[-2:] == selected
+    expected = function.initial
+    expected_alignment = (None,) * len(expected)
+
+    def run_portable(site, relativizer):
+        nonlocal expected, expected_alignment
+        if site.call_rva == WAIT_SITE:
+            expected = tuple(replace_first_tpause(block) for block in expected)
+        elif site.call_rva == ALIGN_SITE:
+            expected_alignment = select_block_alignments(alignment_blocks(rows, expected), 100, quality, True)
+
+    scheduled = dispatch_passes(run_portable, {"DoTpauseExp": int(wait_on), "DoAligner": int(align_on)})
+    assert [site.call_rva for site in scheduled.calls] == calls and not scheduled.errors
     actual = function.instructions()
-    expected = tuple(replace_first_tpause(block) for block in function.initial) if wait_on else function.initial
     assert actual == expected and (not align_on or function.seen_by_aligner == actual)
     rewritten = sum(a != b for a, b in zip(actual, function.initial, strict=True))
     assert function.get(WAIT_STATS + 0x10, 'I') == (rewritten,)
     mnemonics = tuple(''.join(TOKENS[row.opcode] for row in block) for block in actual)
-    model = tuple(AlignmentBlock(freq, tuple(FORMS[t][2] for t in code), edge)
-                  for (freq, _, edge), code in zip(rows, mnemonics, strict=True))
-    expected_alignment = select_block_alignments(model, 100, quality, True) if align_on else (None,) * len(model)
+    model = alignment_blocks(rows, expected)
     alignment, selected_functions = function.read_block_alignments(function.blocks)
     assert alignment == tuple(item or (1, 0) for item in expected_alignment)
     assert selected_functions == int(any(expected_alignment))
