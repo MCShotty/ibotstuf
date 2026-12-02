@@ -1,6 +1,6 @@
 """Select the input for a packed operand of an Intel vector plan."""
 
-from collections.abc import Mapping
+from collections.abc import Collection, Mapping, Sequence
 from typing import NamedTuple
 
 
@@ -85,3 +85,28 @@ def select_vector_operand(part: int, packed: Mapping[int, int], scalar_lanes: Ma
     if not underlying:
         raise ValueError("The vector plan has no cached value or underlying scalar")
     return OperandSelection("cache_underlying" if single else "broadcast_underlying", 0, underlying)
+
+
+class ScalarPack(NamedTuple):
+    insert_before: int
+    index_bits: int
+    inserted_lanes: tuple[tuple[int, int], ...]
+    shuffle_mask: tuple[int, ...]
+
+
+def plan_cached_lane_pack(selection: OperandSelection, scalar_lanes: Mapping[tuple[int, int], int],
+                          block: Sequence[int], phis: Collection[int], *, width: int, scalable: bool) -> ScalarPack:
+    """Place and build a packed value from the scalar instructions of one unrolled part."""
+    if selection.anchor_lane is None or selection.operation not in ("broadcast_scalar", "assemble_lanes"):
+        raise ValueError("Packing requires a selected scalar instruction")
+    anchor = scalar_lanes[selection.part, selection.anchor_lane]
+    if anchor in phis:
+        before = next(inst for inst in block if inst not in phis)
+    else:
+        before = block[block.index(anchor) + 1]
+    if selection.operation == "broadcast_scalar":
+        return ScalarPack(before, 64, ((0, selection.value),), (0,) * width)
+    if scalable:
+        raise ValueError("Per-lane assembly requires a fixed vector width")
+    lanes = tuple((i, scalar_lanes[selection.part, i]) for i in range(width))
+    return ScalarPack(before, 32, lanes, ())

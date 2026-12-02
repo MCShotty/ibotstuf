@@ -11720,6 +11720,32 @@ helper. A published helper remains the evidence needed to attribute these
 IR instructions to that particular path.
 [Portable broadcast recipe](../reference/vector_plan_operands.py) · [Original builder and placement replay](../tools/audit_intel_vectorizer_broadcast.py) · [Comparison results](../evidence/intel-1.0.10072.1125/vectorizer-broadcast.json) · [LLVM broadcast builder](https://github.com/llvm/llvm-project/blob/llvmorg-19.1.7/llvm/lib/IR/IRBuilder.cpp#L1199)
 
+## Reconstruction 566 · Packing distinct scalar lanes and preserving their order
+
+For a fixed-width part with different values in its scalar lanes, Intel
+first cached a poison vector. It then inserted the scalar for each lane
+using a 32-bit index, starting at zero, and cached every intermediate
+vector. With uniform lanes, or with only lane zero available at widths
+above one, Intel used the 64-bit lane-zero insert and shuffle from
+checkpoint 565. Reversing which unrolled part was requested first
+preserved each part's own values and instruction order.
+
+Intel placed the sequence immediately after the selected scalar
+instruction. When that instruction was a PHI, Intel placed the sequence
+after **all leading PHIs**, including an unrelated trailing PHI. Both
+cases restored the builder to its previous block and instruction.
+The test used real function arguments, predecessor edges and PHI incoming
+values. It compared the original DLL's operand chains, instruction lists
+and each update to the packed-value cache against the reconstruction.
+
+Across 672 typed functions, 336 parts assembled distinct lanes, 952
+broadcast and 56 reused a scalar at fixed width one. All 4,144 cache
+writes matched. All 1,344 repeat queries returned the previous result,
+and all 672 queries for an unpopulated part reused part zero. The
+archived instruction graphs retain each scalar's input argument and both
+parts' outputs for an independent compiler replay.
+[Portable packing and placement](../reference/vector_plan_operands.py) · [Native lane and PHI replay](../tools/audit_intel_vectorizer_lane_packing.py) · [Results and decoded instruction graphs](../evidence/intel-1.0.10072.1125/vectorizer-lane-packing.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -11803,8 +11829,10 @@ IR instructions to that particular path.
    comparison compete at lookup. Checkpoint 564 recovers the uniformity
    classifier and its effect on broadcast and per-lane assembly.
    Checkpoint 565 follows typed IR broadcasts through preheader placement,
-   constant folding and cache reuse. Verify per-lane packing and the
-   standalone comparison in a published machine helper.
+   constant folding and cache reuse. Checkpoint 566 reproduces the
+   per-lane instruction and cache chains for two independent parts,
+   including placement after PHIs. Verify their outputs with an independent
+   LLVM runtime and the standalone comparison in a published machine helper.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.
