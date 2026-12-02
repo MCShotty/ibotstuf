@@ -10677,6 +10677,38 @@ publication. Whether the two arms select distinct data at execution
 requires a fixture whose arm values can be distinguished.
 [Portable predicate selection](../reference/vector_masks.py) · [Register assignments, helper contents and caller targets](../evidence/intel-1.0.10072.1125/vectorizer-float-helper.json)
 
+## Reconstruction 528 · What the two arms actually return on x86-64
+
+Twelve new scalar helpers compared a float with its double. One arm
+returned the original value and the other added the value to itself.
+We varied which arm contained the addition, the source condition and
+the position of the comparison. Intel selected all twelve, assigned the
+registers, generated the final helpers and redirected the vector calls.
+Intel's encoder and fixup writer supplied the scalar and packed bytes
+that ran on the Linux AVX2 host.
+
+Across **1,080 paired calls** with 90 binary32 inputs, the low word of
+`XMM0` agreed 576 times and differed 504 times. The packed helper
+executed both arms in sequence. Its last arm determined the value in
+all eight lanes of `YMM0`. For example, with input 1.0 and a `JNE`
+whose taken arm doubled the input, the scalar helper returned 2.0 in
+`XMM0` and the generated helper returned 1.0 in every lane. Swapping
+the arithmetic between the arms swapped those results. At all three
+call sites Intel's output check identified one consumed register,
+`ZMM1`, the alias family for `XMM1` and `YMM1`. The scalar helper
+left the doubled input in its low word. The packed helper left the
+joined mask there. The measurements end at the helper return.
+
+A second copy of each encoded scalar comparison exposed its hardware
+flags. Against the surviving packed mask and its complement, the scalar
+branch decision differed on all **48 NaN cases** and agreed on all
+ordered cases. The joined mask was all ones in every lane and every
+run. Inputs included signed zero, subnormals, infinities, quiet and
+signaling NaNs, and finite values that overflow when doubled. The
+receipt includes both helpers' bytes, input words and individual
+results for four representative values per helper.
+[Original encodings, call-site result counts and hardware outputs](../evidence/intel-1.0.10072.1125/vectorizer-float-execution.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -10709,8 +10741,9 @@ requires a fixture whose arm values can be distinguished.
    and executes their encoded instructions. Checkpoint 526 follows the
    integer comparison to the broadcast preheader. Checkpoint 527 follows
    a floating-point comparison through both arms, final helper publication
-   and redirection of the caller's vector-loop calls. Compare execution
-   of both helpers with distinguishable input and arm values.
+   and redirection of the caller's vector-loop calls. Checkpoint 528
+   executes complete scalar and packed helpers with arithmetic on one
+   arm. Trace callers that consume an arm's returned value.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.

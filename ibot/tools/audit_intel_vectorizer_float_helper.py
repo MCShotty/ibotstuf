@@ -70,6 +70,19 @@ class FloatHelperProbe(HelperPlanProbe):
         self.machine.emu_start(start, end, count=12_000_000)
         assert self.machine.reg_read(x86.UC_X86_REG_RIP) == end
 
+    def finish_caller(self):
+        self.nested = False
+        self.results, self.invalidations, self.materializations = [], [], []
+        self.preheader = self.pointer_vector(self.function + 0x3E0)[1]
+        self.preheader_predecessors, self.stack_ops = [], []
+        self.active_plan, = self.get(self.state + 0x28, "Q")
+        self.advance(SCANNED_CALLS, ADVANCE)
+        assert self.results == [1] and self.invalidations == [1]
+        self.advance(ADVANCE, RETURN)
+        callers = self.pointer_vector(self.function + 0x3E0)
+        assert len(callers) == 10 and self.visited == [0x500, 0x602] and self.selected == [0x500]
+        return callers
+
 
 class FloatTrace:
     def __init__(self, probe):
@@ -201,18 +214,9 @@ class FloatTrace:
         assert p.lift_order == [p.helper, p.function, p.clone, p.final_helper]
         original = p.calls(p.source_caller[2][1])
         assert original != symbol
-        p.nested = False
-        p.results, p.invalidations, p.materializations = [], [], []
-        p.preheader = p.pointer_vector(p.function + 0x3E0)[1]
-        p.preheader_predecessors, p.stack_ops = [], []
-        p.active_plan, = p.get(p.state + 0x28, "Q")
-        p.advance(SCANNED_CALLS, ADVANCE)
-        assert p.results == [1] and p.invalidations == [1]
-        p.advance(ADVANCE, RETURN)
-        callers = p.pointer_vector(p.function + 0x3E0)
+        callers = p.finish_caller()
         scalar_rows, packed_rows = (p.read_block_code(b) for b in (callers[2], callers[-1]))
         assert p.calls(scalar_rows) == original and p.calls(packed_rows) == symbol
-        assert len(callers) == 10 and p.visited == [0x500, 0x602] and p.selected == [0x500]
         assert p.read_block_code(dest) == final and p.source_graph(p.helper) == p.source_helper
         return dict(source_loads=split, branch_condition=condition, caller_taken_exit=taken_exit,
                     selector=self.selector, immediate=self.immediate, cached_values_at_complement=self.packed_count,
