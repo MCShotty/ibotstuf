@@ -11819,6 +11819,34 @@ lookup. Execution of the language handler and Microsoft Windows dispatch
 are separate comparisons.
 [Portable scope placement](../reference/seh_scopes.py) · [Intel scope tables and block extents](../evidence/intel-1.0.10072.1125/guarded-seh-scopes.json) · [Wine handler and frame results](../evidence/intel-1.0.10072.1125/wine-guarded-seh-unwind.json)
 
+## Reconstruction 570 · How one return changes admission for a standalone integer comparison
+
+When both returns from the helper preserved the flags from its original
+`CMP`, Intel used that comparison as the function's exit definition
+for EFLAGS. The helper's own conditional branch consumed it. EFLAGS is
+outside the vectorizer's five accepted return registers, so the caller
+returned normally at the loop-output check. It requested zero clones in
+all eight such cases.
+
+Writing fresh flags on either return was sufficient to change that
+decision. Intel merged the two distinct exit definitions into a phi.
+The branch still used the original comparison. The merged value had no
+terminal consumers. All 24 such callers passed admission and requested
+one clone, including all 16 callers that refreshed flags on just one
+return. Each reached an eight-lane plan. At the first opposite-edge
+mask, the plan requested a broadcast of the original comparison.
+Publication of a helper body for this internal integer branch remains open.
+
+The portable exit summary matched all 388 register entries per helper,
+12,416 entries in total, including the native phi's source order.
+The portable use walk and output check matched all 80 native EFLAGS
+queries. The 32 cases covered `CMP32rr` and `CMP64rr`, equality and
+inequality, both caller exit directions and four placements of the
+final flag writes. One arm doubled the returned float. All 1,152 native
+x86-64 calls to the original encoded scalar helpers returned the expected
+value, including inputs equal only in their low 32 bits.
+[Portable exit summaries](../reference/vector_exit_values.py) · [Intel admission and source execution replay](../tools/audit_intel_vectorizer_branch_exits.py) · [Per-case decisions and scalar bytes](../evidence/intel-1.0.10072.1125/vectorizer-branch-exits.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -11906,8 +11934,10 @@ are separate comparisons.
    per-lane instruction and cache chains for two independent parts,
    including placement after PHIs. Checkpoint 567 verifies both outputs
    on x86-64 for all archived fixed-width graphs. Checkpoint 568 recovers
-   and executes the local EAX immediate forms followed by `JNE`. Trace
-   the standalone comparison through publication of a machine helper.
+   and executes the local EAX immediate forms followed by `JNE`.
+   Checkpoint 570 separates the early return for a consumed EFLAGS output
+   from the selected eight-lane plan for standalone comparisons. Trace
+   the internal comparison through publication of a machine helper.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.
