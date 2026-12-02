@@ -10239,6 +10239,26 @@ The input, first loop's output, returned count and surrounding bytes
 matched in every case.
 [Full buffers, per-operation totals and examples](../evidence/intel-1.0.10072.1125/host-vectorizer-sibling-fills.json)
 
+## Reconstruction 512 · Portable x86 opcode admission and widening
+
+The portable implementation now reproduces both x86 builder methods used
+when Intel widens an instruction. One tests membership. The other looks
+up the operation for a source width, target width and operand form.
+For `VMOVSSrm`, the regular lookup returns an eight-wide load and the
+alternate lookup returns a register move. For `VANDPSrr`, the regular
+lookup returns the packed integer AND, `VPANDYrr`.
+[Portable opcode rules](../reference/vector_opcodes.py)
+
+We called Intel's membership method on all 19,817 x86 opcode IDs, then
+called its lookup for each ID with eight combinations of widths and
+operand form. All **158,536 catalogue lookups** matched the port. A
+further 840 calls checked neighboring widths and nonzero high bits on
+every opcode with a mapping. Intel accepted 31 instructions for
+membership. Four instructions had a mapping outside that set, namely
+`MOV8mr`, `VCVTSI2SSrr_Int`, `VROUNDSSri_Int` and `VUCOMISSrr`.
+That distinction accounts for the unused byte-store mapping in
+checkpoint 511. [Native membership, complete mapping tables and width comparisons](../evidence/intel-1.0.10072.1125/vectorizer-opcode-policy.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
