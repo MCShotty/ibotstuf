@@ -9727,6 +9727,34 @@ those cases. One run grew a one-pair vector six times and finished
 with 121 entries. The repository suite now has 50 passing tests.
 [Generic edge binder](../reference/indirect_edges.py) · [Native comparisons and vector growth](../evidence/intel-1.0.10072.1125/unknown-edge-binding.json)
 
+## Reconstruction 495 · Discovery of a compiled absolute switch
+
+GCC compiled an eight-case unsigned C switch to `jmp qword ptr
+[rcx*8+disp32]` in a Windows x64 PE. The instruction contains the
+table address directly. Intel's decoder read that numeric operand, and
+its emitter regenerated all seven instruction bytes. The native indirect
+branch classifier returned kind zero with a pointer to the jump operand.
+The disassembler used its displacement to locate the table in the PE,
+classified it as absolute, registered it with both the function and the
+binary context, and replaced the displacement with the data symbol. The
+packaged R10/R11 jumps at checkpoint 490 returned a null operand pointer
+at this decision.
+
+With the constructor's default table mode, the binder looked up all
+eight local symbols and emitted eight edges in source table order. The
+jump at function offset 7 targets offsets 40, 48, 64, 72, 80, 88, 16
+and 32. Disabling table handling still registered and annotated the
+jump, then cleared function eligibility and skipped population. Each
+result held with PE relocation lookup on and off. The replay supplied
+ordinary section bounds, instruction boundaries and local label identities.
+
+The two input images were independently linked at `0x400000` and
+`0x60000000`. Together they passed 110 original-function executions
+against unsigned C arithmetic, including out-of-range indices. Every
+in-range execution read the expected eight-byte slot and entered the
+case address later recovered by the optimizer.
+[Compiler inputs, native registration and ordered control-flow edges](../evidence/intel-1.0.10072.1125/compiled-absolute-switch.json)
+
 ## Rebuild order
 
 1. **Verify a production absolute-table handoff.** Locate an original
@@ -9734,9 +9762,9 @@ with 121 entries. The repository suite now has 50 passing tests.
    writer's relocation state and output with the pinned replays.
    The packaged memory routines supply real absolute-switch inputs.
    Both original front-end paths for those source forms are established.
-   Seek an absolute jump form that the original instruction analyzer
-   admits and follow its first registration without supplying a symbol
-   on the jump operand.
+   Checkpoint 495 supplies a compiler-produced absolute switch that
+   Intel discovers from the numeric instruction operand. Follow those
+   bound case labels through the writer and its output drivers.
 2. **Trace automatic vectorizer admission.** Follow the selected caller
    and its generated helper through the full pass with Intel's arithmetic
    defaults. The generated helper's counter propagation has been traced
