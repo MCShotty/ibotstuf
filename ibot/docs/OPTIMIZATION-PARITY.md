@@ -10931,6 +10931,32 @@ recorded relocation rows and staged bytes. The 36 position-independent
 outputs retained their full PE hashes.
 [Portable symbol binding](../reference/jump_tables.py) · [Two-table writer output, emitted bytes and load addresses](../evidence/intel-1.0.10072.1125/symbolic-table-binding.json)
 
+## Reconstruction 537 · How each x86 branch condition becomes a packed comparison
+
+Intel's planner reads the conditional branch and writes a selector into
+the scalar comparison that produced its flags. For `VUCOMISSrr`, the
+planner distinguishes all ten equality and ordering conditions. It writes
+zero for the six overflow, sign and parity conditions. We followed this
+write to the packed instruction builder in all 32 helpers, covering all
+16 conditions with the arithmetic placed on either arm.
+
+Only `JNE` (selector 33) emitted the not-equal-or-unordered `VCMPPS`
+immediate 4. Every other branch emitted ordered equality, immediate 0.
+For a fixed arithmetic-arm placement those two immediates accounted for
+the only two distinct packed helper binaries. All 32 helpers reached
+publication, and all 96 vector-loop calls targeted the generated helpers.
+The portable selector matches Intel's native condition converter, including
+its use of the low 32 bits of the input.
+
+On the AVX2 host we ran **2,880 source/output pairs** over 90 binary32
+inputs. The scalar branch and packed mask differed on 1,204 ordered
+comparisons and 72 unordered comparisons. With input 1.0, a scalar
+`JB` comparing 1.0 with 2.0 took its doubling arm and returned 2.0.
+The packed comparison produced a false mask and the emitted helper
+returned 1.0. The receipt gives the observed scalar decision and packed
+mask for less, equal, greater and unordered for each branch.
+[Portable condition mapping](../reference/vector_masks.py) · [Native planner and emitter, encoded helpers and hardware outcomes](../evidence/intel-1.0.10072.1125/vectorizer-branch-predicates.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -10970,7 +10996,9 @@ outputs retained their full PE hashes.
    Checkpoint 530 follows a live return into a caller multiply.
    Checkpoint 531 verifies the complete caller through return, including
    the scalar byte stores and packed groups that retain their original
-   destination bytes. An exploratory replay of the integer-comparison
+   destination bytes. Checkpoint 537 follows all 16 floating-point branch
+   conditions through packed helper publication and hardware execution.
+   An exploratory replay of the integer-comparison
    helper stopped during preheader insertion-point selection. Its broadcast
    and publication in the original compiler remain unverified.
 3. **Verify a production absolute-table handoff.** Locate an original

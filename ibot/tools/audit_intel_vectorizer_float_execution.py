@@ -17,6 +17,7 @@ import capstone
 import pefile
 from unicorn import x86_const as x86
 
+from ibot.reference.vector_masks import compare_immediate, lifted_branch_predicate
 from .audit_intel_pass_dispatch import REFERENCE_SHA256
 from .audit_intel_vectorizer_caller_layout import place_blocks, set_row
 from .audit_intel_vectorizer_float_helper import COUNT_ACCEPTED, FloatHelperProbe, NESTED_RETURN, SCANNED_CALLS
@@ -28,6 +29,7 @@ from .check_promoted_fallback_image import byte_directive
 
 SCALAR, PACKED, FLAGS, STRIDE = 32, 256, 640, 1024
 ALL_BITS, INFINITY, QUIET_BIT = 0xFFFFFFFF, 0x7F800000, 0x400000
+UCOMISS_RELATIONS = {(0, 0, 0): "greater", (1, 0, 0): "equal", (0, 0, 1): "less", (1, 1, 1): "unordered"}
 
 
 class ArithmeticArms(FloatHelperProbe):
@@ -136,7 +138,9 @@ def encode_case(p, encoder, decoder, header, condition, double_taken):
     neg, = (i for i in instructions if i.mnemonic == "vxorpd")
     joined = instructions[-2]
     neg_reg, join_reg = neg.reg_name(neg.operands[0].reg), joined.reg_name(joined.operands[0].reg)
-    assert neg_reg == "ymm3" and join_reg == "ymm1" and comparison.bytes[-1] == {4: 0, 5: 4}[condition]
+    assert bytes.fromhex(scalar)[branch_offset] == 0x70 + condition
+    assert neg_reg == "ymm3" and join_reg == "ymm1"
+    assert comparison.bytes[-1] == compare_immediate(lifted_branch_predicate(condition))
     return dict(header_loads=header, scalar_condition=condition, double_on_taken=double_taken,
                 scalar=scalar, scalar_branch_offset=branch_offset, flags_prefix=prefix, packed=packed["code"],
                 immediate=comparison.bytes[-1], complement=neg_reg, join=join_reg,
@@ -195,7 +199,7 @@ def read_result(fn, index):
             struct.unpack_from("<Q", result.raw, 104)[0])
 
 
-def host(cases, words):
+def host(cases, words, *, record_conditions=False):
     require_avx_host()
     assert "avx2" in Path("/proc/cpuinfo").read_text().split()
     with TemporaryDirectory() as directory:
@@ -208,7 +212,7 @@ def host(cases, words):
             functions = [getattr(library, f"{kind}_{i}") for kind in ("source", "packed", "flags")]
             for fn in functions:
                 fn.argtypes, fn.restype = [ctypes.c_size_t, ctypes.c_void_p], None
-            counts, examples = Counter(), []
+            counts, examples, outcomes = Counter(), [], {}
             for j, word in enumerate(words):
                 doubled = doubled_bits(word)
                 a, b = (struct.unpack("<f", n.to_bytes(4, "little"))[0] for n in (word, doubled))
@@ -216,13 +220,23 @@ def host(cases, words):
                 scalar, packed, flags = [read_result(fn, j) for fn in functions]
                 zf, pf, cf = (bool(flags[4] & (1 << bit)) for bit in (6, 2, 0))
                 assert (zf, pf, cf) == (unordered or a == b, unordered, unordered or a < b)
-                taken = zf if case["scalar_condition"] == 4 else not zf
+                assert flags[4] & ((1 << 7) | (1 << 11)) == 0
+                condition = case["scalar_condition"]
+                # VUCOMISS clears SF and OF. Each odd-numbered Jcc inverts the preceding one.
+                even_conditions = (False, cf, zf, cf or zf, False, pf, False, zf)
+                taken = even_conditions[condition // 2] != bool(condition & 1)
                 scalar_word = doubled if taken == case["double_on_taken"] else word
                 assert scalar[0] == (scalar_word, 0, 0, 0, 0, 0, 0, 0)
                 assert scalar[1] == (doubled, 0, 0, 0, 0, 0, 0, 0)
                 expected_mask = (a == b) if case["immediate"] == 0 else (a != b)
                 assert packed[2] == ((0 if expected_mask else ALL_BITS),) * 8 and packed[1] == (ALL_BITS,) * 8
-                assert (taken != expected_mask) == unordered
+                if condition in (4, 5):
+                    assert (taken != expected_mask) == unordered
+                if record_conditions:
+                    relation = UCOMISS_RELATIONS[zf, pf, cf]
+                    decision = dict(scalar_taken=taken, packed_true=packed[2][0] == 0)
+                    assert outcomes.setdefault(relation, decision) == decision
+                    counts.update(ordered_mask_differences=int(not unordered and taken != expected_mask))
                 # In source-block traversal order the taken arm is emitted first.
                 final_word = word if case["double_on_taken"] else doubled
                 assert packed[0] == (final_word,) * 8
@@ -233,8 +247,11 @@ def host(cases, words):
                                          scalar_low_word=f"{scalar[0][0]:08x}", packed_low_word=f"{packed[0][0]:08x}"))
                 counts.update(paired_calls=1, scalar_taken=int(taken), scalar_fallthrough=int(not taken),
                               same_low_word=int(scalar_word == final_word), different_low_word=int(scalar_word != final_word),
-                              unordered_mask_differences=int(taken != expected_mask))
+                              unordered_mask_differences=int(unordered and taken != expected_mask))
             case["hardware"], case["examples"] = dict(counts), examples
+            if record_conditions:
+                assert set(outcomes) == {"less", "equal", "greater", "unordered"}
+                case["condition_outcomes"] = outcomes
             totals.update(counts)
     return dict(totals)
 
