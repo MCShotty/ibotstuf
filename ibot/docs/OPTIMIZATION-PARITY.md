@@ -11640,6 +11640,32 @@ from the actual call or entry to each function. This exercised Wine 10
 in x64 emulation. Microsoft Windows exception dispatch remains open.
 [Intel PE output](../evidence/intel-1.0.10072.1125/guarded-stack-frames.json) · [Independent lookup and unwind replay](../tools/check_guarded_stack_unwind.py) · [Per-image unwind results](../evidence/intel-1.0.10072.1125/wine-guarded-stack-unwind.json)
 
+## Reconstruction 563 · How the vectorizer chooses a value for each unrolled part
+
+Intel first looks for a packed value in the requested part of the
+unrolled loop. If only the first scalar lane is available for that part,
+it uses that lane before looking at any packed value from part zero.
+Only when both lookups miss does it retry part zero. In a fixed
+one-lane plan, an external comparison first requested at part three
+was cached at part zero. A subsequent request for part one reused it.
+An explicit scalar request returned the comparison's original value.
+
+On an eight-lane plan with the first scalar lane present, Intel selected
+a broadcast when the value was uniform or the last lane was missing.
+With all eight lanes present for a nonuniform value, it selected lane
+assembly and used lane seven as the insertion anchor. A scalable minimum
+width of one still took the materialization path. Fixed width one
+cached the scalar directly.
+
+The portable selector matched 668 vector queries on twelve Intel plans.
+An additional 96 direct scalar queries checked the returned values and
+cache contents. The selected helper naturally used eight lanes and one
+part. The other widths, parts and lane populations were controls built
+with Intel's own cache setters. For the original external comparison,
+all twelve plans selected a broadcast in `vector.ph`; the emitted
+broadcast instruction remains unverified on that path.
+[Operand selection](../reference/vector_plan_operands.py) · [Original lookup and cache replay](../tools/audit_intel_vectorizer_operand_selection.py) · [Results by operand source](../evidence/intel-1.0.10072.1125/vectorizer-operand-selection.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -11718,8 +11744,10 @@ in x64 emulation. Microsoft Windows exception dispatch remains open.
    542 measures the saved registers and inputs to each of three consecutive
    calls in the add and AND cases. Checkpoint 543 reproduces the instructions
    and register allocation of the four arithmetic mask producers. For a
-   standalone scalar comparison imported as an external value, tracing
-   still ends during preheader insertion-point selection.
+   standalone scalar comparison imported as an external value, checkpoint
+   563 verifies how packed parts, first scalar lanes and the original
+   comparison compete at lookup. Trace the emitted external broadcast
+   beyond selection of the preheader.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.
