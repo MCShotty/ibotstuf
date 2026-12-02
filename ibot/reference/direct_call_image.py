@@ -23,12 +23,14 @@ class GuardedCallImage(NamedTuple):
 
 
 _SCALAR_MEMORY_LOADS = frozenset(("MOV8rm", "MOV16rm", "MOV32rm", "MOV64rm", "MOVSSrm", "MOVSDrm"))
+_TAIL_CALL_TAG = 4
 
 
 class _Branch(NamedTuple):
     target: int
     condition: int | None
     short: bool
+    original_image: bool = False
 
     def prefix(self, short):
         if self.condition is None:
@@ -55,24 +57,34 @@ def original_guard_operand(row: Instruction, address_tag: int | None) -> int | N
     return None
 
 
-def _block_bodies(function, symbols, block_symbols, encode_fixed, source_rvas, address_tag):
+def _block_bodies(function, symbols, block_symbols, encode_fixed, source_rvas, address_tag, *,
+                  first_index=0, entry_index=None):
     blocks = {b.label: b for b in function.blocks}
-    positions = {block_symbols[label]: i for i, label in enumerate(function.layout)} if block_symbols is not None else {}
+    positions = {block_symbols[label]: i for i, label in enumerate(function.layout, first_index)} if block_symbols else {}
     bodies = []
     for label in function.layout:
         prefix, calls, originals, branches = bytearray(), [], [], []
         for row in blocks[label].code:
             at = len(prefix)
             operands = row.operands[:prime_operand_count(row.operands)]
-            if row.opcode in ("JMP_1", "JMP_4", "JCC_1", "JCC_4") and block_symbols is not None:
+            tail = row.opcode == "JMP_4" and annotation_value(row, _TAIL_CALL_TAG) is not None
+            if tail or (block_symbols is not None and row.opcode in ("JMP_1", "JMP_4", "JCC_1", "JCC_4")):
                 conditional = row.opcode.startswith("JCC")
-                if (len(operands) != 1 + int(conditional) or operands[0][0] != SYMBOL or operands[0][1] not in positions
+                if (len(operands) != 1 + int(conditional) or operands[0][0] != SYMBOL
                         or (conditional and (operands[1][0] != IMMEDIATE or not 0 <= operands[1][1] <= 15))):
                     raise ValueError("Invalid local branch destination or condition")
                 if branches and (conditional or len(branches) != 1 or branches[0].condition is None):
                     raise ValueError("A conditional may be followed by one unconditional branch")
-                branches.append(_Branch(positions[operands[0][1]], operands[1][1] if conditional else None,
-                                        row.opcode.endswith("_1")))
+                symbol = operands[0][1]
+                if symbol in positions:
+                    branch = _Branch(positions[symbol], operands[1][1] if conditional else None, row.opcode.endswith("_1"))
+                elif tail and symbol in symbols and entry_index is not None:
+                    branch = _Branch(entry_index(symbol), None, False)
+                elif tail and symbol not in symbols and symbol in source_rvas:
+                    branch = _Branch(source_rvas[symbol], None, False, original_image=True)
+                else:
+                    raise ValueError("Invalid branch destination")
+                branches.append(branch)
                 continue
             if branches:
                 raise ValueError("Local branches must terminate the block")
@@ -108,7 +120,7 @@ def _block_bodies(function, symbols, block_symbols, encode_fixed, source_rvas, a
     return bodies
 
 
-def _jump_layout(bodies, block_alignments=None):
+def _jump_layout(bodies, block_alignments=None, *, translated_rva=None):
     alignments = block_alignments if block_alignments is not None else [(0, False)] * len(bodies)
     forms = [[branch.short for branch in b.branches] for b in bodies]
     starts, sizes, position = [], [], 0
@@ -135,7 +147,12 @@ def _jump_layout(bodies, block_alignments=None):
             delta = position - starts[i]
             starts[i] = position
             for j, branch in enumerate(body.branches):
-                target = starts[branch.target] + (delta if branch.target > i else 0)
+                if branch.original_image:
+                    if translated_rva is None:
+                        continue
+                    target = branch.target - translated_rva
+                else:
+                    target = starts[branch.target] + (delta if branch.target > i else 0)
                 short = layout_uses_short_branch(position, sizes[i], target)
                 if short != forms[i][j]:
                     forms[i][j], changed = short, True
@@ -151,58 +168,70 @@ def emit_guarded_call_image(
     encode_fixed: Callable[[Instruction], bytes], *, alignment: int = 16,
     block_symbols: Mapping[int, Mapping[int, int]] | None = None,
     source_rvas: Mapping[int, int], original_address_tag: int | None,
-    secondary_entries: Mapping[int, int] | None = None,
+    secondary_entries: Mapping[int, int] | None = None, translated_rva: int | None = None,
 ) -> GuardedCallImage:
-    """Produce local bytes and the original-image relocations from ordinary call guards.
+    """Place single-fragment functions and bind their calls, tail jumps and data references.
 
     A secondary public symbol names its owned block through secondary_entries.
-    Other local function symbols resolve to the primary entry. An external direct
-    call, guard load or scalar RIP-relative load can name a symbol in source_rvas.
-    The original addresses become concrete when the consumer supplies both image bases.
+    An original-image tail jump uses a four-byte displacement until the section's
+    position relative to the original image is supplied in translated_rva. Short
+    tail jumps to the original image then depend on that placement.
     """
     if len(order) != len(functions) or set(order) != set(functions):
         raise ValueError("The emission order must contain each function once")
     if alignment <= 0 or alignment & (alignment - 1):
         raise ValueError("The function alignment must be a positive power of two")
     local_symbols = {symbol: target for symbol, target in symbols.items() if target.function in functions}
-    output, extents, block_positions, fixups, originals = bytearray(), {}, {}, [], []
+    keys = [(address, label) for address in order for label in functions[address].layout]
+    indices = {key: i for i, key in enumerate(keys)}
+
+    def entry_index(symbol):
+        callee = local_symbols[symbol]
+        label = functions[callee.function].entry
+        if callee.entry_ordinal:
+            if secondary_entries is None or symbol not in secondary_entries:
+                raise ValueError("The transfer needs the registered block for its secondary entry")
+            label = secondary_entries[symbol]
+        if (callee.function, label) not in indices:
+            raise ValueError("The registered entry block is absent from its function layout")
+        return indices[callee.function, label]
+
+    bodies, alignments = [], []
     for address in order:
         function = functions[address]
-        output.extend(x86_nop_padding(-len(output) % alignment, features=2, tuning=0))
-        start = len(output)
         if function.layout[0] != function.entry:
             raise ValueError("The primary entry must be the first emitted block")
-        bodies = _block_bodies(function, local_symbols, block_symbols[address] if block_symbols is not None else None,
-                               encode_fixed, source_rvas, original_address_tag)
-        starts, forms = _jump_layout(bodies)
-        for label, body, offset, selected in zip(function.layout, bodies, starts, forms, strict=True):
-            base = start + offset
-            block_positions[address, label] = base
-            for at, symbol in body.calls:
-                callee = local_symbols[symbol]
-                if callee.entry_ordinal:
-                    if secondary_entries is None or symbol not in secondary_entries:
-                        raise ValueError("The direct call needs the registered block for its secondary entry")
-                    entry_label = secondary_entries[symbol]
-                else:
-                    entry_label = functions[callee.function].entry
-                fixups.append((base + at, base + at + 1, 4, callee.function, entry_label))
-            for kind, src, dst, rva, at, field, addend in body.originals:
-                originals.append((kind, src, dst, rva, base + at, base + field, addend))
-            output.extend(body.prefix)
-            for branch, short in zip(body.branches, selected, strict=True):
-                prefix = branch.prefix(short)
-                width = 1 if short else 4
-                at = len(output)
-                fixups.append((at, at + len(prefix), width, address, function.layout[branch.target]))
-                output.extend(prefix + bytes(width))
-        extents[address] = (start, len(output))
+        labels = block_symbols[address] if block_symbols is not None else None
+        bodies.extend(_block_bodies(function, local_symbols, labels, encode_fixed, source_rvas, original_address_tag,
+                                    first_index=len(bodies), entry_index=entry_index))
+        alignments.extend((alignment if label == function.entry else 0, False) for label in function.layout)
+    starts, forms = _jump_layout(bodies, alignments, translated_rva=translated_rva)
+    output, extents, fixups, originals = bytearray(), {}, [], []
+    for (address, label), body, base, selected in zip(keys, bodies, starts, forms, strict=True):
+        output.extend(x86_nop_padding(base - len(output), features=2, tuning=0))
+        output.extend(body.prefix)
+        for at, symbol in body.calls:
+            fixups.append((base + at, base + at + 1, 4, starts[entry_index(symbol)]))
+        for kind, src, dst, rva, at, field, addend in body.originals:
+            originals.append((kind, src, dst, rva, base + at, base + field, addend))
+        for branch, short in zip(body.branches, selected, strict=True):
+            prefix = branch.prefix(short)
+            width = 1 if short else 4
+            at = len(output)
+            field = at + len(prefix)
+            if branch.original_image and not short:
+                originals.append((1, 0, 1, branch.target, at, field, width))
+            else:
+                target = branch.target - translated_rva if branch.original_image else starts[branch.target]
+                if branch.original_image and not 0 <= target <= 0x7fffffff:
+                    raise ValueError("Short tail target is outside Intel's section-relative relocation range")
+                fixups.append((at, field, width, target))
+            output.extend(prefix + bytes(width))
+        if label == functions[address].layout[-1]:
+            extents[address] = (starts[indices[address, functions[address].entry]], len(output))
     unrelocated = bytes(output)
     relocations = []
-    for source, field, width, target, label in fixups:
-        if (target, label) not in block_positions:
-            raise ValueError("The registered entry block is absent from its function layout")
-        destination = block_positions[target, label]
+    for source, field, width, destination in fixups:
         displacement = pc_relative_displacement(destination, field, width)
         output[field:field + width] = displacement.to_bytes(width, "little", signed=True)
         relocations.append((3 if width == 1 else 1, 1, 1, destination, source, field, width))

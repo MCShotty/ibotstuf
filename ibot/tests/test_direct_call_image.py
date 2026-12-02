@@ -19,6 +19,38 @@ def encode_fixed(row):
 
 
 class DirectCallImageTest(unittest.TestCase):
+    def test_local_condition_then_tail_jump_to_original_code(self):
+        condition = Instruction("JCC_1", 0, 0, ((5, 99), (2, 4)))
+        tail = Instruction("JMP_4", 0, 0, ((5, 91), (6, 0), (2, 4 << 56)))
+        ret = Instruction("RET64", 0, 0, ())
+
+        def emit(jump):
+            blocks = (DecodedBlock(0, (condition, jump), 2), DecodedBlock(1, (ret,), 1))
+            fn = DecodedFunction(0, blocks, (0, 1), 2)
+            return emit_guarded_call_image({1: fn}, (1,), {}, encode_fixed,
+                                           block_symbols={1: {0: 97, 1: 99}}, source_rvas={91: 0x4000},
+                                           original_address_tag=None)
+
+        result = emit(tail)
+        self.assertEqual(result.image.code, bytes.fromhex("74 05 e9 00000000 c3"))
+        self.assertEqual(result.image.relocations, ((3, 1, 1, 7, 0, 1, 1),))
+        self.assertEqual(result.original_relocations, ((1, 0, 1, 0x4000, 2, 3, 4),))
+        with self.assertRaisesRegex(ValueError, "branch destination"):
+            emit(tail._replace(operands=tail.operands[:1]))
+
+    def test_short_tail_to_registered_secondary_entry_and_before_section(self):
+        tail = Instruction("JMP_4", 0, 0, ((5, 91), (6, 0), (2, 4 << 56)))
+        caller = DecodedFunction(0, (DecodedBlock(0, (tail,), 1),), (0,), 1)
+        ret = function().blocks[0].code
+        callee = DecodedFunction(14, (DecodedBlock(14, ret, 1), DecodedBlock(15, ret, 1)), (14, 15), 1)
+        args = dict(alignment=1, source_rvas={91: 0x1e0}, original_address_tag=None, translated_rva=0x200)
+        local = emit_guarded_call_image({1: caller, 2: callee}, (1, 2), {91: DirectTarget(2, 1)}, encode_fixed,
+                                        secondary_entries={91: 15}, **args)
+        self.assertEqual(local.image.code, bytes.fromhex("eb01 c3 c3"))
+        self.assertEqual(local.image.relocations, ((3, 1, 1, 3, 0, 1, 1),))
+        with self.assertRaisesRegex(ValueError, "section-relative relocation range"):
+            emit_guarded_call_image({1: caller}, (1,), {}, encode_fixed, **args)
+
     def test_scalar_rip_load_relocation_names_the_original_literal(self):
         operands = ((1, 135), (1, 58), (2, 1), (1, 0), (5, 91), (1, 0))
         load = Instruction("MOVSDrm", 0, 12, operands)

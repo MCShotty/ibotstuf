@@ -12296,6 +12296,49 @@ cases, including out-of-range distances and unsigned values above
 `INT64_MAX`. The hardware runner used the Windows x64 calling convention.
 [Portable image writer](../reference/direct_call_image.py) · [Trace, native fixup and hardware comparison](../tools/audit_intel_profiled_distance_score.py) · [Measured counts and output hashes](../evidence/intel-1.0.10072.1125/profiled-distance-score.json)
 
+## Reconstruction 587 · Profile-selected tail paths and jumps between functions
+
+The packaged jump scorer at RVA `0x86b6f0` returned directly on 1,338 of
+2,094 measured calls. Its other 756 calls ended with a jump to the distance
+scorer at `0x86b650`. The original solver supplied the arguments during
+the five checkpoint 585 workloads. Tracing checked every returned double
+against the scoring formula and all four argument registers at every
+transfer to the distance scorer.
+
+Intel, LLVM 19 and Capstone agreed on all 45 instruction boundaries in the
+182-byte caller. Given the child entry and the two tail annotations, Intel’s
+CFG finalizer produced seven blocks. For each set of measured counts, its
+default PreciseTSP solver put the more frequently used distance path
+immediately after the direction test. The portable solver matched all five
+orders. Branch repair preserved both inter-function jumps in every order.
+
+| Taken share in the input workload | Caller entries | Direct returns | Forward-distance tail calls | Backward-distance tail calls |
+| ---: | ---: | ---: | ---: | ---: |
+| 0% | 184 | 166 | 0 | 18 |
+| 12.5% | 539 | 355 | 129 | 55 |
+| 50% | 639 | 409 | 178 | 52 |
+| 87.5% | 704 | 385 | 144 | 175 |
+| 100% | 28 | 23 | 0 | 5 |
+
+The single-fragment section writer now chooses branch widths across
+function boundaries, including registered secondary entries. Intel’s
+writer selected a two-byte tail jump for a target 127 bytes ahead of the
+block start and a five-byte jump at 128. For backward targets it measured
+from the current block end. A target in the original image can also take the
+short form when the section placement is known. Intel recorded those short
+jumps in the layout relocation table. It recorded five-byte jumps to
+original code in the original-image relocation table.
+
+Across 100 controlled placements, 94 completed native fixup resolution.
+All 60 short jumps and 34 near jumps matched the portable instruction bytes,
+destination address and relocation row. For the other six, the short
+jump’s target preceded the section relocation base. The audit observed
+entry to Intel’s own address-range diagnostic and stopped there. The
+reference reports that placement condition. These are writer fixtures. The
+packaged caller and child have yet to be compared together in a complete
+linked translation.
+[Section writer](../reference/direct_call_image.py) · [Packaged caller trace and native writer replay](../tools/audit_intel_profiled_tail_layout.py) · [Workloads, branch encodings and relocation records](../evidence/intel-1.0.10072.1125/profiled-tail-layout.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -12429,6 +12472,9 @@ cases, including out-of-range distances and unsigned values above
    cold layouts and verifies the default solver cutoff on compiled switches.
    Checkpoint 586 follows measured numerical calls through default ordering,
    branch repair, RIP-relative scalar loads and hardware execution.
+   Checkpoint 587 follows the caller through measured ordering and verifies
+   inter-function tail-jump widths and relocations in the section writer.
+   Compare the complete relocated caller and child on the measured calls.
    Checkpoint 579 discovers the switch extent and its case table directly
    from a sampled PE using the original exception-index behavior.
    Checkpoint 561 joins local and original

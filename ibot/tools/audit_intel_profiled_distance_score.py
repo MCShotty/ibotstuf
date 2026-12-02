@@ -81,25 +81,31 @@ class ScoreTrace:
             self.pending = None
 
 
-def measure(image, blocks):
+def solver_workloads(image, solver):
     previous = json.loads((EVIDENCE / 'packaged-profiled-scopes.json').read_bytes())
     source = previous['source']
     raw = image.get_data(source['begin_rva'], source['end_rva'] - source['begin_rva'])
     assert previous['sha256'] == REFERENCE_SHA256 and hashlib.sha256(raw).hexdigest() == source['sha256']
     heads = source['block_offsets']
-    trace, solver = ScoreTrace(blocks), ExtTSPLayoutProbe(image)
-    solver.machine.hook_add(UC_HOOK_CODE, trace.observe, begin=BEGIN, end=END - 1)
-    workloads = []
     for case in previous['cases']:
         if case['quality'] != 1.0:
             continue
         jumps = tuple((i, heads.index(dst), count) for i, edges in enumerate(source['successors'])
                       for dst, count in zip(edges, case['edge_counts'][i], strict=True))
         inputs = ExtTSPInputs(tuple(source['block_sizes']), tuple(case['block_visits']), jumps)
-        start = len(trace.calls)
         layout = solver.order(inputs, DEFAULT_PARAMETERS)
-        assert [heads[i] for i in layout.order] == case['order'] and trace.pending is None
-        workloads.append(dict(taken_eighths=case['taken_eighths'], observed_calls=len(trace.calls) - start))
+        assert [heads[i] for i in layout.order] == case['order']
+        yield case['taken_eighths']
+
+
+def measure(image, blocks):
+    trace, solver = ScoreTrace(blocks), ExtTSPLayoutProbe(image)
+    solver.machine.hook_add(UC_HOOK_CODE, trace.observe, begin=BEGIN, end=END - 1)
+    workloads, start = [], 0
+    for eighths in solver_workloads(image, solver):
+        assert trace.pending is None
+        workloads.append(dict(taken_eighths=eighths, observed_calls=len(trace.calls) - start))
+        start = len(trace.calls)
     assert trace.visits[0] == len(trace.calls) and trace.arcs.keys() <= {(b.offset, s) for b in blocks for s in b.successors}
     return trace, workloads
 

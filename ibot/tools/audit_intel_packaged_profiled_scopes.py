@@ -12,12 +12,13 @@ from tempfile import TemporaryDirectory
 import capstone
 import pefile
 
-from ibot.reference.block_order import ext_tsp_inputs
+from ibot.reference.block_order import ext_tsp_inputs, precise_tsp_order
 from ibot.reference.control_flow import Block, Edge, EdgeKind, Graph
 from ibot.reference.ext_tsp import solve_ext_tsp
 from ibot.reference.llvm_x86_decode import SourceInstruction, decode_source
 from ibot.reference.seh_scopes import PlacedBlock, Scope, place_seh_scopes
-from .audit_intel_default_block_order import EXT_SOLVER, EXT_TSP, INSTALL, RELEASE
+from .audit_intel_default_block_order import DEFAULT_SMALL_THRESHOLD, EXT_SOLVER, EXT_TSP, INSTALL, RELEASE, SOLVE
+from .audit_intel_icp_target_vector import TAIL_CALL
 from .audit_intel_inline_clone_worker import Row
 from .audit_intel_packaged_mc_replay import check_emission
 from .audit_intel_packaged_seh_layout import actions, records
@@ -39,9 +40,10 @@ class CodeBlock:
     offset: int
     rows: tuple[SourceInstruction, ...]
     successors: tuple[int, ...]
+    tail_target: int | None = None
 
 
-def symbolize(probe, rows, symbols):
+def symbolize(probe, rows, symbols, tail_sites=()):
     """Use source VAs as symbol identities across internal branches and external calls."""
     expressions, bound = {}, {}
     for row in rows:
@@ -56,6 +58,8 @@ def symbolize(probe, rows, symbols):
                 probe.put(expression, 'B7xQQ', 2, 0, symbols[target])
                 expressions[target] = expression
             operands = ((SYMBOL, expressions[target]), *operands[1:])
+        if row.address in tail_sites:
+            operands = (*operands, (MARKER, 0), (IMMEDIATE, TAIL_CALL))
         bound[row.address] = Row(inst.opcode, row.address, operands, inst.flags)
     return bound
 
@@ -63,7 +67,7 @@ def symbolize(probe, rows, symbols):
 class PackagedCFG(EntryCFGProbe):
     heap_size = 0x60000
 
-    def recover(self, image, raw, begin, rows, boundary_offsets, disassembler):
+    def recover(self, image, raw, begin, rows, boundary_offsets, disassembler, tail_sites):
         owner, labels = self.entries(NORMAL, raw, (), (), ())
         for offset in sorted(boundary_offsets - {0}):
             self.put(KEY, 'I', offset)
@@ -72,23 +76,29 @@ class PackagedCFG(EntryCFGProbe):
             self.put(field, 'Q', labels[offset])
         origin = image.OPTIONAL_HEADER.ImageBase + begin
         symbols = {origin + offset: label for offset, label in labels.items()}
-        encoded = symbolize(self, rows, symbols)
+        encoded = symbolize(self, rows, symbols, tail_sites)
         annotated = {}
         for pc, row in encoded.items():
             offset = pc - origin
-            args = (*row.operands, (MARKER, 0), (IMMEDIATE, (6 << 56) | offset))
+            args = row.operands if pc in tail_sites else (*row.operands, (MARKER, 0))
+            args = (*args, (IMMEDIATE, (6 << 56) | offset))
             annotated[offset] = row.opcode, row.flags, row.location, args
         self.install_instruction_tree(owner, annotated)
-        self.seed_finalizer(owner, labels, annotated)
+        self.seed_finalizer(owner, labels, {k: row for k, row in annotated.items() if origin + k not in tail_sites})
         partition = self.partition(owner, labels, annotated, True)
-        edges = expected_edges(disassembler, raw, NORMAL, partition)
+        taken, falling = expected_edges(disassembler, raw, NORMAL, partition)
+        edges = [(src, dst) for src, dst in taken if 0 <= dst < len(raw)], falling
         graph, _ = self.finish(owner, raw, (), annotated, partition, edges)
         by_offset = {row.address - origin: row for row in rows}
-        return tuple(CodeBlock(node['start'], tuple(by_offset[i] for i in part['offsets']), tuple(node['successors']))
-                     for node, part in zip(graph, partition, strict=True))
+        result = []
+        for node, part in zip(graph, partition, strict=True):
+            body = tuple(by_offset[i] for i in part['offsets'])
+            target = body[-1].direct_target() if body[-1].address in tail_sites else None
+            result.append(CodeBlock(node['start'], body, tuple(node['successors']), target))
+        return tuple(result)
 
 
-def read_source(image, begin, end, boundary_rvas, tool, opcodes):
+def read_source(image, begin, end, boundary_rvas, tool, opcodes, *, external_entries=()):
     origin = image.OPTIONAL_HEADER.ImageBase + begin
     raw = image.get_data(begin, end - begin)
     rows = decode_source(tool, raw, origin)
@@ -97,6 +107,7 @@ def read_source(image, begin, end, boundary_rvas, tool, opcodes):
     md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
     md.detail = True
     heads = {0, *(rva - begin for rva in boundary_rvas)}
+    tail_sites = set()
     canonical_changes = []
     for row, asm in zip(rows, md.disasm(raw, origin), strict=True):
         offset = row.address - origin
@@ -107,8 +118,12 @@ def read_source(image, begin, end, boundary_rvas, tool, opcodes):
         if target is not None:
             assert asm.operands[0].imm == target
         if asm.group(capstone.CS_GRP_JUMP):
-            assert target is not None and origin <= target < origin + len(raw)
-            heads.add(target - origin)
+            assert target is not None
+            if origin <= target < origin + len(raw):
+                heads.add(target - origin)
+            else:
+                assert asm.mnemonic == 'jmp' and target - image.OPTIONAL_HEADER.ImageBase in external_entries
+                tail_sites.add(row.address)
         if asm.group(capstone.CS_GRP_JUMP) or asm.group(capstone.CS_GRP_RET):
             heads.add(offset + row.size)
         encoded = row.encoded if target is None else row.encode_at_source(2, 0)
@@ -117,7 +132,7 @@ def read_source(image, begin, end, boundary_rvas, tool, opcodes):
             canonical_changes.append(dict(offset=offset, source=asm.bytes.hex(), encoded=encoded.hex()))
     heads.discard(len(raw))
     assert sum(row.size for row in rows) == len(raw) and heads <= {r.address - origin for r in rows}
-    blocks = PackagedCFG(image).recover(image, raw, begin, rows, heads, md)
+    blocks = PackagedCFG(image).recover(image, raw, begin, rows, heads, md, tail_sites)
     return blocks, dict(begin_rva=begin, end_rva=end, sha256=hashlib.sha256(raw).hexdigest(),
                         instructions=len(rows), source_bytes=len(raw), canonical_changes=canonical_changes)
 
@@ -161,7 +176,8 @@ class PackagedLayout(ObservedBlockLayout):
             arena = self.reserve(0x4000)
             self.put(context + 0xe8, '2Q', arena, arena + 0x4000)
         symbols = dict(zip((origin + head for head in heads), labels, strict=True))
-        rows = symbolize(self, (row for block in blocks for row in block.rows), symbols)
+        tails = {b.rows[-1].address for b in blocks if b.tail_target is not None}
+        rows = symbolize(self, (row for block in blocks for row in block.rows), symbols, tails)
         self.external_symbols = tuple(symbol for symbol in symbols.values() if symbol not in labels)
         by_head = dict(zip(heads, owned, strict=True))
         for block, pointer in zip(blocks, owned, strict=True):
@@ -177,12 +193,16 @@ class PackagedLayout(ObservedBlockLayout):
         expected = ext_tsp_inputs(reference, sizes, tuple(visits[head] for head in heads))
         self.inputs = None
         order, changed = self.run_reorder(original, instruction_limit=8_000_000)
-        if quality == 1.0:
+        chosen = tuple(heads[i] for i in order)
+        if quality != 1.0:
+            assert self.inputs is None and not self.layout_calls and not changed
+        elif len(blocks) <= DEFAULT_SMALL_THRESHOLD:
+            assert self.inputs is None and chosen == precise_tsp_order(reference)
+            assert self.layout_calls == [SOLVE, INSTALL, RELEASE]
+        else:
             assert self.inputs == expected and order == solve_ext_tsp(expected).order
             assert self.layout_calls == [EXT_TSP, EXT_SOLVER, INSTALL, RELEASE]
-        else:
-            assert self.inputs is None and not self.layout_calls and not changed
-        return tuple(heads[i] for i in order)
+        return chosen
 
 
 def write_scopes(writer, record, blocks, order, base):
