@@ -1,4 +1,4 @@
-"""Run iBOT's ordinary direct-call inliner on a module of decoded functions."""
+"""Run iBOT's direct-call inliner on a module of decoded functions."""
 
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import replace
@@ -44,7 +44,7 @@ class InlineResult(NamedTuple):
 
 def direct_call_target(instruction: Instruction, symbols: Mapping[int, DirectTarget], *,
                        include_tail_calls: bool = False) -> DirectTarget | None:
-    """Resolve a direct call or, for the call graph, a tagged direct tail jump."""
+    """Resolve a direct call or an explicitly requested, tagged direct tail jump."""
     tail = (include_tail_calls and instruction.opcode in ("JMP_1", "JMP_4")
             and annotation_value(instruction, TAIL_CALL_TAG) is not None)
     if (instruction.opcode == "CALL64pcrel32" or tail) and prime_operand_count(instruction.operands) == 1:
@@ -110,12 +110,12 @@ def _remaining_callee(callee, charged_count):
     return charge, replace(callee, count=left, blocks=tuple(blocks))
 
 
-def _single_block_clone(block, cursor, callee, describe, retained):
+def _single_block_clone(block, cursor, callee, describe, retained, tail_site):
     body, = callee.blocks
     meaningful = [r for r in body.code if not describe(r).pseudo]
     if body.successors or not meaningful or not describe(meaningful[-1]).returns or any(describe(r).tail for r in meaningful):
         return None
-    copied = tuple(copy_inline_instruction(r, retained) for r in meaningful if not describe(r).returns)
+    copied = tuple(copy_inline_instruction(r, retained) for r in meaningful if tail_site or not describe(r).returns)
     code = (*block.code[:cursor], *copied, *block.code[cursor + 1:])
     return ClonedBlocks((replace(block, code=code),), (block.label,), block.label, cursor + len(copied))
 
@@ -139,7 +139,7 @@ def inline_decoded_calls(
     indirect_symbols: Callable[[Instruction], Sequence[int]] | None = None,
     multiblock: bool = True,
 ) -> InlineResult:
-    """Inline ordinary calls to returning bodies using the module's live profiles.
+    """Inline ordinary calls and tagged tail transfers to returning bodies using live profiles.
 
     The descriptor supplies encoded size and instruction predicates. Named
     annotation IDs refer to NeedOriginalAddress and InlineStack in this module.
@@ -163,23 +163,25 @@ def inline_decoded_calls(
             while cursor < len(blocks[label].code):
                 block = blocks[label]
                 row = block.code[cursor]
-                target = direct_call_target(row, symbols)
+                target = direct_call_target(row, symbols, include_tail_calls=True)
                 if target is None or target.function not in current:
                     cursor += 1
                     continue
+                tail_site = annotation_value(row, TAIL_CALL_TAG) is not None
                 callee = current[target.function]
                 summary = summaries[target.function]
                 if not inline_call_eligible(
                     call_or_tail=True, prime_operands=1, plain_symbol=True, callee=target.function,
-                    entry_ordinal=target.entry_ordinal, caller=address, candidate=summary, tail_site=False,
+                    entry_ordinal=target.entry_ordinal, caller=address, candidate=summary, tail_site=tail_site,
                     block_count=block.count, allow_stack_at_tail=True, ignore_trampolines=False, trampoline=False,
                 ):
                     cursor += 1
                     continue
                 if len(callee.blocks) == 1:
-                    result = _single_block_clone(block, cursor, callee, describe, keep)
+                    result = _single_block_clone(block, cursor, callee, describe, keep, tail_site)
                 elif multiblock and all(not b.dynamic_branch and not any(describe(r).tail for r in b.code) for b in callee.blocks):
-                    result = clone_multiblock_call(block, cursor, callee, caller.profile_quality, describe, keep, fresh)
+                    result = clone_multiblock_call(block, cursor, callee, caller.profile_quality, describe, keep, fresh,
+                                                   tail_site=tail_site)
                 else:
                     result = None
                 if result is None:

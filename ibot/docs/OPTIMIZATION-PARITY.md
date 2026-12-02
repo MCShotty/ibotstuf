@@ -12392,9 +12392,38 @@ layout in all five. The complete comparison covers 20 combinations.
 
 The child-density controls are modeled. The five original profiles came from
 executing the packaged solver. The comparison covers function ordering when
-both tail sites reach that pass. Earlier inlining and splitting decisions
-for this pair remain open.
+both tail sites reach that pass. Checkpoint 590 follows them through the
+earlier inliner.
 [Call-graph reconstruction](../reference/decoded_function_order.py) · [Original graph builder, HFSort and writer replay](../tools/audit_intel_profiled_tail_order.py) · [Measured and modeled placement results](../evidence/intel-1.0.10072.1125/profiled-tail-order.json)
+
+## Reconstruction 590 · Inlining the packaged distance scorer at measured tail sites
+
+Intel’s default inliner copied the entire 11-block distance scorer at
+each caller tail site with a nonzero execution count. Each copy replaced
+a five-byte jump, added ten blocks to the caller and kept both of the
+scorer’s returns. Intel charged all 756 observed transfers to the
+copies. The separate scorer kept its code and had zero remaining entries
+in all five profiles.
+
+| Solver input in eighths | Visits at caller +0x82 | Visits at caller +0xb1 | First site copied | Caller blocks after inlining | Caller size estimate |
+| ---: | ---: | ---: | --- | ---: | ---: |
+| 0 | 0 | 18 | +0xb1 | 17 | 323 bytes |
+| 1 | 129 | 55 | +0x82 | 27 | 464 bytes |
+| 4 | 178 | 52 | +0x82 | 27 | 464 bytes |
+| 7 | 144 | 175 | +0xb1 | 27 | 464 bytes |
+| 8 | 0 | 5 | +0xb1 | 17 | 323 bytes |
+
+The reconstruction now recognizes tagged direct tail jumps in the inliner
+and preserves the callee returns when copying at those sites. All ten
+comparisons matched Intel’s block scheduling, candidate sizes, clone order,
+instructions, branch targets, edge profiles, predecessors and remaining
+entry counts. Five controls cleared the tail annotation on both jumps.
+Intel then left both sites in place and charged zero entries.
+
+The size estimates come from the inliner before branch repair and hot/cold
+splitting. The input consists of two admitted functions decoded from the
+pinned Intel DLL. The profiles came from replaying its layout solver.
+[Decoded inliner](../reference/inline_module.py) · [Multiblock copying](../reference/inline_cfg.py) · [Native and portable replay](../tools/audit_intel_packaged_tail_inlining.py) · [Per-workload results and graph hashes](../evidence/intel-1.0.10072.1125/packaged-tail-inlining.json)
 
 ## Rebuild order
 
@@ -12534,7 +12563,9 @@ for this pair remain open.
    Checkpoint 588 executes the complete relocated pair in both physical
    orders. Checkpoint 589 verifies the default function-order choice on
    the two admitted functions and restores tail edges to the portable graph.
-   Follow the pair through earlier inlining and splitting decisions.
+   Checkpoint 590 verifies the earlier default inliner's eight copies
+   across five workloads. Follow those expanded graphs through block
+   ordering and split measurement.
    Checkpoint 579 discovers the switch extent and its case table directly
    from a sampled PE using the original exception-index behavior.
    Checkpoint 561 joins local and original

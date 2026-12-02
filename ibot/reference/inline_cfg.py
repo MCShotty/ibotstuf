@@ -1,4 +1,4 @@
-"""Copy an ordinary returning callee into the caller's decoded control-flow graph."""
+"""Copy a returning callee into the caller's decoded control-flow graph."""
 
 from collections.abc import Callable
 from dataclasses import replace
@@ -53,8 +53,9 @@ def _local_branch(row, successors, labels):
 def clone_multiblock_call(
     block: DecodedBlock, index: int, callee: DecodedFunction, caller_quality: float,
     describe: Callable[[Instruction], InlineInstruction], retained_tags: frozenset[int], new_label: Callable[[], int],
+    *, tail_site: bool = False,
 ) -> ClonedBlocks:
-    """Clone a multiblock callee at an ordinary call, preserving the live return cursor.
+    """Clone a multiblock callee, preserving the caller's live scan cursor.
 
     Caller and callee use their decoded primary entry. Candidate and call-site
     admission precede this operation. Block symbols for newly cloned local branches
@@ -90,7 +91,7 @@ def clone_multiblock_call(
         rows = []
         for row in source.code:
             info = describe(row)
-            if not info.pseudo and not info.returns:
+            if not info.pseudo and (tail_site or not info.returns):
                 rows.append(_local_branch(copy_inline_instruction(row, retained_tags), source.successors, labels))
         count = source.count if full_source else block.count
         if count == UNKNOWN_COUNT:
@@ -101,7 +102,7 @@ def clone_multiblock_call(
             count = block.count
         edges = tuple(replace(e, target=labels[e.target], samples=edge_word(e.samples), misses=edge_word(e.misses))
                       for e in source.successors)
-        if not edges and continuation is not None and (not rows or rows[-1].opcode != "INT3"):
+        if not tail_site and not edges and continuation is not None and (not rows or rows[-1].opcode != "INT3"):
             edges = (Edge(continuation, EdgeKind.FALLTHROUGH, count, 0),)
         code = (*prefix, *rows) if label == entry else tuple(rows)
         copies[label] = DecodedBlock(label, code, count, edges, source.dynamic_branch)

@@ -23,6 +23,29 @@ def function(count, *instructions):
 
 
 class DecodedFunctionOrderTest(unittest.TestCase):
+    def test_inliner_keeps_the_return_when_a_tail_jump_enters_a_stack_using_leaf(self):
+        symbols = {12: DirectTarget(424)}
+        ret, load = instruction("RET64"), instruction("MOV64rm")
+        leaf = function(11, load, ret)
+
+        def describe(row):
+            return InlineInstruction(1, returns=row == ret, accesses_stack_pointer=row == load)
+
+        for opcode in ("JMP_1", "JMP_4"):
+            jump = instruction(opcode, (5, 12))
+            tagged = instruction(opcode, (5, 12), (6, 0), (2, 4 << 56))
+            for site in (jump, tagged, instruction("CALL64pcrel32", (5, 12))):
+                source = {100: function(7, site), 424: leaf}
+                result = dispatch_ordered_inlining(source, symbols, describe).module.inlining
+                code = result.functions[100].blocks[0].code
+                if site == tagged:
+                    self.assertEqual(code, (load, ret))
+                    self.assertEqual(result.functions[424].count, 4)
+                    self.assertEqual(result.clones[0].charged_count, 7)
+                else:
+                    self.assertEqual(code, (site,))
+                    self.assertEqual(result.functions[424].count, 11)
+
     def test_tagged_tail_jumps_contribute_their_block_counts_to_function_order(self):
         symbols = {12: DirectTarget(424)}
         for opcode, size in (("JMP_1", 2), ("JMP_4", 5)):
