@@ -12480,6 +12480,28 @@ modeled miss counts. The comparison follows the pinned DLL from inlining
 through split measurement on the same decoded objects.
 [Default workers and threshold controls](../tools/audit_intel_packaged_inline_passes.py) · [Per-function decisions and trial section hashes](../evidence/intel-1.0.10072.1125/packaged-inline-passes.json)
 
+## Reconstruction 593 · Final function order after inlining and splitting
+
+Intel’s default function-order pass saw zero caller-to-scorer edges in all
+five profiles. In three profiles the inliner had consumed both tail sites.
+In the other two, the remaining site at caller +0x82 had zero visits and
+lay in the cold fragment, outside the call walk. The graph still contained
+the separate 146-byte scorer with zero samples. HFSort formed one cluster
+containing the caller alone and the writer placed the scorer second.
+
+| Solver input in eighths | Caller size in the HFSort graph | Writer’s physical block groups |
+| --- | ---: | --- |
+| 0 and 8 | 173 bytes | 11 hot caller blocks, 11 scorer blocks, 6 cold caller blocks |
+| 1, 4 and 7 | 291 bytes | 18 hot caller blocks, 11 scorer blocks, 9 cold caller blocks |
+
+The reconstructed graph, clusters, assigned indices and complete block
+sequence matched the original pass and writer. The graph sizes are
+instruction estimates for sampled blocks. Checkpoint 591 records the
+split assembler’s separate measurements after branch relaxation. This
+checkpoint establishes the physical block order that final writer
+relocations must use.
+[Native placement and writer replay](../tools/audit_intel_packaged_split_placement.py) · [Graph nodes, indices and emitted fragment groups](../evidence/intel-1.0.10072.1125/packaged-split-placement.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -12621,8 +12643,10 @@ through split measurement on the same decoded objects.
    Checkpoint 590 verifies the earlier default inliner's eight copies
    across five workloads. Checkpoint 591 matches both ExtTSP placements
    and every trial section on those graphs. Checkpoint 592 follows the
-   intervening misprediction and false-dependency workers. Verify the
-   final function placement and linked layout on the resulting fragments.
+   intervening misprediction and false-dependency workers. Checkpoint
+   593 verifies HFSort and the writer's final fragment order. Follow
+   the remaining transfers and copied data references through final
+   section emission and execution.
    Checkpoint 579 discovers the switch extent and its case table directly
    from a sampled PE using the original exception-index behavior.
    Checkpoint 561 joins local and original
