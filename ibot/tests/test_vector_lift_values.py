@@ -1,7 +1,7 @@
 import unittest
 
 from ibot.reference.vector_lift_operands import LiftedOperands
-from ibot.reference.vector_lift_values import Value, initial_value_graph
+from ibot.reference.vector_lift_values import Value, initial_value_graph, recover_value_graph
 
 
 class VectorLiftValueTest(unittest.TestCase):
@@ -23,3 +23,19 @@ class VectorLiftValueTest(unittest.TestCase):
         self.assertTrue(blocks[1].deferred)
         self.assertEqual(blocks[1].reads[0], (Value("entry", -1, 1), Value("entry", -1, 2)))
         self.assertEqual(blocks[1].exit[1:], (Value("instruction", 1, 0),) * 2)
+
+    def test_deferred_pass_through_triggers_refresh_of_other_live_inputs(self):
+        write = lambda r: LiftedOperands(r, r, (), ())
+        use = LiftedOperands(3, 3, (), (1, 2))
+        parents = ((), (0,), (0,), (1, 2), (3,))
+        bodies = {0: (), 1: [(0, write(2))], 2: [(0, write(1)), (1, write(2))], 3: [], 4: [(0, use)]}
+        order = (0, 1, 3, 4, 2)
+        first = initial_value_graph(order, parents, {0}, 4, bodies)
+        final, sweeps = recover_value_graph(first, parents, {0}, bodies)
+        self.assertEqual(final[4].reads[0], (Value("instruction", 2, 0), Value("merge", 3, 2)))
+        self.assertGreater(len(sweeps), 1)
+        bodies[3].append((0, write(2)))
+        first = initial_value_graph(order, parents, {0}, 4, bodies)
+        final, sweeps = recover_value_graph(first, parents, {0}, bodies)
+        self.assertEqual(final[4].reads[0], (Value("entry", -1, 1), Value("instruction", 3, 0)))
+        self.assertEqual(sweeps, ((),))

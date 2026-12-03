@@ -1,7 +1,7 @@
 """Compare the first register-value graph from decoded x86 with the original vectorizer."""
 
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
 import hashlib
 import json
 from pathlib import Path
@@ -9,14 +9,17 @@ from tempfile import TemporaryDirectory
 
 import capstone
 import pefile
+from unicorn import UC_HOOK_CODE
+from unicorn.x86_const import UC_X86_REG_RIP
 
 from ibot.reference.decoded_module import X86_NOPS
 from ibot.reference.vector_lift_operands import EXPRESSION_INDEX, IMMEDIATE_INDEX, lift_operands, llvm_lift_tables
-from ibot.reference.vector_lift_values import Value, initial_value_graph
+from ibot.reference.vector_lift_values import Value, initial_value_graph, recover_value_graph
 from .audit_intel_compiled_vectorizer_admission import compile_image, decode_graph, digest
 from .audit_intel_icp_index_vector import IMMEDIATE, SYMBOL
 from .audit_intel_inline_clone_worker import Row
 from .audit_intel_pass_dispatch import REFERENCE_SHA256
+from .audit_intel_vectorizer_deferred_joins import FIRST_SWEEP_END, SETTLED, SWEEP
 from .audit_intel_vectorizer_lift_branches import CANONICAL_CONDITIONS, VectorizerLiftBranchProbe
 from .audit_intel_vectorizer_lift_memory import VectorizerLiftMemoryProbe
 from .audit_intel_vectorizer_lift_order import reference as binary_walk
@@ -30,7 +33,7 @@ class ValueProbe(VectorizerLiftMemoryProbe, VectorizerLiftBranchProbe):
         self.conditions = []
 
 
-def compare_graph(p, tables, edges, parents, make_rows):
+def compare_graph(p, tables, edges, parents, make_rows, *, recover=False):
     roots, descriptors = tables
     order = tuple(range(len(edges)))
     function, blocks, module, context, compiler = p.prepare_decoded_blocks(edges, parents, ((),) * len(edges))
@@ -50,10 +53,28 @@ def compare_graph(p, tables, edges, parents, make_rows):
                 traversal[b] = edges[b][::-1]
     walk = binary_walk(traversal, order, (), order, ((),) * len(edges))
     model = initial_value_graph(walk, parents, {0}, len(roots), decoded)
+    first = model
+    if recover:
+        model, passes = recover_value_graph(first, parents, {0}, decoded)
     abstract = p.run_native_lift(function, module, context)
     assert p.list_blocks(abstract + 0x18, blocks) == walk
     owners = p.read_tree(p.get(abstract, "Q")[0])
     lifted = {b: owners[blocks[b]] for b in walk}
+    if recover:
+        snapshots = []
+        def snapshot(*_):
+            snapshots.append({b: p.read_vector(block + 0x40) for b, block in lifted.items()})
+
+        hook = p.machine.hook_add(UC_HOOK_CODE, snapshot, begin=SWEEP, end=SWEEP)
+        try:
+            p.machine.emu_start(FIRST_SWEEP_END, SETTLED, count=5_000_000)
+        finally:
+            p.machine.hook_del(hook)
+        assert p.machine.reg_read(UC_X86_REG_RIP) == SETTLED
+        snapshot()
+        native_passes = tuple(tuple(b for b in walk if prior[b] != after[b])
+                              for prior, after in zip(snapshots[:-1], snapshots[1:], strict=True))
+        assert passes == native_passes, (passes, native_passes)
     entry = p.read_vector(lifted[0] + 0x28)
     ids = {v: Value("entry", -1, r) for r, v in enumerate(entry)}
     assert len(ids) == len(roots)
@@ -78,6 +99,7 @@ def compare_graph(p, tables, edges, parents, make_rows):
         assert native_merges == list(reversed(model[b].merges)), (b, native_merges, model[b].merges.keys())
     counts = Counter(blocks=len(walk), instructions=len(instructions), merges=len(phis))
     checksum, witnesses = hashlib.sha256(), []
+    reverse_uses = defaultdict(set)
     for b, state in model.items():
         for offset, expected in ((0x28, state.entry), (0x40, state.exit)):
             actual = tuple(ids[v] for v in p.read_vector(lifted[b] + offset))
@@ -89,8 +111,12 @@ def compare_graph(p, tables, edges, parents, make_rows):
         for r, values in state.merges.items():
             node = phis[b, r]
             assert p.read_vector(node + 0x68) == tuple(blocks[i] for i in parents[b])
-            actual = tuple(ids[p.get(slot, "Q")[0]] for slot in p.operand_slots(node))
+            slots = p.operand_slots(node)
+            actual = tuple(ids[p.get(slot, "Q")[0]] for slot in slots)
             assert actual == values
+            if recover:
+                for value, slot in zip(values, slots, strict=True):
+                    reverse_uses[value].add(slot)
             counts["merge_inputs"] += len(values)
             witnesses.append(dict(block=b, register=p.names[r], predecessors=parents[b], values=values))
         for ordinal, operands in decoded[b]:
@@ -101,9 +127,24 @@ def compare_graph(p, tables, edges, parents, make_rows):
             actual = tuple(ids[p.get(slot, "Q")[0]] for i, slot in zip(indices, slots, strict=True)
                            if i not in (EXPRESSION_INDEX, IMMEDIATE_INDEX))
             assert actual == state.reads[ordinal], (b, ordinal, actual, state.reads[ordinal])
+            if recover:
+                reg_slots = (s for i, s in zip(indices, slots, strict=True) if i not in (EXPRESSION_INDEX, IMMEDIATE_INDEX))
+                for value, slot in zip(state.reads[ordinal], reg_slots, strict=True):
+                    reverse_uses[value].add(slot)
             counts["operand_links"] += len(actual)
-    return dict(counts=dict(counts), order=walk, deferred=[b for b in walk if model[b].deferred],
-                state_sha256=checksum.hexdigest(), merges=witnesses)
+    result = dict(counts=dict(counts), order=walk, deferred=[b for b in walk if model[b].deferred],
+                  state_sha256=checksum.hexdigest(), merges=witnesses)
+    if recover:
+        tracked_slots = set().union(*reverse_uses.values())
+        for node, value in ids.items():
+            assert p.uses(node) & tracked_slots == reverse_uses.get(value, set())
+        counts.update(sweeps=len(passes), new_merges=len(phis) - sum(len(s.merges) for s in first.values()),
+                      reverse_use_slots=len(tracked_slots),
+                      changed_entry_values=sum(x != y for b in walk for x, y in zip(first[b].entry, model[b].entry, strict=True)),
+                      redirected_reads=sum(x != y for b in walk for i in first[b].reads
+                                           for x, y in zip(first[b].reads[i], model[b].reads[i], strict=True)))
+        result.update(counts=dict(counts), changed_outputs_per_sweep=passes)
+    return result
 
 
 def compiled_rows(p, graph, blocks):
@@ -125,7 +166,7 @@ def compiled_rows(p, graph, blocks):
     return rows
 
 
-def join_controls(p, tables):
+def join_controls(p, tables, *, recover=False):
     # Visit every predecessor before the join while varying the stored predecessor order.
     edges = ((2, 1), (2,), (), ())
     def make_rows(_):
@@ -138,11 +179,11 @@ def join_controls(p, tables):
                            ("one_definition", (0, 1)), ("seed_last", (1, 0))):
         graph = tuple((3,) * incoming.count(b) + targets for b, targets in enumerate(edges))
         parents = ((), (0,), (0, 1), incoming)
-        results[name] = compare_graph(p, tables, graph, parents, make_rows)
+        results[name] = compare_graph(p, tables, graph, parents, make_rows, recover=recover)
     return results
 
 
-def audit(dll, directory, tool):
+def audit(dll, directory, tool, *, recover=False):
     data = dll.read_bytes()
     if digest(data) != REFERENCE_SHA256:
         raise ValueError("Unexpected Intel reference SHA-256")
@@ -151,7 +192,7 @@ def audit(dll, directory, tool):
     p, decoder = ValueProbe(vendor), NativeX86Decoder(vendor)
     cs = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
     cs.detail = True
-    controls = join_controls(p, tables)
+    controls = join_controls(p, tables, recover=recover)
     variants, totals = {}, Counter()
     for label, loads, auto in (("scalar", 16, False), ("scalar_15", 15, False), ("auto", 16, True)):
         work = directory / label
@@ -159,7 +200,8 @@ def audit(dll, directory, tool):
         raw, image, rvas, sizes = compile_image(work, loads, False, auto)
         for name in (("twice",) if label == "scalar_15" else ("twice", "saxpy")):
             graph = decode_graph(tool, decoder, cs, image, rvas[name], sizes[name])
-            result = compare_graph(p, tables, graph.successors, graph.predecessors, lambda blocks: compiled_rows(p, graph, blocks))
+            result = compare_graph(p, tables, graph.successors, graph.predecessors, lambda blocks: compiled_rows(p, graph, blocks),
+                                   recover=recover)
             totals.update(result["counts"])
             variants[label + "_" + name] = dict(source_pe_sha256=digest(raw), function_rva=rvas[name],
                                                   source_sha256=digest(image.get_data(rvas[name], sizes[name])), **result)

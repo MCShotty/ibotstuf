@@ -14249,6 +14249,38 @@ Updating existing uses after a backedge arrives and propagating call
 outputs remain open on this independent path.
 [Register-value construction](../reference/vector_lift_values.py) · [Compiled and controlled comparisons](../tools/audit_intel_vector_lift_values.py) · [State digests and merge inputs](../evidence/intel-1.0.10072.1125/vector-lift-values.json)
 
+## Reconstruction 649 · Recovering register producers across backedges and deferred joins
+
+The reconstruction now follows the original recovery passes after the
+first visit to each block. A deferred join searches all physical
+registers for distinct incoming definitions. Once it creates a merge,
+later passes refresh registers that were read before their first local
+definition somewhere in the function. Earlier reads in the block take
+the updated producer. A local definition still supplies the following
+reads, and a change that reaches the end of a block triggers another
+pass.
+
+On the fourteen-block AVX2 SAXPY function, the first recovery pass
+changed the outgoing state of blocks 6, 8 and 11. The second changed
+blocks 6, 8, 11, 9, 10 and 7. The third finished with stable outputs.
+The model matched Intel on every pass. Across five compiled comparisons,
+recovery created 16 additional merges, changed 31 incoming register
+values and redirected 18 reads. All 16,296 register-state entries and
+all 365 register and merge input slots agreed. For those slots the
+audit also checked the reverse links from each producer, including the
+removal of former users.
+
+Twelve additional branch and loop controls reproduced a consequence of
+Intel's stopping rule. In a diamond, one path supplied the only new RAX
+definition. Both paths supplied different RBX definitions. When the join
+passed RBX through, its new merge reached the block exit and triggered
+another pass that propagated RAX. Adding a local write to RBX made
+recovery finish before propagating RAX. Five further controls checked
+ready joins with reordered and repeated predecessors. These cases cover
+ordinary physical-register instructions. Call snapshots and exported
+values still have separate producers.
+[Register recovery](../reference/vector_lift_values.py) · [Native sweep and use-list comparison](../tools/audit_intel_vector_recovered_values.py) · [Per-function and control results](../evidence/intel-1.0.10072.1125/vector-recovered-values.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -14417,6 +14449,8 @@ outputs remain open on this independent path.
    LLVM and the decoded instructions, including newly generated code.
    Checkpoint 648 builds the first register-value graph independently
    for complete scalar and AVX2 numerical functions.
+   Checkpoint 649 recovers deferred register producers and checks
+   each propagation pass and both directions of the affected use links.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.
