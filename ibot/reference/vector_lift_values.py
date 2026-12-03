@@ -40,6 +40,13 @@ def function_value(function: int, value: Producer | ExitPhi[Producer]) -> Callee
     return value if isinstance(value, CalleeValue) else CalleeValue(function, value)
 
 
+def defining_block(value: CalleeValue) -> int | None:
+    source = value.source
+    if isinstance(source, CallDefinition) or isinstance(source, Value) and source.kind in ("instruction", "merge"):
+        return source.block
+    return None
+
+
 def resolved_call(function: int, outputs: Sequence[Producer | ExitPhi[Producer]], entry: Sequence[Producer]) -> CallEffect:
     """Share the callee's exported definitions across all calls to that function."""
     replacements = {}

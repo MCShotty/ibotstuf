@@ -6,7 +6,7 @@ from typing import NamedTuple
 
 from .vector_call_outputs import CallOutputDecision, Consumer, check_call_outputs
 from .vector_exit_values import ExitPhi
-from .vector_lift_values import BlockValues, CalleeValue, Producer, Value, function_value
+from .vector_lift_values import BlockValues, CalleeValue, Producer, Value, defining_block, function_value
 from .vector_uses import ValueUses, terminal_consumers
 
 
@@ -56,7 +56,6 @@ def register_use_graph(functions: Mapping[int, FunctionState]) -> RegisterUseGra
                     users[function_value(function, source)].append(key)
             if not (isinstance(output, Value) and output.kind == "entry"):
                 definitions[function][r] = key
-    values = {key: ValueUses(tuple(reads), forwarding=key in forwarding,
-                             attached=isinstance(key.source, Value) and key.source.kind in ("instruction", "merge"))
+    values = {key: ValueUses(tuple(reads), forwarding=key in forwarding, attached=defining_block(key) is not None)
               for key, reads in users.items()}
     return RegisterUseGraph(values, definitions)

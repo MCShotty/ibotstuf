@@ -14494,6 +14494,42 @@ operand checks and both sets of published values. The eight successful
 checks each published R12, R9 and their two update instructions.
 [Counter-use and exit checks](../reference/vector_counter_uses.py) · [Original driver and isolated comparisons](../tools/audit_intel_vector_counter_publication.py) · [Reader identities, compare results and published sets](../evidence/intel-1.0.10072.1125/vector-counter-publication.json)
 
+## Reconstruction 657 · Predicting which selected loops reach lowering
+
+Ten linked x64 Windows images went through the original vectorizer
+driver. The reconstruction predicted all 34 filter returns in order,
+including the first rejection in each of the six loops Intel removed.
+Four loops reached the branch into lowering. The images use an indexed
+numerical loop with three calls per iteration to the same helper. All
+sixteen loads in the helper use the instruction pointer as their base.
+The caller's memory bases were checked against definitions recovered
+from its decoded instructions.
+
+Three images stopped before the last filter. A load based on the
+loop counter failed the memory-base check. Copying that counter before
+its increment failed the counter-use check. Reading a callee result
+after the loop failed the output check.
+
+The seven remaining images show what makes a value carried between
+iterations disqualify a loop. Intel skips recognized counters and
+merges whose incoming values are identical. For the other merges it
+requires both a definition in the loop and a consumer in the loop to
+reject the candidate. Copying R9 before overwriting it rejected the
+loop. Copying R9 after the overwrite passed. A second recognized
+counter passed. With two unrecognized accumulators Intel stopped at
+R10. Repeating this filter on the same seven graphs with an empty
+counter set changed all four survivors into rejections at R12. The
+reconstruction matched all 32 definition and consumer queries across
+the driver and isolated runs, including the returned value identities.
+
+This comparison also corrected block ownership for fallback call
+results in the register-use graph. Replaying checkpoint 652 confirmed
+that all 120 such definitions belong to their call's block and carry
+the native flags for a terminal, non-entry value. The ten-image
+comparison covers the full filter sequence with this RIP-relative
+helper. Callees using argument pointers exercise additional checks.
+[Selected-loop filters](../reference/vector_loop_filter.py) · [Loop-carried value check](../reference/vector_carried_values.py) · [Original driver comparison](../tools/audit_intel_vector_carried_filter.py) · [Per-image decisions and query order](../evidence/intel-1.0.10072.1125/vector-carried-filter.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -14678,6 +14714,8 @@ checks each published R12, R9 and their two update instructions.
    images and verifies the five that reach the output filter.
    Checkpoint 656 derives the complete counter and update sets and
    reproduces their publication for loops with two recognized counters.
+   Checkpoint 657 predicts all four filter returns and the final selection
+   on ten linked images, including the first rejected loop-carried value.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.

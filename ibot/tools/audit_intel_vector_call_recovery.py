@@ -83,6 +83,8 @@ class RecoveryProbe(VectorizerLiftCallProbe, ValueProbe):
                     assert ptr not in before and ptr not in state.external_ids
                     assert self.get(ptr + 0x110, "2I") == (r, 0)
                     assert self.get(ptr + 8, "Q") == (compiler + 0x6E0,)
+                    assert self.get(ptr + 0x28, "Q") == (owners[blocks[site[0]]],)
+                    assert self.get(ptr + 0x60, "B") == self.get(ptr + 0xE8, "B") == (0,)
                     assert self.read_string(ptr + 0x40) == "NewDef_" + self.names[r]
                     fresh.add(ptr)
                     state.external_ids[ptr] = value

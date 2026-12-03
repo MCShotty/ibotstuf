@@ -37,8 +37,8 @@ COMPARED, RETURNED = 0x34216C, 0x347AC1
 MEMORY_BASES = next(pc for pc, name in GATES.items() if name == "memory_bases")
 
 
-def address_indices(model, pe, image, cs, registers):
-    indices, branches = {}, set()
+def address_registers(model, pe, image, cs, registers):
+    bases, indices, branches = {}, {}, set()
     for b, body in enumerate(pe.blocks):
         for i, operands in model.decoded[b]:
             row = body[i]
@@ -46,14 +46,17 @@ def address_indices(model, pe, image, cs, registers):
             if ins.group(capstone.CS_GRP_JUMP):
                 branches.add((b, i))
             for op in ins.operands:
-                if op.type != capstone.CS_OP_MEM or not op.mem.index:
+                if op.type != capstone.CS_OP_MEM:
                     continue
-                index = registers[ins.reg_name(op.mem.index).upper()]
                 reads = model.settled[b].reads[i]
-                producers = {function_value(model.rva, v) for r, v in zip(operands.reads, reads, strict=True) if r == index}
-                value, = producers
-                indices[function_value(model.rva, Value("instruction", b, i))] = value
-    return indices, branches
+                user = function_value(model.rva, Value("instruction", b, i))
+                for reg_id, values in ((op.mem.base, bases), (op.mem.index, indices)):
+                    if reg_id:
+                        number = registers[ins.reg_name(reg_id).upper()]
+                        producers = {function_value(model.rva, v) for r, v in zip(operands.reads, reads, strict=True)
+                                     if r == number}
+                        values[user], = producers
+    return bases, indices, branches
 
 
 class PublishedCounters:
@@ -164,8 +167,8 @@ def audit(dll, directory, tool):
         hp, fp, h, f, graph = model_pair(tool, decoder, cs, tables, image, rvas, sizes)
         functions = {m.rva: InductionFunction(m.settled, m.rows, memory_stores(pe, image, cs))
                      for m, pe in ((h, hp), (f, fp))}
-        indices, branches = address_indices(f, fp, image, cs, registers)
-        helper_indices, _ = address_indices(h, hp, image, cs, registers)
+        _, indices, branches = address_registers(f, fp, image, cs, registers)
+        _, helper_indices, _ = address_registers(h, hp, image, cs, registers)
         indices.update(helper_indices)
         members = tuple(b for b, parents in enumerate(f.parents) if b in parents)
         compares = exit_comparisons(f.rva, members, f.edges, functions[f.rva], branches, opcodes)
