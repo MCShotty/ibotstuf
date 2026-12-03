@@ -1,0 +1,371 @@
+{
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "input": {
+    "filename": "f4b06e35-cea6-4550-9944-257e515c2e12.bin",
+    "module": "OblivionRemastered-Win64-Shipping.exe",
+    "profile_sha256": "b73a473c16b93e1feea263f4dbda005883120febf917bd161c9fb196be7a31c5",
+    "threshold_receipt_sha256": "d725d74395d852845fd68b6e453ad5cb5137d25a5468eaa4f176f0516b49ae07",
+    "sites": [
+      {
+        "source_rva": 14368034,
+        "raw_targets": [
+          [
+            14513353,
+            183699,
+            6
+          ],
+          [
+            14513483,
+            177562,
+            4
+          ],
+          [
+            14513417,
+            172243,
+            1
+          ]
+        ],
+        "ranges_ending_here": [
+          [
+            14368006,
+            525979
+          ]
+        ],
+        "fixture_block_count": 525979
+      },
+      {
+        "source_rva": 39042625,
+        "raw_targets": [
+          [
+            39042637,
+            5386,
+            1686
+          ]
+        ],
+        "ranges_ending_here": [
+          [
+            39042584,
+            3072
+          ],
+          [
+            39042587,
+            2189
+          ]
+        ],
+        "fixture_block_count": 5261
+      }
+    ]
+  },
+  "cases": [
+    {
+      "visible_primary_targets": [
+        0,
+        1,
+        2
+      ],
+      "variant": "all_three",
+      "inlining": true,
+      "ranked_site_weights": [
+        533504,
+        5386
+      ],
+      "budget": 533501,
+      "marked_calls": [
+        0
+      ],
+      "hot_paths": [],
+      "observed_paths": {
+        "indirect": 192
+      },
+      "source_section_sha256": "01b2235caa9a0ae52e6b2d837c3770584f5ebf95081780a2bcac1bc72a7c2cba",
+      "emitted_bytes": 9,
+      "emitted_sha256": "8f5d460c2c478c2713091c022cb04d92e31be42117105208b18fff09f1e40b5c",
+      "static_pe_sha256": "58c706e33e423ada4aa2df3a5e39438e92c3d77a7b4f8e58177e3391f2da6179",
+      "pass_boundaries": 7
+    },
+    {
+      "visible_primary_targets": [
+        0,
+        1,
+        2
+      ],
+      "variant": "all_three",
+      "inlining": false,
+      "ranked_site_weights": [
+        533504,
+        5386
+      ],
+      "budget": 533501,
+      "marked_calls": [
+        0
+      ],
+      "hot_paths": [],
+      "observed_paths": {
+        "indirect": 192
+      },
+      "source_section_sha256": "01b2235caa9a0ae52e6b2d837c3770584f5ebf95081780a2bcac1bc72a7c2cba",
+      "emitted_bytes": 9,
+      "emitted_sha256": "8f5d460c2c478c2713091c022cb04d92e31be42117105208b18fff09f1e40b5c",
+      "static_pe_sha256": "58c706e33e423ada4aa2df3a5e39438e92c3d77a7b4f8e58177e3391f2da6179",
+      "pass_boundaries": 6
+    },
+    {
+      "visible_primary_targets": [
+        1,
+        2
+      ],
+      "variant": "hottest_unresolved",
+      "inlining": true,
+      "ranked_site_weights": [
+        349805,
+        5386
+      ],
+      "budget": 351639,
+      "marked_calls": [
+        0,
+        1
+      ],
+      "hot_paths": [
+        [
+          0,
+          1,
+          "inline"
+        ],
+        [
+          0,
+          2,
+          "inline"
+        ],
+        [
+          1,
+          1,
+          "inline"
+        ]
+      ],
+      "observed_paths": {
+        "indirect": 144,
+        "inline": 48
+      },
+      "source_section_sha256": "01b2235caa9a0ae52e6b2d837c3770584f5ebf95081780a2bcac1bc72a7c2cba",
+      "emitted_bytes": 76,
+      "emitted_sha256": "b8472514f59ca2eba298a1ed2041c859ebea84e85ab6ccc6a72ecfcf5d572cc7",
+      "static_pe_sha256": "a029ddc4dc45faac97748c30a9eebd5649f4f31f25de46fd6b5dd1b7e06d6370",
+      "pass_boundaries": 7
+    },
+    {
+      "visible_primary_targets": [
+        1,
+        2
+      ],
+      "variant": "hottest_unresolved",
+      "inlining": false,
+      "ranked_site_weights": [
+        349805,
+        5386
+      ],
+      "budget": 351639,
+      "marked_calls": [
+        0,
+        1
+      ],
+      "hot_paths": [
+        [
+          0,
+          1,
+          "direct"
+        ],
+        [
+          0,
+          2,
+          "direct"
+        ],
+        [
+          1,
+          1,
+          "direct"
+        ]
+      ],
+      "observed_paths": {
+        "indirect": 144,
+        "direct": 48
+      },
+      "source_section_sha256": "01b2235caa9a0ae52e6b2d837c3770584f5ebf95081780a2bcac1bc72a7c2cba",
+      "emitted_bytes": 76,
+      "emitted_sha256": "1839cd0b97ae62f588b9670c88791c1bfe809945fb2817b799f0b512655ebbc1",
+      "static_pe_sha256": "bf0af034594738d34932dcc1b2059cf5451a5ba44a690a2d110da9c698f0478d",
+      "pass_boundaries": 6
+    },
+    {
+      "visible_primary_targets": [
+        0,
+        1
+      ],
+      "variant": "smallest_unresolved",
+      "inlining": true,
+      "ranked_site_weights": [
+        361261,
+        5386
+      ],
+      "budget": 362980,
+      "marked_calls": [
+        0,
+        1
+      ],
+      "hot_paths": [
+        [
+          0,
+          0,
+          "inline"
+        ],
+        [
+          0,
+          1,
+          "inline"
+        ],
+        [
+          1,
+          1,
+          "inline"
+        ]
+      ],
+      "observed_paths": {
+        "inline": 48,
+        "indirect": 144
+      },
+      "source_section_sha256": "01b2235caa9a0ae52e6b2d837c3770584f5ebf95081780a2bcac1bc72a7c2cba",
+      "emitted_bytes": 76,
+      "emitted_sha256": "17329fa6d160f14e5148f9465d227ba8ca97fe7db468c5be712926d7425a67f4",
+      "static_pe_sha256": "c67e1636b0777d8d3db030f00f2750076bfec4a1f1969531dc16039c015618ad",
+      "pass_boundaries": 7
+    },
+    {
+      "visible_primary_targets": [
+        0,
+        1
+      ],
+      "variant": "smallest_unresolved",
+      "inlining": false,
+      "ranked_site_weights": [
+        361261,
+        5386
+      ],
+      "budget": 362980,
+      "marked_calls": [
+        0,
+        1
+      ],
+      "hot_paths": [
+        [
+          0,
+          0,
+          "direct"
+        ],
+        [
+          0,
+          1,
+          "direct"
+        ],
+        [
+          1,
+          1,
+          "direct"
+        ]
+      ],
+      "observed_paths": {
+        "direct": 48,
+        "indirect": 144
+      },
+      "source_section_sha256": "01b2235caa9a0ae52e6b2d837c3770584f5ebf95081780a2bcac1bc72a7c2cba",
+      "emitted_bytes": 76,
+      "emitted_sha256": "1839cd0b97ae62f588b9670c88791c1bfe809945fb2817b799f0b512655ebbc1",
+      "static_pe_sha256": "58c318ccc6525274c901886ddf23daa9dcf8e94ad1aa926075808c357903e7f1",
+      "pass_boundaries": 6
+    },
+    {
+      "visible_primary_targets": [
+        1
+      ],
+      "variant": "middle_only",
+      "inlining": true,
+      "ranked_site_weights": [
+        177562,
+        5386
+      ],
+      "budget": 181118,
+      "marked_calls": [
+        0,
+        1
+      ],
+      "hot_paths": [
+        [
+          0,
+          1,
+          "inline"
+        ],
+        [
+          1,
+          1,
+          "inline"
+        ]
+      ],
+      "observed_paths": {
+        "indirect": 160,
+        "inline": 32
+      },
+      "source_section_sha256": "01b2235caa9a0ae52e6b2d837c3770584f5ebf95081780a2bcac1bc72a7c2cba",
+      "emitted_bytes": 54,
+      "emitted_sha256": "a0cfcd5f6b4cb19ff9a2284665052b68d4c5f676b69ae2eb2949fe0c57d58296",
+      "static_pe_sha256": "f248f71917bb05994d7fcb9b3320769df1078a0b3bd3c8af7b8e6403a6905244",
+      "pass_boundaries": 7
+    },
+    {
+      "visible_primary_targets": [
+        1
+      ],
+      "variant": "middle_only",
+      "inlining": false,
+      "ranked_site_weights": [
+        177562,
+        5386
+      ],
+      "budget": 181118,
+      "marked_calls": [
+        0,
+        1
+      ],
+      "hot_paths": [
+        [
+          0,
+          1,
+          "direct"
+        ],
+        [
+          1,
+          1,
+          "direct"
+        ]
+      ],
+      "observed_paths": {
+        "indirect": 160,
+        "direct": 32
+      },
+      "source_section_sha256": "01b2235caa9a0ae52e6b2d837c3770584f5ebf95081780a2bcac1bc72a7c2cba",
+      "emitted_bytes": 54,
+      "emitted_sha256": "acb710e4e9f362003202a55db8acceb7790d4a4d864942074c86aeff89af872e",
+      "static_pe_sha256": "f67f68de116e43f25f2e6105553b915b37ee8f7d181f84355828245ee1ea0b66",
+      "pass_boundaries": 6
+    }
+  ],
+  "totals": {
+    "modules": 8,
+    "checked_paths": 512,
+    "observed_call_visits": 1536,
+    "pass_boundaries": 52,
+    "hardware_entry_executions": 6656
+  },
+  "scope": [
+    "Original branch and range records from two selected source RVAs in one shipped profile.",
+    "A separate three-call arithmetic fixture supplies the decoded calls. Only the function-exclusion bytes in the lookup fixture change.",
+    "Counts of intervals ending at each source supply the test block counts. Both stay fixed as symbol visibility changes."
+  ]
+}

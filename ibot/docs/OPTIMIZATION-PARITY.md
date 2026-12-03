@@ -15346,6 +15346,45 @@ All its percentage products fit.
 
 [Native selector and corpus comparison](../tools/audit_package_promotion_thresholds.py) · [Per-profile matrices, inputs and arithmetic controls](../evidence/intel-1.0.10072.1125/package-promotion-thresholds.json)
 
+## Reconstruction 684 · One call can spend another call’s promotion budget
+
+Intel marks calls for promotion in descending order of their resolved
+traffic. It spends the module’s 99% budget at that point. A marked call
+can subsequently fail its individual frequency threshold. Its share
+remains spent when the compiler reaches a later call.
+
+Two source addresses from Intel’s shipped Oblivion Remastered profile
+illustrate the effect. The first had three destinations with counts of
+183,699, 177,562 and 172,243. The second had one with a count of 5,386.
+The test supplied those original records to Intel’s reader and target
+matcher. A three-call arithmetic program supplied the decoded instructions.
+The interval counts, input code and symbol records stayed fixed. Only the
+function-exclusion flags at the first site varied between the four rows.
+
+| First site’s available targets | First site’s resolved traffic | Module budget | Sites marked | Inlined paths at first site | At second site |
+| --- | ---: | ---: | --- | ---: | ---: |
+| All three | 533,504 | 533,501 | First | 0 | 0 |
+| Two less frequent targets | 349,805 | 351,639 | Both | 2 | 1 |
+| Two most frequent targets | 361,261 | 362,980 | Both | 2 | 1 |
+| Middle target only | 177,562 | 181,118 | Both | 1 | 1 |
+
+With all three available, the first call exceeded the budget by three
+counts, then failed the 50% threshold for its hottest target. The second
+call remained indirect despite having a single measured destination.
+Excluding just the hottest target allowed both calls through. The default
+inliner then produced three guarded paths across them. With inlining
+disabled, the same guards called the selected helpers directly. Each
+unmatched destination still went through the original indirect call.
+
+The reconstruction matched Intel at 52 pass boundaries across eight
+variants. The emitted caller bytes and relocations also matched in every
+variant. Tracing 64 target combinations per variant covered 1,536 call visits. All
+6,656 arithmetic entry executions returned their expected values on the
+host CPU. The profile establishes the counts at the two game addresses.
+Their original instructions still require the matching game executable.
+
+[Profile attachment, call selection and execution](../tools/audit_package_resolved_call_budget.py) · [Measured inputs and emitted layouts](../evidence/intel-1.0.10072.1125/package-resolved-call-budget.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -15427,6 +15466,8 @@ All its percentage products fit.
    Wine loader and unwinder in both physical function orders.
    Checkpoint 683 verifies the effective call and jump-table target limits
    across all multi-destination count distributions in Intel’s shipped profiles.
+   Checkpoint 684 follows target exclusion through the shared promotion
+   budget to the guarded paths at two sites in one arithmetic caller.
 2. **Trace automatic vectorizer admission.** Checkpoints 497–498 trace
    the generated counter from module construction to the nested count
    decision. Checkpoint 506 follows both nested outcomes through final
