@@ -13530,6 +13530,30 @@ The nearest entries leave `0x75e0` uncovered. The candidate and filter
 decisions in the table use the measured profiles on the stated scan spans.
 [Native discovery and per-window registration](../tools/audit_intel_cross_section_discovery.py) · [Reference sites, block owners and filter decisions](../evidence/intel-1.0.10072.1125/cross-section-discovery.json)
 
+## Reconstruction 626 · Why the hot function is removed
+
+The call at `0x75ea` sets a flag on its decoded owner, `0x75cd`.
+That owner has no exact start in the PE exception index. After the
+frequency filter admits it, Intel’s boundary pass reads the call flag
+and sets the exclusion byte at DLL RVA `0x18369f`. The next pass reads
+that byte and removes the function. The same sequence ran with 11 and
+21 calls at two module load addresses.
+
+The callee at `0x13b0` contains two calls and sets the same flag.
+At 21 calls it reaches the boundary pass. Its 102-byte decoded extent
+ends at `0x1416`, exactly where the PE exception record ends. Intel
+keeps this function. The other two decoded functions in the window
+contain zero calls and enter the frequency filter with their call flags
+clear. The trace records all three source instructions that write the
+flag, both owners, and the exclusion bytes each filter reads.
+
+The portable function-boundary pass now reproduces Intel’s size and
+exclusion decisions, including its two-record minimum for examining a
+previously unflagged function. It matched all 1,706 archived native
+boundary controls, covering overlapping ranges, exact and missing
+starts, existing flags, and the instruction bytes at an exception end.
+[Portable boundary pass](../reference/function_boundaries.py) · [Native call and exclusion trace](../evidence/intel-1.0.10072.1125/decoded-call-boundaries.json) · [Boundary controls](../tools/audit_intel_function_boundary_reconciliation.py)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -13592,6 +13616,8 @@ decisions in the table use the measured profiles on the stated scan spans.
    the resulting change to the default frequency decision on two
    consecutive calls from the pinned PE. Checkpoint 625 locates both
    counts in the functions that the original discovery pass supplies.
+   Checkpoint 626 follows the decoded call flag into default PE boundary
+   selection and reproduces the selection and size decisions.
 2. **Trace automatic vectorizer admission.** Checkpoints 497–498 trace
    the generated counter from module construction to the nested count
    decision. Checkpoint 506 follows both nested outcomes through final

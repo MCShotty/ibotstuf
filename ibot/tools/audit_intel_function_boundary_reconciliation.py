@@ -10,6 +10,7 @@ import pefile
 from unicorn import UC_PROT_EXEC, UC_PROT_READ, UC_PROT_WRITE
 from unicorn.x86_const import UC_X86_REG_RIP
 
+from ibot.reference.function_boundaries import reconcile_function_extent
 from .audit_intel_filtered_function_removal import FILTERED
 from .audit_intel_pass_dispatch import REFERENCE_SHA256, observe_instruction_ranges, rip_target
 from .audit_intel_pass_gates import OPTIONS_GLOBAL
@@ -98,6 +99,10 @@ class BoundaryProbe(RangeExpansionProbe):
         assert actual_start == BASE + start
         original_flags, value, preserved = self.get(function + 0x9A, "B4x2B")
         assert original_flags == lacks_extent and preserved == preserve_size
+        expected = reconcile_function_extent(BASE + start, size, tuple((BASE + a, BASE + b) for a, b in extents),
+                                             self.machine.mem_read, call_flag=lacks_extent, exclusion=flagged,
+                                             preserve_size=preserve_size, speculative=spec)
+        assert (length, value) == expected
         return length, value
 
 

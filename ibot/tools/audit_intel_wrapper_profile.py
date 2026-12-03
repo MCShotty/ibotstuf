@@ -9,6 +9,7 @@ from pathlib import Path
 import pefile
 from unicorn import UC_HOOK_CODE
 
+from ibot.reference.function_boundaries import reconcile_function_extent
 from ibot.reference.pe_switch_profile import exception_function_extents, extent_at
 from .audit_intel_filtered_function_removal import FILTERED
 from .audit_intel_function_boundary_reconciliation import RECONCILED
@@ -52,7 +53,15 @@ def later_filters(probe, loaded):
     initial = {va - loaded: ptr for va, ptr in probe.read_index(FRAME + 0xC0)}
     lengths = {rva: probe.get(ptr + 8, 'Q')[0] for rva, ptr in initial.items()}
     targets = probe.keys(FRAME + 0x228, loaded)
+    extents = probe.read_index(FRAME + 0x150)
+    predicted = {}
+    for rva, ptr in initial.items():
+        call_flag, exclusion, preserve = probe.get(ptr + 0x9a, 'B4x2B')
+        predicted[rva] = reconcile_function_extent(loaded + rva, lengths[rva], extents, probe.vm.mem_read,
+                                                   call_flag=call_flag, exclusion=exclusion, preserve_size=preserve)
     probe.run(FILTERED, RECONCILED)
+    assert all((probe.get(ptr + 8, 'Q')[0], probe.get(ptr + 0x9f, 'B')[0]) == predicted[rva]
+               for rva, ptr in initial.items())
     removed = [rva for rva, ptr in initial.items() if probe.get(ptr + 0x9F, 'B')[0]]
     resized = [(rva, lengths[rva], probe.get(ptr + 8, 'Q')[0]) for rva, ptr in initial.items()
                if lengths[rva] != probe.get(ptr + 8, 'Q')[0]]

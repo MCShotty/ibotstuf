@@ -1,0 +1,211 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "discovery_receipt_sha256": "093fad67c2ccc1930b047badb38abe02698aa7af88bb1fcd866c4cea6db8f3d9",
+  "ranges": {
+    "decoded_call": {
+      "start_rva": 1752097,
+      "end_rva": 1752190,
+      "sha256": "332f8976db2942cdd3f71b9d916779a33a28626878d46e787c5b77343401a94b",
+      "instructions": 24
+    },
+    "missing_start_with_call": {
+      "start_rva": 1586832,
+      "end_rva": 1586859,
+      "sha256": "43c27adefcd104b685c88d2d635bc998b9dc6ac5d9c6eedba63c4260a88cec8d",
+      "instructions": 6
+    },
+    "compare_exact_end": {
+      "start_rva": 1586873,
+      "end_rva": 1586904,
+      "sha256": "61e90b4efc8f55531106f7e1728cad805b5ccd08f747ef2965a5119c03e41a8a",
+      "instructions": 7
+    },
+    "consume_exclusion": {
+      "start_rva": 1587922,
+      "end_rva": 1587931,
+      "sha256": "98f9be96fb5e18aca9ab29aad477d2005fbc32b9113d438b9e763c8e7d4f4c02",
+      "instructions": 2
+    }
+  },
+  "load_addresses": [
+    5368709120,
+    139637976727552
+  ],
+  "prefix_rvas": [
+    4096,
+    30208
+  ],
+  "exception_extent_count": 95,
+  "results": [
+    {
+      "calls": 11,
+      "descriptors": [
+        {
+          "rva": 5040,
+          "size": 102,
+          "call_flag": 1,
+          "initial_exclusion": 0,
+          "preserve_size": 0
+        },
+        {
+          "rva": 30080,
+          "size": 58,
+          "call_flag": 0,
+          "initial_exclusion": 0,
+          "preserve_size": 0
+        },
+        {
+          "rva": 30144,
+          "size": 13,
+          "call_flag": 0,
+          "initial_exclusion": 0,
+          "preserve_size": 0
+        },
+        {
+          "rva": 30157,
+          "size": 41,
+          "call_flag": 1,
+          "initial_exclusion": 0,
+          "preserve_size": 0
+        }
+      ],
+      "decoded_call_writes": [
+        {
+          "owner": 5040,
+          "source": 5106,
+          "target": 4096,
+          "kind": 6,
+          "opcode": "e809fcffff",
+          "flag_before": 0
+        },
+        {
+          "owner": 5040,
+          "source": 5136,
+          "target": 3910416,
+          "kind": 6,
+          "opcode": "e8fb963b00",
+          "flag_before": 1
+        },
+        {
+          "owner": 30157,
+          "source": 30186,
+          "target": 5040,
+          "kind": 6,
+          "opcode": "e8c19dffff",
+          "flag_before": 0
+        }
+      ],
+      "frequency_survivors": [
+        30157
+      ],
+      "exact_end_comparisons": [],
+      "exclusion_writes": [
+        [
+          30157,
+          1,
+          0
+        ]
+      ],
+      "exclusion_checks": [
+        [
+          30157,
+          1,
+          1
+        ]
+      ],
+      "final_survivors": []
+    },
+    {
+      "calls": 21,
+      "descriptors": [
+        {
+          "rva": 5040,
+          "size": 102,
+          "call_flag": 1,
+          "initial_exclusion": 0,
+          "preserve_size": 0
+        },
+        {
+          "rva": 30080,
+          "size": 58,
+          "call_flag": 0,
+          "initial_exclusion": 0,
+          "preserve_size": 0
+        },
+        {
+          "rva": 30144,
+          "size": 13,
+          "call_flag": 0,
+          "initial_exclusion": 0,
+          "preserve_size": 0
+        },
+        {
+          "rva": 30157,
+          "size": 41,
+          "call_flag": 1,
+          "initial_exclusion": 0,
+          "preserve_size": 0
+        }
+      ],
+      "decoded_call_writes": [
+        {
+          "owner": 5040,
+          "source": 5106,
+          "target": 4096,
+          "kind": 6,
+          "opcode": "e809fcffff",
+          "flag_before": 0
+        },
+        {
+          "owner": 5040,
+          "source": 5136,
+          "target": 3910416,
+          "kind": 6,
+          "opcode": "e8fb963b00",
+          "flag_before": 1
+        },
+        {
+          "owner": 30157,
+          "source": 30186,
+          "target": 5040,
+          "kind": 6,
+          "opcode": "e8c19dffff",
+          "flag_before": 0
+        }
+      ],
+      "frequency_survivors": [
+        5040,
+        30157
+      ],
+      "exact_end_comparisons": [
+        [
+          5040,
+          5142,
+          5142
+        ]
+      ],
+      "exclusion_writes": [
+        [
+          30157,
+          1,
+          0
+        ]
+      ],
+      "exclusion_checks": [
+        [
+          5040,
+          1,
+          0
+        ],
+        [
+          30157,
+          1,
+          1
+        ]
+      ],
+      "final_survivors": [
+        5040
+      ]
+    }
+  ]
+}

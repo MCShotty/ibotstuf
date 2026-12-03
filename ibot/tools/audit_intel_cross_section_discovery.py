@@ -72,6 +72,17 @@ def references(image, entries):
     return rows, spans
 
 
+def open_profile_case(image, raw, base, start, witness):
+    guid, age = codeview(image)
+    serialized = write_codeview_profile(MODULE, guid, age, witness['source_counts'], ())
+    assert hashlib.sha256(serialized).hexdigest() == witness['btf0_sha256']
+    root, = struct.unpack_from('<I', serialized)
+    wide, narrow = profile_vectors(serialized, root)
+    outgoing, _, _ = attach_sections(BRANCH.iter_unpack(wide), RANGE.iter_unpack(narrow), (base,), 0, profile_sections(image, base))
+    counts = {(a - base, b - base): n for a, group in outgoing.items() for b, (n, _) in group.items()}
+    return DiscoveredSections(image, raw, start, serialized), counts
+
+
 def compare(image, raw):
     receipt_bytes = (EVIDENCE / 'cross-section-frequency.json').read_bytes()
     previous = json.loads(receipt_bytes)
@@ -91,7 +102,6 @@ def compare(image, raw):
     digest = hashlib.sha256(b''.join(struct.pack('<2I', *row) for row in eligible_extents)).hexdigest()
     assert all(r['index_sha256'] == digest and r['extents'] == len(eligible_extents) for r in prior_index)
     assert (inner, inner + sizes[inner]) in eligible_extents and all(not a <= outer < b for a, b in eligible_extents)
-    guid, age = codeview(image)
     start, end = main.VirtualAddress, (outer + sizes[outer] + 15) & -16
     prefix = image.get_data(start, end - start)
     extents = [(a, b) for a, b in eligible_extents if start <= a < end]
@@ -99,13 +109,7 @@ def compare(image, raw):
     for witness in previous['cases']:
         if witness['mode'] != 'original_sections':
             continue
-        serialized = write_codeview_profile(MODULE, guid, age, witness['source_counts'], ())
-        assert hashlib.sha256(serialized).hexdigest() == witness['btf0_sha256']
-        root, = struct.unpack_from('<I', serialized)
-        wide, narrow = profile_vectors(serialized, root)
-        outgoing, _, _ = attach_sections(BRANCH.iter_unpack(wide), RANGE.iter_unpack(narrow), (base,), 0, profile_sections(image, base))
-        counts = {(a - base, b - base): n for a, group in outgoing.items() for b, (n, _) in group.items()}
-        probe = DiscoveredSections(image, raw, start, serialized)
+        probe, counts = open_profile_case(image, raw, base, start, witness)
         frequency_inputs = []
 
         def at_filter(vm, pc, length, data):
