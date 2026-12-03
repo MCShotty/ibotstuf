@@ -43,7 +43,7 @@ TRACE_POINTS = {
 }
 
 
-def installed_files(tables):
+def installed_files(tables, suffixes=(".bin",)):
     """Read the short string IDs and column widths in the captured MSI File table."""
     stream_names = ("!File", "!_StringPool", "!_StringData")
     raw, pool, strings = streams = tuple((tables / name).read_bytes() for name in stream_names)
@@ -63,7 +63,7 @@ def installed_files(tables):
     return (
         {name: dict(member=names[key], size_bytes=size - 0x80000000, version=names[version])
          for key, _, name_id, size, version, _, _, _ in zip(*columns, strict=True)
-         if (name := names[name_id].split("|")[-1]).lower().endswith(".bin") or name == "trace-agent.exe"},
+         if (name := names[name_id].split("|")[-1]).lower().endswith(suffixes) or name == "trace-agent.exe"},
         {name: hashlib.sha256(data).hexdigest() for name, data in zip(stream_names, streams, strict=True)},
     )
 

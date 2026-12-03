@@ -15385,6 +15385,43 @@ Their original instructions still require the matching game executable.
 
 [Profile attachment, call selection and execution](../tools/audit_package_resolved_call_budget.py) · [Measured inputs and emitted layouts](../evidence/intel-1.0.10072.1125/package-resolved-call-budget.json)
 
+## Reconstruction 685 · How Intel chooses a trace for the loaded images
+
+The shipped trace agent groups catalog rows by trace ID. A trace qualifies
+when every row in its group has an identity present among the supplied
+images. Intel first prefers the group with the most matching rows. It
+breaks a tie using the highest rank in each group. Equal counts and ranks
+leave the final choice unspecified. A repeated image in the input adds
+no weight. Two stored versions of a trace can contribute two rows even
+when both name the same image.
+
+All 32 manifests in the installer contain one version-one trace of rank
+one, with a single image. Thirty use a CodeView GUID and age. The other
+two bind the full SHA-512 file digest. In each hash case, changing only
+the final byte caused a miss. Changing only the age in a CodeView case
+also caused a miss. Renaming an image while keeping its identity produced
+the same catalog selection. The translator performs a separate basename
+and identity check when it reads the selected profile.
+
+The original agent built the query, formatted the identities, bound its
+parameters and read the result. Host SQLite ran the emitted SQL in
+memory. The comparison covered 1,039 lookups and 2,100 identity bindings,
+including both input orders for all 496 pairs of shipped manifests.
+Constructed catalogs exercised ranking that the single-image manifests
+cannot distinguish. A complete three-row trace of rank one beat a
+two-row trace whose highest rank was seven. With only the first two
+images present, the two-row trace won.
+
+Each single-image lookup returned the expected installed trace ID. The
+audit opened its corresponding cabinet member and passed it to the
+original response writer. Intel’s translator accepted all 32 responses.
+All 3,689,417 branch rows and 3,271,049 interval rows arrived byte for
+byte. This establishes the catalog decision and the profile data it
+selects. Identifying an absolute jump table at a measured application
+address still requires that build’s executable code.
+
+[Trace selection model](../reference/trace_catalog.py) · [Native query and profile delivery](../tools/audit_package_trace_catalog.py) · [Manifest identities, query hashes and results](../evidence/intel-1.0.10072.1125/package-trace-catalog.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -15468,6 +15505,8 @@ Their original instructions still require the matching game executable.
    across all multi-destination count distributions in Intel’s shipped profiles.
    Checkpoint 684 follows target exclusion through the shared promotion
    budget to the guarded paths at two sites in one arithmetic caller.
+   Checkpoint 685 reconstructs the trace agent’s choice of profile from
+   the loaded image identities and checks 32 selected responses in the translator.
 2. **Trace automatic vectorizer admission.** Checkpoints 497–498 trace
    the generated counter from module construction to the nested count
    decision. Checkpoint 506 follows both nested outcomes through final
