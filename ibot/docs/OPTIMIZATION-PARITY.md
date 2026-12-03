@@ -13650,6 +13650,31 @@ checks across the eight entries. The instruction counts come from a
 separate execution trace.
 [Profile, native inliner and writer comparison](../tools/audit_intel_independent_pe_inlining.py) · [Host return-value check](../tools/fixtures/check_cross_section_calls.c) · [Emitted bytes, relocation targets and execution traces](../evidence/intel-1.0.10072.1125/independent-pe-inlining.json)
 
+## Reconstruction 630 · Vectorization behind a computed integer guard
+
+Intel published the same eight-lane helper for all 16 profiles of a
+caller that computes both sides of its entry test. The caller adds a
+runtime argument to the loop length, subtracts the same argument from
+the length, then compares the results. The source used 32-bit or 64-bit
+arithmetic and one of four branches, `JB`, `JL`, `JE` or `JNE`.
+For each combination, increasing the profiled bypasses from 4,000 to
+39,999 out of 40,000 entries left the emitted caller and helper bytes
+identical. The three vector-loop calls targeted the published helper.
+
+Intel retained all 17 bytes of the entry computation. It moved the
+bypass target from caller offset 107 to 125 and kept the loop-entry
+fallthrough at offset 19. On x86-64 hardware all 3,724 executions agreed
+with independent modular arithmetic on the branch decision and return
+value. All 1,700 bypasses left both buffers untouched. Of the 2,024
+entries, 696 ran full eight-element groups in the transformed caller.
+Those groups retained the destination bytes as in checkpoint 531.
+The scalar iterations wrote the calculated values. The test includes
+166 input and guard combinations where signed and unsigned ordering
+differ, and 74 where a nonzero argument makes both sides equal after
+wraparound. These comparisons govern entry to the loop. The helper
+itself contains the floating-point branch from checkpoint 528.
+[Native compiler and hardware replay](../tools/audit_intel_vectorizer_computed_guard.py) · [Caller bytes, branch targets and per-guard results](../evidence/intel-1.0.10072.1125/vectorizer-computed-guard.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -13779,6 +13804,8 @@ separate execution trace.
    for preexisting internal integer comparisons, including locally defined
    operands. Look for an alternative lowering path in an original
    translation before attributing a published helper to this form.
+   Checkpoint 630 verifies publication behind a scalar entry guard on
+   two locally computed integers, including wraparound on either input.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.

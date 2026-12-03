@@ -26,8 +26,13 @@ from .check_promoted_fallback_image import byte_directive
 
 
 class EntryGuard(ArithmeticArms):
+    branch_location = 0xec
+
     def prepare_signature_graph(self, edges, incoming):
         return super().prepare_signature_graph(((3, 1), *edges[1:]), (*incoming[:3], (0, 2)))
+
+    def guard_rows(self):
+        return (Row(f"CMP{self.bits}ri8", 0xe8, ((REGISTER, self.register_ids[self.operand]), (IMMEDIATE, 0))),)
 
     def write_signature(self, owner, blocks, symbol, mode, taken_exit, edges):
         # The original entry now has a direct edge to RET. Its other edge
@@ -36,8 +41,8 @@ class EntryGuard(ArithmeticArms):
         rows = list(self.signature_blocks(blocks, symbol, mode, taken_exit, edges))
         target, = self.get(blocks[3] + 0x70, "Q")
         rows[0] = (self.row("XOR32rr", 0xe0, "EAX", "EAX", "EAX"),
-                   Row(f"CMP{self.bits}ri8", 0xe8, ((REGISTER, self.register_ids[self.operand]), (IMMEDIATE, 0))),
-                   Row("JCC_1", 0xec, ((SYMBOL, self.symbolic_reference(target, 0)), (IMMEDIATE, self.guard_condition))))
+                   *self.guard_rows(),
+                   Row("JCC_1", self.branch_location, ((SYMBOL, self.symbolic_reference(target, 0)), (IMMEDIATE, self.guard_condition))))
         self.write_profiled_blocks(owner, blocks, rows, edges, {2})
         entered = 40_000 - self.skipped_count
         self.put(blocks[1] + 0x98, "Q", entered)
@@ -96,7 +101,7 @@ def assembly(cases):
     return "\n".join((*lines, '.section .note.GNU-stack,"",@progbits', ""))
 
 
-def execute(cases):
+def execute(cases, inputs=input_cases):
     require_avx_host()
     assert {"avx2", "fma"} <= set(Path("/proc/cpuinfo").read_text().split())
     numbers = tuple(INPUTS[i % len(INPUTS)] for i in range(40))
@@ -122,7 +127,7 @@ def execute(cases):
                     initial = bytearray([0xc7]) * len(source)
                     struct.pack_into(f"<{len(numbers)}f", initial, src, *numbers)
                     ctypes.memmove(source, bytes(initial), len(initial))
-                    for length, other, bypass in input_cases(case):
+                    for length, other, bypass in inputs(case):
                         ctypes.memset(dest, fill, len(dest))
                         answer = fn(ctypes.addressof(source) + src, length, ctypes.addressof(dest) + dst, other)
                         want = bytearray([fill]) * len(dest)

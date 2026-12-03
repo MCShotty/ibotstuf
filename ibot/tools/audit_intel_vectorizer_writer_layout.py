@@ -24,7 +24,6 @@ from .audit_intel_x86_emission import EmissionProbe
 RANGES = {"lay_out_blocks_and_reencode_branches": LAYOUT_RANGES["branch_layout_until_stable"],
           "write_short_branch_fixups": FIXUP_RANGES["evaluate_and_write_branch_fixups"],
           "write_wide_branch_fixups": FIXUP_RANGES["write_near_branch_and_check_target_maps"]}
-CONDITIONS = {4: "je", 5: "jne", 6: "jbe", 14: "jle"}
 
 
 def observe(path, image):
@@ -54,7 +53,7 @@ def measure_blocks(probe, encoder):
                 target = labels[row_symbol(probe, row)]
                 if row.opcode == "JCC_1":
                     kind, condition = row.operands[1]
-                    assert kind == IMMEDIATE and condition in CONDITIONS
+                    assert kind == IMMEDIATE and 0 <= condition < 16
                     branches.append(Branch(0, target, True, condition))
                 else:
                     branches.append(Branch(1, target, True))
@@ -78,8 +77,12 @@ def check_layout(writer, decoder, original, taken_exit, alignment, start_short):
     rows = []
     for (block_no, request), (code, address, target, short, kind) in zip(expected_branches, fixed, strict=True):
         instruction, = decoder.disasm(code, address)
-        mnemonic = CONDITIONS[request.condition] if kind == 0 else "jmp"
-        assert kind == request.kind and instruction.mnemonic == mnemonic and instruction.size == len(code)
+        assert kind == request.kind and instruction.size == len(code) and instruction.group(capstone.CS_GRP_JUMP)
+        if kind == 0:
+            opcode = bytes((0x70 + request.condition,)) if short else bytes((0x0f, 0x80 + request.condition))
+            assert code.startswith(opcode)
+        else:
+            assert instruction.mnemonic == "jmp"
         assert instruction.operands[0].imm == target == LAYOUT_BASE + layout[request.target][1]
         rows.append(dict(block=block_no, target=request.target, condition=request.condition if kind == 0 else None,
                          short=short, address=address - LAYOUT_BASE, bytes=code.hex()))
