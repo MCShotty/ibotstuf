@@ -152,8 +152,12 @@ def without_call_displacements(code, start, decoder):
 
 
 def check_hardware(work, memory, cases, *, packed_count_check=None, arithmetic_loads=16, observed_vector=0,
-                   lane_result=None, float_inputs=None, array_results=None):
+                   lane_result=None, float_inputs=None, array_results=None, preserved_vectors=()):
     assert 0 <= observed_vector < 16
+    assert len(set(preserved_vectors)) == len(preserved_vectors)
+    assert all(0 <= r < 16 and r != observed_vector for r in preserved_vectors)
+    loads = [f"vmovdqu {32 * i}(%r12), %ymm{r}" for i, r in enumerate(preserved_vectors, 1)]
+    stores = [f"vmovdqu %ymm{r}, {32 * i}(%r12)" for i, r in enumerate(preserved_vectors, 1 + len(preserved_vectors))]
     assembly = [".text", ".p2align 12", ".Lmapped:", '.incbin "numeric-image.bin"']
     (work / "numeric-image.bin").write_bytes(memory)
     fmaf = ctypes.CDLL("libm.so.6").fmaf
@@ -161,8 +165,9 @@ def check_hardware(work, memory, cases, *, packed_count_check=None, arithmetic_l
     for name, (entry, _) in cases.items():
         assembly.extend((".p2align 4", f".globl {name}", f".type {name},@function", f"{name}:",
                          "push %r12", "sub $32, %rsp", "mov %r8, %r12", "mov %rcx, %r9", "mov %rdx, %r8",
-                         "mov %rsi, %rdx", "mov %rdi, %rcx", f"vpxor %xmm{observed_vector}, %xmm{observed_vector}, %xmm{observed_vector}", f"call .Lmapped+{entry}",
-                         f"vmovdqu %ymm{observed_vector}, (%r12)", "vzeroupper", "add $32, %rsp", "pop %r12", "ret", f".size {name}, .-{name}"))
+                         "mov %rsi, %rdx", "mov %rdi, %rcx", f"vpxor %xmm{observed_vector}, %xmm{observed_vector}, %xmm{observed_vector}",
+                         *loads, f"call .Lmapped+{entry}", f"vmovdqu %ymm{observed_vector}, (%r12)", *stores,
+                         "vzeroupper", "add $32, %rsp", "pop %r12", "ret", f".size {name}, .-{name}"))
     assembly.append('.section .note.GNU-stack,"",@progbits')
     (work / "abi.S").write_text("\n".join(assembly) + "\n")
     subprocess.run(["gcc", "-shared", "-fPIC", "abi.S", "-o", "numeric.so"], cwd=work, check=True)
@@ -192,7 +197,12 @@ def check_hardware(work, memory, cases, *, packed_count_check=None, arithmetic_l
             struct.pack_into(f"<{len(xs)}f", original, start, *xs)
             ctypes.memmove(source, bytes(original), len(original))
             for count in range(max_count + 1):
-                output, record, lanes = [ctypes.create_string_buffer(b"\xa5" * n, n) for n in (100, 48, 64)]
+                output, record = [ctypes.create_string_buffer(b"\xa5" * n, n) for n in (100, 48)]
+                # Distinct words identify a swapped register, a lost upper half, or a stale value from another call.
+                seeds = b"".join(struct.pack("<I", 0xA4000000 | r << 20 | alignment << 11 | count << 4 | lane)
+                                 for r in preserved_vectors for lane in range(8))
+                lane_memory = b"\xa5" * 48 + seeds + b"\xa5" * (len(seeds) + 16)
+                lanes = ctypes.create_string_buffer(lane_memory, len(lane_memory))
                 returned = fn(ctypes.byref(output, 16), ctypes.byref(source, start), count, ctypes.byref(record, 16), ctypes.byref(lanes, 16))
                 stored, = struct.unpack_from("<Q", record.raw, 16)
                 if packed and packed_count_check is not None:
@@ -208,11 +218,14 @@ def check_hardware(work, memory, cases, *, packed_count_check=None, arithmetic_l
                 assert record.raw == want
                 wide = packed and count > 8 and count % 8 == 0
                 values = results[count - 8:count] if wide else [results[count - 1] if count else 0.0] + [0.0] * 7
-                assert lanes.raw == b"\xa5" * 16 + struct.pack("<8f", *values) + b"\xa5" * 16
+                assert lanes.raw == b"\xa5" * 16 + struct.pack("<8f", *values) + seeds + seeds + b"\xa5" * 16
                 witnesses += int(wide)
                 passed += 1
         eight_lane[name] = witnesses
-    return dict(hardware_calls=passed, input_lengths=[0, 65], alignments_mod_32=alignments, final_eight_lane_loads=eight_lane)
+    report = dict(hardware_calls=passed, input_lengths=[0, 65], alignments_mod_32=alignments, final_eight_lane_loads=eight_lane)
+    if preserved_vectors:
+        report.update(preserved_ymm_registers=list(preserved_vectors), full_register_checks=passed * len(preserved_vectors))
+    return report
 
 
 def audit(dll, work, tool):

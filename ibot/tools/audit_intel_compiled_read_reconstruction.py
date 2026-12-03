@@ -119,7 +119,7 @@ def place(function, entry, helper_rva, encoder):
 
 def programs(vendor, directory, tool, base, bound, registers, *, kernel_source=KERNEL_SOURCE, helper_loads=16,
              admission=None, source_text=None, packed_probe=None, observed_vector=0, lane_result=None, float_inputs=None,
-             array_results=None, instruction_limit=16_000_000, execute_corrected_index=False):
+             array_results=None, instruction_limit=16_000_000, execute_corrected_index=False, preserved_vectors=()):
     """Compare Intel's bytes at each placement. Optionally execute the source-correct index restore on hardware."""
     if execute_corrected_index and packed_probe is None:
         raise ValueError("The index-restore comparison requires a source-derived allocation")
@@ -230,7 +230,8 @@ def programs(vendor, directory, tool, base, bound, registers, *, kernel_source=K
     return dict(source_pe_sha256=digest(binary), read_base=base, bound=bound,
                 allocation=allocation, cases=cases,
                 **check_hardware(directory, memory, entries, arithmetic_loads=helper_loads, observed_vector=observed_vector,
-                                 lane_result=lane_result, float_inputs=float_inputs, array_results=array_results))
+                                 lane_result=lane_result, float_inputs=float_inputs, array_results=array_results,
+                                 preserved_vectors=preserved_vectors))
 
 
 def audit(dll, work, tool):

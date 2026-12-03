@@ -14976,6 +14976,39 @@ writeback sequence remain unverified.
 
 [Source-derived allocation](../reference/vector_read_allocation.py) · [Original allocator and operand-walk comparison](../tools/audit_intel_vector_constant_pressure.py) · [Per-image allocation and field reads](../evidence/intel-1.0.10072.1125/vector-constant-pressure.json)
 
+## Reconstruction 673 · Register-save frames at the SIMD pressure limit
+
+Intel saved the incoming values of registers that it reused for packed
+constants. Each YMM save reserved 32 bytes and stored the entire
+register at the stack pointer. Each restore loaded 32 bytes and released
+the slot. The two incoming paths used the same save order. Both outgoing
+paths restored the registers in reverse order. The packed loop body
+performed its indexed read and arithmetic without a stack access.
+
+| Addends in the read loop | SIMD registers saved | Region frame |
+| --- | --- | ---: |
+| One distinct value, used once or eighteen times | None | 40 bytes |
+| Six distinct values | YMM6–YMM7 | 104 bytes |
+| Thirteen distinct values | YMM6–YMM14 | 328 bytes |
+| Fourteen distinct values, used once or twice apiece | YMM6–YMM15 | 360 bytes |
+| Fourteen distinct values with an earlier read of YMM1 and YMM2 | YMM1–YMM2 and YMM6–YMM15 | 424 bytes |
+
+All five frame sizes include five 8-byte integer register saves.
+The integer division in packed setup temporarily used another 16 bytes.
+With the earlier reads, peak depth was 440 bytes. Each of these callers
+had a physical register for every temporary.
+
+Seven linked Windows images produced seven widened and seven scalar
+callers. All 15,412 emitted bytes matched across 28 placements. Direct
+disassembly checked 172 vector stack stores and 172 loads. On hardware,
+the test seeded every lane of YMM6 through YMM15 with a distinct word
+and recorded each returned register in a separate output buffer. All
+110,880 full-register checks passed across 11,088 calls. Of these,
+2,296 checked registers used for constants on inputs ending in a full
+packed iteration. All 392 eight-lane arithmetic results also matched.
+
+[Frame and final instruction comparison](../tools/audit_intel_vector_pressure_frames.py) · [Hardware register checks](../tools/audit_intel_compiled_sibling_loads.py) · [Per-image frames, placements and execution results](../evidence/intel-1.0.10072.1125/vector-pressure-frames.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -15198,6 +15231,8 @@ writeback sequence remain unverified.
    and verifies the corrected index restore with mixed integer operations.
    Checkpoint 672 follows natural register exhaustion from scalar inputs
    to the first unavailable operand binding in the original compiler.
+   Checkpoint 673 verifies the emitted save frames and all 256 bits of
+   the high registers across the last fully assigned constant pools.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.

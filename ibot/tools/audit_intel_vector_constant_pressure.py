@@ -51,8 +51,8 @@ CASES.update(repeated_18=(1,) * 18, cycle_14=tuple(i % 14 + 1 for i in range(28)
              descending_16=tuple(range(16, 0, -1)))
 
 
-def constant_loop(constants):
-    source = program("rsi", 0)
+def constant_loop(constants, *, prefix=()):
+    source = program("rsi", 0, prefix=prefix)
     load, store = "    vmovss (%rsi,%rax,4), %xmm0", "    vmovss %xmm0, 8(%r15)"
     assert source.count(load) == source.count(store) == 1
     additions = [f"    addl ${value}, %r11d" for value in constants]
