@@ -15142,6 +15142,35 @@ from Intel's writer. Source, scalar fallback and packed callers passed
 
 [Source-based lowering](../reference/vector_read_allocation.py) · [Width and output comparison](../tools/audit_intel_vector_pressure_lowering.py) · [Per-image results](../evidence/intel-1.0.10072.1125/vector-pressure-lowering.json)
 
+## Reconstruction 678 · Truncating float-to-integer conversion through complete callers
+
+Intel lowered the scalar `vcvttss2si` to `vcvtps2dq` in four linked
+Windows images. The scalar instruction drops the fractional part. The
+packed instruction rounds according to MXCSR. With round-to-nearest-even,
+for example, converting 1.5 yields integer 1 in a scalar iteration and
+integer 2 in an Intel packed iteration. The conversion result survived a
+change of register class, an integer addition, and a later conversion back
+to float. A fourth loop kept two converted integers live at once and
+subtracted their floating-point results.
+
+The reconstruction uses the packed truncating instruction `vcvttps2dq`
+by default. Exact replay uses Intel's opcode. For the four widened
+callers and their four scalar controls, all 3,984 emitted bytes matched
+Intel across 16 placements. Rebuilding each widened caller with
+source truncation changed only its conversion opcodes. The two-conversion
+caller needed two changes at each placement. The original register
+allocation, instruction lengths and all other bytes matched.
+
+All four MXCSR rounding modes ran on the Xeon host. The round-trip case
+also used both signed zeros, subnormals, values at the signed 32-bit
+limits, infinities and a quiet NaN with masked exceptions. Across the
+four-mode comparison, 5,280 scalar calls, 10,560 Intel replay calls and
+10,560 corrected calls passed. In 1,315 tested lane positions the two
+packed calculations differed. They agreed at every tested position in
+round-toward-zero mode. Every call restored the host's original MXCSR.
+
+[Read-loop lowering](../reference/vector_read_loop.py) · [Linked callers and rounding-mode comparison](../tools/audit_intel_vector_truncating_reads.py) · [Machine code and hardware results](../evidence/intel-1.0.10072.1125/vector-truncating-reads.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -15375,6 +15404,9 @@ from Intel's writer. Source, scalar fallback and packed callers passed
    rounding result on independently allocated and emitted code.
    Checkpoint 677 follows missing bindings into constant setup and checks
    the reconstruction's scalar fallback against the same linked callers.
+   Checkpoint 678 follows truncating conversion through downstream integer
+   and float arithmetic and verifies both packed opcodes under all four
+   MXCSR rounding modes.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.

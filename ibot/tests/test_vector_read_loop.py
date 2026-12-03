@@ -154,6 +154,16 @@ class VectorReadLoopTest(unittest.TestCase):
         self.assertEqual(corrected.function.blocks[-1].code[2], instruction("VROUNDPSYri", (1, 425), (1, 21), (2, 1)))
         self.assertEqual(original.function.blocks[-1].code[2], instruction("VROUNDPSYri", (1, 425), (1, 20), (2, 1)))
 
+    def test_float_to_int_keeps_truncation_or_replays_the_original_rounding_opcode(self):
+        regs = {**self.regs, "XMM0": 8, "YMM0": 7, "XMM1": 11, "YMM1": 12, "R11D": 21, "MXCSR": 24}
+        convert = instruction("VCVTTSS2SIrr_Int", (1, 21), (1, 8))
+        move = instruction("VMOVDI2PDIrr", (1, 11), (1, 21))
+        source = self.function((self.rows[0], convert, move, *self.rows[1:]))
+        for replay, opcode in ((False, "VCVTTPS2DQYrr"), (True, "VCVTPS2DQYrr")):
+            plan = plan_float_read(source, 3, 8, regs, replay_original_float_to_int=replay)
+            self.assertEqual(plan.function.blocks[-1].code[1:3],
+                             (instruction(opcode, (1, 425), (1, 7), (1, 24)), instruction("VMOVDQUYrr", (1, 12), (1, 425))))
+
     def test_simd_preservation_reserves_a_full_vector_and_restores_in_reverse_order(self):
         regs = {**self.regs, "YMM1": 12, "YMM2": 13}
         allocation = replace(self.allocation, saved=(2, 12, 13))

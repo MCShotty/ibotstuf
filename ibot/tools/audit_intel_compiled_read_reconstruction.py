@@ -171,7 +171,8 @@ def programs(vendor, directory, tool, base, bound, registers, *, kernel_source=K
         if packed and packed_probe is not None:
             _, model, _ = linked_models(tables, helper, graph, rvas["twice"], rvas[mode])
             invariants = read_loop_invariants(header, model.settled[header].entry, model.decoded, registers, tables[0])
-            plan = plan_float_read(source, preheader, header, registers, invariant_sources=invariants, replay_original_round_source=True)
+            plan = plan_float_read(source, preheader, header, registers, invariant_sources=invariants,
+                                   replay_original_round_source=True, replay_original_float_to_int=True)
             probe = packed_probe(vendor, plan, helper, graph, rvas, mode)
         else:
             probe = CompiledSiblings(vendor)
@@ -189,7 +190,8 @@ def programs(vendor, directory, tool, base, bound, registers, *, kernel_source=K
             allocation = dict(roles=probe.allocation_report["roles"], saved=saved, **probe.plan_report())
             modeled = assign_float_read(plan, registers, binding, replay_original_saves=True)
         elif packed:
-            modeled = lower_float_read(source, preheader, header, registers, binding, replay_original_saves=True, replay_original_round_source=True)
+            modeled = lower_float_read(source, preheader, header, registers, binding, replay_original_saves=True,
+                                       replay_original_round_source=True, replay_original_float_to_int=True)
         else:
             modeled = fix_guarded_branches(source)
         corrected = assign_float_read(plan, registers, binding) if execute_corrected_index and plan is not None else None
