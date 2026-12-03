@@ -133,6 +133,12 @@ def native_blocks(probe, function, loaded):
 
 
 class ProfileFilter(DecodeWindowProbe):
+    def attach_ranges(self, profile, loaded, ranges):
+        data = b''.join(struct.pack('<3Q', loaded + a, loaded + b, n) for a, b, n in ranges)
+        storage = self.reserve(len(data))
+        self.vm.mem_write(storage, data)
+        self.put(profile + 0x30, '3Q', storage, storage + len(data), storage + len(data))
+
     def apply(self, raw, loaded, extents, rows, ranges, visits, arcs, use_ranges, *, instruction_steps=False):
         _, before = self.decode(raw, loaded, extents, rows)
         profile, = self.get(FRAME + 0x2A8, 'Q')
@@ -147,10 +153,7 @@ class ProfileFilter(DecodeWindowProbe):
         self.put(options + 0xF0, 'Q', addresses)
         self.put(addresses + 0x30, '16x2Q', 0, 15)
         if ranges:
-            data = b''.join(struct.pack('<3Q', loaded + a, loaded + b, n) for a, b, n in ranges)
-            storage = self.reserve(len(data))
-            self.vm.mem_write(storage, data)
-            self.put(profile + 0x30, '3Q', storage, storage + len(data), storage + len(data))
+            self.attach_ranges(profile, loaded, ranges)
 
         self.run(0x1818BD, 0x181450)
         self.put(FRAME + 0xDC0, 'Q', self.vm.reg_read(reg.UC_X86_REG_RBX))  # End of the one-section iterator.

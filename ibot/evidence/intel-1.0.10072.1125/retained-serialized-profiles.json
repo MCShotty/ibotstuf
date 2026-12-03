@@ -1,0 +1,147 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "profile_coverage_sha256": "33d724c7123900bc0dea02509b968e72dccc4c2f8bf6d900926352c734873fd3",
+  "cases": [
+    {
+      "eighths": 0,
+      "base": 5368709120,
+      "serialized_bytes": 19600,
+      "serialized_sha256": "42df425a27784ebb0413d42dfefa08269f84e1ee8c69b649ae657ae53b9bf949",
+      "branch_rows": 307,
+      "range_rows": 227,
+      "rows_read_during_compilation": 227,
+      "range_read_rvas": [
+        1600152,
+        1600155,
+        1600166
+      ],
+      "graph_sha256": "d1e35aef7df56fb7a2f36eade53e3ebda99f71c253a212115d5d2c55b37f680b",
+      "retained": [
+        8828656,
+        8829152,
+        8829536,
+        8831200,
+        8835200,
+        8836192,
+        8836448
+      ],
+      "blocks": 341,
+      "edges": 510
+    },
+    {
+      "eighths": 1,
+      "base": 5368709120,
+      "serialized_bytes": 22712,
+      "serialized_sha256": "2b92f13499d06fe1baaa929d650325ff4d3e82534b22fc67d10f4b6f75f18eed",
+      "branch_rows": 336,
+      "range_rows": 288,
+      "rows_read_during_compilation": 288,
+      "range_read_rvas": [
+        1600152,
+        1600155,
+        1600166
+      ],
+      "graph_sha256": "0441a927a85c812314c23ee24d5692e98c465dff67c131a623ea82f92743b740",
+      "retained": [
+        8828656,
+        8829152,
+        8829536,
+        8830960,
+        8831200,
+        8835200,
+        8836192,
+        8836448,
+        8838000
+      ],
+      "blocks": 356,
+      "edges": 526
+    },
+    {
+      "eighths": 4,
+      "base": 5368709120,
+      "serialized_bytes": 22992,
+      "serialized_sha256": "94a74589b3e87bae948828c3813770281dbd039a34a0548ea762d28be7871ac0",
+      "branch_rows": 339,
+      "range_rows": 293,
+      "rows_read_during_compilation": 293,
+      "range_read_rvas": [
+        1600152,
+        1600155,
+        1600166
+      ],
+      "graph_sha256": "b42a9aa8983f0f45961016fbce0cfd1960d463a33eb9af2b23ba45144a250700",
+      "retained": [
+        8828656,
+        8829152,
+        8829536,
+        8830960,
+        8831200,
+        8835200,
+        8836192,
+        8836448,
+        8838000
+      ],
+      "blocks": 356,
+      "edges": 526
+    },
+    {
+      "eighths": 7,
+      "base": 5368709120,
+      "serialized_bytes": 23536,
+      "serialized_sha256": "9a5f2dcb118f987c749063ce0195e2934509ad5116831ac5509109d7c1246b39",
+      "branch_rows": 351,
+      "range_rows": 295,
+      "rows_read_during_compilation": 295,
+      "range_read_rvas": [
+        1600152,
+        1600155,
+        1600166
+      ],
+      "graph_sha256": "6fbdcf8b830e1c09e75a45faaf056200fbf98a63af600c048304930ac45b68f2",
+      "retained": [
+        8828656,
+        8829152,
+        8829536,
+        8830960,
+        8831200,
+        8835200,
+        8836192,
+        8836448,
+        8838000
+      ],
+      "blocks": 356,
+      "edges": 526
+    },
+    {
+      "eighths": 8,
+      "base": 5368709120,
+      "serialized_bytes": 19472,
+      "serialized_sha256": "51fb02a52ac79173bac41f8691f6ab3ce23f3266b12e760433d062bb2a137141",
+      "branch_rows": 307,
+      "range_rows": 223,
+      "rows_read_during_compilation": 223,
+      "range_read_rvas": [
+        1600152,
+        1600155,
+        1600166
+      ],
+      "graph_sha256": "b54eff73b0dbbdaee74336b07598a2a52a6d4907d03d93404145ba14f739c5f2",
+      "retained": [
+        8828656,
+        8829152,
+        8831200,
+        8835200,
+        8836192,
+        8836448
+      ],
+      "blocks": 293,
+      "edges": 440
+    }
+  ],
+  "scope": [
+    "Measured branch and fallthrough counts serialized as single-module BTF0 vectors with one row per address pair and zero miss words",
+    "Intel builds both address trees and the interval vector. The compiler consumes those native allocations in the same CPU and heap",
+    "Every retained block and successor is compared with the compiler inputs that produced the linked code at checkpoint 620",
+    "The fixture supplies the selected module base and section bounds to the packaged reader"
+  ]
+}

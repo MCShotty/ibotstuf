@@ -97,6 +97,19 @@ class DecodeWindowProbe(SectionScanner):
                          (reg.UC_X86_REG_RSI, FRAME + 0xC70), (reg.UC_X86_REG_XMM6, 0)):
             self.vm.reg_write(r, value)
 
+    def attach_profile(self, loaded, rows):
+        self.attach_outgoing(FRAME + 0x40, loaded, rows)
+        profile, = self.get(FRAME + 0x2A8, 'Q')
+        self.tree(profile + 0x20, 0x80)
+        expected = {}
+        for (src, dst), count in rows.items():
+            # With a single row per pair and zero miss words the incoming vectors use the same layout.
+            self.put(STACK + 0x10008 + 0x28, 'Q', 0)
+            self.vm.reg_write(reg.UC_X86_REG_R9, count)
+            self.call(ACCUMULATE, profile + 0x10, loaded + dst, loaded + src)
+            expected.setdefault(loaded + dst, {})[loaded + src] = count, 0
+        assert RecordAttachmentProbe.read_tree(self, profile + 0x20) == expected
+
     def prepare_frame(self, raw, loaded, extents, rows):
         end = START + len(raw)
         page = (loaded + START) & -4096
@@ -117,17 +130,7 @@ class DecodeWindowProbe(SectionScanner):
             self.put(field, 'Q', loaded + end_rva)
 
         if rows is not None:
-            self.attach_outgoing(FRAME + 0x40, loaded, rows)
-            profile, = self.get(FRAME + 0x2A8, 'Q')
-            self.tree(profile + 0x20, 0x80)
-            expected = {}
-            for (src, dst), count in rows.items():
-                # With a single row per pair and zero miss words the incoming vectors use the same layout.
-                self.put(STACK + 0x10008 + 0x28, 'Q', 0)
-                self.vm.reg_write(reg.UC_X86_REG_R9, count)
-                self.call(ACCUMULATE, profile + 0x10, loaded + dst, loaded + src)
-                expected.setdefault(loaded + dst, {})[loaded + src] = count, 0
-            assert RecordAttachmentProbe.read_tree(self, profile + 0x20) == expected
+            self.attach_profile(loaded, rows)
 
         self.outer_registers(loaded, end)
         self.run(0x18148A, 0x1814D1)

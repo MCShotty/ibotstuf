@@ -13396,6 +13396,31 @@ byte for byte. The measurements count instructions in the emulated
 Intel solver workload.
 [Native compilation and execution with the corrected profiles](../tools/audit_intel_retained_covered_layouts.py) · [Per-workload counts, retained functions and linked-code hashes](../evidence/intel-1.0.10072.1125/retained-covered-layouts.json)
 
+## Reconstruction 621 · From serialized branch records to the retained graph
+
+Intel’s section reader and compiler reproduced the five graphs used in
+checkpoint 620 from binary profile records. The earlier replay populated
+the interval vector in the test harness. This time Intel allocated it
+while reading the profile. The compiler received that same allocation
+and read all 1,326 interval rows across the five workloads.
+
+| Training input in eighths | Branch rows | Interval rows read | Retained functions | Blocks | Successor edges |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 307 | 227 | 7 | 341 | 510 |
+| 1 | 336 | 288 | 9 | 356 | 526 |
+| 4 | 339 | 293 | 9 | 356 | 526 |
+| 7 | 351 | 295 | 9 | 356 | 526 |
+| 8 | 307 | 223 | 6 | 293 | 440 |
+
+The original reader built both the source and destination address maps
+from 1,640 serialized branch rows. The compiler read the intervals at
+RVAs `0x186a98`, `0x186a9b` and `0x186aa6`. Every retained block
+and successor, including its weight, matched the earlier import. The
+fixture supplies the selected module base and section bounds. Its counts
+come from executions of the packaged solver in the CPU emulator, with a
+zero misprediction word on every branch.
+[Reader-to-compiler replay](../tools/audit_intel_retained_serialized_profiles.py) · [Per-profile hashes and graph comparisons](../evidence/intel-1.0.10072.1125/retained-serialized-profiles.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -13449,7 +13474,8 @@ Intel solver workload.
    Checkpoint 619 restores interval coverage across the retained
    routines and captures the corrected native input graphs. Checkpoint
    620 follows those graphs through native compilation and measures all
-   five resulting layouts on all five workloads.
+   five resulting layouts on all five workloads. Checkpoint 621 verifies
+   that Intel’s binary profile reader supplies those same retained graphs.
 2. **Trace automatic vectorizer admission.** Checkpoints 497–498 trace
    the generated counter from module construction to the nested count
    decision. Checkpoint 506 follows both nested outcomes through final

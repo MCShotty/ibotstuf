@@ -68,8 +68,9 @@ def measure_intervals(image, raw, start, scopes):
         previous_pc = None
 
 
-def import_profile(image, raw, base, extents, branches, intervals, visits, steps, *, save_graph):
-    probe = ProfileFilter(image)
+def import_profile(image, raw, base, extents, branches, intervals, visits, steps, *, save_graph, probe=None):
+    if probe is None:
+        probe = ProfileFilter(image)
     result = probe.apply(raw, base, extents, branches, intervals, visits, steps, True, instruction_steps=True)
     kept = later_filters(probe, base)['surviving']
     assert tuple(result['retained_rvas']) == tuple(kept)
