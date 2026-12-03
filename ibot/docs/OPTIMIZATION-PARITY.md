@@ -13904,6 +13904,41 @@ still visible in YMM0. The choice of physical registers precedes this
 emitter and remains a separate reconstruction step.
 [Portable graph transformation](../reference/vector_read_loop.py) · [Native and portable comparison](../tools/audit_intel_compiled_read_reconstruction.py) · [Register assignments, profiles and code hashes](../evidence/intel-1.0.10072.1125/compiled-read-reconstruction.json)
 
+## Reconstruction 639 · How the vectorizer chooses physical registers
+
+The original allocator at `0x850db0` tries the physical registers in
+class order. Its first pass rejects roots in the current virtual
+register's first exclusion set. If every candidate fails, it restarts
+at the beginning with the second exclusion set. Both passes reject a
+register already assigned to an interfering neighbor. For the linked
+integer loops the class starts with RAX, RCX, RDX, RSI and RDI.
+
+This explains the difference at checkpoint 638. RAX, RCX and RDX are
+unavailable for the resume index. When the input pointer occupies RSI,
+the allocator selects RDI. Moving the pointer to R13 frees RSI. Pressure
+also separates two values that used the same register in all four earlier
+PEs. Reading eight general-purpose registers after the loop puts the
+division remainder in RBX and the resume index in R14.
+
+| Registers read after the loop | Choices on the first pass | Choices on the second pass | Resume index |
+| ---: | ---: | ---: | --- |
+| 0, with input in RSI | 6 | 0 | RDI |
+| 8, with input in RSI | 6 | 0 | R14 |
+| 13, with input in RSI | 5 | 1 | RCX |
+| 14, with input in RSI | 3 | 3 | RDI |
+| 15, with input in RSI | 1 | 5 | R8 |
+| 0, with input in R13 | 6 | 0 | RSI |
+
+The replay linked 17 distinct PEs. It read the interference graph before
+allocation, took the native virtual order and class descriptors as inputs,
+and used its own earlier assignments for each subsequent choice. It
+matched all 102 assignments, all 832 candidate visits and the resulting
+register map when the allocator returned. Nine assignments used the
+second pass. This measures register selection up to the return to
+lowering. Generation of the interference graph, ordering of the
+virtuals and code emission under the added pressure are separate stages.
+[Portable register choice](../reference/vector_register_coloring.py) · [Native comparison](../tools/audit_intel_vector_register_coloring.py) · [Inputs and assignments](../evidence/intel-1.0.10072.1125/vector-register-coloring.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -14052,6 +14087,8 @@ emitter and remains a separate reconstruction step.
    on a linked PE through code placement and hardware execution.
    Checkpoint 638 reconstructs complete caller bytes for that route
    from the scalar graphs and the assigned registers.
+   Checkpoint 639 reproduces physical register selection through both
+   searches using the original interference graph and processing order.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.

@@ -41,7 +41,7 @@ PE_BASE = 0x4000
 
 
 class CompiledSiblings(SiblingSelectionProbe):
-    def run_linked(self, caller, helper, rvas, mode):
+    def run_linked(self, caller, helper, rvas, mode, *, until=RETURN):
         heads = tuple(i for i, parents in enumerate(caller.predecessors) if i in parents)
         assert heads == tuple(self.roles) and len(helper.loads) == 16
         visits, edges = profile(caller, *heads)
@@ -68,8 +68,11 @@ class CompiledSiblings(SiblingSelectionProbe):
         self.put(self.stack_pointer, "Q", RETURN)
         self.module, _, self.main = self.setup_native_module(self.context, self.stack_pointer, state=self.state, output=output)
         self.machine.ctl_flush_tb()
-        self.machine.emu_start(VISIT, RETURN, count=9_000_000)
-        assert self.machine.reg_read(reg.UC_X86_REG_RIP) == RETURN and self.machine.reg_read(reg.UC_X86_REG_RAX) == output
+        self.machine.emu_start(VISIT, until, count=9_000_000)
+        assert self.machine.reg_read(reg.UC_X86_REG_RIP) == until
+        if until != RETURN:
+            return
+        assert self.machine.reg_read(reg.UC_X86_REG_RAX) == output
         assert self.get(output, "Q") == (0,) and self.module not in self.allocations and not self.locked
         assert self.visited == self.selected == [rvas[mode]] and self.lift_order == [self.helper, self.function]
         assert self.read_block_code(leaf) == original_helper and self.candidates == [selection.blocks] == [heads]
