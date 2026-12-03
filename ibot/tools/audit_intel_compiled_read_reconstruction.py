@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter
+import gc
 from itertools import product
 import json
 from pathlib import Path
@@ -17,13 +18,15 @@ from ibot.reference.direct_call_image import emit_guarded_call_image
 from ibot.reference.guarded_block_layout import SYMBOL, fix_guarded_branches
 from ibot.reference.llvm_split_replay import encode_fixed_rows, encoding_key
 from ibot.reference.translation_metadata import apply_runtime_relocations
-from ibot.reference.vector_read_loop import ReadLoopAllocation, assign_float_read, lower_float_read, plan_float_read
+from ibot.reference.vector_lift_operands import llvm_lift_tables
+from ibot.reference.vector_read_loop import ReadLoopAllocation, assign_float_read, lower_float_read, plan_float_read, read_loop_invariants
 from .audit_intel_branch_fixup import BranchFixupProbe
 from .audit_intel_compiled_sibling_loads import CompiledSiblings, MODES, PE_BASE, SOURCE, check_hardware, without_call_displacements
 from .audit_intel_compiled_vectorizer_admission import decode_graph, digest
 from .audit_intel_compiled_vectorizer_filter import profile
 from .audit_intel_indexed_vectorizer_filter import KERNEL_SOURCE, link
 from .audit_intel_pass_dispatch import REFERENCE_SHA256
+from .audit_intel_vector_result_consumers import linked_models
 from .audit_intel_vectorizer_counter_storage import initialize_terminal_trap
 from .audit_intel_vectorizer_writer_layout import check_layout, measure_blocks
 from .audit_intel_x86_emission import EmissionProbe
@@ -128,6 +131,7 @@ def programs(vendor, directory, tool, base, bound, registers, *, kernel_source=K
     cs = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
     cs.detail = True
     helper = decode_graph(tool, mapper, cs, image, rvas["twice"], sizes["twice"])
+    tables = llvm_lift_tables(tool) if packed_probe is not None else None
     allocation = None
     if packed_probe is None:
         # The original post-allocation comparison uses this measured assignment.
@@ -158,7 +162,9 @@ def programs(vendor, directory, tool, base, bound, registers, *, kernel_source=K
             packed = bool(retained)
         plan = None
         if packed and packed_probe is not None:
-            plan = plan_float_read(source, preheader, header, registers)
+            _, model, _ = linked_models(tables, helper, graph, rvas["twice"], rvas[mode])
+            invariants = read_loop_invariants(header, model.settled[header].entry, model.decoded, registers, tables[0])
+            plan = plan_float_read(source, preheader, header, registers, invariant_sources=invariants)
             probe = packed_probe(vendor, plan, helper, graph, rvas, mode)
         else:
             probe = CompiledSiblings(vendor)
@@ -208,6 +214,9 @@ def programs(vendor, directory, tool, base, bound, registers, *, kernel_source=K
                                filter_returns=[(b, verdict.returns) for b, verdict in filters.items()],
                                lowered=probe.lowered_heads,
                                source_sha256_without_call_displacements=digest(without_call_displacements(code, rvas[mode], cs)))
+    # The native instruction hooks hold reference cycles. Release the large emulated machines between images.
+    del probe, mapper, writer, emitter
+    gc.collect()
     return dict(source_pe_sha256=digest(binary), read_base=base, bound=bound,
                 allocation=allocation, cases=cases,
                 **check_hardware(directory, memory, entries, arithmetic_loads=helper_loads, observed_vector=observed_vector,

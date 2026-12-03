@@ -3,7 +3,9 @@ import unittest
 
 from ibot.reference.control_flow import Edge, EdgeKind, UNKNOWN_COUNT
 from ibot.reference.decoded_module import DecodedBlock, DecodedFunction
-from ibot.reference.vector_read_loop import ReadLoopAllocation, assign_float_read, lower_float_read, plan_float_read
+from ibot.reference.vector_lift_operands import LiftedOperands
+from ibot.reference.vector_lift_values import Value
+from ibot.reference.vector_read_loop import ReadLoopAllocation, assign_float_read, lower_float_read, plan_float_read, read_loop_invariants
 from ibot.reference.vector_registers import X86VectorRegisterAllocator
 from ibot.reference.x86_shortening import Instruction
 
@@ -90,6 +92,24 @@ class VectorReadLoopTest(unittest.TestCase):
         self.assertEqual(packed.code[1:4], (instruction("VPANDYrr", (1, 12), (1, 7), (1, 7)),
                                             instruction("VPORYrr", (1, 12), (1, 12), (1, 7)),
                                             instruction("VXORPSYrr", (1, 7), (1, 7), (1, 12))))
+
+    def test_two_uses_share_the_broadcast_of_the_reaching_register(self):
+        regs = {**self.regs, "XMM0": 8, "YMM0": 7, "XMM1": 11, "YMM1": 12, "XMM2": 14, "YMM2": 15, "MXCSR": 20}
+        roots = list(range(31))
+        roots[8], roots[11], roots[14] = 7, 12, 15
+        entry = [Value("entry", -1, r) for r in roots]
+        entry[7], entry[12], entry[15] = Value("merge", 8, 7), Value("instruction", 3, 1), Value("instruction", 8, 2)
+        definitions = {3: [(1, LiftedOperands(12, 12, (), ()))]}
+        sources = read_loop_invariants(8, entry, definitions, regs, roots)
+        self.assertEqual(sources, {11: 12})
+        x, weight, acc = (1, 8), (1, 11), (1, 14)
+        ops = (instruction("VMULSSrr_Int", acc, x, weight), instruction("VADDSSrr_Int", acc, acc, weight))
+        plan = plan_float_read(self.function((self.rows[0], *ops, *self.rows[1:])), 3, 8, regs, invariant_sources=sources)
+        setup, packed = plan.function.blocks[-2:]
+        self.assertEqual([row for row in setup.code if row.opcode == "VBROADCASTSSYrr"],
+                         [instruction("VBROADCASTSSYrr", (1, 12), (1, 12))])
+        self.assertEqual(packed.code[1:3], (instruction("VMULPSYrr", (1, 15), (1, 7), (1, 12), (1, 20)),
+                                            instruction("VADDPSYrr", (1, 15), (1, 15), (1, 12), (1, 20))))
 
     def test_indexed_memory_uses_the_packed_index_and_a_fixed_address_gets_a_broadcast(self):
         regs = {**self.regs, "XMM0": 8, "YMM0": 7, "XMM1": 11, "YMM1": 12}

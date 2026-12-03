@@ -14859,6 +14859,33 @@ value with its negation produced `0x80000000` for all 260. The scaled-XOR
 case produced 114 subnormal results across the same four alignments.
 [Packed operation lowering](../reference/vector_read_loop.py) · [Original compiler and bitwise oracle](../tools/audit_intel_vector_logical_arithmetic.py) · [Per-caller instructions, bytes and hardware results](../evidence/intel-1.0.10072.1125/vector-logical-arithmetic.json)
 
+## Reconstruction 669 · Hoisting register coefficients out of the packed loop
+
+When an input register has a single reaching definition outside the
+loop, Intel broadcasts its low float into the corresponding YMM register
+during packed-loop setup. Two uses of the same coefficient shared that
+broadcast. With two coefficients, Intel emitted broadcasts in first-use
+order, YMM5 followed by YMM4, even though the source defined register 4
+first. A coefficient loaded in the preceding numerical loop also reached
+this path. In the mixed case Intel hoisted the register coefficient and
+kept the fixed-address memory broadcast inside the loop.
+
+The register ID in the broadcast depends on the instruction that last
+wrote the coefficient. A scalar load produced a YMM5 destination and an
+XMM5 source. A 256-bit load produced YMM5 in both operand fields before
+encoding. That input had eight distinct values. The reconstructed loop
+multiplied every lane by lane zero, including on inputs where using the
+other seven lanes would have changed every corresponding product. When
+a scalar load overwrote a packed definition, Intel used the newer XMM
+source and its coefficient. The reconstruction derives these choices
+from the scalar register-value graph.
+
+Across eight linked Windows images, Intel and the reconstruction agreed
+on all sixteen widening decisions, nine hoisted broadcasts, 1,675 live
+intervals and 7,856 emitted bytes at 32 placements. All 12,672 hardware
+calls passed, including 448 comparisons of a complete eight-lane result.
+[Register-source selection and hoisting](../reference/vector_read_loop.py) · [Linked caller and hardware comparison](../tools/audit_intel_vector_register_coefficients.py) · [Per-caller broadcasts and execution results](../evidence/intel-1.0.10072.1125/vector-register-coefficients.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -15073,6 +15100,8 @@ case produced 114 subnormal results across the same four alignments.
    decoded source to physical register reuse and verified execution.
    Checkpoint 668 reconstructs the AND, OR and XOR operations used with
    floating-point lanes and verifies sign bits and subnormal outputs.
+   Checkpoint 669 reproduces once-per-region broadcasts of invariant
+   register coefficients, their order and the reaching source alias.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.

@@ -1,13 +1,15 @@
 """Build x86 graphs for an admitted, unit-stride float read and its dependent register arithmetic."""
 
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, replace
 from typing import NamedTuple
 
 from .control_flow import Edge, EdgeKind, UNKNOWN_COUNT
 from .decoded_module import DecodedBlock, DecodedFunction
 from .guarded_block_layout import SYMBOL, fix_guarded_branches
-from .vector_immediates import REGISTER
+from .vector_immediates import REGISTER, register_broadcast
+from .vector_lift_operands import LiftedOperands
+from .vector_lift_values import Producer, Value
 from .vector_opcodes import lookup_packed_opcode
 from .vector_registers import X86VectorRegisterAllocator, vector_memory_opcode
 from .x86_shortening import IMMEDIATE, Instruction
@@ -64,13 +66,32 @@ _MEMORY_BINARY = {"VADDSSrm_Int", "VMULSSrm_Int", "VMINSSrm_Int", "VMAXSSrm_Int"
 _MEMORY_FUSED = {"VFMADD213SSm_Int", "VFMADD231SSm_Int"}
 
 
-def _widen_float_operations(rows, registers, scalar_input, packed_input, scalar_index, packed_index, allocator):
+def read_loop_invariants(header: int, entry_values: Sequence[Producer],
+                         lifted: Mapping[int, Sequence[tuple[int, LiftedOperands]]],
+                         registers: Mapping[str, int], roots: Sequence[int]) -> dict[int, int]:
+    """Find the physical register written by each single reaching SIMD definition outside this loop."""
+    definitions = {(block, i): op for block, rows in lifted.items() for i, op in rows}
+    vector_registers = {r for name, r in registers.items() if name.startswith(("XMM", "YMM"))}
+    sources = {}
+    for name, scalar in registers.items():
+        if not name.startswith("XMM"):
+            continue
+        root = roots[scalar]
+        value = entry_values[root]
+        if isinstance(value, Value) and value.kind == "instruction" and value.block != header:
+            definition = definitions[value.block, value.index]
+            if definition.primary == root and definition.raw_definition in vector_registers:
+                sources[scalar] = definition.raw_definition
+    return sources
+
+
+def _widen_float_operations(rows, registers, scalar_input, packed_input, scalar_index, packed_index, allocator, invariant_sources):
     if not rows:
-        return (), ()
+        return (), (), ()
     xmm_to_ymm = {number: registers["YMM" + name[3:]] for name, number in registers.items()
                   if name.startswith("XMM") and "YMM" + name[3:] in registers}
     available = {scalar_input: packed_input}
-    result, broadcasts = [], []
+    result, broadcasts, setup = [], [], []
     for row in rows:
         opcode = row.opcode
         has_memory = opcode in _MEMORY_BINARY or opcode in _MEMORY_FUSED
@@ -89,8 +110,12 @@ def _widen_float_operations(rows, registers, scalar_input, packed_input, scalar_
         destination, *sources = (r for _, r in vector_operands)
         if (opcode in _FLOAT_FUSED or opcode in _MEMORY_FUSED) and sources[0] != destination:
             raise ValueError(f"Expected a tied accumulator for {opcode}")
-        if any(r not in available for r in sources):
-            raise ValueError("The scalar operation needs a value outside the indexed loop")
+        for r in sources:
+            if r not in available:
+                if r not in invariant_sources:
+                    raise ValueError("The scalar operation needs a value outside the indexed loop")
+                available[r] = xmm_to_ymm[r]
+                setup.extend(register_broadcast(32, 256, available[r], invariant_sources[r]))
         operands = ((REGISTER, xmm_to_ymm[destination]), *((REGISTER, available[r]) for r in sources))
         alternate = False
         if has_memory:
@@ -114,11 +139,12 @@ def _widen_float_operations(rows, registers, scalar_input, packed_input, scalar_
             raise ValueError(f"No packed opcode for this memory form of {opcode}")
         result.append(_instruction(packed_opcode, *operands))
         available[destination] = xmm_to_ymm[destination]
-    return tuple(result), tuple(broadcasts)
+    return tuple(result), tuple(broadcasts), tuple(setup)
 
 
 def plan_float_read(function: DecodedFunction, preheader: int, header: int, registers: Mapping[str, int], *,
-                    allocator: X86VectorRegisterAllocator | None = None, packed_result: int | None = None) -> VirtualReadLoop:
+                    allocator: X86VectorRegisterAllocator | None = None, packed_result: int | None = None,
+                    invariant_sources: Mapping[int, int] | None = None) -> VirtualReadLoop:
     """Construct the machine instructions and CFG handed to register discovery, before branch repair."""
     by_label = {block.label: block for block in function.blocks}
     predecessor, loop = by_label[preheader], by_label[header]
@@ -151,8 +177,8 @@ def plan_float_read(function: DecodedFunction, preheader: int, header: int, regi
     cursor = X86VectorRegisterAllocator(allocator.next_ordinal if allocator is not None else 0)
     roles = ReadLoopTemporaries(*(cursor.allocate(0x0D) for _ in ReadLoopTemporaries._fields))
     divisor, remainder, rounded, resume, counter, index = ((REGISTER, r) for r in roles)
-    arithmetic, broadcasts = _widen_float_operations(operations, registers, load.operands[0][1], packed_result,
-                                                    scalar_index, index, cursor)
+    arithmetic, broadcasts, hoisted = _widen_float_operations(operations, registers, load.operands[0][1], packed_result,
+                                                             scalar_index, index, cursor, invariant_sources or {})
     first = max(by_label) + 1
     join, scalar_setup, vector_setup, packed = range(first, first + 4)
     exit_label = loop.successors[1].target
@@ -170,7 +196,7 @@ def plan_float_read(function: DecodedFunction, preheader: int, header: int, regi
              _instruction("MOV64rr", remainder, rdx), _instruction("POP64r", rdx), _instruction("POP64r", rax),
              _instruction("MOV64rr", rounded, bound), _instruction("SUB64rr", rounded, rounded, remainder),
              _instruction("IMUL64rri32", resume, rounded, (IMMEDIATE, 1)), _instruction("MOV32ri", counter, zero_imm),
-             _instruction("MOV64rr", index, scalar_index))
+             _instruction("MOV64rr", index, scalar_index), *hoisted)
     memory = (*load.operands[1:3], index, *load.operands[4:])
     body = (_instruction(vector_memory_opcode(256, 1), (REGISTER, packed_result), *memory), *arithmetic,
             _instruction("ADD32ri", counter, counter, eight), _instruction("ADD64ri32", index, index, eight),
@@ -245,7 +271,9 @@ def assign_float_read(plan: VirtualReadLoop, registers: Mapping[str, int], alloc
 
 
 def lower_float_read(function: DecodedFunction, preheader: int, header: int, registers: Mapping[str, int],
-                     allocation: ReadLoopAllocation, *, replay_original_saves: bool = False) -> DecodedFunction:
+                     allocation: ReadLoopAllocation, *, replay_original_saves: bool = False,
+                     invariant_sources: Mapping[int, int] | None = None) -> DecodedFunction:
     """Lower an admitted indexed read using the supplied physical register assignments."""
-    plan = plan_float_read(function, preheader, header, registers, packed_result=allocation.packed_result)
+    plan = plan_float_read(function, preheader, header, registers, packed_result=allocation.packed_result,
+                           invariant_sources=invariant_sources)
     return assign_float_read(plan, registers, allocation, replay_original_saves=replay_original_saves)

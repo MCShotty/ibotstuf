@@ -83,8 +83,11 @@ def _read_values(plan, decoded, scalar, parents, calls, physical_count):
         initial[b] = BlockValues(state.entry + padding, end, dict(state.merges), reads, state.deferred, state.snapshots)
     join, _, setup, packed = (block.label for block in plan.function.blocks[-4:])
     # At the fourth refresh the join ends in a temporary INT3 with no register effects.
-    # The packed backedge, scalar exit edge and last two setup instructions arrive later.
-    partial_code = {**decoded, join: decoded[join][:1], setup: decoded[setup][:-2], packed: ()}
+    # The packed counter initialization, register broadcasts and backedge arrive later.
+    setup_code = plan.function.blocks[-2].code
+    count_init = next(i for i, row in enumerate(setup_code) if row.opcode == "MOV32ri"
+                      and row.operands[0][1] == plan.temporaries.packed_count)
+    partial_code = {**decoded, join: decoded[join][:1], setup: [(i, op) for i, op in decoded[setup] if i < count_init], packed: ()}
     scalar_exit = plan.function.blocks[-4].successors[0].target
     partial_parents = {**parents, packed: (setup,), scalar_exit: tuple(p for p in parents[scalar_exit] if p != join)}
     for block in plan.function.blocks[-4:]:
