@@ -73,3 +73,11 @@ def profiled_candidate_windows(starts, section_end, exception_extents, incoming)
             admitted = first < len(addresses) and addresses[first] <= end
         windows.append((start, end, admitted))
     return tuple(windows)
+
+
+def decoder_window(start, limit, failure_positions):
+    """Clip a candidate window at the first indexed failure and test the decoder's eight-byte minimum."""
+    index = bisect_left(failure_positions, start)
+    if index < len(failure_positions) and failure_positions[index] < limit:
+        limit = failure_positions[index]
+    return limit, limit - start >= 8

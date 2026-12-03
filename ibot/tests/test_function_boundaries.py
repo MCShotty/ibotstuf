@@ -1,9 +1,18 @@
 import unittest
 
 from ibot.reference.function_boundaries import reconcile_function_extent
+from ibot.reference.direct_function_discovery import decoder_window
 
 
 class FunctionBoundaryTest(unittest.TestCase):
+    def test_first_decode_failure_limits_available_bytes(self):
+        for end, failures, expected in (
+                (16, (9, 17), (16, False)), (18, (9, 18), (18, True)),
+                (30, (9, 17, 18), (17, False)), (30, (9, 18, 19), (18, True)),
+                (30, (10, 12), (10, False)), (10, (), (10, False))):
+            with self.subTest(end=end, failures=failures):
+                self.assertEqual(decoder_window(10, end, failures), expected)
+
     def test_calling_function_between_exception_extents(self):
         extents = ((0x1000, 0x1010), (0x1100, 0x1110))
         for start, flag, entries, expected in (

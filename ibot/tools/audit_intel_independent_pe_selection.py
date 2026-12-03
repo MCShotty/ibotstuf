@@ -116,7 +116,7 @@ def native_extents(translator, image, base):
     return extents
 
 
-def select(translator, raw, image, base, extents, response, root):
+def select(translator, raw, image, base, extents, response, root, *, observe_section=None):
     wide, narrow = profile_vectors(response, root)
     output, _, ranges = attach_sections(BRANCH.iter_unpack(wide), RANGE.iter_unpack(narrow),
                                         (base,), 0, profile_sections(image, base))
@@ -137,6 +137,8 @@ def select(translator, raw, image, base, extents, response, root):
         frequency = probe.apply(bytes(image.get_data(start, size)), base, extents[start], counts, intervals,
                                 {}, {}, True)
         surviving = () if probe.post_decode_stop == EMPTY_FUNCTION_INDEX else later_filters(probe, base)['surviving']
+        if observe_section is not None:
+            observe_section(probe)
         sections.append(dict(section=start, virtual_size=size, exception_extents=extents[start],
                              candidates=[a for a, _, _ in probe.windows], decoded=probe.decoded, windows=probe.window_outputs,
                              block_count_maxima=sorted(maxima.items()), frequency=frequency['retained_rvas'],

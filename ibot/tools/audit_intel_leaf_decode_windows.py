@@ -14,7 +14,7 @@ import pefile
 from unicorn import UC_HOOK_CODE, UC_PROT_READ
 from unicorn import x86_const as reg
 
-from ibot.reference.direct_function_discovery import direct_function_candidates, profiled_candidate_windows
+from ibot.reference.direct_function_discovery import decoder_window, direct_function_candidates, profiled_candidate_windows
 from ibot.reference.pe_switch_profile import exception_function_extents, extent_at
 from .audit_intel_leaf_candidate_discovery import (
     BEGIN, CALLER_SITE, CHILD, CONFIGURE, SCAN_OPTIONS, START, STOP, TAIL_SITES, SectionScanner,
@@ -30,6 +30,7 @@ from .audit_package_profile_records import ACCUMULATE, RecordAttachmentProbe
 
 FRAME = STACK + 0x9000
 WINDOW_READY, START_WORKER, WORKER_RETURN = 0x181BB0, 0x181C3A, 0x181CCD
+EFFECTIVE_WINDOW, DECODE_BODY = 0x1a3709, 0x1a3725
 
 
 class DecodeWindowProbe(SectionScanner):
@@ -153,7 +154,8 @@ class DecodeWindowProbe(SectionScanner):
         assert starts == expected.starts
         windows = profiled_candidate_windows(starts, end, extents, None if rows is None else {d for _, d in rows})
         observed, decoded, returned = [], [], []
-        current = None
+        current = limit = effective = None
+        checked_length = entered_body = passes_length = False
 
         def registered():
             return {a - loaded for a, _ in self.read_index(FRAME + 0xc0)}
@@ -161,9 +163,10 @@ class DecodeWindowProbe(SectionScanner):
         seen = registered()
         assert not seen
         self.window_outputs = []
+        self.decode_gates = []
 
         def observe(vm, pc, size, _):
-            nonlocal current
+            nonlocal current, limit, effective, checked_length, entered_body, passes_length
             pc -= self.base
             start = self.get(FRAME + 0xB50, 'Q')[0] - loaded
             if pc == WINDOW_READY:
@@ -171,21 +174,32 @@ class DecodeWindowProbe(SectionScanner):
             elif pc == START_WORKER:
                 current = start
                 decoded.append(start)
+                limit = self.get(FRAME + 0x5f0, 'Q')[0] - loaded
+                effective, passes_length = decoder_window(start, limit, self.keys(FRAME + 0x278, loaded))
+                checked_length = entered_body = False
+            elif pc == EFFECTIVE_WINDOW:
+                assert start == current and vm.reg_read(reg.UC_X86_REG_R10) == loaded + effective
+                checked_length = True
+            elif pc == DECODE_BODY:
+                assert checked_length and passes_length
+                entered_body = True
             elif pc == WORKER_RETURN:
-                assert start == current
+                assert start == current and checked_length and entered_body == passes_length
                 returned.append(vm.reg_read(reg.UC_X86_REG_AL))
+                assert entered_body or not returned[-1]
+                self.decode_gates.append((start, limit, effective, entered_body))
             else:
                 assert start == current
                 now = registered()
                 new = sorted(now - seen)
-                limit = self.get(FRAME + 0x5f0, 'Q')[0] - loaded
-                assert seen <= now and all(start <= a < limit for a in new)
+                end_rva = self.get(FRAME + 0x5f0, 'Q')[0] - loaded
+                assert seen <= now and all(start <= a < end_rva for a in new)
                 assert (start in new) == bool(returned[-1])
                 assert returned[-1] or not new
-                self.window_outputs.append((start, limit, new))
+                self.window_outputs.append((start, end_rva, new))
                 seen.update(new)
 
-        for pc in (WINDOW_READY, START_WORKER, WORKER_RETURN, 0x181d5a):
+        for pc in (WINDOW_READY, START_WORKER, EFFECTIVE_WINDOW, DECODE_BODY, WORKER_RETURN, 0x181d5a):
             self.vm.hook_add(UC_HOOK_CODE, observe, begin=self.base + pc, end=self.base + pc)
         self.run(0x18167A, 0x1818BD)
         assert observed == [(a, b) for a, b, _ in windows]

@@ -13587,6 +13587,36 @@ matched the corresponding PE, read its exception extents and consumed
 the returned records. The measurement ends at function selection.
 [Windows assembly fixture](../tools/fixtures/cross_section_calls.S) · [Execution and original compiler replay](../tools/audit_intel_independent_pe_selection.py) · [Profiles, code windows and retained functions](../evidence/intel-1.0.10072.1125/independent-pe-selection.json)
 
+## Reconstruction 628 · Eight bytes of decode window can retain a four-byte function
+
+Intel compares the available window length with eight at DLL RVA
+`0x1a371b`. The proposed end can come from a PE exception record or
+the next candidate boundary. Before checking the length, Intel clips
+the end to the first indexed failure position inside the window. A
+failure at the start leaves zero bytes. A failure at the proposed end
+leaves the window intact. The portable rule matched the original branch
+on 240 comparisons at two load addresses.
+
+Changing only the optional leaf exception record among the inputs used
+for code selection explains the difference in checkpoint 627. In the
+four-byte build, the exact record gives the decoder four bytes. Without
+the record, the section boundary gives it eight bytes. It then decodes
+the same four-byte function, stops at the return, assigns the measured
+count of 21, and retains the function. All executable bytes match within
+each pair of PEs.
+
+| Actual leaf body | Window with exact record | Retained | Window without leaf record | Retained |
+| ---: | ---: | --- | ---: | --- |
+| 4 bytes | 4 | No | 8 | Yes |
+| 7 bytes | 7 | No | 8 | Yes |
+| 8 bytes | 8 | Yes | 8 | Yes |
+
+All six PE variants returned the expected integers at both load addresses.
+The audit observes the window presented to the worker, its effective end,
+entry into the decoder body, registered function size and final selection.
+The failure-position matrix supplies the index contents directly.
+[Portable decode-window rule](../reference/direct_function_discovery.py) · [Original cutoff and PE comparison](../tools/audit_intel_decoder_window_length.py) · [Window lengths and final selection](../evidence/intel-1.0.10072.1125/decoder-window-length.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -13653,6 +13683,8 @@ the returned records. The measurement ends at function selection.
    selection and reproduces the selection and size decisions. Checkpoint
    627 confirms that the section-weighted caller survives on an
    independent PE and measures which callee windows the decoder accepts.
+   Checkpoint 628 recovers the eight-byte window gate and verifies
+   selection of a four-byte function when the window permits it.
 2. **Trace automatic vectorizer admission.** Checkpoints 497–498 trace
    the generated counter from module construction to the nested count
    decision. Checkpoint 506 follows both nested outcomes through final
