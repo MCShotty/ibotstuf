@@ -147,7 +147,7 @@ class NativeFunctionOrderPipeline:
             self.put(function + 0x290, "I", INVALID_INDEX if row.index is None else row.index)
             self.put(function + 0x1A8, "Qf", UNKNOWN_COUNT if row.count is None else row.count, row.profile_quality)
 
-    def order_prepared(self, rows, graph_options, *, mode=DEFAULT_FUNCTION_MODE):
+    def order_prepared(self, rows, graph_options, *, mode=DEFAULT_FUNCTION_MODE, instruction_limit=1_000_000):
         for (_, address, _, _, _), value in zip(FLAGS, graph_options, strict=True):
             self.put(address, "B", value)
         self.options, self.graph, self.placement = None, None, None
@@ -156,7 +156,7 @@ class NativeFunctionOrderPipeline:
         for register, value in ((UC_X86_REG_RSP, self.stack_pointer), (UC_X86_REG_RCX, self.pass_state),
                                 (UC_X86_REG_RDX, 0), (UC_X86_REG_R8, self.context)):
             self.machine.reg_write(register, value)
-        self.machine.emu_start(FUNCTION_WORKER, APPLIED, count=1_000_000)
+        self.machine.emu_start(FUNCTION_WORKER, APPLIED, count=instruction_limit)
         assert self.machine.reg_read(UC_X86_REG_RIP) == APPLIED and self.get(self.context + 0x424, "B") == (1,) and not self.locked
         assert self.options == (graph_options[0], 0, *graph_options[1:]) and self.graph is not None and self.placement is not None
         indices = {row.address: self.get(pointer + 0x290, "I")[0] for pointer, row in zip(self.functions, rows, strict=True)}

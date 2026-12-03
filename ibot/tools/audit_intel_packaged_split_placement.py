@@ -32,7 +32,7 @@ from .llvm19_mc import build_encoder
 
 
 class SplitFunctionOrder(FunctionOrderPipelineProbe):
-    def adopt(self, layout, split, owners):
+    def adopt(self, layout, split, owners, *, expression_bytes=0x4000):
         # Split measurement can replace instructions and label expressions in either allocation arena.
         copy_data(self, split, layout.heap_base, layout.heap_cursor - layout.heap_base)
         copy_data(self, split, split.heap_base, split.heap_cursor - split.heap_base)
@@ -43,8 +43,8 @@ class SplitFunctionOrder(FunctionOrderPipelineProbe):
         self.machine.mem_map(self.heap_base, self.heap_size, UC_PROT_READ | UC_PROT_WRITE)
         self.context, self.functions, self.locked = layout.context, tuple(owners.values()), False
         self.put(EMIT_CONTEXT + 0xB8, 'Q', layout.get(EMIT_CONTEXT + 0xB8, 'Q')[0])
-        expressions = self.reserve(0x4000)
-        self.put(EMIT_CONTEXT + 0xE8, '2Q', expressions, expressions + 0x4000)
+        expressions = self.reserve(expression_bytes)
+        self.put(EMIT_CONTEXT + 0xE8, '2Q', expressions, expressions + expression_bytes)
         for owner in self.functions:
             self.put(owner + 0xA0, 'Q', self.context)
 

@@ -68,7 +68,7 @@ class RegionSplit(SplitBytes):
         self.put(self.mc_context + 0x150, '2Q', self.fragment_storage, self.fragment_storage + self.arena_size)
 
 
-def compare(image, encoder):
+def compare(image, encoder, *, after_split=None):
     loops = json.loads((EVIDENCE / 'retained-dependency-loops.json').read_bytes())
     placement = json.loads((EVIDENCE / 'retained-block-placement.json').read_bytes())
     assert loops['sha256'] == placement['sha256'] == REFERENCE_SHA256
@@ -83,12 +83,13 @@ def compare(image, encoder):
         fixed = {r.address: r.encoded for blocks in source.values() for b in blocks for r in b.rows}
         split = RegionSplit(image)
         split.import_region(layout, owners, functions)
-        measured = []
+        measured, ordered = [], {}
         for row in placements:
             rva = row['rva']
             fn = functions[rva]
             assert layout.describe_graph(layout.vector(owners[rva] + 0x3E0), ()) == graphs[rva]
             fn = replace(fn, layout=tuple(fn.blocks[i].label for i in row['order']))
+            ordered[rva] = fn
             assert all(split.get(ptr + 0xC0, 'B') == (1,) for ptr in split.block_ids[rva])
             plan = plan_decoded_split(fn, lambda inst: describe(inst).size, splittable=fn.layout)
             native = split.run(rva, instruction_limit=25_000_000)
@@ -97,6 +98,8 @@ def compare(image, encoder):
             trials = [check_trial(rva, fn, guess, real, fixed)
                       for guess, real in zip(plan.measurements, native['measured'], strict=True)]
             measured.append(dict(rva=rva, retained=plan.retained, final_fragments=plan.fragments, trials=trials))
+        if after_split is not None:
+            after_split(eighths, layout, split, owners, ordered, measured, describe)
         cases.append(dict(eighths=eighths, functions=measured))
 
     previous = place_region(image, encoder, after_placement=split_module)

@@ -12874,10 +12874,43 @@ and physical block order with the same original function bytes.
 Intel measured all 38 initial layouts and 32 split alternatives. The
 reconstruction reproduced every byte in the 102 trial sections, all
 3,059 block ranges and the section, offset and target of all 1,730
-relocations. The byte comparison includes ordinary direct calls and
-short, near and cross-fragment jumps. These are the section contents
-used by the splitter before final module linking.
+relocations for direct calls and branches. The trial inputs preserved
+the source displacements for 26 RIP-relative data operands in four of
+the nine functions. Those operands reference 18 distinct addresses in
+the original PE. Binding them at their final locations is a separate
+part of the module writer comparison.
 [Original cold-split replay](../tools/audit_intel_retained_cold_split.py) · [Trial section hashes, block ranges and relocation targets](../evidence/intel-1.0.10072.1125/retained-cold-split.json) · [Reconstructed split decision](../reference/decoded_split.py)
+
+## Reconstruction 605 · Function order after the retained modules split
+
+Intel’s HFSort placed the wrapper at `0x86d460` immediately before its
+scoring callee at `0x86b6f0` in all five profiles. On the first four
+inputs, these two functions followed `0x86d080` and `0x86d560` in the
+same cluster. On the last input only four functions survived admission.
+The wrapper and callee formed the leading cluster by themselves.
+
+| Solver input in eighths | Retained functions | Call sites between functions | Sites in cold fragments | Edges between function pairs | HFSort clusters |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 7 | 6 | 0 | 6 | 2 |
+| 1 | 9 | 12 | 1 | 10 | 2 |
+| 4 | 9 | 12 | 1 | 10 | 2 |
+| 7 | 9 | 12 | 0 | 10 | 2 |
+| 8 | 4 | 1 | 0 | 1 | 3 |
+
+The reconstruction matched the original graph’s node sizes and counts,
+edge weights, probabilities and weighted call offsets. Only the primary
+fragment contributed calls. At one and four eighths the zero-count call
+at `0x86da85` was in a cold fragment. At seven eighths it contributed
+48 executions to the same edge as two other call sites. Intel assigned
+that edge a weight of 110.
+
+The comparison follows the original splits through HFSort, index
+assignment and the writer’s enumeration of blocks. The reconstructed
+order matched all 1,549 block positions in the 70 emitted fragment
+groups. Intel emitted each function’s primary fragment in function
+order, then revisited that order for the cold fragments. The listed
+positions precede final alignment, branch shortening and address binding.
+[Function ordering and writer replay](../tools/audit_intel_retained_function_order.py) · [Call sites, graph weights, clusters and physical block orders](../evidence/intel-1.0.10072.1125/retained-function-order.json)
 
 ## Rebuild order
 
@@ -13031,8 +13064,9 @@ used by the splitter before final module linking.
    measured profile counts, admission, cleanup, inlining, branch conversion,
    block placement and dependency-loop selection for up to nine retained
    functions. Checkpoint 604 carries those sets through cold splitting
-   and both initial and proposed trial sections. Follow the selected
-   fragments through function placement and final emission.
+   and both initial and proposed trial sections. Checkpoint 605 verifies
+   HFSort and the writer’s physical order for all selected fragments.
+   Follow the resulting layouts through final emission and relocation.
    Checkpoint 579 discovers the switch extent and its case table directly
    from a sampled PE using the original exception-index behavior.
    Checkpoint 561 joins local and original
