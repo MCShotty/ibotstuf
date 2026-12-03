@@ -14217,6 +14217,38 @@ which earlier instruction supplies each register value at joins and
 which definitions reach function exit.
 [Operand reconstruction](../reference/vector_lift_operands.py) · [Table and linked-caller audit](../tools/audit_intel_vector_lift_operands.py) · [Catalog digests, operand counts and results](../evidence/intel-1.0.10072.1125/vector-lift-operands.json)
 
+## Reconstruction 648 · Linking the first register-value graph from a complete function
+
+Starting with decoded x86, the reconstruction now identifies the
+instruction that supplies each ordinary register read in Intel's first
+pass through a function. Each physical register begins with a distinct
+entry value. An instruction reads those values before replacing its
+explicit and implicit destinations. At a join Intel takes the last
+available predecessor state in stored order. Two distinct definitions
+of the same register create a merge when every predecessor is ready.
+The original entry value does not count toward that threshold. Once a
+merge exists, its input list includes entry values and repeated
+predecessors in their original positions.
+
+The audit compiled and linked three numerical PE images. Five function
+comparisons covered four distinct instruction sequences. The 16-load
+helper had identical code in two builds. Scalar SAXPY had four blocks.
+GCC's AVX2 version had fourteen, including its packed loop and scalar
+tail. Across the five comparisons the model matched all 313 register
+reads and all 16,296 entries in the blocks' incoming and outgoing
+register tables. It also identified all five joins that Intel deferred
+until a later pass. The graph was calculated from the decoded
+instructions, CFG and LLVM register tables before inspecting Intel's
+results.
+
+Five separate join controls matched another 45 register reads. Three
+controls created nine merges with 27 ordered inputs. When only one
+incoming path supplied a new definition, both predecessor orders
+produced zero merges. The comparison ends after the first traversal.
+Updating existing uses after a backedge arrives and propagating call
+outputs remain open on this independent path.
+[Register-value construction](../reference/vector_lift_values.py) · [Compiled and controlled comparisons](../tools/audit_intel_vector_lift_values.py) · [State digests and merge inputs](../evidence/intel-1.0.10072.1125/vector-lift-values.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -14383,6 +14415,8 @@ which definitions reach function exit.
    and retains byte-exact replay of the original save behavior.
    Checkpoint 647 derives the allocator's register operands from upstream
    LLVM and the decoded instructions, including newly generated code.
+   Checkpoint 648 builds the first register-value graph independently
+   for complete scalar and AVX2 numerical functions.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.

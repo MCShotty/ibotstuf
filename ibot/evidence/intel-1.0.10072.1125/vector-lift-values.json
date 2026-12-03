@@ -1,0 +1,491 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "totals": {
+    "blocks": 21,
+    "instructions": 173,
+    "merges": 1,
+    "register_state_entries": 16296,
+    "deferred_joins": 5,
+    "operand_links": 313,
+    "merge_inputs": 2
+  },
+  "compiled": {
+    "scalar_twice": {
+      "source_pe_sha256": "68d6862f0a9991bcd6420ffc18f16fbfa907193c30b9e494aa7e38fa344d2086",
+      "function_rva": 4096,
+      "source_sha256": "555943bc43e37eb96dc6feaffb8b1dfa65e28c1f05cb7d0c013ad2aa8045ec88",
+      "counts": {
+        "blocks": 1,
+        "instructions": 34,
+        "merges": 0,
+        "register_state_entries": 776,
+        "deferred_joins": 0,
+        "operand_links": 67
+      },
+      "order": [
+        0
+      ],
+      "deferred": [],
+      "state_sha256": "c4b8f30390bd902e7dee9c738b4e0592581aec0bdb83851c7081f4b898f3607c",
+      "merges": []
+    },
+    "scalar_saxpy": {
+      "source_pe_sha256": "68d6862f0a9991bcd6420ffc18f16fbfa907193c30b9e494aa7e38fa344d2086",
+      "function_rva": 4304,
+      "source_sha256": "59eeb1465fd4e0f2aeaf7582f601320d39985690e124175a0f5d6a985259399e",
+      "counts": {
+        "blocks": 4,
+        "instructions": 12,
+        "merges": 1,
+        "register_state_entries": 3104,
+        "deferred_joins": 1,
+        "operand_links": 21,
+        "merge_inputs": 2
+      },
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "deferred": [
+        2
+      ],
+      "state_sha256": "3b647fe637ec89a3cb7abdbac5aff11b818ac4a4adc99d3f1a4ba5d69d5229d2",
+      "merges": [
+        {
+          "block": 3,
+          "register": "EFLAGS",
+          "predecessors": [
+            0,
+            2
+          ],
+          "values": [
+            [
+              "instruction",
+              0,
+              0
+            ],
+            [
+              "instruction",
+              2,
+              4
+            ]
+          ]
+        }
+      ]
+    },
+    "scalar_15_twice": {
+      "source_pe_sha256": "6d1f75f623fdfb594b85757788b91dee69b6fb8de8a64c0e2719de161bf54d4d",
+      "function_rva": 4096,
+      "source_sha256": "5e85787536c05ab26638ead4944b440917e85ee829ea4cbadf5f68973e5f2779",
+      "counts": {
+        "blocks": 1,
+        "instructions": 32,
+        "merges": 0,
+        "register_state_entries": 776,
+        "deferred_joins": 0,
+        "operand_links": 63
+      },
+      "order": [
+        0
+      ],
+      "deferred": [],
+      "state_sha256": "81d8c4705d782b3026574d440a0ca9ec744e960eba94b7bf721ae065709f1d60",
+      "merges": []
+    },
+    "auto_twice": {
+      "source_pe_sha256": "2b6918bf500b22667ca8150a88fa2037c018cb8fd32460b06d9ad6cbd84edac4",
+      "function_rva": 4096,
+      "source_sha256": "555943bc43e37eb96dc6feaffb8b1dfa65e28c1f05cb7d0c013ad2aa8045ec88",
+      "counts": {
+        "blocks": 1,
+        "instructions": 34,
+        "merges": 0,
+        "register_state_entries": 776,
+        "deferred_joins": 0,
+        "operand_links": 67
+      },
+      "order": [
+        0
+      ],
+      "deferred": [],
+      "state_sha256": "c4b8f30390bd902e7dee9c738b4e0592581aec0bdb83851c7081f4b898f3607c",
+      "merges": []
+    },
+    "auto_saxpy": {
+      "source_pe_sha256": "2b6918bf500b22667ca8150a88fa2037c018cb8fd32460b06d9ad6cbd84edac4",
+      "function_rva": 4304,
+      "source_sha256": "5b35872c6f7acfbe1031adb88300055975bd347ad956c1a5b259211f764a2458",
+      "counts": {
+        "blocks": 14,
+        "instructions": 61,
+        "merges": 0,
+        "register_state_entries": 10864,
+        "deferred_joins": 4,
+        "operand_links": 95
+      },
+      "order": [
+        0,
+        1,
+        13,
+        6,
+        8,
+        11,
+        9,
+        10,
+        7,
+        2,
+        3,
+        4,
+        5,
+        12
+      ],
+      "deferred": [
+        6,
+        8,
+        11,
+        3
+      ],
+      "state_sha256": "24edc281b5e602be4eba6a6f92f0b1909f117252f4cad4a1eb5ff20f2b4ed810",
+      "merges": []
+    }
+  },
+  "join_controls": {
+    "both": {
+      "counts": {
+        "blocks": 4,
+        "instructions": 5,
+        "merges": 3,
+        "register_state_entries": 3104,
+        "deferred_joins": 0,
+        "operand_links": 9,
+        "merge_inputs": 9
+      },
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "deferred": [],
+      "state_sha256": "800ab93049b068afb7ef794359bc3cd487e422c6ac9a4bb37eb979caa32e5767",
+      "merges": [
+        {
+          "block": 3,
+          "register": "EFLAGS",
+          "predecessors": [
+            0,
+            1,
+            2
+          ],
+          "values": [
+            [
+              "entry",
+              -1,
+              28
+            ],
+            [
+              "instruction",
+              1,
+              1
+            ],
+            [
+              "instruction",
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "block": 3,
+          "register": "RAX",
+          "predecessors": [
+            0,
+            1,
+            2
+          ],
+          "values": [
+            [
+              "entry",
+              -1,
+              51
+            ],
+            [
+              "instruction",
+              1,
+              0
+            ],
+            [
+              "instruction",
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "block": 3,
+          "register": "R9",
+          "predecessors": [
+            0,
+            1,
+            2
+          ],
+          "values": [
+            [
+              "entry",
+              -1,
+              120
+            ],
+            [
+              "instruction",
+              1,
+              1
+            ],
+            [
+              "instruction",
+              2,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    "repeated": {
+      "counts": {
+        "blocks": 4,
+        "instructions": 5,
+        "merges": 3,
+        "register_state_entries": 3104,
+        "deferred_joins": 0,
+        "operand_links": 9,
+        "merge_inputs": 9
+      },
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "deferred": [],
+      "state_sha256": "800ab93049b068afb7ef794359bc3cd487e422c6ac9a4bb37eb979caa32e5767",
+      "merges": [
+        {
+          "block": 3,
+          "register": "EFLAGS",
+          "predecessors": [
+            1,
+            1,
+            2
+          ],
+          "values": [
+            [
+              "instruction",
+              1,
+              1
+            ],
+            [
+              "instruction",
+              1,
+              1
+            ],
+            [
+              "instruction",
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "block": 3,
+          "register": "RAX",
+          "predecessors": [
+            1,
+            1,
+            2
+          ],
+          "values": [
+            [
+              "instruction",
+              1,
+              0
+            ],
+            [
+              "instruction",
+              1,
+              0
+            ],
+            [
+              "instruction",
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "block": 3,
+          "register": "R9",
+          "predecessors": [
+            1,
+            1,
+            2
+          ],
+          "values": [
+            [
+              "instruction",
+              1,
+              1
+            ],
+            [
+              "instruction",
+              1,
+              1
+            ],
+            [
+              "instruction",
+              2,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    "reversed": {
+      "counts": {
+        "blocks": 4,
+        "instructions": 5,
+        "merges": 3,
+        "register_state_entries": 3104,
+        "deferred_joins": 0,
+        "operand_links": 9,
+        "merge_inputs": 9
+      },
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "deferred": [],
+      "state_sha256": "800ab93049b068afb7ef794359bc3cd487e422c6ac9a4bb37eb979caa32e5767",
+      "merges": [
+        {
+          "block": 3,
+          "register": "EFLAGS",
+          "predecessors": [
+            2,
+            1,
+            0
+          ],
+          "values": [
+            [
+              "instruction",
+              2,
+              1
+            ],
+            [
+              "instruction",
+              1,
+              1
+            ],
+            [
+              "entry",
+              -1,
+              28
+            ]
+          ]
+        },
+        {
+          "block": 3,
+          "register": "RAX",
+          "predecessors": [
+            2,
+            1,
+            0
+          ],
+          "values": [
+            [
+              "instruction",
+              2,
+              0
+            ],
+            [
+              "instruction",
+              1,
+              0
+            ],
+            [
+              "entry",
+              -1,
+              51
+            ]
+          ]
+        },
+        {
+          "block": 3,
+          "register": "R9",
+          "predecessors": [
+            2,
+            1,
+            0
+          ],
+          "values": [
+            [
+              "instruction",
+              2,
+              1
+            ],
+            [
+              "instruction",
+              1,
+              1
+            ],
+            [
+              "entry",
+              -1,
+              120
+            ]
+          ]
+        }
+      ]
+    },
+    "one_definition": {
+      "counts": {
+        "blocks": 4,
+        "instructions": 5,
+        "merges": 0,
+        "register_state_entries": 3104,
+        "deferred_joins": 0,
+        "operand_links": 9
+      },
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "deferred": [],
+      "state_sha256": "36c69e0324f1a41ba1ddb962340844fd52f7afaa733125b914eaa2fd3b173ec1",
+      "merges": []
+    },
+    "seed_last": {
+      "counts": {
+        "blocks": 4,
+        "instructions": 5,
+        "merges": 0,
+        "register_state_entries": 3104,
+        "deferred_joins": 0,
+        "operand_links": 9
+      },
+      "order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "deferred": [],
+      "state_sha256": "6e971cc840918466c540e0bb8ace118a590cc143bcb57375869d8f6198221bef",
+      "merges": []
+    }
+  }
+}

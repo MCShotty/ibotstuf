@@ -1,0 +1,25 @@
+import unittest
+
+from ibot.reference.vector_lift_operands import LiftedOperands
+from ibot.reference.vector_lift_values import Value, initial_value_graph
+
+
+class VectorLiftValueTest(unittest.TestCase):
+    def test_merge_requires_two_definitions_and_preserves_predecessor_order(self):
+        write = LiftedOperands(1, 1, (), ())
+        use = LiftedOperands(2, 2, (), (1, 1))
+        bodies = {0: (), 1: [(0, write)], 2: [(0, write)], 3: [(0, use)]}
+        parents = ((), (0,), (0,), (2, 0, 1, 2))
+        blocks = initial_value_graph(range(4), parents, {0}, 3, bodies)
+        self.assertEqual(blocks[3].merges[1], (Value("instruction", 2, 0), Value("entry", -1, 1),
+                                              Value("instruction", 1, 0), Value("instruction", 2, 0)))
+        self.assertEqual(blocks[3].reads[0], (Value("merge", 3, 1),) * 2)
+        bodies[1] = ()
+        self.assertEqual(initial_value_graph(range(4), parents, {0}, 3, bodies)[3].merges, {})
+
+    def test_first_visit_to_loop_uses_available_predecessor(self):
+        add = LiftedOperands(1, 1, (2,), (1, 2))
+        blocks = initial_value_graph((0, 1), ((), (0, 1)), {0}, 3, {0: (), 1: [(0, add)]})
+        self.assertTrue(blocks[1].deferred)
+        self.assertEqual(blocks[1].reads[0], (Value("entry", -1, 1), Value("entry", -1, 2)))
+        self.assertEqual(blocks[1].exit[1:], (Value("instruction", 1, 0),) * 2)

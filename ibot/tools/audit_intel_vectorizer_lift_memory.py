@@ -101,10 +101,11 @@ class VectorizerLiftMemoryProbe(VectorizerLiftExitProbe):
             self.put(table, "I4xQ", 64, constants[value])
 
         general = tuple(value for value in constants if value not in (0, 1))
-        table, query, found = self.reserve(8 * 24), self.reserve(16), self.reserve(8)
+        capacity = max(8, 1 << len(general).bit_length())
+        table, query, found = self.reserve(capacity * 24), self.reserve(16), self.reserve(8)
         cache = compiler_state + 0xF0
-        self.put(cache, "QIII", table, 0, 0, 8)
-        for i in range(8):
+        self.put(cache, "QIII", table, 0, 0, capacity)
+        for i in range(capacity):
             self.put(table + i * 24, "Q", MASK64)
         for value in general:
             self.put(query, "QI", value & MASK64, 64)
