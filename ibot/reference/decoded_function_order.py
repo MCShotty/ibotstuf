@@ -30,6 +30,7 @@ def order_decoded_functions(
     describe: Callable[[Instruction], InlineInstruction], *, graph_members: Collection[int] | None = None,
     indirect_profiles: Callable[[Instruction], Sequence[CallProfileEntry]] | None = None,
     block_fragments: Mapping[int, Mapping[int, int]] | None = None,
+    excluded_from_output: Collection[int] = (),
 ) -> DecodedOrder:
     """Apply default HFSort to functions with current, quality-one profiles.
 
@@ -38,7 +39,8 @@ def order_decoded_functions(
     A direct call or tagged tail jump uses its block count. Each symbolic target still attached to
     an indirect call uses its own sample count. An unknown count contributes one.
     For a split function the default node size counts sampled block bytes
-    while the call walk visits only the primary fragment.
+    while the call walk visits only the primary fragment. The writer applies
+    function exclusions after HFSort publishes all placement indices.
     """
     members = functions.keys() if graph_members is None else graph_members
     admitted = {a for a in members if a in functions and functions[a].count != UNKNOWN_COUNT}
@@ -87,7 +89,8 @@ def order_decoded_functions(
     clusters = hfsort_layout(graph).clusters
     profiles = tuple(ProfiledFunction(a, None, f.count, f.profile_quality) for a, f in functions.items())
     placement = assign_function_indices(graph, clusters, addresses, profiles)
-    return DecodedOrder(addresses, graph, clusters, placement, function_emission_order(placement.indices, ()))
+    emission = function_emission_order(placement.indices, excluded_from_output)
+    return DecodedOrder(addresses, graph, clusters, placement, emission)
 
 
 class OrderedInlining(NamedTuple):
@@ -101,6 +104,7 @@ def dispatch_ordered_inlining(
     describe: Callable[[Instruction], InlineInstruction], settings: Mapping[str, int] = DEFAULT_SETTINGS, *,
     top_down: bool = False, cascade: bool = True, graph_members: Collection[int] | None = None,
     block_symbols: Mapping[int, Mapping[int, int]] | None = None,
+    excluded_from_output: Collection[int] = (),
     on_pass: Callable[[PassSite, Mapping[int, DecodedFunction]], None] | None = None,
 ) -> OrderedInlining:
     """Build placement at ReorderFunctions. Supply block symbols to run block ordering and fallthrough repair."""
@@ -113,10 +117,13 @@ def dispatch_ordered_inlining(
     def visit(site, current):
         nonlocal ordering
         if site.name == "ReorderFunctions":
-            ordering = order_decoded_functions(current, symbols, describe, graph_members=graph_members)
+            ordering = order_decoded_functions(current, symbols, describe, graph_members=graph_members,
+                                               excluded_from_output=excluded_from_output)
         if on_pass is not None:
             on_pass(site, current)
 
     result = dispatch_decoded_inlining(functions, symbols, describe, settings, top_down=top_down,
                                        cascade=cascade, on_pass=visit, additional_workers=workers, block_symbols=block_symbols)
-    return OrderedInlining(result, ordering, ordering.emission.emitted if ordering is not None else tuple(sorted(functions)))
+    emission = (ordering.emission if ordering is not None else
+                function_emission_order(dict.fromkeys(functions), excluded_from_output, reorder=False))
+    return OrderedInlining(result, ordering, emission.emitted)

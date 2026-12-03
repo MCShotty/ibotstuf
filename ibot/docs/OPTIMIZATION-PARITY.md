@@ -15703,6 +15703,50 @@ values.
 
 [Reconstructed inliner accounting](../reference/inline_traversal.py) · [Original pass and execution comparison](../tools/audit_intel_mixed_promotion_inlining.py) · [Native profile charges, executed paths and output hashes](../evidence/intel-1.0.10072.1125/mixed-promotion-inlining.json)
 
+## Reconstruction 692 · An unresolved call target changes the writer’s function order
+
+Intel’s default HFSort pass used the counts left by the inliner in
+checkpoint 691. With both resolved helpers inlined, the call graph had four
+function nodes and zero call edges. The five-byte unresolved helper still
+received a placement index because its decoded function had a profile.
+The writer then consulted its exclusion flag and emitted blocks for the
+caller and the two resolved helpers. The reconstruction now carries this
+flag through both module-ordering entry points.
+
+The 32-bit-index caller had 10,000 entries and a graph size of 150 bytes
+with runtime guards, giving it about 66.67 entries per byte. At 1,916
+independent calls per helper, the four-byte add helper had 266 entries
+left in its profile, or 66.5 per byte. At 1,917 its count rose to 267
+and the writer put it ahead of the caller. Increasing independent calls
+from 2,316 to 2,317 also moved the ten-byte multiply helper ahead of the
+caller. The thresholds changed with the encoded size of the caller.
+
+| Index width and guard encoding | Caller graph bytes | First independent count placing add before caller | First independent count placing multiply before caller |
+| --- | ---: | ---: | ---: |
+| 32-bit, runtime | 150 | 1,917 | 2,317 |
+| 32-bit, static | 144 | 1,928 | 2,345 |
+| 64-bit, runtime | 149 | 1,919 | 2,322 |
+| 64-bit, static | 143 | 1,930 | 2,350 |
+
+With a stack local in the add helper, the caller kept a direct call to it.
+The pass weighted the edge at 4,950 although 3,300 calls took that path.
+At 46,200 independent entries, the add helper had 49,500 entries in
+total. Intel merged it with the caller at exactly 10% and the writer
+placed multiply, caller, add. One more independent entry changed the
+denominator to 49,501. The pass split the cluster and the writer placed
+multiply, add, caller. Both guard encodings produced this change. With
+all three helper symbols visible and 2,000 independent entries each,
+the original indirect call contributed three edges of 3,300 apiece and
+the writer included all four functions.
+
+Across 54 compiled configurations the reconstruction matched the DLL’s
+call graph, normalized edge weights, clusters and all 216 assigned indices.
+The writer ran with profile ordering enabled and disabled, producing 2,184
+block visits across 108 runs. This comparison followed the four compiled
+functions in a single fragment through the writer’s block records.
+
+[Reconstructed function ordering and writer exclusions](../reference/decoded_function_order.py) · [Original pass and writer comparison](../tools/audit_intel_mixed_promotion_function_order.py) · [Graphs, indices and block orders](../evidence/intel-1.0.10072.1125/mixed-promotion-function-order.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -15792,6 +15836,8 @@ values.
    default promotion budget and verifies both kinds of transfer in the emitted caller.
    Checkpoint 691 follows partially resolved call targets through the default
    inliner and measures the surviving function entries against their profile counts.
+   Checkpoint 692 follows those counts through HFSort to the writer’s
+   block order and verifies which ranked functions it emits.
 2. **Trace automatic vectorizer admission.** Checkpoints 497–498 trace
    the generated counter from module construction to the nested count
    decision. Checkpoint 506 follows both nested outcomes through final

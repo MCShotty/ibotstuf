@@ -1,6 +1,6 @@
 """Apply Intel's ordinary indirect-call promotion and direct inlining to a decoded module."""
 
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Collection, Mapping
 from dataclasses import replace
 from itertools import count
 from typing import NamedTuple
@@ -176,6 +176,7 @@ def dispatch_promoted_inlining(
     original_calls: bool = False, top_down: bool = False, cascade: bool = True, with_block_layout: bool = False,
     index_jumps: Mapping[tuple[int, int], BoundIndexJump] | None = None,
     retained_named_tags: frozenset[int] = frozenset(),
+    excluded_from_output: Collection[int] = (),
     on_pass: Callable[[PassSite, Mapping[int, DecodedFunction]], None] | None = None,
     on_function_order: Callable[[DecodedOrder], None] | None = None,
 ) -> DispatchedPromotion:
@@ -196,7 +197,8 @@ def dispatch_promoted_inlining(
         return tuple(entry.symbol for entry in profile_entries(row) if entry.symbol)
 
     def order_functions(module):
-        on_function_order(order_decoded_functions(module, symbols, describe, indirect_profiles=profile_entries))
+        on_function_order(order_decoded_functions(module, symbols, describe, indirect_profiles=profile_entries,
+                                                 excluded_from_output=excluded_from_output))
         return module
 
     workers = {"IndirectCallPromotion": promote}

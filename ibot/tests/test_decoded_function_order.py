@@ -3,6 +3,7 @@ import unittest
 from ibot.reference.control_flow import UNKNOWN_COUNT
 from ibot.reference.decoded_function_order import dispatch_ordered_inlining, order_decoded_functions
 from ibot.reference.decoded_module import DecodedBlock, DecodedFunction
+from ibot.reference.indirect_call_module import PromotionTags, dispatch_promoted_inlining
 from ibot.reference.inline_module import DirectTarget, direct_call_target
 from ibot.reference.inline_traversal import InlineInstruction
 from ibot.reference.x86_shortening import Instruction
@@ -23,6 +24,22 @@ def function(count, *instructions):
 
 
 class DecodedFunctionOrderTest(unittest.TestCase):
+    def test_writer_excludes_the_hottest_function_after_it_receives_first_place(self):
+        ret = instruction("RET64")
+        functions = {100: function(1, ret), 200: function(5, ret), 700: function(50, ret)}
+        excluded = {700}
+        ordered = dispatch_ordered_inlining(functions, {}, descriptor, excluded_from_output=excluded)
+        self.assertEqual(ordered.ordering.placement.indices, {700: 0, 200: 1, 100: 2})
+        self.assertEqual(ordered.ordering.emission.entries, ((0, 700), (1, 200), (2, 100)))
+        self.assertEqual(ordered.emit_order, (200, 100))
+        observed = []
+        dispatch_promoted_inlining(functions, {}, descriptor, {}, PromotionTags(1, 2, 3, 4, 5),
+                                   excluded_from_output=excluded, on_function_order=observed.append)
+        self.assertEqual(observed, [ordered.ordering])
+        disabled = dispatch_ordered_inlining(functions, {}, descriptor, {"FunctionReorder": 0},
+                                            excluded_from_output=excluded)
+        self.assertEqual(disabled.emit_order, (100, 200))
+
     def test_inliner_keeps_the_return_when_a_tail_jump_enters_a_stack_using_leaf(self):
         symbols = {12: DirectTarget(424)}
         ret, load = instruction("RET64"), instruction("MOV64rm")
