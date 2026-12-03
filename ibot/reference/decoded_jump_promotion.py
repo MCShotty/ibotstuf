@@ -1,13 +1,18 @@
 """Materialize selected jump-table index guards on the decoded control-flow graph."""
 
-from collections.abc import Sequence
+from collections import defaultdict
+from collections.abc import Mapping, Sequence
 from dataclasses import replace
 from typing import NamedTuple
 
 from .control_flow import Edge, EdgeKind, UNKNOWN_COUNT
 from .decoded_call_promotion import OFFSET_TAG, REGISTER, SYMBOL, annotation_value, set_annotation
 from .decoded_module import DecodedBlock, DecodedFunction
-from .promotion import ProfiledEdge, TargetProfile, fix_jump_table_promotion_layout, plan_index_promotion
+from .msvc_sort import msvc_sort
+from .promotion import (
+    ProfiledEdge, TargetPrefix, TargetProfile, fix_jump_table_promotion_layout, frequency_prefix,
+    plan_index_promotion, trial_target_count,
+)
 from .x86_shortening import IMMEDIATE, Instruction
 
 
@@ -16,6 +21,35 @@ class JumpTableTarget(NamedTuple):
     indices: tuple[int, ...]
     count: int
     misses: int
+
+
+def rank_jump_table_targets(labels: Sequence[int], profiles: Mapping[int, tuple[int, int]]) -> list[JumpTableTarget]:
+    """Rank one bound subtable. Each eligible symbol has the profile of its first matching successor."""
+    slots = [(label, index) for index, label in enumerate(labels) if label in profiles]
+    msvc_sort(slots, lambda a, b: a[0] < b[0])
+    indices = defaultdict(list)
+    for label, index in slots:
+        indices[label].append(index)
+    groups = [JumpTableTarget(label, tuple(cases), *profiles[label]) for label, cases in indices.items()]
+    return sorted(groups, key=lambda t: (-t.count, len(t.indices), -t.misses))
+
+
+def pic_frequency_prefixes(
+    ranked: Sequence[JumpTableTarget], site_count: int, *, general_limit: int = 3, override: int = 0,
+    total_percent: int = 5, remaining_percent: int = 30,
+) -> tuple[TargetPrefix, ...]:
+    """Return successive frequency decisions for a PIC jump that starts in index mode.
+
+    Reaching a qualifying shared destination restarts the scan in target mode.
+    A shared destination past a frequency cutoff or the trial limit leaves the index decision intact.
+    """
+    profiles = [TargetProfile(t.count, t.misses, len(t.indices)) for t in ranked]
+    trial = trial_target_count(len(profiles), general_limit, override)
+    args = profiles, site_count, trial, total_percent, remaining_percent
+    target = frequency_prefix(*args, by_target=True)
+    if all(len(t.indices) == 1 for t in ranked[:target.length]):
+        return (target,)
+    return frequency_prefix(*args, by_target=False), target
 
 
 def rewrite_jump_table_indices(

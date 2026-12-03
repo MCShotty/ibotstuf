@@ -15516,6 +15516,52 @@ indices with the upper 32 bits set.
 
 [Decoded guard reconstruction](../reference/decoded_jump_promotion.py) · [Original pass and emitted-code comparison](../tools/audit_intel_compiled_pic_promotion.py) · [Per-profile decisions, branch layouts and execution counts](../evidence/intel-1.0.10072.1125/compiled-pic-promotion.json)
 
+## Reconstruction 688 · One sample can withdraw a hot switch guard
+
+Intel discards earlier index-guard candidates if a later qualifying
+destination is shared by two switch indices. The original pass restarts the scan
+in target-address mode. Its shipped option settings then decline the
+rewrite, even when the first index alone accounts for half the traffic.
+
+In the compiled switch, cases zero and seven reached the same
+arithmetic block. Case one received 50 of 100 dispatches in both
+profiles below. Moving one visit from case two to case zero raised the
+shared destination from 14 to 15. That met the 30% cutoff on the 50
+visits remaining after case one. The index scan stopped at the shared
+destination and the target-address scan selected two destinations.
+
+| Visits to shared destination | Installed guards | Table reads | Indirect jumps | Blocks and layout solver |
+| ---: | ---: | ---: | ---: | --- |
+| 14 | 1 | 50 | 50 | 11, ExtTSP |
+| 15 | 0 | 100 | 100 | 10, precise TSP |
+
+With the shared destination first, second or third among qualifying
+candidates, the index scan accepted zero, one or two single-index cases
+respectively before restarting. When three single-index cases received 40, 25
+and 15 visits, they used the full default trial limit. Intel kept all
+three guards, even with ten visits to the shared destination in fourth
+place. Sending all 60 visits to case zero, all 60 to case seven, or
+30 to each gave the same branch profile and byte-identical output
+images for each compiler build and option setting.
+
+A second switch sent case five and the range check to the same
+default block. Raising out-of-range traffic from zero to 200 raised
+that block’s count from one to 201. The dispatch edge to case five
+still had one visit, and Intel chose the same three index guards.
+Block ordering placed the now-hot default block immediately after the
+entry. With 85 actual dispatches to case five, Intel guarded that case.
+
+Both source forms were compiled with two 32-bit index schedules and
+one 64-bit index schedule. Across 90 configurations the reconstruction
+matched the original guard decisions, successor profiles and repaired
+block order. Both writers agreed on the emitted section bytes. Tracing
+24,000 emitted calls at two load addresses checked the table accesses
+and indirect jumps. All 6,750 source/output comparisons returned the
+expected arithmetic result on x86-64 hardware. A separate comparison
+matched the original candidate ordering on 26 tables of up to 210 slots.
+
+[Reconstructed ranking and mode selection](../reference/decoded_jump_promotion.py) · [Compiled shared-destination comparison](../tools/audit_intel_shared_switch_promotion.py) · [Source edges, emitted layouts and execution counts](../evidence/intel-1.0.10072.1125/shared-switch-promotion.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -15788,7 +15834,9 @@ indices with the upper 32 bits set.
    follows a compiled absolute switch through full module promotion and
    verifies its default and optional guard behavior on x86-64. Checkpoint
    687 follows the same pass on compiled relative tables through both
-   writers and measures when promoted cases skip the table load. Compare
+   writers and measures when promoted cases skip the table load.
+   Checkpoint 688 traces shared switch destinations through the target-mode
+   retry and the resulting change of block-order solver. Compare
    the observed clear writer default against a captured production run
    containing a surviving table.
 4. **Verify image emission.** Checkpoints 523–525 follow compiler-produced

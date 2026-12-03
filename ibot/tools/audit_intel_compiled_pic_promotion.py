@@ -4,6 +4,7 @@ import argparse
 from collections import Counter
 from dataclasses import replace
 from hashlib import sha256
+from itertools import product
 import json
 from pathlib import Path
 import struct
@@ -16,15 +17,20 @@ from unicorn import Uc, UC_ARCH_X86, UC_HOOK_CODE, UC_HOOK_MEM_READ, UC_MODE_64,
 from unicorn import x86_const as reg
 
 from ibot.reference.callsite_selection import CallSite, select_hot_callsites
-from ibot.reference.decoded_block_layout import place_profiled_blocks
+from ibot.reference.decoded_block_layout import DEFAULT_PRECISE_MAX_BLOCKS, place_profiled_blocks
 from ibot.reference.decoded_call_promotion import annotation_value
-from ibot.reference.decoded_jump_promotion import JumpTableTarget, rewrite_jump_table_indices
+from ibot.reference.decoded_jump_promotion import (
+    pic_frequency_prefixes, rank_jump_table_targets, rewrite_jump_table_indices,
+)
 from ibot.reference.guarded_block_layout import fix_guarded_branches
 from ibot.reference.inline_traversal import InlineInstruction
-from ibot.reference.promotion import TargetProfile, block_admits_promotion, frequency_prefix, trial_target_count
+from ibot.reference.promotion import block_admits_promotion
 from .audit_intel_block_alignment import BlockAlignmentProbe
+from .audit_intel_compiled_absolute_switch import SOURCE
 from .audit_intel_compiled_pic_output import bind_switch, build_pic, write_translation
-from .audit_intel_compiled_switch_promotion import CompiledSwitchPromotion, SELECTED, WORKLOADS, encode_switch, prime
+from .audit_intel_compiled_switch_promotion import (
+    CompiledSwitchPromotion, FREQUENCY, SELECTED, WORKLOADS, encode_switch, prime,
+)
 from .audit_intel_decoded_jump_labels import DecodedJumpLabels
 from .audit_intel_decoded_jump_tables import DecodedJumpTables
 from .audit_intel_icp_aggressive_index import AGGRESSIVE, observe as observe_aggressive_option
@@ -48,8 +54,31 @@ TRAFFIC = dict(WORKLOADS, two_hot_cases=(55, 25, 4, 4, 3, 3, 3, 3, 2))
 
 
 class PicPromotion(CompiledSwitchPromotion):
+    def __init__(self, image):
+        super().__init__(image)
+        # A qualifying non-singleton clears the index-mode flag. The retry writes the target annotation.
+        for pc in (0x353E9C, 0x353FB0):
+            self.vm.hook_add(UC_HOOK_CODE, self.observe_retry, begin=self.base + pc, end=self.base + pc)
+
+    def prepare(self, *args, **kwargs):
+        super().prepare(*args, **kwargs)
+        self.frequency_modes, self.rejected_indices = [], []
+        self.target_retries = 0
+
+    def observe_retry(self, vm, address, size, data):
+        if address == self.base + 0x353E9C:
+            row = vm.reg_read(reg.UC_X86_REG_RCX)
+            first, last = self.get(row, "2Q")
+            self.rejected_indices.append(self.get(first, f"{(last - first) // 8}Q"))
+        else:
+            self.target_retries += 1
+
     def observe_switch(self, vm, address, size, data):
         super().observe_switch(vm, address, size, data)
+        if address == self.base + FREQUENCY:
+            mode = vm.reg_read(reg.UC_X86_REG_RBX) & 0xff
+            assert mode in (0, 1) and (vm.reg_read(reg.UC_X86_REG_R14) & 0xff) == 1 - mode
+            self.frequency_modes.append(mode)
         if address == self.base + SELECTED:
             self.selection_graph = self.snapshot()[self.caller]
 
@@ -70,7 +99,6 @@ def rebuild_guards(module, weights, aggressive):
     index, = module.get(index_owner + 8, "H")
     assert index == 54 and annotation_value(jump, DO_TAG) == 1
     assert module.live_register_count == len(module.candidates) and module.register_choice == (0, False)
-    assert module.mode_changes == [0, 0] and not module.gates and not module.slots()
     total = sum(weights[:-1])
     site = CallSite(module.caller, jump.location)
     budget = select_hot_callsites({module.caller}, {site: total})
@@ -79,23 +107,20 @@ def rebuild_guards(module, weights, aggressive):
     eligible = block_admits_promotion(total)
     first, last = module.get(module.table + 0x88, "2Q")
     labels = module.get(first, f"{(last - first) // 8}Q")
-    assert labels == module.case_labels and len(set(labels)) == len(labels)
-    edges = {e.target: e for e in reversed(block.successors)}
-    ranked = [JumpTableTarget(label, (i,), edges[label].samples, edges[label].misses) for i, label in enumerate(labels)]
-    assert [t.count for t in ranked] == list(weights[:-1])
-    # All eight destinations have one index. Equal profile keys keep the first sort's symbol order.
-    ranked.sort(key=lambda t: (-t.count, -t.misses, t.label))
-    profiles = tuple(TargetProfile(item.count, item.misses, len(item.indices)) for item in ranked)
-    selected = 0
-    if eligible:
-        selected = frequency_prefix(profiles, total, trial_target_count(len(ranked)), 5, 30, by_target=False).length
-        native_ranking, = module.ranks
-        expected_ranking = [(t.indices[0], t.count) for t in ranked]
-        assert native_ranking == expected_ranking, (native_ranking, expected_ranking)
-        assert module.prefixes == [selected]
-    else:
-        assert not module.ranks and not module.prefixes
-    assert module.decisions == [selected]
+    assert labels == module.case_labels and block.count == total
+    edges = {e.target: (e.samples, e.misses) for e in reversed(block.successors)}
+    ranked = rank_jump_table_targets(labels, edges)
+    assert sum(len(t.indices) for t in ranked) == len(labels)
+    assert all(t.count == sum(weights[i] for i in t.indices) and t.misses == 0 for t in ranked)
+    attempts = pic_frequency_prefixes(ranked, total) if eligible else ()
+    by_target = len(attempts) == 2
+    assert module.frequency_modes == list(range(len(attempts))) and module.ranks == [ranked] * len(attempts)
+    assert module.prefixes == [p.length for p in attempts] and module.target_retries == int(by_target)
+    assert module.rejected_indices == ([ranked[attempts[0].length].indices] if by_target else [])
+    candidate_count = attempts[-1].length if attempts else 0
+    assert module.decisions == [candidate_count] and module.mode_changes == [0, int(by_target)]
+    assert module.gates == (["target_option_off"] if by_target else []) and not module.slots()
+    selected = 0 if by_target else candidate_count
 
     flag = annotation_value(jump, module.named_tags[b"AggressivePromotionByIndex"])
     assert (flag is not None) == (eligible and aggressive)
@@ -132,7 +157,7 @@ def reorder_and_repair(module, encoder, expected, sites):
         expected = place_profiled_blocks(expected, describe) if site == REORDER else fix_guarded_branches(expected)
         actual = module.snapshot()[module.caller]
         assert executable_graph(expected) == executable_graph(actual), (spec["name"], expected.layout, actual.layout)
-    assert module.solvers == ["ExtTSP"]
+    assert module.solvers == ["precise" if len(expected.blocks) <= DEFAULT_PRECISE_MAX_BLOCKS else "ExtTSP"]
     return actual
 
 
@@ -179,7 +204,7 @@ def place(module, encoder, function, bound):
     return moved, jump.address - entry
 
 
-def measure_image(emitted, result, moved, indirect, weights, selected, aggressive, load_base):
+def measure_image(emitted, result, moved, indirect, weights, selected, aggressive, load_base, case_actions):
     entry = load_base + result["added_rva"]
     table = entry + result["table_offset"]
     size = result["normal_relocated_bytes"]
@@ -194,7 +219,7 @@ def measure_image(emitted, result, moved, indirect, weights, selected, aggressiv
     vm.hook_add(UC_HOOK_MEM_READ, lambda vm, access, addr, size, value, unused: reads.append((addr, size)),
                 begin=table, end=table + 31)
     vm.hook_add(UC_HOOK_CODE, lambda vm, pc, size, unused: jumps.append(pc), begin=entry + indirect, end=entry + indirect)
-    for head in (*moved["case_offsets"], moved["fallback"]):
+    for head in sorted({*moved["case_offsets"], moved["fallback"]}):
         vm.hook_add(UC_HOOK_CODE, lambda vm, pc, size, unused: targets.append(pc - entry),
                     begin=entry + head, end=entry + head)
     totals = Counter()
@@ -212,7 +237,8 @@ def measure_image(emitted, result, moved, indirect, weights, selected, aggressiv
             targets.clear()
             vm.emu_start(entry, done, count=48)
             assert vm.reg_read(reg.UC_X86_REG_RIP) == done and vm.reg_read(reg.UC_X86_REG_RSP) == stack + 8
-            assert vm.reg_read(reg.UC_X86_REG_EAX) == answers[case] & 0xFFFFFFFF
+            action = case_actions[case] if case < len(case_actions) else None
+            assert vm.reg_read(reg.UC_X86_REG_EAX) == (0 if action is None else answers[action] & 0xFFFFFFFF)
             assert targets == [moved["case_offsets"][case] if case < 8 else moved["fallback"]]
             reaches_jump = case < 8 and case not in selected
             needs_table = case < 8 and (reaches_jump or not aggressive)
@@ -222,7 +248,7 @@ def measure_image(emitted, result, moved, indirect, weights, selected, aggressiv
     return dict(totals)
 
 
-def audit(dll):
+def compare_builds(dll, sources, *, record_profiles):
     dispatch = observe_dispatch(dll)
     assert dispatch["sha256"] == REFERENCE_SHA256
     image = pefile.PE(str(dll), fast_load=True)
@@ -233,23 +259,24 @@ def audit(dll):
     cfg, reader = NativeSwitchCFG(intel.decoder), RecordAttachmentProbe(image)
     tables, normal, static, alignment = (make(image) for make in (
         NativePicTableLowerer, NormalTableHandoff, StaticEmissionProbe, BlockAlignmentProbe))
-    variants, hardware = [], []
+    variants, hardware, actions = [], [], []
     with TemporaryDirectory() as temp:
         directory = Path(temp)
-        for bits, scheduled in ((32, True), (32, False), (64, True)):
-            pe, original, source, ranges = build_pic(directory, bits, scheduled)
+        compilers = ((32, True), (32, False), (64, True))
+        for (source_text, case_actions, traffic), (bits, scheduled) in product(sources, compilers):
+            pe, original, source, ranges = build_pic(directory, bits, scheduled, source_text=source_text)
             size = ranges["choose"]["end_rva"] - ranges["choose"]["start_rva"]
             bound = bind_switch(intel, binder, pe, source, size)
             switch = decode_pic(intel, pe, source, bound)
             successors, _ = cfg.build(switch, bound["taken_pairs"])
-            assert successors == tuple(sorted(switch.case_offsets))
-            machine = SourceExecution(switch, pe)
+            assert successors == tuple(sorted(set(switch.case_offsets)))
+            machine = SourceExecution(switch, pe, case_actions=case_actions)
             source_reads = []
             source_table_va = switch.base + switch.table
             machine.vm.hook_add(UC_HOOK_MEM_READ, lambda vm, access, addr, size, value, unused: source_reads.append((addr, size)),
                                 begin=source_table_va, end=source_table_va + 31)
             results, outputs = {}, []
-            for name, weights in TRAFFIC.items():
+            for name, weights in traffic.items():
                 source_reads.clear()
                 visits, arcs = machine.measure(weights)
                 assert Counter(source_reads) == Counter({(source_table_va + 4 * i, 4): n
@@ -266,7 +293,7 @@ def audit(dll):
                     order, conditions = describe_layout(module, fixed, selected)
                     moved, jump = place(module, intel.encoder, fixed, bound)
                     emitted, written = write_translation(intel, tables, normal, static, alignment, pe, original, moved)
-                    runs = [measure_image(emitted, written, moved, jump, weights, selected, aggressive, base)
+                    runs = [measure_image(emitted, written, moved, jump, weights, selected, aggressive, base, case_actions)
                             for base in (switch.base, 0x400000)]
                     assert runs[0] == runs[1]
                     section = emitted.get_data(written["added_rva"], written["normal_relocated_bytes"])
@@ -277,18 +304,35 @@ def audit(dll):
                                       case_offsets=moved["case_offsets"], table_offset=written["table_offset"], indirect_offset=jump,
                                       section_bytes=len(section), static_sha256=written["static_sha256"],
                                       section_sha256=sha256(section).hexdigest(), per_placement=runs[0]))
+                    if record_profiles:
+                        modes[-1].update(solver=module.solvers[0], prefix_lengths=module.prefixes,
+                                         frequency_modes=["target" if m else "index" for m in module.frequency_modes],
+                                         rejected_indices=module.rejected_indices, option_checks=module.gates,
+                                         ranked_targets=[dict(indices=t.indices, count=t.count, misses=t.misses)
+                                                         for t in module.ranks[0]] if module.ranks else [])
                 assert modes[0]["selected_cases"] == modes[1]["selected_cases"]
                 results[name] = dict(case_counts=weights[:-1], out_of_range=weights[-1],
                                      original_table_reads=len(source_reads), modes=modes)
+                if record_profiles:
+                    results[name].update(source_edges=sorted((a, b, n) for (a, b), n in profile.items()),
+                                         source_default_visits=visits[switch.default])
             hardware.append((bits, switch.body, struct.pack("<8i", *bound["source_words"]), outputs))
+            actions.append(case_actions)
             variants.append(dict(index_bits=bits, scheduled=scheduled, source_pe_sha256=sha256(original).hexdigest(),
                                  source_fetch_order=bound["fetch_names"], workloads=results))
-        hardware_pairs = hardware_returns(directory, hardware)
+            if record_profiles:
+                variants[-1].update(case_actions=case_actions, source_case_offsets=switch.case_offsets,
+                                    source_default=switch.default, source_guard=switch.guard, source_jump=switch.jump)
+        hardware_pairs = hardware_returns(directory, hardware, case_actions=actions)
     modes = [m for v in variants for case in v["workloads"].values() for m in case["modes"]]
     return dict(dll_sha256=REFERENCE_SHA256, default_aggressive_index=default_aggressive,
                 emitted_variants=len(modes), hardware_return_pairs=hardware_pairs,
                 translated_calls_across_two_placements=2 * sum(m["per_placement"]["calls"] for m in modes),
                 variants=variants)
+
+
+def audit(dll):
+    return compare_builds(dll, ((SOURCE, tuple(range(8)), TRAFFIC),), record_profiles=False)
 
 
 if __name__ == "__main__":

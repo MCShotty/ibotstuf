@@ -16,6 +16,7 @@ from unicorn import x86_const as reg
 
 from ibot.reference.callsite_selection import CallSite, select_hot_callsites
 from ibot.reference.decoded_call_promotion import annotation_value
+from ibot.reference.decoded_jump_promotion import JumpTableTarget
 from ibot.reference.promotion import (
     ProfiledEdge, TargetProfile, block_admits_promotion, fix_jump_table_promotion_layout, frequency_prefix,
     jump_table_options_allow_promotion, select_jump_table_register, trial_target_count,
@@ -209,9 +210,10 @@ class CompiledSwitchPromotion(NativeGuardedLayout):
             for row in range(start, end, 0x48):
                 label, = self.get(row + 0x10, "Q")
                 misses, hits, first, last = self.get(row + 0x20, "4Q")
-                case = self.case_labels.index(label)
-                assert misses == 0 and last == first + 8 and self.get(first, "Q") == (case,), (case, self.get(first, "Q"))
-                ranked.append((case, hits))
+                assert last > first and (last - first) % 8 == 0
+                indices = self.get(first, f"{(last - first) // 8}Q")
+                assert sorted(indices) == [i for i, case_label in enumerate(self.case_labels) if case_label == label]
+                ranked.append(JumpTableTarget(label, indices, hits, misses))
             self.ranks.append(ranked)
         elif pc == PREFIX_END:
             self.prefixes.append(self.get(frame - 0x50, "Q")[0])
@@ -239,8 +241,10 @@ def verify_decision(probe, before, after, counts, by_target, by_memory):
     assert probe.live_register_count == len(probe.candidates)
     assert len(probe.decisions) == 1
     if block_admits_promotion(total):
-        ranking, repeated = probe.ranks
-        assert ranking == repeated and dict(ranking) == dict(enumerate(counts))
+        native, repeated = probe.ranks
+        assert native == repeated and all(len(t.indices) == 1 and not t.misses for t in native)
+        ranking = [(t.indices[0], t.count) for t in native]
+        assert dict(ranking) == dict(enumerate(counts))
         profiles = tuple(TargetProfile(hits, 0, 1) for _, hits in ranking)
         assert [p.count for p in profiles] == sorted(counts, reverse=True)
         length = frequency_prefix(profiles, total, trial_target_count(len(ranking)), 5, 30).length

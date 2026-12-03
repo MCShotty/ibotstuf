@@ -2,8 +2,11 @@ import unittest
 
 from ibot.reference.control_flow import Edge, EdgeKind
 from ibot.reference.decoded_call_promotion import OFFSET_TAG, annotation_value, set_annotation
-from ibot.reference.decoded_jump_promotion import JumpTableTarget, rewrite_jump_table_indices
+from ibot.reference.decoded_jump_promotion import (
+    JumpTableTarget, pic_frequency_prefixes, rank_jump_table_targets, rewrite_jump_table_indices,
+)
 from ibot.reference.decoded_module import DecodedBlock, DecodedFunction
+from ibot.reference.promotion import TargetPrefix
 from ibot.reference.x86_shortening import Instruction
 
 
@@ -39,3 +42,18 @@ class JumpIndexRewriteTests(unittest.TestCase):
     def test_unencodable_case_leaves_the_original_graph_intact(self):
         ranked = (JumpTableTarget(20, (1 << 31,), 8, 0), self.ranked[1])
         self.assertIs(rewrite_jump_table_indices(self.source, 10, ranked, 1, (40,), index_register=54), self.source)
+
+    def test_shared_label_keeps_one_profile_and_indices_keep_their_table_positions(self):
+        profiles = {20: (40, 9), 30: (40, 0), 40: (40, 1)}
+        ranked = rank_jump_table_targets((20, 30, 99, 20, 40), profiles)
+        self.assertEqual(ranked, [JumpTableTarget(40, (4,), 40, 1), JumpTableTarget(30, (1,), 40, 0),
+                                  JumpTableTarget(20, (0, 3), 40, 9)])
+
+    def test_qualifying_shared_target_restarts_at_the_first_target(self):
+        single = JumpTableTarget(10, (1,), 50, 4)
+        shared = JumpTableTarget(20, (0, 7), 14, 3)
+        cold = JumpTableTarget(30, (2,), 9, 2)
+        self.assertEqual(pic_frequency_prefixes((single, shared, cold), 100), (TargetPrefix(1, 4),))
+        at_cutoff = (single, shared._replace(count=15), cold)
+        self.assertEqual(pic_frequency_prefixes(at_cutoff, 100), (TargetPrefix(1, 4), TargetPrefix(2, 7)))
+        self.assertEqual(pic_frequency_prefixes(at_cutoff, 100, override=1), (TargetPrefix(1, 4),))
