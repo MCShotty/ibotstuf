@@ -16,7 +16,7 @@ from ibot.reference.vector_exit_values import function_exit_values
 from ibot.reference.vector_lift_operands import llvm_lift_tables
 from ibot.reference.vector_lift_values import Value, initial_value_graph, recover_value_graph, resolved_call, unresolved_call
 from .audit_intel_compiled_sibling_loads import CompiledSiblings, MODES, SOURCE
-from .audit_intel_compiled_vectorizer_admission import Graph, decode_graph, digest
+from .audit_intel_compiled_vectorizer_admission import decode_graph, digest
 from .audit_intel_indexed_vectorizer_filter import link
 from .audit_intel_pass_dispatch import REFERENCE_SHA256
 from .audit_intel_vector_function_outputs import check_outputs
@@ -33,7 +33,8 @@ from .llvm19_mc import build_encoder
 @dataclass
 class FunctionGraph:
     rva: int
-    source: Graph
+    edges: tuple
+    parents: tuple
     rows: list
     decoded: dict
     first: dict
@@ -45,18 +46,21 @@ class FunctionGraph:
 
 def predict_function(graph, rva, tables, callees):
     rows = source_rows(graph, int, int)
-    decoded, walk = operands_and_order(tables, graph.successors, rows)
     calls = {}
     for b, body in enumerate(graph.blocks):
         for i, row in enumerate(body):
             if row.instruction.opcode in ("CALL64pcrel32", "CALL64r", "CALL64m"):
                 target = row.direct_target()
                 calls[b, i] = callees[target] if target in callees else unresolved_call(b, i)
-    first = initial_value_graph(walk, graph.predecessors, {0}, len(tables[0]), decoded, calls=calls)
-    settled, passes = recover_value_graph(first, graph.predecessors, {0}, decoded, calls=calls)
-    edges = dict(enumerate(graph.successors))
-    outputs = function_exit_values(walk, edges, {b: state.exit for b, state in settled.items()})
-    return FunctionGraph(rva, graph, rows, decoded, first, settled, passes, calls, outputs)
+    return predict_rows(rva, graph.successors, graph.predecessors, rows, tables, calls)
+
+
+def predict_rows(rva, edges, parents, rows, tables, calls):
+    decoded, walk = operands_and_order(tables, edges, rows)
+    first = initial_value_graph(walk, parents, {0}, len(tables[0]), decoded, calls=calls)
+    settled, passes = recover_value_graph(first, parents, {0}, decoded, calls=calls)
+    outputs = function_exit_values(walk, dict(enumerate(edges)), {b: state.exit for b, state in settled.items()})
+    return FunctionGraph(rva, edges, parents, rows, decoded, first, settled, passes, calls, outputs)
 
 
 @dataclass
@@ -101,6 +105,29 @@ def check_snapshots(p, native, ids, instructions, lifted, *, first):
     return count
 
 
+def check_lift_phase(p, state, pc):
+    model = state.model
+    owners = p.read_tree(p.get(state.abstract, "Q")[0])
+    walk = tuple(model.first)
+    assert p.list_blocks(state.abstract + 0x18, state.blocks) == walk
+    lifted = {b: owners[state.blocks[b]] for b in walk}
+    if pc in (SWEEP, SETTLED):
+        state.sweep_exits.append({b: p.read_vector(v + 0x40) for b, v in lifted.items()})
+        if pc == SWEEP:
+            return
+        passes = tuple(tuple(b for b in walk if prev[b] != after[b])
+                       for prev, after in zip(state.sweep_exits[:-1], state.sweep_exits[1:], strict=True))
+        assert passes == model.passes
+    first = pc == FIRST_SWEEP_END
+    report, ids, instructions = check_register_state(p, state.blocks, model.parents, model.rows, model.decoded,
+                                                   model.first if first else model.settled, lifted,
+                                                   first=None if first else model.first, passes=model.passes,
+                                                   external_ids=state.external_ids)
+    report["snapshot_slots"] = check_snapshots(p, state, ids, instructions, lifted, first=first)
+    state.report["first" if first else "settled"] = report
+    state.ids = ids
+
+
 class LinkedComparison:
     def __init__(self, p, caller, helper):
         self.p, self.caller, self.helper = p, caller, helper
@@ -112,7 +139,7 @@ class LinkedComparison:
     def finish(self):
         state = self.current
         model, p = state.model, self.p
-        state.report["outputs"] = check_outputs(p, state.abstract, state.blocks, model.source.successors, model.settled, state.ids)
+        state.report["outputs"] = check_outputs(p, state.abstract, state.blocks, model.edges, model.settled, state.ids)
         if model is self.helper:
             effect = resolved_call(model.rva, model.outputs, model.first[0].entry)
             outputs = p.read_vector(state.abstract + 0xB8)
@@ -136,26 +163,7 @@ class LinkedComparison:
             call, = calls.keys() - state.post_calls.keys()
             state.post_calls[call] = p.read_vector(block + 0x40)
             return
-        model = state.model
-        owners = p.read_tree(p.get(state.abstract, "Q")[0])
-        walk = tuple(model.first)
-        assert p.list_blocks(state.abstract + 0x18, state.blocks) == walk
-        lifted = {b: owners[state.blocks[b]] for b in walk}
-        if pc in (SWEEP, SETTLED):
-            state.sweep_exits.append({b: p.read_vector(v + 0x40) for b, v in lifted.items()})
-            if pc == SWEEP:
-                return
-            passes = tuple(tuple(b for b in walk if prev[b] != after[b])
-                           for prev, after in zip(state.sweep_exits[:-1], state.sweep_exits[1:], strict=True))
-            assert passes == model.passes
-        first = pc == FIRST_SWEEP_END
-        report, ids, instructions = check_register_state(p, state.blocks, model.source.predecessors, model.rows, model.decoded,
-                                                       model.first if first else model.settled, lifted,
-                                                       first=None if first else model.first, passes=model.passes,
-                                                       external_ids=state.external_ids)
-        report["snapshot_slots"] = check_snapshots(p, state, ids, instructions, lifted, first=first)
-        state.report["first" if first else "settled"] = report
-        state.ids = ids
+        check_lift_phase(p, state, pc)
 
 
 def audit(dll, directory, tool):
@@ -181,14 +189,16 @@ def audit(dll, directory, tool):
         def graph(symbol):
             return decode_graph(tool, decoder, cs, image, rvas[symbol], sizes[symbol])
 
-        helper = predict_function(graph("twice"), rvas["twice"], tables, {})
+        helper_graph = graph("twice")
+        helper = predict_function(helper_graph, rvas["twice"], tables, {})
         effect = resolved_call(helper.rva, helper.outputs, helper.first[0].entry)
         for mode in MODES:
-            caller = predict_function(graph(mode), rvas[mode], tables, {helper.rva: effect})
+            caller_graph = graph(mode)
+            caller = predict_function(caller_graph, rvas[mode], tables, {helper.rva: effect})
             p = CompiledSiblings(vendor)
             initialize_terminal_trap(p, vendor)
             comparison = LinkedComparison(p, caller, helper)
-            p.run_linked(caller.source, helper.source, rvas, mode, until=FILTER, instruction_limit=16_000_000)
+            p.run_linked(caller_graph, helper_graph, rvas, mode, until=FILTER, instruction_limit=16_000_000)
             comparison.finish()
             native = comparison.functions[caller.rva]
             sites = []
@@ -196,7 +206,7 @@ def audit(dll, directory, tool):
             for (b, i), call in caller.calls.items():
                 snapshot = caller.first[b].snapshots[i]
                 assert all(r12 not in (*o.additional, o.primary) for j, o in caller.decoded[b] if j < i)
-                sites.append(dict(block=b, ordinal=i, address=caller.source.blocks[b][i].address,
+                sites.append(dict(block=b, ordinal=i, address=caller_graph.blocks[b][i].address,
                                   saved_vector_inputs=[snapshot[r] for r in sorted(call.outputs)],
                                   outputs={p.names[r]: value for r, value in call.outputs.items()},
                                   saved_r12=snapshot[r12], recovered_r12=caller.settled[b].entry[r12]))

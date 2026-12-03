@@ -59,12 +59,12 @@ class BlockValues:
     snapshots: dict[int, tuple[Producer, ...]] = field(default_factory=dict)
 
 
-def _link_body(block, entry, body, calls, *, capture=False):
+def _link_body(block, entry, body, calls):
     current, reads, snapshots = list(entry), {}, {}
     for ordinal, operands in body:
         reads[ordinal] = tuple(current[r] for r in operands.reads)
         call = calls.get((block, ordinal))
-        if call is not None and capture:
+        if call is not None:
             snapshots[ordinal] = tuple(current)
         value = Value("instruction", block, ordinal)
         for r in operands.additional:
@@ -102,7 +102,7 @@ def initial_value_graph(order: Sequence[int], predecessors: Sequence[Sequence[in
                         merges[r] = incoming
                         current[r] = Value("merge", block, r)
             entry = tuple(current)
-        end, reads, snapshots = _link_body(block, entry, bodies[block], calls, capture=True)
+        end, reads, snapshots = _link_body(block, entry, bodies[block], calls)
         blocks[block] = BlockValues(entry, end, merges, reads, deferred, snapshots)
     return blocks
 
@@ -117,18 +117,20 @@ def recover_value_graph(initial: Mapping[int, BlockValues], predecessors: Sequen
     before a local definition somewhere in the function. A changed outgoing value requests a
     further sweep even when later blocks have already observed it.
     """
-    live_inputs = set()
+    live_inputs, local_outputs, block_inputs = set(), {}, {}
     calls = {} if calls is None else calls
     for b in initial:
-        defined = set()
+        defined, used = set(), set()
         for ordinal, operands in bodies[b]:
-            live_inputs.update(r for r in operands.reads if r not in defined)
+            used.update(r for r in operands.reads if r not in defined)
             defined.update(operands.additional)
             if operands.primary:
                 defined.add(operands.primary)
             call = calls.get((b, ordinal))
             if call is not None and call.defines_locally:
                 defined.update(call.outputs)
+        local_outputs[b], block_inputs[b] = defined, used
+        live_inputs.update(used)
     blocks = dict(initial)
     sweeps = []
     while True:
@@ -149,7 +151,18 @@ def recover_value_graph(initial: Mapping[int, BlockValues], predecessors: Sequen
                     current[r] = next(iter(definitions))
             deferred = before.deferred and len(merges) == len(before.merges)
             entry = tuple(current)
-            end, reads, _ = _link_body(b, entry, bodies[b], calls)
+            changed_inputs = {r for r, (old, new) in enumerate(zip(before.entry, entry, strict=True)) if old != new}
+            end = list(before.exit)
+            for r in changed_inputs - local_outputs[b]:
+                end[r] = entry[r]
+            end = tuple(end)
+            # A resolved call's result can still feed a local user when recovery updates the block exit.
+            reads = before.reads
+            redirected = changed_inputs & block_inputs[b]
+            if redirected:
+                reads = {i: tuple(entry[r] if r in redirected and old == before.entry[r] else old
+                                  for r, old in zip(operands.reads, before.reads[i], strict=True))
+                         for i, operands in bodies[b]}
             blocks[b] = BlockValues(entry, end, merges, reads, deferred, before.snapshots)
             if end != before.exit:
                 changed.append(b)

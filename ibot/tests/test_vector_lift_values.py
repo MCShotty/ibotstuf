@@ -32,6 +32,34 @@ class VectorLiftValueTest(unittest.TestCase):
             self.assertEqual(state.snapshots[1][r], CallDefinition(0, 0, r))
             self.assertEqual(state.exit[r], CallDefinition(0, 1, r))
 
+    def test_deferred_join_distinguishes_imported_results_from_local_definitions(self):
+        rax = 51
+        call = LiftedOperands(0, 0, (), ())
+        write = LiftedOperands(rax, rax, (), ())
+        read = LiftedOperands(2, 2, (), (rax,))
+        order, parents = (0, 1, 3, 4, 2), ((), (0,), (0,), (1, 2), (3,))
+        seeds = tuple(Value("entry", -1, r) for r in range(388))
+        outputs = list(seeds)
+        outputs[rax] = Value("instruction", 0, 0)
+        imported = resolved_call(0x200, outputs, seeds)
+        fallback = unresolved_call(3, 0)
+        merge = Value("merge", 3, rax)
+        for effect, overwrite, downstream in ((imported, False, merge), (fallback, False, fallback.outputs[rax]),
+                                               (imported, True, Value("instruction", 3, 2))):
+            with self.subTest(effect=effect, overwrite=overwrite):
+                joined = [(0, call), (1, read)]
+                if overwrite:
+                    joined.append((2, write))
+                bodies = {0: (), 1: [(0, write)], 2: [(0, write)], 3: joined, 4: [(0, read)]}
+                calls = {(3, 0): effect}
+                first = initial_value_graph(order, parents, {0}, 388, bodies, calls=calls)
+                graph, _ = recover_value_graph(first, parents, {0}, bodies, calls=calls)
+                self.assertEqual(graph[3].entry[rax], merge)
+                self.assertEqual(graph[3].reads[1], (effect.outputs[rax],))
+                self.assertEqual(graph[3].exit[rax], downstream)
+                self.assertEqual(graph[4].reads[0], (downstream,))
+                self.assertEqual(graph[3].snapshots[0][rax], Value("instruction", 1, 0))
+
     def test_merge_requires_two_definitions_and_preserves_predecessor_order(self):
         write = LiftedOperands(1, 1, (), ())
         use = LiftedOperands(2, 2, (), (1, 1))

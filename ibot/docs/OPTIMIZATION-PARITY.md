@@ -14341,6 +14341,36 @@ construction. These comparisons use a callee present in the module's
 lifted-function registry.
 [Call effects and saved register state](../reference/vector_lift_values.py) · [Linked-driver comparison](../tools/audit_intel_vector_call_snapshots.py) · [Call-site producers and results](../evidence/intel-1.0.10072.1125/vector-call-snapshots.json)
 
+## Reconstruction 652 · Which call results survive a control-flow join
+
+The original DLL treats an imported call result differently from an
+ordinary register write during register recovery. Two paths assigned
+different values to RAX and then joined. The join called a function
+that returned RAX. An instruction in the same block read that result.
+An instruction in the next block read the merge of the two incoming
+paths. Both had read the callee result before recovery. Intel imported
+the callee's RAX without setting the block's local-write bit for RAX.
+Recovery could replace the outgoing value while the local instruction
+kept its link to the callee.
+
+| Call and subsequent instructions | RAX read just after the call | RAX read in the next block |
+| --- | --- | --- |
+| Registered callee returns RAX | Callee's instruction | Incoming paths' merge |
+| Registered callee leaves RAX alone | Incoming paths' merge | Incoming paths' merge |
+| Unregistered direct target, unmapped symbol or indirect call | Call site's new RAX definition | Same call-site definition |
+| Explicit RAX write after the first read | Same result as the corresponding row above | Explicit write |
+
+The independent model now updates block exits using the local-write
+mask and redirects a read only if it used the previous incoming value.
+Nine diamond graphs and fifteen straight-line callers exercised 39
+calls. The model matched all 75 write masks and all 58,200 incoming and
+outgoing register slots on each of the initial and settled passes. It
+also matched 15,132 snapshot slots, 15,132 immediate post-call slots,
+171 settled read links and 9,312 function exit slots. The 24 fallback
+calls created 120 distinct definitions. These observations concern the
+vectorizer's analysis of the caller.
+[Register recovery](../reference/vector_lift_values.py) · [Native comparison](../tools/audit_intel_vector_call_recovery.py) · [Call targets, reads and sweep results](../evidence/intel-1.0.10072.1125/vector-call-recovery.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -14515,6 +14545,8 @@ lifted-function registry.
    exit summary, including every outgoing register and export flag.
    Checkpoint 651 imports a linked callee's definitions into repeated
    calls and verifies the snapshots that survive loop recovery.
+   Checkpoint 652 reproduces the local and downstream uses of call
+   results across deferred joins for all four target-resolution paths.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.
