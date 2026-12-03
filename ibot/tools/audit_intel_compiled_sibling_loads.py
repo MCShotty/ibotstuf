@@ -152,7 +152,7 @@ def without_call_displacements(code, start, decoder):
 
 
 def check_hardware(work, memory, cases, *, packed_count_check=None, arithmetic_loads=16, observed_vector=0,
-                   lane_result=None, float_inputs=None, array_results=None, preserved_vectors=()):
+                   lane_result=None, float_inputs=None, array_results=None, preserved_vectors=(), packed_exit_lanes=None):
     assert 0 <= observed_vector < 16
     assert len(set(preserved_vectors)) == len(preserved_vectors)
     assert all(0 <= r < 16 and r != observed_vector for r in preserved_vectors)
@@ -218,7 +218,11 @@ def check_hardware(work, memory, cases, *, packed_count_check=None, arithmetic_l
                 assert record.raw == want
                 wide = packed and count > 8 and count % 8 == 0
                 values = results[count - 8:count] if wide else [results[count - 1] if count else 0.0] + [0.0] * 7
-                assert lanes.raw == b"\xa5" * 16 + struct.pack("<8f", *values) + seeds + seeds + b"\xa5" * 16
+                if packed and count > 8 and packed_exit_lanes is not None:
+                    values = packed_exit_lanes(xs, count, wide, values, fmaf)
+                expected_lanes = struct.pack("<8f", *values)
+                assert lanes.raw == b"\xa5" * 16 + expected_lanes + seeds + seeds + b"\xa5" * 16, (
+                    name, alignment, count, lanes.raw[16:48].hex(), expected_lanes.hex())
                 witnesses += int(wide)
                 passed += 1
         eight_lane[name] = witnesses

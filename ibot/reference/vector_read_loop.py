@@ -14,6 +14,7 @@ from .vector_lift_values import Producer, Value
 from .vector_opcodes import lookup_packed_opcode
 from .vector_register_interference import VIRTUAL_BASE
 from .vector_registers import X86VectorRegisterAllocator, vector_memory_opcode
+from .vector_special_recipes import CONVERT_SIGNED, ROUND_SCALAR, special_packed_operation
 from .x86_shortening import IMMEDIATE, Instruction
 
 
@@ -91,11 +92,14 @@ def read_loop_invariants(header: int, entry_values: Sequence[Producer],
     return sources
 
 
-def _widen_float_operations(rows, registers, scalar_input, packed_input, scalar_index, packed_index, allocator, invariant_sources):
+def _widen_float_operations(rows, registers, scalar_input, packed_input, scalar_index, packed_index, allocator, invariant_sources,
+                            replay_original_round_source):
     if not rows:
         return (), (), (), ()
     xmm_to_ymm = {number: registers["YMM" + name[3:]] for name, number in registers.items()
                   if name.startswith("XMM") and "YMM" + name[3:] in registers}
+    vector_roots = {number: registers["ZMM" + name[3:]] for name, number in registers.items()
+                    if name.startswith("YMM") and "ZMM" + name[3:] in registers}
     integers = {registers[name] for name in _GPR32_NAMES if name in registers}
     move_classes = {
         "MOV32rr": (integers, integers),
@@ -118,6 +122,26 @@ def _widen_float_operations(rows, registers, scalar_input, packed_input, scalar_
 
     for row in rows:
         opcode = row.opcode
+        if opcode in (CONVERT_SIGNED, ROUND_SCALAR):
+            if len(row.operands) != (4 if opcode == ROUND_SCALAR else 3) or any(k != REGISTER for k, _ in row.operands[:3]):
+                raise ValueError(f"Unexpected operands for {opcode}")
+            dest, merge, value = (r for _, r in row.operands[:3])
+            value_class = xmm_to_ymm if opcode == ROUND_SCALAR else integers
+            if dest not in xmm_to_ymm or merge not in xmm_to_ymm or value not in value_class:
+                raise ValueError(f"Unexpected register class for {opcode}")
+            sources = (packed_source(merge), packed_source(value))
+            arguments = [vector_roots.get(r, r) for r in sources]
+            if opcode == ROUND_SCALAR:
+                kind, immediate = row.operands[3]
+                if kind != IMMEDIATE:
+                    raise ValueError("Expected the scalar rounding immediate")
+                arguments.append(immediate)
+            target = allocator.allocate(FLOAT_KIND)
+            packed = special_packed_operation(opcode, 256, target, arguments, replay_original_round_source=replay_original_round_source)
+            assert packed is not None
+            result.append(packed)
+            available[dest] = target
+            continue
         if opcode in move_classes:
             if len(row.operands) != 2 or any(k != REGISTER for k, _ in row.operands):
                 raise ValueError(f"Expected two register operands for {opcode}")
@@ -189,7 +213,7 @@ def _widen_float_operations(rows, registers, scalar_input, packed_input, scalar_
 
 def plan_float_read(function: DecodedFunction, preheader: int, header: int, registers: Mapping[str, int], *,
                     allocator: X86VectorRegisterAllocator | None = None, packed_result: int | None = None,
-                    invariant_sources: Mapping[int, int] | None = None) -> VirtualReadLoop:
+                    invariant_sources: Mapping[int, int] | None = None, replay_original_round_source: bool = False) -> VirtualReadLoop:
     """Construct the machine instructions and CFG handed to register discovery, before branch repair."""
     by_label = {block.label: block for block in function.blocks}
     predecessor, loop = by_label[preheader], by_label[header]
@@ -223,7 +247,8 @@ def plan_float_read(function: DecodedFunction, preheader: int, header: int, regi
     roles = ReadLoopTemporaries(*(cursor.allocate(0x0D) for _ in ReadLoopTemporaries._fields))
     divisor, remainder, rounded, resume, counter, index = ((REGISTER, r) for r in roles)
     arithmetic, broadcasts, hoisted, values = _widen_float_operations(operations, registers, load.operands[0][1], packed_result,
-                                                                      scalar_index, index, cursor, invariant_sources or {})
+                                                                      scalar_index, index, cursor, invariant_sources or {},
+                                                                      replay_original_round_source)
     first = max(by_label) + 1
     join, scalar_setup, vector_setup, packed = range(first, first + 4)
     exit_label = loop.successors[1].target
@@ -318,8 +343,8 @@ def assign_float_read(plan: VirtualReadLoop, registers: Mapping[str, int], alloc
 
 def lower_float_read(function: DecodedFunction, preheader: int, header: int, registers: Mapping[str, int],
                      allocation: ReadLoopAllocation, *, replay_original_saves: bool = False,
-                     invariant_sources: Mapping[int, int] | None = None) -> DecodedFunction:
+                     invariant_sources: Mapping[int, int] | None = None, replay_original_round_source: bool = False) -> DecodedFunction:
     """Lower an admitted indexed read using the supplied physical register assignments."""
     plan = plan_float_read(function, preheader, header, registers, packed_result=allocation.packed_result,
-                           invariant_sources=invariant_sources)
+                           invariant_sources=invariant_sources, replay_original_round_source=replay_original_round_source)
     return assign_float_read(plan, registers, allocation, replay_original_saves=replay_original_saves)

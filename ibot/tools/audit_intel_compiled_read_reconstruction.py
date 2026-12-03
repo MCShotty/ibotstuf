@@ -119,7 +119,8 @@ def place(function, entry, helper_rva, encoder):
 
 def programs(vendor, directory, tool, base, bound, registers, *, kernel_source=KERNEL_SOURCE, helper_loads=16,
              admission=None, source_text=None, packed_probe=None, observed_vector=0, lane_result=None, float_inputs=None,
-             array_results=None, instruction_limit=16_000_000, execute_corrected_index=False, preserved_vectors=()):
+             array_results=None, instruction_limit=16_000_000, execute_corrected_index=False, preserved_vectors=(),
+             packed_exit_lanes=None):
     """Compare Intel's bytes at each placement. Optionally execute the source-correct index restore on hardware."""
     if execute_corrected_index and packed_probe is None:
         raise ValueError("The index-restore comparison requires a source-derived allocation")
@@ -170,7 +171,7 @@ def programs(vendor, directory, tool, base, bound, registers, *, kernel_source=K
         if packed and packed_probe is not None:
             _, model, _ = linked_models(tables, helper, graph, rvas["twice"], rvas[mode])
             invariants = read_loop_invariants(header, model.settled[header].entry, model.decoded, registers, tables[0])
-            plan = plan_float_read(source, preheader, header, registers, invariant_sources=invariants)
+            plan = plan_float_read(source, preheader, header, registers, invariant_sources=invariants, replay_original_round_source=True)
             probe = packed_probe(vendor, plan, helper, graph, rvas, mode)
         else:
             probe = CompiledSiblings(vendor)
@@ -188,7 +189,7 @@ def programs(vendor, directory, tool, base, bound, registers, *, kernel_source=K
             allocation = dict(roles=probe.allocation_report["roles"], saved=saved, **probe.plan_report())
             modeled = assign_float_read(plan, registers, binding, replay_original_saves=True)
         elif packed:
-            modeled = lower_float_read(source, preheader, header, registers, binding, replay_original_saves=True)
+            modeled = lower_float_read(source, preheader, header, registers, binding, replay_original_saves=True, replay_original_round_source=True)
         else:
             modeled = fix_guarded_branches(source)
         corrected = assign_float_read(plan, registers, binding) if execute_corrected_index and plan is not None else None
@@ -231,7 +232,7 @@ def programs(vendor, directory, tool, base, bound, registers, *, kernel_source=K
                 allocation=allocation, cases=cases,
                 **check_hardware(directory, memory, entries, arithmetic_loads=helper_loads, observed_vector=observed_vector,
                                  lane_result=lane_result, float_inputs=float_inputs, array_results=array_results,
-                                 preserved_vectors=preserved_vectors))
+                                 preserved_vectors=preserved_vectors, packed_exit_lanes=packed_exit_lanes))
 
 
 def audit(dll, work, tool):

@@ -15065,6 +15065,53 @@ eight-lane results.
 
 [Register-copy lowering](../reference/vector_read_loop.py) · [Linked callers and encoding comparison](../tools/audit_intel_vector_register_copies.py) · [Allocated operands and hardware results](../evidence/intel-1.0.10072.1125/vector-register-copies.json)
 
+## Reconstruction 676 · Signed conversion and the rounding source selected by Intel
+
+Intel has a separate x86 builder for signed 32-bit integer-to-float
+conversion and scalar rounding. Both scalar opcodes failed the main
+membership test. Two further classifiers returned zero, then the caller
+passed the resolved arguments, a fresh destination and the vector width
+to the method at `0x3a6e00`. At 256 bits it emitted `vcvtdq2ps` for
+signed conversion and `vroundps` for rounding. Two other scalar forms
+reached the same method. For the reverse integer copy and the shift with
+an implicit count of one, the method returned with the output instruction
+still empty. Those traces ended before the caller used that output.
+
+The conversion read its second resolved argument. Rounding read the first
+argument and the immediate. For scalar `vroundss`, the first register
+supplies the upper lanes and the second supplies the number to round.
+When they differed, Intel's packed instruction rounded the upper-lane
+source. A loop that doubled 0.75 and rounded down returned 1 in the scalar
+calculation. Intel's packed loop returned 0 for that lane. Giving both
+operands the doubled value restored agreement.
+
+In a signed-conversion loop, XMM5 supplied the scalar instruction's
+upper lanes and the integer register supplied the value to convert.
+Intel broadcast XMM5 before entering the packed loop even though the
+conversion used only the integer input. When execution resumed in the
+scalar tail, the subsequent register copy retained three lanes from the
+broadcast. All 1,200 upper-lane words across 400 tail exits matched the
+preceding numerical computation. Predicting the full words required
+rounding after each volatile addition in the helper.
+
+The reconstruction uses the scalar value operand by default and retains
+Intel's operand choice for exact replay. Both corrected placements were
+303 bytes. The register allocator changed the rounding instruction from
+`vroundps ymm2, ymm0, 1` to `vroundps ymm1, ymm1, 1` and updated its
+following register copy. The scalar and Intel packed calculations differed
+at 141 of 260 input positions. The corrected code passed all 528 hardware
+calls, including 56 complete eight-lane results. Across both placements,
+244 of those lane checks distinguished the two calculations.
+
+Eleven linked Windows images reached the special builder. Nine continued
+through full emission, with nine widened callers and nine scalar controls.
+The reconstruction matched all 8,622 bytes at 36 placements and all 1,775
+live intervals. The Xeon host executed 14,256 source and exact-replay
+calls, including 504 complete eight-lane results. The two independently
+allocated corrected placements were checked in addition to that total.
+
+[Conversion and rounding recipes](../reference/vector_special_recipes.py) · [Full callers and source-correct hardware comparison](../tools/audit_intel_vector_special_arithmetic.py) · [Native arguments, instructions, placements and results](../evidence/intel-1.0.10072.1125/vector-special-arithmetic.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -15293,6 +15340,9 @@ eight-lane results.
    destruction and identifies the register sets used to build those frames.
    Checkpoint 675 widens copies between integer registers and both SIMD
    move encodings, including overlapping live values and later overwrites.
+   Checkpoint 676 follows the separate conversion and rounding builder,
+   executes its original operand selection and verifies the source-correct
+   rounding result on independently allocated and emitted code.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.

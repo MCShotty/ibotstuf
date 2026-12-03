@@ -216,20 +216,28 @@ class CompiledCollector(VectorizerNativeGroupsProbe):
                     opcode_histograms=len(actual.histograms), selected=[caller.blocks[i][0].address for i in actual.blocks])
 
 
-def expected_byte(x, loads, fmaf, *, arithmetic, omit_divide=False):
+def expected_value(x, loads, fmaf, *, arithmetic, omit_divide=False):
     def f32(value):
         return ctypes.c_float(value).value
 
+    x = f32(x)
     value = x
     for _ in range(3):
-        value = 2 * (value + (0.03125 if loads % 2 else 0.0))
+        # The compiled helper performs every volatile load and rounds the sum after each addition.
+        for j in range(loads):
+            value = f32(value + (0.03125 if j % 2 == 0 else -0.03125))
+        value = f32(value + value)
     if arithmetic:
         multiple = f32(value * x)
         addition = fmaf(multiple, x, multiple)
         term = fmaf(f32(addition - value), addition, multiple)
         numerator = f32(f32(term * addition) + term)
         value = f32(numerator * multiple if omit_divide else numerator / multiple)
-    return int(value) & 255
+    return value
+
+
+def expected_byte(x, loads, fmaf, *, arithmetic, omit_divide=False):
+    return int(expected_value(x, loads, fmaf, arithmetic=arithmetic, omit_divide=omit_divide)) & 255
 
 
 def host(work, image, rvas, loads, omit, *, functions=CALLERS, counts=COUNTS):

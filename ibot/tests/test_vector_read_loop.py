@@ -144,6 +144,16 @@ class VectorReadLoopTest(unittest.TestCase):
                                             instruction("VPADDDYrr", (1, 441), (1, 437), (1, 429)),
                                             instruction("VMOVDQUYrr", (1, 12), (1, 441))))
 
+    def test_round_uses_the_scalar_value_when_its_merge_register_differs(self):
+        regs = {**self.regs, "XMM0": 8, "YMM0": 7, "ZMM0": 20, "XMM1": 11, "YMM1": 12, "ZMM1": 21, "MXCSR": 24}
+        add = instruction("VADDSSrr_Int", (1, 11), (1, 8), (1, 8))
+        rounded = instruction("VROUNDSSri_Int", (1, 11), (1, 8), (1, 11), (2, 1))
+        source = self.function((self.rows[0], add, rounded, *self.rows[1:]))
+        corrected = plan_float_read(source, 3, 8, regs)
+        original = plan_float_read(source, 3, 8, regs, replay_original_round_source=True)
+        self.assertEqual(corrected.function.blocks[-1].code[2], instruction("VROUNDPSYri", (1, 425), (1, 21), (2, 1)))
+        self.assertEqual(original.function.blocks[-1].code[2], instruction("VROUNDPSYri", (1, 425), (1, 20), (2, 1)))
+
     def test_simd_preservation_reserves_a_full_vector_and_restores_in_reverse_order(self):
         regs = {**self.regs, "YMM1": 12, "YMM2": 13}
         allocation = replace(self.allocation, saved=(2, 12, 13))
