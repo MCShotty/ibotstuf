@@ -11,6 +11,8 @@ from tempfile import TemporaryDirectory
 
 import capstone
 import pefile
+from unicorn import UC_HOOK_CODE, UC_PROT_EXEC, UC_PROT_READ
+from unicorn.x86_const import UC_X86_REG_RAX, UC_X86_REG_RCX, UC_X86_REG_RDX
 
 from ibot.reference.block_order import ext_tsp_inputs, precise_tsp_order
 from ibot.reference.control_flow import Block, Edge, EdgeKind, Graph
@@ -18,17 +20,23 @@ from ibot.reference.ext_tsp import solve_ext_tsp
 from ibot.reference.llvm_x86_decode import SourceInstruction, decode_source
 from ibot.reference.seh_scopes import PlacedBlock, Scope, place_seh_scopes
 from .audit_intel_default_block_order import DEFAULT_SMALL_THRESHOLD, EXT_SOLVER, EXT_TSP, INSTALL, RELEASE, SOLVE
+from .audit_intel_icp_index_vector import CONTEXT
+from .audit_intel_icp_jump_validation import BC
 from .audit_intel_icp_target_vector import TAIL_CALL
 from .audit_intel_inline_clone_worker import Row
+from .audit_intel_inline_multiblock import MAKE_LABEL, NativeInlineBlocks
 from .audit_intel_packaged_mc_replay import check_emission
 from .audit_intel_packaged_seh_layout import actions, records
 from .audit_intel_pass_dispatch import REFERENCE_SHA256
+from .audit_intel_profile_fall_through import DIRECT, DIRECT_DESC, RANGES as FALL_THROUGH_RANGES
 from .audit_intel_profiled_switch_layout import ObservedBlockLayout
 from .audit_intel_secondary_entry_blocks import IMMEDIATE, INSERT_LABEL, KEY, MARKER, NORMAL, SYMBOL
-from .audit_intel_secondary_entry_cfg import EntryCFGProbe, expected_edges
+from .audit_intel_secondary_entry_cfg import FALL_THROUGH, TAKEN, EntryCFGProbe, expected_edges
 from .audit_intel_seh_image_metadata import EXACT_FILTER, LOCAL_FILTER, PERSONALITY, SEHImageProbe
+from .audit_intel_split_branch_sizing import LOCK, UNLOCK
 from .audit_intel_x86_emission import EMIT_CONTEXT, EmissionProbe
 from .audit_intel_x86_native_decode import NativeX86Decoder
+from .audit_intel_x86_shortening import ANALYSIS_VTABLE, VTABLE, map_ranges
 from .llvm19_mc import build_encoder
 
 
@@ -65,7 +73,37 @@ def symbolize(probe, rows, symbols, tail_sites=()):
 
 
 class PackagedCFG(EntryCFGProbe):
-    heap_size = 0x60000
+    heap_size = 0x100000
+    max_allocation_size = 0x8000
+
+    def __init__(self, image):
+        super().__init__(image)
+        ranges = tuple(FALL_THROUGH_RANGES[name] for name in (
+            "exclude_unconditional_jump_except_tail", "read_x86_unconditional_branch_descriptor", "read_tail_call_annotation"))
+        map_ranges(self.machine, image, ranges, UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
+        self.put(VTABLE + 0x38, "Q", DIRECT)
+        self.put(ANALYSIS_VTABLE + 0x28, "Q", DIRECT_DESC)
+        self.context, self.locked = BC, False
+        for address, handler in ((LOCK, self.lock_mc), (UNLOCK, self.unlock_mc), (MAKE_LABEL, self.block_label)):
+            map_ranges(self.machine, image, ((address, address + 1),), UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
+            self.machine.mem_write(address, b'\xc3')
+            self.machine.hook_add(UC_HOOK_CODE, handler, begin=address, end=address)
+        self.label_names = {0x1EE218C: 'UC', 0x1EE1D98: 'FT'}
+        for address, name in self.label_names.items():
+            assert image.get_string_at_rva(address) == name.encode()
+            map_ranges(self.machine, image, ((address, address + 3),), UC_PROT_READ, reuse_pages=True)
+
+    lock_mc = NativeInlineBlocks.lock_mc
+    unlock_mc = NativeInlineBlocks.unlock_mc
+
+    def block_label(self, vm, _pc, _size, _data):
+        assert self.locked and vm.reg_read(UC_X86_REG_RCX) == CONTEXT
+        request = vm.reg_read(UC_X86_REG_RDX)
+        name, = self.get(request, 'Q')
+        self.generated_names.append(self.label_names[name])
+        symbol = self.reserve(0x68)
+        self.created.append(symbol)
+        vm.reg_write(UC_X86_REG_RAX, symbol)
 
     def recover(self, image, raw, begin, rows, boundary_offsets, disassembler, tail_sites):
         owner, labels = self.entries(NORMAL, raw, (), (), ())
@@ -85,7 +123,15 @@ class PackagedCFG(EntryCFGProbe):
             annotated[offset] = row.opcode, row.flags, row.location, args
         self.install_instruction_tree(owner, annotated)
         self.seed_finalizer(owner, labels, {k: row for k, row in annotated.items() if origin + k not in tail_sites})
-        partition = self.partition(owner, labels, annotated, True)
+        # Intel starts another block when entering or leaving an INT3 run.
+        # Pre-existing branch labels take precedence over generated UC and FT labels.
+        trap_boundaries = {b.address - origin: 'UC' if b.instruction.opcode == 'INT3' else 'FT'
+                           for a, b in zip(rows, rows[1:])
+                           if (a.instruction.opcode == 'INT3') != (b.instruction.opcode == 'INT3')
+                           and b.address - origin not in labels}
+        self.generated_names = []
+        partition = self.partition(owner, labels, annotated, True, generated_offsets=tuple(trap_boundaries))
+        assert self.generated_names == list(trap_boundaries.values()) and not self.locked
         taken, falling = expected_edges(disassembler, raw, NORMAL, partition)
         edges = [(src, dst) for src, dst in taken if 0 <= dst < len(raw)], falling
         graph, _ = self.finish(owner, raw, (), annotated, partition, edges)
@@ -98,7 +144,7 @@ class PackagedCFG(EntryCFGProbe):
         return tuple(result)
 
 
-def read_source(image, begin, end, boundary_rvas, tool, opcodes, *, external_entries=()):
+def read_source(image, begin, end, boundary_rvas, tool, opcodes, *, external_entries=(), edge_order=None):
     origin = image.OPTIONAL_HEADER.ImageBase + begin
     raw = image.get_data(begin, end - begin)
     rows = decode_source(tool, raw, origin)
@@ -132,7 +178,10 @@ def read_source(image, begin, end, boundary_rvas, tool, opcodes, *, external_ent
             canonical_changes.append(dict(offset=offset, source=asm.bytes.hex(), encoded=encoded.hex()))
     heads.discard(len(raw))
     assert sum(row.size for row in rows) == len(raw) and heads <= {r.address - origin for r in rows}
-    blocks = PackagedCFG(image).recover(image, raw, begin, rows, heads, md, tail_sites)
+    cfg = PackagedCFG(image)
+    blocks = cfg.recover(image, raw, begin, rows, heads, md, tail_sites)
+    if edge_order is not None:
+        edge_order.extend((*cfg.events[TAKEN], *cfg.events[FALL_THROUGH]))
     return blocks, dict(begin_rva=begin, end_rva=end, sha256=hashlib.sha256(raw).hexdigest(),
                         instructions=len(rows), source_bytes=len(raw), canonical_changes=canonical_changes)
 

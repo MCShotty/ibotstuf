@@ -12739,6 +12739,44 @@ kept the distance scorer external. Scheduling with the other retained
 functions remains open.
 [Native inliner comparison](../tools/audit_intel_wrapper_inlining.py) · [All eight controls and five measured profiles](../evidence/intel-1.0.10072.1125/wrapper-inlining.json) · [Recovered clone behavior](../reference/inline_cfg.py)
 
+## Reconstruction 601 · Inlining across the retained solver region
+
+The larger call graph left the wrapper’s decision intact. Across the five
+profiles, Intel retained nine distinct functions in the 14,939-byte region.
+Together their bodies contain 1,997 instructions in 7,813 bytes.
+Intel’s inliner marked every original body as tail-call-only. All 12
+distinct call sites between retained functions used ordinary calls, so
+the default pass kept every one.
+
+| Solver input in eighths | Functions retained | Call sites between them | Clones in the original | Executions charged in the stack-read control |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 | 7 | 6 | 0 | 184 |
+| 1 | 9 | 12 | 0 | 539 |
+| 4 | 9 | 12 | 0 | 639 |
+| 7 | 9 | 12 | 0 | 704 |
+| 8 | 4 | 1 | 0 | 28 |
+
+Changing the same three reads as in checkpoint 600 produced exactly one
+clone in each module, at the wrapper’s call to the scoring function.
+The reconstruction matched Intel’s candidate estimates before and after
+inlining, function visitation order, clone locations and charges, and
+3,138 block visits across the originals and controls.
+
+The two original decoders expose different views of six cold bytes.
+The profile decoder leaves gaps at six interior `INT3` instructions.
+When BOLT partitions the original bytes, it gives each of those traps
+its own block and omits the fallthrough edge out of it. The preceding
+call blocks have zero counts in every applicable profile. The replay
+assigns zero to the six extra blocks and to their incoming edges. The
+largest module has 356 profile blocks and 362 BOLT blocks before cleanup.
+
+This comparison includes every function retained from the scanned region
+using checkpoint 599’s input. It preserves external call targets as
+symbols and uses BOLT’s observed edge insertion order when populating
+the inliner. Default block placement and emission for these complete
+sets remain open.
+[Whole-region inliner replay](../tools/audit_intel_retained_module_inlining.py) · [Candidate tables, call sites, profiles and output graph hashes](../evidence/intel-1.0.10072.1125/retained-module-inlining.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the

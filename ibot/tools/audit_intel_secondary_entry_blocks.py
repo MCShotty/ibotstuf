@@ -157,7 +157,10 @@ class SecondaryBlockProbe(ReferenceQueueProbe):
             self.put_instruction(fields[key], self.reserve(16 * len(operands)), self.opcodes[name], flags, location, operands)
         self.put(owner + 0x2F0, "2Q", head, len(rows))
 
-    def partition(self, owner, labels, rows, preserve):
+    def partition(self, owner, labels, rows, preserve, *, generated_offsets=()):
+        heads = sorted((*labels, *generated_offsets))
+        assert len(heads) == len(set(heads))
+        first_generated = len(self.created)
         self.put(owner + 0x2B, "B", 1)
         self.put(owner + 0xF8, "B", 1)
         self.put(BC + 0x3E8, "Q", BUILDER)
@@ -165,10 +168,10 @@ class SecondaryBlockProbe(ReferenceQueueProbe):
         self.put(owner + 0x388, "2Q", cfi, 0)
         put_address_tree(self, cfi, ())
         self.put(owner + 0x3E0, "Q2I", owner + 0x3F0, 0, 0)
-        index = self.reserve(16 * len(labels))
-        buckets = max(16, 1 << (2 * len(labels) - 1).bit_length())
+        index = self.reserve(16 * len(heads))
+        buckets = max(16, 1 << (2 * len(heads) - 1).bit_length())
         symbols = self.reserve(16 * buckets)
-        self.put(owner + 0x420, "Q2I", index, 0, len(labels))
+        self.put(owner + 0x420, "Q2I", index, 0, len(heads))
         self.put(owner + 0x2A8, "Q3I", symbols, 0, 0, buckets)
         self.put(symbols, f"{2 * buckets}Q", *((EMPTY, 0) * buckets))
         self.put(ALIGN_SECONDARY, "B", preserve)
@@ -179,7 +182,7 @@ class SecondaryBlockProbe(ReferenceQueueProbe):
             self.machine.reg_write(reg, value)
         self.machine.emu_start(PARTITION, PARTITIONED, count=max(60_000, 2_000 * len(rows)))
         assert self.machine.reg_read(x86.UC_X86_REG_RIP) == PARTITIONED
-        heads = sorted(labels)
+        labels = {**labels, **dict(zip(generated_offsets, self.created[first_generated:], strict=True))}
         assert self.get(owner + 0x3E8, "I") == self.get(owner + 0x428, "I") == self.get(owner + 0x2B0, "I") == (len(heads),)
         storage, = self.get(owner + 0x3E0, "Q")
         blocks = self.get(storage, f"{len(heads)}Q")

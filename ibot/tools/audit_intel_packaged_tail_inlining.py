@@ -14,6 +14,7 @@ from unicorn import x86_const as reg
 from ibot.reference.decoded_call_promotion import annotation_value
 from ibot.reference.inline_module import DirectTarget, TAIL_CALL_TAG, inline_decoded_calls
 from ibot.reference.inline_traversal import InlineInstruction, inline_candidate_summary
+from ibot.reference.llvm_split_replay import TRANSFER_SIZES
 from .audit_intel_ext_tsp_layout import ExtTSPLayoutProbe
 from .audit_intel_hfsort_graph import SUPPORT as GRAPH_SUPPORT
 from .audit_intel_hfsort_layout import SUPPORT as HASH_SUPPORT
@@ -49,11 +50,11 @@ class PackagedInliner(InlineMultiblockPassProbe):
         map_ranges(self.machine, image, growth, UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
         map_ranges(self.machine, image, ((0x1753EF4, 0x1753F04),), UC_PROT_READ, reuse_pages=True)
 
-    def prepare_module(self, source, visits, arcs, tagged, rvas, external=()):
+    def prepare_module(self, source, visits, arcs, tagged, rvas, external=(), *, expression_bytes=0x4000, edge_order=None):
         _, result = self.initialize_inliner(NAMES, True)
         self.mc_context, self.new_labels = EMIT_CONTEXT, []
-        expressions = self.reserve(0x4000)
-        self.put(EMIT_CONTEXT + 0xE8, '2Q', expressions, expressions + 0x4000)
+        expressions = self.reserve(expression_bytes)
+        self.put(EMIT_CONTEXT + 0xE8, '2Q', expressions, expressions + expression_bytes)
         self.put(result, 'Q', 1)
         base = self.image.OPTIONAL_HEADER.ImageBase
         addresses = tuple(base + rva for rva in rvas)
@@ -82,14 +83,18 @@ class PackagedInliner(InlineMultiblockPassProbe):
                 self.put(ptr + 0x80, 'I', block.offset)
                 self.put(ptr + 0x98, 'Q', visits[rva][block.offset])
                 self.write_block_code(ptr, [bound[r.address] for r in block.rows], 0)
-                for dst in block.successors:
-                    self.add_edge(ptr, heads[dst], arcs[rva][block.offset, dst], 0)
+                if edge_order is None:
+                    for dst in block.successors:
+                        self.add_edge(ptr, heads[dst], arcs[rva][block.offset, dst], 0)
+            if edge_order is not None:
+                for src, dst in edge_order[rva]:
+                    self.add_edge(heads[src], heads[dst], arcs[rva][src, dst], 0)
         return result, public
 
-    def run_prepared(self, rvas, result, public):
+    def run_prepared(self, rvas, result, public, *, instruction_budget=4_000_000):
         self.function_order, self.before, self.after, self.graph, self.stats = [], None, None, None, None
         returned = self.call(PASS, ((reg.UC_X86_REG_RCX, 0), (reg.UC_X86_REG_RDX, result),
-                                    (reg.UC_X86_REG_R8, self.context)), count=4_000_000)
+                                    (reg.UC_X86_REG_R8, self.context)), count=instruction_budget)
         assert returned == result and self.get(result, 'Q') == (0,) and not self.locked
         graphs = {}
         for rva, owner in zip(rvas, self.functions, strict=True):
@@ -131,7 +136,8 @@ def instruction_descriptor(image, source):
     sizes = {r.address: len(r.encoded) for blocks in source.values() for b in blocks for r in b.rows}
 
     def describe(row):
-        return InlineInstruction(sizes[row.location], returns=row.opcode == 'RET64',
+        size = TRANSFER_SIZES[row.opcode] if row.opcode in TRANSFER_SIZES else sizes[row.location]
+        return InlineInstruction(size, returns=row.opcode == 'RET64',
                                  tail=annotation_value(row, TAIL_CALL_TAG) is not None,
                                  calls=row.opcode.startswith('CALL'),
                                  accesses_stack_pointer=any(kind == REGISTER and value in stack for kind, value in row.operands))

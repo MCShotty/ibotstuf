@@ -91,7 +91,7 @@ def expected_edges(disassembly, body, start, partition):
         if tail.group(capstone.CS_GRP_JUMP):
             assert tail.operands[0].type == capstone.x86.X86_OP_IMM
             taken.append((head, tail.operands[0].imm - start))
-        if i + 1 < len(partition) and tail.mnemonic != "jmp" and not tail.group(capstone.CS_GRP_RET):
+        if i + 1 < len(partition) and tail.mnemonic not in ("jmp", "int3") and not tail.group(capstone.CS_GRP_RET):
             falling.append((head, stop))
     return taken, falling
 
