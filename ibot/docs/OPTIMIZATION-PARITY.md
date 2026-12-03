@@ -15830,6 +15830,48 @@ writer state for a surviving absolute table remains unverified.
 
 [Original writer and caller audit](../tools/audit_intel_module_writer_result.py) · [Fixture hashes, output bytes and observed return values](../evidence/intel-1.0.10072.1125/module-writer-result.json)
 
+## Reconstruction 695 · When a failed cached translation gets another profile lookup
+
+Intel can skip a fresh profile lookup even after its code writer rejects
+the module. The outer module loop acts on the persistent reader's return
+value. In both the runtime and static writer paths, an exact module-name
+match in the reader's record list changed what happened next.
+
+| Cache header | Writer result | Module-name record | Reader return | Outer loop |
+| --- | --- | --- | --- | --- |
+| Eligible | Rejected | Absent or differs by case, prefix or suffix | 1 | Advances immediately |
+| Eligible | Rejected | Exact | 0 | Reports the failed cache load, starts a profile worker and waits |
+| Eligible | Success supplied as a control | Exact | 1 | Advances immediately |
+| Stale for this image | Reader skipped | Any | — | Starts a profile worker and waits |
+
+The outer check requires format 4.0, a matching image identity and, with
+Intel's default settings, the translator build and its two build identifiers.
+An empty first lookup string accepts the stored first string. The second
+string always has to match in length and content. The low flag byte can
+be any nonzero value and the high byte must be zero.
+
+The worker constructs a 128-byte record from the module name and image identity.
+Passing that record to Intel's trace agent selected the matching profile
+for all 32 identities in the installer, including four builds named
+`ffxiv_dx11.exe`. Changing only the CodeView age or one SHA-512 byte
+produced a catalog miss for every corresponding identity. For the 32
+matches, the translator accepted responses preserving all 3,689,417 branch
+records and 3,271,049 interval records from the packaged profiles.
+
+The 230 cases included 126 worker starts and waits. In seven cases the
+worker had an empty input list or could not resolve the module, so it
+did not request a profile. The audit ran Intel's header reader, writer
+rejection epilogues, outer loop and worker in emulation, with supplied
+caller frames and modeled Windows file and thread services. It passed
+the worker's record into the agent with relocated string pointers and
+ran the original queries against SQLite. The 30 CodeView cases used
+constructed PE debug directories. The two hash-only packaged identities
+used their manifest digests. A separate 4,096-byte PE went through Intel's
+file hash routine and produced the same digest as Python's SHA-512.
+A production application run remains necessary to compare the generated code.
+
+[Cache eligibility model](../reference/translation_cache.py) · [Original worker and catalog audit](../tools/audit_package_persistent_profile_retry.py) · [Per-image requests, responses and controls](../evidence/intel-1.0.10072.1125/package-persistent-profile-retry.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -16118,7 +16160,9 @@ writer state for a surviving absolute table remains unverified.
    Checkpoint 694 follows rejection of a surviving absolute table through
    the module writer, the profile compiler and the persistent reader.
    Both writers rejected the complete module with the separately optimized
-   function still present. Compare the observed clear writer default against
+   function still present. Checkpoint 695 establishes when the outer module
+   loop follows that result with a profile lookup and which packaged trace
+   the original worker's image identity selects. Compare the observed clear writer default against
    a captured production run containing a surviving table.
 4. **Verify image emission.** Checkpoints 523–525 follow compiler-produced
    position-independent switches through both output drivers and execute

@@ -111,14 +111,8 @@ class CatalogProbe(AgentTraceResponseProbe):
         vm.reg_write(reg.UC_X86_REG_RAX, 0)
         vm.reg_write(reg.UC_X86_REG_RIP, 0x4b9f3)
 
-    def lookup(self, db, images):
-        assert 1 <= len(images) <= 32
-        self.db, self.bindings, self.query, self.row, self.fallback = db, [], None, None, False
-        self.heap, self.allocations = HEAP, set()
-        vm = self.vm
-        vm.mem_write(STATE, bytes(0x1000))
-        vm.mem_write(PROFILE, bytes(0x10000))
-        end, text = PROFILE + len(images) * 0x80, PROFILE + 0x2000
+    def write_images(self, images):
+        vm, text = self.vm, PROFILE + 0x2000
         for i, image in enumerate(images):
             slot = PROFILE + 0x80 * i
             text = self.store_input_text(slot, text, image["name"])
@@ -132,6 +126,16 @@ class CatalogProbe(AgentTraceResponseProbe):
                 field, value = slot + 0x50, info["value"]
                 put(vm, field + 0x20, "2B6xB", 2, 3, 1)
             text = self.store_input_text(field, text, value)
+
+    def lookup(self, db, images):
+        assert 1 <= len(images) <= 32
+        self.db, self.bindings, self.query, self.row, self.fallback = db, [], None, None, False
+        self.heap, self.allocations = HEAP, set()
+        vm = self.vm
+        vm.mem_write(STATE, bytes(0x1000))
+        vm.mem_write(PROFILE, bytes(0x10000))
+        self.write_images(images)
+        end = PROFILE + 0x80 * len(images)
         put(vm, STATE, "Q", STATE + 0x50)
         put(vm, STATE + 0x50 + 0x18, "Q", RETURN)
         put(vm, STATE + 0x600, "3Q", PROFILE, end, end)
