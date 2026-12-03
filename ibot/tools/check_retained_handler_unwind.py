@@ -139,14 +139,15 @@ class HandlerUnwinder(WineLookup):
         return {k: {'caller': want, 'restored': got} for k, want, got in zip(NAMES, expected, actual, strict=True) if got != want}
 
 
-def check_image(wine, image, case, placement, base, static, payload, ranges, layout):
-    rows = []
-    for hot, hot_end, cold, cold_end in ranges:
-        for start, end in ((hot, hot_end), (cold, cold_end)):
-            if end > start:
-                rows.append(TRIPLE.unpack_from(payload, start))
-    rows.sort()
+def section_rows(payload, ranges):
+    rows = sorted(TRIPLE.unpack_from(payload, start) for hot, hot_end, cold, cold_end in ranges
+                  for start, end in ((hot, hot_end), (cold, cold_end)) if end > start)
     assert all(x[1] <= y[0] for x, y in zip(rows, rows[1:]))
+    return rows
+
+
+def check_image(wine, image, case, placement, base, static, payload, ranges, layout):
+    rows = section_rows(payload, ranges)
     probe = HandlerUnwinder(wine)
     probe.load_section(image, base, placement, static, payload, rows)
     table_base = base if static else base + placement

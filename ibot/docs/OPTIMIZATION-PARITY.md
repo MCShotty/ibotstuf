@@ -13237,6 +13237,37 @@ separately because the jump does not execute them. These measurements
 use Wine 10. Microsoft Windows exception delivery remains unverified.
 [Original images and Wine replay](../tools/check_retained_handler_unwind.py) · [Caller states, table rows and counts](../evidence/intel-1.0.10072.1125/wine-retained-handler-unwind.json)
 
+## Reconstruction 616 · Running the original GS handler on live solver frames
+
+Intel’s stack-cookie handler completed its normal validation and
+returned `ExceptionContinueSearch` in all 510 calls. The source solver
+accounted for 30 calls. Its translated hot and cold code accounted for
+480, evenly divided between static and runtime relocation.
+
+The solver produced 15 distinct frames across five workloads and three
+instruction positions. Every translated layout reproduced the source
+stack bytes, live nonvolatile registers and recorded caller at those
+positions. Wine looked up each PC and returned the establisher frame,
+handler and language data for each of the two dispatch phases. Its
+search and unwind wrappers then executed Intel’s handler, the packaged
+cookie check and their normal returns. The replay supplied the exception
+record and dispatcher fields and left the captured solver frames intact.
+
+| Source instruction position | Original caller restored | Translated caller restored |
+| --- | ---: | ---: |
+| `0x86d5de`, hot body before the deferred saves | 10 of 10 | 160 of 160 |
+| `0x86d632`, cold code after the saves | 10 of 10 | 160 of 160 |
+| `0x86d840`, cold code with changed registers | 10 of 10 | 0 of 160 |
+
+At the third position the translated unwind records recovered the correct
+stack and return address but left R12–R15 and XMM6–XMM9 different from the
+recorded caller. The source child unwind record restored all eight. This
+also explains how a handler can validate the interrupted frame while the
+unwinder returns different register values to its caller. These counts
+cover Wine 10’s user-mode machinery with constructed dispatcher inputs.
+Exception delivery on Microsoft Windows remains open.
+[Solver-frame capture and handler execution](../tools/check_retained_gs_dispatch.py) · [Per-workload frames, return values and register comparisons](../evidence/intel-1.0.10072.1125/wine-retained-gs-dispatch.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -13408,7 +13439,9 @@ use Wine 10. Microsoft Windows exception delivery remains unverified.
    those blocks into both placed layouts and verifies where each form
    of the jump lands. Checkpoint 615 measures the caller at the local
    jump and at the original handler entry using both Wine dispatch
-   wrappers. Exception delivery on Microsoft Windows remains open.
+   wrappers. Checkpoint 616 executes the packaged GS handler on real
+   solver frames at three hot and cold code positions. Exception
+   delivery on Microsoft Windows remains open.
    Checkpoint 579 discovers the switch extent and its case table directly
    from a sampled PE using the original exception-index behavior.
    Checkpoint 561 joins local and original
