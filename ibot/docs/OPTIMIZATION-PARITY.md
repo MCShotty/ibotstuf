@@ -13617,6 +13617,39 @@ entry into the decoder body, registered function size and final selection.
 The failure-position matrix supplies the index contents directly.
 [Portable decode-window rule](../reference/direct_function_discovery.py) · [Original cutoff and PE comparison](../tools/audit_intel_decoder_window_length.py) · [Window lengths and final selection](../evidence/intel-1.0.10072.1125/decoder-window-length.json)
 
+## Reconstruction 629 · A measured profile changes the emitted call
+
+The two profiles from checkpoint 627 produce different machine code
+for the same caller. At 11 calls, the caller is eligible and the leaf
+stays in the source PE. Intel’s inliner preserves the call. Its writer
+emits a relocation to the original leaf at RVA `0x1020`. At 21 calls,
+both functions are eligible. The native inliner copies the leaf’s
+`lea eax, [rcx + 7]` into the caller and removes the call. The caller
+shrinks from 14 bytes to 12.
+
+| Observed calls | Hottest caller block | Calls in the emitted caller | Instructions executed per invocation |
+| ---: | ---: | ---: | ---: |
+| 11 | 22 | 1 | 10 |
+| 21 | 42 | 0 | 4 |
+
+Those execution counts start at the caller and include the callee
+when it is invoked. In the first case the source leaf executes four
+padding NOPs and returns. In the second case the caller executes its
+stack adjustment, the copied arithmetic, the matching stack adjustment
+and one return. The decoded call instruction carries 21 observations.
+The native and portable inliners both charge the clone against the
+caller block’s count of 42. The two writers agreed on the bytes, function
+extents and relocation records at both output placements. The comparison
+uses source order and byte alignment to isolate the call decision.
+
+An x86-64 Linux host called the emitted bytes using the Windows x64
+calling convention. At both placements the source and translated
+callers returned the expected 32-bit value for all 263 integer inputs,
+including values that wrap through zero. This gives 2,104 return-value
+checks across the eight entries. The instruction counts come from a
+separate execution trace.
+[Profile, native inliner and writer comparison](../tools/audit_intel_independent_pe_inlining.py) · [Host return-value check](../tools/fixtures/check_cross_section_calls.c) · [Emitted bytes, relocation targets and execution traces](../evidence/intel-1.0.10072.1125/independent-pe-inlining.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -13685,6 +13718,8 @@ The failure-position matrix supplies the index contents directly.
    independent PE and measures which callee windows the decoder accepts.
    Checkpoint 628 recovers the eight-byte window gate and verifies
    selection of a four-byte function when the window permits it.
+   Checkpoint 629 carries two independent-PE profiles through the native
+   inliner and writer, then executes both outputs on x86-64 hardware.
 2. **Trace automatic vectorizer admission.** Checkpoints 497–498 trace
    the generated counter from module construction to the nested count
    decision. Checkpoint 506 follows both nested outcomes through final

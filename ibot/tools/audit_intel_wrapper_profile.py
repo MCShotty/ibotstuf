@@ -26,7 +26,7 @@ from .audit_intel_unsafe_function_filter import UNSAFE_REMOVED
 from .audit_package_ranges_to_edges import EXPAND
 
 
-def decoded_call(probe, function, loaded):
+def decoded_call(probe, function, loaded, site=CALLER_SITE, callee=BEGIN):
     lo, hi = probe.get(function + 0x40, '2Q')
     matches = []
     for pos in range(lo, hi, 8):
@@ -36,8 +36,8 @@ def decoded_call(probe, function, loaded):
         while node != head:
             inst, = probe.get(node + 0x10, 'Q')
             target, address, count = probe.get(inst + 0x48, '3Q')
-            if address == loaded + CALLER_SITE:
-                assert target == loaded + BEGIN and probe.get(inst + 0x88, 'I') == (6,)
+            if address == loaded + site:
+                assert target == loaded + callee and probe.get(inst + 0x88, 'I') == (6,)
                 matches.append(count)
             node, = probe.get(node, 'Q')
     count, = matches

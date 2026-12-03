@@ -83,9 +83,8 @@ def counts_for_source(rva, source, blocks, weights):
     return visits, edges, extra
 
 
-def inline_module(probe, source, module, edge_order, stack_control, *, after_inline=None):
+def compare_inline_module(probe, source, module, edge_order, base, *, after_inline=None):
     rvas = tuple(module)
-    base = probe.image.OPTIONAL_HEADER.ImageBase
     visits, arcs, gaps = {}, {}, {}
     tails, outside, local_calls = set(), set(), []
     for addr, (length, blocks, weights) in module.items():
@@ -107,7 +106,7 @@ def inline_module(probe, source, module, edge_order, stack_control, *, after_inl
     symbols = (*rvas, *external)
     rows = sum(len(b.rows) for blocks in source.values() for b in blocks)
     result, public = probe.prepare_module(source, visits, arcs, tails, rvas, external, expression_bytes=128 * rows,
-                                          edge_order=edge_order)
+                                          edge_order=edge_order, source_base=base)
     clean, incoming, ids, cleanup = {}, {}, {}, []
     for i, (addr, owner) in enumerate(zip(rvas, probe.functions, strict=True)):
         code = source[addr]
@@ -132,8 +131,6 @@ def inline_module(probe, source, module, edge_order, stack_control, *, after_inl
         expected = tuple(inline_candidate_summary([[describe(row) for row in b.code] for b in functions[a].blocks],
                                                   admitted=True, inline_non_leaf=False) for a in rvas)
         assert candidates == expected
-    assert [rva for rva, (_, tail_only) in zip(rvas, probe.before, strict=True) if not tail_only] == (
-        [BEGIN] if stack_control else [])
     for i, (addr, owner) in enumerate(zip(rvas, probe.functions, strict=True)):
         fn = modeled.functions[addr]
         assert fn.count == probe.get(owner + 0x1A8, 'Q')[0] and fn.layout == tuple(b.label for b in fn.blocks)
@@ -143,15 +140,28 @@ def inline_module(probe, source, module, edge_order, stack_control, *, after_inl
     assert probe.pops == [ids[key] for key in modeled.heap_pops]
     assert probe.clones == [(ids[s.caller, s.block], s.location, rvas.index(s.callee)) for s in modeled.clones]
     ranked = [(s.location - base, s.charged_count, s.size_change) for s in modeled.clones]
-    charge = visits[BEGIN][0] if stack_control else 0
-    assert ranked == ([(CALLER_SITE, charge, 177)] if stack_control else [])
-    assert probe.stats == (charge, 0, int(stack_control), int(stack_control), 177 * int(stack_control))
     if after_inline is not None:
         after_inline(probe, public, graphs, modeled, describe)
     return dict(rvas=rvas, external_functions=len(outside), internal_call_sites=local_calls,
                 extra_trap_offsets={a: offsets for a, offsets in gaps.items() if offsets}, cleanup=cleanup,
                 before=probe.before, after=probe.after, function_order=modeled.order, heap_pops=len(probe.pops),
                 clones=ranked, graph_sha256=[graph_digest(graphs[a]) for a in rvas])
+
+
+def inline_module(probe, source, module, edge_order, stack_control, *, after_inline=None):
+    base = probe.image.OPTIONAL_HEADER.ImageBase
+
+    def check_solver_inputs(worker, public, graphs, modeled, describe):
+        assert [rva for rva, (_, tail_only) in zip(module, worker.before, strict=True) if not tail_only] == (
+            [BEGIN] if stack_control else [])
+        charge = module[BEGIN][1][0].initial_count if stack_control else 0
+        clones = [(s.location - base, s.charged_count, s.size_change) for s in modeled.clones]
+        assert clones == ([(CALLER_SITE, charge, 177)] if stack_control else [])
+        assert worker.stats == (charge, 0, int(stack_control), int(stack_control), 177 * int(stack_control))
+        if after_inline is not None:
+            after_inline(worker, public, graphs, modeled, describe)
+
+    return compare_inline_module(probe, source, module, edge_order, base, after_inline=check_solver_inputs)
 
 
 def read_region(image, profiles, encoder, opcodes):

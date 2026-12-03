@@ -144,11 +144,12 @@ class PackagedCFG(EntryCFGProbe):
         return tuple(result)
 
 
-def read_source(image, begin, end, boundary_rvas, tool, opcodes, *, external_entries=(), edge_order=None):
+def read_source(image, begin, end, boundary_rvas, tool, opcodes, *, external_entries=(), edge_order=None, translator=None):
     origin = image.OPTIONAL_HEADER.ImageBase + begin
-    raw = image.get_data(begin, end - begin)
+    raw = bytes(image.get_data(begin, end - begin))
     rows = decode_source(tool, raw, origin)
-    native, encoder = NativeX86Decoder(image), EmissionProbe(image)
+    translator = image if translator is None else translator
+    native, encoder = NativeX86Decoder(translator), EmissionProbe(translator)
     native.load(raw)
     md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
     md.detail = True
@@ -178,7 +179,7 @@ def read_source(image, begin, end, boundary_rvas, tool, opcodes, *, external_ent
             canonical_changes.append(dict(offset=offset, source=asm.bytes.hex(), encoded=encoded.hex()))
     heads.discard(len(raw))
     assert sum(row.size for row in rows) == len(raw) and heads <= {r.address - origin for r in rows}
-    cfg = PackagedCFG(image)
+    cfg = PackagedCFG(translator)
     blocks = cfg.recover(image, raw, begin, rows, heads, md, tail_sites)
     if edge_order is not None:
         edge_order.extend((*cfg.events[TAKEN], *cfg.events[FALL_THROUGH]))

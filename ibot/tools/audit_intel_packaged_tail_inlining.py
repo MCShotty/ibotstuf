@@ -50,13 +50,14 @@ class PackagedInliner(InlineMultiblockPassProbe):
         map_ranges(self.machine, image, growth, UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
         map_ranges(self.machine, image, ((0x1753EF4, 0x1753F04),), UC_PROT_READ, reuse_pages=True)
 
-    def prepare_module(self, source, visits, arcs, tagged, rvas, external=(), *, expression_bytes=0x4000, edge_order=None):
+    def prepare_module(self, source, visits, arcs, tagged, rvas, external=(), *, expression_bytes=0x4000,
+                       edge_order=None, source_base=None):
         _, result = self.initialize_inliner(NAMES, True)
         self.mc_context, self.new_labels = EMIT_CONTEXT, []
         expressions = self.reserve(expression_bytes)
         self.put(EMIT_CONTEXT + 0xE8, '2Q', expressions, expressions + expression_bytes)
         self.put(result, 'Q', 1)
-        base = self.image.OPTIONAL_HEADER.ImageBase
+        base = self.image.OPTIONAL_HEADER.ImageBase if source_base is None else source_base
         addresses = tuple(base + rva for rva in rvas)
         self.register_function_tree(addresses)
         associations = (*range(len(rvas)), *(None for _ in external))
