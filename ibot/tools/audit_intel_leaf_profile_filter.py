@@ -29,25 +29,16 @@ from .audit_package_ranges_to_edges import EXPAND, WRITE_EDGE
 from .audit_package_translation_handoff import DEFAULT_FREQUENCY
 
 
-def scoring_owner(pc):
-    if CHILD <= pc < CHILD_END:
-        return CHILD
-    if BEGIN <= pc < END:
-        return BEGIN
-    return None
+def measured_transfers(image, raw, extents, heads):
+    """Record direct transfers in the slice, return/range records in extents and visits at selected heads."""
+    def owner(pc):
+        return next((a for a, b in extents if a <= pc < b), None)
 
-
-def measured(image, raw):
     _, _, ends, _ = decoded_transfers(raw, START)
     md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
     returns = {i.address + i.size: i.address for i in md.disasm(raw, START)
-               if i.mnemonic == 'ret' and scoring_owner(i.address) is not None}
-    prior_caller = json.loads((EVIDENCE / 'profiled-tail-layout.json').read_bytes())
-    prior_child = json.loads((EVIDENCE / 'profiled-distance-score.json').read_bytes())
-    archived = json.loads((EVIDENCE / 'leaf-candidate-discovery.json').read_bytes())['measured']
+               if i.mnemonic == 'ret' and owner(i.address) is not None}
     solver = ExtTSPLayoutProbe(image)
-    heads = {BEGIN + h for h in prior_caller['source']['block_offsets']}
-    heads.update(CHILD + h for h in prior_child['block_offsets'])
     branches, ranges, visits, arcs = Counter(), Counter(), Counter(), Counter()
     previous_head = {}
     previous_transfer = first = None
@@ -59,36 +50,50 @@ def measured(image, raw):
             if target is None or pc == target:
                 branches[src, pc] += 1
                 if first is not None:
-                    assert scoring_owner(first) == scoring_owner(src) and first <= src
+                    assert owner(first) == owner(src) and first <= src
                     ranges[first, src] += 1
-                first = pc if scoring_owner(pc) is not None else None
+                first = pc if owner(pc) is not None else None
             else:
                 assert conditional and ends.get(pc) == previous_transfer
         after = pc + size
         previous_transfer = (returns[after], None, False) if after in returns else ends.get(after)
 
     def visit(vm, pc, size, _):
-        owner = scoring_owner(pc)
+        entry = owner(pc)
         visits[pc] += 1
-        if pc != owner:
-            arcs[previous_head[owner], pc] += 1
-        previous_head[owner] = pc
+        if pc != entry:
+            arcs[previous_head[entry], pc] += 1
+        previous_head[entry] = pc
 
     solver.machine.hook_add(UC_HOOK_BLOCK, block)
     for pc in heads:
         solver.machine.hook_add(UC_HOOK_CODE, visit, begin=pc, end=pc)
-    return_sites = set(returns.values())
-    for eighths, old, caller in zip(solver_workloads(image, solver), archived, prior_caller['workloads'], strict=True):
-        assert first is None and eighths == old['eighths'] == caller['taken_eighths']
-        rows = sorted((a, b, n) for (a, b), n in branches.items() if a not in return_sites)
-        assert hashlib.sha256(b''.join(struct.pack('<3Q', *row) for row in rows)).hexdigest() == old['records_sha256']
-        assert [visits[BEGIN + h] for h in prior_caller['source']['block_offsets']] == caller['block_visits']
-        assert sum(n for (src, _), n in branches.items() if src in return_sites) == visits[BEGIN]
+    for eighths in solver_workloads(image, solver):
+        assert first is None
         yield eighths, dict(branches), tuple(sorted((a, b, n) for (a, b), n in ranges.items())), dict(visits), dict(arcs)
         for counter in (branches, ranges, visits, arcs):
             counter.clear()
         previous_transfer = None
         previous_head.clear()
+
+
+def measured(image, raw):
+    prior_caller = json.loads((EVIDENCE / 'profiled-tail-layout.json').read_bytes())
+    prior_child = json.loads((EVIDENCE / 'profiled-distance-score.json').read_bytes())
+    archived = json.loads((EVIDENCE / 'leaf-candidate-discovery.json').read_bytes())['measured']
+    heads = {BEGIN + h for h in prior_caller['source']['block_offsets']}
+    heads.update(CHILD + h for h in prior_child['block_offsets'])
+    capture = measured_transfers(image, raw, ((CHILD, CHILD_END), (BEGIN, END)), heads)
+    _, _, terminals, _ = decoded_transfers(raw, START)
+    direct_sites = {source for source, _, _ in terminals.values()}
+    for profile, old, caller in zip(capture, archived, prior_caller['workloads'], strict=True):
+        eighths, branches, _, visits, _ = profile
+        assert eighths == old['eighths'] == caller['taken_eighths']
+        rows = sorted((a, b, n) for (a, b), n in branches.items() if a in direct_sites)
+        assert hashlib.sha256(b''.join(struct.pack('<3Q', *row) for row in rows)).hexdigest() == old['records_sha256']
+        assert [visits[BEGIN + h] for h in prior_caller['source']['block_offsets']] == caller['block_visits']
+        assert sum(n for (src, _), n in branches.items() if src not in direct_sites) == visits[BEGIN]
+        yield profile
 
 
 def native_blocks(probe, function, loaded):
@@ -128,7 +133,7 @@ def native_blocks(probe, function, loaded):
 
 
 class ProfileFilter(DecodeWindowProbe):
-    def apply(self, raw, loaded, extents, rows, ranges, visits, arcs, use_ranges):
+    def apply(self, raw, loaded, extents, rows, ranges, visits, arcs, use_ranges, *, instruction_steps=False):
         _, before = self.decode(raw, loaded, extents, rows)
         profile, = self.get(FRAME + 0x2A8, 'Q')
         shared = self.reserve(16)
@@ -189,7 +194,7 @@ class ProfileFilter(DecodeWindowProbe):
                 expected_retained.append(entry)
             if entry in (BEGIN, CHILD):
                 missing_executions = sum(
-                    abs(samples - arcs.get((block.start, dst), 0))
+                    abs(samples - arcs.get((block.branch if instruction_steps else block.start, dst), 0))
                     for block, group in zip(blocks, weights, strict=True)
                     for dst, samples in zip(block.successors, group, strict=True)
                 )

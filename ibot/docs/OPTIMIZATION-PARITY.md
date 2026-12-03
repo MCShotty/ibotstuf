@@ -12673,6 +12673,38 @@ destination of `JRCXZ` and its address-size-prefixed form `JECXZ`.
 Both load addresses gave the same results.
 [Whole-section opcode search](../reference/amd64_direct_references.py) · [Native scanner and instruction tracing](../tools/audit_intel_image_scoring_references.py) · [Decoded candidates, owners and counts](../evidence/intel-1.0.10072.1125/image-scoring-references.json)
 
+## Reconstruction 599 · How Intel counts the solver wrapper’s loop
+
+Intel decoded the 255-byte wrapper into 18 blocks and 27 internal edges.
+With all five call sites and the measured fallthrough intervals, every
+block count and all 10,322 internal edge traversals matched independent
+instruction tracing across the five workloads. The ordinary call to the
+scoring routine at wrapper offset `+0xc3` retained its measured count.
+
+| Solver input in eighths | Wrapper entries | Executions of the call | Highest block count | Offset of hottest block |
+| ---: | ---: | ---: | ---: | --- |
+| 0 | 59 | 184 | 197 | `+0x20` |
+| 1 | 111 | 539 | 539 | `+0xa0` |
+| 4 | 117 | 639 | 639 | `+0xa0` |
+| 7 | 128 | 704 | 704 | `+0xa0` |
+| 8 | 17 | 28 | 34 | `+0x86` and `+0xd5` |
+
+Removing the three call records from outside the earlier scan reduced the
+initial entry counts to 13, 13, 13, 11 and 4. Intel recovered the full
+counts in every case by expanding intervals inside the wrapper. Removing
+the intervals as well left all five entry counts at their reduced values.
+With the call records present and the intervals absent, entry counts
+remained accurate, while the internal edges lacked 6,512 traversals.
+
+All 40 runs at two load addresses carried the original function index
+through exception-boundary reconciliation, the default exclusion pass and
+the check for branch targets inside a possible entry thunk. Each workload
+kept both the wrapper and its scoring caller through those stages. The
+separate distance scorer was absent throughout. The input contained
+measured intervals for these three routines and observed direct transfers
+from the 14,939-byte section span in checkpoint 598.
+[Native wrapper replay](../tools/audit_intel_wrapper_profile.py) · [Counts before and after range expansion](../evidence/intel-1.0.10072.1125/wrapper-profile.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
