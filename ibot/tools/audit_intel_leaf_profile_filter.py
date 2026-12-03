@@ -91,7 +91,7 @@ def measured(image, raw):
         assert eighths == old['eighths'] == caller['taken_eighths']
         rows = sorted((a, b, n) for (a, b), n in branches.items() if a in direct_sites)
         assert hashlib.sha256(b''.join(struct.pack('<3Q', *row) for row in rows)).hexdigest() == old['records_sha256']
-        assert [visits[BEGIN + h] for h in prior_caller['source']['block_offsets']] == caller['block_visits']
+        assert [visits.get(BEGIN + h, 0) for h in prior_caller['source']['block_offsets']] == caller['block_visits']
         assert sum(n for (src, _), n in branches.items() if src not in direct_sites) == visits[BEGIN]
         yield profile
 
