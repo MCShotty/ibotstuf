@@ -1,0 +1,2885 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "totals": {
+    "images": 10,
+    "driver_admitted": 5,
+    "driver_rejected": 5,
+    "changed_verdicts": 2,
+    "checks": 20,
+    "instruction_visits": 228,
+    "consumer_queries": 243,
+    "numerical_counts": 44
+  },
+  "cases": {
+    "original": {
+      "pe_sha256": "2539fa36abf7d850e4dbc7e0e74ccf07389ff93148f932ae75a9aba0ebf3dea3",
+      "update": {
+        "function": 4688,
+        "block": 2,
+        "ordinal": 14,
+        "rva": 4780,
+        "opcode": "ADD64ri8"
+      },
+      "driver": {
+        "admitted": true,
+        "counts": [
+          2,
+          2,
+          2
+        ],
+        "instruction_visits": 17,
+        "rejected_at": null,
+        "ordered_checks": [
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4688,
+              "block": 2,
+              "ordinal": 0,
+              "rva": 4714,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 32,
+              "rva": 4288,
+              "opcode": "VADDSSrr_Int"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 30,
+              "rva": 4276,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 32,
+              "rva": 4288,
+              "opcode": "VADDSSrr_Int"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 30,
+              "rva": 4276,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 32,
+              "rva": 4288,
+              "opcode": "VADDSSrr_Int"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 30,
+              "rva": 4276,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4688,
+              "block": 2,
+              "ordinal": 4,
+              "rva": 4735,
+              "opcode": "VMULSSrm_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4688,
+              "block": 2,
+              "ordinal": 5,
+              "rva": 4741,
+              "opcode": "VMOVAPSrr"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4688,
+              "block": 2,
+              "ordinal": 6,
+              "rva": 4745,
+              "opcode": "VFMADD231SSm_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4688,
+              "block": 2,
+              "ordinal": 7,
+              "rva": 4751,
+              "opcode": "VSUBSSrr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4688,
+              "block": 2,
+              "ordinal": 8,
+              "rva": 4755,
+              "opcode": "VFMADD213SSr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4688,
+              "block": 2,
+              "ordinal": 9,
+              "rva": 4760,
+              "opcode": "VMULSSrr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4688,
+              "block": 2,
+              "ordinal": 10,
+              "rva": 4764,
+              "opcode": "VADDSSrr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4688,
+              "block": 2,
+              "ordinal": 11,
+              "rva": 4768,
+              "opcode": "VDIVSSrr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4688,
+              "block": 2,
+              "ordinal": 12,
+              "rva": 4772,
+              "opcode": "VCVTTSS2SIrr_Int"
+            }
+          }
+        ]
+      },
+      "empty_update_set": {
+        "admitted": true,
+        "counts": [
+          2,
+          2,
+          2
+        ],
+        "instruction_visits": 17,
+        "rejected_at": null,
+        "ordered_checks": [
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4688,
+              "block": 2,
+              "ordinal": 0,
+              "rva": 4714,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 32,
+              "rva": 4288,
+              "opcode": "VADDSSrr_Int"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 30,
+              "rva": 4276,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 32,
+              "rva": 4288,
+              "opcode": "VADDSSrr_Int"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 30,
+              "rva": 4276,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 32,
+              "rva": 4288,
+              "opcode": "VADDSSrr_Int"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 30,
+              "rva": 4276,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4688,
+              "block": 2,
+              "ordinal": 4,
+              "rva": 4735,
+              "opcode": "VMULSSrm_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4688,
+              "block": 2,
+              "ordinal": 5,
+              "rva": 4741,
+              "opcode": "VMOVAPSrr"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4688,
+              "block": 2,
+              "ordinal": 6,
+              "rva": 4745,
+              "opcode": "VFMADD231SSm_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4688,
+              "block": 2,
+              "ordinal": 7,
+              "rva": 4751,
+              "opcode": "VSUBSSrr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4688,
+              "block": 2,
+              "ordinal": 8,
+              "rva": 4755,
+              "opcode": "VFMADD213SSr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4688,
+              "block": 2,
+              "ordinal": 9,
+              "rva": 4760,
+              "opcode": "VMULSSrr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4688,
+              "block": 2,
+              "ordinal": 10,
+              "rva": 4764,
+              "opcode": "VADDSSrr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4688,
+              "block": 2,
+              "ordinal": 11,
+              "rva": 4768,
+              "opcode": "VDIVSSrr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4688,
+              "block": 2,
+              "ordinal": 12,
+              "rva": 4772,
+              "opcode": "VCVTTSS2SIrr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4688,
+              "block": 2,
+              "ordinal": 14,
+              "rva": 4780,
+              "opcode": "ADD64ri8"
+            }
+          }
+        ]
+      }
+    },
+    "live_before_first_call": {
+      "pe_sha256": "b2914db31f2d9e2c8d417f313f8ddd414ad15015e6ee8fa7995b748a89ae1f8f",
+      "update": {
+        "function": 4704,
+        "block": 2,
+        "ordinal": 15,
+        "rva": 4799,
+        "opcode": "ADD64ri8"
+      },
+      "driver": {
+        "admitted": false,
+        "counts": [],
+        "instruction_visits": 2,
+        "rejected_at": {
+          "function": 4704,
+          "block": 2,
+          "ordinal": 1,
+          "rva": 4736,
+          "opcode": "MOV64rr"
+        },
+        "ordered_checks": [
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 0,
+              "rva": 4730,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 1,
+              "rva": 4736,
+              "opcode": "MOV64rr"
+            }
+          }
+        ]
+      },
+      "empty_update_set": {
+        "admitted": false,
+        "counts": [],
+        "instruction_visits": 2,
+        "rejected_at": {
+          "function": 4704,
+          "block": 2,
+          "ordinal": 1,
+          "rva": 4736,
+          "opcode": "MOV64rr"
+        },
+        "ordered_checks": [
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 0,
+              "rva": 4730,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 1,
+              "rva": 4736,
+              "opcode": "MOV64rr"
+            }
+          }
+        ]
+      }
+    },
+    "live_integer": {
+      "pe_sha256": "c4c1118a72f23f7b738412fb7d99ae16b6f12fadb8e0788cc9b08bcc5c847835",
+      "update": {
+        "function": 4704,
+        "block": 2,
+        "ordinal": 14,
+        "rva": 4796,
+        "opcode": "ADD64ri8"
+      },
+      "driver": {
+        "admitted": false,
+        "counts": [
+          2,
+          2,
+          2
+        ],
+        "instruction_visits": 13,
+        "rejected_at": {
+          "function": 4704,
+          "block": 2,
+          "ordinal": 12,
+          "rva": 4788,
+          "opcode": "VCVTTSS2SIrr_Int"
+        },
+        "ordered_checks": [
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 0,
+              "rva": 4730,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 32,
+              "rva": 4288,
+              "opcode": "VADDSSrr_Int"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 30,
+              "rva": 4276,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 32,
+              "rva": 4288,
+              "opcode": "VADDSSrr_Int"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 30,
+              "rva": 4276,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 32,
+              "rva": 4288,
+              "opcode": "VADDSSrr_Int"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 30,
+              "rva": 4276,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 4,
+              "rva": 4751,
+              "opcode": "VMULSSrm_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 5,
+              "rva": 4757,
+              "opcode": "VMOVAPSrr"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 6,
+              "rva": 4761,
+              "opcode": "VFMADD231SSm_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 7,
+              "rva": 4767,
+              "opcode": "VSUBSSrr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 8,
+              "rva": 4771,
+              "opcode": "VFMADD213SSr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 9,
+              "rva": 4776,
+              "opcode": "VMULSSrr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 10,
+              "rva": 4780,
+              "opcode": "VADDSSrr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 11,
+              "rva": 4784,
+              "opcode": "VDIVSSrr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 12,
+              "rva": 4788,
+              "opcode": "VCVTTSS2SIrr_Int"
+            }
+          }
+        ]
+      },
+      "empty_update_set": {
+        "admitted": false,
+        "counts": [
+          2,
+          2,
+          2
+        ],
+        "instruction_visits": 13,
+        "rejected_at": {
+          "function": 4704,
+          "block": 2,
+          "ordinal": 12,
+          "rva": 4788,
+          "opcode": "VCVTTSS2SIrr_Int"
+        },
+        "ordered_checks": [
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 0,
+              "rva": 4730,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 32,
+              "rva": 4288,
+              "opcode": "VADDSSrr_Int"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 30,
+              "rva": 4276,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 32,
+              "rva": 4288,
+              "opcode": "VADDSSrr_Int"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 30,
+              "rva": 4276,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 32,
+              "rva": 4288,
+              "opcode": "VADDSSrr_Int"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 30,
+              "rva": 4276,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 4,
+              "rva": 4751,
+              "opcode": "VMULSSrm_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 5,
+              "rva": 4757,
+              "opcode": "VMOVAPSrr"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 6,
+              "rva": 4761,
+              "opcode": "VFMADD231SSm_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 7,
+              "rva": 4767,
+              "opcode": "VSUBSSrr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 8,
+              "rva": 4771,
+              "opcode": "VFMADD213SSr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 9,
+              "rva": 4776,
+              "opcode": "VMULSSrr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 10,
+              "rva": 4780,
+              "opcode": "VADDSSrr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 11,
+              "rva": 4784,
+              "opcode": "VDIVSSrr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 12,
+              "rva": 4788,
+              "opcode": "VCVTTSS2SIrr_Int"
+            }
+          }
+        ]
+      }
+    },
+    "live_float": {
+      "pe_sha256": "5b9dbaa651258f569b0f22cf145e40720d63d38dc16ae6b3e6557cf134d4e41e",
+      "update": {
+        "function": 4704,
+        "block": 2,
+        "ordinal": 14,
+        "rva": 4796,
+        "opcode": "ADD64ri8"
+      },
+      "driver": {
+        "admitted": false,
+        "counts": [
+          2,
+          2,
+          2
+        ],
+        "instruction_visits": 12,
+        "rejected_at": {
+          "function": 4704,
+          "block": 2,
+          "ordinal": 11,
+          "rva": 4784,
+          "opcode": "VDIVSSrr_Int"
+        },
+        "ordered_checks": [
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 0,
+              "rva": 4730,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 32,
+              "rva": 4288,
+              "opcode": "VADDSSrr_Int"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 30,
+              "rva": 4276,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 32,
+              "rva": 4288,
+              "opcode": "VADDSSrr_Int"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 30,
+              "rva": 4276,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 32,
+              "rva": 4288,
+              "opcode": "VADDSSrr_Int"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 30,
+              "rva": 4276,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 4,
+              "rva": 4751,
+              "opcode": "VMULSSrm_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 5,
+              "rva": 4757,
+              "opcode": "VMOVAPSrr"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 6,
+              "rva": 4761,
+              "opcode": "VFMADD231SSm_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 7,
+              "rva": 4767,
+              "opcode": "VSUBSSrr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 8,
+              "rva": 4771,
+              "opcode": "VFMADD213SSr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 9,
+              "rva": 4776,
+              "opcode": "VMULSSrr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 10,
+              "rva": 4780,
+              "opcode": "VADDSSrr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 11,
+              "rva": 4784,
+              "opcode": "VDIVSSrr_Int"
+            }
+          }
+        ]
+      },
+      "empty_update_set": {
+        "admitted": false,
+        "counts": [
+          2,
+          2,
+          2
+        ],
+        "instruction_visits": 12,
+        "rejected_at": {
+          "function": 4704,
+          "block": 2,
+          "ordinal": 11,
+          "rva": 4784,
+          "opcode": "VDIVSSrr_Int"
+        },
+        "ordered_checks": [
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 0,
+              "rva": 4730,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 32,
+              "rva": 4288,
+              "opcode": "VADDSSrr_Int"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 30,
+              "rva": 4276,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 32,
+              "rva": 4288,
+              "opcode": "VADDSSrr_Int"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 30,
+              "rva": 4276,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 32,
+              "rva": 4288,
+              "opcode": "VADDSSrr_Int"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 30,
+              "rva": 4276,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 4,
+              "rva": 4751,
+              "opcode": "VMULSSrm_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 5,
+              "rva": 4757,
+              "opcode": "VMOVAPSrr"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 6,
+              "rva": 4761,
+              "opcode": "VFMADD231SSm_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 7,
+              "rva": 4767,
+              "opcode": "VSUBSSrr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 8,
+              "rva": 4771,
+              "opcode": "VFMADD213SSr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 9,
+              "rva": 4776,
+              "opcode": "VMULSSrr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 10,
+              "rva": 4780,
+              "opcode": "VADDSSrr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 11,
+              "rva": 4784,
+              "opcode": "VDIVSSrr_Int"
+            }
+          }
+        ]
+      }
+    },
+    "overwritten_integer": {
+      "pe_sha256": "84aa5d61b82018b4a8c9240bcb33e1c56e08ee1c5dd86f06000b90a0c4c8660d",
+      "update": {
+        "function": 4704,
+        "block": 2,
+        "ordinal": 14,
+        "rva": 4796,
+        "opcode": "ADD64ri8"
+      },
+      "driver": {
+        "admitted": true,
+        "counts": [
+          2,
+          2,
+          2
+        ],
+        "instruction_visits": 17,
+        "rejected_at": null,
+        "ordered_checks": [
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 0,
+              "rva": 4730,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 32,
+              "rva": 4288,
+              "opcode": "VADDSSrr_Int"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 30,
+              "rva": 4276,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 32,
+              "rva": 4288,
+              "opcode": "VADDSSrr_Int"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 30,
+              "rva": 4276,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 32,
+              "rva": 4288,
+              "opcode": "VADDSSrr_Int"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 30,
+              "rva": 4276,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 4,
+              "rva": 4751,
+              "opcode": "VMULSSrm_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 5,
+              "rva": 4757,
+              "opcode": "VMOVAPSrr"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 6,
+              "rva": 4761,
+              "opcode": "VFMADD231SSm_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 7,
+              "rva": 4767,
+              "opcode": "VSUBSSrr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 8,
+              "rva": 4771,
+              "opcode": "VFMADD213SSr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 9,
+              "rva": 4776,
+              "opcode": "VMULSSrr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 10,
+              "rva": 4780,
+              "opcode": "VADDSSrr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 11,
+              "rva": 4784,
+              "opcode": "VDIVSSrr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 12,
+              "rva": 4788,
+              "opcode": "VCVTTSS2SIrr_Int"
+            }
+          }
+        ]
+      },
+      "empty_update_set": {
+        "admitted": true,
+        "counts": [
+          2,
+          2,
+          2
+        ],
+        "instruction_visits": 17,
+        "rejected_at": null,
+        "ordered_checks": [
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 0,
+              "rva": 4730,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 32,
+              "rva": 4288,
+              "opcode": "VADDSSrr_Int"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 30,
+              "rva": 4276,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 32,
+              "rva": 4288,
+              "opcode": "VADDSSrr_Int"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 30,
+              "rva": 4276,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 32,
+              "rva": 4288,
+              "opcode": "VADDSSrr_Int"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 30,
+              "rva": 4276,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 4,
+              "rva": 4751,
+              "opcode": "VMULSSrm_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 5,
+              "rva": 4757,
+              "opcode": "VMOVAPSrr"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 6,
+              "rva": 4761,
+              "opcode": "VFMADD231SSm_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 7,
+              "rva": 4767,
+              "opcode": "VSUBSSrr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 8,
+              "rva": 4771,
+              "opcode": "VFMADD213SSr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 9,
+              "rva": 4776,
+              "opcode": "VMULSSrr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 10,
+              "rva": 4780,
+              "opcode": "VADDSSrr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 11,
+              "rva": 4784,
+              "opcode": "VDIVSSrr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 12,
+              "rva": 4788,
+              "opcode": "VCVTTSS2SIrr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 14,
+              "rva": 4796,
+              "opcode": "ADD64ri8"
+            }
+          }
+        ]
+      }
+    },
+    "live_counter": {
+      "pe_sha256": "20c68de366227c7370b89b0f8bf9f34de4f211cb804414f40b8988ae790c8982",
+      "update": {
+        "function": 4704,
+        "block": 2,
+        "ordinal": 14,
+        "rva": 4796,
+        "opcode": "ADD64ri8"
+      },
+      "driver": {
+        "admitted": true,
+        "counts": [
+          2,
+          2,
+          2
+        ],
+        "instruction_visits": 17,
+        "rejected_at": null,
+        "ordered_checks": [
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 0,
+              "rva": 4730,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 32,
+              "rva": 4288,
+              "opcode": "VADDSSrr_Int"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 30,
+              "rva": 4276,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 32,
+              "rva": 4288,
+              "opcode": "VADDSSrr_Int"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 30,
+              "rva": 4276,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 32,
+              "rva": 4288,
+              "opcode": "VADDSSrr_Int"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 30,
+              "rva": 4276,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 4,
+              "rva": 4751,
+              "opcode": "VMULSSrm_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 5,
+              "rva": 4757,
+              "opcode": "VMOVAPSrr"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 6,
+              "rva": 4761,
+              "opcode": "VFMADD231SSm_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 7,
+              "rva": 4767,
+              "opcode": "VSUBSSrr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 8,
+              "rva": 4771,
+              "opcode": "VFMADD213SSr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 9,
+              "rva": 4776,
+              "opcode": "VMULSSrr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 10,
+              "rva": 4780,
+              "opcode": "VADDSSrr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 11,
+              "rva": 4784,
+              "opcode": "VDIVSSrr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 12,
+              "rva": 4788,
+              "opcode": "VCVTTSS2SIrr_Int"
+            }
+          }
+        ]
+      },
+      "empty_update_set": {
+        "admitted": false,
+        "counts": [
+          2,
+          2,
+          2
+        ],
+        "instruction_visits": 15,
+        "rejected_at": {
+          "function": 4704,
+          "block": 2,
+          "ordinal": 14,
+          "rva": 4796,
+          "opcode": "ADD64ri8"
+        },
+        "ordered_checks": [
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 0,
+              "rva": 4730,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 32,
+              "rva": 4288,
+              "opcode": "VADDSSrr_Int"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 30,
+              "rva": 4276,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 32,
+              "rva": 4288,
+              "opcode": "VADDSSrr_Int"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 30,
+              "rva": 4276,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 32,
+              "rva": 4288,
+              "opcode": "VADDSSrr_Int"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 30,
+              "rva": 4276,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 4,
+              "rva": 4751,
+              "opcode": "VMULSSrm_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 5,
+              "rva": 4757,
+              "opcode": "VMOVAPSrr"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 6,
+              "rva": 4761,
+              "opcode": "VFMADD231SSm_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 7,
+              "rva": 4767,
+              "opcode": "VSUBSSrr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 8,
+              "rva": 4771,
+              "opcode": "VFMADD213SSr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 9,
+              "rva": 4776,
+              "opcode": "VMULSSrr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 10,
+              "rva": 4780,
+              "opcode": "VADDSSrr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 11,
+              "rva": 4784,
+              "opcode": "VDIVSSrr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 12,
+              "rva": 4788,
+              "opcode": "VCVTTSS2SIrr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 14,
+              "rva": 4796,
+              "opcode": "ADD64ri8"
+            }
+          }
+        ]
+      },
+      "outside_use": {
+        "producer": {
+          "function": 4704,
+          "block": 2,
+          "ordinal": 14,
+          "rva": 4796,
+          "opcode": "ADD64ri8"
+        },
+        "consumer": {
+          "function": 4704,
+          "block": 3,
+          "ordinal": 0,
+          "rva": 4805,
+          "opcode": "MOV64rr"
+        }
+      }
+    },
+    "live_counter_low32": {
+      "pe_sha256": "2b3934a497db699474a06bd96e5ee21973cd803b033cd2bf9cf180ee90aa7cdc",
+      "update": {
+        "function": 4704,
+        "block": 2,
+        "ordinal": 14,
+        "rva": 4796,
+        "opcode": "ADD64ri8"
+      },
+      "driver": {
+        "admitted": true,
+        "counts": [
+          2,
+          2,
+          2
+        ],
+        "instruction_visits": 17,
+        "rejected_at": null,
+        "ordered_checks": [
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 0,
+              "rva": 4730,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 32,
+              "rva": 4288,
+              "opcode": "VADDSSrr_Int"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 30,
+              "rva": 4276,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 32,
+              "rva": 4288,
+              "opcode": "VADDSSrr_Int"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 30,
+              "rva": 4276,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 32,
+              "rva": 4288,
+              "opcode": "VADDSSrr_Int"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 30,
+              "rva": 4276,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 4,
+              "rva": 4751,
+              "opcode": "VMULSSrm_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 5,
+              "rva": 4757,
+              "opcode": "VMOVAPSrr"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 6,
+              "rva": 4761,
+              "opcode": "VFMADD231SSm_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 7,
+              "rva": 4767,
+              "opcode": "VSUBSSrr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 8,
+              "rva": 4771,
+              "opcode": "VFMADD213SSr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 9,
+              "rva": 4776,
+              "opcode": "VMULSSrr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 10,
+              "rva": 4780,
+              "opcode": "VADDSSrr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 11,
+              "rva": 4784,
+              "opcode": "VDIVSSrr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 12,
+              "rva": 4788,
+              "opcode": "VCVTTSS2SIrr_Int"
+            }
+          }
+        ]
+      },
+      "empty_update_set": {
+        "admitted": false,
+        "counts": [
+          2,
+          2,
+          2
+        ],
+        "instruction_visits": 15,
+        "rejected_at": {
+          "function": 4704,
+          "block": 2,
+          "ordinal": 14,
+          "rva": 4796,
+          "opcode": "ADD64ri8"
+        },
+        "ordered_checks": [
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 0,
+              "rva": 4730,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 32,
+              "rva": 4288,
+              "opcode": "VADDSSrr_Int"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 30,
+              "rva": 4276,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 32,
+              "rva": 4288,
+              "opcode": "VADDSSrr_Int"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 30,
+              "rva": 4276,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 32,
+              "rva": 4288,
+              "opcode": "VADDSSrr_Int"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 30,
+              "rva": 4276,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 4,
+              "rva": 4751,
+              "opcode": "VMULSSrm_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 5,
+              "rva": 4757,
+              "opcode": "VMOVAPSrr"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 6,
+              "rva": 4761,
+              "opcode": "VFMADD231SSm_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 7,
+              "rva": 4767,
+              "opcode": "VSUBSSrr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 8,
+              "rva": 4771,
+              "opcode": "VFMADD213SSr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 9,
+              "rva": 4776,
+              "opcode": "VMULSSrr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 10,
+              "rva": 4780,
+              "opcode": "VADDSSrr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 11,
+              "rva": 4784,
+              "opcode": "VDIVSSrr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 12,
+              "rva": 4788,
+              "opcode": "VCVTTSS2SIrr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 14,
+              "rva": 4796,
+              "opcode": "ADD64ri8"
+            }
+          }
+        ]
+      },
+      "outside_use": {
+        "producer": {
+          "function": 4704,
+          "block": 2,
+          "ordinal": 14,
+          "rva": 4796,
+          "opcode": "ADD64ri8"
+        },
+        "consumer": {
+          "function": 4704,
+          "block": 3,
+          "ordinal": 0,
+          "rva": 4805,
+          "opcode": "MOV32rr"
+        }
+      }
+    },
+    "live_compare_flags": {
+      "pe_sha256": "e0c6a487124c71408585eacb6900ff7ca9718bf6a9edbb3258425686b0b5cce7",
+      "update": {
+        "function": 4704,
+        "block": 2,
+        "ordinal": 14,
+        "rva": 4796,
+        "opcode": "ADD64ri8"
+      },
+      "driver": {
+        "admitted": true,
+        "counts": [
+          2,
+          2,
+          2
+        ],
+        "instruction_visits": 17,
+        "rejected_at": null,
+        "ordered_checks": [
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 0,
+              "rva": 4730,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 32,
+              "rva": 4288,
+              "opcode": "VADDSSrr_Int"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 30,
+              "rva": 4276,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 32,
+              "rva": 4288,
+              "opcode": "VADDSSrr_Int"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 30,
+              "rva": 4276,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 32,
+              "rva": 4288,
+              "opcode": "VADDSSrr_Int"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 30,
+              "rva": 4276,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 4,
+              "rva": 4751,
+              "opcode": "VMULSSrm_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 5,
+              "rva": 4757,
+              "opcode": "VMOVAPSrr"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 6,
+              "rva": 4761,
+              "opcode": "VFMADD231SSm_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 7,
+              "rva": 4767,
+              "opcode": "VSUBSSrr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 8,
+              "rva": 4771,
+              "opcode": "VFMADD213SSr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 9,
+              "rva": 4776,
+              "opcode": "VMULSSrr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 10,
+              "rva": 4780,
+              "opcode": "VADDSSrr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 11,
+              "rva": 4784,
+              "opcode": "VDIVSSrr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 12,
+              "rva": 4788,
+              "opcode": "VCVTTSS2SIrr_Int"
+            }
+          }
+        ]
+      },
+      "empty_update_set": {
+        "admitted": true,
+        "counts": [
+          2,
+          2,
+          2
+        ],
+        "instruction_visits": 17,
+        "rejected_at": null,
+        "ordered_checks": [
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 0,
+              "rva": 4730,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 32,
+              "rva": 4288,
+              "opcode": "VADDSSrr_Int"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 30,
+              "rva": 4276,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 32,
+              "rva": 4288,
+              "opcode": "VADDSSrr_Int"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 30,
+              "rva": 4276,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 32,
+              "rva": 4288,
+              "opcode": "VADDSSrr_Int"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 30,
+              "rva": 4276,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 4,
+              "rva": 4751,
+              "opcode": "VMULSSrm_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 5,
+              "rva": 4757,
+              "opcode": "VMOVAPSrr"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 6,
+              "rva": 4761,
+              "opcode": "VFMADD231SSm_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 7,
+              "rva": 4767,
+              "opcode": "VSUBSSrr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 8,
+              "rva": 4771,
+              "opcode": "VFMADD213SSr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 9,
+              "rva": 4776,
+              "opcode": "VMULSSrr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 10,
+              "rva": 4780,
+              "opcode": "VADDSSrr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 11,
+              "rva": 4784,
+              "opcode": "VDIVSSrr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 12,
+              "rva": 4788,
+              "opcode": "VCVTTSS2SIrr_Int"
+            }
+          },
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 14,
+              "rva": 4796,
+              "opcode": "ADD64ri8"
+            }
+          }
+        ]
+      },
+      "outside_use": {
+        "producer": {
+          "function": 4704,
+          "block": 2,
+          "ordinal": 15,
+          "rva": 4800,
+          "opcode": "CMP64rr"
+        },
+        "consumer": {
+          "function": 4704,
+          "block": 3,
+          "ordinal": 0,
+          "rva": 4805,
+          "opcode": "SETCCr"
+        }
+      }
+    },
+    "live_call_result": {
+      "pe_sha256": "2d985aaa3950047bb8cb6126e6fade21e1c37245a1929a057387c595d62d7907",
+      "update": {
+        "function": 4704,
+        "block": 2,
+        "ordinal": 14,
+        "rva": 4796,
+        "opcode": "ADD64ri8"
+      },
+      "driver": {
+        "admitted": false,
+        "counts": [],
+        "instruction_visits": 2,
+        "rejected_at": {
+          "function": 4704,
+          "block": 2,
+          "ordinal": 1,
+          "rva": 4736,
+          "opcode": "CALL64pcrel32"
+        },
+        "ordered_checks": [
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 0,
+              "rva": 4730,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 32,
+              "rva": 4288,
+              "opcode": "VADDSSrr_Int"
+            }
+          }
+        ]
+      },
+      "empty_update_set": {
+        "admitted": false,
+        "counts": [],
+        "instruction_visits": 2,
+        "rejected_at": {
+          "function": 4704,
+          "block": 2,
+          "ordinal": 1,
+          "rva": 4736,
+          "opcode": "CALL64pcrel32"
+        },
+        "ordered_checks": [
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 0,
+              "rva": 4730,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 32,
+              "rva": 4288,
+              "opcode": "VADDSSrr_Int"
+            }
+          }
+        ]
+      }
+    },
+    "three_call_results": {
+      "pe_sha256": "384d845381e419c6c714d898d18fe52f040e18719e732c223bed043b27d71232",
+      "update": {
+        "function": 4704,
+        "block": 2,
+        "ordinal": 15,
+        "rva": 4799,
+        "opcode": "ADD64ri8"
+      },
+      "driver": {
+        "admitted": false,
+        "counts": [
+          3
+        ],
+        "instruction_visits": 2,
+        "rejected_at": {
+          "function": 4704,
+          "block": 2,
+          "ordinal": 1,
+          "rva": 4736,
+          "opcode": "CALL64pcrel32"
+        },
+        "ordered_checks": [
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 0,
+              "rva": 4730,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 31,
+              "rva": 4284,
+              "opcode": "MOV32ri"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 33,
+              "rva": 4293,
+              "opcode": "VADDSSrr_Int"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 30,
+              "rva": 4276,
+              "opcode": "VMOVSSrm"
+            }
+          }
+        ]
+      },
+      "empty_update_set": {
+        "admitted": false,
+        "counts": [
+          3
+        ],
+        "instruction_visits": 2,
+        "rejected_at": {
+          "function": 4704,
+          "block": 2,
+          "ordinal": 1,
+          "rva": 4736,
+          "opcode": "CALL64pcrel32"
+        },
+        "ordered_checks": [
+          {
+            "check": "loop_value",
+            "source": {
+              "function": 4704,
+              "block": 2,
+              "ordinal": 0,
+              "rva": 4730,
+              "opcode": "VMOVSSrm"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 31,
+              "rva": 4284,
+              "opcode": "MOV32ri"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 33,
+              "rva": 4293,
+              "opcode": "VADDSSrr_Int"
+            }
+          },
+          {
+            "check": "call_result",
+            "source": {
+              "function": 4096,
+              "block": 0,
+              "ordinal": 30,
+              "rva": 4276,
+              "opcode": "VMOVSSrm"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

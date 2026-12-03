@@ -14403,6 +14403,36 @@ lists the producer, consumer instruction addresses and call counts in
 each image. This comparison ends at the filter's decision.
 [Register-use graph](../reference/vector_lift_uses.py) · [Linked PE and native filter comparison](../tools/audit_intel_vector_result_consumers.py) · [Per-image decisions and instructions](../evidence/intel-1.0.10072.1125/vector-result-consumers.json)
 
+## Reconstruction 654 · Where the loop-output filter stops
+
+Intel visits the instructions in loop-member order. It checks each
+resolved call's outputs and each ordinary instruction with a primary
+register destination. It skips recognized counter updates. The
+reconstruction now predicts the order of these checks, the counts it
+will reach, its stopping instruction and its return value.
+
+Ten linked Windows x64 examples reached the output filter through the
+original driver's memory-base and counter-use checks. They had the same
+three calls in an indexed loop. Intel accepted five and rejected five.
+
+| Value read after the loop | Original filter behavior |
+| --- | --- |
+| A register written before the loop's first call | Stopped at the producing move before checking any call. |
+| Last integer converted from a float | Completed all three calls at two results each, then stopped at the conversion. |
+| Last floating-point quotient | Completed the same three counts, then stopped one instruction earlier at the divide. |
+| Integer overwritten before the outside read | Finished the loop and accepted it. |
+| Iteration counter, read as R12 or R12D | Accepted both. Repeating the check on the same graph with an empty update set rejected both at the ADD. |
+| Condition flags written by the final compare | Accepted. Intel's use walker found the SETcc outside the loop. The compare has no primary register destination, so the filter skipped it. |
+
+The audit compared twenty filter executions, including a second run
+on each graph with the update set empty. The reconstruction matched all
+228 visits to decoded instructions, all 243 consumer queries in order,
+all 44 numerical call counts and every stopping instruction. For these
+fixtures the audit located the zero-based, unit-step counter in the
+decoded graph and compared it to the update actually supplied by the
+driver. The general induction classifier is a separate stage.
+[Loop-output check](../reference/vector_loop_outputs.py) · [Native driver and controlled replays](../tools/audit_intel_vector_loop_output_trace.py) · [Ordered checks and outside reads](../evidence/intel-1.0.10072.1125/vector-loop-output-trace.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -14581,6 +14611,8 @@ each image. This comparison ends at the filter's decision.
    results across deferred joins for all four target-resolution paths.
    Checkpoint 653 derives shared callee-result consumers from the
    decoded functions and predicts the call-output filter on nine images.
+   Checkpoint 654 follows the combined call and ordinary-value checks
+   through the exact stopping instruction and verifies the counter exemption.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.

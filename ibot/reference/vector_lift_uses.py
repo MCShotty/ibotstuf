@@ -17,11 +17,13 @@ class RegisterUseGraph(NamedTuple):
     values: dict[CalleeValue, ValueUses[CalleeValue]]
     definitions: dict[int, dict[int, CalleeValue]]
 
-    def call_outputs(self, calls: Sequence[int], *, caller: int, loop_blocks: Collection[int]) -> CallOutputDecision:
+    def call_consumers(self, calls: Collection[int]):
         roots = {v for callee in calls for v in self.definitions[callee].values()}
-        uses = {v: {Consumer(user.function, user.source.block) for user in terminal_consumers(v, self.values)}
+        return {v: {Consumer(user.function, user.source.block) for user in terminal_consumers(v, self.values)}
                 for v in roots}
-        return check_call_outputs(calls, self.definitions, uses, caller=caller, loop_blocks=loop_blocks)
+
+    def call_outputs(self, calls: Sequence[int], *, caller: int, loop_blocks: Collection[int]) -> CallOutputDecision:
+        return check_call_outputs(calls, self.definitions, self.call_consumers(calls), caller=caller, loop_blocks=loop_blocks)
 
 
 def register_use_graph(functions: Mapping[int, FunctionState]) -> RegisterUseGraph:
