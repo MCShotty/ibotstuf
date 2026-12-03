@@ -12815,6 +12815,39 @@ descending execution count per byte. The identifier broke 19 ties between
 chains with equal priority and density.
 [Original pass replay](../tools/audit_intel_retained_block_placement.py) · [All 38 original orders and edge counts](../evidence/intel-1.0.10072.1125/retained-block-placement.json) · [Reconstructed block placement](../reference/decoded_block_layout.py)
 
+## Reconstruction 603 · When a retained loop reaches dependency analysis
+
+Intel’s false-dependency pass found 74 outer loops and visited 133 loops
+in total across the five reordered modules from checkpoint 602. The
+deepest nest had three levels. The reconstruction matched each loop’s
+ordered member blocks, children, backedge count, entries and exits.
+The highest backedge count in the measured profiles was 499. All five
+modules completed the pass with their instructions and layouts intact.
+
+To find where Intel starts looking for a rewrite, the replay multiplied
+every function, block and edge count by the same integer after placement.
+It kept the original instructions, edges and physical order. For each
+profile it ran the largest repetition count below the default 10,000
+backedges and the next whole repetition. The table follows the first
+loop to reach the threshold in each profile.
+
+| Solver input in eighths | Repetitions below / above threshold | Backedges below / above threshold | Intel’s decision on the higher count |
+| ---: | ---: | ---: | --- |
+| 0 | 72 / 73 | 9,936 / 10,074 | Scanned six instructions in the wrapper and entered graph construction |
+| 1 | 26 / 27 | 9,880 / 10,260 | Scanned ten instructions and rejected the wrapper’s call |
+| 4 | 21 / 22 | 9,828 / 10,296 | Scanned ten instructions and rejected the wrapper’s call |
+| 7 | 20 / 21 | 9,980 / 10,479 | Scanned ten instructions and rejected the wrapper’s call |
+| 8 | 344 / 345 | 9,976 / 10,005 | Scanned twelve instructions in the function at RVA `0x86b8e0` and entered graph construction |
+
+In all five lower controls Intel skipped the instruction scan. At the
+three middle settings the ordinary call at `0x86d523` resolved to the
+scoring function at `0x86b6f0`. Its tagged tail exit at `0x86b772`
+caused Intel to reject the callee, ending the loop scan before graph
+construction. Intel considered children before their parent and allowed
+a parent through the profile gate only when every direct child header
+had zero executions. The two admitted replays end at graph construction.
+[Original dispatcher and call checks](../tools/audit_intel_retained_dependency_loops.py) · [Five measured profiles and ten repetition controls](../evidence/intel-1.0.10072.1125/retained-dependency-loops.json) · [Reconstructed loop selection](../reference/decoded_dependency_loops.py)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -12963,8 +12996,11 @@ chains with equal priority and density.
    intervening misprediction and false-dependency workers. Checkpoint
    593 verifies HFSort and the writer's final fragment order. Checkpoint
    594 reproduces the final linked sections and executes all five layouts
-   with two option sets. Connect the initial module admission and cleanup
-   to these verified stages for a complete default-dispatch replay.
+   with two option sets. Checkpoints 595–603 connect region discovery,
+   measured profile counts, admission, cleanup, inlining, branch conversion,
+   block placement and dependency-loop selection for up to nine retained
+   functions. Follow those complete sets through cold splitting, function
+   placement and final emission.
    Checkpoint 579 discovers the switch extent and its case table directly
    from a sampled PE using the original exception-index behavior.
    Checkpoint 561 joins local and original

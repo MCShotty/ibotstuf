@@ -102,7 +102,7 @@ class RegionLayout(InlinedBlockLayout):
                     adjacent_before=adjacent_edge_count(fn, fn.layout), adjacent_after=adjacent_edge_count(fn, ordered.layout))
 
 
-def compare(image, encoder):
+def compare(image, encoder, *, after_placement=None):
     profiles_record = json.loads((EVIDENCE / 'wrapper-profile.json').read_bytes())
     inliner_record = json.loads((EVIDENCE / 'retained-module-inlining.json').read_bytes())
     assert profiles_record['sha256'] == inliner_record['sha256'] == REFERENCE_SHA256
@@ -131,6 +131,8 @@ def compare(image, encoder):
                 rows.append(dict(rva=a, maximum_count=decisions['maximum_block_count'],
                                  conditional_blocks=len(decisions['conditional_blocks']),
                                  **layout.place(owner, graphs[a], modeled.functions[a], describe)))
+            if after_placement is not None:
+                after_placement(eighths, layout, owners, modeled.functions, graphs, rows)
 
         subset = {a: source[a] for a in module}
         replay = inline_module(pipeline, subset, module, edge_order, False, after_inline=place)
