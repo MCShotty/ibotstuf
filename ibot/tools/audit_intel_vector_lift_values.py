@@ -33,7 +33,7 @@ class ValueProbe(VectorizerLiftMemoryProbe, VectorizerLiftBranchProbe):
         self.conditions = []
 
 
-def compare_graph(p, tables, edges, parents, make_rows, *, recover=False):
+def compare_graph(p, tables, edges, parents, make_rows, *, recover=False, finish=None):
     roots, descriptors = tables
     order = tuple(range(len(edges)))
     function, blocks, module, context, compiler = p.prepare_decoded_blocks(edges, parents, ((),) * len(edges))
@@ -144,6 +144,8 @@ def compare_graph(p, tables, edges, parents, make_rows, *, recover=False):
                       redirected_reads=sum(x != y for b in walk for i in first[b].reads
                                            for x, y in zip(first[b].reads[i], model[b].reads[i], strict=True)))
         result.update(counts=dict(counts), changed_outputs_per_sweep=passes)
+    if finish is not None:
+        result["function_outputs"] = finish(p, abstract, blocks, edges, model, ids)
     return result
 
 
@@ -166,42 +168,42 @@ def compiled_rows(p, graph, blocks):
     return rows
 
 
-def join_controls(p, tables, *, recover=False):
+def join_controls(vendor, tables, *, recover=False, finish=None):
     # Visit every predecessor before the join while varying the stored predecessor order.
     edges = ((2, 1), (2,), (), ())
-    def make_rows(_):
-        return ((), (p.row("MOV32rr", 10, "EAX", "ECX"), p.row("ADD64rr", 14, "R9", "R9", "RCX")),
-                (p.row("MOV64rr", 20, "RAX", "RDX"), p.row("SUB64rr", 24, "R9", "R9", "RDX")),
-                (p.row("ADC64rr", 30, "R11", "RAX", "R9"),))
-
     results = {}
     for name, incoming in (("both", (0, 1, 2)), ("repeated", (1, 1, 2)), ("reversed", (2, 1, 0)),
                            ("one_definition", (0, 1)), ("seed_last", (1, 0))):
+        p = ValueProbe(vendor)
+        rows = ((), (p.row("MOV32rr", 10, "EAX", "ECX"), p.row("ADD64rr", 14, "R9", "R9", "RCX")),
+                (p.row("MOV64rr", 20, "RAX", "RDX"), p.row("SUB64rr", 24, "R9", "R9", "RDX")),
+                (p.row("ADC64rr", 30, "R11", "RAX", "R9"),))
         graph = tuple((3,) * incoming.count(b) + targets for b, targets in enumerate(edges))
         parents = ((), (0,), (0, 1), incoming)
-        results[name] = compare_graph(p, tables, graph, parents, make_rows, recover=recover)
+        results[name] = compare_graph(p, tables, graph, parents, lambda _: rows, recover=recover, finish=finish)
     return results
 
 
-def audit(dll, directory, tool, *, recover=False):
+def audit(dll, directory, tool, *, recover=False, finish=None):
     data = dll.read_bytes()
     if digest(data) != REFERENCE_SHA256:
         raise ValueError("Unexpected Intel reference SHA-256")
     vendor = pefile.PE(data=data, fast_load=True)
     tables = llvm_lift_tables(tool)
-    p, decoder = ValueProbe(vendor), NativeX86Decoder(vendor)
+    decoder = NativeX86Decoder(vendor)
     cs = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
     cs.detail = True
-    controls = join_controls(p, tables, recover=recover)
+    controls = join_controls(vendor, tables, recover=recover, finish=finish)
     variants, totals = {}, Counter()
     for label, loads, auto in (("scalar", 16, False), ("scalar_15", 15, False), ("auto", 16, True)):
         work = directory / label
         work.mkdir()
         raw, image, rvas, sizes = compile_image(work, loads, False, auto)
         for name in (("twice",) if label == "scalar_15" else ("twice", "saxpy")):
+            p = ValueProbe(vendor)
             graph = decode_graph(tool, decoder, cs, image, rvas[name], sizes[name])
             result = compare_graph(p, tables, graph.successors, graph.predecessors, lambda blocks: compiled_rows(p, graph, blocks),
-                                   recover=recover)
+                                   recover=recover, finish=finish)
             totals.update(result["counts"])
             variants[label + "_" + name] = dict(source_pe_sha256=digest(raw), function_rva=rvas[name],
                                                   source_sha256=digest(image.get_data(rvas[name], sizes[name])), **result)

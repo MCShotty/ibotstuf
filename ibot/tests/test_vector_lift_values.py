@@ -1,5 +1,6 @@
 import unittest
 
+from ibot.reference.vector_exit_values import ExitPhi, exported_registers, function_exit_values
 from ibot.reference.vector_lift_operands import LiftedOperands
 from ibot.reference.vector_lift_values import Value, initial_value_graph, recover_value_graph
 
@@ -39,3 +40,11 @@ class VectorLiftValueTest(unittest.TestCase):
         final, sweeps = recover_value_graph(first, parents, {0}, bodies)
         self.assertEqual(final[4].reads[0], (Value("entry", -1, 1), Value("instruction", 3, 0)))
         self.assertEqual(sweeps, ((),))
+
+    def test_exit_merge_with_one_definition_exports_only_eligible_registers(self):
+        entry = tuple(Value("entry", -1, r) for r in range(3))
+        definition = Value("instruction", 1, 0)
+        states = {0: entry, 1: (entry[0], definition, definition), 2: entry}
+        outputs = function_exit_values((0, 2, 1), {0: (1, 2), 1: (), 2: ()}, states)
+        self.assertEqual(outputs[1], ExitPhi(1, ((2, entry[1]), (1, definition))))
+        self.assertEqual(exported_registers(outputs, entry, {0, 1}), (1,))

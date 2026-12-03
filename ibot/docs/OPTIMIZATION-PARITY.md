@@ -14281,6 +14281,39 @@ ordinary physical-register instructions. Call snapshots and exported
 values still have separate producers.
 [Register recovery](../reference/vector_lift_values.py) · [Native sweep and use-list comparison](../tools/audit_intel_vector_recovered_values.py) · [Per-function and control results](../evidence/intel-1.0.10072.1125/vector-recovered-values.json)
 
+## Reconstruction 650 · Recovering the exported register values of complete functions
+
+The independent register graph now feeds the function-exit summary.
+The reconstruction takes values from every exit in visitation order.
+Identical incoming values pass through unchanged. Different values
+create an output merge, including the case where one exit still holds
+the entry value. Intel exports a changed RAX, RCX, RDX, ZMM0 or ZMM1.
+The comparison checks the identity of every output, the ordered inputs
+and type of every exit merge, and the complete export mask at return
+from the original lifting routine.
+
+| Compiled function | Exported registers | Exit merges |
+| --- | --- | --- |
+| Float helper with 15 or 16 loads | ZMM0, ZMM1 | 0 |
+| Scalar SAXPY | RAX, ZMM0 | 0 |
+| AVX2 SAXPY | RAX, RCX, ZMM0, ZMM1 | 21 |
+
+The scalar and AVX2 functions implement the same C function with a
+`void` return type. The extra outputs come from changes to physical
+registers that Intel includes in its return mask. Across five compiled
+comparisons in three PE images the model matched all 1,940 output
+entries, 21 merges, 42 merge inputs and 12 exported-register entries.
+Four further controls exercised two independent exit definitions, an
+entry value paired with one definition, a definition shared by both
+exits, and a function with no exit. In the last case the summary copied
+the last visited block's register values.
+
+These results connect decoded x86 to the complete exit summary for the
+call-free functions listed above. Applying those summaries across calls
+and tracking caller snapshots remain open in the independent register
+graph.
+[Exit values and export mask](../reference/vector_exit_values.py) · [Full native return comparison](../tools/audit_intel_vector_function_outputs.py) · [Per-register witnesses](../evidence/intel-1.0.10072.1125/vector-function-outputs.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -14451,6 +14484,8 @@ values still have separate producers.
    for complete scalar and AVX2 numerical functions.
    Checkpoint 649 recovers deferred register producers and checks
    each propagation pass and both directions of the affected use links.
+   Checkpoint 650 carries those producers through the complete function
+   exit summary, including every outgoing register and export flag.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.
