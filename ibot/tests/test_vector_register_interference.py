@@ -1,7 +1,7 @@
 import unittest
 
 from ibot.reference.vector_register_coloring import RegisterConstraints
-from ibot.reference.vector_register_interference import initial_register_constraints, small_register_order
+from ibot.reference.vector_register_interference import initial_register_constraints, register_allocation_order
 
 
 class RegisterInterferenceTest(unittest.TestCase):
@@ -21,12 +21,14 @@ class RegisterInterferenceTest(unittest.TestCase):
         def constraint(degree):
             return RegisterConstraints(frozenset(range(15)), frozenset(), frozenset(range(4000, 4000 + degree)))
         graph = {v: constraint(d) for v, d in ((400, 0), (404, 1), (408, 3), (412, 0), (405, 0))}
-        self.assertEqual(small_register_order(live, graph), ((412, 408, 404, 400), (405,)))
+        self.assertEqual(register_allocation_order(live, graph), ((412, 408, 404, 400), (405,)))
 
-    def test_native_size_boundary_counts_each_group_separately(self):
+    def test_sort_cutoffs_apply_to_each_register_class(self):
         c = RegisterConstraints(frozenset(), frozenset(), frozenset())
-        ids = [400 + i * 4 for i in range(33)]
-        live = {v: [] for v in ids + [401]}
-        self.assertEqual(small_register_order(live, dict.fromkeys(ids[:-1] + [401], c)), (tuple(ids[:-1]), (401,)))
-        with self.assertRaisesRegex(ValueError, "32 virtuals"):
-            small_register_order(live, dict.fromkeys(ids, c))
+        for a, b in ((0, 1), (32, 33), (41, 42), (65, 32)):
+            integers = [400 + 4 * i for i in range(a)]
+            vectors = [401 + 4 * i for i in range(b)]
+            live = {v: [(2 * i, 2 * i + 1) for i in range(v % 3 + 1)] for v in integers + vectors}
+            graph = dict.fromkeys(reversed(live), c)
+            expected = tuple(tuple(sorted(group, key=lambda v: (-len(live[v]), v))) for group in (integers, vectors))
+            self.assertEqual(register_allocation_order(live, graph), expected)

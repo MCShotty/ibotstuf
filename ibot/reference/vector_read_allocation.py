@@ -12,7 +12,7 @@ from .vector_lift_values import (
 )
 from .vector_read_loop import ReadLoopAllocation, VirtualReadLoop
 from .vector_register_coloring import RegisterChoice, allocate_register_groups
-from .vector_register_interference import initial_register_constraints, small_register_order
+from .vector_register_interference import initial_register_constraints, register_allocation_order
 from .vector_register_intervals import register_intervals
 from .vector_register_regions import number_register_blocks, preservation_regions, register_block_visits
 from .vector_register_saves import (
@@ -187,7 +187,7 @@ def allocate_float_read(plan: VirtualReadLoop, target: ReadRegisterTarget, calle
     touched = ordinary_region_registers(region_rows, regions)
     initial = initial_register_constraints(intervals, target.integer_aliases)
     refined, preserved = refine_region_conflicts(intervals, regions, touched, initial, frozenset().union(*target.candidates))
-    picked = allocate_register_groups(small_register_order(intervals, refined), target.candidates, refined)
+    picked = allocate_register_groups(register_allocation_order(intervals, refined), target.candidates, refined)
     if picked.spills:
         raise ValueError("This read-loop assignment requires a spill")
     choices = picked.choices

@@ -1,7 +1,8 @@
-"""Build vectorizer interference from live intervals and order small register groups."""
+"""Build vectorizer interference from live intervals and order virtual register groups."""
 
 from collections.abc import Collection, Mapping, Sequence
 
+from .msvc_sort import msvc_sort
 from .vector_register_coloring import RegisterConstraints
 
 
@@ -43,9 +44,9 @@ def initial_register_constraints(live: LiveRanges, integer_physical: Collection[
     return result
 
 
-def small_register_order(live: LiveRanges, constraints: Mapping[int, RegisterConstraints],
-                         class_capacity: int = 16) -> tuple[tuple[int, ...], tuple[int, ...]]:
-    """Order up to 32 virtuals per class using Intel's small-group insertion path."""
+def register_allocation_order(live: LiveRanges, constraints: Mapping[int, RegisterConstraints],
+                              class_capacity: int = 16) -> tuple[tuple[int, ...], tuple[int, ...]]:
+    """Order integer and SIMD virtuals independently using live intervals and register pressure."""
     # The original uses a 64-bit unsigned subtraction for remaining capacity.
     facts = {v: (len(live[v]), len(c.neighbors), len(c.first_exclusions),
                  (class_capacity - len(c.first_exclusions)) & 0xFFFF_FFFF_FFFF_FFFF) for v, c in constraints.items()}
@@ -67,18 +68,11 @@ def small_register_order(live: LiveRanges, constraints: Mapping[int, RegisterCon
                 return free_a < free_b
         return a < b
 
-    def order(group):
-        if len(group) > 32:
-            raise ValueError("The native insertion path handles at most 32 virtuals per class")
-        ordered = []
-        for v in sorted(group):
-            if ordered and precedes(v, ordered[0]):
-                ordered.insert(0, v)
-                continue
-            pos = len(ordered)
-            while pos > 1 and precedes(v, ordered[pos - 1]):
-                pos -= 1
-            ordered.insert(pos, v)
-        return tuple(ordered)
+    integers = sorted(v for v in constraints if v & 3 == 0)
+    vectors = sorted(v for v in constraints if v & 3)
+    msvc_sort(integers, precedes)
+    msvc_sort(vectors, precedes)
+    return tuple(integers), tuple(vectors)
 
-    return order([v for v in constraints if v & 3 == 0]), order([v for v in constraints if v & 3])
+
+small_register_order = register_allocation_order

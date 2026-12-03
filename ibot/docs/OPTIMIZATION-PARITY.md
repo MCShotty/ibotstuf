@@ -14788,6 +14788,33 @@ complete eight-lane result. The displaced reads used an extra input
 element whose value was included in the independent calculation.
 [Float-loop lowering](../reference/vector_read_loop.py) · [Register allocation](../reference/vector_read_allocation.py) · [Original compiler and hardware comparison](../tools/audit_intel_vector_float_memory.py) · [Per-caller operations, saves and results](../evidence/intel-1.0.10072.1125/vector-float-memory.json)
 
+## Reconstruction 666 · Register ordering beyond 32 virtual values
+
+Intel starts each register class in ascending virtual-register order.
+Through 32 entries it uses insertion sort. At 33 entries it partitions
+around the median of the first, middle and last values. Starting at 42
+it samples nine values to choose the pivot. Each partition reduces the
+remaining budget to half plus a quarter, with both terms rounded down.
+Exhausting that budget on a range larger than 32 selects heapsort.
+The reconstruction now uses the same sorting implementation for register
+allocation and function layout. Its previous register-specific cutoff
+rejected classes larger than 32.
+
+The ordering matters when register pressure is high. For two values with
+the same number of live intervals, both tight on available registers, one
+can have more interfering neighbors and fewer physical exclusions. The
+comparator can then give neither value priority over the other. The pivot
+and partition rules determine their positions in the final order.
+
+We replayed the original sorter on 34 integer and SIMD groups whose
+priority inputs came from intersecting live intervals. All 1,688 output
+positions matched, including 1,646 that moved from their initial positions.
+The inputs contained 5,189 pairs with competing priorities. Intel executed
+37 partitions, 24 with nine-value pivot sampling. Two separate 65-value
+controls started with a zero budget and reached the heap path. A fresh
+replay of the earlier HFSort layout audit also reproduced its saved result.
+[Register priority](../reference/vector_register_interference.py) · [Shared sort](../reference/msvc_sort.py) · [Original DLL comparison](../tools/audit_intel_vector_register_order.py) · [Per-group orders and observed sort paths](../evidence/intel-1.0.10072.1125/vector-register-order.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -14996,6 +15023,8 @@ element whose value was included in the independent calculation.
    independently rounded lane results on hardware.
    Checkpoint 665 follows indexed and fixed-address arithmetic operands
    through widening, SIMD assignment, stack preservation and execution.
+   Checkpoint 666 extends register ordering beyond 32 virtuals per class
+   and compares the partition and heap paths in the original DLL.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.

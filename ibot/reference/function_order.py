@@ -3,15 +3,15 @@
 from collections.abc import Callable, Collection, Iterable, Mapping, Sequence
 from dataclasses import dataclass
 import math
-from typing import NamedTuple, TypeVar
+from typing import NamedTuple
 
 from .control_flow import UNKNOWN_COUNT
+from .msvc_sort import msvc_sort
 
 
 MIN_CALL_PROBABILITY = 0.1
 MAX_CLUSTER_SIZE = 1 << 20
 MAX_DENSITY_DEGRADATION = 8.0
-_T = TypeVar("_T")
 
 
 class FunctionNode(NamedTuple):
@@ -103,126 +103,6 @@ def use_saved_function_calls(quality: float, has_saved_calls: bool, enabled: boo
     return enabled and has_saved_calls and quality != 1.0
 
 
-def _median_partition(rows: list[_T], first: int, last: int, before: Callable[[_T, _T], bool]) -> tuple[int, int]:
-    def median(a: int, b: int, c: int) -> None:
-        if before(rows[b], rows[a]):
-            rows[a], rows[b] = rows[b], rows[a]
-        if before(rows[c], rows[b]):
-            rows[b], rows[c] = rows[c], rows[b]
-            if before(rows[b], rows[a]):
-                rows[a], rows[b] = rows[b], rows[a]
-
-    middle = (first + last) // 2
-    if last - first > 41:
-        step = (last - first) // 8
-        median(first, first + step, first + 2 * step)
-        median(middle - step, middle, middle + step)
-        median(last - 1 - 2 * step, last - 1 - step, last - 1)
-        median(first + step, middle, last - 1 - step)
-    else:
-        median(first, middle, last - 1)
-
-    equal_first, equal_last = middle, middle + 1
-    while equal_first > first:
-        left, pivot = rows[equal_first - 1], rows[equal_first]
-        if before(left, pivot) or before(pivot, left):
-            break
-        equal_first -= 1
-    while equal_last < last:
-        right, pivot = rows[equal_last], rows[equal_first]
-        if before(right, pivot) or before(pivot, right):
-            break
-        equal_last += 1
-
-    low, high = equal_first, equal_last
-    while low > first or high < last:
-        while high < last:
-            right, pivot = rows[high], rows[equal_first]
-            if not before(pivot, right):
-                if before(right, pivot):
-                    break
-                rows[equal_last], rows[high] = rows[high], rows[equal_last]
-                equal_last += 1
-            high += 1
-        while low > first:
-            left, pivot = rows[low - 1], rows[equal_first]
-            if not before(left, pivot):
-                if before(pivot, left):
-                    break
-                equal_first -= 1
-                rows[equal_first], rows[low - 1] = rows[low - 1], rows[equal_first]
-            low -= 1
-        if low == first and high == last:
-            break
-        if low == first:
-            if equal_last != high:
-                rows[equal_first], rows[equal_last] = rows[equal_last], rows[equal_first]
-            equal_last += 1
-            rows[equal_first], rows[high] = rows[high], rows[equal_first]
-            equal_first += 1
-            high += 1
-        elif high == last:
-            low -= 1
-            equal_first -= 1
-            rows[low], rows[equal_first] = rows[equal_first], rows[low]
-            equal_last -= 1
-            rows[equal_first], rows[equal_last] = rows[equal_last], rows[equal_first]
-        else:
-            low -= 1
-            rows[low], rows[high] = rows[high], rows[low]
-            high += 1
-    return equal_first, equal_last
-
-
-def _heap_sort(rows: list[_T], first: int, last: int, before: Callable[[_T, _T], bool]) -> None:
-    def place(start: int, length: int, value: _T) -> None:
-        hole = start
-        while hole * 2 + 1 < length:
-            child = hole * 2 + 1
-            if child + 1 < length and not before(rows[first + child + 1], rows[first + child]):
-                child += 1
-            rows[first + hole] = rows[first + child]
-            hole = child
-        while hole > start:
-            parent = (hole - 1) // 2
-            if not before(rows[first + parent], value):
-                break
-            rows[first + hole] = rows[first + parent]
-            hole = parent
-        rows[first + hole] = value
-
-    count = last - first
-    for node in range(count // 2 - 1, -1, -1):
-        place(node, count, rows[first + node])
-    for tail in range(last - 1, first, -1):
-        value, rows[tail] = rows[tail], rows[first]
-        place(0, tail - first, value)
-
-
-def _sort_hfsort_rows(rows: list[_T], before: Callable[[_T, _T], bool]) -> None:
-    """Use the native sort's partitioning and its stable small-range path."""
-    pending = [(0, len(rows), len(rows))]
-    while pending:
-        first, last, budget = pending.pop()
-        if last - first <= 32:
-            for index in range(first + 1, last):
-                value = rows[index]
-                target = index
-                if before(value, rows[first]):
-                    target = first
-                else:
-                    while target > first and before(value, rows[target - 1]):
-                        target -= 1
-                rows[target + 1:index + 1] = rows[target:index]
-                rows[target] = value
-        elif budget == 0:
-            _heap_sort(rows, first, last, before)
-        else:
-            lower, upper = _median_partition(rows, first, last, before)
-            budget = (budget >> 1) + (budget >> 2)
-            pending.extend(((first, lower, budget), (upper, last, budget)))
-
-
 class FunctionCluster(NamedTuple):
     functions: tuple[int, ...]
     samples: int
@@ -291,7 +171,7 @@ def random_function_clusters(graph: CallGraph, seed: int) -> RandomFunctionLayou
     """Group sampled functions using the native size limit and CRT random draws."""
     clusters = [_FunctionCluster([index], node.samples, node.size, False)
                 for index, node in enumerate(graph.nodes) if node.samples]
-    _sort_hfsort_rows(clusters, lambda first, second: first.size < second.size)
+    msvc_sort(clusters, lambda first, second: first.size < second.size)
     initial_order = tuple(cluster.functions[0] for cluster in clusters)
     state, first = seed & 0xFFFFFFFF, 0
     selections = []
@@ -374,7 +254,7 @@ def pettis_hansen_layout(graph: CallGraph, traversal_orders: Iterable[Sequence[t
     if pending:
         raise ValueError("native hash traversals stopped before the candidate table emptied")
     remaining = list(clusters.values())
-    _sort_hfsort_rows(remaining, lambda left, right: left.density > right.density)
+    msvc_sort(remaining, lambda left, right: left.density > right.density)
     output = tuple(FunctionCluster(tuple(row.functions), row.samples, row.size, row.density, row.frozen) for row in remaining)
     return PettisHansenLayout(tuple(candidates), tuple(selections), output)
 
@@ -389,7 +269,7 @@ def hfsort_layout(graph: CallGraph) -> HFSortLayout:
         a, b = graph.nodes[left], graph.nodes[right]
         return (a.samples * b.size & UNKNOWN_COUNT) > (b.samples * a.size & UNKNOWN_COUNT)
 
-    _sort_hfsort_rows(order, denser)
+    msvc_sort(order, denser)
     probabilities = {(arc.caller, arc.callee): arc.probability for arc in graph.arcs}
     merges = []
     for callee in order:
@@ -415,7 +295,7 @@ def hfsort_layout(graph: CallGraph) -> HFSortLayout:
         pred.size = size
 
     remaining = [cluster for index in order if (cluster := clusters[index]) is not None and cluster.functions[0] == index]
-    _sort_hfsort_rows(remaining, lambda left, right: left.density > right.density)
+    msvc_sort(remaining, lambda left, right: left.density > right.density)
     return HFSortLayout(tuple(order), tuple(merges), tuple(
         FunctionCluster(tuple(cluster.functions), cluster.samples, cluster.size, cluster.density, cluster.frozen)
         for cluster in remaining
