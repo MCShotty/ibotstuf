@@ -13444,6 +13444,31 @@ the loaded-module lookup and file mapping, and selects the solver’s
 section span.
 [Single-module profile writer](../reference/branch_profile_writer.py) · [Agent, client and importer replay](../tools/audit_intel_retained_profile_exchange.py) · [Message hashes and identity results](../evidence/intel-1.0.10072.1125/retained-profile-exchange.json)
 
+## Reconstruction 623 · Which PE sections contribute branch samples
+
+Intel’s profile loader selects sections marked as code and executable
+with the writable bit clear. The readable bit has no effect. Of the
+14 sections in the pinned DLL, it selected `.text`, `data` and
+`text`, in PE header order. It used each section’s virtual size.
+For `data` that was 240 bytes, even though the file reserves 512.
+The loader admitted a sample at byte 239 and excluded one at byte 240
+when the other endpoint was outside the selected sections.
+
+The outer loop scans the profile once per selected section, accumulating
+into the same output object. A branch whose endpoints lie in two
+different selected sections therefore contributes **twice**. In the
+controlled profile, 11 executions and three misses became 22 and six
+in both branch maps. The reader also appended the matching interval
+twice. A branch with both endpoints in the same selected section
+contributed once.
+
+The native header reader and section loop agreed with the reconstruction
+at two load addresses. Sixteen flag combinations and seven pairs of
+endpoints isolate the selection and counting rules. The cross-section
+counts are controlled inputs. The section flags and sizes come from
+Intel’s DLL.
+[Portable multi-section profile reader](../reference/profile_records.py) · [Original PE loader and outer loop](../tools/audit_intel_profile_section_selection.py) · [Section flags, boundaries and counts](../evidence/intel-1.0.10072.1125/profile-section-selection.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -13501,6 +13526,8 @@ section span.
    that Intel’s binary profile reader supplies those same retained graphs.
    Checkpoint 622 follows those records through the packaged trace agent,
    the translator client and its on-disk image identity check.
+   Checkpoint 623 recovers section selection and the repeated counting
+   of records that span two eligible sections.
 2. **Trace automatic vectorizer admission.** Checkpoints 497–498 trace
    the generated counter from module construction to the nested count
    decision. Checkpoint 506 follows both nested outcomes through final

@@ -30,16 +30,31 @@ def profile_vectors(data, root):
 
 def attach_section(branches, ranges, module_bases, module, start, length):
     """Build outgoing, incoming, and range profiles in native encounter order."""
-    end = start + length
+    return attach_sections(branches, ranges, module_bases, module, ((start, length),))
+
+
+def profile_sections(image, loaded):
+    """Return the loaded start and virtual size of each section selected by the profile loader."""
+    return tuple((loaded + section.VirtualAddress, section.Misc_VirtualSize) for section in image.sections
+                 if (section.Characteristics & 0xa0000020) == 0x20000020)
+
+
+def attach_sections(branches, ranges, module_bases, module, sections):
+    """Accumulate the profile in PE section order. Each matching section contributes the row once."""
+    sections = tuple(sections)
 
     def admitted(rows):
-        for source_module, target_module, source_rva, target_rva, *counts in rows:
-            if module not in (source_module, target_module) or max(source_module, target_module) >= len(module_bases):
-                continue
-            source = (module_bases[source_module] + source_rva) & U64_MAX
-            target = (module_bases[target_module] + target_rva) & U64_MAX
-            if start <= source < end or start <= target < end:
-                yield source, target, *counts
+        if len(sections) > 1:
+            rows = tuple(rows)
+        for start, length in sections:
+            end = start + length
+            for source_module, target_module, source_rva, target_rva, *counts in rows:
+                if module not in (source_module, target_module) or max(source_module, target_module) >= len(module_bases):
+                    continue
+                source = (module_bases[source_module] + source_rva) & U64_MAX
+                target = (module_bases[target_module] + target_rva) & U64_MAX
+                if start <= source < end or start <= target < end:
+                    yield source, target, *counts
 
     outgoing, incoming = defaultdict(dict), defaultdict(dict)
     for source, target, count, miss in admitted(branches):
