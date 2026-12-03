@@ -145,7 +145,7 @@ def pressure_source(base, live):
     return text if base == "rsi" else f"#define rsi {base}\n" + text
 
 
-def audit(dll, work, tool):
+def audit(dll, work, tool, *, probe_class=RegisterColoringProbe):
     data = dll.read_bytes()
     if digest(data) != REFERENCE_SHA256:
         raise ValueError("Unexpected Intel reference SHA-256")
@@ -161,7 +161,7 @@ def audit(dll, work, tool):
         source.write_text(pressure_source(base, LIVE[:pressure]))
         raw, image, rvas, sizes = link(directory, source=source, modes=MODES)
         caller, helper = (decode_graph(tool, decoder, cs, image, rvas[name], sizes[name]) for name in ("count_reads", "twice"))
-        probe = RegisterColoringProbe(vendor)
+        probe = probe_class(vendor)
         initialize_terminal_trap(probe, vendor)
         probe.run_linked(caller, helper, rvas, "count_reads", until=RETURN_TO_LOWERING)
         case = probe.verify()

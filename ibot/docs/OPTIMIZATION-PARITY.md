@@ -13971,6 +13971,38 @@ register choices succeeded on the first pass. Checkpoint 639 separately
 measures second-pass choices through the allocator's return.
 [Corrected emitter](../reference/vector_read_loop.py) · [Allocation, emission and execution comparison](../tools/audit_intel_allocated_read_callers.py) · [PEs, register roles and emitted hashes](../evidence/intel-1.0.10072.1125/allocated-read-callers.json)
 
+## Reconstruction 641 · Live intervals, interference and allocation order
+
+The reconstruction now starts with Intel's live intervals. Two values
+interfere when their intervals overlap, including when the end of one
+equals the start of the other. For an integer virtual register, overlap
+with a physical integer register creates an exclusion. Overlap with
+another integer virtual creates a neighbor. The noninteger group uses the
+other physical class. After the initial scan Intel copies the exclusion
+set for the second allocation pass. A later step can remove entries
+from that copy.
+
+The allocator also prioritizes virtuals before choosing physical
+registers. The small-group path handles up to 32 virtuals per class.
+It first compares the number of live intervals. On ties it compares the
+remaining capacity with the number of interfering neighbors. The pinned
+x86 build uses a capacity of 16 for that comparison and lists 15
+allocatable integer registers. This distinction explains why increasing
+pressure from 14 to 15 changes the relative order of virtuals 400 and
+404 even though each still has a single live interval.
+
+Across the 17 linked PEs, the native input contained 3,701 intervals.
+The reconstruction matched all 238 directed virtual interference edges,
+885 initial physical exclusions and the complete processing order of all
+102 virtuals. It obtained the candidate classes from the DLL's register
+tables. Supplying the refined second exclusion set then reproduced all
+102 assignments, including the nine second-pass choices. The refinement
+step removed 510 exclusions across the 17 programs. The receipts record
+those differences and all source intervals. The linked callers exercised
+six integer virtuals apiece. Ordering above 32 values and vector-class
+assignments on linked callers require separate comparisons.
+[Portable interval and order rules](../reference/vector_register_interference.py) · [Original stages and comparison](../tools/audit_intel_vector_register_interference.py) · [Intervals, graphs and orders](../evidence/intel-1.0.10072.1125/vector-register-interference.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -14123,6 +14155,8 @@ measures second-pass choices through the allocator's return.
    searches using the original interference graph and processing order.
    Checkpoint 640 uses those choices in the complete caller and verifies
    the distinct remainder and resume registers on hardware.
+   Checkpoint 641 reconstructs the initial interference graph from live
+   intervals and reproduces the original small-group allocation order.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.
