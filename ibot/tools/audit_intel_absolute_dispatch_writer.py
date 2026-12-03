@@ -293,6 +293,9 @@ class RelocationVisits:
         fits = -(1 << 31) <= value < (1 << 31)
         assert self.kinds == ([3, 4, 0] if fits else [3, 4])
         assert self.signed_writes == ([value & 0xFFFFFFFF] if fits else [])
+        return self.take()
+
+    def take(self):
         record = dict(visited=self.kinds.copy(), dispatch_writes=self.signed_writes.copy())
         self.kinds.clear()
         self.signed_writes.clear()

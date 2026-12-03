@@ -290,9 +290,12 @@ def verify_decision(probe, before, after, counts, by_target, by_memory):
     return targets, slots, new[fallback].count
 
 
-def encode_switch(probe, encoder, function, slots):
+def encode_switch(probe, encoder, function, slots, *, code_va=None, table_va=None):
     switch = probe.switch
-    code_va, table_va = switch.base + switch.entry, switch.base + switch.table
+    if code_va is None:
+        code_va = switch.base + switch.entry
+    if table_va is None:
+        table_va = switch.base + switch.table
     relative, = probe.get(probe.table + 0x80, "B")
     assert relative in (0, 1)
     blocks = {b.label: b for b in function.blocks}

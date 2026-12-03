@@ -109,6 +109,22 @@ def stage_jump_tables(code: bytes, tables: Iterable[RelativeJumpTable | Absolute
     return StagedJumpTables(bytes(data), tuple(offsets.items()), (*code_rows, *table_rows))
 
 
+def append_promotion_target_slots(staged: StagedJumpTables, targets: Iterable[int], *,
+                                  relocation_flag: bool = False) -> StagedJumpTables:
+    """Append the writer's eight-byte kind-one function records for laid-out local targets."""
+    data = bytearray(staged.data)
+    rows = list(staged.relocations)
+    for target in targets:
+        data.extend(x86_nop_padding((-len(data)) % 8, features=2, tuning=0))
+        slot = len(data)
+        if not 0 <= target <= 0xFFFFFFFF or slot > 0xFFFFFFFF:
+            raise ValueError("promotion target or slot exceeds the PE RVA range")
+        data.extend(bytes(8))
+        if not relocation_flag:
+            rows.append((0, 1, 1, target, slot, slot, 0))
+    return StagedJumpTables(bytes(data), staged.table_offsets, tuple(rows))
+
+
 def stage_relative_jump_tables(code: bytes, tables: Iterable[RelativeJumpTable]) -> StagedJumpTables:
     """Append bound four-byte relative tables and return their layout fixups."""
     return stage_jump_tables(code, tables)

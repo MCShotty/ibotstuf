@@ -1,4 +1,4 @@
-"""Materialize selected jump-table index guards on the decoded control-flow graph."""
+"""Select jump-table targets and materialize their guards on the decoded control-flow graph."""
 
 from collections import defaultdict
 from collections.abc import Mapping, Sequence
@@ -6,7 +6,7 @@ from dataclasses import replace
 from typing import NamedTuple
 
 from .control_flow import Edge, EdgeKind, UNKNOWN_COUNT
-from .decoded_call_promotion import OFFSET_TAG, REGISTER, SYMBOL, annotation_value, set_annotation
+from .decoded_call_promotion import OFFSET_TAG, REGISTER, RIP, SYMBOL, annotation_value, set_annotation
 from .decoded_module import DecodedBlock, DecodedFunction
 from .msvc_sort import msvc_sort
 from .promotion import (
@@ -65,8 +65,7 @@ def rewrite_jump_table_indices(
         raise ValueError("Selection must be a prefix of the ranked destinations")
     if not selected:
         return function
-    owned = {b.label: b for b in function.blocks}
-    block = owned[label]
+    block = {b.label: b for b in function.blocks}[label]
     if not block.code or block.code[-1].opcode not in ("JMP64r", "JMP64m"):
         raise ValueError("Expected a terminal indirect jump")
     jump_index = len(block.code) - 1
@@ -77,26 +76,58 @@ def rewrite_jump_table_indices(
     plan = plan_index_promotion(index_register, targets, fetch, jump_index)
     if plan is None or not plan.guards:
         return function
+    comparisons = []
+    for guard in plan.guards:
+        operands = ((REGISTER, index_register), (IMMEDIATE, guard.index))
+        comparisons.append((guard.destination, Instruction(guard.compare_opcode, 0, block.code[-1].location, operands)))
+    return _rewrite_guards(function, block, ranked, comparisons, new_labels, plan.fallback_instructions, by_target=False)
+
+
+def rewrite_jump_table_target_slots(
+    function: DecodedFunction, label: int, ranked: Sequence[JumpTableTarget],
+    slot_labels: Sequence[int], new_labels: Sequence[int],
+) -> DecodedFunction:
+    """Compare a register jump's computed address to one memory slot per promoted destination."""
+    if len(slot_labels) > len(ranked) or len(slot_labels) != len(new_labels):
+        raise ValueError("Expected one block and one slot for each selected destination")
+    if not slot_labels:
+        return function
+    block = {b.label: b for b in function.blocks}[label]
+    if not block.code or block.code[-1].opcode != "JMP64r":
+        raise ValueError("Expected a terminal register-indirect jump")
+    jump = block.code[-1]
+    register = jump.operands[0]
+    if register[0] != REGISTER or not register[1]:
+        raise ValueError("Expected a jump target register")
+    comparisons = []
+    for target, slot in zip(ranked[:len(slot_labels)], slot_labels, strict=True):
+        operands = (register, (REGISTER, RIP), (IMMEDIATE, 1), (REGISTER, 0), (SYMBOL, slot), (REGISTER, 0))
+        comparisons.append((target.label, Instruction("CMP64rm", 0, jump.location, operands)))
+    return _rewrite_guards(function, block, ranked, comparisons, new_labels, (len(block.code) - 1,), by_target=True)
+
+
+def _rewrite_guards(function, block, ranked, comparisons, new_labels, fallback_rows, *, by_target):
+    label = block.label
     generated = tuple(new_labels)
-    if len(generated) != len(plan.guards) or len(set(generated)) != len(generated) or owned.keys() & set(generated):
-        raise ValueError("Expected one fresh block label for each index guard")
+    if (len(generated) != len(comparisons) or len(set(generated)) != len(generated)
+            or not set(generated).isdisjoint(function.layout)):
+        raise ValueError("Expected one fresh block label for each guard")
     previous_edges = tuple(ProfiledEdge(label, e.target, UNKNOWN_COUNT if e.samples is None else e.samples,
                                         UNKNOWN_COUNT if e.misses is None else e.misses) for e in block.successors)
     profiles = tuple(TargetProfile(t.count, t.misses, len(t.indices)) for t in ranked)
     layout = fix_jump_table_promotion_layout(label, block.count, profiles, tuple(t.label for t in ranked),
-                                             generated, previous_edges, by_target=False)
+                                             generated, previous_edges, by_target=by_target)
     jump = block.code[-1]
     offset = annotation_value(jump, OFFSET_TAG)
 
     def located(row):
         return row if offset is None else set_annotation(row, OFFSET_TAG, offset)
 
-    prefix = tuple(row for i, row in enumerate(block.code[:-1]) if i not in fetch)
+    prefix = tuple(row for i, row in enumerate(block.code[:-1]) if i not in fallback_rows)
     replacement = []
     counts = (layout.source_count, *layout.block_counts)
-    for i, (guard_label, guard) in enumerate(zip((label, *generated[:-1]), plan.guards, strict=True)):
-        compare = Instruction(guard.compare_opcode, 0, jump.location, ((REGISTER, index_register), (IMMEDIATE, guard.index)))
-        branch = Instruction("JCC_1", 0, jump.location, ((SYMBOL, guard.destination), (IMMEDIATE, 4)))
+    for i, (guard_label, (target, compare)) in enumerate(zip((label, *generated[:-1]), comparisons, strict=True)):
+        branch = Instruction("JCC_1", 0, jump.location, ((SYMBOL, target), (IMMEDIATE, 4)))
         taken, fall = layout.guard_edges[2 * i:2 * i + 2]
         edges = (Edge(taken.target, EdgeKind.TAKEN, taken.count, taken.misses),
                  Edge(fall.target, EdgeKind.FALLTHROUGH, fall.count, fall.misses))
@@ -104,7 +135,7 @@ def rewrite_jump_table_indices(
         prefix = ()
     fallback_edges = tuple(replace(old, samples=new.count, misses=new.misses)
                            for old, new in zip(block.successors, layout.fallback_edges, strict=True))
-    fallback_code = tuple(located(block.code[i]) for i in plan.fallback_instructions)
+    fallback_code = tuple(located(block.code[i]) for i in fallback_rows)
     replacement.append(DecodedBlock(generated[-1], fallback_code, counts[-1], fallback_edges, block.dynamic_branch))
     position = function.blocks.index(block)
     following = function.layout.index(label) + 1

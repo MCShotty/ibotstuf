@@ -2,12 +2,22 @@ import unittest
 
 from ibot.reference.jump_tables import (
     AbsoluteJumpTable, JumpTableSymbol, RelativeCodeFixup, RelativeJumpTable, absolute_dispatch_relocation,
-    stage_jump_tables,
+    append_promotion_target_slots, stage_jump_tables,
 )
 from ibot.reference.translation_metadata import apply_runtime_relocations
 
 
 class JumpTableTests(unittest.TestCase):
+    def test_promotion_slots_follow_relative_table_and_remain_zero_in_appended_bytes(self):
+        table = stage_jump_tables(b"\xc3", (RelativeJumpTable(0x2000, (3,)),))
+        staged = append_promotion_target_slots(table, (4, 2))
+        self.assertEqual(staged.table_offsets, table.table_offsets)
+        self.assertEqual(staged.data, table.data + bytes.fromhex("0f1f4000") + bytes(16))
+        self.assertEqual(staged.relocations[len(table.relocations):], ((0, 1, 1, 4, 16, 16, 0), (0, 1, 1, 2, 24, 24, 0)))
+        bypassed = append_promotion_target_slots(table, (4, 2), relocation_flag=True)
+        self.assertEqual(bypassed.data, staged.data)
+        self.assertEqual(bypassed.relocations, table.relocations)
+
     def test_mixed_tables_preserve_width_order_and_prior_relocation_writes(self):
         tables = (AbsoluteJumpTable(0x2020, (0, 8, 0)), RelativeJumpTable(0x2030, (4,), True),
                   RelativeJumpTable(0x2010, (7,)))

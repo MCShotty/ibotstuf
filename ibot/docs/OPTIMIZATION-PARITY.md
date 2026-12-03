@@ -15562,6 +15562,48 @@ matched the original candidate ordering on 26 tables of up to 210 slots.
 
 [Reconstructed ranking and mode selection](../reference/decoded_jump_promotion.py) · [Compiled shared-destination comparison](../tools/audit_intel_shared_switch_promotion.py) · [Source edges, emitted layouts and execution counts](../evidence/intel-1.0.10072.1125/shared-switch-promotion.json)
 
+## Reconstruction 689 · What reaches the output writers after switch target promotion
+
+With both optional target-address and memory comparisons enabled, Intel
+generated one guard per selected destination in a compiled relative switch.
+Cases zero and seven shared one guard because they computed the same address.
+The pass kept the table lookup ahead of the guards, compared the resulting
+register against an eight-byte slot for each destination, and retained the
+original indirect jump as the fallback. Both options are off by default.
+
+Intel’s symbol registrar associated each distinct destination with the
+corresponding laid-out basic block. Its data writer produced the eight signed
+table offsets and the correct absolute case addresses in private descriptors. It appended zero bytes
+for the table and the slots, then queued the relocations that fill those bytes.
+The test supplied encoder-bound local code displacements and traced the original
+table and function-data relocations through both output drivers.
+
+| Settings on profiles with a hot shared destination | Slot relocations visited by each driver | Output |
+| --- | --- | --- |
+| Shipped defaults or either optional switch alone | None | Both drivers accepted the relative table. |
+| Both options enabled, Intel’s initialized writer state | First eight-byte slot, kind 0 | Both drivers rejected the first slot after visiting all eight relative table entries. |
+| Both enabled, internal relocation byte forced to one as a control | None | Both drivers accepted. Every target slot contained zero. |
+
+In the two-guard example, the table began at offset 88. Both drivers visited
+its eight kind-6 rows, then read the kind-0 row for the slot at 120 and stopped
+before the row at 128. The normal driver had written the table offsets to its
+working buffer. The static driver had reserved the section with its payload
+still zero. All nine configurations that emitted target slots with the initialized
+writer state reached this same rejection.
+
+In the forced-state control, all 100 in-range dispatches still read the table
+and took the indirect jump. One, two and three guards added 100, 200 and 300
+slot reads respectively. A separate profile selected three ordinary index
+guards, needed no address slots, and performed eight table reads and eight
+indirect jumps per 100 dispatches under both writer states.
+
+The comparison covered three compiler builds, four measured profiles and
+60 configurations. Both drivers accepted 51. The accepted sections ran
+10,782 calls across two load addresses under emulation. All 3,825 source
+and translated return comparisons matched on x86-64 hardware.
+
+[Reconstructed guard instructions](../reference/decoded_jump_promotion.py) · [Target-slot staging](../reference/jump_tables.py) · [Original pass, writers and execution comparison](../tools/audit_intel_compiled_switch_target_slots.py) · [Relocation visits, section hashes and execution counts](../evidence/intel-1.0.10072.1125/compiled-switch-target-slots.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -15836,9 +15878,11 @@ matched the original candidate ordering on 26 tables of up to 210 slots.
    687 follows the same pass on compiled relative tables through both
    writers and measures when promoted cases skip the table load.
    Checkpoint 688 traces shared switch destinations through the target-mode
-   retry and the resulting change of block-order solver. Compare
-   the observed clear writer default against a captured production run
-   containing a surviving table.
+   retry and the resulting change of block-order solver. Checkpoint 689
+   follows the optional target guards through case-label registration and
+   both drivers’ first rejected absolute slot in a compiled relative switch.
+   Compare the observed clear writer default against a captured production
+   run containing a surviving table.
 4. **Verify image emission.** Checkpoints 523–525 follow compiler-produced
    position-independent switches through both output drivers and execute
    the profile-selected layouts on the host. The portable writer reproduces

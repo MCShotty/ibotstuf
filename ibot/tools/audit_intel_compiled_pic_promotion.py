@@ -20,11 +20,11 @@ from ibot.reference.callsite_selection import CallSite, select_hot_callsites
 from ibot.reference.decoded_block_layout import DEFAULT_PRECISE_MAX_BLOCKS, place_profiled_blocks
 from ibot.reference.decoded_call_promotion import annotation_value
 from ibot.reference.decoded_jump_promotion import (
-    pic_frequency_prefixes, rank_jump_table_targets, rewrite_jump_table_indices,
+    pic_frequency_prefixes, rank_jump_table_targets, rewrite_jump_table_indices, rewrite_jump_table_target_slots,
 )
 from ibot.reference.guarded_block_layout import fix_guarded_branches
 from ibot.reference.inline_traversal import InlineInstruction
-from ibot.reference.promotion import block_admits_promotion
+from ibot.reference.promotion import block_admits_promotion, jump_table_options_allow_promotion
 from .audit_intel_block_alignment import BlockAlignmentProbe
 from .audit_intel_compiled_absolute_switch import SOURCE
 from .audit_intel_compiled_pic_output import bind_switch, build_pic, write_translation
@@ -90,7 +90,7 @@ def executable_graph(function):
     return replace(function, blocks=blocks)
 
 
-def rebuild_guards(module, weights, aggressive):
+def rebuild_guards(module, weights, aggressive, *, allow_target=False, allow_memory=False):
     function = module.selection_graph
     dispatch = module.labels[module.switch.dispatch]
     block = next(b for b in function.blocks if b.label == dispatch)
@@ -119,8 +119,19 @@ def rebuild_guards(module, weights, aggressive):
     assert module.rejected_indices == ([ranked[attempts[0].length].indices] if by_target else [])
     candidate_count = attempts[-1].length if attempts else 0
     assert module.decisions == [candidate_count] and module.mode_changes == [0, int(by_target)]
-    assert module.gates == (["target_option_off"] if by_target else []) and not module.slots()
-    selected = 0 if by_target else candidate_count
+    selected = candidate_count
+    expected_gates = []
+    if by_target:
+        if not allow_target:
+            expected_gates.append("target_option_off")
+        elif not allow_memory:
+            expected_gates.append("memory_option_off")
+        else:
+            expected_gates.append("create_memory_slots")
+        if not jump_table_options_allow_promotion(by_target=True, scratch_register=module.register_choice[0],
+                                                  allow_by_target=allow_target, allow_by_memory=allow_memory):
+            selected = 0
+    assert module.gates == expected_gates
 
     flag = annotation_value(jump, module.named_tags[b"AggressivePromotionByIndex"])
     assert (flag is not None) == (eligible and aggressive)
@@ -134,8 +145,14 @@ def rebuild_guards(module, weights, aggressive):
     assert [block.code[i].opcode for i in fetch] == ["LEA64r", "MOVSX64rm32", "ADD64rr"]
     labels = module.rewrites.get(jump.location, ())
     assert len(labels) == selected
-    expected = rewrite_jump_table_indices(function, dispatch, ranked, selected, labels, index_register=index,
-                                          fetch_rows=fetch if aggressive else ())
+    slots = module.slots()
+    if by_target:
+        assert tuple(slots.values()) == tuple(t.label for t in ranked[:selected])
+        expected = rewrite_jump_table_target_slots(function, dispatch, ranked, tuple(slots), labels)
+    else:
+        assert not slots
+        expected = rewrite_jump_table_indices(function, dispatch, ranked, selected, labels, index_register=index,
+                                              fetch_rows=fetch if aggressive else ())
     actual = module.snapshot()[module.caller]
     assert executable_graph(expected) == executable_graph(actual), ("promotion", weights, aggressive)
     fallback = labels[-1] if selected else dispatch
@@ -204,7 +221,7 @@ def place(module, encoder, function, bound):
     return moved, jump.address - entry
 
 
-def measure_image(emitted, result, moved, indirect, weights, selected, aggressive, load_base, case_actions):
+def measure_image(emitted, result, moved, indirect, weights, selected, aggressive, load_base, case_actions, *, zero_slots=0):
     entry = load_base + result["added_rva"]
     table = entry + result["table_offset"]
     size = result["normal_relocated_bytes"]
@@ -215,10 +232,13 @@ def measure_image(emitted, result, moved, indirect, weights, selected, aggressiv
     stack, done = 0x7400808, 0x7402000
     vm.mem_map(stack & -4096, 4096, UC_PROT_READ | UC_PROT_WRITE)
     vm.mem_write(stack, struct.pack("<Q", done))
-    reads, jumps, targets = [], [], []
+    reads, jumps, targets, slot_reads = [], [], [], []
     vm.hook_add(UC_HOOK_MEM_READ, lambda vm, access, addr, size, value, unused: reads.append((addr, size)),
                 begin=table, end=table + 31)
     vm.hook_add(UC_HOOK_CODE, lambda vm, pc, size, unused: jumps.append(pc), begin=entry + indirect, end=entry + indirect)
+    if zero_slots:
+        vm.hook_add(UC_HOOK_MEM_READ, lambda vm, access, addr, size, value, unused: slot_reads.append((addr, size)),
+                    begin=table + 32, end=table + 32 + 8 * zero_slots - 1)
     for head in sorted({*moved["case_offsets"], moved["fallback"]}):
         vm.hook_add(UC_HOOK_CODE, lambda vm, pc, size, unused: targets.append(pc - entry),
                     begin=entry + head, end=entry + head)
@@ -235,6 +255,7 @@ def measure_image(emitted, result, moved, indirect, weights, selected, aggressiv
             reads.clear()
             jumps.clear()
             targets.clear()
+            slot_reads.clear()
             vm.emu_start(entry, done, count=48)
             assert vm.reg_read(reg.UC_X86_REG_RIP) == done and vm.reg_read(reg.UC_X86_REG_RSP) == stack + 8
             action = case_actions[case] if case < len(case_actions) else None
@@ -245,6 +266,9 @@ def measure_image(emitted, result, moved, indirect, weights, selected, aggressiv
             assert reads == ([(table + 4 * case, 4)] if needs_table else [])
             assert len(jumps) == int(reaches_jump)
             totals.update(calls=1, table_reads=len(reads), indirect_jumps=len(jumps))
+            if zero_slots:
+                assert slot_reads == ([(table + 32 + 8 * i, 8) for i in range(zero_slots)] if case < 8 else [])
+                totals["target_slot_reads"] += len(slot_reads)
     return dict(totals)
 
 

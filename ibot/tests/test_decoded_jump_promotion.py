@@ -3,7 +3,8 @@ import unittest
 from ibot.reference.control_flow import Edge, EdgeKind
 from ibot.reference.decoded_call_promotion import OFFSET_TAG, annotation_value, set_annotation
 from ibot.reference.decoded_jump_promotion import (
-    JumpTableTarget, pic_frequency_prefixes, rank_jump_table_targets, rewrite_jump_table_indices,
+    JumpTableTarget, pic_frequency_prefixes, rank_jump_table_targets,
+    rewrite_jump_table_indices, rewrite_jump_table_target_slots,
 )
 from ibot.reference.decoded_module import DecodedBlock, DecodedFunction
 from ibot.reference.promotion import TargetPrefix
@@ -57,3 +58,14 @@ class JumpIndexRewriteTests(unittest.TestCase):
         at_cutoff = (single, shared._replace(count=15), cold)
         self.assertEqual(pic_frequency_prefixes(at_cutoff, 100), (TargetPrefix(1, 4), TargetPrefix(2, 7)))
         self.assertEqual(pic_frequency_prefixes(at_cutoff, 100, override=1), (TargetPrefix(1, 4),))
+
+    def test_target_slot_compares_the_loaded_address_once_for_all_indices(self):
+        moved = rewrite_jump_table_target_slots(self.source, 10, self.ranked, (60,), (40,))
+        guard, fallback = moved.blocks[:2]
+        self.assertEqual(guard.code[:-2], self.source.blocks[0].code[:-1])
+        compare = guard.code[-2]
+        self.assertEqual(compare.opcode, "CMP64rm")
+        self.assertEqual(compare.operands[:6], ((1, 51), (1, 58), (2, 1), (1, 0), (5, 60), (1, 0)))
+        self.assertEqual(guard.successors, (Edge(20, EdgeKind.TAKEN, 8, 2), Edge(40, EdgeKind.FALLTHROUGH, 2, 0)))
+        self.assertEqual(fallback.code, self.source.blocks[0].code[-1:])
+        self.assertEqual(fallback.successors, (Edge(30, EdgeKind.INDIRECT, 2, 0), Edge(20, EdgeKind.INDIRECT, 0, 0)))
