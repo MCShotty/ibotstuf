@@ -14433,6 +14433,35 @@ decoded graph and compared it to the update actually supplied by the
 driver. The general induction classifier is a separate stage.
 [Loop-output check](../reference/vector_loop_outputs.py) · [Native driver and controlled replays](../tools/audit_intel_vector_loop_output_trace.py) · [Ordered checks and outside reads](../evidence/intel-1.0.10072.1125/vector-loop-output-trace.json)
 
+## Reconstruction 655 · Finding the counter update from the decoded loop
+
+The reconstruction can now supply the counter update that checkpoint
+654 used as an input. For a merge in the loop header, Intel follows
+forwarding values to their distinct defining instructions. It requires
+one definition outside the loop and one inside. The initializer must
+be an XOR with matching source registers. The update must read the
+header merge directly. Intel accepts an increment or one of its
+integer ADD opcodes with an integer constant among the lifted operands.
+It excludes stores.
+
+Eight linked Windows images varied the initializer or update in the
+same indexed loop. In the original driver, clearing R12 or R12D with
+XOR supplied a valid initializer. Moving zero to R12D failed. INC,
+adding an immediate of one or two, and adding a value from memory
+supplied valid updates. The memory address's scale and displacement
+provide integer operands for that last check. Adding a register
+initialized to one and subtracting negative one both failed.
+
+The independent graph matched all sixteen classifier invocations on
+the eight images, including the five update identities the original
+driver passed to its next filter. In a separate comparison, the DLL
+classified 192 one- and two-block loop variants with 16-, 32- and
+64-bit operations. The reconstruction agreed on all 30 acceptances,
+all 162 rejections, and all 384 memberships in the sets of defining
+instructions. Intel also evaluates how a recognized counter is used
+and which update a loop-exit comparison reads.
+[Induction recognition](../reference/vector_induction.py) · [Native classifier and driver comparison](../tools/audit_intel_vector_induction_roots.py) · [Linked variants and controlled classifications](../evidence/intel-1.0.10072.1125/vector-induction-roots.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -14613,6 +14642,8 @@ driver. The general induction classifier is a separate stage.
    decoded functions and predicts the call-output filter on nine images.
    Checkpoint 654 follows the combined call and ordinary-value checks
    through the exact stopping instruction and verifies the counter exemption.
+   Checkpoint 655 derives recognized induction updates on eight linked
+   images and verifies the five that reach the output filter.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.
