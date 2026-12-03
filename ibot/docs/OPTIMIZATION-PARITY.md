@@ -14815,6 +14815,30 @@ controls started with a zero budget and reached the heap path. A fresh
 replay of the earlier HFSort layout audit also reproduced its saved result.
 [Register priority](../reference/vector_register_interference.py) · [Shared sort](../reference/msvc_sort.py) · [Original DLL comparison](../tools/audit_intel_vector_register_order.py) · [Per-group orders and observed sort paths](../evidence/intel-1.0.10072.1125/vector-register-order.json)
 
+## Reconstruction 667 · Register reuse in long packed arithmetic loops
+
+Five linked Windows images put 32, 33, 41, 42 or 65 dependent additions
+and multiplications in a loop. Each operation reads one of five fixed
+coefficient addresses. Intel widened the caller whose final scalar value
+was unused in every image. The paired caller stored that value after the
+loop and remained scalar in all five. The longest widened caller was
+1,245 bytes at the lower placement.
+
+Each coefficient use got a distinct virtual register. The first broadcast
+used physical register 1, which then held the running arithmetic result.
+All subsequent broadcasts used register 2. The 65-coefficient loop thus
+used two physical SIMD registers for 65 broadcast temporaries. Its sort
+selected nine values for the pivot, then finished two ranges of 32 by
+insertion. All 213 broadcast assignments and 1,584 live intervals agreed
+with the source-based reconstruction across the five images.
+
+The comparison matched all 12,880 machine-code bytes at 20 placements.
+On an x86-64 host, 7,920 calls to the source and reconstructed Windows
+functions passed for lengths zero through 65 across four alignments.
+All 280 final-vector comparisons used eight distinct expected lane values
+computed with binary32 rounding at each source operation.
+[Linked caller comparison](../tools/audit_intel_vector_long_broadcasts.py) · [Assignments, code hashes and hardware results](../evidence/intel-1.0.10072.1125/vector-long-broadcasts.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -15025,6 +15049,8 @@ replay of the earlier HFSort layout audit also reproduced its saved result.
    through widening, SIMD assignment, stack preservation and execution.
    Checkpoint 666 extends register ordering beyond 32 virtuals per class
    and compares the partition and heap paths in the original DLL.
+   Checkpoint 667 follows 32 through 65 coefficient uses per loop from
+   decoded source to physical register reuse and verified execution.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.
