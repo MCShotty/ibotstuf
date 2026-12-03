@@ -11,7 +11,7 @@ from .vector_lift_values import (
     BlockValues, CallDefinition, CalleeValue, Value, function_value, link_register_body, recover_value_graph, reset_inherited_registers,
 )
 from .vector_read_loop import ReadLoopAllocation, VirtualReadLoop
-from .vector_register_coloring import RegisterChoice, allocate_register_groups
+from .vector_register_coloring import RegisterChoice, RegisterGroupAllocation, allocate_register_groups
 from .vector_register_interference import initial_register_constraints, register_allocation_order
 from .vector_register_intervals import register_intervals
 from .vector_register_regions import number_register_blocks, preservation_regions, register_block_visits
@@ -45,7 +45,7 @@ class ReadCallee:
 
 @dataclass
 class ReadAllocationAnalysis:
-    allocation: ReadLoopAllocation
+    allocation: ReadLoopAllocation | None
     merges: dict[int, tuple[int, ...]]
     order: tuple[int, ...]
     bounds: dict[int, tuple[int, int]]
@@ -54,7 +54,12 @@ class ReadAllocationAnalysis:
     intervals: dict[int, tuple[tuple[int, int], ...]]
     regions: tuple[tuple[int, int], ...]
     region_registers: frozenset[int]
-    choices: dict[int, RegisterChoice]
+    ordered_groups: tuple[tuple[int, ...], ...]
+    coloring: RegisterGroupAllocation
+
+    @property
+    def choices(self) -> dict[int, RegisterChoice]:
+        return self.coloring.choices
 
 
 def _read_predecessors(plan, old_parents):
@@ -123,12 +128,14 @@ def _allocator_order(graph, edges):
 
 
 def allocate_float_read(plan: VirtualReadLoop, target: ReadRegisterTarget, caller: int, scalar: Mapping[int, BlockValues],
-                        scalar_parents, calls, callees: Mapping[int, ReadCallee], *, discovery_order=None, call_summaries=None) -> ReadAllocationAnalysis:
+                        scalar_parents, calls, callees: Mapping[int, ReadCallee], *, discovery_order=None, call_summaries=None,
+                        inspect_spills: bool = False) -> ReadAllocationAnalysis:
     """Allocate loop-control, coefficient and arithmetic temporaries from the scalar and widened graphs.
 
     The supplied scalar states and callee effects come from the unmodified source lift. Callee
     register summaries are optional. Their absence selects the x86 fallback reads during liveness.
     Discovery visits the block-map order independently of the subsequent register numbering.
+    With inspect_spills, an exhausted class returns its coloring records and a null physical binding.
     """
     graph = plan.function
     blocks = {b.label: b for b in graph.blocks}
@@ -190,18 +197,20 @@ def allocate_float_read(plan: VirtualReadLoop, target: ReadRegisterTarget, calle
     touched = ordinary_region_registers(region_rows, regions)
     initial = initial_register_constraints(intervals, target.integer_aliases)
     refined, preserved = refine_region_conflicts(intervals, regions, touched, initial, frozenset().union(*target.candidates))
-    picked = allocate_register_groups(register_allocation_order(intervals, refined), target.candidates, refined)
-    if picked.spills:
+    groups = register_allocation_order(intervals, refined)
+    picked = allocate_register_groups(groups, target.candidates, refined)
+    if picked.spills and not inspect_spills:
         raise ValueError("This read-loop assignment requires a spill")
-    choices = picked.choices
-    assignments = {v: choice.physical for v, choice in choices.items()}
-    exempt = discovered.exempt_integers | discovered.exempt_other
-    saved = register_save_plan(preserved, assignments.values(), exempt, target.vector256)
-    divisor, remainder, rounded, resume, count, index = (assignments[r] for r in plan.temporaries)
-    packed = graph.blocks[-1].code[0].operands[0][1]
-    broadcasts = tuple(assignments[r] for r in plan.broadcasts)
-    values = tuple(target.low32[assignments[r]] if r & 3 == 0 else assignments[r] for r in plan.arithmetic_temporaries)
-    allocation = ReadLoopAllocation(rounded, target.low32[rounded], resume, target.low32[count], index, packed, saved,
-                                    divisor, remainder, broadcasts, values)
+    allocation = None
+    if not picked.spills:
+        assignments = {v: choice.physical for v, choice in picked.choices.items()}
+        exempt = discovered.exempt_integers | discovered.exempt_other
+        saved = register_save_plan(preserved, assignments.values(), exempt, target.vector256)
+        divisor, remainder, rounded, resume, count, index = (assignments[r] for r in plan.temporaries)
+        packed = graph.blocks[-1].code[0].operands[0][1]
+        broadcasts = tuple(assignments[r] for r in plan.broadcasts)
+        values = tuple(target.low32[assignments[r]] if r & 3 == 0 else assignments[r] for r in plan.arithmetic_temporaries)
+        allocation = ReadLoopAllocation(rounded, target.low32[rounded], resume, target.low32[count], index, packed, saved,
+                                        divisor, remainder, broadcasts, values)
     return ReadAllocationAnalysis(allocation, merges, order, bounds, discovered, frozenset(exit_registers),
-                                  intervals, regions, touched, choices)
+                                  intervals, regions, touched, groups, picked)

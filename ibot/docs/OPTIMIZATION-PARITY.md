@@ -14947,6 +14947,35 @@ two R8-indexed packed placements ran with the corrected restore.
 
 [Loop lowering](../reference/vector_read_loop.py) · [Original compiler and hardware comparison](../tools/audit_intel_vector_accumulator_lanes.py) · [Scalar encodings, allocated operands and per-placement code hashes](../evidence/intel-1.0.10072.1125/vector-accumulator-lanes.json)
 
+## Reconstruction 672 · Register exhaustion in linked arithmetic loops
+
+The Intel compiler widened nine read loops built from ordinary scalar
+integer additions. Each distinct addend required a broadcast that
+remained live inside the eight-lane loop. Fourteen distinct addends
+fit this caller. The fifteenth produced the first SIMD spill record.
+Sixteen and eighteen distinct addends produced two and four records.
+Reversing sixteen addends moved the spills to the last two constants
+in the new order. Eighteen adds of one constant and twenty-eight adds
+cycling through fourteen constants both fit.
+
+The reconstruction derived the intervals, register groups and spill
+decisions from the decoded Windows images. Across the nine callers
+it matched all 2,640 live intervals, 2,574 register candidate visits,
+409 physical assignments and nine spill records. All nine records held
+group one, the neighbor searches found zero, and the allocator recorded
+an extent of two in each of the four affected callers.
+
+After allocation, the original driver read each spill group once while
+copying the allocation records. The following operand walk looked up the
+assigned physical register for uses and definitions. Five callers
+completed that walk. In the four affected callers the trace stopped at
+the first definition requiring an unavailable physical register. By that
+point the walk had added no instruction rows and made no additional read
+of the spill group or its extent. A spill stack address and a reload or
+writeback sequence remain unverified.
+
+[Source-derived allocation](../reference/vector_read_allocation.py) · [Original allocator and operand-walk comparison](../tools/audit_intel_vector_constant_pressure.py) · [Per-image allocation and field reads](../evidence/intel-1.0.10072.1125/vector-constant-pressure.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -15167,6 +15196,8 @@ two R8-indexed packed placements ran with the corrected restore.
    add and mask constants through allocation, emission and execution.
    Checkpoint 671 follows implicit EAX arithmetic through complete callers
    and verifies the corrected index restore with mixed integer operations.
+   Checkpoint 672 follows natural register exhaustion from scalar inputs
+   to the first unavailable operand binding in the original compiler.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.

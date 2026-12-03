@@ -26,6 +26,30 @@ from .check_profiled_scalar_image import require_avx_host
 from .llvm19_mc import build_encoder, instruction_flags
 
 
+def compare_virtual_graph(probe, graph, helper_rva):
+    """Compare every block, edge and instruction against the original virtual graph."""
+    layout = probe.pointer_vector(probe.function + 0x410)
+    labels = dict(zip(layout, graph.layout, strict=True))
+    symbols = {probe.get(block + 0x70, "Q")[0]: label for block, label in labels.items()}
+    symbols[probe.helper_symbol] = helper_rva
+    owned = probe.pointer_vector(probe.function + 0x3E0)
+    assert tuple(labels[block] for block in owned) == tuple(b.label for b in graph.blocks)
+    records = []
+    for ptr, b in zip(owned, graph.blocks, strict=True):
+        children = probe.pointer_vector(ptr + 0x28)
+        scores, = probe.get(ptr + 0x38, "Q")
+        edges = [(labels[c], *probe.get(scores + 16 * j, "2Q")) for j, c in enumerate(children)]
+        assert probe.get(ptr + 0x98, "Q") == (b.count,)
+        assert edges == [(e.target, e.samples, e.misses) for e in b.successors]
+        actual = []
+        for row in probe.read_block_code(ptr):
+            operands = tuple((k, symbols[probe.get(v + 0x10, "Q")[0]] if k == SYMBOL else v) for k, v in row.operands)
+            actual.append(Instruction(row.opcode, row.flags, row.location, operands))
+        assert tuple(actual) == b.code, (b.label, [(a, e) for a, e in zip(actual, b.code) if a != e])
+        records.append((b.label, b.count, edges, actual))
+    return digest(json.dumps(records, separators=(",", ":")).encode())
+
+
 class VirtualReadProbe(DecodedOperandProbe):
     def __init__(self, vendor, plan, helper, caller, rvas, mode, *, tables):
         super().__init__(vendor, tables)
@@ -34,27 +58,7 @@ class VirtualReadProbe(DecodedOperandProbe):
         self.machine.hook_add(UC_HOOK_CODE, self.compare_roles, begin=ALLOCATE, end=ALLOCATE)
 
     def compare_plan(self, machine, pc, size, data):
-        graph = self.plan.function
-        layout = self.pointer_vector(self.function + 0x410)
-        labels = dict(zip(layout, graph.layout, strict=True))
-        symbols = {self.get(block + 0x70, "Q")[0]: label for block, label in labels.items()}
-        symbols[self.helper_symbol] = self.helper_rva
-        owned = self.pointer_vector(self.function + 0x3E0)
-        assert tuple(labels[block] for block in owned) == tuple(b.label for b in graph.blocks)
-        records = []
-        for ptr, b in zip(owned, graph.blocks, strict=True):
-            children = self.pointer_vector(ptr + 0x28)
-            scores, = self.get(ptr + 0x38, "Q")
-            edges = [(labels[c], *self.get(scores + 16 * j, "2Q")) for j, c in enumerate(children)]
-            assert self.get(ptr + 0x98, "Q") == (b.count,)
-            assert edges == [(e.target, e.samples, e.misses) for e in b.successors]
-            actual = []
-            for row in self.read_block_code(ptr):
-                operands = tuple((k, symbols[self.get(v + 0x10, "Q")[0]] if k == SYMBOL else v) for k, v in row.operands)
-                actual.append(Instruction(row.opcode, row.flags, row.location, operands))
-            assert tuple(actual) == b.code, (b.label, [(a, e) for a, e in zip(actual, b.code) if a != e])
-            records.append((b.label, b.count, edges, actual))
-        self.shape_hash = digest(json.dumps(records, separators=(",", ":")).encode())
+        self.shape_hash = compare_virtual_graph(self, self.plan.function, self.helper_rva)
 
     def compare_roles(self, machine, pc, size, data):
         # The independent lowering supplies the role IDs used by the assignment model.
