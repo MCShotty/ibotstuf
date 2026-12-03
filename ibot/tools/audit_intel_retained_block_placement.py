@@ -102,16 +102,18 @@ class RegionLayout(InlinedBlockLayout):
                     adjacent_before=adjacent_edge_count(fn, fn.layout), adjacent_after=adjacent_edge_count(fn, ordered.layout))
 
 
-def compare(image, encoder, *, after_placement=None):
+def compare(image, encoder, *, after_placement=None, profiles=None):
     profiles_record = json.loads((EVIDENCE / 'wrapper-profile.json').read_bytes())
     inliner_record = json.loads((EVIDENCE / 'retained-module-inlining.json').read_bytes())
     assert profiles_record['sha256'] == inliner_record['sha256'] == REFERENCE_SHA256
-    profiles = retained_profiles(image, profiles_record)
+    use_archive = profiles is None
+    if use_archive:
+        profiles = retained_profiles(image, profiles_record)
     pipeline, predict, layout = RegionSource(image), RegionMispredict(image), RegionLayout(image)
     _, source, _, edge_order = read_region(image, profiles, encoder, pipeline.opcodes)
     cases = []
-    for (eighths, module), old in zip(profiles, inliner_record['runs'], strict=True):
-        assert eighths == old['eighths']
+    inlined = {r['eighths']: r['original'] for r in inliner_record['runs']}
+    for eighths, module in profiles:
         rows = []
 
         def place(probe, public, graphs, modeled, describe):
@@ -136,8 +138,11 @@ def compare(image, encoder, *, after_placement=None):
 
         subset = {a: source[a] for a in module}
         replay = inline_module(pipeline, subset, module, edge_order, False, after_inline=place)
-        assert json.loads(json.dumps(replay)) == old['original']
+        if use_archive:
+            assert json.loads(json.dumps(replay)) == inlined[eighths]
         cases.append(dict(eighths=eighths, functions=rows))
+    if use_archive:
+        assert [r['eighths'] for r in cases] == list(inlined)
     start, end = DENSITY_COMPARATOR
     return dict(sha256=REFERENCE_SHA256, comparator_rvas=DENSITY_COMPARATOR,
                 comparator_sha256=hashlib.sha256(image.get_data(start, end - start)).hexdigest(), cases=cases,

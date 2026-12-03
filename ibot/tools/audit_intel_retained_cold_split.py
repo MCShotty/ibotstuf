@@ -68,17 +68,18 @@ class RegionSplit(SplitBytes):
         self.put(self.mc_context + 0x150, '2Q', self.fragment_storage, self.fragment_storage + self.arena_size)
 
 
-def compare(image, encoder, *, after_split=None):
+def compare(image, encoder, *, after_split=None, profiles=None):
     loops = json.loads((EVIDENCE / 'retained-dependency-loops.json').read_bytes())
     placement = json.loads((EVIDENCE / 'retained-block-placement.json').read_bytes())
     assert loops['sha256'] == placement['sha256'] == REFERENCE_SHA256
     cases = []
 
     def split_module(eighths, layout, owners, functions, graphs, placements, source):
-        prior = loops['cases'][len(cases)]
-        assert prior['eighths'] == eighths
         natural = run_dispatch(layout, image, layout.context, owners)
-        assert json.loads(json.dumps(natural)) == prior['natural'] and not natural['reached_graph']
+        assert not natural['reached_graph']
+        if profiles is None:
+            prior = loops['cases'][len(cases)]
+            assert prior['eighths'] == eighths and json.loads(json.dumps(natural)) == prior['natural']
         describe = instruction_descriptor(image, source)
         fixed = {r.address: r.encoded for blocks in source.values() for b in blocks for r in b.rows}
         split = RegionSplit(image)
@@ -102,8 +103,9 @@ def compare(image, encoder, *, after_split=None):
             after_split(eighths, layout, split, owners, ordered, measured, describe)
         cases.append(dict(eighths=eighths, functions=measured))
 
-    previous = place_region(image, encoder, after_placement=split_module)
-    assert json.loads(json.dumps(previous)) == placement
+    previous = place_region(image, encoder, after_placement=split_module, profiles=profiles)
+    if profiles is None:
+        assert json.loads(json.dumps(previous)) == placement
     return dict(sha256=REFERENCE_SHA256, cases=cases,
                 scope=['Five original region profiles and the native block orders and dependency scans from checkpoints 602–603',
                        'Cold split trials on the original MC instructions, including branch repair, relaxation and rel32 fields',

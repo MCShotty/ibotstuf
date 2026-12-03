@@ -29,7 +29,7 @@ class RegionFunctionOrder(SplitFunctionOrder):
     max_allocation_size = 0x100000
 
 
-def compare(image, encoder, *, after_order=None):
+def compare(image, encoder, *, after_order=None, profiles=None):
     prior = json.loads((EVIDENCE / 'retained-cold-split.json').read_bytes())
     assert prior['sha256'] == REFERENCE_SHA256
     base = image.OPTIONAL_HEADER.ImageBase
@@ -94,8 +94,9 @@ def compare(image, encoder, *, after_order=None):
         if after_order is not None:
             after_order(eighths, layout, split, owners, ordered, tags, cases[-1], describe)
 
-    observed = split_region(image, encoder, after_split=order)
-    assert json.loads(json.dumps(observed)) == prior
+    observed = split_region(image, encoder, after_split=order, profiles=profiles)
+    if profiles is None:
+        assert json.loads(json.dumps(observed)) == prior
     return dict(sha256=REFERENCE_SHA256, cases=cases,
                 scope=['The five original retained modules directly after the verified split measurements',
                        'Original call-graph builder, normalized arc weights and call offsets, HFSort clusters and assigned indices',

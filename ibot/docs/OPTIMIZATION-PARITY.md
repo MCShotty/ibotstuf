@@ -13363,6 +13363,39 @@ records for each retained function. The underlying runs used the packaged
 solver in the CPU emulator.
 [Original importer and interval measurement](../tools/audit_intel_retained_profile_coverage.py) · [Five input controls and complete retained graphs](../evidence/intel-1.0.10072.1125/retained-profile-coverage.json)
 
+## Reconstruction 620 · What the corrected profiles change in the final code
+
+With the wider profiles, all five learned layouts executed fewer taken
+branches and fewer instructions than their retained source functions on
+all five workloads. No workload entered a cold block in its own trained
+layout. On the half-taken workload, the same nine functions went from
+6,182 taken branches in the source to 7,593 under the restricted profile
+and 4,290 under the corrected profile.
+
+| Training and execution input in eighths | Retained functions | Source taken branches | Corrected layout taken branches | Change | Change in executed instructions |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 7 | 2,918 | 1,691 | −42.0% | −969 |
+| 1 | 9 | 5,889 | 3,965 | −32.7% | −1,544 |
+| 4 | 9 | 6,182 | 4,290 | −30.6% | −1,593 |
+| 7 | 9 | 6,309 | 4,576 | −27.5% | −1,554 |
+| 8 | 6 | 798 | 363 | −54.5% | −239 |
+
+The first four profiles retained the same functions as checkpoint 617.
+The fifth retained two additional functions, so its source baseline is
+798 taken branches across six functions. Each row compares the same
+function set on both sides. For the half-taken workload, the direct-jump
+count fell from 1,662 to 996 and taken conditionals fell from 4,520 to
+3,294.
+
+The native and portable paths agreed through block placement, cold
+splitting, HFSort, final branch repair, alignment and the fully relocated
+section bytes. All 50 placed-code executions reproduced their source
+block traces and solver results. Replaying the restricted input through
+the same code also reproduced the complete checkpoint 608 receipt
+byte for byte. The measurements count instructions in the emulated
+Intel solver workload.
+[Native compilation and execution with the corrected profiles](../tools/audit_intel_retained_covered_layouts.py) · [Per-workload counts, retained functions and linked-code hashes](../evidence/intel-1.0.10072.1125/retained-covered-layouts.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -13414,7 +13447,9 @@ solver in the CPU emulator.
    Checkpoint 618 traces extra jump executions to individual repaired
    edges and compares their profile counts with actual block visits.
    Checkpoint 619 restores interval coverage across the retained
-   routines and captures the corrected native input graphs.
+   routines and captures the corrected native input graphs. Checkpoint
+   620 follows those graphs through native compilation and measures all
+   five resulting layouts on all five workloads.
 2. **Trace automatic vectorizer admission.** Checkpoints 497–498 trace
    the generated counter from module construction to the nested count
    decision. Checkpoint 506 follows both nested outcomes through final

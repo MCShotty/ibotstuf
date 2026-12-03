@@ -214,7 +214,13 @@ def compare_placement(writer, built, functions, order, fragments, original_targe
     return layout, linked, bytes(native_code)
 
 
-def compare(image, tool, *, after_section=None):
+def compare(image, tool, *, after_section=None, profiles=None):
+    """Link each retained module using its native block counts and successor weights.
+
+    The default input replays the archived three-routine interval experiment.
+    A supplied sequence uses the same optimization passes and native/portable
+    byte comparisons with the function records for that input.
+    """
     sites = load_sites(image)
     data_opcodes = {s['opcode'] for s in sites.values()}
     prior = json.loads((EVIDENCE / 'retained-final-layout.json').read_bytes())
@@ -250,8 +256,9 @@ def compare(image, tool, *, after_section=None):
                 after_section(case['eighths'], placement, code, functions, layout['blocks'])
         cases.append(dict(eighths=case['eighths'], function_order=order, **shared, placements=placements))
 
-    observed = finish_region(image, tool, after_layout=link)
-    assert json.loads(json.dumps(observed)) == prior
+    observed = finish_region(image, tool, after_layout=link, profiles=profiles)
+    if profiles is None:
+        assert json.loads(json.dumps(observed)) == prior
     return dict(sha256=REFERENCE_SHA256, cases=cases,
                 scope=['Original post-alignment MC instructions in the five retained modules; source data symbols from checkpoint 606',
                        'Native encoder, module writer, iterative branch sizing, padding, original-image and local fixups',
