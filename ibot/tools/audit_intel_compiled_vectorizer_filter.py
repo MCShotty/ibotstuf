@@ -63,14 +63,15 @@ def check_source_definitions(trace, graph, image, cs):
         instruction = decoded[block][index]
         operand, = (op for op in instruction.operands if op.type == capstone.x86.X86_OP_MEM)
         base = instruction.reg_name(operand.mem.base)
-        assert base == "rbx" and operand.mem.index == 0
+        full, low, partial = {"rbx": ("rbx", "ebx", {"bh", "bl", "bx"}),
+                              "rdi": ("rdi", "edi", {"dil", "di"})}[base]
         writers = []
         for group in decoded:
             indexes = []
             for i, row in enumerate(group):
                 defined = {row.reg_name(r) for r in row.regs_access()[1]}
-                assert not defined.intersection(("bh", "bl", "bx"))
-                if defined.intersection(("ebx", "rbx")):
+                assert defined.isdisjoint(partial)
+                if defined.intersection((full, low)):
                     indexes.append(i)
             writers.append(indexes)
         sites = reaching_base_writes(graph.predecessors, writers, block, index)
@@ -85,9 +86,8 @@ def check_source_definitions(trace, graph, image, cs):
             access["source_definitions"].append(dict(rva=rva, instruction=f"{row.mnemonic} {row.op_str}"))
         access["invariant"] = invariant_base(sites, {head})
     if trace["selected"]:
-        assert trace["gates"] == ["memory_bases"] and trace["base_results"] == [0]
-        assert len(trace["memory_accesses"]) == 1 and not trace["memory_accesses"][0]["invariant"]
-        assert trace["filter_exit"] == "no_remaining_loops"
+        assert trace["gates"][0] == "memory_bases" and trace["memory_accesses"]
+        assert trace["base_results"] == [int(all(a["invariant"] for a in trace["memory_accesses"]))]
     else:
         assert not trace["gates"] and not trace["memory_accesses"] and trace["filter_exit"] == "module_visit_done"
 
@@ -205,6 +205,9 @@ def audit(dll, work, tool):
         trace = p.inspect(caller, helper, rvas)
         assert trace["selected"] == bool(prior["callers"]["signature_control"]["selected"])
         check_source_definitions(trace, caller, image, cs)
+        if trace["selected"]:
+            assert trace["gates"] == ["memory_bases"] and trace["base_results"] == [0]
+            assert len(trace["memory_accesses"]) == 1 and trace["filter_exit"] == "no_remaining_loops"
         results.append(dict(omit_divide=omit, compiler_vectorization=auto, pe_sha256=digest(raw), **trace))
     return dict(sha256=REFERENCE_SHA256, supplied_calls=40_000, supplied_zero_trip_calls=4_000,
                 remaining_calls_trip_count=3, cases=results)

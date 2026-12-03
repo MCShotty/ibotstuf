@@ -193,15 +193,15 @@ class CompiledCollector(VectorizerNativeGroupsProbe):
                     opcode_histograms=len(actual.histograms), selected=[caller.blocks[i][0].address for i in actual.blocks])
 
 
-def host(work, image, rvas, loads, omit):
+def host(work, image, rvas, loads, omit, *, functions=CALLERS, counts=COUNTS):
     # Bind each Windows entry to its original position relative to the PE code and data.
     (work / "mapped.bin").write_bytes(image.get_memory_mapped_image())
     lines = [".text", ".balign 4096", ".Limage:", '.incbin "mapped.bin"']
-    for name in CALLERS:
+    for name in functions:
         lines.extend((f".globl pe_{name}", f".hidden pe_{name}", f".set pe_{name}, .Limage+{rvas[name]}"))
     (work / "image.S").write_text("\n".join([*lines, '.section .note.GNU-stack,"",@progbits', ""]))
     wrapper = []
-    for name in CALLERS:
+    for name in functions:
         first = "float" if name == "saxpy" else "unsigned char"
         extra, scale = (", float scale", ", scale") if name == "saxpy" else ("", "")
         args = f"{first} *out, const float *in, unsigned n{extra}"
@@ -217,12 +217,12 @@ def host(work, image, rvas, loads, omit):
     def f32(value):
         return ctypes.c_float(value).value
 
-    for name in CALLERS:
+    for name in functions:
         fn = getattr(lib, f"run_{name}")
         fn.restype = None
         scalar = name == "saxpy"
         fn.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_uint] + ([ctypes.c_float] if scalar else [])
-        for n in COUNTS:
+        for n in counts:
             initial = [-0.5 if scalar else 0xa5] * len(values)
             output = ((ctypes.c_float if scalar else ctypes.c_ubyte) * len(values))(*initial)
             fn(output, source, n, *([1.5] if scalar else []))
@@ -242,7 +242,7 @@ def host(work, image, rvas, loads, omit):
                     v = f32(numerator * multiple if omit else numerator / multiple)
                 want[i] = int(v) & 255
             assert list(output) == want and tuple(source) == values
-    return len(COUNTS) * len(CALLERS)
+    return len(counts) * len(functions)
 
 
 def audit(dll, root, tool):

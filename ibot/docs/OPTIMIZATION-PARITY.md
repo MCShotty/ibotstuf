@@ -13757,6 +13757,32 @@ the four explicit arithmetic producers. A standalone register-to-register
 comparison inside the helper follows the separate path in checkpoint 582.
 [Portable mask emitter](../reference/vector_integer_recipes.py) · [Native compilation and hardware oracle](../tools/audit_intel_vectorizer_integer_conditions.py) · [Emitted helper bytes and per-condition results](../evidence/intel-1.0.10072.1125/vectorizer-integer-conditions.json)
 
+## Reconstruction 634 · An invariant base carries a compiled loop through all four filters
+
+Two matched Windows x64 assembly loops called the same C helper from
+checkpoint 631. Both passed the initial opcode and callee checks. One
+loaded through `[rbx]` and advanced RBX by four bytes. Intel rejected it
+at the memory-base check. The other loaded through `[rbx + r12*4]` and
+advanced the element index R12. Intel accepted its three input references
+and its output store through `[rdi + r12]`. The reaching definitions
+for both base registers were moves before the loop.
+
+| Native filter | Advancing pointer | Fixed base and index |
+| --- | --- | --- |
+| Memory bases | Returned 0 and removed the loop | Returned 1 |
+| Counter uses | | Returned 1 |
+| Loop outputs | | Returned 1 |
+| Loop-carried PHIs | | Returned 0 and retained the loop |
+
+The last filter tests for a reason to discard the loop. Its zero result
+allowed the indexed version to proceed to lowering. Both callers used
+the same output addressing, arithmetic sequence, three calls per
+iteration and loop bound. The linked helper and its constant table
+matched the earlier image byte for byte. On x86-64 hardware the two
+source functions produced the independently calculated byte outputs for
+every length from zero through 40, for 82 calls in total.
+[Matched loop source](../tools/fixtures/vectorizer_address_forms.S) · [Original filter replay](../tools/audit_intel_indexed_vectorizer_filter.py) · [Machine operands, return values and loop bytes](../evidence/intel-1.0.10072.1125/indexed-vectorizer-filter.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -13896,6 +13922,8 @@ comparison inside the helper follows the separate path in checkpoint 582.
    removes them at the first memory-base check.
    Checkpoint 633 reproduces the packed mask for all 16 branches after
    four explicit 32-bit arithmetic producers.
+   Checkpoint 634 isolates invariant-base addressing on matched linked
+   loops and follows the indexed version through all four filters.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.
