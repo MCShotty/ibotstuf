@@ -62,6 +62,10 @@ def ordinary_accesses(probe, node):
 
 
 class DiscoveryProbe(RegionSaveProbe):
+    def operand_accesses(self, node):
+        raw, = self.get(node + 0x114, "I")
+        return raw, *ordinary_accesses(self, node)
+
     def __init__(self, vendor):
         super().__init__(vendor)
         self.integer_class = frozenset(r for descriptor, _, _, _, members in register_classes(vendor)
@@ -106,7 +110,7 @@ class DiscoveryProbe(RegionSaveProbe):
                         rows.append(summaries[target])
                     self.discovery_stats["calls"] += 1
                     continue
-                primary, extra, raw_reads = ordinary_accesses(self, node)
+                _, primary, extra, raw_reads = self.operand_accesses(node)
                 reads = tuple(r for r in raw_reads if r)
                 rows.append(RegisterAccesses(((primary,) if primary else ()) + extra, reads))
                 self.discovery_stats.update(ordinary=1, implicit_outputs=len(extra), register_reads=len(reads))

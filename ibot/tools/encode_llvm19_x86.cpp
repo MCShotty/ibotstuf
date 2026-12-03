@@ -23,10 +23,40 @@
 #include <memory>
 #include <string>
 #include <unordered_map>
+#include <vector>
 
 extern "C" void LLVMInitializeX86TargetInfo();
 extern "C" void LLVMInitializeX86TargetMC();
 extern "C" void LLVMInitializeX86Disassembler();
+
+static void printLiftTables(const llvm::MCRegisterInfo &registers, const llvm::MCInstrInfo &instructions) {
+    std::vector<uint8_t> widths(registers.getNumRegs());
+    for (unsigned i = 0; i < registers.getNumRegClasses(); ++i) {
+        const auto &group = registers.getRegClass(i);
+        for (auto member : group)
+            widths[member] = group.getSizeInBits() / 8;
+    }
+    for (unsigned reg = 1; reg < registers.getNumRegs(); ++reg) {
+        unsigned root = reg;
+        for (llvm::MCRegAliasIterator aliases(reg, &registers, true); aliases.isValid(); ++aliases) {
+            unsigned alias = *aliases;
+            if (widths[alias] > widths[root] ||
+                (widths[alias] && widths[alias] == widths[root] && alias < root))
+                root = alias;
+        }
+        std::cout << "r " << reg << ' ' << root << '\n';
+    }
+    for (unsigned opcode = 0; opcode < instructions.getNumOpcodes(); ++opcode) {
+        const auto &descriptor = instructions.get(opcode);
+        auto uses = descriptor.implicit_uses();
+        std::cout << "i " << instructions.getName(opcode).str() << ' ' << descriptor.getNumDefs() << ' ' << uses.size();
+        for (auto reg : uses)
+            std::cout << ' ' << reg;
+        for (auto reg : descriptor.implicit_defs())
+            std::cout << ' ' << reg;
+        std::cout << '\n';
+    }
+}
 
 static bool writeEncoding(const llvm::MCInst &row, llvm::MCCodeEmitter &emitter,
                           const llvm::MCSubtargetInfo &subtarget, bool reportFixups = false) {
@@ -107,6 +137,10 @@ int main(int argc, char **argv) {
     llvm::MCTargetOptions options;
     std::unique_ptr<llvm::MCAsmInfo> assembly(target->createMCAsmInfo(*registers, triple, options));
     std::unique_ptr<llvm::MCInstrInfo> instructions(target->createMCInstrInfo());
+    if (argc == 2 && std::string(argv[1]) == "--lift-tables") {
+        printLiftTables(*registers, *instructions);
+        return 0;
+    }
     std::unique_ptr<llvm::MCSubtargetInfo> subtarget(target->createMCSubtargetInfo(triple, "x86-64", "+avx,+avx2,+fma"));
     llvm::MCContext context(llvm::Triple(triple), assembly.get(), registers.get(), subtarget.get());
     std::unique_ptr<llvm::MCCodeEmitter> emitter(target->createMCCodeEmitter(*instructions, context));

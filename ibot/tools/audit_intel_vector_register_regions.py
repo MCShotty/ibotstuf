@@ -98,8 +98,11 @@ class PositionProbe(DiscoveryProbe):
                     pos = start + 8 * i
                     assert self.get(node + 0x1A8, "2Q") == (pos, pos + 8)
 
+    def operand_indices(self, node):
+        return self.read_vector(node + 0x1B8)
+
     def selected_ranges(self, members):
-        reads = [self.read_vector(n + 0x1B8) if self.get(n + 0x60, "B") == (0,) else ()
+        reads = [self.operand_indices(n) if self.get(n + 0x60, "B") == (0,) else ()
                  for n in self.statements[members[0]]]
         return preservation_regions(self.bounds, self.edges, self.vector_setup, self.join, self.scalar_setup, members, reads)
 

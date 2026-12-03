@@ -14183,6 +14183,40 @@ instruction counts for this read-loop form. The caller's lifted graph
 still comes from Intel.
 [Read-loop lowering](../reference/vector_read_loop.py) · [Hardware and index-trace audit](../tools/audit_intel_vector_index_restore.py) · [Per-caller results and emitted hashes](../evidence/intel-1.0.10072.1125/vector-index-restore.json)
 
+## Reconstruction 647 · Deriving allocator operands from decoded x86 instructions
+
+The reconstruction now obtains its register operands from upstream LLVM
+19 and the decoded instruction. All 19,817 opcode descriptors agree with
+the Intel DLL on the explicit definition count and the ordered implicit
+reads and writes. All 387 physical registers map to the same widest
+alias. This includes the mappings from byte and word registers to the
+full integer register and from XMM and YMM registers to ZMM registers.
+
+The lift keeps the original destination register and its widest alias.
+It preserves repeated register reads and their order, omits absent x86
+address registers, and distinguishes a symbol expression from an integer
+immediate. Virtual register IDs survive unchanged. On `xchg r10, r11`,
+LLVM describes two explicit destinations. Intel records R10 as the
+primary definition and puts R11, R10 and R11 into the operand list.
+The model reproduced that sequence on both exchanges in a linked caller.
+Twenty direct instruction lifts also matched with an annotation marker
+and up to two trailing annotations, including the controls with no marker.
+
+Six separately linked callers exercised indexed loads, register
+exchanges, carry and condition-code reads, stack instructions, SIMD
+arithmetic and up to fifteen additional live registers. The reconstruction
+matched all 1,021 operand indices across 484 instructions. They included
+756 register reads, 211 immediate operands and 54 symbol expressions.
+Those inputs drove register discovery, selection of the preservation
+regions and calculation of 1,249 live intervals. All 3,750 emitted bytes
+matched at twelve placements. All 4,752 hardware calls passed.
+
+The input registers are now derived independently of Intel's lifted
+nodes. The linked comparison still uses Intel's graph to determine
+which earlier instruction supplies each register value at joins and
+which definitions reach function exit.
+[Operand reconstruction](../reference/vector_lift_operands.py) · [Table and linked-caller audit](../tools/audit_intel_vector_lift_operands.py) · [Catalog digests, operand counts and results](../evidence/intel-1.0.10072.1125/vector-lift-operands.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -14347,6 +14381,8 @@ still comes from Intel.
    from the lifted caller and compares every visit through both placements.
    Checkpoint 646 preserves the committed scalar index at both exits
    and retains byte-exact replay of the original save behavior.
+   Checkpoint 647 derives the allocator's register operands from upstream
+   LLVM and the decoded instructions, including newly generated code.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.

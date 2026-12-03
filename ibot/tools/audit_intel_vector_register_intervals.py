@@ -22,7 +22,7 @@ from .audit_intel_indexed_vectorizer_filter import link
 from .audit_intel_mispredict_spill_exclusions import register_classes
 from .audit_intel_pass_dispatch import REFERENCE_SHA256, read_rva
 from .audit_intel_vector_register_coloring import tree_nodes
-from .audit_intel_vector_register_discovery import DISCOVER, additional_definitions, ordinary_accesses, program, supply_callee_summary
+from .audit_intel_vector_register_discovery import DISCOVER, additional_definitions, program, supply_callee_summary
 from .audit_intel_vector_register_interference import AFTER_INTERFERE, native_intervals
 from .audit_intel_vector_register_regions import NUMBERED, PositionProbe
 from .audit_intel_vectorizer_callee_registers import GPR_ROOTS, VECTOR_ROOTS
@@ -67,14 +67,13 @@ class IntervalProbe(PositionProbe):
             for i, node in enumerate(statements):
                 if self.get(node + 0x60, "B")[0]:
                     continue
-                primary, extra, reads = ordinary_accesses(self, node)
+                raw, primary, extra, reads = self.operand_accesses(node)
                 if primary in self.export_eligible and not terminal_consumers(node, uses):
                     self.exported.add(primary)
                 mc, = self.get(node + 0x38, "Q")
                 if self.get(mc, "I") == (self.opcodes["CALL64pcrel32"],):
                     access = call
                 else:
-                    raw, = self.get(node + 0x114, "I")
                     if primary in GPR_ROOTS and raw in self.partial_registers:
                         self.partial_writes[self.names[raw]] += 1
                         primary = 0
