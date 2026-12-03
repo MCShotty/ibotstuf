@@ -11,13 +11,13 @@ class BranchComparison(NamedTuple):
     selector: int | None
 
 
-def _integer_compare(opcode: int) -> bool:
+def integer_compare_opcode(opcode: int) -> bool:
     return 0x4E6 <= (opcode & 0xFFFFFFFF) <= 0x509
 
 
 def prescan_marks_branch_or_compare(opcode: int, descriptor_flags: int, operands: Sequence[tuple[int, int]]) -> bool:
     """Apply the opcode-based exclusion before the vector planner visits a source block."""
-    if _integer_compare(opcode):
+    if integer_compare_opcode(opcode):
         return True
     if not descriptor_flags & (1 << 10):
         return False
@@ -37,7 +37,7 @@ def prepare_branch_comparison(opcode: int, condition: int, type_kind: int) -> Br
     opcode &= 0xFFFFFFFF
     selector = lifted_branch_predicate(condition)
     float_compares = (0x52C, 0x52E, 0x4BB7, 0x4BB9, 0x4BBB, 0x4BBC, 0x4BBE)
-    if _integer_compare(opcode) or opcode in float_compares:
+    if integer_compare_opcode(opcode) or opcode in float_compares:
         return BranchComparison("reuse", selector)
     if selector == 32 and (type_kind & 0xFF) == 13:
         return BranchComparison("insert_zero_compare", selector)

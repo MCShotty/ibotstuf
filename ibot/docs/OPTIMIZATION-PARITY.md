@@ -14462,6 +14462,38 @@ instructions. Intel also evaluates how a recognized counter is used
 and which update a loop-exit comparison reads.
 [Induction recognition](../reference/vector_induction.py) · [Native classifier and driver comparison](../tools/audit_intel_vector_induction_roots.py) · [Linked variants and controlled classifications](../evidence/intel-1.0.10072.1125/vector-induction-roots.json)
 
+## Reconstruction 656 · Which uses of two counters the driver accepts
+
+The counter-use check now starts with all the recognized header
+counters and derives their consumers from the decoded register graph.
+Intel publishes the entire set of counters and updates only when the
+consumer and loop-exit checks succeed. With two recognized counters,
+an exit compare can read either update. A copy of either merged
+counter before its increment makes the check publish two empty sets.
+Copying the updated value after the increment passes.
+
+Fifteen linked variants reached this check through the original driver.
+Seven passed and eight failed. Two separate indexed loads of the same
+counter passed. Using the counter as store data failed, including when
+the same instruction also used it as the index. Intel scans backwards
+from the exit branch for an integer CMP. A TEST between a CMP and the
+branch left the earlier CMP subject to the check. An unrelated CMP
+failed, a CMP reading either update passed, and a TEST without a CMP
+required no comparison with an update.
+
+Two additional linked images used the same effective address with R12
+as its base and RBX as its index. The driver's earlier memory-base
+filter rejected both. Running just the counter-use check on those
+graphs showed that the ADD updating R9 may read R12 as an address
+base. An ordinary load reading R12 as the base failed. The exemption
+therefore applies to any recognized update in the loop.
+
+Across the fifteen driver checks and two isolated checks, the model
+matched all seventeen decisions, 29 counter-use queries, 16 compare
+operand checks and both sets of published values. The eight successful
+checks each published R12, R9 and their two update instructions.
+[Counter-use and exit checks](../reference/vector_counter_uses.py) · [Original driver and isolated comparisons](../tools/audit_intel_vector_counter_publication.py) · [Reader identities, compare results and published sets](../evidence/intel-1.0.10072.1125/vector-counter-publication.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -14644,6 +14676,8 @@ and which update a loop-exit comparison reads.
    through the exact stopping instruction and verifies the counter exemption.
    Checkpoint 655 derives recognized induction updates on eight linked
    images and verifies the five that reach the output filter.
+   Checkpoint 656 derives the complete counter and update sets and
+   reproduces their publication for loops with two recognized counters.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.
