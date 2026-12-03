@@ -35,12 +35,16 @@ class CallEffect(NamedTuple):
     defines_locally: bool
 
 
+def function_value(function: int, value: Producer | ExitPhi[Producer]) -> CalleeValue:
+    """Identify a producer across functions, preserving its original owner through nested calls."""
+    return value if isinstance(value, CalleeValue) else CalleeValue(function, value)
+
+
 def resolved_call(function: int, outputs: Sequence[Producer | ExitPhi[Producer]], entry: Sequence[Producer]) -> CallEffect:
     """Share the callee's exported definitions across all calls to that function."""
     replacements = {}
     for r in exported_registers(outputs, entry, RETURN_REGISTERS):
-        value = outputs[r]
-        replacements[r] = value if isinstance(value, CalleeValue) else CalleeValue(function, value)
+        replacements[r] = function_value(function, outputs[r])
     return CallEffect(replacements, False)
 
 

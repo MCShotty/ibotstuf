@@ -37,11 +37,11 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def compile_image(work, loads, omit_divide, auto):
+def compile_image(work, loads, omit_divide, auto, *, source=SOURCE):
     options = ["-O3"] if auto else ["-O2", "-fno-tree-vectorize"]
     subprocess.run(["gcc", *options, "-mabi=ms", "-mavx2", "-mfma", "-fno-asynchronous-unwind-tables",
                     "-fno-stack-protector", "-fno-ident", f"-DHELPER_LOADS={loads}", f"-DOMIT_DIVIDE={int(omit_divide)}",
-                    "-c", SOURCE, "-o", "kernels.o"], cwd=work, check=True)
+                    "-c", source, "-o", "kernels.o"], cwd=work, check=True)
     subprocess.run(["ld", "-m", "i386pep", "--no-insert-timestamp", "--image-base=0x140000000", "--subsystem", "console",
                     "-e", "saxpy", "-o", "kernels.exe", "kernels.o"], cwd=work, check=True)
     raw = (work / "kernels.exe").read_bytes()

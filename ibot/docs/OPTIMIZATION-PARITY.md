@@ -14371,6 +14371,38 @@ calls created 120 distinct definitions. These observations concern the
 vectorizer's analysis of the caller.
 [Register recovery](../reference/vector_lift_values.py) · [Native comparison](../tools/audit_intel_vector_call_recovery.py) · [Call targets, reads and sweep results](../evidence/intel-1.0.10072.1125/vector-call-recovery.json)
 
+## Reconstruction 653 · Predicting the call-output filter from linked x86
+
+The reconstruction now finds the instructions that consume a helper's
+outputs from the decoded caller and callee. It follows register reads
+through block and function-exit merges, keeps shared callee results
+across call sites, and uses those results to predict Intel's loop-output
+decision. Before this checkpoint the call-output comparison supplied
+the consumer lists separately.
+
+Nine linked Windows x64 images exercised the same indexed numerical
+loop with three calls to a helper that reads sixteen constants. All
+nine passed Intel's memory-base and counter-use filters. The original
+DLL and the reconstruction made the following decisions.
+
+| Change to the linked code | Result at the loop-output filter |
+| --- | --- |
+| Original helper | Two used results at each of three calls. The loop survived. |
+| Read the returned XMM0 after the loop | Rejected on the outside read, before the first numerical count. |
+| Overwrite XMM0 after the loop, then perform the same read | Two used results at each call. The loop survived. |
+| Have the helper also write EAX | The unused RAX result added zero to the count. The loop survived. |
+| Read that EAX between calls, read RAX after the third call, or read EAX in the helper | Each change produced a count of three at the first call and rejected the loop. |
+| Read the returned RAX after the loop | Rejected on the outside read, before the first count. |
+| Write and read R10D inside the helper | The used non-return register rejected the loop before the first count. |
+
+The original kept three loops and removed six. At every native query
+the reconstructed graph identified exactly the same final consumer
+instructions. The 35 call-result queries and 36 ordinary loop-value
+queries covered 89 memberships in the returned sets. The evidence
+lists the producer, consumer instruction addresses and call counts in
+each image. This comparison ends at the filter's decision.
+[Register-use graph](../reference/vector_lift_uses.py) · [Linked PE and native filter comparison](../tools/audit_intel_vector_result_consumers.py) · [Per-image decisions and instructions](../evidence/intel-1.0.10072.1125/vector-result-consumers.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -14547,6 +14579,8 @@ vectorizer's analysis of the caller.
    calls and verifies the snapshots that survive loop recovery.
    Checkpoint 652 reproduces the local and downstream uses of call
    results across deferred joins for all four target-resolution paths.
+   Checkpoint 653 derives shared callee-result consumers from the
+   decoded functions and predicts the call-output filter on nine images.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.

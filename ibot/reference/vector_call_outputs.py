@@ -1,11 +1,12 @@
 """The call-result part of Intel's forward vectorizer loop-output check."""
 
-from collections.abc import Collection, Mapping, Sequence
-from typing import NamedTuple
+from collections.abc import Collection, Hashable, Mapping, Sequence
+from typing import NamedTuple, TypeVar
 
 
 # Register IDs in Intel's x64 return mask: RAX, RCX, RDX, ZMM0 and ZMM1.
 RETURN_REGISTERS = frozenset((51, 54, 56, 247, 248))
+T = TypeVar("T", bound=Hashable)
 
 
 class Consumer(NamedTuple):
@@ -20,8 +21,8 @@ class CallOutputDecision(NamedTuple):
 
 def check_call_outputs(
     calls: Sequence[int],
-    definitions: Mapping[int, Mapping[int, int]],
-    uses: Mapping[int, Collection[Consumer]],
+    definitions: Mapping[int, Mapping[int, T]],
+    uses: Mapping[T, Collection[Consumer]],
     *,
     caller: int,
     loop_blocks: Collection[int],

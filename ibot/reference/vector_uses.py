@@ -1,17 +1,20 @@
 """Reachability through forwarding definitions in Intel's vectorizer use graph."""
 
-from collections.abc import Mapping
-from typing import NamedTuple
+from collections.abc import Hashable, Mapping
+from typing import Generic, NamedTuple, TypeVar
 
 
-class ValueUses(NamedTuple):
-    users: tuple[int, ...] = ()
+T = TypeVar("T", bound=Hashable)
+
+
+class ValueUses(NamedTuple, Generic[T]):
+    users: tuple[T, ...] = ()
     forwarding: bool = False
     attached: bool = True
     ignored_use: bool = False
 
 
-def terminal_consumers(root: int, values: Mapping[int, ValueUses]) -> frozenset[int]:
+def terminal_consumers(root: T, values: Mapping[T, ValueUses[T]]) -> frozenset[T]:
     """Follow forwarding definitions and collect attached, visible terminal users.
 
     Attachment and ignore flags apply when a use reaches a terminal instruction.

@@ -11,7 +11,7 @@ import pefile
 from unicorn import UC_HOOK_CODE
 from unicorn import x86_const as reg
 
-from .audit_intel_compiled_vectorizer_admission import compile_image, decode_graph, digest, host
+from .audit_intel_compiled_vectorizer_admission import SOURCE as KERNEL_SOURCE, compile_image, decode_graph, digest, host
 from .audit_intel_compiled_vectorizer_filter import CompiledFilter, check_source_definitions
 from .audit_intel_pass_dispatch import REFERENCE_SHA256
 from .audit_intel_x86_native_decode import NativeX86Decoder
@@ -23,8 +23,8 @@ MODES = ("advancing_base", "indexed_base")
 RETURNS = {0x347a4a: "memory_bases", 0x347ac1: "counter_uses", 0x347ad8: "loop_outputs", 0x347aef: "carried_phis"}
 
 
-def link(work, *, source=SOURCE, modes=MODES):
-    _, original, rvas, sizes = compile_image(work, 16, False, False)
+def link(work, *, source=SOURCE, modes=MODES, kernel_source=KERNEL_SOURCE):
+    _, original, rvas, sizes = compile_image(work, 16, False, False, source=kernel_source)
     table, helper = (original.get_data(rvas[name], sizes[name]) for name in ("offsets", "twice"))
     subprocess.run(["gcc", "-c", source, "-o", "loops.o"], cwd=work, check=True)
     subprocess.run(["objcopy", "--globalize-symbol=twice", "kernels.o", "leaf.o"], cwd=work, check=True)
