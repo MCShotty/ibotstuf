@@ -15306,6 +15306,46 @@ Windows remains open.
 
 [Image reconstruction and observed stacks](../tools/audit_intel_profiled_call_unwind.py) · [Win64 lookup, unwind and execution](../tools/fixtures/check_profiled_call_unwind.c) · [Results by profile and file hash](../evidence/intel-1.0.10072.1125/profiled-call-unwind.json)
 
+## Reconstruction 683 · Effective target limits on Intel’s shipped branch counts
+
+Intel sets the default trial limit to three for both indirect calls and
+jump tables. For ordinary measured counts, the call rule can select at
+most **two** targets. The first must account for at least half of the
+candidate count. Once it does, a second that accounts for 30% of the
+original total also covers half the remaining count. Those two consume
+at least 80%, leaving too little for a third. The jump-table rule can
+select three because it requires 5% of the total and 30% of the remainder.
+
+The 32 profiles in Intel’s installer contain 3,689,417 branch records.
+Of 2,839,700 source addresses counted across those profiles, 148,638
+had multiple observed destinations. The audit supplied each such site's
+complete ranked counts to the DLL twice, once for each transfer type.
+Intel’s own instructions summed each vector, read the initialized options,
+applied the trial limit and selected the prefix. The reconstruction agreed
+on all 90,523 distinct weight vectors.
+
+| Targets selected | Call rule | Jump-table rule by destination |
+| ---: | ---: | ---: |
+| 0 | 37,467 | 12,827 |
+| 1 | 69,568 | 21,594 |
+| 2 | 41,603 | 74,861 |
+| 3 | 0 | 39,356 |
+
+The jump-table rule selected more destinations on 79,181 inputs.
+For example, one shipped profile had counts of 183,699, 177,562 and
+172,243 at one address. The call rule selected none and the jump-table
+rule selected all three. The comparison supplies all sampled destinations
+as available candidates after site admission. Identifying which rule Intel
+used at a particular application instruction requires its matching binary.
+
+The DLL uses unsigned 64-bit multiplication. Three equal weights of
+122,978,293,824,730,344 selected zero call targets. Raising each by one
+wrapped the first remaining-count multiplication and selected three.
+The largest site total in the shipped comparison was 28,304,112.
+All its percentage products fit.
+
+[Native selector and corpus comparison](../tools/audit_package_promotion_thresholds.py) · [Per-profile matrices, inputs and arithmetic controls](../evidence/intel-1.0.10072.1125/package-promotion-thresholds.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -15385,6 +15425,8 @@ Windows remains open.
    and execution from the saved numerical PE files.
    Checkpoint 682 follows source and translated returns through the live
    Wine loader and unwinder in both physical function orders.
+   Checkpoint 683 verifies the effective call and jump-table target limits
+   across all multi-destination count distributions in Intel’s shipped profiles.
 2. **Trace automatic vectorizer admission.** Checkpoints 497–498 trace
    the generated counter from module construction to the nested count
    decision. Checkpoint 506 follows both nested outcomes through final
