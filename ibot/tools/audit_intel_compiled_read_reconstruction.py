@@ -58,21 +58,27 @@ def source_function(graph, helper_rva):
 
 def read_result_used(cs, image, graph, header):
     loop = graph.blocks[header]
-    first = next(cs.disasm(image.get_data(loop[0].address, loop[0].size), loop[0].address))
-    name = first.reg_name(first.operands[0].reg)
-    assert name.startswith("xmm")
-    aliases = {prefix + name[3:] for prefix in ("xmm", "ymm", "zmm")}
-    # Both matched sources have a single terminal block after the read loop.
+    destinations = set()
+    for source in loop[:-3]:
+        ins = next(cs.disasm(image.get_data(source.address, source.size), source.address))
+        name = ins.reg_name(ins.operands[0].reg)
+        assert name.startswith("xmm")
+        destinations.add(name[3:])
+
+    def vector_numbers(row, operands):
+        names = (row.reg_name(r) for r in operands)
+        return {name[3:] for name in names if name.startswith(("xmm", "ymm", "zmm"))}
+
+    # The matched sources have a single terminal block after the read loop.
     exit_block = graph.successors[header][1]
     assert not graph.successors[exit_block]
     for source in graph.blocks[exit_block]:
         row = next(cs.disasm(image.get_data(source.address, source.size), source.address))
         assert not row.group(capstone.CS_GRP_CALL)
         read, written = row.regs_access()
-        if any(row.reg_name(r) in aliases for r in read):
+        if destinations & vector_numbers(row, read):
             return True
-        if any(row.reg_name(r) in aliases for r in written):
-            return False
+        destinations.difference_update(vector_numbers(row, written))
     return False
 
 
@@ -107,7 +113,7 @@ def place(function, entry, helper_rva, encoder):
 
 
 def programs(vendor, directory, tool, base, bound, registers, *, kernel_source=KERNEL_SOURCE, helper_loads=16,
-             admission=None, source_text=None, packed_probe=None, observed_vector=0):
+             admission=None, source_text=None, packed_probe=None, observed_vector=0, lane_result=None, float_inputs=None):
     source = SOURCE
     if source_text is not None:
         source = directory / "read_loops.S"
@@ -202,7 +208,8 @@ def programs(vendor, directory, tool, base, bound, registers, *, kernel_source=K
                                source_sha256_without_call_displacements=digest(without_call_displacements(code, rvas[mode], cs)))
     return dict(source_pe_sha256=digest(binary), read_base=base, bound=bound,
                 allocation=allocation, cases=cases,
-                **check_hardware(directory, memory, entries, arithmetic_loads=helper_loads, observed_vector=observed_vector))
+                **check_hardware(directory, memory, entries, arithmetic_loads=helper_loads, observed_vector=observed_vector,
+                                 lane_result=lane_result, float_inputs=float_inputs))
 
 
 def audit(dll, work, tool):

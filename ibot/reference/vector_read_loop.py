@@ -1,4 +1,4 @@
-"""Build the virtual and allocated x86 graphs for an admitted, zero-start, unit-stride float read."""
+"""Build x86 graphs for an admitted, unit-stride float read and its dependent register arithmetic."""
 
 from collections.abc import Mapping
 from dataclasses import dataclass, replace
@@ -8,6 +8,7 @@ from .control_flow import Edge, EdgeKind, UNKNOWN_COUNT
 from .decoded_module import DecodedBlock, DecodedFunction
 from .guarded_block_layout import SYMBOL, fix_guarded_branches
 from .vector_immediates import REGISTER
+from .vector_opcodes import lookup_packed_opcode
 from .vector_registers import X86VectorRegisterAllocator, vector_memory_opcode
 from .x86_shortening import IMMEDIATE, Instruction
 
@@ -54,16 +55,52 @@ def _two(taken, fallthrough, taken_count=0, fallthrough_count=0):
     return (Edge(taken, EdgeKind.TAKEN, taken_count, 0), Edge(fallthrough, EdgeKind.FALLTHROUGH, fallthrough_count, 0))
 
 
+_FLOAT_BINARY = {"VADDSSrr_Int", "VMULSSrr_Int", "VSUBSSrr_Int", "VDIVSSrr_Int"}
+_FLOAT_FUSED = {"VFMADD213SSr_Int", "VFMADD231SSr_Int"}
+
+
+def _widen_register_chain(rows, registers, scalar_input, packed_input):
+    if not rows:
+        return ()
+    xmm_to_ymm = {number: registers["YMM" + name[3:]] for name, number in registers.items()
+                  if name.startswith("XMM") and "YMM" + name[3:] in registers}
+    available = {scalar_input: packed_input}
+    result = []
+    for row in rows:
+        opcode = row.opcode
+        if opcode in _FLOAT_BINARY:
+            operand_count = 3
+        elif opcode in _FLOAT_FUSED:
+            operand_count = 4
+        elif opcode == "VMOVAPSrr":
+            operand_count = 2
+        else:
+            raise ValueError(f"Unsupported indexed float operation {opcode}")
+        if len(row.operands) != operand_count or any(k != REGISTER or r not in xmm_to_ymm for k, r in row.operands):
+            raise ValueError(f"Expected scalar register operands for {opcode}")
+        destination, *sources = (r for _, r in row.operands)
+        if opcode in _FLOAT_FUSED and sources[0] != destination:
+            raise ValueError(f"Expected a tied accumulator for {opcode}")
+        if any(r not in available for r in sources):
+            raise ValueError("The scalar operation needs a value outside the indexed loop")
+        operands = ((REGISTER, xmm_to_ymm[destination]), *((REGISTER, available[r]) for r in sources))
+        if opcode != "VMOVAPSrr":
+            operands += ((REGISTER, registers["MXCSR"]),)
+        result.append(_instruction(lookup_packed_opcode(opcode, 32, 256), *operands))
+        available[destination] = xmm_to_ymm[destination]
+    return tuple(result)
+
+
 def plan_float_read(function: DecodedFunction, preheader: int, header: int, registers: Mapping[str, int], *,
                     allocator: X86VectorRegisterAllocator | None = None, packed_result: int | None = None) -> VirtualReadLoop:
     """Construct the machine instructions and CFG handed to register discovery, before branch repair."""
     by_label = {block.label: block for block in function.blocks}
     predecessor, loop = by_label[preheader], by_label[header]
     incoming = {b.label for b in function.blocks if any(edge.target == header for edge in b.successors)}
-    if (not predecessor.code or len(loop.code) != 4 or len(loop.successors) != 2
+    if (not predecessor.code or len(loop.code) < 4 or len(loop.successors) != 2
             or tuple(e.target for e in predecessor.successors) != (header,) or incoming != {preheader, header}):
-        raise ValueError("Expected a four-instruction read loop with a single-entry preheader")
-    load, increment, compare, branch = loop.code
+        raise ValueError("Expected an indexed read loop with a single-entry preheader")
+    load, *operations, increment, compare, branch = loop.code
     if (load.opcode, increment.opcode, compare.opcode) != ("VMOVSSrm", "ADD64ri8", "CMP64rr"):
         raise ValueError("Unsupported read, increment or comparison")
     if branch.opcode not in ("JCC_1", "JCC_4") or branch.operands[:2] != ((SYMBOL, header), (IMMEDIATE, 5)):
@@ -85,6 +122,7 @@ def plan_float_read(function: DecodedFunction, preheader: int, header: int, regi
         if not scalar.startswith("XMM") or "YMM" + scalar[3:] not in registers:
             raise ValueError("Expected a scalar XMM destination with a YMM alias")
         packed_result = registers["YMM" + scalar[3:]]
+    arithmetic = _widen_register_chain(operations, registers, load.operands[0][1], packed_result)
     if allocator is None:
         allocator = X86VectorRegisterAllocator()
     roles = ReadLoopTemporaries(*(allocator.allocate(0x0D) for _ in ReadLoopTemporaries._fields))
@@ -108,7 +146,7 @@ def plan_float_read(function: DecodedFunction, preheader: int, header: int, regi
              _instruction("IMUL64rri32", resume, rounded, (IMMEDIATE, 1)), _instruction("MOV32ri", counter, zero_imm),
              _instruction("MOV64rr", index, scalar_index))
     memory = (*load.operands[1:3], index, *load.operands[4:])
-    body = (_instruction(vector_memory_opcode(256, 1), (REGISTER, packed_result), *memory),
+    body = (_instruction(vector_memory_opcode(256, 1), (REGISTER, packed_result), *memory), *arithmetic,
             _instruction("ADD32ri", counter, counter, eight), _instruction("ADD64ri32", index, index, eight),
             _instruction("CMP32rr", counter, rounded), jump(packed, 4))
     # The original Jcc names the packed block until the writer repairs it from the ordered edges.

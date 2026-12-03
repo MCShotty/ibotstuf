@@ -187,8 +187,14 @@ int main(int argc, char **argv) {
         if (!(std::cin >> count))
             return 1;
         auto found = opcodes.find(name);
-        if (found == opcodes.end() || instructions->get(found->second).isPseudo() ||
-            instructions->get(found->second).getNumOperands() != count) {
+        if (found == opcodes.end() || instructions->get(found->second).isPseudo()) {
+            std::cerr << "Unsupported fixed instruction " << name << '\n';
+            return 1;
+        }
+        const auto &description = instructions->get(found->second);
+        const unsigned explicitCount = description.getNumOperands();
+        const auto implicitUses = description.implicit_uses();
+        if (count != explicitCount && count != explicitCount + implicitUses.size()) {
             std::cerr << "Unsupported fixed instruction or operand count for " << name << '\n';
             return 1;
         }
@@ -199,6 +205,12 @@ int main(int argc, char **argv) {
             std::int64_t value;
             if (!(std::cin >> kind >> value))
                 return 1;
+            if (i >= explicitCount) {
+                // Intel carries the implicit reads on generated MC records. LLVM encodes the explicit operands.
+                if (kind != 'r' || value != implicitUses[i - explicitCount])
+                    return 1;
+                continue;
+            }
             if (kind == 'r' && value >= 0 && static_cast<std::uint64_t>(value) < registers->getNumRegs())
                 row.addOperand(llvm::MCOperand::createReg(value));
             else if (kind == 'i')

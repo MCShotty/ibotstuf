@@ -14724,6 +14724,36 @@ placements. All 4,752 hardware executions passed, including 168
 observations of eight source floats in the selected YMM register.
 [Width selector](../reference/vector_registers.py) · [LLVM catalogue, original compiler and hardware comparison](../tools/audit_intel_vector_register_width.py) · [Alias and caller results](../evidence/intel-1.0.10072.1125/vector-register-width.json)
 
+## Reconstruction 664 · Eight-lane floating-point arithmetic from a scalar loop
+
+Intel widened a scalar indexed float load and the instructions that
+used it within the same loop. The reconstruction now follows those
+register dependencies through add, multiply, subtract, move, two forms
+of fused multiply-add and divide. Both fused instructions read and
+overwrite the accumulator in YMM4. Intel records the floating-point
+control register MXCSR as an input on the arithmetic instructions.
+The encoder checks those implicit reads against LLVM's x86 instruction
+descriptions and emits the explicit machine operands.
+
+The comparison used five independently linked Windows images, each with
+two callers. Four callers widened. All five callers that stored the final
+scalar result after the loop stayed scalar. Adding one input-pointer load
+to the earlier helper kept the fifth pair scalar even though its caller
+instructions matched those in a widened example. Across twenty placements,
+the reconstruction matched all 5,056 emitted bytes. The four widened
+callers also matched the original's 18 packed arithmetic and move
+instructions and 844 register live intervals.
+
+All 7,920 hardware calls passed for lengths zero through 65 at four
+input alignments. The check read back 224 complete eight-lane results
+and compared their bits with independently calculated values. In the
+fused sequence, 52 of the 260 input positions gave a different final
+result when the multiplications and additions were rounded separately.
+At length 16 with aligned input, lane 1 of the final vector held
+`0x4081c917` for input `0x3f416c0e`. Separate rounding gives
+`0x4081c918`.
+[Indexed float lowering](../reference/vector_read_loop.py) · [Original compiler and hardware comparison](../tools/audit_intel_vector_float_arithmetic.py) · [Per-caller code matches and floating-point results](../evidence/intel-1.0.10072.1125/vector-float-arithmetic.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -14927,6 +14957,9 @@ observations of eight source floats in the selected YMM register.
    Checkpoint 663 verifies width-dependent alias selection across the
    physical register catalogue and executes widened reads using three
    different SIMD destinations.
+   Checkpoint 664 reconstructs dependent floating-point instructions
+   in the packed loop and checks both fused multiply-add forms against
+   independently rounded lane results on hardware.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.

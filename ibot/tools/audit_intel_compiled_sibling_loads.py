@@ -14,6 +14,7 @@ import pefile
 from unicorn import UC_HOOK_CODE
 from unicorn import x86_const as reg
 
+from ibot.reference.vector_opcodes import lookup_packed_opcode
 from .audit_intel_branch_fixup import BranchFixupProbe
 from .audit_intel_compiled_vectorizer_admission import decode_graph, digest, expected_byte
 from .audit_intel_compiled_vectorizer_filter import CompiledFilter, profile
@@ -105,7 +106,11 @@ class CompiledSiblings(SiblingSelectionProbe):
         layout = self.pointer_vector(self.function + 0x410)
         assert len(layout) == len(self.blocks) + (6 if packed else 0)
         opcodes = tuple(r.opcode for r in self.read_block_code(layout[-1])) if packed else ()
-        assert opcodes == (PACKED_BODY if packed else ())
+        if packed:
+            operations = tuple(lookup_packed_opcode(row.instruction.opcode, 32, 256) for row in caller.blocks[heads[1]][1:-3])
+            assert opcodes == (PACKED_BODY[0], *operations, *PACKED_BODY[1:])
+        else:
+            assert not opcodes
         return dict(caller_rva=rvas[mode], selected_loop_rvas=[caller.blocks[i][0].address for i in selection.blocks],
                     gates=dict(self.checks), lowered_loop_rvas=[caller.blocks[i][0].address for i in self.lowered_heads],
                     backedge_counts=self.counts, packed_instructions=opcodes, original_blocks=len(self.blocks),
@@ -140,7 +145,7 @@ def without_call_displacements(code, start, decoder):
     return normalized
 
 
-def check_hardware(work, memory, cases, *, packed_count_check=None, arithmetic_loads=16, observed_vector=0):
+def check_hardware(work, memory, cases, *, packed_count_check=None, arithmetic_loads=16, observed_vector=0, lane_result=None, float_inputs=None):
     assert 0 <= observed_vector < 16
     assembly = [".text", ".p2align 12", ".Lmapped:", '.incbin "numeric-image.bin"']
     (work / "numeric-image.bin").write_bytes(memory)
@@ -163,8 +168,11 @@ def check_hardware(work, memory, cases, *, packed_count_check=None, arithmetic_l
         fn.restype = ctypes.c_uint64
         witnesses = 0
         for alignment in alignments:
-            xs = [((5 * i + alignment + 3) % 19 + 1) / 16 for i in range(65)]
+            xs = (float_inputs(alignment) if float_inputs is not None else
+                  [((5 * i + alignment + 3) % 19 + 1) / 16 for i in range(65)])
+            assert len(xs) == 65
             expected = bytes(expected_byte(x, arithmetic_loads, fmaf, arithmetic=True) for x in xs)
+            results = xs if lane_result is None else [lane_result(x, fmaf) for x in xs]
             original = bytearray(b"\xd1" * 384)
             source = ctypes.create_string_buffer(len(original))
             start = 32 + (alignment - ctypes.addressof(source)) % 32
@@ -183,10 +191,10 @@ def check_hardware(work, memory, cases, *, packed_count_check=None, arithmetic_l
                 want = bytearray(b"\xa5" * 48)
                 struct.pack_into("<Q", want, 16, stored)
                 if name.startswith("keep_last_read") and count:
-                    struct.pack_into("<f", want, 24, xs[count - 1])
+                    struct.pack_into("<f", want, 24, results[count - 1])
                 assert record.raw == want
                 wide = packed and count > 8 and count % 8 == 0
-                values = xs[count - 8:count] if wide else [xs[count - 1] if count else 0.0] + [0.0] * 7
+                values = results[count - 8:count] if wide else [results[count - 1] if count else 0.0] + [0.0] * 7
                 assert lanes.raw == b"\xa5" * 16 + struct.pack("<8f", *values) + b"\xa5" * 16
                 witnesses += int(wide)
                 passed += 1

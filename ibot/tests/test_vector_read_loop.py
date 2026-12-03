@@ -63,6 +63,18 @@ class VectorReadLoopTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "YMM destination"):
             assign_float_read(plan, registers, replace(self.allocation, packed_result=10))
 
+    def test_packed_arithmetic_uses_loaded_lanes_and_keeps_the_tied_fma_input(self):
+        regs = {**self.regs, "XMM0": 8, "YMM0": 7, "XMM1": 11, "YMM1": 12, "MXCSR": 20}
+        x, y = (1, 8), (1, 11)
+        add = instruction("VADDSSrr_Int", y, x, x)
+        fma = instruction("VFMADD213SSr_Int", y, y, x, x)
+        body = (self.rows[0], add, fma, *self.rows[1:])
+        packed = plan_float_read(self.function(body), 3, 8, regs).function.blocks[-1]
+        self.assertEqual(packed.code[1:3], (instruction("VADDPSYrr", (1, 12), (1, 7), (1, 7), (1, 20)),
+                                            instruction("VFMADD213PSYr", (1, 12), (1, 12), (1, 7), (1, 7), (1, 20))))
+        with self.assertRaisesRegex(ValueError, "outside the indexed loop"):
+            plan_float_read(self.function((self.rows[0], fma, *self.rows[1:])), 3, 8, regs)
+
     def test_different_step_is_outside_this_recipe(self):
         increment = self.rows[1]._replace(operands=(*self.rows[1].operands[:2], (2, 2)))
         source = self.function((self.rows[0], increment, *self.rows[2:]))

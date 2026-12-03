@@ -70,7 +70,8 @@ class SourceAllocatedProbe(VirtualReadProbe):
             self.source_merges = merges
         else:
             source_blocks = len(self.plan.function.blocks) - 4
-            expected_counts = ((1, 0), (2, 0), (3, 2), (4, 16), (4, 24))
+            generated = sum(row.location == 0 for b in self.plan.function.blocks for row in b.code)
+            expected_counts = ((1, 0), (2, 0), (3, 2), (4, 16), (4, generated))
             assert self.refreshes == [(0x8304CF if i < 4 else 0x34958C, source_blocks + delta, instructions)
                                       for i, (delta, instructions) in enumerate(expected_counts)]
             assert self.source_merges.items() <= merges.items()
