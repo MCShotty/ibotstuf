@@ -14,8 +14,8 @@ from unicorn import UC_HOOK_CODE
 from unicorn import x86_const as reg
 
 from ibot.reference.vector_lift_operands import llvm_lift_tables
-from ibot.reference.vector_read_allocation import ReadCallee, allocate_float_read
-from ibot.reference.vector_read_loop import assign_float_read, plan_float_read, read_loop_invariants
+from ibot.reference.vector_read_allocation import ReadCallee, lower_allocated_float_read
+from ibot.reference.vector_read_loop import read_loop_invariants
 from ibot.reference.vector_special_recipes import CONVERT_SIGNED, ROUND_SCALAR, special_packed_operation
 from .audit_intel_compiled_read_reconstruction import place, programs, source_function
 from .audit_intel_compiled_sibling_loads import CompiledSiblings, MODES, check_hardware
@@ -170,11 +170,12 @@ def corrected_graph(helper, caller, helper_rva, caller_rva, vendor, registers, t
     preheader, = (p for p in caller.predecessors[header] if p != header)
     source = source_function(caller, helper_rva)
     invariants = read_loop_invariants(header, cm.settled[header].entry, cm.decoded, registers, tables[0])
-    plan = plan_float_read(source, preheader, header, registers, invariant_sources=invariants)
-    a = allocate_float_read(plan, target, cm.rva, cm.settled, dict(enumerate(cm.parents)), cm.calls,
-                            {hm.rva: ReadCallee(hm.settled, hm.outputs, hm.decoded)})
-    assert a.allocation is not None
-    return assign_float_read(plan, registers, a.allocation)
+    graph, analysis = lower_allocated_float_read(source, preheader, header, registers, target, cm.rva, cm.settled,
+                                                 dict(enumerate(cm.parents)), cm.calls,
+                                                 {hm.rva: ReadCallee(hm.settled, hm.outputs, hm.decoded)},
+                                                 invariant_sources=invariants)
+    assert analysis.allocation is not None
+    return graph
 
 
 def check_corrected(work, result, graph, helper_rva, tool, oracle):

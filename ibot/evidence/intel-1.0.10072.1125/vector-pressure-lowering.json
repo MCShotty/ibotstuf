@@ -1,0 +1,2133 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "read_definition_assignment": {
+      "start_rva": 8722810,
+      "end_rva": 8722860,
+      "sha256": "02727e4b3732e7f71c546700550044034fd13adef0e6ffce4eac1b3d2f35bec2",
+      "instructions": 10
+    },
+    "select_definition_alias": {
+      "start_rva": 8722891,
+      "end_rva": 8722921,
+      "sha256": "3689642422e25afecf16d4bb5ea54784d9ed0caa068a08f74acc45e5eb6a0c99",
+      "instructions": 8
+    },
+    "select_and_store_operand_alias": {
+      "start_rva": 8722952,
+      "end_rva": 8722997,
+      "sha256": "98da59825693d10b73d6f04dbd7b3b328387c1163bb6eb380a8a3b1f21e9b6c0",
+      "instructions": 12
+    }
+  },
+  "totals": {
+    "images": 7,
+    "full_definitions": 377,
+    "native_alias_returns": 758,
+    "spills": 9,
+    "packed_placements": 6,
+    "scalar_placements": 8,
+    "intel_packed_bytes": 5800,
+    "relocated_scalar_bytes": 1856,
+    "hardware_calls": 5544,
+    "eight_lane_results": 168
+  },
+  "cases": {
+    "distinct_14": {
+      "source_pe_sha256": "b29283db81d105bb2af873a6b88f1bae432c186f44adb60e50ae7b875ca518ab",
+      "source_addends": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "spills": 0,
+      "definitions": [
+        {
+          "opcode": "ADD32ri",
+          "physical": "RDX",
+          "bits": 32,
+          "alias": "EDX",
+          "definitions": 1
+        },
+        {
+          "opcode": "ADD64ri32",
+          "physical": "RAX",
+          "bits": 64,
+          "alias": "RAX",
+          "definitions": 1
+        },
+        {
+          "opcode": "IMUL64rri32",
+          "physical": "RDI",
+          "bits": 64,
+          "alias": "RDI",
+          "definitions": 1
+        },
+        {
+          "opcode": "MOV32ri",
+          "physical": "RDX",
+          "bits": 32,
+          "alias": "EDX",
+          "definitions": 1
+        },
+        {
+          "opcode": "MOV32ri",
+          "physical": "R8",
+          "bits": 32,
+          "alias": "R8D",
+          "definitions": 14
+        },
+        {
+          "opcode": "MOV64ri",
+          "physical": "RCX",
+          "bits": 64,
+          "alias": "RCX",
+          "definitions": 1
+        },
+        {
+          "opcode": "MOV64rr",
+          "physical": "RAX",
+          "bits": 64,
+          "alias": "RAX",
+          "definitions": 1
+        },
+        {
+          "opcode": "MOV64rr",
+          "physical": "RCX",
+          "bits": 64,
+          "alias": "RCX",
+          "definitions": 1
+        },
+        {
+          "opcode": "MOV64rr",
+          "physical": "RDI",
+          "bits": 64,
+          "alias": "RDI",
+          "definitions": 1
+        },
+        {
+          "opcode": "SUB64rr",
+          "physical": "RCX",
+          "bits": 64,
+          "alias": "RCX",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM1",
+          "bits": 32,
+          "alias": "ZMM1",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM2",
+          "bits": 32,
+          "alias": "ZMM2",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM4",
+          "bits": 32,
+          "alias": "ZMM4",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM5",
+          "bits": 32,
+          "alias": "ZMM5",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM6",
+          "bits": 32,
+          "alias": "ZMM6",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM7",
+          "bits": 32,
+          "alias": "ZMM7",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM8",
+          "bits": 32,
+          "alias": "ZMM8",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM9",
+          "bits": 32,
+          "alias": "ZMM9",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM10",
+          "bits": 32,
+          "alias": "ZMM10",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM11",
+          "bits": 32,
+          "alias": "ZMM11",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM12",
+          "bits": 32,
+          "alias": "ZMM12",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM13",
+          "bits": 32,
+          "alias": "ZMM13",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM14",
+          "bits": 32,
+          "alias": "ZMM14",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM15",
+          "bits": 32,
+          "alias": "ZMM15",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM1",
+          "bits": 32,
+          "alias": "ZMM1",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM2",
+          "bits": 32,
+          "alias": "ZMM2",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM4",
+          "bits": 32,
+          "alias": "ZMM4",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM5",
+          "bits": 32,
+          "alias": "ZMM5",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM6",
+          "bits": 32,
+          "alias": "ZMM6",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM7",
+          "bits": 32,
+          "alias": "ZMM7",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM8",
+          "bits": 32,
+          "alias": "ZMM8",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM9",
+          "bits": 32,
+          "alias": "ZMM9",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM10",
+          "bits": 32,
+          "alias": "ZMM10",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM11",
+          "bits": 32,
+          "alias": "ZMM11",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM12",
+          "bits": 32,
+          "alias": "ZMM12",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM13",
+          "bits": 32,
+          "alias": "ZMM13",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM14",
+          "bits": 32,
+          "alias": "ZMM14",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM15",
+          "bits": 32,
+          "alias": "ZMM15",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDQUYrr",
+          "physical": "ZMM3",
+          "bits": 32,
+          "alias": "ZMM3",
+          "definitions": 1
+        },
+        {
+          "opcode": "VPADDDYrr",
+          "physical": "ZMM3",
+          "bits": 32,
+          "alias": "ZMM3",
+          "definitions": 14
+        }
+      ],
+      "first_unassigned": null,
+      "result": "packed",
+      "output_comparison": "intel_widened_bytes",
+      "outputs": [
+        {
+          "placement": 4096,
+          "bytes": 1149,
+          "sha256": "0a5117f2f2a75fb0c5240f0f9c8976cddd77d5514908e8d3e0ddd44626545e42"
+        },
+        {
+          "placement": 36864,
+          "bytes": 1149,
+          "sha256": "346d7bf9ff63029c705c0fe18d2e2cb53898a7e972435545e0c7bfc05b306c23"
+        }
+      ],
+      "hardware_calls": 792,
+      "input_lengths": [
+        0,
+        65
+      ],
+      "alignments_mod_32": [
+        0,
+        4,
+        12,
+        28
+      ],
+      "final_eight_lane_loads": {
+        "count_reads_source": 0,
+        "count_reads_at_4096": 28,
+        "count_reads_at_36864": 28
+      }
+    },
+    "distinct_15": {
+      "source_pe_sha256": "44fa343692f8fdc31444d9cba9aeff359a0c77f48c8cee77d6b1930ab149348a",
+      "source_addends": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "spills": 1,
+      "definitions": [
+        {
+          "opcode": "IMUL64rri32",
+          "physical": "RDI",
+          "bits": 64,
+          "alias": "RDI",
+          "definitions": 1
+        },
+        {
+          "opcode": "MOV32ri",
+          "physical": "RDX",
+          "bits": 32,
+          "alias": "EDX",
+          "definitions": 1
+        },
+        {
+          "opcode": "MOV32ri",
+          "physical": "R8",
+          "bits": 32,
+          "alias": "R8D",
+          "definitions": 15
+        },
+        {
+          "opcode": "MOV64ri",
+          "physical": "RCX",
+          "bits": 64,
+          "alias": "RCX",
+          "definitions": 1
+        },
+        {
+          "opcode": "MOV64rr",
+          "physical": "RAX",
+          "bits": 64,
+          "alias": "RAX",
+          "definitions": 1
+        },
+        {
+          "opcode": "MOV64rr",
+          "physical": "RCX",
+          "bits": 64,
+          "alias": "RCX",
+          "definitions": 1
+        },
+        {
+          "opcode": "MOV64rr",
+          "physical": "RDI",
+          "bits": 64,
+          "alias": "RDI",
+          "definitions": 1
+        },
+        {
+          "opcode": "SUB64rr",
+          "physical": "RCX",
+          "bits": 64,
+          "alias": "RCX",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM1",
+          "bits": 32,
+          "alias": "ZMM1",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM2",
+          "bits": 32,
+          "alias": "ZMM2",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM4",
+          "bits": 32,
+          "alias": "ZMM4",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM5",
+          "bits": 32,
+          "alias": "ZMM5",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM6",
+          "bits": 32,
+          "alias": "ZMM6",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM7",
+          "bits": 32,
+          "alias": "ZMM7",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM8",
+          "bits": 32,
+          "alias": "ZMM8",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM9",
+          "bits": 32,
+          "alias": "ZMM9",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM10",
+          "bits": 32,
+          "alias": "ZMM10",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM11",
+          "bits": 32,
+          "alias": "ZMM11",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM12",
+          "bits": 32,
+          "alias": "ZMM12",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM13",
+          "bits": 32,
+          "alias": "ZMM13",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM14",
+          "bits": 32,
+          "alias": "ZMM14",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM15",
+          "bits": 32,
+          "alias": "ZMM15",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM1",
+          "bits": 32,
+          "alias": "ZMM1",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM2",
+          "bits": 32,
+          "alias": "ZMM2",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM4",
+          "bits": 32,
+          "alias": "ZMM4",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM5",
+          "bits": 32,
+          "alias": "ZMM5",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM6",
+          "bits": 32,
+          "alias": "ZMM6",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM7",
+          "bits": 32,
+          "alias": "ZMM7",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM8",
+          "bits": 32,
+          "alias": "ZMM8",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM9",
+          "bits": 32,
+          "alias": "ZMM9",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM10",
+          "bits": 32,
+          "alias": "ZMM10",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM11",
+          "bits": 32,
+          "alias": "ZMM11",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM12",
+          "bits": 32,
+          "alias": "ZMM12",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM13",
+          "bits": 32,
+          "alias": "ZMM13",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM14",
+          "bits": 32,
+          "alias": "ZMM14",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM15",
+          "bits": 32,
+          "alias": "ZMM15",
+          "definitions": 1
+        }
+      ],
+      "first_unassigned": {
+        "virtual": 597,
+        "stored_group": 1,
+        "setup_opcode": "VMOVDI2PDIrr",
+        "requested_bits": 32,
+        "width_input": 65535,
+        "returned_alias": 65535,
+        "machine_operand_at_return": 597
+      },
+      "result": "original_scalar",
+      "output_comparison": "linked_scalar_bytes_with_calls_relocated",
+      "outputs": [
+        {
+          "placement": 4096,
+          "bytes": 227,
+          "sha256": "895f83d18c4679d2f217cf041ca6fae7c12fd13ae8f897b3142ae477791658ca"
+        },
+        {
+          "placement": 36864,
+          "bytes": 227,
+          "sha256": "e4a1dd6ee85619aca5c6ca46abcdc71cb015a384dcbe1fc10f7d8a23e4df0859"
+        }
+      ],
+      "hardware_calls": 792,
+      "input_lengths": [
+        0,
+        65
+      ],
+      "alignments_mod_32": [
+        0,
+        4,
+        12,
+        28
+      ],
+      "final_eight_lane_loads": {
+        "count_reads_source": 0,
+        "count_reads_at_4096": 0,
+        "count_reads_at_36864": 0
+      }
+    },
+    "distinct_16": {
+      "source_pe_sha256": "02acfe5a96efe69a38f0263f241bf6ec640e84d5a9ca84375702eaa412b520b0",
+      "source_addends": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "spills": 2,
+      "definitions": [
+        {
+          "opcode": "IMUL64rri32",
+          "physical": "RDI",
+          "bits": 64,
+          "alias": "RDI",
+          "definitions": 1
+        },
+        {
+          "opcode": "MOV32ri",
+          "physical": "RDX",
+          "bits": 32,
+          "alias": "EDX",
+          "definitions": 1
+        },
+        {
+          "opcode": "MOV32ri",
+          "physical": "R8",
+          "bits": 32,
+          "alias": "R8D",
+          "definitions": 15
+        },
+        {
+          "opcode": "MOV64ri",
+          "physical": "RCX",
+          "bits": 64,
+          "alias": "RCX",
+          "definitions": 1
+        },
+        {
+          "opcode": "MOV64rr",
+          "physical": "RAX",
+          "bits": 64,
+          "alias": "RAX",
+          "definitions": 1
+        },
+        {
+          "opcode": "MOV64rr",
+          "physical": "RCX",
+          "bits": 64,
+          "alias": "RCX",
+          "definitions": 1
+        },
+        {
+          "opcode": "MOV64rr",
+          "physical": "RDI",
+          "bits": 64,
+          "alias": "RDI",
+          "definitions": 1
+        },
+        {
+          "opcode": "SUB64rr",
+          "physical": "RCX",
+          "bits": 64,
+          "alias": "RCX",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM1",
+          "bits": 32,
+          "alias": "ZMM1",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM2",
+          "bits": 32,
+          "alias": "ZMM2",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM4",
+          "bits": 32,
+          "alias": "ZMM4",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM5",
+          "bits": 32,
+          "alias": "ZMM5",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM6",
+          "bits": 32,
+          "alias": "ZMM6",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM7",
+          "bits": 32,
+          "alias": "ZMM7",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM8",
+          "bits": 32,
+          "alias": "ZMM8",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM9",
+          "bits": 32,
+          "alias": "ZMM9",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM10",
+          "bits": 32,
+          "alias": "ZMM10",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM11",
+          "bits": 32,
+          "alias": "ZMM11",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM12",
+          "bits": 32,
+          "alias": "ZMM12",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM13",
+          "bits": 32,
+          "alias": "ZMM13",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM14",
+          "bits": 32,
+          "alias": "ZMM14",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM15",
+          "bits": 32,
+          "alias": "ZMM15",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM1",
+          "bits": 32,
+          "alias": "ZMM1",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM2",
+          "bits": 32,
+          "alias": "ZMM2",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM4",
+          "bits": 32,
+          "alias": "ZMM4",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM5",
+          "bits": 32,
+          "alias": "ZMM5",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM6",
+          "bits": 32,
+          "alias": "ZMM6",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM7",
+          "bits": 32,
+          "alias": "ZMM7",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM8",
+          "bits": 32,
+          "alias": "ZMM8",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM9",
+          "bits": 32,
+          "alias": "ZMM9",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM10",
+          "bits": 32,
+          "alias": "ZMM10",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM11",
+          "bits": 32,
+          "alias": "ZMM11",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM12",
+          "bits": 32,
+          "alias": "ZMM12",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM13",
+          "bits": 32,
+          "alias": "ZMM13",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM14",
+          "bits": 32,
+          "alias": "ZMM14",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM15",
+          "bits": 32,
+          "alias": "ZMM15",
+          "definitions": 1
+        }
+      ],
+      "first_unassigned": {
+        "virtual": 597,
+        "stored_group": 1,
+        "setup_opcode": "VMOVDI2PDIrr",
+        "requested_bits": 32,
+        "width_input": 65535,
+        "returned_alias": 65535,
+        "machine_operand_at_return": 597
+      },
+      "result": "original_scalar",
+      "output_comparison": "linked_scalar_bytes_with_calls_relocated",
+      "outputs": [
+        {
+          "placement": 4096,
+          "bytes": 231,
+          "sha256": "70915cef1d80d6a88f0ee31865871e73de3859aa5cdb1fc61fda77dc753c7564"
+        },
+        {
+          "placement": 36864,
+          "bytes": 231,
+          "sha256": "8c2a4757fe7363db05745c9a4e9b74e84ef3fb6c09219279473005e694ce0e7b"
+        }
+      ],
+      "hardware_calls": 792,
+      "input_lengths": [
+        0,
+        65
+      ],
+      "alignments_mod_32": [
+        0,
+        4,
+        12,
+        28
+      ],
+      "final_eight_lane_loads": {
+        "count_reads_source": 0,
+        "count_reads_at_4096": 0,
+        "count_reads_at_36864": 0
+      }
+    },
+    "distinct_18": {
+      "source_pe_sha256": "c293d2732b8cdebd9d26e53721c2448674b26929ab98c6554225d875247984f1",
+      "source_addends": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "spills": 4,
+      "definitions": [
+        {
+          "opcode": "IMUL64rri32",
+          "physical": "RDI",
+          "bits": 64,
+          "alias": "RDI",
+          "definitions": 1
+        },
+        {
+          "opcode": "MOV32ri",
+          "physical": "RDX",
+          "bits": 32,
+          "alias": "EDX",
+          "definitions": 1
+        },
+        {
+          "opcode": "MOV32ri",
+          "physical": "R8",
+          "bits": 32,
+          "alias": "R8D",
+          "definitions": 15
+        },
+        {
+          "opcode": "MOV64ri",
+          "physical": "RCX",
+          "bits": 64,
+          "alias": "RCX",
+          "definitions": 1
+        },
+        {
+          "opcode": "MOV64rr",
+          "physical": "RAX",
+          "bits": 64,
+          "alias": "RAX",
+          "definitions": 1
+        },
+        {
+          "opcode": "MOV64rr",
+          "physical": "RCX",
+          "bits": 64,
+          "alias": "RCX",
+          "definitions": 1
+        },
+        {
+          "opcode": "MOV64rr",
+          "physical": "RDI",
+          "bits": 64,
+          "alias": "RDI",
+          "definitions": 1
+        },
+        {
+          "opcode": "SUB64rr",
+          "physical": "RCX",
+          "bits": 64,
+          "alias": "RCX",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM1",
+          "bits": 32,
+          "alias": "ZMM1",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM2",
+          "bits": 32,
+          "alias": "ZMM2",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM4",
+          "bits": 32,
+          "alias": "ZMM4",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM5",
+          "bits": 32,
+          "alias": "ZMM5",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM6",
+          "bits": 32,
+          "alias": "ZMM6",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM7",
+          "bits": 32,
+          "alias": "ZMM7",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM8",
+          "bits": 32,
+          "alias": "ZMM8",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM9",
+          "bits": 32,
+          "alias": "ZMM9",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM10",
+          "bits": 32,
+          "alias": "ZMM10",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM11",
+          "bits": 32,
+          "alias": "ZMM11",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM12",
+          "bits": 32,
+          "alias": "ZMM12",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM13",
+          "bits": 32,
+          "alias": "ZMM13",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM14",
+          "bits": 32,
+          "alias": "ZMM14",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM15",
+          "bits": 32,
+          "alias": "ZMM15",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM1",
+          "bits": 32,
+          "alias": "ZMM1",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM2",
+          "bits": 32,
+          "alias": "ZMM2",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM4",
+          "bits": 32,
+          "alias": "ZMM4",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM5",
+          "bits": 32,
+          "alias": "ZMM5",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM6",
+          "bits": 32,
+          "alias": "ZMM6",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM7",
+          "bits": 32,
+          "alias": "ZMM7",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM8",
+          "bits": 32,
+          "alias": "ZMM8",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM9",
+          "bits": 32,
+          "alias": "ZMM9",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM10",
+          "bits": 32,
+          "alias": "ZMM10",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM11",
+          "bits": 32,
+          "alias": "ZMM11",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM12",
+          "bits": 32,
+          "alias": "ZMM12",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM13",
+          "bits": 32,
+          "alias": "ZMM13",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM14",
+          "bits": 32,
+          "alias": "ZMM14",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM15",
+          "bits": 32,
+          "alias": "ZMM15",
+          "definitions": 1
+        }
+      ],
+      "first_unassigned": {
+        "virtual": 597,
+        "stored_group": 1,
+        "setup_opcode": "VMOVDI2PDIrr",
+        "requested_bits": 32,
+        "width_input": 65535,
+        "returned_alias": 65535,
+        "machine_operand_at_return": 597
+      },
+      "result": "original_scalar",
+      "output_comparison": "linked_scalar_bytes_with_calls_relocated",
+      "outputs": [
+        {
+          "placement": 4096,
+          "bytes": 239,
+          "sha256": "64222e53cad99f353f32f1c6648219107c3c027eea1cfe423e7162d6ecd1ded4"
+        },
+        {
+          "placement": 36864,
+          "bytes": 239,
+          "sha256": "1d2b9c9524110441f181197b647b8b55f57527d6b5ed03e07c0044b9752e88d6"
+        }
+      ],
+      "hardware_calls": 792,
+      "input_lengths": [
+        0,
+        65
+      ],
+      "alignments_mod_32": [
+        0,
+        4,
+        12,
+        28
+      ],
+      "final_eight_lane_loads": {
+        "count_reads_source": 0,
+        "count_reads_at_4096": 0,
+        "count_reads_at_36864": 0
+      }
+    },
+    "descending_16": {
+      "source_pe_sha256": "65743af393388aabc8c180b0e51f2133922b9817bda275572070bb38f853a618",
+      "source_addends": [
+        16,
+        15,
+        14,
+        13,
+        12,
+        11,
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1
+      ],
+      "spills": 2,
+      "definitions": [
+        {
+          "opcode": "IMUL64rri32",
+          "physical": "RDI",
+          "bits": 64,
+          "alias": "RDI",
+          "definitions": 1
+        },
+        {
+          "opcode": "MOV32ri",
+          "physical": "RDX",
+          "bits": 32,
+          "alias": "EDX",
+          "definitions": 1
+        },
+        {
+          "opcode": "MOV32ri",
+          "physical": "R8",
+          "bits": 32,
+          "alias": "R8D",
+          "definitions": 15
+        },
+        {
+          "opcode": "MOV64ri",
+          "physical": "RCX",
+          "bits": 64,
+          "alias": "RCX",
+          "definitions": 1
+        },
+        {
+          "opcode": "MOV64rr",
+          "physical": "RAX",
+          "bits": 64,
+          "alias": "RAX",
+          "definitions": 1
+        },
+        {
+          "opcode": "MOV64rr",
+          "physical": "RCX",
+          "bits": 64,
+          "alias": "RCX",
+          "definitions": 1
+        },
+        {
+          "opcode": "MOV64rr",
+          "physical": "RDI",
+          "bits": 64,
+          "alias": "RDI",
+          "definitions": 1
+        },
+        {
+          "opcode": "SUB64rr",
+          "physical": "RCX",
+          "bits": 64,
+          "alias": "RCX",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM1",
+          "bits": 32,
+          "alias": "ZMM1",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM2",
+          "bits": 32,
+          "alias": "ZMM2",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM4",
+          "bits": 32,
+          "alias": "ZMM4",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM5",
+          "bits": 32,
+          "alias": "ZMM5",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM6",
+          "bits": 32,
+          "alias": "ZMM6",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM7",
+          "bits": 32,
+          "alias": "ZMM7",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM8",
+          "bits": 32,
+          "alias": "ZMM8",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM9",
+          "bits": 32,
+          "alias": "ZMM9",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM10",
+          "bits": 32,
+          "alias": "ZMM10",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM11",
+          "bits": 32,
+          "alias": "ZMM11",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM12",
+          "bits": 32,
+          "alias": "ZMM12",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM13",
+          "bits": 32,
+          "alias": "ZMM13",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM14",
+          "bits": 32,
+          "alias": "ZMM14",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM15",
+          "bits": 32,
+          "alias": "ZMM15",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM1",
+          "bits": 32,
+          "alias": "ZMM1",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM2",
+          "bits": 32,
+          "alias": "ZMM2",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM4",
+          "bits": 32,
+          "alias": "ZMM4",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM5",
+          "bits": 32,
+          "alias": "ZMM5",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM6",
+          "bits": 32,
+          "alias": "ZMM6",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM7",
+          "bits": 32,
+          "alias": "ZMM7",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM8",
+          "bits": 32,
+          "alias": "ZMM8",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM9",
+          "bits": 32,
+          "alias": "ZMM9",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM10",
+          "bits": 32,
+          "alias": "ZMM10",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM11",
+          "bits": 32,
+          "alias": "ZMM11",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM12",
+          "bits": 32,
+          "alias": "ZMM12",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM13",
+          "bits": 32,
+          "alias": "ZMM13",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM14",
+          "bits": 32,
+          "alias": "ZMM14",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM15",
+          "bits": 32,
+          "alias": "ZMM15",
+          "definitions": 1
+        }
+      ],
+      "first_unassigned": {
+        "virtual": 597,
+        "stored_group": 1,
+        "setup_opcode": "VMOVDI2PDIrr",
+        "requested_bits": 32,
+        "width_input": 65535,
+        "returned_alias": 65535,
+        "machine_operand_at_return": 597
+      },
+      "result": "original_scalar",
+      "output_comparison": "linked_scalar_bytes_with_calls_relocated",
+      "outputs": [
+        {
+          "placement": 4096,
+          "bytes": 231,
+          "sha256": "767a7128dabfbebc7ea7a7abf03824d296cf5e953fbfde6b794ac2e379118ce5"
+        },
+        {
+          "placement": 36864,
+          "bytes": 231,
+          "sha256": "c7366cd70c64353a53847b9b46fca26c59d137102776ce48e3e9d68fd35fbee1"
+        }
+      ],
+      "hardware_calls": 792,
+      "input_lengths": [
+        0,
+        65
+      ],
+      "alignments_mod_32": [
+        0,
+        4,
+        12,
+        28
+      ],
+      "final_eight_lane_loads": {
+        "count_reads_source": 0,
+        "count_reads_at_4096": 0,
+        "count_reads_at_36864": 0
+      }
+    },
+    "cycle_14": {
+      "source_pe_sha256": "6622da784f64b561f1aa77fd3fdb77ea4a30d005cd8218f8f1c1180a386178f3",
+      "source_addends": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "spills": 0,
+      "definitions": [
+        {
+          "opcode": "ADD32ri",
+          "physical": "RDX",
+          "bits": 32,
+          "alias": "EDX",
+          "definitions": 1
+        },
+        {
+          "opcode": "ADD64ri32",
+          "physical": "RAX",
+          "bits": 64,
+          "alias": "RAX",
+          "definitions": 1
+        },
+        {
+          "opcode": "IMUL64rri32",
+          "physical": "RDI",
+          "bits": 64,
+          "alias": "RDI",
+          "definitions": 1
+        },
+        {
+          "opcode": "MOV32ri",
+          "physical": "RDX",
+          "bits": 32,
+          "alias": "EDX",
+          "definitions": 1
+        },
+        {
+          "opcode": "MOV32ri",
+          "physical": "R8",
+          "bits": 32,
+          "alias": "R8D",
+          "definitions": 14
+        },
+        {
+          "opcode": "MOV64ri",
+          "physical": "RCX",
+          "bits": 64,
+          "alias": "RCX",
+          "definitions": 1
+        },
+        {
+          "opcode": "MOV64rr",
+          "physical": "RAX",
+          "bits": 64,
+          "alias": "RAX",
+          "definitions": 1
+        },
+        {
+          "opcode": "MOV64rr",
+          "physical": "RCX",
+          "bits": 64,
+          "alias": "RCX",
+          "definitions": 1
+        },
+        {
+          "opcode": "MOV64rr",
+          "physical": "RDI",
+          "bits": 64,
+          "alias": "RDI",
+          "definitions": 1
+        },
+        {
+          "opcode": "SUB64rr",
+          "physical": "RCX",
+          "bits": 64,
+          "alias": "RCX",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM1",
+          "bits": 32,
+          "alias": "ZMM1",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM2",
+          "bits": 32,
+          "alias": "ZMM2",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM4",
+          "bits": 32,
+          "alias": "ZMM4",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM5",
+          "bits": 32,
+          "alias": "ZMM5",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM6",
+          "bits": 32,
+          "alias": "ZMM6",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM7",
+          "bits": 32,
+          "alias": "ZMM7",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM8",
+          "bits": 32,
+          "alias": "ZMM8",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM9",
+          "bits": 32,
+          "alias": "ZMM9",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM10",
+          "bits": 32,
+          "alias": "ZMM10",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM11",
+          "bits": 32,
+          "alias": "ZMM11",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM12",
+          "bits": 32,
+          "alias": "ZMM12",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM13",
+          "bits": 32,
+          "alias": "ZMM13",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM14",
+          "bits": 32,
+          "alias": "ZMM14",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM15",
+          "bits": 32,
+          "alias": "ZMM15",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM1",
+          "bits": 32,
+          "alias": "ZMM1",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM2",
+          "bits": 32,
+          "alias": "ZMM2",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM4",
+          "bits": 32,
+          "alias": "ZMM4",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM5",
+          "bits": 32,
+          "alias": "ZMM5",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM6",
+          "bits": 32,
+          "alias": "ZMM6",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM7",
+          "bits": 32,
+          "alias": "ZMM7",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM8",
+          "bits": 32,
+          "alias": "ZMM8",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM9",
+          "bits": 32,
+          "alias": "ZMM9",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM10",
+          "bits": 32,
+          "alias": "ZMM10",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM11",
+          "bits": 32,
+          "alias": "ZMM11",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM12",
+          "bits": 32,
+          "alias": "ZMM12",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM13",
+          "bits": 32,
+          "alias": "ZMM13",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM14",
+          "bits": 32,
+          "alias": "ZMM14",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM15",
+          "bits": 32,
+          "alias": "ZMM15",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDQUYrr",
+          "physical": "ZMM3",
+          "bits": 32,
+          "alias": "ZMM3",
+          "definitions": 1
+        },
+        {
+          "opcode": "VPADDDYrr",
+          "physical": "ZMM3",
+          "bits": 32,
+          "alias": "ZMM3",
+          "definitions": 28
+        }
+      ],
+      "first_unassigned": null,
+      "result": "packed",
+      "output_comparison": "intel_widened_bytes",
+      "outputs": [
+        {
+          "placement": 4096,
+          "bytes": 1276,
+          "sha256": "504e5791f3257223b7c7fe5c7542850513e087cd006b0122f3984370d166f139"
+        },
+        {
+          "placement": 36864,
+          "bytes": 1276,
+          "sha256": "a61f4cf49d20809066ceba22804f8522188c88be29fdb487786655d9df2d5eb0"
+        }
+      ],
+      "hardware_calls": 792,
+      "input_lengths": [
+        0,
+        65
+      ],
+      "alignments_mod_32": [
+        0,
+        4,
+        12,
+        28
+      ],
+      "final_eight_lane_loads": {
+        "count_reads_source": 0,
+        "count_reads_at_4096": 28,
+        "count_reads_at_36864": 28
+      }
+    },
+    "repeated_18": {
+      "source_pe_sha256": "e048ead47c0fe9f39c5d774a77171841484283ecb4a60a1ede7371b97b073f4c",
+      "source_addends": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "spills": 0,
+      "definitions": [
+        {
+          "opcode": "ADD32ri",
+          "physical": "RDX",
+          "bits": 32,
+          "alias": "EDX",
+          "definitions": 1
+        },
+        {
+          "opcode": "ADD64ri32",
+          "physical": "RAX",
+          "bits": 64,
+          "alias": "RAX",
+          "definitions": 1
+        },
+        {
+          "opcode": "IMUL64rri32",
+          "physical": "RDI",
+          "bits": 64,
+          "alias": "RDI",
+          "definitions": 1
+        },
+        {
+          "opcode": "MOV32ri",
+          "physical": "RDX",
+          "bits": 32,
+          "alias": "EDX",
+          "definitions": 1
+        },
+        {
+          "opcode": "MOV32ri",
+          "physical": "R8",
+          "bits": 32,
+          "alias": "R8D",
+          "definitions": 1
+        },
+        {
+          "opcode": "MOV64ri",
+          "physical": "RCX",
+          "bits": 64,
+          "alias": "RCX",
+          "definitions": 1
+        },
+        {
+          "opcode": "MOV64rr",
+          "physical": "RAX",
+          "bits": 64,
+          "alias": "RAX",
+          "definitions": 1
+        },
+        {
+          "opcode": "MOV64rr",
+          "physical": "RCX",
+          "bits": 64,
+          "alias": "RCX",
+          "definitions": 1
+        },
+        {
+          "opcode": "MOV64rr",
+          "physical": "RDI",
+          "bits": 64,
+          "alias": "RDI",
+          "definitions": 1
+        },
+        {
+          "opcode": "SUB64rr",
+          "physical": "RCX",
+          "bits": 64,
+          "alias": "RCX",
+          "definitions": 1
+        },
+        {
+          "opcode": "VBROADCASTSSYrr",
+          "physical": "ZMM1",
+          "bits": 32,
+          "alias": "ZMM1",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDI2PDIrr",
+          "physical": "ZMM1",
+          "bits": 32,
+          "alias": "ZMM1",
+          "definitions": 1
+        },
+        {
+          "opcode": "VMOVDQUYrr",
+          "physical": "ZMM2",
+          "bits": 32,
+          "alias": "ZMM2",
+          "definitions": 1
+        },
+        {
+          "opcode": "VPADDDYrr",
+          "physical": "ZMM2",
+          "bits": 32,
+          "alias": "ZMM2",
+          "definitions": 18
+        }
+      ],
+      "first_unassigned": null,
+      "result": "packed",
+      "output_comparison": "intel_widened_bytes",
+      "outputs": [
+        {
+          "placement": 4096,
+          "bytes": 475,
+          "sha256": "d4287d1b5551ac76a09f3d7499c67b4710d5c9749a9c0f927f5210e435af3ff8"
+        },
+        {
+          "placement": 36864,
+          "bytes": 475,
+          "sha256": "62183a1da9c3e9abee71476abf8b90f5f08bfb5baf2a374f74a41798a3d895ca"
+        }
+      ],
+      "hardware_calls": 792,
+      "input_lengths": [
+        0,
+        65
+      ],
+      "alignments_mod_32": [
+        0,
+        4,
+        12,
+        28
+      ],
+      "final_eight_lane_loads": {
+        "count_reads_source": 0,
+        "count_reads_at_4096": 28,
+        "count_reads_at_36864": 28
+      }
+    }
+  }
+}

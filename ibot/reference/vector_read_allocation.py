@@ -3,6 +3,8 @@
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 
+from .decoded_module import DecodedFunction
+from .guarded_block_layout import fix_guarded_branches
 from .decoded_module import X86_NOPS
 from .vector_exit_values import ExitPhi, function_exit_values
 from .vector_lift_operands import LiftedOperands, OperandDescriptor, lift_operands
@@ -10,7 +12,7 @@ from .vector_lift_uses import register_use_graph
 from .vector_lift_values import (
     BlockValues, CallDefinition, CalleeValue, Value, function_value, link_register_body, recover_value_graph, reset_inherited_registers,
 )
-from .vector_read_loop import ReadLoopAllocation, VirtualReadLoop
+from .vector_read_loop import ReadLoopAllocation, VirtualReadLoop, assign_float_read, plan_float_read
 from .vector_register_coloring import RegisterChoice, RegisterGroupAllocation, allocate_register_groups
 from .vector_register_interference import initial_register_constraints, register_allocation_order
 from .vector_register_intervals import register_intervals
@@ -214,3 +216,16 @@ def allocate_float_read(plan: VirtualReadLoop, target: ReadRegisterTarget, calle
                                         divisor, remainder, broadcasts, values)
     return ReadAllocationAnalysis(allocation, merges, order, bounds, discovered, frozenset(exit_registers),
                                   intervals, regions, touched, groups, picked)
+
+
+def lower_allocated_float_read(source: DecodedFunction, preheader: int, header: int, registers: Mapping[str, int],
+                               target: ReadRegisterTarget, caller: int, scalar: Mapping[int, BlockValues],
+                               scalar_parents, calls, callees: Mapping[int, ReadCallee], *, invariant_sources=None,
+                               call_summaries=None) -> tuple[DecodedFunction, ReadAllocationAnalysis]:
+    """Lower an admitted read with source semantics. Keep its scalar graph when a physical binding is unavailable."""
+    plan = plan_float_read(source, preheader, header, registers, invariant_sources=invariant_sources)
+    analysis = allocate_float_read(plan, target, caller, scalar, scalar_parents, calls, callees,
+                                   call_summaries=call_summaries, inspect_spills=True)
+    if analysis.allocation is None:
+        return fix_guarded_branches(source), analysis
+    return assign_float_read(plan, registers, analysis.allocation), analysis

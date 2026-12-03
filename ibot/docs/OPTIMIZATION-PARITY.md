@@ -15112,6 +15112,36 @@ allocated corrected placements were checked in addition to that total.
 
 [Conversion and rounding recipes](../reference/vector_special_recipes.py) · [Full callers and source-correct hardware comparison](../tools/audit_intel_vector_special_arithmetic.py) · [Native arguments, instructions, placements and results](../evidence/intel-1.0.10072.1125/vector-special-arithmetic.json)
 
+## Reconstruction 677 · Following a missing register into constant setup
+
+In four linked loops with more simultaneously live constants than Intel
+could assign, the first affected instruction moved an integer constant
+into a SIMD temporary. This move precedes the broadcast and the packed
+addition. The definition walk requested a 32-bit register alias.
+The original x86 selector received 65535 and returned 65535. At that
+return, the lifted definition held the unassigned value and the machine
+instruction still named its original virtual register. The spill group
+had supplied neither a physical register nor a stack operand. The
+trace ends at that selector return. Intel's final disposition of these
+four callers remains open.
+
+For 377 fully assigned definitions, the same walk called the selector
+twice, once for the lifted definition and once for the machine operand.
+Both results matched the reconstructed width selection and both
+destination fields. The four incomplete definitions brought the total
+to 758 observed returns. A 32-bit request on an assigned ZMM root kept
+that root when its overlapping SIMD registers had no four-byte alias.
+
+The reconstruction now retains the source loop when a register class
+runs out. Its two placements for each of the four affected images matched
+all 1,856 original scalar bytes after relocating the three helper calls.
+The three loops that fit still widened, including 28 additions cycling
+through fourteen constants. Their six placements matched all 5,800 bytes
+from Intel's writer. Source, scalar fallback and packed callers passed
+5,544 hardware calls in total, including 168 complete eight-lane results.
+
+[Source-based lowering](../reference/vector_read_allocation.py) · [Width and output comparison](../tools/audit_intel_vector_pressure_lowering.py) · [Per-image results](../evidence/intel-1.0.10072.1125/vector-pressure-lowering.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -15343,6 +15373,8 @@ allocated corrected placements were checked in addition to that total.
    Checkpoint 676 follows the separate conversion and rounding builder,
    executes its original operand selection and verifies the source-correct
    rounding result on independently allocated and emitted code.
+   Checkpoint 677 follows missing bindings into constant setup and checks
+   the reconstruction's scalar fallback against the same linked callers.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.
