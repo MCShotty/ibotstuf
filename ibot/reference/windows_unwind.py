@@ -34,27 +34,29 @@ def append_plain_unwind(code: bytes, extents: Mapping[int, tuple[int, int]],
     return PlainUnwindImage(bytes(payload), tuple(words), tuple(ranges))
 
 
-def remap_prologue_offsets(record: bytes, boundaries: Mapping[int, int]) -> bytes:
-    """Map source instruction ends to output ends. Preserve operand slots, padding and trailing handler data."""
+class UnwindCode(NamedTuple):
+    slot: int
+    offset: int
+    opcode: int
+    info: int
+    operand: int
+
+
+def unwind_codes(record: bytes) -> tuple[UnwindCode, ...]:
+    """Decode the variable-width operations in an AMD64 version-one unwind header."""
     if len(record) < 4 or record[0] & 7 != 1:
         raise ValueError("Expected a version-one AMD64 unwind record")
     size, count = record[1:3]
     if len(record) < 4 + 2 * ((count + 1) & ~1):
         raise ValueError("Truncated unwind-code array")
-    if boundaries.get(0) != 0 or size not in boundaries:
-        raise ValueError("Missing entry or end of prologue")
-    ordered = sorted((src, dst) for src, dst in boundaries.items() if 0 <= src <= size)
-    if any(dst < 0 or dst > 255 for _, dst in ordered) or any(a[1] > b[1] for a, b in zip(ordered, ordered[1:])):
-        raise ValueError("Prologue positions must fit one byte and follow output order")
-    out = bytearray(record)
-    out[1] = boundaries[size]
+    codes = []
     slot = 0
     while slot < count:
         i = 4 + 2 * slot
         offset, code = record[i:i + 2]
         op, info = code & 15, code >> 4
-        if offset > size or offset not in boundaries:
-            raise ValueError("Unwind operation does not end at a mapped prologue boundary")
+        if offset > size:
+            raise ValueError("Unwind operation is outside the prologue")
         if op == 1 and info in (0, 1):
             used = 2 + info
         elif op in (4, 8):
@@ -67,6 +69,25 @@ def remap_prologue_offsets(record: bytes, boundaries: Mapping[int, int]) -> byte
             raise ValueError(f"Unsupported AMD64 unwind opcode {op} with info {info}")
         if slot + used > count:
             raise ValueError("Truncated unwind operation operands")
-        out[i] = boundaries[offset]
+        operand = int.from_bytes(record[i + 2:i + 2 * used], "little")
+        codes.append(UnwindCode(slot, offset, op, info, operand))
         slot += used
+    return tuple(codes)
+
+
+def remap_prologue_offsets(record: bytes, boundaries: Mapping[int, int]) -> bytes:
+    """Map source instruction ends to output ends. Preserve operand slots, padding and trailing handler data."""
+    codes = unwind_codes(record)
+    size = record[1]
+    if boundaries.get(0) != 0 or size not in boundaries:
+        raise ValueError("Missing entry or end of prologue")
+    ordered = sorted((src, dst) for src, dst in boundaries.items() if 0 <= src <= size)
+    if any(dst < 0 or dst > 255 for _, dst in ordered) or any(a[1] > b[1] for a, b in zip(ordered, ordered[1:])):
+        raise ValueError("Prologue positions must fit one byte and follow output order")
+    out = bytearray(record)
+    out[1] = boundaries[size]
+    for code in codes:
+        if code.offset not in boundaries:
+            raise ValueError("Unwind operation does not end at a mapped prologue boundary")
+        out[4 + 2 * code.slot] = boundaries[code.offset]
     return bytes(out)

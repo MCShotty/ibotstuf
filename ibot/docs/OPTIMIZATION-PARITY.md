@@ -13049,6 +13049,38 @@ flow. Windows exception dispatch and stack unwinding on the five
 linked layouts remain open.
 [Execution replay](../tools/audit_intel_retained_execution.py) · [Inputs, merge sequences, visited blocks and trace hashes](../evidence/intel-1.0.10072.1125/retained-execution.json)
 
+## Reconstruction 610 · Which source unwind records reach Intel’s writer
+
+Intel’s exception reader traversed all 91,464 runtime-function entries
+for each of the five retained solver modules at two source load addresses.
+Across the nine distinct functions it indexed seven ordinary unwind
+objects and one stack-cookie (GS) object. The numerical leaf at RVA
+`0x86b6f0` has no source row and received no metadata entry. The numbers
+of indexed functions for profiles 0, 1, 4, 7 and 8 were 6, 8, 8, 8 and 3.
+
+Four functions have 12 secondary source ranges. Eight of those ranges
+carry register saves of their own, totaling 22 general-purpose and 14
+XMM save operations. At RVA `0x86d714` the record adds saves for R14 and
+R15 and chains back to the range at `0x86d5e6`, which in turn chains to
+the primary entry at `0x86d560`. Intel collected all five secondary
+ranges of that function during its scan. It then indexed the lifted
+object under the primary start and released the temporary vector of
+secondary records. The indexed object points to the primary unwind header.
+
+The original reader tried FH3 and C structured exception handling on
+that primary record. FH3 rejected its magic number and the C reader
+rejected its first scope address. The GS reader accepted it, identified
+the handler at RVA `0x44fb68`, and copied three 32-bit words beginning
+with the cookie offset `0xc8`. The last two words also occupy the first
+eight bytes of the physically adjacent chained record.
+
+The replay supplies the retained function starts and models the C++
+runtime transfer to Intel’s catch continuation when a reader rejects a
+candidate. The DLL performs the validation, object construction,
+address indexing and release of the temporary records. Writer output
+and stack restoration on these five layouts are separate measurements.
+[Native intake replay](../tools/audit_intel_retained_unwind_intake.py) · [Source operations, reader decisions and indexed functions](../evidence/intel-1.0.10072.1125/retained-unwind-intake.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -13210,8 +13242,9 @@ linked layouts remain open.
    every byte and effective reference in their linked code sections at
    two placements. Checkpoint 609 executes those sections across the
    five profile inputs and eleven boundary inputs, checking every
-   projected block trace and solver result. Continue with the Windows
-   unwind and exception data for the larger layouts.
+   projected block trace and solver result. Checkpoint 610 identifies
+   the exact source unwind objects that Intel indexes for these modules.
+   Continue with their emitted metadata and stack restoration.
    Checkpoint 579 discovers the switch extent and its case table directly
    from a sampled PE using the original exception-index behavior.
    Checkpoint 561 joins local and original
