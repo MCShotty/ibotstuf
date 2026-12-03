@@ -13300,6 +13300,35 @@ agreed on all 1,300 compared counter values. The receipt also records
 executed instruction bytes and transfers across 64-byte and 4-KiB boundaries.
 [Native linked-code replay](../tools/audit_intel_retained_branch_traffic.py) · [Full workload matrix, instruction counts and transfer distances](../evidence/intel-1.0.10072.1125/retained-branch-traffic.json)
 
+## Reconstruction 618 · Why frequently used paths acquired unconditional jumps
+
+The profiles used for checkpoints 599–617 contained direct transfers
+across the solver region and fallthrough intervals for three scoring
+routines. That scope affected which paths Intel considered cold. In
+the half-taken workload, the solver visited block `0x86d145` 312 times
+but the profile delivered zero visits to the splitter. Intel placed the
+block in a cold fragment. Its final branch repair inserted a direct jump
+from `0x86d134` to reach it. The workload took that jump 312 times.
+
+| Training input in eighths | New direct-jump traversals | Removed traversals | New traversals across hot/cold boundary | Visits to blocks profiled as zero and placed cold |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 | 1,627 | 860 | 1,049 | 1,046 |
+| 1 | 2,598 | 1,424 | 1,689 | 1,636 |
+| 4 | 2,658 | 1,432 | 1,730 | 1,681 |
+| 7 | 2,706 | 1,336 | 1,602 | 1,711 |
+| 8 | 102 | 117 | 67 | 78 |
+
+The comparison matched jumps by logical source block and destination
+before subtracting the execution counts. Every added traversal used a
+jump emitted by branch repair. On the half-taken workload, 1,602 of the
+2,658 added traversals followed a conditional instruction in the same
+block. Of the 54 cold blocks actually reached on that workload, every
+one had a zero profile count. Both placements reproduced the same edge
+counts. These results describe Intel’s decisions under the recorded
+three-routine interval coverage. Wider profile coverage changes the
+input to those decisions.
+[Per-edge comparison with the final native code](../tools/audit_intel_retained_jump_origins.py) · [Profile counts, actual visits and all added and removed edges](../evidence/intel-1.0.10072.1125/retained-jump-origins.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -13348,6 +13377,8 @@ executed instruction bytes and transfers across 64-byte and 4-KiB boundaries.
    wrapper through inlining, then compare the composed image with a
    captured original run identified by its hash. Checkpoint 617 measures
    executed branches across all five retained layouts and workloads.
+   Checkpoint 618 traces extra jump executions to individual repaired
+   edges and compares their profile counts with actual block visits.
 2. **Trace automatic vectorizer admission.** Checkpoints 497–498 trace
    the generated counter from module construction to the nested count
    decision. Checkpoint 506 follows both nested outcomes through final
