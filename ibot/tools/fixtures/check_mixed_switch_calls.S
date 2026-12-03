@@ -11,6 +11,8 @@ _start:
     movq (%r12), %rcx
     movq 8(%r12), %r8
     movl 16(%r12), %edx
+    cmpl $0, 28(%r12)
+    jne .Lindependent
     movabsq $original, %rax
     call *%rax
     cmpl 20(%r12), %eax
@@ -20,6 +22,10 @@ _start:
     movl 16(%r12), %edx
     movabsq $translated, %rax
     call *%rax
+    jmp .Lcheck
+.Lindependent:
+    call *%r8
+.Lcheck:
     cmpl 20(%r12), %eax
     jne .Lfail
     decl %r14d

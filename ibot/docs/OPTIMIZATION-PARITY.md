@@ -15656,6 +15656,53 @@ matched the expected arithmetic.
 
 [Composed promotion pass](../reference/indirect_call_module.py) · [Original pass, writers and hardware comparison](../tools/audit_intel_mixed_promotion_budget.py) · [Per-site weights, emitted transfers and output hashes](../evidence/intel-1.0.10072.1125/mixed-promotion-budget.json)
 
+## Reconstruction 691 · How an unresolved call target changes the inliner’s profile
+
+A compiled Windows caller made 9,900 indirect calls, split evenly among three
+arithmetic helpers. With all three symbols available, Intel left the calls
+indirect. Making one target unresolved changed the denominator used for
+promotion. The original DLL assigned 4,950 visits to each guarded path and
+zero to the indirect fallback. The emitted caller inlined two register-only
+helpers. Each inline path executed 3,300 times. The fallback still handled
+all 3,300 calls to the third helper.
+
+The default inliner passed 4,950 to the profile-subtraction routine for each
+helper it copied. That routine saw the helper's full entry count, including
+calls from outside the profiled caller. The table gives the results for
+each of the two inlined helpers individually.
+
+| Calls entering the original helper independently | Entry count before inlining | Remaining entry count in Intel’s profile | Remaining count on its only block |
+| ---: | ---: | ---: | ---: |
+| 0 | 3,300 | 0 | 0 |
+| 1,649 | 4,949 | 0 | 0 |
+| 1,650 | 4,950 | 0 | 0 |
+| 1,651 | 4,951 | 1 | 0 |
+| 2,000 | 5,300 | 350 | 350 |
+
+The independent calls still entered and executed the original helper in
+every row. The function count uses saturating integer subtraction. The
+block count uses a double-precision scale and truncation. At 4,951 entries
+those operations left different counts for the function and its sole block.
+
+Changing the four-byte add helper to a 20-byte leaf with a stack local kept
+its promoted call direct. With 2,000 independent calls per helper, the
+emitted caller made 3,300 direct calls, took the inline multiply path 3,300
+times and made 3,300 indirect calls. The respective original helpers kept
+profile entry counts of 5,300, 350 and 5,300. In a separate control, adding
+one visit to a 100-call single-target site crossed the shared budget cutoff
+and turned all 101 calls into inlined arithmetic for the four-byte helper.
+
+The comparison ran the DLL’s promotion, inliner, block ordering, branch
+repair and both output drivers on three compiler-built inputs and nine
+workloads. It checked 64 inline copies, both image placements for each of
+54 compilations, and every reconstructed function and block count against
+the original passes. The emitted caller used the helpers at their source
+addresses for surviving calls. On x86-64 hardware all 980,544 source/output
+return pairs and 538,200 independent helper executions produced the expected
+values.
+
+[Reconstructed inliner accounting](../reference/inline_traversal.py) · [Original pass and execution comparison](../tools/audit_intel_mixed_promotion_inlining.py) · [Native profile charges, executed paths and output hashes](../evidence/intel-1.0.10072.1125/mixed-promotion-inlining.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -15743,6 +15790,8 @@ matched the expected arithmetic.
    the loaded image identities and checks 32 selected responses in the translator.
    Checkpoint 690 joins ordinary calls and bound relative switches in the same
    default promotion budget and verifies both kinds of transfer in the emitted caller.
+   Checkpoint 691 follows partially resolved call targets through the default
+   inliner and measures the surviving function entries against their profile counts.
 2. **Trace automatic vectorizer admission.** Checkpoints 497–498 trace
    the generated counter from module construction to the nested count
    decision. Checkpoint 506 follows both nested outcomes through final

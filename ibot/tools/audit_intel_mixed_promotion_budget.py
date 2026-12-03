@@ -318,13 +318,18 @@ def emitted_images(normal, static, pe, original, staged, local, originals, code,
     return outputs, None
 
 
-def check_host(directory, pe, switch, helpers, base, body, bits, cases, counts):
+def check_host(directory, pe, switch, helpers, base, body, bits, cases, counts, *, independent=()):
     inputs = [(i, h, 0xa1257d, n) for i, h, n in routes(cases, counts) if n]
     for i in (*range(10), 0x100000000, 0x100000005, 0xffffffff00000007, 0xffffffffffffffff):
         for h in range(len(helpers)):
             inputs.extend((i, h, v, 1) for v in (0, 1, 0x80000000, 0xffffffff))
-    (directory / "mixed-inputs.bin").write_bytes(b"".join(
-        struct.pack("<QQIII4x", i, base + helpers[h], v, answer(i, h, v, bits), n) for i, h, v, n in inputs))
+    rows = [struct.pack("<QQIIII", i, base + helpers[h], v, answer(i, h, v, bits), n, 0) for i, h, v, n in inputs]
+    for h, n in enumerate(independent):
+        if n:
+            value = 0xba25c + h
+            rows.append(struct.pack("<QQIIII", 8, base + helpers[h], value, (answer(8, h, value, bits) - 17) & 0xffffffff,
+                                    n, 1))
+    (directory / "mixed-inputs.bin").write_bytes(b"".join(rows))
     (directory / "mixed-output.bin").write_bytes(body)
     (directory / "mixed-text.bin").write_bytes(pe.get_section_by_rva(switch.entry).get_data())
     (directory / "mixed-table.bin").write_bytes(pe.get_data(switch.table, 32))
@@ -338,7 +343,7 @@ def check_host(directory, pe, switch, helpers, base, body, bits, cases, counts):
     return sum(n for _, _, _, n in inputs)
 
 
-def trace_output(machine, instructions, bits, case_counts, call_counts, decision):
+def trace_output(machine, instructions, bits, case_counts, call_counts, decision, *, inlined=None):
     origin = instructions[0].address
     transfers = {}
     for r in instructions:
@@ -348,11 +353,14 @@ def trace_output(machine, instructions, bits, case_counts, call_counts, decision
         elif r.mnemonic == "call":
             transfers[r.address - origin] = "direct_calls" if form == X86_OP_IMM else "indirect_calls"
     assert tuple(transfers.values()).count("indirect_jumps") == tuple(transfers.values()).count("indirect_calls") == 1
-    assert tuple(transfers.values()).count("direct_calls") == len(decision["call_targets"])
+    cloned = set(inlined or ())
+    assert cloned <= set(decision["call_targets"])
+    assert tuple(transfers.values()).count("direct_calls") == len(decision["call_targets"]) - len(cloned)
     table_load, = (r for r in instructions if r.mnemonic == "lea" and r.operands[1].type == X86_OP_MEM
                    and r.operands[1].mem.base == X86_REG_RIP
                    and r.address + r.size + r.operands[1].mem.disp - origin == machine.table - machine.entry)
     totals = Counter(dict(table_reads=0, indirect_jumps=0, direct_calls=0, indirect_calls=0))
+    helper_visits = [0] * len(machine.helpers)
     for i, h, n in routes(case_counts, call_counts):
         path, slots = machine.run(i, h, 0xa1257d, bits)
         reached = [transfers[pc - machine.entry] for pc in path if pc - machine.entry in transfers]
@@ -361,13 +369,21 @@ def trace_output(machine, instructions, bits, case_counts, call_counts, decision
         assert (machine.entry + table_load.address - origin in path) == needs_table
         wanted = ["indirect_jumps"] if needs_table else []
         if i >= 8:
-            wanted = ["direct_calls" if h in decision["call_targets"] else "indirect_calls"]
-            assert [pc for pc in path if pc in machine.helpers] == [machine.helpers[h]]
+            if h not in cloned:
+                wanted = ["direct_calls" if h in decision["call_targets"] else "indirect_calls"]
+            observed_helpers = [machine.helpers.index(pc) for pc in path if pc in machine.helpers]
+            assert observed_helpers == ([] if h in cloned else [h])
+            for helper in observed_helpers:
+                helper_visits[helper] += n
         assert reached == wanted
         totals["table_reads"] += n * len(slots)
         for kind in reached:
             totals[kind] += n
-    return dict(totals)
+    result = dict(totals)
+    if inlined is not None:
+        result["inlined_calls"] = sum(call_counts) - sum(helper_visits)
+        result["source_helper_visits"] = helper_visits
+    return result
 
 
 def audit(dll):
