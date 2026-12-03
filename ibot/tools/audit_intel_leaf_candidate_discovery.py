@@ -40,7 +40,7 @@ RANGES = {
 }
 
 
-def decoded_transfers(raw, start):
+def decoded_transfers(raw, start, *, allow_indirect=False):
     md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
     md.detail = True
     calls, jumps, ends, instructions = [], [], {}, []
@@ -48,6 +48,8 @@ def decoded_transfers(raw, start):
         instructions.append(row.address)
         call, jump = row.group(capstone.CS_GRP_CALL), row.group(capstone.CS_GRP_JUMP)
         if call or jump:
+            if allow_indirect and row.operands[0].type != X86_OP_IMM:
+                continue
             assert row.operands[0].type == X86_OP_IMM, 'This comparison covers direct control transfers'
             target = row.operands[0].imm
             (calls if call else jumps).append((row.address, target))
@@ -121,8 +123,8 @@ class SectionScanner(PackagedDiscovery):
             expected.setdefault(loaded + src, {})[loaded + dst] = count, 0
         assert RecordAttachmentProbe.read_tree(self, profile + 0x10) == expected
 
-    def scan(self, raw, start, loaded, counts, strict=False):
-        calls, jumps, _, heads = decoded_transfers(raw, start)
+    def scan(self, raw, start, loaded, counts, strict=False, *, allow_indirect=False):
+        calls, jumps, _, heads = decoded_transfers(raw, start, allow_indirect=allow_indirect)
         expected = direct_function_candidates(start, start + len(raw), calls, jumps, strict=strict,
                                               profile_sources=None if counts is None else {s for s, _ in counts})
         self.cursor, self.allocations = HEAP, set()

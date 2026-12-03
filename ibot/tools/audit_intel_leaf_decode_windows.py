@@ -33,6 +33,9 @@ WINDOW_READY, START_WORKER, WORKER_RETURN = 0x181BB0, 0x181C3A, 0x181CCD
 
 
 class DecodeWindowProbe(SectionScanner):
+    section_start = START
+    allow_indirect = False
+
     def __init__(self, image):
         super().__init__(image)
         self.runtime(image)
@@ -93,7 +96,7 @@ class DecodeWindowProbe(SectionScanner):
     def outer_registers(self, loaded, end):
         for r, value in ((reg.UC_X86_REG_RSP, FRAME - 0x80), (reg.UC_X86_REG_RBP, FRAME),
                          (reg.UC_X86_REG_R13, FRAME + 0x600), (reg.UC_X86_REG_R14, FRAME + 0xBD0),
-                         (reg.UC_X86_REG_R15, loaded + START), (reg.UC_X86_REG_R12, loaded + end),
+                         (reg.UC_X86_REG_R15, loaded + self.section_start), (reg.UC_X86_REG_R12, loaded + end),
                          (reg.UC_X86_REG_RSI, FRAME + 0xC70), (reg.UC_X86_REG_XMM6, 0)):
             self.vm.reg_write(r, value)
 
@@ -111,10 +114,12 @@ class DecodeWindowProbe(SectionScanner):
         assert RecordAttachmentProbe.read_tree(self, profile + 0x20) == expected
 
     def prepare_frame(self, raw, loaded, extents, rows):
-        end = START + len(raw)
-        page = (loaded + START) & -4096
-        self.vm.mem_map(page, ((loaded + end + 4095) & -4096) - page, UC_PROT_READ)
-        self.vm.mem_write(loaded + START, raw)
+        end = self.section_start + len(raw)
+        mapped = list(self.vm.mem_regions())
+        for page in range((loaded + self.section_start) & -4096, loaded + end, 4096):
+            if not any(first <= page <= last for first, last, _ in mapped):
+                self.vm.mem_map(page, 4096, UC_PROT_READ)
+        self.vm.mem_write(loaded + self.section_start, raw)
         options, off = self.reserve(0x298), self.reserve(0x38)
         self.put(self.base + OPTIONS_GLOBAL, 'Q', options)
         for field in (0x1C8, 0x290):
@@ -140,15 +145,22 @@ class DecodeWindowProbe(SectionScanner):
 
     def decode(self, raw, loaded, extents, rows):
         self.prepare_frame(raw, loaded, extents, rows)
-        end = START + len(raw)
-        calls, jumps, _, _ = decoded_transfers(raw, START)
-        expected = direct_function_candidates(START, end, calls, jumps,
+        end = self.section_start + len(raw)
+        calls, jumps, _, _ = decoded_transfers(raw, self.section_start, allow_indirect=self.allow_indirect)
+        expected = direct_function_candidates(self.section_start, end, calls, jumps,
                                               profile_sources=None if rows is None else {s for s, _ in rows})
         starts = self.keys(FRAME + 0xB60, loaded)
         assert starts == expected.starts
         windows = profiled_candidate_windows(starts, end, extents, None if rows is None else {d for _, d in rows})
         observed, decoded, returned = [], [], []
         current = None
+
+        def registered():
+            return {a - loaded for a, _ in self.read_index(FRAME + 0xc0)}
+
+        seen = registered()
+        assert not seen
+        self.window_outputs = []
 
         def observe(vm, pc, size, _):
             nonlocal current
@@ -159,17 +171,27 @@ class DecodeWindowProbe(SectionScanner):
             elif pc == START_WORKER:
                 current = start
                 decoded.append(start)
-            else:
+            elif pc == WORKER_RETURN:
                 assert start == current
                 returned.append(vm.reg_read(reg.UC_X86_REG_AL))
+            else:
+                assert start == current
+                now = registered()
+                new = sorted(now - seen)
+                limit = self.get(FRAME + 0x5f0, 'Q')[0] - loaded
+                assert seen <= now and all(start <= a < limit for a in new)
+                assert (start in new) == bool(returned[-1])
+                assert returned[-1] or not new
+                self.window_outputs.append((start, limit, new))
+                seen.update(new)
 
-        for pc in (WINDOW_READY, START_WORKER, WORKER_RETURN):
+        for pc in (WINDOW_READY, START_WORKER, WORKER_RETURN, 0x181d5a):
             self.vm.hook_add(UC_HOOK_CODE, observe, begin=self.base + pc, end=self.base + pc)
         self.run(0x18167A, 0x1818BD)
         assert observed == [(a, b) for a, b, _ in windows]
         assert decoded == [a for a, _, admitted in windows if admitted]
         functions = {a - loaded: pointer for a, pointer in self.read_index(FRAME + 0xC0)}
-        assert set(functions) == {a for a, accepted in zip(decoded, returned, strict=True) if accepted}
+        assert len(returned) == len(decoded) == len(self.window_outputs) and set(functions) == seen
         return windows, functions
 
     def scoring_graph(self, pointer, start, loaded, raw, rows):
@@ -179,7 +201,8 @@ class DecodeWindowProbe(SectionScanner):
         assert length == expected_length
         md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
         md.detail = True
-        code = tuple(md.disasm(raw[start - START:start - START + length], start))
+        offset = start - self.section_start
+        code = tuple(md.disasm(raw[offset:offset + length], start))
         assert code[-1].address + code[-1].size == start + length
         first, last, _ = self.get(pointer + 0x40, '3Q')
         blocks, seen, heads = [], [], {start}

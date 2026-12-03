@@ -13498,6 +13498,38 @@ Whether the discovery pass supplies these entries in a full translation
 is a separate measurement.
 [Call execution and native frequency filter](../tools/audit_intel_cross_section_frequency.py) · [Eight decisions for each candidate](../evidence/intel-1.0.10072.1125/cross-section-frequency.json)
 
+## Reconstruction 625 · Which function owns the cross-section samples
+
+Intel’s discovery pass and decoder assign the two calls from checkpoint
+624 to different kinds of entry. The same-section target at RVA
+`0x13b0` gets its own function. The cross-section target at `0x75e0`
+becomes a basic block inside the function starting at `0x75cd`.
+At 11 calls, that block’s count of 22 admits its owner through the
+frequency filter. A subsequent filter removes the owner.
+
+| Calls at each level | Functions passing the frequency filter | Functions retained after the later filters |
+| ---: | --- | --- |
+| 10 | None | None |
+| 11 | `0x75cd` | None |
+| 20 | `0x75cd` | None |
+| 21 | `0x13b0`, `0x75cd` | `0x13b0` |
+
+The original scanner ran on all 233 bytes of the outer callers’
+section and the first 26,112 bytes of the main code section. In
+the latter it decoded 7,513 instructions and found 39 candidates.
+Two windows reached the decode worker. The first produced one function.
+The window from `0x7580` to `0x7600` produced three, starting at
+`0x7580`, `0x75c0` and `0x75cd`. The audit now reads the function
+index after each worker call so it accounts for every entry.
+
+An independent search covered all 24,450,799 bytes of eligible code.
+Intel’s instruction decoder confirmed five cross-section calls and one
+same-section jump to `0x75e0`, and two same-section calls to `0x13b0`.
+The PE exception table supplies a 102-byte extent for `0x13b0`.
+The nearest entries leave `0x75e0` uncovered. The candidate and filter
+decisions in the table use the measured profiles on the stated scan spans.
+[Native discovery and per-window registration](../tools/audit_intel_cross_section_discovery.py) · [Reference sites, block owners and filter decisions](../evidence/intel-1.0.10072.1125/cross-section-discovery.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -13558,7 +13590,8 @@ is a separate measurement.
    Checkpoint 623 recovers section selection and the repeated counting
    of records that span two eligible sections. Checkpoint 624 measures
    the resulting change to the default frequency decision on two
-   consecutive calls from the pinned PE.
+   consecutive calls from the pinned PE. Checkpoint 625 locates both
+   counts in the functions that the original discovery pass supplies.
 2. **Trace automatic vectorizer admission.** Checkpoints 497–498 trace
    the generated counter from module construction to the nested count
    decision. Checkpoint 506 follows both nested outcomes through final
