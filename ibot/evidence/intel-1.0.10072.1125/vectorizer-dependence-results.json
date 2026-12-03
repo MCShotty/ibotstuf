@@ -1,0 +1,102 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "select_severity_and_record_details": {
+      "start_rva": 11907651,
+      "end_rva": 11907888,
+      "sha256": "8b5bcdc9e3ee7788c8f55fbee3be0ad8cadba465d07e24083d94b984401b1c33",
+      "instructions": 54
+    },
+    "early_and_final_return": {
+      "start_rva": 11908015,
+      "end_rva": 11908037,
+      "sha256": "eb3588eab22b7f90db2de34a351581948ba9ebe77a41a120ed561abc16e674e3",
+      "instructions": 6
+    },
+    "dependence_limit_initializer": {
+      "start_rva": 2346621,
+      "end_rva": 2346631,
+      "sha256": "7f2951730a606f9ea7dc25d79a3e660b0d0bcb1bb784c193bb1fd9cd73ed1958",
+      "instructions": 1
+    }
+  },
+  "native_jump_targets": [
+    11907678,
+    11907682,
+    11907689,
+    11907678,
+    11907689,
+    11907689,
+    11907678,
+    11907689
+  ],
+  "default_detail_limit": 100,
+  "caller_supplied": "per-pair dependence kind and two instruction indexes",
+  "totals": {
+    "batches": 5978,
+    "outcomes_examined": 22432,
+    "safe": 448,
+    "early_stops": 3767
+  },
+  "severity_by_kind": {
+    "0": 0,
+    "1": 1,
+    "2": 2,
+    "3": 0,
+    "4": 2,
+    "5": 2,
+    "6": 0,
+    "7": 2
+  },
+  "default_limit_witnesses": [
+    {
+      "offered": 99,
+      "examined": 99,
+      "last_kinds": [
+        3,
+        6,
+        3
+      ],
+      "severity": 0,
+      "safe": true,
+      "retained_details": 99
+    },
+    {
+      "offered": 100,
+      "examined": 100,
+      "last_kinds": [
+        6,
+        3,
+        6
+      ],
+      "severity": 0,
+      "safe": true,
+      "retained_details": null
+    },
+    {
+      "offered": 103,
+      "examined": 101,
+      "last_kinds": [
+        1,
+        5,
+        0
+      ],
+      "severity": 1,
+      "safe": false,
+      "retained_details": null
+    },
+    {
+      "offered": 101,
+      "examined": 101,
+      "last_kinds": [
+        3,
+        6,
+        3
+      ],
+      "severity": 0,
+      "safe": true,
+      "retained_details": null
+    }
+  ],
+  "ordered_comparison_sha256": "a3f55c7aa1aaaa365fd164f69d608a640e5ca0af864ac911f8aaa48583ae95a4"
+}

@@ -13811,6 +13811,35 @@ edges. This reproduces the checkpoint 229 failure on a separately
 compiled helper with arithmetic and 16 real constant references.
 [Original lowering replay](../tools/audit_intel_indexed_vectorizer_lowering.py) · [PE identity, native return and counter evidence](../evidence/intel-1.0.10072.1125/indexed-vectorizer-lowering.json)
 
+## Reconstruction 636 · Which memory dependences the vectorizer accepts
+
+The pinned DLL has eight possible results for a single memory-dependence
+comparison. Its loop-access checker maps each to one of three severities
+and retains the highest severity seen. A completed scan accepts severity
+zero.
+
+| Comparison result | Severity | Effect |
+| --- | --- | --- |
+| 0 | 0 | Continues and adds no record. |
+| 3 or 6 | 0 | Continues and can record the two instruction indexes and the dependence kind. |
+| 1 | 1 | Rejects the loop at this check. |
+| 2, 4, 5 or 7 | 2 | Rejects the loop at this check. |
+
+The default limit of 100 applies to the number of stored records. Intel
+retained 99 records for a sequence of accepted dependences. On the
+100th it cleared the entire list and kept scanning. When the 101st
+comparison reported kind 1, the checker rejected the loop immediately.
+While detail collection is active, it can continue after a rejecting
+result and record later comparisons. This also explains why 1,080
+comparisons of kind zero in checkpoint 635 left the loop eligible.
+
+The portable collector and the original machine code agreed on 5,978
+batches and 22,432 individual outcomes, including 3,767 early stops.
+The comparison checked the order and contents of the stored records,
+the exact stopping position and the final return. Each input supplied
+the per-pair classification at the return from the address comparator.
+[Reconstructed dependence scan](../reference/vector_memory_dependencies.py) · [Original checker replay](../tools/audit_intel_vectorizer_dependence_results.py) · [Classification table and threshold cases](../evidence/intel-1.0.10072.1125/vectorizer-dependence-results.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -13952,6 +13981,9 @@ compiled helper with arithmetic and 16 real constant references.
    four explicit 32-bit arithmetic producers.
    Checkpoint 634 isolates invariant-base addressing on matched linked
    loops and follows the indexed version through all four filters.
+   Checkpoint 635 traces that PE through dependence analysis and the
+   clone's unsuccessful counter analysis. Checkpoint 636 reproduces
+   how all eight per-pair results affect loop acceptance.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.
