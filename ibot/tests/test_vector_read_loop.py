@@ -3,7 +3,8 @@ import unittest
 
 from ibot.reference.control_flow import Edge, EdgeKind, UNKNOWN_COUNT
 from ibot.reference.decoded_module import DecodedBlock, DecodedFunction
-from ibot.reference.vector_read_loop import ReadLoopAllocation, lower_float_read
+from ibot.reference.vector_read_loop import ReadLoopAllocation, assign_float_read, lower_float_read, plan_float_read
+from ibot.reference.vector_registers import X86VectorRegisterAllocator
 from ibot.reference.x86_shortening import Instruction
 
 
@@ -43,6 +44,24 @@ class VectorReadLoopTest(unittest.TestCase):
                          [((1, 6),), ((1, 2),), ((1, 4),)])
         self.assertEqual(blocks[11].successors[0].target, 8)
         self.assertEqual(blocks[10].successors[0].target, 2)
+
+    def test_virtual_graph_before_and_after_assignment(self):
+        registers = {**self.regs, "XMM6": 8, "YMM6": 7}
+        allocator = X86VectorRegisterAllocator(19)
+        plan = plan_float_read(self.function(self.rows), 3, 8, registers, allocator=allocator)
+        self.assertEqual(plan.temporaries, (476, 480, 484, 488, 492, 496))
+        self.assertEqual(allocator.next_ordinal, 25)
+        join, tail, setup, packed = plan.function.blocks[-4:]
+        self.assertEqual(join.successors[0].samples, 1)
+        self.assertEqual(tail.code, ())
+        self.assertEqual(setup.code[2], instruction("MOV32ri", (1, registers["RDX"]), (2, 0)))
+        self.assertEqual(packed.code[0].operands, ((1, 7), (1, 10), (2, 4), (1, 496), (2, 0), (1, 0)))
+        self.assertEqual(packed.code[-1].operands, ((5, packed.label), (2, 4)))
+        self.assertEqual(packed.successors[0].target, join.label)
+        result = assign_float_read(plan, registers, self.allocation)
+        self.assertEqual(result, lower_float_read(self.function(self.rows), 3, 8, registers, self.allocation))
+        with self.assertRaisesRegex(ValueError, "YMM destination"):
+            assign_float_read(plan, registers, replace(self.allocation, packed_result=10))
 
     def test_different_step_is_outside_this_recipe(self):
         increment = self.rows[1]._replace(operands=(*self.rows[1].operands[:2], (2, 2)))

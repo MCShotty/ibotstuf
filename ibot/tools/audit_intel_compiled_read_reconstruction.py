@@ -17,7 +17,7 @@ from ibot.reference.direct_call_image import emit_guarded_call_image
 from ibot.reference.guarded_block_layout import SYMBOL, fix_guarded_branches
 from ibot.reference.llvm_split_replay import encode_fixed_rows, encoding_key
 from ibot.reference.translation_metadata import apply_runtime_relocations
-from ibot.reference.vector_read_loop import ReadLoopAllocation, lower_float_read
+from ibot.reference.vector_read_loop import ReadLoopAllocation, assign_float_read, lower_float_read, plan_float_read
 from .audit_intel_branch_fixup import BranchFixupProbe
 from .audit_intel_compiled_sibling_loads import CompiledSiblings, MODES, PE_BASE, SOURCE, check_hardware, without_call_displacements
 from .audit_intel_compiled_vectorizer_admission import decode_graph, digest
@@ -107,9 +107,12 @@ def place(function, entry, helper_rva, encoder):
 
 
 def programs(vendor, directory, tool, base, bound, registers, *, kernel_source=KERNEL_SOURCE, helper_loads=16,
-             admission=None):
+             admission=None, source_text=None, packed_probe=None):
     source = SOURCE
-    if base != "rsi" or bound != "r10":
+    if source_text is not None:
+        source = directory / "read_loops.S"
+        source.write_text(source_text)
+    elif base != "rsi" or bound != "r10":
         source = directory / "read_loops.S"
         definitions = [f"#define {old} {new}" for old, new in (("rsi", base), ("r10", bound)) if old != new]
         source.write_text("\n".join((*definitions, SOURCE.read_text())))
@@ -118,11 +121,15 @@ def programs(vendor, directory, tool, base, bound, registers, *, kernel_source=K
     cs = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
     cs.detail = True
     helper = decode_graph(tool, mapper, cs, image, rvas["twice"], sizes["twice"])
-    # The post-allocation emitter takes the measured assignment as input.
-    resume = {"rsi": "RDI", "r13": "RSI"}[base]
-    saved = sorted(("RCX", resume, "RDX", "R15"), key=registers.__getitem__)
-    binding = ReadLoopAllocation(*(registers[r] for r in ("RCX", "ECX", resume, "EDX", "RAX", "YMM0")),
-                                 tuple(registers[r] for r in saved))
+    allocation = None
+    if packed_probe is None:
+        # The original post-allocation comparison uses this measured assignment.
+        resume = {"rsi": "RDI", "r13": "RSI"}[base]
+        saved = sorted(("RCX", resume, "RDX", "R15"), key=registers.__getitem__)
+        binding = ReadLoopAllocation(*(registers[r] for r in ("RCX", "ECX", resume, "EDX", "RAX", "YMM0")),
+                                     tuple(registers[r] for r in saved))
+        allocation = dict(rounded="RCX", resume_index=resume, packed_count="EDX", packed_index="RAX",
+                          packed_result="YMM0", saved=saved)
     mapped = image.get_memory_mapped_image()
     high = (PE_BASE + len(mapped) + 0xFFF) & -0x1000
     memory = bytearray(high + 0x2000)
@@ -142,14 +149,28 @@ def programs(vendor, directory, tool, base, bound, registers, *, kernel_source=K
             retained = [b for b, verdict in filters.items() if verdict.survives]
             assert not retained or retained == [header]
             packed = bool(retained)
-        modeled = (lower_float_read(source, preheader, header, registers, binding, replay_original_saves=True)
-                   if packed else fix_guarded_branches(source))
-        probe = CompiledSiblings(vendor)
+        plan = None
+        if packed and packed_probe is not None:
+            plan = plan_float_read(source, preheader, header, registers)
+            probe = packed_probe(vendor, plan, helper, rvas)
+        else:
+            probe = CompiledSiblings(vendor)
         initialize_terminal_trap(probe, vendor)
-        original_pass = probe.run_linked(graph, helper, rvas, mode, selection=selection, expected_packed=packed)
+        original_pass = probe.run_linked(graph, helper, rvas, mode, selection=selection, expected_packed=packed,
+                                         instruction_limit=16_000_000)
         assert bool(original_pass["lowered_loop_rvas"]) == packed
         if admission is not None:
             assert probe.returned_gates == [gate for verdict in filters.values() for gate in verdict.returns]
+        if plan is not None:
+            scalar_result = graph.blocks[header][0].instruction.operands[0][1]
+            binding = probe.bindings(scalar_result)
+            saved = [probe.names[r] for r in binding.saved]
+            allocation = dict(roles=probe.allocation_report["roles"], saved=saved, **probe.plan_report())
+            modeled = assign_float_read(plan, registers, binding, replay_original_saves=True)
+        elif packed:
+            modeled = lower_float_read(source, preheader, header, registers, binding, replay_original_saves=True)
+        else:
+            modeled = fix_guarded_branches(source)
         bypass_saves = [name for operation, site, name in probe.stack_ops if operation == "save" and site == 0x85240F]
         assert bypass_saves == (saved if packed else [])
         profiles = compare_profiles(probe, modeled)
@@ -180,8 +201,7 @@ def programs(vendor, directory, tool, base, bound, registers, *, kernel_source=K
                                lowered=probe.lowered_heads,
                                source_sha256_without_call_displacements=digest(without_call_displacements(code, rvas[mode], cs)))
     return dict(source_pe_sha256=digest(binary), read_base=base, bound=bound,
-                allocation=dict(rounded="RCX", resume_index=resume, packed_count="EDX", packed_index="RAX",
-                                packed_result="YMM0", saved=saved), cases=cases,
+                allocation=allocation, cases=cases,
                 **check_hardware(directory, memory, entries, arithmetic_loads=helper_loads))
 
 

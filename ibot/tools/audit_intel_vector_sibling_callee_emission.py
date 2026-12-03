@@ -20,6 +20,17 @@ from .check_profiled_scalar_image import require_avx_host
 from .llvm19_mc import build_encoder, instruction_flags
 
 
+def sibling_decisions(tables, roots, opcodes, flags, hp, fp, helper_rva, caller_rva, image, cs):
+    scan = hp.screen_callee(flags)
+    selection = fp.select_loops(flags, opcodes, {helper_rva} if scan.admitted else set())
+    filters = {}
+    if selection.blocks:
+        h, f, graph = linked_models(tables, hp, fp, helper_rva, caller_rva)
+        for b in selection.blocks:
+            _, _, _, filters[b] = predict_selected_loop(hp, fp, h, f, graph, image, cs, roots, opcodes, flags, members=(b,))
+    return scan, selection, filters
+
+
 def audit(dll, directory, tool):
     data = dll.read_bytes()
     if digest(data) != REFERENCE_SHA256:
@@ -47,16 +58,8 @@ def audit(dll, directory, tool):
         screens = []
 
         def admit(hp, fp, helper_rva, caller_rva, image, cs):
-            scan = hp.screen_callee(flags)
-            screens.append(scan)
-            eligible = {helper_rva} if scan.admitted else set()
-            selection = fp.select_loops(flags, opcodes, eligible)
-            filters = {}
-            if selection.blocks:
-                h, f, graph = linked_models(tables, hp, fp, helper_rva, caller_rva)
-                for b in selection.blocks:
-                    _, _, _, filters[b] = predict_selected_loop(
-                        hp, fp, h, f, graph, image, cs, roots, opcodes, flags, members=(b,))
+            screen, selection, filters = sibling_decisions(tables, roots, opcodes, flags, hp, fp, helper_rva, caller_rva, image, cs)
+            screens.append(screen)
             return selection, filters
 
         result = programs(vendor, work, tool, "rsi", "r10", regs, kernel_source=kernel, helper_loads=loads, admission=admit)

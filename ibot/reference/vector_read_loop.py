@@ -1,13 +1,14 @@
-"""Build the post-allocation x86 graph for an admitted, zero-start, unit-stride float read."""
+"""Build the virtual and allocated x86 graphs for an admitted, zero-start, unit-stride float read."""
 
 from collections.abc import Mapping
 from dataclasses import dataclass, replace
+from typing import NamedTuple
 
 from .control_flow import Edge, EdgeKind, UNKNOWN_COUNT
 from .decoded_module import DecodedBlock, DecodedFunction
 from .guarded_block_layout import SYMBOL, fix_guarded_branches
 from .vector_immediates import REGISTER
-from .vector_registers import vector_memory_opcode
+from .vector_registers import X86VectorRegisterAllocator, vector_memory_opcode
 from .x86_shortening import IMMEDIATE, Instruction
 
 
@@ -24,15 +25,38 @@ class ReadLoopAllocation:
     remainder: int | None = None
 
 
-def lower_float_read(function: DecodedFunction, preheader: int, header: int, registers: Mapping[str, int],
-                     allocation: ReadLoopAllocation, *, replay_original_saves: bool = False) -> DecodedFunction:
-    """Lower an already admitted VMOVSS indexed self-loop using its assigned physical registers.
+class ReadLoopTemporaries(NamedTuple):
+    divisor: int
+    remainder: int
+    rounded: int
+    resume_index: int
+    packed_count: int
+    packed_index: int
 
-    The scalar source provides the bound, induction variable and x86 memory operand.
-    This form expects the counter to start at zero and a taken JNE backedge.
-    Register allocation and loop admission take place before this operation.
-    Exact DLL replays can request the original restore of a saved induction register.
-    """
+
+@dataclass(frozen=True)
+class VirtualReadLoop:
+    function: DecodedFunction
+    preheader: int
+    header: int
+    temporaries: ReadLoopTemporaries
+
+
+def _instruction(opcode, *operands):
+    return Instruction(opcode, 0, 0, operands)
+
+
+def _one(target, count=0):
+    return (Edge(target, EdgeKind.FALLTHROUGH, count, 0),)
+
+
+def _two(taken, fallthrough, taken_count=0, fallthrough_count=0):
+    return (Edge(taken, EdgeKind.TAKEN, taken_count, 0), Edge(fallthrough, EdgeKind.FALLTHROUGH, fallthrough_count, 0))
+
+
+def plan_float_read(function: DecodedFunction, preheader: int, header: int, registers: Mapping[str, int], *,
+                    allocator: X86VectorRegisterAllocator | None = None, packed_result: int | None = None) -> VirtualReadLoop:
+    """Construct the machine instructions and CFG handed to register discovery, before branch repair."""
     by_label = {block.label: block for block in function.blocks}
     predecessor, loop = by_label[preheader], by_label[header]
     incoming = {b.label for b in function.blocks if any(edge.target == header for edge in b.successors)}
@@ -56,60 +80,94 @@ def lower_float_read(function: DecodedFunction, preheader: int, header: int, reg
     if zero.opcode != "XOR64rr" or zero.operands != (scalar_index,) * 3:
         raise ValueError("Expected the preheader to clear the scalar index")
 
-    def reg(number):
-        return REGISTER, number
-
-    def inst(opcode, *operands):
-        return Instruction(opcode, 0, 0, operands)
-
-    def jump(target, condition):
-        return inst("JCC_1", (SYMBOL, target), (IMMEDIATE, condition))
-
-    def one(target, count=0):
-        return (Edge(target, EdgeKind.FALLTHROUGH, count, 0),)
-
-    def two(taken, fallthrough, taken_count=0, fallthrough_count=0):
-        return (Edge(taken, EdgeKind.TAKEN, taken_count, 0), Edge(fallthrough, EdgeKind.FALLTHROUGH, fallthrough_count, 0))
-
+    if packed_result is None:
+        scalar = next((name for name, number in registers.items() if (REGISTER, number) == load.operands[0]), "")
+        if not scalar.startswith("XMM") or "YMM" + scalar[3:] not in registers:
+            raise ValueError("Expected a scalar XMM destination with a YMM alias")
+        packed_result = registers["YMM" + scalar[3:]]
+    if allocator is None:
+        allocator = X86VectorRegisterAllocator()
+    roles = ReadLoopTemporaries(*(allocator.allocate(0x0D) for _ in ReadLoopTemporaries._fields))
+    divisor, remainder, rounded, resume, counter, index = ((REGISTER, r) for r in roles)
     first = max(by_label) + 1
-    join, restore_exit, restore_scalar, scalar_setup, vector_setup, packed = range(first, first + 6)
+    join, scalar_setup, vector_setup, packed = range(first, first + 4)
     exit_label = loop.successors[1].target
     count = predecessor.count
     eight, zero_imm = (IMMEDIATE, 8), (IMMEDIATE, 0)
-    rax, rdx, edx = (reg(registers[name]) for name in ("RAX", "RDX", "EDX"))
-    rounded, low, resume = reg(allocation.rounded64), reg(allocation.rounded32), reg(allocation.resume_index)
-    divisor = rounded if allocation.divisor is None else reg(allocation.divisor)
-    remainder = resume if allocation.remainder is None else reg(allocation.remainder)
-    counter, index = reg(allocation.packed_count32), reg(allocation.packed_index)
-    pushes = tuple(inst("PUSH64r", reg(r)) for r in allocation.saved)
+    rax, rdx = ((REGISTER, registers[name]) for name in ("RAX", "RDX"))
 
-    def restore(r):
-        if replay_original_saves or reg(r) != scalar_index:
-            return inst("POP64r", reg(r))
-        # The join has committed the new index. Release its old stack slot without changing flags.
-        sp = reg(registers["RSP"])
-        return inst("LEA64r", sp, sp, (IMMEDIATE, 1), reg(0), (IMMEDIATE, 8), reg(0))
+    def jump(target, condition):
+        return _instruction("JCC_1", (SYMBOL, target), (IMMEDIATE, condition))
 
-    pops = tuple(restore(r) for r in reversed(allocation.saved))
-    guard = replace(predecessor, code=(*predecessor.code, inst("CMP64ri32", bound, eight), jump(scalar_setup, 6)),
-                    successors=two(scalar_setup, vector_setup))
-    setup = (*pushes, inst("PUSH64r", rax), inst("PUSH64r", rdx), inst("MOV32ri", edx, zero_imm),
-             inst("MOV64rr", rax, bound), inst("MOV64ri", divisor, eight), inst("DIV64r", divisor),
-             inst("MOV64rr", remainder, rdx), inst("POP64r", rdx), inst("POP64r", rax),
-             inst("MOV64rr", rounded, bound), inst("SUB64rr", rounded, rounded, remainder),
-             inst("IMUL64rri32", resume, rounded, (IMMEDIATE, 1)), inst("MOV32ri", counter, zero_imm),
-             inst("MOV64rr", index, scalar_index))
+    guard = replace(predecessor, code=(*predecessor.code, _instruction("CMP64ri32", bound, eight), jump(scalar_setup, 6)),
+                    successors=_two(scalar_setup, vector_setup))
+    setup = (_instruction("PUSH64r", rax), _instruction("PUSH64r", rdx), _instruction("MOV32ri", rdx, zero_imm),
+             _instruction("MOV64rr", rax, bound), _instruction("MOV64ri", divisor, eight), _instruction("DIV64r", divisor),
+             _instruction("MOV64rr", remainder, rdx), _instruction("POP64r", rdx), _instruction("POP64r", rax),
+             _instruction("MOV64rr", rounded, bound), _instruction("SUB64rr", rounded, rounded, remainder),
+             _instruction("IMUL64rri32", resume, rounded, (IMMEDIATE, 1)), _instruction("MOV32ri", counter, zero_imm),
+             _instruction("MOV64rr", index, scalar_index))
     memory = (*load.operands[1:3], index, *load.operands[4:])
-    body = (inst(vector_memory_opcode(256, 1), reg(allocation.packed_result), *memory),
-            inst("ADD32ri", counter, counter, eight), inst("ADD64ri32", index, index, eight),
-            inst("CMP32rr", counter, low), jump(join, 4))
-    new = (DecodedBlock(join, (inst("MOV64rr", scalar_index, resume), inst("CMP64rr", bound, rounded), jump(restore_exit, 4)),
-                        count, two(restore_exit, restore_scalar, 0, count)),
-           DecodedBlock(restore_exit, pops, UNKNOWN_COUNT, one(exit_label)),
-           DecodedBlock(restore_scalar, pops, count, one(header, count)),
-           DecodedBlock(scalar_setup, pushes, UNKNOWN_COUNT, one(restore_scalar)),
-           DecodedBlock(vector_setup, setup, count, one(packed)),
-           DecodedBlock(packed, body, count, two(join, packed, count, 0)))
+    body = (_instruction(vector_memory_opcode(256, 1), (REGISTER, packed_result), *memory),
+            _instruction("ADD32ri", counter, counter, eight), _instruction("ADD64ri32", index, index, eight),
+            _instruction("CMP32rr", counter, rounded), jump(packed, 4))
+    # The original Jcc names the packed block until the writer repairs it from the ordered edges.
+    new = (DecodedBlock(join, (_instruction("MOV64rr", scalar_index, resume), _instruction("CMP64rr", bound, rounded),
+                               jump(exit_label, 4)), count, _two(exit_label, scalar_setup, 1, count)),
+           DecodedBlock(scalar_setup, (), count, _one(header, count)),
+           DecodedBlock(vector_setup, setup, count, _one(packed)), DecodedBlock(packed, body, count, _two(join, packed, count)))
     original = tuple(guard if b.label == preheader else b for b in function.blocks)
-    result = replace(function, blocks=(*original, *new), layout=(*function.layout, *(b.label for b in new)))
+    graph = replace(function, blocks=(*original, *new), layout=(*function.layout, *(b.label for b in new)))
+    return VirtualReadLoop(graph, preheader, header, roles)
+
+
+def assign_float_read(plan: VirtualReadLoop, registers: Mapping[str, int], allocation: ReadLoopAllocation, *,
+                      replay_original_saves: bool = False) -> DecodedFunction:
+    """Substitute physical operands, split the two preservation edges and repair branches in layout order."""
+    function, roles = plan.function, plan.temporaries
+    join, tail, setup, packed = function.blocks[-4:]
+    restored_exit, restored_tail, bypass, new_setup, new_packed = range(join.label + 1, join.label + 6)
+    if packed.code[0].operands[0] != (REGISTER, allocation.packed_result):
+        raise ValueError("The physical vector result must match the planned YMM destination")
+    exit_label = join.successors[0].target
+    count = join.count
+    scalar_index = join.code[0].operands[0]
+    physical = {roles.divisor: allocation.rounded64 if allocation.divisor is None else allocation.divisor,
+                roles.remainder: allocation.resume_index if allocation.remainder is None else allocation.remainder,
+                roles.rounded: allocation.rounded64, roles.resume_index: allocation.resume_index,
+                roles.packed_count: allocation.packed_count32, roles.packed_index: allocation.packed_index}
+
+    def substitute(row):
+        mapping = physical
+        if row.opcode == "CMP32rr":
+            mapping = {**physical, roles.rounded: allocation.rounded32}
+        elif row.opcode == "MOV32ri":
+            mapping = {**physical, registers["RDX"]: registers["EDX"]}
+        return row._replace(operands=tuple((k, mapping.get(v, v) if k == REGISTER else v) for k, v in row.operands))
+
+    pushes = tuple(_instruction("PUSH64r", (REGISTER, r)) for r in allocation.saved)
+    pops = []
+    for r in reversed(allocation.saved):
+        if replay_original_saves or (REGISTER, r) != scalar_index:
+            pops.append(_instruction("POP64r", (REGISTER, r)))
+        else:
+            # The join has committed the index. Release its old stack slot without changing flags.
+            sp = (REGISTER, registers["RSP"])
+            pops.append(_instruction("LEA64r", sp, sp, (IMMEDIATE, 1), (REGISTER, 0), (IMMEDIATE, 8), (REGISTER, 0)))
+    new = (replace(join, code=tuple(map(substitute, join.code)), successors=_two(restored_exit, restored_tail, 0, count)),
+           DecodedBlock(restored_exit, tuple(pops), UNKNOWN_COUNT, _one(exit_label)),
+           replace(tail, label=restored_tail, code=tuple(pops)),
+           DecodedBlock(bypass, pushes, UNKNOWN_COUNT, _one(restored_tail)),
+           replace(setup, label=new_setup, code=(*pushes, *map(substitute, setup.code)), successors=_one(new_packed)),
+           replace(packed, label=new_packed, code=tuple(map(substitute, packed.code)), successors=_two(join.label, new_packed, count)))
+    original = tuple(replace(b, successors=_two(bypass, new_setup)) if b.label == plan.preheader else b
+                     for b in function.blocks[:-4])
+    result = replace(function, blocks=(*original, *new), layout=(*function.layout[:-4], *(b.label for b in new)))
     return fix_guarded_branches(result)
+
+
+def lower_float_read(function: DecodedFunction, preheader: int, header: int, registers: Mapping[str, int],
+                     allocation: ReadLoopAllocation, *, replay_original_saves: bool = False) -> DecodedFunction:
+    """Lower an admitted indexed read using the supplied physical register assignments."""
+    plan = plan_float_read(function, preheader, header, registers, packed_result=allocation.packed_result)
+    return assign_float_read(plan, registers, allocation, replay_original_saves=replay_original_saves)

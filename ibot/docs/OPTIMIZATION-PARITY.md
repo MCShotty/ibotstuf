@@ -14602,6 +14602,39 @@ R10 bound, and verified the native save list. Derived assignments for
 other register layouts and general lowering are separate work.
 [Selection through emission](../tools/audit_intel_vector_sibling_callee_emission.py) · [Read-loop lowering](../reference/vector_read_loop.py) · [Per-caller decisions, profiles, code hashes and execution results](../evidence/intel-1.0.10072.1125/vector-sibling-callee-emission.json)
 
+## Reconstruction 660 · From virtual read-loop instructions to physical registers
+
+The reconstructed lowering now constructs the complete machine-instruction
+graph that Intel hands to register discovery for an admitted indexed
+float read. A small loop keeps its scalar path. A larger loop enters a
+setup block that computes the largest multiple of eight, followed by an
+eight-float read and a scalar tail when needed. Before allocation there
+are four new blocks and six integer temporaries. Intel's packed equality
+branch initially names the packed block itself. Its first CFG edge
+already leads to the join. The final branch repair uses the CFG and
+places the encoded jump correctly. The initial 32-bit clear also carries
+the RDX operand until rewriting selects EDX.
+
+Six qualifying Windows images varied the input and bound registers
+and the registers the caller reads after the loop. Every opcode,
+operand, source location, block count and ordered edge weight matched
+at allocator entry across 66 blocks and 482 instructions, including
+144 generated instructions. The reconstructed allocator chose all
+36 physical bindings. With the original caller, RDI held both the
+remainder and the scalar resume index. Keeping eight registers live
+split those roles between RBX and R14. Keeping twelve live moved them
+to R13 and RBP. The corresponding callers were 275, 328 and 377 bytes.
+A seventh image changed only the helper and kept both callers scalar.
+Each image also included a caller that stored the last scalar result.
+
+Across the fourteen callers and two placements apiece, all 6,738 output
+bytes matched Intel. All 11,088 executions matched their expected
+return values, output memory and vector lanes on the AVX2 host. The
+physical assignments now come from the allocation model. Its
+live-interval inputs still use Intel's lifted statement positions and
+terminal-use graph. Those inputs are the next dependency to reconstruct.
+[Virtual and physical lowering](../reference/vector_read_loop.py) · [Boundary and emission comparison](../tools/audit_intel_vector_virtual_read.py) · [Per-caller register choices and execution results](../evidence/intel-1.0.10072.1125/vector-virtual-read.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -14793,6 +14826,9 @@ other register layouts and general lowering are separate work.
    Checkpoint 659 uses those decisions to reproduce the emitted code for
    a second read loop across six different helpers and executes all twelve
    source and reconstructed caller variants at the checked placements.
+   Checkpoint 660 reproduces the complete virtual read-loop graph and
+   follows its six temporaries through physical assignment and emission
+   under changing register pressure on seven linked images.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.
