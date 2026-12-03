@@ -78,7 +78,10 @@ class CompiledSiblings(SiblingSelectionProbe):
         assert self.checks["load"] == (list(GATES.values()) if packed else list(GATES.values())[:3])
         assert self.lowered_heads == ([heads[1]] if packed else []) and self.filter_results == [SURVIVORS if packed else EMPTY]
         assert self.results == self.invalidations == ([1] if packed else [])
-        assert self.counts == ([("add", (MASK64, ("register", "R10")))] if packed else [])
+        comparison = caller.blocks[heads[1]][-2].instruction
+        assert comparison.opcode == "CMP64rr"
+        bound = self.names[comparison.operands[1][1]]
+        assert self.counts == ([("add", (MASK64, ("register", bound)))] if packed else [])
         layout = self.pointer_vector(self.function + 0x410)
         assert len(layout) == len(self.blocks) + (6 if packed else 0)
         opcodes = tuple(r.opcode for r in self.read_block_code(layout[-1])) if packed else ()

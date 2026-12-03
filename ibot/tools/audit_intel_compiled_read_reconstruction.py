@@ -1,0 +1,200 @@
+"""Compare a source-driven read-loop reconstruction with Intel's complete emitted Windows callers."""
+
+import argparse
+from collections import Counter
+from itertools import product
+import json
+from pathlib import Path
+import subprocess
+from tempfile import TemporaryDirectory
+
+import capstone
+import pefile
+
+from ibot.reference.control_flow import Edge, EdgeKind
+from ibot.reference.decoded_module import DecodedBlock, DecodedFunction
+from ibot.reference.direct_call_image import emit_guarded_call_image
+from ibot.reference.guarded_block_layout import SYMBOL, fix_guarded_branches
+from ibot.reference.llvm_split_replay import encode_fixed_rows, encoding_key
+from ibot.reference.translation_metadata import apply_runtime_relocations
+from ibot.reference.vector_read_loop import ReadLoopAllocation, lower_float_read
+from .audit_intel_branch_fixup import BranchFixupProbe
+from .audit_intel_compiled_sibling_loads import CompiledSiblings, MODES, PE_BASE, SOURCE, check_hardware
+from .audit_intel_compiled_vectorizer_admission import decode_graph, digest
+from .audit_intel_compiled_vectorizer_filter import profile
+from .audit_intel_indexed_vectorizer_filter import link
+from .audit_intel_pass_dispatch import REFERENCE_SHA256
+from .audit_intel_vectorizer_counter_storage import initialize_terminal_trap
+from .audit_intel_vectorizer_writer_layout import check_layout, measure_blocks
+from .audit_intel_x86_emission import EmissionProbe
+from .audit_intel_x86_native_decode import NativeX86Decoder
+from .check_profiled_scalar_image import require_avx_host
+from .llvm19_mc import build_encoder
+
+
+def source_function(graph, helper_rva):
+    labels = {body[0].address: i for i, body in enumerate(graph.blocks)}
+    heads = [i for i, ps in enumerate(graph.predecessors) if i in ps]
+    visits, counts = profile(graph, *heads)
+    blocks = []
+    for i, (body, targets) in enumerate(zip(graph.blocks, graph.successors, strict=True)):
+        rows = []
+        for source in body:
+            row = source.instruction
+            target = source.direct_target()
+            if target is not None:
+                if row.opcode == "CALL64pcrel32":
+                    assert target == helper_rva
+                    symbol = target
+                else:
+                    symbol = labels[target]
+                row = row._replace(operands=((SYMBOL, symbol), *row.operands[1:]))
+            rows.append(row)
+        kinds = (EdgeKind.TAKEN, EdgeKind.FALLTHROUGH) if len(targets) == 2 else (EdgeKind.FALLTHROUGH,) * len(targets)
+        edges = tuple(Edge(t, k, counts[i, t], 0) for t, k in zip(targets, kinds, strict=True))
+        blocks.append(DecodedBlock(i, tuple(rows), visits[i], edges))
+    return DecodedFunction(0, tuple(blocks), tuple(range(len(blocks))), visits[0])
+
+
+def read_result_used(cs, image, graph, header):
+    loop = graph.blocks[header]
+    first = next(cs.disasm(image.get_data(loop[0].address, loop[0].size), loop[0].address))
+    name = first.reg_name(first.operands[0].reg)
+    assert name.startswith("xmm")
+    aliases = {prefix + name[3:] for prefix in ("xmm", "ymm", "zmm")}
+    # Both matched sources have a single terminal block after the read loop.
+    exit_block = graph.successors[header][1]
+    assert not graph.successors[exit_block]
+    for source in graph.blocks[exit_block]:
+        row = next(cs.disasm(image.get_data(source.address, source.size), source.address))
+        assert not row.group(capstone.CS_GRP_CALL)
+        read, written = row.regs_access()
+        if any(row.reg_name(r) in aliases for r in read):
+            return True
+        if any(row.reg_name(r) in aliases for r in written):
+            return False
+    return False
+
+
+def compare_profiles(probe, modeled):
+    native = probe.pointer_vector(probe.function + 0x410)
+    assert len(native) == len(modeled.layout)
+    label = dict(zip(native, modeled.layout, strict=True))
+    expected = {b.label: b for b in modeled.blocks}
+    profiles = []
+    for ptr in native:
+        block = expected[label[ptr]]
+        assert probe.get(ptr + 0x98, "Q") == (block.count,)
+        targets = probe.pointer_vector(ptr + 0x28)
+        scores, = probe.get(ptr + 0x38, "Q")
+        observed = sorted((label[t], *probe.get(scores + 16 * i, "2Q")) for i, t in enumerate(targets))
+        assert observed == sorted((edge.target, edge.samples, edge.misses) for edge in block.successors)
+        profiles.append((block.label, block.count, observed))
+    return profiles
+
+
+def place(function, entry, helper_rva, encoder):
+    label = function.entry
+    rows = [row for b in function.blocks for row in b.code]
+    fixed = encode_fixed_rows(rows, encoder)
+    result = emit_guarded_call_image({label: function}, (label,), {}, lambda row: fixed[encoding_key(row)], alignment=1,
+                                     block_symbols={label: {i: i for i in function.layout}},
+                                     source_rvas={helper_rva: helper_rva}, original_address_tag=None, translated_rva=entry)
+    data = bytearray(result.image.code)
+    assert apply_runtime_relocations(data, result.image.relocations, result.original_relocations, PE_BASE, entry)
+    assert len(result.original_relocations) == 3
+    return bytes(data)
+
+
+def programs(vendor, directory, tool, base, bound, registers):
+    source = SOURCE
+    if base != "rsi" or bound != "r10":
+        source = directory / "read_loops.S"
+        definitions = [f"#define {old} {new}" for old, new in (("rsi", base), ("r10", bound)) if old != new]
+        source.write_text("\n".join((*definitions, SOURCE.read_text())))
+    binary, image, rvas, sizes = link(directory, source=source, modes=MODES)
+    mapper, writer, emitter = NativeX86Decoder(vendor), BranchFixupProbe(vendor), EmissionProbe(vendor)
+    cs = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
+    cs.detail = True
+    helper = decode_graph(tool, mapper, cs, image, rvas["twice"], sizes["twice"])
+    # The post-allocation emitter takes the measured assignment as input.
+    resume = {"rsi": "RDI", "r13": "RSI"}[base]
+    saved = sorted(("RCX", resume, "RDX", "R15"), key=registers.__getitem__)
+    binding = ReadLoopAllocation(*(registers[r] for r in ("RCX", "ECX", resume, "EDX", "RAX", "YMM0")),
+                                 tuple(registers[r] for r in saved))
+    mapped = image.get_memory_mapped_image()
+    high = (PE_BASE + len(mapped) + 0xFFF) & -0x1000
+    memory = bytearray(high + 0x2000)
+    memory[PE_BASE:PE_BASE + len(mapped)] = mapped
+    cases, entries = {}, {}
+    for index, mode in enumerate(MODES):
+        graph = decode_graph(tool, mapper, cs, image, rvas[mode], sizes[mode])
+        header, = (i for i, block in enumerate(graph.blocks) if i in graph.predecessors[i]
+                   and not any(row.instruction.opcode == "CALL64pcrel32" for row in block))
+        preheader, = (p for p in graph.predecessors[header] if p != header)
+        source = source_function(graph, rvas["twice"])
+        live = read_result_used(cs, image, graph, header)
+        modeled = fix_guarded_branches(source) if live else lower_float_read(source, preheader, header, registers, binding)
+        probe = CompiledSiblings(vendor)
+        initialize_terminal_trap(probe, vendor)
+        original_pass = probe.run_linked(graph, helper, rvas, mode)
+        assert bool(original_pass["lowered_loop_rvas"]) == (not live)
+        bypass_saves = [name for operation, site, name in probe.stack_ops if operation == "save" and site == 0x85240F]
+        assert bypass_saves == ([] if live else saved)
+        profiles = compare_profiles(probe, modeled)
+        original_layout = check_layout(writer, cs, measure_blocks(probe, emitter), False, 1, True)
+        entries[mode + "_source"] = PE_BASE + rvas[mode], False
+        outputs = []
+        for direction, placement in (("below", 0x1000), ("above", high)):
+            entry = placement + index * 0x800
+            rebuilt = place(modeled, entry, rvas["twice"], tool)
+            original = probe.emit(emitter, cs, entry, PE_BASE + rvas["twice"], original_layout)
+            expected = bytes.fromhex(original["code"])
+            if rebuilt != expected:
+                at = next((n for n, (a, b) in enumerate(zip(rebuilt, expected)) if a != b), min(len(rebuilt), len(expected)))
+                raise AssertionError(f"{base}/{bound} {mode} {direction} differs at {at:#x} "
+                                     f"({len(rebuilt)} vs {len(expected)} bytes): {rebuilt[at:at+8].hex()} vs {expected[at:at+8].hex()}")
+            assert len(rebuilt) < 0x800
+            memory[entry:entry + len(rebuilt)] = rebuilt
+            entries[mode + "_" + direction] = entry, not live
+            outputs.append(dict(placement=entry, matched_bytes=len(rebuilt), sha256=digest(rebuilt)))
+        cases[mode] = dict(source_rva=rvas[mode], source_bytes=sizes[mode], result_used_after_loop=live,
+                           block_and_edge_profiles=profiles, outputs=outputs)
+    return dict(source_pe_sha256=digest(binary), read_base=base, bound=bound,
+                allocation=dict(rounded="RCX", resume_index=resume, packed_count="EDX", packed_index="RAX",
+                                packed_result="YMM0", saved=saved), cases=cases,
+                **check_hardware(directory, memory, entries))
+
+
+def audit(dll, work, tool):
+    data = dll.read_bytes()
+    if digest(data) != REFERENCE_SHA256:
+        raise ValueError("Unexpected Intel reference SHA-256")
+    require_avx_host()
+    assert {"fma", "avx2"} <= set(Path("/proc/cpuinfo").read_text().split())
+    vendor = pefile.PE(data=data, fast_load=True)
+    names = subprocess.check_output([tool, "--registers"], text=True).splitlines()
+    registers = {name: int(index) for index, name in (line.split() for line in names)}
+    variants, totals = [], Counter()
+    for base, bound in product(("rsi", "r13"), ("r10", "r11")):
+        directory = work / f"{base}-{bound}"
+        directory.mkdir()
+        v = programs(vendor, directory, tool, base, bound, registers)
+        variants.append(v)
+        outputs = [out for case in v["cases"].values() for out in case["outputs"]]
+        totals.update(source_functions=len(v["cases"]), placements=len(outputs), matched_bytes=sum(x["matched_bytes"] for x in outputs),
+                      matched_blocks=sum(len(c["block_and_edge_profiles"]) for c in v["cases"].values()),
+                      hardware_calls=v["hardware_calls"], final_eight_lane_loads=sum(v["final_eight_lane_loads"].values()))
+    assert len({v["source_pe_sha256"] for v in variants}) == len(variants)
+    return dict(sha256=REFERENCE_SHA256, totals=dict(totals), variants=variants)
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("dll", type=Path)
+    cli.add_argument("--out", required=True, type=Path)
+    args = cli.parse_args()
+    with TemporaryDirectory() as temp:
+        directory = Path(temp)
+        report = audit(args.dll, directory, build_encoder(directory))
+    args.out.write_text(json.dumps(report, indent=2) + "\n")

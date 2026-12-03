@@ -13872,6 +13872,38 @@ use a modeled profile and deliberately include Intel's selection
 signature in the first loop.
 [Linked source](../tools/fixtures/vectorizer_sequential_reads.S) · [Original pass, writer and hardware comparisons](../tools/audit_intel_compiled_sibling_loads.py) · [Both placements and register results](../evidence/intel-1.0.10072.1125/compiled-sibling-loads.json)
 
+## Reconstruction 638 · Rebuilding complete callers from their scalar input
+
+The portable emitter now constructs the guard, packed loop, register
+saves and restores, and scalar remainder for an admitted unit-stride
+float read. It takes the original scalar graph and the physical register
+assignment as input. It preserves the original loop for the remainder
+and appends six blocks. The guard runs the scalar path for eight or fewer
+elements. For larger counts the generated code rounds down to a multiple
+of eight and resumes scalar reads when elements remain.
+
+Four separately linked Windows PEs varied the input pointer between RSI
+and R13 and the iteration bound between R10 and R11. Each PE contained
+both output-use cases from checkpoint 637. With an RSI input pointer
+Intel used RDI for the index at which scalar execution resumes. With
+an R13 input pointer it used RSI. The replay supplies these measured
+assignments and checks the actual save order before emission.
+
+| Input pointer | Bound | Widened caller | Caller that stores the last float |
+| --- | --- | ---: | ---: |
+| RSI | R10 or R11 | 275 bytes | 163 bytes |
+| R13 | R10 or R11 | 281 bytes | 167 bytes |
+
+The reconstruction matched Intel on all 80 block counts and their
+outgoing edge profiles. The portable writer and upstream LLVM encoder
+reproduced all 3,544 bytes across 16 placements, including branches
+and calls back to the original C helper. On hardware, all 6,336 calls
+to the source and rebuilt entries matched the expected return values,
+memory and register contents. In 224 runs the last eight floats were
+still visible in YMM0. The choice of physical registers precedes this
+emitter and remains a separate reconstruction step.
+[Portable graph transformation](../reference/vector_read_loop.py) · [Native and portable comparison](../tools/audit_intel_compiled_read_reconstruction.py) · [Register assignments, profiles and code hashes](../evidence/intel-1.0.10072.1125/compiled-read-reconstruction.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -14018,6 +14050,8 @@ signature in the first loop.
    how all eight per-pair results affect loop acceptance.
    Checkpoint 637 verifies a successful sibling-loop transformation
    on a linked PE through code placement and hardware execution.
+   Checkpoint 638 reconstructs complete caller bytes for that route
+   from the scalar graphs and the assigned registers.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.

@@ -1,0 +1,50 @@
+import unittest
+
+from ibot.reference.control_flow import Edge, EdgeKind, UNKNOWN_COUNT
+from ibot.reference.decoded_module import DecodedBlock, DecodedFunction
+from ibot.reference.vector_read_loop import ReadLoopAllocation, lower_float_read
+from ibot.reference.x86_shortening import Instruction
+
+
+def instruction(name, *operands):
+    return Instruction(name, 0, 0, operands)
+
+
+class VectorReadLoopTest(unittest.TestCase):
+    def setUp(self):
+        self.regs = {"RAX": 1, "RDX": 2, "EDX": 3}
+        self.allocation = ReadLoopAllocation(4, 5, 6, 3, 1, 7, (4, 2, 6))
+        index, bound = (1, 1), (1, 9)
+        self.entry = DecodedBlock(3, (instruction("XOR64rr", index, index, index),), 20,
+                                  (Edge(8, EdgeKind.FALLTHROUGH, 20, 0),))
+        self.rows = (instruction("VMOVSSrm", (1, 8), (1, 10), (2, 4), index, (2, 0), (1, 0)),
+                     instruction("ADD64ri8", index, index, (2, 1)), instruction("CMP64rr", index, bound),
+                     instruction("JCC_1", (5, 8), (2, 5)))
+        self.edges = Edge(8, EdgeKind.TAKEN, 40, 0), Edge(2, EdgeKind.FALLTHROUGH, 20, 0)
+        self.end = DecodedBlock(2, (instruction("RET64"),), 20)
+
+    def function(self, rows):
+        loop = DecodedBlock(8, rows, 60, self.edges)
+        return DecodedFunction(3, (self.entry, loop, self.end), (3, 8, 2), 20)
+
+    def test_guard_restores_and_scalar_tail(self):
+        source = self.function(self.rows)
+        lowered = lower_float_read(source, 3, 8, self.regs, self.allocation)
+        self.assertEqual(source.blocks[1].code, self.rows)
+        self.assertEqual(lowered.layout, (3, 8, 2, 9, 10, 11, 12, 13, 14))
+        blocks = {b.label: b for b in lowered.blocks}
+        guard = blocks[3].code
+        self.assertEqual(guard[-3].operands, ((1, 9), (2, 8)))
+        self.assertEqual(guard[-2].operands, ((5, 12), (2, 6)))
+        self.assertEqual(blocks[14].code[0].operands, ((1, 7), *self.rows[0].operands[1:]))
+        self.assertEqual(tuple(b.count for b in lowered.blocks[-6:]), (20, UNKNOWN_COUNT, 20, UNKNOWN_COUNT, 20, 20))
+        self.assertEqual([row.operands for row in blocks[10].code if row.opcode == "POP64r"],
+                         [((1, 6),), ((1, 2),), ((1, 4),)])
+        self.assertEqual(blocks[11].successors[0].target, 8)
+        self.assertEqual(blocks[10].successors[0].target, 2)
+
+    def test_different_step_is_outside_this_recipe(self):
+        increment = self.rows[1]._replace(operands=(*self.rows[1].operands[:2], (2, 2)))
+        source = self.function((self.rows[0], increment, *self.rows[2:]))
+        with self.assertRaisesRegex(ValueError, "unit-stride"):
+            lower_float_read(source, 3, 8, self.regs, self.allocation)
