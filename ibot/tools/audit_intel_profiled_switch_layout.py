@@ -53,6 +53,15 @@ def machine_row(insn, registers, jump):
         return Row("JCC_1", pc, (imm(args[0]), (IMMEDIATE, JCC_CONDITIONS[op])))
     if op == 386:
         return Row("JMP64m", pc, jump)
+    if op == 79 and insn.kind == 4:
+        target, = args
+        assert target[2] == 64
+        return Row("CALL64r", pc, (reg(target),))
+    if op in (10, 908) and args[1][0] == 1:
+        dst, value = args
+        assert dst[2] in (32, 64) and value[2] == 8
+        name = "ADD" if op == 10 else "SUB"
+        return Row(f"{name}{dst[2]}ri8", pc, (reg(dst), reg(dst), imm(value)))
     if op == 145:
         return Row("CMP32ri8", pc, (reg(args[0]), imm(args[1])))
     if op == 499:

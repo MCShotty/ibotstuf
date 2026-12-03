@@ -7,8 +7,45 @@ from ibot.reference.decoded_jump_promotion import (
     rewrite_jump_table_indices, rewrite_jump_table_target_slots,
 )
 from ibot.reference.decoded_module import DecodedBlock, DecodedFunction
-from ibot.reference.promotion import TargetPrefix
+from ibot.reference.indirect_call_module import BoundIndexJump, PromotionTags, SourceCall, promote_module_calls
+from ibot.reference.promotion import CallProfileEntry, TargetPrefix
 from ibot.reference.x86_shortening import Instruction
+
+
+class MixedModulePromotionTests(unittest.TestCase):
+    tags = PromotionTags(0x70, 0x71, 0x72, 0x73, 0x74)
+    jump = Instruction("JMP64r", 0, 32, ((1, 51),))
+    call = set_annotation(Instruction("CALL64r", 0, 16, ((1, 119),)), tags.call_profile, 5)
+
+    def test_shared_destination_can_spend_the_budget_without_emitting_a_guard(self):
+        table = {(1, 32): BoundIndexJump((20, 20), 54)}
+        for count, should_promote in ((100, False), (101, True)):
+            with self.subTest(call_count=count):
+                traffic = 10000 - count
+                blocks = (DecodedBlock(10, (self.jump,), traffic, (Edge(20, EdgeKind.INDIRECT, traffic, 0),)),
+                          DecodedBlock(20, (), traffic), DecodedBlock(30, (self.call,), count))
+                source = DecodedFunction(10, blocks, (10, 20, 30), 10000)
+                out = promote_module_calls({1: source}, {5: (CallProfileEntry(500, 0, count, 0),)},
+                                           self.tags, index_jumps=table)
+                self.assertEqual(out.selection.budget, 9900)
+                self.assertEqual(SourceCall(1, 30, 0) in out.generated, should_promote)
+                self.assertNotIn(SourceCall(1, 10, 0), out.generated)
+
+    def test_promoted_call_moves_the_following_table_to_its_continuation(self):
+        fetch = Instruction("MOVSX64rm32", 0, 24, ())
+        edges = (Edge(20, EdgeKind.INDIRECT, 70, 0), Edge(30, EdgeKind.INDIRECT, 30, 0))
+        blocks = (DecodedBlock(10, (self.call, fetch, self.jump), 100, edges, True),
+                  DecodedBlock(20, (), 70), DecodedBlock(30, (), 30))
+        source = DecodedFunction(10, blocks, (10, 20, 30), 100)
+        out = promote_module_calls({1: source}, {5: (CallProfileEntry(500, 0, 100, 0),)}, self.tags,
+                                   percentage=50, index_jumps={(1, 32): BoundIndexJump((20, 30), 54, (24,))})
+        self.assertEqual(len(out.selection.marked), 2)
+        continuation = out.generated[SourceCall(1, 10, 0)][-1]
+        guards = out.generated[SourceCall(1, 10, 2)]
+        self.assertEqual(len(guards), 2)
+        result = {b.label: b for b in out.functions[1].blocks}
+        self.assertEqual([r.opcode for r in result[continuation].code], ["CMP64ri8", "JCC_1"])
+        self.assertEqual([r.opcode for r in result[guards[-1]].code], ["MOVSX64rm32", "JMP64r"])
 
 
 class JumpIndexRewriteTests(unittest.TestCase):

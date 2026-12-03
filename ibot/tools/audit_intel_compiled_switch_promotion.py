@@ -290,7 +290,7 @@ def verify_decision(probe, before, after, counts, by_target, by_memory):
     return targets, slots, new[fallback].count
 
 
-def encode_switch(probe, encoder, function, slots, *, code_va=None, table_va=None):
+def encode_switch(probe, encoder, function, slots, *, code_va=None, table_va=None, external_symbols=None):
     switch = probe.switch
     if code_va is None:
         code_va = switch.base + switch.entry
@@ -329,12 +329,17 @@ def encode_switch(probe, encoder, function, slots, *, code_va=None, table_va=Non
     slot_base = table_va + width * len(probe.case_labels)
     slot_addresses = {slot: slot_base + 8 * i for i, slot in enumerate(slots)}
     symbols = placed | slot_addresses | {probe.table_symbol: table_va}
+    if external_symbols:
+        assert symbols.keys().isdisjoint(external_symbols)
+        symbols.update(external_symbols)
     code = bytearray()
     for opcode, operands, pc, data, fixup, target in rows:
         if fixup is not None:
             encoder.set_instruction(opcode, operands)
             assert encoder.encode() == (data, fixup)
-            displacement = symbols[target] + fixup.addend - pc - fixup.offset
+            displacement = symbols[target] + fixup.addend
+            if fixup.kind != 4:  # FK_Data_8 holds the absolute address for a MOV64ri guard.
+                displacement -= pc + fixup.offset
             if fixup.kind == 6:
                 assert -128 <= displacement <= 127
             data = encoder.apply_fixup(displacement)

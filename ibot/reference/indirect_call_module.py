@@ -8,6 +8,7 @@ from typing import NamedTuple
 from .callsite_selection import CallSite, CallSiteProfile, HotCallSites, plan_profiled_calls
 from .control_flow import UNKNOWN_COUNT
 from .decoded_call_promotion import annotation_value, call_scratch_register, rewrite_profiled_call, set_annotation
+from .decoded_jump_promotion import pic_frequency_prefixes, rank_jump_table_targets, rewrite_jump_table_indices
 from .decoded_block_layout import place_profiled_blocks
 from .decoded_function_order import DecodedOrder, order_decoded_functions
 from .decoded_module import DecodedFunction
@@ -33,6 +34,13 @@ class SourceCall(NamedTuple):
     index: int
 
 
+class BoundIndexJump(NamedTuple):
+    """One classified PIC dispatch. Locations identify the fetches that can move to its fallback."""
+    case_labels: tuple[int, ...]
+    index_register: int
+    fetch_locations: tuple[int, ...] = ()
+
+
 class ModuleCallPromotion(NamedTuple):
     functions: dict[int, DecodedFunction]
     selection: HotCallSites
@@ -43,14 +51,18 @@ class ModuleCallPromotion(NamedTuple):
 def promote_module_calls(
     functions: Mapping[int, DecodedFunction], profiles: Mapping[int, tuple[CallProfileEntry, ...]],
     tags: PromotionTags, *, percentage: int = 99, original_calls: bool = False, relative: bool = False,
+    index_jumps: Mapping[tuple[int, int], BoundIndexJump] | None = None,
 ) -> ModuleCallPromotion:
-    """Scan attached CallProfile owners at pass entry, then rewrite ordinary calls.
+    """Rank profiled calls and bound PIC dispatches together, then apply their respective default rules.
 
     Source coordinates refer to owned blocks and instruction indices at entry.
     Generated labels are fresh across the module. Equal-weight sites share
     the cutoff, independent of the concrete allocation addresses used to break ties.
+    Bound tables are keyed by function and original instruction location. An empty
+    fetch list leaves the table lookup ahead of the guards.
     """
     locations, candidates = {}, {}
+    jumps, jump_weights = {}, {}
     largest = max((*functions, 0))
     ordinal = 0
     for address in sorted(functions):
@@ -62,7 +74,19 @@ def promote_module_calls(
                     if kind == 5:
                         largest = max(largest, operand)
                 ordinal += 1
-                if not function.eligible or function.count == UNKNOWN_COUNT or row.opcode not in ("CALL64r", "CALL64m"):
+                if not function.eligible or function.count == UNKNOWN_COUNT:
+                    continue
+                site = CallSite(address, ordinal)
+                if row.opcode == "JMP64r" and index_jumps and (address, row.location) in index_jumps:
+                    if index + 1 != len(block.code):
+                        raise ValueError("Expected the bound jump table at the end of its block")
+                    bound = index_jumps[address, row.location]
+                    edges = {e.target: (UNKNOWN_COUNT if e.samples is None else e.samples,
+                                        UNKNOWN_COUNT if e.misses is None else e.misses) for e in reversed(block.successors)}
+                    ranked = rank_jump_table_targets(bound.case_labels, edges)
+                    jumps[site] = (SourceCall(address, block.label, index), bound, ranked)
+                    jump_weights[site] = sum(t.count for t in ranked) & UNKNOWN_COUNT
+                if row.opcode not in ("CALL64r", "CALL64m"):
                     continue
                 annotation = annotation_value(row, tags.call_profile)
                 if annotation is None:
@@ -70,10 +94,10 @@ def promote_module_calls(
                 entries = profiles[annotation]
                 for entry in entries:
                     largest = max(largest, entry.symbol)
-                site = CallSite(address, ordinal)
                 locations[site] = SourceCall(address, block.label, index)
                 candidates[site] = CallSiteProfile(block.count, entries)
-    selection, plans = plan_profiled_calls(functions, candidates, percentage=percentage, original_calls=original_calls)
+    selection, plans = plan_profiled_calls(functions, candidates, percentage=percentage, original_calls=original_calls,
+                                          jump_table_weights=jump_weights)
     labels = count(largest + 1)
     current = dict(functions)
     split = {}
@@ -107,6 +131,26 @@ def promote_module_calls(
             split[address, original_block] = new[-1], source_index + 1
             generated[location] = new
         current[address] = function
+    for site, (location, bound, ranked) in jumps.items():
+        address, original_block, _ = location
+        function = current[address]
+        label, _ = split.get((address, original_block), (original_block, 0))
+        position = next(i for i, b in enumerate(function.blocks) if b.label == label)
+        block = function.blocks[position]
+        if site in selection.marked:
+            jump = set_annotation(block.code[-1], tags.do_icp, 1)
+            block = replace(block, code=(*block.code[:-1], jump))
+            function = replace(function, blocks=(*function.blocks[:position], block, *function.blocks[position + 1:]))
+        if selection.admits(site) and block_admits_promotion(block.count):
+            attempts = pic_frequency_prefixes(ranked, jump_weights[site])
+            # Both by-target options are off in the initialized compiler.
+            if len(attempts) == 1 and attempts[0].length and bound.index_register:
+                new = tuple(next(labels) for _ in range(attempts[0].length))
+                fetch = tuple(i for i, row in enumerate(block.code[:-1]) if row.location in bound.fetch_locations)
+                function = rewrite_jump_table_indices(function, label, ranked, len(new), new,
+                                                      index_register=bound.index_register, fetch_rows=fetch)
+                generated[location] = new
+        current[address] = function
     # Each successful rewrite reruns liveness on this function. Erasing the
     # temporary annotation at pass exit leaves its MC operand delimiter.
     for address in {site.function for site in generated}:
@@ -130,6 +174,7 @@ def dispatch_promoted_inlining(
     describe: Callable[[Instruction], InlineInstruction], profiles: Mapping[int, tuple[CallProfileEntry, ...]],
     tags: PromotionTags, settings: Mapping[str, int] = DEFAULT_SETTINGS, *, percentage: int = 99,
     original_calls: bool = False, top_down: bool = False, cascade: bool = True, with_block_layout: bool = False,
+    index_jumps: Mapping[tuple[int, int], BoundIndexJump] | None = None,
     retained_named_tags: frozenset[int] = frozenset(),
     on_pass: Callable[[PassSite, Mapping[int, DecodedFunction]], None] | None = None,
     on_function_order: Callable[[DecodedOrder], None] | None = None,
@@ -140,7 +185,7 @@ def dispatch_promoted_inlining(
     def promote(module):
         nonlocal promotion
         promotion = promote_module_calls(module, profiles, tags, percentage=percentage, original_calls=original_calls,
-                                         relative=bool(settings.get("StaticBT", 0) & 0xff))
+                                         relative=bool(settings.get("StaticBT", 0) & 0xff), index_jumps=index_jumps)
         return promotion.functions
 
     def profile_entries(row):

@@ -15604,6 +15604,58 @@ and translated return comparisons matched on x86-64 hardware.
 
 [Reconstructed guard instructions](../reference/decoded_jump_promotion.py) · [Target-slot staging](../reference/jump_tables.py) · [Original pass, writers and execution comparison](../tools/audit_intel_compiled_switch_target_slots.py) · [Relocation visits, section hashes and execution counts](../evidence/intel-1.0.10072.1125/compiled-switch-target-slots.json)
 
+## Reconstruction 690 · A switch and a call compete for the same promotion budget
+
+A GCC-built Windows function used an eight-case relative switch for in-range
+indices and called a function pointer for out-of-range indices. Intel ranked
+the switch and the call together before testing whether either qualified for
+a guard. With 10,000 visits, the default 99% budget was 9,900. A site with
+exactly that weight consumed the budget even when its own target distribution
+produced no guard.
+
+| More frequent site and visits | Less frequent site and visits | Guards on the less frequent site | Its indirect transfers |
+| --- | --- | ---: | ---: |
+| Call, 9,900 | Switch, 100 | 0 | 100 jumps |
+| Call, 9,899 | Switch, 101 | 3 | 8 jumps |
+| Switch, 9,900 | Call, 100 | 0 | 100 calls |
+| Switch, 9,899 | Call, 101 | 1 | 0 calls |
+
+For the first two rows, calls were divided almost equally among three
+helpers. The switch’s three hottest cases received 50, 30 and 12 visits
+in the first row. Moving one call to the first case left one count in the
+global budget after marking the call. Intel then promoted all three cases,
+and the resulting code skipped 93 of 101 table reads.
+For the last two rows the switch traffic was spread evenly. All out-of-range
+calls went to one helper. Moving one visit to the call made all 101 calls
+direct. The earlier call-only reconstruction would also have promoted the
+100-visit call in the third row. The composed pass now includes the switch
+when it ranks the sites.
+
+Keeping the first workload fixed and excluding one of its three helper
+symbols reduced the call’s resolved weight to 6,600 and the global budget
+to 6,633. Intel selected both remaining helpers and the three switch cases.
+The output made 6,600 direct calls and 3,300 indirect calls and read the
+switch table eight times. A separate 50% control with two 100-visit sites
+marked both because equal weights share the cutoff.
+
+The original profile reader and target matcher received the branch records
+from the compiled function’s eleven distinct paths, weighted by their
+specified repetitions. The reconstruction matched the DLL’s marked sites,
+rewritten instructions, successor counts and repaired block order. The
+comparison kept the three helpers at their source addresses and ran the
+promotion, block-ordering and branch-repair passes. Intel’s code resolver
+produced all 96 references to those helpers. Its table writer produced all
+528 relative entries. The runtime driver bound absolute call guards and
+the static driver bound RIP-relative guards.
+
+Across three builds, eleven workloads and both output modes, all 66
+compilations ran at two load addresses. On x86-64 hardware the harness
+executed every workload repetition and additional boundary inputs using
+the Win64 calling convention. All 1,224,576 source/output return pairs
+matched the expected arithmetic.
+
+[Composed promotion pass](../reference/indirect_call_module.py) · [Original pass, writers and hardware comparison](../tools/audit_intel_mixed_promotion_budget.py) · [Per-site weights, emitted transfers and output hashes](../evidence/intel-1.0.10072.1125/mixed-promotion-budget.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -15689,6 +15741,8 @@ and translated return comparisons matched on x86-64 hardware.
    budget to the guarded paths at two sites in one arithmetic caller.
    Checkpoint 685 reconstructs the trace agent’s choice of profile from
    the loaded image identities and checks 32 selected responses in the translator.
+   Checkpoint 690 joins ordinary calls and bound relative switches in the same
+   default promotion budget and verifies both kinds of transfer in the emitted caller.
 2. **Trace automatic vectorizer admission.** Checkpoints 497–498 trace
    the generated counter from module construction to the nested count
    decision. Checkpoint 506 follows both nested outcomes through final

@@ -13,6 +13,7 @@ import pefile
 from unicorn import UC_PROT_EXEC, UC_PROT_READ
 from unicorn.x86_const import UC_X86_REG_R12, UC_X86_REG_R13, UC_X86_REG_RAX, UC_X86_REG_RBX, UC_X86_REG_RCX, UC_X86_REG_RDX
 
+from ibot.reference.x86_shortening import prime_operand_count
 from .audit_intel_branch_fixup import ASSEMBLER, BIND, BOUND, FRAGMENT, BranchFixupProbe
 from .audit_intel_branch_layout import BUILDER
 from .audit_intel_decoded_call_promotion import FORMS, compare as compare_selection
@@ -74,18 +75,19 @@ class AbsoluteGuardWriter(OriginalAddressAnnotationReader, BranchFixupProbe):
         super().__init__(image)
         self.install_address_annotation_reader(image)
 
-    def resolve(self, opcode, operands, code, fixup, source, target, annotated, enabled, registered):
+    def resolve(self, opcode, operands, code, fixup, source, target, annotated, enabled, registered, *,
+                original_base=BASES[0], layout_base=LAYOUT_BASE):
         self.cursor, self.allocations, self.locked = HEAP, {}, False
         self.diagnostics, self.local_resolutions = [], 0
         self.machine.mem_write(WRITER, bytes(0x1A0))
-        self.put(CONTROLLER + 0x2B0, "2Q", LAYOUT_BASE, LAYOUT_BASE)
-        self.put(CONTROLLER + 0x90, "Q", BASES[0])
+        self.put(CONTROLLER + 0x2B0, "2Q", layout_base, layout_base)
+        self.put(CONTROLLER + 0x90, "Q", original_base)
         self.put(CONTROLLER + 0x328, "4Q", FIRST_SYMBOL_MAP, 0, SECOND_SYMBOL_MAP, 0)
         self.put(FRAGMENT + 0x10, "Q", 0)
         self.put(FRAME + 0x280, "Q", ASSEMBLER)
         self.seed_name(registered)
         self.put(BINARY_CONTEXT + 0x3E8, "Q", BUILDER)
-        prime = operands[:2]
+        prime = operands[:prime_operand_count(operands)]
         if annotated:
             assert operands[2] == (MARKER, 0) and operands[3][0] == IMMEDIATE and operands[3][1] >> 56 == TAG
             owner = self.reserve(0x10)
@@ -94,7 +96,7 @@ class AbsoluteGuardWriter(OriginalAddressAnnotationReader, BranchFixupProbe):
         symbol = self.reserve(0x28)
         inst, descriptor = self.prepare_relative_instruction(opcode, symbol, code, fixup.offset, fixup.kind, fixup.addend,
                                                              instruction_operands=prime)
-        self.put(symbol, "QI12xQ", FRAGMENT, 0x1000, BASES[0] + target)
+        self.put(symbol, "QI12xQ", FRAGMENT, 0x1000, original_base + target)
         put_address_tree(self, FIRST_SYMBOL_MAP, ())
         put_address_tree(self, SECOND_SYMBOL_MAP, ())
         index = self.reserve(2 * NODE_SIZE)
