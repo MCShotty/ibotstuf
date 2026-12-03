@@ -13268,6 +13268,38 @@ cover Wine 10’s user-mode machinery with constructed dispatcher inputs.
 Exception delivery on Microsoft Windows remains open.
 [Solver-frame capture and handler execution](../tools/check_retained_gs_dispatch.py) · [Per-workload frames, return values and register comparisons](../evidence/intel-1.0.10072.1125/wine-retained-gs-dispatch.json)
 
+## Reconstruction 617 · Branches executed after profile-guided layout
+
+On its own training workload, the eight-eighths layout cut the number
+of taken branches in the retained functions from 556 to 300. The other
+four layouts increased taken branches on their own workloads by 23–33%.
+The same pattern held when each layout ran all five workloads. Only the
+eight-eighths layout reduced the count, in all five comparisons.
+
+| Training and execution input in eighths | Source taken branches | Translated taken branches | Change | Change in executed instructions |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 | 2,918 | 3,892 | +974 | +1,304 |
+| 1 | 5,889 | 7,230 | +1,341 | +1,736 |
+| 4 | 6,182 | 7,593 | +1,411 | +1,724 |
+| 7 | 6,309 | 7,842 | +1,533 | +1,219 |
+| 8 | 556 | 300 | −256 | +101 |
+
+The count includes taken conditional branches and executed jumps.
+Calls and returns were counted separately and agreed in every paired
+run. For example, on the half-taken training input the translated
+layout executed 1,226 extra direct jumps and took 185 additional
+conditional branches. The eight-eighths layout executed 15 fewer
+direct jumps and took 241 fewer conditional branches on its own input.
+Each comparison covers the functions retained by that training profile.
+
+The replay observed the next instruction after every branch in the
+emulated solver. Both placements agreed on all 25 workload comparisons
+and reproduced the earlier block-trace hashes and solver results.
+An independent check using the x86 flags at each conditional branch
+agreed on all 1,300 compared counter values. The receipt also records
+executed instruction bytes and transfers across 64-byte and 4-KiB boundaries.
+[Native linked-code replay](../tools/audit_intel_retained_branch_traffic.py) · [Full workload matrix, instruction counts and transfer distances](../evidence/intel-1.0.10072.1125/retained-branch-traffic.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -13314,7 +13346,8 @@ Exception delivery on Microsoft Windows remains open.
    scoring functions. Checkpoints 595–597 recover the actual inputs to
    the default passes for that section. Trace the retained caller and its
    wrapper through inlining, then compare the composed image with a
-   captured original run identified by its hash.
+   captured original run identified by its hash. Checkpoint 617 measures
+   executed branches across all five retained layouts and workloads.
 2. **Trace automatic vectorizer admission.** Checkpoints 497–498 trace
    the generated counter from module construction to the nested count
    decision. Checkpoint 506 follows both nested outcomes through final
