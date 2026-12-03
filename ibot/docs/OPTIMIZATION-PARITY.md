@@ -14915,6 +14915,38 @@ inputs and zero for 172 positive inputs. Each image comparison runs in
 its own worker process so the emulator releases its native allocations.
 [Integer operation lowering](../reference/vector_integer_recipes.py) · [Register assignment](../reference/vector_read_allocation.py) · [Original compiler and hardware comparison](../tools/audit_intel_vector_integer_lanes.py) · [Per-caller instructions, constants, decisions and results](../evidence/intel-1.0.10072.1125/vector-integer-lanes.json)
 
+## Reconstruction 671 · Implicit EAX arithmetic in complete read loops
+
+Intel widened the accumulator forms of 32-bit add, AND and OR inside
+an indexed read loop. Their scalar encodings identify EAX implicitly.
+The reconstruction now follows the value in EAX from the SIMD-to-integer
+transfer through each operation and back to the SIMD result. Intel put
+the broadcast constant in the first source of each packed instruction.
+A short add with an explicit EAX operand put it in the second source.
+Both orders occurred in the same compiled loop.
+
+When an add and an OR both used `0x10101`, Intel broadcast that word
+once and reused YMM1 for both operations. A second caller alternated
+short adds, a sign mask and an OR. The two short adds shared their
+broadcast across the intervening operations.
+
+Changing only the loop index from R11 to R8 exposed the index-restore
+behavior from checkpoint 646. Intel saved R8 and its emitted caller
+returned zero for an input length of 16. At both placements the
+reconstruction reproduced all 387 Intel bytes. The default corrected
+restore produced 393 bytes at each placement and returned 16. It
+passed the return, stored count, output memory and lane checks across
+input lengths zero through 65 at four alignments.
+
+Across six linked Windows images, Intel and the reconstruction widened
+six read loops and kept six scalar. All 6,436 emitted bytes matched at
+24 placements. The comparison covered nine implicit operations, four
+explicit short adds, ten hoisted constants and 1,230 live intervals.
+The 9,504 hardware calls included 336 complete eight-lane results. The
+two R8-indexed packed placements ran with the corrected restore.
+
+[Loop lowering](../reference/vector_read_loop.py) · [Original compiler and hardware comparison](../tools/audit_intel_vector_accumulator_lanes.py) · [Scalar encodings, allocated operands and per-placement code hashes](../evidence/intel-1.0.10072.1125/vector-accumulator-lanes.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -15133,6 +15165,8 @@ its own worker process so the emulator releases its native allocations.
    register coefficients, their order and the reaching source alias.
    Checkpoint 670 follows integer bit transfers, packed shifts and shared
    add and mask constants through allocation, emission and execution.
+   Checkpoint 671 follows implicit EAX arithmetic through complete callers
+   and verifies the corrected index restore with mixed integer operations.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.

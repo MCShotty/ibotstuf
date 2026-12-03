@@ -119,7 +119,10 @@ def place(function, entry, helper_rva, encoder):
 
 def programs(vendor, directory, tool, base, bound, registers, *, kernel_source=KERNEL_SOURCE, helper_loads=16,
              admission=None, source_text=None, packed_probe=None, observed_vector=0, lane_result=None, float_inputs=None,
-             array_results=None, instruction_limit=16_000_000):
+             array_results=None, instruction_limit=16_000_000, execute_corrected_index=False):
+    """Compare Intel's bytes at each placement. Optionally execute the source-correct index restore on hardware."""
+    if execute_corrected_index and packed_probe is None:
+        raise ValueError("The index-restore comparison requires a source-derived allocation")
     source = SOURCE
     if source_text is not None:
         source = directory / "read_loops.S"
@@ -188,6 +191,7 @@ def programs(vendor, directory, tool, base, bound, registers, *, kernel_source=K
             modeled = lower_float_read(source, preheader, header, registers, binding, replay_original_saves=True)
         else:
             modeled = fix_guarded_branches(source)
+        corrected = assign_float_read(plan, registers, binding) if execute_corrected_index and plan is not None else None
         bypass_saves = [name for operation, site, name in probe.stack_ops if operation == "save" and site == 0x85240F]
         assert bypass_saves == (saved if packed else [])
         profiles = compare_profiles(probe, modeled)
@@ -203,10 +207,13 @@ def programs(vendor, directory, tool, base, bound, registers, *, kernel_source=K
                 at = next((n for n, (a, b) in enumerate(zip(rebuilt, expected)) if a != b), min(len(rebuilt), len(expected)))
                 raise AssertionError(f"{base}/{bound} {mode} {direction} differs at {at:#x} "
                                      f"({len(rebuilt)} vs {len(expected)} bytes): {rebuilt[at:at+8].hex()} vs {expected[at:at+8].hex()}")
-            assert len(rebuilt) < 0x800
-            memory[entry:entry + len(rebuilt)] = rebuilt
+            executed = place(corrected, entry, rvas["twice"], tool) if corrected is not None else rebuilt
+            assert max(len(rebuilt), len(executed)) < 0x800
+            memory[entry:entry + len(executed)] = executed
             entries[mode + "_" + direction] = entry, packed
             outputs.append(dict(placement=entry, matched_bytes=len(rebuilt), sha256=digest(rebuilt)))
+            if execute_corrected_index:
+                outputs[-1].update(executed_bytes=len(executed), executed_sha256=digest(executed))
             if admission is not None:
                 outputs[-1].update(packed_loads=len(original["packed_loads"]), direct_calls=len(original["calls"]))
         cases[mode] = dict(source_rva=rvas[mode], source_bytes=sizes[mode], result_used_after_loop=live,

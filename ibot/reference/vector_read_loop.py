@@ -8,7 +8,7 @@ from .control_flow import Edge, EdgeKind, UNKNOWN_COUNT
 from .decoded_module import DecodedBlock, DecodedFunction
 from .guarded_block_layout import SYMBOL, fix_guarded_branches
 from .vector_immediates import REGISTER, register_broadcast
-from .vector_integer_recipes import FLOAT_KIND, emit_i32_immediate_operation
+from .vector_integer_recipes import FLOAT_KIND, emit_i32_immediate_operation, has_packed_accumulator_result
 from .vector_lift_operands import LiftedOperands
 from .vector_lift_values import Producer, Value
 from .vector_opcodes import lookup_packed_opcode
@@ -125,14 +125,20 @@ def _widen_float_operations(rows, registers, scalar_input, packed_input, scalar_
             result.append(_instruction(lookup_packed_opcode(opcode, 32, 256), (REGISTER, target), (REGISTER, value)))
             available[dest] = target
             continue
-        if opcode in _INTEGER_IMMEDIATE:
-            if (len(row.operands) != 3 or row.operands[0] != row.operands[1] or row.operands[0][0] != REGISTER
-                    or row.operands[0][1] not in integers or row.operands[2][0] != IMMEDIATE):
-                raise ValueError("Expected a tied 32-bit integer destination and an immediate")
-            destination = row.operands[0][1]
+        implicit = has_packed_accumulator_result(opcode)
+        if implicit or opcode in _INTEGER_IMMEDIATE:
+            if implicit:
+                if len(row.operands) != 1 or row.operands[0][0] != IMMEDIATE:
+                    raise ValueError("Expected an immediate operand for the implicit EAX operation")
+                destination, immediate = registers["EAX"], row.operands[0][1]
+            else:
+                if (len(row.operands) != 3 or row.operands[0] != row.operands[1] or row.operands[0][0] != REGISTER
+                        or row.operands[0][1] not in integers or row.operands[2][0] != IMMEDIATE):
+                    raise ValueError("Expected a tied 32-bit integer destination and an immediate")
+                destination, immediate = row.operands[0][1], row.operands[2][1]
             available[destination] = emit_i32_immediate_operation(
                 result, allocator, opcode, lookup_packed_opcode(opcode, 32, 256), packed_source(destination),
-                row.operands[2][1], setup=setup, constants=constants)
+                immediate, setup=setup, constants=constants)
             continue
         has_memory = opcode in _MEMORY_BINARY or opcode in _MEMORY_FUSED
         if opcode in _FLOAT_BINARY or opcode in _MEMORY_BINARY or opcode in _VECTOR_LOGICAL:

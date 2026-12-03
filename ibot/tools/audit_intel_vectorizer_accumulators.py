@@ -39,12 +39,16 @@ RANGES = {
 }
 
 
+def install_accumulator_classifier(probe, image):
+    assert image.get_qword_at_rva(VTABLE + 0x2b8) == image.OPTIONAL_HEADER.ImageBase + CLASSIFY
+    map_ranges(probe.machine, image, ((CLASSIFY, 0x3a6d7c),), UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
+    probe.put(VTABLE + 0x2b8, "Q", CLASSIFY)
+
+
 class AccumulatorProbe(RecipeProbe):
     def __init__(self, image):
         super().__init__(image)
-        assert image.get_qword_at_rva(VTABLE + 0x2b8) == image.OPTIONAL_HEADER.ImageBase + CLASSIFY
-        map_ranges(self.machine, image, ((CLASSIFY, 0x3a6d7c),), UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
-        self.put(VTABLE + 0x2b8, "Q", CLASSIFY)
+        install_accumulator_classifier(self, image)
         self.counter_checks = []
         self.machine.hook_add(UC_HOOK_CODE, self.counter_result, begin=0x347ac1, end=0x347ac1)
 
