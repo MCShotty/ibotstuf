@@ -74,13 +74,12 @@ def register_writers(p, placement, *, static=True):
 
 
 class Writer:
-    def __init__(self, probe, order, bounds, placement, code):
+    def __init__(self, probe, order, bounds, placement, code, *, arena=0x8100000, bound_symbols=None):
         self.p, self.vm = probe, probe.vm
         p = probe
         self.order, self.placement, self.code = order, placement, code
         loaded = p.loaded
         self.vm.mem_write(p.frame, bytes(0x1000))
-        arena = 0x8100000
         self.vm.mem_map(arena, 0x10000)
         self.payload = arena + 0x4000
         self.capacity = len(code) + 0x1000
@@ -119,11 +118,14 @@ class Writer:
         self.symbols = {}
         for r, item in p.aggregates.items():
             if item['kind'] == 4:
-                symbol, cache = p.reserve(0x30), p.reserve(0x80)
+                if bound_symbols is None:
+                    symbol, cache = p.reserve(0x30), p.reserve(0x80)
+                    put_address_tree(p, cache, [(loaded + item['handler'], symbol)], stride=0x38)
+                    p.put(p.base + CACHE, '2Q', cache, 1)
+                    self.prepare_gs(writers[4], functions[loaded + r], self.source_pair(r))
+                else:
+                    symbol = bound_symbols[r]
                 self.symbols[r] = symbol
-                put_address_tree(p, cache, [(loaded + item['handler'], symbol)], stride=0x38)
-                p.put(p.base + CACHE, '2Q', cache, 1)
-                self.prepare_gs(writers[4], functions[loaded + r], self.source_pair(r))
                 assert p.get(p.objects[r] + 0x28, 'Q') == (symbol,)
         for rva, callback in ((EMIT_CALL, self.dispatch), (0x203a30, self.memory), (0x203ad0, self.memory),
                               (0x94010, self.diagnostic), (0x5a290, self.end_diagnostic)):
@@ -180,10 +182,13 @@ class Writer:
     def end_diagnostic(self, vm, pc, size, data):
         self.p.runtime_return(vm, vm.reg_read(x86.UC_X86_REG_RCX))
 
-    def emit(self, targets):
+    def emit(self, targets=None):
         p = self.p
-        for r, addr in targets.items():
-            p.put(self.symbols[r] + 0x18, 'Q', p.loaded + addr)
+        if targets is None:
+            targets = {r: p.get(symbol + 0x18, 'Q')[0] - p.loaded for r, symbol in self.symbols.items()}
+        else:
+            for r, addr in targets.items():
+                p.put(self.symbols[r] + 0x18, 'Q', p.loaded + addr)
         self.vm.mem_write(self.payload, self.code)
         p.put(self.writer + 0x20, '3Q', self.payload, self.payload + len(self.code), self.payload + self.capacity)
         p.put(self.writer + 0x38, '3Q', self.refs, self.refs, self.refs + 0x300)

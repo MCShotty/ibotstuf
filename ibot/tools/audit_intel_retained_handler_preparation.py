@@ -78,10 +78,10 @@ class Preparation:
             p.put(self.all_blocks, '3Q', storage, storage + len(self.prefix) * 8, storage + len(self.prefix) * 8)
         p.put(p.frame + 0x278, 'Q', self.all_blocks)
         p.put(p.frame + 0x298, 'Q', self.descriptors)
-        self.symbols, self.heap = {}, {}
+        self.symbols, self.heap, self.hooks = {}, {}, []
         for site, callback in ((VISIT, self.visit), (DISPATCH, self.dispatch), (MAKE_LABEL, self.label),
                                *((r, self.memory) for r in (MALLOC, REALLOC, FREE, COPY))):
-            p.vm.hook_add(UC_HOOK_CODE, callback, begin=p.base + site, end=p.base + site)
+            self.hooks.append(p.vm.hook_add(UC_HOOK_CODE, callback, begin=p.base + site, end=p.base + site))
 
     def functions(self, extra=()):
         p = self.p

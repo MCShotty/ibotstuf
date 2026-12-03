@@ -1,7 +1,8 @@
 import struct
 import unittest
 
-from ibot.reference.windows_unwind import append_fragment_unwind, remap_prologue_offsets
+from ibot.reference.translation_metadata import apply_runtime_relocations
+from ibot.reference.windows_unwind import append_fragment_unwind, append_gs_handler_trampoline, remap_prologue_offsets
 
 
 class PrologueOffsets(unittest.TestCase):
@@ -30,6 +31,23 @@ class PrologueOffsets(unittest.TestCase):
 
 
 class FragmentRecords(unittest.TestCase):
+    def test_first_use_handler_fixups_for_every_pointer_alignment(self):
+        for length in range(8):
+            with self.subTest(length=length):
+                pair = append_gs_handler_trampoline(b"\xcc" * length, 0x2450)
+                self.assertEqual(pair.entry_offset, length)
+                self.assertEqual(pair.pointer_offset, (length + 13) & -8)
+                for static in (False, True):
+                    body = bytearray(pair.payload)
+                    source = 0 if static else 0x140000000
+                    self.assertTrue(apply_runtime_relocations(body, [pair.jump_relocation], [pair.pointer_relocation],
+                                                             source, source + 0x8000, static=static))
+                    if static:
+                        self.assertEqual(body[length:length + 6], b"\xe9" + struct.pack("<i", 0x2450 - 0x8000 - length - 5) + b"\x90")
+                    else:
+                        self.assertEqual(body[length:length + 6], b"\xff\x25" + struct.pack("<i", pair.pointer_offset - length - 6))
+                        self.assertEqual(struct.unpack_from("<Q", body, pair.pointer_offset), (source + 0x2450,))
+
     def test_cold_chain_embeds_the_hot_row_and_rebases_an_earlier_handler(self):
         code = bytes(13)
         header = bytes.fromhex("1904020004340100")

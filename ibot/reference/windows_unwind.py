@@ -4,11 +4,36 @@ from collections.abc import Mapping
 import struct
 from typing import NamedTuple
 
+from .x86_relaxation import x86_nop_padding
+
 
 class PlainUnwindImage(NamedTuple):
     payload: bytes
     word_offsets: tuple[int, ...]
     metadata_ranges: tuple[tuple[int, int, int, int], ...]
+
+
+class HandlerTrampoline(NamedTuple):
+    payload: bytes
+    entry_offset: int
+    pointer_offset: int
+    jump_relocation: tuple[int, ...]
+    pointer_relocation: tuple[int, ...]
+
+
+def append_gs_handler_trampoline(code: bytes, source_handler_rva: int) -> HandlerTrampoline:
+    """Append the first-use AMD64 GS jump and pointer slot and form their two writer relocations."""
+    if not 0 <= source_handler_rva <= 0xffffffff:
+        raise ValueError("The source handler RVA must fit in a 32-bit image offset")
+    entry = len(code)
+    jump = bytes.fromhex("ff2500000000")
+    gap = -(entry + len(jump)) % 8
+    pointer = entry + len(jump) + gap
+    if pointer > 0xffffffff:
+        raise ValueError("The translated pointer location exceeds the writer's 32-bit offsets")
+    payload = code + jump + x86_nop_padding(gap, 2, 0) + bytes(8)
+    return HandlerTrampoline(payload, entry, pointer, (1, 1, 1, pointer, entry, entry + 2, 4),
+                             (0, 0, 1, source_handler_rva, pointer, pointer, 0))
 
 
 def append_plain_unwind(code: bytes, extents: Mapping[int, tuple[int, int]],

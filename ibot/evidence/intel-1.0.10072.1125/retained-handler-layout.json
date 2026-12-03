@@ -1,0 +1,932 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "cases": [
+    {
+      "eighths": 0,
+      "placement_rva": 7340032,
+      "source_base": 5368709120,
+      "code_bytes": 8140,
+      "prefix_sha256": "651c42e108128f892d1e3ef377086a9f529526b37898a903feb939dc0dba9579",
+      "before_relocation_suffix": "ff2500000000660f1f4400000000000000000000",
+      "unwind_bytes": 292,
+      "relative_metadata_sha256": "27b289a1564097ceb8dce5da190ea85f0fdd5495ffecc3bb82f857409d92472a",
+      "metadata_ranges": [
+        [
+          8176,
+          8204,
+          8160,
+          8176
+        ],
+        [
+          8220,
+          8264,
+          8204,
+          8220
+        ],
+        [
+          8280,
+          8304,
+          8264,
+          8280
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          8320,
+          8356,
+          8304,
+          8320
+        ],
+        [
+          8372,
+          8396,
+          8356,
+          8372
+        ],
+        [
+          8412,
+          8452,
+          8396,
+          8412
+        ]
+      ],
+      "owner_rva": 8836448,
+      "handler_rva": 4520808,
+      "entry_rva": 7348172,
+      "pointer_rva": 7348184,
+      "last_cold_function": 8831200,
+      "previous_cold_end": 8140,
+      "extended_cold_end": 8152,
+      "jump_relocation": [
+        1,
+        1,
+        1,
+        8152,
+        8140,
+        8142,
+        4
+      ],
+      "pointer_relocation": [
+        0,
+        0,
+        1,
+        4520808,
+        8152,
+        8152,
+        0
+      ],
+      "handler_word_offset": 8248,
+      "rebased_handler_rva": 7348172,
+      "relocated": [
+        {
+          "static": false,
+          "suffix": "ff2506000000660f1f44000068fb444001000000",
+          "reached_rva": 4520808,
+          "checked_unwind_rvas": 0,
+          "image_sha256": "e0e796b4404945153fc45f5c6e1eee8344a977c18bbca6a9be4e6e6a3122ab8f"
+        },
+        {
+          "static": true,
+          "suffix": "e997dbd4ff90660f1f4400000000000000000000",
+          "reached_rva": 4520808,
+          "checked_unwind_rvas": 93,
+          "image_sha256": "9ca424a3dfc00d12706632c284a1c68f6ef4e5b3b8c07e20b666918394f7d991"
+        }
+      ]
+    },
+    {
+      "eighths": 0,
+      "placement_rva": 50331648,
+      "source_base": 139637976727552,
+      "code_bytes": 8140,
+      "prefix_sha256": "2c6dd0d2a744bacc8ed87aa27fd00cf19ee22af292fab18a6b540b3d61528f22",
+      "before_relocation_suffix": "ff2500000000660f1f4400000000000000000000",
+      "unwind_bytes": 292,
+      "relative_metadata_sha256": "27b289a1564097ceb8dce5da190ea85f0fdd5495ffecc3bb82f857409d92472a",
+      "metadata_ranges": [
+        [
+          8176,
+          8204,
+          8160,
+          8176
+        ],
+        [
+          8220,
+          8264,
+          8204,
+          8220
+        ],
+        [
+          8280,
+          8304,
+          8264,
+          8280
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          8320,
+          8356,
+          8304,
+          8320
+        ],
+        [
+          8372,
+          8396,
+          8356,
+          8372
+        ],
+        [
+          8412,
+          8452,
+          8396,
+          8412
+        ]
+      ],
+      "owner_rva": 8836448,
+      "handler_rva": 4520808,
+      "entry_rva": 50339788,
+      "pointer_rva": 50339800,
+      "last_cold_function": 8831200,
+      "previous_cold_end": 8140,
+      "extended_cold_end": 8152,
+      "jump_relocation": [
+        1,
+        1,
+        1,
+        8152,
+        8140,
+        8142,
+        4
+      ],
+      "pointer_relocation": [
+        0,
+        0,
+        1,
+        4520808,
+        8152,
+        8152,
+        0
+      ],
+      "handler_word_offset": 8248,
+      "rebased_handler_rva": 50339788,
+      "relocated": [
+        {
+          "static": false,
+          "suffix": "ff2506000000660f1f44000068fb4400007f0000",
+          "reached_rva": 4520808,
+          "checked_unwind_rvas": 0,
+          "image_sha256": "5da3e8bf48726481eae95561473435f67f70dfef812385ac18da7465e50659ee"
+        },
+        {
+          "static": true,
+          "suffix": "e997db44fd90660f1f4400000000000000000000",
+          "reached_rva": 4520808,
+          "checked_unwind_rvas": 93,
+          "image_sha256": "354e8a5f1cf7c7a73aae8b0aff81707a74ab1ed6eff1ec76890c3f20d7bd1e0a"
+        }
+      ]
+    },
+    {
+      "eighths": 1,
+      "placement_rva": 7340032,
+      "source_base": 5368709120,
+      "code_bytes": 8635,
+      "prefix_sha256": "df5f5ab4acbd1aba3ab6daf35f9e83fc87dc6ef48d2aa74c06318aee5717332a",
+      "before_relocation_suffix": "ff25000000000f1f80000000000000000000000000",
+      "unwind_bytes": 364,
+      "relative_metadata_sha256": "f5b16485bfcb960f747813c90b42321d82bac0d545e534ad4c1668357fdf2711",
+      "metadata_ranges": [
+        [
+          8672,
+          8700,
+          8656,
+          8672
+        ],
+        [
+          8716,
+          8760,
+          8700,
+          8716
+        ],
+        [
+          8776,
+          8800,
+          8760,
+          8776
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          8800,
+          8836,
+          8800,
+          8800
+        ],
+        [
+          8852,
+          8872,
+          8836,
+          8852
+        ],
+        [
+          8888,
+          8924,
+          8872,
+          8888
+        ],
+        [
+          8940,
+          8964,
+          8924,
+          8940
+        ],
+        [
+          8980,
+          9020,
+          8964,
+          8980
+        ]
+      ],
+      "owner_rva": 8836448,
+      "handler_rva": 4520808,
+      "entry_rva": 7348667,
+      "pointer_rva": 7348680,
+      "last_cold_function": 8831200,
+      "previous_cold_end": 8635,
+      "extended_cold_end": 8648,
+      "jump_relocation": [
+        1,
+        1,
+        1,
+        8648,
+        8635,
+        8637,
+        4
+      ],
+      "pointer_relocation": [
+        0,
+        0,
+        1,
+        4520808,
+        8648,
+        8648,
+        0
+      ],
+      "handler_word_offset": 8744,
+      "rebased_handler_rva": 7348667,
+      "relocated": [
+        {
+          "static": false,
+          "suffix": "ff25070000000f1f800000000068fb444001000000",
+          "reached_rva": 4520808,
+          "checked_unwind_rvas": 0,
+          "image_sha256": "9934a9a1cc933724ecedb137773428407a92b25644d4c7680592df838fe10a3d"
+        },
+        {
+          "static": true,
+          "suffix": "e9a8d9d4ff900f1f80000000000000000000000000",
+          "reached_rva": 4520808,
+          "checked_unwind_rvas": 114,
+          "image_sha256": "e87f0e50def7c4f6cfa21e8dd7a606de714994ca6d44794bed67723831147c23"
+        }
+      ]
+    },
+    {
+      "eighths": 1,
+      "placement_rva": 50331648,
+      "source_base": 139637976727552,
+      "code_bytes": 8635,
+      "prefix_sha256": "935e128a76826f3f88e8324285a4e4aaff52b7d6d6fbdb8e2aa1e7f16bb82255",
+      "before_relocation_suffix": "ff25000000000f1f80000000000000000000000000",
+      "unwind_bytes": 364,
+      "relative_metadata_sha256": "f5b16485bfcb960f747813c90b42321d82bac0d545e534ad4c1668357fdf2711",
+      "metadata_ranges": [
+        [
+          8672,
+          8700,
+          8656,
+          8672
+        ],
+        [
+          8716,
+          8760,
+          8700,
+          8716
+        ],
+        [
+          8776,
+          8800,
+          8760,
+          8776
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          8800,
+          8836,
+          8800,
+          8800
+        ],
+        [
+          8852,
+          8872,
+          8836,
+          8852
+        ],
+        [
+          8888,
+          8924,
+          8872,
+          8888
+        ],
+        [
+          8940,
+          8964,
+          8924,
+          8940
+        ],
+        [
+          8980,
+          9020,
+          8964,
+          8980
+        ]
+      ],
+      "owner_rva": 8836448,
+      "handler_rva": 4520808,
+      "entry_rva": 50340283,
+      "pointer_rva": 50340296,
+      "last_cold_function": 8831200,
+      "previous_cold_end": 8635,
+      "extended_cold_end": 8648,
+      "jump_relocation": [
+        1,
+        1,
+        1,
+        8648,
+        8635,
+        8637,
+        4
+      ],
+      "pointer_relocation": [
+        0,
+        0,
+        1,
+        4520808,
+        8648,
+        8648,
+        0
+      ],
+      "handler_word_offset": 8744,
+      "rebased_handler_rva": 50340283,
+      "relocated": [
+        {
+          "static": false,
+          "suffix": "ff25070000000f1f800000000068fb4400007f0000",
+          "reached_rva": 4520808,
+          "checked_unwind_rvas": 0,
+          "image_sha256": "05168766af32c262a4be9b017bdfbc6fec4d0c8aca687711f196ae90fe689976"
+        },
+        {
+          "static": true,
+          "suffix": "e9a8d944fd900f1f80000000000000000000000000",
+          "reached_rva": 4520808,
+          "checked_unwind_rvas": 114,
+          "image_sha256": "77b2366dd75c0b83af2506614f5c253fc2aebaef48100100d548be68bcdf9640"
+        }
+      ]
+    },
+    {
+      "eighths": 4,
+      "placement_rva": 7340032,
+      "source_base": 5368709120,
+      "code_bytes": 8631,
+      "prefix_sha256": "455bd5a97870101833244bb057925819295474838e81edb4f8258d0576240c00",
+      "before_relocation_suffix": "ff25000000000f1f000000000000000000",
+      "unwind_bytes": 364,
+      "relative_metadata_sha256": "bcb7b87308409604274a080c1f625b2cb41e2a8ecc9a681ec6561a646af901b9",
+      "metadata_ranges": [
+        [
+          8664,
+          8692,
+          8648,
+          8664
+        ],
+        [
+          8708,
+          8752,
+          8692,
+          8708
+        ],
+        [
+          8768,
+          8792,
+          8752,
+          8768
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          8792,
+          8828,
+          8792,
+          8792
+        ],
+        [
+          8844,
+          8864,
+          8828,
+          8844
+        ],
+        [
+          8880,
+          8916,
+          8864,
+          8880
+        ],
+        [
+          8932,
+          8956,
+          8916,
+          8932
+        ],
+        [
+          8972,
+          9012,
+          8956,
+          8972
+        ]
+      ],
+      "owner_rva": 8836448,
+      "handler_rva": 4520808,
+      "entry_rva": 7348663,
+      "pointer_rva": 7348672,
+      "last_cold_function": 8831200,
+      "previous_cold_end": 8631,
+      "extended_cold_end": 8640,
+      "jump_relocation": [
+        1,
+        1,
+        1,
+        8640,
+        8631,
+        8633,
+        4
+      ],
+      "pointer_relocation": [
+        0,
+        0,
+        1,
+        4520808,
+        8640,
+        8640,
+        0
+      ],
+      "handler_word_offset": 8736,
+      "rebased_handler_rva": 7348663,
+      "relocated": [
+        {
+          "static": false,
+          "suffix": "ff25030000000f1f0068fb444001000000",
+          "reached_rva": 4520808,
+          "checked_unwind_rvas": 0,
+          "image_sha256": "14142454a84c3510ce6a1a9b0518a235cc20529a760b231dc912bbc68a8ca57d"
+        },
+        {
+          "static": true,
+          "suffix": "e9acd9d4ff900f1f000000000000000000",
+          "reached_rva": 4520808,
+          "checked_unwind_rvas": 114,
+          "image_sha256": "3b88660791d35e2b43acaf581eb24030abdf23925ac5e42b1a4b0c93d5cbc4a2"
+        }
+      ]
+    },
+    {
+      "eighths": 4,
+      "placement_rva": 50331648,
+      "source_base": 139637976727552,
+      "code_bytes": 8631,
+      "prefix_sha256": "27b7c494ccb7eaaf6d9f9cabd522274cfe8992889918a1f53f060bd20567005c",
+      "before_relocation_suffix": "ff25000000000f1f000000000000000000",
+      "unwind_bytes": 364,
+      "relative_metadata_sha256": "bcb7b87308409604274a080c1f625b2cb41e2a8ecc9a681ec6561a646af901b9",
+      "metadata_ranges": [
+        [
+          8664,
+          8692,
+          8648,
+          8664
+        ],
+        [
+          8708,
+          8752,
+          8692,
+          8708
+        ],
+        [
+          8768,
+          8792,
+          8752,
+          8768
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          8792,
+          8828,
+          8792,
+          8792
+        ],
+        [
+          8844,
+          8864,
+          8828,
+          8844
+        ],
+        [
+          8880,
+          8916,
+          8864,
+          8880
+        ],
+        [
+          8932,
+          8956,
+          8916,
+          8932
+        ],
+        [
+          8972,
+          9012,
+          8956,
+          8972
+        ]
+      ],
+      "owner_rva": 8836448,
+      "handler_rva": 4520808,
+      "entry_rva": 50340279,
+      "pointer_rva": 50340288,
+      "last_cold_function": 8831200,
+      "previous_cold_end": 8631,
+      "extended_cold_end": 8640,
+      "jump_relocation": [
+        1,
+        1,
+        1,
+        8640,
+        8631,
+        8633,
+        4
+      ],
+      "pointer_relocation": [
+        0,
+        0,
+        1,
+        4520808,
+        8640,
+        8640,
+        0
+      ],
+      "handler_word_offset": 8736,
+      "rebased_handler_rva": 50340279,
+      "relocated": [
+        {
+          "static": false,
+          "suffix": "ff25030000000f1f0068fb4400007f0000",
+          "reached_rva": 4520808,
+          "checked_unwind_rvas": 0,
+          "image_sha256": "3cb757d072fd382b88d5d9b0ab5a9803ec46cb7b430d20a429d440fdfc2e9686"
+        },
+        {
+          "static": true,
+          "suffix": "e9acd944fd900f1f000000000000000000",
+          "reached_rva": 4520808,
+          "checked_unwind_rvas": 114,
+          "image_sha256": "da4cbb5117f46c2d91436b6e5cb3cb3a375268e3c4ddeb1a5354daac6998f63a"
+        }
+      ]
+    },
+    {
+      "eighths": 7,
+      "placement_rva": 7340032,
+      "source_base": 5368709120,
+      "code_bytes": 8659,
+      "prefix_sha256": "4a07281772933d1bb6bbd844aea8b395e1a299a54e97353f74f4a3ba2efb6cef",
+      "before_relocation_suffix": "ff25000000000f1f80000000000000000000000000",
+      "unwind_bytes": 364,
+      "relative_metadata_sha256": "49700080e0157a8223e0ae8ea6af9488898fcf2dbd6433be38ca6d863d2221e6",
+      "metadata_ranges": [
+        [
+          8696,
+          8724,
+          8680,
+          8696
+        ],
+        [
+          8740,
+          8784,
+          8724,
+          8740
+        ],
+        [
+          8800,
+          8824,
+          8784,
+          8800
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          8824,
+          8860,
+          8824,
+          8824
+        ],
+        [
+          8876,
+          8896,
+          8860,
+          8876
+        ],
+        [
+          8912,
+          8948,
+          8896,
+          8912
+        ],
+        [
+          8964,
+          8988,
+          8948,
+          8964
+        ],
+        [
+          9004,
+          9044,
+          8988,
+          9004
+        ]
+      ],
+      "owner_rva": 8836448,
+      "handler_rva": 4520808,
+      "entry_rva": 7348691,
+      "pointer_rva": 7348704,
+      "last_cold_function": 8831200,
+      "previous_cold_end": 8659,
+      "extended_cold_end": 8672,
+      "jump_relocation": [
+        1,
+        1,
+        1,
+        8672,
+        8659,
+        8661,
+        4
+      ],
+      "pointer_relocation": [
+        0,
+        0,
+        1,
+        4520808,
+        8672,
+        8672,
+        0
+      ],
+      "handler_word_offset": 8768,
+      "rebased_handler_rva": 7348691,
+      "relocated": [
+        {
+          "static": false,
+          "suffix": "ff25070000000f1f800000000068fb444001000000",
+          "reached_rva": 4520808,
+          "checked_unwind_rvas": 0,
+          "image_sha256": "a9569efdf42f24439f3f99efa5d1bc3546b5f7d9b4f3594b1ff69e659ddfeb52"
+        },
+        {
+          "static": true,
+          "suffix": "e990d9d4ff900f1f80000000000000000000000000",
+          "reached_rva": 4520808,
+          "checked_unwind_rvas": 114,
+          "image_sha256": "2cbe8bda6050f1c49e9a2a1664568fe78c4e419231b7c13fa3a86f9700a45318"
+        }
+      ]
+    },
+    {
+      "eighths": 7,
+      "placement_rva": 50331648,
+      "source_base": 139637976727552,
+      "code_bytes": 8659,
+      "prefix_sha256": "10832d7df7d25ec060dac5b930e6eaa6104c07826dfa114fdd2c9f35cf3b36a4",
+      "before_relocation_suffix": "ff25000000000f1f80000000000000000000000000",
+      "unwind_bytes": 364,
+      "relative_metadata_sha256": "49700080e0157a8223e0ae8ea6af9488898fcf2dbd6433be38ca6d863d2221e6",
+      "metadata_ranges": [
+        [
+          8696,
+          8724,
+          8680,
+          8696
+        ],
+        [
+          8740,
+          8784,
+          8724,
+          8740
+        ],
+        [
+          8800,
+          8824,
+          8784,
+          8800
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          8824,
+          8860,
+          8824,
+          8824
+        ],
+        [
+          8876,
+          8896,
+          8860,
+          8876
+        ],
+        [
+          8912,
+          8948,
+          8896,
+          8912
+        ],
+        [
+          8964,
+          8988,
+          8948,
+          8964
+        ],
+        [
+          9004,
+          9044,
+          8988,
+          9004
+        ]
+      ],
+      "owner_rva": 8836448,
+      "handler_rva": 4520808,
+      "entry_rva": 50340307,
+      "pointer_rva": 50340320,
+      "last_cold_function": 8831200,
+      "previous_cold_end": 8659,
+      "extended_cold_end": 8672,
+      "jump_relocation": [
+        1,
+        1,
+        1,
+        8672,
+        8659,
+        8661,
+        4
+      ],
+      "pointer_relocation": [
+        0,
+        0,
+        1,
+        4520808,
+        8672,
+        8672,
+        0
+      ],
+      "handler_word_offset": 8768,
+      "rebased_handler_rva": 50340307,
+      "relocated": [
+        {
+          "static": false,
+          "suffix": "ff25070000000f1f800000000068fb4400007f0000",
+          "reached_rva": 4520808,
+          "checked_unwind_rvas": 0,
+          "image_sha256": "061c8c749a9bf710eaf939443dd947b644e87c752ccbbc57a3be4cbea33e0c09"
+        },
+        {
+          "static": true,
+          "suffix": "e990d944fd900f1f80000000000000000000000000",
+          "reached_rva": 4520808,
+          "checked_unwind_rvas": 114,
+          "image_sha256": "4445e2f893017425985f16362740b13043ea3ff5a6a105f958d46bdd9ddd4410"
+        }
+      ]
+    },
+    {
+      "eighths": 8,
+      "placement_rva": 7340032,
+      "source_base": 5368709120,
+      "code_bytes": 4365,
+      "prefix_sha256": "f4586d238df931c7df1a1d64ed5bc7c7ed23a8d71c409b5a798a83e8d7c70ae2",
+      "before_relocation_suffix": "",
+      "unwind_bytes": 151,
+      "relative_metadata_sha256": "804375f8a437031700d8b78091e537d553621cbdf15e4d0f9a59040b13f9d115",
+      "metadata_ranges": [
+        [
+          4384,
+          4408,
+          4368,
+          4384
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4424,
+          4460,
+          4408,
+          4424
+        ],
+        [
+          4476,
+          4516,
+          4460,
+          4476
+        ]
+      ]
+    },
+    {
+      "eighths": 8,
+      "placement_rva": 50331648,
+      "source_base": 139637976727552,
+      "code_bytes": 4365,
+      "prefix_sha256": "213a0d8d39e319a019ba9e944e41e9e4594280ab144e4d7d9991790de6ed8629",
+      "before_relocation_suffix": "",
+      "unwind_bytes": 151,
+      "relative_metadata_sha256": "804375f8a437031700d8b78091e537d553621cbdf15e4d0f9a59040b13f9d115",
+      "metadata_ranges": [
+        [
+          4384,
+          4408,
+          4368,
+          4384
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4424,
+          4460,
+          4408,
+          4424
+        ],
+        [
+          4476,
+          4516,
+          4460,
+          4476
+        ]
+      ]
+    }
+  ],
+  "scope": [
+    "Freshly linked solver prefix, original reader, first-use preparation, reference classification and data lowering",
+    "Native x86 encoder, placement and append resume at the measured end of the ordinary code and its last cold fragment",
+    "Original fixup resolver and static-mode unwind emitter consume the same live label. The object-writer same-fragment predicate is supplied",
+    "Native relocation consumes both rows and the complete static exception-word arrays. One CPU instruction verifies each landing",
+    "CPU replay ends at the original handler entry. Windows exception dispatch is a separate comparison"
+  ]
+}
