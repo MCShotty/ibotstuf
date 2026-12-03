@@ -33,27 +33,32 @@ class ValueProbe(VectorizerLiftMemoryProbe, VectorizerLiftBranchProbe):
         self.conditions = []
 
 
-def compare_graph(p, tables, edges, parents, make_rows, *, recover=False, finish=None):
+def operands_and_order(tables, edges, rows):
     roots, descriptors = tables
     order = tuple(range(len(edges)))
-    function, blocks, module, context, compiler = p.prepare_decoded_blocks(edges, parents, ((),) * len(edges))
-    rows = make_rows(blocks)
     decoded = {}
-    immediates = {value for group in rows for row in group for kind, value in row.operands if kind == IMMEDIATE}
-    p.seed_constants(module, context, compiler, immediates)
-    for b, body in enumerate(rows):
-        p.write_block_code(blocks[b], body, 0)
-        decoded[b] = [(i, lift_operands(row.operands, descriptors[row.opcode], roots))
-                      for i, row in enumerate(body) if row.opcode not in X86_NOPS]
     traversal = list(edges)
     for b, body in enumerate(rows):
+        decoded[b] = [(i, lift_operands(row.operands, descriptors[row.opcode], roots))
+                      for i, row in enumerate(body) if row.opcode not in X86_NOPS]
         if body and len(edges[b]) == 2 and body[-1].opcode in ("JCC_1", "JCC_4"):
             condition = body[-1].operands[-1][1]
             if CANONICAL_CONDITIONS[condition] != condition:
                 traversal[b] = edges[b][::-1]
-    walk = binary_walk(traversal, order, (), order, ((),) * len(edges))
+    return decoded, binary_walk(traversal, order, (), order, ((),) * len(edges))
+
+
+def compare_graph(p, tables, edges, parents, make_rows, *, recover=False, finish=None):
+    roots, _ = tables
+    function, blocks, module, context, compiler = p.prepare_decoded_blocks(edges, parents, ((),) * len(edges))
+    rows = make_rows(blocks)
+    immediates = {value for group in rows for row in group for kind, value in row.operands if kind == IMMEDIATE}
+    p.seed_constants(module, context, compiler, immediates)
+    for b, body in enumerate(rows):
+        p.write_block_code(blocks[b], body, 0)
+    decoded, walk = operands_and_order(tables, edges, rows)
     model = initial_value_graph(walk, parents, {0}, len(roots), decoded)
-    first = model
+    first, passes = model, ()
     if recover:
         model, passes = recover_value_graph(first, parents, {0}, decoded)
     abstract = p.run_native_lift(function, module, context)
@@ -75,9 +80,22 @@ def compare_graph(p, tables, edges, parents, make_rows, *, recover=False, finish
         native_passes = tuple(tuple(b for b in walk if prior[b] != after[b])
                               for prior, after in zip(snapshots[:-1], snapshots[1:], strict=True))
         assert passes == native_passes, (passes, native_passes)
+    result, ids, _ = check_register_state(p, blocks, parents, rows, decoded, model, lifted,
+                                          first=first if recover else None, passes=passes)
+    if finish is not None:
+        result["function_outputs"] = finish(p, abstract, blocks, edges, model, ids)
+    return result
+
+
+def check_register_state(p, blocks, parents, rows, decoded, model, lifted, *, first=None, passes=(), external_ids=None):
+    walk = tuple(model)
+    recover = first is not None
     entry = p.read_vector(lifted[0] + 0x28)
     ids = {v: Value("entry", -1, r) for r, v in enumerate(entry)}
-    assert len(ids) == len(roots)
+    assert len(ids) == len(model[0].entry)
+    if external_ids:
+        assert ids.keys().isdisjoint(external_ids)
+        ids.update(external_ids)
     instructions, phis = {}, {}
     for b, block in lifted.items():
         start, = p.get(blocks[b], "Q")
@@ -144,14 +162,10 @@ def compare_graph(p, tables, edges, parents, make_rows, *, recover=False, finish
                       redirected_reads=sum(x != y for b in walk for i in first[b].reads
                                            for x, y in zip(first[b].reads[i], model[b].reads[i], strict=True)))
         result.update(counts=dict(counts), changed_outputs_per_sweep=passes)
-    if finish is not None:
-        result["function_outputs"] = finish(p, abstract, blocks, edges, model, ids)
-    return result
+    return result, ids, instructions
 
 
-def compiled_rows(p, graph, blocks):
-    symbols = {body[0].address: p.get(block + 0x70, "Q")[0] for body, block in zip(graph.blocks, blocks, strict=True)}
-    data = {rva: p.reserve(0x30) for rva in sorted(set(graph.loads.values()))}
+def source_rows(graph, branch_reference, data_reference):
     rows = []
     for group in graph.blocks:
         body = []
@@ -160,12 +174,19 @@ def compiled_rows(p, graph, blocks):
             operands = list(row.operands)
             target = source.direct_target()
             if target is not None:
-                operands[0] = (SYMBOL, p.symbolic_reference(symbols[target], 0))
+                operands[0] = (SYMBOL, branch_reference(target))
             if source.address in graph.loads:
-                operands[4] = (SYMBOL, p.symbolic_reference(data[graph.loads[source.address]], 0))
+                operands[4] = (SYMBOL, data_reference(graph.loads[source.address]))
             body.append(Row(row.opcode, source.address, tuple(operands), row.flags))
         rows.append(body)
     return rows
+
+
+def compiled_rows(p, graph, blocks):
+    symbols = {body[0].address: p.get(block + 0x70, "Q")[0] for body, block in zip(graph.blocks, blocks, strict=True)}
+    data = {rva: p.reserve(0x30) for rva in sorted(set(graph.loads.values()))}
+    return source_rows(graph, lambda target: p.symbolic_reference(symbols[target], 0),
+                       lambda target: p.symbolic_reference(data[target], 0))
 
 
 def join_controls(vendor, tables, *, recover=False, finish=None):

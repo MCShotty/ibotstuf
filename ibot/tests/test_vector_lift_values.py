@@ -2,10 +2,36 @@ import unittest
 
 from ibot.reference.vector_exit_values import ExitPhi, exported_registers, function_exit_values
 from ibot.reference.vector_lift_operands import LiftedOperands
-from ibot.reference.vector_lift_values import Value, initial_value_graph, recover_value_graph
+from ibot.reference.vector_lift_values import (
+    CalleeValue, CallDefinition, Value, initial_value_graph, recover_value_graph, resolved_call, unresolved_call,
+)
 
 
 class VectorLiftValueTest(unittest.TestCase):
+    def test_repeated_calls_import_the_same_callee_definition(self):
+        empty = LiftedOperands(0, 0, (), ())
+        entry = tuple(Value("entry", -1, i) for i in range(388))
+        outputs = list(entry)
+        outputs[247] = Value("instruction", 0, 2)
+        effect = resolved_call(0x1000, outputs, entry)
+        bodies = {0: [(0, empty), (1, LiftedOperands(247, 247, (), (247,))), (2, empty)]}
+        state = initial_value_graph((0,), ((),), {0}, 388, bodies, calls={(0, 0): effect, (0, 2): effect})[0]
+        shared = CalleeValue(0x1000, outputs[247])
+        self.assertEqual(state.snapshots[0], entry)
+        self.assertEqual(state.reads[1], (shared,))
+        self.assertEqual(state.snapshots[2][247], Value("instruction", 0, 1))
+        self.assertEqual(state.exit[247], shared)
+        self.assertEqual(resolved_call(0x2000, state.exit, entry).outputs[247], shared)
+
+    def test_unknown_calls_create_fresh_local_definitions_at_each_call(self):
+        sites = {(0, i): unresolved_call(0, i) for i in (0, 1)}
+        body = {0: [(i, LiftedOperands(0, 0, (), ())) for i in (0, 1)]}
+        state = initial_value_graph((0,), ((),), {0}, 388, body, calls=sites)[0]
+        self.assertEqual(set(sites[0, 0].outputs), {51, 54, 56, 247, 248})
+        for r in sites[0, 0].outputs:
+            self.assertEqual(state.snapshots[1][r], CallDefinition(0, 0, r))
+            self.assertEqual(state.exit[r], CallDefinition(0, 1, r))
+
     def test_merge_requires_two_definitions_and_preserves_predecessor_order(self):
         write = LiftedOperands(1, 1, (), ())
         use = LiftedOperands(2, 2, (), (1, 1))

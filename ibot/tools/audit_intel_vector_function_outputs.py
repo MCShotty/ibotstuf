@@ -20,12 +20,16 @@ from .llvm19_mc import build_encoder
 
 
 def finish_outputs(p, abstract, blocks, edges, model, ids):
+    p.machine.emu_start(SETTLED, RETURN, count=5_000_000)
+    assert p.machine.reg_read(UC_X86_REG_RIP) == RETURN
+    return check_outputs(p, abstract, blocks, edges, model, ids)
+
+
+def check_outputs(p, abstract, blocks, edges, model, ids):
     walk = tuple(model)
     successors = {b: edges[b] for b in walk}
     outputs = function_exit_values(walk, successors, {b: model[b].exit for b in walk})
     exports = exported_registers(outputs, model[walk[0]].entry, RETURN_REGISTERS)
-    p.machine.emu_start(SETTLED, RETURN, count=5_000_000)
-    assert p.machine.reg_read(UC_X86_REG_RIP) == RETURN
     native = p.read_vector(abstract + 0xB8)
     merges, witnesses = [], {}
     for r, (expected, node) in enumerate(zip(outputs, native, strict=True)):

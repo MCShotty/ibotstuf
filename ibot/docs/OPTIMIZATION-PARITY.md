@@ -14314,6 +14314,33 @@ and tracking caller snapshots remain open in the independent register
 graph.
 [Exit values and export mask](../reference/vector_exit_values.py) · [Full native return comparison](../tools/audit_intel_vector_function_outputs.py) · [Per-register witnesses](../evidence/intel-1.0.10072.1125/vector-function-outputs.json)
 
+## Reconstruction 651 · Register values and snapshots across linked calls
+
+The independent reconstruction now imports a linked callee's exported
+values into its caller. It records all 388 register slots just before
+each call. The three calls to the float helper share the same two
+producers in the callee. Instruction 32 supplies ZMM0 and instruction
+30 supplies ZMM1. Inserting a scalar add between the first two calls
+changes the ZMM0 value in the second snapshot to the caller's add. The
+second call restores the shared callee result, which appears in the
+third snapshot.
+
+Intel keeps a snapshot as it stood when the call was first lifted.
+The loop's R12 value makes that distinction visible. Each snapshot
+contains the preheader's zeroing instruction. After backedge recovery
+the loop reads R12 from a merge of the preheader and loop definitions.
+All twelve sites retained the original snapshot. The audit also follows
+each saved slot back to its original producer's use list.
+
+Two separately linked numerical PE images supplied four callers with
+twelve direct call sites. The reconstruction matched all 4,656 saved
+register slots, all 4,656 immediate post-call register values, all 354
+settled caller register reads and all 1,552 caller exit slots. The
+original compiler ran through callee lift, caller lift and summary
+construction. These comparisons use a callee present in the module's
+lifted-function registry.
+[Call effects and saved register state](../reference/vector_lift_values.py) · [Linked-driver comparison](../tools/audit_intel_vector_call_snapshots.py) · [Call-site producers and results](../evidence/intel-1.0.10072.1125/vector-call-snapshots.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -14486,6 +14513,8 @@ graph.
    each propagation pass and both directions of the affected use links.
    Checkpoint 650 carries those producers through the complete function
    exit summary, including every outgoing register and export flag.
+   Checkpoint 651 imports a linked callee's definitions into repeated
+   calls and verifies the snapshots that survive loop recovery.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.
