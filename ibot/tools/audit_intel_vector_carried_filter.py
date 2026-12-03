@@ -73,7 +73,7 @@ class CarriedComparison:
         return self.verify(set(), predicted, verdict & 255)
 
 
-def predict_selected_loop(hp, fp, h, f, graph, image, cs, registers, opcodes, flags):
+def predict_selected_loop(hp, fp, h, f, graph, image, cs, registers, opcodes, flags, *, members=None):
     functions = {m.rva: InductionFunction(m.settled, m.rows, memory_stores(pe, image, cs)) for m, pe in ((h, hp), (f, fp))}
     bases, indices, branches = address_registers(f, fp, image, cs, registers)
     hbases, hindices, _ = address_registers(h, hp, image, cs, registers)
@@ -86,10 +86,11 @@ def predict_selected_loop(hp, fp, h, f, graph, image, cs, registers, opcodes, fl
     callee_accesses = {user for user in hbases if accesses_memory(h, user)}
     assert len(callee_accesses) == len(hp.loads) == 16
     assert all(hbases[user] == rip and user not in hindices for user in callee_accesses)
-    members = tuple(b for b, parents in enumerate(f.parents) if b in parents)
-    head, = members
+    if members is None:
+        head, = (b for b, parents in enumerate(f.parents) if b in parents)
+        members = (head,)
     base_ok = all(not defined_in_loop(v, f.rva, members) for user, base in bases.items()
-                  if user.source.block == head and accesses_memory(f, user) for v in definition_leaves(base, functions))
+                  if user.source.block in members and accesses_memory(f, user) for v in definition_leaves(base, functions))
     compares = exit_comparisons(f.rva, members, f.edges, functions[f.rva], branches, opcodes)
     calls = {(b, i): row.direct_target() for b, group in enumerate(fp.blocks) for i, row in enumerate(group)
              if row.instruction.opcode == "CALL64pcrel32"}

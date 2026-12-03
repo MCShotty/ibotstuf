@@ -11,13 +11,13 @@ from tempfile import TemporaryDirectory
 
 import capstone
 import pefile
+from unicorn import UC_HOOK_CODE
 from unicorn import x86_const as reg
 
-from ibot.reference.vectorization import CandidateInstruction, select_loop_candidates
 from .audit_intel_branch_fixup import BranchFixupProbe
 from .audit_intel_compiled_vectorizer_admission import decode_graph, digest, expected_byte
 from .audit_intel_compiled_vectorizer_filter import CompiledFilter, profile
-from .audit_intel_indexed_vectorizer_filter import link
+from .audit_intel_indexed_vectorizer_filter import RETURNS, link
 from .audit_intel_pass_dispatch import REFERENCE_SHA256
 from .audit_intel_vectorizer_callee import CONSTANTS
 from .audit_intel_vectorizer_caller_layout import LOCAL_BRANCHES
@@ -30,7 +30,7 @@ from .audit_intel_vectorizer_translation_metadata import place_caller
 from .audit_intel_vectorizer_writer_layout import check_layout, measure_blocks
 from .audit_intel_x86_emission import EmissionProbe
 from .audit_intel_x86_native_decode import NativeX86Decoder
-from .audit_intel_x86_shortening import MASK64, RETURN
+from .audit_intel_x86_shortening import DESCRIPTORS, MASK64, RETURN
 from .check_profiled_scalar_image import require_avx_host
 from .llvm19_mc import build_encoder
 
@@ -41,26 +41,36 @@ PE_BASE = 0x4000
 
 
 class CompiledSiblings(SiblingSelectionProbe):
-    def run_linked(self, caller, helper, rvas, mode, *, until=RETURN, instruction_limit=9_000_000):
+    def __init__(self, image):
+        super().__init__(image)
+        for site in RETURNS:
+            self.machine.hook_add(UC_HOOK_CODE, self.returned_gate, begin=site, end=site)
+
+    def returned_gate(self, machine, site, size, data):
+        self.returned_gates.append((RETURNS[site], machine.reg_read(reg.UC_X86_REG_AL)))
+
+    def run_linked(self, caller, helper, rvas, mode, *, until=RETURN, instruction_limit=9_000_000,
+                   selection=None, expected_packed=None):
         heads = tuple(i for i, parents in enumerate(caller.predecessors) if i in parents)
-        assert heads == tuple(self.roles) and len(helper.loads) == 16
+        assert heads == tuple(self.roles)
         visits, edges = profile(caller, *heads)
         self.load = "VMOVSSrm"
         self.seed_arithmetic_defaults()
         self.function, self.blocks = CompiledFilter.prepare_with_profile(self, caller, helper, rvas, set(heads), visits, edges)
         self.visited, self.selected, self.lift_order, self.filter_results = [], [], [], []
         self.candidates, self.lowered_heads, self.checks = [], [], defaultdict(list)
+        self.returned_gates = []
         self.results, self.invalidations, self.materializations, self.differences = [], [], [], []
         self.preheader_predecessors, self.stack_ops = [], []
         self.nested = self.supply_type = False
         self.preheader = self.blocks[3]
         leaf, = self.pointer_vector(self.helper + 0x3E0)
         original_helper = self.read_block_code(leaf)
-        pred_rows = [[CandidateInstruction(self.opcodes[r.instruction.opcode], r.instruction.opcode == "CALL64pcrel32",
-                                           r.direct_target() if r.instruction.opcode == "CALL64pcrel32" else None)
-                      for r in block] for block in caller.blocks]
-        eligible = {rvas["twice"]}
-        selection = select_loop_candidates(pred_rows, caller.predecessors, range(len(self.blocks)), eligible, eligible)
+        if selection is None:
+            names = {row.instruction.opcode for fn in (caller, helper) for block in fn.blocks for row in block}
+            flags = {name: self.image.get_qword_at_rva(DESCRIPTORS - 32 * self.opcodes[name] + 16) for name in names}
+            eligible = {rvas["twice"]} if helper.screen_callee(flags).admitted else set()
+            selection = caller.select_loops(flags, self.opcodes, eligible)
         self.put(leaf + 0x98, "Q", 3 * visits[heads[0]])
         self.put(CONSTANTS, "3Q", 0, 0, 0)
         self.state, output = self.create_pass_state(), self.reserve(8)
@@ -74,12 +84,19 @@ class CompiledSiblings(SiblingSelectionProbe):
             return
         assert self.machine.reg_read(reg.UC_X86_REG_RAX) == output
         assert self.get(output, "Q") == (0,) and self.module not in self.allocations and not self.locked
-        assert self.visited == self.selected == [rvas[mode]] and self.lift_order == [self.helper, self.function]
-        assert self.read_block_code(leaf) == original_helper and self.candidates == [selection.blocks] == [heads]
-        assert self.checks["signature"] == ["memory_bases"]
-        packed = mode == "count_reads"
-        assert self.checks["load"] == (list(GATES.values()) if packed else list(GATES.values())[:3])
-        assert self.lowered_heads == ([heads[1]] if packed else []) and self.filter_results == [SURVIVORS if packed else EMPTY]
+        selected = bool(selection.blocks)
+        assert self.visited == [rvas[mode]] and self.selected == ([rvas[mode]] if selected else [])
+        assert self.lift_order == ([self.helper, self.function] if selected else [])
+        assert self.read_block_code(leaf) == original_helper
+        packed = bool(self.lowered_heads) if expected_packed is None else expected_packed
+        if selected:
+            assert self.candidates == [selection.blocks] == [heads]
+            assert self.checks["signature"] == ["memory_bases"]
+            assert self.checks["load"] == (list(GATES.values()) if packed else list(GATES.values())[:3])
+            assert self.filter_results == [SURVIVORS if packed else EMPTY]
+        else:
+            assert not (self.candidates or self.returned_gates or self.checks or self.filter_results)
+        assert self.lowered_heads == ([heads[1]] if packed else [])
         assert self.results == self.invalidations == ([1] if packed else [])
         comparison = caller.blocks[heads[1]][-2].instruction
         assert comparison.opcode == "CMP64rr"
@@ -89,7 +106,7 @@ class CompiledSiblings(SiblingSelectionProbe):
         assert len(layout) == len(self.blocks) + (6 if packed else 0)
         opcodes = tuple(r.opcode for r in self.read_block_code(layout[-1])) if packed else ()
         assert opcodes == (PACKED_BODY if packed else ())
-        return dict(caller_rva=rvas[mode], selected_loop_rvas=[caller.blocks[i][0].address for i in heads],
+        return dict(caller_rva=rvas[mode], selected_loop_rvas=[caller.blocks[i][0].address for i in selection.blocks],
                     gates=dict(self.checks), lowered_loop_rvas=[caller.blocks[i][0].address for i in self.lowered_heads],
                     backedge_counts=self.counts, packed_instructions=opcodes, original_blocks=len(self.blocks),
                     returned_blocks=len(layout), worker_results=self.results, requested_helpers=0)
@@ -123,7 +140,7 @@ def without_call_displacements(code, start, decoder):
     return normalized
 
 
-def check_hardware(work, memory, cases, *, packed_count_check=None):
+def check_hardware(work, memory, cases, *, packed_count_check=None, arithmetic_loads=16):
     assembly = [".text", ".p2align 12", ".Lmapped:", '.incbin "numeric-image.bin"']
     (work / "numeric-image.bin").write_bytes(memory)
     fmaf = ctypes.CDLL("libm.so.6").fmaf
@@ -146,7 +163,7 @@ def check_hardware(work, memory, cases, *, packed_count_check=None):
         witnesses = 0
         for alignment in alignments:
             xs = [((5 * i + alignment + 3) % 19 + 1) / 16 for i in range(65)]
-            expected = bytes(expected_byte(x, 16, fmaf, arithmetic=True) for x in xs)
+            expected = bytes(expected_byte(x, arithmetic_loads, fmaf, arithmetic=True) for x in xs)
             original = bytearray(b"\xd1" * 384)
             source = ctypes.create_string_buffer(len(original))
             start = 32 + (alignment - ctypes.addressof(source)) % 32

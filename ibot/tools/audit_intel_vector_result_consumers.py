@@ -132,15 +132,19 @@ def variant_sources(directory, helper_write, helper_read, caller_read):
     return asm, c
 
 
-def model_pair(tool, decoder, cs, tables, image, rvas, sizes):
+def model_pair(tool, decoder, cs, tables, image, rvas, sizes, *, caller_symbol="indexed_base"):
     def decode(symbol):
         return decode_graph(tool, decoder, cs, image, rvas[symbol], sizes[symbol])
-    helper_pe, caller_pe = decode("twice"), decode("indexed_base")
-    helper = predict_function(helper_pe, rvas["twice"], tables, {})
+    helper_pe, caller_pe = decode("twice"), decode(caller_symbol)
+    return helper_pe, caller_pe, *linked_models(tables, helper_pe, caller_pe, rvas["twice"], rvas[caller_symbol])
+
+
+def linked_models(tables, helper_pe, caller_pe, helper_rva, caller_rva):
+    helper = predict_function(helper_pe, helper_rva, tables, {})
     effect = resolved_call(helper.rva, helper.outputs, helper.first[0].entry)
-    caller = predict_function(caller_pe, rvas["indexed_base"], tables, {helper.rva: effect})
+    caller = predict_function(caller_pe, caller_rva, tables, {helper.rva: effect})
     graph = register_use_graph({f.rva: (f.settled, f.outputs) for f in (helper, caller)})
-    return helper_pe, caller_pe, helper, caller, graph
+    return helper, caller, graph
 
 
 def audit(dll, directory, tool):

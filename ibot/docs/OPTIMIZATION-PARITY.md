@@ -14563,6 +14563,45 @@ caller snapshots. The original six-image and ten-image comparisons
 still reproduce their prior reports byte for byte.
 [Callee screening](../reference/vector_callee_selection.py) · [Compiled driver comparison](../tools/audit_intel_vector_callee_screen.py) · [Per-image results and constant lists](../evidence/intel-1.0.10072.1125/vector-callee-screen.json)
 
+## Reconstruction 659 · A helper decides whether a second loop widens
+
+Six linked Windows images contained the same two callers. Each caller
+has a numerical loop that calls a helper three times, followed by a
+separate loop that reads floats. The comparison verified that each
+caller's machine code matched across all six images after accounting
+for the three relative call displacements. The helper was the variable.
+
+Four helpers qualified. These were the original sixteen-load helper,
+two helpers with an extra LEA, and a helper with fifteen float loads
+and an integer load that reread the first address. In each case Intel
+selected both loops, then dropped the first because its input pointer
+advances inside the loop. When the second loop's last float had no
+consumer after the loop, Intel widened its read to eight floats and
+emitted a 275-byte caller. When the caller stored that float after the
+loop, the output check retained scalar execution and the caller was
+163 bytes.
+
+The other two helpers added a seventeenth constant load or a load
+through the current input pointer. Intel stopped before selecting
+either loop. It emitted a 157-byte scalar caller for the unused-result
+case and 163 bytes for the stored-result case. The different outcomes
+for the 157- and 275-byte versions came from changing the helper alone.
+
+The reconstruction started with the decoded helper and caller. It
+matched all 16 candidate entries, all 36 reached filter returns, four
+widened loops and 108 blocks with their outgoing profiles. With each
+of the twelve callers placed twice, all 4,784 emitted bytes matched.
+The source and reconstructed entries ran 9,504 times on an x86-64
+host across four alignments and lengths zero through 65. All return
+values, output bytes and checked registers matched. In 224 executions
+the final eight source floats were still visible together in YMM0.
+For the mixed integer and float helper the numerical oracle accounted
+for fifteen floating-point additions per call. This emission comparison
+used the register assignment already measured for the RSI input and
+R10 bound, and verified the native save list. Derived assignments for
+other register layouts and general lowering are separate work.
+[Selection through emission](../tools/audit_intel_vector_sibling_callee_emission.py) · [Read-loop lowering](../reference/vector_read_loop.py) · [Per-caller decisions, profiles, code hashes and execution results](../evidence/intel-1.0.10072.1125/vector-sibling-callee-emission.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -14751,6 +14790,9 @@ still reproduce their prior reports byte for byte.
    on ten linked images, including the first rejected loop-carried value.
    Checkpoint 658 computes callee eligibility from the decoded program
    and connects it to selection and the later filters on seventeen images.
+   Checkpoint 659 uses those decisions to reproduce the emitted code for
+   a second read loop across six different helpers and executes all twelve
+   source and reconstructed caller variants at the checked placements.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.

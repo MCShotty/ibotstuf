@@ -15,7 +15,6 @@ from unicorn import x86_const as reg
 
 from ibot.reference.vector_callee_selection import CALL, MAY_LOAD, MAY_STORE, RETURN
 from ibot.reference.vector_lift_operands import llvm_lift_tables
-from ibot.reference.vectorization import CandidateInstruction, select_loop_candidates
 from .audit_intel_compiled_vectorizer_admission import digest
 from .audit_intel_indexed_vectorizer_filter import link
 from .audit_intel_pass_dispatch import REFERENCE_SHA256, read_rva
@@ -80,6 +79,11 @@ class CalleeTrace:
 
 def fixture(directory, loads, position, statement, escape):
     asm, c = variant_sources(directory, "", False, "outside_xmm0" if escape else "")
+    modify_helper(c, position, statement)
+    return link(directory, source=asm, kernel_source=c, loads=loads, modes=("indexed_base",))
+
+
+def modify_helper(c, position, statement):
     code = c.read_text()
     loop = "#pragma GCC unroll 32\n    for (unsigned j = 0; j < HELPER_LOADS; ++j)\n        value += table[j];"
     assert code.count(loop) == 1
@@ -91,7 +95,6 @@ def fixture(directory, loads, position, statement, escape):
         marker = "static KERNEL float twice(float value)"
         code = code.replace(marker, "static KERNEL float numerical_bias(float x) { return x + x; }\n\n" + marker)
     c.write_text(code)
-    return link(directory, source=asm, kernel_source=c, loads=loads, modes=("indexed_base",))
 
 
 def assembly(instructions):
@@ -151,11 +154,8 @@ def audit(dll, directory, tool):
         hp, fp, h, f, graph = model_pair(tool, decoder, cs, tables, image, rvas, sizes)
         scan = hp.screen_callee(flags)
         assert (scan.reason, len(scan.constants)) == (reason, prefix_length), (name, scan)
-        bodies = tuple(tuple(CandidateInstruction(opcodes[row.instruction.opcode], bool(flags[row.instruction.opcode] & CALL),
-                                                  row.direct_target() if flags[row.instruction.opcode] & CALL else None)
-                             for row in body) for body in fp.blocks)
         eligible = {h.rva} if scan.admitted else set()
-        selected = select_loop_candidates(bodies, fp.predecessors, range(len(bodies)), eligible, eligible)
+        selected = fp.select_loops(flags, opcodes, eligible)
         p = ConsumerProbe(vendor)
         if not results:
             totals["opcodes_checked"] = verify_flags(vendor, flags, p.opcodes)

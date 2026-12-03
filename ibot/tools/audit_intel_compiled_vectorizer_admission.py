@@ -16,7 +16,7 @@ import pefile
 
 from ibot.reference.llvm_x86_decode import decode_source
 from ibot.reference.rip_relative import rip_displacement_operand
-from ibot.reference.vector_callee_selection import screen_callee
+from ibot.reference.vector_callee_selection import CALL, screen_callee
 from ibot.reference.vectorization import CandidateInstruction, SIGNATURE_OPCODES, select_loop_candidates
 from .audit_intel_icp_index_vector import IMMEDIATE, SYMBOL
 from .audit_intel_inline_clone_worker import Row
@@ -80,6 +80,17 @@ class Graph:
     def screen_callee(self, flags, *, previous=()):
         rows = tuple(tuple(source.instruction for source in group) for group in self.blocks)
         return screen_callee(rows, self.successors, self.predecessors, flags, self.rip_references, previous=previous)
+
+    def select_loops(self, flags, opcodes, eligible):
+        candidates = []
+        for block in self.blocks:
+            rows = []
+            for source in block:
+                opcode = source.instruction.opcode
+                call = bool(flags[opcode] & CALL)
+                rows.append(CandidateInstruction(opcodes[opcode], call, source.direct_target() if call else None))
+            candidates.append(rows)
+        return select_loop_candidates(candidates, self.predecessors, range(len(candidates)), eligible, eligible)
 
 
 def decode_graph(tool, intel, cs, image, rva, size):

@@ -19,10 +19,10 @@ from ibot.reference.llvm_split_replay import encode_fixed_rows, encoding_key
 from ibot.reference.translation_metadata import apply_runtime_relocations
 from ibot.reference.vector_read_loop import ReadLoopAllocation, lower_float_read
 from .audit_intel_branch_fixup import BranchFixupProbe
-from .audit_intel_compiled_sibling_loads import CompiledSiblings, MODES, PE_BASE, SOURCE, check_hardware
+from .audit_intel_compiled_sibling_loads import CompiledSiblings, MODES, PE_BASE, SOURCE, check_hardware, without_call_displacements
 from .audit_intel_compiled_vectorizer_admission import decode_graph, digest
 from .audit_intel_compiled_vectorizer_filter import profile
-from .audit_intel_indexed_vectorizer_filter import link
+from .audit_intel_indexed_vectorizer_filter import KERNEL_SOURCE, link
 from .audit_intel_pass_dispatch import REFERENCE_SHA256
 from .audit_intel_vectorizer_counter_storage import initialize_terminal_trap
 from .audit_intel_vectorizer_writer_layout import check_layout, measure_blocks
@@ -106,13 +106,14 @@ def place(function, entry, helper_rva, encoder):
     return bytes(data)
 
 
-def programs(vendor, directory, tool, base, bound, registers):
+def programs(vendor, directory, tool, base, bound, registers, *, kernel_source=KERNEL_SOURCE, helper_loads=16,
+             admission=None):
     source = SOURCE
     if base != "rsi" or bound != "r10":
         source = directory / "read_loops.S"
         definitions = [f"#define {old} {new}" for old, new in (("rsi", base), ("r10", bound)) if old != new]
         source.write_text("\n".join((*definitions, SOURCE.read_text())))
-    binary, image, rvas, sizes = link(directory, source=source, modes=MODES)
+    binary, image, rvas, sizes = link(directory, source=source, modes=MODES, kernel_source=kernel_source, loads=helper_loads)
     mapper, writer, emitter = NativeX86Decoder(vendor), BranchFixupProbe(vendor), EmissionProbe(vendor)
     cs = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
     cs.detail = True
@@ -134,14 +135,23 @@ def programs(vendor, directory, tool, base, bound, registers):
         preheader, = (p for p in graph.predecessors[header] if p != header)
         source = source_function(graph, rvas["twice"])
         live = read_result_used(cs, image, graph, header)
-        modeled = (fix_guarded_branches(source) if live else
-                   lower_float_read(source, preheader, header, registers, binding, replay_original_saves=True))
+        selection, filters = None, {}
+        packed = not live
+        if admission is not None:
+            selection, filters = admission(helper, graph, rvas["twice"], rvas[mode], image, cs)
+            retained = [b for b, verdict in filters.items() if verdict.survives]
+            assert not retained or retained == [header]
+            packed = bool(retained)
+        modeled = (lower_float_read(source, preheader, header, registers, binding, replay_original_saves=True)
+                   if packed else fix_guarded_branches(source))
         probe = CompiledSiblings(vendor)
         initialize_terminal_trap(probe, vendor)
-        original_pass = probe.run_linked(graph, helper, rvas, mode)
-        assert bool(original_pass["lowered_loop_rvas"]) == (not live)
+        original_pass = probe.run_linked(graph, helper, rvas, mode, selection=selection, expected_packed=packed)
+        assert bool(original_pass["lowered_loop_rvas"]) == packed
+        if admission is not None:
+            assert probe.returned_gates == [gate for verdict in filters.values() for gate in verdict.returns]
         bypass_saves = [name for operation, site, name in probe.stack_ops if operation == "save" and site == 0x85240F]
-        assert bypass_saves == ([] if live else saved)
+        assert bypass_saves == (saved if packed else [])
         profiles = compare_profiles(probe, modeled)
         original_layout = check_layout(writer, cs, measure_blocks(probe, emitter), False, 1, True)
         entries[mode + "_source"] = PE_BASE + rvas[mode], False
@@ -157,14 +167,22 @@ def programs(vendor, directory, tool, base, bound, registers):
                                      f"({len(rebuilt)} vs {len(expected)} bytes): {rebuilt[at:at+8].hex()} vs {expected[at:at+8].hex()}")
             assert len(rebuilt) < 0x800
             memory[entry:entry + len(rebuilt)] = rebuilt
-            entries[mode + "_" + direction] = entry, not live
+            entries[mode + "_" + direction] = entry, packed
             outputs.append(dict(placement=entry, matched_bytes=len(rebuilt), sha256=digest(rebuilt)))
+            if admission is not None:
+                outputs[-1].update(packed_loads=len(original["packed_loads"]), direct_calls=len(original["calls"]))
         cases[mode] = dict(source_rva=rvas[mode], source_bytes=sizes[mode], result_used_after_loop=live,
                            block_and_edge_profiles=profiles, outputs=outputs)
+        if admission is not None:
+            code = image.get_data(rvas[mode], sizes[mode])
+            cases[mode].update(selected=list(selection.blocks),
+                               filter_returns=[(b, verdict.returns) for b, verdict in filters.items()],
+                               lowered=probe.lowered_heads,
+                               source_sha256_without_call_displacements=digest(without_call_displacements(code, rvas[mode], cs)))
     return dict(source_pe_sha256=digest(binary), read_base=base, bound=bound,
                 allocation=dict(rounded="RCX", resume_index=resume, packed_count="EDX", packed_index="RAX",
                                 packed_result="YMM0", saved=saved), cases=cases,
-                **check_hardware(directory, memory, entries))
+                **check_hardware(directory, memory, entries, arithmetic_loads=helper_loads))
 
 
 def audit(dll, work, tool):
