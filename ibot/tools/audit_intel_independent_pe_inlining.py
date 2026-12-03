@@ -164,12 +164,18 @@ def host_checks(directory, image, callers, *, home_writers=None):
         names.extend((f'{label}+{entry}', f'{label}+{placement + offset}'))
         if home_writers is not None:
             writes.extend([int(entry in home_writers)] * 2)
+    return check_numeric_entries(directory, lines, names, writes if home_writers is not None else None)
+
+
+def check_numeric_entries(directory, lines, names, writes=None):
+    """Run the Win64 add-seven fixtures against the hardware oracle and optional home-slot markers."""
     lines.extend(('.section .data.rel.ro,"aw"', '.p2align 3', '.globl callers', 'callers:', '.quad ' + ','.join(names),
                   '.section .rodata', '.globl caller_count', 'caller_count:', f'.long {len(names)}',
                   '.section .note.GNU-stack,"",@progbits'))
     fixture = Path(__file__).with_name('fixtures')
     options = []
-    if home_writers is not None:
+    if writes is not None:
+        assert len(writes) == len(names)
         lines.extend(('.section .rodata', '.globl writes_argument_home', 'writes_argument_home:', '.byte ' + ','.join(map(str, writes))))
         options.extend(('-DCHECK_ARGUMENT_HOME', str(fixture / 'call_with_home.S')))
     asm, exe = directory / 'comparison.S', directory / 'check-callers'
@@ -178,7 +184,7 @@ def host_checks(directory, image, callers, *, home_writers=None):
     checked = int(subprocess.check_output([str(exe)], text=True))
     assert checked == 263 * len(names)
     result = dict(inputs=263, caller_entries=len(names), result_checks=checked)
-    if home_writers is not None:
+    if writes is not None:
         result.update(home_slot_checks=4 * checked, observed_argument_stores=263 * sum(writes))
     return result
 

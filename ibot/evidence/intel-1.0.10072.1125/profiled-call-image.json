@@ -1,0 +1,2915 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "trace_agent_sha256": "c810ff30323b00896b6693918006889c7b40be9dc08ca98cfdef8ca976e29441",
+  "cases": [
+    {
+      "fixture": "register_leaf",
+      "outer_calls": 11,
+      "independent_calls": 4,
+      "source_pe_sha256": "c8f300a9ca8a5227a489ec668eb1f2fbd41f3abb2764597970bbf53ff6d7d546",
+      "profile": {
+        "btf0_sha256": "d56ee0742cf830a799b9b4ee52ca40cd97443e3f53d7f3b5405a88f3703d3145",
+        "gtr0_sha256": "90ae55b27249d4f09605e27ce8796b3802a924fdbb328eddd89f20525424ba2f",
+        "observed_returns": 15,
+        "branches": [
+          [
+            4116,
+            4128,
+            11
+          ],
+          [
+            4125,
+            32777,
+            11
+          ],
+          [
+            4135,
+            4121,
+            11
+          ],
+          [
+            4135,
+            32793,
+            4
+          ],
+          [
+            32772,
+            4112,
+            11
+          ],
+          [
+            32788,
+            4128,
+            4
+          ]
+        ],
+        "ranges": [
+          [
+            4112,
+            4116,
+            11
+          ],
+          [
+            4121,
+            4125,
+            11
+          ],
+          [
+            4128,
+            4135,
+            15
+          ],
+          [
+            32777,
+            32781,
+            11
+          ],
+          [
+            32793,
+            32797,
+            4
+          ]
+        ],
+        "hottest_block_counts": [
+          22,
+          19
+        ],
+        "retained": [
+          4112
+        ],
+        "decoded_call_count": 11
+      },
+      "inlined": false,
+      "section_rva": 36864,
+      "directory_rva": 40960,
+      "source_rows": [
+        [
+          4096,
+          4110,
+          20480
+        ],
+        [
+          4112,
+          4126,
+          20480
+        ],
+        [
+          4128,
+          4136,
+          20488
+        ],
+        [
+          32768,
+          32782,
+          20480
+        ],
+        [
+          32784,
+          32798,
+          20480
+        ]
+      ],
+      "translated_rows": [
+        [
+          36864,
+          36878,
+          36892
+        ]
+      ],
+      "code_section_file_sha256": "a7c5db4720a765bd4af2f36e0e9b497c435defdd018d8721cbe43548d7ee2ff5",
+      "file_sha256": "e78b083509f6be20d6b208efad0c6ae8c26cc2a74bf39b004761a32afaf37a65",
+      "file_bytes": 5632,
+      "writer_order": [
+        4112
+      ],
+      "extents": {
+        "4112": [
+          0,
+          14
+        ]
+      },
+      "indexed": {
+        "4112": {
+          "end": 4126,
+          "primary_unwind": 20480,
+          "kind": 0,
+          "child_starts": []
+        }
+      },
+      "input_code": "4883ec28e8000000004883c428c3",
+      "local_fixups": [],
+      "original_fixups": [
+        [
+          1,
+          0,
+          1,
+          4128,
+          4,
+          5,
+          4
+        ]
+      ],
+      "metadata": "4883ec28e8000000004883c428c30000000000000e0000001c0000000104010004420000",
+      "word_offsets": [
+        16,
+        20,
+        24
+      ],
+      "metadata_ranges": [
+        [
+          16,
+          36,
+          16,
+          16
+        ]
+      ],
+      "linked_code": "4883ec28e81780ffff4883c428c3",
+      "image_entry": 32768,
+      "entries": [
+        4096,
+        4112,
+        4128,
+        32768,
+        32784,
+        36864
+      ],
+      "tracks_home": [],
+      "traces": {
+        "4096": {
+          "instructions": 14,
+          "calls": 2,
+          "returns": 3,
+          "source_leaf_entries": 1,
+          "trace": [
+            [
+              4096,
+              "sub"
+            ],
+            [
+              4100,
+              "call"
+            ],
+            [
+              4112,
+              "sub"
+            ],
+            [
+              4116,
+              "call"
+            ],
+            [
+              4128,
+              "lea"
+            ],
+            [
+              4131,
+              "nop"
+            ],
+            [
+              4132,
+              "nop"
+            ],
+            [
+              4133,
+              "nop"
+            ],
+            [
+              4134,
+              "nop"
+            ],
+            [
+              4135,
+              "ret"
+            ],
+            [
+              4121,
+              "add"
+            ],
+            [
+              4125,
+              "ret"
+            ],
+            [
+              4105,
+              "add"
+            ],
+            [
+              4109,
+              "ret"
+            ]
+          ]
+        },
+        "4112": {
+          "instructions": 10,
+          "calls": 1,
+          "returns": 2,
+          "source_leaf_entries": 1,
+          "trace": [
+            [
+              4112,
+              "sub"
+            ],
+            [
+              4116,
+              "call"
+            ],
+            [
+              4128,
+              "lea"
+            ],
+            [
+              4131,
+              "nop"
+            ],
+            [
+              4132,
+              "nop"
+            ],
+            [
+              4133,
+              "nop"
+            ],
+            [
+              4134,
+              "nop"
+            ],
+            [
+              4135,
+              "ret"
+            ],
+            [
+              4121,
+              "add"
+            ],
+            [
+              4125,
+              "ret"
+            ]
+          ]
+        },
+        "4128": {
+          "instructions": 6,
+          "calls": 0,
+          "returns": 1,
+          "source_leaf_entries": 1,
+          "trace": [
+            [
+              4128,
+              "lea"
+            ],
+            [
+              4131,
+              "nop"
+            ],
+            [
+              4132,
+              "nop"
+            ],
+            [
+              4133,
+              "nop"
+            ],
+            [
+              4134,
+              "nop"
+            ],
+            [
+              4135,
+              "ret"
+            ]
+          ]
+        },
+        "32768": {
+          "instructions": 14,
+          "calls": 2,
+          "returns": 3,
+          "source_leaf_entries": 1,
+          "trace": [
+            [
+              32768,
+              "sub"
+            ],
+            [
+              32772,
+              "call"
+            ],
+            [
+              4112,
+              "sub"
+            ],
+            [
+              4116,
+              "call"
+            ],
+            [
+              4128,
+              "lea"
+            ],
+            [
+              4131,
+              "nop"
+            ],
+            [
+              4132,
+              "nop"
+            ],
+            [
+              4133,
+              "nop"
+            ],
+            [
+              4134,
+              "nop"
+            ],
+            [
+              4135,
+              "ret"
+            ],
+            [
+              4121,
+              "add"
+            ],
+            [
+              4125,
+              "ret"
+            ],
+            [
+              32777,
+              "add"
+            ],
+            [
+              32781,
+              "ret"
+            ]
+          ]
+        },
+        "32784": {
+          "instructions": 10,
+          "calls": 1,
+          "returns": 2,
+          "source_leaf_entries": 1,
+          "trace": [
+            [
+              32784,
+              "sub"
+            ],
+            [
+              32788,
+              "call"
+            ],
+            [
+              4128,
+              "lea"
+            ],
+            [
+              4131,
+              "nop"
+            ],
+            [
+              4132,
+              "nop"
+            ],
+            [
+              4133,
+              "nop"
+            ],
+            [
+              4134,
+              "nop"
+            ],
+            [
+              4135,
+              "ret"
+            ],
+            [
+              32793,
+              "add"
+            ],
+            [
+              32797,
+              "ret"
+            ]
+          ]
+        },
+        "36864": {
+          "instructions": 10,
+          "calls": 1,
+          "returns": 2,
+          "source_leaf_entries": 1,
+          "trace": [
+            [
+              36864,
+              "sub"
+            ],
+            [
+              36868,
+              "call"
+            ],
+            [
+              4128,
+              "lea"
+            ],
+            [
+              4131,
+              "nop"
+            ],
+            [
+              4132,
+              "nop"
+            ],
+            [
+              4133,
+              "nop"
+            ],
+            [
+              4134,
+              "nop"
+            ],
+            [
+              4135,
+              "ret"
+            ],
+            [
+              36873,
+              "add"
+            ],
+            [
+              36877,
+              "ret"
+            ]
+          ]
+        }
+      },
+      "hardware": {
+        "inputs": 263,
+        "caller_entries": 6,
+        "result_checks": 1578,
+        "home_slot_checks": 6312,
+        "observed_argument_stores": 0
+      }
+    },
+    {
+      "fixture": "register_leaf",
+      "outer_calls": 21,
+      "independent_calls": 17,
+      "source_pe_sha256": "c8f300a9ca8a5227a489ec668eb1f2fbd41f3abb2764597970bbf53ff6d7d546",
+      "profile": {
+        "btf0_sha256": "46721303116ff604f6bef33751bef63e0dd8d8c58ef94f8dcafb308b8d2794c8",
+        "gtr0_sha256": "b5bf09a3d4c0eff429238557aff4b536aeee3f9a979635e549b3f73f01e16ef4",
+        "observed_returns": 38,
+        "branches": [
+          [
+            4116,
+            4128,
+            21
+          ],
+          [
+            4125,
+            32777,
+            21
+          ],
+          [
+            4135,
+            4121,
+            21
+          ],
+          [
+            4135,
+            32793,
+            17
+          ],
+          [
+            32772,
+            4112,
+            21
+          ],
+          [
+            32788,
+            4128,
+            17
+          ]
+        ],
+        "ranges": [
+          [
+            4112,
+            4116,
+            21
+          ],
+          [
+            4121,
+            4125,
+            21
+          ],
+          [
+            4128,
+            4135,
+            38
+          ],
+          [
+            32777,
+            32781,
+            21
+          ],
+          [
+            32793,
+            32797,
+            17
+          ]
+        ],
+        "hottest_block_counts": [
+          42,
+          55
+        ],
+        "retained": [
+          4112,
+          4128
+        ],
+        "decoded_call_count": 21
+      },
+      "inlined": true,
+      "section_rva": 36864,
+      "directory_rva": 40960,
+      "source_rows": [
+        [
+          4096,
+          4110,
+          20480
+        ],
+        [
+          4112,
+          4126,
+          20480
+        ],
+        [
+          4128,
+          4136,
+          20488
+        ],
+        [
+          32768,
+          32782,
+          20480
+        ],
+        [
+          32784,
+          32798,
+          20480
+        ]
+      ],
+      "translated_rows": [
+        [
+          36864,
+          36876,
+          36892
+        ],
+        [
+          36876,
+          36880,
+          36912
+        ]
+      ],
+      "code_section_file_sha256": "22a2755505dbdb4ae370a532776679458573663badc0c4e5a35d2016fa56ec9b",
+      "file_sha256": "be2465a7675a7177537a2c2e2b4335ef927e3de3f9cd3a33bcce6a35ec9d53c3",
+      "file_bytes": 5632,
+      "writer_order": [
+        4112,
+        4128
+      ],
+      "extents": {
+        "4112": [
+          0,
+          12
+        ],
+        "4128": [
+          12,
+          16
+        ]
+      },
+      "indexed": {
+        "4112": {
+          "end": 4126,
+          "primary_unwind": 20480,
+          "kind": 0,
+          "child_starts": []
+        },
+        "4128": {
+          "end": 4136,
+          "primary_unwind": 20488,
+          "kind": 0,
+          "child_starts": []
+        }
+      },
+      "input_code": "4883ec288d41074883c428c38d4107c3",
+      "local_fixups": [],
+      "original_fixups": [],
+      "metadata": "4883ec288d41074883c428c38d4107c3000000000c0000001c00000001040100044200000c000000100000003000000001000000",
+      "word_offsets": [
+        16,
+        20,
+        24,
+        36,
+        40,
+        44
+      ],
+      "metadata_ranges": [
+        [
+          16,
+          36,
+          16,
+          16
+        ],
+        [
+          36,
+          52,
+          36,
+          36
+        ]
+      ],
+      "linked_code": "4883ec288d41074883c428c38d4107c3",
+      "image_entry": 32768,
+      "entries": [
+        4096,
+        4112,
+        4128,
+        32768,
+        32784,
+        36864,
+        36876
+      ],
+      "tracks_home": [],
+      "traces": {
+        "4096": {
+          "instructions": 14,
+          "calls": 2,
+          "returns": 3,
+          "source_leaf_entries": 1,
+          "trace": [
+            [
+              4096,
+              "sub"
+            ],
+            [
+              4100,
+              "call"
+            ],
+            [
+              4112,
+              "sub"
+            ],
+            [
+              4116,
+              "call"
+            ],
+            [
+              4128,
+              "lea"
+            ],
+            [
+              4131,
+              "nop"
+            ],
+            [
+              4132,
+              "nop"
+            ],
+            [
+              4133,
+              "nop"
+            ],
+            [
+              4134,
+              "nop"
+            ],
+            [
+              4135,
+              "ret"
+            ],
+            [
+              4121,
+              "add"
+            ],
+            [
+              4125,
+              "ret"
+            ],
+            [
+              4105,
+              "add"
+            ],
+            [
+              4109,
+              "ret"
+            ]
+          ]
+        },
+        "4112": {
+          "instructions": 10,
+          "calls": 1,
+          "returns": 2,
+          "source_leaf_entries": 1,
+          "trace": [
+            [
+              4112,
+              "sub"
+            ],
+            [
+              4116,
+              "call"
+            ],
+            [
+              4128,
+              "lea"
+            ],
+            [
+              4131,
+              "nop"
+            ],
+            [
+              4132,
+              "nop"
+            ],
+            [
+              4133,
+              "nop"
+            ],
+            [
+              4134,
+              "nop"
+            ],
+            [
+              4135,
+              "ret"
+            ],
+            [
+              4121,
+              "add"
+            ],
+            [
+              4125,
+              "ret"
+            ]
+          ]
+        },
+        "4128": {
+          "instructions": 6,
+          "calls": 0,
+          "returns": 1,
+          "source_leaf_entries": 1,
+          "trace": [
+            [
+              4128,
+              "lea"
+            ],
+            [
+              4131,
+              "nop"
+            ],
+            [
+              4132,
+              "nop"
+            ],
+            [
+              4133,
+              "nop"
+            ],
+            [
+              4134,
+              "nop"
+            ],
+            [
+              4135,
+              "ret"
+            ]
+          ]
+        },
+        "32768": {
+          "instructions": 14,
+          "calls": 2,
+          "returns": 3,
+          "source_leaf_entries": 1,
+          "trace": [
+            [
+              32768,
+              "sub"
+            ],
+            [
+              32772,
+              "call"
+            ],
+            [
+              4112,
+              "sub"
+            ],
+            [
+              4116,
+              "call"
+            ],
+            [
+              4128,
+              "lea"
+            ],
+            [
+              4131,
+              "nop"
+            ],
+            [
+              4132,
+              "nop"
+            ],
+            [
+              4133,
+              "nop"
+            ],
+            [
+              4134,
+              "nop"
+            ],
+            [
+              4135,
+              "ret"
+            ],
+            [
+              4121,
+              "add"
+            ],
+            [
+              4125,
+              "ret"
+            ],
+            [
+              32777,
+              "add"
+            ],
+            [
+              32781,
+              "ret"
+            ]
+          ]
+        },
+        "32784": {
+          "instructions": 10,
+          "calls": 1,
+          "returns": 2,
+          "source_leaf_entries": 1,
+          "trace": [
+            [
+              32784,
+              "sub"
+            ],
+            [
+              32788,
+              "call"
+            ],
+            [
+              4128,
+              "lea"
+            ],
+            [
+              4131,
+              "nop"
+            ],
+            [
+              4132,
+              "nop"
+            ],
+            [
+              4133,
+              "nop"
+            ],
+            [
+              4134,
+              "nop"
+            ],
+            [
+              4135,
+              "ret"
+            ],
+            [
+              32793,
+              "add"
+            ],
+            [
+              32797,
+              "ret"
+            ]
+          ]
+        },
+        "36864": {
+          "instructions": 4,
+          "calls": 0,
+          "returns": 1,
+          "source_leaf_entries": 0,
+          "trace": [
+            [
+              36864,
+              "sub"
+            ],
+            [
+              36868,
+              "lea"
+            ],
+            [
+              36871,
+              "add"
+            ],
+            [
+              36875,
+              "ret"
+            ]
+          ]
+        },
+        "36876": {
+          "instructions": 2,
+          "calls": 0,
+          "returns": 1,
+          "source_leaf_entries": 0,
+          "trace": [
+            [
+              36876,
+              "lea"
+            ],
+            [
+              36879,
+              "ret"
+            ]
+          ]
+        }
+      },
+      "hardware": {
+        "inputs": 263,
+        "caller_entries": 7,
+        "result_checks": 1841,
+        "home_slot_checks": 7364,
+        "observed_argument_stores": 0
+      }
+    },
+    {
+      "fixture": "register_leaf",
+      "outer_calls": 21,
+      "independent_calls": 18,
+      "source_pe_sha256": "c8f300a9ca8a5227a489ec668eb1f2fbd41f3abb2764597970bbf53ff6d7d546",
+      "profile": {
+        "btf0_sha256": "9f1a5e51a2f9697e7ef8c92789b9276db5877ae79a9df5dc63fc5a9591285f70",
+        "gtr0_sha256": "913a2c699e072277a61e98bd077ed1cf822d3775152bb24e7fbf7c6fa8b87bed",
+        "observed_returns": 39,
+        "branches": [
+          [
+            4116,
+            4128,
+            21
+          ],
+          [
+            4125,
+            32777,
+            21
+          ],
+          [
+            4135,
+            4121,
+            21
+          ],
+          [
+            4135,
+            32793,
+            18
+          ],
+          [
+            32772,
+            4112,
+            21
+          ],
+          [
+            32788,
+            4128,
+            18
+          ]
+        ],
+        "ranges": [
+          [
+            4112,
+            4116,
+            21
+          ],
+          [
+            4121,
+            4125,
+            21
+          ],
+          [
+            4128,
+            4135,
+            39
+          ],
+          [
+            32777,
+            32781,
+            21
+          ],
+          [
+            32793,
+            32797,
+            18
+          ]
+        ],
+        "hottest_block_counts": [
+          42,
+          57
+        ],
+        "retained": [
+          4112,
+          4128
+        ],
+        "decoded_call_count": 21
+      },
+      "inlined": true,
+      "section_rva": 36864,
+      "directory_rva": 40960,
+      "source_rows": [
+        [
+          4096,
+          4110,
+          20480
+        ],
+        [
+          4112,
+          4126,
+          20480
+        ],
+        [
+          4128,
+          4136,
+          20488
+        ],
+        [
+          32768,
+          32782,
+          20480
+        ],
+        [
+          32784,
+          32798,
+          20480
+        ]
+      ],
+      "translated_rows": [
+        [
+          36864,
+          36868,
+          36892
+        ],
+        [
+          36868,
+          36880,
+          36908
+        ]
+      ],
+      "code_section_file_sha256": "b6288dbdb005ab37c9daed914ea36b5847e4687203d4a454d103b5386439eb13",
+      "file_sha256": "eba812035adf0823940cfcb8efd9279b92d31ae74ea02779b1f4167d03f121c9",
+      "file_bytes": 5632,
+      "writer_order": [
+        4128,
+        4112
+      ],
+      "extents": {
+        "4128": [
+          0,
+          4
+        ],
+        "4112": [
+          4,
+          16
+        ]
+      },
+      "indexed": {
+        "4112": {
+          "end": 4126,
+          "primary_unwind": 20480,
+          "kind": 0,
+          "child_starts": []
+        },
+        "4128": {
+          "end": 4136,
+          "primary_unwind": 20488,
+          "kind": 0,
+          "child_starts": []
+        }
+      },
+      "input_code": "8d4107c34883ec288d41074883c428c3",
+      "local_fixups": [],
+      "original_fixups": [],
+      "metadata": "8d4107c34883ec288d41074883c428c300000000040000001c0000000100000004000000100000002c0000000104010004420000",
+      "word_offsets": [
+        16,
+        20,
+        24,
+        32,
+        36,
+        40
+      ],
+      "metadata_ranges": [
+        [
+          16,
+          32,
+          16,
+          16
+        ],
+        [
+          32,
+          52,
+          32,
+          32
+        ]
+      ],
+      "linked_code": "8d4107c34883ec288d41074883c428c3",
+      "image_entry": 32768,
+      "entries": [
+        4096,
+        4112,
+        4128,
+        32768,
+        32784,
+        36864,
+        36868
+      ],
+      "tracks_home": [],
+      "traces": {
+        "4096": {
+          "instructions": 14,
+          "calls": 2,
+          "returns": 3,
+          "source_leaf_entries": 1,
+          "trace": [
+            [
+              4096,
+              "sub"
+            ],
+            [
+              4100,
+              "call"
+            ],
+            [
+              4112,
+              "sub"
+            ],
+            [
+              4116,
+              "call"
+            ],
+            [
+              4128,
+              "lea"
+            ],
+            [
+              4131,
+              "nop"
+            ],
+            [
+              4132,
+              "nop"
+            ],
+            [
+              4133,
+              "nop"
+            ],
+            [
+              4134,
+              "nop"
+            ],
+            [
+              4135,
+              "ret"
+            ],
+            [
+              4121,
+              "add"
+            ],
+            [
+              4125,
+              "ret"
+            ],
+            [
+              4105,
+              "add"
+            ],
+            [
+              4109,
+              "ret"
+            ]
+          ]
+        },
+        "4112": {
+          "instructions": 10,
+          "calls": 1,
+          "returns": 2,
+          "source_leaf_entries": 1,
+          "trace": [
+            [
+              4112,
+              "sub"
+            ],
+            [
+              4116,
+              "call"
+            ],
+            [
+              4128,
+              "lea"
+            ],
+            [
+              4131,
+              "nop"
+            ],
+            [
+              4132,
+              "nop"
+            ],
+            [
+              4133,
+              "nop"
+            ],
+            [
+              4134,
+              "nop"
+            ],
+            [
+              4135,
+              "ret"
+            ],
+            [
+              4121,
+              "add"
+            ],
+            [
+              4125,
+              "ret"
+            ]
+          ]
+        },
+        "4128": {
+          "instructions": 6,
+          "calls": 0,
+          "returns": 1,
+          "source_leaf_entries": 1,
+          "trace": [
+            [
+              4128,
+              "lea"
+            ],
+            [
+              4131,
+              "nop"
+            ],
+            [
+              4132,
+              "nop"
+            ],
+            [
+              4133,
+              "nop"
+            ],
+            [
+              4134,
+              "nop"
+            ],
+            [
+              4135,
+              "ret"
+            ]
+          ]
+        },
+        "32768": {
+          "instructions": 14,
+          "calls": 2,
+          "returns": 3,
+          "source_leaf_entries": 1,
+          "trace": [
+            [
+              32768,
+              "sub"
+            ],
+            [
+              32772,
+              "call"
+            ],
+            [
+              4112,
+              "sub"
+            ],
+            [
+              4116,
+              "call"
+            ],
+            [
+              4128,
+              "lea"
+            ],
+            [
+              4131,
+              "nop"
+            ],
+            [
+              4132,
+              "nop"
+            ],
+            [
+              4133,
+              "nop"
+            ],
+            [
+              4134,
+              "nop"
+            ],
+            [
+              4135,
+              "ret"
+            ],
+            [
+              4121,
+              "add"
+            ],
+            [
+              4125,
+              "ret"
+            ],
+            [
+              32777,
+              "add"
+            ],
+            [
+              32781,
+              "ret"
+            ]
+          ]
+        },
+        "32784": {
+          "instructions": 10,
+          "calls": 1,
+          "returns": 2,
+          "source_leaf_entries": 1,
+          "trace": [
+            [
+              32784,
+              "sub"
+            ],
+            [
+              32788,
+              "call"
+            ],
+            [
+              4128,
+              "lea"
+            ],
+            [
+              4131,
+              "nop"
+            ],
+            [
+              4132,
+              "nop"
+            ],
+            [
+              4133,
+              "nop"
+            ],
+            [
+              4134,
+              "nop"
+            ],
+            [
+              4135,
+              "ret"
+            ],
+            [
+              32793,
+              "add"
+            ],
+            [
+              32797,
+              "ret"
+            ]
+          ]
+        },
+        "36864": {
+          "instructions": 2,
+          "calls": 0,
+          "returns": 1,
+          "source_leaf_entries": 0,
+          "trace": [
+            [
+              36864,
+              "lea"
+            ],
+            [
+              36867,
+              "ret"
+            ]
+          ]
+        },
+        "36868": {
+          "instructions": 4,
+          "calls": 0,
+          "returns": 1,
+          "source_leaf_entries": 0,
+          "trace": [
+            [
+              36868,
+              "sub"
+            ],
+            [
+              36872,
+              "lea"
+            ],
+            [
+              36875,
+              "add"
+            ],
+            [
+              36879,
+              "ret"
+            ]
+          ]
+        }
+      },
+      "hardware": {
+        "inputs": 263,
+        "caller_entries": 7,
+        "result_checks": 1841,
+        "home_slot_checks": 7364,
+        "observed_argument_stores": 0
+      }
+    },
+    {
+      "fixture": "stack_leaf",
+      "outer_calls": 12,
+      "independent_calls": 4,
+      "source_pe_sha256": "5386885a0f357ae0737e3c9cf09a9978ffd0da56ddbf3d0bded2fd557f31ccd2",
+      "profile": {
+        "btf0_sha256": "1f931019e2b70d236eece60b45f67aa59dbe03758102456af28145476b725810",
+        "gtr0_sha256": "6a047a5837309279d164a704bcbb3cfaf61da78714a64121ce3df1dba3889f45",
+        "observed_returns": 16,
+        "branches": [
+          [
+            4116,
+            4128,
+            12
+          ],
+          [
+            4125,
+            32777,
+            12
+          ],
+          [
+            4139,
+            4121,
+            12
+          ],
+          [
+            4139,
+            32793,
+            4
+          ],
+          [
+            32772,
+            4112,
+            12
+          ],
+          [
+            32788,
+            4128,
+            4
+          ]
+        ],
+        "ranges": [
+          [
+            4112,
+            4116,
+            12
+          ],
+          [
+            4121,
+            4125,
+            12
+          ],
+          [
+            4128,
+            4139,
+            16
+          ],
+          [
+            32777,
+            32781,
+            12
+          ],
+          [
+            32793,
+            32797,
+            4
+          ]
+        ],
+        "hottest_block_counts": [
+          24,
+          20
+        ],
+        "retained": [
+          4112
+        ],
+        "decoded_call_count": 12
+      },
+      "inlined": false,
+      "section_rva": 36864,
+      "directory_rva": 40960,
+      "source_rows": [
+        [
+          4096,
+          4110,
+          20480
+        ],
+        [
+          4112,
+          4126,
+          20480
+        ],
+        [
+          4128,
+          4140,
+          20488
+        ],
+        [
+          32768,
+          32782,
+          20480
+        ],
+        [
+          32784,
+          32798,
+          20480
+        ]
+      ],
+      "translated_rows": [
+        [
+          36864,
+          36878,
+          36892
+        ]
+      ],
+      "code_section_file_sha256": "f170ba774c9f557446f971372700ec5478d1d96d71bf8dfe1b39774b25034ee1",
+      "file_sha256": "135513f9b33f4f5dbedf7a1665f3399727088e427aecce3236d319c2952ce1a6",
+      "file_bytes": 5632,
+      "writer_order": [
+        4112
+      ],
+      "extents": {
+        "4112": [
+          0,
+          14
+        ]
+      },
+      "indexed": {
+        "4112": {
+          "end": 4126,
+          "primary_unwind": 20480,
+          "kind": 0,
+          "child_starts": []
+        }
+      },
+      "input_code": "4883ec28e8000000004883c428c3",
+      "local_fixups": [],
+      "original_fixups": [
+        [
+          1,
+          0,
+          1,
+          4128,
+          4,
+          5,
+          4
+        ]
+      ],
+      "metadata": "4883ec28e8000000004883c428c30000000000000e0000001c0000000104010004420000",
+      "word_offsets": [
+        16,
+        20,
+        24
+      ],
+      "metadata_ranges": [
+        [
+          16,
+          36,
+          16,
+          16
+        ]
+      ],
+      "linked_code": "4883ec28e81780ffff4883c428c3",
+      "image_entry": 32768,
+      "entries": [
+        4096,
+        4112,
+        4128,
+        32768,
+        32784,
+        36864
+      ],
+      "tracks_home": [
+        4128
+      ],
+      "traces": {
+        "4096": {
+          "instructions": 12,
+          "calls": 2,
+          "returns": 3,
+          "source_leaf_entries": 1,
+          "trace": [
+            [
+              4096,
+              "sub"
+            ],
+            [
+              4100,
+              "call"
+            ],
+            [
+              4112,
+              "sub"
+            ],
+            [
+              4116,
+              "call"
+            ],
+            [
+              4128,
+              "mov"
+            ],
+            [
+              4132,
+              "mov"
+            ],
+            [
+              4136,
+              "add"
+            ],
+            [
+              4139,
+              "ret"
+            ],
+            [
+              4121,
+              "add"
+            ],
+            [
+              4125,
+              "ret"
+            ],
+            [
+              4105,
+              "add"
+            ],
+            [
+              4109,
+              "ret"
+            ]
+          ]
+        },
+        "4112": {
+          "instructions": 8,
+          "calls": 1,
+          "returns": 2,
+          "source_leaf_entries": 1,
+          "trace": [
+            [
+              4112,
+              "sub"
+            ],
+            [
+              4116,
+              "call"
+            ],
+            [
+              4128,
+              "mov"
+            ],
+            [
+              4132,
+              "mov"
+            ],
+            [
+              4136,
+              "add"
+            ],
+            [
+              4139,
+              "ret"
+            ],
+            [
+              4121,
+              "add"
+            ],
+            [
+              4125,
+              "ret"
+            ]
+          ]
+        },
+        "4128": {
+          "instructions": 4,
+          "calls": 0,
+          "returns": 1,
+          "source_leaf_entries": 1,
+          "trace": [
+            [
+              4128,
+              "mov"
+            ],
+            [
+              4132,
+              "mov"
+            ],
+            [
+              4136,
+              "add"
+            ],
+            [
+              4139,
+              "ret"
+            ]
+          ]
+        },
+        "32768": {
+          "instructions": 12,
+          "calls": 2,
+          "returns": 3,
+          "source_leaf_entries": 1,
+          "trace": [
+            [
+              32768,
+              "sub"
+            ],
+            [
+              32772,
+              "call"
+            ],
+            [
+              4112,
+              "sub"
+            ],
+            [
+              4116,
+              "call"
+            ],
+            [
+              4128,
+              "mov"
+            ],
+            [
+              4132,
+              "mov"
+            ],
+            [
+              4136,
+              "add"
+            ],
+            [
+              4139,
+              "ret"
+            ],
+            [
+              4121,
+              "add"
+            ],
+            [
+              4125,
+              "ret"
+            ],
+            [
+              32777,
+              "add"
+            ],
+            [
+              32781,
+              "ret"
+            ]
+          ]
+        },
+        "32784": {
+          "instructions": 8,
+          "calls": 1,
+          "returns": 2,
+          "source_leaf_entries": 1,
+          "trace": [
+            [
+              32784,
+              "sub"
+            ],
+            [
+              32788,
+              "call"
+            ],
+            [
+              4128,
+              "mov"
+            ],
+            [
+              4132,
+              "mov"
+            ],
+            [
+              4136,
+              "add"
+            ],
+            [
+              4139,
+              "ret"
+            ],
+            [
+              32793,
+              "add"
+            ],
+            [
+              32797,
+              "ret"
+            ]
+          ]
+        },
+        "36864": {
+          "instructions": 8,
+          "calls": 1,
+          "returns": 2,
+          "source_leaf_entries": 1,
+          "trace": [
+            [
+              36864,
+              "sub"
+            ],
+            [
+              36868,
+              "call"
+            ],
+            [
+              4128,
+              "mov"
+            ],
+            [
+              4132,
+              "mov"
+            ],
+            [
+              4136,
+              "add"
+            ],
+            [
+              4139,
+              "ret"
+            ],
+            [
+              36873,
+              "add"
+            ],
+            [
+              36877,
+              "ret"
+            ]
+          ]
+        }
+      },
+      "hardware": {
+        "inputs": 263,
+        "caller_entries": 6,
+        "result_checks": 1578,
+        "home_slot_checks": 6312,
+        "observed_argument_stores": 263
+      }
+    },
+    {
+      "fixture": "stack_leaf",
+      "outer_calls": 12,
+      "independent_calls": 114,
+      "source_pe_sha256": "5386885a0f357ae0737e3c9cf09a9978ffd0da56ddbf3d0bded2fd557f31ccd2",
+      "profile": {
+        "btf0_sha256": "12f2c7090f78e05614dfe9448a02d0ff48796673d9c4d63e21e0efc6d904671b",
+        "gtr0_sha256": "4a35dedded83eef2fb86742c195a432e1631fe0b51481135f534cda6fd9f9beb",
+        "observed_returns": 126,
+        "branches": [
+          [
+            4116,
+            4128,
+            12
+          ],
+          [
+            4125,
+            32777,
+            12
+          ],
+          [
+            4139,
+            4121,
+            12
+          ],
+          [
+            4139,
+            32793,
+            114
+          ],
+          [
+            32772,
+            4112,
+            12
+          ],
+          [
+            32788,
+            4128,
+            114
+          ]
+        ],
+        "ranges": [
+          [
+            4112,
+            4116,
+            12
+          ],
+          [
+            4121,
+            4125,
+            12
+          ],
+          [
+            4128,
+            4139,
+            126
+          ],
+          [
+            32777,
+            32781,
+            12
+          ],
+          [
+            32793,
+            32797,
+            114
+          ]
+        ],
+        "hottest_block_counts": [
+          24,
+          240
+        ],
+        "retained": [
+          4112,
+          4128
+        ],
+        "decoded_call_count": 12
+      },
+      "inlined": false,
+      "section_rva": 36864,
+      "directory_rva": 40960,
+      "source_rows": [
+        [
+          4096,
+          4110,
+          20480
+        ],
+        [
+          4112,
+          4126,
+          20480
+        ],
+        [
+          4128,
+          4140,
+          20488
+        ],
+        [
+          32768,
+          32782,
+          20480
+        ],
+        [
+          32784,
+          32798,
+          20480
+        ]
+      ],
+      "translated_rows": [
+        [
+          36864,
+          36878,
+          36904
+        ],
+        [
+          36878,
+          36890,
+          36924
+        ]
+      ],
+      "code_section_file_sha256": "4687027cdc70e6e5e1cab8e21016e0bddbf9e51fb8f7b1736fb28d375a58583b",
+      "file_sha256": "4c11f4ba365583d92e84a011797f4f21688d1977194b76332bf439e53edc5eb3",
+      "file_bytes": 5632,
+      "writer_order": [
+        4112,
+        4128
+      ],
+      "extents": {
+        "4112": [
+          0,
+          14
+        ],
+        "4128": [
+          14,
+          26
+        ]
+      },
+      "indexed": {
+        "4112": {
+          "end": 4126,
+          "primary_unwind": 20480,
+          "kind": 0,
+          "child_starts": []
+        },
+        "4128": {
+          "end": 4140,
+          "primary_unwind": 20488,
+          "kind": 0,
+          "child_starts": []
+        }
+      },
+      "input_code": "4883ec28e8000000004883c428c3894c24088b44240883c007c3",
+      "local_fixups": [
+        [
+          1,
+          1,
+          1,
+          14,
+          4,
+          5,
+          4
+        ]
+      ],
+      "original_fixups": [],
+      "metadata": "4883ec28e8000000004883c428c3894c24088b44240883c007c30000000000000e0000002800000001040100044200000e0000001a0000003c00000001000000",
+      "word_offsets": [
+        28,
+        32,
+        36,
+        48,
+        52,
+        56
+      ],
+      "metadata_ranges": [
+        [
+          28,
+          48,
+          28,
+          28
+        ],
+        [
+          48,
+          64,
+          48,
+          48
+        ]
+      ],
+      "linked_code": "4883ec28e8050000004883c428c3894c24088b44240883c007c3",
+      "image_entry": 32768,
+      "entries": [
+        4096,
+        4112,
+        4128,
+        32768,
+        32784,
+        36864,
+        36878
+      ],
+      "tracks_home": [
+        4128,
+        36878
+      ],
+      "traces": {
+        "4096": {
+          "instructions": 12,
+          "calls": 2,
+          "returns": 3,
+          "source_leaf_entries": 1,
+          "trace": [
+            [
+              4096,
+              "sub"
+            ],
+            [
+              4100,
+              "call"
+            ],
+            [
+              4112,
+              "sub"
+            ],
+            [
+              4116,
+              "call"
+            ],
+            [
+              4128,
+              "mov"
+            ],
+            [
+              4132,
+              "mov"
+            ],
+            [
+              4136,
+              "add"
+            ],
+            [
+              4139,
+              "ret"
+            ],
+            [
+              4121,
+              "add"
+            ],
+            [
+              4125,
+              "ret"
+            ],
+            [
+              4105,
+              "add"
+            ],
+            [
+              4109,
+              "ret"
+            ]
+          ]
+        },
+        "4112": {
+          "instructions": 8,
+          "calls": 1,
+          "returns": 2,
+          "source_leaf_entries": 1,
+          "trace": [
+            [
+              4112,
+              "sub"
+            ],
+            [
+              4116,
+              "call"
+            ],
+            [
+              4128,
+              "mov"
+            ],
+            [
+              4132,
+              "mov"
+            ],
+            [
+              4136,
+              "add"
+            ],
+            [
+              4139,
+              "ret"
+            ],
+            [
+              4121,
+              "add"
+            ],
+            [
+              4125,
+              "ret"
+            ]
+          ]
+        },
+        "4128": {
+          "instructions": 4,
+          "calls": 0,
+          "returns": 1,
+          "source_leaf_entries": 1,
+          "trace": [
+            [
+              4128,
+              "mov"
+            ],
+            [
+              4132,
+              "mov"
+            ],
+            [
+              4136,
+              "add"
+            ],
+            [
+              4139,
+              "ret"
+            ]
+          ]
+        },
+        "32768": {
+          "instructions": 12,
+          "calls": 2,
+          "returns": 3,
+          "source_leaf_entries": 1,
+          "trace": [
+            [
+              32768,
+              "sub"
+            ],
+            [
+              32772,
+              "call"
+            ],
+            [
+              4112,
+              "sub"
+            ],
+            [
+              4116,
+              "call"
+            ],
+            [
+              4128,
+              "mov"
+            ],
+            [
+              4132,
+              "mov"
+            ],
+            [
+              4136,
+              "add"
+            ],
+            [
+              4139,
+              "ret"
+            ],
+            [
+              4121,
+              "add"
+            ],
+            [
+              4125,
+              "ret"
+            ],
+            [
+              32777,
+              "add"
+            ],
+            [
+              32781,
+              "ret"
+            ]
+          ]
+        },
+        "32784": {
+          "instructions": 8,
+          "calls": 1,
+          "returns": 2,
+          "source_leaf_entries": 1,
+          "trace": [
+            [
+              32784,
+              "sub"
+            ],
+            [
+              32788,
+              "call"
+            ],
+            [
+              4128,
+              "mov"
+            ],
+            [
+              4132,
+              "mov"
+            ],
+            [
+              4136,
+              "add"
+            ],
+            [
+              4139,
+              "ret"
+            ],
+            [
+              32793,
+              "add"
+            ],
+            [
+              32797,
+              "ret"
+            ]
+          ]
+        },
+        "36864": {
+          "instructions": 8,
+          "calls": 1,
+          "returns": 2,
+          "source_leaf_entries": 0,
+          "trace": [
+            [
+              36864,
+              "sub"
+            ],
+            [
+              36868,
+              "call"
+            ],
+            [
+              36878,
+              "mov"
+            ],
+            [
+              36882,
+              "mov"
+            ],
+            [
+              36886,
+              "add"
+            ],
+            [
+              36889,
+              "ret"
+            ],
+            [
+              36873,
+              "add"
+            ],
+            [
+              36877,
+              "ret"
+            ]
+          ]
+        },
+        "36878": {
+          "instructions": 4,
+          "calls": 0,
+          "returns": 1,
+          "source_leaf_entries": 0,
+          "trace": [
+            [
+              36878,
+              "mov"
+            ],
+            [
+              36882,
+              "mov"
+            ],
+            [
+              36886,
+              "add"
+            ],
+            [
+              36889,
+              "ret"
+            ]
+          ]
+        }
+      },
+      "hardware": {
+        "inputs": 263,
+        "caller_entries": 7,
+        "result_checks": 1841,
+        "home_slot_checks": 7364,
+        "observed_argument_stores": 526
+      }
+    },
+    {
+      "fixture": "stack_leaf",
+      "outer_calls": 12,
+      "independent_calls": 115,
+      "source_pe_sha256": "5386885a0f357ae0737e3c9cf09a9978ffd0da56ddbf3d0bded2fd557f31ccd2",
+      "profile": {
+        "btf0_sha256": "d5335f1039fd97518bd082391fac5f874e8c3ed7669067cd413a06310717203f",
+        "gtr0_sha256": "34ae7fa046190460d938f7802cfcff5f1f3b41a00bfc6d441eb2e3e1b9d708f6",
+        "observed_returns": 127,
+        "branches": [
+          [
+            4116,
+            4128,
+            12
+          ],
+          [
+            4125,
+            32777,
+            12
+          ],
+          [
+            4139,
+            4121,
+            12
+          ],
+          [
+            4139,
+            32793,
+            115
+          ],
+          [
+            32772,
+            4112,
+            12
+          ],
+          [
+            32788,
+            4128,
+            115
+          ]
+        ],
+        "ranges": [
+          [
+            4112,
+            4116,
+            12
+          ],
+          [
+            4121,
+            4125,
+            12
+          ],
+          [
+            4128,
+            4139,
+            127
+          ],
+          [
+            32777,
+            32781,
+            12
+          ],
+          [
+            32793,
+            32797,
+            115
+          ]
+        ],
+        "hottest_block_counts": [
+          24,
+          242
+        ],
+        "retained": [
+          4112,
+          4128
+        ],
+        "decoded_call_count": 12
+      },
+      "inlined": false,
+      "section_rva": 36864,
+      "directory_rva": 40960,
+      "source_rows": [
+        [
+          4096,
+          4110,
+          20480
+        ],
+        [
+          4112,
+          4126,
+          20480
+        ],
+        [
+          4128,
+          4140,
+          20488
+        ],
+        [
+          32768,
+          32782,
+          20480
+        ],
+        [
+          32784,
+          32798,
+          20480
+        ]
+      ],
+      "translated_rows": [
+        [
+          36864,
+          36876,
+          36904
+        ],
+        [
+          36876,
+          36890,
+          36920
+        ]
+      ],
+      "code_section_file_sha256": "4c0b57b7574896460741a6d769b3cea32398cc51b1eedb18ade848fb8485cee3",
+      "file_sha256": "2c3d17b869986911ccb9a670d032734dbc6202f4974b4d8f40029b80e9000b2a",
+      "file_bytes": 5632,
+      "writer_order": [
+        4128,
+        4112
+      ],
+      "extents": {
+        "4128": [
+          0,
+          12
+        ],
+        "4112": [
+          12,
+          26
+        ]
+      },
+      "indexed": {
+        "4112": {
+          "end": 4126,
+          "primary_unwind": 20480,
+          "kind": 0,
+          "child_starts": []
+        },
+        "4128": {
+          "end": 4140,
+          "primary_unwind": 20488,
+          "kind": 0,
+          "child_starts": []
+        }
+      },
+      "input_code": "894c24088b44240883c007c34883ec28e8000000004883c428c3",
+      "local_fixups": [
+        [
+          1,
+          1,
+          1,
+          0,
+          16,
+          17,
+          4
+        ]
+      ],
+      "original_fixups": [],
+      "metadata": "894c24088b44240883c007c34883ec28e8000000004883c428c30000000000000c00000028000000010000000c0000001a000000380000000104010004420000",
+      "word_offsets": [
+        28,
+        32,
+        36,
+        44,
+        48,
+        52
+      ],
+      "metadata_ranges": [
+        [
+          28,
+          44,
+          28,
+          28
+        ],
+        [
+          44,
+          64,
+          44,
+          44
+        ]
+      ],
+      "linked_code": "894c24088b44240883c007c34883ec28e8ebffffff4883c428c3",
+      "image_entry": 32768,
+      "entries": [
+        4096,
+        4112,
+        4128,
+        32768,
+        32784,
+        36864,
+        36876
+      ],
+      "tracks_home": [
+        4128,
+        36864
+      ],
+      "traces": {
+        "4096": {
+          "instructions": 12,
+          "calls": 2,
+          "returns": 3,
+          "source_leaf_entries": 1,
+          "trace": [
+            [
+              4096,
+              "sub"
+            ],
+            [
+              4100,
+              "call"
+            ],
+            [
+              4112,
+              "sub"
+            ],
+            [
+              4116,
+              "call"
+            ],
+            [
+              4128,
+              "mov"
+            ],
+            [
+              4132,
+              "mov"
+            ],
+            [
+              4136,
+              "add"
+            ],
+            [
+              4139,
+              "ret"
+            ],
+            [
+              4121,
+              "add"
+            ],
+            [
+              4125,
+              "ret"
+            ],
+            [
+              4105,
+              "add"
+            ],
+            [
+              4109,
+              "ret"
+            ]
+          ]
+        },
+        "4112": {
+          "instructions": 8,
+          "calls": 1,
+          "returns": 2,
+          "source_leaf_entries": 1,
+          "trace": [
+            [
+              4112,
+              "sub"
+            ],
+            [
+              4116,
+              "call"
+            ],
+            [
+              4128,
+              "mov"
+            ],
+            [
+              4132,
+              "mov"
+            ],
+            [
+              4136,
+              "add"
+            ],
+            [
+              4139,
+              "ret"
+            ],
+            [
+              4121,
+              "add"
+            ],
+            [
+              4125,
+              "ret"
+            ]
+          ]
+        },
+        "4128": {
+          "instructions": 4,
+          "calls": 0,
+          "returns": 1,
+          "source_leaf_entries": 1,
+          "trace": [
+            [
+              4128,
+              "mov"
+            ],
+            [
+              4132,
+              "mov"
+            ],
+            [
+              4136,
+              "add"
+            ],
+            [
+              4139,
+              "ret"
+            ]
+          ]
+        },
+        "32768": {
+          "instructions": 12,
+          "calls": 2,
+          "returns": 3,
+          "source_leaf_entries": 1,
+          "trace": [
+            [
+              32768,
+              "sub"
+            ],
+            [
+              32772,
+              "call"
+            ],
+            [
+              4112,
+              "sub"
+            ],
+            [
+              4116,
+              "call"
+            ],
+            [
+              4128,
+              "mov"
+            ],
+            [
+              4132,
+              "mov"
+            ],
+            [
+              4136,
+              "add"
+            ],
+            [
+              4139,
+              "ret"
+            ],
+            [
+              4121,
+              "add"
+            ],
+            [
+              4125,
+              "ret"
+            ],
+            [
+              32777,
+              "add"
+            ],
+            [
+              32781,
+              "ret"
+            ]
+          ]
+        },
+        "32784": {
+          "instructions": 8,
+          "calls": 1,
+          "returns": 2,
+          "source_leaf_entries": 1,
+          "trace": [
+            [
+              32784,
+              "sub"
+            ],
+            [
+              32788,
+              "call"
+            ],
+            [
+              4128,
+              "mov"
+            ],
+            [
+              4132,
+              "mov"
+            ],
+            [
+              4136,
+              "add"
+            ],
+            [
+              4139,
+              "ret"
+            ],
+            [
+              32793,
+              "add"
+            ],
+            [
+              32797,
+              "ret"
+            ]
+          ]
+        },
+        "36864": {
+          "instructions": 4,
+          "calls": 0,
+          "returns": 1,
+          "source_leaf_entries": 0,
+          "trace": [
+            [
+              36864,
+              "mov"
+            ],
+            [
+              36868,
+              "mov"
+            ],
+            [
+              36872,
+              "add"
+            ],
+            [
+              36875,
+              "ret"
+            ]
+          ]
+        },
+        "36876": {
+          "instructions": 8,
+          "calls": 1,
+          "returns": 2,
+          "source_leaf_entries": 0,
+          "trace": [
+            [
+              36876,
+              "sub"
+            ],
+            [
+              36880,
+              "call"
+            ],
+            [
+              36864,
+              "mov"
+            ],
+            [
+              36868,
+              "mov"
+            ],
+            [
+              36872,
+              "add"
+            ],
+            [
+              36875,
+              "ret"
+            ],
+            [
+              36885,
+              "add"
+            ],
+            [
+              36889,
+              "ret"
+            ]
+          ]
+        }
+      },
+      "hardware": {
+        "inputs": 263,
+        "caller_entries": 7,
+        "result_checks": 1841,
+        "home_slot_checks": 7364,
+        "observed_argument_stores": 526
+      }
+    }
+  ],
+  "totals": {
+    "profiles": 6,
+    "hardware_returns": 10520,
+    "home_slot_checks": 42080,
+    "translated_rows": 10,
+    "source_rows": 30,
+    "statically_linked_bytes": 112,
+    "file_bytes": 33792
+  }
+}

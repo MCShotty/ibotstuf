@@ -70,16 +70,18 @@ def source_records(image, rows, extents):
 
 
 class Intake(FunctionDiscoveryProbe):
-    def __init__(self, image, loaded, mapped, rows, retained, sources):
+    def __init__(self, image, loaded, mapped, rows, retained, sources, *, source_image=None):
         super().__init__(image)
         self.image, self.loaded, self.sources = image, loaded, sources
+        self.source_image = image if source_image is None else source_image
         self.frame = STACK + 0xD000
-        self.vm.mem_map(loaded + 0x4000, image.OPTIONAL_HEADER.SizeOfImage - 0x4000)
+        source_size = self.source_image.OPTIONAL_HEADER.SizeOfImage
+        if source_size > 0x4000:
+            self.vm.mem_map(loaded + 0x4000, source_size - 0x4000)
         self.vm.mem_write(loaded, mapped)
         self.tracker = self.reserve(0x100)
-        directory = image.OPTIONAL_HEADER.DATA_DIRECTORY[3]
-        self.put(self.tracker + 0x88, '4Q', loaded, loaded + directory.VirtualAddress, directory.Size,
-                 image.OPTIONAL_HEADER.SizeOfImage)
+        directory = self.source_image.OPTIONAL_HEADER.DATA_DIRECTORY[3]
+        self.put(self.tracker + 0x88, '4Q', loaded, loaded + directory.VirtualAddress, directory.Size, source_size)
         head = self.reserve(0x38)
         put_address_tree(self, head, (), stride=0x38)
         self.put(self.tracker, '2Q', head, 0)
@@ -177,7 +179,7 @@ class Intake(FunctionDiscoveryProbe):
             assert kind == 4 and handler == self.loaded + root['handler']
             assert language == self.loaded + root['language_data']
             words = self.get(obj + 0x18, '3I')
-            assert words == U32X3.unpack(self.image.get_data(root['language_data'], 12))
+            assert words == U32X3.unpack(self.source_image.get_data(root['language_data'], 12))
             assert [(t['kind'], t['accepted']) for t in self.trials] == [(2, False), (1, False), (4, True)]
         else:
             assert root['flags'] == 0 and not self.trials

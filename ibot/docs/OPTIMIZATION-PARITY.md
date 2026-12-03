@@ -15248,6 +15248,37 @@ the caller preserved all four slots that the test reserved for it.
 
 [Stack-using Windows fixture](../tools/fixtures/independent_stack_leaf.S) · [Default passes, linking and execution](../tools/audit_intel_surviving_call_placement.py) · [Measured calls, relocation records and home-slot results](../evidence/intel-1.0.10072.1125/surviving-call-placement.json)
 
+## Reconstruction 681 · Code placement and unwind coverage in a saved Windows image
+
+Six measured profiles from checkpoints 679 and 680 now run through the
+static PE writer. The original reader indexed the unwind objects from
+each input executable. Intel's exception writer consumed those objects
+in the physical order selected by HFSort. The reconstruction matched
+the code, copied unwind headers, metadata ranges and rebased addresses.
+
+Each linked input had five source functions. Intel preserved their
+five directory rows and renamed their section to `.pdata0`. It emitted
+the translated code at RVA `0x9000` and the merged exception directory
+at `0xa000`. The directory had six rows when only the outer caller was
+translated and seven when both caller and leaf were translated. In the
+stack-using fixture, shifting the leaf ahead of the caller moved the
+leaf's coverage from `0x900e–0x901a` to `0x9000–0x900c`. The caller's
+40-byte stack allocation followed the caller in both layouts.
+
+At the end of directory emission, the PE entry point at RVA `0x8000`
+still called the original caller and leaf in every image. Entering the
+translated caller reached the original leaf, the translated leaf or an
+inlined computation according to the profile. Checkpoint 336 covers a
+later writer that applies queued branch edits.
+
+All six 5,632-byte files matched the reconstructed file contents.
+Reloading them from disk and executing the five source entries and
+every translated entry on x86-64 hardware passed 10,520 return checks
+and 42,080 checks of Win64 argument home slots. The preserved source
+sections include both independent drivers.
+
+[Measured images and directory comparison](../tools/audit_intel_profiled_call_image.py) · [Intel unwind object intake](../tools/audit_intel_retained_unwind_intake.py) · [Image fingerprints, call paths and results](../evidence/intel-1.0.10072.1125/profiled-call-image.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -15323,6 +15354,8 @@ the caller preserved all four slots that the test reserved for it.
    physical function order at the writer.
    Checkpoint 680 carries a surviving call through the default HFSort
    merge threshold, Intel's relocation worker and hardware execution.
+   Checkpoint 681 verifies the resulting static sections, unwind records
+   and execution from the saved numerical PE files.
 2. **Trace automatic vectorizer admission.** Checkpoints 497–498 trace
    the generated counter from module construction to the nested count
    decision. Checkpoint 506 follows both nested outcomes through final
