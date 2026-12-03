@@ -81,6 +81,16 @@ class VectorReadLoopTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unit-stride"):
             lower_float_read(source, 3, 8, self.regs, self.allocation)
 
+    def test_logical_operations_have_three_vector_operands(self):
+        regs = {**self.regs, "XMM0": 8, "YMM0": 7, "XMM1": 11, "YMM1": 12}
+        x, y = (1, 8), (1, 11)
+        ops = (instruction("VANDPSrr", y, x, x), instruction("VORPSrr", y, y, x), instruction("VXORPSrr", x, x, y))
+        source = self.function((self.rows[0], *ops, *self.rows[1:]))
+        packed = plan_float_read(source, 3, 8, regs).function.blocks[-1]
+        self.assertEqual(packed.code[1:4], (instruction("VPANDYrr", (1, 12), (1, 7), (1, 7)),
+                                            instruction("VPORYrr", (1, 12), (1, 12), (1, 7)),
+                                            instruction("VXORPSYrr", (1, 7), (1, 7), (1, 12))))
+
     def test_indexed_memory_uses_the_packed_index_and_a_fixed_address_gets_a_broadcast(self):
         regs = {**self.regs, "XMM0": 8, "YMM0": 7, "XMM1": 11, "YMM1": 12}
         x, y = (1, 8), (1, 11)

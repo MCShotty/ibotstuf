@@ -14839,6 +14839,26 @@ All 280 final-vector comparisons used eight distinct expected lane values
 computed with binary32 rounding at each source operation.
 [Linked caller comparison](../tools/audit_intel_vector_long_broadcasts.py) · [Assignments, code hashes and hardware results](../evidence/intel-1.0.10072.1125/vector-long-broadcasts.json)
 
+## Reconstruction 668 · Widening bitwise masks mixed with float arithmetic
+
+When a loop uses the bits of a single-precision result, Intel widens
+`vandps` to `vpand`, `vorps` to `vpor` and `vxorps` to `vxorps`.
+Each emitted operation has three 256-bit vector operands. The arithmetic
+producing its inputs retains its own floating-point status operand where
+applicable. In a caller combining a coefficient multiply, a doubled input
+and three logical operations, Intel kept the AND in YMM3, the XOR in YMM4
+and combined them with an OR into YMM5.
+
+Seven independently linked Windows images compared an eligible caller
+and one that used the final scalar value. All fourteen widening decisions,
+1,407 live intervals and 6,796 emitted bytes at 28 placements matched the
+original. All 11,088 hardware calls passed, including 392 complete vector
+results. The comparison used the raw bits of each lane. XOR of a value
+with itself produced positive zero for all 260 input positions. XOR of a
+value with its negation produced `0x80000000` for all 260. The scaled-XOR
+case produced 114 subnormal results across the same four alignments.
+[Packed operation lowering](../reference/vector_read_loop.py) · [Original compiler and bitwise oracle](../tools/audit_intel_vector_logical_arithmetic.py) · [Per-caller instructions, bytes and hardware results](../evidence/intel-1.0.10072.1125/vector-logical-arithmetic.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -15051,6 +15071,8 @@ computed with binary32 rounding at each source operation.
    and compares the partition and heap paths in the original DLL.
    Checkpoint 667 follows 32 through 65 coefficient uses per loop from
    decoded source to physical register reuse and verified execution.
+   Checkpoint 668 reconstructs the AND, OR and XOR operations used with
+   floating-point lanes and verifies sign bits and subnormal outputs.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.
