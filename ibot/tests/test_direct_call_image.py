@@ -5,6 +5,7 @@ from ibot.reference.decoded_module import DecodedBlock, DecodedFunction
 from ibot.reference.direct_call_image import emit_direct_call_image, emit_guarded_call_image
 from ibot.reference.inline_module import DirectTarget
 from ibot.reference.split_call_image import emit_guarded_split_call_image
+from ibot.reference.translation_metadata import apply_runtime_relocations
 from ibot.reference.x86_shortening import Instruction
 
 
@@ -91,6 +92,28 @@ class DirectCallImageTest(unittest.TestCase):
         self.assertEqual(build(load).original_relocations, ((1, 0, 1, 0x4140, 0, 4, 4),))
         with self.assertRaisesRegex(ValueError, "original-address load"):
             build(load._replace(operands=(operands[0], (1, 51), *operands[2:])))
+
+    def test_rip_fixup_preserves_immediate_after_a_memory_first_operand(self):
+        memory = ((1, RIP), (2, 1), (1, 0), (5, 77), (1, 0))
+        for opcode, literal, prefix in (("TEST8mi", b"\x02", "f605"), ("MOV64mi32", bytes(4), "48c705")):
+            with self.subTest(opcode=opcode):
+                row = Instruction(opcode, 0, 42, (*memory, (2, int.from_bytes(literal, "little"))))
+                fn = DecodedFunction(1, (DecodedBlock(1, (row,), 1),), (1,), 1)
+                opcode_bytes = bytes.fromhex(prefix)
+                blank = opcode_bytes + bytes(4) + literal
+
+                def encode(inst):
+                    self.assertEqual(inst.operands, (*memory[:3], (2, 0), *row.operands[4:]))
+                    return blank
+
+                built = emit_guarded_call_image({1: fn}, (1,), {}, encode,
+                                                source_rvas={77: 0x1340}, original_address_tag=None)
+                self.assertEqual(built.original_relocations, ((1, 0, 1, 0x1340, 0, len(opcode_bytes), 4 + len(literal)),))
+                for translated in (0x1000, 0x2000):
+                    code = bytearray(built.image.code)
+                    self.assertTrue(apply_runtime_relocations(code, (), built.original_relocations, 0, translated))
+                    disp = (0x1340 - translated - len(blank)).to_bytes(4, "little", signed=True)
+                    self.assertEqual(code, opcode_bytes + disp + literal)
 
     def test_presence_of_original_address_tag_controls_absolute_guard_fixup(self):
         tag = 0x74

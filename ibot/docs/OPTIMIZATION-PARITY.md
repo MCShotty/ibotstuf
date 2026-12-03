@@ -12912,6 +12912,39 @@ order, then revisited that order for the cold fragments. The listed
 positions precede final alignment, branch shortening and address binding.
 [Function ordering and writer replay](../tools/audit_intel_retained_function_order.py) · [Call sites, graph weights, clusters and physical block orders](../evidence/intel-1.0.10072.1125/retained-function-order.json)
 
+## Reconstruction 606 · Preserving original data addresses when instructions move
+
+Intel’s disassembler identified 26 RIP-relative data references among the
+1,997 instructions in the nine retained functions. They reached 18 distinct
+addresses. Twenty instructions referenced writable data and six referenced
+read-only data. The reconstruction agreed on every reference and on the
+remaining 1,971 instructions.
+
+The writer previously rejected one aligned SIMD load (`MOVDQA`) and two
+double-precision comparisons (`COMISD`). It now locates the displacement
+in the decoded memory operand and computes the distance from that field
+to the end of the emitted instruction. Intel’s resolver produced the same
+effective address in all 104 retained-site trials, using two PE load bases
+and two supplied symbol layouts. One layout placed a symbol at the target.
+The other used the PE section’s starting symbol and an offset.
+
+| Packaged instruction | Source RVA | Displacement starts at byte | Bytes from field to next instruction |
+| --- | ---: | ---: | ---: |
+| Aligned SIMD load | `0x86d0e0` | 5 | 4 |
+| Double-precision comparison | `0x86d1ea` | 4 | 4 |
+| Byte test with trailing constant | `0x1478` | 2 | 5 |
+| 64-bit store with trailing constant | `0x8505` | 3 | 8 |
+
+The test and store come from two other functions in the same DLL. Four
+constructed vector instructions also exercise additional encoding forms.
+For all 32 instructions Intel’s encoder and fixup backend produced the
+same relocated bytes as the reconstruction at two placements. Every data
+target remained reachable at its original address and each trailing
+constant retained its value. The two placements isolate the instruction
+writer. Final linked bytes for the five complete retained modules remain
+open.
+[Original disassembler, resolver and encoder replay](../tools/audit_intel_retained_data_references.py) · [Instruction bytes, native fixup kinds and targets](../evidence/intel-1.0.10072.1125/retained-data-references.json) · [Reconstructed displacement handling](../reference/rip_relative.py)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -13066,7 +13099,9 @@ positions precede final alignment, branch shortening and address binding.
    functions. Checkpoint 604 carries those sets through cold splitting
    and both initial and proposed trial sections. Checkpoint 605 verifies
    HFSort and the writer’s physical order for all selected fragments.
-   Follow the resulting layouts through final emission and relocation.
+   Checkpoint 606 verifies discovery, symbol resolution and emitted
+   fixups for every retained RIP-relative data reference. Follow the
+   resulting complete layouts through final emission and relocation.
    Checkpoint 579 discovers the switch extent and its case table directly
    from a sampled PE using the original exception-index behavior.
    Checkpoint 561 joins local and original

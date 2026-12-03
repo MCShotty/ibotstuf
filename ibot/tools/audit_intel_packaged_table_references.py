@@ -94,16 +94,21 @@ class PackagedReferenceProbe(ReferenceTableProbe, JumpAnnotationProbe):
     def prepare_source(self, base, section, table, relocations, section_symbol):
         section_rva, payload, slots = section
         self.setup(payload, data_name=b"switch_data", section_prefix=0)
+        return self.prepare_reference(base, section_rva, len(payload), table.start, 8 * len(table.targets),
+                                      ROUTINES[table.owner], section_symbol, slots=slots if relocations else None)
+
+    def prepare_reference(self, base, section_rva, section_size, target_rva, target_size, owner_extent,
+                          section_symbol, *, slots=None):
         self.section_start = base + section_rva
-        self.put(SECTION + 0x48, "Q", self.section_start)
+        self.put(SECTION + 0x48, "2Q", self.section_start, section_size)
         put_address_tree(self, SECTION_TREE, ((self.section_start, SECTION),))
         self.put(SECTION + 0x70, "Q", RELOCATION_TREE)
-        put_address_tree(self, RELOCATION_TREE, ((off, 0) for off in slots) if relocations else ())
-        address = base + table.start
-        symbol_address, extent = (self.section_start, len(payload)) if section_symbol else (address, 8 * len(table.targets))
+        put_address_tree(self, RELOCATION_TREE, ((off, 0) for off in slots) if slots is not None else ())
+        address = base + target_rva
+        symbol_address, extent = (self.section_start, section_size) if section_symbol else (address, target_size)
         put_address_tree(self, DATA_TREE, ((symbol_address, DATA),))
         self.put(DATA + 0x30, "2Q", symbol_address, extent)
-        start, end = ROUTINES[table.owner]
+        start, end = owner_extent
         current = put_address_tree(self, FUNCTION_TREE, ((base + start, 0),), stride=0x500)[base + start]
         assert current == self.owner
         self.put(current + 0x60, "2Q", base + start, end - start)
@@ -114,12 +119,12 @@ class PackagedReferenceProbe(ReferenceTableProbe, JumpAnnotationProbe):
         self.put(CONTEXT + 0xB8, "Q", ASM)
         self.put(CONTEXT + 0xE8, "2Q", EXPRESSIONS, EXPRESSIONS + 0x800)
         self.initialize_flags()
-        if relocations:
+        if slots is not None:
             self.put(BC + 0x421, "B", 1)
         self.classifications = []
         return address - symbol_address
 
-    def process(self, row, record, is_lea):
+    def process(self, row, record, has_rip):
         opcode, operands = record
         inst = WALK_SP + 0x40
         self.put_instruction(inst, OPERANDS, opcode, 0, 0, operands)
@@ -131,11 +136,11 @@ class PackagedReferenceProbe(ReferenceTableProbe, JumpAnnotationProbe):
         for reg, value in ((x86.UC_X86_REG_RSP, WALK_SP), (x86.UC_X86_REG_RBP, WALK_FRAME),
                            (x86.UC_X86_REG_R12, BC), (x86.UC_X86_REG_R13, self.owner)):
             self.machine.reg_write(reg, value)
-        stop = LEA_RETURN if is_lea else NO_RIP
+        stop = LEA_RETURN if has_rip else NO_RIP
         self.machine.emu_start(CHECK_RIP, stop, count=2_000_000)
         assert self.machine.reg_read(x86.UC_X86_REG_RIP) == stop and self.machine.reg_read(x86.UC_X86_REG_RSP) == WALK_SP
         checked = Counter({HAS_RIP: 1})
-        if is_lea:
+        if has_rip:
             checked.update((EVALUATE, EVALUATED, RESOLVE, RESOLVED, REWRITE))
             assert self.get(WALK_FRAME + 0x70, "Q") == (0,)
         assert self.visits == checked

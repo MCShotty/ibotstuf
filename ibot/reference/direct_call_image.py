@@ -3,9 +3,10 @@
 from collections.abc import Callable, Mapping, Sequence
 from typing import NamedTuple
 
-from .decoded_call_promotion import REGISTER, RIP, SYMBOL, annotation_value
+from .decoded_call_promotion import SYMBOL, annotation_value
 from .decoded_module import DecodedFunction
 from .inline_module import TAIL_CALL_TAG, DirectTarget, direct_call_target
+from .rip_relative import rip_displacement_field, rip_displacement_operand
 from .x86_relaxation import layout_uses_short_branch, pc_relative_displacement, x86_nop_padding
 from .x86_shortening import IMMEDIATE, Instruction, prime_operand_count
 
@@ -20,9 +21,6 @@ class DirectCallImage(NamedTuple):
 class GuardedCallImage(NamedTuple):
     image: DirectCallImage
     original_relocations: tuple[tuple[int, ...], ...]
-
-
-_SCALAR_MEMORY_LOADS = frozenset(("MOV8rm", "MOV16rm", "MOV32rm", "MOV64rm", "MOVSSrm", "MOVSDrm"))
 
 
 class _Branch(NamedTuple):
@@ -50,7 +48,7 @@ def original_guard_operand(row: Instruction, address_tag: int | None) -> int | N
     if (row.opcode == "MOV64ri" and len(operands) == 2 and operands[1][0] == SYMBOL
             and address_tag is not None and annotation_value(row, address_tag) is not None):
         return 1
-    if (row.opcode == "LEA64r" and len(operands) == 6 and operands[1] == (REGISTER, RIP)
+    if (row.opcode == "LEA64r" and len(operands) == 6 and rip_displacement_operand(operands) == 4
             and operands[4][0] == SYMBOL):
         return 4
     return None
@@ -99,19 +97,17 @@ def _block_bodies(function, symbols, block_symbols, encode_fixed, source_rvas, a
                 continue
             referenced = [i for i, (kind, value) in enumerate(operands) if kind == SYMBOL and value in source_rvas]
             if referenced:
-                index = original_guard_operand(row, address_tag)
-                if (row.opcode in _SCALAR_MEMORY_LOADS and len(operands) == 6
-                        and operands[1:4] == ((REGISTER, RIP), (IMMEDIATE, 1), (REGISTER, 0))
-                        and operands[4][0] == SYMBOL):
-                    index = 4
+                index = rip_displacement_operand(operands)
+                relative = index is not None
+                if not relative:
+                    index = original_guard_operand(row, address_tag)
                 if referenced != [index]:
                     raise ValueError("Expected an original-address load or RIP-relative memory reference")
                 source = source_rvas[operands[index][1]]
                 zero = row._replace(operands=(*operands[:index], (IMMEDIATE, 0), *operands[index + 1:]))
                 data = encode_fixed(zero)
-                relative = index == 4
-                field = at + len(data) - (4 if relative else 8)
-                originals.append((int(relative), 0, 1, source, at, field, 4 if relative else 0))
+                field = rip_displacement_field(data) if relative else len(data) - 8
+                originals.append((int(relative), 0, 1, source, at, at + field, len(data) - field if relative else 0))
             else:
                 data = encode_fixed(row)
             prefix.extend(data)
