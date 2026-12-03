@@ -171,12 +171,10 @@ def source_rows(graph, branch_reference, data_reference):
         body = []
         for source in group:
             row = source.instruction
-            operands = list(row.operands)
+            operands = graph.bind_data(source, data_reference)
             target = source.direct_target()
             if target is not None:
                 operands[0] = (SYMBOL, branch_reference(target))
-            if source.address in graph.loads:
-                operands[4] = (SYMBOL, data_reference(graph.loads[source.address]))
             body.append(Row(row.opcode, source.address, tuple(operands), row.flags))
         rows.append(body)
     return rows
@@ -184,7 +182,7 @@ def source_rows(graph, branch_reference, data_reference):
 
 def compiled_rows(p, graph, blocks):
     symbols = {body[0].address: p.get(block + 0x70, "Q")[0] for body, block in zip(graph.blocks, blocks, strict=True)}
-    data = {rva: p.reserve(0x30) for rva in sorted(set(graph.loads.values()))}
+    data = {rva: p.reserve(0x30) for rva in sorted(set(graph.rip_references.values()))}
     return source_rows(graph, lambda target: p.symbolic_reference(symbols[target], 0),
                        lambda target: p.symbolic_reference(data[target], 0))
 

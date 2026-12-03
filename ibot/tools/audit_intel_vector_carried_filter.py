@@ -12,6 +12,7 @@ import pefile
 from unicorn import UC_HOOK_CODE
 from unicorn import x86_const as reg
 
+from ibot.reference.vector_callee_selection import MAY_LOAD, MAY_STORE
 from ibot.reference.vector_carried_values import check_carried_values, defined_in_loop
 from ibot.reference.vector_counter_uses import exit_comparisons
 from ibot.reference.vector_induction import InductionFunction, definition_leaves
@@ -29,7 +30,7 @@ from .audit_intel_vector_result_consumers import ConsumerProbe, model_pair, vari
 from .audit_intel_vectorizer_loop_filter import GATES, PHI_LEAVES, PHI_USES
 from .audit_intel_vectorizer_terminal_consumers import pointer_set
 from .audit_intel_x86_native_decode import NativeX86Decoder
-from .llvm19_mc import build_encoder
+from .llvm19_mc import build_encoder, instruction_flags
 
 
 CARRIED = next(pc for pc, name in GATES.items() if name == "carried_phis")
@@ -72,6 +73,31 @@ class CarriedComparison:
         return self.verify(set(), predicted, verdict & 255)
 
 
+def predict_selected_loop(hp, fp, h, f, graph, image, cs, registers, opcodes, flags):
+    functions = {m.rva: InductionFunction(m.settled, m.rows, memory_stores(pe, image, cs)) for m, pe in ((h, hp), (f, fp))}
+    bases, indices, branches = address_registers(f, fp, image, cs, registers)
+    hbases, hindices, _ = address_registers(h, hp, image, cs, registers)
+    rip = function_value(h.rva, Value("entry", -1, registers["RIP"]))
+
+    def accesses_memory(model, user):
+        value = user.source
+        return flags[model.rows[value.block][value.index].opcode] & (MAY_LOAD | MAY_STORE)
+
+    callee_accesses = {user for user in hbases if accesses_memory(h, user)}
+    assert len(callee_accesses) == len(hp.loads) == 16
+    assert all(hbases[user] == rip and user not in hindices for user in callee_accesses)
+    members = tuple(b for b, parents in enumerate(f.parents) if b in parents)
+    head, = members
+    base_ok = all(not defined_in_loop(v, f.rva, members) for user, base in bases.items()
+                  if user.source.block == head and accesses_memory(f, user) for v in definition_leaves(base, functions))
+    compares = exit_comparisons(f.rva, members, f.edges, functions[f.rva], branches, opcodes)
+    calls = {(b, i): row.direct_target() for b, group in enumerate(fp.blocks) for i, row in enumerate(group)
+             if row.instruction.opcode == "CALL64pcrel32"}
+    decision = filter_selected_loop(f.rva, members, functions, graph, invariant_bases=base_ok, opcode_ids=opcodes,
+                                    indices=indices, comparisons=compares, bodies=f.decoded, calls=calls)
+    return members, functions, compares, decision
+
+
 def audit(dll, directory, tool):
     data = dll.read_bytes()
     if digest(data) != REFERENCE_SHA256:
@@ -80,6 +106,7 @@ def audit(dll, directory, tool):
     opcodes = {name: i for i, name in enumerate(tables[1])}
     names = subprocess.check_output([tool, "--registers"], text=True).splitlines()
     registers = {name: tables[0][int(number)] for number, name in (line.split() for line in names)}
+    flags = instruction_flags(tool)
     decoder = NativeX86Decoder(vendor)
     cs = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
     cs.detail = True
@@ -103,23 +130,7 @@ def audit(dll, directory, tool):
         asm.write_text(code.replace(clear, clear + initial).replace(step, body + step))
         raw, image, rvas, sizes = link(work, source=asm, kernel_source=kernel, modes=("indexed_base",))
         hp, fp, h, f, graph = model_pair(tool, decoder, cs, tables, image, rvas, sizes)
-        functions = {m.rva: InductionFunction(m.settled, m.rows, memory_stores(pe, image, cs))
-                     for m, pe in ((h, hp), (f, fp))}
-        bases, indices, branches = address_registers(f, fp, image, cs, registers)
-        hbases, hindices, _ = address_registers(h, hp, image, cs, registers)
-        rip = function_value(h.rva, Value("entry", -1, registers["RIP"]))
-        assert len(hbases) == len(hp.loads) == 16 and set(hbases.values()) == {rip} and not hindices
-        members = tuple(b for b, parents in enumerate(f.parents) if b in parents)
-        head, = members
-        # Every callee address in these images is instruction-pointer relative.
-        # Test each caller memory base by following its actual reaching definitions.
-        base_ok = all(not defined_in_loop(v, f.rva, members) for user, base in bases.items()
-                      if user.source.block == head for v in definition_leaves(base, functions))
-        compares = exit_comparisons(f.rva, members, f.edges, functions[f.rva], branches, opcodes)
-        calls = {(b, i): row.direct_target() for b, group in enumerate(fp.blocks) for i, row in enumerate(group)
-                 if row.instruction.opcode == "CALL64pcrel32"}
-        decision = filter_selected_loop(f.rva, members, functions, graph, invariant_bases=base_ok, opcode_ids=opcodes,
-                                        indices=indices, comparisons=compares, bodies=f.decoded, calls=calls)
+        members, functions, compares, decision = predict_selected_loop(hp, fp, h, f, graph, image, cs, registers, opcodes, flags)
         survives, returns = decision.survives, list(decision.returns)
         counters, out, last = decision.counters, decision.outputs, decision.carried
         p = ConsumerProbe(vendor)

@@ -14527,8 +14527,41 @@ results in the register-use graph. Replaying checkpoint 652 confirmed
 that all 120 such definitions belong to their call's block and carry
 the native flags for a terminal, non-entry value. The ten-image
 comparison covers the full filter sequence with this RIP-relative
-helper. Callees using argument pointers exercise additional checks.
+helper. Checkpoint 658 tests how early the default driver rejects a
+callee that also loads through an argument pointer.
 [Selected-loop filters](../reference/vector_loop_filter.py) · [Loop-carried value check](../reference/vector_carried_values.py) · [Original driver comparison](../tools/audit_intel_vector_carried_filter.py) · [Per-image decisions and query order](../evidence/intel-1.0.10072.1125/vector-carried-filter.json)
+
+## Reconstruction 658 · Where Intel stops screening a numerical helper
+
+The compiled-image comparison in checkpoint 631 used the number of
+RIP-relative loads to predict whether a helper qualified. That shortcut
+gave the right answers for its six images and would admit other helpers
+that Intel rejects. The reconstructed screen now reads the decoded
+instructions, control-flow graph, opcode flags and resolved data
+references. The call, return, load and store flags from upstream LLVM
+19 matched the pinned DLL for all 19,817 opcodes.
+
+| Change to the helper | Original default driver |
+| --- | --- |
+| Read through a register before, between or after sixteen constant loads | Rejected at the pointer load. The scan had collected zero, eight or sixteen constants respectively. |
+| Store a byte, update a byte in memory or push a register after eight loads | Rejected at the writing instruction with eight constants collected. |
+| Compute an address with LEA using a register or the instruction pointer | Both helpers qualified and both callers reached lowering. |
+| Add an integer load of the first constant after fifteen float loads | Qualified with sixteen entries at fifteen distinct addresses. The caller reached lowering. |
+| Add the same integer load after sixteen float loads | Rejected with seventeen entries. |
+| Introduce an acyclic branch or a cycle | The three-block branching helper qualified. Its caller failed the later output check. The three-block cyclic helper was rejected before its memory scan. |
+| Call a second numerical helper | Rejected during the initial call scan. A seeded replay confirmed that this return preserved the previous list of constants. |
+
+Across seventeen linked Windows images, the reconstruction agreed on
+all 47 driver scans and seventeen separate scans initialized with a
+previous list. It matched all 1,864 instruction visits in the memory
+scan, every stopping instruction and the order and contents of each
+returned constant list. Eleven images stopped before any register lift.
+Six reached the loop filters. All 22 filter returns matched, with four
+callers reaching lowering. This distinguishes the default selection
+path from checkpoint 204's isolated check of callee addresses against
+caller snapshots. The original six-image and ten-image comparisons
+still reproduce their prior reports byte for byte.
+[Callee screening](../reference/vector_callee_selection.py) · [Compiled driver comparison](../tools/audit_intel_vector_callee_screen.py) · [Per-image results and constant lists](../evidence/intel-1.0.10072.1125/vector-callee-screen.json)
 
 ## Rebuild order
 
@@ -14716,6 +14749,8 @@ helper. Callees using argument pointers exercise additional checks.
    reproduces their publication for loops with two recognized counters.
    Checkpoint 657 predicts all four filter returns and the final selection
    on ten linked images, including the first rejected loop-carried value.
+   Checkpoint 658 computes callee eligibility from the decoded program
+   and connects it to selection and the later filters on seventeen images.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.

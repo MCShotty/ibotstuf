@@ -114,17 +114,26 @@ class CompiledFilter(VectorizerSignatureDriverProbe):
         return owner, blocks, head
 
     def prepare_with_profile(self, caller, helper, rvas, heads, visits, edges):
-        owner, blocks, symbol, leaf = self.prepare_caller_and_leaf(caller.successors, caller.predecessors, caller.blocks[0][0].address)
-        data = VectorizerCalleeProbe.put_data_symbols(self, {"offsets": rvas["offsets"]})
-        callee_rows = []
-        for source in helper.blocks[0]:
-            row = source.instruction
-            operands = list(row.operands)
-            if source.address in helper.loads:
-                offset = helper.loads[source.address] - rvas["offsets"]
-                operands[4] = (SYMBOL, self.symbolic_reference(data["offsets"], offset))
-            callee_rows.append(Row(row.opcode, source.address, tuple(operands), row.flags))
-        self.write_block_code(leaf, callee_rows, 0)
+        caller_cfg = caller.successors, caller.predecessors, caller.blocks[0][0].address
+        if len(helper.blocks) == 1:
+            owner, blocks, symbol, leaf = self.prepare_caller_and_leaf(*caller_cfg)
+            leaves = (leaf,)
+        else:
+            owner, blocks, symbol, leaves = self.prepare_function_pair(*caller_cfg, helper.successors, helper.predecessors)
+        symbols = VectorizerCalleeProbe.put_data_symbols(self, {"offsets": rvas["offsets"]} if "offsets" in rvas else {})
+        def data_reference(target):
+            return self.symbolic_reference(symbols["offsets"], target - rvas["offsets"])
+        labels = {body[0].address: self.get(block + 0x70, "Q")[0] for body, block in zip(helper.blocks, leaves, strict=True)}
+        for block, body in zip(leaves, helper.blocks, strict=True):
+            callee_rows = []
+            for source in body:
+                row = source.instruction
+                operands = helper.bind_data(source, data_reference)
+                target = source.direct_target()
+                if target in labels:
+                    operands[0] = (SYMBOL, self.symbolic_reference(labels[target], 0))
+                callee_rows.append(Row(row.opcode, source.address, tuple(operands), row.flags))
+            self.write_block_code(block, callee_rows, 0)
         labels = {body[0].address: self.get(block + 0x70, "Q")[0] for body, block in zip(caller.blocks, blocks, strict=True)}
         code = []
         for body in caller.blocks:

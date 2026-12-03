@@ -6,6 +6,11 @@ import shutil
 import subprocess
 
 
+def instruction_flags(tool):
+    lines = subprocess.check_output([tool, "--instruction-flags"], text=True).splitlines()
+    return {name: int(flags) for name, flags in (line.split() for line in lines)}
+
+
 def build_encoder(directory):
     include = os.environ.get("LLVM19_INCLUDE_DIR")
     if include is None:

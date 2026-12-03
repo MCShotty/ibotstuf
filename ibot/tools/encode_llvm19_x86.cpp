@@ -137,6 +137,11 @@ int main(int argc, char **argv) {
     llvm::MCTargetOptions options;
     std::unique_ptr<llvm::MCAsmInfo> assembly(target->createMCAsmInfo(*registers, triple, options));
     std::unique_ptr<llvm::MCInstrInfo> instructions(target->createMCInstrInfo());
+    if (argc == 2 && std::string(argv[1]) == "--instruction-flags") {
+        for (unsigned i = 0; i < instructions->getNumOpcodes(); ++i)
+            std::cout << instructions->getName(i).str() << ' ' << instructions->get(i).getFlags() << '\n';
+        return 0;
+    }
     if (argc == 2 && std::string(argv[1]) == "--lift-tables") {
         printLiftTables(*registers, *instructions);
         return 0;

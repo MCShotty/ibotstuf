@@ -15,8 +15,10 @@ import capstone
 import pefile
 
 from ibot.reference.llvm_x86_decode import decode_source
+from ibot.reference.rip_relative import rip_displacement_operand
+from ibot.reference.vector_callee_selection import screen_callee
 from ibot.reference.vectorization import CandidateInstruction, SIGNATURE_OPCODES, select_loop_candidates
-from .audit_intel_icp_index_vector import IMMEDIATE, REGISTER, SYMBOL
+from .audit_intel_icp_index_vector import IMMEDIATE, SYMBOL
 from .audit_intel_inline_clone_worker import Row
 from .audit_intel_pass_dispatch import REFERENCE_SHA256
 from .audit_intel_vectorizer_callee import Body
@@ -25,7 +27,7 @@ from .audit_intel_vectorizer_native_groups import VectorizerNativeGroupsProbe
 from .audit_intel_x86_native_decode import NativeX86Decoder
 from .audit_intel_x86_register_aliases import decode_aliases
 from .check_profiled_scalar_image import require_avx_host
-from .llvm19_mc import build_encoder
+from .llvm19_mc import build_encoder, instruction_flags
 
 
 SOURCE = Path(__file__).with_name("fixtures") / "vectorizer_kernels.c"
@@ -66,13 +68,25 @@ class Graph:
     predecessors: tuple
     loads: dict
     decoded_count: int
+    rip_references: dict
+
+    def bind_data(self, source, resolve):
+        operands = list(source.instruction.operands)
+        if source.address in self.rip_references:
+            field = rip_displacement_operand(source.instruction.operands)
+            operands[field] = (SYMBOL, resolve(self.rip_references[source.address]))
+        return operands
+
+    def screen_callee(self, flags, *, previous=()):
+        rows = tuple(tuple(source.instruction for source in group) for group in self.blocks)
+        return screen_callee(rows, self.successors, self.predecessors, flags, self.rip_references, previous=previous)
 
 
 def decode_graph(tool, intel, cs, image, rva, size):
     code = image.get_data(rva, size)
     intel.load(code)
     source = decode_source(tool, code, rva)
-    heads, terminators, loads = {rva}, {}, {}
+    heads, terminators, loads, references = {rva}, {}, {}, {}
     for row, ins in zip(source, cs.disasm(code, rva), strict=True):
         offset = row.address - rva
         status, native = intel.decode(offset, size - offset, rva)
@@ -92,8 +106,11 @@ def decode_graph(tool, intel, cs, image, rva, size):
                 heads.add(following)
         for operand in ins.operands:
             if operand.type == capstone.x86.X86_OP_MEM and operand.mem.base == capstone.x86.X86_REG_RIP:
-                loads[ins.address] = following + operand.mem.disp
-                assert row.instruction.opcode == "VMOVSSrm"
+                field = rip_displacement_operand(row.instruction.operands)
+                assert field is not None and row.instruction.operands[field] == (IMMEDIATE, operand.mem.disp)
+                references[ins.address] = following + operand.mem.disp
+                if ins.id != capstone.x86.X86_INS_LEA and operand.access & capstone.CS_AC_READ:
+                    loads[ins.address] = references[ins.address]
     grouped = {}
     for row in source:
         if row.address in heads:
@@ -113,7 +130,7 @@ def decode_graph(tool, intel, cs, image, rva, size):
     successors = tuple(tuple(indexes[s] for s in outgoing[start]) for start in order)
     predecessors = tuple(tuple(i for i, edges in enumerate(successors) for target in edges if target == j)
                          for j in range(len(order)))
-    return Graph(tuple(tuple(grouped[start]) for start in order), successors, predecessors, loads, len(source))
+    return Graph(tuple(tuple(grouped[start]) for start in order), successors, predecessors, loads, len(source), references)
 
 
 class CompiledCollector(VectorizerNativeGroupsProbe):
@@ -143,16 +160,12 @@ class CompiledCollector(VectorizerNativeGroupsProbe):
             code = []
             for source in rows:
                 row = source.instruction
-                operands = list(row.operands)
-                if source.address in self.helper.loads:
-                    target = self.helper.loads[source.address]
-                    assert operands[1] == (REGISTER, self.rip) and operands[4] == (IMMEDIATE, target - source.address - source.size)
-                    expression = self.symbolic_reference(symbols["offsets"], target - self.data_rvas["offsets"])
-                    operands[4] = (SYMBOL, expression)
+                operands = self.helper.bind_data(source, lambda target: self.symbolic_reference(
+                    symbols["offsets"], target - self.data_rvas["offsets"]))
                 code.append(Row(row.opcode, source.address, tuple(operands), row.flags))
             self.write_block_code(block, code, 0)
 
-    def check(self, caller, helper, rvas):
+    def check(self, caller, helper, rvas, flags):
         self.caller, self.helper = caller, helper
         self.data_rvas = {"offsets": rvas["offsets"]} if "offsets" in rvas else {}
         bodies, interpreted = [], []
@@ -172,14 +185,13 @@ class CompiledCollector(VectorizerNativeGroupsProbe):
             interpreted.append(tuple(candidates))
         callee = tuple(Body(tuple(row.instruction.opcode for row in block), targets)
                        for block, targets in zip(helper.blocks, helper.successors, strict=True))
-        assert len(callee) == 1 and callee[0].rows[-1] == "RET64"
         order = tuple(range(len(bodies)))
-        eligible = {1} if len(helper.loads) == 16 else set()
+        scan = helper.screen_callee(flags)
+        eligible = {1} if scan.admitted else set()
         predicted = select_loop_candidates(interpreted, caller.predecessors, order, eligible, eligible)
         actual = self.replay_integrated(bodies, caller.predecessors, order, 40_000, ((callee, ()), ((Body(("RET64",), ()),), ())), 0)
         assert actual == predicted and self.pending_groups is None
-        addresses = tuple(helper.loads.values())
-        assert all(verdict == bool(eligible) and values == addresses for verdict, values in self.verdicts)
+        assert all((verdict, values) == (scan.admitted, scan.constants) for verdict, values in self.verdicts)
         loops = []
         for i, block in enumerate(caller.blocks):
             if i not in caller.predecessors[i]:
@@ -260,7 +272,7 @@ def audit(dll, root, tool):
     names = decode_aliases(vendor)[0]
     register_file = subprocess.check_output([tool, "--registers"], text=True).splitlines()
     assert register_file == [f"{i} {name}" for i, name in enumerate(names) if i]
-    collector.rip = names.index("RIP")
+    flags = instruction_flags(tool)
     cs = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
     cs.detail = True
     variants = [(n, False, False) for n in (0, 15, 16, 17)] + [(16, True, False), (16, False, True)]
@@ -275,7 +287,7 @@ def audit(dll, root, tool):
             assert tuple(helper.loads.values()) == tuple(rvas["offsets"] + 4 * j for j in range(loads))
             table = struct.unpack("<17f", image.get_data(rvas["offsets"], sizes["offsets"]))
             assert table == tuple((-1) ** j / 32 for j in range(17))
-        calls = {name: collector.check(graphs[name], helper, rvas) for name in CALLERS}
+        calls = {name: collector.check(graphs[name], helper, rvas, flags) for name in CALLERS}
         assert not calls["saxpy"]["selected"] and not calls["three_calls"]["selected"]
         assert len(calls["signature_control"]["selected"]) == int(loads == 16 and not omit)
         checks = host(work, image, rvas, loads, omit)

@@ -23,9 +23,9 @@ MODES = ("advancing_base", "indexed_base")
 RETURNS = {0x347a4a: "memory_bases", 0x347ac1: "counter_uses", 0x347ad8: "loop_outputs", 0x347aef: "carried_phis"}
 
 
-def link(work, *, source=SOURCE, modes=MODES, kernel_source=KERNEL_SOURCE):
-    _, original, rvas, sizes = compile_image(work, 16, False, False, source=kernel_source)
-    table, helper = (original.get_data(rvas[name], sizes[name]) for name in ("offsets", "twice"))
+def link(work, *, source=SOURCE, modes=MODES, kernel_source=KERNEL_SOURCE, loads=16):
+    _, original, rvas, sizes = compile_image(work, loads, False, False, source=kernel_source)
+    original_data = {name: original.get_data(rvas[name], sizes[name]) for name in ("twice", "offsets") if name in rvas}
     subprocess.run(["gcc", "-c", source, "-o", "loops.o"], cwd=work, check=True)
     subprocess.run(["objcopy", "--globalize-symbol=twice", "kernels.o", "leaf.o"], cwd=work, check=True)
     subprocess.run(["ld", "-m", "i386pep", "--no-insert-timestamp", "--image-base=0x140000000", "--subsystem", "console",
@@ -40,7 +40,7 @@ def link(work, *, source=SOURCE, modes=MODES, kernel_source=KERNEL_SOURCE):
         if name in sizes:
             rvas[name] = int(address, 16) - image.OPTIONAL_HEADER.ImageBase
     assert rvas.keys() == sizes.keys() and set(modes) <= rvas.keys()
-    assert table == image.get_data(rvas["offsets"], sizes["offsets"]) and helper == image.get_data(rvas["twice"], sizes["twice"])
+    assert all(value == image.get_data(rvas[name], sizes[name]) for name, value in original_data.items())
     return raw, image, rvas, sizes
 
 

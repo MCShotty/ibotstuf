@@ -127,6 +127,10 @@ class VectorizerSignatureDriverProbe(VectorizerDriverLoweringProbe):
         return owner, blocks
 
     def prepare_caller_and_leaf(self, edges, incoming, entry_rva):
+        owner, blocks, symbol, (leaf,) = self.prepare_function_pair(edges, incoming, entry_rva, ((),), ((),))
+        return owner, blocks, symbol, leaf
+
+    def prepare_function_pair(self, edges, incoming, entry_rva, helper_edges, helper_incoming):
         function, blocks, _, self.context, _ = self.prepare_decoded_blocks(edges, incoming, ((),) * len(edges))
         registers, = self.get(self.context + 0x3F0, "Q")
         self.put(registers + 0x10, "I", self.register_ids["RIP"])
@@ -137,11 +141,11 @@ class VectorizerSignatureDriverProbe(VectorizerDriverLoweringProbe):
         for block in blocks:
             self.put(block + 0x68, "Q", owner)
 
-        self.helper, (helper_block,) = self.prepare_graph(((),), ((),), (0,), ())
+        self.helper, helper_blocks = self.prepare_graph(helper_edges, helper_incoming, range(len(helper_edges)), ())
         self.put(self.helper + 0xA0, "Q", self.context)
         self.put(self.helper + 0x410, "QII", *self.get(self.helper + 0x3E0, "QII"))
         _, symbol = write_profile_call_symbols(self, self.context, (owner, self.helper), (0, 1))
-        return owner, blocks, symbol, helper_block
+        return owner, blocks, symbol, helper_blocks
 
     def prepare_signature_graph(self, edges, incoming):
         owner, blocks, symbol, helper_block = self.prepare_caller_and_leaf(edges, incoming, 0x500)
