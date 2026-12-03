@@ -50,6 +50,7 @@ FILE_ALIGNMENT, SECTION_ALIGNMENT = 0x200, TABLE - BASES[0]
 
 def finish_driver(probe, converted, *, start=AFTER_REGION):
     vm, owner, blocks = probe.machine, probe.region_owner, probe.owned
+    earlier_retired = tuple(b for b in probe.vector(owner + 0x3F0) if b not in blocks)
     stats = probe.get(vm.reg_read(x86.UC_X86_REG_R14) + 0x20, "Q")[0] if start == FINISHED else probe.stats
     result_pointer, = probe.get(vm.reg_read(x86.UC_X86_REG_RSP) + 0x20, "Q")
     entered = []
@@ -73,7 +74,9 @@ def finish_driver(probe, converted, *, start=AFTER_REGION):
     selected, installed = converted["selected_for_rewrite"], converted["installed"]
     assert entered == ([0x36A137, 0x36A143, 0x36A152] if selected else [])
     survivors = [blocks.index(b) for b in probe.vector(owner + 0x3E0)]
-    retired = [blocks.index(b) for b in probe.vector(owner + 0x3F0)]
+    all_retired = tuple(probe.vector(owner + 0x3F0))
+    assert all_retired[:len(earlier_retired)] == earlier_retired
+    retired = [blocks.index(b) for b in all_retired[len(earlier_retired):]]
     expected_retired = sorted(set(probe.staged)) if installed else []
     assert retired == expected_retired and survivors == [i for i in range(len(blocks)) if i not in expected_retired]
     assert marked == (survivors if selected else [])

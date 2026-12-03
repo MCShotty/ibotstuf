@@ -12777,6 +12777,44 @@ the inliner. Default block placement and emission for these complete
 sets remain open.
 [Whole-region inliner replay](../tools/audit_intel_retained_module_inlining.py) · [Candidate tables, call sites, profiles and output graph hashes](../evidence/intel-1.0.10072.1125/retained-module-inlining.json)
 
+## Reconstruction 602 · Default block placement on the complete retained region
+
+Intel reordered blocks in 37 of the 38 function visits across the five
+profiles from checkpoint 601. The reconstruction matched every block in
+all 38 installed orders. The wrapper at RVA `0x86d460` illustrates the
+effect of the profile. At seven eighths it kept its original 14-block
+order. At each of the other four settings it moved eight blocks.
+
+| Solver input in eighths | Functions reordered / retained | Blocks moved to a different position | Weighted adjacent edges before | Weighted adjacent edges after |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 | 7 / 7 | 305 | 938 | 3,228 |
+| 1 | 9 / 9 | 319 | 2,105 | 6,242 |
+| 4 | 9 / 9 | 318 | 2,346 | 6,556 |
+| 7 | 8 / 9 | 311 | 2,501 | 6,409 |
+| 8 | 4 / 4 | 162 | 220 | 660 |
+
+The last two columns sum the measured traversals on edges whose
+destination immediately follows their source in physical order.
+Across these inputs the total rose from 8,110 to 23,095, with 1,415 of
+1,549 block positions changed. Intel used PreciseTSP for all 11 visits
+with at most ten blocks and ExtTSP for the other 27. The largest
+function, at RVA `0x86c0e0`, moved 134 to 137 of its 138 blocks.
+
+The replay starts with the measured transfers and intervals, decodes
+the retained functions from the original PE, and repeats cleanup and
+inlining. Before placement, Intel’s misprediction worker visited all
+1,549 blocks, including 868 ending in conditional branches. The supplied
+profiles had zero mispredictions and function maximum block counts of
+24 to 704. The worker selected zero regions and left all block graphs
+intact. For each ExtTSP invocation the replay also checked the block
+sizes, execution counts, edge weights and selected layout against the
+portable implementation. On the 138-block function, the replay checked
+both operands and the result of all 49 calls to Intel’s chain comparator.
+It places the chain beginning with the entry block first, then sorts by
+descending execution count per byte. The identifier broke 19 ties between
+chains with equal priority and density.
+[Original pass replay](../tools/audit_intel_retained_block_placement.py) · [All 38 original orders and edge counts](../evidence/intel-1.0.10072.1125/retained-block-placement.json) · [Reconstructed block placement](../reference/decoded_block_layout.py)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the

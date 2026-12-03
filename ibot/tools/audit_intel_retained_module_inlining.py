@@ -83,7 +83,7 @@ def counts_for_source(rva, source, blocks, weights):
     return visits, edges, extra
 
 
-def inline_module(probe, source, module, edge_order, stack_control):
+def inline_module(probe, source, module, edge_order, stack_control, *, after_inline=None):
     rvas = tuple(module)
     base = probe.image.OPTIONAL_HEADER.ImageBase
     visits, arcs, gaps = {}, {}, {}
@@ -146,10 +146,22 @@ def inline_module(probe, source, module, edge_order, stack_control):
     charge = visits[BEGIN][0] if stack_control else 0
     assert ranked == ([(CALLER_SITE, charge, 177)] if stack_control else [])
     assert probe.stats == (charge, 0, int(stack_control), int(stack_control), 177 * int(stack_control))
+    if after_inline is not None:
+        after_inline(probe, public, graphs, modeled, describe)
     return dict(rvas=rvas, external_functions=len(outside), internal_call_sites=local_calls,
                 extra_trap_offsets={a: offsets for a, offsets in gaps.items() if offsets}, cleanup=cleanup,
                 before=probe.before, after=probe.after, function_order=modeled.order, heap_pops=len(probe.pops),
                 clones=ranked, graph_sha256=[graph_digest(graphs[a]) for a in rvas])
+
+
+def read_region(image, profiles, encoder, opcodes):
+    lengths = {a: n for _, module in profiles for a, (n, _, _) in module.items()}
+    source, metadata, edge_order = {}, {}, {}
+    for a, length in sorted(lengths.items()):
+        edge_order[a] = []
+        source[a], metadata[a] = read_source(image, a, a + length, (), encoder, opcodes, external_entries={CHILD},
+                                             edge_order=edge_order[a])
+    return lengths, source, metadata, edge_order
 
 
 def compare(data, encoder):
@@ -158,13 +170,8 @@ def compare(data, encoder):
     prior = json.loads((EVIDENCE / 'wrapper-profile.json').read_bytes())
     assert prior['sha256'] == REFERENCE_SHA256
     profiles = retained_profiles(image, prior)
-    lengths = {a: n for _, module in profiles for a, (n, _, _) in module.items()}
     probe = ModuleInliner(image)
-    source, metadata, edge_order = {}, {}, {}
-    for a, length in sorted(lengths.items()):
-        edge_order[a] = []
-        source[a], metadata[a] = read_source(image, a, a + length, (), encoder, probe.opcodes, external_entries={CHILD},
-                                             edge_order=edge_order[a])
+    lengths, source, metadata, edge_order = read_region(image, profiles, encoder, probe.opcodes)
     changed = bytearray(data)
     for a in STACK_READS:
         offset = image.get_offset_from_rva(a)
