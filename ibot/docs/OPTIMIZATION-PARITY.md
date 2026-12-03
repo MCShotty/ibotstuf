@@ -15279,6 +15279,33 @@ sections include both independent drivers.
 
 [Measured images and directory comparison](../tools/audit_intel_profiled_call_image.py) · [Intel unwind object intake](../tools/audit_intel_retained_unwind_intake.py) · [Image fingerprints, call paths and results](../evidence/intel-1.0.10072.1125/profiled-call-image.json)
 
+## Reconstruction 682 · Following translated calls back to their callers under Wine
+
+Wine 10 loaded the six numerical Windows images from checkpoint 681.
+Each file matched its recorded SHA-256. Its five source functions and
+one or two translated functions ran directly on the host CPU through
+the Win64 calling convention. All 40 entries returned the expected
+value on seven inputs, including unsigned wraparound.
+
+For the stack check, x86-64 emulation supplied the instruction pointer,
+stack contents and return slots at each step of the recorded calls.
+A Win64 test program placed those states on private stacks and called
+the loaded `ntdll.dll` functions `RtlLookupFunctionEntry` and
+`RtlVirtualUnwind`. Wine recovered the expected caller address, stack
+pointer and eight nonvolatile integer registers on all 594 frame
+transitions. The 348 starting states covered every instruction in
+each image's function table. Sixty starting states had three frames.
+The lookup also found the expected row or gap at all 152 range boundaries.
+
+Ten observations started inside an original leaf that had to return to
+a translated caller. Eight started inside a translated leaf with a
+translated caller, spanning both physical function orders. The inlined
+arithmetic returned without adding a leaf frame. These results cover
+plain unwind records in Wine on Linux. Exception delivery on Microsoft
+Windows remains open.
+
+[Image reconstruction and observed stacks](../tools/audit_intel_profiled_call_unwind.py) · [Win64 lookup, unwind and execution](../tools/fixtures/check_profiled_call_unwind.c) · [Results by profile and file hash](../evidence/intel-1.0.10072.1125/profiled-call-unwind.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -15356,6 +15383,8 @@ sections include both independent drivers.
    merge threshold, Intel's relocation worker and hardware execution.
    Checkpoint 681 verifies the resulting static sections, unwind records
    and execution from the saved numerical PE files.
+   Checkpoint 682 follows source and translated returns through the live
+   Wine loader and unwinder in both physical function orders.
 2. **Trace automatic vectorizer admission.** Checkpoints 497–498 trace
    the generated counter from module construction to the nested count
    decision. Checkpoint 506 follows both nested outcomes through final
