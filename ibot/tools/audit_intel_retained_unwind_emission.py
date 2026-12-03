@@ -39,6 +39,40 @@ def fragment_bounds(order, blocks, size):
     return {r: (spans[r, 0], spans.get((r, 1))) for r in order}
 
 
+def writer_span(p, start, end):
+    p.vm.reg_write(x86.UC_X86_REG_RBP, p.frame)
+    p.vm.reg_write(x86.UC_X86_REG_RSP, STACK + 0x10000)
+    p.vm.emu_start(p.base + start, p.base + end, count=1_000_000)
+    assert p.vm.reg_read(x86.UC_X86_REG_RIP) == p.base + end
+
+
+def register_writers(p, placement, *, static=True):
+    bc, context, output, container = (p.reserve(s) for s in (0x400, 0x410, 0x380, 0x1a8))
+    p.put(container + 0x198, 'Q', p.tracker)
+    for offset, value in ((0x288, container), (0x220, bc), (0x2a8, p.loaded + placement),
+                          (0x90, p.loaded), (0x20, output)):
+        p.put(context + offset, 'Q', value)
+    for offset in (0x70, 0x1d0, 0x3e0):
+        p.put(p.frame + offset, 'Q', context)
+    opts, = p.get(p.base + OPTIONS_GLOBAL, 'Q')
+    enabled, mode = p.reserve(0x38), p.reserve(0x38)
+    p.put(opts + 0x358, '2Q', enabled, mode)
+    p.put(enabled + 0x30, 'I', 1)
+    p.put(mode + 0x30, 'B', static)
+    head, buckets = p.reserve(0x30), p.reserve(128)
+    p.put(head, '2Q', head, head)
+    p.put(buckets, '16Q', *([head] * 16))
+    p.put(context + 0x390, 'f4x7Q', 1., head, 0, buckets, buckets + 128, buckets + 128, 7, 8)
+    writer_span(p, registry.REGISTER, registry.DONE)
+    writers, node = {}, p.get(head, 'Q')[0]
+    while node != head:
+        kind, = p.get(node + 0x10, 'I')
+        writers[kind], = p.get(node + 0x18, 'Q')
+        node, = p.get(node, 'Q')
+    assert set(writers) == set(range(8))
+    return bc, context, output, writers
+
+
 class Writer:
     def __init__(self, probe, order, bounds, placement, code):
         self.p, self.vm = probe, probe.vm
@@ -51,29 +85,7 @@ class Writer:
         self.payload = arena + 0x4000
         self.capacity = len(code) + 0x1000
         assert self.payload + self.capacity <= arena + 0x10000
-        bc, context, self.writer, container = (p.reserve(s) for s in (0x400, 0x410, 0x380, 0x1a8))
-        p.put(container + 0x198, 'Q', p.tracker)
-        for offset, value in ((0x288, container), (0x220, bc), (0x2a8, loaded + placement),
-                              (0x90, loaded), (0x20, self.writer)):
-            p.put(context + offset, 'Q', value)
-        for offset in (0x70, 0x1d0, 0x3e0):
-            p.put(p.frame + offset, 'Q', context)
-        opts, = p.get(p.base + OPTIONS_GLOBAL, 'Q')
-        enabled, static = p.reserve(0x38), p.reserve(0x38)
-        p.put(opts + 0x358, '2Q', enabled, static)
-        p.put(enabled + 0x30, 'I', 1)
-        p.put(static + 0x30, 'B', 1)
-        head, buckets = p.reserve(0x30), p.reserve(128)
-        p.put(head, '2Q', head, head)
-        p.put(buckets, '16Q', *([head] * 16))
-        p.put(context + 0x390, 'f4x7Q', 1., head, 0, buckets, buckets + 128, buckets + 128, 7, 8)
-        self.span(registry.REGISTER, registry.DONE)
-        writers, node = {}, p.get(head, 'Q')[0]
-        while node != head:
-            kind, = p.get(node + 0x10, 'I')
-            writers[kind], = p.get(node + 0x18, 'Q')
-            node, = p.get(node, 'Q')
-        assert set(writers) == set(range(8))
+        bc, context, self.writer, writers = register_writers(p, placement)
 
         # Intel's writer consumes one layout row per function and indexes it from the primary block.
         functions = put_address_tree(p, arena, [(loaded + r, 0) for r in order], stride=0x480)
@@ -128,12 +140,6 @@ class Writer:
             node, = p.get(node if p.loaded + rva < address else node + 0x10, 'Q')
         raise KeyError(rva)
 
-    def span(self, start, end):
-        self.vm.reg_write(x86.UC_X86_REG_RBP, self.p.frame)
-        self.vm.reg_write(x86.UC_X86_REG_RSP, STACK + 0x10000)
-        self.vm.emu_start(self.p.base + start, self.p.base + end, count=1_000_000)
-        assert self.vm.reg_read(x86.UC_X86_REG_RIP) == self.p.base + end
-
     def prepare_gs(self, writer, owner, pair):
         p = self.p
         sp = STACK + 0x10008
@@ -182,7 +188,7 @@ class Writer:
         p.put(self.writer + 0x20, '3Q', self.payload, self.payload + len(self.code), self.payload + self.capacity)
         p.put(self.writer + 0x38, '3Q', self.refs, self.refs, self.refs + 0x300)
         self.called, self.diagnostics = [], []
-        self.span(START, DONE)
+        writer_span(p, START, DONE)
         assert self.called == [r for r in self.order if r in p.objects]
         assert self.diagnostics == [r for r in self.called if r in targets and targets[r] < self.placement]
         begin, end = p.get(self.writer + 0x20, '2Q')

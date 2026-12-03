@@ -13134,6 +13134,39 @@ tables. Windows exception delivery and the other secondary save ranges
 remain open.
 [Machine-state capture and Wine replay](../tools/audit_intel_retained_stack_unwind.py) · [Captured frames](../evidence/intel-1.0.10072.1125/retained-stack-unwind.json) · [Lookup, unwind and control results](../evidence/intel-1.0.10072.1125/wine-retained-stack-unwind.json)
 
+## Reconstruction 613 · How the writer prepares a GS handler on first use
+
+Four retained solver profiles include the function at RVA `0x86d560`.
+Its GS handler, RVA `0x44fb68`, is outside each profile’s retained
+function set. With exception handling enabled and the handler cache
+empty, Intel’s post-pass writer bound its unwind record to a new local
+label, `ET`.
+The generated block contains one `JMP64m` instruction that reads a
+pointer relative to RIP. Its operand refers to a second label, `ETDATA`.
+Intel also appended a kind-3 record to the same function. The original
+data-lowering pass turned that live record into an eight-byte data block
+labeled `ETDATA`. Its operand refers to `EHSymbol`, whose value Intel
+set to the source image base plus `0x44fb68`.
+
+The original writer called the preparation method from RVA `0x1512ce`.
+It added the jump to both of its output lists and recorded its ordinal.
+Lowering added the data block to both lists after the jump. A second
+walk recovered the same `ET` from the cache after the test cleared the
+consumer’s binding. It added no blocks or data records. In a separate
+control, registering the original handler as a compiler function before
+the first lookup suppressed creation of both auxiliary blocks.
+
+The comparison covered five retained sets, two source bases and both
+values of the static-translation setting. The 16 runs containing the GS
+function produced this pair. The other four runs made no preparation
+call. Disabling exception handling skipped the function walk in all
+20 runs. The harness supplied temporary label storage, heap services
+and zero or three preceding block slots. On first use, the symbol
+consumed by checkpoint 611’s unwind writer is the local jump label.
+Its final RVA in the full solver image still depends on physical
+placement of the two blocks.
+[Original preparation and lowering](../tools/audit_intel_retained_handler_preparation.py) · [Per-profile calls, symbols and output ordinals](../evidence/intel-1.0.10072.1125/retained-handler-preparation.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -13300,7 +13333,9 @@ remain open.
    Checkpoint 611 reproduces the metadata appended to the measured hot
    and cold ranges. Checkpoint 612 verifies a deferred RDI save against
    the actual caller on the source and all five linked layouts.
-   Trace preparation and placement of the GS handler symbol for this set.
+   Checkpoint 613 follows first use of the GS handler through the
+   original jump and pointer-data construction. Locate both auxiliary
+   blocks in the full output and verify the emitted handler RVA there.
    Checkpoint 579 discovers the switch extent and its case table directly
    from a sampled PE using the original exception-index behavior.
    Checkpoint 561 joins local and original
