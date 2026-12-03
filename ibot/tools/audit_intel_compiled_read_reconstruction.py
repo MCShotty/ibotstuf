@@ -107,7 +107,7 @@ def place(function, entry, helper_rva, encoder):
 
 
 def programs(vendor, directory, tool, base, bound, registers, *, kernel_source=KERNEL_SOURCE, helper_loads=16,
-             admission=None, source_text=None, packed_probe=None):
+             admission=None, source_text=None, packed_probe=None, observed_vector=0):
     source = SOURCE
     if source_text is not None:
         source = directory / "read_loops.S"
@@ -202,7 +202,7 @@ def programs(vendor, directory, tool, base, bound, registers, *, kernel_source=K
                                source_sha256_without_call_displacements=digest(without_call_displacements(code, rvas[mode], cs)))
     return dict(source_pe_sha256=digest(binary), read_base=base, bound=bound,
                 allocation=allocation, cases=cases,
-                **check_hardware(directory, memory, entries, arithmetic_loads=helper_loads))
+                **check_hardware(directory, memory, entries, arithmetic_loads=helper_loads, observed_vector=observed_vector))
 
 
 def audit(dll, work, tool):

@@ -4,10 +4,18 @@ from pathlib import Path
 import struct
 import unittest
 
-from ibot.reference.vector_registers import X86VectorRegisterAllocator
+from ibot.reference.vector_registers import X86VectorRegisterAllocator, register_alias_for_bits
 
 
 class VectorRegisterAllocatorTest(unittest.TestCase):
+    def test_width_selects_the_lowest_matching_overlap_and_keeps_unmatched_registers(self):
+        aliases = {3: {1, 2, 3}, 2: {2, 3}}
+        widths = (0, 1, 1, 8)
+        self.assertEqual(register_alias_for_bits(3, 15, aliases, widths), 1)
+        self.assertEqual(register_alias_for_bits(2, 8, aliases, widths), 2)
+        self.assertEqual(register_alias_for_bits(3, 32, aliases, widths), 3)
+        self.assertEqual(register_alias_for_bits(0x10190, 32, aliases, widths), 400)
+
     def test_type_kind_tags_share_a_module_sequence(self):
         allocator = X86VectorRegisterAllocator()
         self.assertEqual([allocator.allocate(kind) for kind in (13, 2, 2, 13)], [400, 405, 409, 412])

@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter
+from functools import partial
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -10,6 +11,7 @@ from unicorn import UC_HOOK_CODE
 from unicorn.x86_const import UC_X86_REG_RSP
 
 from ibot.reference.vector_lift_values import resolved_call
+from ibot.reference.vector_registers import register_alias_for_bits
 from ibot.reference.vector_read_allocation import ReadCallee, ReadRegisterTarget, allocate_float_read
 from .audit_intel_mispredict_spill_exclusions import register_classes
 from .audit_intel_vector_call_snapshots import predict_function
@@ -19,20 +21,16 @@ from .audit_intel_vector_virtual_read import VirtualReadProbe, audit as run_call
 from .audit_intel_vectorizer_callee_registers import GPR_ROOTS, VECTOR_ROOTS
 from .audit_intel_vectorizer_lowering_rounding import CLASSES
 from .audit_intel_vectorizer_lowering_scaffold import LOWER
-from .audit_intel_x86_register_aliases import decode_aliases
-from .llvm19_mc import build_encoder
+from .llvm19_mc import build_encoder, register_aliases
 
 
-def target_registers(vendor, tables):
+def target_registers(vendor, tables, catalog):
     roots, descriptors = tables
-    _, aliases, _ = decode_aliases(vendor)
+    widths, aliases = catalog
     classes = tuple(register_classes(vendor))
-    widths = {r: width & 255 for _, _, _, width, members in classes for r in members}
     raw_classes = class_tables(vendor)
     candidates = tuple(tuple(roots[r] for r in group) for group in raw_classes)
-    low32 = {}
-    for root in set(candidates[0]):
-        low32[root], = (r for r in aliases[root] if widths.get(r) == 4 and roots[r] == root)
+    low32 = {r: register_alias_for_bits(r, 32, aliases, widths) for r in candidates[0]}
     return ReadRegisterTarget(roots=roots, descriptors=descriptors, candidates=candidates,
                               integer_aliases=frozenset().union(*(aliases[r] for r in raw_classes[0])),
                               discovery_integers=frozenset(r for addr, _, _, _, members in classes if addr in CLASSES for r in members),
@@ -42,11 +40,11 @@ def target_registers(vendor, tables):
 
 
 class SourceAllocatedProbe(VirtualReadProbe):
-    def __init__(self, vendor, plan, helper, caller, rvas, mode, *, tables):
+    def __init__(self, vendor, plan, helper, caller, rvas, mode, *, tables, catalog):
         hm = predict_function(helper, rvas["twice"], tables, {})
         effect = resolved_call(hm.rva, hm.outputs, hm.first[0].entry)
         cm = predict_function(caller, rvas[mode], tables, {hm.rva: effect})
-        self.prediction = allocate_float_read(plan, target_registers(vendor, tables), cm.rva, cm.settled, dict(enumerate(cm.parents)),
+        self.prediction = allocate_float_read(plan, target_registers(vendor, tables, catalog), cm.rva, cm.settled, dict(enumerate(cm.parents)),
                                               cm.calls, {hm.rva: ReadCallee(hm.settled, hm.outputs, hm.decoded)})
         super().__init__(vendor, plan, helper, caller, rvas, mode, tables=tables)
 
@@ -106,7 +104,8 @@ class SourceAllocatedProbe(VirtualReadProbe):
 
 def audit(dll, directory, tool):
     pressured = tuple((f"pressure_{n}", "rsi", "r10", n, "") for n in (13, 14, 15))
-    report = run_callers(dll, directory, tool, probe_class=SourceAllocatedProbe, extra_variants=pressured)
+    probe = partial(SourceAllocatedProbe, catalog=register_aliases(tool))
+    report = run_callers(dll, directory, tool, probe_class=probe, extra_variants=pressured)
     counts = Counter()
     for case in report["cases"].values():
         a = case["allocation"]

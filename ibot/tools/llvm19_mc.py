@@ -11,6 +11,17 @@ def instruction_flags(tool):
     return {name: int(flags) for name, flags in (line.split() for line in lines)}
 
 
+def register_aliases(tool):
+    widths, aliases = [0], [frozenset((0,))]
+    for line in subprocess.check_output([tool, "--register-aliases"], text=True).splitlines():
+        register, width, *members = map(int, line.split())
+        if register != len(widths) or register not in members:
+            raise ValueError("Invalid LLVM register alias record")
+        widths.append(width)
+        aliases.append(frozenset(members))
+    return tuple(widths), tuple(aliases)
+
+
 def build_encoder(directory):
     include = os.environ.get("LLVM19_INCLUDE_DIR")
     if include is None:

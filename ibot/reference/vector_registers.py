@@ -2,6 +2,17 @@
 
 from dataclasses import dataclass
 
+from .vector_register_interference import VIRTUAL_BASE
+
+
+def register_alias_for_bits(register, bits, aliases, widths):
+    """Select the first numbered overlapping register of the requested byte width."""
+    register &= 0xFFFF
+    if register >= VIRTUAL_BASE:
+        return register
+    width = (bits & 0xFFFF_FFFF_FFFF_FFFF) >> 3
+    return min((r for r in aliases[register] if widths[r] == width), default=register)
+
 
 def register_broadcast(element_bits: int, target_bits: int, destination: int, source: int):
     """Return the register-to-register broadcast selected by the x86 vectorizer."""
@@ -26,7 +37,7 @@ class X86VectorRegisterAllocator:
 
     def allocate(self, type_kind: int) -> int:
         """Return the 16-bit operand ID for an eight-bit compiler type kind."""
-        register = 400 + 4 * self.next_ordinal
+        register = VIRTUAL_BASE + 4 * self.next_ordinal
         self.next_ordinal = (self.next_ordinal + 1) & 0xFFFFFFFFFFFFFFFF
         if type_kind != 0x0D:
             register |= 1

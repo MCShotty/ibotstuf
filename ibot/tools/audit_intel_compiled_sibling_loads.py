@@ -140,7 +140,8 @@ def without_call_displacements(code, start, decoder):
     return normalized
 
 
-def check_hardware(work, memory, cases, *, packed_count_check=None, arithmetic_loads=16):
+def check_hardware(work, memory, cases, *, packed_count_check=None, arithmetic_loads=16, observed_vector=0):
+    assert 0 <= observed_vector < 16
     assembly = [".text", ".p2align 12", ".Lmapped:", '.incbin "numeric-image.bin"']
     (work / "numeric-image.bin").write_bytes(memory)
     fmaf = ctypes.CDLL("libm.so.6").fmaf
@@ -148,8 +149,8 @@ def check_hardware(work, memory, cases, *, packed_count_check=None, arithmetic_l
     for name, (entry, _) in cases.items():
         assembly.extend((".p2align 4", f".globl {name}", f".type {name},@function", f"{name}:",
                          "push %r12", "sub $32, %rsp", "mov %r8, %r12", "mov %rcx, %r9", "mov %rdx, %r8",
-                         "mov %rsi, %rdx", "mov %rdi, %rcx", "vpxor %xmm0, %xmm0, %xmm0", f"call .Lmapped+{entry}",
-                         "vmovdqu %ymm0, (%r12)", "vzeroupper", "add $32, %rsp", "pop %r12", "ret", f".size {name}, .-{name}"))
+                         "mov %rsi, %rdx", "mov %rdi, %rcx", f"vpxor %xmm{observed_vector}, %xmm{observed_vector}, %xmm{observed_vector}", f"call .Lmapped+{entry}",
+                         f"vmovdqu %ymm{observed_vector}, (%r12)", "vzeroupper", "add $32, %rsp", "pop %r12", "ret", f".size {name}, .-{name}"))
     assembly.append('.section .note.GNU-stack,"",@progbits')
     (work / "abi.S").write_text("\n".join(assembly) + "\n")
     subprocess.run(["gcc", "-shared", "-fPIC", "abi.S", "-o", "numeric.so"], cwd=work, check=True)

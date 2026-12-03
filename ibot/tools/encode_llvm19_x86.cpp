@@ -21,6 +21,7 @@
 #include <iomanip>
 #include <iostream>
 #include <memory>
+#include <set>
 #include <string>
 #include <unordered_map>
 #include <vector>
@@ -29,13 +30,31 @@ extern "C" void LLVMInitializeX86TargetInfo();
 extern "C" void LLVMInitializeX86TargetMC();
 extern "C" void LLVMInitializeX86Disassembler();
 
-static void printLiftTables(const llvm::MCRegisterInfo &registers, const llvm::MCInstrInfo &instructions) {
+static std::vector<uint8_t> registerWidths(const llvm::MCRegisterInfo &registers) {
     std::vector<uint8_t> widths(registers.getNumRegs());
     for (unsigned i = 0; i < registers.getNumRegClasses(); ++i) {
         const auto &group = registers.getRegClass(i);
         for (auto member : group)
             widths[member] = group.getSizeInBits() / 8;
     }
+    return widths;
+}
+
+static void printRegisterAliases(const llvm::MCRegisterInfo &registers) {
+    const auto widths = registerWidths(registers);
+    for (unsigned reg = 1; reg < registers.getNumRegs(); ++reg) {
+        std::set<unsigned> members;
+        for (llvm::MCRegAliasIterator aliases(reg, &registers, true); aliases.isValid(); ++aliases)
+            members.insert(*aliases);
+        std::cout << reg << ' ' << static_cast<unsigned>(widths[reg]);
+        for (unsigned member : members)
+            std::cout << ' ' << member;
+        std::cout << '\n';
+    }
+}
+
+static void printLiftTables(const llvm::MCRegisterInfo &registers, const llvm::MCInstrInfo &instructions) {
+    const auto widths = registerWidths(registers);
     for (unsigned reg = 1; reg < registers.getNumRegs(); ++reg) {
         unsigned root = reg;
         for (llvm::MCRegAliasIterator aliases(reg, &registers, true); aliases.isValid(); ++aliases) {
@@ -132,6 +151,10 @@ int main(int argc, char **argv) {
     if (argc == 2 && std::string(argv[1]) == "--registers") {
         for (unsigned i = 1; i < registers->getNumRegs(); ++i)
             std::cout << i << ' ' << registers->getName(i) << '\n';
+        return 0;
+    }
+    if (argc == 2 && std::string(argv[1]) == "--register-aliases") {
+        printRegisterAliases(*registers);
         return 0;
     }
     llvm::MCTargetOptions options;

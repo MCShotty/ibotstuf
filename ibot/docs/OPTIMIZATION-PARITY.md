@@ -14697,6 +14697,33 @@ from the stored group. The comparison also checked the physical
 assignment sets for both classes and the extent after every case.
 [Register and spill selection](../reference/vector_register_coloring.py) · [Original allocator comparison](../tools/audit_intel_vector_register_spills.py) · [Class order, searches and spill records](../evidence/intel-1.0.10072.1125/vector-register-spills.json)
 
+## Reconstruction 663 · Choosing a physical register alias by width
+
+The x86 builder scans the input register's overlapping aliases in
+ascending register-number order. It selects the first alias whose byte
+width equals the requested bit width divided by eight, rounded down.
+When the scan exhausts the aliases, the builder returns its input
+register. Virtual IDs pass through. This distinguishes two possible
+byte choices for RAX. A request for eight bits from RAX selects AH.
+The same request from AL selects AL. Starting from XMM3, requests
+for 256 and 512 bits select YMM3 and ZMM3.
+
+The upstream LLVM 19 register catalogue matched the original alias sets
+and stored widths for all 387 numbered physical registers and the zero
+entry. Across 37 requested widths and six additional register-ID
+controls, all 14,578 calls matched the original selector. There were
+507 cases with more than one matching alias. The read-loop allocator
+now takes its physical aliases and widths from LLVM.
+
+Three linked Windows images exercised scalar destinations XMM0, XMM3
+and XMM5. For each, one caller consumed the last float after the loop
+and a second caller allowed the packed read. The comparison observed
+185 calls to the original width selector while compiling the three
+widened callers. All 2,830 emitted bytes matched across twelve
+placements. All 4,752 hardware executions passed, including 168
+observations of eight source floats in the selected YMM register.
+[Width selector](../reference/vector_registers.py) · [LLVM catalogue, original compiler and hardware comparison](../tools/audit_intel_vector_register_width.py) · [Alias and caller results](../evidence/intel-1.0.10072.1125/vector-register-width.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -14897,6 +14924,9 @@ assignment sets for both classes and the extent after every case.
    Checkpoint 662 verifies both physical register classes at exhaustion
    and distinguishes the neighbor search result from the group field
    Intel stores for a spill.
+   Checkpoint 663 verifies width-dependent alias selection across the
+   physical register catalogue and executes widened reads using three
+   different SIMD destinations.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.
