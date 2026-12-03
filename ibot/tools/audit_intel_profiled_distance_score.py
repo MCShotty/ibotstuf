@@ -81,7 +81,7 @@ class ScoreTrace:
             self.pending = None
 
 
-def solver_workloads(image, solver):
+def solver_inputs(image):
     previous = json.loads((EVIDENCE / 'packaged-profiled-scopes.json').read_bytes())
     source = previous['source']
     raw = image.get_data(source['begin_rva'], source['end_rva'] - source['begin_rva'])
@@ -93,9 +93,14 @@ def solver_workloads(image, solver):
         jumps = tuple((i, heads.index(dst), count) for i, edges in enumerate(source['successors'])
                       for dst, count in zip(edges, case['edge_counts'][i], strict=True))
         inputs = ExtTSPInputs(tuple(source['block_sizes']), tuple(case['block_visits']), jumps)
+        yield case['taken_eighths'], inputs, tuple(heads.index(label) for label in case['order'])
+
+
+def solver_workloads(image, solver):
+    for eighths, inputs, expected in solver_inputs(image):
         layout = solver.order(inputs, DEFAULT_PARAMETERS)
-        assert [heads[i] for i in layout.order] == case['order']
-        yield case['taken_eighths']
+        assert tuple(layout.order) == expected
+        yield eighths
 
 
 def measure(image, blocks):

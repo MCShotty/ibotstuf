@@ -86,11 +86,14 @@ class ExtTSPLayoutProbe(ExtTSPScoreProbe):
 
     def record_merge(self, uc, address, size, data):
         return_address = self.get(uc.reg_read(UC_X86_REG_RSP), "Q")[0]
+        self.record_merge_phase(uc, MERGE_PHASES[return_address])
+
+    def record_merge_phase(self, uc, phase):
         into, source, order = (uc.reg_read(reg) for reg in (UC_X86_REG_RCX, UC_X86_REG_RDX, UC_X86_REG_R8))
         heads = self.get(into, "Q")[0], self.get(source, "Q")[0]
         nodes = tuple(self.get(node, "Q")[0] for node in self.array(order))
-        self.merges[MERGE_PHASES[return_address]].append(ChainMerge(*heads, nodes))
-        if MERGE_PHASES[return_address] == "scored":
+        self.merges[phase].append(ChainMerge(*heads, nodes))
+        if phase == "scored":
             self.splits += self.array(order) != self.array(into + 0x20) + self.array(source + 0x20)
 
     def order(self, inputs, parameters):

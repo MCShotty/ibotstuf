@@ -13014,6 +13014,41 @@ This comparison covers the linked code section. Windows unwind records
 and the enclosing PE require their own comparison.
 [Original encoder and module writer replay](../tools/audit_intel_retained_linked_sections.py) · [Final section hashes, block positions and fixups](../evidence/intel-1.0.10072.1125/retained-linked-sections.json)
 
+## Reconstruction 609 · Executing the five linked layouts across workloads
+
+All five linked code sections executed through Intel’s ExtTSP solver in
+the x86-64 emulator. Each layout ran on all five profile inputs and
+eleven independent boundary inputs, at both checkpoint 608 placements.
+All 160 runs returned the original block order and made the same chain
+merges as the packaged DLL. In 150 runs the input differed from the one
+used to produce that layout.
+
+| Layout profile in eighths | Retained blocks exercised / present | Retained-block visits on five profile inputs | Visits on eleven boundary inputs |
+| ---: | ---: | ---: | ---: |
+| 0 | 260 / 332 | 59,778 | 5,805 |
+| 1 | 274 / 347 | 61,512 | 6,020 |
+| 4 | 274 / 347 | 61,512 | 6,020 |
+| 7 | 274 / 347 | 61,512 | 6,020 |
+| 8 | 116 / 176 | 23,164 | 3,113 |
+
+The counts in the table are for one placement. The other placement
+produced the same traces. Across both, all 588,912 retained-block
+visits matched in order. The 940 chain merges also matched on the
+participating chains and their node order. With the chain split
+threshold set to three, the boundary graph returned `0, 2, 1, 3`.
+With the threshold set to two, it returned `0, 2, 3, 1`. A gain equal
+to Intel’s epsilon triggered zero scored merges, and the next larger
+representable value triggered one.
+
+The execution comparison directs callers to the translated primary
+entries inside the CPU model. It observes the original address ranges
+to verify that execution stays in the translated bodies for the
+retained functions. The original driver and external helpers run in
+the same model for both sides. These runs exercise normal control
+flow. Windows exception dispatch and stack unwinding on the five
+linked layouts remain open.
+[Execution replay](../tools/audit_intel_retained_execution.py) · [Inputs, merge sequences, visited blocks and trace hashes](../evidence/intel-1.0.10072.1125/retained-execution.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -13173,8 +13208,10 @@ and the enclosing PE require their own comparison.
    607 follows final repair, normalization, wait rewriting and block
    alignment through the complete modules. Checkpoint 608 reproduces
    every byte and effective reference in their linked code sections at
-   two placements. Continue with execution of these larger modules and
-   their Windows unwind records.
+   two placements. Checkpoint 609 executes those sections across the
+   five profile inputs and eleven boundary inputs, checking every
+   projected block trace and solver result. Continue with the Windows
+   unwind and exception data for the larger layouts.
    Checkpoint 579 discovers the switch extent and its case table directly
    from a sampled PE using the original exception-index behavior.
    Checkpoint 561 joins local and original

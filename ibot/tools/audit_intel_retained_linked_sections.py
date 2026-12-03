@@ -211,10 +211,10 @@ def compare_placement(writer, built, functions, order, fragments, original_targe
                   branch_width_changes=len(writer.changes), layout_iterations=writer.iterations,
                   unrelocated_sha256=hashlib.sha256(raw).hexdigest())
     linked = dict(placement_rva=placement, size=last, linked_sha256=hashlib.sha256(native_code).hexdigest())
-    return layout, linked
+    return layout, linked, bytes(native_code)
 
 
-def compare(image, tool):
+def compare(image, tool, *, after_section=None):
     sites = load_sites(image)
     data_opcodes = {s['opcode'] for s in sites.values()}
     prior = json.loads((EVIDENCE / 'retained-final-layout.json').read_bytes())
@@ -240,12 +240,14 @@ def compare(image, tool):
                                                   block_symbols=labels, block_alignments=alignments,
                                                   source_rvas=originals, translated_rva=placement)
             writer = RegionWriter(image, probe.opcodes, data_opcodes)
-            layout, linked = compare_placement(writer, built, functions, order, fragments, originals, native, placement, md)
+            layout, linked, code = compare_placement(writer, built, functions, order, fragments, originals, native, placement, md)
             if shared is None:
                 shared = layout
             else:
                 assert layout == shared
             placements.append(linked)
+            if after_section is not None:
+                after_section(case['eighths'], placement, code, functions, layout['blocks'])
         cases.append(dict(eighths=case['eighths'], function_order=order, **shared, placements=placements))
 
     observed = finish_region(image, tool, after_layout=link)
