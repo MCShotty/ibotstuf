@@ -14,23 +14,49 @@ class PlainUnwindImage(NamedTuple):
 def append_plain_unwind(code: bytes, extents: Mapping[int, tuple[int, int]],
                         headers: Mapping[int, bytes]) -> PlainUnwindImage:
     """Append single-fragment AMD64 plain unwind records in writer order, keyed by source function."""
+    return append_fragment_unwind(code, {f: (hot, None) for f, hot in extents.items()}, headers, {})
+
+
+def append_fragment_unwind(code: bytes, extents: Mapping[int, tuple[tuple[int, int], tuple[int, int] | None]],
+                           headers: Mapping[int, bytes], gs_handler_words: Mapping[int, int]) -> PlainUnwindImage:
+    """Append Intel's plain and GS-only records, including cold ranges chained to the hot entry.
+
+    Bounds and reference positions use section offsets. A resolved GS handler word can wrap
+    modulo 2**32 when its symbol precedes the translated section.
+    """
     payload = bytearray(code)
     payload.extend(bytes(-len(code) % 4))
     words, ranges = [], []
-    for function, (begin, end) in extents.items():
-        if not 0 <= begin < end <= len(code):
+    for function, (hot, cold) in extents.items():
+        spans = (hot,) if cold is None else (hot, cold)
+        if any(not 0 <= begin < end <= len(code) for begin, end in spans):
             raise ValueError("Function extent lies outside the translated code")
         record = headers.get(function)
         if record is None:
             ranges.append((0, 0, 0, 0))
             continue
-        if len(record) < 4 or record[0] != 1 or len(record) != 4 + 2 * ((record[2] + 1) & ~1):
+        if len(record) < 4 or record[0] & 7 != 1:
+            raise ValueError("Expected an AMD64 version-one unwind header")
+        header_size = 4 + 2 * ((record[2] + 1) & ~1)
+        gs = function in gs_handler_words
+        if gs:
+            if record[0] >> 3 not in (1, 2, 3) or len(record) != header_size + 16:
+                raise ValueError("Expected a GS handler and three language words after the unwind codes")
+        elif record[0] != 1 or len(record) != header_size:
             raise ValueError("Expected a complete version-one AMD64 unwind record without a handler")
         origin = len(payload)
-        payload.extend(struct.pack("<3I", begin, end, origin + 12))
-        payload.extend(record)
-        words.extend((origin, origin + 4, origin + 8))
-        ranges.append((origin, len(payload), origin, origin))
+        if cold is not None:
+            payload.extend(struct.pack("<4I", *cold, origin + 12, 0x21 | record[3] << 24))
+            words.extend((origin, origin + 4, origin + 8))
+        start = len(payload)
+        payload.extend(struct.pack("<3I", *hot, start + 12))
+        words.extend((start, start + 4, start + 8))
+        payload.extend(record[:header_size])
+        if gs:
+            words.append(len(payload))
+            payload.extend(struct.pack("<I", gs_handler_words[function] & 0xffffffff))
+            payload.extend(record[header_size + 4:])
+        ranges.append((start, len(payload), origin, start))
     return PlainUnwindImage(bytes(payload), tuple(words), tuple(ranges))
 
 

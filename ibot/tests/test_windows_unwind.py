@@ -1,6 +1,7 @@
+import struct
 import unittest
 
-from ibot.reference.windows_unwind import remap_prologue_offsets
+from ibot.reference.windows_unwind import append_fragment_unwind, remap_prologue_offsets
 
 
 class PrologueOffsets(unittest.TestCase):
@@ -26,3 +27,18 @@ class PrologueOffsets(unittest.TestCase):
                           ("01090000", {0: 0, 4: 5, 9: 4})):
             with self.subTest(raw=raw, ends=ends), self.assertRaises(ValueError):
                 remap_prologue_offsets(bytes.fromhex(raw), ends)
+
+
+class FragmentRecords(unittest.TestCase):
+    def test_cold_chain_embeds_the_hot_row_and_rebases_an_earlier_handler(self):
+        code = bytes(13)
+        header = bytes.fromhex("1904020004340100")
+        gs = header + struct.pack("<4I", 0x42, 8, 0x1234, 0x5678)
+        layout = {10: ((0, 5), (9, 13)), 20: ((5, 9), None)}
+        result = append_fragment_unwind(code, layout, {10: gs}, {10: 0x42 - 0x1000})
+        self.assertEqual(result.metadata_ranges, ((32, 68, 16, 32), (0, 0, 0, 0)))
+        self.assertEqual(struct.unpack_from("<4I", result.payload, 16), (9, 13, 28, 0x21))
+        self.assertEqual(struct.unpack_from("<3I", result.payload, 32), (0, 5, 44))
+        self.assertEqual(result.payload[44:52], header)
+        self.assertEqual(struct.unpack_from("<4I", result.payload, 52), (0xfffff042, 8, 0x1234, 0x5678))
+        self.assertEqual(result.word_offsets, (16, 20, 24, 32, 36, 40, 52))

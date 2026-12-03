@@ -13081,6 +13081,30 @@ address indexing and release of the temporary records. Writer output
 and stack restoration on these five layouts are separate measurements.
 [Native intake replay](../tools/audit_intel_retained_unwind_intake.py) · [Source operations, reader decisions and indexed functions](../evidence/intel-1.0.10072.1125/retained-unwind-intake.json)
 
+## Reconstruction 611 · Windows unwind output for the five linked layouts
+
+Intel’s writer consumed the actual objects indexed in checkpoint 610.
+At each of the two code placements it emitted 33 hot runtime-function
+records and 30 cold records across the five modules. The reconstruction
+matched all 1,532 bytes of metadata, six alignment bytes, 193 reference
+positions and all per-function bounds at each placement.
+
+For each hot range the writer copied the primary unwind header and its
+operations. For each cold range it emitted a version-one chained record
+with zero operations and embedded the output hot runtime-function
+triple immediately after it. The 36 additional register saves in the
+four functions’ secondary source ranges are absent from these output
+operations. The leaf produced no entry.
+
+The comparison also varied the supplied GS handler symbol. Binding it
+to the source handler at RVA `0x44fb68` triggered Intel’s diagnostic
+that the symbol precedes the output section. The writer continued, and
+rebasing its 32-bit field recovered the source handler RVA at both
+placements. A supplied address above the section produced that address
+with zero diagnostics. These two bindings exercise the writer’s response
+to a resolved symbol. Its upstream choice of symbol placement remains open.
+[Fragment writer](../reference/windows_unwind.py) · [Original writer and append loop](../tools/audit_intel_retained_unwind_emission.py) · [Emitted bytes, references and runtime-function rows](../evidence/intel-1.0.10072.1125/retained-unwind-emission.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -13244,7 +13268,8 @@ and stack restoration on these five layouts are separate measurements.
    five profile inputs and eleven boundary inputs, checking every
    projected block trace and solver result. Checkpoint 610 identifies
    the exact source unwind objects that Intel indexes for these modules.
-   Continue with their emitted metadata and stack restoration.
+   Checkpoint 611 reproduces the metadata appended to the measured hot
+   and cold ranges. Continue with stack restoration at observed PCs.
    Checkpoint 579 discovers the switch extent and its case table directly
    from a sampled PE using the original exception-index behavior.
    Checkpoint 561 joins local and original
