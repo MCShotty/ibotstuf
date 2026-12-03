@@ -14113,6 +14113,39 @@ upstream construction of live intervals and the lifting of arbitrary
 caller code remain open.
 [Block order, numbering and range selection](../reference/vector_register_regions.py) · [Original compiler comparison](../tools/audit_intel_vector_register_regions.py) · [Graph witnesses and caller results](../evidence/intel-1.0.10072.1125/vector-register-regions.json)
 
+## Reconstruction 645 · Building all register live intervals in a lifted caller
+
+The reconstruction now supplies the live intervals to the allocator.
+It derives the registers live at function exit from physical definitions
+with no visible terminal consumer. It scans the exit blocks first, then
+scans other blocks backwards through the numbering order. A change in
+the live registers of a successor can trigger another visit. Within a
+statement, a read ends at position +1 and a definition begins at +5.
+An unused definition extends to +8. Intel retains every distinct interval
+emitted during these visits. On the baseline packed loop, the index
+therefore has both [613, 616] and [613, 632]. Keeping only the last
+interval would lose part of Intel's allocator input.
+
+The nine linked callers include byte, word and dword writes to R11,
+a caller with an additional integer output, a caller with an additional
+vector output, and cases with eight or fifteen extra live registers.
+A byte or word write leaves the previous full-width register live.
+A dword write supplies a full definition. An unconsumed final write
+to R11 or XMM1 adds R11 or ZMM1, respectively, to the live exit set.
+
+All 1,783 final intervals, 140 block scans and 1,208 active entry
+endpoints matched the original. In 86 cases the same register and start
+position had more than one interval end. Two controlled summaries for the
+same direct callee supplied different register reads and definitions.
+The original and the reconstruction agreed on all 189 and 186 intervals
+from those controls. On the nine linked callers, the reconstructed
+intervals drove register selection, saves and both code placements.
+All 5,386 bytes matched and all 7,128 hardware calls produced the source
+result. These runs still obtain the lifted statements and their use edges
+from Intel. Inputs that expose the stale index are recorded in checkpoint
+643.
+[Backward interval construction](../reference/vector_register_intervals.py) · [Full native scan comparison](../tools/audit_intel_vector_register_intervals.py) · [Intervals, hardware results and hashes](../evidence/intel-1.0.10072.1125/vector-register-intervals.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -14273,6 +14306,8 @@ caller code remain open.
    accesses and identifies a stale RAX restore on an exact packed exit.
    Checkpoint 644 derives the numbering order, statement positions and
    preservation regions from the caller graph and lifted statements.
+   Checkpoint 645 constructs the complete live intervals and exit sets
+   from the lifted caller and compares every visit through both placements.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.

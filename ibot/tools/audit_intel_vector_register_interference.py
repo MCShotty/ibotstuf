@@ -79,7 +79,7 @@ class InterferenceProbe(RegisterColoringProbe):
         if pc == INTERFERE:
             self.range_state = machine.reg_read(reg.UC_X86_REG_RCX)
             self.live_nodes = tree_nodes(self, self.range_state + 0x10)
-            self.live = {r: native_intervals(self, n) for r, n in self.live_nodes.items()}
+            self.live = self.register_intervals(self.live_nodes)
         elif pc == CLASS_MASK_READY:
             pointer, = self.get(machine.reg_read(reg.UC_X86_REG_RSP) + 0x40, "Q")
             words = self.get(pointer, f"{(len(self.names) + 63) // 64}Q")
@@ -96,6 +96,9 @@ class InterferenceProbe(RegisterColoringProbe):
                 assert source.first_exclusions == refined[v].first_exclusions and source.neighbors == refined[v].neighbors
                 self.graph[v] = RegisterConstraints(source.first_exclusions, refined[v].second_exclusions, source.neighbors)
             self.modeled_groups = small_register_order(self.live, self.graph)
+
+    def register_intervals(self, nodes):
+        return {r: native_intervals(self, n) for r, n in nodes.items()}
 
     def verify(self):
         report = super().verify()

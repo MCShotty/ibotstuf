@@ -46,6 +46,21 @@ def additional_definitions(probe, storage):
     return tuple(sorted(keys))
 
 
+def ordinary_accesses(probe, node):
+    primary, = probe.get(node + 0x110, "I")
+    extra = additional_definitions(probe, node + 0x138)
+    used, = probe.get(node + 0x160, "Q")
+    indices = probe.read_vector(node + 0x1B8)
+    slots = probe.operand_slots(node)
+    assert used <= len(slots)
+    reads = []
+    for i, slot in enumerate(slots[:used]):
+        value, = probe.get(slot, "Q")
+        if probe.get(value, "B") == (0x1D,) and probe.get(value + 0x148, "B") == (0,):
+            reads.append(indices[i])
+    return primary, extra, tuple(reads)
+
+
 class DiscoveryProbe(RegionSaveProbe):
     def __init__(self, vendor):
         super().__init__(vendor)
@@ -91,18 +106,9 @@ class DiscoveryProbe(RegionSaveProbe):
                         rows.append(summaries[target])
                     self.discovery_stats["calls"] += 1
                     continue
-                primary, = self.get(node + 0x110, "I")
-                extra = additional_definitions(self, node + 0x138)
-                used, = self.get(node + 0x160, "Q")
-                inputs = self.read_vector(node + 0x1B8)
-                slots = self.operand_slots(node)
-                assert used <= len(slots)
-                reads = []
-                for i, slot in enumerate(slots[:used]):
-                    value, = self.get(slot, "Q")
-                    if self.get(value, "B") == (0x1D,) and self.get(value + 0x148, "B") == (0,) and inputs[i]:
-                        reads.append(inputs[i])
-                rows.append(RegisterAccesses(((primary,) if primary else ()) + extra, tuple(reads)))
+                primary, extra, raw_reads = ordinary_accesses(self, node)
+                reads = tuple(r for r in raw_reads if r)
+                rows.append(RegisterAccesses(((primary,) if primary else ()) + extra, reads))
                 self.discovery_stats.update(ordinary=1, implicit_outputs=len(extra), register_reads=len(reads))
         self.discovered = discover_registers(rows, self.integer_class)
 
@@ -131,6 +137,25 @@ def program(base, pressure, prefix=(), bound="r10", scratch=("r11d", "r11b")):
     return source.replace(guard, "\n".join([*("    " + i for i in prefix), guard]), 1)
 
 
+def supply_callee_summary(p, state, definitions, reads):
+    """Populate a summary using the original container operations while the caller is parked."""
+    frame, stack = p.machine.context_save(), p.stack_pointer
+    functions = p.read_tree(p.get(p.get(state, "Q")[0], "Q")[0])
+    p.stack_pointer = p.reserve(0x4000) + 0x3C08
+    try:
+        key, returned = p.reserve(8), p.reserve(16)
+        p.put(key, "Q", functions[p.helper])
+        summary = p.call(0x3495F0, ((reg.UC_X86_REG_RCX, state + 0x20), (reg.UC_X86_REG_RDX, key)), count=50_000)
+        for offset, names in ((0, definitions), (0x10, reads)):
+            for name in names:
+                p.put(key, "Q", p.register_ids[name])
+                p.call(0x16D7B0, ((reg.UC_X86_REG_RCX, summary + offset), (reg.UC_X86_REG_RDX, returned),
+                                  (reg.UC_X86_REG_R8, key)), count=50_000)
+    finally:
+        p.machine.context_restore(frame)
+        p.stack_pointer = stack
+
+
 def callee_controls(work, vendor, decoder, cs, tool):
     source = work / "read.S"
     source.write_text(program("rsi", 0))
@@ -142,18 +167,9 @@ def callee_controls(work, vendor, decoder, cs, tool):
         initialize_terminal_trap(p, vendor)
         p.run_linked(c, h, rvas, "count_reads", until=DISCOVER)
         state = p.machine.reg_read(reg.UC_X86_REG_RCX)
-        functions = p.read_tree(p.get(p.get(state, "Q")[0], "Q")[0])
-        # Keep the parked caller frame live while exercising the original discovery routine separately.
-        p.stack_pointer = p.reserve(0x4000) + 0x3C08
-        key, returned = p.reserve(8), p.reserve(16)
-        p.put(key, "Q", functions[p.helper])
-        summary = p.call(0x3495F0, ((reg.UC_X86_REG_RCX, state + 0x20), (reg.UC_X86_REG_RDX, key)), count=50_000)
-        for offset, names in ((0, definitions), (0x10, reads)):
-            for name in names:
-                p.put(key, "Q", p.register_ids[name])
-                p.call(0x16D7B0, ((reg.UC_X86_REG_RCX, summary + offset), (reg.UC_X86_REG_RDX, returned),
-                                  (reg.UC_X86_REG_R8, key)), count=50_000)
-        p.call(DISCOVER, ((reg.UC_X86_REG_RCX, state),), count=2_000_000)
+        supply_callee_summary(p, state, definitions, reads)
+        p.machine.emu_start(DISCOVER, DISCOVERED, count=2_000_000)
+        assert p.machine.reg_read(reg.UC_X86_REG_RIP) == DISCOVERED
         p.check_discovery()
         report = p.discovery_report()
         assert report["calls"] == 3
