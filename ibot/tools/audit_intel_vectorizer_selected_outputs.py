@@ -21,6 +21,7 @@ from .audit_intel_vectorizer_final_helper import LOADS
 from .audit_intel_vectorizer_loop_filter import EMPTY, GATES, SURVIVORS
 from .audit_intel_vectorizer_lift_memory import Address
 from .audit_intel_vectorizer_relocated_calls import emit_rows, row_symbol
+from .audit_intel_vectorizer_caller_layout import LOCAL_BRANCHES
 from .audit_intel_vectorizer_translation_metadata import place_caller
 from .audit_intel_vectorizer_writer_layout import check_layout, measure_blocks
 from .audit_intel_x86_emission import EmissionProbe
@@ -104,7 +105,7 @@ def encode_placements(probe, encoder, writer, decoder, taken_exit, placements):
     measured = measure_blocks(probe, encoder)
     layout = check_layout(writer, decoder, measured, taken_exit, 1, True)
     blocks = probe.pointer_vector(probe.function + 0x410)
-    rows = [tuple(r for r in probe.read_block_code(b) if r.opcode not in ("JMP_1", "JCC_1")) for b in blocks]
+    rows = [tuple(r for r in probe.read_block_code(b) if r.opcode not in LOCAL_BRANCHES) for b in blocks]
     helper, = probe.pointer_vector(probe.helper + 0x3E0)
     helper_rows = probe.read_block_code(helper)
     call = probe.calls(rows[2])

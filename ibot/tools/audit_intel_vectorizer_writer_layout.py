@@ -15,7 +15,7 @@ from .audit_intel_branch_layout import Block, Branch, RANGES as LAYOUT_RANGES
 from .audit_intel_function_data_emission import LAYOUT_BASE
 from .audit_intel_icp_index_vector import IMMEDIATE
 from .audit_intel_pass_dispatch import REFERENCE_SHA256, observe_instruction_ranges
-from .audit_intel_vectorizer_caller_layout import set_row
+from .audit_intel_vectorizer_caller_layout import LOCAL_BRANCHES, set_row
 from .audit_intel_vectorizer_driver_return import VectorizerDriverReturnProbe
 from .audit_intel_vectorizer_relocated_calls import row_symbol
 from .audit_intel_x86_emission import EmissionProbe
@@ -49,9 +49,9 @@ def measure_blocks(probe, encoder):
     for block in blocks:
         branches, length = [], 0
         for row in probe.read_block_code(block):
-            if row.opcode in ("JMP_1", "JCC_1"):
+            if row.opcode in LOCAL_BRANCHES:
                 target = labels[row_symbol(probe, row)]
-                if row.opcode == "JCC_1":
+                if row.opcode in ("JCC_1", "JCC_4"):
                     kind, condition = row.operands[1]
                     assert kind == IMMEDIATE and 0 <= condition < 16
                     branches.append(Branch(0, target, True, condition))

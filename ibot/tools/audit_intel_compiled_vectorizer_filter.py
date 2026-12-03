@@ -26,10 +26,10 @@ from .audit_intel_x86_shortening import MASK64, RETURN
 from .llvm19_mc import build_encoder
 
 
-def profile(graph, head):
+def profile(graph, *heads):
     visits, edges = Counter(), Counter()
     for trip_count, calls in ((0, 4_000), (3, 36_000)):
-        block, iterations = 0, 0
+        block, iterations = 0, dict.fromkeys(heads, 0)
         while True:
             visits[block] += calls
             targets = graph.successors[block]
@@ -40,17 +40,17 @@ def profile(graph, head):
             else:
                 branch = graph.blocks[block][-1]
                 assert branch.direct_target() == graph.blocks[targets[0]][0].address
-                if block == head:
-                    iterations += 1
-                    assert targets[0] == head and branch.instruction.operands[-1] == (2, 5)
-                    taken = iterations < trip_count
+                if block in iterations:
+                    iterations[block] += 1
+                    assert targets[0] == block and branch.instruction.operands[-1] == (2, 5)
+                    taken = iterations[block] < trip_count
                 else:
                     assert block == 0 and branch.instruction.operands[-1] == (2, 4)
                     taken = trip_count == 0
                 target = targets[0 if taken else 1]
             edges[block, target] += calls
             block = target
-        assert iterations == trip_count
+        assert all(n == trip_count for n in iterations.values())
     return visits, edges
 
 
@@ -108,6 +108,12 @@ class CompiledFilter(VectorizerSignatureDriverProbe):
         self.base_results.append(machine.reg_read(reg.UC_X86_REG_EAX) & 255)
 
     def prepare(self, caller, helper, rvas):
+        head, = (i for i, preds in enumerate(caller.predecessors) if i in preds)
+        visits, edges = profile(caller, head)
+        owner, blocks = CompiledFilter.prepare_with_profile(self, caller, helper, rvas, {head}, visits, edges)
+        return owner, blocks, head
+
+    def prepare_with_profile(self, caller, helper, rvas, heads, visits, edges):
         owner, blocks, symbol, leaf = self.prepare_caller_and_leaf(caller.successors, caller.predecessors, caller.blocks[0][0].address)
         data = VectorizerCalleeProbe.put_data_symbols(self, {"offsets": rvas["offsets"]})
         callee_rows = []
@@ -135,15 +141,13 @@ class CompiledFilter(VectorizerSignatureDriverProbe):
                     operands[0] = (SYMBOL, self.symbolic_reference(label, 0))
                 rows.append(Row(row.opcode, source.address, tuple(operands), row.flags))
             code.append(rows)
-        head, = (i for i, preds in enumerate(caller.predecessors) if i in preds)
-        visits, edges = profile(caller, head)
-        self.write_profiled_blocks(owner, blocks, code, caller.successors, {head})
+        self.write_profiled_blocks(owner, blocks, code, caller.successors, heads)
         for i, block in enumerate(blocks):
             self.put(block + 0x98, "Q", visits[i])
             scores, = self.get(block + 0x38, "Q")
             for j, target in enumerate(caller.successors[i]):
                 self.put(scores + j * 16, "2Q", edges[i, target], 0)
-        return owner, blocks, head
+        return owner, blocks
 
     def inspect(self, caller, helper, rvas):
         self.lift_order, self.memory_rows, self.base_results = [], [], []

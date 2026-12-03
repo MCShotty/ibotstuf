@@ -193,6 +193,22 @@ class CompiledCollector(VectorizerNativeGroupsProbe):
                     opcode_histograms=len(actual.histograms), selected=[caller.blocks[i][0].address for i in actual.blocks])
 
 
+def expected_byte(x, loads, fmaf, *, arithmetic, omit_divide=False):
+    def f32(value):
+        return ctypes.c_float(value).value
+
+    value = x
+    for _ in range(3):
+        value = 2 * (value + (0.03125 if loads % 2 else 0.0))
+    if arithmetic:
+        multiple = f32(value * x)
+        addition = fmaf(multiple, x, multiple)
+        term = fmaf(f32(addition - value), addition, multiple)
+        numerator = f32(f32(term * addition) + term)
+        value = f32(numerator * multiple if omit_divide else numerator / multiple)
+    return int(value) & 255
+
+
 def host(work, image, rvas, loads, omit, *, functions=CALLERS, counts=COUNTS):
     # Bind each Windows entry to its original position relative to the PE code and data.
     (work / "mapped.bin").write_bytes(image.get_memory_mapped_image())
@@ -214,9 +230,6 @@ def host(work, image, rvas, loads, omit, *, functions=CALLERS, counts=COUNTS):
     fmaf.argtypes, fmaf.restype = (ctypes.c_float,) * 3, ctypes.c_float
     values = tuple((1 + i % 4) * 0.25 for i in range(40))
     source = (ctypes.c_float * len(values))(*values)
-    def f32(value):
-        return ctypes.c_float(value).value
-
     for name in functions:
         fn = getattr(lib, f"run_{name}")
         fn.restype = None
@@ -231,16 +244,7 @@ def host(work, image, rvas, loads, omit, *, functions=CALLERS, counts=COUNTS):
                 if scalar:
                     want[i] = fmaf(x, 1.5, initial[i])
                     continue
-                v = x
-                for _ in range(3):
-                    v = 2 * (v + (0.03125 if loads % 2 else 0.0))
-                if name == "signature_control":
-                    multiple = f32(v * x)
-                    addition = fmaf(multiple, x, multiple)
-                    term = fmaf(f32(addition - v), addition, multiple)
-                    numerator = f32(f32(term * addition) + term)
-                    v = f32(numerator * multiple if omit else numerator / multiple)
-                want[i] = int(v) & 255
+                want[i] = expected_byte(x, loads, fmaf, arithmetic=name == "signature_control", omit_divide=omit)
             assert list(output) == want and tuple(source) == values
     return len(counts) * len(functions)
 

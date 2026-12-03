@@ -13840,6 +13840,38 @@ the exact stopping position and the final return. Each input supplied
 the per-pair classification at the return from the address comparator.
 [Reconstructed dependence scan](../reference/vector_memory_dependencies.py) · [Original checker replay](../tools/audit_intel_vectorizer_dependence_results.py) · [Classification table and threshold cases](../evidence/intel-1.0.10072.1125/vectorizer-dependence-results.json)
 
+## Reconstruction 637 · Intel widens a second loop in a linked Windows PE
+
+Two Windows x64 functions ran the same numerical loop, then read the
+input floats a second time. Both returned the count. One also stored
+the last float after the read loop. Intel's collector selected both
+loop heads in both functions. It kept the numerical loop scalar at
+the advancing-pointer check and retained all three calls to the
+original C helper.
+
+| Second loop | Original pass result | Emitted caller |
+| --- | --- | --- |
+| Only the count was used afterward | Passed all four checks. Intel used the caller's own counter and emitted a 32-byte `vmovdqu` load with a scalar remainder. | 13 blocks, 275 bytes |
+| The final float was also stored | The loop failed the output-use check. | 7 blocks, 163 bytes |
+
+The original vectorizer returned normally for both functions and
+requested no helper clones. The writer placed each caller on both
+sides of the original helper. For the scalar control the final bytes
+matched the input PE after accounting for the three relocated call
+displacements.
+
+The two source entries and four emitted entries ran on x86-64
+hardware at every length from zero through 65 and four input
+alignments. All 1,584 calls returned the correct count, wrote the
+expected output bytes and preserved the input. The test also captured
+all eight lanes of YMM0 immediately on return. At eight elements the
+read was scalar. At 16 through 64 in multiples of eight, 56 runs of
+the widened code left the last eight distinct input values in YMM0.
+The remaining positive lengths ended on a scalar load. These callers
+use a modeled profile and deliberately include Intel's selection
+signature in the first loop.
+[Linked source](../tools/fixtures/vectorizer_sequential_reads.S) · [Original pass, writer and hardware comparisons](../tools/audit_intel_compiled_sibling_loads.py) · [Both placements and register results](../evidence/intel-1.0.10072.1125/compiled-sibling-loads.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -13984,6 +14016,8 @@ the per-pair classification at the return from the address comparator.
    Checkpoint 635 traces that PE through dependence analysis and the
    clone's unsuccessful counter analysis. Checkpoint 636 reproduces
    how all eight per-pair results affect loop acceptance.
+   Checkpoint 637 verifies a successful sibling-loop transformation
+   on a linked PE through code placement and hardware execution.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.
