@@ -13727,6 +13727,36 @@ lifted zero functions. The three replays used the same supplied profile,
 with 4,000 zero-trip calls and 36,000 three-trip calls.
 [Portable reaching-definition walk](../reference/vector_memory_bases.py) · [Native pass and independent source walk](../tools/audit_intel_compiled_vectorizer_filter.py) · [Per-image filter decisions and defining instructions](../evidence/intel-1.0.10072.1125/compiled-vectorizer-filter.json)
 
+## Reconstruction 633 · Integer branch masks for all 16 conditions
+
+Intel published 128 packed helpers for four 32-bit source operations,
+covering all 16 x86 branch conditions and both a local and an incoming
+operand. The source operations were add-immediate, AND-immediate and
+single-bit logical shifts in either direction. For each operation and
+input source the 16 scalar helpers differed at exactly one byte, the
+conditional branch opcode. Intel emitted two distinct packed bodies.
+
+| Scalar condition | Published eight-lane mask |
+| --- | --- |
+| `JE` | Intel compared each arithmetic result with zero. Every lane contained all ones for true or zero for false. |
+| Other 15 conditions | The arithmetic result itself became the mask. All 15 conditions produced identical packed helper bytes for a fixed operation and input source. |
+
+For example, adding one to a local two produces a lane value of three
+for both `JO` and `JNO`, although those scalar branches take opposite
+paths. Intel complemented the bits for the other edge and ORed the two
+edges at the join. Across 7,168 scalar and packed execution pairs, the
+hardware confirmed the scalar condition flags, the actual branch and all
+57,344 packed mask lanes. All 3,584 equality lanes matched the scalar
+predicate as a Boolean mask. Among the other 53,760 lanes, 6,848 matched
+that Boolean mask and 40,920 had a mixture of set and clear bits.
+
+The reconstructed emitter matched all 416 observed recipe instructions
+and their operands. Each caller retained its scalar calls and redirected
+three vector-loop calls, for 384 redirected sites. This result covers
+the four explicit arithmetic producers. A standalone register-to-register
+comparison inside the helper follows the separate path in checkpoint 582.
+[Portable mask emitter](../reference/vector_integer_recipes.py) · [Native compilation and hardware oracle](../tools/audit_intel_vectorizer_integer_conditions.py) · [Emitted helper bytes and per-condition results](../evidence/intel-1.0.10072.1125/vectorizer-integer-conditions.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -13864,6 +13894,8 @@ with 4,000 zero-trip calls and 36,000 three-trip calls.
    Checkpoint 632 follows both selected compiled loops through the
    native register analysis and identifies the pointer increment that
    removes them at the first memory-base check.
+   Checkpoint 633 reproduces the packed mask for all 16 branches after
+   four explicit 32-bit arithmetic producers.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.

@@ -45,16 +45,18 @@ def emit_i32_arithmetic_mask(
     opcode: str, immediate: int, condition: int, source_register: int, registers: X86VectorRegisterAllocator,
     *, copy_from_vector: bool = False,
 ) -> IntegerMaskEmission:
-    """Lower an admitted register/immediate producer and its prepared JE or JNE.
+    """Lower an admitted register/immediate producer and its scalar branch.
 
     The source is the register ID resolved by the plan. A preceding scalar
     VMOVD from XMM to integer supplies a packed register copy at this boundary.
     The allocator is shared with the other recipes in the module.
+    For explicit destinations only JE adds a comparison with zero. The
+    other fifteen conditions use the arithmetic vector as their edge mask.
     The implicit EAX forms cover the JNE mask with a resolved accumulator input.
     """
     explicit = opcode in ("ADD32ri8", "AND32ri", "SHL32ri", "SHR32ri")
     accumulator = has_packed_accumulator_result(opcode) and condition == 5
-    if not (explicit or accumulator) or condition not in (4, 5):
+    if not (explicit or accumulator) or not 0 <= condition < 16:
         raise NotImplementedError(f"Unmodeled i32 arithmetic branch {opcode}, condition {condition}")
     source = source_register & 0xFFFF
     rows = []

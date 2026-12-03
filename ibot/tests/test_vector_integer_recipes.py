@@ -8,6 +8,16 @@ from ibot.reference.x86_shortening import Instruction
 
 
 class IntegerMaskRecipeTest(unittest.TestCase):
+    def test_only_equality_builds_a_comparison_after_explicit_arithmetic(self):
+        for cc in range(16):
+            with self.subTest(condition=cc):
+                registers = X86VectorRegisterAllocator()
+                rows = emit_i32_arithmetic_mask("SHR32ri", 1, cc, 25, registers).instructions
+                expected = ["VPSRLDYri"]
+                if cc == 4:
+                    expected.extend(("MOV32ri", "VMOVDI2PDIrr", "VBROADCASTSSYrr", "VPCMPEQDYrr"))
+                self.assertEqual([row.opcode for row in rows], expected)
+
     def test_jne_uses_shift_result_and_keeps_the_encoded_count(self):
         registers = X86VectorRegisterAllocator(14)
         emitted = emit_i32_arithmetic_mask("SHL32ri", 33, 5, 25, registers)

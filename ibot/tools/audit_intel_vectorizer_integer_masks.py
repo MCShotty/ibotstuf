@@ -268,7 +268,7 @@ def calculate(form, value, immediate, *, packed):
     return value >> count
 
 
-def execute(library, index, case):
+def execute(library, index, case, *, branch_oracle=None):
     functions = [getattr(library, f"{role}_{index}") for role in ("scalar", "packed", "branch", "mask")]
     for fn in functions:
         fn.argtypes = (ctypes.c_size_t, ctypes.c_uint32, ctypes.c_void_p, ctypes.c_void_p)
@@ -288,15 +288,24 @@ def execute(library, index, case):
         scalar_offset = 4 if has_packed_accumulator_result(form) else 0
         assert struct.unpack_from("<I", scalar, scalar_offset)[0] == expected
         zero = True if form.startswith("SH") and immediate % 32 == 0 else expected == 0
-        taken = zero == equality
-        assert bool(struct.unpack_from("<I", diagnostic, 104)[0] & 64) == zero
+        flags, = struct.unpack_from("<I", diagnostic, 104)
+        assert bool(flags & 64) == zero
+        if branch_oracle is None:
+            taken = zero == equality
+        else:
+            expected_flags, taken = branch_oracle(form, source_value, immediate, case["condition"])
+            assert flags & 0x8c5 == expected_flags  # OF, SF, ZF, PF and CF
         assert struct.unpack_from("<I", diagnostic, 4)[0] == int(taken)
-        results = tuple(calculate(form, value, immediate, packed=True) for value in ((WORDS[j],) * 8 if local else lanes))
+        input_lanes = (WORDS[j],) * 8 if local else lanes
+        results = tuple(calculate(form, value, immediate, packed=True) for value in input_lanes)
         mask = tuple((ALL_BITS if value == 0 else 0) for value in results) if equality else results
         actual = struct.unpack_from("<8I", prefix, 8)
         assert actual == mask
         assert struct.unpack_from("<8I", final, 40) == tuple(ALL_BITS ^ value for value in mask)
         assert struct.unpack_from("<8I", final, 72) == (ALL_BITS,) * 8
+        if branch_oracle is not None:
+            boolean_masks = tuple(ALL_BITS if branch_oracle(form, v, immediate, case["condition"])[1] else 0 for v in input_lanes)
+            counts["lanes_matching_scalar_predicate"] += sum(a == b for a, b in zip(actual, boolean_masks, strict=True))
         counts.update(pairs=1, scalar_taken=int(taken), lanes=len(mask), partial_mask_lanes=sum(v not in (0, ALL_BITS) for v in mask),
                       mixed_masks=int(len(set(mask)) > 1))
         if WORDS[j] in (2, 0x80000000) and gpr == 0 and not inverted:

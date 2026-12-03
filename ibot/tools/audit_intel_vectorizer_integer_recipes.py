@@ -95,13 +95,17 @@ class RecipeProbe(IntegerMaskProbe):
             raw, = self.get(self.mask_value + 0x38, "Q")
             assert self.instruction(raw)[3][0] == (REGISTER, self.expected.mask_register)
 
-    def compare(self, encoder, decoder, header_loads, form, immediate, condition, local, previous):
+    def verified_case(self, encoder, decoder, header_loads, form, immediate, condition, local):
         self.header_loads, self.events = header_loads, []
         self.pending = self.expected = None
         leaf = encode_case(self, encoder, decoder, form, immediate, condition, local)
         names = (["VMOVPDI2DIrr"] if local else []) + [form] + (["CMP32ri"] if condition == 4 else [])
         assert [e["scalar_recipe"] for e in self.events] == names
         assert self.pending is None and self.offset == len(self.expected.instructions)
+        return leaf
+
+    def compare(self, encoder, decoder, header_loads, form, immediate, condition, local, previous):
+        leaf = self.verified_case(encoder, decoder, header_loads, form, immediate, condition, local)
         matched = header_loads == 6
         if matched:
             prior = previous[form, immediate, condition, leaf["source_input"]]
