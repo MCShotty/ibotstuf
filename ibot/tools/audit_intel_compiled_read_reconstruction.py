@@ -134,7 +134,8 @@ def programs(vendor, directory, tool, base, bound, registers):
         preheader, = (p for p in graph.predecessors[header] if p != header)
         source = source_function(graph, rvas["twice"])
         live = read_result_used(cs, image, graph, header)
-        modeled = fix_guarded_branches(source) if live else lower_float_read(source, preheader, header, registers, binding)
+        modeled = (fix_guarded_branches(source) if live else
+                   lower_float_read(source, preheader, header, registers, binding, replay_original_saves=True))
         probe = CompiledSiblings(vendor)
         initialize_terminal_trap(probe, vendor)
         original_pass = probe.run_linked(graph, helper, rvas, mode)

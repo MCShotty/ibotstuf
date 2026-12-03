@@ -76,7 +76,7 @@ def compare(work, base, pressure, vendor, decoder, cs, emitter, writer, tool, *,
     original_graph = source_function(caller, rvas["twice"])
     scalar_result = caller.blocks[header][0].instruction.operands[0][1]
     allocation = probe.bindings(scalar_result)
-    modeled = lower_float_read(original_graph, preheader, header, probe.register_ids, allocation)
+    modeled = lower_float_read(original_graph, preheader, header, probe.register_ids, allocation, replay_original_saves=True)
     profiles = compare_profiles(probe, modeled)
     layout = check_layout(writer, cs, measure_blocks(probe, emitter), False, 1, True)
     mapped = image.get_memory_mapped_image()

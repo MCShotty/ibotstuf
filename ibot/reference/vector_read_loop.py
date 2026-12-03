@@ -25,12 +25,13 @@ class ReadLoopAllocation:
 
 
 def lower_float_read(function: DecodedFunction, preheader: int, header: int, registers: Mapping[str, int],
-                     allocation: ReadLoopAllocation) -> DecodedFunction:
+                     allocation: ReadLoopAllocation, *, replay_original_saves: bool = False) -> DecodedFunction:
     """Lower an already admitted VMOVSS indexed self-loop using its assigned physical registers.
 
     The scalar source provides the bound, induction variable and x86 memory operand.
     This form expects the counter to start at zero and a taken JNE backedge.
     Register allocation and loop admission take place before this operation.
+    Exact DLL replays can request the original restore of a saved induction register.
     """
     by_label = {block.label: block for block in function.blocks}
     predecessor, loop = by_label[preheader], by_label[header]
@@ -81,7 +82,15 @@ def lower_float_read(function: DecodedFunction, preheader: int, header: int, reg
     remainder = resume if allocation.remainder is None else reg(allocation.remainder)
     counter, index = reg(allocation.packed_count32), reg(allocation.packed_index)
     pushes = tuple(inst("PUSH64r", reg(r)) for r in allocation.saved)
-    pops = tuple(inst("POP64r", reg(r)) for r in reversed(allocation.saved))
+
+    def restore(r):
+        if replay_original_saves or reg(r) != scalar_index:
+            return inst("POP64r", reg(r))
+        # The join has committed the new index. Release its old stack slot without changing flags.
+        sp = reg(registers["RSP"])
+        return inst("LEA64r", sp, sp, (IMMEDIATE, 1), reg(0), (IMMEDIATE, 8), reg(0))
+
+    pops = tuple(restore(r) for r in reversed(allocation.saved))
     guard = replace(predecessor, code=(*predecessor.code, inst("CMP64ri32", bound, eight), jump(scalar_setup, 6)),
                     successors=two(scalar_setup, vector_setup))
     setup = (*pushes, inst("PUSH64r", rax), inst("PUSH64r", rdx), inst("MOV32ri", edx, zero_imm),

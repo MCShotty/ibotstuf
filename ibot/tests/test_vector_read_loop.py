@@ -13,7 +13,7 @@ def instruction(name, *operands):
 
 class VectorReadLoopTest(unittest.TestCase):
     def setUp(self):
-        self.regs = {"RAX": 1, "RDX": 2, "EDX": 3}
+        self.regs = {"RAX": 1, "RDX": 2, "EDX": 3, "RSP": 30}
         self.allocation = ReadLoopAllocation(4, 5, 6, 3, 1, 7, (4, 2, 6))
         index, bound = (1, 1), (1, 9)
         self.entry = DecodedBlock(3, (instruction("XOR64rr", index, index, index),), 20,
@@ -58,3 +58,14 @@ class VectorReadLoopTest(unittest.TestCase):
         self.assertIn(instruction("MOV64rr", (1, 12), (1, self.regs["RDX"])), setup)
         self.assertIn(instruction("SUB64rr", (1, 4), (1, 4), (1, 12)), setup)
         self.assertIn(instruction("IMUL64rri32", (1, 6), (1, 4), (2, 1)), setup)
+
+    def test_restore_keeps_the_committed_index_and_consumes_one_stack_slot(self):
+        allocation = replace(self.allocation, saved=(4, 1, 6))
+        source = self.function(self.rows)
+        corrected = lower_float_read(source, 3, 8, self.regs, allocation)
+        original = lower_float_read(source, 3, 8, self.regs, allocation, replay_original_saves=True)
+        sp = (1, self.regs["RSP"])
+        skip = instruction("LEA64r", sp, sp, (2, 1), (1, 0), (2, 8), (1, 0))
+        for fixed, vendor in zip(corrected.blocks[-5:-3], original.blocks[-5:-3], strict=True):
+            self.assertEqual(fixed.code, tuple(skip if row == instruction("POP64r", (1, 1)) else row for row in vendor.code))
+            self.assertEqual(fixed.code.count(skip), 1)

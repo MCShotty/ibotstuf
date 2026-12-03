@@ -14146,6 +14146,43 @@ from Intel. Inputs that expose the stale index are recorded in checkpoint
 643.
 [Backward interval construction](../reference/vector_register_intervals.py) · [Full native scan comparison](../tools/audit_intel_vector_register_intervals.py) · [Intervals, hardware results and hashes](../evidence/intel-1.0.10072.1125/vector-register-intervals.json)
 
+## Reconstruction 646 · Preserving the committed scalar index at vector exits
+
+The original compiler can save the scalar loop index before vector setup,
+compute the correct resume index, then restore the saved value at either
+exit. On an exact multiple of eight above eight elements, the caller
+returns and stores zero. With a remainder, the scalar loop starts again
+at zero and repeats earlier reads. A read of the index before its first
+write can change the allocator's save decision and expose this behavior.
+
+The default reconstruction now releases that stack slot with
+`lea rsp, [rsp+8]`. This preserves the committed index, the flags and
+the order of the other restores. It uses the induction register decoded
+from the loop. The audit can still select the original restore sequence
+to compare the emitted bytes with Intel's DLL.
+
+| Input length | Intel return and stored count | Corrected return and stored count | Scalar indices read after the packed loop |
+| --- | --- | --- | --- |
+| 16 | 0 | 16 | Neither version performs a scalar read |
+| 17 | 17 | 17 | Intel reads 0 through 16. The corrected loop reads only 16. |
+
+Six separately linked callers exercised RAX, RCX, RDX and R8 indices.
+Four callers saved the index, covering three physical registers. The
+original restore sequence matched all 3,378 Intel bytes across twelve
+placements. The correction changed the eight affected placements. The
+other four retained identical bytes.
+
+Hardware runs of the scalar and original translated callers made 4,752
+calls and recorded 224 incorrect counts from Intel. All 3,168 calls to
+the corrected code passed the return, stored count, memory and SIMD
+checks at lengths zero through 65 and four alignments. Separate
+instruction traces recorded the load indices for 780 executions. Across
+lengths one through 65, each affected Intel loop performed 1,865 scalar
+reads after its guard. The corrected loop performed 233. These are
+instruction counts for this read-loop form. The caller's lifted graph
+still comes from Intel.
+[Read-loop lowering](../reference/vector_read_loop.py) · [Hardware and index-trace audit](../tools/audit_intel_vector_index_restore.py) · [Per-caller results and emitted hashes](../evidence/intel-1.0.10072.1125/vector-index-restore.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -14308,6 +14345,8 @@ from Intel. Inputs that expose the stale index are recorded in checkpoint
    preservation regions from the caller graph and lifted statements.
    Checkpoint 645 constructs the complete live intervals and exit sets
    from the lifted caller and compares every visit through both placements.
+   Checkpoint 646 preserves the committed scalar index at both exits
+   and retains byte-exact replay of the original save behavior.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.

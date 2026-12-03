@@ -114,8 +114,11 @@ class SiblingSelectionProbe(VectorizerDriverReturnProbe):
         VectorizerDriverLoweringProbe.record_lowering(self, machine, pc, size, data)
         abstract = self.read_tree(self.get(self.lifted, "Q")[0])[self.blocks[4]]
         body = self.read_vector(abstract + 0x10)
+        compare = self.read_block_code(self.blocks[4])[-2]
+        assert compare.opcode == "CMP64rr"
+        index = compare.operands[0][1]
         phi, = (v for v in self.read_vector(self.lifted + 0xD0)
-                if v in body and self.get(v + 0x110, "I") == (self.register_ids["RAX"],))
+                if v in body and self.get(v + 0x110, "I") == (index,))
         entry, add = (self.get(slot, "Q")[0] for slot in self.operand_slots(phi))
         assert add in body and self.get(self.operand_slots(add)[0], "Q") == (phi,)
         assert [self.opcode_name(self.get(self.get(v + 0x38, "Q")[0], "I")[0]) for v in (entry, add)] == [
