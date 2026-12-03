@@ -1,3 +1,4 @@
+from dataclasses import replace
 import unittest
 
 from ibot.reference.control_flow import Edge, EdgeKind, UNKNOWN_COUNT
@@ -48,3 +49,12 @@ class VectorReadLoopTest(unittest.TestCase):
         source = self.function((self.rows[0], increment, *self.rows[2:]))
         with self.assertRaisesRegex(ValueError, "unit-stride"):
             lower_float_read(source, 3, 8, self.regs, self.allocation)
+
+    def test_division_temporaries_can_have_separate_assignments(self):
+        allocation = replace(self.allocation, divisor=11, remainder=12)
+        result = lower_float_read(self.function(self.rows), 3, 8, self.regs, allocation)
+        setup = result.blocks[-2].code
+        self.assertIn(instruction("DIV64r", (1, 11)), setup)
+        self.assertIn(instruction("MOV64rr", (1, 12), (1, self.regs["RDX"])), setup)
+        self.assertIn(instruction("SUB64rr", (1, 4), (1, 4), (1, 12)), setup)
+        self.assertIn(instruction("IMUL64rri32", (1, 6), (1, 4), (2, 1)), setup)

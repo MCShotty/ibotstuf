@@ -13939,6 +13939,38 @@ lowering. Generation of the interference graph, ordering of the
 virtuals and code emission under the added pressure are separate stages.
 [Portable register choice](../reference/vector_register_coloring.py) · [Native comparison](../tools/audit_intel_vector_register_coloring.py) · [Inputs and assignments](../evidence/intel-1.0.10072.1125/vector-register-coloring.json)
 
+## Reconstruction 640 · Register choices through complete caller emission
+
+Checkpoint 638 used the same physical register for the division remainder
+and the scalar resume index. Those assignments happened to coincide in
+its four inputs. With more registers live after the loop, Intel assigns
+the two values independently. The emitter now takes separate assignments
+for the divisor, remainder, rounded bound and resume index. The division
+defines the remainder, the subtraction reads it, and the multiply
+defines the index that scalar execution uses after the packed loop.
+
+The replay runs the reconstructed choices from checkpoint 639 into the
+emitter. It reads the live-register save plan when Intel hands it to the
+push/pop builder. It obtains the 32-bit aliases and the packed load
+destination from the register tables. Eleven of 14 independently linked
+callers needed different assignments for the remainder and resume index.
+
+| Input held in RSI | Remainder | Resume index | Saved registers | Emitted bytes |
+| --- | --- | --- | ---: | ---: |
+| No added reads | RDI | RDI | 4 | 275 |
+| Two added reads | RDI | R8 | 5 | 289 |
+| Eight added reads | RBX | R14 | 7 | 328 |
+| Twelve added reads | R13 | RBP | 11 | 377 |
+
+All 8,928 emitted bytes matched the original across 28 placements above
+and below the C helper. All 182 block profiles and their edges matched.
+The source and reconstructed callers passed 11,088 hardware calls. In
+784 cases the eight floats loaded by the last packed iteration were
+observable in YMM0. This emission comparison covers the 14 callers whose
+register choices succeeded on the first pass. Checkpoint 639 separately
+measures second-pass choices through the allocator's return.
+[Corrected emitter](../reference/vector_read_loop.py) · [Allocation, emission and execution comparison](../tools/audit_intel_allocated_read_callers.py) · [PEs, register roles and emitted hashes](../evidence/intel-1.0.10072.1125/allocated-read-callers.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -14089,6 +14121,8 @@ virtuals and code emission under the added pressure are separate stages.
    from the scalar graphs and the assigned registers.
    Checkpoint 639 reproduces physical register selection through both
    searches using the original interference graph and processing order.
+   Checkpoint 640 uses those choices in the complete caller and verifies
+   the distinct remainder and resume registers on hardware.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.

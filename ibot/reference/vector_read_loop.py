@@ -20,6 +20,8 @@ class ReadLoopAllocation:
     packed_index: int
     packed_result: int
     saved: tuple[int, ...]
+    divisor: int | None = None
+    remainder: int | None = None
 
 
 def lower_float_read(function: DecodedFunction, preheader: int, header: int, registers: Mapping[str, int],
@@ -75,15 +77,17 @@ def lower_float_read(function: DecodedFunction, preheader: int, header: int, reg
     eight, zero_imm = (IMMEDIATE, 8), (IMMEDIATE, 0)
     rax, rdx, edx = (reg(registers[name]) for name in ("RAX", "RDX", "EDX"))
     rounded, low, resume = reg(allocation.rounded64), reg(allocation.rounded32), reg(allocation.resume_index)
+    divisor = rounded if allocation.divisor is None else reg(allocation.divisor)
+    remainder = resume if allocation.remainder is None else reg(allocation.remainder)
     counter, index = reg(allocation.packed_count32), reg(allocation.packed_index)
     pushes = tuple(inst("PUSH64r", reg(r)) for r in allocation.saved)
     pops = tuple(inst("POP64r", reg(r)) for r in reversed(allocation.saved))
     guard = replace(predecessor, code=(*predecessor.code, inst("CMP64ri32", bound, eight), jump(scalar_setup, 6)),
                     successors=two(scalar_setup, vector_setup))
     setup = (*pushes, inst("PUSH64r", rax), inst("PUSH64r", rdx), inst("MOV32ri", edx, zero_imm),
-             inst("MOV64rr", rax, bound), inst("MOV64ri", rounded, eight), inst("DIV64r", rounded),
-             inst("MOV64rr", resume, rdx), inst("POP64r", rdx), inst("POP64r", rax),
-             inst("MOV64rr", rounded, bound), inst("SUB64rr", rounded, rounded, resume),
+             inst("MOV64rr", rax, bound), inst("MOV64ri", divisor, eight), inst("DIV64r", divisor),
+             inst("MOV64rr", remainder, rdx), inst("POP64r", rdx), inst("POP64r", rax),
+             inst("MOV64rr", rounded, bound), inst("SUB64rr", rounded, rounded, remainder),
              inst("IMUL64rri32", resume, rounded, (IMMEDIATE, 1)), inst("MOV32ri", counter, zero_imm),
              inst("MOV64rr", index, scalar_index))
     memory = (*load.operands[1:3], index, *load.operands[4:])
