@@ -13421,6 +13421,29 @@ come from executions of the packaged solver in the CPU emulator, with a
 zero misprediction word on every branch.
 [Reader-to-compiler replay](../tools/audit_intel_retained_serialized_profiles.py) · [Per-profile hashes and graph comparisons](../evidence/intel-1.0.10072.1125/retained-serialized-profiles.json)
 
+## Reconstruction 622 · From the shipped trace agent to the compiler
+
+Intel’s packaged trace agent accepted all five solver profiles with a
+module descriptor for the DLL that contains the solver. It encoded each
+one as a GetTrace response. The original client accepted every response,
+and the DLL matched its module descriptor against the CodeView record
+in the complete, unmodified PE file.
+
+The reconstructed profile writer records the module basename, PDB GUID,
+age and both branch-data vectors. The agent preserved all 2,966 branch
+and interval rows when it rebuilt the nested profile. Intel’s section
+reader then read directly from the returned message. Its compiler
+reproduced the block and successor counts from checkpoint 621 in all
+five cases.
+
+The pinned PE has GUID `d9553713-39c9-288c-4c4c-44205044422e` and
+age 1. Changing only the age to zero produced a response that both
+the agent and client accepted. The DLL rejected it when it read the
+image identity. The replay uses in-memory message transport, supplies
+the loaded-module lookup and file mapping, and selects the solver’s
+section span.
+[Single-module profile writer](../reference/branch_profile_writer.py) · [Agent, client and importer replay](../tools/audit_intel_retained_profile_exchange.py) · [Message hashes and identity results](../evidence/intel-1.0.10072.1125/retained-profile-exchange.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -13476,6 +13499,8 @@ zero misprediction word on every branch.
    620 follows those graphs through native compilation and measures all
    five resulting layouts on all five workloads. Checkpoint 621 verifies
    that Intel’s binary profile reader supplies those same retained graphs.
+   Checkpoint 622 follows those records through the packaged trace agent,
+   the translator client and its on-disk image identity check.
 2. **Trace automatic vectorizer admission.** Checkpoints 497–498 trace
    the generated counter from module construction to the nested count
    decision. Checkpoint 506 follows both nested outcomes through final

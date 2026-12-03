@@ -78,14 +78,15 @@ def fixture_image(guid, age, sections, signature):
 
 
 class IdentityProbe(ApplicationPresetProbe):
-    def __init__(self, image):
+    def __init__(self, image, *, file_view=FILE_VIEW, file_size=0x1000):
         super().__init__(image, ())
+        self.file_view = file_view
         vm = self.machine
         service_code = ((MAP_FILE, MAP_FILE + 1), (FINGERPRINT, FINGERPRINT + 1), (ACCEPT, ACCEPT + 1))
         map_ranges(vm, image, (*RANGES.values(), *service_code), UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
         map_ranges(vm, image, ((0x1EDA734, 0x1EDA735),), UC_PROT_READ, reuse_pages=True)
         vm.mem_map(STUBS, 0x1000, UC_PROT_READ | UC_PROT_EXEC)
-        vm.mem_map(FILE_VIEW, 0x1000, UC_PROT_READ | UC_PROT_WRITE)
+        vm.mem_map(file_view, (file_size + 4095) & -4096, UC_PROT_READ)
         for slot, entry, callback in (
             (MODULE_HANDLE, STUBS, self.lookup_module),
             (MODULE_PATH, STUBS + 0x10, self.module_path),
@@ -121,13 +122,13 @@ class IdentityProbe(ApplicationPresetProbe):
     def map_file(self, vm, address, size, data):
         path = vm.mem_read(vm.reg_read(UC_X86_REG_RCX), 64).split(b"\0", 1)[0]
         assert path == self.path
-        for reg, value in ((UC_X86_REG_RDX, 21), (UC_X86_REG_R8, 22), (UC_X86_REG_R9, FILE_VIEW)):
+        for reg, value in ((UC_X86_REG_RDX, 21), (UC_X86_REG_R8, 22), (UC_X86_REG_R9, self.file_view)):
             self.put(vm.reg_read(reg), "Q", value)
         vm.reg_write(UC_X86_REG_RAX, 1)
         self.services.append("map")
 
     def unmap(self, vm, address, size, data):
-        assert vm.reg_read(UC_X86_REG_RCX) == FILE_VIEW
+        assert vm.reg_read(UC_X86_REG_RCX) == self.file_view
         self.services.append("unmap")
         vm.reg_write(UC_X86_REG_RAX, 1)
 
@@ -166,7 +167,7 @@ class IdentityProbe(ApplicationPresetProbe):
         self.path = b"C:\\fixture\\" + name.encode("ascii")
         self.services = []
         if source:
-            self.machine.mem_write(FILE_VIEW, bytes(source))
+            self.machine.mem_write(self.file_view, bytes(source))
         control, entries = self.reserve(0x50), self.reserve(0x10)
         self.put(control + 8, "5Q", entries, entries, entries + 0x10, 0, PROFILE + root)
         frame = (self.stack_pointer & -16) + 0x80

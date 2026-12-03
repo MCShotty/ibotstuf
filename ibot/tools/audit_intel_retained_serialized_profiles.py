@@ -54,15 +54,18 @@ def encode_vectors(branches, intervals):
 
 
 class SerializedProfileFilter(ProfileFilter):
-    def __init__(self, image, serialized, bounds):
+    def __init__(self, image, serialized, bounds, *, profile_root=None):
         super().__init__(image)
         self.serialized, self.bounds = serialized, bounds
         self.read_rows, self.reader_sites, self.expansion_profiles = set(), set(), []
+        if profile_root is None:
+            assert serialized[4:8] == b'BTF0'
+            profile_root, = struct.unpack_from('<I', serialized)
+        self.profile_root = profile_root
 
     def attach_profile(self, loaded, rows):
         vm = self.vm
-        root, = struct.unpack_from('<I', self.serialized)
-        assert self.serialized[4:8] == b'BTF0'
+        root = self.profile_root
         branch_vector, range_vector = profile_vectors(self.serialized, root)
         start, end = self.bounds
         modeled = attach_section(BRANCH.iter_unpack(branch_vector), RANGE.iter_unpack(range_vector), (loaded,), 0, loaded + start, end - start)
@@ -119,10 +122,11 @@ class SerializedProfileFilter(ProfileFilter):
         self.vm.hook_add(UC_HOOK_MEM_READ, read_range, begin=first, end=last - 1)
 
 
-def check_case(image, bounds, base, inputs, verified):
+def check_case(image, bounds, base, inputs, verified, *, probe=None):
     e, raw, extents, branches, intervals, visits, steps = inputs
-    serialized = encode_vectors(branches, intervals)
-    probe = SerializedProfileFilter(image, serialized, bounds)
+    if probe is None:
+        probe = SerializedProfileFilter(image, encode_vectors(branches, intervals), bounds)
+    serialized = probe.serialized
     result = import_profile(image, raw, base, extents, branches, intervals, visits, steps, save_graph=True, probe=probe)
     assert normalized(result) == verified and probe.expansion_profiles == [probe.profile]
     assert probe.read_rows == set(range(len(intervals)))
