@@ -15009,6 +15009,36 @@ packed iteration. All 392 eight-lane arithmetic results also matched.
 
 [Frame and final instruction comparison](../tools/audit_intel_vector_pressure_frames.py) · [Hardware register checks](../tools/audit_intel_compiled_sibling_loads.py) · [Per-image frames, placements and execution results](../evidence/intel-1.0.10072.1125/vector-pressure-frames.json)
 
+## Reconstruction 674 · Which allocation fields determine the register-save frame
+
+In six linked numerical callers, Intel built the save list from two inputs.
+It preserved the registers required by the selected region, then added the
+physical registers assigned to temporaries unless their first access
+exempted them. It chose the stack-width alias for each SIMD register and
+sorted the resulting register IDs. The reconstruction predicted all 57
+list entries and all 228 saves and restores at the two entries and two exits.
+
+The two fourteen-constant loops each had 49 temporaries and used the same
+set of physical registers. Adding an earlier read of YMM1 and YMM2 removed
+their exemption, which accounts for the additional 64 bytes
+in checkpoint 673. Conversely, on the loop with fourteen live integer
+inputs, six temporaries used only RAX, RBP, RCX and RSI. The region required
+nine integer registers, including RCX. RAX was exempt. The resulting frame
+saved eleven integer registers.
+
+The allocation records were observed from the allocator's return to the
+start of their teardown. Intel copied each of the 148 virtual-register
+records twice. Each copy read both the physical assignment and the group
+field. The operand walk read the original physical assignments 420 times.
+The save-list pass read each copied physical assignment once. Across the
+296 copies, traced through the return from each copy's destructor, there
+were zero reads of the copied group. There were also zero reads of the
+allocator's group extent. Every temporary in these six callers had a
+physical assignment. The stack destination of a temporary that exhausts
+both register searches remains open.
+
+[Original allocation field trace](../tools/audit_intel_vector_frame_inputs.py) · [Reconstructed save selection](../reference/vector_register_saves.py) · [Per-caller field reads, exemptions and saved registers](../evidence/intel-1.0.10072.1125/vector-frame-inputs.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -15233,6 +15263,8 @@ packed iteration. All 392 eight-lane arithmetic results also matched.
    to the first unavailable operand binding in the original compiler.
    Checkpoint 673 verifies the emitted save frames and all 256 bits of
    the high registers across the last fully assigned constant pools.
+   Checkpoint 674 follows both copies of every allocation record to their
+   destruction and identifies the register sets used to build those frames.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.

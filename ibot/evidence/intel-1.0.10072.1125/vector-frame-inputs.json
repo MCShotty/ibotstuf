@@ -1,0 +1,607 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "copy_fields": {
+      "start_rva": 3445582,
+      "end_rva": 3445618,
+      "sha256": "e19d8fac6476673785dffab20d7abd5452aee0b9f21f7e49286804dea1ff1210",
+      "instructions": 8
+    },
+    "select_virtual_assignment": {
+      "start_rva": 3429488,
+      "end_rva": 3429563,
+      "sha256": "98eb0448ada63f8c30384486262978edb296464af5497b42673261f6c5f25c2b",
+      "instructions": 14
+    },
+    "destroy_first_copy": {
+      "start_rva": 3429074,
+      "end_rva": 3429086,
+      "sha256": "d8397cf6b9dc04802df89d1e003207989d0a254cdd550547f306103ba70b79c4",
+      "instructions": 2
+    },
+    "destroy_selection_copy": {
+      "start_rva": 3430135,
+      "end_rva": 3430147,
+      "sha256": "cbcb9fc723fda40617999b15717f9610d5cb15646e2378e784ecbda74994937c",
+      "instructions": 2
+    },
+    "pass_register_list_to_frame_builder": {
+      "start_rva": 3430998,
+      "end_rva": 3431031,
+      "sha256": "9ce6453b0a9e963cbb1333f69df95b539dbc21c3f335b4ef5da37067fcd4c134",
+      "instructions": 7
+    },
+    "release_allocation_records": {
+      "start_rva": 3433987,
+      "end_rva": 3434029,
+      "sha256": "a3d1f2ca1b2778635e55bea820c06a6116be548665337a9de9300df979998b62",
+      "instructions": 7
+    }
+  },
+  "totals": {
+    "images": 6,
+    "virtuals": 148,
+    "saved_registers": 57,
+    "save_and_restore_operations": 228,
+    "copies_observed_through_destruction": 296,
+    "group_copies": 296,
+    "physical_field_copies": 296,
+    "physical_operand_reads": 420,
+    "copied_physical_selections": 148,
+    "copied_group_reads": 0,
+    "extent_reads": 0
+  },
+  "cases": {
+    "plain": {
+      "source_pe_sha256": "c28d967d65f1404de5c0da2474eeeced640bacef181cbc8dc33a95478168159d",
+      "virtuals": 6,
+      "assigned_roots": [
+        "RAX",
+        "RCX",
+        "RDI",
+        "RDX"
+      ],
+      "exempt_assigned_roots": [
+        "RAX"
+      ],
+      "region_preserves": [
+        "R15"
+      ],
+      "saved_registers": [
+        "RCX",
+        "RDI",
+        "RDX",
+        "R15"
+      ],
+      "copies_observed_through_destruction": 12,
+      "stages": [
+        "initial_scan",
+        "operand_substitution",
+        "preservation_selection",
+        "assemble_save_list",
+        "build_frames",
+        "finish_caller"
+      ],
+      "field_reads": [
+        {
+          "phase": "initial_scan",
+          "field": "group",
+          "pc": "0x34936a",
+          "count": 6
+        },
+        {
+          "phase": "initial_scan",
+          "field": "physical",
+          "pc": "0x34934e",
+          "count": 6
+        },
+        {
+          "phase": "operand_substitution",
+          "field": "physical",
+          "pc": "0x851872",
+          "count": 11
+        },
+        {
+          "phase": "operand_substitution",
+          "field": "physical",
+          "pc": "0x85197a",
+          "count": 9
+        },
+        {
+          "phase": "preservation_selection",
+          "field": "copied_physical",
+          "pc": "0x3454aa",
+          "count": 6
+        },
+        {
+          "phase": "preservation_selection",
+          "field": "group",
+          "pc": "0x34936a",
+          "count": 6
+        },
+        {
+          "phase": "preservation_selection",
+          "field": "physical",
+          "pc": "0x34934e",
+          "count": 6
+        }
+      ],
+      "save_operations": 16
+    },
+    "integer_pressure": {
+      "source_pe_sha256": "8551b18710664f6fc250f437c3ccb07ffd24aa3a8e17c6485bcb7f74806f7729",
+      "virtuals": 6,
+      "assigned_roots": [
+        "RAX",
+        "RBP",
+        "RCX",
+        "RSI"
+      ],
+      "exempt_assigned_roots": [
+        "RAX"
+      ],
+      "region_preserves": [
+        "R10",
+        "R12",
+        "R14",
+        "R15",
+        "R8",
+        "R9",
+        "RBX",
+        "RCX",
+        "RDI"
+      ],
+      "saved_registers": [
+        "RBP",
+        "RBX",
+        "RCX",
+        "RDI",
+        "RSI",
+        "R8",
+        "R9",
+        "R10",
+        "R12",
+        "R14",
+        "R15"
+      ],
+      "copies_observed_through_destruction": 12,
+      "stages": [
+        "initial_scan",
+        "operand_substitution",
+        "preservation_selection",
+        "assemble_save_list",
+        "build_frames",
+        "finish_caller"
+      ],
+      "field_reads": [
+        {
+          "phase": "initial_scan",
+          "field": "group",
+          "pc": "0x34936a",
+          "count": 6
+        },
+        {
+          "phase": "initial_scan",
+          "field": "physical",
+          "pc": "0x34934e",
+          "count": 6
+        },
+        {
+          "phase": "operand_substitution",
+          "field": "physical",
+          "pc": "0x851872",
+          "count": 11
+        },
+        {
+          "phase": "operand_substitution",
+          "field": "physical",
+          "pc": "0x85197a",
+          "count": 9
+        },
+        {
+          "phase": "preservation_selection",
+          "field": "copied_physical",
+          "pc": "0x3454aa",
+          "count": 6
+        },
+        {
+          "phase": "preservation_selection",
+          "field": "group",
+          "pc": "0x34936a",
+          "count": 6
+        },
+        {
+          "phase": "preservation_selection",
+          "field": "physical",
+          "pc": "0x34934e",
+          "count": 6
+        }
+      ],
+      "save_operations": 44
+    },
+    "one_constant": {
+      "source_pe_sha256": "560635b82468f5ba0ba1f5409eb61020fb841d62f729d9f69eab3df334cf6110",
+      "virtuals": 10,
+      "assigned_roots": [
+        "R8",
+        "RAX",
+        "RCX",
+        "RDI",
+        "RDX",
+        "ZMM1",
+        "ZMM2"
+      ],
+      "exempt_assigned_roots": [
+        "RAX",
+        "ZMM1",
+        "ZMM2"
+      ],
+      "region_preserves": [
+        "R15"
+      ],
+      "saved_registers": [
+        "RCX",
+        "RDI",
+        "RDX",
+        "R8",
+        "R15"
+      ],
+      "copies_observed_through_destruction": 20,
+      "stages": [
+        "initial_scan",
+        "operand_substitution",
+        "preservation_selection",
+        "assemble_save_list",
+        "build_frames",
+        "finish_caller"
+      ],
+      "field_reads": [
+        {
+          "phase": "initial_scan",
+          "field": "group",
+          "pc": "0x34936a",
+          "count": 10
+        },
+        {
+          "phase": "initial_scan",
+          "field": "physical",
+          "pc": "0x34934e",
+          "count": 10
+        },
+        {
+          "phase": "operand_substitution",
+          "field": "physical",
+          "pc": "0x851872",
+          "count": 16
+        },
+        {
+          "phase": "operand_substitution",
+          "field": "physical",
+          "pc": "0x85197a",
+          "count": 14
+        },
+        {
+          "phase": "preservation_selection",
+          "field": "copied_physical",
+          "pc": "0x3454aa",
+          "count": 10
+        },
+        {
+          "phase": "preservation_selection",
+          "field": "group",
+          "pc": "0x34936a",
+          "count": 10
+        },
+        {
+          "phase": "preservation_selection",
+          "field": "physical",
+          "pc": "0x34934e",
+          "count": 10
+        }
+      ],
+      "save_operations": 20
+    },
+    "fourteen_constants": {
+      "source_pe_sha256": "b29283db81d105bb2af873a6b88f1bae432c186f44adb60e50ae7b875ca518ab",
+      "virtuals": 49,
+      "assigned_roots": [
+        "R8",
+        "RAX",
+        "RCX",
+        "RDI",
+        "RDX",
+        "ZMM1",
+        "ZMM10",
+        "ZMM11",
+        "ZMM12",
+        "ZMM13",
+        "ZMM14",
+        "ZMM15",
+        "ZMM2",
+        "ZMM3",
+        "ZMM4",
+        "ZMM5",
+        "ZMM6",
+        "ZMM7",
+        "ZMM8",
+        "ZMM9"
+      ],
+      "exempt_assigned_roots": [
+        "RAX",
+        "ZMM1",
+        "ZMM2",
+        "ZMM3",
+        "ZMM4",
+        "ZMM5"
+      ],
+      "region_preserves": [
+        "R15"
+      ],
+      "saved_registers": [
+        "RCX",
+        "RDI",
+        "RDX",
+        "R8",
+        "R15",
+        "YMM6",
+        "YMM7",
+        "YMM8",
+        "YMM9",
+        "YMM10",
+        "YMM11",
+        "YMM12",
+        "YMM13",
+        "YMM14",
+        "YMM15"
+      ],
+      "copies_observed_through_destruction": 98,
+      "stages": [
+        "initial_scan",
+        "operand_substitution",
+        "preservation_selection",
+        "assemble_save_list",
+        "build_frames",
+        "finish_caller"
+      ],
+      "field_reads": [
+        {
+          "phase": "initial_scan",
+          "field": "group",
+          "pc": "0x34936a",
+          "count": 49
+        },
+        {
+          "phase": "initial_scan",
+          "field": "physical",
+          "pc": "0x34934e",
+          "count": 49
+        },
+        {
+          "phase": "operand_substitution",
+          "field": "physical",
+          "pc": "0x851872",
+          "count": 68
+        },
+        {
+          "phase": "operand_substitution",
+          "field": "physical",
+          "pc": "0x85197a",
+          "count": 66
+        },
+        {
+          "phase": "preservation_selection",
+          "field": "copied_physical",
+          "pc": "0x3454aa",
+          "count": 49
+        },
+        {
+          "phase": "preservation_selection",
+          "field": "group",
+          "pc": "0x34936a",
+          "count": 49
+        },
+        {
+          "phase": "preservation_selection",
+          "field": "physical",
+          "pc": "0x34934e",
+          "count": 49
+        }
+      ],
+      "save_operations": 60
+    },
+    "earlier_vector_reads": {
+      "source_pe_sha256": "42d76be8833a862bc3b8fd929c4414bbe8099e9b0f3df9519c18918ef24203b5",
+      "virtuals": 49,
+      "assigned_roots": [
+        "R8",
+        "RAX",
+        "RCX",
+        "RDI",
+        "RDX",
+        "ZMM1",
+        "ZMM10",
+        "ZMM11",
+        "ZMM12",
+        "ZMM13",
+        "ZMM14",
+        "ZMM15",
+        "ZMM2",
+        "ZMM3",
+        "ZMM4",
+        "ZMM5",
+        "ZMM6",
+        "ZMM7",
+        "ZMM8",
+        "ZMM9"
+      ],
+      "exempt_assigned_roots": [
+        "RAX",
+        "ZMM3",
+        "ZMM4",
+        "ZMM5"
+      ],
+      "region_preserves": [
+        "R15"
+      ],
+      "saved_registers": [
+        "RCX",
+        "RDI",
+        "RDX",
+        "R8",
+        "R15",
+        "YMM1",
+        "YMM2",
+        "YMM6",
+        "YMM7",
+        "YMM8",
+        "YMM9",
+        "YMM10",
+        "YMM11",
+        "YMM12",
+        "YMM13",
+        "YMM14",
+        "YMM15"
+      ],
+      "copies_observed_through_destruction": 98,
+      "stages": [
+        "initial_scan",
+        "operand_substitution",
+        "preservation_selection",
+        "assemble_save_list",
+        "build_frames",
+        "finish_caller"
+      ],
+      "field_reads": [
+        {
+          "phase": "initial_scan",
+          "field": "group",
+          "pc": "0x34936a",
+          "count": 49
+        },
+        {
+          "phase": "initial_scan",
+          "field": "physical",
+          "pc": "0x34934e",
+          "count": 49
+        },
+        {
+          "phase": "operand_substitution",
+          "field": "physical",
+          "pc": "0x851872",
+          "count": 68
+        },
+        {
+          "phase": "operand_substitution",
+          "field": "physical",
+          "pc": "0x85197a",
+          "count": 66
+        },
+        {
+          "phase": "preservation_selection",
+          "field": "copied_physical",
+          "pc": "0x3454aa",
+          "count": 49
+        },
+        {
+          "phase": "preservation_selection",
+          "field": "group",
+          "pc": "0x34936a",
+          "count": 49
+        },
+        {
+          "phase": "preservation_selection",
+          "field": "physical",
+          "pc": "0x34934e",
+          "count": 49
+        }
+      ],
+      "save_operations": 68
+    },
+    "reused_constants": {
+      "source_pe_sha256": "8bfa45577bb2d4be8891949b60a34935f8d728c174571e4da015da036fb9b7cd",
+      "virtuals": 28,
+      "assigned_roots": [
+        "R8",
+        "RAX",
+        "RCX",
+        "RDI",
+        "RDX",
+        "ZMM1",
+        "ZMM2",
+        "ZMM3",
+        "ZMM4"
+      ],
+      "exempt_assigned_roots": [
+        "RAX",
+        "ZMM1",
+        "ZMM2",
+        "ZMM3",
+        "ZMM4"
+      ],
+      "region_preserves": [
+        "R15"
+      ],
+      "saved_registers": [
+        "RCX",
+        "RDI",
+        "RDX",
+        "R8",
+        "R15"
+      ],
+      "copies_observed_through_destruction": 56,
+      "stages": [
+        "initial_scan",
+        "operand_substitution",
+        "preservation_selection",
+        "assemble_save_list",
+        "build_frames",
+        "finish_caller"
+      ],
+      "field_reads": [
+        {
+          "phase": "initial_scan",
+          "field": "group",
+          "pc": "0x34936a",
+          "count": 28
+        },
+        {
+          "phase": "initial_scan",
+          "field": "physical",
+          "pc": "0x34934e",
+          "count": 28
+        },
+        {
+          "phase": "operand_substitution",
+          "field": "physical",
+          "pc": "0x851872",
+          "count": 48
+        },
+        {
+          "phase": "operand_substitution",
+          "field": "physical",
+          "pc": "0x85197a",
+          "count": 34
+        },
+        {
+          "phase": "preservation_selection",
+          "field": "copied_physical",
+          "pc": "0x3454aa",
+          "count": 28
+        },
+        {
+          "phase": "preservation_selection",
+          "field": "group",
+          "pc": "0x34936a",
+          "count": 28
+        },
+        {
+          "phase": "preservation_selection",
+          "field": "physical",
+          "pc": "0x34934e",
+          "count": 28
+        }
+      ],
+      "save_operations": 20
+    }
+  }
+}
