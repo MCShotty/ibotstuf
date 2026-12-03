@@ -132,7 +132,7 @@ def compare(image, encoder, *, after_placement=None):
                                  conditional_blocks=len(decisions['conditional_blocks']),
                                  **layout.place(owner, graphs[a], modeled.functions[a], describe)))
             if after_placement is not None:
-                after_placement(eighths, layout, owners, modeled.functions, graphs, rows)
+                after_placement(eighths, layout, owners, modeled.functions, graphs, rows, subset)
 
         subset = {a: source[a] for a in module}
         replay = inline_module(pipeline, subset, module, edge_order, False, after_inline=place)

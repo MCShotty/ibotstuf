@@ -12848,6 +12848,37 @@ a parent through the profile gate only when every direct child header
 had zero executions. The two admitted replays end at graph construction.
 [Original dispatcher and call checks](../tools/audit_intel_retained_dependency_loops.py) · [Five measured profiles and ten repetition controls](../evidence/intel-1.0.10072.1125/retained-dependency-loops.json) · [Reconstructed loop selection](../reference/decoded_dependency_loops.py)
 
+## Reconstruction 604 · Cold splitting and emitted bytes across the retained region
+
+Intel split 32 of 38 function visits across the five original profiles.
+After block placement and dependency-loop analysis, its default splitter
+moved 645 of 1,549 blocks into cold sections. The reconstruction matched
+the decision and final fragment of every block.
+
+| Solver input in eighths | Functions split / retained | Blocks placed in cold sections | Hot bytes before | Hot bytes after | Cold bytes after |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 7 / 7 | 150 | 7,870 | 5,076 | 2,817 |
+| 1 | 7 / 9 | 140 | 8,367 | 5,757 | 2,624 |
+| 4 | 7 / 9 | 138 | 8,355 | 5,784 | 2,588 |
+| 7 | 7 / 9 | 133 | 8,377 | 6,014 | 2,396 |
+| 8 | 4 / 4 | 84 | 4,283 | 2,735 | 1,569 |
+
+Across these layouts, splitting reduced the hot sections by 11,886
+bytes, from 37,252 to 25,366. The cold sections contained 11,994 bytes.
+The combined size grew by 108 bytes after branch repair and relaxation.
+At one, four and seven eighths the scoring function at `0x86b6f0` kept
+all 182 bytes together. At zero and eight eighths it split into 113 hot
+and 77 cold bytes. The division is a consequence of the measured profile
+and physical block order with the same original function bytes.
+
+Intel measured all 38 initial layouts and 32 split alternatives. The
+reconstruction reproduced every byte in the 102 trial sections, all
+3,059 block ranges and the section, offset and target of all 1,730
+relocations. The byte comparison includes ordinary direct calls and
+short, near and cross-fragment jumps. These are the section contents
+used by the splitter before final module linking.
+[Original cold-split replay](../tools/audit_intel_retained_cold_split.py) · [Trial section hashes, block ranges and relocation targets](../evidence/intel-1.0.10072.1125/retained-cold-split.json) · [Reconstructed split decision](../reference/decoded_split.py)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -12999,8 +13030,9 @@ had zero executions. The two admitted replays end at graph construction.
    with two option sets. Checkpoints 595–603 connect region discovery,
    measured profile counts, admission, cleanup, inlining, branch conversion,
    block placement and dependency-loop selection for up to nine retained
-   functions. Follow those complete sets through cold splitting, function
-   placement and final emission.
+   functions. Checkpoint 604 carries those sets through cold splitting
+   and both initial and proposed trial sections. Follow the selected
+   fragments through function placement and final emission.
    Checkpoint 579 discovers the switch extent and its case table directly
    from a sampled PE using the original exception-index behavior.
    Checkpoint 561 joins local and original

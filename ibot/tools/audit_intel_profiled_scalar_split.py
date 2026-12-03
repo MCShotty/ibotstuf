@@ -132,7 +132,7 @@ class ProfiledSplitProbe(sizing.BranchSplitProbe):
         self.trials.append(dict(hot=hot, cold=cold_size, fragments=fragments, block_order=[self.ids[b] for b in order],
                                 block_ranges=spans, branch_relocations=relocations))
 
-    def run(self, fn=CALLER):
+    def run(self, fn=CALLER, *, instruction_limit=2_000_000):
         self.owner, self.ids = self.owners[fn], self.block_ids[fn]
         self.trials, self.locked = [], False
         initial_metrics = self.get(cold.METRICS + 0x10, "2Q")
@@ -142,7 +142,7 @@ class ProfiledSplitProbe(sizing.BranchSplitProbe):
         initial_tags = tuple(self.get(b + 0xBC, "I")[0] for b in initial_order)
         samples, quality = self.get(self.owner + 0x1A8, "Qf")
         self.call(cold.SPLIT, ((x86.UC_X86_REG_RCX, cold.METRICS), (x86.UC_X86_REG_RDX, self.owner),
-                               (x86.UC_X86_REG_R8, cold.STRATEGY)), count=2_000_000)
+                               (x86.UC_X86_REG_R8, cold.STRATEGY)), count=instruction_limit)
         order = self.layout()
         assert bool(self.trials) == cold_split_profile_eligible(samples, quality, counts)
         assert before == {b: weighted_edges(self, b) for b in order}

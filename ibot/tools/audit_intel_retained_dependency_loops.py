@@ -132,7 +132,7 @@ def compare(image, encoder):
     placed = json.loads((EVIDENCE / 'retained-block-placement.json').read_bytes())
     cases = []
 
-    def inspect(eighths, probe, owners, functions, graphs, placements):
+    def inspect(eighths, probe, owners, functions, graphs, placements, _source):
         functions = {rva: replace(fn, layout=tuple(fn.blocks[i].label for i in row['order']))
                      for (rva, fn), row in zip(functions.items(), placements, strict=True)}
         assert all(row['rva'] == rva for row, rva in zip(placements, functions, strict=True))

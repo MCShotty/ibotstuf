@@ -13,6 +13,7 @@ from unicorn import x86_const as reg
 from ibot.reference.block_order import ext_tsp_inputs
 from ibot.reference.decoded_block_layout import place_profiled_blocks
 from ibot.reference.decoded_split import plan_decoded_split
+from ibot.reference.guarded_block_layout import SYMBOL
 from ibot.reference.inline_module import DirectTarget, inline_decoded_calls
 from .audit_intel_default_block_order import EXT_SOLVER, EXT_TSP, INSTALL, RELEASE
 from .audit_intel_packaged_tail_inlining import (
@@ -81,11 +82,14 @@ class SplitBytes(ProfiledSplitProbe):
         self.symbol_targets.append(self.get(expr + 0x10, 'Q')[0])
         super().relocate(vm, address, size, data)
 
+    def target_symbols(self):
+        return {self.get(ptr + 0x70, 'Q')[0]: (rva, i)
+                for rva, blocks in self.block_ids.items() for ptr, i in blocks.items()}
+
     def record_measurement(self, vm, address, size, data):
         super().record_measurement(vm, address, size, data)
         trial = self.trials[-1]
-        symbols = {self.get(ptr + 0x70, 'Q')[0]: (rva, i)
-                   for rva, blocks in self.block_ids.items() for ptr, i in blocks.items()}
+        symbols = self.target_symbols()
         for reloc, symbol in zip(trial['branch_relocations'], self.symbol_targets, strict=True):
             reloc['target'] = symbols[symbol]
         sections, count = self.get(ASSEMBLER + 0x28, 'QI')
@@ -117,12 +121,26 @@ def check_trial(rva, fn, plan, native, fixed):
     for branch in plan.branches:
         branches[branch.source].append(branch)
     expected, relocations = [bytearray() for _ in native['sections']], []
+
+    def append_displacement(fragment, section, target, width):
+        if target in positions and positions[target][0] == fragment:
+            delta = positions[target][1] - len(section) - width
+        else:
+            assert width == 4
+            destination = (rva, owned[target]) if target in owned else (target, 0)
+            relocations.append((fragment, len(section), destination))
+            delta = -4
+        section.extend(delta.to_bytes(width, 'little', signed=True))
+
     for label in fn.layout:
         fragment, start = positions[label]
         section = expected[fragment]
         assert len(section) == start
         for row in rows[label]:
-            if not row.opcode.startswith(('JMP_', 'JCC_')):
+            if row.opcode == 'CALL64pcrel32' and row.operands[0][0] == SYMBOL:
+                section.append(0xe8)
+                append_displacement(fragment, section, row.operands[0][1], 4)
+            elif not row.opcode.startswith(('JMP_', 'JCC_')):
                 section.extend(fixed[row.location])
         for branch in branches[label]:
             assert len(section) == branch.offset
@@ -132,14 +150,7 @@ def check_trial(rva, fn, plan, native, fixed):
             else:
                 op = b'\xeb' if width == 1 else b'\xe9'
             section.extend(op)
-            if branch.target in positions and positions[branch.target][0] == fragment:
-                delta = positions[branch.target][1] - len(section) - width
-            else:
-                assert width == 4
-                destination = (rva, owned[branch.target]) if branch.target in owned else (branch.target, 0)
-                relocations.append((fragment, len(section), destination))
-                delta = -4
-            section.extend(delta.to_bytes(width, 'little', signed=True))
+            append_displacement(fragment, section, branch.target, width)
     assert expected == native['sections']
     observed = [(f['section'], f['instruction_offset'] + f['field'], f['target']) for f in native['branch_relocations']]
     assert all(f['kind'] == 136 for f in native['branch_relocations']) and relocations == observed
