@@ -13105,6 +13105,35 @@ with zero diagnostics. These two bindings exercise the writer’s response
 to a resolved symbol. Its upstream choice of symbol placement remains open.
 [Fragment writer](../reference/windows_unwind.py) · [Original writer and append loop](../tools/audit_intel_retained_unwind_emission.py) · [Emitted bytes, references and runtime-function rows](../evidence/intel-1.0.10072.1125/retained-unwind-emission.json)
 
+## Reconstruction 612 · Restoring the caller after a deferred register save
+
+Wine’s AMD64 unwinder restored the caller’s full checked state at all
+15 sampled source stops in the solver function at RVA `0x86d460`.
+Across the five translated layouts, two placements and five solver
+inputs, 50 of 150 stops restored the full state. At the other 100
+the unwinder returned the callee’s current RDI. The return address,
+stack pointer, seven other nonvolatile general registers and ten
+nonvolatile XMM registers agreed with the recorded caller in all 150.
+
+The source saves RDI at `0x86d4e1` into `[rsp + 0x40]` and reuses it
+inside the loop. Its secondary unwind record describes that save.
+Checkpoint 611’s hot record for the translated function contains the
+primary operations alone. Before the save, all 50 translated stops
+matched. At the loop body and immediately before the register restore,
+each sampled with a changed RDI, all 100 differed. On the half-taken
+profile and input, the caller held `0x4201b00` and the loop held
+`0x4202ca8`. The emitted metadata returned `0x4202ca8`.
+
+For a control, the same captured states were unwound with the source
+RDI save chained to the emitted hot record over the sampled interval.
+All 150 controls recovered the caller. The CPU replay redirected the
+chosen solver function and recorded its actual register and stack bytes
+at all three stops. Wine 10 performed function lookup and virtual
+unwinding. This result covers those instructions and these emitted
+tables. Windows exception delivery and the other secondary save ranges
+remain open.
+[Machine-state capture and Wine replay](../tools/audit_intel_retained_stack_unwind.py) · [Captured frames](../evidence/intel-1.0.10072.1125/retained-stack-unwind.json) · [Lookup, unwind and control results](../evidence/intel-1.0.10072.1125/wine-retained-stack-unwind.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -13269,7 +13298,9 @@ to a resolved symbol. Its upstream choice of symbol placement remains open.
    projected block trace and solver result. Checkpoint 610 identifies
    the exact source unwind objects that Intel indexes for these modules.
    Checkpoint 611 reproduces the metadata appended to the measured hot
-   and cold ranges. Continue with stack restoration at observed PCs.
+   and cold ranges. Checkpoint 612 verifies a deferred RDI save against
+   the actual caller on the source and all five linked layouts.
+   Trace preparation and placement of the GS handler symbol for this set.
    Checkpoint 579 discovers the switch extent and its case table directly
    from a sampled PE using the original exception-index behavior.
    Checkpoint 561 joins local and original
