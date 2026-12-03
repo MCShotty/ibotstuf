@@ -27,7 +27,7 @@ from .llvm19_mc import build_encoder, instruction_flags
 
 
 class VirtualReadProbe(DecodedOperandProbe):
-    def __init__(self, vendor, plan, helper, rvas, *, tables):
+    def __init__(self, vendor, plan, helper, caller, rvas, mode, *, tables):
         super().__init__(vendor, tables)
         self.plan, self.helper_rva = plan, rvas["twice"]
         self.machine.hook_add(UC_HOOK_CODE, self.compare_plan, begin=DISCOVER, end=DISCOVER)
@@ -70,7 +70,7 @@ class VirtualReadProbe(DecodedOperandProbe):
                     live_intervals=sum(map(len, self.predicted_ranges.values())), search_passes=self.passes)
 
 
-def audit(dll, directory, tool, *, probe_class=VirtualReadProbe):
+def audit(dll, directory, tool, *, probe_class=VirtualReadProbe, extra_variants=()):
     data = dll.read_bytes()
     if digest(data) != REFERENCE_SHA256:
         raise ValueError("Unexpected Intel reference SHA-256")
@@ -84,7 +84,7 @@ def audit(dll, directory, tool, *, probe_class=VirtualReadProbe):
     variants = (("baseline", "rsi", "r10", 0, ""), ("four_live", "rsi", "r10", 4, ""),
                 ("eight_live", "rsi", "r10", 8, ""), ("twelve_live", "rsi", "r10", 12, ""),
                 ("alternate", "r13", "r11", 0, ""), ("alternate_eight", "r13", "r11", 8, ""),
-                ("ineligible_callee", "r13", "r11", 8, assembly("movl (%%rbx), %%r10d")))
+                ("ineligible_callee", "r13", "r11", 8, assembly("movl (%%rbx), %%r10d")), *extra_variants)
     cases, totals = {}, Counter()
     for name, base, bound, pressure, extra_load in variants:
         work = directory / name

@@ -70,7 +70,8 @@ class BlockValues:
     snapshots: dict[int, tuple[Producer, ...]] = field(default_factory=dict)
 
 
-def _link_body(block, entry, body, calls):
+def link_register_body(block, entry, body, calls):
+    """Link an ordinary instruction sequence against the incoming register definitions."""
     current, reads, snapshots = list(entry), {}, {}
     for ordinal, operands in body:
         reads[ordinal] = tuple(current[r] for r in operands.reads)
@@ -113,7 +114,7 @@ def initial_value_graph(order: Sequence[int], predecessors: Sequence[Sequence[in
                         merges[r] = incoming
                         current[r] = Value("merge", block, r)
             entry = tuple(current)
-        end, reads, snapshots = _link_body(block, entry, bodies[block], calls)
+        end, reads, snapshots = link_register_body(block, entry, bodies[block], calls)
         blocks[block] = BlockValues(entry, end, merges, reads, deferred, snapshots)
     return blocks
 

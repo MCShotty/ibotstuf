@@ -14635,6 +14635,40 @@ live-interval inputs still use Intel's lifted statement positions and
 terminal-use graph. Those inputs are the next dependency to reconstruct.
 [Virtual and physical lowering](../reference/vector_read_loop.py) · [Boundary and emission comparison](../tools/audit_intel_vector_virtual_read.py) · [Per-caller register choices and execution results](../evidence/intel-1.0.10072.1125/vector-virtual-read.json)
 
+## Reconstruction 661 · Choosing registers from the decoded caller
+
+The reconstruction now predicts the physical assignment and save list for
+an admitted indexed float read before running the original vectorizer. It
+uses the decoded scalar caller and helper, the virtual instructions from
+checkpoint 660, and the static x86 register classes and instruction
+descriptors. The DLL supplies the comparison after the prediction.
+
+Intel preserves the scalar caller's existing merge nodes as it inserts
+four blocks. At each of the four edge splits it refreshes the register
+state. A fifth refresh sees the completed graph. The five calls see
+zero, zero, two, sixteen and twenty-four generated instructions. The
+nine widened callers retained all 54 original merge nodes at the same
+addresses in their respective runs. The model seeds the new graph from
+the settled source values and derives the merge order and the
+register-use information consumed by the allocator. Rebuilding the
+finished graph as a fresh function gave a different merge count in the
+baseline caller.
+
+Across nine widened callers, the comparison matched 117 merge
+statements, every block's allocator positions, all 2,027 live intervals,
+all 36 preservation regions and all 54 physical choices. With 13, 14
+and 15 extra live general-purpose registers, the second register search
+supplied one, three and five choices respectively. The resulting
+callers were 378, 380 and 386 bytes. The save lists matched in full,
+including their order.
+
+Ten linked Windows images included twenty callers and both scalar
+controls. At two placements apiece, all 10,256 emitted bytes matched.
+All 15,840 host executions passed. This comparison covers the
+zero-start, unit-stride indexed float read. All nine widened callers
+found physical registers in one of the two searches.
+[Source-driven register allocation](../reference/vector_read_allocation.py) · [Native refresh, interval and execution comparison](../tools/audit_intel_vector_read_allocation.py) · [Per-caller results](../evidence/intel-1.0.10072.1125/vector-read-allocation.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -14829,6 +14863,9 @@ terminal-use graph. Those inputs are the next dependency to reconstruct.
    Checkpoint 660 reproduces the complete virtual read-loop graph and
    follows its six temporaries through physical assignment and emission
    under changing register pressure on seven linked images.
+   Checkpoint 661 derives the read-loop assignments and saves directly
+   from the source and virtual graphs, including nine choices on the
+   second register search under high register pressure.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.

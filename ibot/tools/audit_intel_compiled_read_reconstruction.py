@@ -152,7 +152,7 @@ def programs(vendor, directory, tool, base, bound, registers, *, kernel_source=K
         plan = None
         if packed and packed_probe is not None:
             plan = plan_float_read(source, preheader, header, registers)
-            probe = packed_probe(vendor, plan, helper, rvas)
+            probe = packed_probe(vendor, plan, helper, graph, rvas, mode)
         else:
             probe = CompiledSiblings(vendor)
         initialize_terminal_trap(probe, vendor)
