@@ -15,7 +15,7 @@ from unicorn import x86_const as reg
 from ibot.reference.vector_register_coloring import choose_vector_register
 from ibot.reference.vector_register_interference import small_register_order
 from ibot.reference.vector_register_saves import (
-    covered_live_intervals, integer_save_plan, ordinary_region_registers, refine_region_conflicts,
+    covered_live_intervals, ordinary_region_registers, refine_region_conflicts, register_save_plan,
 )
 from .audit_intel_allocated_read_callers import ReadLoopBindings, SAVE_BUILDER, compare
 from .audit_intel_branch_fixup import BranchFixupProbe
@@ -99,10 +99,12 @@ class RegionSaveProbe(ReadLoopBindings, InterferenceProbe):
             self.passes = dict(sorted(passes.items()))
         elif pc == ASSIGNED_INTEGERS:
             self.exempt = self.assignment_exemptions()
-            self.saved = integer_save_plan(self.preserved, self.assigned.values(), self.exempt)
+            other_exempt = frozenset(tree_nodes(self, self.range_state + 0x88))
+            aliases = {self.roots[r]: self.alias_at_width(r, 32) for r in self.static_classes[1]}
+            self.saved = register_save_plan(self.preserved, self.assigned.values(), self.exempt | other_exempt, aliases)
         elif pc == SAVE_BUILDER:
             original = tuple(self.get(i, "Q")[0] for i in vector_bounds(self, r(reg.UC_X86_REG_R8), 8))
-            assert self.saved == original
+            assert self.saved == original, (self.saved, original)
 
     def region_inputs(self, vector):
         regions = tuple(self.get(i, "2Q") for i in vector_bounds(self, vector, 16))

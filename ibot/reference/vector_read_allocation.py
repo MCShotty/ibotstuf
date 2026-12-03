@@ -7,14 +7,16 @@ from .decoded_module import X86_NOPS
 from .vector_exit_values import ExitPhi, function_exit_values
 from .vector_lift_operands import LiftedOperands, OperandDescriptor, lift_operands
 from .vector_lift_uses import register_use_graph
-from .vector_lift_values import BlockValues, CallDefinition, CalleeValue, Value, function_value, link_register_body, recover_value_graph
+from .vector_lift_values import (
+    BlockValues, CallDefinition, CalleeValue, Value, function_value, link_register_body, recover_value_graph, reset_inherited_registers,
+)
 from .vector_read_loop import ReadLoopAllocation, VirtualReadLoop
 from .vector_register_coloring import RegisterChoice, allocate_register_groups
 from .vector_register_interference import initial_register_constraints, small_register_order
 from .vector_register_intervals import register_intervals
 from .vector_register_regions import number_register_blocks, preservation_regions, register_block_visits
 from .vector_register_saves import (
-    DiscoveredRegisters, RegisterAccesses, discover_registers, integer_save_plan, ordinary_region_registers, refine_region_conflicts,
+    DiscoveredRegisters, RegisterAccesses, discover_registers, ordinary_region_registers, refine_region_conflicts, register_save_plan,
 )
 from .vector_uses import terminal_consumers
 
@@ -30,6 +32,7 @@ class ReadRegisterTarget:
     gprs: frozenset[int]
     partial_registers: frozenset[int]
     low32: Mapping[int, int]
+    vector256: Mapping[int, int]
     fallback_call_reads: tuple[int, ...]
 
 
@@ -66,7 +69,8 @@ def _read_predecessors(plan, old_parents):
 
 def _read_values(plan, decoded, scalar, parents, calls, physical_count):
     # Virtual IDs identify sparse registers in the DLL. Use the same IDs as symbolic slots here.
-    seeds = tuple(Value("entry", -1, r) for r in range(max(plan.temporaries) + 1))
+    highest = max((*plan.temporaries, *plan.broadcasts))
+    seeds = tuple(Value("entry", -1, r) for r in range(highest + 1))
     padding = seeds[physical_count:]
     initial = {}
     for b, state in scalar.items():
@@ -77,12 +81,25 @@ def _read_values(plan, decoded, scalar, parents, calls, physical_count):
             end, added, _ = link_register_body(b, end, appended, calls)
             reads.update(added)
         initial[b] = BlockValues(state.entry + padding, end, dict(state.merges), reads, state.deferred, state.snapshots)
+    join, _, setup, packed = (block.label for block in plan.function.blocks[-4:])
+    # At the fourth refresh the join ends in a temporary INT3 with no register effects.
+    # The packed backedge, scalar exit edge and last two setup instructions arrive later.
+    partial_code = {**decoded, join: decoded[join][:1], setup: decoded[setup][:-2], packed: ()}
+    scalar_exit = plan.function.blocks[-4].successors[0].target
+    partial_parents = {**parents, packed: (setup,), scalar_exit: tuple(p for p in parents[scalar_exit] if p != join)}
     for block in plan.function.blocks[-4:]:
         b = block.label
-        end, reads, snapshots = link_register_body(b, seeds, decoded[b], calls)
-        # Each generated block first enters the lifted function as a single-predecessor edge split.
+        end, reads, snapshots = link_register_body(b, seeds, partial_code[b], calls)
         initial[b] = BlockValues(seeds, end, {}, reads, False, snapshots)
-    settled, _ = recover_value_graph(initial, parents, {plan.function.entry}, decoded, calls=calls)
+    partial, _ = recover_value_graph(initial, partial_parents, {plan.function.entry}, partial_code, calls=calls)
+    for b in (join, setup, packed):
+        before = partial[b]
+        added = decoded[b][len(partial_code[b]):]
+        end, reads, snapshots = link_register_body(b, before.exit, added, calls)
+        partial[b] = BlockValues(before.entry, end, before.merges, {**before.reads, **reads}, before.deferred,
+                                 {**before.snapshots, **snapshots})
+    restarted = reset_inherited_registers(partial, decoded, calls, seeds)
+    settled, _ = recover_value_graph(restarted, parents, {plan.function.entry}, decoded, calls=calls)
     return settled
 
 
@@ -175,9 +192,12 @@ def allocate_float_read(plan: VirtualReadLoop, target: ReadRegisterTarget, calle
         raise ValueError("This read-loop assignment requires a spill")
     choices = picked.choices
     assignments = {v: choice.physical for v, choice in choices.items()}
-    saved = integer_save_plan(preserved, assignments.values(), discovered.exempt_integers)
+    exempt = discovered.exempt_integers | discovered.exempt_other
+    saved = register_save_plan(preserved, assignments.values(), exempt, target.vector256)
     divisor, remainder, rounded, resume, count, index = (assignments[r] for r in plan.temporaries)
     packed = graph.blocks[-1].code[0].operands[0][1]
-    allocation = ReadLoopAllocation(rounded, target.low32[rounded], resume, target.low32[count], index, packed, saved, divisor, remainder)
+    broadcasts = tuple(assignments[r] for r in plan.broadcasts)
+    allocation = ReadLoopAllocation(rounded, target.low32[rounded], resume, target.low32[count], index, packed, saved,
+                                    divisor, remainder, broadcasts)
     return ReadAllocationAnalysis(allocation, merges, order, bounds, discovered, frozenset(exit_registers),
                                   intervals, regions, touched, choices)

@@ -11,7 +11,7 @@ from struct import unpack
 from capstone import CS_ARCH_X86, CS_MODE_64, Cs
 from capstone.x86 import X86_OP_MEM, X86_OP_REG
 import pefile
-from unicorn import UC_ARCH_X86, UC_HOOK_CODE, UC_HOOK_INSN_INVALID, UC_HOOK_MEM_READ, UC_MODE_64, UC_PROT_READ, Uc
+from unicorn import UC_ARCH_X86, UC_HOOK_CODE, UC_HOOK_INSN_INVALID, UC_HOOK_MEM_READ, UC_MODE_64, UC_PROT_EXEC, UC_PROT_READ, Uc
 from unicorn import x86_const as x86
 
 from .audit_intel_inline_clone_worker import Row
@@ -84,6 +84,11 @@ class VectorizerPreheaderSaveProbe(VectorizerLatchCountProbe, VectorizerLowering
 
     def __init__(self, image):
         super().__init__(image)
+        move_slot = 0x1BA4FE0
+        move = image.get_qword_at_rva(move_slot) - image.OPTIONAL_HEADER.ImageBase
+        assert move == 0x3A64A0
+        map_ranges(self.machine, image, ((move, 0x3A6514), (0x3B2730, 0x3B2A03)), UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
+        self.put(move_slot, "Q", move)
         for slot, target in METHODS.items():
             map_ranges(self.machine, image, ((slot, slot + 8),), UC_PROT_READ, reuse_pages=True)
             self.put(slot, "Q", target)

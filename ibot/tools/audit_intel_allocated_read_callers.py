@@ -42,7 +42,8 @@ class ReadLoopBindings:
         return ReadLoopAllocation(rounded64=roles["rounded"], rounded32=self.alias_at_width(roles["rounded"], 4),
                                   resume_index=roles["resume_index"], packed_count32=self.alias_at_width(roles["packed_count"], 4),
                                   packed_index=roles["packed_index"], packed_result=self.alias_at_width(scalar_result, 32),
-                                  saved=self.saved, divisor=roles["divisor"], remainder=roles["remainder"])
+                                  saved=self.saved, divisor=roles["divisor"], remainder=roles["remainder"],
+                                  broadcast_registers=tuple(r for name, r in roles.items() if name.startswith("broadcast_")))
 
 
 class AllocatedReadProbe(ReadLoopBindings, RegisterColoringProbe):

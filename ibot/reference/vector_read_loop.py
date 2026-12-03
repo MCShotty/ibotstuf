@@ -24,6 +24,7 @@ class ReadLoopAllocation:
     saved: tuple[int, ...]
     divisor: int | None = None
     remainder: int | None = None
+    broadcast_registers: tuple[int, ...] = ()
 
 
 class ReadLoopTemporaries(NamedTuple):
@@ -41,6 +42,7 @@ class VirtualReadLoop:
     preheader: int
     header: int
     temporaries: ReadLoopTemporaries
+    broadcasts: tuple[int, ...] = ()
 
 
 def _instruction(opcode, *operands):
@@ -57,38 +59,61 @@ def _two(taken, fallthrough, taken_count=0, fallthrough_count=0):
 
 _FLOAT_BINARY = {"VADDSSrr_Int", "VMULSSrr_Int", "VSUBSSrr_Int", "VDIVSSrr_Int"}
 _FLOAT_FUSED = {"VFMADD213SSr_Int", "VFMADD231SSr_Int"}
+_MEMORY_BINARY = {"VADDSSrm_Int", "VMULSSrm_Int", "VMINSSrm_Int", "VMAXSSrm_Int"}
+_MEMORY_FUSED = {"VFMADD213SSm_Int", "VFMADD231SSm_Int"}
 
 
-def _widen_register_chain(rows, registers, scalar_input, packed_input):
+def _widen_float_operations(rows, registers, scalar_input, packed_input, scalar_index, packed_index, allocator):
     if not rows:
-        return ()
+        return (), ()
     xmm_to_ymm = {number: registers["YMM" + name[3:]] for name, number in registers.items()
                   if name.startswith("XMM") and "YMM" + name[3:] in registers}
     available = {scalar_input: packed_input}
-    result = []
+    result, broadcasts = [], []
     for row in rows:
         opcode = row.opcode
-        if opcode in _FLOAT_BINARY:
-            operand_count = 3
-        elif opcode in _FLOAT_FUSED:
-            operand_count = 4
+        has_memory = opcode in _MEMORY_BINARY or opcode in _MEMORY_FUSED
+        if opcode in _FLOAT_BINARY or opcode in _MEMORY_BINARY:
+            register_count = 2 if has_memory else 3
+        elif opcode in _FLOAT_FUSED or opcode in _MEMORY_FUSED:
+            register_count = 3 if has_memory else 4
         elif opcode == "VMOVAPSrr":
-            operand_count = 2
+            register_count = 2
         else:
             raise ValueError(f"Unsupported indexed float operation {opcode}")
-        if len(row.operands) != operand_count or any(k != REGISTER or r not in xmm_to_ymm for k, r in row.operands):
+        vector_operands = row.operands[:register_count]
+        if (len(row.operands) != register_count + (5 if has_memory else 0)
+                or any(k != REGISTER or r not in xmm_to_ymm for k, r in vector_operands)):
             raise ValueError(f"Expected scalar register operands for {opcode}")
-        destination, *sources = (r for _, r in row.operands)
-        if opcode in _FLOAT_FUSED and sources[0] != destination:
+        destination, *sources = (r for _, r in vector_operands)
+        if (opcode in _FLOAT_FUSED or opcode in _MEMORY_FUSED) and sources[0] != destination:
             raise ValueError(f"Expected a tied accumulator for {opcode}")
         if any(r not in available for r in sources):
             raise ValueError("The scalar operation needs a value outside the indexed loop")
         operands = ((REGISTER, xmm_to_ymm[destination]), *((REGISTER, available[r]) for r in sources))
-        if opcode != "VMOVAPSrr":
+        alternate = False
+        if has_memory:
+            base, scale, index, offset, segment = row.operands[register_count:]
+            if base[0] != REGISTER or not base[1] or base == scalar_index or offset[0] != IMMEDIATE or segment != (REGISTER, 0):
+                raise ValueError("Expected a stable base register and constant displacement")
+            if index == scalar_index and scale == (IMMEDIATE, 4):
+                operands += (base, scale, packed_index, offset, segment)
+            elif index == (REGISTER, 0) and scale == (IMMEDIATE, 1):
+                alternate = True
+                broadcast = allocator.allocate(2)
+                broadcasts.append(broadcast)
+                result.append(_instruction("VBROADCASTSSYrm", (REGISTER, broadcast), base, scale, index, offset, segment))
+                operands += ((REGISTER, broadcast),)
+            else:
+                raise ValueError("Expected a fixed address or a unit-stride float index")
+        elif opcode != "VMOVAPSrr":
             operands += ((REGISTER, registers["MXCSR"]),)
-        result.append(_instruction(lookup_packed_opcode(opcode, 32, 256), *operands))
+        packed_opcode = lookup_packed_opcode(opcode, 32, 256, alternate=alternate)
+        if packed_opcode is None:
+            raise ValueError(f"No packed opcode for this memory form of {opcode}")
+        result.append(_instruction(packed_opcode, *operands))
         available[destination] = xmm_to_ymm[destination]
-    return tuple(result)
+    return tuple(result), tuple(broadcasts)
 
 
 def plan_float_read(function: DecodedFunction, preheader: int, header: int, registers: Mapping[str, int], *,
@@ -122,11 +147,11 @@ def plan_float_read(function: DecodedFunction, preheader: int, header: int, regi
         if not scalar.startswith("XMM") or "YMM" + scalar[3:] not in registers:
             raise ValueError("Expected a scalar XMM destination with a YMM alias")
         packed_result = registers["YMM" + scalar[3:]]
-    arithmetic = _widen_register_chain(operations, registers, load.operands[0][1], packed_result)
-    if allocator is None:
-        allocator = X86VectorRegisterAllocator()
-    roles = ReadLoopTemporaries(*(allocator.allocate(0x0D) for _ in ReadLoopTemporaries._fields))
+    cursor = X86VectorRegisterAllocator(allocator.next_ordinal if allocator is not None else 0)
+    roles = ReadLoopTemporaries(*(cursor.allocate(0x0D) for _ in ReadLoopTemporaries._fields))
     divisor, remainder, rounded, resume, counter, index = ((REGISTER, r) for r in roles)
+    arithmetic, broadcasts = _widen_float_operations(operations, registers, load.operands[0][1], packed_result,
+                                                    scalar_index, index, cursor)
     first = max(by_label) + 1
     join, scalar_setup, vector_setup, packed = range(first, first + 4)
     exit_label = loop.successors[1].target
@@ -156,7 +181,9 @@ def plan_float_read(function: DecodedFunction, preheader: int, header: int, regi
            DecodedBlock(vector_setup, setup, count, _one(packed)), DecodedBlock(packed, body, count, _two(join, packed, count)))
     original = tuple(guard if b.label == preheader else b for b in function.blocks)
     graph = replace(function, blocks=(*original, *new), layout=(*function.layout, *(b.label for b in new)))
-    return VirtualReadLoop(graph, preheader, header, roles)
+    if allocator is not None:
+        allocator.next_ordinal = cursor.next_ordinal
+    return VirtualReadLoop(graph, preheader, header, roles, broadcasts)
 
 
 def assign_float_read(plan: VirtualReadLoop, registers: Mapping[str, int], allocation: ReadLoopAllocation, *,
@@ -174,6 +201,7 @@ def assign_float_read(plan: VirtualReadLoop, registers: Mapping[str, int], alloc
                 roles.remainder: allocation.resume_index if allocation.remainder is None else allocation.remainder,
                 roles.rounded: allocation.rounded64, roles.resume_index: allocation.resume_index,
                 roles.packed_count: allocation.packed_count32, roles.packed_index: allocation.packed_index}
+    physical.update(zip(plan.broadcasts, allocation.broadcast_registers, strict=True))
 
     def substitute(row):
         mapping = physical
@@ -183,19 +211,30 @@ def assign_float_read(plan: VirtualReadLoop, registers: Mapping[str, int], alloc
             mapping = {**physical, registers["RDX"]: registers["EDX"]}
         return row._replace(operands=tuple((k, mapping.get(v, v) if k == REGISTER else v) for k, v in row.operands))
 
-    pushes = tuple(_instruction("PUSH64r", (REGISTER, r)) for r in allocation.saved)
-    pops = []
-    for r in reversed(allocation.saved):
-        if replay_original_saves or (REGISTER, r) != scalar_index:
-            pops.append(_instruction("POP64r", (REGISTER, r)))
-        else:
-            # The join has committed the index. Release its old stack slot without changing flags.
+    ymm = {r for name, r in registers.items() if name.startswith("YMM")}
+    pushes, restores = [], []
+    for r in allocation.saved:
+        operand = (REGISTER, r)
+        if r in ymm:
             sp = (REGISTER, registers["RSP"])
-            pops.append(_instruction("LEA64r", sp, sp, (IMMEDIATE, 1), (REGISTER, 0), (IMMEDIATE, 8), (REGISTER, 0)))
+            stack_memory = (sp, (IMMEDIATE, 1), (REGISTER, 0), (IMMEDIATE, 0), (REGISTER, 0))
+            pushes.extend((_instruction("SUB64ri32", sp, sp, (IMMEDIATE, 32)),
+                           _instruction("VMOVDQUYmr", *stack_memory, operand)))
+            restores.append((_instruction("VMOVDQUYrm", operand, *stack_memory),
+                             _instruction("ADD64ri32", sp, sp, (IMMEDIATE, 32))))
+        else:
+            pushes.append(_instruction("PUSH64r", operand))
+            restore = _instruction("POP64r", operand)
+            if not replay_original_saves and operand == scalar_index:
+                # The join has committed the index. Release its old slot without changing flags.
+                sp = (REGISTER, registers["RSP"])
+                restore = _instruction("LEA64r", sp, sp, (IMMEDIATE, 1), (REGISTER, 0), (IMMEDIATE, 8), (REGISTER, 0))
+            restores.append((restore,))
+    pops = tuple(row for group in reversed(restores) for row in group)
     new = (replace(join, code=tuple(map(substitute, join.code)), successors=_two(restored_exit, restored_tail, 0, count)),
-           DecodedBlock(restored_exit, tuple(pops), UNKNOWN_COUNT, _one(exit_label)),
-           replace(tail, label=restored_tail, code=tuple(pops)),
-           DecodedBlock(bypass, pushes, UNKNOWN_COUNT, _one(restored_tail)),
+           DecodedBlock(restored_exit, pops, UNKNOWN_COUNT, _one(exit_label)),
+           replace(tail, label=restored_tail, code=pops),
+           DecodedBlock(bypass, tuple(pushes), UNKNOWN_COUNT, _one(restored_tail)),
            replace(setup, label=new_setup, code=(*pushes, *map(substitute, setup.code)), successors=_one(new_packed)),
            replace(packed, label=new_packed, code=tuple(map(substitute, packed.code)), successors=_two(join.label, new_packed, count)))
     original = tuple(replace(b, successors=_two(bypass, new_setup)) if b.label == plan.preheader else b

@@ -14754,6 +14754,40 @@ At length 16 with aligned input, lane 1 of the final vector held
 `0x4081c918`.
 [Indexed float lowering](../reference/vector_read_loop.py) · [Original compiler and hardware comparison](../tools/audit_intel_vector_float_arithmetic.py) · [Per-caller code matches and floating-point results](../evidence/intel-1.0.10072.1125/vector-float-arithmetic.json)
 
+## Reconstruction 665 · Indexed float operands, broadcasts and SIMD register saves
+
+Intel keeps the memory operand on a multiply when it advances with the
+loop index. A four-byte displacement survived widening, so each lane
+multiplied its input by the next array element. For a fixed address Intel
+loaded one float with `VBROADCASTSS` inside the packed loop and supplied
+that register to multiply, add, min, max or fused multiply-add. In a
+loop that used the same coefficient twice, Intel emitted two broadcasts
+from the same address. The allocator reused register 2 for both.
+
+Reading XMM1 and XMM2 before the loop changed the save list for a
+two-broadcast clamp. The allocator assigned the temporaries to ZMM1
+and ZMM2, and Intel saved the 256-bit YMM1 and YMM2 aliases. On both
+paths into the region, it reserved 32 bytes per register and stored the
+full vector with an unaligned move. Both exits reloaded YMM2 then YMM1
+and released the stack space. The reconstruction matches these
+instructions and the order in which Intel creates register merges. At
+the fourth refresh the scalar continuation already had merges for RSP
+and RAX. The fifth added the two SIMD merges ahead of them.
+Applying a single refresh to the completed graph placed those merges
+in a different order. The model now follows both updates and preserves
+reads after a local write when the same definition also arrives on the
+loop's backedge.
+
+Seven linked Windows images compared a caller eligible for widening
+with a caller that stored the last scalar result. All seven pairs
+matched Intel's choice. The comparison covered three indexed multiplies,
+ten broadcasts, 1,415 live intervals and 7,110 matching machine-code
+bytes at 28 placements. All 11,088 hardware calls passed at lengths
+zero through 65 and four alignments. They included 392 checks of a
+complete eight-lane result. The displaced reads used an extra input
+element whose value was included in the independent calculation.
+[Float-loop lowering](../reference/vector_read_loop.py) · [Register allocation](../reference/vector_read_allocation.py) · [Original compiler and hardware comparison](../tools/audit_intel_vector_float_memory.py) · [Per-caller operations, saves and results](../evidence/intel-1.0.10072.1125/vector-float-memory.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -14960,6 +14994,8 @@ At length 16 with aligned input, lane 1 of the final vector held
    Checkpoint 664 reconstructs dependent floating-point instructions
    in the packed loop and checks both fused multiply-add forms against
    independently rounded lane results on hardware.
+   Checkpoint 665 follows indexed and fixed-address arithmetic operands
+   through widening, SIMD assignment, stack preservation and execution.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.

@@ -62,9 +62,12 @@ def virtual_roles(probe):
         assert kind == 1
         return register
 
-    return dict(divisor=operand(setup, "MOV64ri", 0), remainder=operand(setup, "SUB64rr", 2),
-                rounded=operand(setup, "SUB64rr", 0), resume_index=operand(setup, "IMUL64rri32", 0),
-                packed_count=operand(packed, "ADD32ri", 0), packed_index=operand(packed, "ADD64ri32", 0))
+    roles = dict(divisor=operand(setup, "MOV64ri", 0), remainder=operand(setup, "SUB64rr", 2),
+                 rounded=operand(setup, "SUB64rr", 0), resume_index=operand(setup, "IMUL64rri32", 0),
+                 packed_count=operand(packed, "ADD32ri", 0), packed_index=operand(packed, "ADD64ri32", 0))
+    broadcasts = [row.operands[0][1] for row in packed if row.opcode == "VBROADCASTSSYrm"]
+    roles.update((f"broadcast_{i}", r) for i, r in enumerate(broadcasts))
+    return roles
 
 
 class RegisterColoringProbe(CompiledSiblings):
@@ -131,9 +134,16 @@ class RegisterColoringProbe(CompiledSiblings):
                                 candidate_visits=len(attempts), first_exclusions=[names[i] for i in sorted(constraint.first_exclusions)],
                                 second_exclusions=[names[i] for i in sorted(constraint.second_exclusions)],
                                 neighbors=sorted(constraint.neighbors)))
-        class_order, = set(self.class_roots.values())
-        return dict(class_order=[names[i] for i in class_order], choices=records,
-                    roles={role: [v, names[assigned[v]]] for role, v in self.virtual_bindings.items()})
+        orders = []
+        for group in self.groups:
+            if group:
+                order, = {self.class_roots[v] for v in group}
+                orders.append([names[i] for i in order])
+        report = dict(class_order=orders[0], choices=records,
+                      roles={role: [v, names[assigned[v]]] for role, v in self.virtual_bindings.items()})
+        if len(orders) > 1:
+            report["class_orders"] = orders
+        return report
 
 
 def pressure_source(base, live):

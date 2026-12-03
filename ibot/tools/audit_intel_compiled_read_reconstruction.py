@@ -113,7 +113,8 @@ def place(function, entry, helper_rva, encoder):
 
 
 def programs(vendor, directory, tool, base, bound, registers, *, kernel_source=KERNEL_SOURCE, helper_loads=16,
-             admission=None, source_text=None, packed_probe=None, observed_vector=0, lane_result=None, float_inputs=None):
+             admission=None, source_text=None, packed_probe=None, observed_vector=0, lane_result=None, float_inputs=None,
+             array_results=None):
     source = SOURCE
     if source_text is not None:
         source = directory / "read_loops.S"
@@ -163,6 +164,7 @@ def programs(vendor, directory, tool, base, bound, registers, *, kernel_source=K
             probe = CompiledSiblings(vendor)
         initialize_terminal_trap(probe, vendor)
         original_pass = probe.run_linked(graph, helper, rvas, mode, selection=selection, expected_packed=packed,
+                                         expected_packed_body=tuple(row.opcode for row in plan.function.blocks[-1].code) if plan else None,
                                          instruction_limit=16_000_000)
         assert bool(original_pass["lowered_loop_rvas"]) == packed
         if admission is not None:
@@ -209,7 +211,7 @@ def programs(vendor, directory, tool, base, bound, registers, *, kernel_source=K
     return dict(source_pe_sha256=digest(binary), read_base=base, bound=bound,
                 allocation=allocation, cases=cases,
                 **check_hardware(directory, memory, entries, arithmetic_loads=helper_loads, observed_vector=observed_vector,
-                                 lane_result=lane_result, float_inputs=float_inputs))
+                                 lane_result=lane_result, float_inputs=float_inputs, array_results=array_results))
 
 
 def audit(dll, work, tool):

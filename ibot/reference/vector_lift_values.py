@@ -119,6 +119,33 @@ def initial_value_graph(order: Sequence[int], predecessors: Sequence[Sequence[in
     return blocks
 
 
+def reset_inherited_registers(blocks, bodies, calls, seeds):
+    """Prepare an already lifted graph for another recovery sweep after the machine CFG changes."""
+    def retained(value):
+        while isinstance(value, CalleeValue):
+            value = value.source
+        return isinstance(value, ExitPhi) or isinstance(value, Value) and value.kind in ("entry", "merge")
+
+    result = {}
+    for b, before in blocks.items():
+        entry = tuple(v if retained(v) else seeds[r] for r, v in enumerate(before.entry))
+        local, defined, reads = set(), set(), {}
+        for i, op in bodies[b]:
+            reads[i] = tuple(entry[r] if r not in defined and v == before.entry[r] else v
+                             for r, v in zip(op.reads, before.reads[i], strict=True))
+            writes = (*op.additional, op.primary) if op.primary else op.additional
+            local.update(writes)
+            defined.update(writes)
+            call = calls.get((b, i))
+            if call:
+                defined.update(call.outputs)
+                if call.defines_locally:
+                    local.update(call.outputs)
+        end = tuple(v if r in local or retained(v) else seeds[r] for r, v in enumerate(before.exit))
+        result[b] = BlockValues(entry, end, before.merges, reads, before.deferred, before.snapshots)
+    return result
+
+
 def recover_value_graph(initial: Mapping[int, BlockValues], predecessors: Sequence[Sequence[int]],
                         roots: Collection[int], bodies: Mapping[int, Sequence[tuple[int, LiftedOperands]]], *,
                         calls: Mapping[tuple[int, int], CallEffect] | None = None):

@@ -31,12 +31,13 @@ def target_registers(vendor, tables, catalog):
     raw_classes = class_tables(vendor)
     candidates = tuple(tuple(roots[r] for r in group) for group in raw_classes)
     low32 = {r: register_alias_for_bits(r, 32, aliases, widths) for r in candidates[0]}
+    vector256 = {r: register_alias_for_bits(r, 256, aliases, widths) for r in candidates[1]}
     return ReadRegisterTarget(roots=roots, descriptors=descriptors, candidates=candidates,
                               integer_aliases=frozenset().union(*(aliases[r] for r in raw_classes[0])),
                               discovery_integers=frozenset(r for addr, _, _, _, members in classes if addr in CLASSES for r in members),
                               export_eligible=frozenset().union(*(aliases[r] for r in (*GPR_ROOTS, *VECTOR_ROOTS))),
                               gprs=frozenset(GPR_ROOTS), partial_registers=frozenset((*classes[0][-1], *classes[7][-1])),
-                              low32=low32, fallback_call_reads=(roots[0x87], roots[0x88]))
+                              low32=low32, vector256=vector256, fallback_call_reads=(roots[0x87], roots[0x88]))
 
 
 class SourceAllocatedProbe(VirtualReadProbe):

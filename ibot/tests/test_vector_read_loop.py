@@ -81,6 +81,39 @@ class VectorReadLoopTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unit-stride"):
             lower_float_read(source, 3, 8, self.regs, self.allocation)
 
+    def test_indexed_memory_uses_the_packed_index_and_a_fixed_address_gets_a_broadcast(self):
+        regs = {**self.regs, "XMM0": 8, "YMM0": 7, "XMM1": 11, "YMM1": 12}
+        x, y = (1, 8), (1, 11)
+        indexed = ((1, 10), (2, 4), (1, 1), (2, 4), (1, 0))
+        fixed = ((1, 10), (2, 1), (1, 0), (2, 12), (1, 0))
+        rows = (self.rows[0], instruction("VMULSSrm_Int", y, x, *indexed),
+                instruction("VFMADD231SSm_Int", y, y, x, *fixed), *self.rows[1:])
+        plan = plan_float_read(self.function(rows), 3, 8, regs)
+        self.assertEqual(plan.broadcasts, (425,))
+        packed = plan.function.blocks[-1].code
+        self.assertEqual(packed[1], instruction("VMULPSYrm", (1, 12), (1, 7), *indexed[:2],
+                                                (1, plan.temporaries.packed_index), *indexed[3:]))
+        self.assertEqual(packed[2], instruction("VBROADCASTSSYrm", (1, 425), *fixed))
+        allocated = assign_float_read(plan, regs, replace(self.allocation, broadcast_registers=(51,)))
+        self.assertEqual(allocated.blocks[-1].code[3], instruction("VFMADD231PSYr", (1, 12), (1, 12), (1, 7), (1, 51)))
+
+    def test_simd_preservation_reserves_a_full_vector_and_restores_in_reverse_order(self):
+        regs = {**self.regs, "YMM1": 12, "YMM2": 13}
+        allocation = replace(self.allocation, saved=(2, 12, 13))
+        lowered = lower_float_read(self.function(self.rows), 3, 8, regs, allocation, replay_original_saves=True)
+        sp = (1, regs["RSP"])
+        memory = (sp, (2, 1), (1, 0), (2, 0), (1, 0))
+        reserve = instruction("SUB64ri32", sp, sp, (2, 32))
+        release = instruction("ADD64ri32", sp, sp, (2, 32))
+        saved = (instruction("PUSH64r", (1, 2)), reserve, instruction("VMOVDQUYmr", *memory, (1, 12)),
+                 reserve, instruction("VMOVDQUYmr", *memory, (1, 13)))
+        restored = (instruction("VMOVDQUYrm", (1, 13), *memory), release, instruction("VMOVDQUYrm", (1, 12), *memory),
+                    release, instruction("POP64r", (1, 2)))
+        self.assertEqual(lowered.blocks[-3].code[:-1], saved)
+        self.assertEqual(lowered.blocks[-2].code[:len(saved)], saved)
+        self.assertEqual(lowered.blocks[-5].code[:len(restored)], restored)
+        self.assertEqual(lowered.blocks[-4].code[:len(restored)], restored)
+
     def test_division_temporaries_can_have_separate_assignments(self):
         allocation = replace(self.allocation, divisor=11, remainder=12)
         result = lower_float_read(self.function(self.rows), 3, 8, self.regs, allocation)

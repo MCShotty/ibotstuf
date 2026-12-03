@@ -59,6 +59,7 @@ class VirtualReadProbe(DecodedOperandProbe):
     def compare_roles(self, machine, pc, size, data):
         # The independent lowering supplies the role IDs used by the assignment model.
         expected = self.plan.temporaries._asdict()
+        expected.update((f"broadcast_{i}", r) for i, r in enumerate(self.plan.broadcasts))
         assert self.virtual_bindings == expected
         self.virtual_bindings = expected
 

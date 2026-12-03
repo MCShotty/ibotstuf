@@ -3,11 +3,25 @@ import unittest
 from ibot.reference.vector_exit_values import ExitPhi, exported_registers, function_exit_values
 from ibot.reference.vector_lift_operands import LiftedOperands
 from ibot.reference.vector_lift_values import (
-    CalleeValue, CallDefinition, Value, initial_value_graph, recover_value_graph, resolved_call, unresolved_call,
+    BlockValues, CalleeValue, CallDefinition, Value, initial_value_graph, recover_value_graph, reset_inherited_registers,
+    resolved_call, unresolved_call,
 )
 
 
 class VectorLiftValueTest(unittest.TestCase):
+    def test_refresh_keeps_local_uses_when_the_loop_carries_the_same_producer(self):
+        seeds = tuple(Value("entry", -1, i) for i in range(3))
+        producer = Value("instruction", 1, 1)
+        merge = Value("merge", 0, 2)
+        registers = (seeds[0], producer, merge)
+        read = LiftedOperands(0, 0, (), (1, 2))
+        body = [(0, read), (1, LiftedOperands(1, 1, (), ())), (2, read)]
+        state = BlockValues(registers, registers, {}, {0: (producer, merge), 1: (), 2: (producer, merge)}, False)
+        reset = reset_inherited_registers({1: state}, {1: body}, {}, seeds)[1]
+        self.assertEqual(reset.entry, (seeds[0], seeds[1], merge))
+        self.assertEqual(reset.exit, registers)
+        self.assertEqual(reset.reads, {0: (seeds[1], merge), 1: (), 2: (producer, merge)})
+
     def test_repeated_calls_import_the_same_callee_definition(self):
         empty = LiftedOperands(0, 0, (), ())
         entry = tuple(Value("entry", -1, i) for i in range(388))

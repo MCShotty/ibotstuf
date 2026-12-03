@@ -51,7 +51,7 @@ class CompiledSiblings(SiblingSelectionProbe):
         self.returned_gates.append((RETURNS[site], machine.reg_read(reg.UC_X86_REG_AL)))
 
     def run_linked(self, caller, helper, rvas, mode, *, until=RETURN, instruction_limit=9_000_000,
-                   selection=None, expected_packed=None):
+                   selection=None, expected_packed=None, expected_packed_body=None):
         heads = tuple(i for i, parents in enumerate(caller.predecessors) if i in parents)
         assert heads == tuple(self.roles)
         visits, edges = profile(caller, *heads)
@@ -106,7 +106,9 @@ class CompiledSiblings(SiblingSelectionProbe):
         layout = self.pointer_vector(self.function + 0x410)
         assert len(layout) == len(self.blocks) + (6 if packed else 0)
         opcodes = tuple(r.opcode for r in self.read_block_code(layout[-1])) if packed else ()
-        if packed:
+        if expected_packed_body is not None:
+            assert packed and opcodes == expected_packed_body
+        elif packed:
             operations = tuple(lookup_packed_opcode(row.instruction.opcode, 32, 256) for row in caller.blocks[heads[1]][1:-3])
             assert opcodes == (PACKED_BODY[0], *operations, *PACKED_BODY[1:])
         else:
@@ -130,7 +132,11 @@ class CompiledSiblings(SiblingSelectionProbe):
         calls = [ins for ins in decoded if ins.mnemonic == "call"]
         assert len(calls) == 3 and all(ins.operands[0].imm == helper for ins in calls)
         loads = [ins for ins in decoded if ins.mnemonic == "vmovdqu" and ins.operands[1].type == capstone.x86.X86_OP_MEM]
-        assert len(loads) == len(self.lowered_heads) and all(i.operands[1].size == 32 for i in loads)
+        assert all(i.operands[1].size == 32 for i in loads)
+        stack_loads = [ins for ins in loads if ins.operands[1].mem.base == capstone.x86.X86_REG_RSP]
+        assert len(stack_loads) == sum(op == "restore" and name.startswith("YMM") for op, _, name in self.stack_ops)
+        loads = [ins for ins in loads if ins.operands[1].mem.base != capstone.x86.X86_REG_RSP]
+        assert len(loads) == len(self.lowered_heads)
         return dict(entry=entry, code=body.hex(), calls=[ins.address for ins in calls],
                     packed_loads=[ins.address for ins in loads], branches=layout["fixups"])
 
@@ -145,7 +151,8 @@ def without_call_displacements(code, start, decoder):
     return normalized
 
 
-def check_hardware(work, memory, cases, *, packed_count_check=None, arithmetic_loads=16, observed_vector=0, lane_result=None, float_inputs=None):
+def check_hardware(work, memory, cases, *, packed_count_check=None, arithmetic_loads=16, observed_vector=0,
+                   lane_result=None, float_inputs=None, array_results=None):
     assert 0 <= observed_vector < 16
     assembly = [".text", ".p2align 12", ".Lmapped:", '.incbin "numeric-image.bin"']
     (work / "numeric-image.bin").write_bytes(memory)
@@ -170,15 +177,21 @@ def check_hardware(work, memory, cases, *, packed_count_check=None, arithmetic_l
         for alignment in alignments:
             xs = (float_inputs(alignment) if float_inputs is not None else
                   [((5 * i + alignment + 3) % 19 + 1) / 16 for i in range(65)])
-            assert len(xs) == 65
-            expected = bytes(expected_byte(x, arithmetic_loads, fmaf, arithmetic=True) for x in xs)
-            results = xs if lane_result is None else [lane_result(x, fmaf) for x in xs]
-            original = bytearray(b"\xd1" * 384)
+            max_count = 65
+            assert len(xs) >= max_count
+            expected = bytes(expected_byte(x, arithmetic_loads, fmaf, arithmetic=True) for x in xs[:max_count])
+            if array_results is not None:
+                assert lane_result is None
+                results = array_results(xs, fmaf)
+            else:
+                results = xs if lane_result is None else [lane_result(x, fmaf) for x in xs]
+            assert len(results) >= max_count
+            original = bytearray(b"\xd1" * max(384, 96 + 4 * len(xs)))
             source = ctypes.create_string_buffer(len(original))
             start = 32 + (alignment - ctypes.addressof(source)) % 32
-            struct.pack_into("<65f", original, start, *xs)
+            struct.pack_into(f"<{len(xs)}f", original, start, *xs)
             ctypes.memmove(source, bytes(original), len(original))
-            for count in range(len(xs) + 1):
+            for count in range(max_count + 1):
                 output, record, lanes = [ctypes.create_string_buffer(b"\xa5" * n, n) for n in (100, 48, 64)]
                 returned = fn(ctypes.byref(output, 16), ctypes.byref(source, start), count, ctypes.byref(record, 16), ctypes.byref(lanes, 16))
                 stored, = struct.unpack_from("<Q", record.raw, 16)

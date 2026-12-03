@@ -79,4 +79,11 @@ def refine_region_conflicts(live: LiveRanges, regions: Sequence[tuple[int, int]]
 def integer_save_plan(region_preserves: Collection[int], assigned_roots: Iterable[int],
                       exempt_roots: Collection[int]) -> tuple[int, ...]:
     """Combine region-preserved roots with assigned integers requiring saves, in register ID order."""
-    return tuple(sorted(set(region_preserves) | set(assigned_roots).difference(exempt_roots)))
+    return register_save_plan(region_preserves, assigned_roots, exempt_roots, {})
+
+
+def register_save_plan(region_preserves: Collection[int], assigned_roots: Iterable[int],
+                       exempt_roots: Collection[int], stack_aliases: Mapping[int, int]) -> tuple[int, ...]:
+    """Use the stack-width alias for each required root and emit saves in physical register order."""
+    required = set(region_preserves) | set(assigned_roots).difference(exempt_roots)
+    return tuple(sorted({stack_aliases.get(r, r) for r in required}))

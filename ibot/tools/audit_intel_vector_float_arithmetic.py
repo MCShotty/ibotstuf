@@ -82,7 +82,7 @@ class ArithmeticProbe(SourceAllocatedProbe):
         return dict(**super().plan_report(), packed_arithmetic=operations)
 
 
-def audit(dll, directory, tool):
+def arithmetic_target(dll, tool, probe_class):
     raw = dll.read_bytes()
     if digest(raw) != REFERENCE_SHA256:
         raise ValueError("Unexpected Intel reference SHA-256")
@@ -93,11 +93,16 @@ def audit(dll, directory, tool):
     opcodes = {name: i for i, name in enumerate(flags)}
     regs = {name: int(n) for n, name in (line.split() for line in subprocess.check_output([tool, "--registers"], text=True).splitlines())}
     roots = {name: tables[0][r] for name, r in regs.items()}
-    factory = partial(ArithmeticProbe, tables=tables, catalog=register_aliases(tool))
+    factory = partial(probe_class, tables=tables, catalog=register_aliases(tool))
 
     def admit(*args):
         return sibling_decisions(tables, roots, opcodes, flags, *args)[1:]
 
+    return vendor, regs, factory, admit
+
+
+def audit(dll, directory, tool):
+    vendor, regs, factory, admit = arithmetic_target(dll, tool, ArithmeticProbe)
     variants = (("double", ADD, 1, twice, "rsi", "r10", 0, True),
                 ("polynomial", CHAIN, 3, polynomial, "rsi", "r10", 0, True),
                 ("fused_quotient", FUSED, 5, quotient, "rsi", "r10", 0, True),
