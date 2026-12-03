@@ -15,10 +15,16 @@ cross_entry:
 .Lcross_end:
 .p2align 4
 local_entry:
+#ifdef USE_ARGUMENT_HOME
+    movl %ecx, 8(%rsp)
+    movl 8(%rsp), %eax
+    addl $7, %eax
+#else
     leal 7(%rcx), %eax
     .rept LEAF_PADDING
     nop
     .endr
+#endif
     ret
 .Llocal_end:
 

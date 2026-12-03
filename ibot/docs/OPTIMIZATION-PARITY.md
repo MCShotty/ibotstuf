@@ -15212,6 +15212,42 @@ return-value checks, including direct entry to the leaf in both orders.
 
 [Windows assembly fixture](../tools/fixtures/independent_leaf_calls.S) · [Pass and writer comparison](../tools/audit_intel_independent_call_placement.py) · [Measured profiles, output bytes and hardware results](../evidence/intel-1.0.10072.1125/independent-call-placement.json)
 
+## Reconstruction 680 · A surviving call changes target and direction at two profile thresholds
+
+The leaf in this Windows image saves its argument to the first Win64
+home slot, reloads it, adds seven and returns. Intel classified its
+11-byte body as eligible only at a tail call. The ordinary caller kept
+its call in all seven profiles. With twelve caller executions and four
+independent leaf calls, the leaf's 20 samples left it out of translation.
+One more independent call raised the count to 22. The writer then bound
+the same call to the translated leaf. The graph kept the resulting
+edge weight of 24 divided by 22, even though that ratio exceeds one.
+
+With twelve caller executions, the HFSort call edge used the 24 samples
+of the caller block. With 114 independent leaf calls the leaf had 240 samples.
+Intel accepted the edge at exactly 10% and put the caller immediately
+before the leaf. With 115 independent calls the ratio fell to 24/242.
+Intel kept the clusters separate and placed the denser leaf first.
+A second pair crossed the same boundary at 42/419 and 42/421. In both
+orders the call instruction stayed four bytes into the caller.
+
+The earlier independent-PE comparison had compared a locally bound
+call against Intel's unrelocated section. The comparison now verifies
+the zero displacement and relocation record at emission, then runs the
+original DLL's runtime relocator and checks its patched bytes against
+the reconstructed code. The caller-first instruction encoded a forward
+displacement of five bytes. Leaf-first encoded a backward displacement
+of 21 bytes. Execution reached the recorded target in each layout.
+
+Across 14 placements, the reconstruction matched 340 emitted bytes
+and all twelve local and two original-image call relocations. On x86-64
+hardware the source and translated entries passed 13,676 return-value
+checks and 54,704 checks of the four Win64 argument home slots. Direct
+entry into the leaf wrote the argument in its first slot. Entry through
+the caller preserved all four slots that the test reserved for it.
+
+[Stack-using Windows fixture](../tools/fixtures/independent_stack_leaf.S) · [Default passes, linking and execution](../tools/audit_intel_surviving_call_placement.py) · [Measured calls, relocation records and home-slot results](../evidence/intel-1.0.10072.1125/surviving-call-placement.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -15285,6 +15321,8 @@ return-value checks, including direct entry to the leaf in both orders.
    Checkpoint 679 follows independent leaf traffic through admission,
    inlining and HFSort and verifies the call removal and change in
    physical function order at the writer.
+   Checkpoint 680 carries a surviving call through the default HFSort
+   merge threshold, Intel's relocation worker and hardware execution.
 2. **Trace automatic vectorizer admission.** Checkpoints 497–498 trace
    the generated counter from module construction to the nested count
    decision. Checkpoint 506 follows both nested outcomes through final

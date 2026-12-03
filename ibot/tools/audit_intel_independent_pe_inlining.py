@@ -8,6 +8,7 @@ from pathlib import Path
 import struct
 import subprocess
 from tempfile import TemporaryDirectory
+from typing import NamedTuple
 
 import capstone
 import pefile
@@ -32,6 +33,7 @@ from .audit_intel_pass_dispatch import REFERENCE_SHA256
 from .audit_intel_profiled_distance_score import EVIDENCE
 from .audit_intel_retained_module_inlining import ModuleInliner, compare_inline_module, read_source
 from .audit_intel_retained_profile_exchange import codeview, exchange, match_image
+from .audit_intel_runtime_relocations import RuntimeRelocationProbe
 from .audit_intel_wrapper_profile import decoded_call
 from .audit_intel_x86_emission import EmissionProbe
 from .audit_package_btf0 import TRACE_AGENT_SHA256
@@ -68,6 +70,14 @@ def selected_module(translator, image, raw, extent_index, producer, client, iden
     return module, calls, instruction_counts[0]
 
 
+class WrittenCallers(NamedTuple):
+    unrelocated: bytes
+    code: bytes
+    extents: dict
+    local_fixups: tuple
+    original_fixups: tuple
+
+
 def write_callers(translator, tool, opcodes, modeled, graphs, source, callees, module, placement, *, placement_indices=None):
     # The fixture has one fallthrough-free block per retained function after inlining.
     symbols = (*sorted(module), *(a for a in callees if a not in module))
@@ -96,13 +106,17 @@ def write_callers(translator, tool, opcodes, modeled, graphs, source, callees, m
                                       lambda r: fixed[encoding_key(r)], alignment=1,
                                       source_rvas={a: a for a in callees if a not in module},
                                       original_address_tag=None, translated_rva=placement)
-    assert rebuilt.image.code == native.code and rebuilt.image.relocations == native.fixups
+    assert rebuilt.image.unrelocated == native.code and rebuilt.image.relocations == native.fixups
     assert rebuilt.original_relocations == native.original_fixups
     extents = {a: native.metadata[BASES[0] + a, 0] for a in order}
     assert extents == rebuilt.image.extents
-    code = bytearray(native.code)
-    assert apply_runtime_relocations(code, native.fixups, native.original_fixups, BASES[0], BASES[0] + placement)
-    return bytes(code), extents, native.original_fixups
+    base = BASES[0]
+    accepted, linked = RuntimeRelocationProbe(translator).apply(native.fixups, native.original_fixups, base, base + placement,
+                                                                body=native.code)
+    expected = bytearray(rebuilt.image.code)
+    assert apply_runtime_relocations(expected, (), rebuilt.original_relocations, base, base + placement)
+    assert accepted and linked == expected
+    return WrittenCallers(native.code, linked, extents, native.fixups, native.original_fixups)
 
 
 def trace_caller(image, caller, leaf, placement=0, translated=b'', offset=0):
@@ -136,11 +150,11 @@ def trace_caller(image, caller, leaf, placement=0, translated=b'', offset=0):
                 source_leaf_entries=sum(rva == leaf for rva, _ in trace), trace=trace)
 
 
-def host_checks(directory, image, callers):
+def host_checks(directory, image, callers, *, home_writers=None):
     section = image.get_section_by_rva(callers[0][0])
     src = section.get_data()[:section.Misc_VirtualSize]
     lines = ['.text']
-    names = []
+    names, writes = [], []
     for i, (entry, placement, code, offset) in enumerate(callers):
         # Preserve the same distances between the source and translated code that the PE writer linked.
         label = f'group_{i}'
@@ -148,16 +162,25 @@ def host_checks(directory, image, callers):
                       '.byte ' + ','.join(map(str, src)), f'.zero {placement - section.VirtualAddress - len(src)}',
                       '.byte ' + ','.join(map(str, code))))
         names.extend((f'{label}+{entry}', f'{label}+{placement + offset}'))
+        if home_writers is not None:
+            writes.extend([int(entry in home_writers)] * 2)
     lines.extend(('.section .data.rel.ro,"aw"', '.p2align 3', '.globl callers', 'callers:', '.quad ' + ','.join(names),
                   '.section .rodata', '.globl caller_count', 'caller_count:', f'.long {len(names)}',
                   '.section .note.GNU-stack,"",@progbits'))
+    fixture = Path(__file__).with_name('fixtures')
+    options = []
+    if home_writers is not None:
+        lines.extend(('.section .rodata', '.globl writes_argument_home', 'writes_argument_home:', '.byte ' + ','.join(map(str, writes))))
+        options.extend(('-DCHECK_ARGUMENT_HOME', str(fixture / 'call_with_home.S')))
     asm, exe = directory / 'comparison.S', directory / 'check-callers'
     asm.write_text('\n'.join(lines) + '\n')
-    subprocess.run(['cc', '-O2', str(asm), str(Path(__file__).with_name('fixtures') / 'check_cross_section_calls.c'),
-                    '-o', str(exe)], check=True)
+    subprocess.run(['cc', '-O2', *options, str(asm), str(fixture / 'check_cross_section_calls.c'), '-o', str(exe)], check=True)
     checked = int(subprocess.check_output([str(exe)], text=True))
     assert checked == 263 * len(names)
-    return dict(inputs=263, caller_entries=len(names), result_checks=checked)
+    result = dict(inputs=263, caller_entries=len(names), result_checks=checked)
+    if home_writers is not None:
+        result.update(home_slot_checks=4 * checked, observed_argument_stores=263 * sum(writes))
+    return result
 
 
 def audit(path, agent_path, directory, tool):
@@ -197,16 +220,15 @@ def audit(path, agent_path, directory, tool):
 
         def emit(worker, public, graphs, modeled, describe):
             for location in PLACEMENTS:
-                code, extents, original = write_callers(translator, tool, probe.opcodes, modeled, graphs, source,
-                                                       (outer, inner), module, location)
-                offset, end = extents[outer]
-                observed = trace_caller(image, outer, inner, location, code, offset)
-                assert observed['calls'] == observed['source_leaf_entries'] == len(original) == (n == 11)
+                written = write_callers(translator, tool, probe.opcodes, modeled, graphs, source, (outer, inner), module, location)
+                offset, end = written.extents[outer]
+                observed = trace_caller(image, outer, inner, location, written.code, offset)
+                assert observed['calls'] == observed['source_leaf_entries'] == len(written.original_fixups) == (n == 11)
                 assert observed['returns'] == observed['calls'] + 1
                 assert [op for _, op in observed['trace']] == (baseline_ops if n == 11 else ['sub', 'lea', 'add', 'ret'])
-                placements.append(dict(placement=location, caller_offset=offset, caller_size=end - offset, code=code.hex(),
-                                       original_fixups=original, execution=observed))
-                callers.append((outer, location, code, offset))
+                placements.append(dict(placement=location, caller_offset=offset, caller_size=end - offset, code=written.code.hex(),
+                                       original_fixups=written.original_fixups, execution=observed))
+                callers.append((outer, location, written.code, offset))
 
         summary = compare_inline_module(probe, {a: source[a] for a in module}, module, edge_order,
                                         image.OPTIONAL_HEADER.ImageBase, after_inline=emit)

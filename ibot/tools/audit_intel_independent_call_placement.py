@@ -80,8 +80,7 @@ def read_traffic(translator, agent, raw, image, outer_calls, independent_calls):
     return outer, leaf, module, dict(extents[min(extents)]), audit
 
 
-def place_after_inlining(translator, image, worker, public, graphs, modeled, describe, functions, source, module, tool, directory):
-    outer, leaf = functions
+def order_and_finish(translator, image, worker, public, graphs, modeled, describe, functions, module):
     base = image.OPTIONAL_HEADER.ImageBase
     owners = dict(zip(module, worker.functions, strict=True))
     layout = RegionLayout(translator)
@@ -107,7 +106,7 @@ def place_after_inlining(translator, image, worker, public, graphs, modeled, des
     node_order = tuple(tuple(owners).index(address - base) for address in model.node_addresses)
     emitted = verify_placement(order, ModuleBlockOrderProbe(translator), node_order, model.graph, records, clusters, placement,
                                expected_clusters=model.clusters)
-    assert placement == model.placement and emitted == model.emission and not order.graph.arcs
+    assert placement == model.placement and emitted == model.emission
     indices = {address - base: i for address, i in placement.indices.items()}
     sequence = tuple(address - base for address in emitted.emitted)
 
@@ -123,32 +122,41 @@ def place_after_inlining(translator, image, worker, public, graphs, modeled, des
         final_graphs[a] = final.describe_graph(blocks, ())
         assert final_graphs[a] == graphs[a]
 
+    nodes = [dict(rva=address - base, bytes=n.size, samples=n.samples)
+             for address, n in zip(model.node_addresses, order.graph.nodes, strict=True)]
+    cluster_members = [[model.node_addresses[i] - base for i in c.functions] for c in clusters]
+    return final_graphs, dict(nodes=nodes, clusters=cluster_members, indices=indices, writer_order=sequence), order.graph.arcs
+
+
+def place_after_inlining(translator, image, worker, public, graphs, modeled, describe, functions, source, module, tool, directory):
+    outer, leaf = functions
+    final_graphs, result, arcs = order_and_finish(translator, image, worker, public, graphs, modeled, describe, functions, module)
+    assert not arcs
+    indices, sequence = result["indices"], result["writer_order"]
     outputs, entries = [], []
-    caller_instructions = 4 if leaf in owners else 10
+    caller_instructions = 4 if leaf in module else 10
     for loc in PLACEMENTS:
-        code, extents, originals = write_callers(translator, tool, worker.opcodes, modeled, final_graphs, source, functions,
-                                                 module, loc, placement_indices=indices)
-        assert tuple(sorted(owners, key=lambda a: extents[a][0])) == sequence
+        written = write_callers(translator, tool, worker.opcodes, modeled, final_graphs, source, functions,
+                                module, loc, placement_indices=indices)
+        assert tuple(sorted(module, key=lambda a: written.extents[a][0])) == sequence
         traces = {}
         for address in sequence:
-            offset, _ = extents[address]
-            trace = trace_caller(image, address, leaf, loc, code, offset)
+            offset, _ = written.extents[address]
+            trace = trace_caller(image, address, leaf, loc, written.code, offset)
             assert trace["instructions"] == (caller_instructions if address == outer else 2)
             traces[str(address)] = trace
-            entries.append((address, loc, code, offset))
-        assert len(originals) == traces[str(outer)]["calls"] == int(leaf not in owners)
-        outputs.append(dict(placement=loc, code=code.hex(), extents=extents, original_fixups=originals, traces=traces))
-    nodes = [dict(rva=address - base, bytes=n.size, samples=n.samples) for address, n in zip(model.node_addresses, order.graph.nodes, strict=True)]
-    return dict(nodes=nodes, clusters=[[model.node_addresses[i] - base for i in c.functions] for c in clusters],
-                indices=indices, writer_order=sequence, outputs=outputs, hardware=host_checks(directory, image, entries))
+            entries.append((address, loc, written.code, offset))
+        assert len(written.original_fixups) == traces[str(outer)]["calls"] == int(leaf not in module)
+        outputs.append(dict(placement=loc, code=written.code.hex(), extents=written.extents, original_fixups=written.original_fixups, traces=traces))
+    return dict(**result, outputs=outputs, hardware=host_checks(directory, image, entries))
 
 
-def run_profile(outer_calls, independent_calls, dll, agent_dll, directory, tool):
+def compile_call_profile(outer_calls, independent_calls, dll, agent_dll, directory, tool, *, fixture, placement_check):
     work = directory / f"profile_{outer_calls}_{independent_calls}"
     work.mkdir()
     translator = pefile.PE(str(dll), fast_load=True)
     translator.parse_data_directories(directories=[1])
-    raw, image = build(work, 4, source=FIXTURE)
+    raw, image = build(work, 4, source=fixture)
     outer, leaf, module, ends, traffic = read_traffic(translator, pefile.PE(str(agent_dll), fast_load=True), raw, image,
                                                        outer_calls, independent_calls)
     inliner = RegionSource(translator)
@@ -160,12 +168,20 @@ def run_profile(outer_calls, independent_calls, dll, agent_dll, directory, tool)
 
     def after(worker, public, graphs, modeled, describe):
         nonlocal placement
-        placement = place_after_inlining(translator, image, worker, public, graphs, modeled, describe, (outer, leaf), source, module, tool, work)
+        placement = placement_check(translator, image, worker, public, graphs, modeled, describe, (outer, leaf), source, module, tool, work)
 
     inlining = compare_inline_module(inliner, {a: source[a] for a in module}, module, edge_order, image.OPTIONAL_HEADER.ImageBase, after_inline=after)
+    return (outer, leaf), dict(source_pe_sha256=digest(raw), outer_calls=outer_calls, independent_leaf_calls=independent_calls,
+                               profile=traffic, inlining=inlining, placement=placement)
+
+
+def run_profile(outer_calls, independent_calls, dll, agent_dll, directory, tool):
+    (outer, leaf), case = compile_call_profile(outer_calls, independent_calls, dll, agent_dll, directory, tool,
+                                              fixture=FIXTURE, placement_check=place_after_inlining)
+    placement, inlining = case["placement"], case["inlining"]
     nodes = {n["rva"]: n for n in placement["nodes"]}
     assert nodes[outer]["samples"] == 2 * outer_calls
-    if leaf in module:
+    if leaf in nodes:
         (_, charged, change), = inlining["clones"]
         assert (charged, change) == (2 * outer_calls, -2)
         assert nodes[leaf]["samples"] == max(0, 2 * independent_calls - outer_calls)
@@ -175,17 +191,21 @@ def run_profile(outer_calls, independent_calls, dll, agent_dll, directory, tool)
         assert placement["writer_order"] == ((leaf, outer) if leaf_denser else (outer, leaf))
     else:
         assert not inlining["clones"] and nodes[outer]["bytes"] == 14
-    return dict(source_pe_sha256=digest(raw), outer_calls=outer_calls, independent_leaf_calls=independent_calls,
-                profile=traffic, inlining=inlining, placement=placement)
+    return case
 
 
-def audit(dll, agent, directory, tool):
+def measure_workloads(dll, agent, directory, tool, workloads, run):
     if digest(dll.read_bytes()) != REFERENCE_SHA256 or digest(agent.read_bytes()) != TRACE_AGENT_SHA256:
         raise ValueError("Expected the pinned Intel compiler and trace agent")
     with get_context("fork").Pool(1, maxtasksperchild=1) as workers:
-        cases = workers.starmap(run_profile, [(*pair, dll, agent, directory, tool) for pair in WORKLOADS], chunksize=1)
+        cases = workers.starmap(run, [(*pair, dll, agent, directory, tool) for pair in workloads], chunksize=1)
     assert len({c["source_pe_sha256"] for c in cases}) == 1
     assert len({c["profile"]["btf0_sha256"] for c in cases}) == len(cases)
+    return cases
+
+
+def audit(dll, agent, directory, tool):
+    cases = measure_workloads(dll, agent, directory, tool, WORKLOADS, run_profile)
     totals = Counter()
     for c in cases:
         r = c["placement"]
@@ -195,8 +215,8 @@ def audit(dll, agent, directory, tool):
     return dict(sha256=REFERENCE_SHA256, trace_agent_sha256=TRACE_AGENT_SHA256, totals=dict(totals), cases=cases)
 
 
-if __name__ == "__main__":
-    cli = argparse.ArgumentParser(description=__doc__)
+def run_cli(auditor, description):
+    cli = argparse.ArgumentParser(description=description)
     cli.add_argument("dll", type=Path)
     cli.add_argument("--agent", type=Path)
     cli.add_argument("--out", type=Path, required=True)
@@ -204,5 +224,9 @@ if __name__ == "__main__":
     agent = args.agent or args.dll.resolve().parent.parent / TRACE_AGENT_SHA256[:16] / "trace-agent.exe"
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
-        result = audit(args.dll, agent, root, build_encoder(root))
+        result = auditor(args.dll, agent, root, build_encoder(root))
     args.out.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
+
+
+if __name__ == "__main__":
+    run_cli(audit, __doc__)
