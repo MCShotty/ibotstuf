@@ -13704,6 +13704,29 @@ matched independent numerical results, including untouched output tails
 and zero-length inputs. This measurement ends at candidate selection.
 [Compiler input](../tools/fixtures/vectorizer_kernels.c) · [Native collector and source execution](../tools/audit_intel_compiled_vectorizer_admission.py) · [PE hashes, differing byte and selection results](../evidence/intel-1.0.10072.1125/compiled-vectorizer-admission.json)
 
+## Reconstruction 632 · Why the two selected PE loops stay scalar
+
+The original vectorizer lifted the caller and helper from both selected
+images in checkpoint 631. It then removed each loop at its first load,
+`vmovss xmm0, [rbx]`. The memory-base check follows both values of RBX
+that can reach this instruction. On the first iteration the pointer comes
+from `mov rbx, rdx` before the loop. On subsequent iterations it comes
+from `add rbx, 4` inside the loop. That loop-local definition made the
+check return zero. The vectorizer finished the filter with no loops left.
+
+| Compiler setting | Pointer initialization RVA | Load RVA | Pointer increment RVA |
+| --- | ---: | ---: | ---: |
+| Scalar compilation at `-O2` | `0x1172` | `0x1180` | `0x11bd` |
+| Compiler vectorization enabled at `-O3` | `0x1242` | `0x1250` | `0x128d` |
+
+A portable backward walk over the decoded source recovered both defining
+instructions in each image, including the later instruction reached across
+the backedge. Its invariant-base decision matched the original filter.
+The single-byte multiply control took the earlier selection exit and
+lifted zero functions. The three replays used the same supplied profile,
+with 4,000 zero-trip calls and 36,000 three-trip calls.
+[Portable reaching-definition walk](../reference/vector_memory_bases.py) · [Native pass and independent source walk](../tools/audit_intel_compiled_vectorizer_filter.py) · [Per-image filter decisions and defining instructions](../evidence/intel-1.0.10072.1125/compiled-vectorizer-filter.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -13838,6 +13861,9 @@ and zero-length inputs. This measurement ends at candidate selection.
    Checkpoint 631 runs independent PE loops through the original caller
    and callee selection and identifies the exact opcode change that
    removes a compiled candidate.
+   Checkpoint 632 follows both selected compiled loops through the
+   native register analysis and identifies the pointer increment that
+   removes them at the first memory-base check.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.

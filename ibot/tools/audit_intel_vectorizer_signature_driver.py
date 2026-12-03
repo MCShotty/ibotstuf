@@ -126,12 +126,12 @@ class VectorizerSignatureDriverProbe(VectorizerDriverLoweringProbe):
         self.write_signature(owner, blocks, symbol, mode, taken_exit, edges)
         return owner, blocks
 
-    def prepare_signature_graph(self, edges, incoming):
+    def prepare_caller_and_leaf(self, edges, incoming, entry_rva):
         function, blocks, _, self.context, _ = self.prepare_decoded_blocks(edges, incoming, ((),) * len(edges))
         registers, = self.get(self.context + 0x3F0, "Q")
         self.put(registers + 0x10, "I", self.register_ids["RIP"])
         tree = self.reserve(0xA60)
-        owner = put_address_tree(self, tree, ((0x500, 0),), stride=0x530)[0x500]
+        owner = put_address_tree(self, tree, ((entry_rva, 0),), stride=0x530)[entry_rva]
         self.machine.mem_write(owner, bytes(self.machine.mem_read(function, 0x500)))
         self.put(self.context + 0xB0, "2Q", tree, 1)
         for block in blocks:
@@ -141,6 +141,10 @@ class VectorizerSignatureDriverProbe(VectorizerDriverLoweringProbe):
         self.put(self.helper + 0xA0, "Q", self.context)
         self.put(self.helper + 0x410, "QII", *self.get(self.helper + 0x3E0, "QII"))
         _, symbol = write_profile_call_symbols(self, self.context, (owner, self.helper), (0, 1))
+        return owner, blocks, symbol, helper_block
+
+    def prepare_signature_graph(self, edges, incoming):
+        owner, blocks, symbol, helper_block = self.prepare_caller_and_leaf(edges, incoming, 0x500)
         symbols = VectorizerCalleeProbe.put_data_symbols(self)
         literal = self.symbolic_reference(symbols["a"], 0)
         load = self.encode(Address("RIP", expression="constant"), False, 64, 0x220, {"constant": literal})
