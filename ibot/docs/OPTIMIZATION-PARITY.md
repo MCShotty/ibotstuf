@@ -14003,6 +14003,44 @@ six integer virtuals apiece. Ordering above 32 values and vector-class
 assignments on linked callers require separate comparisons.
 [Portable interval and order rules](../reference/vector_register_interference.py) · [Original stages and comparison](../tools/audit_intel_vector_register_interference.py) · [Intervals, graphs and orders](../evidence/intel-1.0.10072.1125/vector-register-interference.json)
 
+## Reconstruction 642 · Register reuse and the final save list under pressure
+
+The reconstruction now calculates the second exclusion set and the
+integer saves that checkpoints 640 and 641 supplied from Intel.
+It collects the register definitions and register-valued inputs of the
+ordinary lifted instructions inside the selected code regions. Intel
+relaxes an exclusion when the regions cover the virtual's live intervals
+and the selected instructions leave that physical register untouched.
+The original value must then survive the region. The save builder
+combines those preserved roots with assigned integers requiring a save,
+removes duplicates and emits them in register ID order. A register
+required for region preservation stays in the list even when it is
+exempt from the assignment-based save rule.
+
+Across 17 linked PEs the reconstruction matched all 510 removed
+exclusions and all 17 ordered save lists, with 126 register entries.
+An independent comparison used 74 combinations of selected regions
+with six real live-range records. Intel and the reconstruction agreed
+on all 444 results, including 406 cases with uncovered live ranges.
+
+| Extra registers read after the loop | Second-pass choices | Resume index | Saved integers | Emitted bytes |
+| ---: | ---: | --- | ---: | ---: |
+| 13 | 1 | RCX | 11 | 378 |
+| 14 | 3 | RDI | 11 | 380 |
+| 15 | 5 | R8 | 11 | 386 |
+
+All three callers completed the original compiler pass. The full replay
+allows 16 million emulated compiler instructions. The previous 9 million
+limit stopped the 15-register case after register allocation and save
+selection. All 11,216 emitted bytes matched at 34 placements. The same
+comparison matched 221 block profiles and their edges. All 13,464
+hardware calls passed, with 952 observations of the final packed load in
+YMM0. The replay takes live intervals, selected region bounds, lifted
+instructions and the assignment-exemption set as inputs from the
+original compiler. Producing those inputs from a decoded caller and
+covering vector registers and spills remain open.
+[Portable region and save rules](../reference/vector_register_saves.py) · [Original compiler and hardware comparison](../tools/audit_intel_vector_register_saves.py) · [Inputs, saves and emitted hashes](../evidence/intel-1.0.10072.1125/vector-register-saves.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -14157,6 +14195,8 @@ assignments on linked callers require separate comparisons.
    the distinct remainder and resume registers on hardware.
    Checkpoint 641 reconstructs the initial interference graph from live
    intervals and reproduces the original small-group allocation order.
+   Checkpoint 642 calculates the relaxed register restrictions and save
+   lists and checks the second-pass assignments through final execution.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.

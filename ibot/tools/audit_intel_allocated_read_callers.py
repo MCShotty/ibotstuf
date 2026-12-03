@@ -31,20 +31,7 @@ from .llvm19_mc import build_encoder
 SAVE_BUILDER = 0x851BD0
 
 
-class AllocatedReadProbe(RegisterColoringProbe):
-    def __init__(self, vendor):
-        super().__init__(vendor)
-        self.machine.hook_add(UC_HOOK_CODE, self.selected, begin=RETURN_TO_LOWERING, end=RETURN_TO_LOWERING)
-        self.machine.hook_add(UC_HOOK_CODE, self.save_plan, begin=SAVE_BUILDER, end=SAVE_BUILDER)
-
-    def selected(self, machine, pc, size, data):
-        self.allocation_report = self.verify()
-
-    def save_plan(self, machine, pc, size, data):
-        # The original liveness stage hands this vector to the push/pop builder.
-        plan = machine.reg_read(UC_X86_REG_R8)
-        self.saved = tuple(self.get(i, "Q")[0] for i in vector_bounds(self, plan, 8))
-
+class ReadLoopBindings:
     def alias_at_width(self, register, width_bytes):
         root = self.roots[register]
         match, = (i for i, r in enumerate(self.roots) if r == root and self.get(WIDTHS + i, "B") == (width_bytes,))
@@ -58,7 +45,23 @@ class AllocatedReadProbe(RegisterColoringProbe):
                                   saved=self.saved, divisor=roles["divisor"], remainder=roles["remainder"])
 
 
-def compare(work, base, pressure, vendor, decoder, cs, emitter, writer, tool):
+class AllocatedReadProbe(ReadLoopBindings, RegisterColoringProbe):
+    def __init__(self, vendor):
+        super().__init__(vendor)
+        self.machine.hook_add(UC_HOOK_CODE, self.selected, begin=RETURN_TO_LOWERING, end=RETURN_TO_LOWERING)
+        self.machine.hook_add(UC_HOOK_CODE, self.save_plan, begin=SAVE_BUILDER, end=SAVE_BUILDER)
+
+    def selected(self, machine, pc, size, data):
+        self.allocation_report = self.verify()
+
+    def save_plan(self, machine, pc, size, data):
+        # The original liveness stage hands this vector to the push/pop builder.
+        plan = machine.reg_read(UC_X86_REG_R8)
+        self.saved = tuple(self.get(i, "Q")[0] for i in vector_bounds(self, plan, 8))
+
+
+def compare(work, base, pressure, vendor, decoder, cs, emitter, writer, tool, *, probe_class=AllocatedReadProbe,
+            instruction_limit=9_000_000, extra_evidence=None):
     source = work / "read.S"
     source.write_text(pressure_source(base, LIVE[:pressure]))
     raw, image, rvas, sizes = link(work, source=source, modes=MODES)
@@ -67,9 +70,9 @@ def compare(work, base, pressure, vendor, decoder, cs, emitter, writer, tool):
                and not any(row.instruction.opcode == "CALL64pcrel32" for row in block))
     preheader, = (p for p in caller.predecessors[header] if p != header)
     assert not read_result_used(cs, image, caller, header)
-    probe = AllocatedReadProbe(vendor)
+    probe = probe_class(vendor)
     initialize_terminal_trap(probe, vendor)
-    probe.run_linked(caller, helper, rvas, "count_reads")
+    probe.run_linked(caller, helper, rvas, "count_reads", instruction_limit=instruction_limit)
     original_graph = source_function(caller, rvas["twice"])
     scalar_result = caller.blocks[header][0].instruction.operands[0][1]
     allocation = probe.bindings(scalar_result)
@@ -98,7 +101,7 @@ def compare(work, base, pressure, vendor, decoder, cs, emitter, writer, tool):
     assert saved_names == [n for op, site, n in probe.stack_ops if op == "save" and site == 0x85240F]
     return dict(source_pe_sha256=digest(raw), base=base, registers_read_after_loop=LIVE[:pressure],
                 roles=probe.allocation_report["roles"], saved=saved_names, outputs=outputs, profile_blocks=len(profiles),
-                **check_hardware(work, memory, entries))
+                **check_hardware(work, memory, entries), **(extra_evidence(probe) if extra_evidence else {}))
 
 
 def audit(dll, directory, tool):

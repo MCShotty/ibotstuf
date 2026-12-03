@@ -41,7 +41,7 @@ PE_BASE = 0x4000
 
 
 class CompiledSiblings(SiblingSelectionProbe):
-    def run_linked(self, caller, helper, rvas, mode, *, until=RETURN):
+    def run_linked(self, caller, helper, rvas, mode, *, until=RETURN, instruction_limit=9_000_000):
         heads = tuple(i for i, parents in enumerate(caller.predecessors) if i in parents)
         assert heads == tuple(self.roles) and len(helper.loads) == 16
         visits, edges = profile(caller, *heads)
@@ -68,7 +68,7 @@ class CompiledSiblings(SiblingSelectionProbe):
         self.put(self.stack_pointer, "Q", RETURN)
         self.module, _, self.main = self.setup_native_module(self.context, self.stack_pointer, state=self.state, output=output)
         self.machine.ctl_flush_tb()
-        self.machine.emu_start(VISIT, until, count=9_000_000)
+        self.machine.emu_start(VISIT, until, count=instruction_limit)
         assert self.machine.reg_read(reg.UC_X86_REG_RIP) == until
         if until != RETURN:
             return
