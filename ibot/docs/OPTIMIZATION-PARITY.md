@@ -13469,6 +13469,35 @@ counts are controlled inputs. The section flags and sizes come from
 Intel’s DLL.
 [Portable multi-section profile reader](../reference/profile_records.py) · [Original PE loader and outer loop](../tools/audit_intel_profile_section_selection.py) · [Section flags, boundaries and counts](../evidence/intel-1.0.10072.1125/profile-section-selection.json)
 
+## Reconstruction 624 · A cross-section call changes the frequency decision
+
+The packaged DLL has five direct calls from its small `text` section
+to the same entry in `.text` at RVA `0x75e0`. That entry calls
+`0x13b0` in its own section. Executing these original instructions
+in the emulator gave the same number of observed calls at both levels.
+With 11 calls to each, Intel’s importer assigned entry counts of 22
+and 11. Its default frequency filter admitted the first candidate and
+excluded the second.
+
+| Calls observed at each level | Cross-section entry count | Frequency decision | Same-section entry count | Frequency decision |
+| ---: | ---: | --- | ---: | --- |
+| 10 | 20 | Excluded | 10 | Excluded |
+| 11 | 22 | Admitted | 11 | Excluded |
+| 20 | 40 | Admitted | 20 | Excluded |
+| 21 | 42 | Admitted | 21 | Admitted |
+
+Each call reached its encoded target and pushed the expected return
+address. The four workloads executed 124 call instructions in
+total. A header-only control omitted the outer callers’ section from
+selection and replayed the identical profiles. Both candidates then
+crossed the strict threshold of 20 at 21 calls.
+
+The replay supplies the two candidate entries to the frequency pass.
+It establishes the effect of section multiplicity on that decision.
+Whether the discovery pass supplies these entries in a full translation
+is a separate measurement.
+[Call execution and native frequency filter](../tools/audit_intel_cross_section_frequency.py) · [Eight decisions for each candidate](../evidence/intel-1.0.10072.1125/cross-section-frequency.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -13527,7 +13556,9 @@ Intel’s DLL.
    Checkpoint 622 follows those records through the packaged trace agent,
    the translator client and its on-disk image identity check.
    Checkpoint 623 recovers section selection and the repeated counting
-   of records that span two eligible sections.
+   of records that span two eligible sections. Checkpoint 624 measures
+   the resulting change to the default frequency decision on two
+   consecutive calls from the pinned PE.
 2. **Trace automatic vectorizer admission.** Checkpoints 497–498 trace
    the generated counter from module construction to the nested count
    decision. Checkpoint 506 follows both nested outcomes through final
