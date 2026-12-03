@@ -107,11 +107,14 @@ class RegionSaveProbe(ReadLoopBindings, InterferenceProbe):
             self.allocation_report = dict(roles={k: (v, self.names[self.assigned[v]]) for k, v in self.virtual_bindings.items()})
             self.passes = dict(sorted(passes.items()))
         elif pc == ASSIGNED_INTEGERS:
-            self.exempt = frozenset(tree_nodes(self, self.range_state + 0x78))
+            self.exempt = self.assignment_exemptions()
             self.saved = integer_save_plan(self.preserved, self.assigned.values(), self.exempt)
         elif pc == SAVE_BUILDER:
             original = tuple(self.get(i, "Q")[0] for i in vector_bounds(self, r(reg.UC_X86_REG_R8), 8))
             assert self.saved == original
+
+    def assignment_exemptions(self):
+        return frozenset(tree_nodes(self, self.range_state + 0x78))
 
     def refinement_report(self):
         return dict(search_passes=self.passes, regions=self.regions, region_registers=sorted(self.region_registers),

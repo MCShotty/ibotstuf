@@ -61,9 +61,9 @@ class AllocatedReadProbe(ReadLoopBindings, RegisterColoringProbe):
 
 
 def compare(work, base, pressure, vendor, decoder, cs, emitter, writer, tool, *, probe_class=AllocatedReadProbe,
-            instruction_limit=9_000_000, extra_evidence=None):
+            instruction_limit=9_000_000, extra_evidence=None, source_text=None, packed_count_check=None):
     source = work / "read.S"
-    source.write_text(pressure_source(base, LIVE[:pressure]))
+    source.write_text(pressure_source(base, LIVE[:pressure]) if source_text is None else source_text)
     raw, image, rvas, sizes = link(work, source=source, modes=MODES)
     caller, helper = (decode_graph(tool, decoder, cs, image, rvas[name], sizes[name]) for name in ("count_reads", "twice"))
     header, = (i for i, block in enumerate(caller.blocks) if i in caller.predecessors[i]
@@ -94,14 +94,15 @@ def compare(work, base, pressure, vendor, decoder, cs, emitter, writer, tool, *,
             raise AssertionError(f"{base}/{pressure} at {entry:#x}, first difference {at:#x}: "
                                  f"{rebuilt[at:at+12].hex()} versus {expected[at:at+12].hex()}")
         assert len(rebuilt) < 0x1000
-        memory[entry:entry + len(rebuilt)] = rebuilt
+        memory[entry:entry + len(rebuilt)] = expected if direction == "below" else rebuilt
         entries["count_reads_" + direction] = entry, True
         outputs.append(dict(entry=entry, bytes=len(rebuilt), sha256=digest(rebuilt)))
     saved_names = [probe.names[i] for i in allocation.saved]
     assert saved_names == [n for op, site, n in probe.stack_ops if op == "save" and site == 0x85240F]
     return dict(source_pe_sha256=digest(raw), base=base, registers_read_after_loop=LIVE[:pressure],
                 roles=probe.allocation_report["roles"], saved=saved_names, outputs=outputs, profile_blocks=len(profiles),
-                **check_hardware(work, memory, entries), **(extra_evidence(probe) if extra_evidence else {}))
+                **check_hardware(work, memory, entries, packed_count_check=packed_count_check),
+                **(extra_evidence(probe) if extra_evidence else {}))
 
 
 def audit(dll, directory, tool):

@@ -1,9 +1,38 @@
 """Refine vector register conflicts inside selected code regions and construct the integer save list."""
 
 from collections.abc import Collection, Iterable, Mapping, Sequence
+from dataclasses import dataclass
 
 from .vector_register_coloring import RegisterConstraints
-from .vector_register_interference import LiveRanges
+from .vector_register_interference import LiveRanges, VIRTUAL_BASE
+
+
+@dataclass(frozen=True)
+class RegisterAccesses:
+    definitions: tuple[int, ...]
+    reads: tuple[int, ...]
+
+
+@dataclass(frozen=True)
+class DiscoveredRegisters:
+    registers: frozenset[int]
+    exempt_integers: frozenset[int]
+    exempt_other: frozenset[int]
+
+
+def discover_registers(rows: Iterable[RegisterAccesses], integer_class: Collection[int]) -> DiscoveredRegisters:
+    """Discover registers in lifted block-map order, examining each row's outputs before its inputs."""
+    seen: set[int] = set()
+    exempt: set[int] = set()
+    for row in rows:
+        for register in row.definitions:
+            if register and register not in seen:
+                seen.add(register)
+                if register < VIRTUAL_BASE:
+                    exempt.add(register)
+        seen.update(register for register in row.reads if register)
+    return DiscoveredRegisters(frozenset(seen), frozenset(exempt.intersection(integer_class)),
+                               frozenset(exempt.difference(integer_class)))
 
 
 def ordinary_region_registers(instructions: Iterable[tuple[int, int, Sequence[int]]],

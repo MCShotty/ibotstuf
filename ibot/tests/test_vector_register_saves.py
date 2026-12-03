@@ -2,11 +2,20 @@ import unittest
 
 from ibot.reference.vector_register_coloring import RegisterConstraints
 from ibot.reference.vector_register_saves import (
-    covered_live_intervals, integer_save_plan, ordinary_region_registers, refine_region_conflicts,
+    RegisterAccesses, covered_live_intervals, discover_registers, integer_save_plan, ordinary_region_registers,
+    refine_region_conflicts,
 )
 
 
 class RegionRegisterSaveTest(unittest.TestCase):
+    def test_first_access_and_tied_inputs(self):
+        rows = (RegisterAccesses((51, 28, 400), (51, 60, 247, 401, 0)),
+                RegisterAccesses((60, 247, 248, 401, 0), (28,)))
+        result = discover_registers(rows, {51, 60})
+        self.assertEqual(result.registers, {28, 51, 60, 247, 248, 400, 401})
+        self.assertEqual(result.exempt_integers, {51})
+        self.assertEqual(result.exempt_other, {28, 248})
+
     def test_boundaries_and_zero_register_inputs(self):
         rows = [(3, 4, ()), (9, 0, (7, 0)), (10, 8, (5,)), (12, 9, (2,))]
         self.assertEqual(ordinary_region_registers(rows, [(9, 11)]), {7, 0, 8, 5})

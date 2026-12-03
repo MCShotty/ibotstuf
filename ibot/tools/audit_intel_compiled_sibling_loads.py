@@ -123,7 +123,7 @@ def without_call_displacements(code, start, decoder):
     return normalized
 
 
-def check_hardware(work, memory, cases):
+def check_hardware(work, memory, cases, *, packed_count_check=None):
     assembly = [".text", ".p2align 12", ".Lmapped:", '.incbin "numeric-image.bin"']
     (work / "numeric-image.bin").write_bytes(memory)
     fmaf = ctypes.CDLL("libm.so.6").fmaf
@@ -155,10 +155,15 @@ def check_hardware(work, memory, cases):
             for count in range(len(xs) + 1):
                 output, record, lanes = [ctypes.create_string_buffer(b"\xa5" * n, n) for n in (100, 48, 64)]
                 returned = fn(ctypes.byref(output, 16), ctypes.byref(source, start), count, ctypes.byref(record, 16), ctypes.byref(lanes, 16))
-                assert returned == count and source.raw == original
+                stored, = struct.unpack_from("<Q", record.raw, 16)
+                if packed and packed_count_check is not None:
+                    packed_count_check(name, alignment, count, returned, stored)
+                else:
+                    assert returned == stored == count, (name, alignment, count, returned, stored)
+                assert source.raw == original
                 assert output.raw == b"\xa5" * 16 + expected[:count] + b"\xa5" * (84 - count)
                 want = bytearray(b"\xa5" * 48)
-                struct.pack_into("<Q", want, 16, count)
+                struct.pack_into("<Q", want, 16, stored)
                 if name.startswith("keep_last_read") and count:
                     struct.pack_into("<f", want, 24, xs[count - 1])
                 assert record.raw == want

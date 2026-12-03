@@ -14041,6 +14041,48 @@ original compiler. Producing those inputs from a decoded caller and
 covering vector registers and spills remain open.
 [Portable region and save rules](../reference/vector_register_saves.py) · [Original compiler and hardware comparison](../tools/audit_intel_vector_register_saves.py) · [Inputs, saves and emitted hashes](../evidence/intel-1.0.10072.1125/vector-register-saves.json)
 
+## Reconstruction 643 · First register access changes the generated save list
+
+Intel walks the lifted blocks in binary block-map order. Within an
+ordinary instruction it discovers the primary output, implicit outputs
+and then register-valued inputs. A physical register first encountered
+as an output is exempt from assignment-based saves. An earlier input
+consumes that first encounter. The two exemption sets use Intel's
+integer register classes and the remaining physical registers. A direct
+call with a callee summary contributes its definitions before its reads.
+
+Nine linked Windows callers matched all 252 discovered register records,
+29 integer exemptions and 61 other exemptions, covering 669 ordinary
+instructions and 27 direct calls. Two additional replays supplied
+different summaries for the same linked callee. Intel's discovery
+routine and the reconstruction agreed on every register in both cases.
+These checks use lifted operands and callee summaries as inputs.
+
+One caller reveals a correctness defect in the pinned build. Adding
+`test rax, rax` before the length check makes the allocator save RAX.
+The packed loop computes the right exit index in RDI and copies it
+to RAX at offset `+0xab`. On the exact-multiple exit, `pop rax` at
+`+0xb8` restores the zero saved before the loop. The caller then
+stores that zero and returns it. With a first write to EAX, RAX stays exempt and the caller
+returns the correct result.
+
+| Input count | Scalar caller | Intel output | Reconstruction |
+|---:|---:|---:|---:|
+| 8 | 8 | 8 | 8 |
+| 16 | 16 | 0 | 0 |
+| 17 | 17 | 17 | 17 |
+| 64 | 64 | 0 | 0 |
+
+Both placements matched every byte across nine callers, totaling 5,242
+bytes. The lower placement executed Intel's bytes and the upper placement
+executed the reconstruction. In 7,128 hardware calls, exactly 112 results
+differed from the source. All were exact multiples of eight from 16 to 64
+in the two first-read variants, at both placements and all four input
+alignments. Every checked input buffer, output byte, surrounding sentinel
+and vector lane matched. The wrong-count cases stay recorded as failures
+of source semantics.
+[Register discovery and save rules](../reference/vector_register_saves.py) · [Native discovery and hardware comparison](../tools/audit_intel_vector_register_discovery.py) · [Per-caller results and hashes](../evidence/intel-1.0.10072.1125/vector-register-discovery.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -14197,6 +14239,8 @@ covering vector registers and spills remain open.
    intervals and reproduces the original small-group allocation order.
    Checkpoint 642 calculates the relaxed register restrictions and save
    lists and checks the second-pass assignments through final execution.
+   Checkpoint 643 derives the assignment exemptions from first register
+   accesses and identifies a stale RAX restore on an exact packed exit.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.
