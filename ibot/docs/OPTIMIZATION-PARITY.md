@@ -13554,6 +13554,39 @@ boundary controls, covering overlapping ranges, exact and missing
 starts, existing flags, and the instruction bytes at an exception end.
 [Portable boundary pass](../reference/function_boundaries.py) · [Native call and exclusion trace](../evidence/intel-1.0.10072.1125/decoded-call-boundaries.json) · [Boundary controls](../tools/audit_intel_function_boundary_reconciliation.py)
 
+## Reconstruction 627 · Cross-section hotness survives selection in another Windows PE
+
+A separately linked Windows x64 program calls a function in another
+code section, which calls a leaf in its own section. Both calls execute
+once per program entry. A second, unexecuted call in the main section
+lets Intel discover the outer callee. Its decoded extent matches the
+PE exception record. With 11 actual calls its hottest block counts 22
+and the function survives both the frequency and boundary filters.
+
+| Program entries | Outer function retained | Seven-byte leaf retained | Eight-byte leaf retained |
+| ---: | --- | --- | --- |
+| 10 | No | No | No |
+| 11 | Yes | No | No |
+| 20 | Yes | No | No |
+| 21 | Yes | No | Yes |
+
+The leaf differs by one NOP between builds. Intel discovers both
+starts and sends both windows to its decoder. Only the eight-byte
+window produces a leaf function. Its hottest block count equals the
+number of actual calls. The original decoder reads each complete code
+section in a separate frame using the same profile. The section with
+the program entry yields an empty function index and takes the native
+early exit before frequency filtering.
+
+The two PEs were assembled for this comparison with distinct CodeView
+identities and AMD64 unwind records. Across two load addresses all 248
+program executions returned the expected integer with the stack restored.
+Every profile contains four observed transfers and four fallthrough
+intervals. Intel’s shipped agent returned each profile and its DLL
+matched the corresponding PE, read its exception extents and consumed
+the returned records. The measurement ends at function selection.
+[Windows assembly fixture](../tools/fixtures/cross_section_calls.S) · [Execution and original compiler replay](../tools/audit_intel_independent_pe_selection.py) · [Profiles, code windows and retained functions](../evidence/intel-1.0.10072.1125/independent-pe-selection.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -13617,7 +13650,9 @@ starts, existing flags, and the instruction bytes at an exception end.
    consecutive calls from the pinned PE. Checkpoint 625 locates both
    counts in the functions that the original discovery pass supplies.
    Checkpoint 626 follows the decoded call flag into default PE boundary
-   selection and reproduces the selection and size decisions.
+   selection and reproduces the selection and size decisions. Checkpoint
+   627 confirms that the section-weighted caller survives on an
+   independent PE and measures which callee windows the decoder accepts.
 2. **Trace automatic vectorizer admission.** Checkpoints 497–498 trace
    the generated counter from module construction to the nested count
    decision. Checkpoint 506 follows both nested outcomes through final

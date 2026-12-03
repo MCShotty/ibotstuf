@@ -29,12 +29,12 @@ def codeview(image):
     return UUID(bytes_le=guid), age
 
 
-def match_image(probe, response, root):
+def match_image(probe, response, root, module=MODULE):
     size = map_buffer(probe.machine, response)
     try:
-        assert probe.lookup(root, MODULE.upper()) == (True, 0)
-        assert probe.lookup(root, MODULE + '.old') == (False, 0xdeadbeef)
-        return probe.match(root, MODULE)
+        assert probe.lookup(root, module.upper()) == (True, 0)
+        assert probe.lookup(root, module + '.old') == (False, 0xdeadbeef)
+        return probe.match(root, module)
     finally:
         probe.machine.mem_unmap(PROFILE, size)
 

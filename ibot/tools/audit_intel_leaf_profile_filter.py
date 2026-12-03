@@ -29,6 +29,9 @@ from .audit_package_ranges_to_edges import EXPAND, WRITE_EDGE
 from .audit_package_translation_handoff import DEFAULT_FREQUENCY
 
 
+EMPTY_FUNCTION_INDEX = 0x18dca5
+
+
 def measured_transfers(image, raw, extents, heads):
     """Record direct transfers in the slice, return/range records in extents and visits at selected heads."""
     def owner(pc):
@@ -157,9 +160,20 @@ class ProfileFilter(DecodeWindowProbe):
 
         self.run(0x1818BD, 0x181450)
         self.put(FRAME + 0xDC0, 'Q', self.vm.reg_read(reg.UC_X86_REG_RBX))  # End of the one-section iterator.
-        self.run(0x181450, EXPAND)
+        empty = self.base + EMPTY_FUNCTION_INDEX
+        hook = self.vm.hook_add(UC_HOOK_CODE, lambda vm, pc, size, data: vm.emu_stop(), begin=empty, end=empty)
+        try:
+            self.vm.emu_start(self.base + 0x181450, self.base + EXPAND, count=180_000_000)
+        finally:
+            self.vm.hook_del(hook)
+        self.post_decode_stop = self.vm.reg_read(reg.UC_X86_REG_RIP) - self.base
         functions = {a - loaded: ptr for a, ptr in self.read_index(FRAME + 0xC0)}
         assert functions.keys() <= before.keys()
+        if self.post_decode_stop == EMPTY_FUNCTION_INDEX:
+            assert not functions
+            return dict(decoded=len(before), after_structural_filter=0, retained_rvas=(),
+                        range_edge_writes=0, range_edge_executions=0, scoring=[])
+        assert self.post_decode_stop == EXPAND
         model, all_writes = {}, []
         for entry, ptr in functions.items():
             blocks, _ = native_blocks(self, ptr, loaded)

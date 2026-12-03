@@ -29,22 +29,33 @@ from .audit_package_decoded_function_filter import FILTER
 class DiscoveredSections(SectionProfileProbe, ProfileFilter):
     allow_indirect = True
 
-    def __init__(self, image, raw, section_start, serialized):
-        super().__init__(image)
-        self.image, self.headers = image, raw[:image.OPTIONAL_HEADER.SizeOfHeaders]
+    def __init__(self, translator, raw, section_start, serialized, *, source_image=None, profile_root=None):
+        super().__init__(translator)
+        self.image = translator if source_image is None else source_image
+        self.headers = raw[:self.image.OPTIONAL_HEADER.SizeOfHeaders]
         self.section_start, self.serialized = section_start, serialized
+        if profile_root is None:
+            assert serialized[4:8] == b'BTF0'
+            profile_root, = struct.unpack_from('<I', serialized)
+        self.profile_root = profile_root
 
     def attach_profile(self, loaded, rows):
         saved = self.vm.context_save()
         try:
             vector, sections = self.sections(self.image, self.headers, loaded)
-            root, = struct.unpack_from('<I', self.serialized)
-            p, outgoing, _, _ = self.read_sections(vector, self.serialized, root, (loaded,), sections)
+            p, outgoing, _, _ = self.read_sections(vector, self.serialized, self.profile_root, (loaded,), sections)
             self.put(FRAME + 0x2a8, 'Q', p)
+            self.attached_profile, self.attached_vector = p, self.get(p + 0x30, '3Q')
             assert {(a - loaded, b - loaded): count for a, targets in outgoing.items()
                     for b, (count, _) in targets.items()} == rows
         finally:
             self.vm.context_restore(saved)
+
+    def attach_ranges(self, profile, loaded, ranges):
+        first, last, _ = self.attached_vector
+        assert profile == self.attached_profile and self.get(profile + 0x30, '3Q') == self.attached_vector
+        assert bytes(self.vm.mem_read(first, last - first)) == b''.join(
+            struct.pack('<3Q', loaded + a, loaded + b, count) for a, b, count in ranges)
 
     def decode(self, raw, loaded, extents, rows):
         windows, functions = super().decode(raw, loaded, extents, rows)
