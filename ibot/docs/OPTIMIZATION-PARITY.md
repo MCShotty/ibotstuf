@@ -12705,6 +12705,40 @@ measured intervals for these three routines and observed direct transfers
 from the 14,939-byte section span in checkpoint 598.
 [Native wrapper replay](../tools/audit_intel_wrapper_profile.py) · [Counts before and after range expansion](../evidence/intel-1.0.10072.1125/wrapper-profile.json)
 
+## Reconstruction 600 · Why the default inliner keeps the wrapper’s call
+
+Intel retained the ordinary call at RVA `0x86d523` in all five measured
+profiles. Its 182-byte callee reads `[rsp+0x28]` in three places, at RVAs
+`0x86b6ff`, `0x86b745` and `0x86b777`. Any one of the three reads
+was sufficient for Intel to restrict this callee to tail-call sites.
+The restriction held from 28 to 704 executions of the ordinary call.
+
+Each control changed a subset of the three reads to `[r8+0x28]`. All
+eight versions had the same instruction lengths, control flow and profile
+inputs. Intel kept the call in all 35 comparisons with a stack read
+remaining. With all three reads changed, it inlined the callee in all
+five profiles and charged 184, 539, 639, 704 and 28 calls respectively.
+The substitutions tested the compiler decision using counts measured on
+the original DLL.
+
+Before inlining, Intel removed padding and forwarded four empty blocks
+in the wrapper, leaving 14. In the five positive controls it expanded
+the wrapper to 21 blocks. The two external tail jumps in the copied body
+became ordinary calls to the distance scorer. Both returned to the
+wrapper’s continuation. Its candidate size estimate grew from 240 to
+415 bytes. The inliner reported 177 bytes of growth at the call site,
+and its refreshed estimate also accounted for two discarded returns.
+
+The reconstruction previously skipped multiblock callees containing a
+tail transfer. It now copies these bodies and applies the recovered
+conversions to the nested transfers. Across all 40 comparisons it
+matched Intel’s instructions, symbols, ordered incoming and outgoing
+edges, profile counts, clone decisions and all 880 queue removals.
+The replay supplied the two functions retained in checkpoint 599 and
+kept the distance scorer external. Scheduling with the other retained
+functions remains open.
+[Native inliner comparison](../tools/audit_intel_wrapper_inlining.py) · [All eight controls and five measured profiles](../evidence/intel-1.0.10072.1125/wrapper-inlining.json) · [Recovered clone behavior](../reference/inline_cfg.py)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the

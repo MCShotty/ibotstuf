@@ -11,9 +11,13 @@ from .x86_shortening import ANNOTATION_MARKER, Instruction, prime_operand_count
 
 
 SYMBOL = 5
+TAIL_TO_CALL = {"JMP_4": "CALL64pcrel32", "JMP32r": "CALL64r", "JMP32m": "CALL64m"}
 
 
-def copy_inline_instruction(row: Instruction, retained_tags: frozenset[int]) -> Instruction:
+def copy_inline_instruction(row: Instruction, retained_tags: frozenset[int], *, lower_tail: bool = False) -> Instruction:
+    if lower_tail and row.opcode in TAIL_TO_CALL:
+        row = row._replace(opcode=TAIL_TO_CALL[row.opcode])
+        retained_tags = retained_tags - {4}
     end = prime_operand_count(row.operands)
     if end == len(row.operands) or row.operands[end][0] != ANNOTATION_MARKER:
         return row
@@ -92,7 +96,8 @@ def clone_multiblock_call(
         for row in source.code:
             info = describe(row)
             if not info.pseudo and (tail_site or not info.returns):
-                rows.append(_local_branch(copy_inline_instruction(row, retained_tags), source.successors, labels))
+                copied = copy_inline_instruction(row, retained_tags, lower_tail=info.tail and not tail_site)
+                rows.append(copied if info.tail else _local_branch(copied, source.successors, labels))
         count = source.count if full_source else block.count
         if count == UNKNOWN_COUNT:
             count = 0

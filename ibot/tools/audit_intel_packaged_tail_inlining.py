@@ -49,22 +49,25 @@ class PackagedInliner(InlineMultiblockPassProbe):
         map_ranges(self.machine, image, growth, UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
         map_ranges(self.machine, image, ((0x1753EF4, 0x1753F04),), UC_PROT_READ, reuse_pages=True)
 
-    def run_pair(self, source, visits, arcs, tagged):
+    def prepare_module(self, source, visits, arcs, tagged, rvas, external=()):
         _, result = self.initialize_inliner(NAMES, True)
         self.mc_context, self.new_labels = EMIT_CONTEXT, []
         expressions = self.reserve(0x4000)
         self.put(EMIT_CONTEXT + 0xE8, '2Q', expressions, expressions + 0x4000)
         self.put(result, 'Q', 1)
-        addresses = tuple(self.image.OPTIONAL_HEADER.ImageBase + rva for rva in RVAS)
+        base = self.image.OPTIONAL_HEADER.ImageBase
+        addresses = tuple(base + rva for rva in rvas)
         self.register_function_tree(addresses)
-        public = write_profile_call_symbols(self, self.context, self.functions, (0, 1))
+        associations = (*range(len(rvas)), *(None for _ in external))
+        public = write_profile_call_symbols(self, self.context, self.functions, associations)
+        symbol_addresses = (*addresses, *(base + rva for rva in external))
         self.put(TOP_DOWN, 'B', 0)
         self.put(BUILDER + 0x88, 'QI', 0, 0)
         stream, buffer = self.reserve(0x80), self.reserve(0x800)
         self.put(self.context + 0x410, 'Q', stream)
         self.put(stream + 0x10, '3Q', buffer, buffer + 0x800, buffer)
         self.block_ids = {}
-        for ordinal, (rva, owner, address) in enumerate(zip(RVAS, self.functions, addresses, strict=True)):
+        for ordinal, (rva, owner, address) in enumerate(zip(rvas, self.functions, addresses, strict=True)):
             code = source[rva]
             labels = (public[ordinal], *(self.reserve(0x68) for _ in code[1:]))
             nodes = self.setup_function(owner, labels, visits[rva][0], 1.0)
@@ -72,7 +75,7 @@ class PackagedInliner(InlineMultiblockPassProbe):
             self.put(owner + 0x60, 'Q', address)
             self.put(owner + 0xF8, 'B', 1)
             heads = {b.offset: ptr for b, ptr in zip(code, nodes, strict=True)}
-            symbols = dict(zip(addresses, public, strict=True))
+            symbols = dict(zip(symbol_addresses, public, strict=True))
             symbols.update({address + b.offset: label for b, label in zip(code, labels, strict=True)})
             bound = symbolize(self, (row for b in code for row in b.rows), symbols, tagged)
             for block, ptr in zip(code, nodes, strict=True):
@@ -81,17 +84,24 @@ class PackagedInliner(InlineMultiblockPassProbe):
                 self.write_block_code(ptr, [bound[r.address] for r in block.rows], 0)
                 for dst in block.successors:
                     self.add_edge(ptr, heads[dst], arcs[rva][block.offset, dst], 0)
+        return result, public
+
+    def run_prepared(self, rvas, result, public):
         self.function_order, self.before, self.after, self.graph, self.stats = [], None, None, None, None
         returned = self.call(PASS, ((reg.UC_X86_REG_RCX, 0), (reg.UC_X86_REG_RDX, result),
                                     (reg.UC_X86_REG_R8, self.context)), count=4_000_000)
         assert returned == result and self.get(result, 'Q') == (0,) and not self.locked
         graphs = {}
-        for rva, owner in zip(RVAS, self.functions, strict=True):
+        for rva, owner in zip(rvas, self.functions, strict=True):
             owned = self.pointer_vector(owner + 0x3E0)
             assert owned == self.pointer_vector(owner + 0x410)
             assert tuple(self.get(b + 0xA0, '2I') for b in owned) == tuple((i, i) for i in range(len(owned)))
             graphs[rva] = self.describe_graph(owned, public)
         return graphs
+
+    def run_pair(self, source, visits, arcs, tagged):
+        result, public = self.prepare_module(source, visits, arcs, tagged, RVAS)
+        return self.run_prepared(RVAS, result, public)
 
 
 def read_pair(image, tool, opcodes):
@@ -142,9 +152,9 @@ def decoded_pair(image, source, visits, arcs, tagged):
     return functions
 
 
-def graph_rows(fn):
+def graph_rows(fn, source_rvas=RVAS):
     indices = {b.label: i for i, b in enumerate(fn.blocks)}
-    symbols = {rva: ('source', i) for i, rva in enumerate(RVAS)}
+    symbols = {rva: ('source', i) for i, rva in enumerate(source_rvas)}
     symbols.update(indices)
     incoming = [[] for _ in fn.blocks]
     result = []

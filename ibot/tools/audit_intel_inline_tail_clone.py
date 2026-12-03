@@ -11,6 +11,8 @@ import struct
 import pefile
 from unicorn import UC_PROT_EXEC, UC_PROT_READ
 
+from ibot.reference.inline_cfg import copy_inline_instruction
+from ibot.reference.x86_shortening import Instruction
 from .audit_intel_icp_block_materialization import RANGES as OPERAND_RANGES
 from .audit_intel_icp_call_candidates import RANGES as ANNOTATION_RANGES
 from .audit_intel_icp_index_vector import IMMEDIATE, INPUT, MARKER, REGISTER, SYMBOL
@@ -95,6 +97,10 @@ def compare(image):
         kept = tuple(operand for operand in annotations
                      if operand[0] in KEEP_NAMED or operand[0] == 4 and final_opcode == opcode)
         expected = Row(final_opcode, row.location, (*prime, (MARKER, 0), *(annotation(*operand) for operand in kept)))
+        copied = copy_inline_instruction(Instruction(row.opcode, row.flags, row.location, row.operands),
+                                         frozenset((*KEEP_NAMED, 4)), lower_tail=not tail_outer)
+        assert (copied.opcode, copied.flags, copied.location, copied.operands) == (
+            output[1].opcode, output[1].flags, output[1].location, output[1].operands)
         assert (output, cursor) == ((MOV, expected, *suffix), 2), (
             opcode, tag, extras, tail_outer, spare, output, cursor, expected,
         )

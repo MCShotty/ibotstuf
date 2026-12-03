@@ -179,7 +179,7 @@ def inline_decoded_calls(
                     continue
                 if len(callee.blocks) == 1:
                     result = _single_block_clone(block, cursor, callee, describe, keep, tail_site)
-                elif multiblock and all(not b.dynamic_branch and not any(describe(r).tail for r in b.code) for b in callee.blocks):
+                elif multiblock and all(not b.dynamic_branch for b in callee.blocks):
                     result = clone_multiblock_call(block, cursor, callee, caller.profile_quality, describe, keep, fresh,
                                                    tail_site=tail_site)
                 else:

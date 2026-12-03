@@ -12,6 +12,7 @@ import pefile
 from unicorn import UC_PROT_EXEC, UC_PROT_READ, UC_PROT_WRITE
 from unicorn import x86_const as x86
 
+from ibot.reference.decoded_module import X86_NOPS
 from .audit_intel_function_data import FunctionDataProbe
 from .audit_intel_icp_block_materialization import RANGES as BLOCK_RANGES
 from .audit_intel_icp_index_vector import ASM_INFO, CONTEXT, EXPRESSION_HELPER, EXPRESSIONS, IMMEDIATE, MARKER, SYMBOL
@@ -195,7 +196,8 @@ class SecondaryBlockProbe(ReferenceQueueProbe):
             actual = tuple(self.instruction(at) for at in range(first, last, 32))
             assert actual == tuple(rows[key] for key in members)
             preceding = next((key for key in reversed(rows) if key < head), None)
-            alignment = min(head & -head, 32) if preserve and preceding is not None and rows[preceding][0] == "NOOP" else 1
+            after_nop = preceding is not None and rows[preceding][0] in X86_NOPS
+            alignment = min(head & -head, 32) if preserve and after_nop else 1
             assert self.get(block + 0x90, "2I") == (alignment, 0)
             output.append(dict(start=head, ordinal=i, offsets=members, alignment=alignment))
         return output
