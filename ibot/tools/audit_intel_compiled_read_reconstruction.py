@@ -59,18 +59,20 @@ def source_function(graph, helper_rva):
     return DecodedFunction(0, tuple(blocks), tuple(range(len(blocks))), visits[0])
 
 
-def read_result_used(cs, image, graph, header):
+def read_result_used(cs, image, graph, header, register_roots=None):
+    """Check for an exit read of a computed result, accounting for writes and physical register aliases."""
+    def families(row, operands):
+        names = (row.reg_name(r) for r in operands)
+        if register_roots is None:
+            return {name[3:] for name in names if name.startswith(("xmm", "ymm", "zmm"))}
+        return {register_roots[name] for name in names if name in register_roots}
+
     loop = graph.blocks[header]
     destinations = set()
     for source in loop[:-3]:
         ins = next(cs.disasm(image.get_data(source.address, source.size), source.address))
-        name = ins.reg_name(ins.operands[0].reg)
-        assert name.startswith("xmm")
-        destinations.add(name[3:])
-
-    def vector_numbers(row, operands):
-        names = (row.reg_name(r) for r in operands)
-        return {name[3:] for name in names if name.startswith(("xmm", "ymm", "zmm"))}
+        assert ins.operands[0].type == capstone.x86.X86_OP_REG
+        destinations.update(families(ins, (ins.operands[0].reg,)))
 
     # The matched sources have a single terminal block after the read loop.
     exit_block = graph.successors[header][1]
@@ -79,9 +81,9 @@ def read_result_used(cs, image, graph, header):
         row = next(cs.disasm(image.get_data(source.address, source.size), source.address))
         assert not row.group(capstone.CS_GRP_CALL)
         read, written = row.regs_access()
-        if destinations & vector_numbers(row, read):
+        if destinations & families(row, read):
             return True
-        destinations.difference_update(vector_numbers(row, written))
+        destinations.difference_update(families(row, written))
     return False
 
 
@@ -132,6 +134,7 @@ def programs(vendor, directory, tool, base, bound, registers, *, kernel_source=K
     cs.detail = True
     helper = decode_graph(tool, mapper, cs, image, rvas["twice"], sizes["twice"])
     tables = llvm_lift_tables(tool) if packed_probe is not None else None
+    register_roots = {name.lower(): tables[0][r] for name, r in registers.items()} if tables is not None else None
     allocation = None
     if packed_probe is None:
         # The original post-allocation comparison uses this measured assignment.
@@ -152,7 +155,7 @@ def programs(vendor, directory, tool, base, bound, registers, *, kernel_source=K
                    and not any(row.instruction.opcode == "CALL64pcrel32" for row in block))
         preheader, = (p for p in graph.predecessors[header] if p != header)
         source = source_function(graph, rvas["twice"])
-        live = read_result_used(cs, image, graph, header)
+        live = read_result_used(cs, image, graph, header, register_roots)
         selection, filters = None, {}
         packed = not live
         if admission is not None:

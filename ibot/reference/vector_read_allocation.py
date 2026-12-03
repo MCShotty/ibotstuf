@@ -69,7 +69,7 @@ def _read_predecessors(plan, old_parents):
 
 def _read_values(plan, decoded, scalar, parents, calls, physical_count):
     # Virtual IDs identify sparse registers in the DLL. Use the same IDs as symbolic slots here.
-    highest = max((*plan.temporaries, *plan.broadcasts))
+    highest = max((*plan.temporaries, *plan.broadcasts, *plan.arithmetic_temporaries))
     seeds = tuple(Value("entry", -1, r) for r in range(highest + 1))
     padding = seeds[physical_count:]
     initial = {}
@@ -124,7 +124,7 @@ def _allocator_order(graph, edges):
 
 def allocate_float_read(plan: VirtualReadLoop, target: ReadRegisterTarget, caller: int, scalar: Mapping[int, BlockValues],
                         scalar_parents, calls, callees: Mapping[int, ReadCallee], *, discovery_order=None, call_summaries=None) -> ReadAllocationAnalysis:
-    """Allocate the six integer temporaries from decoded rows, settled source values and static target tables.
+    """Allocate loop-control, coefficient and arithmetic temporaries from the scalar and widened graphs.
 
     The supplied scalar states and callee effects come from the unmodified source lift. Callee
     register summaries are optional. Their absence selects the x86 fallback reads during liveness.
@@ -200,7 +200,8 @@ def allocate_float_read(plan: VirtualReadLoop, target: ReadRegisterTarget, calle
     divisor, remainder, rounded, resume, count, index = (assignments[r] for r in plan.temporaries)
     packed = graph.blocks[-1].code[0].operands[0][1]
     broadcasts = tuple(assignments[r] for r in plan.broadcasts)
+    values = tuple(target.low32[assignments[r]] if r & 3 == 0 else assignments[r] for r in plan.arithmetic_temporaries)
     allocation = ReadLoopAllocation(rounded, target.low32[rounded], resume, target.low32[count], index, packed, saved,
-                                    divisor, remainder, broadcasts)
+                                    divisor, remainder, broadcasts, values)
     return ReadAllocationAnalysis(allocation, merges, order, bounds, discovered, frozenset(exit_registers),
                                   intervals, regions, touched, choices)

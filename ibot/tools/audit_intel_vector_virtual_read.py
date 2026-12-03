@@ -60,6 +60,7 @@ class VirtualReadProbe(DecodedOperandProbe):
         # The independent lowering supplies the role IDs used by the assignment model.
         expected = self.plan.temporaries._asdict()
         expected.update((f"broadcast_{i}", r) for i, r in enumerate(self.plan.broadcasts))
+        expected.update((f"arithmetic_{i}", r) for i, r in enumerate(self.plan.arithmetic_temporaries))
         assert self.virtual_bindings == expected
         self.virtual_bindings = expected
 

@@ -14886,6 +14886,35 @@ intervals and 7,856 emitted bytes at 32 placements. All 12,672 hardware
 calls passed, including 448 comparisons of a complete eight-lane result.
 [Register-source selection and hoisting](../reference/vector_read_loop.py) · [Linked caller and hardware comparison](../tools/audit_intel_vector_register_coefficients.py) · [Per-caller broadcasts and execution results](../evidence/intel-1.0.10072.1125/vector-register-coefficients.json)
 
+## Reconstruction 670 · Integer lane operations and shared constant setup
+
+Intel widens a scalar `vmovd` from XMM into a general-purpose register
+by copying the eight lanes into a virtual SIMD register. Moving the bits
+back to XMM copies them to the corresponding YMM destination. Between
+those transfers Intel used packed 32-bit addition, AND and logical shifts.
+It kept shift counts in the instructions. For addition and AND it loaded
+the 32-bit constant into a general-purpose register, moved it into a SIMD
+register and broadcast its low 32 bits during loop setup. Two adds of three
+shared a single broadcast in YMM1, recorded under the ZMM1 register ID. An add of minus three materialized
+`0xfffffffd`. In a separate caller the sign mask fed a floating-point add
+in the same packed loop.
+
+A live integer result changed the widening decision. With the temporary
+in EBX, Intel widened a mask followed by an add. With the temporary in
+EDX, an existing `testq` after the loop read RDX. Intel rejected the loop
+at the output-use check in both callers. The reconstruction follows this
+32-bit-to-64-bit register alias when checking the source result.
+
+Nine linked Windows images compared eighteen callers. All eight widening
+decisions and ten scalar decisions matched. This covered sixteen packed
+bit transfers, ten packed integer operations, six hoisted constants and
+1,614 live intervals. All 9,080 emitted bytes matched at 36 placements.
+The 14,256 hardware calls included 448 complete eight-lane results. A
+right shift by 31 produced the exact word `0x00000001` for 88 negative
+inputs and zero for 172 positive inputs. Each image comparison runs in
+its own worker process so the emulator releases its native allocations.
+[Integer operation lowering](../reference/vector_integer_recipes.py) · [Register assignment](../reference/vector_read_allocation.py) · [Original compiler and hardware comparison](../tools/audit_intel_vector_integer_lanes.py) · [Per-caller instructions, constants, decisions and results](../evidence/intel-1.0.10072.1125/vector-integer-lanes.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -15102,6 +15131,8 @@ calls passed, including 448 comparisons of a complete eight-lane result.
    floating-point lanes and verifies sign bits and subnormal outputs.
    Checkpoint 669 reproduces once-per-region broadcasts of invariant
    register coefficients, their order and the reaching source alias.
+   Checkpoint 670 follows integer bit transfers, packed shifts and shared
+   add and mask constants through allocation, emission and execution.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.

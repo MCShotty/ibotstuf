@@ -12,6 +12,7 @@ from unicorn import UC_HOOK_CODE
 from unicorn import x86_const as reg
 
 from ibot.reference.vector_register_coloring import RegisterChoice, RegisterConstraints, choose_vector_register
+from ibot.reference.vector_register_interference import VIRTUAL_BASE
 from .audit_intel_compiled_sibling_loads import CompiledSiblings, MODES, SOURCE
 from .audit_intel_compiled_vectorizer_admission import decode_graph, digest
 from .audit_intel_indexed_vectorizer_filter import link
@@ -67,6 +68,9 @@ def virtual_roles(probe):
                  packed_count=operand(packed, "ADD32ri", 0), packed_index=operand(packed, "ADD64ri32", 0))
     broadcasts = [row.operands[0][1] for row in packed if row.opcode == "VBROADCASTSSYrm"]
     roles.update((f"broadcast_{i}", r) for i, r in enumerate(broadcasts))
+    virtuals = {r for row in (*setup, *packed) for kind, r in row.operands if kind == 1 and r >= VIRTUAL_BASE}
+    arithmetic = sorted(virtuals.difference(roles.values()))
+    roles.update((f"arithmetic_{i}", r) for i, r in enumerate(arithmetic))
     return roles
 
 

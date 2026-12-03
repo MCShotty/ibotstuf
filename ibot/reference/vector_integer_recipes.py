@@ -1,4 +1,4 @@
-"""Emit the producer of an eight-lane i32 arithmetic branch mask in iBOT's vector plan."""
+"""Emit packed i32 operations and their branch masks in iBOT's vector plan."""
 
 from typing import NamedTuple
 
@@ -23,17 +23,23 @@ def has_packed_accumulator_result(opcode: str) -> bool:
     return opcode in ("ADD32i32", "AND32i32", "OR32i32")
 
 
-def _operation(
+def emit_i32_immediate_operation(
     rows: list[Instruction], registers: X86VectorRegisterAllocator, scalar_opcode: str,
-    packed_opcode: str, source: int, immediate: int,
+    packed_opcode: str, source: int, immediate: int, *, setup: list[Instruction] | None = None,
+    constants: dict[int, int] | None = None,
 ) -> int:
+    """Emit the packed operation and reuse materialized immediates from the supplied constant table."""
     if keeps_vector_immediate(scalar_opcode):
         operand = (IMMEDIATE, immediate)
     else:
-        vector = registers.allocate(FLOAT_KIND)
-        integer = registers.allocate(INT_KIND)
-        rows.extend(immediate_broadcast(32, 256, vector, vector, integer, immediate))
-        operand = (REGISTER, vector)
+        cached = {} if constants is None else constants
+        if immediate not in cached:
+            vector = registers.allocate(FLOAT_KIND)
+            integer = registers.allocate(INT_KIND)
+            target = rows if setup is None else setup
+            target.extend(immediate_broadcast(32, 256, vector, vector, integer, immediate))
+            cached[immediate] = vector
+        operand = (REGISTER, cached[immediate])
     destination = registers.allocate(FLOAT_KIND)
     source_operand = (REGISTER, source)
     inputs = (operand, source_operand) if has_packed_accumulator_result(scalar_opcode) else (source_operand, operand)
@@ -68,8 +74,8 @@ def emit_i32_arithmetic_mask(
         source = moved
     packed = lookup_packed_opcode(opcode, 32, 256)
     assert packed is not None
-    mask = _operation(rows, registers, opcode, packed, source, immediate)
+    mask = emit_i32_immediate_operation(rows, registers, opcode, packed, source, immediate)
     compare = packed_integer_compare(lifted_branch_predicate(condition), 256)
     if compare is not None:
-        mask = _operation(rows, registers, "CMP32ri", compare, mask, 0)
+        mask = emit_i32_immediate_operation(rows, registers, "CMP32ri", compare, mask, 0)
     return IntegerMaskEmission(tuple(rows), mask)

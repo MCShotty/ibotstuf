@@ -127,6 +127,23 @@ class VectorReadLoopTest(unittest.TestCase):
         allocated = assign_float_read(plan, regs, replace(self.allocation, broadcast_registers=(51,)))
         self.assertEqual(allocated.blocks[-1].code[3], instruction("VFMADD231PSYr", (1, 12), (1, 12), (1, 7), (1, 51)))
 
+    def test_integer_adds_share_one_setup_constant_across_bit_transfers(self):
+        regs = {**self.regs, "XMM0": 8, "YMM0": 7, "XMM1": 11, "YMM1": 12, "R11D": 21}
+        scalar = (1, 21)
+        add = instruction("ADD32ri8", scalar, scalar, (2, 3))
+        rows = (self.rows[0], instruction("VMOVPDI2DIrr", scalar, (1, 8)), add, add,
+                instruction("VMOVDI2PDIrr", (1, 11), scalar), *self.rows[1:])
+        plan = plan_float_read(self.function(rows), 3, 8, regs)
+        self.assertEqual(plan.arithmetic_temporaries, (425, 429, 432, 437, 441))
+        setup, packed = plan.function.blocks[-2:]
+        self.assertEqual(setup.code[-3:], (instruction("MOV32ri", (1, 432), (2, 3)),
+                                           instruction("VMOVDI2PDIrr", (1, 429), (1, 432)),
+                                           instruction("VBROADCASTSSYrr", (1, 429), (1, 429))))
+        self.assertEqual(packed.code[1:5], (instruction("VMOVDQUYrr", (1, 425), (1, 7)),
+                                            instruction("VPADDDYrr", (1, 437), (1, 425), (1, 429)),
+                                            instruction("VPADDDYrr", (1, 441), (1, 437), (1, 429)),
+                                            instruction("VMOVDQUYrr", (1, 12), (1, 441))))
+
     def test_simd_preservation_reserves_a_full_vector_and_restores_in_reverse_order(self):
         regs = {**self.regs, "YMM1": 12, "YMM2": 13}
         allocation = replace(self.allocation, saved=(2, 12, 13))

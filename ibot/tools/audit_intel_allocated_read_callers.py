@@ -38,12 +38,16 @@ class ReadLoopBindings:
         return match
 
     def bindings(self, scalar_result):
-        roles = {k: self.register_ids[name] for k, (_, name) in self.allocation_report["roles"].items()}
+        records = self.allocation_report["roles"]
+        roles = {k: self.register_ids[name] for k, (_, name) in records.items()}
+        arithmetic = tuple(self.alias_at_width(roles[k], 4) if v & 3 == 0 else roles[k]
+                           for k, (v, _) in records.items() if k.startswith("arithmetic_"))
         return ReadLoopAllocation(rounded64=roles["rounded"], rounded32=self.alias_at_width(roles["rounded"], 4),
                                   resume_index=roles["resume_index"], packed_count32=self.alias_at_width(roles["packed_count"], 4),
                                   packed_index=roles["packed_index"], packed_result=self.alias_at_width(scalar_result, 32),
                                   saved=self.saved, divisor=roles["divisor"], remainder=roles["remainder"],
-                                  broadcast_registers=tuple(r for name, r in roles.items() if name.startswith("broadcast_")))
+                                  broadcast_registers=tuple(r for name, r in roles.items() if name.startswith("broadcast_")),
+                                  arithmetic_registers=arithmetic)
 
 
 class AllocatedReadProbe(ReadLoopBindings, RegisterColoringProbe):

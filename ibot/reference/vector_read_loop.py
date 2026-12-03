@@ -8,9 +8,11 @@ from .control_flow import Edge, EdgeKind, UNKNOWN_COUNT
 from .decoded_module import DecodedBlock, DecodedFunction
 from .guarded_block_layout import SYMBOL, fix_guarded_branches
 from .vector_immediates import REGISTER, register_broadcast
+from .vector_integer_recipes import FLOAT_KIND, emit_i32_immediate_operation
 from .vector_lift_operands import LiftedOperands
 from .vector_lift_values import Producer, Value
 from .vector_opcodes import lookup_packed_opcode
+from .vector_register_interference import VIRTUAL_BASE
 from .vector_registers import X86VectorRegisterAllocator, vector_memory_opcode
 from .x86_shortening import IMMEDIATE, Instruction
 
@@ -27,6 +29,7 @@ class ReadLoopAllocation:
     divisor: int | None = None
     remainder: int | None = None
     broadcast_registers: tuple[int, ...] = ()
+    arithmetic_registers: tuple[int, ...] = ()
 
 
 class ReadLoopTemporaries(NamedTuple):
@@ -45,6 +48,7 @@ class VirtualReadLoop:
     header: int
     temporaries: ReadLoopTemporaries
     broadcasts: tuple[int, ...] = ()
+    arithmetic_temporaries: tuple[int, ...] = ()
 
 
 def _instruction(opcode, *operands):
@@ -64,6 +68,9 @@ _FLOAT_FUSED = {"VFMADD213SSr_Int", "VFMADD231SSr_Int"}
 _VECTOR_LOGICAL = {"VANDPSrr", "VORPSrr", "VXORPSrr"}
 _MEMORY_BINARY = {"VADDSSrm_Int", "VMULSSrm_Int", "VMINSSrm_Int", "VMAXSSrm_Int"}
 _MEMORY_FUSED = {"VFMADD213SSm_Int", "VFMADD231SSm_Int"}
+_INTEGER_IMMEDIATE = {"ADD32ri8", "AND32ri", "SHL32ri", "SHR32ri"}
+_BIT_TRANSFERS = {"VMOVPDI2DIrr", "VMOVDI2PDIrr"}
+_GPR32_NAMES = ("EAX", "EBX", "ECX", "EDX", "EBP", "ESP", "ESI", "EDI", *(f"R{i}D" for i in range(8, 32)))
 
 
 def read_loop_invariants(header: int, entry_values: Sequence[Producer],
@@ -87,13 +94,46 @@ def read_loop_invariants(header: int, entry_values: Sequence[Producer],
 
 def _widen_float_operations(rows, registers, scalar_input, packed_input, scalar_index, packed_index, allocator, invariant_sources):
     if not rows:
-        return (), (), ()
+        return (), (), (), ()
     xmm_to_ymm = {number: registers["YMM" + name[3:]] for name, number in registers.items()
                   if name.startswith("XMM") and "YMM" + name[3:] in registers}
+    integers = {registers[name] for name in _GPR32_NAMES if name in registers}
     available = {scalar_input: packed_input}
     result, broadcasts, setup = [], [], []
+    constants = {}
+
+    def packed_source(r):
+        if r not in available:
+            if r not in invariant_sources:
+                raise ValueError("The scalar operation needs a value outside the indexed loop")
+            available[r] = xmm_to_ymm[r]
+            setup.extend(register_broadcast(32, 256, available[r], invariant_sources[r]))
+        return available[r]
+
     for row in rows:
         opcode = row.opcode
+        if opcode in _BIT_TRANSFERS:
+            if len(row.operands) != 2 or any(k != REGISTER for k, _ in row.operands):
+                raise ValueError("Expected a bit transfer between an XMM register and a 32-bit integer register")
+            dest, src = (r for _, r in row.operands)
+            to_integer = opcode == "VMOVPDI2DIrr"
+            if not ((to_integer and dest in integers and src in xmm_to_ymm) or
+                    (not to_integer and dest in xmm_to_ymm and src in integers)):
+                raise ValueError("Unexpected register class for this bit transfer")
+            value = packed_source(src)
+            target = allocator.allocate(FLOAT_KIND) if to_integer else xmm_to_ymm[dest]
+            result.append(_instruction(lookup_packed_opcode(opcode, 32, 256), (REGISTER, target), (REGISTER, value)))
+            available[dest] = target
+            continue
+        if opcode in _INTEGER_IMMEDIATE:
+            if (len(row.operands) != 3 or row.operands[0] != row.operands[1] or row.operands[0][0] != REGISTER
+                    or row.operands[0][1] not in integers or row.operands[2][0] != IMMEDIATE):
+                raise ValueError("Expected a tied 32-bit integer destination and an immediate")
+            destination = row.operands[0][1]
+            available[destination] = emit_i32_immediate_operation(
+                result, allocator, opcode, lookup_packed_opcode(opcode, 32, 256), packed_source(destination),
+                row.operands[2][1], setup=setup, constants=constants)
+            continue
         has_memory = opcode in _MEMORY_BINARY or opcode in _MEMORY_FUSED
         if opcode in _FLOAT_BINARY or opcode in _MEMORY_BINARY or opcode in _VECTOR_LOGICAL:
             register_count = 2 if has_memory else 3
@@ -110,13 +150,7 @@ def _widen_float_operations(rows, registers, scalar_input, packed_input, scalar_
         destination, *sources = (r for _, r in vector_operands)
         if (opcode in _FLOAT_FUSED or opcode in _MEMORY_FUSED) and sources[0] != destination:
             raise ValueError(f"Expected a tied accumulator for {opcode}")
-        for r in sources:
-            if r not in available:
-                if r not in invariant_sources:
-                    raise ValueError("The scalar operation needs a value outside the indexed loop")
-                available[r] = xmm_to_ymm[r]
-                setup.extend(register_broadcast(32, 256, available[r], invariant_sources[r]))
-        operands = ((REGISTER, xmm_to_ymm[destination]), *((REGISTER, available[r]) for r in sources))
+        operands = ((REGISTER, xmm_to_ymm[destination]), *((REGISTER, packed_source(r)) for r in sources))
         alternate = False
         if has_memory:
             base, scale, index, offset, segment = row.operands[register_count:]
@@ -139,7 +173,9 @@ def _widen_float_operations(rows, registers, scalar_input, packed_input, scalar_
             raise ValueError(f"No packed opcode for this memory form of {opcode}")
         result.append(_instruction(packed_opcode, *operands))
         available[destination] = xmm_to_ymm[destination]
-    return tuple(result), tuple(broadcasts), tuple(setup)
+    destinations = (row.operands[0] for row in (*setup, *result))
+    virtuals = {r for kind, r in destinations if kind == REGISTER and r >= VIRTUAL_BASE}
+    return tuple(result), tuple(broadcasts), tuple(setup), tuple(sorted(virtuals.difference(broadcasts)))
 
 
 def plan_float_read(function: DecodedFunction, preheader: int, header: int, registers: Mapping[str, int], *,
@@ -177,8 +213,8 @@ def plan_float_read(function: DecodedFunction, preheader: int, header: int, regi
     cursor = X86VectorRegisterAllocator(allocator.next_ordinal if allocator is not None else 0)
     roles = ReadLoopTemporaries(*(cursor.allocate(0x0D) for _ in ReadLoopTemporaries._fields))
     divisor, remainder, rounded, resume, counter, index = ((REGISTER, r) for r in roles)
-    arithmetic, broadcasts, hoisted = _widen_float_operations(operations, registers, load.operands[0][1], packed_result,
-                                                             scalar_index, index, cursor, invariant_sources or {})
+    arithmetic, broadcasts, hoisted, values = _widen_float_operations(operations, registers, load.operands[0][1], packed_result,
+                                                                      scalar_index, index, cursor, invariant_sources or {})
     first = max(by_label) + 1
     join, scalar_setup, vector_setup, packed = range(first, first + 4)
     exit_label = loop.successors[1].target
@@ -210,7 +246,7 @@ def plan_float_read(function: DecodedFunction, preheader: int, header: int, regi
     graph = replace(function, blocks=(*original, *new), layout=(*function.layout, *(b.label for b in new)))
     if allocator is not None:
         allocator.next_ordinal = cursor.next_ordinal
-    return VirtualReadLoop(graph, preheader, header, roles, broadcasts)
+    return VirtualReadLoop(graph, preheader, header, roles, broadcasts, values)
 
 
 def assign_float_read(plan: VirtualReadLoop, registers: Mapping[str, int], allocation: ReadLoopAllocation, *,
@@ -229,6 +265,7 @@ def assign_float_read(plan: VirtualReadLoop, registers: Mapping[str, int], alloc
                 roles.rounded: allocation.rounded64, roles.resume_index: allocation.resume_index,
                 roles.packed_count: allocation.packed_count32, roles.packed_index: allocation.packed_index}
     physical.update(zip(plan.broadcasts, allocation.broadcast_registers, strict=True))
+    physical.update(zip(plan.arithmetic_temporaries, allocation.arithmetic_registers, strict=True))
 
     def substitute(row):
         mapping = physical
