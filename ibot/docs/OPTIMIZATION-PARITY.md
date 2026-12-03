@@ -13329,6 +13329,40 @@ three-routine interval coverage. Wider profile coverage changes the
 input to those decisions.
 [Per-edge comparison with the final native code](../tools/audit_intel_retained_jump_origins.py) · [Profile counts, actual visits and all added and removed edges](../evidence/intel-1.0.10072.1125/retained-jump-origins.json)
 
+## Reconstruction 619 · Restoring the missing profile coverage
+
+The three-routine interval input assigned zero executions to 273
+block/profile pairs that the solver visited 7,806 times. Collecting
+intervals across all ten studied routines, restarting them after calls
+outside those routines, and including the observed transfers back in
+removed every such zero from Intel’s retained profiles.
+
+| Training input in eighths | Visits assigned zero with the archived input | With ten-routine intervals | With all interval starts | With incoming transfers included |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 | 1,324 | 159 | 1 | 0 |
+| 1 | 2,103 | 242 | 1 | 0 |
+| 4 | 2,179 | 257 | 1 | 0 |
+| 7 | 2,103 | 340 | 1 | 0 |
+| 8 | 97 | 73 | 1 | 0 |
+
+The replay varied only the data supplied to Intel’s importer. Adding
+return records while retaining the original interval list left the
+false-zero counts unchanged. On the half-taken workload, the resulting
+full profile gave block `0x86d145` all 312 visits and `0x86d219` all
+286. On the eight-eighths input the original frequency filter retained
+six functions, including `0x86d080` and `0x86d560`. The archived
+input retained four.
+
+Seven nonzero block counts across the five workloads still differ from
+the executed counts. For example, two predecessor edges reached the
+terminal block `0x86dc21` 18 and 22 times. Intel recorded the larger
+incoming count, 22, for the block. The solver actually entered it 40
+times. All 25 remaining edge-count differences were continuations after
+a call. The evidence includes the native importer’s block and successor
+records for each retained function. The underlying runs used the packaged
+solver in the CPU emulator.
+[Original importer and interval measurement](../tools/audit_intel_retained_profile_coverage.py) · [Five input controls and complete retained graphs](../evidence/intel-1.0.10072.1125/retained-profile-coverage.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -13379,6 +13413,8 @@ input to those decisions.
    executed branches across all five retained layouts and workloads.
    Checkpoint 618 traces extra jump executions to individual repaired
    edges and compares their profile counts with actual block visits.
+   Checkpoint 619 restores interval coverage across the retained
+   routines and captures the corrected native input graphs.
 2. **Trace automatic vectorizer admission.** Checkpoints 497–498 trace
    the generated counter from module construction to the nested count
    decision. Checkpoint 506 follows both nested outcomes through final
