@@ -51,13 +51,16 @@ class CompiledSiblings(SiblingSelectionProbe):
         self.returned_gates.append((RETURNS[site], machine.reg_read(reg.UC_X86_REG_AL)))
 
     def run_linked(self, caller, helper, rvas, mode, *, until=RETURN, instruction_limit=9_000_000,
-                   selection=None, expected_packed=None, expected_packed_body=None):
+                   selection=None, expected_packed=None, expected_packed_body=None, block_profile=None):
         heads = tuple(i for i, parents in enumerate(caller.predecessors) if i in parents)
         assert heads == tuple(self.roles)
-        visits, edges = profile(caller, *heads)
+        visits, edges = block_profile if block_profile is not None else profile(caller, *heads)
         self.load = "VMOVSSrm"
         self.seed_arithmetic_defaults()
         self.function, self.blocks = CompiledFilter.prepare_with_profile(self, caller, helper, rvas, set(heads), visits, edges)
+        if block_profile is not None:
+            self.put(self.function + 0x1a8, "Q", visits[0])
+            self.put(self.helper + 0x1a8, "Q", 3 * visits[heads[0]])
         self.visited, self.selected, self.lift_order, self.filter_results = [], [], [], []
         self.candidates, self.lowered_heads, self.checks = [], [], defaultdict(list)
         self.returned_gates = []

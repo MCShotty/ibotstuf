@@ -35,10 +35,10 @@ from .check_profiled_scalar_image import require_avx_host
 from .llvm19_mc import build_encoder
 
 
-def source_function(graph, helper_rva):
+def source_function(graph, helper_rva, *, block_profile=None):
     labels = {body[0].address: i for i, body in enumerate(graph.blocks)}
     heads = [i for i, ps in enumerate(graph.predecessors) if i in ps]
-    visits, counts = profile(graph, *heads)
+    visits, counts = block_profile if block_profile is not None else profile(graph, *heads)
     blocks = []
     for i, (body, targets) in enumerate(zip(graph.blocks, graph.successors, strict=True)):
         rows = []

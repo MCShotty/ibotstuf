@@ -15872,6 +15872,54 @@ A production application run remains necessary to compare the generated code.
 
 [Cache eligibility model](../reference/translation_cache.py) · [Original worker and catalog audit](../tools/audit_package_persistent_profile_retry.py) · [Per-image requests, responses and controls](../evidence/intel-1.0.10072.1125/package-persistent-profile-retry.json)
 
+## Reconstruction 696 · Which of two independent loops Intel widens
+
+The forward vectorizer is `AngelFireVect` and its setting is `DoVect`.
+The constructor initializes it to zero. Of 57 registered application
+names, 22 use one of 15 compiled settings callbacks. Each callback ran
+with the setting initially off and initially on. All 15 preserved it
+without writing to the option, and the original dispatcher skipped or
+entered the pass accordingly. The other 35 names have no callback in
+this table. The remaining observations cover an explicitly enabled pass.
+
+Nine linked Windows callers shared a numerical loop that invokes one
+helper three times, followed by two independent loops that read floats.
+Intel selected all three candidates in source order. The numerical loop
+failed the memory-base check because its pointer advances. Each read
+then received its own decision.
+
+| Change to the two reads | Intel's decision |
+| --- | --- |
+| Neither final float has a consumer | Widen both to eight floats per load |
+| Store the final float from one read | Keep that loop scalar and widen the other |
+| Store both final floats | Keep both loops scalar |
+| Replace either direct `CMP/JNE` backedge with `CMP/JB` | Both pass the four initial checks. The unsigned comparison gives an unknown backedge count, so only the other loop widens |
+| Use `CMP/SETNE/TEST/JNE` for either backedge | Intel cannot derive a count for that loop. Changing both backedges leaves both loops scalar |
+
+The order of late failures matters to the compiler's plan cache. If the
+first loop failed, its entry stayed in the cache until the second loop
+succeeded and cleared both entries. If the first loop succeeded, Intel
+cleared the plan after each attempt, including the second loop's failure.
+With two failures the driver made zero clear calls before cleanup.
+
+Changing the relative execution counts from 896 against 16 to 16 against
+896 produced the same selections and bytes. The balanced profile counted
+256 executions of each read. A fourth profile took the caller's early
+exit on all 18 calls. With the full decoded function supplied to the
+pass, those zero-count loops still received the same decisions. These
+runs begin after the translator has selected the function for processing.
+
+Across 36 pass runs, the reconstruction matched all 56 lowering attempts,
+32 widened loops and 40 plan clears. It predicted physical registers
+from the decoded source, reproduced 516 block profiles and matched all
+21,624 bytes emitted at 72 placements. The original and rebuilt entries
+ran on an x86-64 AVX2/FMA host using the Windows calling convention.
+All 73,440 calls matched the expected return values and output buffers.
+Block visits came from instrumented copies of the source. The compiler
+itself ran in emulation.
+
+[Loop processing order and plan lifetime](../reference/vector_loop_driver.py) · [Native pass and hardware comparison](../tools/audit_intel_competing_read_loops.py) · [Per-loop decisions, measured counts and emitted hashes](../evidence/intel-1.0.10072.1125/competing-read-loops.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -16130,7 +16178,11 @@ A production application run remains necessary to compare the generated code.
    the reconstruction's scalar fallback against the same linked callers.
    Checkpoint 678 follows truncating conversion through downstream integer
    and float arithmetic and verifies both packed opcodes under all four
-   MXCSR rounding modes.
+   MXCSR rounding modes. Checkpoint 696 follows two competing read loops
+   through the enabled pass and verifies the cumulative plan-clear rule,
+   physical register allocation and both emitted loops under four measured
+   profiles. The 15 compiled application callbacks preserve the forward
+   vectorizer's original setting.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.
