@@ -219,7 +219,7 @@ class HandlerLayout:
             self.p.vm.hook_del(hook)
 
 
-def emit_case(p, case, placement, code, relocator):
+def emit_case(p, case, placement, code, relocator, after_relocation=None):
     order = case['function_order']
     bounds = fragment_bounds(order, case['blocks'], len(code))
     layout = HandlerLayout(p, order, placement)
@@ -276,6 +276,8 @@ def emit_case(p, case, placement, code, relocator):
             reached = jump_target(actual, pair.entry_offset, p.loaded, placement, layout.handler)
             runs.append(dict(static=static, suffix=actual[len(code):len(body)].hex(), reached_rva=reached - p.loaded,
                              checked_unwind_rvas=len(checked), image_sha256=digest(actual)))
+            if after_relocation is not None:
+                after_relocation(case, placement, p.loaded, static, actual, native.metadata_ranges, details)
         details['relocated'] = runs
     return dict(eighths=case['eighths'], placement_rva=placement, source_base=p.loaded, code_bytes=len(code),
                 prefix_sha256=digest(code), before_relocation_suffix=body[len(code):].hex(),
@@ -283,7 +285,7 @@ def emit_case(p, case, placement, code, relocator):
                 metadata_ranges=native.metadata_ranges, **details)
 
 
-def compare(image, encoder):
+def compare(image, encoder, *, after_relocation=None):
     previous = json.loads((EVIDENCE / 'retained-linked-sections.json').read_bytes())
     inputs = json.loads((EVIDENCE / 'retained-module-inlining.json').read_bytes())
     assert previous['sha256'] == inputs['sha256'] == REFERENCE_SHA256
@@ -299,7 +301,7 @@ def compare(image, encoder):
         assert blocks == case['blocks'] and digest(code) == case['placements'][i]['linked_sha256']
         p = Intake(image, BASES[i], mapped, rows, case['function_order'], sources)
         p.run()
-        output.append(emit_case(p, case, placement, code, relocator))
+        output.append(emit_case(p, case, placement, code, relocator, after_relocation))
         del p
         gc.collect()
 

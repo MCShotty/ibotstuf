@@ -13205,6 +13205,38 @@ comparison ends on arrival at the handler. Windows exception dispatch
 through the completed image remains open.
 [Portable handler layout](../reference/windows_unwind.py) · [Original writer and relocation replay](../tools/audit_intel_retained_handler_layout.py) · [Per-profile bounds, bytes and CPU destinations](../evidence/intel-1.0.10072.1125/retained-handler-layout.json)
 
+## Reconstruction 615 · Unwinding at the local GS jump and at its destination
+
+Wine’s AMD64 unwinder recovered the dispatch caller in all 32 observations
+at Intel’s original handler entry. Moving the observation back one
+instruction to Intel’s generated jump changed every result. At that PC,
+the lookup selected the last cold fragment of solver function
+`0x86c0e0`. Its chained hot record described a solver stack frame while
+the actual return address on the stack belonged to Wine’s dispatch wrapper.
+
+| Where Wine sampled the same caller | Static placement | Runtime placement |
+| --- | ---: | ---: |
+| At the local jump, incorrect caller restored | 16 of 16 | 16 of 16 |
+| After the jump, exact caller restored | 16 of 16 | 16 of 16 |
+
+The test executed the real search and unwind wrapper calls on all four
+handler-bearing layouts at both addresses. It compared RIP, RSP, the eight
+preserved integer registers and XMM6–XMM15 against their values at each
+call. At the local jump the restored stack pointer was 264 bytes too high,
+the return address differed and all eight integer registers differed. All
+ten vector registers agreed. A single CPU instruction then reached
+`0x44fb68` with the original stack and registers intact. At that entry
+Wine found the packaged handler’s own row and restored all 20 values.
+
+For static output Wine searched an in-memory PE exception directory.
+For runtime output Wine registered Intel’s section-relative rows through
+`RtlAddFunctionTable` using heap storage supplied by the fixture.
+The aligned pointer slot lay outside the last cold row in
+all 16 images. The 48 queries at padding instructions are recorded
+separately because the jump does not execute them. These measurements
+use Wine 10. Microsoft Windows exception delivery remains unverified.
+[Original images and Wine replay](../tools/check_retained_handler_unwind.py) · [Caller states, table rows and counts](../evidence/intel-1.0.10072.1125/wine-retained-handler-unwind.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -13374,8 +13406,9 @@ through the completed image remains open.
    Checkpoint 613 follows first use of the GS handler through the
    original jump and pointer-data construction. Checkpoint 614 carries
    those blocks into both placed layouts and verifies where each form
-   of the jump lands. Windows exception dispatch through this handler
-   and the unwind state inside the newly extended cold range remain open.
+   of the jump lands. Checkpoint 615 measures the caller at the local
+   jump and at the original handler entry using both Wine dispatch
+   wrappers. Exception delivery on Microsoft Windows remains open.
    Checkpoint 579 discovers the switch extent and its case table directly
    from a sampled PE using the original exception-index behavior.
    Checkpoint 561 joins local and original
