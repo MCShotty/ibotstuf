@@ -13675,6 +13675,35 @@ wraparound. These comparisons govern entry to the loop. The helper
 itself contains the floating-point branch from checkpoint 528.
 [Native compiler and hardware replay](../tools/audit_intel_vectorizer_computed_guard.py) · [Caller bytes, branch targets and per-guard results](../evidence/intel-1.0.10072.1125/vectorizer-computed-guard.json)
 
+## Reconstruction 631 · The vectorizer selects two of 18 compiled caller graphs
+
+Six independently linked Windows x64 test images establish how the
+original collector treats compiler-generated loops. Each image contains
+a SAXPY loop, a loop that calls one numerical helper three times per
+element, and a positive control. GCC compiled the control's calls,
+register allocation, byte store and loop control. Inline assembly fixed
+its arithmetic instruction forms so that one opcode could be varied
+in isolation. Intel's decoder, LLVM and Capstone agreed on instruction
+boundaries and direct branch and call targets.
+
+| Compiled loop | Intel's selection at 40,000 supplied entries |
+| --- | --- |
+| SAXPY | Passed over in all six builds, including GCC's own packed loop at `-O3` |
+| Three calls with ordinary C arithmetic | With 16 helper loads, all three calls passed the callee check. The loop lacked nine required opcode groups. |
+| Control with the full arithmetic signature | Selected at both compiler settings when the helper read 16 constants. With zero, 15 or 17 reads, the first callee check declined it. |
+| Full control with one divide replaced by multiply | All three initial callee checks passed. The missing divide group prevented selection. |
+
+In the divide control, one byte of executable code changed, from `5e`
+to `59` at RVA `0x11b7`. The only other changed byte in the entire PE
+was in its checksum. For each admitted loop the collector checked the
+callee three more times and recovered the 16 consecutive constant
+addresses from the linked image on every check. The reconstructed
+collector matched Intel's selected blocks, opcode histograms and call
+check order on all 18 graphs. All 144 executions of the source kernels
+matched independent numerical results, including untouched output tails
+and zero-length inputs. This measurement ends at candidate selection.
+[Compiler input](../tools/fixtures/vectorizer_kernels.c) · [Native collector and source execution](../tools/audit_intel_compiled_vectorizer_admission.py) · [PE hashes, differing byte and selection results](../evidence/intel-1.0.10072.1125/compiled-vectorizer-admission.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -13806,6 +13835,9 @@ itself contains the floating-point branch from checkpoint 528.
    translation before attributing a published helper to this form.
    Checkpoint 630 verifies publication behind a scalar entry guard on
    two locally computed integers, including wraparound on either input.
+   Checkpoint 631 runs independent PE loops through the original caller
+   and callee selection and identifies the exact opcode change that
+   removes a compiled candidate.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.

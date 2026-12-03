@@ -97,12 +97,12 @@ class VectorizerCalleeProbe(VectorizerCandidateProbe):
                     self.put(nodes, f"{len(blocks)}Q", *blocks)
                     self.put(storage + i * 24, "3Q", nodes, nodes + 8 * len(blocks), nodes + 8 * len(blocks))
 
-    def put_data_symbols(self):
+    def put_data_symbols(self, data_addresses=TRACE_DATA):
         capacity = 8
         buckets = self.reserve(12 * (capacity + 1))
-        self.put(self.context + 0x2C0, "QIIII", buckets, capacity, len(TRACE_DATA), 0, 0x10)
+        self.put(self.context + 0x2C0, "QIIII", buckets, capacity, len(data_addresses), 0, 0x10)
         symbols = {}
-        for text, start in TRACE_DATA.items():
+        for text, start in data_addresses.items():
             symbol, name, entry, data = (self.reserve(size) for size in (0x30, 0x30, 0x30, 0x38))
             raw = text.encode("ascii")
             symbols[text] = symbol + 8
