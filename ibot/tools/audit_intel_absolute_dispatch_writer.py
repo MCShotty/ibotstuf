@@ -172,14 +172,14 @@ class DispatchWriter(NativePicTableLowerer, PicLoadWriter):
         assert queue == (tracked["JCC_1"], tracked[address_instruction], *items) and not self.diagnostics
         return (*blocks, table), descriptors, encoded, tracked, items
 
-    def add_code_block(self, rows, layout, labels, label, table_label, source_table):
+    def add_code_block(self, rows, layout, labels, label, table_label, source_table, *, owner=data.FUNCTION):
         needed = {layout.opcodes[row.opcode] for row in rows} - self.mapped_opcodes
         if needed:
             spans = tuple((DESCRIPTORS - 32 * n, DESCRIPTORS - 32 * n + 32) for n in needed)
             map_ranges(self.machine, self.image, spans, UC_PROT_READ, reuse_pages=True)
             self.mapped_opcodes.update(needed)
         block, descriptor, head = self.reserve(0xD0), self.reserve(0x40), self.reserve(NODE_SIZE)
-        self.invoke(0x141970, block, data.FUNCTION, label)
+        self.invoke(0x141970, block, owner, label)
         instructions = self.put_code(block, rows, layout, labels, table_label, source_table)
         put_address_tree(self, head, ())
         self.put(descriptor + 0x20, "2Q", head, 0)

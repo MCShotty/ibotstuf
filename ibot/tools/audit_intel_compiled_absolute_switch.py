@@ -58,8 +58,8 @@ RANGES = {
 }
 
 
-def build(directory, base):
-    (directory / "select.c").write_text(SOURCE)
+def build(directory, base, *, source_text=SOURCE):
+    (directory / "select.c").write_text(source_text)
     subprocess.run(["gcc", *CFLAGS, "-c", "select.c", "-o", "select.o"], cwd=directory, check=True)
     subprocess.run(["ld", "-m", "i386pep", "--no-insert-timestamp", "--build-id=none", "--image-base", hex(base),
                     "--subsystem", "console", "-e", "choose", "-o", "select.pe", "select.o"], cwd=directory, check=True)

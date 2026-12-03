@@ -93,14 +93,14 @@ def image_code(length):
 
 
 class StaticEmissionProbe(StaticExceptionProbe):
-    def __init__(self, image):
+    def __init__(self, image, *, stops=STOPS):
         super().__init__(image)
-        stops = tuple((address, address + 1) for address in STOPS)
-        map_ranges(self.machine, image, (*RANGES.values(), *stops), UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
+        boundaries = tuple((address, address + 1) for address in STOPS)
+        map_ranges(self.machine, image, (*RANGES.values(), *boundaries), UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
         map_ranges(self.machine, image, (JUMP_TABLES,), UC_PROT_READ, reuse_pages=True)
         self.machine.mem_write(ALLOCATE_IMAGE, b"\xc3")
         self.machine.hook_add(UC_HOOK_CODE, self.allocate, begin=ALLOCATE_IMAGE, end=ALLOCATE_IMAGE)
-        for stop in STOPS:
+        for stop in stops:
             self.machine.hook_add(UC_HOOK_CODE, lambda vm, *_: vm.emu_stop(), begin=stop, end=stop)
         self.name = image.get_string_at_rva(0x1ED631C)
         assert self.name == b".static"

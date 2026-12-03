@@ -15790,6 +15790,46 @@ every profile and function-selection result in the earlier record.
 
 [Reconstructed section writer](../reference/split_call_image.py) · [Original compiler and execution comparison](../tools/audit_intel_mixed_promotion_image.py) · [Addresses, relocations and hardware results](../evidence/intel-1.0.10072.1125/mixed-promotion-image.json) · [Rechecked selection evidence](../evidence/intel-1.0.10072.1125/independent-pe-selection.json)
 
+## Reconstruction 694 · A rejected jump table and the module's reported status
+
+When a module contained an eight-entry absolute jump table and an independently
+optimized arithmetic function, Intel's writer rejected the whole translation.
+Putting the arithmetic function first produced the same result. In the static
+PE, the writer reserved a 512-byte section and left every byte zero. The source
+code for both functions was intact. In the runtime writer, relocation failure
+returned zero before the next output stage.
+
+The same arithmetic function passed on its own. Intel's NOP-removal pass
+shortened its five bytes to four, and the static writer copied those four
+bytes into the new section. Reading back the two saved PEs and calling the
+original and translated entries produced 1,052 correct arithmetic results
+on x86-64 Linux using the Win64 calling convention.
+
+The original DLL selected the following diagnostics after the writer
+returned zero. The module name in these fixtures was `select.pe`.
+
+| Caller and observed state | Status at the caller | Diagnostic with logging enabled |
+| --- | --- | --- |
+| Profile compiler, module loaded or absent | Stores and reloads 0 | `Successfully optimize image: select.pe` |
+| Persistent reader, no exact module-name record | Returns 1 | `select.pe is optimized from persistent storage.` |
+| Persistent reader, exact module-name record | Returns 0 | `select.pe mismath with the image in persistent storage.` |
+
+The persistent reader set both local failure flags in every rejected case.
+An empty list, a different name, a case change, a prefix and a longer name
+all took the first persistent-storage path. An exact match in the second
+position took the same cleanup path as a match in the first. The diagnostic
+spelling above comes from the DLL.
+
+The comparison covered 24 mixed configurations across two image bases,
+three measured workloads, both function orders and two compiler placements.
+All 48 writer runs reached the rejection branch. The audit followed the
+original return instructions, name lookup, status tests and diagnostic
+selection using private caller frames. It supplied the Windows module-handle
+answer and modeled the cleanup calls and logging sink. The production
+writer state for a surviving absolute table remains unverified.
+
+[Original writer and caller audit](../tools/audit_intel_module_writer_result.py) · [Fixture hashes, output bytes and observed return values](../evidence/intel-1.0.10072.1125/module-writer-result.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -16075,8 +16115,11 @@ every profile and function-selection result in the earlier record.
    retry and the resulting change of block-order solver. Checkpoint 689
    follows the optional target guards through case-label registration and
    both drivers’ first rejected absolute slot in a compiled relative switch.
-   Compare the observed clear writer default against a captured production
-   run containing a surviving table.
+   Checkpoint 694 follows rejection of a surviving absolute table through
+   the module writer, the profile compiler and the persistent reader.
+   Both writers rejected the complete module with the separately optimized
+   function still present. Compare the observed clear writer default against
+   a captured production run containing a surviving table.
 4. **Verify image emission.** Checkpoints 523–525 follow compiler-produced
    position-independent switches through both output drivers and execute
    the profile-selected layouts on the host. The portable writer reproduces
