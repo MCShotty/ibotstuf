@@ -4,7 +4,7 @@ from ibot.reference.decoded_call_promotion import RIP
 from ibot.reference.decoded_module import DecodedBlock, DecodedFunction
 from ibot.reference.direct_call_image import emit_direct_call_image, emit_guarded_call_image
 from ibot.reference.inline_module import DirectTarget
-from ibot.reference.split_call_image import emit_guarded_split_call_image
+from ibot.reference.split_call_image import RelativeTableBlocks, emit_guarded_split_call_image
 from ibot.reference.translation_metadata import apply_runtime_relocations
 from ibot.reference.x86_shortening import Instruction
 
@@ -22,6 +22,31 @@ def encode_fixed(row):
 
 
 class DirectCallImageTest(unittest.TestCase):
+    def test_table_slots_follow_split_blocks_and_a_relative_field_before_an_immediate(self):
+        ret = function().blocks[0].code[0]
+        memory = ((1, RIP), (2, 1), (1, 0), (5, 88), (1, 0))
+        compare = Instruction("CMP8mi", 0, 0, (*memory, (2, 1)))
+        call = Instruction("CALL64pcrel32", 0, 7, ((5, 90),))
+        caller = DecodedFunction(1, (DecodedBlock(1, (compare, call), 9), DecodedBlock(2, (ret,), 0)), (1, 2), 9)
+
+        def encode(row):
+            if row.opcode == "CMP8mi":
+                self.assertEqual(row.operands[3], (2, 0))
+                return bytes.fromhex("803d0000000001")
+            return encode_fixed(row)
+
+        table = RelativeTableBlocks(0x1080, ((10, 2), (20, 13), (10, 2)))
+        built = emit_guarded_split_call_image({10: caller, 20: function()}, (10, 20), {90: DirectTarget(20)}, encode,
+                                             fragments={10: {1: 0, 2: 1}, 20: {13: 0}},
+                                             block_symbols={10: {1: 101, 2: 102}, 20: {13: 113}}, block_alignments={},
+                                             source_rvas={}, relative_tables={88: table, 89: table})
+        self.assertEqual(built.original_relocations, ())
+        self.assertEqual(built.image.extents, {(10, 0): (0, 12), (20, 0): (12, 13), (10, 1): (13, 14)})
+        self.assertEqual(built.image.relocations, ((1, 1, 1, 16, 0, 2, 5), (1, 1, 1, 12, 7, 8, 4),
+                                                  (6, 1, 1, 13, 16, 16, 16), (6, 1, 1, 12, 20, 20, 16),
+                                                  (6, 1, 1, 13, 24, 24, 16)))
+        self.assertEqual(built.image.code, bytes.fromhex("803d0900000001 e800000000 c3c3 6690 fdffffff fcffffff fdffffff"))
+
     def test_split_writer_binds_a_copied_data_load_and_a_tail_across_the_intervening_function(self):
         local = Instruction("JMP_1", 0, 0, ((5, 22),))
         target = Instruction("JMP_1", 0, 0, ((5, 99), (6, 0), (2, 4 << 56)))

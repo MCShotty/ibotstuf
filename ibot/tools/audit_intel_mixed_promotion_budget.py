@@ -98,9 +98,9 @@ def helper_rvas(directory, pe):
 
 
 class Execution:
-    def __init__(self, pe, helpers, load, entry, table, output=b""):
+    def __init__(self, pe, helpers, load, entry, table, output=b"", *, caller_offset=0):
         self.vm = vm = Uc(UC_ARCH_X86, UC_MODE_64)
-        self.entry, self.table = load + entry, load + table
+        self.entry, self.table = load + entry + caller_offset, load + table
         self.helpers = [load + r for r in helpers]
         for section in pe.sections:
             name = section.Name.rstrip(b"\0")
@@ -109,8 +109,8 @@ class Execution:
                 vm.mem_map(load + section.VirtualAddress, size, UC_PROT_READ | (UC_PROT_EXEC if name == b".text" else 0))
                 vm.mem_write(load + section.VirtualAddress, section.get_data())
         if output:
-            vm.mem_map(self.entry, (len(output) + 4095) & -4096, UC_PROT_READ | UC_PROT_EXEC)
-            vm.mem_write(self.entry, output)
+            vm.mem_map(load + entry, (len(output) + 4095) & -4096, UC_PROT_READ | UC_PROT_EXEC)
+            vm.mem_write(load + entry, output)
         self.stack, self.done = 0x7400808, 0x7402000
         vm.mem_map(self.stack & -4096, 4096, UC_PROT_READ | UC_PROT_WRITE)
         vm.mem_write(self.stack, struct.pack("<Q", self.done))
@@ -124,10 +124,10 @@ class Execution:
         assert size == 4
         self.slots.append((address - self.table) // 4)
 
-    def run(self, index, helper, value, bits):
+    def run(self, index, helper, value, bits, *, pointer=None):
         self.path, self.slots = [], []
         for r, v in ((reg.UC_X86_REG_RSP, self.stack), (reg.UC_X86_REG_RCX, index),
-                     (reg.UC_X86_REG_RDX, value), (reg.UC_X86_REG_R8, self.helpers[helper])):
+                     (reg.UC_X86_REG_RDX, value), (reg.UC_X86_REG_R8, self.helpers[helper] if pointer is None else pointer)):
             self.vm.reg_write(r, v)
         self.vm.emu_start(self.entry, self.done, count=64)
         assert self.vm.reg_read(reg.UC_X86_REG_RIP) == self.done
@@ -318,32 +318,40 @@ def emitted_images(normal, static, pe, original, staged, local, originals, code,
     return outputs, None
 
 
-def check_host(directory, pe, switch, helpers, base, body, bits, cases, counts, *, independent=()):
+def check_host(directory, pe, switch, helpers, base, body, bits, cases, counts, *, independent=(), caller_offset=0,
+               translated_helpers=None):
     inputs = [(i, h, 0xa1257d, n) for i, h, n in routes(cases, counts) if n]
     for i in (*range(10), 0x100000000, 0x100000005, 0xffffffff00000007, 0xffffffffffffffff):
         for h in range(len(helpers)):
             inputs.extend((i, h, v, 1) for v in (0, 1, 0x80000000, 0xffffffff))
     rows = [struct.pack("<QQIIII", i, base + helpers[h], v, answer(i, h, v, bits), n, 0) for i, h, v, n in inputs]
+    translated_helpers = translated_helpers or {}
     for h, n in enumerate(independent):
         if n:
             value = 0xba25c + h
-            rows.append(struct.pack("<QQIIII", 8, base + helpers[h], value, (answer(8, h, value, bits) - 17) & 0xffffffff,
-                                    n, 1))
+            targets = [base + helpers[h]]
+            if h in translated_helpers:
+                targets.append(translated_helpers[h])
+            for ptr in targets:
+                rows.append(struct.pack("<QQIIII", 8, ptr, value, (answer(8, h, value, bits) - 17) & 0xffffffff, n, 1))
+    for h, ptr in translated_helpers.items():
+        value = 0xe5fa4002
+        rows.append(struct.pack("<QQIIII", 8, ptr, value, answer(8, h, value, bits), counts[h] or 1, 0))
     (directory / "mixed-inputs.bin").write_bytes(b"".join(rows))
     (directory / "mixed-output.bin").write_bytes(body)
     (directory / "mixed-text.bin").write_bytes(pe.get_section_by_rva(switch.entry).get_data())
     (directory / "mixed-table.bin").write_bytes(pe.get_data(switch.table, 32))
     fixture = Path(__file__).with_name("fixtures") / "check_mixed_switch_calls.S"
-    subprocess.run(["as", "--64", "-o", "mixed.o", fixture], cwd=directory, check=True)
+    subprocess.run(["as", "--64", "--defsym", f"caller_offset={caller_offset}", "-o", "mixed.o", fixture], cwd=directory, check=True)
     subprocess.run(["ld", "-m", "elf_x86_64", "-Ttext=0x1800000", f"--section-start=.sourcetext={base + switch.entry:#x}",
                     f"--section-start=.sourcetable={base + switch.table:#x}",
                     f"--section-start=.translated={base + pe.OPTIONAL_HEADER.SizeOfImage:#x}",
                     "mixed.o", "-o", "mixed-check"], cwd=directory, check=True)
     subprocess.run([str(directory / "mixed-check")], cwd=directory, check=True)
-    return sum(n for _, _, _, n in inputs)
+    return sum(n for _, _, _, n in inputs) + sum(counts[h] or 1 for h in translated_helpers)
 
 
-def trace_output(machine, instructions, bits, case_counts, call_counts, decision, *, inlined=None):
+def trace_output(machine, instructions, bits, case_counts, call_counts, decision, *, inlined=None, translated_helpers=None):
     origin = instructions[0].address
     transfers = {}
     for r in instructions:
@@ -361,6 +369,9 @@ def trace_output(machine, instructions, bits, case_counts, call_counts, decision
                    and r.address + r.size + r.operands[1].mem.disp - origin == machine.table - machine.entry)
     totals = Counter(dict(table_reads=0, indirect_jumps=0, direct_calls=0, indirect_calls=0))
     helper_visits = [0] * len(machine.helpers)
+    local = translated_helpers or {}
+    local_visits = [0] * len(machine.helpers)
+    entries = set(machine.helpers) | set(local.values())
     for i, h, n in routes(case_counts, call_counts):
         path, slots = machine.run(i, h, 0xa1257d, bits)
         reached = [transfers[pc - machine.entry] for pc in path if pc - machine.entry in transfers]
@@ -371,18 +382,22 @@ def trace_output(machine, instructions, bits, case_counts, call_counts, decision
         if i >= 8:
             if h not in cloned:
                 wanted = ["direct_calls" if h in decision["call_targets"] else "indirect_calls"]
-            observed_helpers = [machine.helpers.index(pc) for pc in path if pc in machine.helpers]
-            assert observed_helpers == ([] if h in cloned else [h])
-            for helper in observed_helpers:
-                helper_visits[helper] += n
+            visits = [pc for pc in path if pc in entries]
+            goes_local = h in local and h in decision["call_targets"]
+            expected = local[h] if goes_local else machine.helpers[h]
+            assert visits == ([] if h in cloned else [expected])
+            if visits:
+                (local_visits if goes_local else helper_visits)[h] += n
         assert reached == wanted
         totals["table_reads"] += n * len(slots)
         for kind in reached:
             totals[kind] += n
     result = dict(totals)
     if inlined is not None:
-        result["inlined_calls"] = sum(call_counts) - sum(helper_visits)
+        result["inlined_calls"] = sum(call_counts) - sum(helper_visits) - sum(local_visits)
         result["source_helper_visits"] = helper_visits
+    if translated_helpers is not None:
+        result["translated_helper_visits"] = local_visits
     return result
 
 

@@ -6,6 +6,7 @@ from typing import NamedTuple
 from .decoded_call_promotion import SYMBOL, annotation_value
 from .decoded_module import DecodedFunction
 from .inline_module import TAIL_CALL_TAG, DirectTarget, direct_call_target
+from .jump_tables import RelativeCodeFixup
 from .rip_relative import rip_displacement_field, rip_displacement_operand
 from .x86_relaxation import layout_uses_short_branch, pc_relative_displacement, x86_nop_padding
 from .x86_shortening import IMMEDIATE, Instruction, prime_operand_count
@@ -40,6 +41,7 @@ class _BlockBody(NamedTuple):
     calls: tuple[tuple[int, int], ...]
     originals: tuple[tuple[int, ...], ...]
     branches: tuple[_Branch, ...]
+    table_references: tuple[RelativeCodeFixup, ...]
 
 
 def original_guard_operand(row: Instruction, address_tag: int | None) -> int | None:
@@ -55,12 +57,13 @@ def original_guard_operand(row: Instruction, address_tag: int | None) -> int | N
 
 
 def _block_bodies(function, symbols, block_symbols, encode_fixed, source_rvas, address_tag, *,
-                  first_index=0, entry_index=None):
+                  first_index=0, entry_index=None, table_symbols=None):
     blocks = {b.label: b for b in function.blocks}
     positions = {block_symbols[label]: i for i, label in enumerate(function.layout, first_index)} if block_symbols else {}
     bodies = []
+    table_symbols = table_symbols or {}
     for label in function.layout:
-        prefix, calls, originals, branches = bytearray(), [], [], []
+        prefix, calls, originals, branches, table_references = bytearray(), [], [], [], []
         for row in blocks[label].code:
             at = len(prefix)
             operands = row.operands[:prime_operand_count(row.operands)]
@@ -95,7 +98,8 @@ def _block_bodies(function, symbols, block_symbols, encode_fixed, source_rvas, a
                     raise ValueError("The direct call needs a resolved entry in this section or the source image")
                 prefix.extend(b"\xe8\x00\x00\x00\x00")
                 continue
-            referenced = [i for i, (kind, value) in enumerate(operands) if kind == SYMBOL and value in source_rvas]
+            referenced = [i for i, (kind, value) in enumerate(operands)
+                          if kind == SYMBOL and (value in source_rvas or value in table_symbols)]
             if referenced:
                 index = rip_displacement_operand(operands)
                 relative = index is not None
@@ -103,15 +107,20 @@ def _block_bodies(function, symbols, block_symbols, encode_fixed, source_rvas, a
                     index = original_guard_operand(row, address_tag)
                 if referenced != [index]:
                     raise ValueError("Expected an original-address load or RIP-relative memory reference")
-                source = source_rvas[operands[index][1]]
+                symbol = operands[index][1]
                 zero = row._replace(operands=(*operands[:index], (IMMEDIATE, 0), *operands[index + 1:]))
                 data = encode_fixed(zero)
                 field = rip_displacement_field(data) if relative else len(data) - 8
-                originals.append((int(relative), 0, 1, source, at, at + field, len(data) - field if relative else 0))
+                if symbol in table_symbols:
+                    if not relative:
+                        raise ValueError("A relative table reference needs an instruction-pointer-relative operand")
+                    table_references.append(RelativeCodeFixup(at, field, 4, table_symbols[symbol], len(data) - field))
+                else:
+                    originals.append((int(relative), 0, 1, source_rvas[symbol], at, at + field, len(data) - field if relative else 0))
             else:
                 data = encode_fixed(row)
             prefix.extend(data)
-        bodies.append(_BlockBody(bytes(prefix), tuple(calls), tuple(originals), tuple(branches)))
+        bodies.append(_BlockBody(bytes(prefix), tuple(calls), tuple(originals), tuple(branches), tuple(table_references)))
     return bodies
 
 

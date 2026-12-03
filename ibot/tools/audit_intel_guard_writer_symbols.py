@@ -50,7 +50,7 @@ class WriterSymbolModule(MultiblockModule):
         self.vm.reg_write(reg.UC_X86_REG_RBP, FRAME)
         self.run(start, self.base + end)
 
-    def prepare_symbols(self, original_base, emitted, *, extra_names=False):
+    def prepare_symbols(self, original_base, emitted, *, extra_names=False, source_ranges=None, code_range=None):
         ctrl, fragment = self.reserve(0x480), self.reserve(0x80)
         self.put(ctrl + 0x218, "2Q", fragment, self.context)
         for offset in (0x248, 0x318, 0x328, 0x338):
@@ -65,21 +65,24 @@ class WriterSymbolModule(MultiblockModule):
         self.put(mc + 0x5c0, "Q4IQ", 0, 0, 0, 0, 0x18, pool)
         self.put(mc + 0x7bb, "B", 1)
         self.put(pool + 8, "2Q", pool + 0x80, pool + 0x8000)
-        source = original_base + MODULE_RVA
+        section_rva, section_size = (MODULE_RVA, 0x1000) if code_range is None else code_range
+        source = original_base + section_rva
         sections, absolute, code = (self.reserve(size) for size in (0x90, 0x150, 0x150))
         put_address_tree(self, sections, ((0, absolute), (source, code)), stride=0x30)
         self.put(self.context + 0x78, "2Q", sections, 2)
         self.put(absolute + 8, "16s2Q", b"<absolute>", 10, 15)
         self.put(code + 8, "16s2Q", b".text", 5, 15)
-        self.put(code + 0x48, "2Q", source, 0x1000)
+        self.put(code + 0x48, "2Q", source, section_size)
         self.empty_tree(self.context + 0x2d8)
         self.put(self.context + 0x2c0, "Q4I", 0, 0, 0, 0, 0x10)
-        self.rvas = dict(zip(self.owners, (MODULE_RVA, MODULE_RVA + 0x100, *RVA[:3]), strict=True))
+        if source_ranges is None:
+            source_ranges = dict(zip(self.owners, ((rva, 0x80) for rva in (MODULE_RVA, MODULE_RVA + 0x100, *RVA[:3])), strict=True))
+        self.rvas = {f: start for f, (start, _) in source_ranges.items()}
         entries, primary, labels = {}, {}, {}
         self.emitted = tuple(f for f in self.owners if f in emitted)
         for f in self.owners:
             blocks = self.vector(f + 0x410)
-            self.put(f + 0x60, "2Q", original_base + self.rvas[f], 0x80)
+            self.put(f + 0x60, "2Q", original_base + self.rvas[f], source_ranges[f][1])
             self.put(f + 0xf9, "B", int(f not in emitted))
             self.put(blocks[0] + 0x80, "I", 0)
             names, = self.get(f + 0x30, "Q")
@@ -120,7 +123,7 @@ class WriterSymbolModule(MultiblockModule):
                         operands.append((kind, word))
                     self.write_row(ptr, raw._replace(operands=tuple(operands)))
 
-    def rewrite_operands(self):
+    def rewrite_operands(self, *, local_tables=()):
         totals, aliases, evidence, expected_data = Counter(), {}, {}, {}
         self.source_symbols = {s: self.rvas[t.function] for s, t in self.symbols.items()}
         for f in self.emitted:
@@ -141,8 +144,12 @@ class WriterSymbolModule(MultiblockModule):
                     current = self.read_row(ptr)
                     index = original_guard_operand(previous, ADDRESS_TAG)
                     totals["scanned_instructions"] += 1
-                    if previous.opcode in ("JCC_1", "JMP_1", "CALL64pcrel32") or index == 4:
+                    if previous.opcode in ("JCC_1", "JMP_1", "JCC_4", "JMP_4", "CALL64pcrel32") or index == 4:
                         expected_queue.add(ptr)
+                    if index == 4 and previous.operands[index][1] in local_tables:
+                        assert previous == current
+                        totals["local_table_loads"] += 1
+                        continue
                     if index is None:
                         assert previous == current
                         if previous.opcode == "CALL64pcrel32":

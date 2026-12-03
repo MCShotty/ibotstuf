@@ -1,4 +1,7 @@
-# Each 32-byte row holds an index, helper address, argument, expected return and repeat count.
+# Each row ends with the repeat count and a flag selecting direct entry to the helper.
+.ifndef caller_offset
+.set caller_offset, 0
+.endif
 .text
 .global _start
 _start:
@@ -20,7 +23,7 @@ _start:
     movq (%r12), %rcx
     movq 8(%r12), %r8
     movl 16(%r12), %edx
-    movabsq $translated, %rax
+    movabsq $translated+caller_offset, %rax
     call *%rax
     jmp .Lcheck
 .Lindependent:

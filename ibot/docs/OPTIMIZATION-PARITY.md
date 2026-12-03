@@ -15747,6 +15747,49 @@ functions in a single fragment through the writer’s block records.
 
 [Reconstructed function ordering and writer exclusions](../reference/decoded_function_order.py) · [Original pass and writer comparison](../tools/audit_intel_mixed_promotion_function_order.py) · [Graphs, indices and block orders](../evidence/intel-1.0.10072.1125/mixed-promotion-function-order.json)
 
+## Reconstruction 693 · Where the call lands after Intel moves its helper
+
+Intel emitted the arithmetic caller, its retained helpers and its eight-slot
+relative switch table in one section. The writer gave the call guard an alias
+for the helper's **original address**. It kept the helper's public symbol on
+the direct call and bound that symbol to the **translated entry**. Passing
+the original pointer took the direct path when its guard matched. Passing
+the translated pointer took the indirect fallback, which called that pointer.
+The instruction trace recorded the destination immediately after the call.
+
+With 46,200 independent entries per helper, the stack-using add function
+followed the caller. With 46,201 it preceded the caller. The following
+offsets are bytes from the start of the translated section. The signed
+call displacement is measured from the end of the five-byte instruction.
+
+| Output | Independent entries | Caller entry | Direct call | Translated add entry | Call displacement |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Runtime | 46,200 | 10 | 60 | 162 | +97 |
+| Runtime | 46,201 | 30 | 80 | 10 | −75 |
+| Static PE | 46,200 | 10 | 54 | 156 | +97 |
+| Static PE | 46,201 | 30 | 74 | 10 | −69 |
+
+For each row, 3,300 profiled calls entered translated add, 3,300 used
+the inlined multiply, and 3,300 reached the original inverse helper
+through the indirect call. In the runtime output the switch table began
+at offset 184 after two padding bytes. In the static PE it began at 176.
+All eight slots still reached their assigned cases in both function orders.
+
+The reconstruction and the DLL agreed on every section byte and all 892
+local and 96 original-address relocations across 54 compiled configurations.
+These covered seven physical function orders, two load addresses and 27
+static PEs written and read back from disk. On x86-64 Linux hardware using
+the Win64 calling convention, 1,850,544 source/translated caller comparisons
+returned the expected values. The harness also checked 2,288,748 direct
+entries to source helpers and 1,549,832 to translated helpers.
+
+A separate replay corrected the source fingerprint for checkpoint 627.
+Checkpoint 680 added an optional stack-using branch to the assembly file.
+Rebuilding the original two configurations reproduced both PE hashes and
+every profile and function-selection result in the earlier record.
+
+[Reconstructed section writer](../reference/split_call_image.py) · [Original compiler and execution comparison](../tools/audit_intel_mixed_promotion_image.py) · [Addresses, relocations and hardware results](../evidence/intel-1.0.10072.1125/mixed-promotion-image.json) · [Rechecked selection evidence](../evidence/intel-1.0.10072.1125/independent-pe-selection.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -15838,6 +15881,8 @@ functions in a single fragment through the writer’s block records.
    inliner and measures the surviving function entries against their profile counts.
    Checkpoint 692 follows those counts through HFSort to the writer’s
    block order and verifies which ranked functions it emits.
+   Checkpoint 693 binds the callers, helpers and relative switch tables
+   in those orders and verifies the destination of each surviving call.
 2. **Trace automatic vectorizer admission.** Checkpoints 497–498 trace
    the generated counter from module construction to the nested count
    decision. Checkpoint 506 follows both nested outcomes through final

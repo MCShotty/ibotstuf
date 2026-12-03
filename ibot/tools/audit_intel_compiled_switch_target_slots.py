@@ -86,13 +86,18 @@ class SlotWriterModule(PicPromotion):
         self.put(ctrl + 0x218, "2Q", fragment, self.context)
         for offset in (0x248, 0x318, 0x328, 0x338, 0x358):
             self.empty_tree(ctrl + offset)
+        labels = {}
         for owner in self.owners:
-            self.put(owner + 0xF9, "B", int(owner != self.caller))
+            blocks = self.vector(owner + 0x410)
+            selected = bool(blocks) and self.get(blocks[0] + 0x70, "Q")[0] in placed
+            self.put(owner + 0xF9, "B", int(not selected))
+            if selected:
+                labels.update((self.get(b + 0x70, "Q")[0], b) for b in blocks)
         self.put(FRAME + 0x290, "Q", self.context + 0xB0)
         self.put(FRAME + 0x3E0, "Q", ctrl)
         self.writer_span(0x15090C, 0x150DCC)
         local = self.mapping(ctrl + 0x338)
-        assert local == {self.get(b + 0x70, "Q")[0]: b for b in self.vector(self.caller + 0x410)}
+        assert local == labels
         assert set(placed) == local.keys()
         assert not (self.mapping(ctrl + 0x328).keys() & set(self.slots().values()))
         for label, address in placed.items():

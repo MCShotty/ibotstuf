@@ -76,7 +76,8 @@ class ModuleByteWriterProbe(ModuleBlockOrderProbe):
         instructions, labels = [], []
         for key, block in zip(layout, blocks, strict=True):
             boundary, body = bodies[key]
-            vector, label = self.reserve(32 * len(body)), self.reserve(0x28)
+            vector = self.reserve(32 * len(body)) if body else 0
+            label = self.reserve(0x28)
             self.put(block, "3Q", vector, vector + 32 * len(body), vector + 32 * len(body))
             self.put(block + 0x68, "2Q", self.function_records[key[0]], label)
             self.put(block + 0x90, "2I", boundary, limits.get(key, 0))

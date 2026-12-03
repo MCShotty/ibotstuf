@@ -26,11 +26,12 @@ class JumpTableSymbol:
 
 @dataclass(frozen=True, slots=True)
 class RelativeCodeFixup:
-    """A local x86 displacement ending the instruction. Field offset is relative to its start."""
+    """A local x86 displacement. The PC bias is the distance from the field to the next instruction."""
     instruction_offset: int
     field_offset: int
     width: int
     target: int | JumpTableSymbol
+    pc_bias: int | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -95,7 +96,8 @@ def stage_jump_tables(code: bytes, tables: Iterable[RelativeJumpTable | Absolute
             continue
         start, width = fixup.instruction_offset, fixup.width
         field = start + fixup.field_offset
-        if width not in (1, 4) or not 0 <= start <= field <= 0xFFFFFFFF or field + width > len(code):
+        bias = width if fixup.pc_bias is None else fixup.pc_bias
+        if width not in (1, 4) or not 0 <= start <= field <= 0xFFFFFFFF or bias < width or field + bias > len(code):
             raise ValueError("invalid local x86 displacement field")
         target = fixup.target
         if isinstance(target, JumpTableSymbol):
@@ -105,7 +107,7 @@ def stage_jump_tables(code: bytes, tables: Iterable[RelativeJumpTable | Absolute
         if not 0 <= target <= 0xFFFFFFFF:
             raise ValueError("local target exceeds the PE RVA range")
         data[field:field + width] = bytes(width)
-        code_rows.append((3 if width == 1 else 1, 1, 1, target, start, field, width))
+        code_rows.append((3 if width == 1 else 1, 1, 1, target, start, field, bias))
     return StagedJumpTables(bytes(data), tuple(offsets.items()), (*code_rows, *table_rows))
 
 

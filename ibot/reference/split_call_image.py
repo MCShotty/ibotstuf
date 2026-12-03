@@ -1,11 +1,14 @@
 """Place hot and cold blocks in one x86-64 section and bind ordinary branches and calls."""
 
 from collections.abc import Callable, Mapping, Sequence
+from dataclasses import replace
 from typing import NamedTuple
 
 from .decoded_module import DecodedFunction
 from .direct_call_image import _block_bodies, _jump_layout
 from .inline_module import DirectTarget
+from .jump_tables import JumpTableSymbol, RelativeCodeFixup, RelativeJumpTable, stage_jump_tables
+from .translation_metadata import apply_runtime_relocations
 from .x86_relaxation import pc_relative_displacement, x86_nop_padding
 from .x86_shortening import Instruction
 
@@ -21,6 +24,11 @@ class SplitCallImage(NamedTuple):
 class GuardedSplitCallImage(NamedTuple):
     image: SplitCallImage
     original_relocations: tuple[tuple[int, ...], ...]
+
+
+class RelativeTableBlocks(NamedTuple):
+    source_address: int
+    targets: tuple[tuple[int, int], ...]  # (function, block label) for each original slot
 
 
 def emit_split_call_image(
@@ -46,8 +54,9 @@ def emit_guarded_split_call_image(
     block_symbols: Mapping[int, Mapping[int, int]], block_alignments: Mapping[tuple[int, int], tuple[int, int]],
     source_rvas: Mapping[int, int], secondary_entries: Mapping[int, int] | None = None,
     original_address_tag: int | None = None, translated_rva: int | None = None,
+    relative_tables: Mapping[int, RelativeTableBlocks] | None = None,
 ) -> GuardedSplitCallImage:
-    """Bind local transfers after interleaving fragments, and retain fixups into the original image."""
+    """Bind local transfers and table-relative slots after layout, preserving references to the original image."""
     if len(order) != len(functions) or set(order) != set(functions):
         raise ValueError("The emission order must contain each function once")
     grouped = [(a, label) for a in order for label in functions[a].layout]
@@ -55,6 +64,10 @@ def emit_guarded_split_call_image(
     flat = sorted(grouped, key=lambda key: fragments[key[0]][key[1]])
     final_index = {key: i for i, key in enumerate(flat)}
     local_symbols = {symbol: target for symbol, target in symbols.items() if target.function in functions}
+    relative_tables = relative_tables or {}
+    table_symbols = {symbol: JumpTableSymbol(t.source_address) for symbol, t in relative_tables.items()}
+    if table_symbols.keys() & (source_rvas.keys() | symbols.keys()):
+        raise ValueError("A jump table symbol also names a function or original-image address")
 
     def entry_key(symbol):
         target = local_symbols[symbol]
@@ -74,7 +87,8 @@ def emit_guarded_split_call_image(
         if f.layout[0] != f.entry or fragments[address][f.entry] != 0:
             raise ValueError("The primary entry must begin the hot fragment")
         bodies = _block_bodies(f, local_symbols, block_symbols[address], encode_fixed, source_rvas, original_address_tag,
-                               first_index=len(parsed), entry_index=lambda symbol: group_index[entry_key(symbol)])
+                               first_index=len(parsed), entry_index=lambda symbol: group_index[entry_key(symbol)],
+                               table_symbols=table_symbols)
         parsed.update(((address, label), body) for label, body in zip(f.layout, bodies, strict=True))
 
     bodies, alignments = [], []
@@ -87,6 +101,7 @@ def emit_guarded_split_call_image(
     starts, forms = _jump_layout(bodies, alignments, translated_rva=translated_rva)
     positions = dict(zip(flat, starts, strict=True))
     output, relocations, originals, fragment_starts = bytearray(), [], [], {}
+    table_references = []
     for key, body, start, selected in zip(flat, bodies, starts, forms, strict=True):
         address, label = key
         fragment_starts.setdefault((address, fragments[address][label]), start)
@@ -99,6 +114,7 @@ def emit_guarded_split_call_image(
             gap -= 2
         output.extend(x86_nop_padding(gap, features=2, tuning=0))
         output.extend(body.prefix)
+        table_references.extend(replace(ref, instruction_offset=start + ref.instruction_offset) for ref in body.table_references)
         for at, symbol in body.calls:
             relocations.append((1, 1, 1, positions[entry_key(symbol)], start + at, start + at + 1, 4))
         for kind, src, dst, rva, at, field, addend in body.originals:
@@ -116,11 +132,27 @@ def emit_guarded_split_call_image(
                     raise ValueError("Short tail target is outside Intel's section-relative relocation range")
                 relocations.append((3 if short else 1, 1, 1, target, at, field, width))
             output.extend(prefix + bytes(width))
-    unrelocated = bytes(output)
-    for _, _, _, target, _, field, width in relocations:
-        displacement = pc_relative_displacement(target, field, width)
-        output[field:field + width] = displacement.to_bytes(width, "little", signed=True)
     ends = (*tuple(fragment_starts.values())[1:], len(output)) if flat else ()
     extents = {key: (start, end) for (key, start), end in zip(fragment_starts.items(), ends, strict=True)}
+    unrelocated = bytes(output)
+    if relative_tables:
+        tables = {}
+        for table in relative_tables.values():
+            if any(key not in positions for key in table.targets):
+                raise ValueError("A jump table target is absent from the emitted layout")
+            placed = RelativeJumpTable(table.source_address, tuple(positions[key] for key in table.targets))
+            if tables.setdefault(table.source_address, placed) != placed:
+                raise ValueError("Conflicting definitions for the same relative jump table")
+        references = sorted((*relocations, *table_references),
+                            key=lambda r: r.instruction_offset if isinstance(r, RelativeCodeFixup) else r[4])
+        staged = stage_jump_tables(unrelocated, tables.values(), instruction_relocations=references)
+        unrelocated, relocations = staged.data, staged.relocations
+        output = bytearray(unrelocated)
+        if not apply_runtime_relocations(output, relocations, (), 0, 0):
+            raise OverflowError("A local displacement exceeds its encoded width")
+    else:
+        for _, _, _, target, _, field, width in relocations:
+            displacement = pc_relative_displacement(target, field, width)
+            output[field:field + width] = displacement.to_bytes(width, "little", signed=True)
     image = SplitCallImage(unrelocated, bytes(output), extents, positions, tuple(relocations))
     return GuardedSplitCallImage(image, tuple(originals))
