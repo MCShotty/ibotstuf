@@ -29,7 +29,7 @@ class RegionFunctionOrder(SplitFunctionOrder):
     max_allocation_size = 0x100000
 
 
-def compare(image, encoder):
+def compare(image, encoder, *, after_order=None):
     prior = json.loads((EVIDENCE / 'retained-cold-split.json').read_bytes())
     assert prior['sha256'] == REFERENCE_SHA256
     base = image.OPTIONAL_HEADER.ImageBase
@@ -91,6 +91,8 @@ def compare(image, encoder):
                           assigned_indices={str(a - base): i for a, i in placement.indices.items()},
                           emitted_rvas=[a - base for a in emitted.emitted], writer_groups=groups,
                           physical_block_rvas=[inputs[a].layout[i] for a, i in physical]))
+        if after_order is not None:
+            after_order(eighths, layout, split, owners, ordered, tags, cases[-1], describe)
 
     observed = split_region(image, encoder, after_split=order)
     assert json.loads(json.dumps(observed)) == prior

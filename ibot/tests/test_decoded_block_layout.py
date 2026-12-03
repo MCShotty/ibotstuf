@@ -2,7 +2,7 @@ import unittest
 from dataclasses import replace
 
 from ibot.reference.control_flow import Edge, EdgeKind, UNKNOWN_COUNT
-from ibot.reference.decoded_block_layout import place_profiled_blocks, repair_fallthroughs
+from ibot.reference.decoded_block_layout import decoded_block_alignments, place_profiled_blocks, repair_fallthroughs
 from ibot.reference.decoded_module import DecodedBlock, DecodedFunction, normalize_decoded_function
 from ibot.reference.decoded_split import measure_decoded_fragments
 from ibot.reference.inline_traversal import InlineInstruction
@@ -10,6 +10,17 @@ from ibot.reference.x86_shortening import Instruction
 
 
 class DecodedBlockLayoutTest(unittest.TestCase):
+    def test_alignment_uses_the_edge_from_the_physical_predecessor(self):
+        op = Instruction("MOV64rr", 0, 0, ())
+        entry = DecodedBlock(1, (op,), 10, (Edge(2, EdgeKind.JUMP, 10, 0),))
+        first = DecodedBlock(2, (op,), 20, (Edge(3, EdgeKind.JUMP, 20, 0),))
+        hot = DecodedBlock(3, (op, op), 150)
+        fn = DecodedFunction(1, (hot, first, entry), (1, 2, 3), 10)
+        self.assertEqual(decoded_block_alignments(fn, lambda _: 3), {})
+        moved = replace(fn, layout=(1, 3, 2))
+        self.assertEqual(decoded_block_alignments(moved, lambda _: 3), {3: (16, 6)})
+        self.assertEqual(decoded_block_alignments(moved, lambda _: 3, has_cfg=False), {})
+
     def test_split_measurement_widens_external_jumps_and_resolves_local_symbols(self):
         def jump(target):
             return Instruction("JMP_1", 0, 0, ((5, target),))

@@ -3,6 +3,7 @@
 from collections.abc import Callable, Mapping
 from dataclasses import replace
 
+from .alignment import AlignmentBlock, AlignmentOptions, select_block_alignments
 from .block_order import ext_tsp_inputs, precise_tsp_order
 from .control_flow import EdgeKind, UNKNOWN_COUNT
 from .decoded_module import DecodedFunction
@@ -13,6 +14,20 @@ from .x86_shortening import Instruction
 
 SYMBOL = 5
 DEFAULT_PRECISE_MAX_BLOCKS = 10
+
+
+def decoded_block_alignments(function: DecodedFunction, instruction_size: Callable[[Instruction], int], *,
+                             has_cfg: bool = True, options: AlignmentOptions = AlignmentOptions()) -> dict[int, tuple[int, int]]:
+    """Select boundaries and padding limits in the final physical order of the decoded blocks."""
+    blocks = {b.label: b for b in function.blocks}
+    previous_edges, profile = (), []
+    for label in function.layout:
+        block = blocks[label]
+        incoming = next((e.samples for e in previous_edges if e.target == label), None)
+        profile.append(AlignmentBlock(block.count, tuple(map(instruction_size, block.code)), incoming))
+        previous_edges = block.successors
+    choices = select_block_alignments(profile, function.count, function.profile_quality, has_cfg, options)
+    return {label: choice for label, choice in zip(function.layout, choices, strict=True) if choice is not None}
 
 
 def place_profiled_blocks(function: DecodedFunction, describe: Callable[[Instruction], InlineInstruction], *,

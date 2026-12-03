@@ -12945,6 +12945,42 @@ writer. Final linked bytes for the five complete retained modules remain
 open.
 [Original disassembler, resolver and encoder replay](../tools/audit_intel_retained_data_references.py) · [Instruction bytes, native fixup kinds and targets](../evidence/intel-1.0.10072.1125/retained-data-references.json) · [Reconstructed displacement handling](../reference/rip_relative.py)
 
+## Reconstruction 607 · Final branch repair and hot-block alignment
+
+Intel requested 16-byte alignment for 194 block positions across the
+five retained profiles. Those positions correspond to 47 distinct source
+blocks in two functions, `0x86c0e0` and `0x86d080`. All 194 were in
+primary fragments. The reconstruction matched each requested boundary
+and padding limit, and the existing fields on every other block.
+
+| Solver input in eighths | Functions | Blocks | Conditional branches inverted since block placement | Instructions checked for TPAUSE | Alignment requests |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 7 | 332 | 80 | 1,916 | 46 |
+| 1 | 9 | 347 | 90 | 2,044 | 45 |
+| 4 | 9 | 347 | 91 | 2,045 | 45 |
+| 7 | 9 | 347 | 92 | 2,049 | 45 |
+| 8 | 4 | 176 | 36 | 1,090 | 13 |
+
+The alignment decision uses the block’s execution count and the edge
+from its immediate predecessor in physical order. At the defaults, a
+candidate must exceed ten times the function entry count, with an entry
+count of one used for zero. If the predecessor contains instructions and
+supplies a counted edge to the candidate, the candidate must also have
+at least ten times that edge’s count. At zero eighths, the five-byte
+block at `0x86d17e` had 182 executions against one function entry.
+Intel requested a 16-byte boundary with a five-byte padding limit.
+Padding limits across all selected blocks ranged from three to 15 bytes.
+The final section writer decides how much padding to emit.
+
+Compared with the instruction lists entering the splitter, 919 blocks
+had changed branch sequences and 389 conditionals had inverted. By the
+time Intel called final branch repair, the split stage had already made
+those changes. Final repair made zero further instruction changes, CFG
+normalization removed zero blocks, and the wait worker checked 9,144
+instructions with zero TPAUSE replacements. All five modules retained
+the fragment order recorded at checkpoint 605.
+[Native pass replay](../tools/audit_intel_retained_final_layout.py) · [Per-function graphs and alignment decisions](../evidence/intel-1.0.10072.1125/retained-final-layout.json) · [Reconstructed block alignment](../reference/decoded_block_layout.py)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -13100,8 +13136,10 @@ open.
    and both initial and proposed trial sections. Checkpoint 605 verifies
    HFSort and the writer’s physical order for all selected fragments.
    Checkpoint 606 verifies discovery, symbol resolution and emitted
-   fixups for every retained RIP-relative data reference. Follow the
-   resulting complete layouts through final emission and relocation.
+   fixups for every retained RIP-relative data reference. Checkpoint
+   607 follows final repair, normalization, wait rewriting and block
+   alignment through the complete modules. Follow their selected
+   padding and branch widths through final emission and relocation.
    Checkpoint 579 discovers the switch extent and its case table directly
    from a sampled PE using the original exception-index behavior.
    Checkpoint 561 joins local and original
