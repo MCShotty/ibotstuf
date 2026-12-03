@@ -36,8 +36,8 @@ SOURCE = Path(__file__).with_name('fixtures') / 'cross_section_calls.S'
 NAME = 'calls.exe'
 
 
-def build(directory, padding):
-    subprocess.run(['gcc', f'-DLEAF_PADDING={padding}', '-c', str(SOURCE), '-o', 'calls.o'], cwd=directory, check=True)
+def build(directory, padding, *, source=SOURCE):
+    subprocess.run(['gcc', f'-DLEAF_PADDING={padding}', '-c', str(source), '-o', 'calls.o'], cwd=directory, check=True)
     subprocess.run(['ld', '-m', 'i386pep', '--no-insert-timestamp', '--build-id=none', '--strip-all',
                     '--image-base=0x140000000', '--section-start=.aux=0x140008000',
                     '--subsystem', 'console', '-e', 'driver', '-o', NAME, 'calls.o'], cwd=directory, check=True)
@@ -56,12 +56,12 @@ def build(directory, padding):
     struct.pack_into('<I', data, image.OPTIONAL_HEADER.get_field_absolute_offset('CheckSum'), image.generate_checksum())
     image = pefile.PE(data=bytes(data), fast_load=True)
     image.parse_data_directories(directories=[3, 6])
-    assert codeview(image) == (guid, 1) and len(image.DIRECTORY_ENTRY_EXCEPTION) == 4
+    assert codeview(image) == (guid, 1) and len(image.DIRECTORY_ENTRY_EXCEPTION) * 12 == image.OPTIONAL_HEADER.DATA_DIRECTORY[3].Size
     assert image.FILE_HEADER.NumberOfSymbols == 0 and image.OPTIONAL_HEADER.CheckSum == image.generate_checksum()
     return bytes(data), image
 
 
-def sample(image, base, runs):
+def sample_entries(image, base, entries):
     vm = Uc(UC_ARCH_X86, UC_MODE_64)
     vm.mem_map(base, image.OPTIONAL_HEADER.SizeOfImage)
     vm.mem_write(base, image.get_memory_mapped_image())
@@ -74,8 +74,7 @@ def sample(image, base, runs):
     trace = []
     vm.hook_add(UC_HOOK_CODE, lambda machine, pc, size, data: trace.append(pc - base))
     branches, intervals, returns = Counter(), Counter(), []
-    entry = image.OPTIONAL_HEADER.AddressOfEntryPoint
-    for n in range(runs):
+    for n, entry in enumerate(entries):
         trace.clear()
         arg = 17 * n - 35
         vm.mem_write(stack, struct.pack('<Q', done))
@@ -97,6 +96,11 @@ def sample(image, base, runs):
                     branches[src, dst] += 1
                 first = dst
     calls = [(a, b) for a, b in branches if code[a].group(capstone.CS_GRP_CALL)]
+    return branches, intervals, returns, calls
+
+
+def sample(image, base, runs):
+    branches, intervals, returns, calls = sample_entries(image, base, (image.OPTIONAL_HEADER.AddressOfEntryPoint,) * runs)
     assert len(calls) == 2 and len(branches) == 4 and len(intervals) == 4
     assert {runs} == set(branches.values()) == set(intervals.values())
     return branches, intervals, returns, calls
@@ -149,6 +153,7 @@ def select(translator, raw, image, base, extents, response, root, *, observe_sec
 def compare_fixture(translator, producer, client, padding):
     with TemporaryDirectory() as temp:
         raw, image = build(Path(temp), padding)
+    assert len(image.DIRECTORY_ENTRY_EXCEPTION) == 4
     identity = IdentityProbe(translator, file_view=0x30000000, file_size=len(raw))
     identity.machine.mem_write(identity.file_view, raw)
     guid, age = codeview(image)

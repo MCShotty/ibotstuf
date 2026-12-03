@@ -17,6 +17,7 @@ from unicorn import x86_const as reg
 from ibot.reference.branch_profile_writer import write_codeview_profile
 from ibot.reference.decoded_call_promotion import SYMBOL
 from ibot.reference.direct_call_image import emit_guarded_call_image
+from ibot.reference.function_order import function_emission_order
 from ibot.reference.inline_module import DirectTarget
 from ibot.reference.llvm_split_replay import encode_fixed_rows, encoding_key
 from ibot.reference.translation_metadata import apply_runtime_relocations
@@ -67,10 +68,10 @@ def selected_module(translator, image, raw, extent_index, producer, client, iden
     return module, calls, instruction_counts[0]
 
 
-def write_callers(translator, tool, opcodes, modeled, graphs, source, callees, module, placement):
+def write_callers(translator, tool, opcodes, modeled, graphs, source, callees, module, placement, *, placement_indices=None):
     # The fixture has one fallthrough-free block per retained function after inlining.
-    order = tuple(sorted(module))
-    symbols = (*order, *(a for a in callees if a not in module))
+    symbols = (*sorted(module), *(a for a in callees if a not in module))
+    order = tuple(sorted(module)) if placement_indices is None else function_emission_order(placement_indices, ()).emitted
     native_graphs = {}
     for addr in callees:
         size = sum(r.size for b in source[addr] for r in b.rows)
@@ -88,7 +89,8 @@ def write_callers(translator, tool, opcodes, modeled, graphs, source, callees, m
 
     writer = ModuleRelocationWriter(translator, opcodes['CALL64pcrel32'])
     native = write_functions(writer, EmissionProbe(translator), opcodes, native_graphs,
-                             {a: modeled.functions[a].count for a in order}, placement, False)
+                             {a: modeled.functions[a].count for a in order}, placement, placement_indices is not None,
+                             placement_indices=placement_indices)
     fixed = encode_fixed_rows([r for fn in modeled.functions.values() for b in fn.blocks for r in b.code], tool)
     rebuilt = emit_guarded_call_image(modeled.functions, order, {a: DirectTarget(a) for a in order},
                                       lambda r: fixed[encoding_key(r)], alignment=1,

@@ -15171,6 +15171,47 @@ round-toward-zero mode. Every call restored the host's original MXCSR.
 
 [Read-loop lowering](../reference/vector_read_loop.py) · [Linked callers and rounding-mode comparison](../tools/audit_intel_vector_truncating_reads.py) · [Machine code and hardware results](../evidence/intel-1.0.10072.1125/vector-truncating-reads.json)
 
+## Reconstruction 679 · Independent calls change inlining and final function order
+
+Two entry points in one linked Windows image reached the same leaf.
+One went through the caller at RVA `0x1010`. The other called the leaf at
+`0x1020` directly. Across ten workloads, 324 emulated entries supplied
+the branch and fallthrough records. The packaged Intel trace agent and
+compiler reader exchanged each profile and matched it to the image.
+
+For this image, each entry through the caller contributed two samples
+to the caller and one to the leaf. Each independent entry contributed
+two to the leaf. The call instruction itself recorded one hit per caller
+execution. With eleven caller executions, changing the independent
+entries from four to five raised the leaf from 19 to 21 samples. Intel
+then admitted the leaf and inlined it at the same eleven-hit call site.
+
+| Caller executions | Independent leaf calls | Leaf samples before inlining | Leaf samples after inlining | First function in output |
+| ---: | ---: | ---: | ---: | --- |
+| 11 | 4 | 19 | Leaf omitted | Caller, with call to source leaf |
+| 11 | 5 | 21 | 0 | Caller |
+| 21 | 17 | 55 | 13 | Caller |
+| 21 | 18 | 57 | 15 | Leaf |
+| 24 | 19 | 62 | 14 | Caller |
+| 24 | 20 | 64 | 16 | Caller, equal density |
+| 24 | 21 | 66 | 18 | Leaf |
+
+Inlining charged the caller's full block count against the leaf, down
+to a minimum of zero. The 12-byte inlined caller and four-byte leaf
+then occupied separate HFSort clusters when both had samples. At 21
+caller executions the caller had 42 samples, or 3.5 per byte. The extra
+independent call raised the leaf from 3.25 to 3.75 samples per byte and
+moved its four bytes ahead of the caller in the emitted section. At 24
+caller executions and 20 independent calls both functions had four
+samples per byte. The lower-address caller came first in this tie.
+
+The reconstruction matched Intel's function indices, code and fixups
+at two output addresses for each profile, totaling 316 emitted bytes.
+On x86-64 hardware the source and translated entries passed 19,988
+return-value checks, including direct entry to the leaf in both orders.
+
+[Windows assembly fixture](../tools/fixtures/independent_leaf_calls.S) · [Pass and writer comparison](../tools/audit_intel_independent_call_placement.py) · [Measured profiles, output bytes and hardware results](../evidence/intel-1.0.10072.1125/independent-call-placement.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -15241,6 +15282,9 @@ round-toward-zero mode. Every call restored the host's original MXCSR.
    selection of a four-byte function when the window permits it.
    Checkpoint 629 carries two independent-PE profiles through the native
    inliner and writer, then executes both outputs on x86-64 hardware.
+   Checkpoint 679 follows independent leaf traffic through admission,
+   inlining and HFSort and verifies the call removal and change in
+   physical function order at the writer.
 2. **Trace automatic vectorizer admission.** Checkpoints 497–498 trace
    the generated counter from module construction to the nested count
    decision. Checkpoint 506 follows both nested outcomes through final

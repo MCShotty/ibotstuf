@@ -11,7 +11,7 @@ import struct
 import capstone
 import pefile
 
-from ibot.reference.function_order import ProfiledFunction
+from ibot.reference.function_order import ProfiledFunction, function_emission_order
 from ibot.reference.profile_records import BRANCH
 from .audit_intel_filtered_function_removal import FunctionRemovalProbe
 from .audit_intel_icp_call_candidates import HEAP
@@ -80,14 +80,18 @@ def select_functions(probe, graphs, branches, caller, callee, hits, restriction)
     return probe.replay(TEXT_RVA, text, only, specs, branches, expected_hot)
 
 
-def write_functions(writer, encoder, opcodes, graphs, counts, translated_rva, reorder):
+def write_functions(writer, encoder, opcodes, graphs, counts, translated_rva, reorder, *, placement_indices=None):
     retained = {start: graph for (start, _), graph in graphs.items() if start in counts}
-    rows = tuple(ProfiledFunction(BASES[0] + rva, i, counts[rva], 1.0)
-                 for i, rva in enumerate(reversed(retained)))
+    indices = ({rva: i for i, rva in enumerate(reversed(retained))} if placement_indices is None else placement_indices)
+    assert indices.keys() == retained.keys()
+    rows = tuple(ProfiledFunction(BASES[0] + rva, index, counts[rva], 1.0) for rva, index in indices.items())
     writer.cursor, writer.allocations = HEAP, {}
     writer.put(FRAGMENT_MODE, "I", 1)
     emission = writer.emit(writer.seed_functions(rows), (), reorder)
-    assert emission.emitted == tuple(BASES[0] + rva for rva in sorted(retained, reverse=reorder))
+    expected = function_emission_order(indices, (), reorder=reorder).emitted
+    if placement_indices is None:
+        assert expected == tuple(sorted(retained, reverse=reorder))
+    assert emission.emitted == tuple(BASES[0] + rva for rva in expected)
     if not retained:
         return None
     fragments = {BASES[0] + start: (0,) * len(graph) for start, graph in retained.items()}
