@@ -12981,6 +12981,39 @@ instructions with zero TPAUSE replacements. All five modules retained
 the fragment order recorded at checkpoint 605.
 [Native pass replay](../tools/audit_intel_retained_final_layout.py) · [Per-function graphs and alignment decisions](../evidence/intel-1.0.10072.1125/retained-final-layout.json) · [Reconstructed block alignment](../reference/decoded_block_layout.py)
 
+## Reconstruction 608 · Complete linked code sections for the retained modules
+
+The reconstruction matched every byte Intel emitted for the five
+retained modules at two code placements, RVAs `0x700000` and
+`0x3000000`. The five sections total 38,430 bytes at each placement.
+The replay starts with Intel’s post-alignment machine instructions and
+follows its x86 encoder, layout iterations, padding, and fixup writer.
+The portable path independently builds the sections from the decoded
+functions and their measured profiles.
+
+| Solver input in eighths | Linked bytes | Padding bytes | Local fixups | Fixups into original image | Layout iterations |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 8,140 | 297 | 296 | 112 | 3 |
+| 1 | 8,635 | 291 | 319 | 112 | 2 |
+| 4 | 8,631 | 296 | 320 | 112 | 2 |
+| 7 | 8,659 | 302 | 324 | 112 | 2 |
+| 8 | 4,365 | 81 | 141 | 69 | 2 |
+
+Of the 194 alignment requests, 164 positions acquired padding, 11
+already lay on their requested boundary, and 19 kept an unaligned
+position without adding padding. In total the writer inserted 1,267
+bytes and made 867 branch-width changes per set of five layouts. The
+two placements gave the same block positions and branch widths.
+
+At each placement disassembly verified 1,357 local branches, 43 local
+calls, 399 calls and ten jumps to original code, and 108 references to
+original data. All 1,917 fixup fields and their effective destinations
+matched. The receipt contains a hash for each fully relocated section,
+plus every block position, padding count and local or original fixup.
+This comparison covers the linked code section. Windows unwind records
+and the enclosing PE require their own comparison.
+[Original encoder and module writer replay](../tools/audit_intel_retained_linked_sections.py) · [Final section hashes, block positions and fixups](../evidence/intel-1.0.10072.1125/retained-linked-sections.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -13138,8 +13171,10 @@ the fragment order recorded at checkpoint 605.
    Checkpoint 606 verifies discovery, symbol resolution and emitted
    fixups for every retained RIP-relative data reference. Checkpoint
    607 follows final repair, normalization, wait rewriting and block
-   alignment through the complete modules. Follow their selected
-   padding and branch widths through final emission and relocation.
+   alignment through the complete modules. Checkpoint 608 reproduces
+   every byte and effective reference in their linked code sections at
+   two placements. Continue with execution of these larger modules and
+   their Windows unwind records.
    Checkpoint 579 discovers the switch extent and its case table directly
    from a sampled PE using the original exception-index behavior.
    Checkpoint 561 joins local and original

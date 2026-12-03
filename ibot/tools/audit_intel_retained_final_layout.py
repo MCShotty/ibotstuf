@@ -125,7 +125,7 @@ class RetainedFinalLayout(FinalLayout):
         return result
 
 
-def compare(image, encoder):
+def compare(image, encoder, *, after_layout=None):
     base = image.OPTIONAL_HEADER.ImageBase
     prior = json.loads((EVIDENCE / 'retained-function-order.json').read_bytes())
     assert prior['sha256'] == REFERENCE_SHA256
@@ -144,6 +144,8 @@ def compare(image, encoder):
                          if tags[base + fn['rva']][label] == fragment)
         assert physical == tuple(placement['physical_block_rvas'])
         cases.append(dict(eighths=eighths, functions=rows))
+        if after_layout is not None:
+            after_layout(probe, owners, ordered, {r: tags[base + r] for r in owners}, symbols, cases[-1])
 
     observed = order_region(image, encoder, after_order=finish)
     assert json.loads(json.dumps(observed)) == prior
