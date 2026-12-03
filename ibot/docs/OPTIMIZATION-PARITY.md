@@ -14083,6 +14083,36 @@ and vector lane matched. The wrong-count cases stay recorded as failures
 of source semantics.
 [Register discovery and save rules](../reference/vector_register_saves.py) · [Native discovery and hardware comparison](../tools/audit_intel_vector_register_discovery.py) · [Per-caller results and hashes](../evidence/intel-1.0.10072.1125/vector-register-discovery.json)
 
+## Reconstruction 644 · From the caller graph to register-save regions
+
+The allocator numbers blocks in an order determined by a predecessor
+queue. On a loop, it can defer a block, visit its successors and return
+to the deferred block after another predecessor clears. The reconstruction
+matched each of Intel's 4,759 queue decisions across 1,540 graph cases.
+These included all directed three-block graphs under three entry and
+successor-order configurations, plus duplicate edges, an exceptional
+entry, an unreachable predecessor and a wide join. Intel deferred a block
+on 641 visits.
+
+The allocator gives every lifted statement eight position units, including
+markers, and leaves eight units between blocks. It first selects the full
+vector setup, packed loop, exit join and scalar setup. Later members of
+the plan contribute whole blocks. The first member contributes a suffix
+starting at its first active virtual-register input, when one exists.
+The selector retains repeated or overlapping ranges at this stage.
+
+On six linked read loops the reconstruction derived every one of the
+567 statement positions, 66 block bounds and 24 selected ranges from
+the caller graph and lifted statements. The six final save lists and
+all 3,898 emitted bytes at 12 placements matched Intel. All 4,752 hardware
+calls produced the expected output. Seven additional controls passed
+different member lists to the original selection routine. They verified
+the first-member suffix starting at positions 424 and 592, a full suffix
+at 640, the no-suffix case and preservation of repeated members. The
+upstream construction of live intervals and the lifting of arbitrary
+caller code remain open.
+[Block order, numbering and range selection](../reference/vector_register_regions.py) · [Original compiler comparison](../tools/audit_intel_vector_register_regions.py) · [Graph witnesses and caller results](../evidence/intel-1.0.10072.1125/vector-register-regions.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -14241,6 +14271,8 @@ of source semantics.
    lists and checks the second-pass assignments through final execution.
    Checkpoint 643 derives the assignment exemptions from first register
    accesses and identifies a stale RAX restore on an exact packed exit.
+   Checkpoint 644 derives the numbering order, statement positions and
+   preservation regions from the caller graph and lifted statements.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.

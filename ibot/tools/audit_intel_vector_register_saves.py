@@ -37,25 +37,17 @@ ASSIGNED_INTEGERS, COVERAGE = 0x345445, 0x84F3E0
 CLASSIFIED_INSTRUCTION = 0x84FB81
 
 
-def region_rows(probe, blocks, regions):
-    owners = set()
-    for start, end in regions:
-        owner, = (b for b in blocks if probe.get(b + 0x138, "Q")[0] <= start and end <= probe.get(b + 0x140, "Q")[0])
-        owners.add(owner)
-    rows = []
-    for block in sorted(owners):
-        start, end = probe.get(block + 0x10, "2Q")
-        for i in range(start, end, 8):
-            node, = probe.get(i, "Q")
-            if probe.get(node + 0x60, "B")[0]:
-                continue
-            used, = probe.get(node + 0x160, "Q")
-            slots = probe.operand_slots(node)
-            assert used <= len(slots)
-            values = [probe.get(slot, "Q")[0] for slot in slots[:used]]
-            inputs = tuple(probe.get(v + 0x110, "I")[0] for v in values if probe.get(v, "B") == (0x1D,))
-            rows.append((probe.get(node + 0x1A8, "Q")[0], probe.get(node + 0x110, "I")[0], inputs))
-    return rows
+def ordinary_block_rows(probe, block, block_start=None):
+    for index, node in enumerate(probe.read_vector(block + 0x10)):
+        if probe.get(node + 0x60, "B")[0]:
+            continue
+        used, = probe.get(node + 0x160, "Q")
+        slots = probe.operand_slots(node)
+        assert used <= len(slots)
+        values = [probe.get(slot, "Q")[0] for slot in slots[:used]]
+        inputs = tuple(probe.get(v + 0x110, "I")[0] for v in values if probe.get(v, "B") == (0x1D,))
+        position = probe.get(node + 0x1A8, "Q")[0] if block_start is None else block_start + 8 * index
+        yield position, probe.get(node + 0x110, "I")[0], inputs
 
 
 class RegionSaveProbe(ReadLoopBindings, InterferenceProbe):
@@ -70,9 +62,8 @@ class RegionSaveProbe(ReadLoopBindings, InterferenceProbe):
     def refinement(self, machine, pc, size, data):
         r = machine.reg_read
         if pc == REFINE:
-            self.regions = tuple(self.get(i, "2Q") for i in vector_bounds(self, r(reg.UC_X86_REG_R8), 16))
             self.preserve_set = r(reg.UC_X86_REG_RDX)
-            rows = region_rows(self, tree_nodes(self, self.range_state + 0x68), self.regions)
+            self.regions, rows = self.region_inputs(r(reg.UC_X86_REG_R8))
             self.region_registers = ordinary_region_registers(rows, self.regions)
             self.positions = sorted(p for p, _, _ in rows if any(a <= p < b for a, b in self.regions))
         elif pc == CLASSIFIED_INSTRUCTION:
@@ -112,6 +103,14 @@ class RegionSaveProbe(ReadLoopBindings, InterferenceProbe):
         elif pc == SAVE_BUILDER:
             original = tuple(self.get(i, "Q")[0] for i in vector_bounds(self, r(reg.UC_X86_REG_R8), 8))
             assert self.saved == original
+
+    def region_inputs(self, vector):
+        regions = tuple(self.get(i, "2Q") for i in vector_bounds(self, vector, 16))
+        blocks, owners = tree_nodes(self, self.range_state + 0x68), set()
+        for start, end in regions:
+            owner, = (b for b in blocks if self.get(b + 0x138, "Q")[0] <= start and end <= self.get(b + 0x140, "Q")[0])
+            owners.add(owner)
+        return regions, [row for b in sorted(owners) for row in ordinary_block_rows(self, b)]
 
     def assignment_exemptions(self):
         return frozenset(tree_nodes(self, self.range_state + 0x78))
