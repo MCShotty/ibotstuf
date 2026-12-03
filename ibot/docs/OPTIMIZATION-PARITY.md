@@ -13783,6 +13783,34 @@ source functions produced the independently calculated byte outputs for
 every length from zero through 40, for 82 calls in total.
 [Matched loop source](../tools/fixtures/vectorizer_address_forms.S) · [Original filter replay](../tools/audit_intel_indexed_vectorizer_filter.py) · [Machine operands, return values and loop bytes](../evidence/intel-1.0.10072.1125/indexed-vectorizer-filter.json)
 
+## Reconstruction 635 · A compiled caller passes dependence analysis and its helper fails to lower
+
+Using the same linked PE as checkpoint 634, Intel calculated the indexed
+loop's backedge count as the unsigned 32-bit value in ESI extended to 64
+bits, minus one. The caller tests for zero before entering the loop.
+The supplied profile represented 40,000 caller entries, 108,000 loop
+iterations and 324,000 calls to the helper.
+
+The original dependence checker made 1,080 comparisons. They cover all
+120 pairs of distinct constant references in the helper and all nine
+ways to choose the call sites for a pair. Every comparison took the
+symbolic-address return and reported zero. The enclosing loop-access
+check returned success. The replay uses the DLL's relocated comparison
+method and executes the original initializer for its 100-entry limit on
+stored dependence details.
+
+Intel then requested one working clone, `VectorFUNCat0x1001`. Its
+four-block graph had an entry instruction that initialized the loop
+counter and an instruction that incremented it. The increment still
+read the entry value. The merge representing the counter on subsequent
+iterations had zero uses, and neither of Intel's two recurrence checks
+matched. Nested lowering returned zero with an unknown backedge count
+and never wrote a packed body to its output slot. At that return the
+caller and original helper still had their initial instructions and
+edges. This reproduces the checkpoint 229 failure on a separately
+compiled helper with arithmetic and 16 real constant references.
+[Original lowering replay](../tools/audit_intel_indexed_vectorizer_lowering.py) · [PE identity, native return and counter evidence](../evidence/intel-1.0.10072.1125/indexed-vectorizer-lowering.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the

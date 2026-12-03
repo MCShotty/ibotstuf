@@ -94,10 +94,7 @@ class VectorizerCalleeRecurrenceProbe(VectorizerCalleeCloneProbe):
             assert self.get(value, "B") == (0x1D,)
             return "register", self.get(value + 0x114, "I")[0]
         if kind == 3:
-            operand, target = self.get(expression + 0x20, "2Q")
-            tag, = self.get(target + 8, "I")
-            assert tag & 255 == 0xD
-            return "extend", tag >> 8, self.read_count(operand, depth + 1)
+            return super().read_count(expression, depth)
         names = {5: "add", 6: "multiply", 8: "recurrence"}
         assert kind in names
         operands, count = self.get(expression + 0x20, "2Q")

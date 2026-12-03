@@ -96,17 +96,20 @@ class VectorizerCalleeCloneProbe(VectorizerSignatureDriverProbe):
         else:
             super().stop_empty(uc, address, size, data)
 
-    def prepare_registration(self):
+    def prepare_registration(self, *, section_rva=0x400, section_bytes=None):
         names = self.reserve(0x48)
         self.put(self.context + 0x88, "2Q", names, 0)
         self.put(names, "3QH", names, names, names, 0x101)
-        sections, objects, section, data, triple = (self.reserve(n) for n in (0xA0, 0xA0, 0xF0, 0x1000, 0x40))
-        put_address_tree(self, sections, ((0x400, section),))
+        size = 0x1000 if section_bytes is None else len(section_bytes)
+        sections, objects, section, data, triple = (self.reserve(n) for n in (0xA0, 0xA0, 0xF0, size, 0x40))
+        if section_bytes is not None:
+            self.machine.mem_write(data, section_bytes)
+        put_address_tree(self, sections, ((section_rva, section),))
         put_address_tree(self, objects, ())
         self.put(self.context + 0x78, "2Q", sections, 1)
         self.put(self.context + 0x2D8, "2Q", objects, 0)
         self.put(section, "Q", self.context)
-        self.put(section + 0x38, "4Q", data, 0x1000, 0x400, 0x1000)
+        self.put(section + 0x38, "4Q", data, size, section_rva, size)
         self.put(section + 0x68, "I", 4)
         self.put(self.context + 0x380, "Q", triple)
         self.put(triple + 0x20, "I", 0x26)

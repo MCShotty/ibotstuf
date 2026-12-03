@@ -80,6 +80,11 @@ class VectorizerSymbolicCountProbe(VectorizerLoweringBodyProbe):
         kind, = self.get(expression + 0x18, "H")
         if kind in (0, 16):
             return super().read_count(expression)
+        if kind == 3:
+            operand, target = self.get(expression + 0x20, "2Q")
+            tag, = self.get(target + 8, "I")
+            assert tag & 255 == 0xD
+            return "extend", tag >> 8, self.read_count(operand, depth + 1)
         if kind == 15:
             original, = self.get(expression - 8, "Q")
             assert self.get(original, "B") == (0x1D,)
