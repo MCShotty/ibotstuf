@@ -14669,6 +14669,34 @@ zero-start, unit-stride indexed float read. All nine widened callers
 found physical registers in one of the two searches.
 [Source-driven register allocation](../reference/vector_read_allocation.py) · [Native refresh, interval and execution comparison](../tools/audit_intel_vector_read_allocation.py) · [Per-caller results](../evidence/intel-1.0.10072.1125/vector-read-allocation.json)
 
+## Reconstruction 662 · What the allocator records when registers run out
+
+Intel's x86 allocator considered fifteen general-purpose registers and
+sixteen SIMD registers in the pinned build. With mutually overlapping
+virtual live ranges, fifteen integers and sixteen vectors all received
+physical registers. A sixteenth integer or seventeenth vector exhausted
+both searches in its class.
+
+For a spill, Intel scans the interfering neighbors for the first unused
+nonnegative number. The value subsequently written to the virtual
+register record is the **index of the current allocation group**. In
+the normal integer-then-vector group order, three overlapping integer
+spills found free numbers 0, 1 and 1. All three records held 0. Three
+overlapping vector spills each found 0 and each record held 1. Reversing
+the groups or inserting an empty group moved the stored numbers with
+the group positions. The highest stored group plus one determined the
+extent in the allocator state. Identifying any resulting stack address
+requires following these fields into the downstream rewrite.
+
+The comparison ran the original allocator from a linked caller and
+supplied controlled interference graphs at its entry. Across twelve
+cases the model matched all 4,282 physical candidate visits, 310
+physical assignments, 41 spill records and 938 neighbor comparisons.
+In 33 spill records the number found by the neighbor search differed
+from the stored group. The comparison also checked the physical
+assignment sets for both classes and the extent after every case.
+[Register and spill selection](../reference/vector_register_coloring.py) · [Original allocator comparison](../tools/audit_intel_vector_register_spills.py) · [Class order, searches and spill records](../evidence/intel-1.0.10072.1125/vector-register-spills.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -14866,6 +14894,9 @@ found physical registers in one of the two searches.
    Checkpoint 661 derives the read-loop assignments and saves directly
    from the source and virtual graphs, including nine choices on the
    second register search under high register pressure.
+   Checkpoint 662 verifies both physical register classes at exhaustion
+   and distinguishes the neighbor search result from the group field
+   Intel stores for a spill.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.

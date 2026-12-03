@@ -9,7 +9,7 @@ from .vector_lift_operands import LiftedOperands, OperandDescriptor, lift_operan
 from .vector_lift_uses import register_use_graph
 from .vector_lift_values import BlockValues, CallDefinition, CalleeValue, Value, function_value, link_register_body, recover_value_graph
 from .vector_read_loop import ReadLoopAllocation, VirtualReadLoop
-from .vector_register_coloring import RegisterChoice, choose_vector_register
+from .vector_register_coloring import RegisterChoice, allocate_register_groups
 from .vector_register_interference import initial_register_constraints, small_register_order
 from .vector_register_intervals import register_intervals
 from .vector_register_regions import number_register_blocks, preservation_regions, register_block_visits
@@ -170,14 +170,11 @@ def allocate_float_read(plan: VirtualReadLoop, target: ReadRegisterTarget, calle
     touched = ordinary_region_registers(region_rows, regions)
     initial = initial_register_constraints(intervals, target.integer_aliases)
     refined, preserved = refine_region_conflicts(intervals, regions, touched, initial, frozenset().union(*target.candidates))
-    assignments, choices = {}, {}
-    for candidates, group in zip(target.candidates, small_register_order(intervals, refined), strict=True):
-        for virtual in group:
-            choice = choose_vector_register(candidates, refined[virtual], assignments)
-            if choice is None:
-                raise ValueError("This read-loop assignment requires a spill")
-            choices[virtual] = choice
-            assignments[virtual] = choice.physical
+    picked = allocate_register_groups(small_register_order(intervals, refined), target.candidates, refined)
+    if picked.spills:
+        raise ValueError("This read-loop assignment requires a spill")
+    choices = picked.choices
+    assignments = {v: choice.physical for v, choice in choices.items()}
     saved = integer_save_plan(preserved, assignments.values(), discovered.exempt_integers)
     divisor, remainder, rounded, resume, count, index = (assignments[r] for r in plan.temporaries)
     packed = graph.blocks[-1].code[0].operands[0][1]
