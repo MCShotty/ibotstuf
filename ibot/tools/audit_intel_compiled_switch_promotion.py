@@ -28,7 +28,7 @@ from .audit_intel_dispatched_call_promotion import INDEX_TAG, MODE_TAG
 from .audit_intel_guarded_block_layout import NativeGuardedLayout
 from .audit_intel_icp_aggressive_index import AGGRESSIVE, NAME_IDS
 from .audit_intel_icp_call_cfg import ADD_SUCCESSOR
-from .audit_intel_icp_index_vector import IMMEDIATE, MARKER, SYMBOL
+from .audit_intel_icp_index_vector import IMMEDIATE, MARKER, REGISTER, SYMBOL
 from .audit_intel_icp_jump_annotations import TAGS
 from .audit_intel_icp_jump_registers import (
     EFLAGS, MEMORY_OPTION, PROCEED, REG_CLASS_TABLE, TARGET_OPTION, observe as observe_jump_options, register_candidates,
@@ -88,25 +88,36 @@ class CompiledSwitchPromotion(NativeGuardedLayout):
         self.put(expression, "B7x2Q", 2, 0, label)
         return SYMBOL, expression
 
-    def jump_annotations(self, detector, switch):
-        transfer = detector.instruction(WALK_SP + 0x40)[3]
-        assert len(transfer) == 9 and transfer[5] == (MARKER, 0)
-        result = [transfer[5]]
-        for kind, value in transfer[6:]:
+    def source_operands(self, detector, address, switch, row):
+        name, _, _, operands = detector.instruction(address)
+        assert name == row.opcode
+        end = operands.index((MARKER, 0))
+        assert end == len(row.operands)
+        result = []
+        for i, (operand, original) in enumerate(zip(operands[:end], row.operands, strict=True)):
+            if operand[0] == SYMBOL:
+                assert (name, i) in (("JMP64m", 3), ("LEA64r", 4))
+                result.append(self.symbol_operand(self.table_symbol))
+            else:
+                assert operand == original
+                result.append(operand)
+        result.append(operands[end])
+        for kind, value in operands[end + 1:]:
             assert kind == IMMEDIATE
             tag, payload = value >> 56, value & ((1 << 56) - 1)
             if tag == 3:
                 assert payload == switch.base + switch.table
             else:
-                name, = (n for n in (b"JTIndexReg", b"JumpTableAddress") if TAGS[n] == tag)
-                assert detector.allocations[payload] == 16
+                annotation_name, = (n for n in self.named_tags if TAGS[n] == tag)
                 owner = self.reserve(16)
-                self.vm.mem_write(owner, bytes(detector.machine.mem_read(payload, 16)))
-                value = self.named_tags[name] << 56 | owner
+                # The decoder's compiler image is mapped at zero. Rebase its typed annotation vtable.
+                table, contents = detector.get(payload, "2Q")
+                self.put(owner, "2Q", self.base + table, contents)
+                value = self.named_tags[annotation_name] << 56 | owner
             result.append((kind, value))
         return tuple(result)
 
-    def prepare(self, switch, detector, visits, profile):
+    def prepare(self, switch, detector, visits, profile, *, bound=None):
         self.switch = switch
         self.fixture("balanced", False)
         self.caller = self.owners[0]
@@ -129,11 +140,14 @@ class CompiledSwitchPromotion(NativeGuardedLayout):
         self.put(self.base + AGGRESSIVE, "B", 1)
 
         self.table_symbol = self.reserve(0x40)
-        labels, offsets = bound_cases(detector, switch.base + switch.table, switch.jump, switch.case_offsets)
+        if bound is None:
+            labels, offsets = bound_cases(detector, switch.base + switch.table, switch.jump, switch.case_offsets)
+            marked = {switch.jump: (detector, WALK_SP + 0x40)}
+        else:
+            labels, offsets, marked = bound["labels"], bound["case_offsets"], bound["marked"]
         blocks, self.table = copy_table_for_layout(self, detector, switch, labels, offsets)
         self.labels = {h: self.get(b + 0x70, "Q")[0] for h, b in blocks.items()}
         self.case_labels = tuple(self.labels[h] for h in switch.case_offsets)
-        annotations = self.jump_annotations(detector, switch)
         for i, (head, block) in enumerate(blocks.items()):
             rows = switch.blocks[head]
             storage = self.reserve(len(rows) * 32)
@@ -145,18 +159,20 @@ class CompiledSwitchPromotion(NativeGuardedLayout):
                 self.put(block + member, "Q2I", block + member + 16, 0, 0)
             for index, row in enumerate(rows):
                 operands = row.operands
+                offset = row.location - (switch.base + switch.entry)
                 if row.opcode == "JCC_1":
                     operands = (self.symbol_operand(self.labels[switch.default]), operands[1])
-                elif row.opcode == "JMP64m":
-                    operands = (*operands[:3], self.symbol_operand(self.table_symbol), operands[4], *annotations)
+                elif offset in marked:
+                    operands = self.source_operands(*marked[offset], switch, row)
                 self.write_row(storage + 32 * index, Instruction(row.opcode, 0, row.location, operands))
         self.call(ADD_SUCCESSOR, blocks[0], blocks[switch.default], profile.get((switch.guard, switch.default), 0), 0)
         self.call(ADD_SUCCESSOR, blocks[0], blocks[switch.dispatch], visits[switch.dispatch], 0)
-        for head in sorted(switch.case_offsets):
+        for head in sorted(set(switch.case_offsets)):
             self.call(ADD_SUCCESSOR, blocks[switch.dispatch], blocks[head], profile.get((switch.jump, head), 0), 0)
         self.ranks, self.prefixes, self.decisions, self.gates = [], [], [], []
         self.mode_changes = []
         self.live_register_count = None
+        self.register_choice = None
 
     def observe_switch(self, vm, address, size, data):
         pc = address - self.base
@@ -165,19 +181,25 @@ class CompiledSwitchPromotion(NativeGuardedLayout):
             stack = vm.reg_read(reg.UC_X86_REG_RSP)
             index, = self.get(stack + 0x60, "H")
             state, = self.get(frame + 0xD8, "Q")
-            assert state and self.get(frame + 0xE8, "B") == (0,)
+            missing, = self.get(frame + 0xE8, "B")
+            assert state and not (missing & 1), (state, missing)
             bits, = self.get(state, "Q")
             live = {r for r in (EFLAGS, *self.candidates) if self.get(bits + 8 * (r // 64), "Q")[0] & (1 << (r % 64))}
-            assert self.live_register_count is None and EFLAGS not in live and set(self.candidates) == live
-            selected = select_jump_table_register(index, {index}, live, self.candidates, by_target=False)
-            assert index == 54 and selected == (0, False)
+            instruction, = self.get(stack + 0x70, "Q")
+            source = self.read_row(instruction)
+            used = {v for kind, v in prime(source) if kind == REGISTER and v}
+            prior_mode = bool(annotation_value(source, MODE_TAG))
+            self.register_choice = select_jump_table_register(index, used, live, self.candidates, by_target=prior_mode)
+            assert self.live_register_count is None and EFLAGS not in live
             self.live_register_count = len(live)
         elif pc in (PROCEED, SELECTED):
             stack = vm.reg_read(reg.UC_X86_REG_RSP)
             instruction, = self.get(stack + 0x70, "Q")
             row = self.read_row(instruction)
-            assert row.opcode == "JMP64m" and annotation_value(row, INDEX_TAG) == 0
+            assert row.opcode in ("JMP64m", "JMP64r") and annotation_value(row, INDEX_TAG) == self.register_choice[0]
             self.mode_changes.append(annotation_value(row, MODE_TAG))
+            if pc == PROCEED:
+                assert bool(self.mode_changes[-1]) == self.register_choice[1]
             if pc == SELECTED:
                 self.decisions.append(vm.reg_read(reg.UC_X86_REG_RAX))
         elif pc == FREQUENCY:
@@ -267,6 +289,8 @@ def verify_decision(probe, before, after, counts, by_target, by_memory):
 def encode_switch(probe, encoder, function, slots):
     switch = probe.switch
     code_va, table_va = switch.base + switch.entry, switch.base + switch.table
+    relative, = probe.get(probe.table + 0x80, "B")
+    assert relative in (0, 1)
     blocks = {b.label: b for b in function.blocks}
     rows = []
     address = code_va
@@ -277,7 +301,7 @@ def encode_switch(probe, encoder, function, slots):
             operands = []
             target = None
             for kind, value in prime(row):
-                if kind == SYMBOL and value == probe.table_symbol:
+                if kind == SYMBOL and value == probe.table_symbol and not relative:
                     operands.append((IMMEDIATE, table_va))
                 elif kind == SYMBOL:
                     assert target is None
@@ -294,8 +318,10 @@ def encode_switch(probe, encoder, function, slots):
             rows.append((opcode, operands, address, data, fixup, target))
             address += len(data)
     # Bind the native table entries and per-function data records at distinct fixed addresses.
-    slot_addresses = {slot: table_va + 64 + 8 * i for i, slot in enumerate(slots)}
-    symbols = placed | slot_addresses
+    width = 4 if relative else 8
+    slot_base = table_va + width * len(probe.case_labels)
+    slot_addresses = {slot: slot_base + 8 * i for i, slot in enumerate(slots)}
+    symbols = placed | slot_addresses | {probe.table_symbol: table_va}
     code = bytearray()
     for opcode, operands, pc, data, fixup, target in rows:
         if fixup is not None:
@@ -306,8 +332,12 @@ def encode_switch(probe, encoder, function, slots):
                 assert -128 <= displacement <= 127
             data = encoder.apply_fixup(displacement)
         code.extend(data)
-    words = [placed[label] for label in (*probe.case_labels, *slots.values())]
-    return bytes(code), struct.pack(f"<{len(words)}Q", *words), placed
+    if relative:
+        table = b"".join(struct.pack("<i", placed[label] - table_va) for label in probe.case_labels)
+    else:
+        table = b"".join(struct.pack("<Q", placed[label]) for label in probe.case_labels)
+    data = b"".join(struct.pack("<Q", placed[label]) for label in slots.values())
+    return bytes(code), table + data, placed
 
 
 def check_hardware(directory, entry, table_va, code, table, cases):

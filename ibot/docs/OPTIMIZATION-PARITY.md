@@ -15472,6 +15472,50 @@ shipped application profile still requires its matching code.
 
 [Reconstructed option checks](../reference/promotion.py) · [Original pass and encoder](../tools/audit_intel_compiled_switch_promotion.py) · [Hardware comparison](../tools/fixtures/check_compiled_switch_returns.S) · [Profile counts, option decisions and returns](../evidence/intel-1.0.10072.1125/compiled-switch-promotion.json)
 
+## Reconstruction 687 · When a hot switch can skip the table read
+
+Intel’s shipped settings promoted hot cases in an eight-way
+position-independent switch. With 50, 30 and 12 visits to the three
+hottest cases, the emitted code performed eight table reads and eight
+indirect jumps across 100 dispatches. The source performed 100 of each.
+Moving the same traffic to cases five, seven and three moved the three
+comparisons to those indices.
+
+The input was a compiled arithmetic function. Two builds used a 32-bit
+index with different instruction schedules. The third used a 64-bit
+index. The original DLL classified and bound each table. Its full
+module promotion pass received the branch counts measured while
+executing each source image. It used RCX for the index guards even
+though the final indirect jump used RAX and its scratch-register search
+returned zero.
+
+| In-range dispatches | Hottest case counts | Guards | Table reads, default | Table reads, aggressive option off | Indirect jumps in either mode |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 99 | 64 | 0 | 99 | 99 | 99 |
+| 100 | 12 or 13 per case | 0 | 100 | 100 | 100 |
+| 100 | 65 | 1 | 35 | 100 | 35 |
+| 100 | 55, 25 | 2 | 20 | 100 | 20 |
+| 100 | 50, 30, 12 | 3 | 8 | 100 | 8 |
+
+The DLL enables `icp-jump-tables-always-aggressively-by-index` during
+option initialization. With it enabled, Intel moved the table-address
+calculation, signed offset load and address addition into the indirect
+fallback. The 32-bit index normalization stayed ahead of the guards
+under both source schedules. Disabling the option kept the same index
+comparisons and left the table fetch ahead of them. After block ordering
+and branch repair, all 54 emitted conditional guards fell through to
+their selected case on a match.
+
+The reconstruction reproduced the guard instructions and operands,
+edge counts and final block orders across 36 configurations. Intel’s
+relocation and static PE writers produced identical section bytes.
+Tracing 7,644 emitted calls across two load addresses checked each
+four-byte table read and each indirect jump. Separately, all 2,700
+source/output return comparisons matched on x86-64 hardware, including
+indices with the upper 32 bits set.
+
+[Decoded guard reconstruction](../reference/decoded_jump_promotion.py) · [Original pass and emitted-code comparison](../tools/audit_intel_compiled_pic_promotion.py) · [Per-profile decisions, branch layouts and execution counts](../evidence/intel-1.0.10072.1125/compiled-pic-promotion.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -15742,7 +15786,9 @@ shipped application profile still requires its matching code.
    decodes and executes the packaged routines from raw PE bytes and
    verifies the indirect operands and address references. Checkpoint 686
    follows a compiled absolute switch through full module promotion and
-   verifies its default and optional guard behavior on x86-64. Compare
+   verifies its default and optional guard behavior on x86-64. Checkpoint
+   687 follows the same pass on compiled relative tables through both
+   writers and measures when promoted cases skip the table load. Compare
    the observed clear writer default against a captured production run
    containing a surviving table.
 4. **Verify image emission.** Checkpoints 523–525 follow compiler-produced
