@@ -12633,6 +12633,46 @@ The naturally retained functions, including the wrapper that calls the
 scoring caller, form the input for the next default-pass comparison.
 [Range expansion and block counts](../reference/decoded_profile_counts.py) · [Original decoder and filter replay](../tools/audit_intel_leaf_profile_filter.py) · [Measured intervals and retained functions](../evidence/intel-1.0.10072.1125/leaf-profile-filter.json)
 
+## Reconstruction 598 · Direct calls into the scoring chain across the complete DLL
+
+The only direct transfers into the distance scorer anywhere in the packaged
+DLL are the two tail jumps from its caller. The caller itself has one direct
+call site, in the solver wrapper at RVA `0x86d460`. No external direct
+transfer entered the interior of either scoring routine.
+
+The byte search covered all 24,450,799 bytes in the DLL’s three executable
+sections. It found 28 possible encodings targeting either scoring body or
+the wrapper entry. Intel’s decoder identified 17 as instructions and placed
+the other 11 inside different instructions. Nine of the 17 were branches
+within their own scoring routine. Intel’s section scanner agreed on every
+instruction start in the 14,939-byte span containing all 28 candidates.
+Across the five profiles and two load addresses it nominated the caller and
+wrapper each time and gave the distance scorer no separate entry.
+
+Five distinct functions contain direct calls to the wrapper. Three of
+those sites lie beyond the region used in checkpoint 597. They account
+for 378 of the 432 wrapper entries across the five original solver
+executions. Instruction tracing matched every entry to its call site.
+
+| Solver input in eighths | Wrapper entries | Calls made to the scoring caller | Tail jumps to the scorer |
+| ---: | ---: | ---: | ---: |
+| 0 | 59 | 184 | 18 |
+| 1 | 111 | 539 | 184 |
+| 4 | 117 | 639 | 230 |
+| 7 | 128 | 704 | 319 |
+| 8 | 17 | 28 | 5 |
+
+The eight-eighths case explains how the wrapper survived the earlier
+frequency check. Seventeen invocations executed its inner call instruction
+28 times, above the default threshold of 20.
+
+In separate controls the original decoder preserved the signed displacement
+of `LOOPNE`, `LOOPE` and `LOOP` as an immediate. Intel’s scanner omitted
+their destinations from its branch-target index and recorded the
+destination of `JRCXZ` and its address-size-prefixed form `JECXZ`.
+Both load addresses gave the same results.
+[Whole-section opcode search](../reference/amd64_direct_references.py) · [Native scanner and instruction tracing](../tools/audit_intel_image_scoring_references.py) · [Decoded candidates, owners and counts](../evidence/intel-1.0.10072.1125/image-scoring-references.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the

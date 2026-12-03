@@ -1,0 +1,439 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "target_ranges": [
+    [
+      8828496,
+      8828642
+    ],
+    [
+      8828656,
+      8828838
+    ],
+    [
+      8836192,
+      8836193
+    ]
+  ],
+  "sections": [
+    {
+      "name": ".text",
+      "rva": 4096,
+      "size": 24450326,
+      "sha256": "eb78d48c3c03c9cfde4edc97bbf38904c2744a776931c2fbcd5ea755fd0e5fab",
+      "candidates": 28
+    },
+    {
+      "name": "data",
+      "rva": 37138432,
+      "size": 240,
+      "sha256": "65630a4dce6f27ef2e98441791b75119c126883a300c28868b8268f5741166ef",
+      "candidates": 0
+    },
+    {
+      "name": "text",
+      "rva": 37142528,
+      "size": 233,
+      "sha256": "7eb70e4bff601455fc28c2e4853ff5d2abea576abcf3b2e65341fb652d8b8794",
+      "candidates": 0
+    }
+  ],
+  "candidates": [
+    {
+      "opcode": 8828459,
+      "target": 8828501,
+      "instruction": 8828457,
+      "bytes": "498b7328",
+      "direct_reference": false
+    },
+    {
+      "opcode": 8828463,
+      "target": 8828513,
+      "instruction": 8828461,
+      "bytes": "498b7b30",
+      "direct_reference": false
+    },
+    {
+      "opcode": 8828467,
+      "target": 8828534,
+      "instruction": 8828465,
+      "bytes": "498be3",
+      "direct_reference": false
+    },
+    {
+      "opcode": 8828479,
+      "target": 8828517,
+      "instruction": 8828477,
+      "bytes": "4c89742420",
+      "direct_reference": false
+    },
+    {
+      "opcode": 8828502,
+      "target": 8828641,
+      "instruction": 8828502,
+      "bytes": "0f8785000000",
+      "direct_reference": true
+    },
+    {
+      "opcode": 8828511,
+      "target": 8828520,
+      "instruction": 8828511,
+      "bytes": "7807",
+      "direct_reference": true
+    },
+    {
+      "opcode": 8828518,
+      "target": 8828541,
+      "instruction": 8828518,
+      "bytes": "eb15",
+      "direct_reference": true
+    },
+    {
+      "opcode": 8828524,
+      "target": 8828527,
+      "instruction": 8828523,
+      "bytes": "83e101",
+      "direct_reference": false
+    },
+    {
+      "opcode": 8828547,
+      "target": 8828556,
+      "instruction": 8828547,
+      "bytes": "7807",
+      "direct_reference": true
+    },
+    {
+      "opcode": 8828554,
+      "target": 8828577,
+      "instruction": 8828554,
+      "bytes": "eb15",
+      "direct_reference": true
+    },
+    {
+      "opcode": 8828560,
+      "target": 8828563,
+      "instruction": 8828559,
+      "bytes": "83e201",
+      "direct_reference": false
+    },
+    {
+      "opcode": 8828603,
+      "target": 8828615,
+      "instruction": 8828603,
+      "bytes": "780a",
+      "direct_reference": true
+    },
+    {
+      "opcode": 8828620,
+      "target": 8828623,
+      "instruction": 8828618,
+      "bytes": "4183e001",
+      "direct_reference": false
+    },
+    {
+      "opcode": 8828669,
+      "target": 8828739,
+      "instruction": 8828669,
+      "bytes": "7544",
+      "direct_reference": true
+    },
+    {
+      "opcode": 8828672,
+      "target": 8828710,
+      "instruction": 8828671,
+      "bytes": "807c242800",
+      "direct_reference": false
+    },
+    {
+      "opcode": 8828700,
+      "target": 8828712,
+      "instruction": 8828700,
+      "bytes": "780a",
+      "direct_reference": true
+    },
+    {
+      "opcode": 8828717,
+      "target": 8828720,
+      "instruction": 8828715,
+      "bytes": "4183e101",
+      "direct_reference": false
+    },
+    {
+      "opcode": 8828739,
+      "target": 8828791,
+      "instruction": 8828739,
+      "bytes": "7332",
+      "direct_reference": true
+    },
+    {
+      "opcode": 8828742,
+      "target": 8828780,
+      "instruction": 8828741,
+      "bytes": "807c242800",
+      "direct_reference": false
+    },
+    {
+      "opcode": 8828786,
+      "target": 8828496,
+      "instruction": 8828786,
+      "bytes": "e9d9feffff",
+      "direct_reference": true
+    },
+    {
+      "opcode": 8828792,
+      "target": 8828830,
+      "instruction": 8828791,
+      "bytes": "807c242800",
+      "direct_reference": false
+    },
+    {
+      "opcode": 8828833,
+      "target": 8828496,
+      "instruction": 8828833,
+      "bytes": "e9aafeffff",
+      "direct_reference": true
+    },
+    {
+      "opcode": 8834992,
+      "target": 8836192,
+      "instruction": 8834992,
+      "bytes": "e8ab040000",
+      "direct_reference": true
+    },
+    {
+      "opcode": 8835934,
+      "target": 8836192,
+      "instruction": 8835934,
+      "bytes": "e8fd000000",
+      "direct_reference": true
+    },
+    {
+      "opcode": 8836387,
+      "target": 8828656,
+      "instruction": 8836387,
+      "bytes": "e8c8e1ffff",
+      "direct_reference": true
+    },
+    {
+      "opcode": 8836801,
+      "target": 8836192,
+      "instruction": 8836801,
+      "bytes": "e89afdffff",
+      "direct_reference": true
+    },
+    {
+      "opcode": 8838156,
+      "target": 8836192,
+      "instruction": 8838156,
+      "bytes": "e84ff8ffff",
+      "direct_reference": true
+    },
+    {
+      "opcode": 8838444,
+      "target": 8836192,
+      "instruction": 8838444,
+      "bytes": "e82ff7ffff",
+      "direct_reference": true
+    }
+  ],
+  "scanner": {
+    "span": [
+      8823696,
+      8838635
+    ],
+    "previous_end": 8836447,
+    "loaded": [
+      5368709120,
+      139637976727552
+    ],
+    "replays": 10,
+    "call_seeds": [
+      8824096,
+      8825200,
+      8827376,
+      8828656,
+      8828848,
+      8829152,
+      8829536,
+      8830304,
+      8830592,
+      8830960,
+      8831200,
+      8834464,
+      8835200,
+      8836192,
+      8836448,
+      8838000,
+      8838208
+    ],
+    "jump_promotions": [],
+    "final": [
+      8824096,
+      8825200,
+      8827376,
+      8828656,
+      8828848,
+      8829152,
+      8829536,
+      8830304,
+      8830592,
+      8830960,
+      8831200,
+      8834464,
+      8835200,
+      8836192,
+      8836448,
+      8838000,
+      8838208
+    ],
+    "instructions": 3948,
+    "distinct_direct_targets": 409
+  },
+  "opcode_controls": {
+    "with_direct_target": 144,
+    "loop_displacement_only": 12,
+    "xbegin": 2
+  },
+  "loop_scans": [
+    {
+      "opcode": 224,
+      "address_override": false,
+      "short_target_indexed": false
+    },
+    {
+      "opcode": 225,
+      "address_override": false,
+      "short_target_indexed": false
+    },
+    {
+      "opcode": 226,
+      "address_override": false,
+      "short_target_indexed": false
+    },
+    {
+      "opcode": 227,
+      "address_override": false,
+      "short_target_indexed": true
+    },
+    {
+      "opcode": 224,
+      "address_override": true,
+      "short_target_indexed": false
+    },
+    {
+      "opcode": 225,
+      "address_override": true,
+      "short_target_indexed": false
+    },
+    {
+      "opcode": 226,
+      "address_override": true,
+      "short_target_indexed": false
+    },
+    {
+      "opcode": 227,
+      "address_override": true,
+      "short_target_indexed": true
+    }
+  ],
+  "wrapper_sites": [
+    8834992,
+    8835934,
+    8836801,
+    8838156,
+    8838444
+  ],
+  "wrapper_site_owners": [
+    [
+      8834464,
+      8835198
+    ],
+    [
+      8835200,
+      8836189
+    ],
+    [
+      8836448,
+      8837992
+    ],
+    [
+      8838000,
+      8838206
+    ],
+    [
+      8838208,
+      8838635
+    ]
+  ],
+  "workloads": [
+    {
+      "eighths": 0,
+      "wrapper_callsite_visits": [
+        0,
+        13,
+        46,
+        0,
+        0
+      ],
+      "wrapper_entries": 59,
+      "caller_entries": 184,
+      "scorer_entries": 18
+    },
+    {
+      "eighths": 1,
+      "wrapper_callsite_visits": [
+        0,
+        13,
+        79,
+        19,
+        0
+      ],
+      "wrapper_entries": 111,
+      "caller_entries": 539,
+      "scorer_entries": 184
+    },
+    {
+      "eighths": 4,
+      "wrapper_callsite_visits": [
+        0,
+        13,
+        82,
+        22,
+        0
+      ],
+      "wrapper_entries": 117,
+      "caller_entries": 639,
+      "scorer_entries": 230
+    },
+    {
+      "eighths": 7,
+      "wrapper_callsite_visits": [
+        0,
+        11,
+        68,
+        49,
+        0
+      ],
+      "wrapper_entries": 128,
+      "caller_entries": 704,
+      "scorer_entries": 319
+    },
+    {
+      "eighths": 8,
+      "wrapper_callsite_visits": [
+        0,
+        4,
+        13,
+        0,
+        0
+      ],
+      "wrapper_entries": 17,
+      "caller_entries": 28,
+      "scorer_entries": 5
+    }
+  ],
+  "scope": [
+    "All executable virtual sections searched for direct CALL, JMP, Jcc and LOOP-family encodings",
+    "Candidate instruction boundaries checked by the packaged XED decoder and original section scan",
+    "Five solver executions count every observed transfer into the three function entries"
+  ]
+}
