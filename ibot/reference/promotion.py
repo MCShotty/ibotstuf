@@ -129,6 +129,15 @@ def select_jump_table_register(
     return register, bool(register)
 
 
+def jump_table_options_allow_promotion(
+    *, by_target: bool, scratch_register: int, allow_by_target: bool = False, allow_by_memory: bool = False,
+) -> bool:
+    """Apply Intel's two option checks to the mode returned by target selection."""
+    if not by_target:
+        return True
+    return allow_by_target and (bool(scratch_register) or allow_by_memory)
+
+
 def call_promotion_candidates(
     entries: Sequence[CallProfileEntry], *, original_calls: bool = False,
 ) -> tuple[CallProfileEntry, ...]:

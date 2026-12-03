@@ -44,6 +44,7 @@ FORMS = {"rax": ("CALL64r", ((REGISTER, 0x33),)),
 
 class NativePromotionModule(NativeSiteScan):
     annotation_names = (*NativeSiteScan.annotation_names, (NAME_PTR, NAME, ADDRESS_TAG))
+    mc_context_size = 0x600
 
     def __init__(self, image):
         super().__init__(image)
@@ -113,7 +114,7 @@ class NativePromotionModule(NativeSiteScan):
         arena_node = self.reserve(0xd0)
         buckets, = self.get(self.builder + 0x20, "Q")
         self.put(buckets, "2Q", arena_node, arena_node)
-        self.mc = self.reserve(0x600)
+        self.mc = self.reserve(self.mc_context_size)
         self.put(self.context + 0x360, "Q", self.mc)
         self.put(self.mc + 0xB8, "Q", self.reserve(0x100))
         self.put(self.mc + 0xD0, "Q", self.reserve(0x300))

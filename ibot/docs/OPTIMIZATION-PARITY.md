@@ -15422,6 +15422,56 @@ address still requires that build’s executable code.
 
 [Trace selection model](../reference/trace_catalog.py) · [Native query and profile delivery](../tools/audit_package_trace_catalog.py) · [Manifest identities, query hashes and results](../evidence/intel-1.0.10072.1125/package-trace-catalog.json)
 
+## Reconstruction 686 · When Intel keeps a hot switch as a jump table
+
+Intel's shipped settings kept the eight-way absolute jump in a compiled
+arithmetic function, including when three destinations met its promotion
+thresholds. The comparison passed all 28 reachable instructions, 11
+basic blocks and eight table bindings to the original module promotion
+pass. The branch counts came from executing the source PE. The DLL
+computed the hot-site budget, live registers, ranked targets and guards.
+
+With 99 dispatches the module marked the site, then the worker stopped
+at the 100-execution minimum. The 11 calls that took the range check's
+default branch did not count toward that minimum. At 100 dispatches,
+65 visits to case zero produced one candidate. Counts of 50, 30 and 12
+produced three. Moving those counts to cases five, seven and three
+moved all three candidates with them. A distribution of 12 or 13 visits
+per case produced none.
+
+At the indirect jump Intel's liveness analysis marked all 31 candidate
+registers live and EFLAGS dead. It recorded a zero scratch register.
+The frequency selection changed the mode to comparison by target. The
+shipped `icp-for-jumptable-by-target` setting then stopped the rewrite.
+Enabling that option alone reached a second check for
+`icp-for-jumptable-by-memory`. Only with both options enabled did Intel
+build guards. In the 50/30/12 case, those guards received the measured
+edge counts, and the eight-way fallback retained a count of eight.
+
+The optional guards also changed the arithmetic result for some legal
+inputs to this function. Intel's encoder emitted
+`cmp rax, qword ptr [rip + displacement]` against a slot containing the
+case address. The source takes its arguments in ECX and EDX and reaches
+the jump without assigning RAX. With case one and value 37, the source
+returned 259. The optional guard for case zero returned 48 when RAX
+already held that case address. This test binds the generated code,
+table and slots at fixed addresses after the promotion pass.
+
+| Settings | Source/output pairs on x86-64 | Different returns |
+| --- | ---: | ---: |
+| Shipped defaults | 900 | 0 |
+| Comparison by target only | 900 | 0 |
+| Comparison by memory only | 900 | 0 |
+| Both options enabled | 900 | 98 |
+
+The same 3,600 pairs ran under emulation and on the Linux x86-64 host
+with the Win64 argument registers. They cover five measured profiles,
+all eight cases, two out-of-range indices, two arithmetic values and
+nine incoming RAX values. Applying these findings to an address in a
+shipped application profile still requires its matching code.
+
+[Reconstructed option checks](../reference/promotion.py) · [Original pass and encoder](../tools/audit_intel_compiled_switch_promotion.py) · [Hardware comparison](../tools/fixtures/check_compiled_switch_returns.S) · [Profile counts, option decisions and returns](../evidence/intel-1.0.10072.1125/compiled-switch-promotion.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -15690,8 +15740,11 @@ address still requires that build’s executable code.
    address-taking paths inside that state. Checkpoint 534 reproduces
    its default output for absolute and mixed tables. Checkpoint 576
    decodes and executes the packaged routines from raw PE bytes and
-   verifies the indirect operands and address references. Compare the observed
-   clear default against a captured production run containing a surviving table.
+   verifies the indirect operands and address references. Checkpoint 686
+   follows a compiled absolute switch through full module promotion and
+   verifies its default and optional guard behavior on x86-64. Compare
+   the observed clear writer default against a captured production run
+   containing a surviving table.
 4. **Verify image emission.** Checkpoints 523–525 follow compiler-produced
    position-independent switches through both output drivers and execute
    the profile-selected layouts on the host. The portable writer reproduces

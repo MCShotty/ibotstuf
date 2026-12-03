@@ -130,19 +130,23 @@ class NativeSiteScan:
         return self.vm.reg_read(reg.UC_X86_REG_RAX)
 
     def dictionary(self):
-        table, key = self.reserve(104), self.reserve(16)
+        buckets = 8
+        while len(self.annotation_names) * 4 > buckets * 3:
+            buckets *= 2
+        hashes = 8 * (buckets + 1)
+        table, key = self.reserve(hashes + 4 * buckets), self.reserve(16)
         for rva, name, tag in self.annotation_names:
             entry = self.reserve(17 + len(name))
             self.put(entry, f"QI4x{len(name)}s", len(name), tag, name)
             self.put(key, "2Q", self.base + rva, len(name))
             h = self.call(HASH_NAME, key) & 0xFFFFFFFF
-            slot, step = h & 7, 1
+            slot, step = h & (buckets - 1), 1
             while self.get(table + 8 * slot, "Q")[0]:
-                slot = (slot + step) & 7
+                slot = (slot + step) & (buckets - 1)
                 step += 1
             self.put(table + 8 * slot, "Q", entry)
-            self.put(table + 72 + 4 * slot, "I", h)
-        self.put(self.builder + 0x70, "Q4I", table, 8, len(self.annotation_names), 0, 16)
+            self.put(table + hashes + 4 * slot, "I", h)
+        self.put(self.builder + 0x70, "Q4I", table, buckets, len(self.annotation_names), 0, 16)
 
     def program(self, groups, disabled=()):
         self.cursor, self.locked, self.heap_sizes = ARENA, False, {}
