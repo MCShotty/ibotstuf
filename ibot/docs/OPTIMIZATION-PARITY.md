@@ -15039,6 +15039,32 @@ both register searches remains open.
 
 [Original allocation field trace](../tools/audit_intel_vector_frame_inputs.py) · [Reconstructed save selection](../reference/vector_register_saves.py) · [Per-caller field reads, exemptions and saved registers](../evidence/intel-1.0.10072.1125/vector-frame-inputs.json)
 
+## Reconstruction 675 · Widened register copies and independently updated values
+
+Intel widened a 32-bit integer register copy inside a numerical read loop
+by assigning the copy its own virtual SIMD register. In a copy-only chain,
+the allocator put both values in YMM1 and kept the move from YMM1 to itself.
+When the loop added five to the copy and shifted the original to extract
+its sign, the two values occupied YMM3 and YMM2. In a third loop, both
+values used the same broadcast of three. Another loop copied the result
+back before a later add. XOR of the old and new values produced a nonzero
+word on all 260 input positions. An exit read of RBX kept the integer
+update loop scalar.
+
+Two encodings of a move from XMM0 to XMM3, `c5 f8 28 d8` and
+`c5 f8 29 c3`, produced the same packed move from YMM0 to YMM3.
+The Intel opcode table distinguished the two encodings of a move from
+R11D to EBX. Its 32-to-256-bit lookup returned a packed integer move
+for `44 89 db` and zero for `41 8b db`.
+
+Across seven linked Windows images, the original and reconstruction
+widened six loops and kept eight scalar. They agreed on 18 packed
+register copies, 1,199 live intervals and all 6,932 bytes emitted at
+28 placements. All 11,088 hardware calls passed, including 336 complete
+eight-lane results.
+
+[Register-copy lowering](../reference/vector_read_loop.py) · [Linked callers and encoding comparison](../tools/audit_intel_vector_register_copies.py) · [Allocated operands and hardware results](../evidence/intel-1.0.10072.1125/vector-register-copies.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -15265,6 +15291,8 @@ both register searches remains open.
    the high registers across the last fully assigned constant pools.
    Checkpoint 674 follows both copies of every allocation record to their
    destruction and identifies the register sets used to build those frames.
+   Checkpoint 675 widens copies between integer registers and both SIMD
+   move encodings, including overlapping live values and later overwrites.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.

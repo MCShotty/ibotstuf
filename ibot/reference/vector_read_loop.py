@@ -69,7 +69,6 @@ _VECTOR_LOGICAL = {"VANDPSrr", "VORPSrr", "VXORPSrr"}
 _MEMORY_BINARY = {"VADDSSrm_Int", "VMULSSrm_Int", "VMINSSrm_Int", "VMAXSSrm_Int"}
 _MEMORY_FUSED = {"VFMADD213SSm_Int", "VFMADD231SSm_Int"}
 _INTEGER_IMMEDIATE = {"ADD32ri8", "AND32ri", "SHL32ri", "SHR32ri"}
-_BIT_TRANSFERS = {"VMOVPDI2DIrr", "VMOVDI2PDIrr"}
 _GPR32_NAMES = ("EAX", "EBX", "ECX", "EDX", "EBP", "ESP", "ESI", "EDI", *(f"R{i}D" for i in range(8, 32)))
 
 
@@ -98,6 +97,13 @@ def _widen_float_operations(rows, registers, scalar_input, packed_input, scalar_
     xmm_to_ymm = {number: registers["YMM" + name[3:]] for name, number in registers.items()
                   if name.startswith("XMM") and "YMM" + name[3:] in registers}
     integers = {registers[name] for name in _GPR32_NAMES if name in registers}
+    move_classes = {
+        "MOV32rr": (integers, integers),
+        "VMOVPDI2DIrr": (integers, xmm_to_ymm),
+        "VMOVDI2PDIrr": (xmm_to_ymm, integers),
+        "VMOVAPSrr": (xmm_to_ymm, xmm_to_ymm),
+        "VMOVAPSrr_REV": (xmm_to_ymm, xmm_to_ymm),
+    }
     available = {scalar_input: packed_input}
     result, broadcasts, setup = [], [], []
     constants = {}
@@ -112,16 +118,15 @@ def _widen_float_operations(rows, registers, scalar_input, packed_input, scalar_
 
     for row in rows:
         opcode = row.opcode
-        if opcode in _BIT_TRANSFERS:
+        if opcode in move_classes:
             if len(row.operands) != 2 or any(k != REGISTER for k, _ in row.operands):
-                raise ValueError("Expected a bit transfer between an XMM register and a 32-bit integer register")
+                raise ValueError(f"Expected two register operands for {opcode}")
             dest, src = (r for _, r in row.operands)
-            to_integer = opcode == "VMOVPDI2DIrr"
-            if not ((to_integer and dest in integers and src in xmm_to_ymm) or
-                    (not to_integer and dest in xmm_to_ymm and src in integers)):
-                raise ValueError("Unexpected register class for this bit transfer")
+            destinations, sources = move_classes[opcode]
+            if dest not in destinations or src not in sources:
+                raise ValueError(f"Unexpected register class for {opcode}")
             value = packed_source(src)
-            target = allocator.allocate(FLOAT_KIND) if to_integer else xmm_to_ymm[dest]
+            target = allocator.allocate(FLOAT_KIND) if dest in integers else xmm_to_ymm[dest]
             result.append(_instruction(lookup_packed_opcode(opcode, 32, 256), (REGISTER, target), (REGISTER, value)))
             available[dest] = target
             continue
@@ -145,8 +150,6 @@ def _widen_float_operations(rows, registers, scalar_input, packed_input, scalar_
             register_count = 2 if has_memory else 3
         elif opcode in _FLOAT_FUSED or opcode in _MEMORY_FUSED:
             register_count = 3 if has_memory else 4
-        elif opcode == "VMOVAPSrr":
-            register_count = 2
         else:
             raise ValueError(f"Unsupported indexed float operation {opcode}")
         vector_operands = row.operands[:register_count]
