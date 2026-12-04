@@ -15976,6 +15976,64 @@ in 620 comparisons. The caller with the retained jump preserved them throughout.
 
 [Original range reader, branch selector and image comparison](../tools/audit_package_branch_conversion.py) · [All 471 source addresses, interval weights and emitted caller bytes](../evidence/intel-1.0.10072.1125/package-branch-conversion.json)
 
+## Reconstruction 698 · Intel’s shipped Mono profile matched to its Windows code
+
+One of the 32 profiles in Intel’s package now has a matching Windows input.
+The trace agent selected `2f1a30e6-35d5-4b5e-bdd4-e3be119db54a` from
+the original catalog for `mono-2.0-bdwgc.dll`. The translator accepted the
+file’s CodeView GUID `6ca524df-d340-4fd6-a916-6e0af0b1550e` and age 1.
+Changing only the age to 2 made both the agent lookup and translator file
+comparison fail. Three public Windows builds contain byte-identical copies
+of the 7,829,360-byte library. Their SHA-256 is
+`9fa3acd4d3a7e99f3c9123b98f47cae1449e82018171ed3557a1ef7c65fb96ed`.
+Intel identifies this module by GUID and age. [CollectDrone build](https://github.com/ShimaiLudoed/CollectDrone/blob/b045a035fcc0945aa23537ff4fba02af1ccd3a54/Build/MonoBleedingEdge/EmbedRuntime/mono-2.0-bdwgc.dll) · [Unity interface build](https://github.com/Gragory55/_JDH_Voise/blob/675522558abbb3dacf3c398ade9f29ad7e937a1b/Unity_Interface/MonoBleedingEdge/EmbedRuntime/mono-2.0-bdwgc.dll) · [Puget Sound Skills Center build](https://github.com/Puget-Sound-Skills-Center/Totally-Not-Ragebait/blob/e00755f0d663780a39a939d5ac23948b58ef8bc1/MonoBleedingEdge/EmbedRuntime/mono-2.0-bdwgc.dll)
+
+Intel’s decoder and Capstone agreed on instruction length and branch kind
+at all 13,562 distinct source addresses in the 17,135 delivered branch
+records. All 12,134 direct branches and calls named the destination encoded
+in the DLL. The other records came from 173 indirect calls, 126 indirect
+jumps and 1,129 returns. All 15,910 recorded intervals reached an exact
+instruction boundary by fallthrough. At two load addresses Intel’s
+exception-directory reader and the reconstruction selected the same 10,519
+function extents from 19,004 directory entries. There were 348 recorded
+source addresses outside those extents.
+
+Three switches account for 39,483 of the profile’s 56,512 indirect-jump
+executions. Each maps 172 in-range values through a byte selector and then
+loads a four-byte destination relative to the image base. The exported
+`mono_class_from_mono_type` provides a single-stage comparison. The
+original dispatch instructions selected the expected destination in all
+1,108 emulated runs across two load addresses. Each switch also took its
+default path for the first out-of-range value and for `0xffffffff`.
+
+| Jump RVA | Recorded executions | In-range inputs | Table slots | Distinct destinations | Destinations seen in profile |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `0xcf306` | 16,939 | 172 | 6 | 6 | 3 |
+| `0xcf606` | 13,931 | 172 | 5 | 5 | 3 |
+| `0xceea6` in `mono_class_get_flags` | 8,613 | 172 | 7 | 7 | 3 |
+| `0xba0d3` in `mono_class_from_mono_type` | 1,876 | 30 | 30 | 26 | 8 |
+
+For all four, Intel recognized the position-independent dispatch, marked
+the address calculation, the four-byte load and the addition, and recovered
+RAX as the index into the destination table. In the three two-stage switches
+RAX already holds the byte selector’s result at that point.
+
+The four tables reside in `.text`. With the binding registry initially
+empty, Intel’s registration path checked the section and rejected each
+table before scanning any slots. Supplying an existing relative-table
+binding made it reuse that binding. Supplying an absolute-table binding
+made it reject the site. With a separately supplied extent and relocation
+lookup disabled, the original slot scanner read every destination,
+including those absent from the profile. With PE base-relocation lookup
+enabled, the same scanner accepted none of these tables. There are no
+DIR64 relocations in their slots.
+
+These runs establish the registration decision under each starting state.
+Identifying the state Intel actually supplies requires tracing the earlier
+registrations on this module. Its final translated layout is still open.
+
+[Original agent, decoder, table registration and dispatch replay](../tools/audit_package_profiled_mono_image.py) · [Image identity, branch counts and per-switch decisions](../evidence/intel-1.0.10072.1125/package-profiled-mono-image.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -16063,6 +16121,9 @@ in 620 comparisons. The caller with the retained jump preserved them throughout.
    budget to the guarded paths at two sites in one arithmetic caller.
    Checkpoint 685 reconstructs the trace agent’s choice of profile from
    the loaded image identities and checks 32 selected responses in the translator.
+   Checkpoint 698 matches one shipped profile to its Windows Mono library,
+   verifies every recorded direct transfer and follows four actual switches
+   into the original table-registration decision.
    Checkpoint 690 joins ordinary calls and bound relative switches in the same
    default promotion budget and verifies both kinds of transfer in the emitted caller.
    Checkpoint 691 follows partially resolved call targets through the default
