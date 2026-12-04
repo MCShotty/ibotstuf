@@ -6,7 +6,7 @@ and original fingerprints](../evidence/retained-checkpoints.json) identify
 which claims and inputs came from that work. This restart uses a separate
 series of local reconstruction milestones.
 
-[Latest checkpoint · 757 · Topology, automatic masks and repeated thread assignment](#reconstruction-757--topology-automatic-masks-and-repeated-thread-assignment)
+[Latest checkpoint · 758 · Speculative admission on the packaged Mono workload](#reconstruction-758--speculative-admission-on-the-packaged-mono-workload)
 
 ## Reconstruction 1 · Control flow
 
@@ -18198,6 +18198,29 @@ worker frame. The Windows service responses and thread handles were
 simulated.
 [Three-cycle worker replay](../tools/audit_intel_hot_thread_controller.py) · [Per-cycle identities and requested affinities](../evidence/intel-1.0.10072.1125/hot-thread-controller.json)
 
+## Reconstruction 758 · Speculative admission on the packaged Mono workload
+
+On the matched Windows Mono library and Intel's shipped branch profile,
+the default compiler kept 601 of 610 frequency-qualified functions.
+Explicitly enabling `DoSpecFilter` on the initialized compiler kept
+517. All 84 additional exclusions had a shorter reachable extent than
+their Windows unwind record. For 83 of them a discovered switch table
+made Intel preserve the decoded size. The other function had 2,085
+decoded bytes and a 2,152-byte unwind extent. The reference matched
+Intel's input sizes, initial flags, final sizes and exclusions for all
+610 candidates at both load addresses.
+
+The sum of the retained function extents went from 1,407,210 bytes
+under default settings to 268,458 bytes with the filter enabled. Two of
+the omitted extents account for 598,360 and 380,782 bytes respectively.
+The complete list of 84 is in the receipt. The measurements end at the
+function filter, before any code is emitted.
+
+This comparison enables the option directly. The shipped Far Cry 6 and
+Naraka presets target other module names. With Mono's actual name the
+signature worker ran and selected no signature table.
+[Independent section admission](../tools/pe_function_admission.py) · [Original compiler replay](../tools/audit_package_mono_speculative_admission.py) · [Candidate decisions and extent totals](../evidence/intel-1.0.10072.1125/package-mono-speculative-admission.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -18292,6 +18315,8 @@ simulated.
    manual processor masks, identity assignment and affinity request handling.
    Checkpoint 757 verifies both Windows topology inputs, the random automatic
    mask chooser and three cycles of the shipped identity-assignment policy.
+   Checkpoint 758 compares all 610 speculative boundary decisions on the
+   shipped Mono profile, including 84 additional exclusions.
    Checkpoints 499–503 cover
    inlined waits, selected alignment and both output routes for an
    acyclic promoted caller. Checkpoints 504–505 trace a surviving

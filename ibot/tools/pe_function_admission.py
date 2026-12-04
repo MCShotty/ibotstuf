@@ -147,7 +147,7 @@ class FunctionAdmission:
         return {r: r + d.final_size for r, d in self.decisions.items() if not d.excluded}
 
 
-def select_functions(module, section, jumps, threshold):
+def select_functions(module, section, jumps, threshold, *, speculative=False):
     decoder = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
     conditions = outbound_conditions(section, jumps, decoder)
     probes = {pc: analyze_outside_case(section, case, decoder) for pc, case in section.outside.items()
@@ -165,6 +165,6 @@ def select_functions(module, section, jumps, threshold):
         calls = r in section.flow.with_calls
         flag, preserve = owner in marked, owner in with_tables
         final_size, excluded = reconcile_function_extent(r, size, extents, module.get_data, call_flag=calls,
-                                                        exclusion=flag, preserve_size=preserve)
+                                                        exclusion=flag, preserve_size=preserve, speculative=speculative)
         decisions[r] = BoundaryDecision(size, calls, flag, preserve, final_size, bool(excluded))
     return FunctionAdmission(conditions, probes, decisions)
