@@ -16922,6 +16922,50 @@ consume those weights. Checkpoint 722 verifies those inputs for the
 
 [Section scanner](../tools/xed_section_index.py) · [Switch and extent reconstruction](../tools/pe_image_switches.py) · [Native comparison](../tools/audit_package_mono_section_intake.py) · [All table hashes and operand counts](../evidence/intel-1.0.10072.1125/package-mono-section-intake.json)
 
+## Reconstruction 724 · Which functions pass Intel’s frequency test and what weights reach LLVM
+
+The original Mono DLL and its shipped BTF0 trace independently yield
+**all 1,508 decoded function starts**. Of these, 124 start inside a
+window that already produced a function. The worker can skip alignment
+after a return and discover another function within the same window.
+The section-wide instruction index also matters. A branch recognized
+by decoding from a function entry can lie between two instruction starts
+in the section scan. Conversely, an indexed jump in a disconnected span
+can identify a block boundary in reachable code.
+
+At two load addresses the reconstruction reproduced **all 14,967
+fallthrough updates**, including their source and destination
+instruction addresses, individual sample counts and multiplicity.
+It also reproduced the highest block count for each of the **1,505
+functions Intel scored**. Exactly 610 exceeded the default threshold
+of 20. Five scored exactly 20.
+
+Repeated switch cases explain five decisions the earlier reconstruction
+missed. At function RVA `0x722d0`, 13 indirect-branch samples reached
+four destinations. Two destinations appear twice in the table. Intel
+counts the repetitions when scoring the source block, giving it
+`13 + 4 + 5 = 22`. The same rule gives scores of 38, 36, 74 and 44
+for the other four functions. The first LLVM pass uses a single successor
+for each distinct case destination.
+
+For the final 601 function starts, the reconstructed profile matched
+Intel’s function counts, all **46,185 block counts**, and the sample
+and misprediction counts on **73,812 ordered edges**. An internal branch
+to the primary entry contributes to the entry block’s count. Only a
+branch arriving from outside the function contributes to the function
+count. In the five functions with an unresolved register jump, Intel
+preserves the primary entry count and leaves the other block counts
+unknown. For paired conditional and unconditional branches, both
+instructions can supply samples, and the final instruction supplies
+the misprediction count.
+
+The first-pass comparison still takes the final 601 starts as an input.
+The PE and trace determine the preceding set of 610 independently.
+The next comparison covers the boundary decisions between those sets
+and the function flags and instruction annotations entering the passes.
+
+[Frequency and edge reconstruction](../tools/pe_profile_flow.py) · [Native comparison](../tools/audit_package_mono_profile_flow.py) · [Selection and profile hashes](../evidence/intel-1.0.10072.1125/package-mono-profile-flow.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -16969,8 +17013,10 @@ consume those weights. Checkpoint 722 verifies those inputs for the
    Checkpoint 722 recovers all 68 selected Mono functions without unwind
    entries, including three image-relative switches. Checkpoint 723
    reconstructs the instruction streams, switch cases and complete
-   control flow for all 601 selected starts. Reconstruct selection,
-   profile weights and lifting annotations for the unwind-covered set.
+   control flow for all 601 selected starts. Checkpoint 724 reproduces
+   discovery through the 610 frequency decisions above the threshold
+   and the full weighted graph at first-pass entry. Reconstruct the last
+   boundary decisions and lifting annotations for the unwind-covered set.
    Checkpoints 499–503 cover
    inlined waits, selected alignment and both output routes for an
    acyclic promoted caller. Checkpoints 504–505 trace a surviving

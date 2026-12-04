@@ -1,0 +1,42 @@
+{
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "module_sha256": "9fa3acd4d3a7e99f3c9123b98f47cae1449e82018171ed3557a1ef7c65fb96ed",
+  "shipped_profile": "2f1a30e6-35d5-4b5e-bdd4-e3be119db54a",
+  "shipped_sha256": "9b9ef6268c46bdf51565d52904abae3e1464d35723ac4173d4225851859589a8",
+  "load_addresses": [
+    5368709120,
+    139637976727552
+  ],
+  "xed_version": "v2025.06.08",
+  "llvm_version": "19.1.7",
+  "result": {
+    "decoded_functions": {
+      "count": 1508,
+      "sha256": "5d1303ee45fefda7bad7991e0d15ef4b0d1295c3f8a4196f106df5fcea23003f"
+    },
+    "secondary_functions": 124,
+    "scored_functions": 1505,
+    "scores_sha256": "1135503f9a191db2d1a6de802b91aaca4cfe00e06b721fada9d6983ddf2be9d7",
+    "exactly_at_threshold": 5,
+    "threshold": 20,
+    "above_threshold": {
+      "count": 610,
+      "sha256": "551e2f0cf10dcfa082d5a3722e9741acadbe3a5d2c13b52eb2612d86604d6d9e"
+    },
+    "range_updates": 14967,
+    "range_updates_sha256": "da40077788d851c26efaf8622db429b9e4c11f6ed5f030cb82e50046d819ffef",
+    "first_pass": {
+      "functions": 601,
+      "complete_control_flow": 596,
+      "blocks": 46185,
+      "ordered_edges": 73812,
+      "function_profile_sha256": "07c677d8861f63b1ba47796e25e9d053e3f74edde6f5918c77955183fadc7a14",
+      "block_visits_sha256": "6c633e0157c85203e0599bad63c9474d58404bae92385e4ee1a9ad763d8fca0b",
+      "ordered_edge_profiles_sha256": "016bbd80250fa26e8d0397372b244b36f6d3f1f08ea1ef948d4eb8a682cc5b9d"
+    }
+  },
+  "scope": [
+    "Discovery starts, frequency decisions and range-to-edge updates are computed from the PE and BTF0.",
+    "The final selected starts are supplied to the first-pass profile comparison. Every function count, control-flow flag, block count, ordered edge Count and Miss is compared with the original."
+  ]
+}

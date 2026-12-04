@@ -19,6 +19,14 @@ class DecodedProfileCountsTest(unittest.TestCase):
         self.assertEqual(edges, ((1,), (2, 3), (), ()))
         self.assertEqual(counts, (1, 5, 7, 3))
 
+    def test_discovery_scores_every_switch_slot_before_deduplicating_targets(self):
+        blocks = (CountBlock(1, 3, 2, (3, 4, 4, 5, 5), 13),
+                  CountBlock(3, 4, 3, (), 0), CountBlock(4, 5, 4, (), 0), CountBlock(5, 6, 5, (), 0))
+        branches = {(2, 3): 4, (2, 4): 4, (2, 5): 5}
+        _, edges, counts = expand_decoded_ranges(blocks, branches, ())
+        self.assertEqual(edges[0], (4, 4, 4, 5, 5))
+        self.assertEqual(counts, (22, 4, 4, 5))
+
     def test_lifted_counts_repair_each_known_edge_after_incoming_flow(self):
         blocks = (
             CountBlock(1, 2, 1, (2, 3, 4), 0), CountBlock(2, 3, 2, (1, 3), 0),
