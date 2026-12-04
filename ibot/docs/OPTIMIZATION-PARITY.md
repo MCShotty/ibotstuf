@@ -5238,8 +5238,9 @@ Modes through `2` reach section selection. Modes `3` and `4` return
 after logging the basic-support warning.
 
 The `default` group queues uniquely named `.rodata`, `.data`, and `.bss`
-sections in that order. Explicit names use the COFF section-kind and
-flag checks. Missing or ambiguous names produce a warning. An explicit
+sections in that order. Explicit names use the internal ELF section type
+and flags. Checkpoint 699 verifies the format tag used by this check.
+Missing or ambiguous names produce a warning. An explicit
 unsupported section returns a fatal error object before placement.
 All 480 native replays matched, with an empty function map and both
 preallocated and growing option lists.
@@ -16034,6 +16035,55 @@ registrations on this module. Its final translated layout is still open.
 
 [Original agent, decoder, table registration and dispatch replay](../tools/audit_package_profiled_mono_image.py) · [Image identity, branch counts and per-switch decisions](../evidence/intel-1.0.10072.1125/package-profiled-mono-image.json)
 
+## Reconstruction 699 · How Intel registers the four Mono switch tables
+
+Intel’s jump disassembler can create all four relative-table bindings from
+an empty registry. It does so when an earlier compiler stage describes the
+destination array as a table. With only the PE code section registered, the
+same disassembler rejects all four. The comparison used Intel’s shipped
+profile and the matching Mono DLL at two load addresses. The experiment
+supplied the table descriptions at the inputs to two original constructors.
+Whether Intel’s earlier discovery stage produces these descriptions for
+this module during an ordinary full compile is still open.
+
+Both compiler paths read the Windows PE and initialize LLVM with
+`x86_64-pc-linux-gnu`. Intel’s target parser returns object format 3
+(ELF) there and format 1 (COFF) at the separate Windows initialization.
+This corrects the format name in the jump-validation and data-reordering
+audits. Both constructors represent the PE’s `.text` internally as
+ELF `PROGBITS` with flags `ALLOC|EXEC` and alignment 16. Both create an
+overlapping `HWPGO_JUMP_TABLE/<address>` section with flags `ALLOC|WRITE`
+and alignment 1. The source DLL keeps its original PE section headers.
+
+| Input to Intel’s section constructor | Size of the internal table section | How lookup classifies each 172-byte selector |
+| --- | --- | --- |
+| Function records alone | No table section | All 172 bytes in code |
+| Function records followed by table records | Byte extent in the table record | All 172 bytes uncovered when the extent ends at the last slot |
+| Decoded entries, kind 0 | (Entries + 32) × 4 bytes | First 128 bytes in the table, remaining 44 uncovered |
+| Decoded entries, kind 1 | (Entries + 32) × 8 bytes | All 172 bytes in the table |
+
+The three compressed switches place their selector immediately after the
+last destination slot. Intel looks up the section with the greatest
+registered start address at or below the query, then checks that section’s
+extent. If the query falls past its end, the enclosing code section does
+not resume until another section begins. The original lookup and the
+portable model agreed on 4,128 selector-byte queries and 264 boundary
+queries. These are compiler address classifications. The selector bytes
+remain present in the source image.
+
+All three direct callers of Intel’s table registrar were traced. The
+reference resolver takes a local-entry or data-symbol path for these
+addresses. The control-flow graph checker passes a zero bias and rejects
+each table. The marked jump disassembler passes the table RVA as its bias
+and creates a four-byte relative binding under the data-section conditions.
+Revisiting the jump reuses that binding. Intel’s slot reader recovers all
+48 physical slots, including repeated destinations. Across the four
+switches, 27 distinct case destinations had no row at the corresponding
+profile site. In `mono_class_get_flags`, for example, the reader recovered
+all seven cases from the 28 bytes at `0xcef48`. The profile sampled three.
+
+[Portable section lookup](../reference/compiler_sections.py) · [Original section construction and table registration](../tools/audit_package_mono_table_sections.py) · [Lookup results and registration decisions for all four switches](../evidence/intel-1.0.10072.1125/package-mono-table-sections.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -16123,7 +16173,10 @@ registrations on this module. Its final translated layout is still open.
    the loaded image identities and checks 32 selected responses in the translator.
    Checkpoint 698 matches one shipped profile to its Windows Mono library,
    verifies every recorded direct transfer and follows four actual switches
-   into the original table-registration decision.
+   into the original table-registration decision. Checkpoint 699 follows
+   both section constructors and registers all four switches from an empty
+   registry when supplied their table descriptions. Trace production of
+   those descriptions on the same input.
    Checkpoint 690 joins ordinary calls and bound relative switches in the same
    default promotion budget and verifies both kinds of transfer in the emitted caller.
    Checkpoint 691 follows partially resolved call targets through the default

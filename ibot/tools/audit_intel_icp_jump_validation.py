@@ -29,7 +29,7 @@ RANGES = {
     "scan_jump_table": (SCAN, 0x2FB6DE),
     "classify_table_from_memory": (CLASSIFY, 0x2FE582),
     "find_section": (0x2FF940, 0x2FFA34),
-    "coff_section_kind": (0x3B3AE0, 0x3B3AF2),
+    "is_elf_format": (0x3B3AE0, 0x3B3AF2),
     "check_code_section": (0x2EF940, 0x2EF99D),
     "find_containing_function": (0x2F9D70, 0x2F9E3C),
     "find_function_at_address": (0x2F9E40, 0x2FA03A),
@@ -78,10 +78,10 @@ def observe(path, image):
 class JumpTableValidationProbe(IndexVectorProbe):
     def __init__(self, image):
         super().__init__(image)
-        new_code = tuple(span for name, span in RANGES.items() if name != "coff_section_kind")
+        new_code = tuple(span for name, span in RANGES.items() if name != "is_elf_format")
         map_ranges(self.machine, image, (*new_code, READER_BOUNDS), UC_PROT_READ | UC_PROT_EXEC)
         map_ranges(self.machine, image, ((COOKIE, COOKIE + 8),), UC_PROT_READ)
-        start, end = RANGES["coff_section_kind"]
+        start, end = RANGES["is_elf_format"]
         self.machine.mem_write(start, read_rva(image, start, end - start))
         self.machine.mem_write(CHECK_COOKIE, read_rva(image, CHECK_COOKIE, COOKIE_CHECK[1] - CHECK_COOKIE))
         for base, size in ((STACK, 0x4000), (FIXTURES, 0xA000), (VERBOSITY & -0x1000, 0x1000)):

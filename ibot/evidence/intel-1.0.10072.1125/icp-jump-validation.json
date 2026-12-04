@@ -19,7 +19,7 @@
       "sha256": "871c844e20b93abfbf6a727cd6e61abd5265aee9fb0abf55de88326795ef3f92",
       "instructions": 69
     },
-    "coff_section_kind": {
+    "is_elf_format": {
       "start_rva": 3881696,
       "end_rva": 3881714,
       "sha256": "57271c131900bb6a84ad96e997ea059d2c4d3a62602a617ea6c10b9358924069",
