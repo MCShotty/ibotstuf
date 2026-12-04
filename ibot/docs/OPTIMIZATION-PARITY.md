@@ -6,7 +6,7 @@ and original fingerprints](../evidence/retained-checkpoints.json) identify
 which claims and inputs came from that work. This restart uses a separate
 series of local reconstruction milestones.
 
-[Latest checkpoint · 763 · Cache-hint policy through linked Windows code](#reconstruction-763--cache-hint-policy-through-linked-windows-code)
+[Latest checkpoint · 764 · How the Hitman 3 preset starts the runtime](#reconstruction-764--how-the-hitman-3-preset-starts-the-runtime)
 
 The independent compiler reproduces all 13 default passes and the
 complete linked code on the shipped Mono profile (601 selected functions,
@@ -18276,7 +18276,7 @@ On a profiled numerical DLL, the explicit list removed starts
 `0x1050` available for inlining. With an empty list the compiler
 inlined all four helpers and emitted 224 bytes. With the three-entry
 list it emitted 160 bytes. Hardware traces showed the linked caller
-returning to the two excluded helpers in the source image on every
+calling the two excluded helpers in the source image on every
 input. All four numerical results were identical in both configurations.
 
 The independent reconstruction matched Intel's dispatcher input, all
@@ -18376,6 +18376,27 @@ policies executed 2,263, 1,611 and 2,206 linked instructions
 respectively. Hardware traces confirmed which hints ran and all
 three configurations returned the same numerical results.
 [Decoded hint policy](../reference/prefetch.py) · [Compiler and execution audit](../tools/audit_intel_prefetch_pe.py) · [Visits, displacements, linked code and returns](../evidence/intel-1.0.10072.1125/prefetch-pe.json)
+
+## Reconstruction 764 · How the Hitman 3 preset starts the runtime
+
+Of the 57 shipped application presets, only `HITMAN3` changes
+`ParallelRun`. The default value of 1 selects background initialization
+on a worker thread. The preset sets it to 0 and selects initialization
+on the application startup thread. Both routes call the same Intel
+initialization routine. The audit executed the four instructions that
+select the mode on the constructed settings object. The scheduling and
+shared initialization calls were checked by disassembly.
+
+To isolate the effect on compilation, the audit used the same profiled
+numerical Windows executable under a neutral name and under `HiTmAn3.ExE`.
+Both names selected the executable itself. The measured workload supplied
+the same 25 branch records and 18 range records. At both load addresses,
+the original compiler and the independent reconstruction agreed through
+all 13 passes. Both modes selected the same seven functions in the same
+order and produced the same 380 linked bytes. The translated driver
+returned the expected results on all 96 inputs in each run. Startup
+latency on Windows was outside this measurement.
+[Shipped settings](../evidence/intel-1.0.10072.1125/application-overrides.json) · [Mode and compilation audit](../tools/audit_intel_runtime_start_mode.py) · [Branch choices, profiles and linked code](../evidence/intel-1.0.10072.1125/runtime-start-mode.json)
 
 ## Rebuild order
 
@@ -18483,6 +18504,8 @@ three configurations returned the same numerical results.
    module frequency field to the linked output of the complete compiler.
    Checkpoint 763 carries the optional cache-hint policy through block
    selection, whole-program code layout and execution.
+   Checkpoint 764 verifies the runtime startup mode selected by the Hitman 3
+   preset and compares both settings through compilation and execution.
    Checkpoints 499–503 cover
    inlined waits, selected alignment and both output routes for an
    acyclic promoted caller. Checkpoints 504–505 trace a surviving

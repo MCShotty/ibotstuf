@@ -76,7 +76,8 @@ def observe_filter(machine):
     return before, visits, queued, removed
 
 
-def compile_case(image, module, raw, section, decoded, wire, base, filename, process_path, policy, tool):
+def compile_case(image, module, raw, section, decoded, wire, base, filename, process_path, policy, tool, *,
+                 observe_settings=None):
     enabled = bool(policy['settings'][SETTING])
     source = build(module, section, decoded, wire, tool, base, filter_incomplete=enabled)
     predicted = predict(source, tool)
@@ -90,6 +91,8 @@ def compile_case(image, module, raw, section, decoded, wire, base, filename, pro
     before, visits, queued, removed = observe_filter(machine)
     native = z.writer.replay_compiler(machine, image, module, section, wire, decoded, discovery, base)
     preset = machine.preset
+    if observe_settings is not None:
+        observe_settings(machine)
     assert all(preset[key] == policy[key] for key in ('normalized_key', 'recognized', 'callback_rva'))
     assert preset['settings_before'][SETTING] == 0 and preset['settings_after'] == policy['settings']
     assert not preset['pass_gate_changes'] and not preset['pass_gate_writes']
