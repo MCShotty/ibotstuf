@@ -210,20 +210,28 @@ def check_translated_exports(raw, base, body, output_rva, records):
     return execute_translated_exports(raw, base, body, output_rva, ranges)
 
 
-def execute_translated_exports(raw, base, body, output_rva, ranges, *, report_entries=False):
+CHECKSUM_ORACLES = {'adler32': zlib.adler32, 'adler32_z': zlib.adler32, 'crc32_z': zlib.crc32}
+
+
+def checksum_cases(data, names):
+    for name in names:
+        for size in sorted({0, 1, 16, 32, 256, 1023, min(5551, len(data)), len(data)}):
+            for seed in (0, 1, 0xfedcba98):
+                yield name, seed, size, CHECKSUM_ORACLES[name](data[:size], seed)
+
+
+def execute_translated_exports(raw, base, body, output_rva, ranges, *, report_entries=False,
+                               checksum_exports=tuple(CHECKSUM_ORACLES)):
     guest = ZlibMachine(raw, base, linked=body, output_rva=output_rva)
     starts = {rva: guest.output + hot[0] for rva, (hot, _) in ranges.items() if hot[0] < hot[1]}
     version = guest.buffer(b'1.3.1\0')
     cases = Counter()
     for data in workload_inputs().values():
         ptr = guest.buffer(data)
-        for name, oracle in (('adler32', zlib.adler32), ('adler32_z', zlib.adler32), ('crc32_z', zlib.crc32)):
-            for size in sorted({0, 1, 16, 32, 256, 1023, min(5551, len(data)), len(data)}):
-                for seed in (0, 1, 0xfedcba98):
-                    expected = oracle(data[:size], seed)
-                    for entry in (name, starts[guest.exports[name]]):
-                        assert guest.call(entry, seed, ptr, size) == expected
-                    cases[name] += 1
+        for name, seed, size, expected in checksum_cases(data, checksum_exports):
+            for entry in (name, starts[guest.exports[name]]):
+                assert guest.call(entry, seed, ptr, size) == expected
+            cases[name] += 1
         for level in (0, 1, 6, 9):
             packed = zlib.compress(data, level)
             source = guest.buffer(packed)

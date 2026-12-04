@@ -43,12 +43,16 @@ def final_fragment(blocks, forms, built, encoder, records, table_start):
                 cold_extent_end=record[6], first_table=table_start, padding=body[code_end:table_start].hex())
 
 
-def compare_native_writer(p, funcs, order, section, built):
+COLD_WRITER = (writer.DISPATCH_RETURN, writer.WRITER_RETURN)
+
+
+def compare_native_writer(p, funcs, order, section, built, *, bounds=COLD_WRITER):
     capacity = (section.Misc_VirtualSize + 4095) & -4096
     p.vm.mem_map(p.output, capacity, UC_PROT_READ | UC_PROT_WRITE)
-    p.run(writer.DISPATCH_RETURN, symbolic.RELAXATION)
+    entry, end = bounds
+    p.run(entry, symbolic.RELAXATION)
     provisional = symbolic.initial_descriptors(p, funcs)
-    p.run(symbolic.RELAXATION, writer.WRITER_RETURN)
+    p.run(symbolic.RELAXATION, end)
     positions, native_forms = symbolic.native_blocks(p, funcs)
     meta = p.output_metadata
     lo, hi = writer.vector_bounds(p, meta + 0x20, 1)

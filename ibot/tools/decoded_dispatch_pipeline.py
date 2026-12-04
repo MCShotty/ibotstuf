@@ -28,7 +28,7 @@ from ibot.reference.promotion import block_admits_promotion
 from ibot.reference.vector_lift_operands import llvm_lift_tables
 from ibot.reference.wait_instructions import replace_first_tpause
 from .audit_intel_zlib_inlining import descriptors, prime
-from .audit_intel_zlib_symbolic_writer import compare_native_writer
+from .audit_intel_zlib_symbolic_writer import COLD_WRITER, compare_native_writer
 from .audit_package_mono_compiler_intake import binary_functions
 from .audit_package_mono_optimization_passes import FRAME, run_passes
 from .audit_package_mono_symbolic_writer import input_digest
@@ -388,7 +388,7 @@ def compare_pass_stages(stages, order, actual):
 
 
 def verify_native_prediction(machine, image, module, section, predicted, built, ranges, *, settings=DEFAULT_SETTINGS,
-                             observed_passes=None):
+                             observed_passes=None, writer_bounds=COLD_WRITER):
     blocks, forms, order, stages, decisions = predicted
     context, = machine.get(FRAME + 0x820, 'Q')
     actual = observed_passes if observed_passes is not None else run_passes(
@@ -398,7 +398,7 @@ def verify_native_prediction(machine, image, module, section, predicted, built, 
     requests = {(r, i): (block.alignment, block.padding_budget) for r, group in blocks.items() for i, block in enumerate(group)}
     native_blocks, native_forms, _ = read_program(machine, image, module, context, functions, requests)
     assert blocks == native_blocks and forms == native_forms
-    output, checksum, records = compare_native_writer(machine, functions, order, section, built)
+    output, checksum, records = compare_native_writer(machine, functions, order, section, built, bounds=writer_bounds)
     for row in records:
         assert ranges[row[0]] == ((row[3], row[4]), (row[5], row[6]) if row[5] < row[6] else None)
     return dict(stages=stages, decisions=decisions, function_order=order, symbolic_inputs_sha256=input_digest(blocks, forms),

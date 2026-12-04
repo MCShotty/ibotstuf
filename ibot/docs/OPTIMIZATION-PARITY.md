@@ -6,7 +6,7 @@ and original fingerprints](../evidence/retained-checkpoints.json) identify
 which claims and inputs came from that work. This restart uses a separate
 series of local reconstruction milestones.
 
-[Latest checkpoint · 775 · Rebuilding a translation from a saved discovery cache](#reconstruction-775--rebuilding-a-translation-from-a-saved-discovery-cache)
+[Latest checkpoint · 776 · Reusing a zlib cache with a different workload](#reconstruction-776--reusing-a-zlib-cache-with-a-different-workload)
 
 The independent compiler reproduces all 13 default passes and the
 complete linked code on the shipped Mono profile (601 selected functions,
@@ -18814,6 +18814,44 @@ compiler's full input graph.
 
 [Independent PE and profile intake](../tools/pe_profile_intake.py) · [Cold and warm compiler comparison](../tools/audit_intel_cached_translation.py) · [Per-image results and interval controls](../evidence/intel-1.0.10072.1125/cached-pe-pipeline.json)
 
+## Reconstruction 776 · Reusing a zlib cache with a different workload
+
+Intel selected 23 functions in the Windows zlib 1.3.1 DLL when the workload
+included compression, decompression and checksums. It selected five when
+the workload only decompressed the same three inputs at four compression
+levels. That narrower profile measured 613,562 executed instructions.
+Both caches stored the same 617 direct call-site and destination pairs and
+the same 264-byte extent for the 34-slot switch in `inflate`.
+
+| Workload that created the cache | Current profile | Functions translated | Linked bytes | Internal relocations | Source relocations |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Full | Full | 23 | 42,928 | 1,580 | 94 |
+| Full | Decompression | 23 | 35,544 | 1,353 | 87 |
+| Decompression | Full | 5 | 20,520 | 916 | 58 |
+| Decompression | Decompression | 5 | 18,920 | 874 | 58 |
+
+A fresh compile matched the corresponding same-profile cache hit byte for
+byte. Reusing the five-function cache with the full profile put `adler32`
+first in the output. The same cache with the decompression profile put
+`inflate` first.
+
+The independent implementation matched the input graph, the 13 pass
+boundaries, the writer's branch widths and block positions, both relocation
+lists and every linked byte. The comparison covered four fresh and eight
+cache-hit translations at two bases. The replay now uses Intel's own byte
+vector resizing routine to hold the uncompressed cache. It exercised
+payloads of 17,648 and 18,152 bytes.
+
+On x86-64 hardware, 2,070 pairs of calls to original and translated checksum
+exports agreed with host zlib. In emulation those checksums and another 144
+pairs of `inflate` calls also agreed, including the decompressed bytes and
+stream counts. Intel's compiler used modeled Windows services with
+translated exception handling switched off. The earlier 43,788-byte zlib
+image in checkpoint 721 includes exception metadata and uses the default
+settings.
+
+[Compiler and workload comparison](../tools/audit_intel_zlib_cached_translation.py) · [Hardware checksum fixture](../tools/fixtures/check_zlib_checksums.c) · [Profiles, selected functions, pass results and output](../evidence/intel-1.0.10072.1125/zlib-cached-translation.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -18823,6 +18861,8 @@ compiler's full input graph.
    original output, all 601 function records, portable relocation and switch
    emission at both addresses. Checkpoints 721 and 726 extend the independent
    comparison from the original PE and profile to the linked image on zlib and Mono.
+   Checkpoint 776 also verifies zlib with full and decompression-only profiles
+   used in both orders against the original compiler's saved discovery caches.
    Checkpoint 706 reproduces all default block-alignment choices from the
    profile and independently measured instruction sizes. Checkpoint 707
    reconstructs the complete call graph and function order from the
