@@ -16877,6 +16877,51 @@ addresses after the count repair.
 
 [PE leaf and switch decoder](../tools/pe_leaf_graph.py) · [Native dispatcher comparison](../tools/audit_package_mono_leaf_intake.py) · [Selection, graph and annotation counts](../evidence/intel-1.0.10072.1125/package-mono-leaf-intake.json)
 
+## Reconstruction 723 · Mono code boundaries, switches and control flow from the PE
+
+Given the **601 selected function starts**, the reconstruction now reads
+the original Mono DLL and shipped branch trace to recover every function
+end, switch and basic block. At two load addresses it matched all
+**324,601 instructions, 46,185 blocks and 73,812 ordered edges** at
+Intel's first optimization pass. The comparison includes every opcode
+and flag, all 1,207,622 register and immediate operands, and all 51,419
+symbolic operands. These resolve to 34,775 block references, 4,952
+function references, 11,577 source addresses and 115 image-relative
+table expressions.
+
+The public Intel XED release from June 2025 reproduced all 1,513,139
+instruction starts and all 1,425 decode-failure positions across the
+5,713,200-byte executable section. This determines which 92 of the
+1,386 admitted decode windows are clipped at a failure. The November
+2026 XED release recognizes the single-byte `D6` opcode as `UDB` in
+64-bit mode. Fifteen additional instruction starts appear on this input
+with that release. The packaged translator rejects that encoding in
+64-bit mode. [XED release used in the comparison](https://github.com/intelxed/xed/tree/dc6bdbe036515c7ef55d3b2d50bafc5232bfe534)
+
+The register definitions preceding each indirect jump identify all 115
+switches and their 2,795 case slots. Ten otherwise matching load, add
+and jump sequences have an intervening write to the image-base register.
+Intel's classifier returned zero at each of those ten sites. A zero
+case word takes the current decode boundary. Once an earlier switch
+establishes a lower address for inline data, the next switch sees that
+lower boundary. This accounts for all 28 zero slots in the 13 affected
+tables. At 12 sites the next table starts within a run of otherwise
+valid case words. Splitting the run there reproduces both tables.
+
+The reconstructed spans retain 75 source breakpoint instructions. At
+13 other locations a terminal breakpoint followed by no-op alignment
+falls outside the function's code. The passes see 11 jumps through PE
+import slots in Intel's memory-tail form. Taking a selected function's
+address with a RIP-relative LEA also preserves its function symbol.
+
+For the full-module comparison the selected starts are still supplied.
+The remaining front-end work includes selection of the unwind-covered
+functions, profile weights, and the annotations and function flags that
+consume those weights. Checkpoint 722 verifies those inputs for the
+68 functions without unwind entries.
+
+[Section scanner](../tools/xed_section_index.py) · [Switch and extent reconstruction](../tools/pe_image_switches.py) · [Native comparison](../tools/audit_package_mono_section_intake.py) · [All table hashes and operand counts](../evidence/intel-1.0.10072.1125/package-mono-section-intake.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -16922,8 +16967,10 @@ addresses after the count repair.
    Checkpoint 721 reconstructs zlib's selected graph directly from the
    application PE and measured BTF0 and reproduces both linked images.
    Checkpoint 722 recovers all 68 selected Mono functions without unwind
-   entries, including three image-relative switches. Extend the intake to
-   unwind-covered functions with embedded case tables and alignment data.
+   entries, including three image-relative switches. Checkpoint 723
+   reconstructs the instruction streams, switch cases and complete
+   control flow for all 601 selected starts. Reconstruct selection,
+   profile weights and lifting annotations for the unwind-covered set.
    Checkpoints 499–503 cover
    inlined waits, selected alignment and both output routes for an
    acyclic promoted caller. Checkpoints 504–505 trace a surviving

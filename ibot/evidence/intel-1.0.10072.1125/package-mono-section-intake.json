@@ -1,0 +1,1181 @@
+{
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "module_sha256": "9fa3acd4d3a7e99f3c9123b98f47cae1449e82018171ed3557a1ef7c65fb96ed",
+  "shipped_profile": "2f1a30e6-35d5-4b5e-bdd4-e3be119db54a",
+  "shipped_sha256": "9b9ef6268c46bdf51565d52904abae3e1464d35723ac4173d4225851859589a8",
+  "load_addresses": [
+    5368709120,
+    139637976727552
+  ],
+  "xed_version": "v2025.06.08",
+  "llvm_version": "19.1.7",
+  "result": {
+    "source": {
+      "instruction_starts": {
+        "count": 1513139,
+        "sha256": "f6c19c5e3ad75fe781337a1e19a520d3d2622663ab48ca176925c5fe6bc425bf"
+      },
+      "failure_positions": {
+        "count": 1425,
+        "sha256": "eb9f0c1bd66b3788d8ed78156cf1568fa50883735b72d8a6a167324f56519c3f"
+      },
+      "candidates": {
+        "count": 11141,
+        "sha256": "1a3e00cf171e9be0e94de15f24356c810cb578d2f19ae321346be7516f9858a4"
+      },
+      "admitted": {
+        "count": 1386,
+        "sha256": "bd3503693cfc7d3a468de89154cfccb3547f3bd716b04694c76fed5177615808"
+      },
+      "clipped_windows": 92,
+      "source_extents": {
+        "count": 1202,
+        "sha256": "082fcdaea999e6861152bcf03e59e22a41bffa3e2db4b1ef5c24ec1f859758d2"
+      },
+      "trailing_breakpoints_excluded": [
+        763474,
+        847685,
+        849162,
+        1609220,
+        2631237,
+        2762332,
+        3203489,
+        3611253,
+        3686205,
+        3734222,
+        4057690,
+        4093954,
+        4363478
+      ],
+      "adjacent_tables_clipped": [
+        [
+          2691199,
+          17,
+          8
+        ],
+        [
+          2811601,
+          356,
+          328
+        ],
+        [
+          3171296,
+          18,
+          8
+        ],
+        [
+          3173249,
+          10,
+          8
+        ],
+        [
+          3609202,
+          32,
+          16
+        ],
+        [
+          3695358,
+          26,
+          13
+        ],
+        [
+          3730444,
+          39,
+          35
+        ],
+        [
+          4093396,
+          16,
+          8
+        ],
+        [
+          4362205,
+          19,
+          10
+        ],
+        [
+          4389929,
+          1082,
+          7
+        ],
+        [
+          4391433,
+          1075,
+          1065
+        ],
+        [
+          4639443,
+          15,
+          7
+        ]
+      ],
+      "tables": [
+        {
+          "owner": 467664,
+          "jump": 467691,
+          "table": 467772,
+          "slots": 8,
+          "targets_sha256": "81f4b6c826cdb7e996d4f4a2bc28d0e397b7c129a2888c48a9a77006cdc77959",
+          "zero_replacements": []
+        },
+        {
+          "owner": 746880,
+          "jump": 746959,
+          "table": 747172,
+          "slots": 2,
+          "targets_sha256": "1b5730a5c2be63b819d9305e5084f9327f37dd1ba176fa359f89d9b02f887831",
+          "zero_replacements": []
+        },
+        {
+          "owner": 749856,
+          "jump": 749901,
+          "table": 749984,
+          "slots": 16,
+          "targets_sha256": "832bdeb997ceb401e302cd7df67ff2350613b8e53976bedf1013ed076dc76f27",
+          "zero_replacements": []
+        },
+        {
+          "owner": 750144,
+          "jump": 750257,
+          "table": 751256,
+          "slots": 16,
+          "targets_sha256": "3b9f87872faeab7f5646aafc5510df36facf47f0dba5431effae253f18aa1c21",
+          "zero_replacements": []
+        },
+        {
+          "owner": 761984,
+          "jump": 762067,
+          "table": 762708,
+          "slots": 30,
+          "targets_sha256": "a95b92f733523abae26383b7bf22f39cad3bf395e658a460061cf4dccc834fc2",
+          "zero_replacements": []
+        },
+        {
+          "owner": 762832,
+          "jump": 762915,
+          "table": 763476,
+          "slots": 30,
+          "targets_sha256": "f983c4dbf2ada7ea03a6b43b6501e1f1164b963a7b661fe8ee83c2c72717a7b5",
+          "zero_replacements": []
+        },
+        {
+          "owner": 786592,
+          "jump": 786662,
+          "table": 786936,
+          "slots": 9,
+          "targets_sha256": "8d7f765b025cde809fd368ba19bd471802c609d45ce00254a9c8ced210419974",
+          "zero_replacements": []
+        },
+        {
+          "owner": 796512,
+          "jump": 796850,
+          "table": 797088,
+          "slots": 8,
+          "targets_sha256": "b1dc9ce446820b942b14d160ec230ea214ac785c3a1edb3d85645c11aea7ef2a",
+          "zero_replacements": []
+        },
+        {
+          "owner": 797120,
+          "jump": 797334,
+          "table": 797488,
+          "slots": 7,
+          "targets_sha256": "67ee638b304cbd47d774dd83e417596d36ddf7a51a8b0f65959eec30d27a0344",
+          "zero_replacements": []
+        },
+        {
+          "owner": 806272,
+          "jump": 808182,
+          "table": 810960,
+          "slots": 8,
+          "targets_sha256": "d5198b0c3e27ec632ba57dbcdecff4804f9877e61cd5de4c47ea1acb13a70b2b",
+          "zero_replacements": []
+        },
+        {
+          "owner": 814160,
+          "jump": 816054,
+          "table": 817900,
+          "slots": 6,
+          "targets_sha256": "18b21f7fb674e2e3426f5615e1c32b299077e1483b08573057acd139483b9dfd",
+          "zero_replacements": []
+        },
+        {
+          "owner": 847472,
+          "jump": 847526,
+          "table": 847688,
+          "slots": 7,
+          "targets_sha256": "64402fd850173b7f13afb07a8658ffd667fbb6697e236e08f91b95b0a390a072",
+          "zero_replacements": []
+        },
+        {
+          "owner": 848592,
+          "jump": 848646,
+          "table": 848768,
+          "slots": 6,
+          "targets_sha256": "f7b2836919f9acd6636d6c4433d9e9fb6b55e46455a67d3c39b052ea1b2f5b85",
+          "zero_replacements": []
+        },
+        {
+          "owner": 848976,
+          "jump": 849026,
+          "table": 849164,
+          "slots": 6,
+          "targets_sha256": "f60e5c5b00b98ea647562880dcef869a26ebe6faaceddb95f8b5e2dd350dbef4",
+          "zero_replacements": []
+        },
+        {
+          "owner": 849360,
+          "jump": 849414,
+          "table": 849524,
+          "slots": 5,
+          "targets_sha256": "3d40e54e6997bf6a5907c22fd8609eed7d502ed9318a1290a419f2c7056a9fe8",
+          "zero_replacements": []
+        },
+        {
+          "owner": 1032464,
+          "jump": 1032810,
+          "table": 1034244,
+          "slots": 7,
+          "targets_sha256": "15f1dc848d2b2358a667d2d97dfda1cf36ecbb7e0dbc7897e72ce8b4e6dd865f",
+          "zero_replacements": [
+            [
+              4,
+              1034257
+            ],
+            [
+              5,
+              1034257
+            ],
+            [
+              6,
+              1034257
+            ]
+          ]
+        },
+        {
+          "owner": 1591328,
+          "jump": 1591623,
+          "table": 1592120,
+          "slots": 11,
+          "targets_sha256": "fc6c8e07298e6b41d8742b4f8d77720f9a04b38959da871a984f7f06e5d0598e",
+          "zero_replacements": [
+            [
+              8,
+              1592144
+            ],
+            [
+              9,
+              1592144
+            ],
+            [
+              10,
+              1592144
+            ]
+          ]
+        },
+        {
+          "owner": 1600400,
+          "jump": 1600584,
+          "table": 1600868,
+          "slots": 16,
+          "targets_sha256": "e652e98283107daf814dcdb893751fe348f9e0655446ad8111d42c7687883326",
+          "zero_replacements": []
+        },
+        {
+          "owner": 1607456,
+          "jump": 1607631,
+          "table": 1608068,
+          "slots": 16,
+          "targets_sha256": "a51559159a8cd21c3ea1a99865ab3a3e92b2b3dbba8dc52df4340aa80bf36657",
+          "zero_replacements": []
+        },
+        {
+          "owner": 1608816,
+          "jump": 1608939,
+          "table": 1609224,
+          "slots": 16,
+          "targets_sha256": "b216c9886502d43f62d50af935f9a3e38c34f27f9ffb8a0d2b90742071b18bb1",
+          "zero_replacements": []
+        },
+        {
+          "owner": 1611840,
+          "jump": 1611958,
+          "table": 1612112,
+          "slots": 15,
+          "targets_sha256": "014a5212fc244ad560270b46625c82a46571dd8d0773cdc74e2ec60160a67a08",
+          "zero_replacements": []
+        },
+        {
+          "owner": 1620080,
+          "jump": 1620238,
+          "table": 1621200,
+          "slots": 12,
+          "targets_sha256": "40e3af96f2f6546fbfaf753b75fa0bf8f71da673e54ba46c415bd63a798a61b5",
+          "zero_replacements": [
+            [
+              9,
+              1621300
+            ],
+            [
+              10,
+              1621300
+            ],
+            [
+              11,
+              1621300
+            ]
+          ]
+        },
+        {
+          "owner": 1620080,
+          "jump": 1620427,
+          "table": 1621268,
+          "slots": 5,
+          "targets_sha256": "748234c2e74bfb938b02661ac624a298e07a72151855955254094e09ea59f6ae",
+          "zero_replacements": [
+            [
+              2,
+              1621200
+            ],
+            [
+              3,
+              1621200
+            ],
+            [
+              4,
+              1621200
+            ]
+          ]
+        },
+        {
+          "owner": 1621312,
+          "jump": 1621376,
+          "table": 1621468,
+          "slots": 15,
+          "targets_sha256": "3d9b4ca70da7fc40252c80af310a77e30dbfaf147cbb56c4bbee672fdc325d3d",
+          "zero_replacements": []
+        },
+        {
+          "owner": 1623760,
+          "jump": 1623893,
+          "table": 1624016,
+          "slots": 15,
+          "targets_sha256": "0ad123119800275feabb8965d0d8de52bdfe6f5a30b1659ae012dd52cb2a29cc",
+          "zero_replacements": []
+        },
+        {
+          "owner": 1628096,
+          "jump": 1628199,
+          "table": 1628716,
+          "slots": 10,
+          "targets_sha256": "a5b7031f3d69af57b1a22b8d6a6a1e3d7f7a2f36a1b984b4eb30241f3ccb24c1",
+          "zero_replacements": []
+        },
+        {
+          "owner": 1630576,
+          "jump": 1630642,
+          "table": 1630840,
+          "slots": 16,
+          "targets_sha256": "4c1ada3762a6ed396e7630b499b5f1d9bce70416d2b7d1edc6ddaa5c1ccdb0b1",
+          "zero_replacements": []
+        },
+        {
+          "owner": 1633408,
+          "jump": 1633586,
+          "table": 1634064,
+          "slots": 11,
+          "targets_sha256": "6694c5da2180d12d825e8bb2813fd77c37244358295ae1c50f7a34a27faeb916",
+          "zero_replacements": [
+            [
+              8,
+              1634092
+            ],
+            [
+              9,
+              1634092
+            ],
+            [
+              10,
+              1634092
+            ]
+          ]
+        },
+        {
+          "owner": 1761856,
+          "jump": 1762064,
+          "table": 1762940,
+          "slots": 17,
+          "targets_sha256": "f74d15186cfb21d7047b7ee510b2927e9c1f92dc53120f323063399c43fde386",
+          "zero_replacements": []
+        },
+        {
+          "owner": 1764272,
+          "jump": 1764418,
+          "table": 1764580,
+          "slots": 17,
+          "targets_sha256": "b0a011d69487629b2916d13ff82786b278f6817efd91f7f94225bc234ed0a904",
+          "zero_replacements": []
+        },
+        {
+          "owner": 1850112,
+          "jump": 1850698,
+          "table": 1851076,
+          "slots": 8,
+          "targets_sha256": "08f24b6c781aa2cedde0cfc215aad7346a32e785f4373606884d5c2c8d273c80",
+          "zero_replacements": [
+            [
+              5,
+              1851124
+            ],
+            [
+              6,
+              1851124
+            ],
+            [
+              7,
+              1851124
+            ]
+          ]
+        },
+        {
+          "owner": 1872752,
+          "jump": 1872966,
+          "table": 1873504,
+          "slots": 11,
+          "targets_sha256": "c84e7914e51fe81416643be9131c851dcf48fecd58f9820760e9a9b15f5da243",
+          "zero_replacements": []
+        },
+        {
+          "owner": 2287072,
+          "jump": 2287285,
+          "table": 2289164,
+          "slots": 5,
+          "targets_sha256": "767139016ffb04f283a56ce87e4baea60a25f115e631d70abcf5d6bd4e03b4e0",
+          "zero_replacements": []
+        },
+        {
+          "owner": 2570928,
+          "jump": 2570988,
+          "table": 2571376,
+          "slots": 27,
+          "targets_sha256": "1b5b21f20ca27d086da9c62732cede7bda187317fa439014862512d0697e8b66",
+          "zero_replacements": []
+        },
+        {
+          "owner": 2571488,
+          "jump": 2571551,
+          "table": 2571956,
+          "slots": 27,
+          "targets_sha256": "61fb1aa2c41a8a25243f682dac7bc06ac7576e6d1148ec036e20cf9e38159f53",
+          "zero_replacements": []
+        },
+        {
+          "owner": 2581008,
+          "jump": 2581905,
+          "table": 2583752,
+          "slots": 6,
+          "targets_sha256": "c96bed7fae8acee414b3b9150d4f784b858f818c83d6c465efa83d7a3e1470ad",
+          "zero_replacements": []
+        },
+        {
+          "owner": 2628368,
+          "jump": 2628452,
+          "table": 2631240,
+          "slots": 64,
+          "targets_sha256": "387a9c5fc976f4ef7a701f4e837dbad30e22c1c35755699c4b7f2d939e2069af",
+          "zero_replacements": []
+        },
+        {
+          "owner": 2645904,
+          "jump": 2647843,
+          "table": 2648364,
+          "slots": 10,
+          "targets_sha256": "f74b235a6bb117f1e31b57cb7180db8e31f5265d0a624fc5fa0b3bbc58a23a15",
+          "zero_replacements": []
+        },
+        {
+          "owner": 2683536,
+          "jump": 2683571,
+          "table": 2683660,
+          "slots": 8,
+          "targets_sha256": "f9b349522cf66240b266a4c49b37a35ff562547ac3293aba5fd4e9a5dadfde7a",
+          "zero_replacements": []
+        },
+        {
+          "owner": 2685664,
+          "jump": 2685766,
+          "table": 2686100,
+          "slots": 10,
+          "targets_sha256": "26260e95985b295fc23ca9a6ad762e642ac9a1c1da527778354277016f94b7d5",
+          "zero_replacements": [
+            [
+              8,
+              2686116
+            ],
+            [
+              9,
+              2686116
+            ]
+          ]
+        },
+        {
+          "owner": 2690144,
+          "jump": 2690262,
+          "table": 2690568,
+          "slots": 12,
+          "targets_sha256": "c9006502f055a676b2155c71010a888777f6668f6b3d411fa58d422191031dac",
+          "zero_replacements": []
+        },
+        {
+          "owner": 2690656,
+          "jump": 2690756,
+          "table": 2691940,
+          "slots": 23,
+          "targets_sha256": "ff1de95d251107d8abff301b8e4ad880e6527312c91cff9fae6c220ffdeb1499",
+          "zero_replacements": [
+            [
+              21,
+              2691944
+            ],
+            [
+              22,
+              2691944
+            ]
+          ]
+        },
+        {
+          "owner": 2690656,
+          "jump": 2691199,
+          "table": 2692192,
+          "slots": 8,
+          "targets_sha256": "9c475ed8f8f7d423c59b0c3c26068c7f6159c49d20c9c85a7d5218b2eb7cd379",
+          "zero_replacements": []
+        },
+        {
+          "owner": 2690656,
+          "jump": 2691579,
+          "table": 2692224,
+          "slots": 9,
+          "targets_sha256": "85119dc40014d70036ee558b9936311d7aec091fabf30539e1f093945c92a992",
+          "zero_replacements": []
+        },
+        {
+          "owner": 2693616,
+          "jump": 2693658,
+          "table": 2693828,
+          "slots": 8,
+          "targets_sha256": "9ac2d9ed940bef3436d05c15ee16b528669d6a89cf46ede0d2c5f16d63f101f0",
+          "zero_replacements": []
+        },
+        {
+          "owner": 2694800,
+          "jump": 2695110,
+          "table": 2696420,
+          "slots": 6,
+          "targets_sha256": "8ad3a8d13167dc1362706d8400fcb31663a60c430b7f7cdf103eca78a06015e2",
+          "zero_replacements": []
+        },
+        {
+          "owner": 2700896,
+          "jump": 2701178,
+          "table": 2701528,
+          "slots": 12,
+          "targets_sha256": "4fbaebec6f96903839e33d43d0f3e2033ea0b94b3246667e645ef5e073d7f840",
+          "zero_replacements": []
+        },
+        {
+          "owner": 2702096,
+          "jump": 2702313,
+          "table": 2702564,
+          "slots": 12,
+          "targets_sha256": "49be739c1371dbfc16edcf85b099b4ea0acd43687a9944df8b63edd9681f7a28",
+          "zero_replacements": []
+        },
+        {
+          "owner": 2759472,
+          "jump": 2761921,
+          "table": 2762336,
+          "slots": 8,
+          "targets_sha256": "0c734cc7f4613b5fc3c5aaccb4e04d794449c307e640971e289ef98f22b09367",
+          "zero_replacements": []
+        },
+        {
+          "owner": 2762416,
+          "jump": 2762588,
+          "table": 2763824,
+          "slots": 17,
+          "targets_sha256": "e5d47b622c7f335e5d330b37a7a40a4461d4663b0292eecaa1996d5b21b85101",
+          "zero_replacements": []
+        },
+        {
+          "owner": 2782016,
+          "jump": 2782079,
+          "table": 2782264,
+          "slots": 17,
+          "targets_sha256": "fa86a6efafdea782cea2237e6d4269f2a12abaf1762b42807ddb101590b6729e",
+          "zero_replacements": []
+        },
+        {
+          "owner": 2782336,
+          "jump": 2811601,
+          "table": 3163120,
+          "slots": 328,
+          "targets_sha256": "857e6a443ca446851f4c28220a4ac800f8486b34e02679aba731741608876351",
+          "zero_replacements": []
+        },
+        {
+          "owner": 2782336,
+          "jump": 3004451,
+          "table": 3164432,
+          "slots": 28,
+          "targets_sha256": "c581e463f17c001293cd45528ee9e5eab8264eb4925c82937cef473bebe3abaf",
+          "zero_replacements": []
+        },
+        {
+          "owner": 3164656,
+          "jump": 3164720,
+          "table": 3165012,
+          "slots": 23,
+          "targets_sha256": "f79bbc1e18fa249e54d6cf5099f24463045398eb49477995f42cb28e5ddc2f2b",
+          "zero_replacements": []
+        },
+        {
+          "owner": 3164656,
+          "jump": 3164901,
+          "table": 3165300,
+          "slots": 12,
+          "targets_sha256": "e2567742f637b8bf76b23fa1c2864b494ce7d20f9319e55ba0ec17743c18593c",
+          "zero_replacements": []
+        },
+        {
+          "owner": 3166672,
+          "jump": 3167544,
+          "table": 3167976,
+          "slots": 7,
+          "targets_sha256": "a79fa22f5d758587088b90174f6b7e2bd0f7762f90fc3167ee90e9548cf9c11b",
+          "zero_replacements": []
+        },
+        {
+          "owner": 3168272,
+          "jump": 3170801,
+          "table": 3176228,
+          "slots": 2,
+          "targets_sha256": "9b49780bc41a2ecea67853853e47167b9bede90826a4ccbc8d0ac735add13095",
+          "zero_replacements": []
+        },
+        {
+          "owner": 3168272,
+          "jump": 3170979,
+          "table": 3176456,
+          "slots": 22,
+          "targets_sha256": "a2253046e7b373208724342ecc8464d267984342cc3a8ee9a6f5ea9d126b9111",
+          "zero_replacements": []
+        },
+        {
+          "owner": 3168272,
+          "jump": 3171296,
+          "table": 3176764,
+          "slots": 8,
+          "targets_sha256": "ac5dbb58eda42d9db38ab333609c8f869a2ed602b451a8a0030d8c4a12a54860",
+          "zero_replacements": []
+        },
+        {
+          "owner": 3168272,
+          "jump": 3173249,
+          "table": 3176796,
+          "slots": 8,
+          "targets_sha256": "5aa7f11efe10a8a776e44aa25dbfb95bb7bffd4153e8651101d25101785204ba",
+          "zero_replacements": []
+        },
+        {
+          "owner": 3168272,
+          "jump": 3173618,
+          "table": 3176828,
+          "slots": 2,
+          "targets_sha256": "a5ce6cb11c41849f65d4a80a40984f0dafaedba08676f762548c3c19cb9801fd",
+          "zero_replacements": []
+        },
+        {
+          "owner": 3168272,
+          "jump": 3173820,
+          "table": 3177028,
+          "slots": 7,
+          "targets_sha256": "fb5329ffef19c854530b5da355824050bda2a0b068d7f5992f78dc0bef6f6228",
+          "zero_replacements": []
+        },
+        {
+          "owner": 3190096,
+          "jump": 3190408,
+          "table": 3197448,
+          "slots": 10,
+          "targets_sha256": "f537b10abb9366cf531ffc9269fe2d57f4f7024da7190b125ada1fd56409cdcc",
+          "zero_replacements": []
+        },
+        {
+          "owner": 3190096,
+          "jump": 3196387,
+          "table": 3197604,
+          "slots": 8,
+          "targets_sha256": "4ae2307b6344aa8b5c3f698cff8c6fc463ce966c82d574465354f0649a17b5b8",
+          "zero_replacements": []
+        },
+        {
+          "owner": 3197712,
+          "jump": 3199689,
+          "table": 3203492,
+          "slots": 8,
+          "targets_sha256": "7b54bdf7d8565a3ad668f11030e4f7918255cfc3442f536a611c3d903c67b13b",
+          "zero_replacements": []
+        },
+        {
+          "owner": 3236000,
+          "jump": 3236325,
+          "table": 3240044,
+          "slots": 5,
+          "targets_sha256": "4776b5e17115ce51f1b58a3c1665fe0b0f8d03907ab72edb1ae5f31bc52b1ef8",
+          "zero_replacements": [
+            [
+              4,
+              3240280
+            ]
+          ]
+        },
+        {
+          "owner": 3236000,
+          "jump": 3236368,
+          "table": 3240272,
+          "slots": 6,
+          "targets_sha256": "5fad4eb36fb81b9c0aff5996f6ae37098ffe3773f1ecc8e2e8eb23a5825e6b75",
+          "zero_replacements": []
+        },
+        {
+          "owner": 3236000,
+          "jump": 3237602,
+          "table": 3240536,
+          "slots": 10,
+          "targets_sha256": "e9e52f3953b0b702d742be79892b48e23a547c4ba6a4a3491d209cc4e7827342",
+          "zero_replacements": []
+        },
+        {
+          "owner": 3236000,
+          "jump": 3238134,
+          "table": 3240796,
+          "slots": 11,
+          "targets_sha256": "3eb8bb5b6a08707b5403b0dde3f86b0e2807fd30c9a5c0f0c163290524664d4a",
+          "zero_replacements": []
+        },
+        {
+          "owner": 3289552,
+          "jump": 3289651,
+          "table": 3290996,
+          "slots": 7,
+          "targets_sha256": "0baedeb1ef80e9d892378fa7cd0668aaec7b3363ac7b4db2b4490b8cc9af779e",
+          "zero_replacements": []
+        },
+        {
+          "owner": 3291248,
+          "jump": 3294195,
+          "table": 3294664,
+          "slots": 8,
+          "targets_sha256": "fd1f6c7791db9965dcf988c38b20ba9eacab61c197fce5ab24a179d72c9a3938",
+          "zero_replacements": []
+        },
+        {
+          "owner": 3294896,
+          "jump": 3295837,
+          "table": 3297072,
+          "slots": 12,
+          "targets_sha256": "5160e9782f5fb55b2a5d9688791c340e779dfdd0f5963c38619e1eace35db6b7",
+          "zero_replacements": []
+        },
+        {
+          "owner": 3600384,
+          "jump": 3609202,
+          "table": 3610828,
+          "slots": 16,
+          "targets_sha256": "8f3feb9196d5a00aacfaae11854d4f2a55ed7c930519957c5572aec86b7d8952",
+          "zero_replacements": []
+        },
+        {
+          "owner": 3600384,
+          "jump": 3609384,
+          "table": 3610892,
+          "slots": 16,
+          "targets_sha256": "fba62b62bdd5018fdd3a51837a930d2a5ede976730baf2e9b0ba986d3f23b52f",
+          "zero_replacements": []
+        },
+        {
+          "owner": 3610960,
+          "jump": 3611024,
+          "table": 3611256,
+          "slots": 11,
+          "targets_sha256": "f2266bc9a94a60e4ee08eb7f1011ed6bc5ff3912fdeed762cc95180754e60228",
+          "zero_replacements": []
+        },
+        {
+          "owner": 3610960,
+          "jump": 3611082,
+          "table": 3611416,
+          "slots": 11,
+          "targets_sha256": "8299a9b236ccc98c566c82c5aeeb98f1a64a7852ec12870e270e0f9580bdb574",
+          "zero_replacements": []
+        },
+        {
+          "owner": 3610960,
+          "jump": 3611115,
+          "table": 3611612,
+          "slots": 19,
+          "targets_sha256": "ea97b7b4e2019ff9b4ca762d95b99702ea9f4895f9fb69bf7deb57583b2407a6",
+          "zero_replacements": []
+        },
+        {
+          "owner": 3612080,
+          "jump": 3612162,
+          "table": 3612788,
+          "slots": 8,
+          "targets_sha256": "bb5b02d122765d026cdbebe95b3375d08eb9153d2adb1416e55c1123dd7dd35d",
+          "zero_replacements": []
+        },
+        {
+          "owner": 3613920,
+          "jump": 3613971,
+          "table": 3614004,
+          "slots": 6,
+          "targets_sha256": "192a024cf8d94c700f717188636d427bdc75a8712cbe6841ad940e0aa7f9738b",
+          "zero_replacements": [
+            [
+              4,
+              3614010
+            ],
+            [
+              5,
+              3614010
+            ]
+          ]
+        },
+        {
+          "owner": 3680144,
+          "jump": 3683914,
+          "table": 3686208,
+          "slots": 10,
+          "targets_sha256": "bd28b841f813c3247f3c232cd133f2a8d63d796ccba7cbb879f081e0f13eaf16",
+          "zero_replacements": []
+        },
+        {
+          "owner": 3694928,
+          "jump": 3695036,
+          "table": 3695188,
+          "slots": 13,
+          "targets_sha256": "248da14d2ff01b9292c36783dbf3d7e76f9298e6ad47efcc70602ca885057799",
+          "zero_replacements": []
+        },
+        {
+          "owner": 3695296,
+          "jump": 3695358,
+          "table": 3695588,
+          "slots": 13,
+          "targets_sha256": "70e30dab1bb8f1037d6a61e23a3dce82d62263f5192852468f354cd7644f3745",
+          "zero_replacements": []
+        },
+        {
+          "owner": 3695296,
+          "jump": 3695435,
+          "table": 3695640,
+          "slots": 13,
+          "targets_sha256": "e53dd1986a261fa8b776c6e32e5b36202a0b41a8ed8967694268cc53d98c9965",
+          "zero_replacements": []
+        },
+        {
+          "owner": 3730288,
+          "jump": 3730444,
+          "table": 3734224,
+          "slots": 35,
+          "targets_sha256": "76b56a1a3cbb4cbb8f403912c724686b9e69745d18d765e037e9e4930439da7b",
+          "zero_replacements": []
+        },
+        {
+          "owner": 3730288,
+          "jump": 3730498,
+          "table": 3734364,
+          "slots": 4,
+          "targets_sha256": "84eebaf7aea18990618cc8ad27b830e16e6bcbc74d9ed10c9bf68e9f680842a6",
+          "zero_replacements": [
+            [
+              3,
+              3734224
+            ]
+          ]
+        },
+        {
+          "owner": 3743856,
+          "jump": 3744156,
+          "table": 3744220,
+          "slots": 4,
+          "targets_sha256": "2323a0ca4a60d00cddaafaca8e016ff75e1b9d1f0d6054b9eb47159d66c1593d",
+          "zero_replacements": []
+        },
+        {
+          "owner": 3799472,
+          "jump": 3799883,
+          "table": 3800644,
+          "slots": 9,
+          "targets_sha256": "c0db8bb3d217f254235ce8ebf739c7f434c3c1d2b5cf12aba760b90f54d92677",
+          "zero_replacements": []
+        },
+        {
+          "owner": 3800832,
+          "jump": 3801368,
+          "table": 3803072,
+          "slots": 27,
+          "targets_sha256": "dcf47715b9b257832736a8fc2278ba98a836258e173651379af6105208af37d8",
+          "zero_replacements": []
+        },
+        {
+          "owner": 4013840,
+          "jump": 4014163,
+          "table": 4017140,
+          "slots": 7,
+          "targets_sha256": "944acf6f423f4a865e9076c6cd06325899d9c2dd43b03a440dc1996d0af65421",
+          "zero_replacements": []
+        },
+        {
+          "owner": 4057488,
+          "jump": 4057529,
+          "table": 4057692,
+          "slots": 8,
+          "targets_sha256": "d6d641409876911f5840da6aece097721a40218cd27d16192048d1c8eec7ad2e",
+          "zero_replacements": []
+        },
+        {
+          "owner": 4058768,
+          "jump": 4058853,
+          "table": 4059116,
+          "slots": 9,
+          "targets_sha256": "b8e09a517c09cb4b1a244196eeca278c97ffe315228ca87f6e95ade0bd127098",
+          "zero_replacements": []
+        },
+        {
+          "owner": 4062656,
+          "jump": 4066539,
+          "table": 4066712,
+          "slots": 8,
+          "targets_sha256": "0f28e6508c0d78c6225cd4df7fa164f7b17d514aa4bc46b6bac86da414b82224",
+          "zero_replacements": []
+        },
+        {
+          "owner": 4092448,
+          "jump": 4093396,
+          "table": 4093956,
+          "slots": 8,
+          "targets_sha256": "75480a3e46187f493b470578a9d23c4debcad0f31be4087758f744800b759864",
+          "zero_replacements": []
+        },
+        {
+          "owner": 4092448,
+          "jump": 4093724,
+          "table": 4093988,
+          "slots": 8,
+          "targets_sha256": "6ea63ec6aef2e2053dcd36c02d81189e713b8335f96b9aa9f26cfa49c324d2cb",
+          "zero_replacements": []
+        },
+        {
+          "owner": 4113216,
+          "jump": 4124913,
+          "table": 4136536,
+          "slots": 6,
+          "targets_sha256": "25229c676ca74e4f31cf9cb8abe6923afee46c1dd6d9adb1143602ffe95f558c",
+          "zero_replacements": [
+            [
+              5,
+              4136580
+            ]
+          ]
+        },
+        {
+          "owner": 4113216,
+          "jump": 4130060,
+          "table": 4136580,
+          "slots": 5,
+          "targets_sha256": "e25830162d605a4a3fd43c6153d29cf4c62801e7e531e1c61f208a21334e8f27",
+          "zero_replacements": []
+        },
+        {
+          "owner": 4113216,
+          "jump": 4132997,
+          "table": 4136624,
+          "slots": 35,
+          "targets_sha256": "b4097df4a88f184763a542de392d602dc94340d53e3f7c83fca9e2123b40f7c3",
+          "zero_replacements": []
+        },
+        {
+          "owner": 4350704,
+          "jump": 4350769,
+          "table": 4351116,
+          "slots": 5,
+          "targets_sha256": "9587dd16bc953bc9a5f29641ae7439edc43b974caae44e877d050121c68a0689",
+          "zero_replacements": []
+        },
+        {
+          "owner": 4353584,
+          "jump": 4353816,
+          "table": 4356476,
+          "slots": 8,
+          "targets_sha256": "0a509568450e1bf43ca30b0d2e083ea5e207f5ef0f74d60f7592b69955225fbe",
+          "zero_replacements": []
+        },
+        {
+          "owner": 4353584,
+          "jump": 4354914,
+          "table": 4356540,
+          "slots": 27,
+          "targets_sha256": "f0a23aead53be382015c60d6e703412d6dcd6c01d5cbaa9d399b1a08c301c28b",
+          "zero_replacements": []
+        },
+        {
+          "owner": 4361952,
+          "jump": 4362205,
+          "table": 4363480,
+          "slots": 10,
+          "targets_sha256": "eb614a700b73f501c9c6e47e267296b07cf87e0e9c2015a4ee29743ce44cabee",
+          "zero_replacements": []
+        },
+        {
+          "owner": 4361952,
+          "jump": 4362932,
+          "table": 4363520,
+          "slots": 9,
+          "targets_sha256": "f36f78b53ea9913604fb1ccace609db1d19b5f029859691eb7425cc2bf5be54e",
+          "zero_replacements": []
+        },
+        {
+          "owner": 4365200,
+          "jump": 4366123,
+          "table": 4367708,
+          "slots": 9,
+          "targets_sha256": "f213390e3b27da64567ad6fb07e048a162c633103a603814f32c35f148d2905b",
+          "zero_replacements": []
+        },
+        {
+          "owner": 4372672,
+          "jump": 4373122,
+          "table": 4373388,
+          "slots": 7,
+          "targets_sha256": "48f490a3dc0e6277470f1c0879988d7b85789208599f1693d17606f88227c402",
+          "zero_replacements": []
+        },
+        {
+          "owner": 4381392,
+          "jump": 4382644,
+          "table": 4385080,
+          "slots": 7,
+          "targets_sha256": "31d1f0504245850ca2fb35edb218d50983f44a1b04f8fb7061d165a4f2409881",
+          "zero_replacements": []
+        },
+        {
+          "owner": 4381392,
+          "jump": 4383146,
+          "table": 4385132,
+          "slots": 28,
+          "targets_sha256": "9b9e575a8ec29596972aff5718c7f094e9a08431261feb6d7dcfe24b7ad2536c",
+          "zero_replacements": []
+        },
+        {
+          "owner": 4386656,
+          "jump": 4386722,
+          "table": 4387532,
+          "slots": 18,
+          "targets_sha256": "fb084ddc2b76fba4a1f064079ba9a7de3dd8f7898a0c3eec29b8d8971b75c874",
+          "zero_replacements": []
+        },
+        {
+          "owner": 4389072,
+          "jump": 4389929,
+          "table": 4987432,
+          "slots": 7,
+          "targets_sha256": "6cf5e1dc0e90622772f04682cc8684124afe5f3f560750d2bcbfb4df5fc3aadd",
+          "zero_replacements": []
+        },
+        {
+          "owner": 4389072,
+          "jump": 4391433,
+          "table": 4987460,
+          "slots": 1065,
+          "targets_sha256": "447541bcab3c3135eae481ef0e36baec14008001f94b09350c9c6cb0da69e4e5",
+          "zero_replacements": []
+        },
+        {
+          "owner": 4389072,
+          "jump": 4569721,
+          "table": 4991720,
+          "slots": 10,
+          "targets_sha256": "54f9c003e20ecaf170d25dc9b886022145164dbe89a68f0b29c7fe279dac7dc7",
+          "zero_replacements": []
+        },
+        {
+          "owner": 4389072,
+          "jump": 4639443,
+          "table": 4991860,
+          "slots": 7,
+          "targets_sha256": "c055f5ec1325fda10df527b2f181d2cb9c8032bac4a7ce2ac32c2f7f16540b86",
+          "zero_replacements": []
+        },
+        {
+          "owner": 4389072,
+          "jump": 4885913,
+          "table": 4991888,
+          "slots": 8,
+          "targets_sha256": "243d32361b2fcdce5f8bdeab9310bead58c668901acafb8256791798a4d2a14f",
+          "zero_replacements": []
+        },
+        {
+          "owner": 4992912,
+          "jump": 4995771,
+          "table": 5000392,
+          "slots": 8,
+          "targets_sha256": "8393bafa879ad402479de177a3da41b97871e01edc22f88de919c5da2078265c",
+          "zero_replacements": []
+        },
+        {
+          "owner": 5112800,
+          "jump": 5112863,
+          "table": 5113920,
+          "slots": 6,
+          "targets_sha256": "a3200a531a372baf966a0906bb978e94af6c121360a927ee58bc419104127c93",
+          "zero_replacements": []
+        },
+        {
+          "owner": 5166880,
+          "jump": 5166923,
+          "table": 10739712,
+          "slots": 44,
+          "targets_sha256": "70eadc3316e2f87cc869500746a12ca5095fa1fb5a9121d95040afc9bd653f95",
+          "zero_replacements": [
+            [
+              43,
+              5168533
+            ]
+          ]
+        }
+      ]
+    },
+    "compared": {
+      "functions": 601,
+      "blocks": 46185,
+      "edges": 73812,
+      "register_or_immediate_operands": 1207622,
+      "instructions": 324601,
+      "import_jumps": 11,
+      "image_relative_loads": 115,
+      "breakpoint_instructions": 75
+    },
+    "symbolic_operands": {
+      "block": 34775,
+      "function": 4952,
+      "source": 11577,
+      "image_relative_table": 115
+    }
+  },
+  "scope": [
+    "The 601 selected function starts are supplied. The Windows PE and shipped BTF0 determine the section index, candidate windows, function ends, switch sites and destinations, source instructions, symbols, block boundaries and successor order.",
+    "The original compiler supplies the comparison graph at its first default pass. Profile weights and instruction annotations are separate from this comparison."
+  ]
+}

@@ -21,10 +21,14 @@ class ImageSwitch:
 
 
 def register_family(name):
-    if name.startswith('e') and len(name) == 3:
-        return 'r' + name[1:]
-    if name.startswith('r') and name.endswith('d') and name[1:-1].isdigit():
+    if name.startswith('r') and name[-1:] in ('b', 'w', 'd') and name[1:-1].isdigit():
         return name[:-1]
+    for root, narrow in (('rax', ('eax', 'ax', 'ah', 'al')), ('rbx', ('ebx', 'bx', 'bh', 'bl')),
+                         ('rcx', ('ecx', 'cx', 'ch', 'cl')), ('rdx', ('edx', 'dx', 'dh', 'dl')),
+                         ('rbp', ('ebp', 'bp', 'bpl')), ('rsp', ('esp', 'sp', 'spl')),
+                         ('rsi', ('esi', 'si', 'sil')), ('rdi', ('edi', 'di', 'dil'))):
+        if name in narrow:
+            return root
     return name
 
 

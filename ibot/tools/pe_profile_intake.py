@@ -40,10 +40,21 @@ def candidate_windows(module, section, decoded, outgoing, incoming):
     return extents, profiled_candidate_windows(candidates, end, extents.items(), incoming)
 
 
-def source_bodies(module, windows, extents, tool):
+def import_slots(module):
     module.parse_data_directories(directories=[1])
-    imports = {imp.address - module.OPTIONAL_HEADER.ImageBase
-               for lib in getattr(module, 'DIRECTORY_ENTRY_IMPORT', ()) for imp in lib.imports}
+    return {imp.address - module.OPTIONAL_HEADER.ImageBase
+            for lib in getattr(module, 'DIRECTORY_ENTRY_IMPORT', ()) for imp in lib.imports}
+
+
+def is_import_jump(source, slots):
+    row = source.instruction
+    if row.opcode != 'JMP64m' or row.operands[:3] != ((1, RIP), (2, 1), (1, 0)):
+        return False
+    (kind, displacement), segment = row.operands[3:]
+    return kind == 2 and segment == (1, 0) and source.address + source.size + displacement in slots
+
+
+def source_bodies(module, windows, extents, tool, imports):
     bodies, image_switches = {}, {}
     thunks = set()
     for rva, limit, admitted in windows:
@@ -141,12 +152,12 @@ def partition(bodies, tables, flags):
     grouped = {}
     edges = {}
     for rva, body in bodies.items():
-        leaders = {rva} | {row.address for row in body if row.address in references}
+        leaders = {rva} | {row.address for row in body if row.address in references or row.instruction.opcode == 'INT3'}
         for row, following in zip(body, body[1:]):
             name = row.instruction.opcode
-            if name.startswith('JCC_') and following.instruction.opcode in DIRECT_JUMPS:
+            if (name.startswith('JCC_') or name == 'INT3') and following.instruction.opcode in DIRECT_JUMPS:
                 continue
-            if flags[name] & (1 << 9):
+            if flags[name] & (1 << 9) or name == 'INT3':
                 leaders.add(following.address)
         blocks = {}
         for row in body:
@@ -166,7 +177,7 @@ def partition(bodies, tables, flags):
                 targets = [last.direct_target()]
                 if len(rows) > 1 and rows[-2].instruction.opcode.startswith('JCC_'):
                     targets.insert(0, rows[-2].direct_target())
-            elif flags[name] & (1 << 9):
+            elif flags[name] & (1 << 9) or name == 'INT3':
                 targets = ()
             else:
                 targets = (following,)
@@ -240,12 +251,12 @@ class ProfiledInput:
         return self.profiles.get(annotation_value(row, CALL_PROFILE), ())
 
 
-def bind_instruction(source, blocks, selected, table_starts, symbol, is_thunk, *, image_switch=None):
+def bind_instruction(source, blocks, selected, table_starts, symbol, import_tail, *, image_switch=None):
     row = source.instruction
     name = row.opcode
     operands = list(row.operands)
     target = source.direct_target()
-    tail = is_thunk or (name in DIRECT_JUMPS and target not in blocks)
+    tail = import_tail or (name in DIRECT_JUMPS and target not in blocks)
     if target is not None:
         if not name.startswith('CALL') and target in blocks:
             key = target
@@ -259,13 +270,18 @@ def bind_instruction(source, blocks, selected, table_starts, symbol, is_thunk, *
                 if (scale[0], index[0], kind) != (2, 1, 2):
                     raise ValueError('Unexpected RIP displacement')
                 address = source.address + source.size + disp
-                operands[i+3] = (5, symbol('table' if address in table_starts else 'source', address))
+                kind = 'source'
+                if address in table_starts:
+                    kind = 'table'
+                elif address in selected:
+                    kind = 'function'
+                operands[i+3] = (5, symbol(kind, address))
     if image_switch is not None:
         if name != 'MOV32rm' or operands[4] != (2, image_switch.address):
             raise ValueError('Unexpected image-relative table load')
         name = 'MOVSX64rm32'
         operands[4] = (5, symbol('image_relative_table', image_switch.address))
-    if is_thunk:
+    if import_tail:
         if name != 'JMP64m':
             raise ValueError('Unexpected import thunk instruction')
         name = 'JMP32m'
@@ -281,7 +297,8 @@ def build(module, section, decoded, wire, tool, loaded, *, leaves_only=False, ot
     extents, windows = candidate_windows(module, section, decoded, outgoing, incoming)
     if leaves_only:
         windows = [(r, end, admitted) for r, end, admitted in windows if r not in extents]
-    bodies, thunks, image_switches = source_bodies(module, windows, extents, tool)
+    imports = import_slots(module)
+    bodies, thunks, image_switches = source_bodies(module, windows, extents, tool, imports)
     flags = instruction_flags(tool)
     tables = dispatch_tables(module, bodies, tool, image_switches, extents)
     groups, edges = partition(bodies, tables, flags)
@@ -334,8 +351,8 @@ def build(module, section, decoded, wire, tool, loaded, *, leaves_only=False, ot
         for pc, rows in blocks.items():
             code = []
             for source in rows:
-                row, tail, target = bind_instruction(source, blocks, registry_rvas, table_starts, symbol, rva in thunks,
-                                                     image_switch=fetches.get(source.address))
+                row, tail, target = bind_instruction(source, blocks, registry_rvas, table_starts, symbol,
+                                                     is_import_jump(source, imports), image_switch=fetches.get(source.address))
                 name = row.opcode
                 symbolic += sum(k == 5 for k, _ in row.operands)
                 instructions += 1
