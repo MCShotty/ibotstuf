@@ -8,9 +8,11 @@ import capstone
 
 from ..reference.decoded_profile_counts import CountBlock, expand_decoded_ranges, lifted_branch_counts
 from ..reference.direct_function_discovery import decoder_window
+from ..reference.llvm_x86_decode import decode_source
 from ..reference.profile_records import U64_MAX
+from .llvm19_mc import instruction_flags
 from .pe_image_switches import trim_terminal_breakpoint
-from .pe_profile_intake import DIRECT_JUMPS
+from .pe_profile_intake import DIRECT_JUMPS, partition
 
 
 def direct_address(operand):
@@ -190,3 +192,24 @@ def lifted_flow(first, blocks, successors, tables, outgoing, incoming):
         counts = dict.fromkeys(blocks, U64_MAX)
         counts[first] = entry
     return frequency, active, counts, weights
+
+
+@dataclass
+class SelectedFlow:
+    groups: dict
+    edges: dict
+    tables: dict
+    functions: dict
+    opcodes: dict
+
+
+def selected_flow(section, ends, mc):
+    selected_tables = {pc: t for pc, t in section.tables.items() if t.owner in ends}
+    bodies = {r: decode_source(mc, section.mapped[r:end], r) for r, end in ends.items()}
+    cases = {pc: (t.owner, t.address, t.targets) for pc, t in selected_tables.items()}
+    opcodes = instruction_flags(mc)
+    groups, edges = partition(bodies, cases, opcodes)
+    expanded = section.flow.expanded_branches(section.outgoing)
+    functions = {r: lifted_flow(r, blocks, edges, selected_tables, expanded, section.incoming)
+                 for r, blocks in groups.items()}
+    return SelectedFlow(groups, edges, selected_tables, functions, opcodes)

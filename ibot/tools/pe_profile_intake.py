@@ -20,6 +20,7 @@ from ibot.tools.audit_package_mono_module_discovery import fingerprint
 from ibot.tools.audit_package_translation_handoff import DEFAULT_FREQUENCY
 from ibot.tools.decoded_dispatch_inputs import SourceBlock
 from ibot.tools.llvm19_mc import instruction_flags
+from ibot.tools.pe_image_switches import ImageBaseTable
 from ibot.tools.pe_leaf_graph import ImageSwitch, reachable_leaf
 
 
@@ -245,7 +246,7 @@ class ProfiledInput:
     discovery: dict
     opcodes: dict[str, int]
     evidence: dict
-    image_switches: dict[int, ImageSwitch]
+    image_switches: dict[int, ImageSwitch | ImageBaseTable]
 
     def profile_entries(self, row):
         return self.profiles.get(annotation_value(row, CALL_PROFILE), ())
@@ -322,31 +323,48 @@ def build(module, section, decoded, wire, tool, loaded, *, leaves_only=False, ot
         retained.append(rva)
     selected = {r: bodies[r] for r in retained}
     tables = {pc: item for pc, item in tables.items() if item[0] in selected}
+    image_switches = {pc: switch for pc, switch in image_switches.items() if pc in tables}
+    groups, edges = partition(selected, tables, flags)
+    weighted = {}
+    committed = 0
+    for rva, blocks in groups.items():
+        frequency, visits, weights, added = count_profile(rva, blocks, edges, outgoing, incoming, ranges, lifted=True)
+        weighted[rva] = frequency, True, visits, weights
+        committed += added
+    evidence = dict(branch_rows=len(branch_bytes)//BRANCH.size, range_rows=len(range_bytes)//RANGE.size,
+                    candidates=fingerprint(r for r, _, _ in windows), admitted=fingerprint(bodies), admitted_import_thunks=len(thunks),
+                    selected=fingerprint(retained), selected_import_thunks=len(thunks.intersection(retained)))
+    source = assemble(groups, edges, tables, image_switches, weighted, outgoing, imports, flags, loaded,
+                      evidence=evidence, range_updates=committed, other_functions=other_functions)
+    if leaves_only:
+        source.evidence['boundary_exclusions'] = boundary_excluded
+    return source
+
+
+def assemble(groups, edges, tables, image_switches, weighted, outgoing, imports, flags, loaded, *,
+             evidence, range_updates, other_functions=()):
+    """Bind the selected LLVM instructions, profile records, block metadata and switch symbols."""
     table_starts = {address for _, address, _ in tables.values()}
     table_owners = {r for r, _, _ in tables.values()}
-    image_switches = {pc: switch for pc, switch in image_switches.items() if pc in tables}
     fetches = {s.load: s for s in image_switches.values()}
     switch_tags = {}
     for switch in image_switches.values():
         switch_tags[switch.lea] = (PIC_LEA, TABLE_ADDRESS)
         switch_tags[switch.load] = switch_tags[switch.add] = (PIC_RELATED,)
         switch_tags[switch.jump] = (INDEX_REGISTER,)
-    groups, edges = partition(selected, tables, flags)
     bindings = {}
 
     def symbol(kind, rva):
         return bindings.setdefault((kind, rva), -1 - len(bindings))
 
-    registry_rvas = selected.keys() | set(other_functions)
+    registry_rvas = groups.keys() | set(other_functions)
     direct = {symbol('function', r): DirectTarget(r, 0) for r in sorted(registry_rvas)}
     registry = {loaded + target.function: key for key, target in direct.items()}
     functions, headers, profiles, counts = {}, {}, {}, {}
-    committed = 0
     symbolic = 0
     instructions = 0
     for rva, blocks in groups.items():
-        fn_count, visits, weights, added = count_profile(rva, blocks, edges, outgoing, incoming, ranges, lifted=True)
-        committed += added
+        fn_count, valid, visits, weights = weighted[rva]
         result = []
         for pc, rows in blocks.items():
             code = []
@@ -362,13 +380,16 @@ def build(module, section, decoded, wire, tool, loaded, *, leaves_only=False, ot
                     row = set_annotation(row, 8, source.size)
                 if tail:
                     row = set_annotation(row, 4, 1)
+                if name.startswith('JCC_') and target not in blocks:
+                    row = set_annotation(row, 5, loaded + target)
                 if source.address == rows[-1].address:
                     row = set_annotation(row, 6, source.address-rva)
                 transfers = outgoing.get(source.address, {})
                 if transfers and (name.startswith('CALL') or tail) and target is not None:
                     counts[source.address] = sum(n for n, _ in transfers.values()) & U64_MAX
                     row = set_annotation(row, COUNT, source.address)
-                elif transfers and (source.address in tables or ((name.startswith('CALL') or tail) and target is None)):
+                elif transfers and (source.address in tables or
+                                    target is None and (name.startswith('CALL') or name == 'JMP64r' or tail)):
                     absolute = {loaded + dst: sample for dst, sample in transfers.items()}
                     profiles[source.address] = hardware_call_profile(absolute, registry)
                     row = set_annotation(row, CALL_PROFILE, source.address)
@@ -384,26 +405,27 @@ def build(module, section, decoded, wire, tool, loaded, *, leaves_only=False, ot
             successors = tuple(Edge(dst, k, *pair) for dst, k, pair in zip(targets, kinds, weights[pc], strict=True))
             result.append(DecodedBlock(pc, tuple(code), visits[pc], successors, indirect))
             headers[pc] = SourceBlock(offset=pc-rva)
-        functions[rva] = DecodedFunction(rva, tuple(result), tuple(blocks), fn_count,
+        functions[rva] = DecodedFunction(rva, tuple(result), tuple(blocks), fn_count, translatable=valid,
                                          inline_candidate_allowed=rva not in table_owners)
     table_info = []
     for pc, (owner, address, targets) in tables.items():
-        last = selected[owner][-1]
+        last = next(reversed(groups[owner].values()))[-1]
         end = last.address + last.size
         info = dict(owner=owner, jump=pc, table=address, slots=len(targets))
         if pc not in image_switches:
             info['relative_base_rva'] = address
-        info.update(targets_sha256=fingerprint(targets)['sha256'],
-                    zero_replacements=[(i, end) for i, dest in enumerate(targets) if dest == end])
+        # The image-relative worker substitutes the current window limit at a physical zero.
+        # A nonzero case can independently target the same address.
+        switch = image_switches.get(pc)
+        if isinstance(switch, ImageBaseTable):
+            zeros = [(i, switch.upper) for i in switch.zeros]
+        else:
+            zeros = [(i, end) for i, dest in enumerate(targets) if dest == end]
+        info.update(targets_sha256=fingerprint(targets)['sha256'], zero_replacements=zeros)
         table_info.append(info)
     discovery = dict(tables_after_frequency=table_info, retained_table_jumps=list(tables))
-    evidence = dict(branch_rows=len(branch_bytes)//BRANCH.size, range_rows=len(range_bytes)//RANGE.size,
-                    candidates=fingerprint(r for r, _, _ in windows), admitted=fingerprint(bodies), admitted_import_thunks=len(thunks),
-                    selected=fingerprint(retained), selected_import_thunks=len(thunks.intersection(retained)),
-                    blocks=len(headers), edges=sum(map(len, edges.values())), instructions=instructions,
-                    symbolic_operands=symbolic, committed_range_edges=committed, direct_count_sites=len(counts),
+    evidence = dict(evidence, blocks=len(headers), edges=sum(map(len, edges.values())), instructions=instructions,
+                    symbolic_operands=symbolic, committed_range_edges=range_updates, direct_count_sites=len(counts),
                     indirect_profile_sites=len(profiles), switches=table_info)
-    if leaves_only:
-        evidence['boundary_exclusions'] = boundary_excluded
     return ProfiledInput(functions, headers, direct, {v: k for k, v in bindings.items()}, profiles, counts,
                          discovery, {name: i for i, name in enumerate(flags)}, evidence, image_switches)

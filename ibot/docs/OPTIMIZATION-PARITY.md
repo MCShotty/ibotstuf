@@ -17011,6 +17011,55 @@ the complete pass sequence.
 
 [Function admission](../tools/pe_function_admission.py) · [Native comparison](../tools/audit_package_mono_boundary_intake.py) · [Boundary decisions and edge hashes](../evidence/intel-1.0.10072.1125/package-mono-boundary-intake.json)
 
+## Reconstruction 726 · Mono from the original PE and shipped branch trace to linked code
+
+The reconstruction reads the AMD64 Mono DLL and its shipped BTF0,
+selects the functions, builds their LLVM instructions and profile
+records, runs the 13 default passes, and links the result. At each of
+two image load addresses, the **entire 1,504,272-byte code image**
+matches the bytes emitted by the original Intel compiler. Both runs
+also match the unlinked image. The verifier opens Intel’s recorded
+pass and writer outputs after linking its own graph.
+
+| Comparison with Intel | Verified result |
+| --- | ---: |
+| Selected functions | 601 |
+| Original LLVM instructions | 324,601 |
+| Blocks and ordered edges at entry | 46,185 and 73,812 |
+| Direct count annotations | 2,382 |
+| Indirect transfer profiles and target entries | 195 and 602 |
+| Ranked, marked and rewritten promotion sites | 212, 83 and 29 |
+| Blocks introduced by promotion | 82 |
+| Inlined sites | 351 |
+| Layout and source relocation records | 46,122 and 11,995 |
+
+Two detail checks matter for recreating the pass input. An unresolved
+register jump can receive a target profile even when the jump has no
+accepted switch table. A conditional jump out of a retained function
+carries its original absolute destination, including when the trace
+contains no samples for that instruction. Counts on direct calls and
+the ordered target lists on indirect instructions are recovered from
+the hardware profile. A loaded address resolves to a function symbol
+when that target was independently retained.
+
+The comparison covers the instruction and block-layout fingerprint at
+entry and after each pass, function ranks, fragment assignments and
+alignment, the full function order, the symbolic program sent to the
+writer, the relocation records, and hot and cold ranges for all 601
+functions. Each load address goes through its own graph assembly,
+optimization and link. Both raw and linked byte arrays were compared
+directly with saved output from the original DLL.
+
+This workload exercises promotion, inlining, block and function
+ordering, splitting and branch repair. Its conditional branches stay
+below the misprediction-conversion thresholds. Its two loops admitted
+for false-dependency analysis contain no eligible scalar merge.
+A remaining end-to-end test is a profiled PE that activates these
+rewrites and compares the generated code and affected decisions.
+Windows exception delivery also remains open.
+
+[Independent pass inputs and promotion](../tools/pe_profile_dispatch.py) · [PE-to-image comparison](../tools/audit_package_mono_pe_dispatch.py) · [Pass fingerprints and linked image hashes](../evidence/intel-1.0.10072.1125/package-mono-pe-dispatch.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -17062,8 +17111,11 @@ the complete pass sequence.
    discovery through the 610 frequency decisions above the threshold
    and the full weighted graph at first-pass entry. Checkpoint 725 derives
    the final 601 function boundaries from the PE and trace and compares
-   every decision with the original. Reconstruct the remaining lifting
-   annotations and run the full pass sequence on that independent graph.
+   every decision with the original. Checkpoint 726 runs all 13 default
+   passes on the graph built directly from the Mono PE and BTF0 and
+   reproduces the complete linked image at both load addresses. Extend
+   the independent comparison to a workload that triggers conditional
+   conversion and scalar false-dependency rewriting.
    Checkpoints 499–503 cover
    inlined waits, selected alignment and both output routes for an
    acyclic promoted caller. Checkpoints 504–505 trace a surviving

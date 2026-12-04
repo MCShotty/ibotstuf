@@ -10,7 +10,6 @@ from tempfile import TemporaryDirectory
 
 from unicorn import x86_const as reg
 
-from ..reference.llvm_x86_decode import decode_source
 from .audit_package_mono_compiler_intake import measure, replay_compiler
 from .audit_package_mono_early_cfg import EarlyBlocks
 from .audit_package_mono_image_writer import initialize_handler_cache
@@ -18,11 +17,10 @@ from .audit_package_mono_module_discovery import BASES, EVIDENCE, FILTER, MODULE
 from .audit_package_mono_optimization_passes import ModuleCompiler
 from .audit_package_ranges_to_edges import WRITE_EDGE
 from .audit_package_translation_handoff import DEFAULT_FREQUENCY
-from .llvm19_mc import build_encoder, instruction_flags
+from .llvm19_mc import build_encoder
 from .pe_function_admission import scan_profiled_section
 from .pe_image_switches import source_code_ends
-from .pe_profile_flow import DiscoveryFlow, lifted_flow
-from .pe_profile_intake import partition
+from .pe_profile_flow import DiscoveryFlow, selected_flow
 from .xed_section_index import build_scanner
 
 
@@ -42,14 +40,8 @@ def project(module, section, profile, decoded, registered, xed, mc):
 
 
 def project_selected(section, ends, mc):
-    selected_tables = {pc: t for pc, t in section.tables.items() if t.owner in ends}
-    bodies = {r: decode_source(mc, section.mapped[r:end], r) for r, end in ends.items()}
-    cases = {pc: (t.owner, t.address, t.targets) for pc, t in selected_tables.items()}
-    groups, edges = partition(bodies, cases, instruction_flags(mc))
-    expanded = section.flow.expanded_branches(section.outgoing)
-    functions = {r: lifted_flow(r, blocks, edges, selected_tables, expanded, section.incoming)
-                 for r, blocks in groups.items()}
-    return ProfileFlow(section.flow, functions, edges)
+    layout = selected_flow(section, ends, mc)
+    return ProfileFlow(section.flow, layout.functions, layout.edges)
 
 
 def rows_fingerprint(rows):
