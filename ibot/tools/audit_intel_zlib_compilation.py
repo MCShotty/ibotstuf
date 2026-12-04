@@ -53,11 +53,16 @@ def profile_identity(image, agent, wire, raw):
                 interval_executions=parsed['vectors'][1]['count_total'])
 
 
-def compile_workload(image, module, raw, section, wire, decoded, loaded, encoder):
+def initialize_compiler(image, module, raw, section, wire, decoded, loaded):
     discovery = replay(image, module, section, wire, decoded, loaded, filename=MODULE)
     p = writer.ModuleCompiler(image, module, raw, loaded, filename=MODULE)
     writer.initialize_handler_cache(p, image)
     before = writer.replay_compiler(p, image, module, section, wire, decoded, discovery, loaded)
+    return p, discovery, before
+
+
+def compile_workload(image, module, raw, section, wire, decoded, loaded, encoder):
+    p, discovery, before = initialize_compiler(image, module, raw, section, wire, decoded, loaded)
     ctx, = p.get(writer.FRAME+0x820, 'Q')
     functions = writer.binary_functions(p, ctx)
     sites = json.loads((EVIDENCE/'pass-sequence.json').read_bytes())['pass_sites']
@@ -109,23 +114,28 @@ def compile_workload(image, module, raw, section, wire, decoded, loaded, encoder
     return result, source_scan, body, linked
 
 
-def audit(dll, module_path, agent_path):
+def program_inputs(dll, module_path):
     raw = module_path.read_bytes()
     assert sha(raw) == MODULE_SHA256 and sha(dll.read_bytes()) == REFERENCE_SHA256
-    assert sha(agent_path.read_bytes()) == TRACE_AGENT_SHA256
     image = pefile.PE(str(dll), fast_load=True)
     image.parse_data_directories(directories=[1])
-    agent = pefile.PE(str(agent_path), fast_load=True)
     module = pefile.PE(data=raw, fast_load=True)
     module.parse_data_directories(directories=[1, 3, 5, 6])
     section, = (s for s in module.sections if s.IMAGE_SCN_MEM_EXECUTE)
     assert module.OPTIONAL_HEADER.ImageBase == PROFILE_BASES[0]
+    decoded = independent_decode(module.get_data(section.VirtualAddress, section.Misc_VirtualSize), section.VirtualAddress)
+    return image, module, raw, section, decoded
+
+
+def audit(dll, module_path, agent_path):
+    image, module, raw, section, decoded = program_inputs(dll, module_path)
+    assert sha(agent_path.read_bytes()) == TRACE_AGENT_SHA256
+    agent = pefile.PE(str(agent_path), fast_load=True)
     low, high = (measure_workload(raw, base) for base in PROFILE_BASES)
     assert low == high
     workload, branches, intervals = low
     wire = write_file_hash_profile(MODULE, hashlib.sha512(raw).digest(), branches, intervals)
     identity = profile_identity(image, agent, wire, raw)
-    decoded = independent_decode(module.get_data(section.VirtualAddress, section.Misc_VirtualSize), section.VirtualAddress)
     runs = []
     with TemporaryDirectory() as directory:
         encoder = build_encoder(Path(directory))

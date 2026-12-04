@@ -16534,6 +16534,37 @@ translated code, including code in cold fragments.
 
 [Workload and execution checks](../tools/zlib_workload.py) · [Compiler comparison](../tools/audit_intel_zlib_compilation.py) · [Profiles, pass decisions and output hashes](../evidence/intel-1.0.10072.1125/zlib-compilation.json) · [Source Windows library package](https://deb.debian.org/debian/pool/main/libz/libz-mingw-w64/libz-mingw-w64_1.3.1+dfsg-2_all.deb)
 
+## Reconstruction 712 · Rebuilding and executing every byte of the zlib image
+
+Starting from the 10,423 decoded instructions present before Intel's
+writer ran, the reconstruction reproduced the **43,788-byte zlib image**
+before and after linking at both load addresses. It generated all 1,580
+local relocation records and 94 source relocation records in Intel's
+order. The comparison checked the first size and position assigned to
+each of 1,731 blocks, the final position of every block, and all 1,502
+direct branch widths. Intel changed 600 of those widths.
+
+The reconstruction also recovered function order and block alignment for
+this workload. From the post-split blocks and their profiles it predicted
+22 call contributions, 17 distinct call-graph edges, ten HFSort merges,
+nine clusters and all 23 final function ranks. All 48 requests to align
+blocks to 16 bytes matched Intel, including the padding budget for each
+request.
+
+One byte initially differed in the unwind record for `crc32_z`. Its last
+cold instruction ends at offset 42,790. Intel gives that fragment the
+two-byte NOP before the switch table, so its recorded end is 42,792.
+Accounting for that gap reproduced the complete unwind data. The
+reconstructed image then passed 207 checksum comparisons and 12 full
+decompressions at each address.
+
+The original compiler still supplies the optimized instructions and the
+hot and cold block assignments at writer entry. Checkpoints 709 and 712
+verify the complete writer with Intel's shipped Mono profile and the
+independently measured zlib profile.
+
+[Whole-image comparison](../tools/audit_intel_zlib_symbolic_writer.py) · [Function, table and unwind layout](../tools/mono_finalized_image.py) · [Ranks, alignments, branch widths and output hashes](../evidence/intel-1.0.10072.1125/zlib-symbolic-writer.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -16556,7 +16587,10 @@ translated code, including code in cold fragments.
    hot/cold splitting and the preceding passes from their earlier inputs.
    Checkpoint 711 verifies block ordering, switch-table output and linked
    execution on an independently profiled Windows zlib. Compare the
-   remaining pass predictions and complete writer inputs on that program.
+   remaining pass predictions on that program. Checkpoint 712 reproduces
+   zlib's function ranks, block alignments and complete linked image from
+   the decoded instructions preceding emission. Inlining and hot/cold
+   splitting remain the main sources of those instructions and fragments.
    Checkpoints 499–503 cover
    inlined waits, selected alignment and both output routes for an
    acyclic promoted caller. Checkpoints 504–505 trace a surviving

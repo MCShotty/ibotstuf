@@ -142,7 +142,7 @@ def compare_trace(trace, writer_order, source, encoder):
     assert (tuple(offsets), byte_size, next_index) == (placement.offsets, placement.clustered_size, placement.next_index)
     ranks = {int(rva): (None if rank == INVALID_RANK else rank) for rva, rank in trace['ranks'].items()}
     assert ranks == placement.indices
-    final_order = sorted((rva for rva, rank in ranks.items() if rank is not None), key=ranks.get)
+    final_order = sorted((rva for rva, rank in placement.indices.items() if rank is not None), key=placement.indices.get)
     assert final_order == writer_order and [ranks[rva] for rva in final_order] == list(range(len(final_order)))
     cluster_histogram = Counter(len(c.functions) for c in order.clusters)
     return dict(decoded=decoded, functions=len(profiles), nodes=len(nodes), sampled_nodes=len(order.processing_order),

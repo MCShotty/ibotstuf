@@ -1,4 +1,4 @@
-"""Choose branch widths and form relocation rows from the Mono compiler's pre-writer instructions."""
+"""Choose branch widths and form relocation rows from decoded instructions at writer entry."""
 
 from collections import Counter
 from typing import NamedTuple
@@ -63,7 +63,7 @@ def choose_widths(blocks, flat, forms, variants, encoded, translated_rva):
                 branches.append(_Branch(destination, condition, form.name.endswith('1'), external))
                 targets[target[0]] += 1
             else:
-                assert not branches, 'Expected direct jumps at the end of a Mono writer block'
+                assert not branches, 'Expected direct jumps at the end of a writer block'
                 prefix.extend(encoded[variants[form_id][form.name]][0])
         bodies.append(_BlockBody(bytes(prefix), (), (), tuple(branches), ()))
         if index == 0:
@@ -118,7 +118,12 @@ def relocation_rows(fields, offsets, staged, handler_slots):
             assert field.kind == 132
             layout.append((4, 1, 1, table_offsets[target[1]], field.start, location, 0))
             continue
-        destination = target[1] if absolute else offsets[block_key(target)]
+        if absolute:
+            destination = target[1]
+        elif target[0] == 'table':
+            destination = table_offsets[target[1]]
+        else:
+            destination = offsets[block_key(target)]
         if field.kind == 4:
             assert absolute
             kind, bias = 0, 0

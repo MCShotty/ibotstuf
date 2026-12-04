@@ -1,4 +1,4 @@
-"""Rebuild the matched Mono image from finalized instruction forms and the source PE."""
+"""Rebuild a private compiler image from finalized instruction forms and its source PE."""
 
 from collections import Counter, defaultdict
 import hashlib
@@ -92,16 +92,19 @@ def source_tables(module, discovery, source_labels):
     for row in discovery['tables_after_frequency']:
         if row['jump'] not in retained:
             continue
-        raw = module.get_data(row['table'], 4 * row['slots'])
+        address = row['table']
+        base = row.get('relative_base_rva', 0)
+        assert base in (0, address)
+        raw = module.get_data(address, 4 * row['slots'])
         targets = []
-        for target, in struct.iter_unpack('<I', raw):
-            if target:
-                placed, = source_labels[row['owner'], target]
+        for displacement, in struct.iter_unpack('<i', raw):
+            if displacement:
+                placed, = source_labels[row['owner'], base + displacement]
                 targets.append(placed)
             else:
                 targets.append(None)
         assert len(targets) == row['slots']
-        tables.append(RelativeJumpTable(row['table'], tuple(targets), image_relative=True))
+        tables.append(RelativeJumpTable(address, tuple(targets), image_relative=base == 0))
     assert len(tables) == len(retained)
     return tables
 
@@ -114,7 +117,6 @@ def reconstruct(module, functions, order, encoded, discovery):
         stubs[handler] = len(data)
         data.extend(bytes.fromhex('ff2500000000'))
 
-    # Source switch words are image-relative RVAs. Match each to its owner's decoded source block.
     tables = source_tables(module, discovery, labels)
     staged = stage_jump_tables(data, tables)
     prefix = bytearray(staged.data)
@@ -124,7 +126,10 @@ def reconstruct(module, functions, order, encoded, discovery):
         handler_slots.append((handler, stub, len(prefix)))
         prefix.extend(bytes(8))
 
-    ends = [*list(fragments.values())[1:], len(data)]
+    # The final fragment owns the alignment gap before the first table, like
+    # the earlier fragments own the gap before the next function's entry.
+    code_end = staged.table_offsets[0][1] if staged.table_offsets else len(data)
+    ends = [*list(fragments.values())[1:], code_end]
     spans = {key: (start, end) for (key, start), end in zip(fragments.items(), ends, strict=True)}
     bounds = {rva: (spans[rva, 0], spans.get((rva, 1))) for rva in order}
     words = {rva: stubs[h] for rva, h in source_handlers.items()}
@@ -139,9 +144,9 @@ def reconstruct(module, functions, order, encoded, discovery):
                   size=len(final.payload)-len(prefix), sha256=sha256(final.payload[len(prefix):]),
                   address_word_offsets=len(final.word_offsets))
     result = dict(functions=len(order), code=code_stats, hot_fragments=len(order), hot_bytes=hot_bytes,
-                  cold_fragments=len(fragments)-len(order), cold_bytes=len(data)-hot_bytes, handler_slots=handler_slots,
+                  cold_fragments=len(fragments)-len(order), cold_bytes=code_end-hot_bytes, handler_slots=handler_slots,
                   tables=len(tables), slots=slots, bound_slots=len(staged.relocations), unbound_slots=slots-len(staged.relocations),
-                  table_bytes=len(staged.data)-len(data), table_padding_bytes=len(staged.data)-len(data)-slots*4,
+                  table_bytes=len(staged.data)-code_end, table_padding_bytes=len(staged.data)-code_end-slots*4,
                   prefix_bytes=len(prefix), prefix_sha256=sha256(prefix), unwind=unwind,
                   image_bytes=len(final.payload), image_sha256=sha256(final.payload))
     return final, offsets, bounds, staged, result

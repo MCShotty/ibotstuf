@@ -120,12 +120,7 @@ def compare_choices(inputs, candidates, measured, after, encoder, options):
                 selected_blocks=selected)
 
 
-def placed(image, module, raw, section, profile, decoded, previous, loaded, encoder):
-    sites = json.loads((EVIDENCE / 'pass-sequence.json').read_bytes())['pass_sites']
-    site, = (int(k) for k, v in sites.items() if v['name'] == 'AlignerPass')
-    p = ModuleCompiler(image, module, raw, loaded)
-    replay_compiler(p, image, module, section, profile, decoded, previous, loaded)
-    p.run(DISPATCH_START, site)
+def compare_alignment_pass(p, image, site, end, encoder):
     context, = p.get(FRAME + 0x820, 'Q')
     assert p.vm.reg_read(x.UC_X86_REG_R8) == context
     funcs = binary_functions(p, context)
@@ -146,11 +141,20 @@ def placed(image, module, raw, section, profile, decoded, previous, loaded, enco
 
     hooks = p.watch((0x3985b5, 0x3986b6, 0x3986c6), observe)
     p.vm.ctl_flush_tb()
-    p.run(site, sites[str(site)]['return_rva'])
+    p.run(site, end)
     for hook in hooks:
         p.vm.hook_del(hook)
     after = {rva: [p.get(b + 0x90, '2I') for b in block_vector(p, fn + 0x410)] for rva, fn in funcs.items()}
     return compare_choices(inputs, candidates, measured, after, encoder, options)
+
+
+def placed(image, module, raw, section, profile, decoded, previous, loaded, encoder):
+    sites = json.loads((EVIDENCE / 'pass-sequence.json').read_bytes())['pass_sites']
+    site, = (int(k) for k, v in sites.items() if v['name'] == 'AlignerPass')
+    p = ModuleCompiler(image, module, raw, loaded)
+    replay_compiler(p, image, module, section, profile, decoded, previous, loaded)
+    p.run(DISPATCH_START, site)
+    return compare_alignment_pass(p, image, site, sites[str(site)]['return_rva'], encoder)
 
 
 def compare(prior, runs, version):

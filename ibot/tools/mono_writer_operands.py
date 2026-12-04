@@ -1,4 +1,4 @@
-"""Resolve the matched Mono compiler's symbolic operands against its source registries."""
+"""Resolve pre-writer symbolic operands against the compiler's source registries."""
 
 from collections import Counter
 import struct
@@ -41,7 +41,7 @@ def registry_symbols(p, context, functions):
 def read_program(p, image, module, context, functions, alignment):
     local, sources = registry_symbols(p, context, functions)
     names_at = [i for i, in struct.iter_unpack('<I', image.get_data(OPCODE_INDEX, OPCODE_COUNT * 4))]
-    address_tag = annotation_ids(p, context)['NeedOriginalAddress']
+    address_tag = annotation_ids(p, context).get('NeedOriginalAddress')
     names, expressions, forms, blocks = {}, {}, {}, {}
     registered, valued, original_targets = set(), set(), set()
     original_uses = Counter()
