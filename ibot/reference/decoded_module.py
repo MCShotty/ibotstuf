@@ -33,6 +33,8 @@ class DecodedFunction:
     translatable: bool = field(default=True, repr=False)
     state: int = field(default=2, repr=False)
     excluded: bool = field(default=False, repr=False)
+    # Callee-only exclusions include secondary entries and owned jump tables.
+    inline_candidate_allowed: bool = field(default=True, repr=False)
 
     def __post_init__(self):
         owned = {b.label for b in self.blocks}

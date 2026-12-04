@@ -3,7 +3,7 @@ from dataclasses import replace
 
 from ibot.reference.control_flow import Edge, EdgeKind, UNKNOWN_COUNT
 from ibot.reference.decoded_module import DecodedBlock, DecodedFunction, X86_NOPS, remove_decoded_nops
-from ibot.reference.inline_module import DirectTarget, dispatch_decoded_inlining
+from ibot.reference.inline_module import DirectTarget, dispatch_decoded_inlining, inline_decoded_calls, is_tail_call
 from ibot.reference.inline_traversal import InlineInstruction
 from ibot.reference.x86_shortening import Instruction
 
@@ -75,6 +75,34 @@ class DispatchedInliningTest(unittest.TestCase):
             self.assertEqual(run.functions, source)
             if settings:
                 self.assertIsNone(run.inlining)
+
+    def test_wrapper_tail_jump_becomes_a_call_inside_an_ordinary_caller(self):
+        def descriptor(instruction):
+            tail = is_tail_call(instruction)
+            return describe(instruction)._replace(tail=tail, calls=tail or instruction.opcode == 'CALL64pcrel32')
+
+        ret = row('RET64')
+        source = {10: leaf(row('CALL64pcrel32', (5, 20)), ret)}
+        for tag in (4, 5):
+            jump = row('JMP_4', (5, 78), (6, 0), (2, tag << 56 | 1))
+            source[20] = leaf(row('MOV32rr'), jump)
+            run = dispatch_decoded_inlining(source, {20: DirectTarget(20)}, descriptor)
+            self.assertEqual(len(run.inlining.clones), 1)
+            self.assertEqual(run.functions[10].blocks[0].code, (
+                row('MOV32rr'), row('CALL64pcrel32', (5, 78), (6, 0)), ret))
+
+    def test_single_indirect_jump_and_callee_only_admission(self):
+        call = row('CALL64pcrel32', (5, 20))
+        host = leaf(call, row('RET64'))
+        trampoline = leaf(row('JMP64r', (1, 51)))
+        symbols = {20: DirectTarget(20)}
+        self.assertFalse(inline_decoded_calls({10: host, 20: trampoline}, symbols, describe).clones)
+        enabled = inline_decoded_calls({10: host, 20: trampoline}, symbols, describe, ignore_trampolines=False)
+        self.assertEqual(enabled.functions[10].blocks[0].code, (*trampoline.blocks[0].code, row('RET64')))
+        skipped = inline_decoded_calls({10: host, 20: replace(trampoline, inline_candidate_allowed=False)},
+                                       symbols, describe, ignore_trampolines=False)
+        self.assertIn(20, skipped.order)
+        self.assertFalse(skipped.clones)
 
     def test_refreshing_a_nested_callee_changes_outer_call_eligibility(self):
         def direct(key):

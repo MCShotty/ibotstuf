@@ -28,26 +28,33 @@ class EarlyBlocks:
         context, = machine.get(FRAME + 0x820, 'Q')
         self.functions = binary_functions(machine, context)
         self.labels, self.primary_symbols = {}, {}
-        for address, function in self.functions.items():
-            owned = block_vector(machine, function + 0x3e0)
-            self.labels[address] = {block: i for i, block in enumerate(owned)}
-            for block in owned:
-                symbol, = machine.get(block + 0x70, 'Q')
-                assert symbol not in self.primary_symbols
-                self.primary_symbols[symbol] = len(self.primary_symbols) + 1
         self.external, self.terms = {}, {}
+        self.register_blocks()
         self.offsets = [v for v, in struct.iter_unpack('<I', image.get_data(OPCODE_INDEX, 4 * OPCODE_COUNT))]
         self.names, self.forms = {}, {}
         self.preserve_nops = {r for r, f in self.functions.items() if machine.get(f + 0xfe, 'B')[0]}
+
+    def register_blocks(self):
+        for address, function in self.functions.items():
+            labels = self.labels.setdefault(address, {})
+            for block in block_vector(self.machine, function + 0x3e0):
+                if block not in labels:
+                    symbol, = self.machine.get(block + 0x70, 'Q')
+                    assert symbol not in self.primary_symbols and symbol not in self.external
+                    labels[block] = len(labels)
+                    self.primary_symbols[symbol] = len(self.primary_symbols) + 1
+
+    def symbol_id(self, pointer):
+        if pointer in self.primary_symbols:
+            return self.primary_symbols[pointer]
+        return -self.external.setdefault(pointer, len(self.external) + 1)
 
     def expression(self, pointer, cache):
         if pointer in cache:
             return cache[pointer]
         kind, variant, _, value = self.machine.get(pointer, 'B3xIQQ')
         if kind == 2:
-            symbol = self.primary_symbols.get(value)
-            if symbol is None:
-                symbol = -self.external.setdefault(value, len(self.external) + 1)
+            symbol = self.symbol_id(value)
             if not variant:
                 cache[pointer] = symbol
                 return symbol
@@ -64,7 +71,7 @@ class EarlyBlocks:
         cache[pointer] = result
         return result
 
-    def snapshot(self):
+    def snapshot(self, observe_annotations=None):
         p = self.machine
         functions, cache = {}, {}
         for address, function in self.functions.items():
@@ -91,8 +98,11 @@ class EarlyBlocks:
                     if op not in self.names:
                         self.names[op] = self.image.get_string_at_rva(OPCODE_TEXT + self.offsets[op]).decode('ascii')
                     operands = tuple(struct.iter_unpack('<B7xq', p.vm.mem_read(ptr, 16 * length))) if length else ()
+                    end = prime_operand_count(operands)
+                    if observe_annotations is not None and end < length:
+                        observe_annotations(address, labels[block], len(code), operands[end+1:])
                     prime = tuple((k, self.expression(v, cache) if k == 5 else v)
-                                  for k, v in operands[:prime_operand_count(operands)])
+                                  for k, v in operands[:end])
                     form = (self.names[op], mc_flags, prime)
                     code.append(self.forms.setdefault(form, len(self.forms)))
                 blocks.append((labels[block], symbol, flags, source, frequency, targets, weights, code))

@@ -11,7 +11,8 @@ from .decoded_module import DecodedFunction, normalize_decoded_function, remove_
 from .inline_cfg import ClonedBlocks, clone_multiblock_call, copy_inline_instruction
 from .inline_heap import InlineBlockHeap
 from .inline_traversal import (
-    InlineInstruction, inline_call_eligible, inline_callee_charge, inline_candidate_summary, remaining_inline_block_profile,
+    INDIRECT_BRANCH_OPCODES, InlineInstruction, inline_call_eligible, inline_callee_charge, inline_candidate_summary,
+    remaining_inline_block_profile,
 )
 from .pass_dispatch import DEFAULT_SETTINGS, DispatchResult, PassSite, dispatch_passes
 from .x86_shortening import Instruction, prime_operand_count
@@ -19,6 +20,7 @@ from .x86_shortening import Instruction, prime_operand_count
 
 SYMBOL = 5
 TAIL_CALL_TAG = 4
+TAIL_CALL_TAGS = (TAIL_CALL_TAG, 5)
 
 
 class DirectTarget(NamedTuple):
@@ -42,11 +44,15 @@ class InlineResult(NamedTuple):
     clones: tuple[InlineSite, ...]
 
 
+def is_tail_call(instruction: Instruction) -> bool:
+    return any(annotation_value(instruction, tag) is not None for tag in TAIL_CALL_TAGS)
+
+
 def direct_call_target(instruction: Instruction, symbols: Mapping[int, DirectTarget], *,
                        include_tail_calls: bool = False) -> DirectTarget | None:
     """Resolve a direct call or an explicitly requested, tagged direct tail jump."""
     tail = (include_tail_calls and instruction.opcode in ("JMP_1", "JMP_4")
-            and annotation_value(instruction, TAIL_CALL_TAG) is not None)
+            and is_tail_call(instruction))
     if (instruction.opcode == "CALL64pcrel32" or tail) and prime_operand_count(instruction.operands) == 1:
         kind, symbol = instruction.operands[0]
         if kind == SYMBOL:
@@ -85,13 +91,14 @@ def _function_order(functions, symbols, top_down, indirect_symbols):
             state[address] = 2
             postorder.append(address)
     order = postorder if top_down else reversed(postorder)
-    return tuple(address for address in order if functions[address].eligible)
+    return tuple(address for address in order if functions[address].eligible and functions[address].has_optimizable_cfg)
 
 
 def _summary(function, describe):
+    if not (function.eligible and function.inline_candidate_allowed and function.translatable and not function.excluded):
+        return None
     return inline_candidate_summary(
-        tuple(tuple(describe(i) for i in b.code) for b in function.blocks),
-        admitted=function.eligible, inline_non_leaf=False,
+        tuple(tuple(describe(i) for i in b.code) for b in function.blocks), admitted=True, inline_non_leaf=False,
     )
 
 
@@ -112,10 +119,13 @@ def _remaining_callee(callee, charged_count):
 
 def _single_block_clone(block, cursor, callee, describe, retained, tail_site):
     body, = callee.blocks
-    meaningful = [r for r in body.code if not describe(r).pseudo]
-    if body.successors or not meaningful or not describe(meaningful[-1]).returns or any(describe(r).tail for r in meaningful):
+    if body.successors:
         return None
-    copied = tuple(copy_inline_instruction(r, retained) for r in meaningful if tail_site or not describe(r).returns)
+    copied = []
+    for row in body.code:
+        info = describe(row)
+        if not info.pseudo and (tail_site or not info.returns):
+            copied.append(copy_inline_instruction(row, retained, lower_tail=info.tail and not tail_site))
     code = (*block.code[:cursor], *copied, *block.code[cursor + 1:])
     return ClonedBlocks((replace(block, code=code),), (block.label,), block.label, cursor + len(copied))
 
@@ -137,9 +147,10 @@ def inline_decoded_calls(
     describe: Callable[[Instruction], InlineInstruction], *, top_down: bool = False, cascade: bool = True,
     retained_named_tags: frozenset[int] = frozenset(),
     indirect_symbols: Callable[[Instruction], Sequence[int]] | None = None,
-    multiblock: bool = True,
+    multiblock: bool = True, ignore_trampolines: bool = True, allow_stack_at_tail: bool = True,
+    on_clone: Callable[[InlineSite, int, Instruction, ClonedBlocks], None] | None = None,
 ) -> InlineResult:
-    """Inline ordinary calls and tagged tail transfers to returning bodies using live profiles.
+    """Inline ordinary calls and tagged tail transfers using live profiles.
 
     The descriptor supplies encoded size and instruction predicates. Named
     annotation IDs refer to NeedOriginalAddress and InlineStack in this module.
@@ -167,13 +178,16 @@ def inline_decoded_calls(
                 if target is None or target.function not in current:
                     cursor += 1
                     continue
-                tail_site = annotation_value(row, TAIL_CALL_TAG) is not None
+                tail_site = is_tail_call(row)
                 callee = current[target.function]
                 summary = summaries[target.function]
+                sole_body = callee.blocks[0].code if len(callee.blocks) == 1 else ()
+                trampoline = len(sole_body) == 1 and sole_body[0].opcode in INDIRECT_BRANCH_OPCODES
                 if not inline_call_eligible(
                     call_or_tail=True, prime_operands=1, plain_symbol=True, callee=target.function,
                     entry_ordinal=target.entry_ordinal, caller=address, candidate=summary, tail_site=tail_site,
-                    block_count=block.count, allow_stack_at_tail=True, ignore_trampolines=False, trampoline=False,
+                    block_count=block.count, allow_stack_at_tail=allow_stack_at_tail,
+                    ignore_trampolines=ignore_trampolines, trampoline=trampoline,
                 ):
                     cursor += 1
                     continue
@@ -192,7 +206,10 @@ def inline_decoded_calls(
                     counts[updated.label] = updated.count
                 layout.extend(b.label for b in result.updates[1:])
                 charge, current[target.function] = _remaining_callee(callee, counts[result.resume])
-                clones.append(InlineSite(address, label, row.location, target.function, charge, summary[0] - 5))
+                site = InlineSite(address, label, row.location, target.function, charge, summary[0] - 5)
+                clones.append(site)
+                if on_clone is not None:
+                    on_clone(site, cursor, row, result)
                 if cascade:
                     for registered in result.registered:
                         heap.push(registered)
@@ -207,10 +224,12 @@ def inline_single_block_calls(
     describe: Callable[[Instruction], InlineInstruction], *, top_down: bool = False, cascade: bool = True,
     retained_named_tags: frozenset[int] = frozenset(),
     indirect_symbols: Callable[[Instruction], Sequence[int]] | None = None,
+    ignore_trampolines: bool = True, allow_stack_at_tail: bool = True,
 ) -> InlineResult:
-    """Inline only returning single-block bodies using the ordinary module inliner."""
+    """Inline single-block bodies using the ordinary module inliner."""
     return inline_decoded_calls(functions, symbols, describe, top_down=top_down, cascade=cascade,
-                                retained_named_tags=retained_named_tags, indirect_symbols=indirect_symbols, multiblock=False)
+                                retained_named_tags=retained_named_tags, indirect_symbols=indirect_symbols, multiblock=False,
+                                ignore_trampolines=ignore_trampolines, allow_stack_at_tail=allow_stack_at_tail)
 
 
 class DispatchedInlining(NamedTuple):
@@ -224,6 +243,7 @@ def dispatch_decoded_inlining(
     describe: Callable[[Instruction], InlineInstruction], settings: Mapping[str, int] = DEFAULT_SETTINGS, *,
     top_down: bool = False, cascade: bool = True, retained_named_tags: frozenset[int] = frozenset(),
     indirect_symbols: Callable[[Instruction], Sequence[int]] | None = None,
+    ignore_trampolines: bool = True, allow_stack_at_tail: bool = True,
     on_pass: Callable[[PassSite, Mapping[int, DecodedFunction]], None] | None = None,
     additional_workers: Mapping[str, Callable[[dict[int, DecodedFunction]], dict[int, DecodedFunction]]] | None = None,
     block_symbols: Mapping[int, Mapping[int, int]] | None = None,
@@ -245,7 +265,8 @@ def dispatch_decoded_inlining(
                        for a, f in current.items()}
         elif site.name == "AngelFireInliner":
             inlining = inline_decoded_calls(current, symbols, describe, top_down=top_down, cascade=cascade,
-                                            retained_named_tags=retained_named_tags, indirect_symbols=indirect_symbols)
+                                            retained_named_tags=retained_named_tags, indirect_symbols=indirect_symbols,
+                                            ignore_trampolines=ignore_trampolines, allow_stack_at_tail=allow_stack_at_tail)
             current = inlining.functions
         elif additional_workers is not None and site.name in additional_workers:
             current = additional_workers[site.name](current)

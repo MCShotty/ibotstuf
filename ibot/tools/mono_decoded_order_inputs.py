@@ -4,7 +4,7 @@ import struct
 
 from ibot.reference.decoded_function_order import decoded_call_graph_inputs
 from ibot.reference.decoded_module import DecodedBlock, DecodedFunction
-from ibot.reference.inline_module import DirectTarget, TAIL_CALL_TAG
+from ibot.reference.inline_module import DirectTarget, TAIL_CALL_TAG, TAIL_CALL_TAGS
 from ibot.reference.inline_traversal import InlineInstruction
 from ibot.reference.promotion import CallProfileEntry
 from ibot.reference.x86_shortening import Instruction, prime_operand_count
@@ -79,7 +79,7 @@ def capture_inputs(p, image):
                 form = (name, flags, plain, annotations.get(8))
                 index = len(code)
                 code.append(forms.setdefault(form, len(forms)))
-                if name == 'CALL64pcrel32' or (name in ('JMP_1', 'JMP_4') and TAIL_CALL_TAG in annotations):
+                if name == 'CALL64pcrel32' or (name in ('JMP_1', 'JMP_4') and any(t in annotations for t in TAIL_CALL_TAGS)):
                     destination = None
                     if len(primary) == 1 and primary[0][0] == 5:
                         kind, variant, _, symbol = p.get(primary[0][1], 'B3xIQQ')

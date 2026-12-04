@@ -5,6 +5,14 @@ from typing import NamedTuple
 from .control_flow import UNKNOWN_COUNT
 
 
+# MC instruction descriptor bit 11 in the original x86 backend.
+INDIRECT_BRANCH_OPCODES = frozenset((
+    'G_BRINDIRECT', 'G_BRJT', 'FARJMP16i', 'FARJMP16m', 'FARJMP32i', 'FARJMP32m', 'FARJMP64m',
+    'JMP16m', 'JMP16m_NT', 'JMP16r', 'JMP16r_NT', 'JMP32m', 'JMP32m_NT', 'JMP32r', 'JMP32r_NT',
+    'JMP64m', 'JMP64m_NT', 'JMP64m_REX', 'JMP64r', 'JMP64r_NT', 'JMP64r_REX',
+))
+
+
 class InlineInstruction(NamedTuple):
     size: int
     pseudo: bool = False

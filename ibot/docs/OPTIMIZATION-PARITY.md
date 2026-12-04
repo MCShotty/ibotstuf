@@ -16595,6 +16595,34 @@ one conditional whose two paths reached the same block.
 
 [Decoded pass implementation](../reference/decoded_module.py) · [Two-program comparison](../tools/audit_package_mono_early_cfg.py) · [Counts and graph hashes at each stage](../evidence/intel-1.0.10072.1125/package-mono-zlib-early-cfg.json)
 
+## Reconstruction 714 · Reproducing the default inliner on Windows zlib
+
+Starting from the 23 decoded functions at inliner entry, the reconstruction
+predicted **all 13 inlined calls in Intel's order**. It matched which caller,
+block and instruction were selected, where scanning resumed after each copy,
+and all 252 block registrations for further scanning. Seven callers changed,
+seven distinct callees were inlined and 239 blocks were created. The initial
+and final candidate tables matched, including six entries whose summary
+changed during the pass.
+
+Three calls had been missing because the reconstruction required a
+single-block callee to end in a return. The zlib export `adler32` ends in a
+jump to `adler32_z`. At two sites in `inflate` and one site in another
+caller, Intel copies the wrapper's register move, converts that jump into
+an ordinary call and resumes in the caller. The portable inliner now
+performs that operation. It also uses Intel's default rule for skipping a
+single-instruction indirect-jump trampoline.
+
+At both load addresses the output matched all 10,375 instructions across
+1,734 blocks, including their flags, prime operands, 1,595 symbolic operands
+and tail-call classifications. All 2,777 edges matched in order and in
+both profile words. The reconstruction also reproduced Intel's accounting
+of 3,607 executions from block counts, 3,643 from instruction profiles and
+6,920 bytes of estimated code growth. This comparison covers the complete
+default inliner pass on the measured zlib profile.
+
+[Inliner and call-site admission](../reference/inline_module.py) · [Independent prediction and original-pass comparison](../tools/audit_intel_zlib_inlining.py) · [Candidate counts and every selected site](../evidence/intel-1.0.10072.1125/zlib-inlining.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -16623,6 +16651,8 @@ one conditional whose two paths reached the same block.
    splitting remain the main sources of those instructions and fragments.
    Checkpoint 713 reproduces the two early cleanups on Mono and zlib
    from their shared input before no-op removal.
+   Checkpoint 714 reproduces zlib's complete inliner output. Compare the
+   larger Mono inliner run and reproduce hot/cold splitting on both images.
    Checkpoints 499–503 cover
    inlined waits, selected alignment and both output routes for an
    acyclic promoted caller. Checkpoints 504–505 trace a surviving
