@@ -22,6 +22,15 @@ def encode_fixed(row):
 
 
 class DirectCallImageTest(unittest.TestCase):
+    def test_unbound_table_slot_survives_function_layout(self):
+        table = RelativeTableBlocks(0x2000, ((10, 13), None, (10, 13)))
+        built = emit_guarded_split_call_image(
+            {10: function()}, (10,), {}, encode_fixed, fragments={10: {13: 0}},
+            block_symbols={10: {13: 101}}, block_alignments={}, source_rvas={}, relative_tables={88: table},
+        )
+        self.assertEqual(built.image.relocations, ((6, 1, 1, 0, 8, 8, 8), (6, 1, 1, 0, 16, 16, 8)))
+        self.assertEqual(built.image.code[8:], bytes.fromhex("f8ffffff 00000000 f8ffffff"))
+
     def test_table_slots_follow_split_blocks_and_a_relative_field_before_an_immediate(self):
         ret = function().blocks[0].code[0]
         memory = ((1, RIP), (2, 1), (1, 0), (5, 88), (1, 0))

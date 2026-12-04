@@ -8,6 +8,21 @@ from ibot.reference.translation_metadata import apply_runtime_relocations
 
 
 class JumpTableTests(unittest.TestCase):
+    def test_unbound_relative_slot_keeps_its_position_next_to_a_bound_zero_offset(self):
+        for image_relative in (False, True):
+            with self.subTest(image_relative=image_relative):
+                table = RelativeJumpTable(0x2000, (None, 0, None, 12, None), image_relative)
+                staged = stage_jump_tables(bytes(8), (table,))
+                self.assertEqual(staged.table_offsets, ((0x2000, 8),))
+                self.assertEqual(staged.data, bytes(28))
+                kind, anchor = (5, 0) if image_relative else (6, 8)
+                self.assertEqual(staged.relocations, ((kind, 1, 1, 0, 12, 12, anchor),
+                                                      (kind, 1, 1, 12, 20, 20, anchor)))
+                output = bytearray(staged.data)
+                self.assertTrue(apply_runtime_relocations(output, staged.relocations, (), 0, 0x100))
+                expected = (0, 0x100, 0, 0x10c, 0) if image_relative else (0, -8, 0, 4, 0)
+                self.assertEqual(output[8:], b"".join(i.to_bytes(4, "little", signed=True) for i in expected))
+
     def test_promotion_slots_follow_relative_table_and_remain_zero_in_appended_bytes(self):
         table = stage_jump_tables(b"\xc3", (RelativeJumpTable(0x2000, (3,)),))
         staged = append_promotion_target_slots(table, (4, 2))

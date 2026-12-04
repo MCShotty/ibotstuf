@@ -9,7 +9,7 @@ from .x86_relaxation import x86_nop_padding
 @dataclass(frozen=True, slots=True)
 class RelativeJumpTable:
     source_address: int
-    target_offsets: tuple[int, ...]
+    target_offsets: tuple[int | None, ...]
     image_relative: bool = False
 
 
@@ -63,7 +63,8 @@ def stage_jump_tables(code: bytes, tables: Iterable[RelativeJumpTable | Absolute
     Targets are offsets from the translated base. The writer copies zero
     placeholders for each slot and queues table fixups after code fixups.
     Absolute slots are eight bytes. Relative slots are four bytes and
-    take either the table or the original image as their anchor.
+    take either the table or the original image as their anchor. A relative
+    slot with an unbound destination keeps its four zero bytes.
     Code fixups can name a table by its source address or a code label by
     its placed offset. A symbolic code field is copied as a zero placeholder.
     Already constructed instruction relocation rows retain their supplied bytes.
@@ -84,9 +85,15 @@ def stage_jump_tables(code: bytes, tables: Iterable[RelativeJumpTable | Absolute
             width = 4
         for target in table.target_offsets:
             slot = len(data)
-            if not 0 <= target <= 0xFFFFFFFF or slot > 0xFFFFFFFF:
+            if slot > 0xFFFFFFFF:
                 raise ValueError("jump table layout offset exceeds the PE RVA range")
-            table_rows.append((kind, 1, 1, target, slot, slot, anchor))
+            if target is None:
+                if isinstance(table, AbsoluteJumpTable):
+                    raise ValueError("An absolute jump table requires a bound destination")
+            else:
+                if not 0 <= target <= 0xFFFFFFFF:
+                    raise ValueError("jump table layout offset exceeds the PE RVA range")
+                table_rows.append((kind, 1, 1, target, slot, slot, anchor))
             data.extend(bytes(width))
 
     code_rows = []

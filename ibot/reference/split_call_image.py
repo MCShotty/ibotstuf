@@ -28,7 +28,7 @@ class GuardedSplitCallImage(NamedTuple):
 
 class RelativeTableBlocks(NamedTuple):
     source_address: int
-    targets: tuple[tuple[int, int], ...]  # (function, block label) for each original slot
+    targets: tuple[tuple[int, int] | None, ...]  # Bound (function, block label) or an unbound slot.
 
 
 def emit_split_call_image(
@@ -138,9 +138,10 @@ def emit_guarded_split_call_image(
     if relative_tables:
         tables = {}
         for table in relative_tables.values():
-            if any(key not in positions for key in table.targets):
+            if any(key is not None and key not in positions for key in table.targets):
                 raise ValueError("A jump table target is absent from the emitted layout")
-            placed = RelativeJumpTable(table.source_address, tuple(positions[key] for key in table.targets))
+            offsets = tuple(positions[key] if key is not None else None for key in table.targets)
+            placed = RelativeJumpTable(table.source_address, offsets)
             if tables.setdefault(table.source_address, placed) != placed:
                 raise ValueError("Conflicting definitions for the same relative jump table")
         references = sorted((*relocations, *table_references),

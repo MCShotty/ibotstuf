@@ -16317,13 +16317,53 @@ module and profile.
 
 [Whole-module pass replay](../tools/audit_package_mono_optimization_passes.py) · [Per-pass function RVAs, block and opcode fingerprints, layout fields and final function order](../evidence/intel-1.0.10072.1125/package-mono-optimization-passes.json)
 
+## Reconstruction 705 · The complete Mono output image and its relocations
+
+Intel's original writer emitted **1,504,272 bytes** for the 601 functions
+selected by its shipped Mono profile. Two independent runs at module bases
+`0x140000000` and `0x7f0000000000` produced identical bytes before
+relocation. The 601 function records followed checkpoint 704's HFSort rank
+order. Their nonempty regions cover the entire buffer exactly once.
+
+| Region in Intel's output buffer | Nonempty regions | Bytes |
+| --- | ---: | ---: |
+| Hot code | 601 | 322,132 |
+| Cold code | 496 | 1,146,668 |
+| Switch tables and two source pointers | 1 | 11,392 |
+| Hot unwind data | 533 | 16,368 |
+| Cold unwind data | 482 | 7,712 |
+
+The original writer produced the same 46,122 layout relocations and 11,995
+external relocations at both addresses. At each address, Intel's linker
+and the portable relocation implementation agreed on every output byte.
+Changing the module base altered 60 bytes. Adjusting precisely 20 absolute
+pointers to 13 source RVAs accounted for every difference. The replay
+placed the output buffer at the same module-relative offset, `0xa50000`,
+in both runs.
+
+The portable table writer also reconstructed all 115 relative switch
+tables from their source RVAs and final case-label positions read from the
+original compiler. They occupy 11,376 bytes, including 196 alignment bytes.
+Of 2,795 slots, 2,767 carry relocations to 1,506 distinct destinations.
+The remaining 28 slots across 13 tables keep their four zero bytes.
+The reconstruction now preserves those slots while still relocating a
+bound target at output offset zero. All table positions, relocation rows,
+linked table bytes and 115 references from code matched the original.
+Intel's writer supplied the hot and cold machine code for this comparison.
+Independent generation of that complete code is still open.
+
+[Whole-image comparison](../tools/audit_package_mono_image_writer.py) · [Independent switch-table comparison](../tools/mono_writer_tables.py) · [Function records, section sizes and image hashes](../evidence/intel-1.0.10072.1125/package-mono-image-writer.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
    application callbacks are established. Checkpoints 703–704 carry all
    601 selected Mono functions through the initialized compiler and all 13
-   default passes at two load addresses. Compare the complete output image,
-   function records and relocation results at both addresses. Checkpoints 499–503 cover
+   default passes at two load addresses. Checkpoint 705 verifies the complete
+   original output, all 601 function records, portable relocation and switch
+   emission at both addresses. Reproduce the pass decisions and machine code
+   independently on the profiled module, then repeat on a different PE.
+   Checkpoints 499–503 cover
    inlined waits, selected alignment and both output routes for an
    acyclic promoted caller. Checkpoints 504–505 trace a surviving
    indirect fallback inside a hot loop through admission, scalar
@@ -16416,8 +16456,8 @@ module and profile.
    descriptions on the shipped profile and with their outgoing samples removed.
    Checkpoint 701 covers the whole section, follows all 1,386 admitted
    windows through decoding, and identifies the 601 functions and 115
-   tables surviving boundary selection. Follow that function set through
-   the default passes and writer.
+   tables surviving boundary selection. Checkpoints 704–705 follow that
+   function set through the default passes and writer.
    Checkpoint 690 joins ordinary calls and bound relative switches in the same
    default promotion budget and verifies both kinds of transfer in the emitted caller.
    Checkpoint 691 follows partially resolved call targets through the default
