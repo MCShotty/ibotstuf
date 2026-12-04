@@ -17365,6 +17365,41 @@ need whole-image comparisons.
 
 [Loop analysis and rewrite](../reference/decoded_scalar_dependency.py) · [Source fixtures and Intel comparison](../tools/audit_intel_scalar_pe_dependency.py) · [CPU execution comparison](../tools/scalar_loop_execution.py) · [Pass, image and hardware results](../evidence/intel-1.0.10072.1125/scalar-pe-dependency.json)
 
+## Reconstruction 736 · How a profile tie changes Intel’s scalar rewrite across four blocks
+
+Two paths connect a scalar conversion to the multiply that feeds the next
+iteration. One preserves the conversion's value. The other overwrites it
+with an independent value. Intel's choice of the incoming definition at
+the join determines whether it finds a cycle worth breaking.
+
+Each measured profile has 200 calls, 51 iterations per call and 10,000 loop
+backedges. Changing the argument to a single call moves 51 visits from one
+arm to the other. Both source layouts compute the same result. They exchange
+the order of the preserving and overwriting arms in Intel's predecessor list.
+
+| Visits preserving / overwriting | Preserving arm last | Overwriting arm last |
+| --- | --- | --- |
+| 5,049 / 5,151 | Keep original | Keep original |
+| 5,100 / 5,100 | Rewrite | Keep original |
+| 5,151 / 5,049 | Rewrite | Rewrite |
+
+On all 68 observed evaluations the Intel binary supplied both predecessor blocks and
+their counts in order. It selected the higher count and selected the second
+predecessor on a tie. When the preserving arm won, Intel found the dependency
+from the multiply back to the conversion in a different block. Changing the
+merge input removed that cycle. The reconstruction predicted the same
+registers, ordered instruction paths, edit and lane restoration. When the
+overwriting arm won, both compilers left the instructions alone.
+
+All 13 default passes and every linked byte matched for both source layouts,
+all three profiles and both load addresses. Each unchanged image was 168 bytes
+and each rewritten image was 184 bytes. Across 4,608 paired CPU calls the
+original and reconstructed entries matched on both paths, including the
+register incremented on each preserving-arm visit and the complete vector state.
+The six combinations also produced the same hardware state digest.
+
+[Register analysis across blocks](../reference/decoded_scalar_dependency.py) · [Original join and full compiler comparison](../tools/audit_intel_scalar_diamond_dependency.py) · [Measured profiles, images and CPU results](../evidence/intel-1.0.10072.1125/scalar-diamond-dependency.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -17429,8 +17464,10 @@ need whole-image comparisons.
    switch promotion through the original and independently compiled images.
    Checkpoint 735 follows active single- and double-precision scalar
    false-dependency rewrites from the PE and measured profile through
-   complete image emission and hardware execution. Compare loops that
-   carry the dependency across blocks, calls or stack accesses.
+   complete image emission and hardware execution. Checkpoint 736 follows
+   a dependency across a four-block loop and verifies the effect of
+   exchanging the two paths into a join under identical profile counts.
+   Compare loops that carry dependencies across calls or stack accesses.
    Checkpoints 499–503 cover
    inlined waits, selected alignment and both output routes for an
    acyclic promoted caller. Checkpoints 504–505 trace a surviving

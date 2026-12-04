@@ -17,6 +17,9 @@ scalar_driver:
 scalar_kernel:
     .seh_endprologue
     movl %edx, %eax
+#if DIAMOND
+    movl %ecx, %r9d
+#endif
 #if DOUBLE_PRECISION
     vmovups (%r8), %xmm4
     vmovups 16(%r8), %xmm3
@@ -31,6 +34,23 @@ scalar_kernel:
     vcvtsi2ssl %eax, %xmm3, %xmm1
 #else
     vcvtsi2ssl %eax, %xmm2, %xmm1
+#endif
+#if DIAMOND
+    testl $1, %eax
+#if OVERWRITE_LAST
+    je .Loverwrite
+    addl $1, %r9d
+    jmp .Ljoin
+.Loverwrite:
+    vmovaps %xmm3, %xmm1
+#else
+    jne .Lkeep
+    vmovaps %xmm3, %xmm1
+    jmp .Ljoin
+.Lkeep:
+    addl $1, %r9d
+#endif
+.Ljoin:
 #endif
     vmulss %xmm1, %xmm1, %xmm2
 #endif

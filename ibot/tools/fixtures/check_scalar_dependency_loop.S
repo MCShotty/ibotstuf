@@ -21,6 +21,9 @@
     .endr
     movq %rax, 512(%rsi)
     movq %rcx, 520(%rsi)
+#if OBSERVE_R9
+    movq %r9, 548(%rsi)
+#endif
     pushfq
     popq %r10
     andl $0x8d5, %r10d

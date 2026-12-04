@@ -37,9 +37,10 @@ FIXTURE = Path(__file__).with_name('fixtures') / 'scalar_dependency_loop.S'
 NAME = 'scalar-loop.dll'
 
 
-def compile_fixture(directory, cc, double, invariant):
+def compile_fixture(directory, cc, double, invariant, *, last_arm=None):
     path = directory / NAME
     subprocess.run([cc, '-shared', '-nostdlib', f'-DDOUBLE_PRECISION={int(double)}', f'-DINVARIANT_MERGE={int(invariant)}',
+                    f'-DDIAMOND={int(last_arm is not None)}', f'-DOVERWRITE_LAST={int(last_arm == "overwrite")}',
                     '-Wl,--entry,scalar_driver,--image-base,0x240000000,--no-insert-timestamp,--strip-all,--export-all-symbols',
                     '-o', path, FIXTURE], check=True)
     raw = path.read_bytes()
@@ -50,7 +51,7 @@ def compile_fixture(directory, cc, double, invariant):
     return module, raw, text, exports
 
 
-def measure_profile(module, raw, section, exports, backedges):
+def trace_calls(module, raw, section, exports, inputs):
     base = module.OPTIONAL_HEADER.ImageBase
     trace = BranchTrace(base)
     guest = Uc(UC_ARCH_X86, UC_MODE_64)
@@ -58,16 +59,15 @@ def measure_profile(module, raw, section, exports, backedges):
     guest.mem_write(base, module.get_memory_mapped_image())
     temporary = 0x33330000
     guest.mem_map(temporary, 0x10000)
-    sp, inputs = temporary + 0x8008, temporary + 0x2000
+    sp, vectors = temporary + 0x8008, temporary + 0x2000
     guest.mem_write(sp, struct.pack('<Q', temporary))
-    guest.mem_write(inputs, bytes(range(32)))
+    guest.mem_write(vectors, bytes(range(32)))
     first = base + section.VirtualAddress
     guest.hook_add(UC_HOOK_CODE, lambda vm, pc, size, _: trace.observe(vm, pc, size),
                    begin=first, end=first+section.Misc_VirtualSize-1)
-    for i in range(200):
-        count = 50 if i == 0 and backedges == 9_999 else 51
-        for reg, value in ((x.UC_X86_REG_RSP, sp), (x.UC_X86_REG_ECX, count), (x.UC_X86_REG_EDX, i+1),
-                           (x.UC_X86_REG_R8, inputs)):
+    for count, integer in inputs:
+        for reg, value in ((x.UC_X86_REG_RSP, sp), (x.UC_X86_REG_ECX, count), (x.UC_X86_REG_EDX, integer),
+                           (x.UC_X86_REG_R8, vectors)):
             guest.reg_write(reg, value)
         guest.emu_start(base+exports['driver'], temporary, count=1000)
         assert (guest.reg_read(x.UC_X86_REG_RIP), guest.reg_read(x.UC_X86_REG_RSP),
@@ -75,9 +75,15 @@ def measure_profile(module, raw, section, exports, backedges):
         trace.leave()
     branches = [(a, b, n, 0) for (a, b), n in sorted(trace.branches.items())]
     intervals = [(a, b, n) for (a, b), n in sorted(trace.intervals.items())]
-    assert sorted(n for _, _, n, _ in branches) == [200, 200, backedges]
     wire = write_file_hash_profile(NAME, hashlib.sha512(raw).digest(), branches, intervals)
     return wire, dict(branches=branches, intervals=intervals, instructions=trace.visits, sha256=z.sha(wire))
+
+
+def measure_profile(module, raw, section, exports, backedges):
+    inputs = ((50 if i == 0 and backedges == 9_999 else 51, i+1) for i in range(200))
+    wire, trace = trace_calls(module, raw, section, exports, inputs)
+    assert sorted(n for _, _, n, _ in trace['branches']) == [200, 200, backedges]
+    return wire, trace
 
 
 def observe_scores(machine):
@@ -111,7 +117,8 @@ def observe_scores(machine):
     return evaluations, edits
 
 
-def compare(image, module, raw, section, exports, wire, decoded, loaded, tool, directory, *, backedges, double, invariant):
+def compile_profile(image, module, raw, section, exports, wire, decoded, loaded, tool, directory, *, double, invariant,
+                    diamond=False, inspect=None):
     source = build(module, section, decoded, wire, tool, loaded)
     predicted = predict(source, tool)
     blocks, forms, order, _, decisions = predicted
@@ -121,13 +128,22 @@ def compare(image, module, raw, section, exports, wire, decoded, loaded, tool, d
     source_offsets = {name: rva-section.VirtualAddress for name, rva in exports.items()}
     linked_offsets = {name: ranges[rva][0][0] for name, rva in exports.items()}
     hardware = check_hardware(directory, module.get_data(section.VirtualAddress, section.Misc_VirtualSize),
-                              source_offsets, built[-1], linked_offsets, double=double, invariant=invariant)
+                              source_offsets, built[-1], linked_offsets, double=double, invariant=invariant, diamond=diamond)
     machine, discovery, _ = z.initialize_compiler(image, module, raw, section, wire, decoded, loaded, filename=NAME)
     assert source.evidence['selected'] == discovery['filters']['frequency_retained']
     compare_entry(source, InlineGraph(machine, image), module, loaded)
     evaluated, edits = observe_scores(machine)
+    extra = inspect(machine) if inspect else {}
     compiler = verify_native_prediction(machine, image, module, section, predicted, built, ranges)
-    loops = decisions['false_dependency']
+    return dict(compiler=compiler, native_evaluations=evaluated, native_edits=dict(edits),
+                entry_offsets=linked_offsets, hardware=hardware, **extra)
+
+
+def compare(image, module, raw, section, exports, wire, decoded, loaded, tool, directory, *, backedges, double, invariant):
+    result = compile_profile(image, module, raw, section, exports, wire, decoded, loaded, tool, directory,
+                             double=double, invariant=invariant)
+    evaluated, edits = result['native_evaluations'], result['native_edits']
+    loops = result['compiler']['decisions']['false_dependency']
     assert loops['natural_loops'] == 2
     if backedges < 10_000:
         assert loops['admitted_loops'] == [] and not evaluated and not edits
@@ -145,8 +161,7 @@ def compare(image, module, raw, section, exports, wire, decoded, loaded, tool, d
         else:
             assert paths == [[1, 0], []] and scalar['trials'][0]['installed']
             assert scalar['trials'][0]['restore_before'] == 1 and edits == {'lane_restore': 1, 'merge_operand': 1}
-    return dict(compiler=compiler, native_evaluations=evaluated, native_edits=dict(edits),
-                entry_offsets=linked_offsets, hardware=hardware)
+    return result
 
 
 def audit(dll, cc):

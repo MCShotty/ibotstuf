@@ -117,12 +117,15 @@ def apply_dependency_loops(functions, describe, direct, tool):
             if callees:
                 region['callees'] = callees
             if any(scalar_merge_source(row.opcode) for row in rows):
-                if callees or len(loop.blocks) != 1:
-                    raise NotImplementedError('Active scalar dependency across blocks or calls')
+                if callees:
+                    raise NotImplementedError('Active scalar dependency across calls')
                 if registers is None:
                     registers = scalar_dependency_registers(tool)
-                label, = loop.blocks
-                blocks[label], region['scalar'] = analyze_register_loop(blocks[label], registers)
+                if len(loop.blocks) > 1:
+                    ordinal = {block.label: i for i, block in enumerate(fn.blocks)}
+                    region['block_ordinals'] = [ordinal[label] for label in loop.blocks]
+                updated, region['scalar'] = analyze_register_loop(tuple(blocks[label] for label in loop.blocks), registers)
+                blocks.update((block.label, block) for block in updated)
             examined.append(region)
         if any(blocks[b.label] is not b for b in fn.blocks):
             result[rva] = replace(fn, blocks=tuple(blocks[b.label] for b in fn.blocks))
