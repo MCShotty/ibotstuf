@@ -16084,6 +16084,54 @@ all seven cases from the 28 bytes at `0xcef48`. The profile sampled three.
 
 [Portable section lookup](../reference/compiler_sections.py) · [Original section construction and table registration](../tools/audit_package_mono_table_sections.py) · [Lookup results and registration decisions for all four switches](../evidence/intel-1.0.10072.1125/package-mono-table-sections.json)
 
+## Reconstruction 700 · Intel discovers the Mono tables from the original instructions
+
+Intel’s function decoder produced the address, kind and complete destination
+vector for all four switches. The section builder consumed the surviving
+function objects and created all four table sections. This closes the
+question from checkpoint 699 for the four tested function windows. Each
+run mapped the complete Windows DLL, read its complete PE exception
+directory and attached Intel’s shipped profile to the original code
+section. The decoder started with one function window at a time. The
+experiment supplied neither table descriptions nor case destinations.
+
+The ordinary discovery route is selected under the two original storage
+defaults, `EnableAllPersistentStorage=1` and `EnableFDPersistentStorage=0`.
+With exception discovery enabled, Intel found the enclosing function in
+the PE directory, scanned its instructions and built a graph. For these
+switches the native reader sign-extends each 32-bit table word, adds the
+image base and looks up the resulting in-function address in its index
+of instruction starts. It counted every physical slot, including repeats,
+as a match. Its minimum is two in this path. One additional word ended
+the scan in each function. That word was `0x02010000` in the adjacent
+selector of each compressed switch and `0xcccccccc` in the padding of
+the 30-slot switch.
+
+| Switch RVA | Slots read into the graph | Profiled executions at the jump | Hottest block with shipped profile | Hottest block with the four switches’ rows removed | Internal table size |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `0xcf306` | 6 | 16,939 | 16,939 | 10,354 | 152 bytes |
+| `0xcf606` | 5 | 13,931 | 13,931 | 12,036 | 148 bytes |
+| `0xceea6` | 7 | 8,613 | 8,613 | 7,444 | 156 bytes |
+| `0xba0d3` | 30 | 1,876 | 2,943 | 1,962 | 248 bytes |
+
+Removing all 17 outgoing profile rows at the switches removed 41,359 sampled
+executions. The control preserved the other 17,118 branch rows and all
+15,910 intervals. All four functions still cleared the default frequency
+threshold of 20. Each switch then had zero counts on every outgoing edge
+and retained its original slots in physical order. With the shipped
+profile, the two adjacent slots leading to `0xba301` had counts 1,067
+and zero. The discovery output preserved both edges.
+
+Intel supplied kind 0 to the section builder in every case. This selects
+the four-byte width and 32 extra slots observed in checkpoint 699. Each
+of the eight function and profile combinations reproduced at both load
+addresses. Windows module and allocation
+services were modeled. Module-wide candidate interactions, later default
+passes on these function objects and their final translated layout remain
+to be compared with the original output.
+
+[Original decoder, frequency filter and section builder](../tools/audit_package_mono_switch_discovery.py) · [Per-slot destinations, rejected words, profile counts and constructor outputs](../evidence/intel-1.0.10072.1125/package-mono-switch-discovery.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -16175,8 +16223,11 @@ all seven cases from the 28 bytes at `0xcef48`. The profile sampled three.
    verifies every recorded direct transfer and follows four actual switches
    into the original table-registration decision. Checkpoint 699 follows
    both section constructors and registers all four switches from an empty
-   registry when supplied their table descriptions. Trace production of
-   those descriptions on the same input.
+   registry when supplied their table descriptions. Checkpoint 700 follows
+   the original decoder from the four Mono function windows to those table
+   descriptions on the shipped profile and with their outgoing samples removed.
+   Check the whole-section discovery state and follow the surviving functions
+   through the default passes and writer.
    Checkpoint 690 joins ordinary calls and bound relative switches in the same
    default promotion budget and verifies both kinds of transfer in the emitted caller.
    Checkpoint 691 follows partially resolved call targets through the default
