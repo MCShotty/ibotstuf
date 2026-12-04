@@ -1,0 +1,2299 @@
+{
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "load_addresses": [
+    5368709120,
+    139637976727552
+  ],
+  "exports": {
+    "argument_bits": 4368,
+    "bounce": 4320,
+    "driver": 4096,
+    "leaf": 4336,
+    "outer": 4192,
+    "plain": 4224,
+    "stack": 4272,
+    "stack_bits": 4352,
+    "tail": 4304
+  },
+  "text_sha256": "42833bb9ee33e7705b5c5246606b1709bedb5579853b48b1fb1589034dab8ef4",
+  "source_profile": {
+    "measured": {
+      "checked_returns": 128,
+      "returns_sha256": "b6b18c4c4fb49b2da0cf2bccb82e9c0db1a7f2f721b7218864eb21948d626cce",
+      "instructions": {
+        "source": 3360
+      }
+    },
+    "branches": [
+      [
+        4105,
+        4141,
+        32,
+        0
+      ],
+      [
+        4110,
+        4151,
+        32,
+        0
+      ],
+      [
+        4115,
+        4168,
+        32,
+        0
+      ],
+      [
+        4124,
+        4320,
+        32,
+        0
+      ],
+      [
+        4131,
+        4352,
+        32,
+        0
+      ],
+      [
+        4139,
+        4176,
+        32,
+        0
+      ],
+      [
+        4141,
+        4192,
+        32,
+        0
+      ],
+      [
+        4149,
+        4176,
+        32,
+        0
+      ],
+      [
+        4151,
+        4272,
+        32,
+        0
+      ],
+      [
+        4158,
+        4368,
+        32,
+        0
+      ],
+      [
+        4166,
+        4176,
+        32,
+        0
+      ],
+      [
+        4168,
+        4304,
+        32,
+        0
+      ],
+      [
+        4202,
+        4224,
+        32,
+        0
+      ],
+      [
+        4220,
+        4146,
+        32,
+        0
+      ],
+      [
+        4241,
+        4336,
+        32,
+        0
+      ],
+      [
+        4257,
+        4207,
+        32,
+        0
+      ],
+      [
+        4283,
+        4336,
+        64,
+        0
+      ],
+      [
+        4293,
+        4156,
+        32,
+        0
+      ],
+      [
+        4293,
+        4173,
+        32,
+        0
+      ],
+      [
+        4304,
+        4272,
+        32,
+        0
+      ],
+      [
+        4320,
+        4336,
+        32,
+        0
+      ],
+      [
+        4340,
+        4129,
+        32,
+        0
+      ],
+      [
+        4340,
+        4244,
+        32,
+        0
+      ],
+      [
+        4340,
+        4286,
+        64,
+        0
+      ],
+      [
+        4359,
+        4136,
+        32,
+        0
+      ],
+      [
+        4375,
+        4163,
+        32,
+        0
+      ]
+    ],
+    "ranges": [
+      [
+        4096,
+        4105,
+        32
+      ],
+      [
+        4096,
+        4110,
+        32
+      ],
+      [
+        4096,
+        4115,
+        32
+      ],
+      [
+        4096,
+        4124,
+        32
+      ],
+      [
+        4129,
+        4131,
+        32
+      ],
+      [
+        4136,
+        4139,
+        32
+      ],
+      [
+        4141,
+        4141,
+        32
+      ],
+      [
+        4146,
+        4149,
+        32
+      ],
+      [
+        4151,
+        4151,
+        32
+      ],
+      [
+        4156,
+        4158,
+        32
+      ],
+      [
+        4163,
+        4166,
+        32
+      ],
+      [
+        4168,
+        4168,
+        32
+      ],
+      [
+        4173,
+        4180,
+        32
+      ],
+      [
+        4176,
+        4180,
+        96
+      ],
+      [
+        4192,
+        4202,
+        32
+      ],
+      [
+        4207,
+        4220,
+        32
+      ],
+      [
+        4224,
+        4241,
+        32
+      ],
+      [
+        4244,
+        4257,
+        32
+      ],
+      [
+        4272,
+        4283,
+        64
+      ],
+      [
+        4286,
+        4293,
+        64
+      ],
+      [
+        4304,
+        4304,
+        32
+      ],
+      [
+        4320,
+        4320,
+        32
+      ],
+      [
+        4336,
+        4340,
+        128
+      ],
+      [
+        4352,
+        4359,
+        32
+      ],
+      [
+        4368,
+        4375,
+        32
+      ]
+    ]
+  },
+  "stack_opcode_widths": {
+    "POP": {
+      "worker_rva": 3793472,
+      "first_opcode": 3254,
+      "widths": {
+        "POP16r": 2,
+        "POP16rmm": 2,
+        "POP16rmr": 2,
+        "POP2": 0,
+        "POP2P": 0,
+        "POP32r": 4,
+        "POP32rmm": 4,
+        "POP32rmr": 4,
+        "POP64r": 8,
+        "POP64rmm": 8,
+        "POP64rmr": 8,
+        "POPA16": 2,
+        "POPA32": 4,
+        "POPCNT16rm": 0,
+        "POPCNT16rm_EVEX": 0,
+        "POPCNT16rm_NF": 0,
+        "POPCNT16rr": 0,
+        "POPCNT16rr_EVEX": 0,
+        "POPCNT16rr_NF": 0,
+        "POPCNT32rm": 0,
+        "POPCNT32rm_EVEX": 0,
+        "POPCNT32rm_NF": 0,
+        "POPCNT32rr": 0,
+        "POPCNT32rr_EVEX": 0,
+        "POPCNT32rr_NF": 0,
+        "POPCNT64rm": 0,
+        "POPCNT64rm_EVEX": 0,
+        "POPCNT64rm_NF": 0,
+        "POPCNT64rr": 0,
+        "POPCNT64rr_EVEX": 0,
+        "POPCNT64rr_NF": 0,
+        "POPDS16": 2,
+        "POPDS32": 4,
+        "POPES16": 2,
+        "POPES32": 4,
+        "POPF16": 2,
+        "POPF32": 4,
+        "POPF64": 8,
+        "POPFS16": 2,
+        "POPFS32": 4,
+        "POPFS64": 8,
+        "POPGS16": 2,
+        "POPGS32": 4,
+        "POPGS64": 8,
+        "POPP64r": 0,
+        "POPSS16": 2,
+        "POPSS32": 4
+      }
+    },
+    "PUSH": {
+      "worker_rva": 3793632,
+      "first_opcode": 3411,
+      "widths": {
+        "PUSH16i": 2,
+        "PUSH16i8": 2,
+        "PUSH16r": 2,
+        "PUSH16rmm": 2,
+        "PUSH16rmr": 2,
+        "PUSH2": 0,
+        "PUSH2P": 0,
+        "PUSH32i": 4,
+        "PUSH32i8": 4,
+        "PUSH32r": 4,
+        "PUSH32rmm": 4,
+        "PUSH32rmr": 4,
+        "PUSH64i32": 8,
+        "PUSH64i8": 8,
+        "PUSH64r": 8,
+        "PUSH64rmm": 8,
+        "PUSH64rmr": 8,
+        "PUSHA16": 2,
+        "PUSHA32": 4,
+        "PUSHCS16": 2,
+        "PUSHCS32": 4,
+        "PUSHDS16": 2,
+        "PUSHDS32": 4,
+        "PUSHES16": 2,
+        "PUSHES32": 4,
+        "PUSHF16": 2,
+        "PUSHF32": 4,
+        "PUSHF64": 8,
+        "PUSHFS16": 2,
+        "PUSHFS32": 4,
+        "PUSHFS64": 8,
+        "PUSHGS16": 2,
+        "PUSHGS32": 4,
+        "PUSHGS64": 8,
+        "PUSHP64r": 0,
+        "PUSHSS16": 2,
+        "PUSHSS32": 4
+      }
+    }
+  },
+  "source_entry_visits": {
+    "argument_bits": 32,
+    "bounce": 32,
+    "driver": 128,
+    "leaf": 128,
+    "outer": 32,
+    "plain": 32,
+    "stack": 64,
+    "stack_bits": 32,
+    "tail": 32
+  },
+  "execution_inputs": [
+    0,
+    1,
+    2,
+    3,
+    2147483644,
+    2147483645,
+    2147483646,
+    2147483647,
+    4294967292,
+    4294967293,
+    4294967294,
+    4294967295
+  ],
+  "windows": {
+    "0": {
+      "executable_sha256": "24f43f6d57711abad3a6e7ea50fd5624b1396301892f851211c96e57d82a9314",
+      "profile_sha256": "2a096fbed1feefd237d33e10b006ec9303399faf70a6c0ea6cbe84a75ed51470",
+      "declared_window_bytes": {
+        "tail": 2,
+        "bounce": 3,
+        "leaf": 5
+      },
+      "cases": {
+        "stock": {
+          "settings": {
+            "top_down": false,
+            "cascade": true,
+            "inline_non_leaf": false,
+            "ignore_trampolines": true,
+            "allow_stack_at_tail": true
+          },
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "initial_candidates": {
+            "driver": {
+              "bytes": 85,
+              "tail_only": true
+            },
+            "outer": {
+              "bytes": 28,
+              "tail_only": true
+            },
+            "plain": {
+              "bytes": 33,
+              "tail_only": true
+            },
+            "stack": {
+              "bytes": 21,
+              "tail_only": true
+            },
+            "stack_bits": {
+              "bytes": 7,
+              "tail_only": true
+            },
+            "argument_bits": {
+              "bytes": 7,
+              "tail_only": false
+            }
+          },
+          "final_candidates": {
+            "driver": {
+              "bytes": 87,
+              "tail_only": true
+            },
+            "outer": {
+              "bytes": 28,
+              "tail_only": true
+            },
+            "plain": {
+              "bytes": 33,
+              "tail_only": true
+            },
+            "stack": {
+              "bytes": 21,
+              "tail_only": true
+            },
+            "stack_bits": {
+              "bytes": 7,
+              "tail_only": true
+            },
+            "argument_bits": {
+              "bytes": 7,
+              "tail_only": false
+            }
+          },
+          "visit_order": [
+            "driver",
+            "stack_bits",
+            "outer",
+            "stack",
+            "argument_bits",
+            "plain"
+          ],
+          "clones": [
+            [
+              "driver",
+              "argument_bits"
+            ]
+          ],
+          "blocks_returned_by_clones": 1,
+          "candidate_input": 9,
+          "decode_outcomes": {
+            "0": 3,
+            "1": 6
+          },
+          "retained": [
+            4096,
+            4192,
+            4224,
+            4272,
+            4352,
+            4368
+          ],
+          "driver_placement": {
+            "initial": 128,
+            "final": 128,
+            "size": 11,
+            "budget": 11
+          },
+          "function_order": [
+            4352,
+            4272,
+            4192,
+            4224,
+            4096,
+            4368
+          ],
+          "linked_bytes": 376,
+          "linked_sha256": "9e43aa6b2a52d594e0bb769e1fc53a14d1a92656e587f6155d08cfc7f31bbf29",
+          "entry_visits": {
+            "argument_bits": {
+              "source": 0,
+              "linked": 0
+            },
+            "driver": {
+              "source": 0,
+              "linked": 12
+            },
+            "outer": {
+              "source": 0,
+              "linked": 3
+            },
+            "plain": {
+              "source": 0,
+              "linked": 3
+            },
+            "stack": {
+              "source": 3,
+              "linked": 3
+            },
+            "stack_bits": {
+              "source": 0,
+              "linked": 3
+            }
+          },
+          "execution": {
+            "checked_returns": 12,
+            "returns_sha256": "da359b65976ce8d50332ee599cb0eac432aa8e2697bde3be8f5def3466f3ae60",
+            "instructions": {
+              "linked": 261,
+              "source": 48
+            }
+          }
+        }
+      }
+    },
+    "7": {
+      "executable_sha256": "3384d2a7ad9345bd8744e0004df22c623d721da8e1ac08d8acd01d59cc3fd35e",
+      "profile_sha256": "f33297fe17ff99d97e562a1cda47e9b8687d7d666a92a0fd80208d346f5fc6f0",
+      "declared_window_bytes": {
+        "tail": 7,
+        "bounce": 7,
+        "leaf": 7
+      },
+      "cases": {
+        "stock": {
+          "settings": {
+            "top_down": false,
+            "cascade": true,
+            "inline_non_leaf": false,
+            "ignore_trampolines": true,
+            "allow_stack_at_tail": true
+          },
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "initial_candidates": {
+            "driver": {
+              "bytes": 85,
+              "tail_only": true
+            },
+            "outer": {
+              "bytes": 28,
+              "tail_only": true
+            },
+            "plain": {
+              "bytes": 33,
+              "tail_only": true
+            },
+            "stack": {
+              "bytes": 21,
+              "tail_only": true
+            },
+            "stack_bits": {
+              "bytes": 7,
+              "tail_only": true
+            },
+            "argument_bits": {
+              "bytes": 7,
+              "tail_only": false
+            }
+          },
+          "final_candidates": {
+            "driver": {
+              "bytes": 87,
+              "tail_only": true
+            },
+            "outer": {
+              "bytes": 28,
+              "tail_only": true
+            },
+            "plain": {
+              "bytes": 33,
+              "tail_only": true
+            },
+            "stack": {
+              "bytes": 21,
+              "tail_only": true
+            },
+            "stack_bits": {
+              "bytes": 7,
+              "tail_only": true
+            },
+            "argument_bits": {
+              "bytes": 7,
+              "tail_only": false
+            }
+          },
+          "visit_order": [
+            "driver",
+            "stack_bits",
+            "outer",
+            "stack",
+            "argument_bits",
+            "plain"
+          ],
+          "clones": [
+            [
+              "driver",
+              "argument_bits"
+            ]
+          ],
+          "blocks_returned_by_clones": 1,
+          "candidate_input": 9,
+          "decode_outcomes": {
+            "0": 3,
+            "1": 6
+          },
+          "retained": [
+            4096,
+            4192,
+            4224,
+            4272,
+            4352,
+            4368
+          ],
+          "driver_placement": {
+            "initial": 128,
+            "final": 128,
+            "size": 11,
+            "budget": 11
+          },
+          "function_order": [
+            4352,
+            4272,
+            4192,
+            4224,
+            4096,
+            4368
+          ],
+          "linked_bytes": 376,
+          "linked_sha256": "9e43aa6b2a52d594e0bb769e1fc53a14d1a92656e587f6155d08cfc7f31bbf29",
+          "entry_visits": {
+            "argument_bits": {
+              "source": 0,
+              "linked": 0
+            },
+            "driver": {
+              "source": 0,
+              "linked": 12
+            },
+            "outer": {
+              "source": 0,
+              "linked": 3
+            },
+            "plain": {
+              "source": 0,
+              "linked": 3
+            },
+            "stack": {
+              "source": 3,
+              "linked": 3
+            },
+            "stack_bits": {
+              "source": 0,
+              "linked": 3
+            }
+          },
+          "execution": {
+            "checked_returns": 12,
+            "returns_sha256": "da359b65976ce8d50332ee599cb0eac432aa8e2697bde3be8f5def3466f3ae60",
+            "instructions": {
+              "linked": 261,
+              "source": 48
+            }
+          }
+        }
+      }
+    },
+    "8": {
+      "executable_sha256": "804dfa1874cf10508c9318f166da0ac1e64b5c132fe11930fe2f47d295d39d93",
+      "profile_sha256": "819c7972c1273efc7e6bac184946d9ed3d2d534cf5e55c0300e8594541f960f6",
+      "declared_window_bytes": {
+        "tail": 8,
+        "bounce": 8,
+        "leaf": 8
+      },
+      "cases": {
+        "disabled": {
+          "settings": null,
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "initial_candidates": {},
+          "final_candidates": {},
+          "visit_order": [],
+          "clones": [],
+          "blocks_returned_by_clones": 0,
+          "candidate_input": 9,
+          "decode_outcomes": {
+            "1": 9
+          },
+          "retained": [
+            4096,
+            4192,
+            4224,
+            4272,
+            4304,
+            4320,
+            4336,
+            4352,
+            4368
+          ],
+          "driver_placement": {
+            "initial": 192,
+            "final": 178,
+            "size": 11,
+            "budget": 11
+          },
+          "function_order": [
+            4320,
+            4272,
+            4336,
+            4304,
+            4352,
+            4368,
+            4192,
+            4224,
+            4096
+          ],
+          "linked_bytes": 444,
+          "linked_sha256": "2fd89b5ed00530665c5654824ade372b50c11f9dd29863a4222095f9c74dc6d1",
+          "entry_visits": {
+            "argument_bits": {
+              "source": 0,
+              "linked": 3
+            },
+            "bounce": {
+              "source": 0,
+              "linked": 3
+            },
+            "driver": {
+              "source": 0,
+              "linked": 12
+            },
+            "leaf": {
+              "source": 12,
+              "linked": 0
+            },
+            "outer": {
+              "source": 0,
+              "linked": 3
+            },
+            "plain": {
+              "source": 0,
+              "linked": 3
+            },
+            "stack": {
+              "source": 0,
+              "linked": 6
+            },
+            "stack_bits": {
+              "source": 0,
+              "linked": 3
+            },
+            "tail": {
+              "source": 0,
+              "linked": 3
+            }
+          },
+          "execution": {
+            "checked_returns": 12,
+            "returns_sha256": "da359b65976ce8d50332ee599cb0eac432aa8e2697bde3be8f5def3466f3ae60",
+            "instructions": {
+              "linked": 291,
+              "source": 24
+            }
+          }
+        },
+        "stock": {
+          "settings": {
+            "top_down": false,
+            "cascade": true,
+            "inline_non_leaf": false,
+            "ignore_trampolines": true,
+            "allow_stack_at_tail": true
+          },
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "initial_candidates": {
+            "driver": {
+              "bytes": 85,
+              "tail_only": true
+            },
+            "outer": {
+              "bytes": 28,
+              "tail_only": true
+            },
+            "plain": {
+              "bytes": 33,
+              "tail_only": true
+            },
+            "stack": {
+              "bytes": 21,
+              "tail_only": true
+            },
+            "tail": {
+              "bytes": 5,
+              "tail_only": false
+            },
+            "bounce": {
+              "bytes": 3,
+              "tail_only": false
+            },
+            "leaf": {
+              "bytes": 4,
+              "tail_only": false
+            },
+            "stack_bits": {
+              "bytes": 7,
+              "tail_only": true
+            },
+            "argument_bits": {
+              "bytes": 7,
+              "tail_only": false
+            }
+          },
+          "final_candidates": {
+            "driver": {
+              "bytes": 87,
+              "tail_only": true
+            },
+            "outer": {
+              "bytes": 28,
+              "tail_only": true
+            },
+            "plain": {
+              "bytes": 33,
+              "tail_only": true
+            },
+            "stack": {
+              "bytes": 21,
+              "tail_only": true
+            },
+            "tail": {
+              "bytes": 5,
+              "tail_only": false
+            },
+            "bounce": {
+              "bytes": 3,
+              "tail_only": false
+            },
+            "leaf": {
+              "bytes": 4,
+              "tail_only": false
+            },
+            "stack_bits": {
+              "bytes": 7,
+              "tail_only": true
+            },
+            "argument_bits": {
+              "bytes": 7,
+              "tail_only": false
+            }
+          },
+          "visit_order": [
+            "driver",
+            "bounce",
+            "stack_bits",
+            "outer",
+            "argument_bits",
+            "tail",
+            "stack",
+            "plain",
+            "leaf"
+          ],
+          "clones": [
+            [
+              "driver",
+              "argument_bits"
+            ],
+            [
+              "driver",
+              "tail"
+            ]
+          ],
+          "blocks_returned_by_clones": 2,
+          "candidate_input": 9,
+          "decode_outcomes": {
+            "1": 9
+          },
+          "retained": [
+            4096,
+            4192,
+            4224,
+            4272,
+            4304,
+            4320,
+            4336,
+            4352,
+            4368
+          ],
+          "driver_placement": {
+            "initial": 160,
+            "final": 160,
+            "size": 11,
+            "budget": 11
+          },
+          "function_order": [
+            4320,
+            4272,
+            4336,
+            4352,
+            4192,
+            4224,
+            4096,
+            4304,
+            4368
+          ],
+          "linked_bytes": 472,
+          "linked_sha256": "06d6dbec870760741ffab4fef233444e015ff1b8d59f30e799ae93de0111ef6c",
+          "entry_visits": {
+            "argument_bits": {
+              "source": 0,
+              "linked": 0
+            },
+            "bounce": {
+              "source": 0,
+              "linked": 3
+            },
+            "driver": {
+              "source": 0,
+              "linked": 12
+            },
+            "leaf": {
+              "source": 12,
+              "linked": 0
+            },
+            "outer": {
+              "source": 0,
+              "linked": 3
+            },
+            "plain": {
+              "source": 0,
+              "linked": 3
+            },
+            "stack": {
+              "source": 0,
+              "linked": 6
+            },
+            "stack_bits": {
+              "source": 0,
+              "linked": 3
+            },
+            "tail": {
+              "source": 0,
+              "linked": 0
+            }
+          },
+          "execution": {
+            "checked_returns": 12,
+            "returns_sha256": "da359b65976ce8d50332ee599cb0eac432aa8e2697bde3be8f5def3466f3ae60",
+            "instructions": {
+              "linked": 282,
+              "source": 24
+            }
+          }
+        },
+        "non_leaf": {
+          "settings": {
+            "top_down": false,
+            "cascade": true,
+            "inline_non_leaf": true,
+            "ignore_trampolines": true,
+            "allow_stack_at_tail": true
+          },
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "initial_candidates": {
+            "driver": {
+              "bytes": 85,
+              "tail_only": true
+            },
+            "outer": {
+              "bytes": 28,
+              "tail_only": true
+            },
+            "plain": {
+              "bytes": 33,
+              "tail_only": true
+            },
+            "stack": {
+              "bytes": 21,
+              "tail_only": true
+            },
+            "tail": {
+              "bytes": 5,
+              "tail_only": false
+            },
+            "bounce": {
+              "bytes": 3,
+              "tail_only": false
+            },
+            "leaf": {
+              "bytes": 4,
+              "tail_only": false
+            },
+            "stack_bits": {
+              "bytes": 7,
+              "tail_only": true
+            },
+            "argument_bits": {
+              "bytes": 7,
+              "tail_only": false
+            }
+          },
+          "final_candidates": {
+            "driver": {
+              "bytes": 87,
+              "tail_only": true
+            },
+            "outer": {
+              "bytes": 28,
+              "tail_only": true
+            },
+            "plain": {
+              "bytes": 33,
+              "tail_only": true
+            },
+            "stack": {
+              "bytes": 21,
+              "tail_only": true
+            },
+            "tail": {
+              "bytes": 5,
+              "tail_only": false
+            },
+            "bounce": {
+              "bytes": 3,
+              "tail_only": false
+            },
+            "leaf": {
+              "bytes": 4,
+              "tail_only": false
+            },
+            "stack_bits": {
+              "bytes": 7,
+              "tail_only": true
+            },
+            "argument_bits": {
+              "bytes": 7,
+              "tail_only": false
+            }
+          },
+          "visit_order": [
+            "driver",
+            "bounce",
+            "stack_bits",
+            "outer",
+            "argument_bits",
+            "tail",
+            "stack",
+            "plain",
+            "leaf"
+          ],
+          "clones": [
+            [
+              "driver",
+              "argument_bits"
+            ],
+            [
+              "driver",
+              "tail"
+            ]
+          ],
+          "blocks_returned_by_clones": 2,
+          "candidate_input": 9,
+          "decode_outcomes": {
+            "1": 9
+          },
+          "retained": [
+            4096,
+            4192,
+            4224,
+            4272,
+            4304,
+            4320,
+            4336,
+            4352,
+            4368
+          ],
+          "driver_placement": {
+            "initial": 160,
+            "final": 160,
+            "size": 11,
+            "budget": 11
+          },
+          "function_order": [
+            4320,
+            4272,
+            4336,
+            4352,
+            4192,
+            4224,
+            4096,
+            4304,
+            4368
+          ],
+          "linked_bytes": 472,
+          "linked_sha256": "06d6dbec870760741ffab4fef233444e015ff1b8d59f30e799ae93de0111ef6c",
+          "entry_visits": {
+            "argument_bits": {
+              "source": 0,
+              "linked": 0
+            },
+            "bounce": {
+              "source": 0,
+              "linked": 3
+            },
+            "driver": {
+              "source": 0,
+              "linked": 12
+            },
+            "leaf": {
+              "source": 12,
+              "linked": 0
+            },
+            "outer": {
+              "source": 0,
+              "linked": 3
+            },
+            "plain": {
+              "source": 0,
+              "linked": 3
+            },
+            "stack": {
+              "source": 0,
+              "linked": 6
+            },
+            "stack_bits": {
+              "source": 0,
+              "linked": 3
+            },
+            "tail": {
+              "source": 0,
+              "linked": 0
+            }
+          },
+          "execution": {
+            "checked_returns": 12,
+            "returns_sha256": "da359b65976ce8d50332ee599cb0eac432aa8e2697bde3be8f5def3466f3ae60",
+            "instructions": {
+              "linked": 282,
+              "source": 24
+            }
+          }
+        },
+        "non_leaf_top_down": {
+          "settings": {
+            "top_down": true,
+            "cascade": true,
+            "inline_non_leaf": true,
+            "ignore_trampolines": true,
+            "allow_stack_at_tail": true
+          },
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "initial_candidates": {
+            "driver": {
+              "bytes": 85,
+              "tail_only": true
+            },
+            "outer": {
+              "bytes": 28,
+              "tail_only": true
+            },
+            "plain": {
+              "bytes": 33,
+              "tail_only": true
+            },
+            "stack": {
+              "bytes": 21,
+              "tail_only": true
+            },
+            "tail": {
+              "bytes": 5,
+              "tail_only": false
+            },
+            "bounce": {
+              "bytes": 3,
+              "tail_only": false
+            },
+            "leaf": {
+              "bytes": 4,
+              "tail_only": false
+            },
+            "stack_bits": {
+              "bytes": 7,
+              "tail_only": true
+            },
+            "argument_bits": {
+              "bytes": 7,
+              "tail_only": false
+            }
+          },
+          "final_candidates": {
+            "driver": {
+              "bytes": 87,
+              "tail_only": true
+            },
+            "outer": {
+              "bytes": 28,
+              "tail_only": true
+            },
+            "plain": {
+              "bytes": 33,
+              "tail_only": true
+            },
+            "stack": {
+              "bytes": 21,
+              "tail_only": true
+            },
+            "tail": {
+              "bytes": 21,
+              "tail_only": true
+            },
+            "bounce": {
+              "bytes": 3,
+              "tail_only": false
+            },
+            "leaf": {
+              "bytes": 4,
+              "tail_only": false
+            },
+            "stack_bits": {
+              "bytes": 7,
+              "tail_only": true
+            },
+            "argument_bits": {
+              "bytes": 7,
+              "tail_only": false
+            }
+          },
+          "visit_order": [
+            "leaf",
+            "plain",
+            "stack",
+            "tail",
+            "argument_bits",
+            "outer",
+            "stack_bits",
+            "bounce",
+            "driver"
+          ],
+          "clones": [
+            [
+              "tail",
+              "stack"
+            ],
+            [
+              "driver",
+              "argument_bits"
+            ]
+          ],
+          "blocks_returned_by_clones": 2,
+          "candidate_input": 9,
+          "decode_outcomes": {
+            "1": 9
+          },
+          "retained": [
+            4096,
+            4192,
+            4224,
+            4272,
+            4304,
+            4320,
+            4336,
+            4352,
+            4368
+          ],
+          "driver_placement": {
+            "initial": 192,
+            "final": 192,
+            "size": 11,
+            "budget": 11
+          },
+          "function_order": [
+            4320,
+            4272,
+            4336,
+            4352,
+            4304,
+            4192,
+            4224,
+            4096,
+            4368
+          ],
+          "linked_bytes": 488,
+          "linked_sha256": "4990d624c9a1e4d0c0b487bd771690d5273873f37d74fbee6a7837f3fc780187",
+          "entry_visits": {
+            "argument_bits": {
+              "source": 0,
+              "linked": 0
+            },
+            "bounce": {
+              "source": 0,
+              "linked": 3
+            },
+            "driver": {
+              "source": 0,
+              "linked": 12
+            },
+            "leaf": {
+              "source": 12,
+              "linked": 0
+            },
+            "outer": {
+              "source": 0,
+              "linked": 3
+            },
+            "plain": {
+              "source": 0,
+              "linked": 3
+            },
+            "stack": {
+              "source": 0,
+              "linked": 3
+            },
+            "stack_bits": {
+              "source": 0,
+              "linked": 3
+            },
+            "tail": {
+              "source": 0,
+              "linked": 3
+            }
+          },
+          "execution": {
+            "checked_returns": 12,
+            "returns_sha256": "da359b65976ce8d50332ee599cb0eac432aa8e2697bde3be8f5def3466f3ae60",
+            "instructions": {
+              "linked": 282,
+              "source": 24
+            }
+          }
+        },
+        "non_leaf_no_cascade": {
+          "settings": {
+            "top_down": false,
+            "cascade": false,
+            "inline_non_leaf": true,
+            "ignore_trampolines": true,
+            "allow_stack_at_tail": true
+          },
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "initial_candidates": {
+            "driver": {
+              "bytes": 85,
+              "tail_only": true
+            },
+            "outer": {
+              "bytes": 28,
+              "tail_only": true
+            },
+            "plain": {
+              "bytes": 33,
+              "tail_only": true
+            },
+            "stack": {
+              "bytes": 21,
+              "tail_only": true
+            },
+            "tail": {
+              "bytes": 5,
+              "tail_only": false
+            },
+            "bounce": {
+              "bytes": 3,
+              "tail_only": false
+            },
+            "leaf": {
+              "bytes": 4,
+              "tail_only": false
+            },
+            "stack_bits": {
+              "bytes": 7,
+              "tail_only": true
+            },
+            "argument_bits": {
+              "bytes": 7,
+              "tail_only": false
+            }
+          },
+          "final_candidates": {
+            "driver": {
+              "bytes": 87,
+              "tail_only": true
+            },
+            "outer": {
+              "bytes": 28,
+              "tail_only": true
+            },
+            "plain": {
+              "bytes": 33,
+              "tail_only": true
+            },
+            "stack": {
+              "bytes": 21,
+              "tail_only": true
+            },
+            "tail": {
+              "bytes": 5,
+              "tail_only": false
+            },
+            "bounce": {
+              "bytes": 3,
+              "tail_only": false
+            },
+            "leaf": {
+              "bytes": 4,
+              "tail_only": false
+            },
+            "stack_bits": {
+              "bytes": 7,
+              "tail_only": true
+            },
+            "argument_bits": {
+              "bytes": 7,
+              "tail_only": false
+            }
+          },
+          "visit_order": [
+            "driver",
+            "bounce",
+            "stack_bits",
+            "outer",
+            "argument_bits",
+            "tail",
+            "stack",
+            "plain",
+            "leaf"
+          ],
+          "clones": [
+            [
+              "driver",
+              "argument_bits"
+            ],
+            [
+              "driver",
+              "tail"
+            ]
+          ],
+          "blocks_returned_by_clones": 2,
+          "candidate_input": 9,
+          "decode_outcomes": {
+            "1": 9
+          },
+          "retained": [
+            4096,
+            4192,
+            4224,
+            4272,
+            4304,
+            4320,
+            4336,
+            4352,
+            4368
+          ],
+          "driver_placement": {
+            "initial": 160,
+            "final": 160,
+            "size": 11,
+            "budget": 11
+          },
+          "function_order": [
+            4320,
+            4272,
+            4336,
+            4352,
+            4192,
+            4224,
+            4096,
+            4304,
+            4368
+          ],
+          "linked_bytes": 472,
+          "linked_sha256": "06d6dbec870760741ffab4fef233444e015ff1b8d59f30e799ae93de0111ef6c",
+          "entry_visits": {
+            "argument_bits": {
+              "source": 0,
+              "linked": 0
+            },
+            "bounce": {
+              "source": 0,
+              "linked": 3
+            },
+            "driver": {
+              "source": 0,
+              "linked": 12
+            },
+            "leaf": {
+              "source": 12,
+              "linked": 0
+            },
+            "outer": {
+              "source": 0,
+              "linked": 3
+            },
+            "plain": {
+              "source": 0,
+              "linked": 3
+            },
+            "stack": {
+              "source": 0,
+              "linked": 6
+            },
+            "stack_bits": {
+              "source": 0,
+              "linked": 3
+            },
+            "tail": {
+              "source": 0,
+              "linked": 0
+            }
+          },
+          "execution": {
+            "checked_returns": 12,
+            "returns_sha256": "da359b65976ce8d50332ee599cb0eac432aa8e2697bde3be8f5def3466f3ae60",
+            "instructions": {
+              "linked": 282,
+              "source": 24
+            }
+          }
+        },
+        "keep_stack_calls": {
+          "settings": {
+            "top_down": false,
+            "cascade": true,
+            "inline_non_leaf": false,
+            "ignore_trampolines": true,
+            "allow_stack_at_tail": false
+          },
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "initial_candidates": {
+            "driver": {
+              "bytes": 85,
+              "tail_only": true
+            },
+            "outer": {
+              "bytes": 28,
+              "tail_only": true
+            },
+            "plain": {
+              "bytes": 33,
+              "tail_only": true
+            },
+            "stack": {
+              "bytes": 21,
+              "tail_only": true
+            },
+            "tail": {
+              "bytes": 5,
+              "tail_only": false
+            },
+            "bounce": {
+              "bytes": 3,
+              "tail_only": false
+            },
+            "leaf": {
+              "bytes": 4,
+              "tail_only": false
+            },
+            "stack_bits": {
+              "bytes": 7,
+              "tail_only": true
+            },
+            "argument_bits": {
+              "bytes": 7,
+              "tail_only": false
+            }
+          },
+          "final_candidates": {
+            "driver": {
+              "bytes": 87,
+              "tail_only": true
+            },
+            "outer": {
+              "bytes": 28,
+              "tail_only": true
+            },
+            "plain": {
+              "bytes": 33,
+              "tail_only": true
+            },
+            "stack": {
+              "bytes": 21,
+              "tail_only": true
+            },
+            "tail": {
+              "bytes": 5,
+              "tail_only": false
+            },
+            "bounce": {
+              "bytes": 3,
+              "tail_only": false
+            },
+            "leaf": {
+              "bytes": 4,
+              "tail_only": false
+            },
+            "stack_bits": {
+              "bytes": 7,
+              "tail_only": true
+            },
+            "argument_bits": {
+              "bytes": 7,
+              "tail_only": false
+            }
+          },
+          "visit_order": [
+            "driver",
+            "bounce",
+            "stack_bits",
+            "outer",
+            "argument_bits",
+            "tail",
+            "stack",
+            "plain",
+            "leaf"
+          ],
+          "clones": [
+            [
+              "driver",
+              "argument_bits"
+            ],
+            [
+              "driver",
+              "tail"
+            ]
+          ],
+          "blocks_returned_by_clones": 2,
+          "candidate_input": 9,
+          "decode_outcomes": {
+            "1": 9
+          },
+          "retained": [
+            4096,
+            4192,
+            4224,
+            4272,
+            4304,
+            4320,
+            4336,
+            4352,
+            4368
+          ],
+          "driver_placement": {
+            "initial": 160,
+            "final": 160,
+            "size": 11,
+            "budget": 11
+          },
+          "function_order": [
+            4320,
+            4272,
+            4336,
+            4352,
+            4192,
+            4224,
+            4096,
+            4304,
+            4368
+          ],
+          "linked_bytes": 472,
+          "linked_sha256": "06d6dbec870760741ffab4fef233444e015ff1b8d59f30e799ae93de0111ef6c",
+          "entry_visits": {
+            "argument_bits": {
+              "source": 0,
+              "linked": 0
+            },
+            "bounce": {
+              "source": 0,
+              "linked": 3
+            },
+            "driver": {
+              "source": 0,
+              "linked": 12
+            },
+            "leaf": {
+              "source": 12,
+              "linked": 0
+            },
+            "outer": {
+              "source": 0,
+              "linked": 3
+            },
+            "plain": {
+              "source": 0,
+              "linked": 3
+            },
+            "stack": {
+              "source": 0,
+              "linked": 6
+            },
+            "stack_bits": {
+              "source": 0,
+              "linked": 3
+            },
+            "tail": {
+              "source": 0,
+              "linked": 0
+            }
+          },
+          "execution": {
+            "checked_returns": 12,
+            "returns_sha256": "da359b65976ce8d50332ee599cb0eac432aa8e2697bde3be8f5def3466f3ae60",
+            "instructions": {
+              "linked": 282,
+              "source": 24
+            }
+          }
+        },
+        "top_down_keep_stack_calls": {
+          "settings": {
+            "top_down": true,
+            "cascade": true,
+            "inline_non_leaf": true,
+            "ignore_trampolines": true,
+            "allow_stack_at_tail": false
+          },
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "initial_candidates": {
+            "driver": {
+              "bytes": 85,
+              "tail_only": true
+            },
+            "outer": {
+              "bytes": 28,
+              "tail_only": true
+            },
+            "plain": {
+              "bytes": 33,
+              "tail_only": true
+            },
+            "stack": {
+              "bytes": 21,
+              "tail_only": true
+            },
+            "tail": {
+              "bytes": 5,
+              "tail_only": false
+            },
+            "bounce": {
+              "bytes": 3,
+              "tail_only": false
+            },
+            "leaf": {
+              "bytes": 4,
+              "tail_only": false
+            },
+            "stack_bits": {
+              "bytes": 7,
+              "tail_only": true
+            },
+            "argument_bits": {
+              "bytes": 7,
+              "tail_only": false
+            }
+          },
+          "final_candidates": {
+            "driver": {
+              "bytes": 87,
+              "tail_only": true
+            },
+            "outer": {
+              "bytes": 28,
+              "tail_only": true
+            },
+            "plain": {
+              "bytes": 33,
+              "tail_only": true
+            },
+            "stack": {
+              "bytes": 21,
+              "tail_only": true
+            },
+            "tail": {
+              "bytes": 5,
+              "tail_only": false
+            },
+            "bounce": {
+              "bytes": 3,
+              "tail_only": false
+            },
+            "leaf": {
+              "bytes": 4,
+              "tail_only": false
+            },
+            "stack_bits": {
+              "bytes": 7,
+              "tail_only": true
+            },
+            "argument_bits": {
+              "bytes": 7,
+              "tail_only": false
+            }
+          },
+          "visit_order": [
+            "leaf",
+            "plain",
+            "stack",
+            "tail",
+            "argument_bits",
+            "outer",
+            "stack_bits",
+            "bounce",
+            "driver"
+          ],
+          "clones": [
+            [
+              "driver",
+              "argument_bits"
+            ],
+            [
+              "driver",
+              "tail"
+            ]
+          ],
+          "blocks_returned_by_clones": 2,
+          "candidate_input": 9,
+          "decode_outcomes": {
+            "1": 9
+          },
+          "retained": [
+            4096,
+            4192,
+            4224,
+            4272,
+            4304,
+            4320,
+            4336,
+            4352,
+            4368
+          ],
+          "driver_placement": {
+            "initial": 160,
+            "final": 160,
+            "size": 11,
+            "budget": 11
+          },
+          "function_order": [
+            4320,
+            4272,
+            4336,
+            4352,
+            4192,
+            4224,
+            4096,
+            4304,
+            4368
+          ],
+          "linked_bytes": 472,
+          "linked_sha256": "06d6dbec870760741ffab4fef233444e015ff1b8d59f30e799ae93de0111ef6c",
+          "entry_visits": {
+            "argument_bits": {
+              "source": 0,
+              "linked": 0
+            },
+            "bounce": {
+              "source": 0,
+              "linked": 3
+            },
+            "driver": {
+              "source": 0,
+              "linked": 12
+            },
+            "leaf": {
+              "source": 12,
+              "linked": 0
+            },
+            "outer": {
+              "source": 0,
+              "linked": 3
+            },
+            "plain": {
+              "source": 0,
+              "linked": 3
+            },
+            "stack": {
+              "source": 0,
+              "linked": 6
+            },
+            "stack_bits": {
+              "source": 0,
+              "linked": 3
+            },
+            "tail": {
+              "source": 0,
+              "linked": 0
+            }
+          },
+          "execution": {
+            "checked_returns": 12,
+            "returns_sha256": "da359b65976ce8d50332ee599cb0eac432aa8e2697bde3be8f5def3466f3ae60",
+            "instructions": {
+              "linked": 282,
+              "source": 24
+            }
+          }
+        },
+        "include_trampolines": {
+          "settings": {
+            "top_down": false,
+            "cascade": true,
+            "inline_non_leaf": false,
+            "ignore_trampolines": false,
+            "allow_stack_at_tail": true
+          },
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "initial_candidates": {
+            "driver": {
+              "bytes": 85,
+              "tail_only": true
+            },
+            "outer": {
+              "bytes": 28,
+              "tail_only": true
+            },
+            "plain": {
+              "bytes": 33,
+              "tail_only": true
+            },
+            "stack": {
+              "bytes": 21,
+              "tail_only": true
+            },
+            "tail": {
+              "bytes": 5,
+              "tail_only": false
+            },
+            "bounce": {
+              "bytes": 3,
+              "tail_only": false
+            },
+            "leaf": {
+              "bytes": 4,
+              "tail_only": false
+            },
+            "stack_bits": {
+              "bytes": 7,
+              "tail_only": true
+            },
+            "argument_bits": {
+              "bytes": 7,
+              "tail_only": false
+            }
+          },
+          "final_candidates": {
+            "driver": {
+              "bytes": 85,
+              "tail_only": true
+            },
+            "outer": {
+              "bytes": 28,
+              "tail_only": true
+            },
+            "plain": {
+              "bytes": 33,
+              "tail_only": true
+            },
+            "stack": {
+              "bytes": 21,
+              "tail_only": true
+            },
+            "tail": {
+              "bytes": 5,
+              "tail_only": false
+            },
+            "bounce": {
+              "bytes": 3,
+              "tail_only": false
+            },
+            "leaf": {
+              "bytes": 4,
+              "tail_only": false
+            },
+            "stack_bits": {
+              "bytes": 7,
+              "tail_only": true
+            },
+            "argument_bits": {
+              "bytes": 7,
+              "tail_only": false
+            }
+          },
+          "visit_order": [
+            "driver",
+            "bounce",
+            "stack_bits",
+            "outer",
+            "argument_bits",
+            "tail",
+            "stack",
+            "plain",
+            "leaf"
+          ],
+          "clones": [
+            [
+              "driver",
+              "argument_bits"
+            ],
+            [
+              "driver",
+              "tail"
+            ],
+            [
+              "driver",
+              "bounce"
+            ]
+          ],
+          "blocks_returned_by_clones": 3,
+          "candidate_input": 9,
+          "decode_outcomes": {
+            "1": 9
+          },
+          "retained": [
+            4096,
+            4192,
+            4224,
+            4272,
+            4304,
+            4320,
+            4336,
+            4352,
+            4368
+          ],
+          "driver_placement": {
+            "initial": 144,
+            "final": 144,
+            "size": 11,
+            "budget": 11
+          },
+          "function_order": [
+            4272,
+            4336,
+            4352,
+            4192,
+            4224,
+            4096,
+            4304,
+            4320,
+            4368
+          ],
+          "linked_bytes": 472,
+          "linked_sha256": "3a1693b1a5120c15afc506ce378651b273e2f913aec5a355da589408e443b862",
+          "entry_visits": {
+            "argument_bits": {
+              "source": 0,
+              "linked": 0
+            },
+            "bounce": {
+              "source": 0,
+              "linked": 0
+            },
+            "driver": {
+              "source": 0,
+              "linked": 12
+            },
+            "leaf": {
+              "source": 12,
+              "linked": 0
+            },
+            "outer": {
+              "source": 0,
+              "linked": 3
+            },
+            "plain": {
+              "source": 0,
+              "linked": 3
+            },
+            "stack": {
+              "source": 0,
+              "linked": 6
+            },
+            "stack_bits": {
+              "source": 0,
+              "linked": 3
+            },
+            "tail": {
+              "source": 0,
+              "linked": 0
+            }
+          },
+          "execution": {
+            "checked_returns": 12,
+            "returns_sha256": "da359b65976ce8d50332ee599cb0eac432aa8e2697bde3be8f5def3466f3ae60",
+            "instructions": {
+              "linked": 279,
+              "source": 24
+            }
+          }
+        }
+      }
+    }
+  }
+}

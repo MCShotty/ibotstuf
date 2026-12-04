@@ -28,6 +28,15 @@ class DirectTarget(NamedTuple):
     entry_ordinal: int = 0
 
 
+class InlineOptions(NamedTuple):
+    """Constructor defaults for the Intel inliner's traversal and candidate options."""
+    top_down: bool = False
+    cascade: bool = True
+    inline_non_leaf: bool = False
+    ignore_trampolines: bool = True
+    allow_stack_at_tail: bool = True
+
+
 class InlineSite(NamedTuple):
     caller: int
     block: int
@@ -105,11 +114,11 @@ def _function_order(functions, symbols, top_down, indirect_symbols):
     return tuple(address for address in order if functions[address].eligible and functions[address].has_optimizable_cfg)
 
 
-def _summary(function, describe):
+def _summary(function, describe, inline_non_leaf=False):
     if not (function.eligible and function.inline_candidate_allowed and function.translatable and not function.excluded):
         return None
     return inline_candidate_summary(
-        tuple(tuple(describe(i) for i in b.code) for b in function.blocks), admitted=True, inline_non_leaf=False,
+        tuple(tuple(describe(i) for i in b.code) for b in function.blocks), admitted=True, inline_non_leaf=inline_non_leaf,
     )
 
 
@@ -159,6 +168,7 @@ def inline_decoded_calls(
     retained_named_tags: frozenset[int] = frozenset(),
     indirect_symbols: Callable[[Instruction], Sequence[int]] | None = None,
     multiblock: bool = True, ignore_trampolines: bool = True, allow_stack_at_tail: bool = True,
+    inline_non_leaf: bool = False,
     on_clone: Callable[[InlineSite, int, Instruction, ClonedBlocks], None] | None = None,
 ) -> InlineResult:
     """Inline ordinary calls and tagged tail transfers using live profiles.
@@ -169,7 +179,7 @@ def inline_decoded_calls(
     """
     current = dict(functions)
     order = _function_order(current, symbols, top_down, indirect_symbols)
-    summaries = {addr: _summary(f, describe) for addr, f in current.items()}
+    summaries = {addr: _summary(f, describe, inline_non_leaf) for addr, f in current.items()}
     keep = retained_named_tags | {4}
     fresh = _label_generator(current, symbols)
     pops, clones = [], []
@@ -226,7 +236,7 @@ def inline_decoded_calls(
                         heap.push(registered)
                 label, cursor = result.resume, result.cursor
         current[address] = replace(caller, blocks=tuple(blocks.values()), layout=tuple(layout))
-        summaries[address] = _summary(current[address], describe)
+        summaries[address] = _summary(current[address], describe, inline_non_leaf)
     return InlineResult(current, order, tuple(pops), tuple(clones))
 
 
@@ -235,12 +245,13 @@ def inline_single_block_calls(
     describe: Callable[[Instruction], InlineInstruction], *, top_down: bool = False, cascade: bool = True,
     retained_named_tags: frozenset[int] = frozenset(),
     indirect_symbols: Callable[[Instruction], Sequence[int]] | None = None,
-    ignore_trampolines: bool = True, allow_stack_at_tail: bool = True,
+    ignore_trampolines: bool = True, allow_stack_at_tail: bool = True, inline_non_leaf: bool = False,
 ) -> InlineResult:
     """Inline single-block bodies using the ordinary module inliner."""
     return inline_decoded_calls(functions, symbols, describe, top_down=top_down, cascade=cascade,
                                 retained_named_tags=retained_named_tags, indirect_symbols=indirect_symbols, multiblock=False,
-                                ignore_trampolines=ignore_trampolines, allow_stack_at_tail=allow_stack_at_tail)
+                                ignore_trampolines=ignore_trampolines, allow_stack_at_tail=allow_stack_at_tail,
+                                inline_non_leaf=inline_non_leaf)
 
 
 class DispatchedInlining(NamedTuple):
@@ -254,7 +265,7 @@ def dispatch_decoded_inlining(
     describe: Callable[[Instruction], InlineInstruction], settings: Mapping[str, int] = DEFAULT_SETTINGS, *,
     top_down: bool = False, cascade: bool = True, retained_named_tags: frozenset[int] = frozenset(),
     indirect_symbols: Callable[[Instruction], Sequence[int]] | None = None,
-    ignore_trampolines: bool = True, allow_stack_at_tail: bool = True,
+    ignore_trampolines: bool = True, allow_stack_at_tail: bool = True, inline_non_leaf: bool = False,
     on_pass: Callable[[PassSite, Mapping[int, DecodedFunction]], None] | None = None,
     additional_workers: Mapping[str, Callable[[dict[int, DecodedFunction]], dict[int, DecodedFunction]]] | None = None,
     block_symbols: Mapping[int, Mapping[int, int]] | None = None,
@@ -277,7 +288,8 @@ def dispatch_decoded_inlining(
         elif site.name == "AngelFireInliner":
             inlining = inline_decoded_calls(current, symbols, describe, top_down=top_down, cascade=cascade,
                                             retained_named_tags=retained_named_tags, indirect_symbols=indirect_symbols,
-                                            ignore_trampolines=ignore_trampolines, allow_stack_at_tail=allow_stack_at_tail)
+                                            ignore_trampolines=ignore_trampolines, allow_stack_at_tail=allow_stack_at_tail,
+                                            inline_non_leaf=inline_non_leaf)
             current = inlining.functions
         elif additional_workers is not None and site.name in additional_workers:
             current = additional_workers[site.name](current)

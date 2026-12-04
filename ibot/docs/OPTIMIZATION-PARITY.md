@@ -6,7 +6,7 @@ and original fingerprints](../evidence/retained-checkpoints.json) identify
 which claims and inputs came from that work. This restart uses a separate
 series of local reconstruction milestones.
 
-[Latest checkpoint · 765 · Cache hints in the shipped Mono profile](#reconstruction-765--cache-hints-in-the-shipped-mono-profile)
+[Latest checkpoint · 766 · Inlining decisions on a profiled Windows call chain](#reconstruction-766--inlining-decisions-on-a-profiled-windows-call-chain)
 
 The independent compiler reproduces all 13 default passes and the
 complete linked code on the shipped Mono profile (601 selected functions,
@@ -18426,6 +18426,54 @@ both addresses. The enabled comparison ends at pass return. Checkpoint
 numerical Windows DLL.
 [Original and independent pass comparison](../tools/audit_package_mono_prefetch.py) · [Profile counts, instruction bytes and linked locations](../evidence/intel-1.0.10072.1125/package-mono-prefetch.json) · [Shipped pass settings](../evidence/intel-1.0.10072.1125/compiler-application-presets.json)
 
+## Reconstruction 766 · Inlining decisions on a profiled Windows call chain
+
+The original compiler and the reconstruction now agree on which calls
+disappear from a nine-function Windows x64 program under eight inlining
+configurations. Its 128 source executions produced 26 distinct branches
+and 25 instruction ranges. A hardware single-step trace matched the
+emulator on those branches, ranges and instruction visits. At each of
+two load addresses, the audit compared candidate sizes and restrictions,
+caller order, every clone, all enabled pass outputs, relocations and
+linked bytes. The hardware and emulator then agreed on the instruction
+paths and arithmetic results for 12 inputs per compilation.
+
+| Inlining setting | Calls Intel inlined | Linked bytes |
+| --- | --- | ---: |
+| Disabled | None | 444 |
+| Stock | Driver to argument-bit counter and driver to tail wrapper | 472 |
+| Non-leaf enabled | Same as stock | 472 |
+| Non-leaf enabled, traversal reversed | Tail wrapper to stack helper and driver to argument-bit counter | 488 |
+| Same reversed traversal, stack-using callees disallowed at tail calls | Same two sites as stock | 472 |
+| Indirect trampolines included | Both stock sites and driver to register-jump wrapper | 472 |
+
+Intel counts the implicit use of the stack pointer by an ordinary x64
+call, including a register-indirect call. Even with non-leaf inlining
+enabled, this restricted the numerical caller to tail sites. Intel also
+distinguishes actual push and pop operations from instructions that share
+their mnemonic prefix. Its two opcode tables recognized 34 push and 26
+pop forms. Two test functions each had a seven-byte inline cost and
+differed only in the register read by `POPCNT`. Intel inlined the one
+reading the argument register. Across 12 executions, its separate entry
+went from three visits to zero. The one reading the stack pointer still
+received three visits. The cascade setting gave identical code on this input.
+
+Across three builds, the only file changes were the checksum and the
+declared unwind lengths of three short functions. All nine
+entries had incoming samples. With lengths of two, three and five bytes,
+or seven bytes apiece, Intel decoded six functions and emitted the same
+376 bytes. With eight bytes available at all three starts, it decoded
+all nine and emitted 472 bytes under stock settings. The reconstruction
+now applies that eight-byte threshold before lifting the function.
+
+This also exposed two layout details. The decoder widens a short jump to
+another function before considering it for tail inlining. With inlining
+disabled, the writer later shortened that jump and dropped a 14-byte
+alignment gap ahead of the driver's 11-byte entry block. That moved the
+entry from provisional offset 192 to final offset 178. The reconstructed
+writer now honors the entry block's optional padding budget during that sweep.
+[Numerical program](../tools/fixtures/inline_policy.S) · [Compiler and execution comparison](../tools/audit_intel_inline_policy_pe.py) · [Candidates, calls, entry visits and image hashes](../evidence/intel-1.0.10072.1125/inline-policy-pe.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -18536,6 +18584,8 @@ numerical Windows DLL.
    preset and compares both settings through compilation and execution.
    Checkpoint 765 follows all three cache hints through the enabled pass on
    the shipped Mono profile and identifies their cold locations in the stock images.
+   Checkpoint 766 follows short-function admission, traversal, stack
+   restrictions and trampoline handling through linked execution of a Windows call chain.
    Checkpoints 499–503 cover
    inlined waits, selected alignment and both output routes for an
    acyclic promoted caller. Checkpoints 504–505 trace a surviving

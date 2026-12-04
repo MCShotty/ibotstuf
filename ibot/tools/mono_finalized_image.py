@@ -65,7 +65,7 @@ def place_code(functions, order, encoded, *, block_starts=None):
                 boundary = 16 if entry else block.alignment
                 assert boundary in (1, 16)
                 gap = -len(data) % boundary
-                if not entry and block.padding_budget and gap > len(body):
+                if block.padding_budget and gap > len(body):
                     gap = 0
                 if block_starts is not None:
                     # The relaxation sweep can retain a prior aligned address even
@@ -79,7 +79,7 @@ def place_code(functions, order, encoded, *, block_starts=None):
                     gap = placed_gap
                 if gap:
                     gaps[gap] += 1
-                    over_budget += bool(not entry and block.padding_budget and gap > block.padding_budget)
+                    over_budget += bool(block.padding_budget and gap > block.padding_budget)
                     data.extend(x86_nop_padding(gap, features=2, tuning=0))
                 start = len(data)
                 offsets[rva, index] = start

@@ -73,9 +73,10 @@ def compile_fixture(directory, cc, filename):
     return module, raw, section, exports
 
 
-def _execute_fixture(directory, image, entries):
-    cases = [(name, entry, value) for name, entry in sorted(entries.items()) for value in INPUTS]
-    inputs = b''.join(struct.pack('<2I', entry, n & 0xffffffff) for _, entry, n in cases)
+def trace_integer_calls(directory, image, cases):
+    """Return the hardware result and instruction offsets of each one-argument Windows x64 call."""
+    cases = tuple(cases)
+    inputs = b''.join(struct.pack('<2I', entry, n & 0xffffffff) for entry, n in cases)
     with TemporaryDirectory(dir=directory, prefix='speculative-extents-') as temporary:
         scratch = Path(temporary)
         (scratch/'speculative-extents.bin').write_bytes(image)
@@ -83,17 +84,26 @@ def _execute_fixture(directory, image, entries):
         subprocess.run(['cc', '-O2', '-o', runner, RUNNER.with_suffix('.S'), RUNNER], cwd=scratch, check=True)
         data = subprocess.run([runner], input=inputs, stdout=subprocess.PIPE, check=True).stdout
     cursor = 0
-    paths, returns = [], {name: [] for name in sorted(entries)}
-    for name, entry, n in cases:
+    results = []
+    for entry, _ in cases:
         value, size = struct.unpack_from('<2I', data, cursor)
-        expected = 4*n*n + 26 if name == 'driver' else n*n + CONSTANTS[name]
-        assert value == expected & 0xffffffff, (name, n, value, expected)
         path = struct.unpack_from(f'<{size}I', data, cursor + 8)
         assert path and path[0] == entry
-        paths.append((name, path))
-        returns[name].append(value)
+        results.append((value, path))
         cursor += 8 + 4*size
     assert cursor == len(data)
+    return results
+
+
+def _execute_fixture(directory, image, entries):
+    cases = [(name, entry, value) for name, entry in sorted(entries.items()) for value in INPUTS]
+    observed = trace_integer_calls(directory, image, [(entry, n) for _, entry, n in cases])
+    paths, returns = [], {name: [] for name in sorted(entries)}
+    for (name, _, n), (value, path) in zip(cases, observed, strict=True):
+        expected = 4*n*n + 26 if name == 'driver' else n*n + CONSTANTS[name]
+        assert value == expected & 0xffffffff, (name, n, value, expected)
+        paths.append((name, path))
+        returns[name].append(value)
 
     decoder = Cs(CS_ARCH_X86, CS_MODE_64)
     decoder.detail = True

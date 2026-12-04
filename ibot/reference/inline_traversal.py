@@ -12,6 +12,20 @@ INDIRECT_BRANCH_OPCODES = frozenset((
     'JMP64m', 'JMP64m_NT', 'JMP64m_REX', 'JMP64r', 'JMP64r_NT', 'JMP64r_REX',
 ))
 
+# The x86 builder's push and pop size switches return zero for every other opcode.
+POP_OPCODES = frozenset((
+    'POP16r', 'POP16rmm', 'POP16rmr', 'POP32r', 'POP32rmm', 'POP32rmr', 'POP64r', 'POP64rmm', 'POP64rmr',
+    'POPA16', 'POPA32', 'POPDS16', 'POPDS32', 'POPES16', 'POPES32', 'POPF16', 'POPF32', 'POPF64',
+    'POPFS16', 'POPFS32', 'POPFS64', 'POPGS16', 'POPGS32', 'POPGS64', 'POPSS16', 'POPSS32',
+))
+PUSH_OPCODES = frozenset((
+    'PUSH16i', 'PUSH16i8', 'PUSH16r', 'PUSH16rmm', 'PUSH16rmr', 'PUSH32i', 'PUSH32i8', 'PUSH32r',
+    'PUSH32rmm', 'PUSH32rmr', 'PUSH64i32', 'PUSH64i8', 'PUSH64r', 'PUSH64rmm', 'PUSH64rmr',
+    'PUSHA16', 'PUSHA32', 'PUSHCS16', 'PUSHCS32', 'PUSHDS16', 'PUSHDS32', 'PUSHES16', 'PUSHES32',
+    'PUSHF16', 'PUSHF32', 'PUSHF64', 'PUSHFS16', 'PUSHFS32', 'PUSHFS64', 'PUSHGS16', 'PUSHGS32',
+    'PUSHGS64', 'PUSHSS16', 'PUSHSS32',
+))
+
 
 class InlineInstruction(NamedTuple):
     size: int

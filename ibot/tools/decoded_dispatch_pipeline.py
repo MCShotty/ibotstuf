@@ -18,7 +18,7 @@ from ibot.reference.decoded_split import apply_decoded_split
 from ibot.reference.false_dependencies import (false_dependency_call_form, false_dependency_callee_entry,
                                                false_dependency_resources, scalar_merge_source)
 from ibot.reference.guarded_block_layout import JCC, fix_guarded_branches
-from ibot.reference.inline_module import inline_decoded_calls
+from ibot.reference.inline_module import InlineOptions, InlineResult, inline_decoded_calls
 from ibot.reference.inline_traversal import INDIRECT_BRANCH_OPCODES
 from ibot.reference.mispredict import branch_is_eligible, region_fits
 from ibot.reference.pass_dispatch import DEFAULT_SETTINGS
@@ -232,7 +232,7 @@ def apply_dependency_loops(functions, describe, direct, tool, *, jump_table_tag=
 
 def predict_through_inlining(functions, headers, symbols, tags, profile_entries, tool, *, promote=None,
                             remove_prefetch=None, optimize_ntstores=None, vectorize_reads=None,
-                            observe=lambda name, functions: None):
+                            observe=lambda name, functions: None, inline_options: InlineOptions | None = InlineOptions()):
     functions = {r: remove_decoded_nops(f) for r, f in functions.items()}
     observe('RemoveNops', functions)
     if remove_prefetch is not None:
@@ -252,9 +252,12 @@ def predict_through_inlining(functions, headers, symbols, tags, profile_entries,
         functions, promotion = promote(functions, headers, tags)
     observe('IndirectCallPromotion', functions)
     describe = descriptors(tool, functions)
+    if inline_options is None:
+        return InlineResult(functions, (), (), ()), describe, promotion
     kept = frozenset(tags[name] for name in ('NeedOriginalAddress', 'InlineStack') if name in tags)
     inlining = inline_decoded_calls(functions, symbols, describe, retained_named_tags=kept,
-                                    indirect_symbols=lambda row: tuple(e.symbol for e in profile_entries(row) if e.symbol))
+                                    indirect_symbols=lambda row: tuple(e.symbol for e in profile_entries(row) if e.symbol),
+                                    **inline_options._asdict())
     observe('AngelFireInliner', inlining.functions)
     return inlining, describe, promotion
 
@@ -262,7 +265,8 @@ def predict_through_inlining(functions, headers, symbols, tags, profile_entries,
 def predict_decoded(functions, headers, opcodes, ranks, symbols, tags, profile_entries, original_target, tool, *,
                     promote=None, observe_conversion_input=None, observe_inline_order=None, ntstore=False,
                     ntstore_threshold=NTSTORE_COUNT_THRESHOLD, ntstore_predecessor_order=None,
-                    vector_target=None, observe_vectorization=None, prefetch: PrefetchPolicy | None = None):
+                    vector_target=None, observe_vectorization=None, prefetch: PrefetchPolicy | None = None,
+                    inline_options: InlineOptions | None = InlineOptions()):
     fragments = {r: {label: headers[label].fragment for label in fn.layout} for r, fn in functions.items()}
     alignment = {label: (h.alignment, h.budget) for label, h in headers.items()}
     stages = []
@@ -316,7 +320,7 @@ def predict_decoded(functions, headers, opcodes, ranks, symbols, tags, profile_e
         functions, headers, symbols, tags, profile_entries, tool, promote=promote, observe=record,
         remove_prefetch=remove_prefetch if prefetch is not None else None,
         optimize_ntstores=optimize_ntstores if ntstore else None,
-        vectorize_reads=vectorize_reads if vector_target is not None else None)
+        vectorize_reads=vectorize_reads if vector_target is not None else None, inline_options=inline_options)
     if observe_inline_order is not None:
         observe_inline_order(inlining.order)
     functions = inlining.functions

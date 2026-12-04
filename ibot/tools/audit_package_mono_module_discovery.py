@@ -38,10 +38,11 @@ def fingerprint(values):
     return dict(count=len(values), sha256=hashlib.sha256(struct.pack(f'<{len(values)}Q', *values)).hexdigest())
 
 
-def independent_decode(raw, start):
+def independent_decode(raw, start, *, failures=None):
     decoder = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
     decoder.skipdata = True
     cursor, end = start, start + len(raw)
+    previous_failure = False
     heads, calls, jumps, indirect_calls, indirect_jumps = set(), [], [], [], []
     while cursor < end:
         limit = min(cursor + 32768, end)
@@ -58,6 +59,9 @@ def independent_decode(raw, start):
                         (indirect_calls if mnemonic == 'call' else indirect_jumps).append(pc)
                     else:
                         (calls if mnemonic == 'call' else jumps).append((pc, target))
+            elif failures is not None and not previous_failure:
+                failures.append(pc)
+            previous_failure = name == '.byte'
             if cursor >= limit:
                 break
         else:

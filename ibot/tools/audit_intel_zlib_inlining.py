@@ -11,9 +11,11 @@ import struct
 from unicorn import x86_const as x
 
 from ibot.reference.decoded_call_promotion import annotation_value
-from ibot.reference.inline_module import DirectTarget, _summary, inline_decoded_calls, is_tail_call
-from ibot.reference.inline_traversal import INDIRECT_BRANCH_OPCODES, InlineInstruction
+from ibot.reference.decoded_liveness import RSP
+from ibot.reference.inline_module import DirectTarget, InlineOptions, _summary, inline_decoded_calls, is_tail_call
+from ibot.reference.inline_traversal import INDIRECT_BRANCH_OPCODES, POP_OPCODES, PUSH_OPCODES, InlineInstruction
 from ibot.reference.promotion import CallProfileEntry
+from ibot.reference.vector_lift_operands import llvm_lift_tables
 from ibot.reference.x86_shortening import prime_operand_count
 from . import audit_intel_zlib_compilation as z
 from .audit_intel_inline_candidates import FLAGS
@@ -50,7 +52,10 @@ def check_trampoline_opcodes(image):
 def descriptors(tool, functions):
     flags = instruction_flags(tool)
     assert {name for name, value in flags.items() if value & (1 << 11)} == INDIRECT_BRANCH_OPCODES
-    stack = register_aliases(tool)[1][61]
+    stack = register_aliases(tool)[1][RSP]
+    _, operands = llvm_lift_tables(tool)
+    implicit_stack = {name for name, descriptor in operands.items()
+                      if not stack.isdisjoint(descriptor.implicit_reads) or not stack.isdisjoint(descriptor.implicit_definitions)}
     forms = dict.fromkeys(encoder_key(row) for fn in functions.values() for b in fn.blocks for row in b.code)
     sizes = dict(zip(forms, map(int, encode_symbolic_forms(tool, forms, '--measure')), strict=True))
 
@@ -63,10 +68,11 @@ def descriptors(tool, functions):
         length = annotation_value(row, 8)
         size = length if native_size and length is not None else native_size
         tail = is_tail_call(row)
+        stack_use = row.opcode in implicit_stack or any(k == 1 and v in stack for k, v in prime(row))
         return InlineInstruction(size, pseudo=native_size == 0, returns=bool(flags[row.opcode] & (1 << 5)),
                                  tail=tail, calls=tail or bool(flags[row.opcode] & (1 << 7)),
-                                 push_or_pop=row.opcode.startswith(('PUSH', 'POP')),
-                                 accesses_stack_pointer=any(k == 1 and v in stack for k, v in prime(row)))
+                                 push_or_pop=row.opcode in PUSH_OPCODES or row.opcode in POP_OPCODES,
+                                 accesses_stack_pointer=stack_use)
     return describe
 
 
@@ -234,14 +240,18 @@ def check_outputs(functions, native):
     return dict(checked)
 
 
-def compare_pass(machine, image, tool):
+def compare_pass(machine, image, tool, *, options=InlineOptions(), include_candidates=False):
     sites = json.loads((z.EVIDENCE / 'pass-sequence.json').read_bytes())['pass_sites']
     site, = (int(k) for k, s in sites.items() if s['name'] == 'AngelFireInliner')
     machine.run(DISPATCH_START, site)
     graph = InlineGraph(machine, image)
     source = graph.read()
     describe = descriptors(tool, source)
-    initial = {r: s for r, f in source.items() if (s := _summary(f, describe)) is not None}
+
+    def candidates(functions):
+        return {r: s for r, f in functions.items() if (s := _summary(f, describe, options.inline_non_leaf)) is not None}
+
+    initial = candidates(source)
     locations, resumes, counts = [], [], []
 
     def cloned(site, cursor, instruction, update):
@@ -251,8 +261,8 @@ def compare_pass(machine, image, tool):
 
     preserved = frozenset(graph.tags[name] for name in ('InlineStack', 'NeedOriginalAddress') if name in graph.tags)
     model = inline_decoded_calls(source, graph.symbols, describe, retained_named_tags=preserved, on_clone=cloned,
-                                 indirect_symbols=lambda row: tuple(s for s, _ in graph.profile(row)))
-    expected = {r: s for r, f in model.functions.items() if (s := _summary(f, describe)) is not None}
+                                 indirect_symbols=lambda row: tuple(s for s, _ in graph.profile(row)), **options._asdict())
+    expected = candidates(model.functions)
     ordinals = {r: {b.label: i for i, b in enumerate(f.blocks)} for r, f in model.functions.items()}
     predicted = [(r, ordinals[r][block], index, callee) for r, block, index, callee in locations]
     continuations = [(ordinals[r][b], i, tuple(ordinals[r][q] for q in queued)) for r, b, i, queued in resumes]
@@ -263,6 +273,7 @@ def compare_pass(machine, image, tool):
               len({c.caller for c in model.clones}), sum(c.size_change for c in model.clones))
     assert totals == counters, (totals, counters)
     checked = check_outputs(model.functions, graph.read())
+    details = dict(visit_order=workers, before=initial, after=expected) if include_candidates else {}
     return dict(functions=len(source), caller_visits=len(workers), initial_candidates=len(initial),
                 initially_tail_only=sum(t for _, t in initial.values()), final_candidates=len(expected),
                 candidate_changes=sum(expected.get(r) != initial.get(r) for r in set(initial) | set(expected)),
@@ -270,7 +281,7 @@ def compare_pass(machine, image, tool):
                 charged_block_executions=totals[0], profiled_call_executions=totals[1], estimated_code_growth=totals[4],
                 cascade_registrations=sum(len(q) for _, _, q in continuations),
                 newly_allocated_blocks=checked['blocks']-sum(len(f.blocks) for f in source.values()),
-                output=checked, clone_sites=predicted)
+                output=checked, clone_sites=predicted, **details)
 
 
 def audit(dll, library):

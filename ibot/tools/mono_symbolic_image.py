@@ -65,10 +65,9 @@ def choose_widths(blocks, flat, forms, variants, encoded, translated_rva):
             else:
                 fixed.extend(encoded[variants[form_id][form.name]][0])
         bodies.append(_BlockBody(bytes(fixed), (), (), tuple(branches), ()))
-        if index == 0:
-            alignments.append((16, False))
-        else:
-            alignments.append((block.alignment if block.alignment > 1 else 0, bool(block.padding_budget)))
+        # A function entry always starts with a 16-byte request. Its block can still have an optional budget.
+        boundary = 16 if index == 0 else block.alignment
+        alignments.append((boundary if boundary > 1 else 0, bool(block.padding_budget)))
     first, sizes = _initial_jump_layout(bodies, alignments)
     initial = {}
     end = 0

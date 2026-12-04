@@ -11,17 +11,18 @@ from ibot.reference.decoded_call_promotion import RIP, annotation_value, set_ann
 from ibot.reference.decoded_module import DecodedBlock, DecodedFunction, X86_NOPS
 from ibot.reference.decoded_profile_counts import (CountBlock, expand_decoded_ranges, lifted_branch_counts,
                                                    lifted_successor_words)
-from ibot.reference.direct_function_discovery import profiled_candidate_windows, profiled_section_candidates
+from ibot.reference.direct_function_discovery import decoder_window, profiled_candidate_windows, profiled_section_candidates
 from ibot.reference.function_boundaries import reconcile_function_extent
 from ibot.reference.function_frequency import DEFAULT_EXE_FREQUENCY, exe_frequency_threshold
 from ibot.reference.incomplete_function_filter import incomplete_leaf
 from ibot.reference.inline_module import DirectTarget
+from ibot.reference.inline_traversal import POP_OPCODES
 from ibot.reference.llvm_x86_decode import decode_source
 from ibot.reference.pe_switch_profile import exception_function_extents
 from ibot.reference.profile_records import BRANCH, RANGE, U64_MAX, attach_sections, profile_sections, profile_vectors
 from ibot.reference.promotion import CallProfileEntry, hardware_call_profile
 from ibot.reference.vector_lift_operands import llvm_lift_tables
-from ibot.tools.audit_package_mono_module_discovery import fingerprint
+from ibot.tools.audit_package_mono_module_discovery import fingerprint, independent_decode
 from ibot.tools.decoded_dispatch_inputs import SourceBlock
 from ibot.tools.llvm19_mc import instruction_flags
 from ibot.tools.pe_image_switches import ImageBaseTable, image_tables, source_code_ends
@@ -29,12 +30,7 @@ from ibot.tools.pe_leaf_graph import ImageSwitch, reachable_leaf
 
 
 DIRECT_JUMPS = frozenset(('JMP_1', 'JMP_2', 'JMP_4'))
-STACK_RESTORES = frozenset((
-    'LEAVE', 'LEAVE64', 'POP16r', 'POP16rmm', 'POP16rmr', 'POP32r', 'POP32rmm', 'POP32rmr',
-    'POP64r', 'POP64rmm', 'POP64rmr', 'POPA16', 'POPA32', 'POPDS16', 'POPDS32', 'POPES16', 'POPES32',
-    'POPF16', 'POPF32', 'POPF64', 'POPFS16', 'POPFS32', 'POPFS64', 'POPGS16', 'POPGS32', 'POPGS64',
-    'POPSS16', 'POPSS32',
-))
+STACK_RESTORES = POP_OPCODES | {'LEAVE', 'LEAVE64'}
 # Named annotation identities are private to this graph. Handles are source instruction RVAs.
 COUNT, CALL_PROFILE = 16, 17
 PIC_LEA, PIC_RELATED, TABLE_ADDRESS, INDEX_REGISTER = 11, 12, 13, 14
@@ -346,12 +342,15 @@ def bind_instruction(source, blocks, selected, table_starts, symbol, import_tail
         name = 'JMP32m'
     elif register_tail:
         name = 'JMP32r'
+    elif tail and name in DIRECT_JUMPS:
+        # The builder gives a cross-function jump a full displacement before writer relaxation.
+        name = 'JMP_4'
     row = row._replace(opcode=name, operands=tuple(operands))
     return row, tail, target
 
 
 def build(module, section, decoded, wire, tool, loaded, *, leaves_only=False, other_functions=(), filter_incomplete=False,
-          speculative=False, debug_no_optimize_func_addresses='', exe_frequency=DEFAULT_EXE_FREQUENCY):
+          speculative=False, debug_no_optimize_func_addresses='', exe_frequency=DEFAULT_EXE_FREQUENCY, decoder_failures=None):
     root, = struct.unpack_from('<I', wire)
     branch_bytes, range_bytes = profile_vectors(wire, root)
     profiled_sections = profile_sections(module, 0)
@@ -360,8 +359,14 @@ def build(module, section, decoded, wire, tool, loaded, *, leaves_only=False, ot
     extents, windows = candidate_windows(module, section, decoded, outgoing, incoming)
     if leaves_only:
         windows = [(r, end, admitted) for r, end, admitted in windows if r not in extents]
+    if decoder_failures is None:
+        decoder_failures = []
+        independent_decode(module.get_data(section.VirtualAddress, section.Misc_VirtualSize), section.VirtualAddress,
+                           failures=decoder_failures)
+    admitted_windows = [(r, end) for r, end, admitted in windows if admitted]
+    effective = [(r, *decoder_window(r, end, decoder_failures)) for r, end in admitted_windows]
     imports = import_slots(module)
-    bodies, thunks, image_switches = source_bodies(module, windows, extents, tool, imports, decoded)
+    bodies, thunks, image_switches = source_bodies(module, effective, extents, tool, imports, decoded)
     flags = instruction_flags(tool)
     tables, image_switches = dispatch_tables(module, bodies, tool, image_switches, extents)
     groups, edges = partition(bodies, tables, flags)
@@ -426,8 +431,12 @@ def build(module, section, decoded, wire, tool, loaded, *, leaves_only=False, ot
         weighted[rva] = frequency, valid, visits, weights
         committed += added
     evidence = dict(branch_rows=len(branch_bytes)//BRANCH.size, range_rows=len(range_bytes)//RANGE.size,
-                    candidates=fingerprint(r for r, _, _ in windows), admitted=fingerprint(bodies), admitted_import_thunks=len(thunks),
+                    candidates=fingerprint(r for r, _, _ in windows), admitted=fingerprint(r for r, _ in admitted_windows),
+                    admitted_import_thunks=len(thunks),
                     selected=fingerprint(retained), selected_import_thunks=len(thunks.intersection(retained)))
+    rejected = [(r, end) for r, end, large_enough in effective if not large_enough]
+    if rejected:
+        evidence['short_decode_windows'] = rejected
     if debug_no_optimize_func_addresses:
         evidence['debug_address_filter'] = dict(first_text_rva=first_text, removed=sorted(debug_removed))
     source = assemble(groups, edges, tables, image_switches, weighted, outgoing, imports, flags, loaded,

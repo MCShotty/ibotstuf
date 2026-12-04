@@ -116,3 +116,18 @@ class DispatchedInliningTest(unittest.TestCase):
         self.assertEqual(first.functions[11].blocks[0].code, source[11].blocks[0].code)
         self.assertEqual(last.functions[11].blocks[0].code, (row("ADD64rr"), row("RET64")))
         self.assertEqual(last.inlining.order, (203, 72, 11))
+
+    def test_non_leaf_option_and_implicit_stack_use_are_independent(self):
+        host = leaf(row("CALL64pcrel32", (5, 20)), row("RET64"))
+        callee = leaf(row("CALL64r", (1, 60)), row("RET64"))
+        for non_leaf in (False, True):
+            for stack_use in (False, True):
+                with self.subTest(non_leaf=non_leaf, stack_use=stack_use):
+                    def operand_info(instruction):
+                        if instruction.opcode == "CALL64r":
+                            return InlineInstruction(3, calls=True, accesses_stack_pointer=stack_use)
+                        return describe(instruction)
+
+                    result = dispatch_decoded_inlining({10: host, 20: callee}, {20: DirectTarget(20)},
+                                                       operand_info, inline_non_leaf=non_leaf)
+                    self.assertEqual(bool(result.inlining.clones), non_leaf and not stack_use)
