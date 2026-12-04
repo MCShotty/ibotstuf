@@ -6,8 +6,11 @@ from itertools import chain
 from ibot.reference.decoded_block_layout import decoded_block_alignments, place_profiled_blocks
 from ibot.reference.decoded_dependency_loops import decoded_dependency_loops
 from ibot.reference.decoded_function_order import order_decoded_functions
-from ibot.reference.decoded_mispredict import convert_profiled_arm, region_decisions
+from ibot.reference.decoded_liveness import decoded_live_registers, primary_register_summaries
+from ibot.reference.decoded_mispredict import lower_single_arm, region_decisions
 from ibot.reference.decoded_module import normalize_decoded_function, remove_decoded_nops
+from ibot.reference.decoded_nested_mispredict import plan_nested_region, terminal_jcc_index
+from ibot.reference.decoded_region_rewrite import apply_region_rewrites, rewrite_decoded_region_head
 from ibot.reference.decoded_scalar_dependency import (DependencyCall, ScalarDependencyRegisters, analyze_register_loop,
                                                      select_dependency_callee)
 from ibot.reference.decoded_split import apply_decoded_split
@@ -26,7 +29,8 @@ from .audit_package_mono_compiler_intake import binary_functions
 from .audit_package_mono_optimization_passes import FRAME, run_passes
 from .audit_package_mono_symbolic_writer import input_digest
 from .decoded_dispatch_inputs import SourceBlock, stage_fingerprint, symbolic_program
-from .llvm19_mc import instruction_flags, memory_operand_indices, register_aliases, register_parents, register_subregisters
+from .llvm19_mc import (instruction_flags, memory_fold_opcodes, memory_operand_indices, register_aliases,
+                        register_parents, register_subregisters)
 from .mono_writer_operands import read_program
 
 
@@ -53,31 +57,58 @@ def branch_conversion_tables(tool):
     return roots, widths, desc, aliases, register_subregisters(tool), instruction_flags(tool), memory_operand_indices(tool)
 
 
-def convert_mispredictions(functions, tool, *, tail_sites=None):
+def convert_mispredictions(functions, tool, *, tail_sites=None, symbols=None, indirect_profiles=None):
     conditional = converted = 0
     result = dict(functions)
-    tables = None
-    for rva, fn in functions.items():
+    tables = folds = None
+    summaries = None
+    regions_seen = 0
+    for rva in sorted(functions):
+        fn = functions[rva]
         if not fn.has_optimizable_cfg:
             continue
-        candidates = []
+        candidates = {}
         for original in fn.blocks:
-            if len(original.successors) != 2 or not any(row.opcode in JCC for row in original.code[-2:]):
+            if len(original.successors) != 2 or not any(row.opcode in JCC for row in reversed(original.code)):
                 continue
             conditional += 1
             first, second = original.successors
-            if branch_is_eligible(2, True, original.count, first.samples, second.samples, first.misses):
-                candidates.append(original.label)
-        if candidates:
+            if not branch_is_eligible(2, True, original.count, first.samples, second.samples, first.misses):
+                continue
             if tables is None:
                 tables = branch_conversion_tables(tool)
-            tails = tail_sites.get(rva, ()) if tail_sites is not None else ()
-            for head, _, size in region_decisions(fn, candidates, tables, tails):
-                if size is None or not region_fits(*size):
-                    continue
-                current = result[rva]
-                result[rva] = convert_profiled_arm(current, head, *tables)
-                converted += result[rva] is not current
+                folds = memory_fold_opcodes(tool)
+            terminal = terminal_jcc_index(original, tables[5])
+            if terminal is not None:
+                candidates[original.label] = terminal
+        if not candidates:
+            continue
+        _, _, descriptors, aliases, subregisters, flags, _ = tables
+        tails = tail_sites.get(rva, ()) if tail_sites is not None else ()
+        live, rewrites = None, {}
+        for head, _, size in region_decisions(fn, candidates, tables, tails):
+            if size is None or not region_fits(*size):
+                continue
+            if live is None:
+                if summaries is None and symbols is not None:
+                    primary = primary_register_summaries(functions, symbols, descriptors, aliases, flags,
+                                                         tail_sites=tail_sites, indirect_profiles=indirect_profiles)
+                    summaries = {symbol: primary.get(target.function, frozenset()) for symbol, target in symbols.items()}
+                live = decoded_live_registers(fn, descriptors, aliases, subregisters, call_summaries=summaries,
+                                              tail_sites=tails, opcode_flags=flags)
+            if size[1] == 1:
+                region = lower_single_arm(fn, head, *tables, live=live, memory_folds=folds)
+                if region is not None:
+                    original, _, join, lowered = region
+                    rewrites[head] = rewrite_decoded_region_head(original, join.label, lowered, candidates[head])
+            elif size[1] == 2:
+                lowered_head = plan_nested_region(fn, head, *tables, live=live, memory_folds=folds)
+                if lowered_head is not None:
+                    rewrites[head] = lowered_head
+        installed = apply_region_rewrites(fn, rewrites, regions_seen=regions_seen)
+        result[rva] = installed.function
+        converted += len(installed.installed_heads)
+        regions_seen = installed.regions_seen
     return result, conditional, converted
 
 
@@ -213,7 +244,7 @@ def predict_through_inlining(functions, headers, symbols, tags, profile_entries,
 
 
 def predict_decoded(functions, headers, opcodes, ranks, symbols, tags, profile_entries, original_target, tool, *,
-                    promote=None):
+                    promote=None, observe_conversion_input=None):
     fragments = {r: {label: headers[label].fragment for label in fn.layout} for r, fn in functions.items()}
     alignment = {label: (h.alignment, h.budget) for label, h in headers.items()}
     stages = []
@@ -226,7 +257,10 @@ def predict_decoded(functions, headers, opcodes, ranks, symbols, tags, profile_e
     inlining, describe, promotion = predict_through_inlining(
         functions, headers, symbols, tags, profile_entries, tool, promote=promote, observe=record)
     functions = inlining.functions
-    functions, conditionals, converted = convert_mispredictions(functions, tool)
+    if observe_conversion_input is not None:
+        observe_conversion_input(functions)
+    functions, conditionals, converted = convert_mispredictions(functions, tool, symbols=symbols,
+                                                               indirect_profiles=profile_entries)
     record('IBTMispredictOpt')
     functions = {r: place_profiled_blocks(f, describe) for r, f in functions.items()}
     record('ReorderBasicBlocks')

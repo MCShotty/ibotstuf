@@ -6,7 +6,8 @@ from dataclasses import dataclass
 
 import capstone
 
-from ..reference.decoded_profile_counts import CountBlock, expand_decoded_ranges, lifted_branch_counts
+from ..reference.decoded_profile_counts import (CountBlock, expand_decoded_ranges, lifted_branch_counts,
+                                                lifted_successor_words)
 from ..reference.direct_function_discovery import decoder_window
 from ..reference.llvm_x86_decode import decode_source
 from ..reference.profile_records import U64_MAX
@@ -165,18 +166,8 @@ def lifted_flow(first, blocks, successors, tables, outgoing, incoming):
     shape, weights = [], {}
     for pc, rows in blocks.items():
         targets = successors[pc]
-        words = [(0, 0)] * len(targets)
-        if len(rows) >= 2:
-            prior = rows[-2]
-            dest = prior.direct_target()
-            if prior.instruction.opcode.startswith('JCC_') and dest in targets:
-                words[targets.index(dest)] = outgoing.get(prior.address, {}).get(dest, (0, 0))
         branch = rows[-1].address
-        for dest in targets:
-            index = targets.index(dest)
-            count, misses = outgoing.get(branch, {}).get(dest, (0, 0))
-            words[index] = ((words[index][0] + count) & U64_MAX, misses)
-        weights[pc] = tuple(words)
+        weights[pc] = lifted_successor_words(rows, targets, outgoing)
         peak = 0
         for row in rows:
             name = row.instruction.opcode

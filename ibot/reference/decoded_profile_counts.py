@@ -15,6 +15,22 @@ class CountBlock:
     initial_count: int
 
 
+def lifted_successor_words(rows, targets, outgoing):
+    """Seed a paired Jcc edge, then attach the last instruction's count and miss to each successor."""
+    words = [(0, 0)] * len(targets)
+    if len(rows) >= 2:
+        prior = rows[-2]
+        dest = prior.direct_target()
+        if prior.instruction.opcode.startswith('JCC_') and dest in targets:
+            words[targets.index(dest)] = outgoing.get(prior.address, {}).get(dest, (0, 0))
+    final = outgoing.get(rows[-1].address, {})
+    for dest in targets:
+        index = targets.index(dest)
+        count, misses = final.get(dest, (0, 0))
+        words[index] = ((words[index][0] + count) & U64_MAX, misses)
+    return tuple(words)
+
+
 def expand_decoded_ranges(blocks, branches, ranges):
     """Return committed edges, successor weights and block counts for a source-ordered CFG."""
     by_start = {b.start: i for i, b in enumerate(blocks)}

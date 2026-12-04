@@ -1,10 +1,11 @@
 """Compute the default Intel x86 live-in masks used to choose branch-conversion temporaries."""
 
+from collections import deque
 from functools import cache
 from typing import NamedTuple
 
 from .false_dependencies import is_zeroing_gpr_xor
-from .inline_module import is_tail_call
+from .inline_module import call_graph_postorder, is_tail_call
 from .liveness import refine_live_registers, solve_liveness
 from .mispredict import TEMPORARY_GPR_CANDIDATES
 from .x86_shortening import prime_operand_count
@@ -21,18 +22,86 @@ class DecodedLiveness(NamedTuple):
     live_out: dict[int, frozenset[int]]
 
 
-def register_transfer(row, descriptor, aliases, subregisters):
+def call_symbol(row):
+    if row.operands and row.operands[0][0] == 5:
+        return row.operands[0][1]
+    return None
+
+
+def primary_register_summaries(functions, symbols, descriptors, aliases, opcode_flags, *, tail_sites=None,
+                               indirect_profiles=None):
+    """Compute the default RegAnalysis primary map used for both call queries in liveness."""
+    unknown = frozenset(range(len(aliases)))
+    local, calls, outgoing, incoming = {}, {}, {}, {}
+    for owner in sorted(functions):
+        function = functions[owner]
+        outgoing.setdefault(owner, {})
+        direct = set()
+        modified = set()
+        tails = tail_sites.get(owner, ()) if tail_sites is not None else ()
+        blocks = {block.label: block for block in function.blocks}
+        for label in function.layout:
+            for i, row in enumerate(blocks[label].code):
+                if opcode_flags[row.opcode] & (1 << 7) or (label, i) in tails or is_tail_call(row):
+                    target = symbols.get(call_symbol(row))
+                    if target is None:
+                        modified.update(unknown)
+                        # Profiled indirect targets affect graph traversal. The call's register mask stays unknown.
+                        entries = (indirect_profiles(row)
+                                   if indirect_profiles is not None and row.opcode in ('CALL64r', 'CALL64m') else ())
+                        destinations = (symbols[e.symbol].function for e in entries if e.symbol in symbols)
+                    else:
+                        direct.add(target.function)
+                        destinations = (target.function,)
+                    for destination in destinations:
+                        if destination in functions:
+                            outgoing[owner][destination] = None
+                            outgoing.setdefault(destination, {})
+                            incoming.setdefault(destination, {})[owner] = None
+                else:
+                    descriptor = descriptors[row.opcode]
+                    for register in descriptor.implicit_definitions:
+                        modified.update(aliases[register])
+                    for kind, register in row.operands[:descriptor.explicit_definitions]:
+                        if kind == 1:
+                            modified.update(aliases[register])
+        local[owner] = (frozenset(modified) if function.translatable and function.state in (2, 3, 4)
+                        else unknown)
+        calls[owner] = direct
+
+    primary = {}
+    queue = deque(call_graph_postorder(outgoing))
+    pending = set(queue)
+    while queue:
+        owner = queue.popleft()
+        pending.remove(owner)
+        mask = local[owner].union(*(primary.get(target, ()) for target in calls[owner]))
+        if calls[owner] and not primary:
+            mask = unknown
+        if primary.get(owner) != mask:
+            primary[owner] = mask
+            for caller in incoming.get(owner, ()):
+                if caller not in pending:
+                    pending.add(caller)
+                    queue.append(caller)
+    return primary
+
+
+def register_transfer(row, descriptor, aliases, subregisters, *, call_summary=None, tail_call=False, is_call=False):
     """Return the killed and generated registers with the default assume-ABI option clear."""
     operands = row.operands[:prime_operand_count(row.operands)]
-    tail = is_tail_call(row)
-    if tail or row.opcode.startswith("CALL"):
-        returns = frozenset().union(*(aliases[r] for r in RETURN_REGISTERS))
-        reads = {r for kind, r in operands if kind == 1} | set(ARGUMENT_REGISTERS)
-        if not tail:
-            reads.update((RSP, SSP))
-        if tail and EFLAGS in descriptor.implicit_reads:
-            reads.add(EFLAGS)
-        return returns, returns.union(*(aliases[r] for r in reads))
+    tail = tail_call or is_tail_call(row)
+    if tail or is_call or row.opcode.startswith("CALL"):
+        reads = {r for kind, r in operands if kind == 1} | set(descriptor.implicit_reads)
+        if call_summary is None or len(call_summary) == len(aliases):
+            killed = frozenset().union(*(aliases[r] for r in RETURN_REGISTERS))
+            reads.update(ARGUMENT_REGISTERS)
+        else:
+            killed = call_summary
+        generated = killed.union(*(aliases[r] for r in reads))
+        if not (tail and EFLAGS in descriptor.implicit_reads):
+            generated -= {EFLAGS}
+        return killed, generated
 
     definitions = set(descriptor.implicit_definitions)
     definitions.update(r for kind, r in operands[:descriptor.explicit_definitions] if kind == 1)
@@ -44,21 +113,26 @@ def register_transfer(row, descriptor, aliases, subregisters):
     return killed, frozenset().union(*(aliases[r] for r in reads))
 
 
-def decoded_live_registers(function, descriptors, aliases, subregisters):
+def decoded_live_registers(function, descriptors, aliases, subregisters, *, call_summaries=None, tail_sites=(),
+                           opcode_flags=None):
     """Compute the refined instruction live-in and block live-out masks."""
     labels = {block.label: i for i, block in enumerate(function.blocks)}
     children = tuple(members - {r} for r, members in enumerate(subregisters))
     count = len(aliases)
 
     @cache
-    def transfer(row):
-        return register_transfer(row, descriptors[row.opcode], aliases, subregisters)
+    def transfer(row, tail):
+        summary = call_summaries.get(call_symbol(row)) if call_summaries is not None else None
+        call = bool(opcode_flags and opcode_flags[row.opcode] & (1 << 7))
+        return register_transfer(row, descriptors[row.opcode], aliases, subregisters, call_summary=summary,
+                                 tail_call=tail, is_call=call)
 
     @cache
     def refine(live):
         return refine_live_registers(live, count, FULL_WIDTH_GPRS, children, aliases)
 
-    blocks = [(tuple(transfer(row) for row in block.code), tuple(labels[edge.target] for edge in block.successors))
+    blocks = [(tuple(transfer(row, (block.label, i) in tail_sites) for i, row in enumerate(block.code)),
+               tuple(labels[edge.target] for edge in block.successors))
               for block in function.blocks]
     outputs, before = solve_liveness(blocks, set(range(count)) - {EFLAGS})
     return DecodedLiveness(

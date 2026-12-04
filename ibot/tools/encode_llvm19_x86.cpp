@@ -17,6 +17,10 @@
 #include "llvm/Support/raw_ostream.h"
 #include "llvm/TargetParser/Triple.h"
 
+#ifdef IBOT_LLVM19_X86_FOLD_TABLES
+#include "llvm/Support/X86FoldTablesUtils.h"
+#endif
+
 #include <cstdint>
 #include <iomanip>
 #include <iostream>
@@ -29,6 +33,82 @@
 extern "C" void LLVMInitializeX86TargetInfo();
 extern "C" void LLVMInitializeX86TargetMC();
 extern "C" void LLVMInitializeX86Disassembler();
+
+#ifdef IBOT_LLVM19_X86_FOLD_TABLES
+// The LLVM 19 x86 backend archive contains these interfaces. Its internal
+// X86InstrFoldTables.h is omitted from the installed development headers.
+namespace llvm {
+struct X86FoldTableEntry {
+  unsigned KeyOp;
+  unsigned DstOp;
+  uint16_t Flags;
+
+  bool operator<(const X86FoldTableEntry &RHS) const {
+    return KeyOp < RHS.KeyOp;
+  }
+  bool operator==(const X86FoldTableEntry &RHS) const {
+    return KeyOp == RHS.KeyOp;
+  }
+  friend bool operator<(const X86FoldTableEntry &TE, unsigned Opcode) {
+    return TE.KeyOp < Opcode;
+  }
+};
+
+const X86FoldTableEntry *lookupUnfoldTable(unsigned MemOp);
+const X86FoldTableEntry *lookupTwoAddrFoldTable(unsigned RegOp);
+const X86FoldTableEntry *lookupFoldTable(unsigned RegOp, unsigned OpNum);
+}
+
+static bool isGeneralRegisterMove(const llvm::MCInstrDesc &desc, const llvm::MCRegisterInfo &registers) {
+    if (!desc.isMoveReg() || desc.getNumDefs() != 1 || desc.getNumOperands() != 2)
+        return false;
+    const int regClass = desc.operands()[0].RegClass;
+    if (regClass < 0 || desc.operands()[1].RegClass != regClass)
+        return false;
+    const auto &group = registers.getRegClass(regClass);
+    return registers.getRegClassName(&group) == std::string("GR") + std::to_string(group.getSizeInBits());
+}
+
+static void printMemoryFolds(const llvm::MCInstrInfo &instructions, const llvm::MCRegisterInfo &registers) {
+    static_assert(LLVM_VERSION_MAJOR == 19);
+    std::vector<llvm::X86FoldTableEntry> rows(instructions.getNumOpcodes());
+    for (unsigned opcode = 0; opcode < rows.size(); ++opcode) {
+        if (const auto *entry = llvm::lookupUnfoldTable(opcode)) {
+            if (entry->DstOp >= rows.size())
+                return;
+            rows[opcode] = *entry;
+        }
+    }
+    for (unsigned opcode = 0; opcode < rows.size(); ++opcode) {
+        const auto &desc = instructions.get(opcode);
+        if (desc.isPseudo())
+            continue;
+        // Intel permits remapping the address of two-address memory operations.
+        // LLVM's unfold table omits those operations because unfolding separates the load and store.
+        if (const auto *entry = llvm::lookupTwoAddrFoldTable(opcode)) {
+            if (entry->DstOp >= rows.size())
+                return;
+            rows[entry->DstOp] = {entry->DstOp, opcode, llvm::TB_FOLDED_LOAD | llvm::TB_FOLDED_STORE};
+        }
+        // Intel also adds the stores for the ordinary general-purpose register copies.
+        if (isGeneralRegisterMove(desc, registers)) {
+            if (const auto *entry = llvm::lookupFoldTable(opcode, 0)) {
+                if (entry->DstOp >= rows.size())
+                    return;
+                if (entry->Flags & llvm::TB_FOLDED_STORE)
+                    rows[entry->DstOp] = {entry->DstOp, opcode, llvm::TB_FOLDED_STORE};
+            }
+        }
+    }
+    for (unsigned opcode = 0; opcode < rows.size(); ++opcode) {
+        const auto &row = rows[opcode];
+        if (row.DstOp)
+            std::cout << instructions.getName(opcode).str() << ' ' << instructions.getName(row.DstOp).str()
+                      << ' ' << (row.Flags & llvm::TB_INDEX_MASK) << ' ' << bool(row.Flags & llvm::TB_FOLDED_LOAD)
+                      << ' ' << bool(row.Flags & llvm::TB_FOLDED_STORE) << '\n';
+    }
+}
+#endif
 
 static std::vector<uint8_t> registerWidths(const llvm::MCRegisterInfo &registers) {
     std::vector<uint8_t> widths(registers.getNumRegs());
@@ -214,6 +294,12 @@ int main(int argc, char **argv) {
     std::unique_ptr<llvm::MCInstrInfo> instructions(target->createMCInstrInfo());
     if (argc == 2 && std::string(argv[1]) == "--memory-operands") {
         printMemoryOperands(*instructions);
+        return 0;
+    }
+    if (argc == 2 && std::string(argv[1]) == "--memory-folds") {
+#ifdef IBOT_LLVM19_X86_FOLD_TABLES
+        printMemoryFolds(*instructions, *registers);
+#endif
         return 0;
     }
     if (argc == 2 && std::string(argv[1]) == "--instruction-flags") {

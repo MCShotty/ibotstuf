@@ -60,6 +60,21 @@ def direct_call_target(instruction: Instruction, symbols: Mapping[int, DirectTar
     return None
 
 
+def call_graph_postorder(outgoing):
+    """Intel visits call-graph nodes and their successors in reverse storage order."""
+    stack, state, postorder = list(outgoing), {}, []
+    while stack:
+        address = stack.pop()
+        if address not in state:
+            state[address] = 1
+            stack.append(address)
+            stack.extend(target for target in outgoing[address] if target not in state)
+        elif state[address] == 1:
+            state[address] = 2
+            postorder.append(address)
+    return postorder
+
+
 def _function_order(functions, symbols, top_down, indirect_symbols):
     # Intel creates nodes on first encounter while scanning the address-ordered functions and their physical layouts.
     outgoing = {}
@@ -80,16 +95,7 @@ def _function_order(functions, symbols, top_down, indirect_symbols):
                     if destination.function in functions:
                         targets[destination.function] = None
                         outgoing.setdefault(destination.function, {})
-    stack, state, postorder = list(outgoing), {}, []
-    while stack:
-        address = stack.pop()
-        if address not in state:
-            state[address] = 1
-            stack.append(address)
-            stack.extend(target for target in outgoing[address] if target not in state)
-        elif state[address] == 1:
-            state[address] = 2
-            postorder.append(address)
+    postorder = call_graph_postorder(outgoing)
     order = postorder if top_down else reversed(postorder)
     return tuple(address for address in order if functions[address].eligible and functions[address].has_optimizable_cfg)
 

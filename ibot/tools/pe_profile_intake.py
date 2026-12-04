@@ -7,7 +7,8 @@ import struct
 from ibot.reference.control_flow import Edge, EdgeKind
 from ibot.reference.decoded_call_promotion import RIP, annotation_value, set_annotation
 from ibot.reference.decoded_module import DecodedBlock, DecodedFunction, X86_NOPS
-from ibot.reference.decoded_profile_counts import CountBlock, expand_decoded_ranges, lifted_branch_counts
+from ibot.reference.decoded_profile_counts import (CountBlock, expand_decoded_ranges, lifted_branch_counts,
+                                                   lifted_successor_words)
 from ibot.reference.direct_function_discovery import profiled_candidate_windows, profiled_section_candidates
 from ibot.reference.function_boundaries import reconcile_function_extent
 from ibot.reference.inline_module import DirectTarget
@@ -224,10 +225,22 @@ def count_profile(rva, blocks, edges, outgoing, incoming, ranges, *, lifted=Fals
                 continue
             if name.startswith('CALL') or (name.startswith('JMP') and target not in blocks):
                 peak = max(peak, sum(n for n, _ in outgoing.get(row.address, {}).values()) & U64_MAX)
-        # A dual-terminator block has two source PCs. Raw edges above already use
-        # the appropriate PC, so the range expander can key the result by block.
+        # Key traversal ranges by block start until they are committed to the final source instruction.
         scan.append(CountBlock(pc, last.address + last.size, pc, edges[pc], peak))
     committed, weights, counts = expand_decoded_ranges(scan, {k: n for k, (n, _) in initial_edges.items()}, ranges)
+    if lifted:
+        updates = {}
+        for pc, target, count in committed:
+            branch = blocks[pc][-1].address
+            if branch not in updates:
+                updates[branch] = outgoing.get(branch, {}).copy()
+            previous, misses = updates[branch].get(target, (0, U64_MAX))
+            updates[branch][target] = ((previous + count) & U64_MAX, misses)
+        expanded = outgoing | updates
+        branches = {pc: lifted_successor_words(rows, edges[pc], expanded) for pc, rows in blocks.items()}
+        weights = [tuple(n for n, _ in group) for group in branches.values()]
+        visits = lifted_branch_counts(scan, weights, {pc: outside_entries(pc) for pc in blocks})
+        return outside_entries(rva), visits, branches, len(committed)
     added = {(a, b) for a, b, _ in committed}
     entering = Counter()
     branches = {}
@@ -238,11 +251,8 @@ def count_profile(rva, blocks, edges, outgoing, incoming, ranges, *, lifted=Fals
             misses = initial_edges.get((pc, target), (0, U64_MAX if (pc, target) in added else 0))[1]
             values.append((n, misses))
         branches[pc] = tuple(values)
-    if lifted:
-        visits = lifted_branch_counts(scan, weights, {pc: outside_entries(pc) for pc in blocks})
-    else:
-        visits = {pc: max(count, (outside_entries(pc) + entering[pc]) & U64_MAX)
-                  for pc, count in zip(blocks, counts, strict=True)}
+    visits = {pc: max(count, (outside_entries(pc) + entering[pc]) & U64_MAX)
+              for pc, count in zip(blocks, counts, strict=True)}
     return outside_entries(rva), visits, branches, len(committed)
 
 

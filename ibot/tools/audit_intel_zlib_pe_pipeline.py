@@ -72,9 +72,10 @@ def compare_entry(source, graph, module, loaded):
                 assert targets(source.profile_entries(row), source.symbols) == targets(graph.profile_entries(actual), graph.symbols)
 
 
-def compare_run(image, module, raw, section, decoded, wire, loaded, tool, *, inspect=None, observe_layout=None):
+def compare_run(image, module, raw, section, decoded, wire, loaded, tool, *, inspect=None, observe_layout=None,
+                observe_conversion_input=None):
     source = build(module, section, decoded, wire, tool, loaded)
-    predicted = predict(source, tool, report_cold_sites=True)
+    predicted = predict(source, tool, report_cold_sites=True, observe_conversion_input=observe_conversion_input)
     blocks, forms, order, _, _ = predicted
     output_rva = (module.OPTIONAL_HEADER.SizeOfImage + 0xffff) & -0x10000
     built, ranges = rebuild_with_ranges(module, source.discovery, blocks, order, forms, tool, loaded, output_rva)

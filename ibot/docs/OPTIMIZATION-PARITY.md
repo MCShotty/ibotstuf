@@ -17685,6 +17685,53 @@ cases and the visit counts at all eight branch heads under x86-64 emulation.
 
 [Instruction and region decisions](../reference/decoded_mispredict.py) · [Original-worker verdicts and operand controls](../evidence/intel-1.0.10072.1125/mispredict-instruction-suitability.json) · [Full compiler comparison](../tools/audit_intel_zlib_instruction_regions.py) · [Linked images and workload results](../evidence/intel-1.0.10072.1125/zlib-instruction-regions.json)
 
+## Reconstruction 745 · Simultaneous branch conversions from the zlib profile to the linked image
+
+Twelve Windows zlib compression and decompression cases executed 615
+distinct direct conditional branches. Of those, 332 took their branch at
+least once. The comparison repeated the measured branch and interval counts
+4,096 times and supplied controlled miss counts on those 332 sites. It also
+ran a control with the same execution counts and zero misses.
+
+Starting independently from the PE and profile, the reconstruction found
+the same 292 candidates as Intel after inlining, from 272 original branch
+addresses. Both reached the size check on 42 regions. Of the 26 that passed
+it, five exceeded the stack limit, three were declined during lowering and
+18 were rewritten across nine functions. Fifteen rewrites had one interior
+block and three had two. The zero-miss control produced zero rewrites.
+
+Intel plans the regions against the original function and installs them in
+owned block order. In the function at `0xb700` it rewrote the outer
+branch at `0xc023` and then the inner branch at `0xc02c`. The outer rewrite
+had already made the inner head unreachable. Intel retired that head during
+function cleanup. All 17 surviving rewritten heads were reached in the
+linked-image workload. A different region kept an interior block because
+another predecessor still reached it.
+
+At `0xe79f` Intel spilled RBX while forming a nested predicate. R15 was
+live through a direct call. The reconstruction derived the register
+summaries of all 36 functions from the post-inlining graph. It matched
+every bit of all 36 summaries, 1,682 block live-out masks and 8,973
+instruction live-in masks at both load addresses. The register choice,
+stack offsets and all 30 instructions in this head now match.
+
+Two earlier details mattered for this comparison. On a block ending in
+both a conditional and an unconditional jump, Intel adds the earlier
+branch's samples but takes the final miss count from the last instruction.
+Applying that rule in PE intake corrected six original edge records and
+eight after inlining. Memory lowering also checks whether an opcode has
+a register form in the x86 folding table. LLVM 19.1.7 reproduces all
+8,367 entries and all 11,450 absences in Intel's 19,817-opcode catalog,
+including operand indices and load/store flags.
+
+Across the 13 default passes, the reconstruction matched the complete
+55,424-byte control image and 56,160-byte conversion image, including
+the linked bytes at both placements. Each image reproduced all 12
+compression and round-trip results and passed 219 additional tests of exported functions
+at each placement under x86-64 emulation.
+
+[Independent PE-to-image comparison](../tools/audit_intel_zlib_all_measured_branches.py) · [Converted regions and executed heads](../evidence/intel-1.0.10072.1125/zlib-all-measured-branches.json) · [Zero-miss control](../evidence/intel-1.0.10072.1125/zlib-all-measured-branches-zero.json) · [Live register masks](../evidence/intel-1.0.10072.1125/zlib-measured-liveness.json) · [Memory fold catalog comparison](../evidence/intel-1.0.10072.1125/mispredict-memory-folds.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -17692,8 +17739,8 @@ cases and the visit counts at all eight branch heads under x86-64 emulation.
    601 selected Mono functions through the initialized compiler and all 13
    default passes at two load addresses. Checkpoint 705 verifies the complete
    original output, all 601 function records, portable relocation and switch
-   emission at both addresses. Reproduce the pass decisions and machine code
-   independently on the profiled module, then repeat on a different PE.
+   emission at both addresses. Checkpoints 721 and 726 extend the independent
+   comparison from the original PE and profile to the linked image on zlib and Mono.
    Checkpoint 706 reproduces all default block-alignment choices from the
    profile and independently measured instruction sizes. Checkpoint 707
    reconstructs the complete call graph and function order from the
@@ -17715,11 +17762,9 @@ cases and the visit counts at all eight branch heads under x86-64 emulation.
    from their shared input before no-op removal.
    Checkpoint 714 reproduces zlib's complete inliner output. Checkpoint
    715 reproduces all zlib split measurements and the instructions and
-   fragments the pass returns. Compare the larger Mono inliner and split
-   runs. Checkpoint 716 carries the zlib graph from the input to the first
-   pass through linked output and execution at both placements. Reconstruct
-   the earlier PE-to-graph input and compose the larger Mono case with
-   its active indirect-call promotions. Checkpoint 717 reproduces
+   fragments the pass returns. Checkpoint 716 carries the zlib graph from
+   the input to the first pass through linked output and execution at both
+   placements. Checkpoint 717 reproduces
    the full Mono inliner output from the graph following those promotions.
    Checkpoint 718 reproduces all Mono split trials, including both
    rollbacks, and all instructions and fragments at splitter return.
@@ -17738,9 +17783,7 @@ cases and the visit counts at all eight branch heads under x86-64 emulation.
    the final 601 function boundaries from the PE and trace and compares
    every decision with the original. Checkpoint 726 runs all 13 default
    passes on the graph built directly from the Mono PE and BTF0 and
-   reproduces the complete linked image at both load addresses. Extend
-   the independent comparison to a workload that triggers conditional
-   conversion and scalar false-dependency rewriting.
+   reproduces the complete linked image at both load addresses.
    Checkpoints 728–733 carry active register and memory conversions,
    threshold decisions and a rejected direct predicate from a measured
    zlib profile with controlled miss counts through execution of the
@@ -17767,8 +17810,10 @@ cases and the visit counts at all eight branch heads under x86-64 emulation.
    the eight-record register restoration and the taken-path lowering result.
    Checkpoint 744 reproduces instruction eligibility across the measured
    zlib module, including implicit-register and vector instructions.
-   Compare simultaneous branch rewrites across the full set of measured
-   conditionals, including accepted regions that interact in one function.
+   Checkpoint 745 follows all 292 candidates across the measured zlib
+   conditionals and verifies the overlapping rewrites through linked-image
+   execution. Extend the instruction and operand checks to the additional
+   forms exercised by the packaged Mono workload.
    Checkpoints 499–503 cover
    inlined waits, selected alignment and both output routes for an
    acyclic promoted caller. Checkpoints 504–505 trace a surviving
@@ -18045,8 +18090,11 @@ cases and the visit counts at all eight branch heads under x86-64 emulation.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.
-   The packaged memory routines supply real absolute-switch inputs.
-   Both original front-end paths for those source forms are established.
+   The packaged memory routines supply 18 real absolute jumps over eight
+   referenced tables. Both routines fall outside the Windows unwind index.
+   The original default front end leaves their tables unregistered. The
+   shipped profile catalog contains 32 module identities and has no entry
+   for the compiler DLL that contains the routines.
    Checkpoints 495–496 follow a compiler-produced switch from its raw
    numeric operand through registration, binding and both output drivers.
    Checkpoint 520 measures execution of that switch and obtains actual

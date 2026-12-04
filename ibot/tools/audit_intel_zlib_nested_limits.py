@@ -177,7 +177,8 @@ def observe_selection(machine, image, tool):
             options = replace(mp.DEFAULT_OPTIONS, max_stack_instructions=stack['limit'])
             assert stack['accepted'] == mp.stack_fits(stack['records'], options)
         elif site == COMPUTE:
-            head, predicate = computed_predicate(machine, vm.reg_read(x.UC_X86_REG_RCX))
+            sources, predicate = computed_predicate(machine, vm.reg_read(x.UC_X86_REG_RCX))
+            head, = sources
             assert by_head[by_pointer[head]]['stack'] is stack
             stack['predicates'].append(predicate)
         elif site == 0x1161DD7:

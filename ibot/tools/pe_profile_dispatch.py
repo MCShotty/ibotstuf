@@ -38,7 +38,7 @@ def bound_promotions(functions, source):
     return bound
 
 
-def predict(source, tool, *, report_cold_sites=False):
+def predict(source, tool, *, report_cold_sites=False, observe_conversion_input=None):
     def promote(functions, headers, tags):
         if report_cold_sites:
             sites = indirect_transfer_sites(functions)
@@ -65,4 +65,4 @@ def predict(source, tool, *, report_cold_sites=False):
     ranks = dict.fromkeys(source.functions, 0xffffffff)
     return predict_decoded(source.functions, dict(source.headers), source.opcodes, ranks, source.symbols,
                            dict(SOURCE_TAGS), source.profile_entries, source.targets.__getitem__, tool,
-                           promote=promote)
+                           promote=promote, observe_conversion_input=observe_conversion_input)
