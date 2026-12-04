@@ -6,6 +6,7 @@ from . import false_dependencies as fd
 from .decoded_call_promotion import annotation_value
 from .dependency_resource_order import dependency_resource_buckets
 from .inline_traversal import INDIRECT_BRANCH_OPCODES
+from .scalar_dependency_rewrite import ScalarDependencyRegion, choose_scalar_rewrite
 from .vector_lift_operands import OperandDescriptor
 
 
@@ -179,47 +180,35 @@ def analyze_register_loop(blocks, registers, options=fd.DEFAULT_OPTIONS, *, call
     if not complete:
         return blocks, dict(chain_collection='stopped', **diagnostics)
     order = tuple(r for r in dependency_resource_buckets(carried) if r is not None)
-    positions = tuple(use.position for use in uses.values())
-
-    def score(cuts):
-        complete, _, path = fd.score_false_dependency_region(starts[1], order, positions, uses, incoming, cuts,
-                                                             anchor=anchor, max_iterations=options.max_iterations)
-        assert complete
-        return path
-
-    baseline = score(set())
-    report = dict(carried_registers=[r for kind, r in order if kind == 0], baseline_path=[location(p) for p in baseline],
+    grouped = {i: range(starts[i], ends[i] + 1) for i in starts}
+    rows_by_position = {i: row for i, (_, row, _, _, _) in instructions.items()}
+    region = ScalarDependencyRegion(starts[1], anchor, grouped, rows_by_position, uses, incoming,
+                                    [use.position for use in uses.values()], tuple(carried))
+    decision = choose_scalar_rewrite(region, superregisters=registers.roots, legacy_xmm=registers.xmm,
+                                     xmm15=registers.xmm15, options=options)
+    report = dict(carried_registers=[r for kind, r in order if kind == 0], baseline_path=[location(p) for p in decision.baseline.path],
                   trials=[], **diagnostics)
     if references:
         report.update(stack_slots=sorted(slots), stack_references=references, carried_resources=list(order))
-    for position in baseline:
-        label, index = position
-        block = blocks[label - 1]
-        i = index - starts[label]
-        rows = block.code
-        row = rows[i]
-        lanes = fd.scalar_merge_source(row.opcode)
-        if lanes is None:
-            continue
-        destination, source = row.operands[0][1], row.operands[lanes.operand][1]
-        trial = score({(position, (0, registers.roots[source]))})
-        decision = dict(row=location(position), path=[location(p) for p in trial], installed=False)
-        report['trials'].append(decision)
-        if not fd.false_dependency_score_eligible(len(baseline), len(trial), options):
-            continue
-        edited = list(rows)
-        if not options.no_register_recovery:
-            restore = fd.restore_vector_lanes(source, destination, lanes.begin, lanes.end, registers.xmm)
-            if restore is None:
-                continue
-            boundary = next((n for n in range(i+1, len(rows))
-                             if not fd.can_delay_scalar_restore(rows[n], lanes, source, destination, registers.roots)), len(rows))
-            edited.insert(boundary, restore)
-            decision['restore_before'] = boundary
-        edited[i] = fd.replace_scalar_merge_source(row, lanes, registers.xmm15)
-        assert edited[i] is not None
-        decision['installed'] = True
-        result = list(blocks)
-        result[label - 1] = replace(block, code=tuple(edited))
-        return tuple(result), report
-    return blocks, report
+    if not decision.baseline.complete:
+        report['baseline_complete'] = False
+    edit = decision.edit
+    for position, trial in decision.trials:
+        installed = edit is not None and position == edit.position
+        evidence = dict(row=location(position), path=[location(p) for p in trial.path], installed=installed)
+        if installed and edit.restore is not None:
+            evidence['restore_before'] = edit.restore_index
+        if not trial.complete:
+            evidence['score_complete'] = False
+        report['trials'].append(evidence)
+    if edit is None:
+        return blocks, report
+    label, index = edit.position
+    result = list(blocks)
+    block = blocks[label - 1]
+    rows = list(block.code)
+    rows[index - starts[label]] = edit.replacement
+    if edit.restore is not None:
+        rows.insert(edit.restore_index, edit.restore)
+    result[label - 1] = replace(block, code=tuple(rows))
+    return tuple(result), report

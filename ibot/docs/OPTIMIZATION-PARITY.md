@@ -17510,6 +17510,41 @@ the corresponding Windows exception remains open.
 
 [Callee region selection](../reference/decoded_scalar_dependency.py) · [Intel and hardware comparison](../tools/audit_intel_scalar_callee_exits.py) · [Measured profiles, block sets and execution results](../evidence/intel-1.0.10072.1125/scalar-callee-exits.json)
 
+## Reconstruction 740 · Intel checks which input of a conversion lies on the winning cycle
+
+The reconstructed compiler proposed an extra rewrite in a loop that
+converts a float to an integer, masks the integer, converts it back and
+squares it. Intel found the same four-instruction cycle. It skipped the
+trial because the instruction supplying the conversion’s vector merge
+input was outside that cycle. The reconstructed PE compiler now uses the
+candidate selector recovered from Intel’s scoring worker. It checks the
+writer of the specific merge operand before trialling a cut.
+
+Changing one byte in the source code section made the conversion take its
+merge input from the loop’s product. Both binaries generated identical
+branch counts and executed intervals. Intel now tried the cut and
+installed the rewrite with the four-instruction integer cycle still
+intact. A separate pair of loops shows which conversion wins when two
+scalar conversion instructions compete.
+
+| Dependency in the source loop | Original winning score | Score after the trial | Original and reconstructed decision |
+| --- | --- | --- | --- |
+| Integer input feeds back, merge input is invariant | 4 | No trial | Keep both operands |
+| Integer and merge inputs both feed back | 4 | 4 | Rewrite the conversion |
+| Two independent conversion and multiply cycles | 2 | 2 on the other cycle | Rewrite the second conversion |
+| Two conversions feed each other’s multiply | 4 | 0 | Rewrite the first conversion |
+
+All four programs skipped the rewrite at 9,999 backedges. At 10,000,
+the first case retained its 148-byte linked image. The other three grew
+from 148 to 164 bytes. The measured profiles, native score paths, all
+13 pass results and complete linked bytes agreed at both load addresses.
+On the x86-64 host, 6,144 paired calls through the caller and kernel ran
+110,592 loop iterations per version. Both versions matched an independent
+calculation for the integer result and all 16 YMM registers, including
+the alternating upper lanes of the crossed cycles.
+
+[Candidate selection](../reference/scalar_dependency_rewrite.py) · [PE and CPU comparison](../tools/audit_intel_scalar_pe_candidates.py) · [Measured profiles, score paths and linked output](../evidence/intel-1.0.10072.1125/scalar-pe-candidates.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -17582,8 +17617,11 @@ the corresponding Windows exception remains open.
    738 follows the dependence across a surviving call into a returning
    callee and verifies edits in either function. Checkpoint 739 compares
    multiple returns and verifies when Intel excludes a nonreturning arm
-   before looking for nested calls. Carry competing scalar candidates
-   through the same PE-to-image path and compare Intel’s trial selection.
+   before looking for nested calls. Checkpoint 740 verifies competing
+   scalar candidates through the same PE-to-image path and corrects
+   the trial selection when only the integer input feeds back.
+   Extend branch-conversion region discovery and rejection to profiled
+   branches beyond the verified single-arm shapes.
    Checkpoints 499–503 cover
    inlined waits, selected alignment and both output routes for an
    acyclic promoted caller. Checkpoints 504–505 trace a surviving
