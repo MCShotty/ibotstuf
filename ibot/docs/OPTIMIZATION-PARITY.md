@@ -16354,6 +16354,31 @@ Independent generation of that complete code is still open.
 
 [Whole-image comparison](../tools/audit_package_mono_image_writer.py) · [Independent switch-table comparison](../tools/mono_writer_tables.py) · [Function records, section sizes and image hashes](../evidence/intel-1.0.10072.1125/package-mono-image-writer.json)
 
+## Reconstruction 706 · Predicting every Mono block-alignment decision
+
+The portable alignment pass made the same decision as Intel on all
+**47,401 basic blocks** at both module load addresses. It requested 16-byte
+alignment for 179 blocks in 121 functions. It kept the other 47,222 blocks
+at their original one-byte alignment.
+
+The comparison starts with the decoded block order, function and block
+counts, profile quality, and the edge count from the immediately preceding
+block. With Intel's initialized defaults, a nonempty block must exceed ten
+times the function entry count, with a minimum entry count of one. A
+positive preceding fall-through count imposes a second test. The block
+must have at least ten times that count. These tests predicted exactly
+which blocks reached Intel's instruction-size calculation.
+
+Upstream LLVM 19.1.7 independently encoded the 1,040 instructions in
+those blocks from their opcode names, flags and operands. All 1,040
+instruction lengths matched Intel's encoder, for 3,604 bytes in total.
+Using the smaller of each block's encoded length and 15 predicted every
+padding budget. Seventy-seven blocks received the full 15-byte budget.
+The measured budget is a request made by the alignment pass. Actual
+padding depends on the block's eventual address in the writer.
+
+[Full alignment comparison](../tools/audit_package_mono_block_alignment.py) · [Selected blocks, execution counts, encoded lengths and requested padding](../evidence/intel-1.0.10072.1125/package-mono-block-alignment.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -16363,6 +16388,8 @@ Independent generation of that complete code is still open.
    original output, all 601 function records, portable relocation and switch
    emission at both addresses. Reproduce the pass decisions and machine code
    independently on the profiled module, then repeat on a different PE.
+   Checkpoint 706 reproduces all default block-alignment choices from the
+   profile and independently measured instruction sizes.
    Checkpoints 499–503 cover
    inlined waits, selected alignment and both output routes for an
    acyclic promoted caller. Checkpoints 504–505 trace a surviving

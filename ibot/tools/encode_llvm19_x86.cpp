@@ -181,17 +181,32 @@ int main(int argc, char **argv) {
     for (unsigned i = 0; i < instructions->getNumOpcodes(); ++i)
         opcodes.emplace(instructions->getName(i).str(), i);
 
+    const bool measure = argc == 2 && std::string(argv[1]) == "--measure";
+    const llvm::MCExpr *label = measure ? llvm::MCSymbolRefExpr::create(context.createTempSymbol(), context) : nullptr;
     std::string name;
     while (std::cin >> name) {
         unsigned count;
         if (!(std::cin >> count))
             return 1;
         auto found = opcodes.find(name);
-        if (found == opcodes.end() || instructions->get(found->second).isPseudo()) {
+        if (found == opcodes.end() || (!measure && instructions->get(found->second).isPseudo())) {
             std::cerr << "Unsupported fixed instruction " << name << '\n';
             return 1;
         }
         const auto &description = instructions->get(found->second);
+        unsigned flags = 0;
+        if (measure && !(std::cin >> flags))
+            return 1;
+        if (measure && description.isPseudo()) {
+            for (unsigned i = 0; i < count; ++i) {
+                char kind;
+                std::int64_t value;
+                if (!(std::cin >> kind >> value))
+                    return 1;
+            }
+            std::cout << "0\n";
+            continue;
+        }
         const unsigned explicitCount = description.getNumOperands();
         const auto implicitUses = description.implicit_uses();
         if (count != explicitCount && count != explicitCount + implicitUses.size()) {
@@ -200,6 +215,7 @@ int main(int argc, char **argv) {
         }
         llvm::MCInst row;
         row.setOpcode(found->second);
+        row.setFlags(flags);
         for (unsigned i = 0; i < count; ++i) {
             char kind;
             std::int64_t value;
@@ -213,12 +229,19 @@ int main(int argc, char **argv) {
             }
             if (kind == 'r' && value >= 0 && static_cast<std::uint64_t>(value) < registers->getNumRegs())
                 row.addOperand(llvm::MCOperand::createReg(value));
+            else if (measure && kind == 's' && value == 0)
+                row.addOperand(llvm::MCOperand::createExpr(label));
             else if (kind == 'i')
                 row.addOperand(llvm::MCOperand::createImm(value));
             else
                 return 1;
         }
-        if (!writeEncoding(row, *emitter, *subtarget)) {
+        if (measure) {
+            llvm::SmallVector<char, 16> bytes;
+            llvm::SmallVector<llvm::MCFixup, 2> fixups;
+            emitter->encodeInstruction(row, bytes, fixups, *subtarget);
+            std::cout << bytes.size() << '\n';
+        } else if (!writeEncoding(row, *emitter, *subtarget)) {
             std::cerr << "Expected fixed instruction bytes for " << name << '\n';
             return 1;
         }
