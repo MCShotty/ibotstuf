@@ -6,7 +6,7 @@ and original fingerprints](../evidence/retained-checkpoints.json) identify
 which claims and inputs came from that work. This restart uses a separate
 series of local reconstruction milestones.
 
-[Latest checkpoint · 766 · Inlining decisions on a profiled Windows call chain](#reconstruction-766--inlining-decisions-on-a-profiled-windows-call-chain)
+[Latest checkpoint · 767 · Cascading inlining across a profiled branch](#reconstruction-767--cascading-inlining-across-a-profiled-branch)
 
 The independent compiler reproduces all 13 default passes and the
 complete linked code on the shipped Mono profile (601 selected functions,
@@ -18474,6 +18474,43 @@ entry from provisional offset 192 to final offset 178. The reconstructed
 writer now honors the entry block's optional padding budget during that sweep.
 [Numerical program](../tools/fixtures/inline_policy.S) · [Compiler and execution comparison](../tools/audit_intel_inline_policy_pe.py) · [Candidates, calls, entry visits and image hashes](../evidence/intel-1.0.10072.1125/inline-policy-pe.json)
 
+## Reconstruction 767 · Cascading inlining across a profiled branch
+
+Intel's default inliner can remove calls that become visible only after
+it has copied another function. A four-function Windows x64 program
+made this observable. The driver calls a selector, which branches on
+its argument and tail-calls one of two arithmetic functions. With both
+arms sampled equally, Intel first copied the selector into the driver,
+then copied both arithmetic functions into the new blocks. Disabling
+cascade kept the selector inline and left both nested calls in the
+driver. During 12 verification inputs, those two callee entries went
+from zero visits under stock settings to six visits apiece.
+
+| Setting with 64 samples per arm | Where Intel copied the arithmetic functions | Linked bytes |
+| --- | --- | ---: |
+| Stock | Into the driver after copying the selector | 160 |
+| Cascade disabled | Both calls remained in the driver | 164 |
+| Traversal reversed | Into the selector before copying it into the driver | 176 |
+| Traversal reversed and cascade disabled | Same copies and linked bytes as reversed traversal | 176 |
+| Inlining disabled | Driver called the selector on all 12 verification inputs | 136 |
+
+The same PE ran under five measured profiles with 128 driver entries
+each. At 20 visits to the even arm, Intel decoded the arithmetic function
+and excluded it at the frequency check. The linked driver then reached
+the original even function on six of the 12 verification inputs. At
+21 visits Intel retained it, and stock cascade removed that call as
+well. With 107 odd visits and 21 even visits Intel copied the odd body
+first. With 96 even visits and 32 odd visits it copied the even body
+first. A profile containing zero even visits also executed the original
+even function correctly when given even inputs after compilation.
+
+The original DLL and the reconstruction agreed through all enabled
+passes, function order, relocations and complete linked output in 26
+compilations across two load addresses. The hardware and emulator
+agreed on all 640 source traces and all 312 linked verification calls,
+including instruction visits and return values.
+[Numerical program](../tools/fixtures/inline_cascade.S) · [Compilation and execution audit](../tools/audit_intel_inline_cascade_pe.py) · [Per-profile clone order, placement, entry visits and image hashes](../evidence/intel-1.0.10072.1125/inline-cascade-pe.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -18586,6 +18623,9 @@ writer now honors the entry block's optional padding budget during that sweep.
    the shipped Mono profile and identifies their cold locations in the stock images.
    Checkpoint 766 follows short-function admission, traversal, stack
    restrictions and trampoline handling through linked execution of a Windows call chain.
+   Checkpoint 767 verifies when stock cascade removes nested calls in cloned
+   blocks, how profile counts order those copies, and how execution reaches a
+   callee below the frequency cutoff.
    Checkpoints 499–503 cover
    inlined waits, selected alignment and both output routes for an
    acyclic promoted caller. Checkpoints 504–505 trace a surviving

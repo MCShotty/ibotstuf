@@ -92,25 +92,56 @@ def stack_operations(image):
     return result
 
 
-def compile_fixture(directory, cc, *, short_window=8):
-    target = directory / FILENAME
-    assert short_window in (0, 7, 8)
-    subprocess.run([cc, '-shared', '-nostdlib', f'-DSHORT_WINDOW={short_window}', '-Wl,--entry,policy_driver,--image-base,0x240000000',
-                    '-Wl,--no-insert-timestamp,--strip-all,--export-all-symbols', FIXTURE, '-o', target], check=True)
+def compile_numerical_dll(directory, cc, filename, assembly, prefix, *, flags=()):
+    target = directory / filename
+    subprocess.run([cc, '-shared', '-nostdlib', *flags, f'-Wl,--entry,{prefix}driver,--image-base,0x240000000',
+                    '-Wl,--no-insert-timestamp,--strip-all,--export-all-symbols', assembly, '-o', target], check=True)
     raw = target.read_bytes()
     module = pefile.PE(data=raw)
     text, = (s for s in module.sections if s.IMAGE_SCN_MEM_EXECUTE)
-    exports = {e.name.decode().removeprefix('policy_'): e.address for e in module.DIRECTORY_ENTRY_EXPORT.symbols}
+    exports = {e.name.decode().removeprefix(prefix): e.address for e in module.DIRECTORY_ENTRY_EXPORT.symbols}
+    assert module.OPTIONAL_HEADER.AddressOfEntryPoint == exports['driver']
+    return module, raw, text, exports
+
+
+def compile_fixture(directory, cc, *, short_window=8):
+    assert short_window in (0, 7, 8)
+    module, raw, text, exports = compile_numerical_dll(directory, cc, FILENAME, FIXTURE, 'policy_',
+                                                      flags=(f'-DSHORT_WINDOW={short_window}',))
     assert set(exports) == {'driver', 'outer', 'plain', 'stack', 'tail', 'bounce', 'leaf', 'stack_bits', 'argument_bits'}
     return module, raw, text, exports
 
 
-def hardware_paths(directory, image, entry, inputs):
-    trace = BranchTrace(0)
+class InstructionPaths(BranchTrace):
+    """Keep the ordered module-relative instruction addresses for each call."""
+
+    def __init__(self, base):
+        super().__init__(base)
+        self.paths, self.current = [], []
+
+    def observe(self, vm, pc, size):
+        self.current.append(pc - self.base)
+        super().observe(vm, pc, size)
+
+    def leave(self):
+        super().leave()
+        self.paths.append(tuple(self.current))
+        self.current.clear()
+
+    def compare(self, other):
+        assert self.paths == other.paths
+        assert (self.branches, self.intervals, self.visits) == (other.branches, other.intervals, other.visits)
+
+    def digest(self):
+        return compiler.sha(b''.join(struct.pack(f'<I{len(path)}I', len(path), *path) for path in self.paths))
+
+
+def hardware_paths(directory, image, entry, inputs, expected_result=expected):
+    trace = InstructionPaths(0)
     view = FixtureText(0, image)
     reached = Counter()
     for n, (value, path) in zip(inputs, trace_integer_calls(directory, image, [(entry, n) for n in inputs]), strict=True):
-        assert value == expected(n)
+        assert value == expected_result(n)
         reached.update(path)
         for pc in path:
             size = trace.instructions[pc][1] if pc in trace.instructions else next(
@@ -133,23 +164,12 @@ def configure(machine, policy):
     return dict(DEFAULT_SETTINGS, DoInline=int(policy is not None))
 
 
-def compare_policy(directory, vendor, module, raw, text, exports, wire, decoded, failures, loaded, source, tool, policy):
-    visits = []
-    predicted = predict(source, tool, inline_options=policy, observe_inline_order=visits.extend)
-    blocks, forms, order, stages, _ = predicted
-    output = (module.OPTIONAL_HEADER.SizeOfImage + 0xffff) & -0x10000
-    built, ranges = rebuild_with_ranges(module, source.discovery, blocks, order, forms, tool, loaded, output)
-    machine, native, _ = compiler.initialize_compiler(vendor, module, raw, text, wire, decoded, loaded, filename=FILENAME)
-    assert native['scan']['failure_positions'] == fingerprint(failures)
-    assert native['scan']['candidates'] == source.evidence['candidates']
-    assert native['workers']['admitted'] == source.evidence['admitted']
-    assert native['filters']['decoded'] == native['filters']['frequency_retained'] == source.evidence['selected']
-    graph = InlineGraph(machine, vendor)
-    compare_entry(source, graph, module, loaded)
+def original_inline_dispatch(machine, vendor, tool, initial_shape, policy):
+    """Compare the inliner's candidate maps and clone decisions inside a complete original dispatch."""
     settings = configure(machine, policy)
     comparison = {}
 
-    def execute_passes():
+    def execute():
         if policy is None:
             machine.run(DISPATCH_START, DISPATCH_RETURN)
         else:
@@ -157,22 +177,45 @@ def compare_policy(directory, vendor, module, raw, text, exports, wire, decoded,
             machine.run(RETURN, DISPATCH_RETURN)
 
     context, = machine.get(FRAME + 0x820, 'Q')
-    observed = run_passes(machine, vendor, context, stages[0]['shape'], execute=execute_passes, settings=settings)
+    passes = run_passes(machine, vendor, context, initial_shape, execute=execute, settings=settings)
+    return settings, passes, comparison
+
+
+def compare_policy(directory, vendor, module, raw, text, exports, wire, decoded, failures, loaded, source, tool, policy,
+                   *, filename=FILENAME, expected_result=expected, report_untranslated=False):
+    visits = []
+    predicted = predict(source, tool, inline_options=policy, observe_inline_order=visits.extend)
+    blocks, forms, order, stages, _ = predicted
+    output = (module.OPTIONAL_HEADER.SizeOfImage + 0xffff) & -0x10000
+    built, ranges = rebuild_with_ranges(module, source.discovery, blocks, order, forms, tool, loaded, output)
+    machine, native, _ = compiler.initialize_compiler(vendor, module, raw, text, wire, decoded, loaded, filename=filename)
+    assert native['scan']['failure_positions'] == fingerprint(failures)
+    assert native['scan']['candidates'] == source.evidence['candidates']
+    assert native['workers']['admitted'] == source.evidence['admitted']
+    assert native['filters']['frequency_retained'] == source.evidence['selected']
+    assert native['filters']['decoded']['count'] == native['workers']['worker_return_values'].get('1', 0)
+    graph = InlineGraph(machine, vendor)
+    compare_entry(source, graph, module, loaded)
+    settings, observed, comparison = original_inline_dispatch(machine, vendor, tool, stages[0]['shape'], policy)
     result = verify_native_prediction(machine, vendor, module, text, predicted, built, ranges,
                                       settings=settings, observed_passes=observed)
     clones = comparison.get('clone_sites', ())
     assert tuple(visits) == comparison.get('visit_order', ()) and result['decisions']['inlined_sites'] == len(clones)
     linked = built[-1]
     entry = output + ranges[exports['driver']][0][0]
-    inputs = [(n, 0, expected(n)) for n in CHECK_INPUTS]
-    guest = BranchTrace(loaded)
+    inputs = [(n, 0, expected_result(n)) for n in CHECK_INPUTS]
+    guest = InstructionPaths(loaded)
     execution = numerics.execute(raw, loaded, entry, inputs, trace=guest, linked=linked, output=output)
     memory = module.get_memory_mapped_image().ljust(output, b'\0') + linked
-    hardware, reached = hardware_paths(directory, memory, entry, CHECK_INPUTS)
-    assert (guest.branches, guest.intervals, guest.visits) == (hardware.branches, hardware.intervals, hardware.visits)
+    hardware, reached = hardware_paths(directory, memory, entry, CHECK_INPUTS, expected_result)
+    hardware.compare(guest)
     names = {rva: name for name, rva in exports.items()}
     visits_by_name = {name: dict(source=reached[rva], linked=reached[output + ranges[rva][0][0]])
                       for name, rva in exports.items() if rva in ranges}
+    if report_untranslated:
+        execution['paths_sha256'] = hardware.digest()
+        visits_by_name.update((name, dict(source=reached[rva], linked=None))
+                              for name, rva in exports.items() if rva not in ranges)
     driver = exports['driver']
 
     def named_candidates(which):
@@ -207,7 +250,7 @@ def audit(dll, cc):
             failure_positions = []
             decoded = compiler.independent_decode(code, section.VirtualAddress, failures=failure_positions)
             wire, guest, profile = numerics.measure_profile(raw, module, exports, [(n, 0, expected(n)) for n in values],
-                                                          filename=FILENAME)
+                                                          filename=FILENAME, trace_factory=InstructionPaths)
             if not windows:
                 first_code, first_profile, first_exports, first_raw = code, profile, exports, raw
                 hardware, reached = hardware_paths(directory, module.get_memory_mapped_image(), exports['driver'], values)
@@ -219,7 +262,7 @@ def audit(dll, cc):
                 assert len(field_offsets) == 4
                 assert all(a == b or i in allowed for i, (a, b) in enumerate(zip(first_raw, raw, strict=True)))
             assert (code, profile, exports) == (first_code, first_profile, first_exports)
-            assert (hardware.branches, hardware.intervals, hardware.visits) == (guest.branches, guest.intervals, guest.visits)
+            hardware.compare(guest)
             extents = dict(exception_function_extents(module, section))
             lengths = {name: extents[exports[name]] - exports[name] for name in short}
             assert tuple(lengths.values()) == ((2, 3, 5) if width == 0 else (width,)*3)
@@ -232,6 +275,7 @@ def audit(dll, cc):
                 for name, config in (POLICIES if width == 8 else {'stock': InlineOptions()}).items():
                     result = compare_policy(directory, vendor, module, raw, section, exports, wire, decoded,
                                             failure_positions, loaded, source, tool, config)
+                    assert result['decode_outcomes'] == ({'0': 3, '1': 6} if width < 8 else {'1': 9})
                     assert cases.setdefault(name, result) == result, (width, name, loaded)
                     gc.collect()
             windows[str(width)] = dict(executable_sha256=compiler.sha(raw), profile_sha256=compiler.sha(wire),

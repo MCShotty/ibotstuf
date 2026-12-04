@@ -127,9 +127,9 @@ def normalized_targets(source, row, loaded):
             for entry in source.profile_entries(row)]
 
 
-def measure_profile(raw, module, exports, inputs, *, filename=NAME):
+def measure_profile(raw, module, exports, inputs, *, filename=NAME, trace_factory=BranchTrace):
     base = module.OPTIONAL_HEADER.ImageBase
-    trace = BranchTrace(base)
+    trace = trace_factory(base)
     measured = execute(raw, base, exports['driver'], inputs, trace=trace)
     branches = [(src, dst, n, 0) for (src, dst), n in sorted(trace.branches.items())]
     ranges = [(src, end, n) for (src, end), n in sorted(trace.intervals.items())]
