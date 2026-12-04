@@ -16714,6 +16714,31 @@ pass changes 22 functions.
 
 [Mono inliner replay](../tools/audit_package_mono_inlining.py) · [Inliner implementation](../reference/inline_module.py) · [Counters and all 351 selected sites](../evidence/intel-1.0.10072.1125/package-mono-inlining.json)
 
+## Reconstruction 718 · Every hot/cold split trial on Intel's shipped Mono profile
+
+The reconstruction matched **all 1,057 pairs of hot and cold byte counts**
+that Intel measured at each of two load addresses. Intel visited 596 of
+the 601 selected functions and measured 559 original layouts. It tried
+498 splits, accepted 496 and rolled back two. The model assigned the
+same 33,272 blocks to cold code at pass return, before later cleanup.
+
+Both rollbacks explain the exact acceptance threshold. At RVA
+`0x261bc0` the proposed hot fragment stayed at 55 bytes. At
+`0x4ebc00` it shrank from 30 bytes to 29, but both sizes rounded to
+30 at the default two-byte alignment. Intel required a strict decrease
+in the rounded hot size. The model reproduced the fragment resets and
+the branch instructions that survived each rollback.
+
+The input was the complete graph at splitter entry, following inlining
+and block reordering. The output matched 331,178 instructions in 47,597
+blocks, including symbolic operands, instruction flags, the two profile
+values on all 76,300 edges and their order. Splitting changed 14,916
+block bodies and 3,829 successor lists. The smaller zlib workload had
+accepted every proposed split. The Mono comparison checks the rejected
+case on production code as well.
+
+[Mono comparison](../tools/audit_package_mono_splitting.py) · [Shared split implementation](../reference/decoded_split.py) · [All function sizes, assignments and graph fingerprints](../evidence/intel-1.0.10072.1125/package-mono-splitting.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -16750,6 +16775,8 @@ pass changes 22 functions.
    the earlier PE-to-graph input and compose the larger Mono case with
    its active indirect-call promotions. Checkpoint 717 reproduces
    the full Mono inliner output from the graph following those promotions.
+   Checkpoint 718 reproduces all Mono split trials, including both
+   rollbacks, and all instructions and fragments at splitter return.
    Checkpoints 499–503 cover
    inlined waits, selected alignment and both output routes for an
    acyclic promoted caller. Checkpoints 504–505 trace a surviving

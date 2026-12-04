@@ -3,20 +3,14 @@
 import argparse
 import json
 from pathlib import Path
-import subprocess
-from tempfile import TemporaryDirectory
 
 from ibot.tools.audit_intel_zlib_inlining import check_trampoline_opcodes, compare_pass
-from ibot.tools.audit_package_mono_compiler_intake import measure, replay_compiler
 from ibot.tools.audit_package_mono_module_discovery import BASES, MODULE, MODULE_HASH, REFERENCE_SHA256, TRACE
-from ibot.tools.audit_package_mono_optimization_passes import ModuleCompiler
-from ibot.tools.llvm19_mc import build_encoder
+from ibot.tools import mono_profile_pass
 
 
 def compare_module(image, module, raw, section, profile, decoded, previous, loaded, encoder):
-    machine = ModuleCompiler(image, module, raw, loaded)
-    replay_compiler(machine, image, module, section, profile, decoded, previous, loaded)
-    return compare_pass(machine, image, encoder)
+    return mono_profile_pass.compare_module(image, module, raw, section, profile, decoded, previous, loaded, encoder, compare_pass)
 
 
 def receipt(image, prior, runs, version):
@@ -41,10 +35,7 @@ def main():
     cli.add_argument('--out', required=True, type=Path)
     args = cli.parse_args()
     module = args.module or args.dll.resolve().parent.parent / MODULE_HASH[:16] / MODULE
-    with TemporaryDirectory() as directory:
-        tool = build_encoder(Path(directory))
-        version = subprocess.check_output([tool, '--version'], text=True).strip()
-        image, prior, runs = measure(args.dll, module, args.tables, args.members, lambda *a: compare_module(*a, tool))
+    image, prior, runs, version = mono_profile_pass.compare_profiled_pass(args.dll, module, args.tables, args.members, compare_pass)
     args.out.write_text(json.dumps(receipt(image, prior, runs, version), indent=2) + '\n')
 
 
