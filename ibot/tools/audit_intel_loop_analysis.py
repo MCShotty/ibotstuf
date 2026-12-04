@@ -71,6 +71,22 @@ def observe(path, image):
                           "Windows ABI stack and runtime allocation, copy and fill services"])
 
 
+def write_block_graph(probe, function, blocks, links, layout):
+    order = probe.reserve(8 * len(links))
+    probe.put(order, f"{len(links)}Q", *(blocks[label] for label in layout))
+    for slot in (0x3E0, 0x410):
+        probe.put(function + slot, "Q2I", order, len(links), len(links))
+    for label, block in enumerate(blocks):
+        probe.put(block + 0x68, "Q", function)
+        predecessors = tuple(i for i, targets in enumerate(links) if label in targets)
+        for offset, edges in ((0x18, predecessors), (0x28, links[label])):
+            data = probe.reserve(max(8, 8 * len(edges)))
+            probe.put(data, f"{len(edges)}Q", *(blocks[i] for i in edges))
+            probe.put(block + offset, "Q2I", data, len(edges), len(edges))
+        profiles = probe.reserve(max(16, 16 * len(links[label])))
+        probe.put(block + 0x38, "Q2I", profiles, len(links[label]), len(links[label]))
+
+
 class LoopAnalysisProbe(IndexVectorProbe):
     stack_pointer = 0x6D0F008
     heap_size = 0x20000
@@ -105,19 +121,7 @@ class LoopAnalysisProbe(IndexVectorProbe):
         self.wire_cfg(links, layout)
 
     def wire_cfg(self, links, layout):
-        order = self.reserve(8 * len(links))
-        self.put(order, f"{len(links)}Q", *(self.blocks[block] for block in layout))
-        for slot in (0x3E0, 0x410):
-            self.put(self.function + slot, "Q2I", order, len(links), len(links))
-        for label, block in enumerate(self.blocks):
-            self.put(block + 0x68, "Q", self.function)
-            predecessors = tuple(i for i, targets in enumerate(links) if label in targets)
-            for offset, edges in ((0x18, predecessors), (0x28, links[label])):
-                data = self.reserve(max(8, 8 * len(edges)))
-                self.put(data, f"{len(edges)}Q", *(self.blocks[i] for i in edges))
-                self.put(block + offset, "Q2I", data, len(edges), len(edges))
-            profiles = self.reserve(max(16, 16 * len(links[label])))
-            self.put(block + 0x38, "Q2I", profiles, len(links[label]), len(links[label]))
+        write_block_graph(self, self.function, self.blocks, links, layout)
 
     def read_map(self, header):
         table, used, erased, size = self.get(header, "Q3I")

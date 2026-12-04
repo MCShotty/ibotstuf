@@ -20,10 +20,10 @@ class LoopAnalysis:
     membership: tuple[tuple[int, int], ...]
 
 
-def _postorder(graph, successors):
+def _postorder(entry, successors):
     order = []
-    seen = {graph.entry}
-    stack = [(graph.entry, iter(successors[graph.entry]))]
+    seen = {entry}
+    stack = [(entry, iter(successors[entry]))]
     while stack:
         label, outgoing = stack[-1]
         target = next(outgoing, None)
@@ -59,6 +59,60 @@ def _dominator_parents(entry, postorder, incoming):
             return parents
 
 
+def _last_reached(start, neighbors, seen, exclude=frozenset()):
+    pending = [start]
+    last = None
+    while pending:
+        label = pending.pop()
+        if label not in seen and label not in exclude:
+            last = label
+            seen.add(label)
+            pending.extend(neighbors[label])
+    return last
+
+
+def block_postdominators(blocks):
+    """Return each owned block's immediate postdominator, using None for the virtual exit."""
+    successors = {b.label: [e.target for e in b.successors] for b in blocks}
+    predecessors = {label: [] for label in successors}
+    for source, edges in successors.items():
+        for target in edges:
+            predecessors[target].append(source)
+
+    roots = [label for label, edges in successors.items() if not edges]
+    covered = set()
+    for root in roots:
+        _last_reached(root, predecessors, covered)
+
+    if len(covered) != len(successors):
+        # For blocks without a path to a return, Intel's forward DFS visits
+        # later owned successors first, independent of the conditional edge order.
+        ordinal = {label: i for i, label in enumerate(successors)}
+        forward = {label: sorted(edges, key=ordinal.__getitem__) for label, edges in successors.items()}
+        extra = []
+        for label in successors:
+            if label not in covered:
+                root = _last_reached(label, forward, set(), covered)
+                extra.append(root)
+                _last_reached(root, predecessors, covered)
+        roots.extend(extra)
+        for root in extra:
+            reachable = set()
+            _last_reached(root, successors, reachable)
+            reachable.remove(root)
+            if reachable.intersection(roots):
+                roots.remove(root)
+
+    virtual_exit = object()
+    predecessors[virtual_exit] = roots
+    for root in roots:
+        successors[root].append(virtual_exit)
+    order = _postorder(virtual_exit, predecessors)
+    parents = _dominator_parents(virtual_exit, order, successors)
+    return {label: None if parent is virtual_exit else parent
+            for label, parent in parents.items() if label is not virtual_exit}
+
+
 def _counts(header, members, blocks, block_counts, profiled):
     if not profiled:
         return (UNKNOWN_COUNT,) * 3
@@ -82,7 +136,7 @@ def analyze_natural_loops(
     """Find reachable natural loops from the function's entry and summarize their profiles."""
     blocks = {block.label: block for block in graph.blocks}
     successors = {label: tuple(edge.target for edge in block.successors) for label, block in blocks.items()}
-    postorder = _postorder(graph, successors)
+    postorder = _postorder(graph.entry, successors)
     incoming: dict[int, list[int]] = {label: [] for label in postorder}
     for source in postorder:
         for target in successors[source]:

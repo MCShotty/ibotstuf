@@ -16,6 +16,7 @@ from ibot.reference.false_dependencies import (false_dependency_call_form, false
 from ibot.reference.guarded_block_layout import JCC, fix_guarded_branches
 from ibot.reference.inline_module import inline_decoded_calls
 from ibot.reference.inline_traversal import INDIRECT_BRANCH_OPCODES
+from ibot.reference.loop_analysis import block_postdominators
 from ibot.reference.mispredict import branch_is_eligible
 from ibot.reference.promotion import block_admits_promotion
 from ibot.reference.vector_lift_operands import llvm_lift_tables
@@ -60,12 +61,17 @@ def convert_mispredictions(functions, tool):
     for rva, fn in functions.items():
         if not fn.has_optimizable_cfg:
             continue
+        joins = None
         for original in fn.blocks:
             if len(original.successors) != 2 or not any(row.opcode in JCC for row in original.code[-2:]):
                 continue
             conditional += 1
             first, second = original.successors
             if branch_is_eligible(2, True, original.count, first.samples, second.samples, first.misses):
+                if joins is None:
+                    joins = block_postdominators(fn.blocks)
+                if joins[original.label] is None:
+                    continue
                 if tables is None:
                     tables = branch_conversion_tables(tool)
                 current = result[rva]

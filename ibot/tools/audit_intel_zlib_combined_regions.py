@@ -49,9 +49,10 @@ def combined_profiles(raw):
     return workload['cases'], dict(measured_profile_sha256=z.sha(baseline), repetitions=128, branches=controls), wires
 
 
-def exercise_regions(raw, loaded, *, linked=b'', output_rva=0, ranges=None, offsets=None):
+def exercise_regions(raw, loaded, *, linked=b'', output_rva=0, ranges=None, offsets=None, heads=None):
     guest = ZlibMachine(raw, loaded, linked=linked, output_rva=output_rva)
-    heads = [h for group in HEADS.values() for h in group]
+    if heads is None:
+        heads = [head for group in HEADS.values() for head in group]
     visits = Counter()
 
     def enter(vm, pc, size, head):

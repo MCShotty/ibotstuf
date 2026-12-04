@@ -17582,6 +17582,37 @@ Intel at both load addresses.
 
 [Conditional memory lowering](../reference/decoded_mispredict.py) · [Native compilation and execution comparison](../tools/audit_intel_zlib_cloned_increment.py) · [Profile allocation, memory effects and linked output](../evidence/intel-1.0.10072.1125/zlib-cloned-increment.json)
 
+## Reconstruction 742 · A hot branch with two separate returns keeps its jump
+
+Intel looks for the first block shared by every path out of a conditional
+branch. It gets this block from the function's postdominator tree. When
+the paths end in different returns and meet only at the tree's virtual
+exit, Intel stops before it builds or lowers a conversion region.
+
+The Windows zlib branch at `0x128c3` took one return three times and the
+other return three times during ordinary compression. Repeating the
+measured profile 4,096 times supplied 12,288 visits on each edge. With
+9,999 controlled misses the branch missed the profile threshold. With
+10,000 it passed, and Intel looked up its join and found the virtual exit.
+The two profiles produced the same 55,424-byte image at each of the two
+tested placements. The reconstruction matched Intel at both.
+Execution of each reconstructed image under x86-64 emulation reproduced
+both return paths and the compression and decompression results.
+
+The reconstruction calculated the immediate postdominator independently
+for all 2,247 blocks in the 36 selected functions. Every parent matched
+Intel. Of 1,334 conditional branches, 54 had the virtual exit as their
+immediate postdominator.
+
+Nine constructed graphs cover separate returns, loops without an exit,
+a choice between returning and looping, and a disconnected loop.
+Across 1,040 combinations of block order and successor order, every
+parent matched Intel's original tree constructor. Within a closed loop,
+the choice of a root can depend on the order in which the function owns
+its blocks.
+
+[Block postdominators](../reference/loop_analysis.py) · [Native tree and linked-image comparison](../tools/audit_intel_zlib_exit_branches.py) · [Tree fingerprints, branch decisions and outputs](../evidence/intel-1.0.10072.1125/zlib-exit-branches.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -17659,8 +17690,9 @@ Intel at both load addresses.
    the trial selection when only the integer input feeds back.
    Checkpoint 741 follows one conditional memory increment through both
    inlined copies, the per-copy miss threshold and execution of both paths.
-   Extend branch-conversion region discovery and rejection to profiled
-   branches beyond the verified single-arm shapes.
+   Checkpoint 742 computes physical and virtual joins and verifies the
+   two-return rejection. Extend discovery to profiled nested conditionals
+   and compare the interior block and instruction counts at the size limits.
    Checkpoints 499–503 cover
    inlined waits, selected alignment and both output routes for an
    acyclic promoted caller. Checkpoints 504–505 trace a surviving

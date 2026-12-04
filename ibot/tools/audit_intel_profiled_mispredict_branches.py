@@ -67,6 +67,23 @@ PROFILES = {
 }
 
 
+def read_postdominators(probe, owner, labels):
+    tree, = probe.get(owner + 0xB8, "Q")
+    buckets, size, tombstones, capacity = probe.get(tree + 0x30, "Q3I")
+    assert size == len(labels) + 1 and tombstones == 0
+    nodes = dict(probe.get(buckets + 16*i, "2Q") for i in range(capacity))
+    nodes.pop(EMPTY_KEY, None)
+    assert set(nodes) == {0, *labels} and probe.get(nodes[0], "2Q") == (0, 0)
+    parents = {}
+    for block, label in labels.items():
+        key, parent = probe.get(nodes[block], "2Q")
+        assert key == block
+        parent_key, = probe.get(parent, "Q")
+        assert parent == nodes[parent_key]
+        parents[label] = labels[parent_key] if parent_key else None
+    return parents
+
+
 class ProfiledBranchProbe(ConnectedInliner):
     def __init__(self, image):
         super().__init__(image)
@@ -131,21 +148,10 @@ class ProfiledBranchProbe(ConnectedInliner):
         assert self.tree_builds == 1 and tuple(self.visited_blocks) == owned
         assert vm.reg_read(x86.UC_X86_REG_RSP) == self.stack_pointer + 8
 
-        tree, = self.get(owner + 0xB8, "Q")
-        buckets, size, tombstones, capacity = self.get(tree + 0x30, "Q3I")
-        assert size == len(owned) + 1 and tombstones == 0
-        nodes = dict(self.get(buckets + 16 * i, "2Q") for i in range(capacity))
-        nodes.pop(EMPTY_KEY)
-        assert set(nodes) == {0, *owned} and self.get(nodes[0], "2Q") == (0, 0)
         index = {pointer: i for i, pointer in enumerate(owned)}
+        tree = read_postdominators(self, owner, index)
+        parents = [tree[i] for i in range(len(owned))]
         index[0] = None
-        parents = []
-        for block in owned:
-            key, parent = self.get(nodes[block], "2Q")
-            assert key == block
-            parent_key, = self.get(parent, "Q")
-            assert parent == nodes[parent_key]
-            parents.append(index[parent_key])
 
         graph = self.describe_graph(owned, (self.call_symbol,))
         branches = []
