@@ -3,14 +3,12 @@
 import argparse
 from collections import Counter
 import gc
-import hashlib
 import json
 from pathlib import Path
 import struct
 import subprocess
 from tempfile import TemporaryDirectory
 from typing import NamedTuple
-import zlib
 
 import capstone
 from unicorn import UC_HOOK_CODE, UC_HOOK_MEM_READ, UC_HOOK_MEM_WRITE, UC_MEM_READ, UC_MEM_WRITE, x86_const as x
@@ -20,7 +18,7 @@ from .audit_intel_zlib_alignment_retention import controlled_profiles
 from .audit_intel_zlib_branch_conversion import observe_pass
 from .audit_intel_zlib_pe_pipeline import compare_run
 from .llvm19_mc import build_encoder
-from .zlib_workload import ZlibMachine, workload_inputs
+from .zlib_workload import ZlibMachine, decompression_outputs
 
 
 class SourceEffect(NamedTuple):
@@ -135,15 +133,9 @@ def run_inflate(raw, module, loaded, profile, head, join_prefix_length, effect, 
     guest.vm.hook_add(UC_HOOK_CODE, start, begin=head_pc, end=head_pc)
     guest.vm.hook_add(UC_HOOK_CODE, finish, begin=join_pc, end=join_pc)
     guest.vm.hook_add(UC_HOOK_MEM_READ | UC_HOOK_MEM_WRITE, memory)
-    for label, body in workload_inputs().items():
-        for level in (0, 1, 6, 9):
-            packed = zlib.compress(body, level)
-            src, dest = guest.buffer(packed), guest.allocate(len(body) + 16)
-            length = guest.buffer(struct.pack('<I', len(body) + 16))
-            assert guest.call('uncompress', dest, length, src, len(packed)) == 0 and pending is None
-            actual = bytes(guest.vm.mem_read(dest, guest.uint32(length)))
-            assert actual == body
-            outputs.append([label, level, hashlib.sha256(actual).hexdigest()])
+    for output in decompression_outputs(guest):
+        assert pending is None
+        outputs.append(output)
     assert entries and outcomes['skip'] and outcomes['execute']
     return (dict(entries=entries, decisions=dict(sorted(outcomes.items())), outcomes_sha256=z.sha(sequence),
                  outputs=outputs), dict(checked_accesses=checked_accesses, redirected=dict(sorted(redirected.items()))),

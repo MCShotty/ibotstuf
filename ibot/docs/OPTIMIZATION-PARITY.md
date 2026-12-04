@@ -17264,6 +17264,32 @@ results and the full linked images agree with their respective references.
 
 [Lowering](../reference/decoded_mispredict.py) · [Register, memory and compiler comparison](../tools/audit_intel_zlib_spill_conversion.py) · [Verified outputs](../evidence/intel-1.0.10072.1125/zlib-spill-conversion.json)
 
+## Reconstruction 733 · Why Intel keeps a branch after it passes all nine conversion stages
+
+At zlib RVA `0x10659`, the jump enters a three-instruction calculation.
+Falling through goes straight to the join. A second path can enter
+the calculation independently. Two profiles differ by one byte and
+give the branch 15,040 visits, with 14,464 taken and 576 falling through.
+
+At 9,999 misses Intel skips conversion analysis. At 10,000 it admits the
+region, passes all nine stages and accepts the two stack operations under
+its default limit of five. The flag computation then receives the direct
+condition from the jump. Intel's lowerer declines that condition and
+returns before installing the replacement. The reconstruction derives
+the same predicate from the two outgoing edges and keeps the original
+branch. This distinguishes a region that passed analysis from a rewrite
+that actually reached the emitted code.
+
+At both load addresses, the reconstruction matched all 23 functions,
+all 13 default passes and every byte of Intel's 43,804-byte linked image
+for both miss counts. In 12 decompressions at each placement, the branch
+entered the calculation 452 times and skipped it 18 times. The calculation
+also ran 513 times from another predecessor. The source and linked versions
+agreed on RAX, RCX and RSP at all 470 observed decision joins, and on every
+decompressed byte.
+
+[Region comparison](../tools/decoded_region_observation.py) · [Decompression and compiler replay](../tools/audit_intel_zlib_taken_region.py) · [Verified outputs](../evidence/intel-1.0.10072.1125/zlib-taken-region.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -17320,6 +17346,11 @@ results and the full linked images agree with their respective references.
    reproduces the complete linked image at both load addresses. Extend
    the independent comparison to a workload that triggers conditional
    conversion and scalar false-dependency rewriting.
+   Checkpoints 728–733 carry active register and memory conversions,
+   threshold decisions and a rejected direct predicate from a measured
+   zlib profile with controlled miss counts through execution of the
+   complete linked images. The active scalar false-dependency rewrite
+   still needs a full PE-to-output comparison.
    Checkpoints 499–503 cover
    inlined waits, selected alignment and both output routes for an
    acyclic promoted caller. Checkpoints 504–505 trace a surviving

@@ -1,0 +1,107 @@
+"""Compare all branch-conversion regions in one initialized Intel compiler pass."""
+
+from dataclasses import asdict
+import json
+
+from unicorn import x86_const as x
+
+from ibot.reference import mispredict as mp
+from . import audit_intel_zlib_compilation as z
+from .audit_intel_mispredict_admission import OPTIONS, REWRITE, STACK_GATE
+from .audit_intel_mispredict_flags_lowering import COMPUTE
+from .audit_intel_mispredict_stages import METHODS
+from .audit_intel_profiled_mispredict_branches import REGION_CALL
+from .audit_package_mono_compiler_intake import block_vector
+from .audit_package_mono_early_cfg import EarlyBlocks, decoded
+from .decoded_dispatch_pipeline import convert_mispredictions
+
+
+def observe_regions(machine, image, tool):
+    sites = json.loads((z.EVIDENCE / 'pass-sequence.json').read_bytes())['pass_sites']
+    (entry, end), = ((int(k), s['return_rva']) for k, s in sites.items() if s['name'] == 'IBTMispredictOpt')
+    workers = {row[2]: name for row, name in zip(METHODS, mp.CONVERSION_STAGES, strict=True)}
+    options = {k: machine.get(machine.base + opt.storage, 'B' if opt.width == 1 else 'I')[0]
+               for k, opt in OPTIONS.items()}
+    assert options == asdict(mp.DEFAULT_OPTIONS)
+    report = dict(options=options, regions=[])
+    pending, locations, originals = {}, {}, {}
+    capture = current = None
+
+    def region_key(region):
+        node, = machine.get(region+0x30, 'Q')
+        return locations[machine.get(node, 'Q')[0]]
+
+    def spill_count(node):
+        sentinel = node + 0x50
+        link, = machine.get(sentinel+8, 'Q')
+        count = 0
+        while link != sentinel:
+            count += machine.get(link+0x18, 'I')[0] == 5
+            link, = machine.get(link+8, 'Q')
+        return count
+
+    def observe(vm, pc, size, site):
+        nonlocal capture, current
+        if site == entry:
+            capture = EarlyBlocks(machine, image)
+            originals.update(decoded(capture.snapshot(), capture.preserve_nops))
+            for owner, labels in capture.labels.items():
+                for ptr, label in labels.items():
+                    locations[ptr] = owner, label
+        elif site == end:
+            capture.register_blocks()
+            after = decoded(capture.snapshot(), capture.preserve_nops)
+            predicted, conditionals, installed = convert_mispredictions({r: f for r, (f, _, _) in originals.items()}, tool)
+            assert predicted.keys() == after.keys()
+            for owner, fn in predicted.items():
+                assert fn == after[owner][0], hex(owner)
+            assert installed == sum(rec['installed'] for rec in pending.values())
+            report.update(compared_functions=len(predicted), conditional_blocks=conditionals, installed=installed)
+        elif site == REGION_CALL:
+            owner, label = locations[vm.reg_read(x.UC_X86_REG_RDX)]
+            fn, _, metadata = originals[owner]
+            head = next(b for b in fn.blocks if b.label == label)
+            edges = [[owner+metadata[e.target][2], e.samples, e.misses] for e in head.successors]
+            assert mp.branch_is_eligible(len(edges), True, head.count, edges[0][1], edges[1][1], edges[0][2])
+            current = dict(function_rva=owner, head_rva=owner+metadata[label][2], head_count=head.count,
+                           edges=edges, stages=[], stage_results=[], predicates=[], unsupported=0, installed=False)
+            assert (owner, label) not in pending
+            pending[owner, label] = current
+            report['regions'].append(current)
+        elif site in workers:
+            current = pending[region_key(vm.reg_read(x.UC_X86_REG_RDX))]
+            current['stages'].append(workers[site])
+        elif site == 0x369F6F:
+            current['stage_results'].append(bool(vm.reg_read(x.UC_X86_REG_AL)))
+        elif site == STACK_GATE:
+            region = vm.reg_read(x.UC_X86_REG_RCX)
+            current = pending[region_key(region)]
+            current['stack_records'] = sum(spill_count(node) for node in block_vector(machine, region+0x50))
+        elif site == 0x859BE6:
+            assert vm.reg_read(x.UC_X86_REG_R8D) == current['stack_records']
+        elif site == 0x369FB8:
+            current['stack_accepted'] = bool(vm.reg_read(x.UC_X86_REG_AL))
+        elif site == COMPUTE:
+            node, = machine.get(vm.reg_read(x.UC_X86_REG_RCX)+0x28, 'Q')
+            predicate, = machine.get(node+0xA8, 'Q')
+            kind, = machine.get(predicate+8, 'B')
+            if kind == 2:
+                conjunction, vector, count = machine.get(predicate+0x10, 'B7xQI')
+                assert not conjunction and count == 1
+                predicate, = machine.get(vector, 'Q')
+            assert machine.get(predicate+8, 'B') == (0,)
+            head_node, = machine.get(predicate+0x10, 'Q')
+            owner, label = locations[machine.get(head_node, 'Q')[0]]
+            assert pending[owner, label] is current
+            current['predicates'].append('not(jcc)' if kind == 2 else 'jcc')
+        elif site == 0x1161DD7:
+            current['unsupported'] += 1
+        elif site == 0x36A00E:
+            current['lowered'] = bool(vm.reg_read(x.UC_X86_REG_AL))
+        elif site == REWRITE:
+            assert current['lowered'] and not current['installed']
+            current['installed'] = True
+
+    machine.watch((entry, end, REGION_CALL, *workers, 0x369F6F, STACK_GATE, 0x859BE6, 0x369FB8,
+                   COMPUTE, 0x1161DD7, 0x36A00E, REWRITE), observe)
+    return report

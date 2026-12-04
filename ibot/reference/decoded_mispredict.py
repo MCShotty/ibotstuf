@@ -51,19 +51,32 @@ def join_redefines_flags(block, descriptors):
     return False
 
 
-def fallthrough_region(function, head_label):
+def conditional_blocks(function, head_label):
     blocks = {b.label: b for b in function.blocks}
     head = blocks[head_label]
+    if not head.code or head.code[-1].opcode not in JCC or len(head.successors) != 2:
+        raise NotImplementedError('Expected a conditional region head')
     taken, fall = head.successors
-    arm = blocks[fall.target]
-    join = blocks[taken.target]
+    if taken.kind != EdgeKind.TAKEN or fall.kind != EdgeKind.FALLTHROUGH or len({head_label, taken.target, fall.target}) != 3:
+        raise NotImplementedError('Unverified outgoing edges of a conditional region')
+    return blocks, head, blocks[taken.target], blocks[fall.target]
+
+
+def fallthrough_region(function, head_label):
+    blocks, head, join, arm = conditional_blocks(function, head_label)
     predecessors = [b.label for b in function.blocks for edge in b.successors if edge.target == arm.label]
-    if (head.code[-1].opcode not in JCC or taken.kind != EdgeKind.TAKEN or fall.kind != EdgeKind.FALLTHROUGH
-            or len({head_label, arm.label, join.label}) != 3 or arm.label in function.anchors
+    if (arm.label in function.anchors
             or arm.label == function.entry or predecessors != [head_label]
             or len(arm.successors) != 1 or arm.successors[0].target != join.label):
         raise NotImplementedError('Unverified conditional region shape')
     return blocks, head, arm, join
+
+
+def single_arm_predicate(head, arm):
+    links = tuple((head.label, slot, edge.target) for slot, edge in enumerate(head.successors))
+    accepted, predicates = mp.linear_region_predicates(head.label, (arm.label,), links, {head.label, arm.label}, {head.label})
+    assert accepted
+    return dict(predicates)[arm.label]
 
 
 def install_fallthrough_region(function, head, arm, join, lowered):
@@ -106,7 +119,7 @@ def convert_register_arm(function, head_label, roots, widths, descriptors):
     (spill,), (predicate_slot, condition_slot) = mp.number_conversion_slots(1, 2, False)
     enter, leave = mp.conversion_stack_moves(mp.conversion_frame_size(1, 2, False), RSP)
     condition = prime(head.code[-1])[-1][1]
-    inverse = mp.BranchPredicate('not', terms=(mp.BranchPredicate('jcc', head_label),))
+    inverse = single_arm_predicate(head, arm)
     accepted, flags = mp.lower_flag_computation(inverse, RSP, predicate_slot, 0, 0, {head_label: condition_slot}, {})
     restore = mp.conditional_move_instruction(mp.lower_unconditional_spill(saved, True, spill, RSP), 5)
     assert accepted and restore is not None
@@ -195,7 +208,7 @@ def convert_memory_arm(function, head_label, widths, descriptors, aliases, subre
     _, (predicate, condition) = mp.number_conversion_slots(slot_count, 2, True)
     frame = mp.conversion_frame_size(slot_count, 2, True)
     enter, leave = mp.conversion_stack_moves(frame, RSP)
-    inverse = mp.BranchPredicate('not', terms=(mp.BranchPredicate('jcc', head.label),))
+    inverse = single_arm_predicate(head, arm)
     accepted, flags = mp.lower_flag_computation(inverse, RSP, predicate, 0, 0, {head.label: condition}, {})
     assert accepted
     lowered = [enter]
@@ -227,7 +240,15 @@ def convert_memory_arm(function, head_label, widths, descriptors, aliases, subre
 
 
 def convert_profiled_arm(function, head_label, roots, widths, descriptors, aliases, subregisters, opcode_flags):
-    _, _, arm, _ = fallthrough_region(function, head_label)
+    _, head, taken, arm = conditional_blocks(function, head_label)
+    if len(taken.successors) == 1 and taken.successors[0].target == arm.label:
+        # Each interior block receives a flag computation. The lowerer declines the direct Jcc leaf.
+        predicate = single_arm_predicate(head, taken)
+        assert predicate.operator == 'jcc'
+        accepted, _ = mp.lower_flag_computation(predicate, RSP, 0, 0, 0, {}, {})
+        if not accepted:
+            return function
+        raise NotImplementedError('Unverified lowering of a direct conditional predicate')
     if any(opcode_flags[row.opcode] & 0x180000 for row in arm.code):  # LLVM mayLoad or mayStore
         return convert_memory_arm(function, head_label, widths, descriptors, aliases, subregisters)
     return convert_register_arm(function, head_label, roots, widths, descriptors)

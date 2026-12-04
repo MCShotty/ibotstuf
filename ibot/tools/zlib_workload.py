@@ -157,6 +157,19 @@ class ZlibMachine:
         return struct.unpack('<I', self.vm.mem_read(address, 4))[0]
 
 
+def decompression_outputs(guest):
+    """Exercise the three ordinary zlib inputs at four levels and verify the full recovered contents."""
+    for label, body in workload_inputs().items():
+        for level in (0, 1, 6, 9):
+            packed = zlib.compress(body, level)
+            src, dest = guest.buffer(packed), guest.allocate(len(body) + 16)
+            length = guest.buffer(struct.pack('<I', len(body) + 16))
+            assert guest.call('uncompress', dest, length, src, len(packed)) == 0
+            actual = bytes(guest.vm.mem_read(dest, guest.uint32(length)))
+            assert actual == body
+            yield [label, level, hashlib.sha256(actual).hexdigest()]
+
+
 def measure_workload(raw, base):
     trace = BranchTrace(base)
     guest = ZlibMachine(raw, base, trace=trace)

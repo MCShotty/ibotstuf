@@ -61,7 +61,7 @@ def compare_entry(source, graph, module, loaded):
                 assert targets(source.profile_entries(row), source.symbols) == targets(graph.profile_entries(actual), graph.symbols)
 
 
-def compare_run(image, module, raw, section, decoded, wire, loaded, tool, *, inspect=None):
+def compare_run(image, module, raw, section, decoded, wire, loaded, tool, *, inspect=None, observe_layout=None):
     source = build(module, section, decoded, wire, tool, loaded)
     ranks = dict.fromkeys(source.functions, 0xffffffff)
     predicted = predict_decoded(source.functions, source.headers, source.opcodes, ranks, source.symbols,
@@ -70,6 +70,8 @@ def compare_run(image, module, raw, section, decoded, wire, loaded, tool, *, ins
     blocks, forms, order, _, _ = predicted
     output_rva = (module.OPTIONAL_HEADER.SizeOfImage + 0xffff) & -0x10000
     built, ranges = rebuild_with_ranges(module, source.discovery, blocks, order, forms, tool, loaded, output_rva)
+    if observe_layout is not None:
+        observe_layout(blocks, built[2])
     execution = execute_translated_exports(raw, loaded, built[-1], output_rva, ranges)
 
     # The reference compiler is initialized only after the reconstructed exports have run.

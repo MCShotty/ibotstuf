@@ -58,8 +58,9 @@ def convert_mispredictions(functions, tool):
             if branch_is_eligible(2, True, original.count, first.samples, second.samples, first.misses):
                 if tables is None:
                     tables = branch_conversion_tables(tool)
-                result[rva] = convert_profiled_arm(result[rva], original.label, *tables)
-                converted += 1
+                current = result[rva]
+                result[rva] = convert_profiled_arm(current, original.label, *tables)
+                converted += result[rva] is not current
     return result, conditional, converted
 
 
