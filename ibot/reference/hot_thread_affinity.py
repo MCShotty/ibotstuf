@@ -1,7 +1,9 @@
 """Affinity mask decisions in the Intel runtime hot-thread controller."""
 
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Iterator, Mapping
 from typing import NamedTuple
+
+from .hot_thread_topology import automatic_processor_mask
 
 
 class ConfiguredPins(NamedTuple):
@@ -69,3 +71,27 @@ def group_affinity_request(request: int, process_mask: int, pinned_mask: int, pe
     if exclusive and pinned_mask:
         return request & process_mask & ~pinned_mask
     return request
+
+
+class AutomaticPlacement(NamedTuple):
+    mask: int
+    chooser_seats: int | None
+    restored: tuple[int, ...]
+    opened: tuple[int, ...]
+    requests: tuple[tuple[int, int], ...]
+
+
+def automatic_thread_placement(previous: tuple[int, ...], previous_mask: int, selected: tuple[int, ...],
+                               ranked: Iterable[int], process_mask: int, performance_mask: int,
+                               words: Iterator[int]) -> AutomaticPlacement:
+    """Apply one sampling cycle with the default, nonexclusive automatic placement policy."""
+    if not selected:
+        restored = tuple(ranked)
+        return AutomaticPlacement(0, None, restored, restored, tuple((tid, process_mask) for tid in restored))
+    chooser_seats = len(selected) if len(selected) != len(previous) else None
+    mask = previous_mask if chooser_seats is None else automatic_processor_mask(performance_mask, chooser_seats, words)
+    active = legacy_affinity_request(0, process_mask, mask, performance_mask, active=True, exclusive=False, thread_id=0)
+    restored = tuple(tid for tid in previous if tid not in selected)
+    requests = tuple((tid, active) for tid in selected if active is not None)
+    requests += tuple((tid, process_mask) for tid in restored)
+    return AutomaticPlacement(mask, chooser_seats, restored, selected + restored, requests)

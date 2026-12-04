@@ -6,7 +6,7 @@ and original fingerprints](../evidence/retained-checkpoints.json) identify
 which claims and inputs came from that work. This restart uses a separate
 series of local reconstruction milestones.
 
-[Latest checkpoint · 758 · Speculative admission on the packaged Mono workload](#reconstruction-758--speculative-admission-on-the-packaged-mono-workload)
+[Latest checkpoint · 759 · Default automatic thread placement across sampling cycles](#reconstruction-759--default-automatic-thread-placement-across-sampling-cycles)
 
 ## Reconstruction 1 · Control flow
 
@@ -18221,6 +18221,34 @@ Naraka presets target other module names. With Mono's actual name the
 signature worker ran and selected no signature table.
 [Independent section admission](../tools/pe_function_admission.py) · [Original compiler replay](../tools/audit_package_mono_speculative_admission.py) · [Candidate decisions and extent totals](../evidence/intel-1.0.10072.1125/package-mono-speculative-admission.json)
 
+## Reconstruction 759 · Default automatic thread placement across sampling cycles
+
+For a process with no application preset, Intel's default hot-thread
+controller assigns the same processor mask to every selected thread.
+It chooses a fresh mask when the number of selected threads changes to
+a positive value. With a constant count, it reuses the mask even when
+a different thread qualifies. Threads leaving a nonempty selection
+receive the process affinity mask.
+
+Two nine-cycle runs followed the original worker from thread enumeration
+through its affinity requests. Both used the same simulated Windows clocks,
+32-processor hybrid topology and entropy seed. Four selected threads drew
+mask `0x6c`. When two qualified, Intel drew `0x8100` and reused it
+through a membership change and a repeated selection. When three later
+qualified after an empty selection, it drew `0x6008`. In each run all
+39 generator words, every thread opening and every mask passed to the
+Windows API matched the reconstruction.
+
+When seven threads had readable CPU time but all fell below the 6%
+threshold, Intel cleared the selected mask and requested the process
+mask for all seven in descending score order. It repeated all seven
+requests at the next wakeup. With zero ranked threads, it cleared the
+mask and made zero requests. Restricting the process to `0x3e` changed
+the first active request to `0x2c` and the last to `0x08`. While the
+aggregate mask was `0x8100`, Intel opened the selected threads and
+skipped their affinity calls because the intersection was empty.
+[Portable cycle decisions](../reference/hot_thread_affinity.py) · [Original worker replay](../tools/audit_intel_hot_thread_automatic_controller.py) · [All 18 cycles and individual requests](../evidence/intel-1.0.10072.1125/hot-thread-automatic-controller.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -18317,6 +18345,8 @@ signature worker ran and selected no signature table.
    mask chooser and three cycles of the shipped identity-assignment policy.
    Checkpoint 758 compares all 610 speculative boundary decisions on the
    shipped Mono profile, including 84 additional exclusions.
+   Checkpoint 759 follows the default automatic controller through changes in
+   selection, empty rankings, recovery and restricted process affinity.
    Checkpoints 499–503 cover
    inlined waits, selected alignment and both output routes for an
    acyclic promoted caller. Checkpoints 504–505 trace a surviving

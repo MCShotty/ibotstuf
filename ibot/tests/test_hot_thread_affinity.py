@@ -1,7 +1,8 @@
 import unittest
 
 from ibot.reference.hot_thread_affinity import (
-    ConfiguredPins, choose_identity_mask, configured_pins, group_affinity_request, legacy_affinity_request, pin_is_active,
+    ConfiguredPins, automatic_thread_placement, choose_identity_mask, configured_pins, group_affinity_request,
+    legacy_affinity_request, pin_is_active,
 )
 
 
@@ -29,3 +30,20 @@ class HotThreadAffinityTests(unittest.TestCase):
         self.assertEqual(legacy_affinity_request(1, 0xF, 3, 12, identities={}, **settings), 12)
         self.assertEqual(legacy_affinity_request(1, 0xF, 3, 12, identities={8: 4}, **settings), 4)
         self.assertIsNone(legacy_affinity_request(1, 0xF, 3, 12, identities={8: 16}, **settings))
+
+    def test_empty_hot_set_restores_all_ranked_threads_in_score_order(self):
+        for previous in ((17, 73), ()):
+            placement = automatic_thread_placement(previous, 0x8100, (), (73, 17, 51), 0x3E, 0xFFFF, iter(()))
+            self.assertEqual(placement.mask, 0)
+            self.assertIsNone(placement.chooser_seats)
+            self.assertEqual(placement.opened, (73, 17, 51))
+            self.assertEqual(placement.requests, ((73, 0x3E), (17, 0x3E), (51, 0x3E)))
+        unranked = automatic_thread_placement((17, 73), 0x8100, (), (), 0x3E, 0xFFFF, iter(()))
+        self.assertEqual(unranked.requests, ())
+
+    def test_same_size_hot_set_keeps_mask_outside_process_affinity(self):
+        placement = automatic_thread_placement((51, 73), 0x8100, (17, 73), (73, 17, 51), 0x3E, 0xFFFF, iter(()))
+        self.assertEqual(placement.mask, 0x8100)
+        self.assertIsNone(placement.chooser_seats)
+        self.assertEqual(placement.opened, (17, 73, 51))
+        self.assertEqual(placement.requests, ((51, 0x3E),))
