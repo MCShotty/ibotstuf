@@ -109,8 +109,7 @@ class DiscoveryCompiler(SectionProfileProbe):
         self.put(addresses + 0x30, '16x2Q', 0, 15)
         self.run(0x18121d, 0x181235)
 
-    def function(self, module, serialized, switch):
-        start, end = switch['owner']
+    def prepare_discovery(self, module, serialized, start, end):
         self.section_start = start
         self.settings()
         self.outer_registers(self.loaded, end)
@@ -125,11 +124,16 @@ class DiscoveryCompiler(SectionProfileProbe):
         headers = module.get_data(0, module.OPTIONAL_HEADER.SizeOfHeaders)
         vector, selected = self.sections(module, headers, self.loaded)
         root, = struct.unpack_from('<I', serialized)
-        profile, outgoing, _, ranges = self.read_sections(vector, serialized, root, (self.loaded,), selected)
+        profile, outgoing, incoming, ranges = self.read_sections(vector, serialized, root, (self.loaded,), selected)
         self.put(FRAME + 0x2a8, 'Q', profile)
 
         self.outer_registers(self.loaded, end)
         self.run(0x18148a, CONFIGURE)
+        return vector, profile, outgoing, incoming, ranges
+
+    def function(self, module, serialized, switch):
+        start, end = switch['owner']
+        vector, profile, outgoing, _, ranges = self.prepare_discovery(module, serialized, start, end)
         assert self.read_index(FRAME + 0x150) == ((self.loaded + start, self.loaded + end),)
         assert self.keys(FRAME + 0xb60, self.loaded) == (start,)
         self.run(SCAN_OPTIONS, STOP)
@@ -144,12 +148,7 @@ class DiscoveryCompiler(SectionProfileProbe):
         assert self.get(function + 0xb8, 'Q') == (1,)
         assert switch['table_rva'] in self.handle_queries
 
-        shared = self.reserve(16)
-        self.put(shared, '2Q', profile, 0)
-        self.put(FRAME + 0xbf8, 'Q', shared)
-        self.put(FRAME + 0x2bc, 'I', DEFAULT_FREQUENCY)
-        self.run(0x1818bd, 0x181450)
-        self.put(FRAME + 0xdc0, 'Q', self.vm.reg_read(x.UC_X86_REG_RBX))
+        self.finish_section(profile)
         self.run(0x181450, 0x183558)
         assert self.read_index(FRAME + 0xc0) == ((entry, function),)
         lo, hi = self.get(function + 0x40, '2Q')
@@ -163,6 +162,14 @@ class DiscoveryCompiler(SectionProfileProbe):
                      sampled_targets=counts, exception_extent=[start, end], decoded_bytes=self.get(function + 8, 'Q')[0],
                      blocks=len(blocks), hottest_block_count=hottest, switch_edges=graph_edges)
         return vector, function, stats
+
+    def finish_section(self, profile):
+        shared = self.reserve(16)
+        self.put(shared, '2Q', profile, 0)
+        self.put(FRAME + 0xbf8, 'Q', shared)
+        self.put(FRAME + 0x2bc, 'I', DEFAULT_FREQUENCY)
+        self.run(0x1818bd, 0x181450)
+        self.put(FRAME + 0xdc0, 'Q', self.vm.reg_read(x.UC_X86_REG_RBX))
 
     def observe_table(self, vm, pc, size, site):
         frame = vm.reg_read(x.UC_X86_REG_RBP)
@@ -197,7 +204,7 @@ class DiscoveryCompiler(SectionProfileProbe):
             node, = self.get(node, 'Q')
         raise AssertionError(f'Missing graph edges for switch at {jump:#x}')
 
-    def build_table(self, vector, function):
+    def compiler_context(self, vector):
         ctx, ref = self.reserve(0x500), self.reserve(8)
         self.put(ctx, 'Q', self.loaded)
         self.put(ref, 'Q', ctx)
@@ -211,6 +218,10 @@ class DiscoveryCompiler(SectionProfileProbe):
         self.put(BUILD_FRAME + 0x428, 'Q', vector)
         self.put(BUILD_FRAME + 0x360, 'Q', ref)
         self.run(0x139365, 0x13943f)
+        return ctx
+
+    def build_table(self, vector, function):
+        ctx = self.compiler_context(vector)
         head, = self.get(FRAME + 0xc0, 'Q')
         node, = self.get(head, 'Q')
         assert self.get(node + 0x28, 'Q') == (function,)

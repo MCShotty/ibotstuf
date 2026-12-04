@@ -16132,6 +16132,58 @@ to be compared with the original output.
 
 [Original decoder, frequency filter and section builder](../tools/audit_package_mono_switch_discovery.py) · [Per-slot destinations, rejected words, profile counts and constructor outputs](../evidence/intel-1.0.10072.1125/package-mono-switch-discovery.json)
 
+## Reconstruction 701 · Which functions and switch tables survive across the whole Mono module
+
+The original Intel decoder read the entire 5,713,200-byte Mono code section
+with its shipped profile. Intel examined 11,141 candidates and retained 601
+decoded functions after the frequency and PE boundary checks. Those functions supplied 115
+switch tables to the compiler section builder. The experiment visited
+every admitted candidate. The function addresses, table destinations and
+selection decisions reproduced at two image placements after applying
+all 3,253 PE base relocations.
+
+| Stage in Intel's translator | Count |
+| --- | ---: |
+| Initial entries from the PE exception directory | 10,519 |
+| Entries after adding call targets | 11,139 |
+| Entries after shared jumps added `0x4dbef0` and `0x50325c` | 11,141 |
+| Candidate windows containing an incoming profile address | 1,386 |
+| Function records returned by discovery | 1,508 |
+| Function records reaching profile counting | 1,505 |
+| Functions with a block count above the default threshold of 20 | 610 |
+| Functions surviving boundary reconciliation and removal | 601 |
+
+The portable reconstruction matched every candidate, window and admission
+decision. The full linear scan indexed 1,513,139 instruction starts and
+1,425 decode-failure positions. Of the admitted windows, 92 ended early at a
+failure. Capstone and Intel differed on individual instruction starts across
+the section, which contains embedded tables. Intel alone indexed 294 starts,
+and Capstone alone indexed 270. Two of the 13,562 sampled branch sources
+were absent from Intel's linear index, at `0x15b9e4` and `0x3051c0`.
+
+After frequency selection, the section builder read 116 tables from 87
+functions. There were 2,804 slots and 1,551 distinct destinations when
+counted per table. The shipped profile sampled 451 of those destinations
+at their own jump sites. Intel read 30 zero words across 14 tables and
+substituted the decoder's upper boundary at each position. All remaining
+slots matched the signed 32-bit RVAs in the original DLL. The largest
+table had 1,065 slots and 451 distinct destinations. Its jump at
+`0x430209` had samples for 53.
+
+The subsequent boundary checks removed nine functions. One contained the
+nine-slot jump at `0x18db1f`. The section builder registered all 115
+tables belonging to the remaining functions, with 2,795 slots
+across 86 functions. The four switches from checkpoint 700 survived.
+One other surviving jump, at `0x4ed74b`, used a 44-slot table in the
+PE section named `_RDATA`. The other 114 tables were in `.text`.
+
+These runs executed the packaged Intel code in Unicorn with modeled Windows
+services. They verify selection and internal section construction. The next
+comparison is the default pass sequence and the final translated layout
+for this module.
+
+[Whole-module replay](../tools/audit_package_mono_module_discovery.py) · [Per-stage address hashes, all table sizes, replacements and surviving jumps](../evidence/intel-1.0.10072.1125/package-mono-module-discovery.json) · [Portable candidate and window rules](../reference/direct_function_discovery.py)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -16226,8 +16278,10 @@ to be compared with the original output.
    registry when supplied their table descriptions. Checkpoint 700 follows
    the original decoder from the four Mono function windows to those table
    descriptions on the shipped profile and with their outgoing samples removed.
-   Check the whole-section discovery state and follow the surviving functions
-   through the default passes and writer.
+   Checkpoint 701 covers the whole section, follows all 1,386 admitted
+   windows through decoding, and identifies the 601 functions and 115
+   tables surviving boundary selection. Follow that function set through
+   the default passes and writer.
    Checkpoint 690 joins ordinary calls and bound relative switches in the same
    default promotion budget and verifies both kinds of transfer in the emitted caller.
    Checkpoint 691 follows partially resolved call targets through the default

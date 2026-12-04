@@ -1,4 +1,4 @@
-"""Intel's candidate-start pass on a decoded section with direct control transfers."""
+"""Function candidates and decode windows for an AMD64 code section."""
 
 from bisect import bisect_left
 from collections import defaultdict
@@ -28,34 +28,59 @@ def _owner(starts, address):
     return starts[index - 1] if index else None
 
 
+def _direct_call_starts(section_start, section_end, calls, profile_sources, strict):
+    return {target for _, target in calls if section_start <= target <= section_end
+            and (not strict or profile_sources is not None and target in profile_sources)}
+
+
+def _shared_jump_rounds(initial, jumps):
+    seeds = set(initial)
+    if not seeds:
+        return ()
+    rounds = []
+    sources = defaultdict(list)
+    for source, target in jumps:
+        sources[target].append(source)
+    starts = sorted(seeds)
+    while True:
+        added = []
+        for target, sites in sources.items():
+            if target in seeds or len(sites) < 2:
+                continue
+            owner = _owner(starts, target)
+            if owner is None:
+                continue
+            other_owners = {_owner(starts, site) for site in sites} - {None, owner}
+            if len(other_owners) > 1:
+                added.append(target)
+        if not added:
+            break
+        rounds.append(tuple(sorted(added)))
+        seeds.update(added)
+        starts = sorted(seeds)
+    return tuple(rounds)
+
+
 def direct_function_candidates(section_start, section_end, calls, jumps, *, profile_sources=None, strict=False):
     """Scan direct (source, target) pairs. An empty attached profile still enables the jump pass."""
-    seeds = {target for _, target in calls if section_start <= target <= section_end
-             and (not strict or profile_sources is not None and target in profile_sources)}
-    call_seeds = tuple(sorted(seeds))
-    rounds = []
-    if call_seeds and profile_sources is not None:
-        sources = defaultdict(list)
-        for source, target in jumps:
-            sources[target].append(source)
-        starts = call_seeds
-        while True:
-            added = []
-            for target, sites in sources.items():
-                if target in seeds or len(sites) < 2:
-                    continue
-                owner = _owner(starts, target)
-                if owner is None:
-                    continue
-                other_owners = {_owner(starts, site) for site in sites} - {None, owner}
-                if len(other_owners) > 1:
-                    added.append(target)
-            if not added:
-                break
-            rounds.append(tuple(sorted(added)))
+    seeds = _direct_call_starts(section_start, section_end, calls, profile_sources, strict)
+    rounds = _shared_jump_rounds(seeds, jumps) if profile_sources is not None else ()
+    return CandidateStarts(tuple(sorted(seeds)), rounds)
+
+
+def profiled_section_candidates(section_start, section_end, exception_starts, calls, jumps, indirect_calls,
+                                indirect_jumps, outgoing, *, strict=False):
+    """Combine exception entries, decoded transfers and sampled indirect destinations within one section."""
+    seeds = _direct_call_starts(section_start, section_end, calls, outgoing, strict)
+    seeds.update(pc for pc in exception_starts if section_start <= pc <= section_end)
+    if outgoing is not None:
+        seeds.update(target for pc in indirect_calls for target in outgoing.get(pc, ())
+                     if section_start <= target <= section_end)
+        edges = list(jumps)
+        edges.extend((pc, target) for pc in indirect_jumps for target in outgoing.get(pc, ()))
+        for added in _shared_jump_rounds(seeds, edges):
             seeds.update(added)
-            starts = tuple(sorted(seeds))
-    return CandidateStarts(call_seeds, tuple(rounds))
+    return tuple(sorted(seeds))
 
 
 def profiled_candidate_windows(starts, section_end, exception_extents, incoming):
