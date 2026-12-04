@@ -5,6 +5,7 @@ from dataclasses import replace
 from ibot.reference.decoded_block_layout import decoded_block_alignments, place_profiled_blocks
 from ibot.reference.decoded_dependency_loops import decoded_dependency_loops
 from ibot.reference.decoded_function_order import order_decoded_functions
+from ibot.reference.decoded_mispredict import convert_register_arm
 from ibot.reference.decoded_module import normalize_decoded_function, remove_decoded_nops
 from ibot.reference.decoded_split import apply_decoded_split
 from ibot.reference.false_dependencies import scalar_merge_source
@@ -13,6 +14,7 @@ from ibot.reference.inline_module import inline_decoded_calls
 from ibot.reference.inline_traversal import INDIRECT_BRANCH_OPCODES
 from ibot.reference.mispredict import branch_is_eligible
 from ibot.reference.promotion import block_admits_promotion
+from ibot.reference.vector_lift_operands import llvm_lift_tables
 from ibot.reference.wait_instructions import replace_first_tpause
 from .audit_intel_zlib_inlining import descriptors, prime
 from .audit_intel_zlib_symbolic_writer import compare_native_writer
@@ -20,6 +22,7 @@ from .audit_package_mono_compiler_intake import binary_functions
 from .audit_package_mono_optimization_passes import FRAME, run_passes
 from .audit_package_mono_symbolic_writer import input_digest
 from .decoded_dispatch_inputs import SourceBlock, stage_fingerprint, symbolic_program
+from .llvm19_mc import register_aliases
 from .mono_writer_operands import read_program
 
 
@@ -34,17 +37,26 @@ def checked_promotion_sites(functions):
     return sites
 
 
-def checked_mispredictions(functions):
-    conditional = 0
-    for fn in functions.values():
+def convert_mispredictions(functions, tool):
+    conditional = converted = 0
+    result = dict(functions)
+    tables = None
+    for rva, fn in functions.items():
         if not fn.has_optimizable_cfg:
             continue
-        for block in fn.blocks:
-            if len(block.successors) == 2 and any(row.opcode in JCC for row in block.code[-2:]):
-                first, second = block.successors
-                conditional += 1
-                assert not branch_is_eligible(2, True, block.count, first.samples, second.samples, first.misses)
-    return conditional
+        for original in fn.blocks:
+            if len(original.successors) != 2 or not any(row.opcode in JCC for row in original.code[-2:]):
+                continue
+            conditional += 1
+            first, second = original.successors
+            if branch_is_eligible(2, True, original.count, first.samples, second.samples, first.misses):
+                if tables is None:
+                    roots, descriptors_by_name = llvm_lift_tables(tool)
+                    widths, _ = register_aliases(tool)
+                    tables = roots, widths, descriptors_by_name
+                result[rva] = convert_register_arm(result[rva], original.label, *tables)
+                converted += 1
+    return result, conditional, converted
 
 
 def checked_dependency_loops(functions, describe, direct):
@@ -109,7 +121,7 @@ def predict_decoded(functions, headers, opcodes, ranks, symbols, tags, profile_e
                                     indirect_symbols=lambda row: tuple(e.symbol for e in profile_entries(row) if e.symbol))
     functions = inlining.functions
     record('AngelFireInliner')
-    conditionals = checked_mispredictions(functions)
+    functions, conditionals, converted = convert_mispredictions(functions, tool)
     record('IBTMispredictOpt')
     functions = {r: place_profiled_blocks(f, describe) for r, f in functions.items()}
     record('ReorderBasicBlocks')
@@ -149,7 +161,7 @@ def predict_decoded(functions, headers, opcodes, ranks, symbols, tags, profile_e
     record('AlignerPass')
     blocks, forms = symbolic_program(functions, headers, fragments, alignment, original_target, tags.get('NeedOriginalAddress'))
     decisions = dict(indirect_transfers=promotion, inlined_sites=len(inlining.clones), conditional_blocks=conditionals,
-                     misprediction_regions=0, false_dependency=loops, wait_replacements=waits)
+                     misprediction_regions=converted, false_dependency=loops, wait_replacements=waits)
     return blocks, forms, ordering.emission.emitted, stages, decisions
 
 

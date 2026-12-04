@@ -61,7 +61,7 @@ def compare_entry(source, graph, module, loaded):
                 assert targets(source.profile_entries(row), source.symbols) == targets(graph.profile_entries(actual), graph.symbols)
 
 
-def compare_run(image, module, raw, section, decoded, wire, loaded, tool):
+def compare_run(image, module, raw, section, decoded, wire, loaded, tool, *, inspect=None):
     source = build(module, section, decoded, wire, tool, loaded)
     ranks = dict.fromkeys(source.functions, 0xffffffff)
     predicted = predict_decoded(source.functions, source.headers, source.opcodes, ranks, source.symbols,
@@ -83,8 +83,9 @@ def compare_run(image, module, raw, section, decoded, wire, loaded, tool):
     for ours, theirs in zip(source.evidence['switches'], actual_tables['tables_after_frequency'], strict=True):
         assert all(ours[k] == theirs[k] for k in ours)
     compare_entry(source, InlineGraph(machine, image), module, loaded)
+    extra = inspect(machine, built, ranges) if inspect else {}
     result = verify_native_prediction(machine, image, module, section, predicted, built, ranges)
-    return dict(source=source.evidence, **result, execution=execution)
+    return dict(source=source.evidence, **result, execution=execution, **extra)
 
 
 def audit(dll, module_path):

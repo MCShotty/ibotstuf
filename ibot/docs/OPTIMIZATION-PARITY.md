@@ -17086,6 +17086,50 @@ conditional jump at this setting.
 
 [Writer](../tools/mono_symbolic_image.py) · [PE and profile comparison](../tools/audit_intel_zlib_alignment_retention.py) · [Two-placement results](../evidence/intel-1.0.10072.1125/zlib-alignment-retention.json)
 
+## Reconstruction 728 · An active branch conversion from Windows PE and profile to execution
+
+Changing one byte in the controlled zlib profile changes Intel’s
+decision at `0x121ad`. Both inputs assign the branch 18,176 visits,
+with 17,920 taking the jump and 256 executing an addition and a move.
+At 9,999 recorded misses Intel keeps the conditional. At 10,000 it
+removes the fallthrough block and gives the exit edge all 18,176
+samples and zero misses. The counts come from the controlled profile
+in checkpoint 727. The two miss values were supplied for this comparison.
+
+| Compared at each of two load addresses | 9,999 misses | 10,000 misses |
+| --- | ---: | ---: |
+| Conversion stages executed | 0 | 9 |
+| Blocks in the affected function after the pass | 149 | 148 |
+| Blocks in the final program | 1,731 | 1,730 |
+| Placed instructions | 10,425 | 10,431 |
+| Linked bytes, all matching Intel | 43,868 | 43,900 |
+
+Starting from the PE and BTF0, the reconstruction identifies the
+live arithmetic destination and emits Intel’s ten-instruction
+replacement. It reserves 16 stack bytes, records the signed comparison,
+saves R11, executes the 32-bit addition and uses two conditional moves
+to select the result and restore R11 on the skipped path. It then
+restores RSP. The verifier compares every block, edge weight and
+instruction operand in all 23 functions at the conversion pass, and
+checks all 13 pass fingerprints, the raw and linked images, and both
+relocation vectors.
+
+The execution check runs the linked routine inside 12 compression
+calls from the Windows zlib PE. The unmodified compressor invokes
+the routine 27 times. The region executes 142 times, with 140 skips
+and two additions. At every join the result register, the full 64-bit
+R11 and the stack pointer match the source operation. Both layouts
+produce the same 12 compressed byte streams as the source library,
+and all streams decompress to their original inputs. The 219 checksum
+and inflate checks also pass for each image and placement.
+
+The integrated lowering covers one unshared fallthrough arm with
+register arithmetic and an optional register move. Conditional memory
+operations, other region shapes and an active scalar false-dependency
+rewrite still need end-to-end comparison.
+
+[Register-arm conversion](../reference/decoded_mispredict.py) · [Compression and compiler comparison](../tools/audit_intel_zlib_branch_conversion.py) · [Both profiles and load addresses](../evidence/intel-1.0.10072.1125/zlib-branch-conversion.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
