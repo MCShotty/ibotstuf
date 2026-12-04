@@ -158,7 +158,7 @@ def compare(image, tool, directory):
             tags = physical_tags[rva] = decision['final_fragments']
             labels = fragments[rva] = dict(zip(fn.layout, tags, strict=True))
             repaired = fix_guarded_branches(fn, fragments=labels)
-            final[rva] = bind_data(normalize_decoded_function(repaired), sites)
+            final[rva] = bind_data(normalize_decoded_function(repaired, fragments=labels), sites)
             assert final[rva].layout == fn.layout
         layout.adopt_split(split)
         final_graphs = {rva: layout.finish(owner) for rva, owner in owners.items()}

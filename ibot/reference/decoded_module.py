@@ -61,7 +61,8 @@ def remove_decoded_nops(function: DecodedFunction) -> DecodedFunction:
     return replace(function, blocks=blocks) if blocks != function.blocks else function
 
 
-def normalize_decoded_function(function: DecodedFunction, symbols: Mapping[int, int] | None = None) -> DecodedFunction:
+def normalize_decoded_function(function: DecodedFunction, symbols: Mapping[int, int] | None = None, *,
+                               fragments: Mapping[int, int] | None = None) -> DecodedFunction:
     """Compact both block vectors and repair branches when an edge was redirected or merged."""
     if not function.has_optimizable_cfg:
         return function
@@ -84,4 +85,4 @@ def normalize_decoded_function(function: DecodedFunction, symbols: Mapping[int, 
             repair = True
         blocks.append(replace(block, code=code, successors=edges))
     compact = replace(function, blocks=tuple(blocks), layout=tuple(i for i in function.layout if i in surviving))
-    return fix_guarded_branches(compact, symbols) if repair else compact
+    return fix_guarded_branches(compact, symbols, fragments=fragments) if repair else compact

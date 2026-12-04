@@ -1,0 +1,174 @@
+"""Compose the decoded optimization passes and compare their layout and output to Intel's compiler."""
+
+from dataclasses import replace
+
+from ibot.reference.decoded_block_layout import decoded_block_alignments, place_profiled_blocks
+from ibot.reference.decoded_dependency_loops import decoded_dependency_loops
+from ibot.reference.decoded_function_order import order_decoded_functions
+from ibot.reference.decoded_module import normalize_decoded_function, remove_decoded_nops
+from ibot.reference.decoded_split import apply_decoded_split
+from ibot.reference.false_dependencies import scalar_merge_source
+from ibot.reference.guarded_block_layout import JCC, fix_guarded_branches
+from ibot.reference.inline_module import inline_decoded_calls
+from ibot.reference.inline_traversal import INDIRECT_BRANCH_OPCODES
+from ibot.reference.mispredict import branch_is_eligible
+from ibot.reference.promotion import block_admits_promotion
+from ibot.reference.wait_instructions import replace_first_tpause
+from .audit_intel_zlib_inlining import descriptors, prime
+from .audit_intel_zlib_symbolic_writer import compare_native_writer
+from .audit_package_mono_compiler_intake import binary_functions
+from .audit_package_mono_optimization_passes import FRAME, run_passes
+from .audit_package_mono_symbolic_writer import input_digest
+from .decoded_dispatch_inputs import SourceBlock, stage_fingerprint, symbolic_program
+from .mono_writer_operands import read_program
+
+
+def checked_promotion_sites(functions):
+    sites = []
+    for rva, fn in functions.items():
+        for block in fn.blocks:
+            for row in block.code:
+                if row.opcode in INDIRECT_BRANCH_OPCODES or row.opcode in ('CALL64m', 'CALL64r'):
+                    sites.append(dict(rva=rva, form=row.opcode, block_count=block.count))
+                    assert not block_admits_promotion(block.count), (rva, block.label)
+    return sites
+
+
+def checked_mispredictions(functions):
+    conditional = 0
+    for fn in functions.values():
+        if not fn.has_optimizable_cfg:
+            continue
+        for block in fn.blocks:
+            if len(block.successors) == 2 and any(row.opcode in JCC for row in block.code[-2:]):
+                first, second = block.successors
+                conditional += 1
+                assert not branch_is_eligible(2, True, block.count, first.samples, second.samples, first.misses)
+    return conditional
+
+
+def checked_dependency_loops(functions, describe, direct):
+    loop_count = 0
+    examined = []
+    for rva, fn in functions.items():
+        if not fn.has_optimizable_cfg:
+            continue
+        forest, candidates = decoded_dependency_loops(fn)
+        pending = list(forest.roots)
+        while pending:
+            loop = pending.pop()
+            loop_count += 1
+            pending.extend(loop.children)
+        bodies = {b.label: b.code for b in fn.blocks}
+        for loop in candidates:
+            rows = [row for label in loop.blocks for row in bodies[label]]
+            assert not any(scalar_merge_source(row.opcode) for row in rows)
+            region = dict(rva=rva, backedges=loop.counts[0], blocks=len(loop.blocks), instructions=len(rows))
+            callees = []
+            for row in rows:
+                if describe(row).calls:
+                    operands = prime(row)
+                    assert len(operands) == 1 and operands[0][0] == 5
+                    target = direct[operands[0][1]]
+                    callee = functions[target.function]
+                    body = [inst for block in callee.blocks for inst in block.code]
+                    # Intel can include blocks from the immediate callee. A nested call
+                    # in those blocks rejects the loop. Checking the entire body covers
+                    # every scalar candidate that can survive either decision.
+                    assert not any(scalar_merge_source(inst.opcode) for inst in body)
+                    callees.append(dict(rva=target.function, entry=target.entry_ordinal, blocks=len(callee.blocks),
+                                        instructions=len(body), nested_calls=sum(describe(inst).calls for inst in body)))
+            if callees:
+                region['callees'] = callees
+            examined.append(region)
+    return dict(natural_loops=loop_count, admitted_loops=examined)
+
+
+def predict_decoded(functions, headers, opcodes, ranks, symbols, tags, profile_entries, original_target, tool, *,
+                    promote=None):
+    fragments = {r: {label: headers[label].fragment for label in fn.layout} for r, fn in functions.items()}
+    alignment = {label: (h.alignment, h.budget) for label, h in headers.items()}
+    stages = []
+
+    def record(name):
+        stages.append(dict(name=name, **stage_fingerprint(functions, opcodes, ranks, fragments, alignment)))
+
+    record('input')
+    functions = {r: remove_decoded_nops(f) for r, f in functions.items()}
+    record('RemoveNops')
+    functions = {r: normalize_decoded_function(f) for r, f in functions.items()}
+    record('NormalizeCFG')
+    if promote is None:
+        promotion = checked_promotion_sites(functions)
+    else:
+        functions, promotion = promote(functions, headers, tags)
+    record('IndirectCallPromotion')
+    describe = descriptors(tool, functions)
+    kept = frozenset(tags[name] for name in ('NeedOriginalAddress', 'InlineStack') if name in tags)
+    inlining = inline_decoded_calls(functions, symbols, describe, retained_named_tags=kept,
+                                    indirect_symbols=lambda row: tuple(e.symbol for e in profile_entries(row) if e.symbol))
+    functions = inlining.functions
+    record('AngelFireInliner')
+    conditionals = checked_mispredictions(functions)
+    record('IBTMispredictOpt')
+    functions = {r: place_profiled_blocks(f, describe) for r, f in functions.items()}
+    record('ReorderBasicBlocks')
+    loops = checked_dependency_loops(functions, describe, symbols)
+    record('AngelFireFalseDepBreaker')
+
+    def size(row):
+        return describe(row).size
+
+    split = {}
+    for rva, fn in functions.items():
+        original = [headers.get(label, SourceBlock()) for label in fn.layout]
+        movable = {label for label, h in zip(fn.layout[1:], original[1:], strict=True) if h.movable}
+        indices = [h.fragment for h in original]
+        split[rva] = fn
+        if fn.has_optimizable_cfg:
+            result = apply_decoded_split(fn, size, splittable=movable, existing=indices, block_alignments=alignment)
+            split[rva] = result.function
+            indices = result.plan.fragments
+        fragments[rva] = dict(zip(fn.layout, indices, strict=True))
+    functions = split
+    record('SplitFunctions')
+    ordering = order_decoded_functions(functions, symbols, describe, graph_members={r for r, f in functions.items() if f.state == 2},
+                                       indirect_profiles=profile_entries, block_fragments=fragments)
+    ranks.update(ordering.placement.indices)
+    record('ReorderFunctions')
+    functions = {r: fix_guarded_branches(f, fragments=fragments[r]) if f.has_optimizable_cfg else f for r, f in functions.items()}
+    record('FixupBranches')
+    functions = {r: normalize_decoded_function(f, fragments=fragments[r]) for r, f in functions.items()}
+    record('NormalizeCFG')
+    waits = sum(any(row.opcode == 'TPAUSE' for row in b.code) for f in functions.values() for b in f.blocks)
+    functions = {r: replace(f, blocks=tuple(replace(b, code=replace_first_tpause(b.code)) for b in f.blocks))
+                 for r, f in functions.items()}
+    record('AngelFireTPause')
+    for fn in functions.values():
+        alignment.update(decoded_block_alignments(fn, size, has_cfg=fn.translatable))
+    record('AlignerPass')
+    blocks, forms = symbolic_program(functions, headers, fragments, alignment, original_target, tags.get('NeedOriginalAddress'))
+    decisions = dict(indirect_transfers=promotion, inlined_sites=len(inlining.clones), conditional_blocks=conditionals,
+                     misprediction_regions=0, false_dependency=loops, wait_replacements=waits)
+    return blocks, forms, ordering.emission.emitted, stages, decisions
+
+
+def verify_native_prediction(machine, image, module, section, predicted, built, ranges):
+    blocks, forms, order, stages, decisions = predicted
+    context, = machine.get(FRAME + 0x820, 'Q')
+    actual = run_passes(machine, image, context, stages[0]['shape'])
+    assert actual['initial_layout_fields']['rank_fragment_alignment_sha256'] == stages[0]['rank_fragment_alignment_sha256']
+    for expected, observed in zip(stages[1:], actual['passes'], strict=True):
+        assert expected['name'] == observed['name'] and not observed['returned_error']
+        assert expected['shape'] == observed['after'], expected['name']
+        assert expected['rank_fragment_alignment_sha256'] == observed['layout_fields']['rank_fragment_alignment_sha256'], expected['name']
+    assert tuple(actual['final_rank_order']) == order
+    functions = binary_functions(machine, context)
+    requests = {(r, i): (block.alignment, block.padding_budget) for r, group in blocks.items() for i, block in enumerate(group)}
+    native_blocks, native_forms, _ = read_program(machine, image, module, context, functions, requests)
+    assert blocks == native_blocks and forms == native_forms
+    output, checksum, records = compare_native_writer(machine, functions, order, section, built)
+    for row in records:
+        assert ranges[row[0]] == ((row[3], row[4]), (row[5], row[6]) if row[5] < row[6] else None)
+    return dict(stages=stages, decisions=decisions, function_order=order, symbolic_inputs_sha256=input_digest(blocks, forms),
+                writer=output, linked_sha256=checksum, fragment_ranges_compared=len(records))

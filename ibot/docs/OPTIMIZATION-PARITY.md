@@ -16775,6 +16775,39 @@ liveness annotations have separate tests.
 
 [Mono promotion comparison](../tools/audit_package_mono_promotion.py) · [PE and branch-profile inputs](../tools/mono_promotion_inputs.py) · [Every promoted site, direct destination and guarded case](../evidence/intel-1.0.10072.1125/package-mono-promotion.json)
 
+## Reconstruction 720 · All 13 default passes on the shipped Mono workload
+
+Starting before Intel's first optimization, the reconstruction reproduced
+the entire **1,504,272-byte Mono translation** at two load addresses. The
+input contained 601 selected functions, 46,185 blocks and 324,601 decoded
+instructions. Intel supplied the initial graph, lifting metadata and
+switch descriptions. The reconstruction read the source PE and shipped
+BTF0 and carried its own results from one pass to the next.
+
+Promotion ranked 212 sites, assigned a sample budget of 130,892 and
+marked 83 sites. It rewrote 29 calls and switches. The inliner then
+expanded 351 calls. Of the 28,211 conditional blocks examined, none met
+the branch-conversion threshold. Two of the 6,980 natural loops cleared
+the false-dependency frequency gate. Their bodies and the 58 instructions
+of their only direct callee contained no eligible scalar merge.
+
+One instruction differed in the first composed image. In the function at
+RVA `0x2a7480`, the late control-flow cleanup redirected an edge and
+removed a jump to the next block in layout order. The destination starts
+in another fragment. Passing the hot/cold assignments into that cleanup
+restored Intel's jump. A regression covers both same-fragment fallthrough
+and a jump to an adjacent cold fragment.
+
+All 13 pass results matched Intel's block-order, opcode, rank, fragment
+and alignment fingerprints. The final comparison covered all 331,178
+symbolic instructions in 47,401 blocks, 38,533 relaxable branches,
+46,122 layout relocations, 11,995 source relocations and all 601 function
+ranges. The reconstructed raw bytes and each placement's linked bytes
+matched the original buffers. Independent recovery of Mono's initial
+graph from the PE and BTF0 remains open.
+
+[Mono comparison](../tools/audit_package_mono_pipeline.py) · [Shared pass sequence](../tools/decoded_dispatch_pipeline.py) · [Pass fingerprints, writer results and both image hashes](../evidence/intel-1.0.10072.1125/package-mono-dispatch-image.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -16815,6 +16848,8 @@ liveness annotations have separate tests.
    rollbacks, and all instructions and fragments at splitter return.
    Checkpoint 719 reproduces the indirect calls and indexed switch guards
    from the shipped Mono trace and the original pre-promotion graph.
+   Checkpoint 720 joins all 13 passes on Mono and reproduces the raw and
+   linked images at both placements from one initial decoded graph.
    Checkpoints 499–503 cover
    inlined waits, selected alignment and both output routes for an
    acyclic promoted caller. Checkpoints 504–505 trace a surviving

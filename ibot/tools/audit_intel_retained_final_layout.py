@@ -75,7 +75,7 @@ class RetainedFinalLayout(FinalLayout):
         self.call(REPAIR, ((reg.UC_X86_REG_RCX, owner),), count=10_000_000)
         fixed = self.check_graph(owner, repaired, symbols, labels)
 
-        normalized = normalize_decoded_function(repaired)
+        normalized = normalize_decoded_function(repaired, fragments=fragments)
         stats = self.run_callback(NORMALIZE_CALLBACK, owner, 0x20)
         removed, duplicates = self.get(stats + 0x10, '2Q')
         assert removed == len(repaired.blocks) - len(normalized.blocks)

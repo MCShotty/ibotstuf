@@ -10,6 +10,25 @@ from ibot.reference.x86_shortening import Instruction
 
 
 class DecodedBlockLayoutTest(unittest.TestCase):
+    def test_late_normalization_keeps_jump_to_adjacent_cold_fragment(self):
+        move = Instruction("MOV32rr", 0, 0, ((1, 22), (1, 24)))
+        ret = Instruction("RET64", 0, 0, ())
+        blocks = (DecodedBlock(10, (move,), 3, (Edge(20, EdgeKind.FALLTHROUGH, 3, 0),)),
+                  DecodedBlock(20, (), 3, (Edge(30, EdgeKind.FALLTHROUGH, 3, 0),)),
+                  DecodedBlock(30, (ret,), 3))
+        source = DecodedFunction(10, blocks, (10, 20, 30), 3)
+        for last_fragment in (0, 1):
+            with self.subTest(last_fragment=last_fragment):
+                normalized = normalize_decoded_function(source, fragments={10: 0, 20: 0, 30: last_fragment})
+                self.assertEqual(normalized.layout, (10, 30))
+                first = normalized.blocks[0]
+                if last_fragment:
+                    self.assertEqual(first.code, (move, Instruction("JMP_1", 0, 0, ((5, 30),))))
+                    self.assertEqual(first.successors, (Edge(30, EdgeKind.JUMP, 3, 0),))
+                else:
+                    self.assertEqual(first.code, (move,))
+                    self.assertEqual(first.successors, (Edge(30, EdgeKind.FALLTHROUGH, 3, 0),))
+
     def test_alignment_uses_the_edge_from_the_physical_predecessor(self):
         op = Instruction("MOV64rr", 0, 0, ())
         entry = DecodedBlock(1, (op,), 10, (Edge(2, EdgeKind.JUMP, 10, 0),))

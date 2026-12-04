@@ -82,7 +82,8 @@ def bound_operand(row, index, kind, value):
 def portable_input(ordered, fragments, sites, tool):
     functions, numeric = {}, []
     for rva, source in ordered.items():
-        repaired = normalize_decoded_function(fix_guarded_branches(source, fragments=fragments[rva]))
+        repaired = fix_guarded_branches(source, fragments=fragments[rva])
+        repaired = normalize_decoded_function(repaired, fragments=fragments[rva])
         blocks = []
         for block in repaired.blocks:
             rows = []
