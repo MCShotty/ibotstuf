@@ -1,55 +1,14 @@
 #define _GNU_SOURCE
-#include <signal.h>
-#include <stdatomic.h>
-#include <stdint.h>
+#include "fixed_fixture_step.h"
+
 #include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
-#include <ucontext.h>
 
-extern const uint8_t fixture_start[], fixture_end[], fixture_return[];
 extern void run_fixture(uint32_t iterations, uint32_t unused, uint8_t *destination);
-
-struct trace {
-    uint32_t *offsets;
-    size_t visits;
-    size_t capacity;
-    int returned;
-};
-
-static _Atomic(struct trace *) active_trace;
-enum { X86_DEBUG_EXCEPTION = 1, X86_TRAP_FLAG = 1 << 8 };
-
-static void single_step(int signum, siginfo_t *info, void *context)
-{
-    (void)signum;
-    struct trace *trace = atomic_load_explicit(&active_trace, memory_order_relaxed);
-    ucontext_t *frame = context;
-    greg_t *registers = frame->uc_mcontext.gregs;
-    uintptr_t pc = registers[REG_RIP];
-
-    // Some hosts report TRAP_BRKPT for a single step. The saved exception
-    // vector and trap flag distinguish the debug exception from an INT3.
-    if (!trace || info->si_code <= 0 || registers[REG_TRAPNO] != X86_DEBUG_EXCEPTION ||
-        !(registers[REG_EFL] & X86_TRAP_FLAG))
-        _Exit(2);
-    if (pc == (uintptr_t)fixture_return) {
-        trace->returned = registers[REG_RCX] == 0;
-        registers[REG_EFL] &= ~X86_TRAP_FLAG;
-        return;
-    }
-    if (pc < (uintptr_t)fixture_start || pc >= (uintptr_t)fixture_end || trace->visits == trace->capacity)
-        _Exit(3);
-    trace->offsets[trace->visits++] = pc - (uintptr_t)fixture_start;
-}
 
 int main(void)
 {
-    struct sigaction handler = {0};
-    handler.sa_sigaction = single_step;
-    handler.sa_flags = SA_SIGINFO;
-    sigemptyset(&handler.sa_mask);
-    if (sigaction(SIGTRAP, &handler, NULL) != 0) {
+    if (install_single_step() != 0) {
         perror("sigaction");
         return 1;
     }
@@ -72,7 +31,7 @@ int main(void)
         atomic_store_explicit(&active_trace, &trace, memory_order_relaxed);
         run_fixture(input[0], input[1], buffer + ALIGNMENT);
         atomic_store_explicit(&active_trace, NULL, memory_order_relaxed);
-        if (!trace.returned)
+        if (!trace.returned || trace.rcx != 0)
             return 6;
         for (size_t i = 0; i < size; ++i) {
             uint8_t expected = ALIGNMENT <= i && i < ALIGNMENT + written ? 0xff : SENTINEL;

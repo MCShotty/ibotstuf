@@ -1,0 +1,83 @@
+.text
+
+.macro read_loop offset
+    movq 16+\offset(%r15), %r10
+    xorq %rax, %rax
+.Lread\@:
+    vmovss (%rsi,%rax,4), %xmm0
+    addq $1, %rax
+    cmpq %r10, %rax
+    jne .Lread\@
+    movq %rax, \offset(%r15)
+.endm
+
+.macro finish
+    addq $40, %rsp
+    popq %r15
+    popq %r14
+    popq %r12
+    popq %rdi
+    popq %rsi
+    popq %rbx
+    ret
+.endm
+
+.p2align 4
+.globl read_both
+.seh_proc read_both
+read_both:
+    pushq %rbx
+    .seh_pushreg %rbx
+    pushq %rsi
+    .seh_pushreg %rsi
+    pushq %rdi
+    .seh_pushreg %rdi
+    pushq %r12
+    .seh_pushreg %r12
+    pushq %r14
+    .seh_pushreg %r14
+    pushq %r15
+    .seh_pushreg %r15
+    subq $40, %rsp
+    .seh_stackalloc 40
+    .seh_endprologue
+    testq %r8, %r8
+    je .Lzero
+    movq %rcx, %rdi
+    movq %rdx, %rbx
+    movq %rdx, %rsi
+    movq %r8, %r14
+    movq %r9, %r15
+    xorq %r12, %r12
+.Lcompute:
+    vmovss (%rbx), %xmm0
+    call twice
+    call twice
+    call twice
+    vmulss (%rbx), %xmm0, %xmm1
+    vmovaps %xmm1, %xmm2
+    vfmadd231ss (%rbx), %xmm1, %xmm2
+    vsubss %xmm0, %xmm2, %xmm3
+    vfmadd213ss %xmm1, %xmm2, %xmm3
+    vmulss %xmm3, %xmm2, %xmm4
+    vaddss %xmm3, %xmm4, %xmm4
+    vdivss %xmm1, %xmm4, %xmm5
+    vcvttss2si %xmm5, %r11d
+    movb %r11b, (%rdi,%r12)
+    addq $4, %rbx
+    addq $1, %r12
+    cmpq %r14, %r12
+    jne .Lcompute
+    read_loop 0
+    read_loop 8
+    finish
+.Lzero:
+    xorl %eax, %eax
+    movq %rax, (%r9)
+    movq %rax, 8(%r9)
+    finish
+.seh_endproc
+
+.data
+.p2align 3
+.quad read_both

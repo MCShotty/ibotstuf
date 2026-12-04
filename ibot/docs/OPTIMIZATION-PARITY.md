@@ -6,7 +6,7 @@ and original fingerprints](../evidence/retained-checkpoints.json) identify
 which claims and inputs came from that work. This restart uses a separate
 series of local reconstruction milestones.
 
-[Latest checkpoint · 750 · Register tail calls and function placement](#reconstruction-750--register-tail-calls-and-function-placement)
+[Latest checkpoint · 751 · Vectorization from a Windows image and its branch profile](#reconstruction-751--vectorization-from-a-windows-image-and-its-branch-profile)
 
 ## Reconstruction 1 · Control flow
 
@@ -17945,6 +17945,48 @@ at both load addresses. [Jump-order comparison](../evidence/intel-1.0.10072.1125
 
 [PE control-flow intake](../tools/pe_profile_intake.py) · [Portable function ordering](../reference/decoded_function_order.py) · [Original compiler and execution audit](../tools/audit_intel_register_tail.py) · [Profiles, native call graphs and linked execution](../evidence/intel-1.0.10072.1125/register-tail-pe.json)
 
+## Reconstruction 751 · Vectorization from a Windows image and its branch profile
+
+Intel's initialized compiler examined three loops in an ordinary Windows
+x64 library with forward vectorization enabled. The numerical loop had
+7,168 measured visits and failed the memory-base check. The two contiguous
+single-precision read loops had 2,048 visits each. Both passed the filters
+and received eight-lane packed loads. The caller grew from 9 to 21 basic
+blocks. Under the default setting, forward vectorization was disabled
+and inlining was the first pass to change the caller.
+
+The reconstruction starts with the library and its file-hash branch profile.
+It predicts the selected loops, physical registers, generated instructions,
+edge counts, pass results and linked output. At vectorizer return, every
+operand and flag matched across 208 instructions in 22 blocks, including
+the helper. The 13 default passes and 14 enabled passes matched at both
+load addresses. The linked output was 1,064 bytes by default and 1,448
+bytes when enabled, matching Intel byte for byte in all four runs.
+Intel's initialization also enabled stack alignment around the widened
+loops. Each loop generated two save paths and two restore paths. On 18
+separate integer save lists, the original frame workers picked the first
+unused register in the builder's register-number order. An odd number of
+eight-byte saves required eight bytes of padding, removed before popping
+the registers. The reconstruction matches those choices for zero through
+14 saved integer registers. [Native scratch and padding comparisons](../evidence/intel-1.0.10072.1125/vector-stack-alignment.json)
+
+Independent hardware traces of the original PE reproduced all 10 taken
+branch rows, 13 executed-interval rows, and the exact profile supplied to
+the compiler. Three distinct calls were traced and weighted by their
+measured repetitions, representing 144 calls and 880,576 executed
+instructions. The source and linked entries agreed on all 5,440 hardware
+calls across both settings and placements.
+
+Single-stepping the linked entries established the execution cutoff for
+each read loop. A trip count of eight took eight scalar loads. Nine took
+one packed load and one scalar load. Sixteen took two packed loads, and
+seventeen added one scalar load. The same counts held at both tested
+input alignments. This whole-image comparison covers the two unit-stride
+read loops. Lowering other admitted loop bodies through the initialized
+PE pipeline remains open.
+
+[Portable read-loop dispatch](../tools/decoded_read_vectorizer.py) · [Compiler and writer comparison](../tools/audit_intel_vectorizer_read_pe.py) · [Source profile trace](../tools/vector_read_profile.py) · [Linked path trace](../tools/vector_read_paths.py) · [Pass decisions, native graphs, hardware results and linked bytes](../evidence/intel-1.0.10072.1125/vectorizer-read-pe.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -18312,6 +18354,9 @@ at both load addresses. [Jump-order comparison](../evidence/intel-1.0.10072.1125
    physical register allocation and both emitted loops under four measured
    profiles. The 15 compiled application callbacks preserve the forward
    vectorizer's original setting.
+   Checkpoint 751 carries contiguous read loops from a Windows PE and its
+   hardware-verified branch profile through both compiler settings, final
+   linked images and the scalar-to-packed path boundary on the CPU.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.

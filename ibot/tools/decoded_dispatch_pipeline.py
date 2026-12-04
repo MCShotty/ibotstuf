@@ -32,6 +32,7 @@ from .audit_package_mono_compiler_intake import binary_functions
 from .audit_package_mono_optimization_passes import FRAME, run_passes
 from .audit_package_mono_symbolic_writer import input_digest
 from .decoded_dispatch_inputs import SourceBlock, stage_fingerprint, symbolic_program
+from .decoded_read_vectorizer import apply_read_vectorizer
 from .llvm19_mc import (instruction_flags, memory_fold_opcodes, memory_operand_indices, register_aliases,
                         register_parents, register_subregisters)
 from .mono_writer_operands import read_program
@@ -229,12 +230,15 @@ def apply_dependency_loops(functions, describe, direct, tool, *, jump_table_tag=
 
 
 def predict_through_inlining(functions, headers, symbols, tags, profile_entries, tool, *, promote=None,
-                            optimize_ntstores=None, observe=lambda name, functions: None):
+                            optimize_ntstores=None, vectorize_reads=None, observe=lambda name, functions: None):
     functions = {r: remove_decoded_nops(f) for r, f in functions.items()}
     observe('RemoveNops', functions)
     if optimize_ntstores is not None:
         functions = optimize_ntstores(functions)
         observe('AngelFireNtStoreOptimizer', functions)
+    if vectorize_reads is not None:
+        functions = vectorize_reads(functions)
+        observe('AngelFireVect', functions)
     functions = {r: normalize_decoded_function(f) for r, f in functions.items()}
     observe('NormalizeCFG', functions)
     if promote is None:
@@ -252,11 +256,13 @@ def predict_through_inlining(functions, headers, symbols, tags, profile_entries,
 
 def predict_decoded(functions, headers, opcodes, ranks, symbols, tags, profile_entries, original_target, tool, *,
                     promote=None, observe_conversion_input=None, observe_inline_order=None, ntstore=False,
-                    ntstore_threshold=NTSTORE_COUNT_THRESHOLD, ntstore_predecessor_order=None):
+                    ntstore_threshold=NTSTORE_COUNT_THRESHOLD, ntstore_predecessor_order=None,
+                    vector_target=None, observe_vectorization=None):
     fragments = {r: {label: headers[label].fragment for label in fn.layout} for r, fn in functions.items()}
     alignment = {label: (h.alignment, h.budget) for label, h in headers.items()}
     stages = []
     ntstore_decisions = None
+    vector_decisions = None
 
     def record(name, graph=None):
         graph = functions if graph is None else graph
@@ -279,10 +285,24 @@ def predict_decoded(functions, headers, opcodes, ranks, symbols, tags, profile_e
                                  loops=[change._asdict() for change in result.rewrites])
         return result.functions
 
+    def vectorize_reads(graph):
+        nonlocal vector_decisions
+        result, vector_decisions = apply_read_vectorizer(graph, headers, symbols, opcodes, tool, vector_target)
+        for rva, fn in result.items():
+            for label in fn.layout:
+                if label not in fragments[rva]:
+                    header = headers[label]
+                    fragments[rva][label] = header.fragment
+                    alignment[label] = (header.alignment, header.budget)
+        if observe_vectorization is not None:
+            observe_vectorization(result, headers)
+        return result
+
     record('input')
     inlining, describe, promotion = predict_through_inlining(
         functions, headers, symbols, tags, profile_entries, tool, promote=promote, observe=record,
-        optimize_ntstores=optimize_ntstores if ntstore else None)
+        optimize_ntstores=optimize_ntstores if ntstore else None,
+        vectorize_reads=vectorize_reads if vector_target is not None else None)
     if observe_inline_order is not None:
         observe_inline_order(inlining.order)
     functions = inlining.functions
@@ -332,13 +352,18 @@ def predict_decoded(functions, headers, opcodes, ranks, symbols, tags, profile_e
                      misprediction_regions=converted, false_dependency=loops, wait_replacements=waits)
     if ntstore_decisions is not None:
         decisions['ntstore'] = ntstore_decisions
+    if vector_decisions is not None:
+        decisions['vectorization'] = vector_decisions
     return blocks, forms, ordering.emission.emitted, stages, decisions
 
 
-def verify_native_prediction(machine, image, module, section, predicted, built, ranges, *, settings=DEFAULT_SETTINGS):
+def verify_native_prediction(machine, image, module, section, predicted, built, ranges, *, settings=DEFAULT_SETTINGS,
+                             observed_passes=None):
     blocks, forms, order, stages, decisions = predicted
     context, = machine.get(FRAME + 0x820, 'Q')
-    actual = run_passes(machine, image, context, stages[0]['shape'], settings=settings)
+    actual = observed_passes if observed_passes is not None else run_passes(
+        machine, image, context, stages[0]['shape'], settings=settings)
+    assert actual['initial'] == stages[0]['shape']
     assert actual['initial_layout_fields']['rank_fragment_alignment_sha256'] == stages[0]['rank_fragment_alignment_sha256']
     for expected, observed in zip(stages[1:], actual['passes'], strict=True):
         assert expected['name'] == observed['name'] and not observed['returned_error']

@@ -5,7 +5,8 @@ from ibot.reference.control_flow import Edge, EdgeKind, UNKNOWN_COUNT
 from ibot.reference.decoded_module import DecodedBlock, DecodedFunction
 from ibot.reference.vector_lift_operands import LiftedOperands
 from ibot.reference.vector_lift_values import Value
-from ibot.reference.vector_read_loop import ReadLoopAllocation, assign_float_read, lower_float_read, plan_float_read, read_loop_invariants
+from ibot.reference.vector_read_loop import (ReadLoopAllocation, assign_float_read, lower_float_read, plan_float_read,
+                                           plan_integer_stack_alignment, read_loop_invariants)
 from ibot.reference.vector_registers import X86VectorRegisterAllocator
 from ibot.reference.x86_shortening import Instruction
 
@@ -64,6 +65,32 @@ class VectorReadLoopTest(unittest.TestCase):
         self.assertEqual(result, lower_float_read(self.function(self.rows), 3, 8, registers, self.allocation))
         with self.assertRaisesRegex(ValueError, "YMM destination"):
             assign_float_read(plan, registers, replace(self.allocation, packed_result=10))
+
+    def test_integer_stack_frame_places_padding_between_saves_and_the_body(self):
+        registers = {**self.regs, "XMM6": 8, "YMM6": 7}
+        plan = plan_float_read(self.function(self.rows), 3, 8, registers)
+        sp = (1, registers["RSP"])
+        candidates = (6, 4, 9, 2, 1)
+        for saved, scratch, pad in (((), 1, 0), ((1,), 2, 8), ((1, 2, 6, 9), 4, 0)):
+            with self.subTest(saved=saved):
+                alignment = plan_integer_stack_alignment(candidates, saved)
+                self.assertEqual(alignment, (scratch, pad))
+                graph = assign_float_read(plan, registers, replace(self.allocation, saved=saved),
+                                          replay_original_saves=True, repair_branches=False,
+                                          stack_alignment=alignment, low32={4: 5})
+                _, done, tail, bypass, setup, _ = graph.blocks[-6:]
+                self.assertEqual(bypass.code[0], instruction("PUSH64r", (1, scratch)))
+                self.assertEqual(bypass.code[5], instruction("MOV64rm", (1, scratch), (1, scratch), (2, 1),
+                                                             (1, 0), (2, -8), (1, 0)))
+                reserve = (instruction("SUB64ri8", sp, sp, (2, pad)),) if pad else ()
+                release = (instruction("ADD64ri8", sp, sp, (2, pad)),) if pad else ()
+                self.assertEqual(bypass.code[6:], (*[instruction("PUSH64r", (1, r)) for r in saved], *reserve))
+                self.assertEqual(setup.code[:len(bypass.code)], bypass.code)
+                self.assertEqual(setup.code[len(bypass.code)], instruction("PUSH64r", (1, registers["RAX"])))
+                restore = (*release, *[instruction("POP64r", (1, r)) for r in reversed(saved)],
+                           instruction("MOV64rm", sp, sp, (2, 1), (1, 0), (2, 0), (1, 0)))
+                self.assertEqual(done.code, restore)
+                self.assertEqual(tail.code, restore)
 
     def test_packed_arithmetic_uses_loaded_lanes_and_keeps_the_tied_fma_input(self):
         regs = {**self.regs, "XMM0": 8, "YMM0": 7, "XMM1": 11, "YMM1": 12, "MXCSR": 20}

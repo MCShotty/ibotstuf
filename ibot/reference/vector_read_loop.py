@@ -16,7 +16,7 @@ from .vector_opcodes import lookup_packed_opcode
 from .vector_register_interference import VIRTUAL_BASE
 from .vector_registers import X86VectorRegisterAllocator, vector_memory_opcode
 from .vector_special_recipes import CONVERT_SIGNED, ROUND_SCALAR, special_packed_operation
-from .x86_shortening import IMMEDIATE, Instruction
+from .x86_shortening import IMMEDIATE, Instruction, prime_operand_count
 
 
 @dataclass(frozen=True)
@@ -41,6 +41,22 @@ class ReadLoopTemporaries(NamedTuple):
     resume_index: int
     packed_count: int
     packed_index: int
+
+
+class ReadStackAlignment(NamedTuple):
+    scratch: int
+    padding: int
+
+
+def plan_integer_stack_alignment(candidates: Sequence[int], saved: Sequence[int]) -> ReadStackAlignment:
+    """Choose the first physical GPR outside the save vector and round the push area to 16 bytes."""
+    registers = set(candidates)
+    if not registers.issuperset(saved):
+        raise NotImplementedError("Read-loop stack alignment with vector saves")
+    scratch = min(registers.difference(saved), default=None)
+    if scratch is None:
+        raise NotImplementedError("Read-loop stack alignment requires a GPR outside the save vector")
+    return ReadStackAlignment(scratch, (-8 * len(saved)) & 15)
 
 
 @dataclass(frozen=True)
@@ -244,7 +260,7 @@ def plan_float_read(function: DecodedFunction, preheader: int, header: int, regi
     if loop.successors[0].target != header or loop.successors[1].target == header:
         raise ValueError("Expected the first successor to be the self-loop")
     zero = predecessor.code[-1]
-    if zero.opcode != "XOR64rr" or zero.operands != (scalar_index,) * 3:
+    if zero.opcode != "XOR64rr" or zero.operands[:prime_operand_count(zero.operands)] != (scalar_index,) * 3:
         raise ValueError("Expected the preheader to clear the scalar index")
 
     if packed_result is None:
@@ -285,7 +301,7 @@ def plan_float_read(function: DecodedFunction, preheader: int, header: int, regi
     new = (DecodedBlock(join, (_instruction("MOV64rr", scalar_index, resume),
                                _instruction(integer_compare_register_opcode(64), bound, rounded), jump(exit_label, equality)),
                         count, _two(exit_label, scalar_setup, 1, count)),
-           DecodedBlock(scalar_setup, (), count, _one(header, count)),
+           DecodedBlock(scalar_setup, (), count, (replace(predecessor.successors[0], kind=EdgeKind.FALLTHROUGH),)),
            DecodedBlock(vector_setup, setup, count, _one(packed)), DecodedBlock(packed, body, count, _two(join, packed, count)))
     original = tuple(guard if b.label == preheader else b for b in function.blocks)
     graph = replace(function, blocks=(*original, *new), layout=(*function.layout, *(b.label for b in new)))
@@ -295,8 +311,10 @@ def plan_float_read(function: DecodedFunction, preheader: int, header: int, regi
 
 
 def assign_float_read(plan: VirtualReadLoop, registers: Mapping[str, int], allocation: ReadLoopAllocation, *,
-                      replay_original_saves: bool = False) -> DecodedFunction:
-    """Substitute physical operands, split the two preservation edges and repair branches in layout order."""
+                      replay_original_saves: bool = False, repair_branches: bool = True,
+                      stack_alignment: ReadStackAlignment | None = None,
+                      low32: Mapping[int, int] | None = None) -> DecodedFunction:
+    """Substitute physical operands and emit the loop's preservation paths."""
     function, roles = plan.function, plan.temporaries
     join, tail, setup, packed = function.blocks[-4:]
     restored_exit, restored_tail, bypass, new_setup, new_packed = range(join.label + 1, join.label + 6)
@@ -349,7 +367,46 @@ def assign_float_read(plan: VirtualReadLoop, registers: Mapping[str, int], alloc
     original = tuple(replace(b, successors=_two(bypass, new_setup)) if b.label == plan.preheader else b
                      for b in function.blocks[:-4])
     result = replace(function, blocks=(*original, *new), layout=(*function.layout[:-4], *(b.label for b in new)))
-    return fix_guarded_branches(result)
+    if repair_branches:
+        return fix_guarded_branches(result)
+    assert low32 is not None
+    # The dispatcher leaves these encoded targets for the later branch repair pass.
+    def raw_branch(row, label):
+        return row._replace(operands=((SYMBOL, label), *row.operands[1:]))
+
+    def raw_setup(index, row):
+        if row.opcode == "DIV64r":
+            return row._replace(operands=((REGISTER, low32[row.operands[0][1]]),))
+        if index == len(pushes) + 2:
+            assert row.opcode == "MOV32ri" and row.operands[0] == (REGISTER, registers["EDX"])
+            return row._replace(operands=((REGISTER, registers["RDX"]), *row.operands[1:]))
+        return row
+
+    join, done, tail, bypass_block, setup, packed_block = new
+    join_compare = join.code[-2]._replace(operands=(join.code[-2].operands[0], (REGISTER, allocation.rounded32)))
+    join = replace(join, code=(*join.code[:-2], join_compare, join.code[-1]))
+    setup = replace(setup, code=tuple(raw_setup(i, row) for i, row in enumerate(setup.code)))
+    packed_block = replace(packed_block, code=(*packed_block.code[:-1], raw_branch(packed_block.code[-1], new_packed)))
+    if stack_alignment is not None:
+        sp, scratch, no_reg = (REGISTER, registers["RSP"]), (REGISTER, stack_alignment.scratch), (REGISTER, 0)
+        one, zero = (IMMEDIATE, 1), (IMMEDIATE, 0)
+        sp_memory = (sp, one, no_reg, zero, no_reg)
+        frame = (_instruction("PUSH64r", scratch), _instruction("LEA64r", scratch, sp, one, no_reg, (IMMEDIATE, 8), no_reg),
+                 _instruction("AND64ri8", sp, sp, (IMMEDIATE, -32)), _instruction("SUB64ri8", sp, sp, (IMMEDIATE, 32)),
+                 _instruction("MOV64mr", *sp_memory, scratch),
+                 _instruction("MOV64rm", scratch, scratch, one, no_reg, (IMMEDIATE, -8), no_reg))
+        unframe = _instruction("MOV64rm", sp, *sp_memory)
+        reserve, release = (), ()
+        if stack_alignment.padding:
+            operand = (IMMEDIATE, stack_alignment.padding)
+            reserve = (_instruction("SUB64ri8", sp, sp, operand),)
+            release = (_instruction("ADD64ri8", sp, sp, operand),)
+        done, tail = (replace(block, code=(*release, *block.code, unframe)) for block in (done, tail))
+        bypass_block = replace(bypass_block, code=(*frame, *bypass_block.code, *reserve))
+        setup = replace(setup, code=(*frame, *setup.code[:len(pushes)], *reserve, *setup.code[len(pushes):]))
+    original = tuple(replace(b, code=(*b.code[:-1], raw_branch(b.code[-1], restored_tail))) if b.label == plan.preheader else b
+                     for b in original)
+    return replace(result, blocks=(*original, join, done, tail, bypass_block, setup, packed_block))
 
 
 def lower_float_read(function: DecodedFunction, preheader: int, header: int, registers: Mapping[str, int],

@@ -40,7 +40,8 @@ def bound_promotions(functions, source):
 
 
 def predict(source, tool, *, report_cold_sites=False, observe_conversion_input=None, observe_inline_order=None, ntstore=False,
-            ntstore_threshold=NTSTORE_COUNT_THRESHOLD, ntstore_predecessor_order=None):
+            ntstore_threshold=NTSTORE_COUNT_THRESHOLD, ntstore_predecessor_order=None,
+            vector_target=None, observe_vectorization=None):
     def promote(functions, headers, tags):
         if report_cold_sites:
             sites = indirect_transfer_sites(functions)
@@ -69,4 +70,5 @@ def predict(source, tool, *, report_cold_sites=False, observe_conversion_input=N
                            dict(SOURCE_TAGS), source.profile_entries, source.targets.__getitem__, tool,
                            promote=promote, observe_conversion_input=observe_conversion_input,
                            observe_inline_order=observe_inline_order, ntstore=ntstore,
-                           ntstore_threshold=ntstore_threshold, ntstore_predecessor_order=ntstore_predecessor_order)
+                           ntstore_threshold=ntstore_threshold, ntstore_predecessor_order=ntstore_predecessor_order,
+                           vector_target=vector_target, observe_vectorization=observe_vectorization)
