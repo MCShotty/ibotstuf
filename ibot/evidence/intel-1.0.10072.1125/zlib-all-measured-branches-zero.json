@@ -6376,6 +6376,10 @@
       "compared_functions": 36,
       "conditional_blocks": 1334,
       "installed": 0,
+      "screening_outcomes": {},
+      "screening_instructions_checked": 0,
+      "screening_events": {},
+      "screening_trace_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
       "portable_admissions_compared": 0
     },
     "surviving_rewrites": [],
@@ -6457,8 +6461,9 @@
     "The source PE executes the same twelve workload cases used to produce the measured profiles.",
     "The BTF0 repeats observed taken and interval counts 4096 times. This control uses zero misses.",
     "The linked image executes the measured workload and the additional public export cases at both placements. The observed conversion code is tracked through dispatch and into the writer.",
+    "The original compiler reports the route to the screening decision and traces cached decisions to their originating instruction when available.",
     "The portable compiler builds from the source PE and BTF0 before the original compiler is initialized. Original pass shapes, layout fields, symbolic instructions, ordered fixups and the entire linked and unlinked buffers are compared.",
-    "For every admitted branch, the PE-derived graph predicts the function, block ordinal and region size observed in the original compiler."
+    "For every admitted branch, the PE-derived graph predicts the function, block ordinal and region size observed in the original compiler. The audit compares the original ordered region walk, instruction verdicts, structural denials and cached screening decisions."
   ],
   "llvm_version": "19.1.7"
 }

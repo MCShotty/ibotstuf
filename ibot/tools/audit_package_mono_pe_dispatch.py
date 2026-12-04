@@ -73,9 +73,9 @@ def compare_placement(module, scanned, layout, tool, loaded, index, captures):
                 image_bytes=len(raw), unlinked_sha256=sha(raw)), placed
 
 
-def audit(dll, module_path, tables, members, kit, captures):
+def prepare_profiled_module(module_path, tables, members, kit, mc, directory):
     module_bytes = module_path.read_bytes()
-    assert sha(module_bytes) == MODULE_HASH and sha(dll.read_bytes()) == REFERENCE_SHA256
+    assert sha(module_bytes) == MODULE_HASH
     module = pefile.PE(data=module_bytes, fast_load=True)
     section, = (s for s in module.sections if s.IMAGE_SCN_MEM_EXECUTE)
     member = read_catalog(tables, members)[-1][TRACE + '.bin']['member']
@@ -83,13 +83,21 @@ def audit(dll, module_path, tables, members, kit, captures):
     identity = json.loads((EVIDENCE / 'package-mono-module-discovery.json').read_bytes())
     assert sha(wire) == identity['shipped_sha256']
     decoded = independent_decode(module.get_data(section.VirtualAddress, section.Misc_VirtualSize), section.VirtualAddress)
+    xed = build_scanner(kit, directory)
+    versions = tuple(subprocess.check_output([tool, '--version'], text=True).strip() for tool in (xed, mc))
+    assert versions == ('v2025.06.08', '19.1.7')
+    scanned = scan_profiled_section(module, section, wire, decoded, xed)
+    admission = select_functions(module, scanned, decoded[2], DEFAULT_FREQUENCY)
+    layout = selected_flow(scanned, admission.retained_extents(), mc)
+    return module, wire, scanned, layout, versions
+
+
+def audit(dll, module_path, tables, members, kit, captures):
+    assert sha(dll.read_bytes()) == REFERENCE_SHA256
     with TemporaryDirectory() as directory:
-        xed, mc = build_scanner(kit, Path(directory)), build_encoder(Path(directory))
-        versions = tuple(subprocess.check_output([tool, '--version'], text=True).strip() for tool in (xed, mc))
-        assert versions == ('v2025.06.08', '19.1.7')
-        scanned = scan_profiled_section(module, section, wire, decoded, xed)
-        admission = select_functions(module, scanned, decoded[2], DEFAULT_FREQUENCY)
-        layout = selected_flow(scanned, admission.retained_extents(), mc)
+        mc = build_encoder(Path(directory))
+        module, wire, scanned, layout, versions = prepare_profiled_module(module_path, tables, members, kit, mc,
+                                                                         Path(directory))
         results, placements = [], []
         for index, loaded in enumerate(BASES):
             result, placed = compare_placement(module, scanned, layout, mc, loaded, index, captures)

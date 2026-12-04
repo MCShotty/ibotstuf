@@ -217,91 +217,127 @@ def follow_linear_region_arms(head: int, successors: tuple[int, int], exit_block
                        tuple((parent, slot, target) for (parent, slot), target in sorted(links.items())))
 
 
-def build_nested_regions(head: int, graph: Mapping[int, tuple[int, ...]], postdominators: Mapping[int, int],
-                         branch_conditions: Mapping[int, int], unsuitable: frozenset[int] | Callable[[int], bool]) -> NestedRegions:
-    entries, visits = [], []
-    decisions, members, conditions, links = {}, {}, {}, {}
-    blocked = unsuitable if callable(unsuitable) else unsuitable.__contains__
+class NestedRegionWalk:
+    """Walk candidates in one function, reusing earlier head decisions and members."""
 
-    def attach(parent, target):
-        if parent is None:
-            return
-        if parent in branch_conditions:
-            for slot, successor in enumerate(graph[parent]):
-                if successor == target:
-                    links.setdefault((parent, slot), target)
-        else:
-            links.setdefault((parent, 1), target)
+    def __init__(self, graph, postdominators, branch_conditions, unsuitable, *, observe=None):
+        self.graph, self.postdominators, self.branch_conditions = graph, postdominators, branch_conditions
+        self.blocked = unsuitable if callable(unsuitable) else unsuitable.__contains__
+        self.observe = observe
+        self.decisions, self.members, self.conditions, self.links = {}, {}, {}, {}
 
-    def follow(owner, current, parent, active):
-        visits.append((owner, current))
-        if current == owner or current in active:
+    def walk(self, head):
+        graph, postdominators, branch_conditions = self.graph, self.postdominators, self.branch_conditions
+        decisions, members, conditions, links = self.decisions, self.members, self.conditions, self.links
+        entries, visits, seen = [], [], set()
+
+        def note(kind, label, result=None):
+            if self.observe is not None:
+                self.observe(kind, label, result)
+
+        def attach(parent, target):
+            if parent is None:
+                return
+            if parent in branch_conditions:
+                for slot, successor in enumerate(graph[parent]):
+                    if successor == target:
+                        links.setdefault((parent, slot), target)
+            else:
+                links.setdefault((parent, 1), target)
+
+        def decline_path(owner):
+            note('path_declined', owner)
             return False
-        region = members[owner]
-        if current == postdominators[owner] or current in region:
-            attach(parent, current)
-            return True
-        if blocked(current):
-            return False
-        region.add(current)
-        active.add(current)
-        successors = graph[current]
-        if len(successors) == 1:
-            attach(parent, current)
-            success = yield follow(owner, successors[0], current, active)
-        elif (yield build(current)):
-            nested = members[current]
-            region.update(nested)
-            added = nested - active
-            active.update(added)
-            attach(parent, current)
-            success = yield follow(owner, postdominators[current], None, active)
-            if success:
-                active.difference_update(added)
-        else:
-            return False
-        if success:
+
+        def follow(owner, current, parent, active):
+            visits.append((owner, current))
+            if current == owner or current in active:
+                return decline_path(owner)
+            region = members[owner]
+            if current == postdominators[owner] or current in region:
+                attach(parent, current)
+                return True
+            if self.blocked(current):
+                return decline_path(owner)
+            region.add(current)
+            active.add(current)
+            successors = graph[current]
+            if len(successors) == 1:
+                attach(parent, current)
+                success = yield follow(owner, successors[0], current, active)
+            elif (yield build(current)):
+                nested = members[current]
+                region.update(nested)
+                added = nested - active
+                active.update(added)
+                attach(parent, current)
+                success = yield follow(owner, postdominators[current], None, active)
+                if success:
+                    active.difference_update(added)
+            else:
+                return decline_path(owner)
+            if not success:
+                return decline_path(owner)
             active.remove(current)
-        return success
+            return True
 
-    def build(entry):
-        entries.append(entry)
-        if entry in decisions:
-            return decisions[entry]
-        if len(graph[entry]) != 2 or entry not in branch_conditions or entry not in postdominators or entry in members:
-            decisions[entry] = False
-            return False
-        members[entry] = set()
-        exit_block = postdominators[entry]
-        paths = tuple(block for block in reversed(graph[entry]) if block != exit_block)
-        active = set()
-        valid = not any(blocked(block) for block in paths)
-        if valid:
+        def finish(entry, admitted):
+            decisions[entry] = admitted
+            note('entry_return', entry, admitted)
+            return admitted
+
+        def build(entry):
+            entries.append(entry)
+            note('entry', entry)
+            cached = decisions.get(entry)
+            if cached is not None:
+                note('cached_head', entry, cached)
+            if cached is False or len(graph[entry]) != 2 or entry not in branch_conditions:
+                return finish(entry, False)
+            exit_block = postdominators.get(entry)
+            note('join', entry, exit_block)
+            if exit_block is None:
+                return finish(entry, False)
+            if cached is True:
+                return finish(entry, True)
+            if entry in seen:
+                note('seen', entry)
+                return finish(entry, False)
+            seen.add(entry)
+            members[entry] = set()
+            paths = tuple(block for block in reversed(graph[entry]) if block != exit_block)
+            if any(self.blocked(block) for block in paths):
+                return finish(entry, False)
+            active = set()
             for block in paths:
                 if not (yield follow(entry, block, entry, active)):
-                    valid = False
-                    break
-        if valid:
+                    return finish(entry, False)
             attach(entry, exit_block)
             conditions[entry] = branch_conditions[entry]
-        decisions[entry] = valid
-        return valid
+            return finish(entry, True)
 
-    # A measured function can contain more consecutive blocks than Python's recursion limit.
-    pending, admitted = [build(head)], None
-    while pending:
-        try:
-            child = pending[-1].send(admitted)
-        except StopIteration as done:
-            pending.pop()
-            admitted = done.value
-        else:
-            pending.append(child)
-            admitted = None
-    return NestedRegions(admitted, tuple(entries), tuple(visits), tuple(sorted(decisions.items())),
-                         tuple((entry, tuple(sorted(nodes))) for entry, nodes in sorted(members.items())),
-                         tuple(sorted(conditions.items())),
-                         tuple((parent, slot, target) for (parent, slot), target in sorted(links.items())))
+        # A measured function can contain more consecutive blocks than Python's recursion limit.
+        pending, admitted = [build(head)], None
+        while pending:
+            try:
+                child = pending[-1].send(admitted)
+            except StopIteration as done:
+                pending.pop()
+                admitted = done.value
+            else:
+                pending.append(child)
+                admitted = None
+        return admitted, tuple(entries), tuple(visits)
+
+
+def build_nested_regions(head: int, graph: Mapping[int, tuple[int, ...]], postdominators: Mapping[int, int],
+                         branch_conditions: Mapping[int, int], unsuitable: frozenset[int] | Callable[[int], bool]) -> NestedRegions:
+    walk = NestedRegionWalk(graph, postdominators, branch_conditions, unsuitable)
+    admitted, entries, visits = walk.walk(head)
+    return NestedRegions(admitted, entries, visits, tuple(sorted(walk.decisions.items())),
+                         tuple((entry, tuple(sorted(nodes))) for entry, nodes in sorted(walk.members.items())),
+                         tuple(sorted(walk.conditions.items())),
+                         tuple((parent, slot, target) for (parent, slot), target in sorted(walk.links.items())))
 
 
 def stack_fits(stack_instructions: int, options: MispredictOptions = DEFAULT_OPTIONS) -> bool:

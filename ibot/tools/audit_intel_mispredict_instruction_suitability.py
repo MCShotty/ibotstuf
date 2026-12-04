@@ -120,6 +120,36 @@ def operand_controls():
     )
 
 
+class InstructionWorker:
+    """Query the original subroutine using an initialized compiler manager and a live MCInst."""
+
+    def __init__(self, machine, manager):
+        self.machine, self.manager = machine, manager
+        mask, count = machine.get(manager+0x180, 'QI')
+        words = machine.get(mask, f'{count}Q')
+        self.allowed = {i for i in range(64*count) if words[i//64] & (1 << (i%64))}
+        assert self.allowed == mp.TEMPORARY_GPR_CANDIDATES
+        self.stack = machine.reserve(0x20000) + 0x1FF08
+        machine.put(self.stack, 'Q', RETURN)
+        self.last = None
+        machine.watch(tuple(REJECTIONS), self.branch)
+
+    def branch(self, vm, pc, size, site):
+        self.last = site
+
+    def query(self, ptr):
+        self.last = None
+        vm = self.machine.vm
+        vm.reg_write(x.UC_X86_REG_RSP, self.stack)
+        vm.reg_write(x.UC_X86_REG_RCX, self.manager)
+        vm.reg_write(x.UC_X86_REG_RDX, ptr)
+        vm.emu_start(self.machine.base+WORKER, RETURN, count=1_000_000)
+        assert vm.reg_read(x.UC_X86_REG_RIP) == RETURN
+        if vm.reg_read(x.UC_X86_REG_AL):
+            return None, None
+        return REJECTIONS[self.last], self.last
+
+
 def compare_worker(inputs, wire, base, tables, catalog, names):
     image, module, raw, section, decoded = inputs
     machine, _, _ = z.initialize_compiler(image, module, raw, section, wire, decoded, base)
@@ -129,37 +159,15 @@ def compare_worker(inputs, wire, base, tables, catalog, names):
     capture = EarlyBlocks(machine, image)
     functions, tails = snapshot_with_tail_sites(capture)
     machine.run(start, WORKER)
-    vm = machine.vm
-    manager = vm.reg_read(x.UC_X86_REG_RCX)
-    mask, count = machine.get(manager+0x180, 'QI')
-    words = machine.get(mask, f'{count}Q')
-    allowed = {i for i in range(64*count) if words[i//64] & (1 << (i%64))}
-    assert allowed == mp.TEMPORARY_GPR_CANDIDATES
-    stack = machine.reserve(0x20000) + 0x1FF08
-    machine.put(stack, 'Q', RETURN)
-    last = None
-
-    def branch(vm, pc, size, site):
-        nonlocal last
-        last = site
-
-    machine.watch(tuple(REJECTIONS), branch)
+    worker = InstructionWorker(machine, machine.vm.reg_read(x.UC_X86_REG_RCX))
     roots, _, descriptors, _, _, flags, memory = tables
 
     def compare(ptr, row, tail):
-        nonlocal last
-        last = None
         op = row.opcode
         reason = dm.instruction_rejection(row, roots, descriptors[op], flags[op], memory.get(op), tail_call=tail)
-        vm.reg_write(x.UC_X86_REG_RSP, stack)
-        vm.reg_write(x.UC_X86_REG_RCX, manager)
-        vm.reg_write(x.UC_X86_REG_RDX, ptr)
-        vm.emu_start(machine.base+WORKER, RETURN, count=1_000_000)
-        assert vm.reg_read(x.UC_X86_REG_RIP) == RETURN
-        passed = bool(vm.reg_read(x.UC_X86_REG_AL))
-        native = None if passed else REJECTIONS[last]
-        assert reason == native, (row, reason, native, last)
-        return reason, None if passed else last
+        native, site = worker.query(ptr)
+        assert reason == native, (row, reason, native, site)
+        return reason, site
 
     decisions, reasons, opcodes = [], Counter(), set()
     symbolic = None
@@ -199,7 +207,7 @@ def compare_worker(inputs, wire, base, tables, catalog, names):
         assert outcome == expected, (label, outcome)
         controls.append(dict(case=label, opcode=op, operands=args, rejection=outcome, decision_site=branch_site))
     return dict(functions=len(functions), instructions=len(decisions), opcodes=len(opcodes), counts=dict(sorted(reasons.items())),
-                tail_sites=sum(map(len, tails.values())), destination_registers=sorted(names[i] for i in allowed),
+                tail_sites=sum(map(len, tails.values())), destination_registers=sorted(names[i] for i in worker.allowed),
                 decisions_sha256=digest(sorted(decisions)), controls=controls)
 
 

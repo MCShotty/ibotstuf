@@ -7,7 +7,7 @@ from ibot.reference.decoded_block_layout import decoded_block_alignments, place_
 from ibot.reference.decoded_dependency_loops import decoded_dependency_loops
 from ibot.reference.decoded_function_order import order_decoded_functions
 from ibot.reference.decoded_liveness import decoded_live_registers, primary_register_summaries
-from ibot.reference.decoded_mispredict import lower_single_arm, region_decisions
+from ibot.reference.decoded_mispredict import lower_single_arm, screen_function_regions
 from ibot.reference.decoded_module import normalize_decoded_function, remove_decoded_nops
 from ibot.reference.decoded_nested_mispredict import plan_nested_region, terminal_jcc_index
 from ibot.reference.decoded_region_rewrite import apply_region_rewrites, rewrite_decoded_region_head
@@ -86,7 +86,8 @@ def convert_mispredictions(functions, tool, *, tail_sites=None, symbols=None, in
         _, _, descriptors, aliases, subregisters, flags, _ = tables
         tails = tail_sites.get(rva, ()) if tail_sites is not None else ()
         live, rewrites = None, {}
-        for head, _, size in region_decisions(fn, candidates, tables, tails):
+        for decision in screen_function_regions(fn, candidates, tables, tails):
+            head, size = decision.head, decision.size
             if size is None or not region_fits(*size):
                 continue
             if live is None:

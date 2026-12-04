@@ -6393,7 +6393,9 @@
           "installed": false,
           "head_ordinal": 1,
           "size": null,
+          "screening_outcome": "structural",
           "screening_rejection": null,
+          "screening_head_ordinal": 5,
           "source_branch_rva": 5037
         },
         {
@@ -6419,7 +6421,9 @@
           "installed": false,
           "head_ordinal": 3,
           "size": null,
+          "screening_outcome": "cached_head",
           "screening_rejection": null,
+          "screening_head_ordinal": 3,
           "source_branch_rva": 5072
         },
         {
@@ -6445,7 +6449,9 @@
           "installed": false,
           "head_ordinal": 5,
           "size": null,
+          "screening_outcome": "cached_head",
           "screening_rejection": null,
+          "screening_head_ordinal": 5,
           "source_branch_rva": 5315
         },
         {
@@ -6471,7 +6477,9 @@
           "installed": false,
           "head_ordinal": 7,
           "size": null,
+          "screening_outcome": "structural",
           "screening_rejection": null,
+          "screening_head_ordinal": 29,
           "source_branch_rva": 5414
         },
         {
@@ -6497,7 +6505,9 @@
           "installed": false,
           "head_ordinal": 29,
           "size": null,
+          "screening_outcome": "cached_head",
           "screening_rejection": null,
+          "screening_head_ordinal": 29,
           "source_branch_rva": 6125
         },
         {
@@ -6526,6 +6536,7 @@
             89,
             15
           ],
+          "screening_outcome": "size",
           "screening_rejection": null,
           "source_branch_rva": 6163
         },
@@ -6555,6 +6566,7 @@
             40,
             7
           ],
+          "screening_outcome": "size",
           "screening_rejection": null,
           "source_branch_rva": 6360
         },
@@ -6581,6 +6593,7 @@
           "installed": false,
           "head_ordinal": 2,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             8,
             5,
@@ -6612,12 +6625,14 @@
           "installed": false,
           "head_ordinal": 7,
           "size": null,
+          "screening_outcome": "cached_head",
           "screening_rejection": [
             8,
             5,
             "CALL64pcrel32",
             "call or tail call"
           ],
+          "screening_head_ordinal": 7,
           "source_branch_rva": 7135
         },
         {
@@ -6643,6 +6658,7 @@
           "installed": false,
           "head_ordinal": 2,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             3,
             0,
@@ -6674,7 +6690,9 @@
           "installed": false,
           "head_ordinal": 8,
           "size": null,
+          "screening_outcome": "structural",
           "screening_rejection": null,
+          "screening_head_ordinal": 8,
           "source_branch_rva": 8103
         },
         {
@@ -6700,6 +6718,7 @@
           "installed": false,
           "head_ordinal": 18,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             19,
             2,
@@ -6764,6 +6783,7 @@
           "stack_records": 2,
           "stack_accepted": true,
           "lowered": true,
+          "screening_outcome": "size",
           "screening_rejection": null,
           "source_branch_rva": 10765
         },
@@ -6790,7 +6810,9 @@
           "installed": false,
           "head_ordinal": 3,
           "size": null,
+          "screening_outcome": "structural",
           "screening_rejection": null,
+          "screening_head_ordinal": 18,
           "source_branch_rva": 10809
         },
         {
@@ -6816,7 +6838,9 @@
           "installed": false,
           "head_ordinal": 5,
           "size": null,
+          "screening_outcome": "cached_head",
           "screening_rejection": null,
+          "screening_head_ordinal": 5,
           "source_branch_rva": 10837
         },
         {
@@ -6842,7 +6866,9 @@
           "installed": false,
           "head_ordinal": 6,
           "size": null,
+          "screening_outcome": "cached_head",
           "screening_rejection": null,
+          "screening_head_ordinal": 6,
           "source_branch_rva": 10844
         },
         {
@@ -6868,7 +6894,9 @@
           "installed": false,
           "head_ordinal": 7,
           "size": null,
+          "screening_outcome": "cached_head",
           "screening_rejection": null,
+          "screening_head_ordinal": 7,
           "source_branch_rva": 10854
         },
         {
@@ -6894,7 +6922,9 @@
           "installed": false,
           "head_ordinal": 10,
           "size": null,
+          "screening_outcome": "cached_head",
           "screening_rejection": null,
+          "screening_head_ordinal": 10,
           "source_branch_rva": 10896
         },
         {
@@ -6920,7 +6950,9 @@
           "installed": false,
           "head_ordinal": 14,
           "size": null,
+          "screening_outcome": "cached_head",
           "screening_rejection": null,
+          "screening_head_ordinal": 14,
           "source_branch_rva": 10952
         },
         {
@@ -6946,7 +6978,9 @@
           "installed": false,
           "head_ordinal": 18,
           "size": null,
+          "screening_outcome": "cached_head",
           "screening_rejection": null,
+          "screening_head_ordinal": 18,
           "source_branch_rva": 11001
         },
         {
@@ -6972,7 +7006,9 @@
           "installed": false,
           "head_ordinal": 21,
           "size": null,
+          "screening_outcome": "cached_head",
           "screening_rejection": null,
+          "screening_head_ordinal": 4,
           "source_branch_rva": 11046
         },
         {
@@ -6998,7 +7034,9 @@
           "installed": false,
           "head_ordinal": 22,
           "size": null,
+          "screening_outcome": "cached_head",
           "screening_rejection": null,
+          "screening_head_ordinal": 22,
           "source_branch_rva": 11077
         },
         {
@@ -7024,6 +7062,7 @@
           "installed": false,
           "head_ordinal": 1,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             2,
             2,
@@ -7055,6 +7094,7 @@
           "installed": false,
           "head_ordinal": 3,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             36,
             4,
@@ -7086,6 +7126,7 @@
           "installed": false,
           "head_ordinal": 6,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             32,
             13,
@@ -7117,6 +7158,7 @@
           "installed": false,
           "head_ordinal": 7,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             11,
             8,
@@ -7148,12 +7190,14 @@
           "installed": false,
           "head_ordinal": 10,
           "size": null,
+          "screening_outcome": "cached_head",
           "screening_rejection": [
             11,
             8,
             "CALL64pcrel32",
             "call or tail call"
           ],
+          "screening_head_ordinal": 10,
           "source_branch_rva": 11463
         },
         {
@@ -7179,6 +7223,7 @@
           "installed": false,
           "head_ordinal": 40,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             47,
             9,
@@ -7210,6 +7255,7 @@
           "installed": false,
           "head_ordinal": 8,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             13,
             3,
@@ -7241,6 +7287,7 @@
           "installed": false,
           "head_ordinal": 11,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             4,
             4,
@@ -7272,6 +7319,7 @@
           "installed": false,
           "head_ordinal": 14,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             44,
             4,
@@ -7303,6 +7351,7 @@
           "installed": false,
           "head_ordinal": 28,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             35,
             8,
@@ -7334,6 +7383,7 @@
           "installed": false,
           "head_ordinal": 2,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             23,
             1,
@@ -7365,6 +7415,7 @@
           "installed": false,
           "head_ordinal": 4,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             5,
             3,
@@ -7396,6 +7447,7 @@
           "installed": false,
           "head_ordinal": 5,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             28,
             1,
@@ -7427,6 +7479,7 @@
           "installed": false,
           "head_ordinal": 7,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             8,
             9,
@@ -7458,6 +7511,7 @@
           "installed": false,
           "head_ordinal": 8,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             9,
             0,
@@ -7489,6 +7543,7 @@
           "installed": false,
           "head_ordinal": 10,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             12,
             8,
@@ -7520,6 +7575,7 @@
           "installed": false,
           "head_ordinal": 11,
           "size": null,
+          "screening_outcome": "cached_block",
           "screening_rejection": [
             12,
             8,
@@ -7551,6 +7607,7 @@
           "installed": false,
           "head_ordinal": 13,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             16,
             2,
@@ -7582,6 +7639,7 @@
           "installed": false,
           "head_ordinal": 22,
           "size": null,
+          "screening_outcome": "cached_block",
           "screening_rejection": [
             23,
             1,
@@ -7613,6 +7671,7 @@
           "installed": false,
           "head_ordinal": 30,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             30,
             2,
@@ -7644,6 +7703,7 @@
           "installed": false,
           "head_ordinal": 32,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             36,
             2,
@@ -7679,6 +7739,7 @@
             43,
             41
           ],
+          "screening_outcome": "instruction",
           "screening_rejection": [
             43,
             3,
@@ -7710,6 +7771,7 @@
           "installed": false,
           "head_ordinal": 1,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             19,
             1,
@@ -7741,6 +7803,7 @@
           "installed": false,
           "head_ordinal": 3,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             30,
             3,
@@ -7772,12 +7835,14 @@
           "installed": false,
           "head_ordinal": 4,
           "size": null,
+          "screening_outcome": "cached_head",
           "screening_rejection": [
             30,
             3,
             "SUB32i32",
             "implicit definition"
           ],
+          "screening_head_ordinal": 4,
           "source_branch_rva": 16175
         },
         {
@@ -7803,6 +7868,7 @@
           "installed": false,
           "head_ordinal": 5,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             10,
             7,
@@ -7868,6 +7934,7 @@
           "stack_records": 4,
           "stack_accepted": true,
           "lowered": false,
+          "screening_outcome": "size",
           "screening_rejection": null,
           "source_branch_rva": 16314
         },
@@ -7894,12 +7961,14 @@
           "installed": false,
           "head_ordinal": 11,
           "size": null,
+          "screening_outcome": "cached_head",
           "screening_rejection": [
             10,
             7,
             "SHL32rCL",
             "implicit read"
           ],
+          "screening_head_ordinal": 9,
           "source_branch_rva": 16500
         },
         {
@@ -7925,6 +7994,7 @@
           "installed": false,
           "head_ordinal": 12,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             15,
             2,
@@ -7956,6 +8026,7 @@
           "installed": false,
           "head_ordinal": 22,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             3,
             7,
@@ -7987,12 +8058,14 @@
           "installed": false,
           "head_ordinal": 26,
           "size": null,
+          "screening_outcome": "cached_head",
           "screening_rejection": [
             19,
             1,
             "CALL64pcrel32",
             "call or tail call"
           ],
+          "screening_head_ordinal": 1,
           "source_branch_rva": 17002
         },
         {
@@ -8018,6 +8091,7 @@
           "installed": false,
           "head_ordinal": 31,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             42,
             2,
@@ -8049,12 +8123,9 @@
           "installed": false,
           "head_ordinal": 34,
           "size": null,
-          "screening_rejection": [
-            10,
-            7,
-            "SHL32rCL",
-            "implicit read"
-          ],
+          "screening_outcome": "structural",
+          "screening_rejection": null,
+          "screening_head_ordinal": 35,
           "source_branch_rva": 17145
         },
         {
@@ -8113,6 +8184,7 @@
           "stack_records": 0,
           "stack_accepted": true,
           "lowered": true,
+          "screening_outcome": "size",
           "screening_rejection": null,
           "source_branch_rva": 17382
         },
@@ -8142,6 +8214,7 @@
             22,
             1
           ],
+          "screening_outcome": "size",
           "screening_rejection": null,
           "source_branch_rva": 17432
         },
@@ -8168,6 +8241,7 @@
           "installed": false,
           "head_ordinal": 46,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             50,
             2,
@@ -8199,7 +8273,9 @@
           "installed": false,
           "head_ordinal": 5,
           "size": null,
+          "screening_outcome": "structural",
           "screening_rejection": null,
+          "screening_head_ordinal": 5,
           "source_branch_rva": 18937
         },
         {
@@ -8258,6 +8334,7 @@
           "stack_records": 2,
           "stack_accepted": true,
           "lowered": true,
+          "screening_outcome": "size",
           "screening_rejection": null,
           "source_branch_rva": 19026
         },
@@ -8288,7 +8365,9 @@
             20,
             21
           ],
+          "screening_outcome": "structural",
           "screening_rejection": null,
+          "screening_head_ordinal": 20,
           "source_branch_rva": 75495
         },
         {
@@ -8318,7 +8397,9 @@
             23,
             22
           ],
+          "screening_outcome": "structural",
           "screening_rejection": null,
+          "screening_head_ordinal": 23,
           "source_branch_rva": 75517
         },
         {
@@ -8348,7 +8429,9 @@
             23,
             24
           ],
+          "screening_outcome": "cached_head",
           "screening_rejection": null,
+          "screening_head_ordinal": 23,
           "source_branch_rva": 75559
         },
         {
@@ -8378,7 +8461,9 @@
             26,
             27
           ],
+          "screening_outcome": "structural",
           "screening_rejection": null,
+          "screening_head_ordinal": 26,
           "source_branch_rva": 75623
         },
         {
@@ -8404,6 +8489,7 @@
           "installed": false,
           "head_ordinal": 4,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             231,
             0,
@@ -8435,12 +8521,14 @@
           "installed": false,
           "head_ordinal": 7,
           "size": null,
+          "screening_outcome": "cached_head",
           "screening_rejection": [
             231,
             0,
             "CMP32i32",
             "implicit read"
           ],
+          "screening_head_ordinal": 7,
           "source_branch_rva": 20934
         },
         {
@@ -8466,6 +8554,7 @@
           "installed": false,
           "head_ordinal": 16,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             239,
             0,
@@ -8497,6 +8586,7 @@
           "installed": false,
           "head_ordinal": 23,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             106,
             3,
@@ -8528,6 +8618,7 @@
           "installed": false,
           "head_ordinal": 25,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             172,
             2,
@@ -8559,12 +8650,14 @@
           "installed": false,
           "head_ordinal": 29,
           "size": null,
+          "screening_outcome": "cached_head",
           "screening_rejection": [
             172,
             2,
             "CALL64pcrel32",
             "call or tail call"
           ],
+          "screening_head_ordinal": 29,
           "source_branch_rva": 21182
         },
         {
@@ -8590,6 +8683,7 @@
           "installed": false,
           "head_ordinal": 38,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             192,
             1,
@@ -8621,6 +8715,7 @@
           "installed": false,
           "head_ordinal": 73,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             83,
             4,
@@ -8652,6 +8747,7 @@
           "installed": false,
           "head_ordinal": 106,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             232,
             1,
@@ -8716,6 +8812,7 @@
           "stack_records": 2,
           "stack_accepted": true,
           "lowered": true,
+          "screening_outcome": "size",
           "screening_rejection": null,
           "source_branch_rva": 23098
         },
@@ -8745,6 +8842,7 @@
             25,
             1
           ],
+          "screening_outcome": "size",
           "screening_rejection": null,
           "source_branch_rva": 23187
         },
@@ -8805,6 +8903,7 @@
           "stack_records": 0,
           "stack_accepted": true,
           "lowered": false,
+          "screening_outcome": "size",
           "screening_rejection": null,
           "source_branch_rva": 23408
         },
@@ -8831,6 +8930,7 @@
           "installed": false,
           "head_ordinal": 115,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             116,
             3,
@@ -8862,12 +8962,14 @@
           "installed": false,
           "head_ordinal": 174,
           "size": null,
+          "screening_outcome": "cached_head",
           "screening_rejection": [
             232,
             1,
             "OR8i8",
             "implicit definition"
           ],
+          "screening_head_ordinal": 174,
           "source_branch_rva": 25073
         },
         {
@@ -8893,12 +8995,14 @@
           "installed": false,
           "head_ordinal": 175,
           "size": null,
+          "screening_outcome": "cached_head",
           "screening_rejection": [
             232,
             1,
             "OR8i8",
             "implicit definition"
           ],
+          "screening_head_ordinal": 175,
           "source_branch_rva": 25082
         },
         {
@@ -8924,7 +9028,9 @@
           "installed": false,
           "head_ordinal": 7,
           "size": null,
+          "screening_outcome": "structural",
           "screening_rejection": null,
+          "screening_head_ordinal": 7,
           "source_branch_rva": 28725
         },
         {
@@ -8950,6 +9056,7 @@
           "installed": false,
           "head_ordinal": 4,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             32,
             0,
@@ -8981,7 +9088,9 @@
           "installed": false,
           "head_ordinal": 28,
           "size": null,
+          "screening_outcome": "structural",
           "screening_rejection": null,
+          "screening_head_ordinal": 28,
           "source_branch_rva": 30324
         },
         {
@@ -9007,6 +9116,7 @@
           "installed": false,
           "head_ordinal": 1,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             2,
             4,
@@ -9038,6 +9148,7 @@
           "installed": false,
           "head_ordinal": 4,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             6,
             2,
@@ -9069,12 +9180,14 @@
           "installed": false,
           "head_ordinal": 7,
           "size": null,
+          "screening_outcome": "cached_head",
           "screening_rejection": [
             2,
             4,
             "SHL32rCL",
             "implicit read"
           ],
+          "screening_head_ordinal": 1,
           "source_branch_rva": 47154
         },
         {
@@ -9100,12 +9213,14 @@
           "installed": false,
           "head_ordinal": 10,
           "size": null,
+          "screening_outcome": "cached_head",
           "screening_rejection": [
             2,
             4,
             "SHL32rCL",
             "implicit read"
           ],
+          "screening_head_ordinal": 10,
           "source_branch_rva": 47187
         },
         {
@@ -9131,6 +9246,7 @@
           "installed": false,
           "head_ordinal": 13,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             14,
             1,
@@ -9162,6 +9278,7 @@
           "installed": false,
           "head_ordinal": 16,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             18,
             4,
@@ -9193,12 +9310,14 @@
           "installed": false,
           "head_ordinal": 17,
           "size": null,
+          "screening_outcome": "cached_head",
           "screening_rejection": [
             18,
             4,
             "SHL32rCL",
             "implicit read"
           ],
+          "screening_head_ordinal": 17,
           "source_branch_rva": 47367
         },
         {
@@ -9224,6 +9343,7 @@
           "installed": false,
           "head_ordinal": 20,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             30,
             4,
@@ -9255,6 +9375,7 @@
           "installed": false,
           "head_ordinal": 31,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             32,
             2,
@@ -9286,6 +9407,7 @@
           "installed": false,
           "head_ordinal": 34,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             92,
             0,
@@ -9317,6 +9439,7 @@
           "installed": false,
           "head_ordinal": 77,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             93,
             6,
@@ -9348,12 +9471,14 @@
           "installed": false,
           "head_ordinal": 78,
           "size": null,
+          "screening_outcome": "cached_head",
           "screening_rejection": [
             93,
             6,
             "MOV64toPQIrr",
             "destination register"
           ],
+          "screening_head_ordinal": 78,
           "source_branch_rva": 49113
         },
         {
@@ -9379,7 +9504,9 @@
           "installed": false,
           "head_ordinal": 81,
           "size": null,
+          "screening_outcome": "structural",
           "screening_rejection": null,
+          "screening_head_ordinal": 81,
           "source_branch_rva": 49185
         },
         {
@@ -9440,6 +9567,7 @@
           "stack_records": 4,
           "stack_accepted": true,
           "lowered": true,
+          "screening_outcome": "size",
           "screening_rejection": null,
           "source_branch_rva": 49190
         },
@@ -9499,6 +9627,7 @@
           "stack_records": 2,
           "stack_accepted": true,
           "lowered": true,
+          "screening_outcome": "size",
           "screening_rejection": null,
           "source_branch_rva": 49211
         },
@@ -9525,6 +9654,7 @@
           "installed": false,
           "head_ordinal": 94,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             94,
             0,
@@ -9556,6 +9686,7 @@
           "installed": false,
           "head_ordinal": 95,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             149,
             0,
@@ -9587,6 +9718,7 @@
           "installed": false,
           "head_ordinal": 101,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             170,
             1,
@@ -9618,6 +9750,7 @@
           "installed": false,
           "head_ordinal": 4,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             14,
             0,
@@ -9653,6 +9786,7 @@
             29,
             28
           ],
+          "screening_outcome": "instruction",
           "screening_rejection": [
             31,
             0,
@@ -9684,6 +9818,7 @@
           "installed": false,
           "head_ordinal": 4,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             12,
             1,
@@ -9748,6 +9883,7 @@
           "stack_records": 2,
           "stack_accepted": true,
           "lowered": true,
+          "screening_outcome": "size",
           "screening_rejection": null,
           "source_branch_rva": 53858
         },
@@ -9774,6 +9910,7 @@
           "installed": false,
           "head_ordinal": 31,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             32,
             5,
@@ -9805,6 +9942,7 @@
           "installed": false,
           "head_ordinal": 44,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             449,
             0,
@@ -9836,6 +9974,7 @@
           "installed": false,
           "head_ordinal": 48,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             49,
             0,
@@ -9867,6 +10006,7 @@
           "installed": false,
           "head_ordinal": 54,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             55,
             8,
@@ -9898,6 +10038,7 @@
           "installed": false,
           "head_ordinal": 58,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             64,
             0,
@@ -9929,12 +10070,14 @@
           "installed": false,
           "head_ordinal": 61,
           "size": null,
+          "screening_outcome": "cached_head",
           "screening_rejection": [
             64,
             0,
             "LEA64r",
             "symbolic address"
           ],
+          "screening_head_ordinal": 61,
           "source_branch_rva": 54756
         },
         {
@@ -9960,6 +10103,7 @@
           "installed": false,
           "head_ordinal": 67,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             70,
             3,
@@ -9991,6 +10135,7 @@
           "installed": false,
           "head_ordinal": 70,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             74,
             3,
@@ -10022,6 +10167,7 @@
           "installed": false,
           "head_ordinal": 78,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             79,
             0,
@@ -10053,6 +10199,7 @@
           "installed": false,
           "head_ordinal": 83,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             84,
             1,
@@ -10119,6 +10266,7 @@
           "stack_records": 2,
           "stack_accepted": true,
           "lowered": true,
+          "screening_outcome": "size",
           "screening_rejection": null,
           "source_branch_rva": 55358
         },
@@ -10145,6 +10293,7 @@
           "installed": false,
           "head_ordinal": 103,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             105,
             3,
@@ -10176,7 +10325,9 @@
           "installed": false,
           "head_ordinal": 106,
           "size": null,
+          "screening_outcome": "structural",
           "screening_rejection": null,
+          "screening_head_ordinal": 106,
           "source_branch_rva": 55588
         },
         {
@@ -10202,7 +10353,9 @@
           "installed": false,
           "head_ordinal": 107,
           "size": null,
+          "screening_outcome": "cached_head",
           "screening_rejection": null,
+          "screening_head_ordinal": 107,
           "source_branch_rva": 55603
         },
         {
@@ -10228,6 +10381,7 @@
           "installed": false,
           "head_ordinal": 126,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             130,
             3,
@@ -10259,6 +10413,7 @@
           "installed": false,
           "head_ordinal": 132,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             133,
             2,
@@ -10290,6 +10445,7 @@
           "installed": false,
           "head_ordinal": 134,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             138,
             0,
@@ -10321,12 +10477,14 @@
           "installed": false,
           "head_ordinal": 137,
           "size": null,
+          "screening_outcome": "cached_head",
           "screening_rejection": [
             138,
             0,
             "LEA64r",
             "symbolic address"
           ],
+          "screening_head_ordinal": 137,
           "source_branch_rva": 56067
         },
         {
@@ -10352,6 +10510,7 @@
           "installed": false,
           "head_ordinal": 141,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             142,
             2,
@@ -10383,6 +10542,7 @@
           "installed": false,
           "head_ordinal": 147,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             150,
             4,
@@ -10414,12 +10574,14 @@
           "installed": false,
           "head_ordinal": 180,
           "size": null,
+          "screening_outcome": "cached_head",
           "screening_rejection": [
             32,
             5,
             "SHR32rCL",
             "implicit read"
           ],
+          "screening_head_ordinal": 31,
           "source_branch_rva": 56743
         },
         {
@@ -10445,6 +10607,7 @@
           "installed": false,
           "head_ordinal": 225,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             417,
             0,
@@ -10476,6 +10639,7 @@
           "installed": false,
           "head_ordinal": 238,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             239,
             0,
@@ -10507,6 +10671,7 @@
           "installed": false,
           "head_ordinal": 247,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             248,
             0,
@@ -10538,6 +10703,7 @@
           "installed": false,
           "head_ordinal": 255,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             259,
             3,
@@ -10569,6 +10735,7 @@
           "installed": false,
           "head_ordinal": 261,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             249,
             1,
@@ -10600,6 +10767,7 @@
           "installed": false,
           "head_ordinal": 262,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             263,
             4,
@@ -10631,12 +10799,14 @@
           "installed": false,
           "head_ordinal": 264,
           "size": null,
+          "screening_outcome": "cached_head",
           "screening_rejection": [
             32,
             5,
             "SHR32rCL",
             "implicit read"
           ],
+          "screening_head_ordinal": 31,
           "source_branch_rva": 58168
         },
         {
@@ -10662,7 +10832,9 @@
           "installed": false,
           "head_ordinal": 271,
           "size": null,
+          "screening_outcome": "structural",
           "screening_rejection": null,
+          "screening_head_ordinal": 273,
           "source_branch_rva": 58311
         },
         {
@@ -10688,6 +10860,7 @@
           "installed": false,
           "head_ordinal": 274,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             56,
             0,
@@ -10719,6 +10892,7 @@
           "installed": false,
           "head_ordinal": 329,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             331,
             0,
@@ -10750,6 +10924,7 @@
           "installed": false,
           "head_ordinal": 331,
           "size": null,
+          "screening_outcome": "cached_block",
           "screening_rejection": [
             331,
             0,
@@ -10781,6 +10956,7 @@
           "installed": false,
           "head_ordinal": 332,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             334,
             10,
@@ -10815,6 +10991,7 @@
             29,
             7
           ],
+          "screening_outcome": "size",
           "screening_rejection": null,
           "source_branch_rva": 59212
         },
@@ -10876,6 +11053,7 @@
           "stack_records": 0,
           "stack_accepted": true,
           "lowered": true,
+          "screening_outcome": "size",
           "screening_rejection": null,
           "source_branch_rva": 59307
         },
@@ -10902,6 +11080,7 @@
           "installed": false,
           "head_ordinal": 344,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             350,
             4,
@@ -10933,6 +11112,7 @@
           "installed": false,
           "head_ordinal": 353,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             361,
             3,
@@ -10964,12 +11144,14 @@
           "installed": false,
           "head_ordinal": 354,
           "size": null,
+          "screening_outcome": "cached_head",
           "screening_rejection": [
             361,
             3,
             "SHR32rCL",
             "implicit read"
           ],
+          "screening_head_ordinal": 354,
           "source_branch_rva": 59568
         },
         {
@@ -10995,12 +11177,14 @@
           "installed": false,
           "head_ordinal": 355,
           "size": null,
+          "screening_outcome": "cached_head",
           "screening_rejection": [
             361,
             3,
             "SHR32rCL",
             "implicit read"
           ],
+          "screening_head_ordinal": 355,
           "source_branch_rva": 59581
         },
         {
@@ -11026,7 +11210,9 @@
           "installed": false,
           "head_ordinal": 364,
           "size": null,
+          "screening_outcome": "structural",
           "screening_rejection": null,
+          "screening_head_ordinal": 364,
           "source_branch_rva": 59713
         },
         {
@@ -11052,6 +11238,7 @@
           "installed": false,
           "head_ordinal": 368,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             374,
             4,
@@ -11083,6 +11270,7 @@
           "installed": false,
           "head_ordinal": 381,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             385,
             0,
@@ -11147,6 +11335,7 @@
           "stack_records": 0,
           "stack_accepted": true,
           "lowered": true,
+          "screening_outcome": "size",
           "screening_rejection": null,
           "source_branch_rva": 60001
         },
@@ -11173,6 +11362,7 @@
           "installed": false,
           "head_ordinal": 387,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             388,
             0,
@@ -11204,6 +11394,7 @@
           "installed": false,
           "head_ordinal": 410,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             416,
             3,
@@ -11235,7 +11426,9 @@
           "installed": false,
           "head_ordinal": 421,
           "size": null,
+          "screening_outcome": "structural",
           "screening_rejection": null,
+          "screening_head_ordinal": 421,
           "source_branch_rva": 60798
         },
         {
@@ -11261,6 +11454,7 @@
           "installed": false,
           "head_ordinal": 423,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             424,
             0,
@@ -11292,6 +11486,7 @@
           "installed": false,
           "head_ordinal": 428,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             429,
             0,
@@ -11323,6 +11518,7 @@
           "installed": false,
           "head_ordinal": 438,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             444,
             2,
@@ -11354,12 +11550,14 @@
           "installed": false,
           "head_ordinal": 448,
           "size": null,
+          "screening_outcome": "cached_head",
           "screening_rejection": [
             449,
             0,
             "CALL64pcrel32",
             "call or tail call"
           ],
+          "screening_head_ordinal": 448,
           "source_branch_rva": 61356
         },
         {
@@ -11385,6 +11583,7 @@
           "installed": false,
           "head_ordinal": 451,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             457,
             3,
@@ -11416,6 +11615,7 @@
           "installed": false,
           "head_ordinal": 471,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             87,
             3,
@@ -11447,6 +11647,7 @@
           "installed": false,
           "head_ordinal": 489,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             491,
             0,
@@ -11478,6 +11679,7 @@
           "installed": false,
           "head_ordinal": 492,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             493,
             0,
@@ -11509,6 +11711,7 @@
           "installed": false,
           "head_ordinal": 502,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             503,
             0,
@@ -11540,7 +11743,9 @@
           "installed": false,
           "head_ordinal": 5,
           "size": null,
+          "screening_outcome": "structural",
           "screening_rejection": null,
+          "screening_head_ordinal": 5,
           "source_branch_rva": 62831
         },
         {
@@ -11566,6 +11771,7 @@
           "installed": false,
           "head_ordinal": 7,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             8,
             2,
@@ -11597,7 +11803,9 @@
           "installed": false,
           "head_ordinal": 2,
           "size": null,
+          "screening_outcome": "structural",
           "screening_rejection": null,
+          "screening_head_ordinal": 2,
           "source_branch_rva": 65640
         },
         {
@@ -11623,6 +11831,7 @@
           "installed": false,
           "head_ordinal": 8,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             151,
             2,
@@ -11654,6 +11863,7 @@
           "installed": false,
           "head_ordinal": 11,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             157,
             2,
@@ -11685,6 +11895,7 @@
           "installed": false,
           "head_ordinal": 12,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             167,
             2,
@@ -11716,6 +11927,7 @@
           "installed": false,
           "head_ordinal": 13,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             163,
             2,
@@ -11750,6 +11962,7 @@
             110,
             52
           ],
+          "screening_outcome": "size",
           "screening_rejection": null,
           "source_branch_rva": 65958
         },
@@ -11779,6 +11992,7 @@
             95,
             44
           ],
+          "screening_outcome": "size",
           "screening_rejection": null,
           "source_branch_rva": 66000
         },
@@ -11805,6 +12019,7 @@
           "installed": false,
           "head_ordinal": 64,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             67,
             32,
@@ -11869,6 +12084,7 @@
           "stack_records": 2,
           "stack_accepted": true,
           "lowered": true,
+          "screening_outcome": "size",
           "screening_rejection": null,
           "source_branch_rva": 66760
         },
@@ -11895,7 +12111,9 @@
           "installed": false,
           "head_ordinal": 71,
           "size": null,
+          "screening_outcome": "structural",
           "screening_rejection": null,
+          "screening_head_ordinal": 71,
           "source_branch_rva": 66789
         },
         {
@@ -11921,6 +12139,7 @@
           "installed": false,
           "head_ordinal": 72,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             210,
             0,
@@ -11952,12 +12171,14 @@
           "installed": false,
           "head_ordinal": 73,
           "size": null,
+          "screening_outcome": "cached_head",
           "screening_rejection": [
             210,
             0,
             "LEA64r",
             "symbolic address"
           ],
+          "screening_head_ordinal": 73,
           "source_branch_rva": 66800
         },
         {
@@ -11983,12 +12204,14 @@
           "installed": false,
           "head_ordinal": 74,
           "size": null,
+          "screening_outcome": "cached_head",
           "screening_rejection": [
             210,
             0,
             "LEA64r",
             "symbolic address"
           ],
+          "screening_head_ordinal": 74,
           "source_branch_rva": 66810
         },
         {
@@ -12014,6 +12237,7 @@
           "installed": false,
           "head_ordinal": 77,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             79,
             0,
@@ -12048,6 +12272,7 @@
             10,
             3
           ],
+          "screening_outcome": "size",
           "screening_rejection": null,
           "source_branch_rva": 67028
         },
@@ -12105,6 +12330,7 @@
           ],
           "stack_records": 8,
           "stack_accepted": false,
+          "screening_outcome": "size",
           "screening_rejection": null,
           "source_branch_rva": 67032
         },
@@ -12131,7 +12357,9 @@
           "installed": false,
           "head_ordinal": 87,
           "size": null,
+          "screening_outcome": "structural",
           "screening_rejection": null,
+          "screening_head_ordinal": 87,
           "source_branch_rva": 67126
         },
         {
@@ -12157,7 +12385,9 @@
           "installed": false,
           "head_ordinal": 88,
           "size": null,
+          "screening_outcome": "structural",
           "screening_rejection": null,
+          "screening_head_ordinal": 89,
           "source_branch_rva": 67143
         },
         {
@@ -12183,7 +12413,9 @@
           "installed": false,
           "head_ordinal": 89,
           "size": null,
+          "screening_outcome": "cached_head",
           "screening_rejection": null,
+          "screening_head_ordinal": 89,
           "source_branch_rva": 67157
         },
         {
@@ -12243,6 +12475,7 @@
           "stack_records": 2,
           "stack_accepted": true,
           "lowered": false,
+          "screening_outcome": "size",
           "screening_rejection": null,
           "source_branch_rva": 67161
         },
@@ -12269,6 +12502,7 @@
           "installed": false,
           "head_ordinal": 91,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             99,
             3,
@@ -12300,12 +12534,14 @@
           "installed": false,
           "head_ordinal": 92,
           "size": null,
+          "screening_outcome": "cached_head",
           "screening_rejection": [
             99,
             3,
             "CMOV32rr",
             "conditional move"
           ],
+          "screening_head_ordinal": 92,
           "source_branch_rva": 67181
         },
         {
@@ -12331,12 +12567,14 @@
           "installed": false,
           "head_ordinal": 94,
           "size": null,
+          "screening_outcome": "cached_head",
           "screening_rejection": [
             99,
             3,
             "CMOV32rr",
             "conditional move"
           ],
+          "screening_head_ordinal": 94,
           "source_branch_rva": 67220
         },
         {
@@ -12362,12 +12600,14 @@
           "installed": false,
           "head_ordinal": 95,
           "size": null,
+          "screening_outcome": "cached_head",
           "screening_rejection": [
             99,
             3,
             "CMOV32rr",
             "conditional move"
           ],
+          "screening_head_ordinal": 95,
           "source_branch_rva": 67237
         },
         {
@@ -12393,6 +12633,7 @@
           "installed": false,
           "head_ordinal": 99,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             130,
             3,
@@ -12424,6 +12665,7 @@
           "installed": false,
           "head_ordinal": 131,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             86,
             6,
@@ -12455,12 +12697,14 @@
           "installed": false,
           "head_ordinal": 133,
           "size": null,
+          "screening_outcome": "cached_head",
           "screening_rejection": [
             86,
             6,
             "SHL32rCL",
             "implicit read"
           ],
+          "screening_head_ordinal": 133,
           "source_branch_rva": 67955
         },
         {
@@ -12519,6 +12763,7 @@
           "stack_records": 0,
           "stack_accepted": true,
           "lowered": true,
+          "screening_outcome": "size",
           "screening_rejection": null,
           "source_branch_rva": 68031
         },
@@ -12545,7 +12790,9 @@
           "installed": false,
           "head_ordinal": 3,
           "size": null,
+          "screening_outcome": "structural",
           "screening_rejection": null,
+          "screening_head_ordinal": 3,
           "source_branch_rva": 72425
         },
         {
@@ -12571,7 +12818,9 @@
           "installed": false,
           "head_ordinal": 4,
           "size": null,
+          "screening_outcome": "cached_head",
           "screening_rejection": null,
+          "screening_head_ordinal": 4,
           "source_branch_rva": 72443
         },
         {
@@ -12597,7 +12846,9 @@
           "installed": false,
           "head_ordinal": 5,
           "size": null,
+          "screening_outcome": "structural",
           "screening_rejection": null,
+          "screening_head_ordinal": 13,
           "source_branch_rva": 72449
         },
         {
@@ -12654,6 +12905,7 @@
           ],
           "stack_records": 10,
           "stack_accepted": false,
+          "screening_outcome": "size",
           "screening_rejection": null,
           "source_branch_rva": 72500
         },
@@ -12680,7 +12932,9 @@
           "installed": false,
           "head_ordinal": 10,
           "size": null,
+          "screening_outcome": "cached_head",
           "screening_rejection": null,
+          "screening_head_ordinal": 10,
           "source_branch_rva": 72569
         },
         {
@@ -12706,7 +12960,9 @@
           "installed": false,
           "head_ordinal": 11,
           "size": null,
+          "screening_outcome": "cached_head",
           "screening_rejection": null,
+          "screening_head_ordinal": 11,
           "source_branch_rva": 72583
         },
         {
@@ -12732,6 +12988,7 @@
           "installed": false,
           "head_ordinal": 23,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             83,
             2,
@@ -12763,12 +13020,14 @@
           "installed": false,
           "head_ordinal": 26,
           "size": null,
+          "screening_outcome": "cached_head",
           "screening_rejection": [
             83,
             2,
             "CMOV32rr",
             "conditional move"
           ],
+          "screening_head_ordinal": 26,
           "source_branch_rva": 73019
         },
         {
@@ -12794,12 +13053,14 @@
           "installed": false,
           "head_ordinal": 27,
           "size": null,
+          "screening_outcome": "cached_head",
           "screening_rejection": [
             83,
             2,
             "CMOV32rr",
             "conditional move"
           ],
+          "screening_head_ordinal": 27,
           "source_branch_rva": 73025
         },
         {
@@ -12825,12 +13086,14 @@
           "installed": false,
           "head_ordinal": 29,
           "size": null,
+          "screening_outcome": "cached_head",
           "screening_rejection": [
             83,
             2,
             "CMOV32rr",
             "conditional move"
           ],
+          "screening_head_ordinal": 23,
           "source_branch_rva": 73044
         },
         {
@@ -12856,12 +13119,14 @@
           "installed": false,
           "head_ordinal": 30,
           "size": null,
+          "screening_outcome": "cached_head",
           "screening_rejection": [
             83,
             2,
             "CMOV32rr",
             "conditional move"
           ],
+          "screening_head_ordinal": 30,
           "source_branch_rva": 73046
         },
         {
@@ -12887,7 +13152,9 @@
           "installed": false,
           "head_ordinal": 33,
           "size": null,
+          "screening_outcome": "structural",
           "screening_rejection": null,
+          "screening_head_ordinal": 21,
           "source_branch_rva": 73099
         },
         {
@@ -12913,6 +13180,7 @@
           "installed": false,
           "head_ordinal": 37,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             43,
             2,
@@ -12977,6 +13245,7 @@
           "stack_records": 2,
           "stack_accepted": true,
           "lowered": true,
+          "screening_outcome": "size",
           "screening_rejection": null,
           "source_branch_rva": 73522
         },
@@ -13003,12 +13272,14 @@
           "installed": false,
           "head_ordinal": 40,
           "size": null,
+          "screening_outcome": "cached_head",
           "screening_rejection": [
             43,
             2,
             "MOVQI2PQIrm",
             "destination register"
           ],
+          "screening_head_ordinal": 40,
           "source_branch_rva": 73538
         },
         {
@@ -13067,6 +13338,7 @@
           "stack_records": 4,
           "stack_accepted": true,
           "lowered": true,
+          "screening_outcome": "size",
           "screening_rejection": null,
           "source_branch_rva": 73558
         },
@@ -13093,12 +13365,14 @@
           "installed": false,
           "head_ordinal": 44,
           "size": null,
+          "screening_outcome": "cached_head",
           "screening_rejection": [
             43,
             2,
             "MOVQI2PQIrm",
             "destination register"
           ],
+          "screening_head_ordinal": 40,
           "source_branch_rva": 73636
         },
         {
@@ -13124,7 +13398,9 @@
           "installed": false,
           "head_ordinal": 45,
           "size": null,
+          "screening_outcome": "structural",
           "screening_rejection": null,
+          "screening_head_ordinal": 63,
           "source_branch_rva": 73645
         },
         {
@@ -13183,6 +13459,7 @@
           "stack_records": 2,
           "stack_accepted": true,
           "lowered": true,
+          "screening_outcome": "size",
           "screening_rejection": null,
           "source_branch_rva": 74157
         },
@@ -13212,6 +13489,7 @@
             10,
             3
           ],
+          "screening_outcome": "size",
           "screening_rejection": null,
           "source_branch_rva": 74172
         },
@@ -13238,7 +13516,9 @@
           "installed": false,
           "head_ordinal": 72,
           "size": null,
+          "screening_outcome": "structural",
           "screening_rejection": null,
+          "screening_head_ordinal": 72,
           "source_branch_rva": 74226
         },
         {
@@ -13264,7 +13544,9 @@
           "installed": false,
           "head_ordinal": 77,
           "size": null,
+          "screening_outcome": "structural",
           "screening_rejection": null,
+          "screening_head_ordinal": 79,
           "source_branch_rva": 74575
         },
         {
@@ -13290,7 +13572,9 @@
           "installed": false,
           "head_ordinal": 79,
           "size": null,
+          "screening_outcome": "cached_head",
           "screening_rejection": null,
+          "screening_head_ordinal": 79,
           "source_branch_rva": 74625
         },
         {
@@ -13316,7 +13600,9 @@
           "installed": false,
           "head_ordinal": 80,
           "size": null,
+          "screening_outcome": "cached_head",
           "screening_rejection": null,
+          "screening_head_ordinal": 77,
           "source_branch_rva": 74637
         },
         {
@@ -13375,6 +13661,7 @@
           "stack_records": 0,
           "stack_accepted": true,
           "lowered": true,
+          "screening_outcome": "size",
           "screening_rejection": null,
           "source_branch_rva": 74796
         },
@@ -13401,7 +13688,9 @@
           "installed": false,
           "head_ordinal": 91,
           "size": null,
+          "screening_outcome": "structural",
           "screening_rejection": null,
+          "screening_head_ordinal": 93,
           "source_branch_rva": 74830
         },
         {
@@ -13427,7 +13716,9 @@
           "installed": false,
           "head_ordinal": 93,
           "size": null,
+          "screening_outcome": "cached_head",
           "screening_rejection": null,
+          "screening_head_ordinal": 93,
           "source_branch_rva": 74846
         },
         {
@@ -13457,6 +13748,7 @@
             131,
             124
           ],
+          "screening_outcome": "instruction",
           "screening_rejection": [
             133,
             2,
@@ -13492,12 +13784,14 @@
             132,
             126
           ],
+          "screening_outcome": "cached_head",
           "screening_rejection": [
             133,
             2,
             "CMOV32rr",
             "conditional move"
           ],
+          "screening_head_ordinal": 125,
           "source_branch_rva": 72165
         },
         {
@@ -13527,12 +13821,14 @@
             133,
             127
           ],
+          "screening_outcome": "cached_head",
           "screening_rejection": [
             133,
             2,
             "CMOV32rr",
             "conditional move"
           ],
+          "screening_head_ordinal": 126,
           "source_branch_rva": 72167
         },
         {
@@ -13562,12 +13858,14 @@
             123,
             130
           ],
+          "screening_outcome": "cached_head",
           "screening_rejection": [
             133,
             2,
             "CMOV32rr",
             "conditional move"
           ],
+          "screening_head_ordinal": 123,
           "source_branch_rva": 72182
         },
         {
@@ -13597,12 +13895,14 @@
             123,
             131
           ],
+          "screening_outcome": "cached_head",
           "screening_rejection": [
             133,
             2,
             "CMOV32rr",
             "conditional move"
           ],
+          "screening_head_ordinal": 130,
           "source_branch_rva": 72204
         },
         {
@@ -13632,6 +13932,7 @@
             35,
             36
           ],
+          "screening_outcome": "instruction",
           "screening_rejection": [
             35,
             6,
@@ -13667,6 +13968,7 @@
             145,
             138
           ],
+          "screening_outcome": "instruction",
           "screening_rejection": [
             147,
             2,
@@ -13702,12 +14004,14 @@
             146,
             140
           ],
+          "screening_outcome": "cached_head",
           "screening_rejection": [
             147,
             2,
             "CMOV32rr",
             "conditional move"
           ],
+          "screening_head_ordinal": 139,
           "source_branch_rva": 72165
         },
         {
@@ -13737,12 +14041,14 @@
             147,
             141
           ],
+          "screening_outcome": "cached_head",
           "screening_rejection": [
             147,
             2,
             "CMOV32rr",
             "conditional move"
           ],
+          "screening_head_ordinal": 140,
           "source_branch_rva": 72167
         },
         {
@@ -13772,12 +14078,14 @@
             137,
             144
           ],
+          "screening_outcome": "cached_head",
           "screening_rejection": [
             147,
             2,
             "CMOV32rr",
             "conditional move"
           ],
+          "screening_head_ordinal": 137,
           "source_branch_rva": 72182
         },
         {
@@ -13807,12 +14115,14 @@
             137,
             145
           ],
+          "screening_outcome": "cached_head",
           "screening_rejection": [
             147,
             2,
             "CMOV32rr",
             "conditional move"
           ],
+          "screening_head_ordinal": 144,
           "source_branch_rva": 72204
         },
         {
@@ -13838,6 +14148,7 @@
           "installed": false,
           "head_ordinal": 0,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             1,
             16,
@@ -13872,6 +14183,7 @@
             17,
             3
           ],
+          "screening_outcome": "size",
           "screening_rejection": null,
           "source_branch_rva": 75837
         },
@@ -13898,7 +14210,9 @@
           "installed": false,
           "head_ordinal": 4,
           "size": null,
+          "screening_outcome": "structural",
           "screening_rejection": null,
+          "screening_head_ordinal": 4,
           "source_branch_rva": 75971
         },
         {
@@ -13924,7 +14238,9 @@
           "installed": false,
           "head_ordinal": 1,
           "size": null,
+          "screening_outcome": "structural",
           "screening_rejection": null,
+          "screening_head_ordinal": 44,
           "source_branch_rva": 76596
         },
         {
@@ -13953,6 +14269,7 @@
             61,
             30
           ],
+          "screening_outcome": "size",
           "screening_rejection": null,
           "source_branch_rva": 76712
         },
@@ -13979,6 +14296,7 @@
           "installed": false,
           "head_ordinal": 20,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             62,
             4,
@@ -14010,12 +14328,14 @@
           "installed": false,
           "head_ordinal": 21,
           "size": null,
+          "screening_outcome": "cached_head",
           "screening_rejection": [
             62,
             4,
             "CALL64pcrel32",
             "call or tail call"
           ],
+          "screening_head_ordinal": 21,
           "source_branch_rva": 76986
         },
         {
@@ -14041,6 +14361,7 @@
           "installed": false,
           "head_ordinal": 22,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             23,
             2,
@@ -14072,6 +14393,7 @@
           "installed": false,
           "head_ordinal": 24,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             25,
             3,
@@ -14103,6 +14425,7 @@
           "installed": false,
           "head_ordinal": 26,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             27,
             3,
@@ -14134,6 +14457,7 @@
           "installed": false,
           "head_ordinal": 33,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             31,
             15,
@@ -14165,6 +14489,7 @@
           "installed": false,
           "head_ordinal": 34,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             33,
             2,
@@ -14196,7 +14521,9 @@
           "installed": false,
           "head_ordinal": 37,
           "size": null,
+          "screening_outcome": "cached_head",
           "screening_rejection": null,
+          "screening_head_ordinal": 37,
           "source_branch_rva": 77699
         },
         {
@@ -14222,7 +14549,9 @@
           "installed": false,
           "head_ordinal": 38,
           "size": null,
+          "screening_outcome": "cached_head",
           "screening_rejection": null,
+          "screening_head_ordinal": 38,
           "source_branch_rva": 77705
         },
         {
@@ -14248,7 +14577,9 @@
           "installed": false,
           "head_ordinal": 39,
           "size": null,
+          "screening_outcome": "cached_head",
           "screening_rejection": null,
+          "screening_head_ordinal": 39,
           "source_branch_rva": 77720
         },
         {
@@ -14274,7 +14605,9 @@
           "installed": false,
           "head_ordinal": 40,
           "size": null,
+          "screening_outcome": "cached_head",
           "screening_rejection": null,
+          "screening_head_ordinal": 40,
           "source_branch_rva": 77744
         },
         {
@@ -14300,7 +14633,9 @@
           "installed": false,
           "head_ordinal": 53,
           "size": null,
+          "screening_outcome": "structural",
           "screening_rejection": null,
+          "screening_head_ordinal": 53,
           "source_branch_rva": 77989
         },
         {
@@ -14326,7 +14661,9 @@
           "installed": false,
           "head_ordinal": 55,
           "size": null,
+          "screening_outcome": "structural",
           "screening_rejection": null,
+          "screening_head_ordinal": 55,
           "source_branch_rva": 78031
         },
         {
@@ -14352,7 +14689,9 @@
           "installed": false,
           "head_ordinal": 57,
           "size": null,
+          "screening_outcome": "structural",
           "screening_rejection": null,
+          "screening_head_ordinal": 57,
           "source_branch_rva": 78085
         },
         {
@@ -14381,6 +14720,7 @@
             23,
             6
           ],
+          "screening_outcome": "size",
           "screening_rejection": null,
           "source_branch_rva": 78132
         },
@@ -14410,6 +14750,7 @@
             16,
             4
           ],
+          "screening_outcome": "size",
           "screening_rejection": null,
           "source_branch_rva": 78218
         },
@@ -14467,6 +14808,7 @@
           ],
           "stack_records": 6,
           "stack_accepted": false,
+          "screening_outcome": "size",
           "screening_rejection": null,
           "source_branch_rva": 78222
         },
@@ -14497,6 +14839,7 @@
             97,
             95
           ],
+          "screening_outcome": "instruction",
           "screening_rejection": [
             96,
             5,
@@ -14532,12 +14875,14 @@
             104,
             96
           ],
+          "screening_outcome": "cached_head",
           "screening_rejection": [
             96,
             5,
             "SBB32rr",
             "implicit read"
           ],
+          "screening_head_ordinal": 95,
           "source_branch_rva": 69175
         },
         {
@@ -14567,7 +14912,9 @@
             94,
             99
           ],
+          "screening_outcome": "structural",
           "screening_rejection": null,
+          "screening_head_ordinal": 98,
           "source_branch_rva": 69241
         },
         {
@@ -14597,7 +14944,9 @@
             104,
             100
           ],
+          "screening_outcome": "cached_head",
           "screening_rejection": null,
+          "screening_head_ordinal": 99,
           "source_branch_rva": 69246
         },
         {
@@ -14627,7 +14976,9 @@
             114,
             102
           ],
+          "screening_outcome": "cached_head",
           "screening_rejection": null,
+          "screening_head_ordinal": 101,
           "source_branch_rva": 69266
         },
         {
@@ -14657,7 +15008,9 @@
             109,
             105
           ],
+          "screening_outcome": "cached_head",
           "screening_rejection": null,
+          "screening_head_ordinal": 98,
           "source_branch_rva": 69306
         },
         {
@@ -14720,6 +15073,7 @@
           "stack_records": 0,
           "stack_accepted": true,
           "lowered": true,
+          "screening_outcome": "size",
           "screening_rejection": null,
           "source_branch_rva": 69310
         },
@@ -14750,7 +15104,9 @@
             101,
             108
           ],
+          "screening_outcome": "cached_head",
           "screening_rejection": null,
+          "screening_head_ordinal": 107,
           "source_branch_rva": 69336
         },
         {
@@ -14780,6 +15136,7 @@
             120,
             118
           ],
+          "screening_outcome": "instruction",
           "screening_rejection": [
             119,
             5,
@@ -14815,12 +15172,14 @@
             127,
             119
           ],
+          "screening_outcome": "cached_head",
           "screening_rejection": [
             119,
             5,
             "SBB32rr",
             "implicit read"
           ],
+          "screening_head_ordinal": 118,
           "source_branch_rva": 69175
         },
         {
@@ -14850,7 +15209,9 @@
             117,
             122
           ],
+          "screening_outcome": "structural",
           "screening_rejection": null,
+          "screening_head_ordinal": 121,
           "source_branch_rva": 69241
         },
         {
@@ -14880,7 +15241,9 @@
             127,
             123
           ],
+          "screening_outcome": "cached_head",
           "screening_rejection": null,
+          "screening_head_ordinal": 122,
           "source_branch_rva": 69246
         },
         {
@@ -14910,7 +15273,9 @@
             137,
             125
           ],
+          "screening_outcome": "cached_head",
           "screening_rejection": null,
+          "screening_head_ordinal": 124,
           "source_branch_rva": 69266
         },
         {
@@ -14940,7 +15305,9 @@
             132,
             128
           ],
+          "screening_outcome": "cached_head",
           "screening_rejection": null,
+          "screening_head_ordinal": 121,
           "source_branch_rva": 69306
         },
         {
@@ -15003,6 +15370,7 @@
           "stack_records": 0,
           "stack_accepted": true,
           "lowered": true,
+          "screening_outcome": "size",
           "screening_rejection": null,
           "source_branch_rva": 69310
         },
@@ -15033,7 +15401,9 @@
             124,
             131
           ],
+          "screening_outcome": "cached_head",
           "screening_rejection": null,
+          "screening_head_ordinal": 130,
           "source_branch_rva": 69336
         },
         {
@@ -15066,6 +15436,7 @@
             167,
             148
           ],
+          "screening_outcome": "size",
           "screening_rejection": null,
           "source_branch_rva": 69938
         },
@@ -15127,6 +15498,7 @@
           ],
           "stack_records": 12,
           "stack_accepted": false,
+          "screening_outcome": "size",
           "screening_rejection": null,
           "source_branch_rva": 69946
         },
@@ -15157,6 +15529,7 @@
             153,
             152
           ],
+          "screening_outcome": "instruction",
           "screening_rejection": [
             162,
             5,
@@ -15192,12 +15565,14 @@
             175,
             153
           ],
+          "screening_outcome": "cached_head",
           "screening_rejection": [
             162,
             5,
             "SHL32rCL",
             "implicit read"
           ],
+          "screening_head_ordinal": 152,
           "source_branch_rva": 70005
         },
         {
@@ -15227,12 +15602,14 @@
             168,
             154
           ],
+          "screening_outcome": "cached_head",
           "screening_rejection": [
             162,
             5,
             "SHL32rCL",
             "implicit read"
           ],
+          "screening_head_ordinal": 153,
           "source_branch_rva": 70028
         },
         {
@@ -15262,12 +15639,14 @@
             140,
             155
           ],
+          "screening_outcome": "cached_head",
           "screening_rejection": [
             162,
             5,
             "SHL32rCL",
             "implicit read"
           ],
+          "screening_head_ordinal": 154,
           "source_branch_rva": 70036
         },
         {
@@ -15297,6 +15676,7 @@
             171,
             170
           ],
+          "screening_outcome": "instruction",
           "screening_rejection": [
             170,
             15,
@@ -15335,6 +15715,7 @@
             208,
             189
           ],
+          "screening_outcome": "size",
           "screening_rejection": null,
           "source_branch_rva": 69938
         },
@@ -15396,6 +15777,7 @@
           ],
           "stack_records": 12,
           "stack_accepted": false,
+          "screening_outcome": "size",
           "screening_rejection": null,
           "source_branch_rva": 69946
         },
@@ -15426,6 +15808,7 @@
             194,
             193
           ],
+          "screening_outcome": "instruction",
           "screening_rejection": [
             203,
             5,
@@ -15461,12 +15844,14 @@
             216,
             194
           ],
+          "screening_outcome": "cached_head",
           "screening_rejection": [
             203,
             5,
             "SHL32rCL",
             "implicit read"
           ],
+          "screening_head_ordinal": 193,
           "source_branch_rva": 70005
         },
         {
@@ -15496,12 +15881,14 @@
             209,
             195
           ],
+          "screening_outcome": "cached_head",
           "screening_rejection": [
             203,
             5,
             "SHL32rCL",
             "implicit read"
           ],
+          "screening_head_ordinal": 194,
           "source_branch_rva": 70028
         },
         {
@@ -15531,12 +15918,14 @@
             181,
             196
           ],
+          "screening_outcome": "cached_head",
           "screening_rejection": [
             203,
             5,
             "SHL32rCL",
             "implicit read"
           ],
+          "screening_head_ordinal": 195,
           "source_branch_rva": 70036
         },
         {
@@ -15566,6 +15955,7 @@
             212,
             211
           ],
+          "screening_outcome": "instruction",
           "screening_rejection": [
             211,
             15,
@@ -15601,6 +15991,7 @@
             242,
             223
           ],
+          "screening_outcome": "instruction",
           "screening_rejection": [
             242,
             16,
@@ -15636,6 +16027,7 @@
             222,
             226
           ],
+          "screening_outcome": "instruction",
           "screening_rejection": [
             226,
             8,
@@ -15671,6 +16063,7 @@
             228,
             227
           ],
+          "screening_outcome": "instruction",
           "screening_rejection": [
             227,
             15,
@@ -15706,6 +16099,7 @@
             231,
             229
           ],
+          "screening_outcome": "instruction",
           "screening_rejection": [
             229,
             0,
@@ -15741,6 +16135,7 @@
             244,
             230
           ],
+          "screening_outcome": "instruction",
           "screening_rejection": [
             230,
             15,
@@ -15776,6 +16171,7 @@
             243,
             232
           ],
+          "screening_outcome": "instruction",
           "screening_rejection": [
             232,
             1,
@@ -15811,6 +16207,7 @@
             235,
             234
           ],
+          "screening_outcome": "instruction",
           "screening_rejection": [
             234,
             16,
@@ -15846,6 +16243,7 @@
             242,
             237
           ],
+          "screening_outcome": "cached_block",
           "screening_rejection": [
             242,
             16,
@@ -15881,12 +16279,14 @@
             225,
             239
           ],
+          "screening_outcome": "cached_head",
           "screening_rejection": [
             226,
             8,
             "SHL32rCL",
             "implicit read"
           ],
+          "screening_head_ordinal": 225,
           "source_branch_rva": 71719
         },
         {
@@ -15916,6 +16316,7 @@
             241,
             240
           ],
+          "screening_outcome": "instruction",
           "screening_rejection": [
             240,
             15,
@@ -15947,6 +16348,7 @@
           "installed": false,
           "head_ordinal": 4,
           "size": null,
+          "screening_outcome": "instruction",
           "screening_rejection": [
             9,
             2,
@@ -15978,12 +16380,14 @@
           "installed": false,
           "head_ordinal": 8,
           "size": null,
+          "screening_outcome": "cached_head",
           "screening_rejection": [
             9,
             2,
             "CALL64pcrel32",
             "call or tail call"
           ],
+          "screening_head_ordinal": 8,
           "source_branch_rva": 78914
         },
         {
@@ -16012,6 +16416,7 @@
             11,
             6
           ],
+          "screening_outcome": "size",
           "screening_rejection": null,
           "source_branch_rva": 78974
         }
@@ -16022,6 +16427,25 @@
       "compared_functions": 36,
       "conditional_blocks": 1334,
       "installed": 18,
+      "screening_outcomes": {
+        "cached_block": 4,
+        "cached_head": 83,
+        "instruction": 128,
+        "size": 42,
+        "structural": 35
+      },
+      "screening_instructions_checked": 3062,
+      "screening_events": {
+        "block": 736,
+        "cached_block": 525,
+        "cached_head": 106,
+        "entry": 603,
+        "entry_return": 603,
+        "join": 519,
+        "path_declined": 312,
+        "seen": 6
+      },
+      "screening_trace_sha256": "98698b8cdecf60c09c4f02fc934e09a20fc17e62b661ea1b826ce6b4b383632d",
       "portable_admissions_compared": 292
     },
     "surviving_rewrites": [
@@ -17050,8 +17474,9 @@
     "The source PE executes the same twelve workload cases used to produce the measured profiles.",
     "The BTF0 repeats observed taken and interval counts 4096 times. Imposed misses are capped by each conditional branch\u2019s scaled taken count.",
     "The linked image executes the measured workload and the additional public export cases at both placements. The observed conversion code is tracked through dispatch and into the writer.",
+    "The original compiler reports the route to the screening decision and traces cached decisions to their originating instruction when available.",
     "The portable compiler builds from the source PE and BTF0 before the original compiler is initialized. Original pass shapes, layout fields, symbolic instructions, ordered fixups and the entire linked and unlinked buffers are compared.",
-    "For every admitted branch, the PE-derived graph predicts the function, block ordinal and region size observed in the original compiler."
+    "For every admitted branch, the PE-derived graph predicts the function, block ordinal and region size observed in the original compiler. The audit compares the original ordered region walk, instruction verdicts, structural denials and cached screening decisions."
   ],
   "llvm_version": "19.1.7"
 }

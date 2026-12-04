@@ -1,6 +1,7 @@
 """Verify the original and reconstructed zlib images with controlled misses on all measured branches."""
 
 import argparse
+from collections import Counter
 import gc
 import hashlib
 import json
@@ -16,12 +17,12 @@ from unicorn import UC_HOOK_CODE, UC_PROT_READ, UC_PROT_WRITE, UcError, x86_cons
 
 from ibot.reference import mispredict as mp
 from ibot.reference.branch_profile_writer import write_file_hash_profile
-from ibot.reference.decoded_mispredict import region_decisions
+from ibot.reference.decoded_mispredict import screen_function_regions
 from ibot.reference.decoded_nested_mispredict import terminal_jcc_index
 from ibot.reference.guarded_block_layout import JCC
 from . import audit_intel_zlib_compilation as z
 from . import audit_package_mono_image_writer as writer
-from .audit_intel_zlib_instruction_regions import pass_range
+from .audit_intel_zlib_instruction_regions import ScreeningFailure, observe_native_screening, pass_range
 from .audit_intel_zlib_pe_pipeline import compare_run
 from .audit_package_mono_early_cfg import EarlyBlocks, decoded
 from .audit_package_mono_optimization_passes import DISPATCH_RETURN, DISPATCH_START
@@ -92,8 +93,8 @@ def measured_profile(module, raw, *, zero_miss=False):
     return measured, profile, wire
 
 
-def candidate_sizes(functions, tables):
-    """Identify source-only candidates by function RVA and owned block ordinal."""
+def candidate_screening(functions, tables):
+    """Predict screening from the PE-derived graph by function RVA and owned block ordinal."""
     _, _, _, _, _, flags, _ = tables
     result = {}
     for owner, function in functions.items():
@@ -108,13 +109,30 @@ def candidate_sizes(functions, tables):
             a, b = block.successors
             if mp.branch_is_eligible(2, True, block.count, a.samples, b.samples, a.misses):
                 heads[block.label] = block.code[terminal].location or None
-        if heads:
-            for label, rejected, size in region_decisions(function, heads, tables):
-                if rejected is not None:
-                    at, index, opcode, reason = rejected
-                    rejected = (ordinals[at], index, opcode, reason)
-                result[owner, ordinals[label]] = (size, rejected, heads[label])
+        if not heads:
+            continue
+
+        def instruction_ordinal(check):
+            label, index, opcode, reason = check
+            return ordinals[label], index, opcode, reason
+
+        for decision in screen_function_regions(function, heads, tables):
+            failure = decision.failure
+            if failure is not None:
+                rejected = instruction_ordinal(failure.instruction) if failure.instruction is not None else None
+                head = ordinals[failure.head_label] if failure.head_label is not None else None
+                failure = ScreeningFailure(failure.kind, rejected, head)
+            checks = tuple(map(instruction_ordinal, decision.checks))
+            events = tuple((kind, ordinals[label], ordinals[target] if kind == 'join' and target is not None
+                            else target, depth) for kind, label, target, depth in decision.events)
+            result[owner, ordinals[decision.head]] = (decision.size, failure, heads[decision.head], checks, events)
     return result
+
+
+def candidate_sizes(functions, tables):
+    """Return the size, originating unsuitable instruction and source address of each candidate."""
+    return {key: (size, failure.instruction if failure else None, source)
+            for key, (size, failure, source, _, _) in candidate_screening(functions, tables).items()}
 
 
 def observe_conversion(machine, image, tool, *, expected=None):
@@ -122,6 +140,7 @@ def observe_conversion(machine, image, tool, *, expected=None):
     _, end = pass_range()
     capture = original = lowered = None
     heads = []
+    screening = observe_native_screening(machine, image)
 
     def remember(functions):
         nonlocal capture, original
@@ -146,14 +165,34 @@ def observe_conversion(machine, image, tool, *, expected=None):
         nonlocal lowered
         if site == end:
             lowered = snapshot()
+            native = {(row['function_rva'], row['head_ordinal']): row for row in report['regions']}
+            assert list(native) == list(screening)
+            outcomes = Counter()
+            for key, row in native.items():
+                observed = screening[key]
+                assert (row['head_rva'], row['size']) == (observed['head_rva'], observed['size']), key
+                failure = observed['failure']
+                outcome = failure.kind if failure else 'size'
+                outcomes[outcome] += 1
+                row.update(screening_outcome=outcome, screening_rejection=failure.instruction if failure else None)
+                if failure is not None and failure.head_ordinal is not None:
+                    row['screening_head_ordinal'] = failure.head_ordinal
+            report['screening_outcomes'] = dict(sorted(outcomes.items()))
+            report['screening_instructions_checked'] = sum(len(row['checked']) for row in screening.values())
+            events = Counter(event[0] for row in screening.values() for event in row['events'])
+            report['screening_events'] = dict(sorted(events.items()))
+            transcript = [(key, row['events'], row['checked']) for key, row in screening.items()]
+            report['screening_trace_sha256'] = z.sha(json.dumps(transcript, separators=(',', ':')).encode())
             if expected is not None:
-                native = {(row['function_rva'], row['head_ordinal']): row for row in report['regions']}
                 assert native.keys() == expected.keys(), (
                     native.keys() - expected.keys(), expected.keys() - native.keys())
                 for key, row in native.items():
-                    size, rejected, source = expected[key]
-                    assert row['size'] == size, (key, row['size'], size)
-                    row.update(screening_rejection=rejected, source_branch_rva=source)
+                    size, failure, source, checks, events = expected[key]
+                    observed = screening[key]
+                    assert (observed['size'], observed['failure']) == (size, failure), (key, row, expected[key])
+                    assert tuple(observed['checked']) == checks, (key, observed['checked'], checks)
+                    assert tuple(observed['events']) == events, (key, observed['events'], events)
+                    row['source_branch_rva'] = source
                 report['portable_admissions_compared'] = len(expected)
             return
 
@@ -298,7 +337,7 @@ def compare_images(inputs, wire, loaded, expected_cases, tool):
 
     def capture_conversion_input(functions):
         nonlocal expected
-        expected = candidate_sizes(functions, branch_conversion_tables(tool))
+        expected = candidate_screening(functions, branch_conversion_tables(tool))
 
     def inspect(machine, built, ranges):
         machine.reuse_heap_blocks = True
@@ -361,6 +400,8 @@ def audit(dll, library, *, native_only=False, zero_miss=False):
            'Imposed misses are capped by each conditional branch’s scaled taken count.'),
         'The linked image executes the measured workload and the additional public export cases at both placements. '
         'The observed conversion code is tracked through dispatch and into the writer.',
+        'The original compiler reports the route to the screening decision and traces cached decisions to their '
+        'originating instruction when available.',
     ]
     receipt = dict(dll_sha256=z.REFERENCE_SHA256, module=z.MODULE, module_sha256=z.MODULE_SHA256,
                    load_addresses=z.BASES, measured_workload=measured, profile=profile,
@@ -373,7 +414,8 @@ def audit(dll, library, *, native_only=False, zero_miss=False):
                      'is initialized. Original pass shapes, layout fields, symbolic instructions, ordered fixups '
                      'and the entire linked and unlinked buffers are compared.')
         scope.append('For every admitted branch, the PE-derived graph predicts the function, block ordinal '
-                     'and region size observed in the original compiler.')
+                     'and region size observed in the original compiler. The audit compares the original ordered '
+                     'region walk, instruction verdicts, structural denials and cached screening decisions.')
     return receipt
 
 

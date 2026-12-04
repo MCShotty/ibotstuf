@@ -1,6 +1,7 @@
 """Reconstruct size, register restoration and lowering decisions for profiled x86 branches."""
 
 from functools import cache
+from typing import NamedTuple
 
 from . import mispredict as mp
 from .control_flow import EdgeKind
@@ -27,6 +28,27 @@ COMPARE_AND_TEST = frozenset("""
     TEST8i8 TEST8mi TEST8mr TEST8ri TEST8rr TEST16i16 TEST16mi TEST16mr TEST16ri TEST16rr
     TEST32i32 TEST32mi TEST32mr TEST32ri TEST32rr TEST64i32 TEST64mi32 TEST64mr TEST64ri32 TEST64rr
 """.split())
+
+
+class ScreeningFailure(NamedTuple):
+    kind: str
+    instruction: tuple[int, int, str, str] | None = None
+    head_label: int | None = None
+
+
+class ScreeningEvent(NamedTuple):
+    kind: str
+    label: int
+    result: int | bool | None
+    depth: int
+
+
+class ScreenedRegion(NamedTuple):
+    head: int
+    failure: ScreeningFailure | None
+    size: tuple[int, int] | None
+    checks: tuple[tuple[int, int, str, str | None], ...]
+    events: tuple[ScreeningEvent, ...]
 
 
 def instruction_rejection(row, roots, descriptor, flags, memory_index, *, tail_call):
@@ -88,25 +110,35 @@ def instruction_rejection(row, roots, descriptor, flags, memory_index, *, tail_c
     return None
 
 
-def region_decisions(function, candidates, tables, tail_sites=()):
-    """Yield the first unsuitable instruction or the measured size for each candidate."""
-    roots, _, descriptors, _, _, flags, memory_indices = tables
+def _region_data(function, flags):
     blocks = {block.label: block for block in function.blocks}
-    successors = {k: tuple(edge.target for edge in b.successors) for k, b in blocks.items()}
-    counts = {k: len(b.code) for k, b in blocks.items()}
-    joins = {k: v for k, v in block_postdominators(function.blocks).items() if v is not None}
+    successors = {label: tuple(edge.target for edge in block.successors) for label, block in blocks.items()}
+    counts = {label: len(block.code) for label, block in blocks.items()}
+    joins = {label: join for label, join in block_postdominators(function.blocks).items() if join is not None}
     conditions = {label: prime(block.code[index])[-1][1] for label, block in blocks.items()
                   if (index := terminal_jcc_index(block, flags)) is not None}
+    return blocks, successors, joins, conditions, counts
+
+
+def _instruction_checks(block, roots, descriptors, flags, memory_indices, tail_sites):
+    for index, row in enumerate(block.code):
+        name = row.opcode
+        rejection = instruction_rejection(row, roots, descriptors[name], flags[name], memory_indices.get(name),
+                                          tail_call=(block.label, index) in tail_sites or is_tail_call(row))
+        yield block.label, index, name, rejection
+        if rejection is not None:
+            break
+
+
+def region_decisions(function, candidates, tables, tail_sites=()):
+    """Yield the first unsuitable instruction or the measured size of each isolated candidate."""
+    roots, _, descriptors, _, _, flags, memory_indices = tables
+    blocks, successors, joins, conditions, counts = _region_data(function, flags)
 
     @cache
     def block_rejection(label):
-        for index, row in enumerate(blocks[label].code):
-            name = row.opcode
-            rejection = instruction_rejection(row, roots, descriptors[name], flags[name], memory_indices.get(name),
-                                              tail_call=(label, index) in tail_sites or is_tail_call(row))
-            if rejection is not None:
-                return label, index, name, rejection
-        return None
+        checks = _instruction_checks(blocks[label], roots, descriptors, flags, memory_indices, tail_sites)
+        return next((check for check in checks if check[-1] is not None), None)
 
     def unsuitable(label):
         nonlocal failure
@@ -118,6 +150,61 @@ def region_decisions(function, candidates, tables, tail_sites=()):
         region = mp.build_nested_regions(head, successors, joins, conditions, unsuitable)
         size = measured_region_size(head, joins[head], successors, counts) if region.admitted else None
         yield head, failure, size
+
+
+def screen_function_regions(function, candidates, tables, tail_sites=()):
+    """Replay screening and sizing for eligible heads in their owned-block order.
+
+    The two caches live for a function. Each candidate gets a fresh walk, and
+    both a cached block and a cached head can carry an earlier instruction failure.
+    """
+    roots, _, descriptors, _, _, flags, memory_indices = tables
+    blocks, successors, joins, conditions, counts = _region_data(function, flags)
+    block_cache, head_origins = {}, {}
+    checks, events = [], []
+    depth = 0
+
+    def note(kind, label, result):
+        nonlocal depth
+        if kind == 'entry':
+            depth += 1
+        events.append(ScreeningEvent(kind, label, result, depth))
+        if kind == 'entry_return':
+            depth -= 1
+
+    def unsuitable(label):
+        if label in block_cache:
+            rejection = block_cache[label]
+            note('cached_block', label, rejection is None)
+        else:
+            rejection = None
+            for check in _instruction_checks(blocks[label], roots, descriptors, flags, memory_indices, tail_sites):
+                checks.append(check)
+                if check[-1] is not None:
+                    rejection = check
+            block_cache[label] = rejection
+            note('block', label, rejection is None)
+        return rejection is not None
+
+    walk = mp.NestedRegionWalk(successors, joins, conditions, unsuitable, observe=note)
+    for head in candidates:
+        checks.clear()
+        events.clear()
+        admitted, _, _ = walk.walk(head)
+        failure = None
+        for kind, label, result, _ in events:
+            if result is not False:
+                continue
+            if kind == 'cached_head':
+                failure = ScreeningFailure(kind, head_origins[label], label)
+            elif kind in ('block', 'cached_block'):
+                failure = ScreeningFailure('instruction' if kind == 'block' else kind, block_cache[label])
+            elif kind == 'entry_return':
+                if failure is None:
+                    failure = ScreeningFailure('structural', head_label=label)
+                head_origins.setdefault(label, failure.instruction)
+        size = measured_region_size(head, joins[head], successors, counts) if admitted else None
+        yield ScreenedRegion(head, failure, size, tuple(checks), tuple(events))
 
 
 def measured_region_size(head, join, successors, instruction_counts):

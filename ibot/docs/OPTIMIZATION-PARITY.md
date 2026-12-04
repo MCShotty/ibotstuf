@@ -17732,6 +17732,52 @@ at each placement under x86-64 emulation.
 
 [Independent PE-to-image comparison](../tools/audit_intel_zlib_all_measured_branches.py) · [Converted regions and executed heads](../evidence/intel-1.0.10072.1125/zlib-all-measured-branches.json) · [Zero-miss control](../evidence/intel-1.0.10072.1125/zlib-all-measured-branches-zero.json) · [Live register masks](../evidence/intel-1.0.10072.1125/zlib-measured-liveness.json) · [Memory fold catalog comparison](../evidence/intel-1.0.10072.1125/mispredict-memory-folds.json)
 
+## Reconstruction 746 · Branch-screening caches and the packaged Mono instruction stream
+
+Intel reuses the results of checking a block and of checking a branch head
+until it finishes that function. The set of blocks visited on the current
+path starts empty for each outer candidate. A cached rejection can therefore
+be traced to a particular instruction, even when Intel skips that instruction
+on a later candidate.
+
+The reconstruction now uses this cache lifetime in its ordinary conversion
+pass. From the zlib PE and controlled-miss profile it predicted all 292
+candidate outcomes, all 3,410 ordered walk events, and all 3,062 instruction
+checks at each load address. The outcomes were 128 fresh instruction
+rejections, four cached block rejections, 83 cached head rejections,
+35 fresh control-flow rejections and 42 regions that reached the size check.
+Of the 83 cached head rejections, 51 originated at an instruction and 32
+originated in the control flow.
+
+This corrects the checkpoint 745 explanation for zlib branch `0x42f9`.
+Intel accepted the compare, conditional jump and unconditional jump in
+block 35. The final unconditional jump caused Intel to decline that nested
+head. The earlier report incorrectly attributed the rejection to a shift
+in block 10. The controlled-miss profile still produced 18 conversions.
+The zero-miss control reached zero candidates. The reconstruction matched
+Intel's 56,160-byte conversion image and 55,424-byte control image at
+both placements.
+
+The shipped Mono profile supplied a second, broader instruction stream.
+Immediately after inlining, 596 of its 601 functions had eligible control
+flow, with 46,996 blocks and **325,960 instructions**. The comparison
+called Intel's original screening worker directly on every instruction
+in those functions at both load addresses, including 59 instructions
+with tail-call annotations. At each address, Intel
+accepted 293,001 and rejected 32,959. Reconstructing the stream from the
+PE and profile reproduced every opcode, tail flag and rejection reason
+at the same position. The corpus contained 371 opcodes, 410 combinations
+of opcode and operand kinds, and 1,687 combinations of opcode, address
+registers, scale and displacement kind. Of its
+142,648 memory addresses, 7,415 had symbolic displacements.
+
+These worker calls measure which instructions a candidate region could
+contain. The shipped Mono profile triggered zero branch conversions during
+an ordinary pass. Its complete 1,504,272-byte linked image at each placement
+still matches the original output recorded at checkpoint 726.
+
+[Function-scoped screening](../reference/decoded_mispredict.py) · [Original zlib walk and linked images](../evidence/intel-1.0.10072.1125/zlib-all-measured-branches.json) · [Original Mono instruction comparison](../tools/audit_package_mono_instruction_suitability.py) · [Mono decisions and per-function fingerprints](../evidence/intel-1.0.10072.1125/package-mono-instruction-suitability.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -17750,14 +17796,11 @@ at each placement under x86-64 emulation.
    709 predicts the branch widths, constructs both relocation vectors and
    reproduces both linked images from one pre-writer instruction stream.
    Checkpoint 710 reproduces every basic-block order from the graph,
-   profile and instruction stream at pass entry. Reproduce inlining,
-   hot/cold splitting and the preceding passes from their earlier inputs.
+   profile and instruction stream at pass entry.
    Checkpoint 711 verifies block ordering, switch-table output and linked
-   execution on an independently profiled Windows zlib. Compare the
-   remaining pass predictions on that program. Checkpoint 712 reproduces
+   execution on an independently profiled Windows zlib. Checkpoint 712 reproduces
    zlib's function ranks, block alignments and complete linked image from
-   the decoded instructions preceding emission. Inlining and hot/cold
-   splitting remain the main sources of those instructions and fragments.
+   the decoded instructions preceding emission.
    Checkpoint 713 reproduces the two early cleanups on Mono and zlib
    from their shared input before no-op removal.
    Checkpoint 714 reproduces zlib's complete inliner output. Checkpoint
@@ -17812,8 +17855,9 @@ at each placement under x86-64 emulation.
    zlib module, including implicit-register and vector instructions.
    Checkpoint 745 follows all 292 candidates across the measured zlib
    conditionals and verifies the overlapping rewrites through linked-image
-   execution. Extend the instruction and operand checks to the additional
-   forms exercised by the packaged Mono workload.
+   execution. Checkpoint 746 reproduces the function-wide screening caches
+   and extends the instruction and operand checks to every eligible block
+   of the packaged Mono workload.
    Checkpoints 499–503 cover
    inlined waits, selected alignment and both output routes for an
    acyclic promoted caller. Checkpoints 504–505 trace a surviving
@@ -17974,8 +18018,12 @@ at each placement under x86-64 emulation.
    publication and execution of the entire caller. Checkpoint 582
    identifies the missing IR terminator in the selected machine preheader
    for preexisting internal integer comparisons, including locally defined
-   operands. Look for an alternative lowering path in an original
-   translation before attributing a published helper to this form.
+   operands. Checkpoint 539 shows the importer keeps a preexisting
+   comparison as an external value and can assign a recipe to a comparison
+   introduced after its scan. The typed recipe dispatcher at `0x53ffa0`
+   calls the integer comparison builder at `0x540315` for predicate
+   selectors above 15. Whether an ordinary translation sends a preexisting
+   source comparison through that dispatcher remains open.
    Checkpoint 630 verifies publication behind a scalar entry guard on
    two locally computed integers, including wraparound on either input.
    Checkpoint 631 runs independent PE loops through the original caller
