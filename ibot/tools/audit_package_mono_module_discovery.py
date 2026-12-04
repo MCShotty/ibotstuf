@@ -300,6 +300,11 @@ def finish_replay(p, vector, module, substitutions, outgoing):
 
 def replay(image, module, section, serialized, independent, loaded, *, filename=MODULE):
     p = ModuleDiscovery(image, module, loaded, filename=filename)
+    return replay_probe(p, module, section, serialized, independent)
+
+
+def replay_probe(p, module, section, serialized, independent):
+    loaded = p.loaded
     start = section.VirtualAddress
     end = start + section.Misc_VirtualSize
     relocations = p.apply_image_relocations(module)

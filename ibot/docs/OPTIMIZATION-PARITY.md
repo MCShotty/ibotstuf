@@ -6,16 +6,16 @@ and original fingerprints](../evidence/retained-checkpoints.json) identify
 which claims and inputs came from that work. This restart uses a separate
 series of local reconstruction milestones.
 
-[Latest checkpoint · 770 · When Intel inlines a function that ends in a callback](#reconstruction-770--when-intel-inlines-a-function-that-ends-in-a-callback)
+[Latest checkpoint · 771 · How the decoder assigns switch-table types and sizes](#reconstruction-771--how-the-decoder-assigns-switch-table-types-and-sizes)
 
 The independent compiler reproduces all 13 default passes and the
 complete linked code on the shipped Mono profile (601 selected functions,
 1,504,272 output bytes) and on the measured Windows zlib workload
 (23 selected functions, 43,788 output bytes). Intel's dispatcher has
-23 optimization-pass call sites in total. The remaining work includes carrying optional
-passes through the whole compiler on ordinary PEs, establishing the
-production writer behavior for surviving absolute switch tables, and
-verifying exception delivery on Microsoft Windows.
+23 optimization-pass call sites in total. The remaining work includes carrying
+optional passes through the whole compiler on ordinary PEs, finding whether a
+production path supplies an absolute switch table to the writer, and verifying
+exception delivery on Microsoft Windows.
 [Mono](../evidence/intel-1.0.10072.1125/package-mono-pe-dispatch.json) · [zlib](../evidence/intel-1.0.10072.1125/zlib-pe-dispatch-image.json) · [Remaining work and evidence](#rebuild-order)
 
 ## Reconstruction 1 · Control flow
@@ -18607,6 +18607,48 @@ results with matching hardware and emulator instruction paths.
 
 [Classifier and compiler comparison](../tools/audit_intel_callback_tail_operands.py) · [Callback fixture](../tools/fixtures/profiled_callback_operand.S) · [Operand decisions, linked hashes and execution counts](../evidence/intel-1.0.10072.1125/callback-tail-operands.json)
 
+## Reconstruction 771 · How the decoder assigns switch-table types and sizes
+
+The original compiler's uncached Windows PE decoder has one call that
+looks up the type field for a discovered switch table. It writes zero,
+the type for signed, four-byte entries. I followed that value from the
+first write, through its copy into a second map, to the instruction that
+reads it when constructing a compiler section. Every observed section
+read used a type explicitly written by the decoder.
+
+| Workload | Function decoder calls | Types written and copied | Tables after frequency selection | Tables after boundary checks |
+| --- | ---: | ---: | ---: | ---: |
+| Intel's shipped Mono profile | 1,386 | 181 | 116 | 115 |
+| Measured Windows zlib profile | 41 | 1 | 1 | 1 |
+
+The audit reads both sets of sections. That accounts for all 231 reads on
+Mono and two on zlib at each tested zlib address. The five arithmetic
+switches from checkpoint 769 expose the earlier operand decision. All three
+jumps through memory bypass the table classifier. Loading an absolute
+pointer and jumping through a register reaches the classifier and returns
+zero. The signed-offset switch returns three, which selects the signed-word
+reader. That classifier result and the type stored in the map are separate
+fields. An alternate source of an absolute-table type remains unverified.
+
+Intel also shortens a table when a second table in the same decoded
+function begins inside it. The worker keeps the whole four-byte entries
+before the second table. On Mono, 21 of the 181 initial tables lost a
+total of 1,687 provisional slots. Twelve of those tables survived frequency
+selection, accounting for 1,192 removed slots. One went from 1,082 slots
+to seven because the next table started 28 bytes later.
+
+The reconstruction previously applied this rule across the entire image.
+Eight Windows arithmetic programs isolate the function boundary and all
+four possible byte alignments. Intel kept four entries in each of two
+overlapping tables owned by different functions. When one function owned
+both, it kept two in the first and four in the second. The reconstruction
+now matches all eight outcomes at two load addresses. For each placement,
+144 source calls produced the same arithmetic results and instruction paths
+on x86-64 hardware and in emulation. The compiler ran offline with modeled
+Windows services.
+
+[Decoder and section audit](../tools/audit_package_table_kind_handoff.py) · [Adjacent-table fixture](../tools/fixtures/profiled_adjacent_tables.S) · [Portable table discovery](../tools/pe_image_switches.py) · [Original decisions and comparison results](../evidence/intel-1.0.10072.1125/package-table-kind-handoff.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -19022,6 +19064,9 @@ results with matching hardware and emulator instruction paths.
    control produces a translated table with eight case targets.
    Checkpoint 770 identifies when the same addressing modes are admitted
    as a memory tail call and can be inlined in an ordinary application.
+   Checkpoint 771 traces every table type in the shipped Mono run back to
+   the uncached decoder's single constant-zero write. An absolute-table
+   type would need another producer or a subsequent change to that field.
    The packaged memory routines supply 18 real absolute jumps over eight
    referenced tables. Both routines fall outside the Windows unwind index.
    The original default front end leaves their tables unregistered. The

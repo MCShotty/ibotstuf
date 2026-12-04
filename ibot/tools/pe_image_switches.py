@@ -141,22 +141,28 @@ def function_tables(module, mapped, owner, limit, heads, *, rejected=None):
     return found
 
 
+def table_clips(sites):
+    """Yield new slot counts for overlapping four-byte tables in one decoded function."""
+    addresses = sorted({address for address, _ in sites.values()})
+    for pc, (address, slots) in sites.items():
+        i = bisect_right(addresses, address)
+        if i < len(addresses) and addresses[i] < address + slots * 4:
+            yield pc, slots, (addresses[i] - address) // 4
+
+
 def image_tables(module, mapped, limits, heads, failures, *, rejected=None):
-    tables = {}
+    tables, clipped = {}, []
     for rva, limit in limits.items():
         upper, large_enough = decoder_window(rva, limit, failures)
-        if large_enough:
-            tables.update(function_tables(module, mapped, rva, upper, heads, rejected=rejected))
-    addresses = sorted({table.address for table in tables.values()})
-    clipped = []
-    for pc, table in tables.items():
-        i = bisect_right(addresses, table.address)
-        if i < len(addresses) and addresses[i] < table.address + len(table.targets) * 4:
-            size, partial = divmod(addresses[i] - table.address, 4)
-            if partial:
-                raise ValueError('Overlapping switch tables with incompatible alignment')
-            clipped.append((pc, len(table.targets), size))
-            tables[pc] = replace(table, targets=table.targets[:size], zeros=tuple(i for i in table.zeros if i < size))
+        if not large_enough:
+            continue
+        found = function_tables(module, mapped, rva, upper, heads, rejected=rejected)
+        sites = {pc: (table.address, len(table.targets)) for pc, table in found.items()}
+        for pc, original, size in table_clips(sites):
+            table = found[pc]
+            found[pc] = replace(table, targets=table.targets[:size], zeros=tuple(i for i in table.zeros if i < size))
+            clipped.append((pc, original, size))
+        tables.update(found)
     return tables, clipped
 
 
