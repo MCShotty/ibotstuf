@@ -14,6 +14,7 @@ from ibot.reference.decoded_ntstore import LOOP_ALIGNMENT, apply_decoded_ntstore
 from ibot.reference.decoded_region_rewrite import apply_region_rewrites, rewrite_decoded_region_head
 from ibot.reference.decoded_scalar_dependency import (DependencyCall, ScalarDependencyRegisters, analyze_register_loop,
                                                      select_dependency_callee)
+from ibot.reference.decoded_serialize import replace_static_fences
 from ibot.reference.decoded_split import apply_decoded_split
 from ibot.reference.false_dependencies import (false_dependency_call_form, false_dependency_callee_entry,
                                                false_dependency_resources, scalar_merge_source)
@@ -266,7 +267,7 @@ def predict_decoded(functions, headers, opcodes, ranks, symbols, tags, profile_e
                     promote=None, observe_conversion_input=None, observe_inline_order=None, ntstore=False,
                     ntstore_threshold=NTSTORE_COUNT_THRESHOLD, ntstore_predecessor_order=None,
                     vector_target=None, observe_vectorization=None, prefetch: PrefetchPolicy | None = None,
-                    inline_options: InlineOptions | None = InlineOptions()):
+                    inline_options: InlineOptions | None = InlineOptions(), static_bt=False):
     fragments = {r: {label: headers[label].fragment for label in fn.layout} for r, fn in functions.items()}
     alignment = {label: (h.alignment, h.budget) for label, h in headers.items()}
     stages = []
@@ -362,6 +363,9 @@ def predict_decoded(functions, headers, opcodes, ranks, symbols, tags, profile_e
     functions = {r: replace(f, blocks=tuple(replace(b, code=replace_first_tpause(b.code)) for b in f.blocks))
                  for r, f in functions.items()}
     record('AngelFireTPause')
+    if static_bt:
+        functions, serialized = replace_static_fences(functions)
+        record('AngelFireSerialize')
     for fn in functions.values():
         alignment.update(decoded_block_alignments(fn, size, has_cfg=fn.translatable))
     record('AlignerPass')
@@ -374,6 +378,8 @@ def predict_decoded(functions, headers, opcodes, ranks, symbols, tags, profile_e
         decisions['ntstore'] = ntstore_decisions
     if vector_decisions is not None:
         decisions['vectorization'] = vector_decisions
+    if static_bt:
+        decisions['serialized_fences'] = serialized
     return blocks, forms, ordering.emission.emitted, stages, decisions
 
 
@@ -398,7 +404,8 @@ def verify_native_prediction(machine, image, module, section, predicted, built, 
     requests = {(r, i): (block.alignment, block.padding_budget) for r, group in blocks.items() for i, block in enumerate(group)}
     native_blocks, native_forms, _ = read_program(machine, image, module, context, functions, requests)
     assert blocks == native_blocks and forms == native_forms
-    output, checksum, records = compare_native_writer(machine, functions, order, section, built, bounds=writer_bounds)
+    output, checksum, records = compare_native_writer(machine, functions, order, section, built, bounds=writer_bounds,
+                                                      static_bt=bool(settings.get('StaticBT', 0) & 0xff))
     for row in records:
         assert ranges[row[0]] == ((row[3], row[4]), (row[5], row[6]) if row[5] < row[6] else None)
     return dict(stages=stages, decisions=decisions, function_order=order, symbolic_inputs_sha256=input_digest(blocks, forms),

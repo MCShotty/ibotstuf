@@ -6,7 +6,7 @@ and original fingerprints](../evidence/retained-checkpoints.json) identify
 which claims and inputs came from that work. This restart uses a separate
 series of local reconstruction milestones.
 
-[Latest checkpoint · 776 · Reusing a zlib cache with a different workload](#reconstruction-776--reusing-a-zlib-cache-with-a-different-workload)
+[Latest checkpoint · 777 · Which fences Intel replaces after inlining](#reconstruction-777--which-fences-intel-replaces-after-inlining)
 
 The independent compiler reproduces all 13 default passes and the
 complete linked code on the shipped Mono profile (601 selected functions,
@@ -6612,7 +6612,7 @@ the pass return values and verifies their ordering and cleanup.
 | `0x177117` | De-vectorization | Off | Scheduled pass through loop and graph edits on supplied analysis inputs. [Pass](../evidence/intel-1.0.10072.1125/devector-pass.json) |
 | `0x177194` | Re-vectorization | Off | Scheduled changes and counters on supplied analysis inputs. [Pass](../evidence/intel-1.0.10072.1125/revector-pass.json) |
 | `0x17720d` | TPAUSE | On | First-wait replacement in each block, instruction encoding and its effect on the following Aligner. [Pass](../evidence/intel-1.0.10072.1125/tpause.json) · [Wait and alignment](../evidence/intel-1.0.10072.1125/wait-alignment-pipeline.json) |
-| `0x177286` | Static fence replacement | Off | Function selection by count and first-fence replacement. [Serialize](../evidence/intel-1.0.10072.1125/serialize-pass.json) |
+| `0x177286` | Static fence replacement | Off | Function selection by count after inlining, first-fence replacement, static relocation and hardware execution. [Pass](../evidence/intel-1.0.10072.1125/serialize-pass.json) · [Profiled PE](../evidence/intel-1.0.10072.1125/static-fences-pe.json) |
 | `0x17731e` | Aligner | On | Profile-driven alignment selection, placement and padding bytes. [Selection](../evidence/intel-1.0.10072.1125/block-alignment-selection.json) · [Writers](../evidence/intel-1.0.10072.1125/alignment-pipeline.json) · [Branch integration](../evidence/intel-1.0.10072.1125/aligned-branch-layout.json) · [After wait replacement](../evidence/intel-1.0.10072.1125/wait-alignment-pipeline.json) |
 
 ## Reconstruction 342 · Profile-driven block alignment
@@ -18852,6 +18852,42 @@ settings.
 
 [Compiler and workload comparison](../tools/audit_intel_zlib_cached_translation.py) · [Hardware checksum fixture](../tools/fixtures/check_zlib_checksums.c) · [Profiles, selected functions, pass results and output](../evidence/intel-1.0.10072.1125/zlib-cached-translation.json)
 
+## Reconstruction 777 · Which fences Intel replaces after inlining
+
+On a Windows arithmetic PE with eight helpers, Intel's optional
+`AngelFireSerialize` pass ranks functions by the execution counts
+available **after inlining**. Each helper originally contained two
+`MFENCE` instructions. With inlining switched off, reversing the measured
+call frequencies reversed which end of the helper list supplied most of
+the five selected functions. Intel replaced the first fence in each.
+
+| Inlining | Measured helper counts | Functions selected, in pass order | Caller inputs that executed `SERIALIZE` |
+| --- | --- | --- | ---: |
+| Off | Forward | Helpers 0, 2, 1, 3, 4 | 25 of 40 |
+| Off | Reverse | Helpers 7, 5, 6, 4, 3 | 25 of 40 |
+| On | Forward | Caller, helpers 0, 1, 2, 3 | 5 of 40 |
+| On | Reverse | Caller, helpers 0, 1, 2, 3 | 5 of 40 |
+
+Inlining copied both fences from each helper into the caller. At the start
+of the fence pass, Intel recorded zero for the caller and all eight helpers.
+The small equal-count list retained source-address order. Separate native
+controls with up to 91 candidates showed where a stable sort gives the
+wrong answer. In 12 mixed-tie cases above 32 candidates it would select a
+different sequence. The reconstructed MSVC sort matched all 28 controls.
+
+The static setting was applied when Intel constructed its settings. The
+original and independent compilers agreed at each pass boundary, on the
+unrelocated bytes, and on the final linked bytes at two load addresses.
+Static relocation also rebased all 27 recorded exception address words
+in each static image. Each of the eight static compilations produced five
+replacement sites, and every site executed on x86-64 hardware. Across
+the 16 static and default-mode comparisons, 5,760 pairs of source and
+translated calls returned the expected arithmetic values. The instruction
+paths recorded 1,560 executions of `SERIALIZE`. This workload exercised
+single-threaded arithmetic.
+
+[Independent fence selection](../reference/decoded_serialize.py) · [Profiled compiler and hardware comparison](../tools/audit_intel_static_fences_pe.py) · [Function counts, sort witnesses, relocations and executed paths](../evidence/intel-1.0.10072.1125/static-fences-pe.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -18863,6 +18899,8 @@ settings.
    comparison from the original PE and profile to the linked image on zlib and Mono.
    Checkpoint 776 also verifies zlib with full and decompression-only profiles
    used in both orders against the original compiler's saved discovery caches.
+   Checkpoint 777 integrates the optional static fence pass through inlining,
+   final layout, static exception-word relocation and hardware execution.
    Checkpoint 706 reproduces all default block-alignment choices from the
    profile and independently measured instruction sizes. Checkpoint 707
    reconstructs the complete call graph and function order from the

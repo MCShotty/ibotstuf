@@ -44,8 +44,9 @@ def bound_promotions(functions, source):
 def predict(source, tool, *, report_cold_sites=False, observe_conversion_input=None, observe_inline_order=None, ntstore=False,
             ntstore_threshold=NTSTORE_COUNT_THRESHOLD, ntstore_predecessor_order=None,
             vector_target=None, observe_vectorization=None, prefetch: PrefetchPolicy | None = None,
-            inline_options: InlineOptions | None = InlineOptions()):
+            inline_options: InlineOptions | None = InlineOptions(), static_bt=False):
     """Predict PE dispatch. A prefetch policy enables hint removal. Passing inline_options=None disables inlining."""
+    static_bt = bool(static_bt & 0xff)
 
     def promote(functions, headers, tags):
         if report_cold_sites:
@@ -57,7 +58,7 @@ def predict(source, tool, *, report_cold_sites=False, observe_conversion_input=N
         first = max(tags.values()) + 1
         assigned = PromotionTags(CALL_PROFILE, *range(first, first + 4))
         tags['NeedOriginalAddress'] = assigned.original_address
-        result = promote_module_calls(eligible, source.profiles, assigned, index_jumps=bound)
+        result = promote_module_calls(eligible, source.profiles, assigned, relative=static_bt, index_jumps=bound)
         # The site indices refer to the graph after NOP removal and CFG normalization.
         source_rows = {(r, b.label): b.code for r, fn in functions.items() for b in fn.blocks}
         for site, generated in result.generated.items():
@@ -77,4 +78,4 @@ def predict(source, tool, *, report_cold_sites=False, observe_conversion_input=N
                            observe_inline_order=observe_inline_order, ntstore=ntstore,
                            ntstore_threshold=ntstore_threshold, ntstore_predecessor_order=ntstore_predecessor_order,
                            vector_target=vector_target, observe_vectorization=observe_vectorization, prefetch=prefetch,
-                           inline_options=inline_options)
+                           inline_options=inline_options, static_bt=static_bt)

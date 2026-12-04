@@ -4,7 +4,7 @@ from collections import Counter
 from typing import NamedTuple
 
 from ibot.reference.direct_call_image import _BlockBody, _Branch, _initial_jump_layout, _jump_layout
-from ibot.reference.translation_metadata import apply_runtime_relocations
+from ibot.reference.translation_metadata import apply_runtime_relocations, rebase_static_exception_words
 from .llvm19_mc import unlinked_encodings
 from .mono_finalized_image import reconstruct, sha256
 
@@ -138,14 +138,17 @@ def relocation_rows(fields, offsets, staged, handler_slots):
     return layout, external
 
 
-def rebuild(module, discovery, blocks, order, forms, encoder, loaded, translated_rva, *, exception_handling=True):
+def rebuild(module, discovery, blocks, order, forms, encoder, loaded, translated_rva, *,
+            exception_handling=True, static_bt=False):
     built, _ = rebuild_with_ranges(module, discovery, blocks, order, forms, encoder, loaded, translated_rva,
-                                   exception_handling=exception_handling)
+                                   exception_handling=exception_handling, static_bt=static_bt)
     return built
 
 
-def rebuild_with_ranges(module, discovery, blocks, order, forms, encoder, loaded, translated_rva, *, exception_handling=True):
+def rebuild_with_ranges(module, discovery, blocks, order, forms, encoder, loaded, translated_rva, *,
+                        exception_handling=True, static_bt=False):
     """Return the linked image and the hot and cold ranges used to emit its unwind data."""
+    static_bt = bool(static_bt & 0xff)
     variants, encoded = llvm_variants(forms, encoder)
     flat = [(rva, i) for fragment in (0, 1) for rva in order
             for i, block in enumerate(blocks[rva]) if block.fragment == fragment]
@@ -157,7 +160,11 @@ def rebuild_with_ranges(module, discovery, blocks, order, forms, encoder, loaded
     assert list(offsets.items()) == list(zip(flat, starts, strict=True))
     layout, external = relocation_rows(fields, offsets, staged, stats['handler_slots'])
     linked = bytearray(body.payload)
-    assert apply_runtime_relocations(linked, layout, external, loaded, loaded+translated_rva)
+    if static_bt and exception_handling:
+        regions = [(row[i], row[i+1]) for row in body.metadata_ranges for i in (0, 2)]
+        rebase_static_exception_words(linked, body.word_offsets, regions, translated_rva)
+    original = 0 if static_bt else loaded
+    assert apply_runtime_relocations(linked, layout, external, original, original + translated_rva, static=static_bt)
     transition_counts = Counter(decisions.values())
     result = dict(functions=len(order), blocks=len(offsets), instructions=stats['code']['instructions'],
                   llvm_forms_with_width_alternatives=len(encoded), branches=len(decisions),
