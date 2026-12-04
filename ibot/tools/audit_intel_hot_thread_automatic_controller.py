@@ -64,11 +64,11 @@ RANGES = {
 class AutomaticControllerProbe(TopologyProbe, ControllerProbe):
     """Reuse the topology responses and worker API recorders in one initialized VM."""
 
-    def __init__(self, image, source, raw, process_mask):
+    def __init__(self, image, source, raw, process_mask, cpu_rows=CPU_ROWS):
         super().__init__(image, source, raw)
-        self.process_mask = process_mask
+        self.process_mask, self.cpu_rows = process_mask, cpu_rows
         self.queries = []
-        self.responses = {CPU_SETS: (b''.join(map(cpu_set_record, CPU_ROWS)), True), LOGICAL: (b'', True)}
+        self.responses = {CPU_SETS: (b''.join(map(cpu_set_record, cpu_rows)), True), LOGICAL: (b'', True)}
         self.seeds, self.draws, self.choices = [], [], []
         self.watch((CHOOSE, ENTROPY, DRAW), self.observe_placement)
 
@@ -123,10 +123,10 @@ class AutomaticControllerProbe(TopologyProbe, ControllerProbe):
         assert self.get(self.base + AUTOMATIC, 'B') == (pins.automatic,)
         assert self.queries == [(CPU_SETS, 'size'), (CPU_SETS, 'data')]
         begin, end, limit = self.get(self.base + VECTOR, '3Q')
-        assert begin <= end <= limit and end - begin == 12 * len(CPU_ROWS)
+        assert begin <= end <= limit and end - begin == 12 * len(self.cpu_rows)
         topology = ProcessorTopology(tuple(CpuSet(*self.get(row, 'IIBxH')) for row in range(begin, end, 12)),
                                      *self.get(self.base + HIGH, '2Q'))
-        assert topology == processor_topology(CPU_ROWS, ())
+        assert topology == processor_topology(self.cpu_rows, ())
 
         self.put(self.base + WORKER_RUNNING, 'B', 1)
         self.run(WORKER, READ_CPU_TIMES)
@@ -175,8 +175,8 @@ class AutomaticControllerProbe(TopologyProbe, ControllerProbe):
                     opened=self.opened, affinity_requests=self.requests, restored=update.restored)
 
 
-def compare_cycles(image, raw, process_mask):
-    probe = AutomaticControllerProbe(image, pefile.PE(data=raw, fast_load=True), raw, process_mask)
+def compare_cycles(image, raw, process_mask, cpu_rows=CPU_ROWS):
+    probe = AutomaticControllerProbe(image, pefile.PE(data=raw, fast_load=True), raw, process_mask, cpu_rows)
     policy = probe.configure(image)
 
     expected_words = []
@@ -201,9 +201,13 @@ def compare_cycles(image, raw, process_mask):
 
     assert [cycle['selected'] for cycle in cycles] == [(41, 51, 61, 73), (51, 73), (17, 73), (17, 73),
                                                         (), (), (17, 41, 51), (), ()]
-    assert probe.seeds == [SEED] and probe.choices == [4, 2, 3]
-    assert cycles[0]['aggregate_mask'] != cycles[1]['aggregate_mask'] == cycles[2]['aggregate_mask']
-    assert [cycle['draws'] for cycle in cycles] == [13, 13, 0, 0, 0, 0, 13, 0, 0]
+    assert probe.choices == [4, 2, 3]
+    if policy['nonzero_class_mask']:
+        assert probe.seeds == [SEED]
+        assert cycles[0]['aggregate_mask'] != cycles[1]['aggregate_mask'] == cycles[2]['aggregate_mask']
+        assert [cycle['draws'] for cycle in cycles] == [13, 13, 0, 0, 0, 0, 13, 0, 0]
+    else:
+        assert not probe.seeds and not probe.draws and not any(c['aggregate_mask'] for c in cycles)
     return dict(startup=policy, seed_requests=probe.seeds, first_words=probe.draws[:4],
                 words_sha256=sha256(struct.pack(f'<{len(probe.draws)}I', *probe.draws)).hexdigest(), cycles=cycles)
 
@@ -220,14 +224,20 @@ def audit(dll, library):
     assert rip_target(code[0x1153CB], 0) == LEGACY_API
     full = compare_cycles(image, raw, SYSTEM_MASK)
     limited = compare_cycles(image, raw, 0x3e)
-    assert full['words_sha256'] == limited['words_sha256']
+    zero = compare_cycles(image, raw, 0)
+    homogeneous = compare_cycles(image, raw, SYSTEM_MASK, tuple(row._replace(efficiency_class=0) for row in CPU_ROWS))
+    assert full['words_sha256'] == limited['words_sha256'] == zero['words_sha256']
     assert [c['aggregate_mask'] for c in full['cycles']] == [c['aggregate_mask'] for c in limited['cycles']]
+    assert [c['opened'] for c in zero['cycles']] == [c['opened'] for c in full['cycles']]
+    assert not any(c['affinity_requests'] for c in zero['cycles'])
+    assert all(c['affinity_requests'] == [(tid, SYSTEM_MASK) for tid in c['restored']] for c in homogeneous['cycles'])
     return dict(sha256=REFERENCE_SHA256, source_module_sha256=MODULE_SHA256, ranges=ranges,
                 fixture=dict(cpu_sets=CPU_ROWS, entropy_seed=SEED, topology='One synthetic processor group',
                              services='Windows snapshot, clock, affinity and topology responses emulated in Unicorn'),
                 matches_portable=['processor topology', 'thread scores', 'hot-set membership', 'MT19937 words',
                                   'aggregate mask', 'active and restored affinity requests'],
-                full_process_mask=full, restricted_process_mask=limited)
+                full_process_mask=full, restricted_process_mask=limited, zero_process_mask=zero,
+                all_efficiency_classes_zero=homogeneous)
 
 
 if __name__ == '__main__':

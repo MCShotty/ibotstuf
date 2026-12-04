@@ -6,7 +6,7 @@ and original fingerprints](../evidence/retained-checkpoints.json) identify
 which claims and inputs came from that work. This restart uses a separate
 series of local reconstruction milestones.
 
-[Latest checkpoint · 760 · Address exclusions through inlining and execution](#reconstruction-760--address-exclusions-through-inlining-and-execution)
+[Latest checkpoint · 761 · Per-thread processor choices in shipped presets](#reconstruction-761--per-thread-processor-choices-in-shipped-presets)
 
 ## Reconstruction 1 · Control flow
 
@@ -18275,6 +18275,38 @@ The game presets supplied their original settings for the index test.
 The execution test used the numerical DLL and its own address list.
 [Address normalization](../reference/debug_function_addresses.py) · [PE compiler intake](../tools/pe_profile_intake.py) · [Original compiler and execution audit](../tools/audit_intel_debug_function_addresses.py) · [Settings, code hashes and calls](../evidence/intel-1.0.10072.1125/debug-function-addresses.json)
 
+## Reconstruction 761 · Per-thread processor choices in shipped presets
+
+The shipped Final Fantasy XIV and Homeworld 3 presets enable automatic
+per-thread processor choices. With the affinity option untouched,
+the original worker assigned distinct masks to four hot threads on
+the simulated 32-processor topology. With seed 5489 those assignments
+were thread 41 to `0x40`, 51 to `0x8000`, 61 to `0x4000` and
+73 to `0x80`. A thread that still qualified kept its assignment.
+Final Fantasy XIV restored departing threads to the full process
+mask. Homeworld 3 applied the complement of the reserved mask to
+every ranked, unselected thread. Both restored all seven ranked
+threads when the selection became empty.
+
+With only two nonzero-class processors available for four threads,
+Intel made up to 64 one-seat choices for a new thread before scanning
+eligible processor bits. Exhaustion could leave multiple threads with
+the same processor. When one left, Intel cleared its bit from the
+aggregate mask even if another thread retained the binding. The
+independent model reproduced the assignment attempts, fallback, retained
+bindings and Windows affinity requests across 15 original worker cycles.
+[Per-thread placement model](../reference/hot_thread_identity_placement.py) · [Original preset replay](../tools/audit_intel_hot_thread_identity_placement.py) · [Bindings and individual requests](../evidence/intel-1.0.10072.1125/hot-thread-identity-placement.json)
+
+Two further nine-cycle controls checked the ordinary default policy.
+When Windows reported a zero process mask, Intel still opened selected
+and departing threads but issued zero affinity requests across all nine
+cycles. That control corrected the reconstruction's handling of an empty
+restoration mask. With a full process mask and every processor reporting
+efficiency class zero, Intel made no random draws and issued no affinity
+requests for active hot threads. Its restoration requests still used the
+full process mask. These observations use emulated Windows service responses.
+[Default worker controls](../tools/audit_intel_hot_thread_automatic_controller.py) · [All 36 default sampling cycles](../evidence/intel-1.0.10072.1125/hot-thread-automatic-controller.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -18375,6 +18407,8 @@ The execution test used the numerical DLL and its own address list.
    selection, empty rankings, recovery and restricted process affinity.
    Checkpoint 760 carries exact address exclusions through call binding,
    inlining, linked output and execution.
+   Checkpoint 761 verifies automatic per-thread identity and exclusivity under
+   two shipped presets, including exhausted processor choices and empty masks.
    Checkpoints 499–503 cover
    inlined waits, selected alignment and both output routes for an
    acyclic promoted caller. Checkpoints 504–505 trace a surviving

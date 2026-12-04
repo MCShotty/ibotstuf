@@ -87,11 +87,13 @@ def automatic_thread_placement(previous: tuple[int, ...], previous_mask: int, se
     """Apply one sampling cycle with the default, nonexclusive automatic placement policy."""
     if not selected:
         restored = tuple(ranked)
-        return AutomaticPlacement(0, None, restored, restored, tuple((tid, process_mask) for tid in restored))
+        requests = tuple((tid, process_mask) for tid in restored) if process_mask else ()
+        return AutomaticPlacement(0, None, restored, restored, requests)
     chooser_seats = len(selected) if len(selected) != len(previous) else None
     mask = previous_mask if chooser_seats is None else automatic_processor_mask(performance_mask, chooser_seats, words)
     active = legacy_affinity_request(0, process_mask, mask, performance_mask, active=True, exclusive=False, thread_id=0)
     restored = tuple(tid for tid in previous if tid not in selected)
     requests = tuple((tid, active) for tid in selected if active is not None)
-    requests += tuple((tid, process_mask) for tid in restored)
+    if process_mask:
+        requests += tuple((tid, process_mask) for tid in restored)
     return AutomaticPlacement(mask, chooser_seats, restored, selected + restored, requests)

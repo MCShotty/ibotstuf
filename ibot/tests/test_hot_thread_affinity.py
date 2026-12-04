@@ -47,3 +47,11 @@ class HotThreadAffinityTests(unittest.TestCase):
         self.assertIsNone(placement.chooser_seats)
         self.assertEqual(placement.opened, (17, 73, 51))
         self.assertEqual(placement.requests, ((51, 0x3E),))
+
+    def test_zero_process_mask_skips_affinity_calls_for_retired_and_ranked_threads(self):
+        release = automatic_thread_placement((51, 73), 0x8100, (17, 73), (73, 17, 51), 0, 0xFFFF, iter(()))
+        empty = automatic_thread_placement((17, 73), 0x8100, (), (73, 17, 51), 0, 0xFFFF, iter(()))
+        self.assertEqual(release.opened, (17, 73, 51))
+        self.assertEqual(empty.opened, (73, 17, 51))
+        self.assertEqual(release.requests, empty.requests)
+        self.assertEqual(empty.requests, ())
