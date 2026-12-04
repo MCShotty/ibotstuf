@@ -6,12 +6,15 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import struct
 from tempfile import TemporaryDirectory
 
 import pefile
 from unicorn import x86_const as x
 
+from ibot.reference.branch_profile_writer import write_file_hash_profile
 from ibot.reference.discovery_cache import read_discovery_pairs, read_discovery_ranges
+from ibot.reference.profile_records import BRANCH, RANGE, profile_vectors
 from . import audit_intel_adjacent_table_lifting as adjacent
 from . import audit_intel_discovery_cache as cache
 from . import audit_intel_profiled_table_addressing as f
@@ -19,6 +22,8 @@ from .audit_intel_leaf_decode_windows import FRAME
 from .audit_intel_pass_dispatch import DISPATCH_START, observe_instruction_ranges
 from .audit_intel_pass_gates import OPTIONS_GLOBAL
 from .decoded_dispatch_inputs import source_blocks
+from .decoded_dispatch_pipeline import compare_pass_stages
+from .pe_profile_intake import build_from_cached_ranges
 from .audit_package_mono_compiler_intake import instruction_shape
 from .audit_package_mono_optimization_passes import run_passes
 
@@ -70,7 +75,7 @@ def profile_state(p, vendor):
     return blocks
 
 
-def finish(p, vendor, module, raw, exports, folder, inputs, expected, *, warm, addressing, portable=None):
+def finish(p, vendor, module, raw, exports, folder, inputs, expected, *, warm, addressing, portable=None, stages=None):
     context, = p.get(FRAME + 0x820, 'Q')
     functions = writer.binary_functions(p, context)
     states = profile_state(p, vendor)
@@ -78,6 +83,9 @@ def finish(p, vendor, module, raw, exports, folder, inputs, expected, *, warm, a
     passes_return, writer_return = (WARM_PASSES_RETURN, WARM_WRITER_RETURN) if warm else (writer.DISPATCH_RETURN, writer.WRITER_RETURN)
     passes = run_passes(p, vendor, context, first, execute=lambda: p.run(DISPATCH_START, passes_return))
     assert all(not step['returned_error'] for step in passes['passes'])
+    if stages is not None:
+        expected_stages, order = stages
+        compare_pass_stages(expected_stages, order, passes)
     _, ranks = writer.layout_fields(p, functions)
     p.run(passes_return, writer_return)
     meta = p.output_metadata
@@ -193,7 +201,49 @@ def check_matching_profile(changes):
                 assert right[1] == 'fallthrough' and (left[3], right[3]) == (U64, 0)
 
 
-def audit(dll, cc):
+def check_interval_misses(vendor, inputs, wire, payload, encoder, owner, base):
+    module, raw, section, decoded, filename = inputs
+    records = read_discovery_ranges(payload)
+    first = build_from_cached_ranges(module, section, decoded, wire, encoder, base, records).functions[owner].blocks[0]
+    site = first.code[-1].location
+    taken, fall = first.successors
+    assert taken.kind == 'taken' and fall.kind == 'fallthrough'
+    root, = struct.unpack_from('<I', wire)
+    branch_bytes, range_bytes = profile_vectors(wire, root)
+    branches = [row[2:] for row in BRANCH.iter_unpack(branch_bytes)]
+    intervals = [row[2:] for row in RANGE.iter_unpack(range_bytes)]
+    assert [(dst, n) for src, dst, n, _ in branches if src == site] == [(taken.target, taken.samples)]
+    controls = []
+    for name, has_ranges, taken_miss, fall_miss in (
+            ('absent', True, 7, None), ('known', True, 7, 3),
+            ('unknown', True, U64, U64), ('unknown_without_intervals', False, U64, U64)):
+        changed = [(src, dst, n, taken_miss if src == site else misses) for src, dst, n, misses in branches]
+        if fall_miss is not None:
+            changed.append((site, fall.target, 11, fall_miss))
+        profile = write_file_hash_profile(filename, hashlib.sha512(raw).digest(), changed, intervals if has_ranges else ())
+        results = {}
+        for warm in (False, True):
+            if warm:
+                p = prepare_warm(vendor, inputs, profile, base, payload)
+                source = build_from_cached_ranges(module, section, decoded, profile, encoder, base, records)
+            else:
+                p = prepare_cold(vendor, inputs, profile, base)
+                source = f.build(module, section, decoded, profile, encoder, base)
+            f.compare_entry(source, f.InlineGraph(p, vendor), module, base)
+            _, _, edges = profile_state(p, vendor)[owner]
+            expected_misses = U64 if fall_miss is None else fall_miss
+            if warm and has_ranges and expected_misses == U64:
+                expected_misses = 0
+            count = (fall.samples if has_ranges else 0) + (11 if fall_miss is not None else 0)
+            assert edges == [[taken.target, 'taken', taken.samples, taken_miss], [fall.target, 'fallthrough', count, expected_misses]]
+            results['warm' if warm else 'cold'] = edges
+            del p
+            gc.collect()
+        controls.append(dict(case=name, source_rva=site, test_profile_sha256=f.compiler.sha(profile), **results))
+    return controls
+
+
+def audit(dll, cc, *, reconstruct_cache=False):
     assert f.compiler.sha(dll.read_bytes()) == f.compiler.REFERENCE_SHA256
     vendor = pefile.PE(str(dll), fast_load=True)
     vendor.parse_data_directories(directories=[1])
@@ -202,7 +252,7 @@ def audit(dll, cc):
         'rebase_cached_pairs': (0x18b900, 0x18b92b), 'warm_lift': (0x18d3a7, 0x18d3b5),
         'warm_profile_and_dispatch': (0x18daf8, WARM_PASSES_RETURN), 'warm_writer': (0x18db4e, WARM_WRITER_RETURN),
         'cold_profile_and_dispatch': (0x18abcf, writer.DISPATCH_RETURN)})
-    cases = {}
+    cases, reconstructions, miss_controls = {}, [], []
     with TemporaryDirectory() as directory:
         folder = Path(directory)
         encoder = f.build_encoder(folder)
@@ -236,8 +286,24 @@ def audit(dll, cc):
                     assert payload == histories[base, learned]
                     for name, wire in wires.items():
                         p = prepare_warm(vendor, inputs, wire, base, payload)
+                        portable, stages = None, None
+                        if reconstruct_cache:
+                            source = build_from_cached_ranges(module, section, decoded, wire, encoder, base,
+                                                              read_discovery_ranges(payload))
+                            f.compare_entry(source, f.InlineGraph(p, vendor), module, base)
+                            blocks, forms, order, expected_stages, _ = f.predict(source, encoder)
+                            built, _ = f.rebuild_with_ranges(module, source.discovery, blocks, order, forms, encoder,
+                                                             base, p.output - base, exception_handling=False)
+                            portable, stages = tuple(built[4:]), (expected_stages, order)
                         warm_run, linked = finish(p, vendor, module, raw, exports, folder, checks, expected,
-                                                  warm=True, addressing=addressing)
+                                                  warm=True, addressing=addressing, portable=portable, stages=stages)
+                        if reconstruct_cache:
+                            reconstructions.append(dict(program=label, pe_sha256=f.compiler.sha(raw), base=base,
+                                learned=learned, current=name, cache_sha256=f.compiler.sha(payload),
+                                profile_sha256=f.compiler.sha(wire), input=source.evidence, stages=len(expected_stages)-1,
+                                function_order=order, layout_fixups=warm_run['layout_fixups'],
+                                source_fixups=warm_run['source_fixups'], linked_bytes=len(linked),
+                                linked_sha256=warm_run['linked_sha256'], calls=len(checks), paths_sha256=warm_run['paths_sha256']))
                         baseline = cold_runs[base, name]
                         assert warm_run['returns_sha256'] == baseline['returns_sha256']
                         assert warm_run['pass_names'] == baseline['pass_names'] and len(warm_run['pass_names']) == 13
@@ -257,12 +323,20 @@ def audit(dll, cc):
                         gc.collect()
                 if addressing == 0:
                     prepare_warm(vendor, inputs, wires['measured'], base, histories[other, 'measured'], changed_identity=True)
+                    if reconstruct_cache and base == f.BASES[0]:
+                        miss_controls = check_interval_misses(vendor, inputs, wires['measured'], histories[other, 'measured'],
+                                                             encoder, exports['choose'], base)
             cases[label] = dict(pe_sha256=f.compiler.sha(raw), profiles={k: f.compiler.sha(v) for k, v in wires.items()},
                 histories={name: dict(payload_sha256=f.compiler.sha(histories[f.BASES[0], name]),
                     rows=read_discovery_ranges(histories[f.BASES[0], name]), pairs=read_discovery_pairs(histories[f.BASES[0], name]))
                     for name in wires},
                 cold=[dict(base=b, current=name, **{k: v for k, v in run.items() if k != 'profile'})
                       for (b, name), run in cold_runs.items()], warm=warm_runs)
+    if reconstruct_cache:
+        assert len(miss_controls) == 4
+        return dict(dll_sha256=f.compiler.REFERENCE_SHA256, results=reconstructions, interval_miss_controls=miss_controls,
+                    scope='Portable PE and cache intake matched stock input graphs, each pass, relocations and linked bytes. '
+                          'The Windows services were modeled and translated exception handling was disabled.')
     return dict(dll_sha256=f.compiler.REFERENCE_SHA256, instructions=instructions, cases=cases,
         scope='Stock compiler, cache payload and rebased auxiliary pairs. Hardware and emulation execute the linked PE routines. '
               'Windows services and the module registry are modeled. Both arms use EnableBTExceptionHandling=0, '
@@ -273,6 +347,7 @@ if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('dll', type=Path)
     cli.add_argument('--cc', default=os.environ.get('IBOT_MINGW_CC', 'x86_64-w64-mingw32-gcc'))
+    cli.add_argument('--reconstruct-cache', action='store_true')
     cli.add_argument('--out', required=True, type=Path)
     args = cli.parse_args()
-    args.out.write_text(json.dumps(audit(args.dll, args.cc), indent=2) + '\n')
+    args.out.write_text(json.dumps(audit(args.dll, args.cc, reconstruct_cache=args.reconstruct_cache), indent=2) + '\n')

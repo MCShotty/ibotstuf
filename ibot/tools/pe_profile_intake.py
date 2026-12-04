@@ -7,12 +7,14 @@ import struct
 
 import pefile
 
+from ibot.reference.compiler_sections import CompilerSection, section_at
 from ibot.reference.control_flow import Edge, EdgeKind
 from ibot.reference.debug_function_addresses import debug_excluded_functions
 from ibot.reference.decoded_call_promotion import RIP, annotation_value, set_annotation
 from ibot.reference.decoded_module import DecodedBlock, DecodedFunction, X86_NOPS
 from ibot.reference.decoded_profile_counts import (CountBlock, expand_decoded_ranges, lifted_branch_counts,
                                                    lifted_entry_counts, lifted_successor_words)
+from ibot.reference.discovery_cache import cached_layout
 from ibot.reference.direct_function_discovery import decoder_window, profiled_candidate_windows, profiled_section_candidates
 from ibot.reference.function_boundaries import reconcile_function_extent
 from ibot.reference.function_frequency import DEFAULT_EXE_FREQUENCY, exe_frequency_threshold
@@ -271,7 +273,7 @@ def reachable_code_end(rva, blocks, edges):
     return last.address + last.size
 
 
-def count_profile(rva, blocks, edges, outgoing, incoming, ranges, *, lifted=False):
+def count_profile(rva, blocks, edges, outgoing, incoming, ranges, *, lifted=False, range_misses=U64_MAX):
     last_row = next(reversed(blocks.values()))[-1]
     limit = last_row.address + last_row.size
 
@@ -307,6 +309,8 @@ def count_profile(rva, blocks, edges, outgoing, incoming, ranges, *, lifted=Fals
             if branch not in updates:
                 updates[branch] = outgoing.get(branch, {}).copy()
             previous, misses = updates[branch].get(target, (0, U64_MAX))
+            if misses == U64_MAX:
+                misses = range_misses
             updates[branch][target] = ((previous + count) & U64_MAX, misses)
         expanded = outgoing | updates
         branches = {pc: lifted_successor_words(rows, edges[pc], expanded) for pc, rows in blocks.items()}
@@ -384,6 +388,58 @@ def bind_instruction(source, blocks, selected, table_starts, symbol, import_tail
     return row, tail, target
 
 
+def lifted_profiles(groups, edges, tables, imports, outgoing, incoming, ranges, *, range_misses=U64_MAX):
+    weighted, indirect_tails = {}, set()
+    committed = 0
+    for rva, blocks in groups.items():
+        valid = True
+        for rows in blocks.values():
+            jump = rows[-1]
+            op = jump.instruction
+            if op.opcode not in ('JMP64r', 'JMP64m') or jump.address in tables or is_import_jump(jump, imports):
+                continue
+            restores_stack = any(row.instruction.opcode in STACK_RESTORES for row in rows[:-1])
+            if memory_tail_operand(op) or len(blocks) == 1 or restores_stack:
+                indirect_tails.add(jump.address)
+            else:
+                valid = False
+                break
+        frequency, visits, weights, added = count_profile(
+            rva, blocks, edges, outgoing, incoming, ranges, lifted=True, range_misses=range_misses)
+        if not valid:
+            visits = dict.fromkeys(blocks, U64_MAX)
+            visits[rva] = sum(n for n, _ in incoming.get(rva, {}).values()) & U64_MAX
+        weighted[rva] = frequency, valid, visits, weights
+        committed += added
+    return weighted, indirect_tails, committed
+
+
+def build_from_cached_ranges(module, section, decoded, wire, tool, loaded, records):
+    """Lift the selected PE section using identity-matched discovery records and the current BTF0 profile."""
+    module = code_at_load_address(module, section, loaded)
+    root, = struct.unpack_from('<I', wire)
+    branch_bytes, range_bytes = profile_vectors(wire, root)
+    outgoing, incoming, ranges = attach_sections(BRANCH.iter_unpack(branch_bytes), RANGE.iter_unpack(range_bytes),
+                                                 (0,), 0, profile_sections(module, 0))
+    restored, areas = cached_layout(records, 0)
+    first = section.VirtualAddress
+    windows = [(rva, rva + size, True) for rva, size in restored if first <= rva < first + section.Misc_VirtualSize]
+    extents = dict(exception_function_extents(module, section))
+    imports = import_slots(module)
+    flags = instruction_flags(tool)
+    bodies, _, switches = source_bodies(module, windows, extents, tool, imports, decoded)
+    tables, switches = dispatch_tables(module, bodies, tool, switches, extents)
+    code = CompilerSection.code(section.Name.rstrip(b'\0').decode('ascii', errors='replace'), first, section.Misc_VirtualSize)
+    indexed = sorted((code, *areas), key=lambda s: s.start)
+    tables = {pc: row for pc, row in tables.items() if (area := section_at(indexed, row[1])) and area.flags & 1}
+    switches = {pc: switch for pc, switch in switches.items() if pc in tables}
+    groups, edges = partition(bodies, tables, flags)
+    weighted, tails, committed = lifted_profiles(groups, edges, tables, imports, outgoing, incoming, ranges, range_misses=0)
+    evidence = dict(cached_functions=len(windows), cached_table_sections=len(areas))
+    return assemble(groups, edges, tables, switches, weighted, outgoing, imports, flags, loaded, evidence=evidence,
+                    range_updates=committed, indirect_tails=tails)
+
+
 def build(module, section, decoded, wire, tool, loaded, *, leaves_only=False, other_functions=(), filter_incomplete=False,
           speculative=False, debug_no_optimize_func_addresses='', exe_frequency=DEFAULT_EXE_FREQUENCY, decoder_failures=None):
     module = code_at_load_address(module, section, loaded)
@@ -455,27 +511,7 @@ def build(module, section, decoded, wire, tool, loaded, *, leaves_only=False, ot
         other_functions = set(other_functions) - removed
     image_switches = {pc: switch for pc, switch in image_switches.items() if pc in tables}
     groups, edges = partition(selected, tables, flags)
-    weighted, indirect_tails = {}, set()
-    committed = 0
-    for rva, blocks in groups.items():
-        valid = True
-        for rows in blocks.values():
-            jump = rows[-1]
-            op = jump.instruction
-            if op.opcode not in ('JMP64r', 'JMP64m') or jump.address in tables or is_import_jump(jump, imports):
-                continue
-            restores_stack = any(row.instruction.opcode in STACK_RESTORES for row in rows[:-1])
-            if memory_tail_operand(op) or len(blocks) == 1 or restores_stack:
-                indirect_tails.add(jump.address)
-            else:
-                valid = False
-                break
-        frequency, visits, weights, added = count_profile(rva, blocks, edges, outgoing, incoming, ranges, lifted=True)
-        if not valid:
-            visits = dict.fromkeys(blocks, U64_MAX)
-            visits[rva] = sum(n for n, _ in incoming.get(rva, {}).values()) & U64_MAX
-        weighted[rva] = frequency, valid, visits, weights
-        committed += added
+    weighted, indirect_tails, committed = lifted_profiles(groups, edges, tables, imports, outgoing, incoming, ranges)
     evidence = dict(branch_rows=len(branch_bytes)//BRANCH.size, range_rows=len(range_bytes)//RANGE.size,
                     candidates=fingerprint(r for r, _, _ in windows), admitted=fingerprint(r for r, _ in admitted_windows),
                     admitted_import_thunks=len(thunks),

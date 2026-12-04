@@ -6,7 +6,7 @@ and original fingerprints](../evidence/retained-checkpoints.json) identify
 which claims and inputs came from that work. This restart uses a separate
 series of local reconstruction milestones.
 
-[Latest checkpoint · 774 · What changes when Intel reuses a discovery cache](#reconstruction-774--what-changes-when-intel-reuses-a-discovery-cache)
+[Latest checkpoint · 775 · Rebuilding a translation from a saved discovery cache](#reconstruction-775--rebuilding-a-translation-from-a-saved-discovery-cache)
 
 The independent compiler reproduces all 13 default passes and the
 complete linked code on the shipped Mono profile (601 selected functions,
@@ -18778,6 +18778,42 @@ open.
 
 [Cache-hit compiler and hardware replay](../tools/audit_intel_cached_translation.py) · [Saved profiles, function order, linked bytes and execution paths](../evidence/intel-1.0.10072.1125/cached-translation.json)
 
+## Reconstruction 775 · Rebuilding a translation from a saved discovery cache
+
+The independent compiler now starts from Intel's saved function and table
+extents, decodes the selected functions in the original Windows PE, and applies
+the current BTF0 profile. The 18 cache-hit translations cover six programs,
+seven saved histories and two load addresses. Four of those translations
+use a different profile from the one that created the cache. The comparison
+starts at the original compiler's input graph, including branch counts,
+misses, symbolic operands and indirect-call targets.
+
+All 234 pass comparisons matched Intel's graph and layout fingerprints.
+The reconstruction also matched the final function order, all 100 internal
+and 22 source relocation entries, the unrelocated bytes and the linked bytes.
+Hardware and emulation agreed on the results and instruction paths of the
+4,448 calls to these warm images. Intel's compiler ran in emulation with
+modeled Windows services and translated exception handling switched off.
+
+Four additional profiles establish how a sampled interval changes the miss
+count on a fallthrough. These are controlled changes to the signed switch's
+measured profile. Its interval contributed 128 executions whenever present.
+
+| Explicit fallthrough row | Interval present | Final executions | Misses on fresh compile | Misses on cache hit |
+| --- | --- | ---: | ---: | ---: |
+| Absent | Yes | 128 | Unknown | 0 |
+| 11 executions, 3 misses | Yes | 139 | 3 | 3 |
+| 11 executions, unknown misses | Yes | 139 | Unknown | 0 |
+| 11 executions, unknown misses | No | 11 | Unknown | Unknown |
+
+The taken edge kept its supplied miss value on both paths, including the
+unknown value. Intel encodes unknown as all 64 bits set. The difference
+between fresh and cached translation occurs when an interval contributes
+to an edge whose misses are unknown. Each control matched the original
+compiler's full input graph.
+
+[Independent PE and profile intake](../tools/pe_profile_intake.py) · [Cold and warm compiler comparison](../tools/audit_intel_cached_translation.py) · [Per-image results and interval controls](../evidence/intel-1.0.10072.1125/cached-pe-pipeline.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -19206,6 +19242,8 @@ open.
    Checkpoint 774 runs the original warm compiler through linking and
    execution. The four absolute-pointer forms still use their original
    case targets, including after the cache was moved to another base.
+   Checkpoint 775 independently reconstructs all 18 warm images from the
+   saved extents, PE and current profile, including every pass boundary.
    The packaged memory routines supply 18 real absolute jumps over eight
    referenced tables. Both routines fall outside the Windows unwind index.
    The original default front end leaves their tables unregistered. The

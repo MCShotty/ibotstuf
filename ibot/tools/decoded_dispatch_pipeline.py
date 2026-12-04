@@ -377,12 +377,7 @@ def predict_decoded(functions, headers, opcodes, ranks, symbols, tags, profile_e
     return blocks, forms, ordering.emission.emitted, stages, decisions
 
 
-def verify_native_prediction(machine, image, module, section, predicted, built, ranges, *, settings=DEFAULT_SETTINGS,
-                             observed_passes=None):
-    blocks, forms, order, stages, decisions = predicted
-    context, = machine.get(FRAME + 0x820, 'Q')
-    actual = observed_passes if observed_passes is not None else run_passes(
-        machine, image, context, stages[0]['shape'], settings=settings)
+def compare_pass_stages(stages, order, actual):
     assert actual['initial'] == stages[0]['shape']
     assert actual['initial_layout_fields']['rank_fragment_alignment_sha256'] == stages[0]['rank_fragment_alignment_sha256']
     for expected, observed in zip(stages[1:], actual['passes'], strict=True):
@@ -390,6 +385,15 @@ def verify_native_prediction(machine, image, module, section, predicted, built, 
         assert expected['shape'] == observed['after'], expected['name']
         assert expected['rank_fragment_alignment_sha256'] == observed['layout_fields']['rank_fragment_alignment_sha256'], expected['name']
     assert tuple(actual['final_rank_order']) == order
+
+
+def verify_native_prediction(machine, image, module, section, predicted, built, ranges, *, settings=DEFAULT_SETTINGS,
+                             observed_passes=None):
+    blocks, forms, order, stages, decisions = predicted
+    context, = machine.get(FRAME + 0x820, 'Q')
+    actual = observed_passes if observed_passes is not None else run_passes(
+        machine, image, context, stages[0]['shape'], settings=settings)
+    compare_pass_stages(stages, order, actual)
     functions = binary_functions(machine, context)
     requests = {(r, i): (block.alignment, block.padding_budget) for r, group in blocks.items() for i, block in enumerate(group)}
     native_blocks, native_forms, _ = read_program(machine, image, module, context, functions, requests)
