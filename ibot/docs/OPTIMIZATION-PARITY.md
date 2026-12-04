@@ -16438,6 +16438,38 @@ relocation rows at both addresses.
 
 [Portable image reconstruction](../tools/mono_finalized_image.py) · [Comparison with the original writer](../tools/audit_package_mono_portable_image.py) · [Counts, version-two controls and image hashes](../evidence/intel-1.0.10072.1125/package-mono-portable-image.json)
 
+## Reconstruction 709 · Choosing every Mono branch width and reproducing both linked images
+
+Starting with the 331,178 instructions present before Intel's writer ran,
+the reconstruction chose the final widths of **all 38,533 direct branches**.
+It reproduced all **58,117 relocation records** in their original order and
+every byte of the **1,504,272-byte linked image** at both load addresses.
+The same module-relative instructions and symbol identities captured at
+`0x140000000` supplied both reconstructions. Each comparison used Intel's
+own writer and linker output for the corresponding placement.
+
+Intel changed 16,801 branch widths. It widened 8,448 unconditional and
+7,187 conditional jumps. It shortened one unconditional and 1,165
+conditional jumps. The initial layout matters to these choices. At the
+first placement all 47,401 provisional block sizes, starts, alignment
+boundaries and preceding gaps matched Intel, including 739 blocks with
+16-byte alignment. The final positions of all 47,401 blocks matched at
+both placements.
+
+The compiler's source-address registry identified all 2,640 referenced
+source symbols that lacked an assigned address. Forty-eight RIP-relative
+address loads and 18 annotated absolute loads refer to the original
+addresses of 20 functions. The reconstruction preserved those addresses
+while binding ordinary local transfers to the placed code. LLVM supplied
+the fixup locations for 55,346 instructions. The 2,767 bound switch slots,
+two handler jumps and two source pointers account for the remaining rows.
+
+This covers the writer and linker for the 601 functions in the shipped
+Mono profile. The input still includes the instructions, block order and
+hot and cold assignments produced by Intel's earlier passes.
+
+[Branch relaxation and relocation reconstruction](../tools/mono_symbolic_image.py) · [Pre-writer symbol resolution](../tools/mono_writer_operands.py) · [Comparison with Intel](../tools/audit_package_mono_symbolic_writer.py) · [Branch widths, relocation counts and linked image hashes](../evidence/intel-1.0.10072.1125/package-mono-symbolic-writer.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -16452,9 +16484,11 @@ relocation rows at both addresses.
    reconstructs the complete call graph and function order from the
    compiler's decoded blocks and symbolic calls. Checkpoint 708 independently
    encodes and places the finalized instructions and reproduces the complete
-   unlinked code, switch data, handler jumps and unwind records. Recover
-   the writer's branch widths from the instructions before relaxation and
-   reconstruct the remaining instruction relocation rows.
+   unlinked code, switch data, handler jumps and unwind records. Checkpoint
+   709 predicts the branch widths, constructs both relocation vectors and
+   reproduces both linked images from one pre-writer instruction stream.
+   Reproduce the earlier block-order, inlining and split decisions for
+   these functions and check the composed passes on another profiled PE.
    Checkpoints 499–503 cover
    inlined waits, selected alignment and both output routes for an
    acyclic promoted caller. Checkpoints 504–505 trace a surviving

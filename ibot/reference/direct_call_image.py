@@ -124,9 +124,7 @@ def _block_bodies(function, symbols, block_symbols, encode_fixed, source_rvas, a
     return bodies
 
 
-def _jump_layout(bodies, block_alignments=None, *, translated_rva=None):
-    alignments = block_alignments if block_alignments is not None else [(0, False)] * len(bodies)
-    forms = [[branch.short for branch in b.branches] for b in bodies]
+def _initial_jump_layout(bodies, alignments):
     starts, sizes, position = [], [], 0
     for body, (boundary, _) in zip(bodies, alignments, strict=True):
         size = len(body.prefix)
@@ -137,6 +135,13 @@ def _jump_layout(bodies, block_alignments=None, *, translated_rva=None):
         starts.append(position)
         sizes.append(size)
         position += size
+    return starts, sizes
+
+
+def _jump_layout(bodies, block_alignments=None, *, translated_rva=None):
+    alignments = block_alignments if block_alignments is not None else [(0, False)] * len(bodies)
+    forms = [[branch.short for branch in b.branches] for b in bodies]
+    starts, sizes = _initial_jump_layout(bodies, alignments)
     changed = True
     while changed:
         changed, shortened, position = False, False, 0

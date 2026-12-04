@@ -35,6 +35,17 @@ def encode_symbolic_forms(tool, forms, mode):
     return subprocess.check_output([tool, mode], input="\n".join(lines), text=True).splitlines()
 
 
+def unlinked_encodings(tool, forms):
+    """Return encoded bytes and each LLVM fixup's byte offset and target kind."""
+    rows = []
+    for line in encode_symbolic_forms(tool, forms, '--unlinked'):
+        word, *fields = line.split(',')
+        values = iter(map(int, fields))
+        rows.append((bytes.fromhex(word) if word != '-' else b'', tuple(zip(values, values, strict=True))))
+    assert len(rows) == len(forms)
+    return rows
+
+
 def build_encoder(directory):
     include = os.environ.get("LLVM19_INCLUDE_DIR")
     if include is None:

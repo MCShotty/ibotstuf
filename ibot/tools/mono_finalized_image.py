@@ -8,7 +8,7 @@ from typing import NamedTuple
 from ibot.reference.jump_tables import RelativeJumpTable, stage_jump_tables
 from ibot.reference.windows_unwind import append_fragment_unwind
 from ibot.reference.x86_relaxation import x86_nop_padding
-from .llvm19_mc import encode_symbolic_forms
+from .llvm19_mc import unlinked_encodings
 
 
 class FinalBlock(NamedTuple):
@@ -24,13 +24,7 @@ def sha256(data):
 
 
 def llvm_encodings(encoder, forms):
-    encodings = []
-    for line in encode_symbolic_forms(encoder, forms, '--unlinked'):
-        encoded, *fixups = line.split(',')
-        assert len(fixups) % 2 == 0
-        encodings.append(bytes.fromhex(encoded) if encoded != '-' else b'')
-    assert len(encodings) == len(forms)
-    return encodings
+    return [data for data, fixups in unlinked_encodings(encoder, forms)]
 
 
 def source_unwind(module, order):
