@@ -6,7 +6,7 @@ and original fingerprints](../evidence/retained-checkpoints.json) identify
 which claims and inputs came from that work. This restart uses a separate
 series of local reconstruction milestones.
 
-[Latest checkpoint · 764 · How the Hitman 3 preset starts the runtime](#reconstruction-764--how-the-hitman-3-preset-starts-the-runtime)
+[Latest checkpoint · 765 · Cache hints in the shipped Mono profile](#reconstruction-765--cache-hints-in-the-shipped-mono-profile)
 
 The independent compiler reproduces all 13 default passes and the
 complete linked code on the shipped Mono profile (601 selected functions,
@@ -18398,6 +18398,34 @@ returned the expected results on all 96 inputs in each run. Startup
 latency on Windows was outside this measurement.
 [Shipped settings](../evidence/intel-1.0.10072.1125/application-overrides.json) · [Mode and compilation audit](../tools/audit_intel_runtime_start_mode.py) · [Branch choices, profiles and linked code](../evidence/intel-1.0.10072.1125/runtime-start-mode.json)
 
+## Reconstruction 765 · Cache hints in the shipped Mono profile
+
+Intel's shipped Mono profile selected 601 functions. Just three of
+their 46,185 blocks contained a cache hint. Each contained one
+`PREFETCHW`, and each had a profile count of zero. Intel's default
+writer placed all three in cold code. Decoding every recorded code
+range covered 601 hot fragments and 496 cold fragments at each load
+address. The independently rebuilt stock images matched both original
+1,504,272-byte images by SHA-256.
+
+| Source instruction RVA | Address being prefetched | Offset in the stock linked image |
+| --- | --- | --- |
+| `0x4da8f7` | `rdx + 0x466e0` | `0x56dc7` |
+| `0x4e306b` | `rdx + 0x466e0` | `0x1662d3` |
+| `0x4e957a` | `rdi + rdx*8` | `0x1665aa` |
+
+The constructor disables hint removal, and all 57 shipped application
+names preserved that setting. With removal explicitly enabled and the
+policy vectors left empty, Intel's original pass removed the three
+hints. Its instruction count went from 323,380 to 323,377. All other
+instructions kept their opcode, flags and machine operands. Block order,
+successor edges and profile counts also survived unchanged. The independent
+pass matched the complete ordered opcode streams before and after at
+both addresses. The enabled comparison ends at pass return. Checkpoint
+763 covers enabled and mixed policies through linked execution on a
+numerical Windows DLL.
+[Original and independent pass comparison](../tools/audit_package_mono_prefetch.py) · [Profile counts, instruction bytes and linked locations](../evidence/intel-1.0.10072.1125/package-mono-prefetch.json) · [Shipped pass settings](../evidence/intel-1.0.10072.1125/compiler-application-presets.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -18506,6 +18534,8 @@ latency on Windows was outside this measurement.
    selection, whole-program code layout and execution.
    Checkpoint 764 verifies the runtime startup mode selected by the Hitman 3
    preset and compares both settings through compilation and execution.
+   Checkpoint 765 follows all three cache hints through the enabled pass on
+   the shipped Mono profile and identifies their cold locations in the stock images.
    Checkpoints 499–503 cover
    inlined waits, selected alignment and both output routes for an
    acyclic promoted caller. Checkpoints 504–505 trace a surviving
