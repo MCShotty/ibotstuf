@@ -16565,6 +16565,36 @@ independently measured zlib profile.
 
 [Whole-image comparison](../tools/audit_intel_zlib_symbolic_writer.py) · [Function, table and unwind layout](../tools/mono_finalized_image.py) · [Ranks, alignments, branch widths and output hashes](../evidence/intel-1.0.10072.1125/zlib-symbolic-writer.json)
 
+## Reconstruction 713 · Reproducing the first two passes on Mono and zlib
+
+The reconstruction now takes the graph before Intel removes no-op
+instructions and carries its own output through the first control-flow
+cleanup. On the shipped Mono profile and the independently measured zlib
+profile, it reproduced every surviving instruction's opcode, flags and
+prime operands, including the identity of each symbolic branch target.
+Both the owned and physical block orders matched. So did every block
+execution count and both profile words on every ordered successor.
+Each comparison ran at two load addresses.
+
+| Early pass result | Mono | zlib |
+| --- | ---: | ---: |
+| Functions compared | 601 | 23 |
+| No-op instructions removed | 1,221 | 179 |
+| Blocks removed during control-flow cleanup | 346 | 137 |
+| Functions whose layout changed | 159 | 15 |
+| Surviving blocks | 45,839 | 1,495 |
+| Surviving instructions | 323,379 | 8,613 |
+| Surviving edges | 73,465 | 2,387 |
+
+The passes select functions differently. On Mono, five functions failed
+the control-flow pass's admission check. Three of those five still lost
+30 no-ops between them. Intel preserved all 18 empty blocks in that
+group during cleanup. The reconstruction now applies each pass's own
+function filter. In the admitted functions, Mono's cleanup also folded
+one conditional whose two paths reached the same block.
+
+[Decoded pass implementation](../reference/decoded_module.py) · [Two-program comparison](../tools/audit_package_mono_early_cfg.py) · [Counts and graph hashes at each stage](../evidence/intel-1.0.10072.1125/package-mono-zlib-early-cfg.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -16591,6 +16621,8 @@ independently measured zlib profile.
    zlib's function ranks, block alignments and complete linked image from
    the decoded instructions preceding emission. Inlining and hot/cold
    splitting remain the main sources of those instructions and fragments.
+   Checkpoint 713 reproduces the two early cleanups on Mono and zlib
+   from their shared input before no-op removal.
    Checkpoints 499–503 cover
    inlined waits, selected alignment and both output routes for an
    acyclic promoted caller. Checkpoints 504–505 trace a surviving

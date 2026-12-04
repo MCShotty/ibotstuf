@@ -29,6 +29,25 @@ class DispatchedInliningTest(unittest.TestCase):
         retained = replace(function, preserve_nops=True)
         self.assertIs(remove_decoded_nops(retained), retained)
 
+    def test_nop_removal_and_cfg_cleanup_use_different_function_flags(self):
+        blocks = (DecodedBlock(0, (row("MOV64rr"),), 8, (Edge(1, EdgeKind.FALLTHROUGH, 8, 0),)),
+                  DecodedBlock(1, (row("NOOP"),), 8, (Edge(2, EdgeKind.FALLTHROUGH, 8, 0),)),
+                  DecodedBlock(2, (row("RET64"),), 8))
+        fn = DecodedFunction(0, blocks, (0, 1, 2), 8)
+        for excluded in (replace(fn, translatable=False), replace(fn, state=1), replace(fn, excluded=True)):
+            with self.subTest(excluded=excluded):
+                phases = []
+                def observe(site, functions):
+                    if site.name in ("RemoveNops", "NormalizeCFG"):
+                        phases.append(functions[1])
+
+                dispatch_decoded_inlining({1: excluded}, {}, describe, on_pass=observe)
+                self.assertEqual(len(phases), 3)
+                for result in phases:
+                    self.assertEqual(result.layout, (0, 1, 2))
+                    self.assertEqual(result.blocks[1].code, ())
+                    self.assertEqual(result.blocks[0].successors, blocks[0].successors)
+
     def test_late_cleanup_forwards_an_inlined_return_and_keeps_edge_profile(self):
         call = row("CALL64pcrel32", (5, 77), location=904)
         edge = Edge(32, EdgeKind.FALLTHROUGH, 71, 3)

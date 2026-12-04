@@ -33,7 +33,7 @@ def decoded_block_alignments(function: DecodedFunction, instruction_size: Callab
 def block_order_method(function: DecodedFunction, *, minimum_count: int = 0,
                        precise_max_blocks: int = DEFAULT_PRECISE_MAX_BLOCKS) -> str | None:
     """Select Intel's profiled block-order solver from the function fields at pass entry."""
-    if (not function.translatable or function.state != 2 or function.excluded or
+    if (not function.has_optimizable_cfg or
             function.count == UNKNOWN_COUNT or function.count < minimum_count or function.profile_quality != 1.0):
         return None
     return 'precise' if len(function.layout) <= precise_max_blocks else 'extended'

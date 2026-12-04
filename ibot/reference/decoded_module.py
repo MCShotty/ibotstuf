@@ -46,6 +46,10 @@ class DecodedFunction:
         blocks = tuple(Block(b.label, tuple(i.opcode for i in b.code), b.successors, b.dynamic_branch) for b in self.blocks)
         return Graph(self.entry, blocks, self.anchors, self.preserve_nops)
 
+    @property
+    def has_optimizable_cfg(self) -> bool:
+        return self.translatable and self.state == 2 and not self.excluded
+
 
 def remove_decoded_nops(function: DecodedFunction) -> DecodedFunction:
     if function.preserve_nops:
@@ -57,6 +61,8 @@ def remove_decoded_nops(function: DecodedFunction) -> DecodedFunction:
 
 def normalize_decoded_function(function: DecodedFunction, symbols: Mapping[int, int] | None = None) -> DecodedFunction:
     """Compact both block vectors and repair branches when an edge was redirected or merged."""
+    if not function.has_optimizable_cfg:
+        return function
     result = normalize(function.control_flow())
     surviving = {b.label: b.successors for b in result.graph.blocks}
     repair = bool(result.redirected_edges)
