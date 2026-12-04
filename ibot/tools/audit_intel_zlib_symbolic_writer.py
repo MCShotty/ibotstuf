@@ -43,6 +43,24 @@ def final_fragment(blocks, forms, built, encoder, records, table_start):
                 cold_extent_end=record[6], first_table=table_start, padding=body[code_end:table_start].hex())
 
 
+def compare_native_writer(p, funcs, order, section, built):
+    capacity = (section.Misc_VirtualSize + 4095) & -4096
+    p.vm.mem_map(p.output, capacity, UC_PROT_READ | UC_PROT_WRITE)
+    p.run(writer.DISPATCH_RETURN, symbolic.RELAXATION)
+    provisional = symbolic.initial_descriptors(p, funcs)
+    p.run(symbolic.RELAXATION, writer.WRITER_RETURN)
+    positions, native_forms = symbolic.native_blocks(p, funcs)
+    meta = p.output_metadata
+    lo, hi = writer.vector_bounds(p, meta + 0x20, 1)
+    body = bytes(p.vm.mem_read(lo, hi - lo))
+    layout, _ = writer.relocation_rows(p, meta, 0xf0)
+    external, _ = writer.relocation_rows(p, meta, 0xd8)
+    linked = writer.relocate(p, meta, body, layout, external)
+    output, checksum = symbolic.comparison(built, provisional, positions, native_forms, layout, external, body, linked)
+    records = writer.function_records(p, meta, len(body), {r: i for i, r in enumerate(order)})['rows']
+    return output, checksum, records
+
+
 def compare_writer(image, module, raw, section, wire, decoded, loaded, encoder, previous):
     p, discovery, before = initialize_compiler(image, module, raw, section, wire, decoded, loaded)
     assert before['compiler']['dispatch_input'] == previous['dispatch_input']
@@ -66,22 +84,9 @@ def compare_writer(image, module, raw, section, wire, decoded, loaded, encoder, 
     built = rebuild(module, discovery['compiler'], blocks, order, forms, encoder, loaded, p.output-loaded)
 
     # The model has finished before Intel sizes a branch or writes a destination address.
-    capacity = (section.Misc_VirtualSize+4095) & -4096
-    p.vm.mem_map(p.output, capacity, UC_PROT_READ | UC_PROT_WRITE)
-    p.run(writer.DISPATCH_RETURN, symbolic.RELAXATION)
-    provisional = symbolic.initial_descriptors(p, funcs)
-    p.run(symbolic.RELAXATION, writer.WRITER_RETURN)
-    positions, native_forms = symbolic.native_blocks(p, funcs)
-    meta = p.output_metadata
-    lo, hi = writer.vector_bounds(p, meta+0x20, 1)
-    body = bytes(p.vm.mem_read(lo, hi-lo))
-    layout, _ = writer.relocation_rows(p, meta, 0xf0)
-    external, _ = writer.relocation_rows(p, meta, 0xd8)
-    linked = writer.relocate(p, meta, body, layout, external)
-    output, checksum = symbolic.comparison(built, provisional, positions, native_forms, layout, external, body, linked)
+    output, checksum, records = compare_native_writer(p, funcs, order, section, built)
     assert output['unlinked_sha256'] == previous['unlinked_sha256'] and checksum == previous['linked_sha256']
 
-    records = writer.function_records(p, meta, len(body), {r: i for i, r in enumerate(order)})['rows']
     table_start, = writer.bound_table_symbols(p, funcs).values()
     fragment = final_fragment(blocks, forms, built, encoder, records, table_start[1])
     execution = check_translated_exports(raw, loaded, built[-1], p.output-loaded, records)

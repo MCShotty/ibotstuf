@@ -13,6 +13,7 @@ from unicorn import x86_const as x
 from ibot.reference.decoded_call_promotion import annotation_value
 from ibot.reference.inline_module import DirectTarget, _summary, inline_decoded_calls, is_tail_call
 from ibot.reference.inline_traversal import INDIRECT_BRANCH_OPCODES, InlineInstruction
+from ibot.reference.promotion import CallProfileEntry
 from ibot.reference.x86_shortening import prime_operand_count
 from . import audit_intel_zlib_compilation as z
 from .audit_intel_inline_candidates import FLAGS
@@ -104,8 +105,8 @@ class InlineGraph:
                     ptr, size, capacity = machine.get(handle + 8, 'Q2I')
                     assert size <= capacity
                     data = machine.vm.mem_read(ptr, 32 * size) if size else b''
-                    profile = tuple((capture.symbol_id(s), n) for s, _, n, _ in struct.iter_unpack('<4Q', data))
-                    self.profiles[handle] = profile
+                    self.profiles[handle] = tuple(CallProfileEntry(capture.symbol_id(s) if s else 0, addr, n, misses)
+                                                  for s, addr, n, misses in struct.iter_unpack('<4Q', data))
                 saved.append((kind, value))
             if saved:
                 attributes[address, block, index] = ((6, 0), *saved)
@@ -128,9 +129,12 @@ class InlineGraph:
                                          inline_candidate_allowed=not any(flags[:4]))
         return functions
 
-    def profile(self, row):
+    def profile_entries(self, row):
         tag = self.tags.get('CallProfile')
         return self.profiles.get(annotation_value(row, tag), ()) if tag is not None else ()
+
+    def profile(self, row):
+        return tuple((entry.symbol, entry.count) for entry in self.profile_entries(row))
 
     def instruction_count(self, row):
         tag = self.tags.get('Count')

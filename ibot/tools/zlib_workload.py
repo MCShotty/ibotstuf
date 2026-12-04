@@ -188,8 +188,13 @@ def measure_workload(raw, base):
 
 
 def check_translated_exports(raw, base, body, output_rva, records):
+    ranges = {r[0]: ((r[3], r[4]), (r[5], r[6])) for r in records}
+    return execute_translated_exports(raw, base, body, output_rva, ranges)
+
+
+def execute_translated_exports(raw, base, body, output_rva, ranges):
     guest = ZlibMachine(raw, base, linked=body, output_rva=output_rva)
-    starts = {r[0]: guest.output+r[3] for r in records if r[3] < r[4]}
+    starts = {rva: guest.output + hot[0] for rva, (hot, _) in ranges.items() if hot[0] < hot[1]}
     version = guest.buffer(b'1.3.1\0')
     cases = Counter()
     for data in workload_inputs().values():
@@ -216,8 +221,8 @@ def check_translated_exports(raw, base, body, output_rva, records):
                 assert guest.call('inflateEnd', stream) == 0
             cases['inflate'] += 1
 
-    regions = [(lo, hi, temperature) for r in records for lo, hi, temperature in
-               ((r[3], r[4], 'hot'), (r[5], r[6], 'cold')) if lo < hi]
+    regions = [(span[0], span[1], temperature) for hot, cold in ranges.values()
+               for span, temperature in ((hot, 'hot'), (cold, 'cold')) if span and span[0] < span[1]]
     visits = Counter()
     for offset, n in guest.translated_visits.items():
         temperature, = (t for lo, hi, t in regions if lo <= offset < hi)

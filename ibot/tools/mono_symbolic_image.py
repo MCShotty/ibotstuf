@@ -141,12 +141,18 @@ def relocation_rows(fields, offsets, staged, handler_slots):
 
 
 def rebuild(module, discovery, blocks, order, forms, encoder, loaded, translated_rva):
+    built, _ = rebuild_with_ranges(module, discovery, blocks, order, forms, encoder, loaded, translated_rva)
+    return built
+
+
+def rebuild_with_ranges(module, discovery, blocks, order, forms, encoder, loaded, translated_rva):
+    """Return the linked image and the hot and cold ranges used to emit its unwind data."""
     variants, encoded = llvm_variants(forms, encoder)
     flat = [(rva, i) for fragment in (0, 1) for rva in order
             for i, block in enumerate(blocks[rva]) if block.fragment == fragment]
     starts, choices, targets, initial = choose_widths(blocks, flat, forms, variants, encoded, translated_rva)
     finalized, decisions, fields = finalize(blocks, flat, forms, variants, encoded, starts, choices)
-    body, offsets, _, staged, stats = reconstruct(module, finalized, order, [data for data, fixups in encoded], discovery)
+    body, offsets, ranges, staged, stats = reconstruct(module, finalized, order, [data for data, fixups in encoded], discovery)
     assert list(offsets.items()) == list(zip(flat, starts, strict=True))
     layout, external = relocation_rows(fields, offsets, staged, stats['handler_slots'])
     linked = bytearray(body.payload)
@@ -161,4 +167,4 @@ def rebuild(module, discovery, blocks, order, forms, encoder, loaded, translated
                   table_slots_with_relocations=len(staged.relocations), handler_jumps=len(stats['handler_slots']),
                   block_positions_sha256=stats['code']['block_positions_sha256'], image_bytes=len(body.payload),
                   unlinked_sha256=sha256(body.payload))
-    return result, decisions, offsets, initial, layout, external, body.payload, bytes(linked)
+    return (result, decisions, offsets, initial, layout, external, body.payload, bytes(linked)), ranges

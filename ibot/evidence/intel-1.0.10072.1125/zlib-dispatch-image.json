@@ -1,0 +1,324 @@
+{
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "module": "zlib1.dll",
+  "module_sha256": "c17c73cb781ed3b14f7a9b5b28bf59a7ff45af2b8f3f869bd40ef219c2f57688",
+  "profile_sha256": "24e4a23d51f24362c9d1b5c77a5f8ce75e02d10d413f49a86b593df00ad381f2",
+  "load_addresses": [
+    5368709120,
+    139637976727552
+  ],
+  "llvm_version": "19.1.7",
+  "result": {
+    "stages": [
+      {
+        "name": "input",
+        "shape": {
+          "functions": 23,
+          "blocks": 1632,
+          "mc_instructions": 8792,
+          "layout_and_opcodes_sha256": "64dff1b0107046502b25ad24822132815ebfd58a75c34aed7fc12ed0a7b24ea7"
+        },
+        "rank_fragment_alignment_sha256": "0ec72a69f5da4c2131b8468fa8a0fdc78fa41a53ff72669ea1c94b5c8d7e675d"
+      },
+      {
+        "name": "RemoveNops",
+        "shape": {
+          "functions": 23,
+          "blocks": 1632,
+          "mc_instructions": 8613,
+          "layout_and_opcodes_sha256": "bf09df20bdee9f331cb7d016806aa19ae7fa612920248b98a9cadbf5864c807b"
+        },
+        "rank_fragment_alignment_sha256": "0ec72a69f5da4c2131b8468fa8a0fdc78fa41a53ff72669ea1c94b5c8d7e675d"
+      },
+      {
+        "name": "NormalizeCFG",
+        "shape": {
+          "functions": 23,
+          "blocks": 1495,
+          "mc_instructions": 8613,
+          "layout_and_opcodes_sha256": "637708bdc318a4a1ed21d4d9d3b2facdac30f7c4a15412537523b2b839514eff"
+        },
+        "rank_fragment_alignment_sha256": "89fada26a0646c0a458297674bf5e222854b6aa63a95e0b539157a0bdabdd774"
+      },
+      {
+        "name": "IndirectCallPromotion",
+        "shape": {
+          "functions": 23,
+          "blocks": 1495,
+          "mc_instructions": 8613,
+          "layout_and_opcodes_sha256": "637708bdc318a4a1ed21d4d9d3b2facdac30f7c4a15412537523b2b839514eff"
+        },
+        "rank_fragment_alignment_sha256": "89fada26a0646c0a458297674bf5e222854b6aa63a95e0b539157a0bdabdd774"
+      },
+      {
+        "name": "AngelFireInliner",
+        "shape": {
+          "functions": 23,
+          "blocks": 1734,
+          "mc_instructions": 10375,
+          "layout_and_opcodes_sha256": "4aa9ac2e0f33613b9d4fcbac3e13c8fdfb1e5cf7470c1241a556da0ce2783640"
+        },
+        "rank_fragment_alignment_sha256": "0f59b5767a9e7051023a438af530e7808f491cebcbe71fafc57af4c1c4ade649"
+      },
+      {
+        "name": "IBTMispredictOpt",
+        "shape": {
+          "functions": 23,
+          "blocks": 1734,
+          "mc_instructions": 10375,
+          "layout_and_opcodes_sha256": "4aa9ac2e0f33613b9d4fcbac3e13c8fdfb1e5cf7470c1241a556da0ce2783640"
+        },
+        "rank_fragment_alignment_sha256": "0f59b5767a9e7051023a438af530e7808f491cebcbe71fafc57af4c1c4ade649"
+      },
+      {
+        "name": "ReorderBasicBlocks",
+        "shape": {
+          "functions": 23,
+          "blocks": 1734,
+          "mc_instructions": 10375,
+          "layout_and_opcodes_sha256": "c9a8f1d5047db9c7867ab58fc1ad7184fb49c87b7b015f5f02560c1ac80f97ab"
+        },
+        "rank_fragment_alignment_sha256": "d589691a358c9cbf54fcd08621bc10f45dd2315d1255deecf0c53c8a13c9a1ca"
+      },
+      {
+        "name": "AngelFireFalseDepBreaker",
+        "shape": {
+          "functions": 23,
+          "blocks": 1734,
+          "mc_instructions": 10375,
+          "layout_and_opcodes_sha256": "c9a8f1d5047db9c7867ab58fc1ad7184fb49c87b7b015f5f02560c1ac80f97ab"
+        },
+        "rank_fragment_alignment_sha256": "d589691a358c9cbf54fcd08621bc10f45dd2315d1255deecf0c53c8a13c9a1ca"
+      },
+      {
+        "name": "SplitFunctions",
+        "shape": {
+          "functions": 23,
+          "blocks": 1734,
+          "mc_instructions": 10424,
+          "layout_and_opcodes_sha256": "2d43ff1db5096b49eddfde1692ba98c65b7b4a062c28adcb89b1ee9acc40e207"
+        },
+        "rank_fragment_alignment_sha256": "9dabb622559f1add8d0ea6518563d20a0b4c1331dfefe3584fed3fb1524c7555"
+      },
+      {
+        "name": "ReorderFunctions",
+        "shape": {
+          "functions": 23,
+          "blocks": 1734,
+          "mc_instructions": 10424,
+          "layout_and_opcodes_sha256": "2d43ff1db5096b49eddfde1692ba98c65b7b4a062c28adcb89b1ee9acc40e207"
+        },
+        "rank_fragment_alignment_sha256": "b39a44494307397ad108364f714422efd90705f54bb6a898c6aec77d99abc2f2"
+      },
+      {
+        "name": "FixupBranches",
+        "shape": {
+          "functions": 23,
+          "blocks": 1734,
+          "mc_instructions": 10423,
+          "layout_and_opcodes_sha256": "85295f2a65a5f22e168423596b7b68077a955e72d1572acb110c3577c0a3a783"
+        },
+        "rank_fragment_alignment_sha256": "b39a44494307397ad108364f714422efd90705f54bb6a898c6aec77d99abc2f2"
+      },
+      {
+        "name": "NormalizeCFG",
+        "shape": {
+          "functions": 23,
+          "blocks": 1731,
+          "mc_instructions": 10423,
+          "layout_and_opcodes_sha256": "c8092130b0bcfda1c28110ab89e203b5ec1bb343a1cf3a892fad7fe789da8a8f"
+        },
+        "rank_fragment_alignment_sha256": "a3e2e962eeffb734b0df95b8aba45450cf235054c646440dc363eb957ade75d6"
+      },
+      {
+        "name": "AngelFireTPause",
+        "shape": {
+          "functions": 23,
+          "blocks": 1731,
+          "mc_instructions": 10423,
+          "layout_and_opcodes_sha256": "c8092130b0bcfda1c28110ab89e203b5ec1bb343a1cf3a892fad7fe789da8a8f"
+        },
+        "rank_fragment_alignment_sha256": "a3e2e962eeffb734b0df95b8aba45450cf235054c646440dc363eb957ade75d6"
+      },
+      {
+        "name": "AlignerPass",
+        "shape": {
+          "functions": 23,
+          "blocks": 1731,
+          "mc_instructions": 10423,
+          "layout_and_opcodes_sha256": "c8092130b0bcfda1c28110ab89e203b5ec1bb343a1cf3a892fad7fe789da8a8f"
+        },
+        "rank_fragment_alignment_sha256": "84b5c2c79d0a820069f9af2f31e3b1c4d263c9a287b25511b37e96db572b98b2"
+      }
+    ],
+    "decisions": {
+      "indirect_transfers": [
+        {
+          "rva": 53696,
+          "form": "JMP64r",
+          "block_count": 24
+        },
+        {
+          "rva": 104808,
+          "form": "JMP32m",
+          "block_count": 72
+        },
+        {
+          "rva": 104832,
+          "form": "JMP32m",
+          "block_count": 72
+        },
+        {
+          "rva": 104848,
+          "form": "JMP32m",
+          "block_count": 60
+        }
+      ],
+      "inlined_sites": 13,
+      "conditional_blocks": 1037,
+      "misprediction_regions": 0,
+      "false_dependency": {
+        "natural_loops": 102,
+        "admitted_loops": [
+          {
+            "rva": 16000,
+            "backedges": 20264,
+            "blocks": 3,
+            "instructions": 26
+          },
+          {
+            "rva": 72288,
+            "backedges": 12000,
+            "blocks": 1,
+            "instructions": 7
+          }
+        ]
+      },
+      "wait_replacements": 0
+    },
+    "function_order": [
+      79232,
+      104808,
+      79216,
+      104832,
+      76048,
+      16000,
+      10640,
+      11200,
+      104848,
+      76528,
+      72288,
+      75360,
+      6592,
+      53696,
+      4992,
+      65552,
+      46848,
+      14496,
+      7296,
+      69088,
+      69472,
+      71040,
+      72032
+    ],
+    "symbolic_inputs_sha256": "f5752057cbc1b628513c21e1ea5fc0816876bc85b404a2b5a87135a0c46d0e68",
+    "writer": {
+      "functions": 23,
+      "blocks": 1731,
+      "instructions": 10423,
+      "llvm_forms_with_width_alternatives": 3540,
+      "branches": 1502,
+      "branch_targets": {
+        "block": 1500,
+        "function": 2
+      },
+      "widths": [
+        [
+          "JCC_1",
+          "JCC_1",
+          244
+        ],
+        [
+          "JCC_1",
+          "JCC_4",
+          132
+        ],
+        [
+          "JCC_4",
+          "JCC_1",
+          71
+        ],
+        [
+          "JCC_4",
+          "JCC_4",
+          590
+        ],
+        [
+          "JMP_1",
+          "JMP_1",
+          68
+        ],
+        [
+          "JMP_1",
+          "JMP_4",
+          395
+        ],
+        [
+          "JMP_4",
+          "JMP_1",
+          2
+        ]
+      ],
+      "changed_widths": 600,
+      "symbolic_instruction_fields": 1643,
+      "llvm_fixup_kinds": [
+        [
+          6,
+          385
+        ],
+        [
+          128,
+          78
+        ],
+        [
+          129,
+          7
+        ],
+        [
+          136,
+          1173
+        ]
+      ],
+      "table_slots_with_relocations": 31,
+      "handler_jumps": 0,
+      "block_positions_sha256": "ec71e19e80768d72b074c750ced3d2147a5d51cf412f5398c7edd1d13e8a0e2f",
+      "image_bytes": 43788,
+      "unlinked_sha256": "94f124831b5c5fd167f7fc6350ea8413932496efd2e990d6c53f77343678dcac",
+      "initial_descriptors_sha256": "d3b7de0dfff1dc712c6d9671340e964fe1396913f164042a364eec6bceda475e",
+      "initial_aligned_blocks": 71,
+      "layout_relocations": 1580,
+      "source_relocations": 94,
+      "layout_relocations_sha256": "f5f7fde8bdfbc26e4a17619e55e7e20cfae3cee285aadc427675692779532582",
+      "source_relocations_sha256": "80bb8415d7cfe6e6edc10300ee9a57ee81502bce263760be11cb2b72fe394750"
+    },
+    "linked_sha256": "8319c99d668282971f45f18dfcad2e757aa7e93847cba6895768c9cd6dcfb1c4",
+    "fragment_ranges_compared": 23,
+    "execution": {
+      "cases": {
+        "adler32": 69,
+        "adler32_z": 69,
+        "crc32_z": 69,
+        "inflate": 12
+      },
+      "distinct_instruction_addresses": 3183,
+      "instruction_visits": {
+        "cold": 3066,
+        "hot": 1651115
+      }
+    }
+  },
+  "scope": [
+    "Intel supplies the profiled decoded graph, source symbols, eligibility fields and discovered switch table at dispatcher entry. The model computes the pass results and builds and executes the output before Intel runs its first pass.",
+    "This workload exercises inlining, block and function placement, cold splitting, branch repair, both cleanups, alignment, and complete image emission. It has no eligible indirect promotion or misprediction rewrite. The two loops admitted for false-dependency analysis have no call or eligible scalar merge instruction."
+  ]
+}

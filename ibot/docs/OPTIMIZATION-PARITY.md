@@ -16650,6 +16650,42 @@ instructions and order going into splitting.
 
 [Hot/cold split implementation](../reference/decoded_split.py) · [Worker and trial comparison](../tools/audit_intel_zlib_splitting.py) · [Per-function byte counts and graph hashes](../evidence/intel-1.0.10072.1125/zlib-splitting.json)
 
+## Reconstruction 716 · From the first decoded zlib graph to the complete executable code image
+
+The reconstruction now takes the 23 functions and 8,792 instructions that
+Intel decoded from the measured Windows zlib workload and produces the
+complete **43,788-byte translated image**. At two load addresses, every
+byte before and after relocation matched Intel's output. The reconstruction
+finished linking and executed its own entry points before Intel began its
+first optimization pass in either comparison.
+
+This joins the earlier inlining, block placement, splitting, function
+placement and alignment results. All 13 pass boundaries matched in
+function and block order, block membership and opcode sequence, plus the
+rank, fragment and alignment fields. At writer entry all 10,423 symbolic
+instructions and the source offsets of all 1,731 blocks matched. Of the
+1,502 branches with variable width, 600 changed encoding. The complete
+comparison includes their destinations, both relocation tables, the
+switch table, unwind data and the hot and cold ranges for all 23 functions.
+
+The profile also explains which optimizations remained idle. All four
+indirect transfers fell below the 100-execution promotion threshold.
+The switch had 24 executions and the three indirect memory jumps had
+72, 72 and 60. None of the 1,037 two-way conditionals met the misprediction
+criterion. Two of 102 loops qualified for false-dependency analysis, with
+20,264 and 12,000 backedges. Neither contained a call or one of the
+scalar-conversion instructions the pass can rewrite.
+
+The reconstructed hot and cold ranges supplied the four export entry
+points for 219 execution checks at each address. All 207 checksum
+comparisons and 12 decompressions agreed with the original DLL and host
+zlib. The input boundary still includes Intel's decoded graph, profile
+annotations, source symbols and discovered switch table. Reproducing that
+input from a PE and profile, and composing the optimizations that fire on
+the larger shipped Mono profile, remain separate milestones.
+
+[Full comparison and execution](../tools/audit_intel_zlib_pipeline.py) · [Source symbols and block metadata](../tools/decoded_dispatch_inputs.py) · [Pass fingerprints, branch widths and execution counts](../evidence/intel-1.0.10072.1125/zlib-dispatch-image.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -16681,7 +16717,10 @@ instructions and order going into splitting.
    Checkpoint 714 reproduces zlib's complete inliner output. Checkpoint
    715 reproduces all zlib split measurements and the instructions and
    fragments the pass returns. Compare the larger Mono inliner and split
-   runs, and carry the zlib graph from initial cleanup through linked output.
+   runs. Checkpoint 716 carries the zlib graph from the input to the first
+   pass through linked output and execution at both placements. Reconstruct
+   the earlier PE-to-graph input and compose the larger Mono case with
+   its active indirect-call promotions.
    Checkpoints 499–503 cover
    inlined waits, selected alignment and both output routes for an
    acyclic promoted caller. Checkpoints 504–505 trace a surviving
