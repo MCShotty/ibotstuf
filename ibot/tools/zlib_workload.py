@@ -210,7 +210,7 @@ def check_translated_exports(raw, base, body, output_rva, records):
     return execute_translated_exports(raw, base, body, output_rva, ranges)
 
 
-def execute_translated_exports(raw, base, body, output_rva, ranges):
+def execute_translated_exports(raw, base, body, output_rva, ranges, *, report_entries=False):
     guest = ZlibMachine(raw, base, linked=body, output_rva=output_rva)
     starts = {rva: guest.output + hot[0] for rva, (hot, _) in ranges.items() if hot[0] < hot[1]}
     version = guest.buffer(b'1.3.1\0')
@@ -245,5 +245,8 @@ def execute_translated_exports(raw, base, body, output_rva, ranges):
     for offset, n in guest.translated_visits.items():
         temperature, = (t for lo, hi, t in regions if lo <= offset < hi)
         visits[temperature] += n
-    return dict(cases=dict(cases), distinct_instruction_addresses=len(guest.translated_visits),
+    entries = {}
+    if report_entries:
+        entries['entry_visits'] = {rva: guest.translated_visits[absolute - guest.output] for rva, absolute in starts.items()}
+    return dict(cases=dict(cases), distinct_instruction_addresses=len(guest.translated_visits), **entries,
                 instruction_visits=dict(sorted(visits.items())))

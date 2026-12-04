@@ -6,13 +6,13 @@ and original fingerprints](../evidence/retained-checkpoints.json) identify
 which claims and inputs came from that work. This restart uses a separate
 series of local reconstruction milestones.
 
-[Latest checkpoint · 767 · Cascading inlining across a profiled branch](#reconstruction-767--cascading-inlining-across-a-profiled-branch)
+[Latest checkpoint · 768 · Inlining order in the Windows zlib workload](#reconstruction-768--inlining-order-in-the-windows-zlib-workload)
 
 The independent compiler reproduces all 13 default passes and the
 complete linked code on the shipped Mono profile (601 selected functions,
 1,504,272 output bytes) and on the measured Windows zlib workload
-(23 selected functions, 43,788 output bytes). The original dispatcher
-has 23 call sites in total. The remaining work includes carrying optional
+(23 selected functions, 43,788 output bytes). Intel's dispatcher has
+23 optimization-pass call sites in total. The remaining work includes carrying optional
 passes through the whole compiler on ordinary PEs, establishing the
 production writer behavior for surviving absolute switch tables, and
 verifying exception delivery on Microsoft Windows.
@@ -18511,6 +18511,39 @@ agreed on all 640 source traces and all 312 linked verification calls,
 including instruction visits and return values.
 [Numerical program](../tools/fixtures/inline_cascade.S) · [Compilation and execution audit](../tools/audit_intel_inline_cascade_pe.py) · [Per-profile clone order, placement, entry visits and image hashes](../evidence/intel-1.0.10072.1125/inline-cascade-pe.json)
 
+## Reconstruction 768 · Inlining order in the Windows zlib workload
+
+Intel's original inliner removed 13 call sites across seven callers on
+the measured Windows zlib 1.3.1 profile. Reversing its traversal removed
+ten. The three sites that changed all called the exported `adler32`
+wrapper. Two were in `inflate` and one was in an internal function at
+RVA `0x2bc0`.
+
+The wrapper started as an eight-byte inline candidate. Stock traversal
+visited those two callers while the wrapper still qualified at an ordinary
+call. Later Intel copied `adler32_z` into the wrapper, refreshed its
+estimated inline size to 1,585 bytes and restricted it to tail sites.
+Reversed traversal visited the wrapper first. Its callers then saw the
+updated restriction. The reconstruction matched both native candidate
+maps, the order of all 23 functions and every copied site.
+
+| Inlining setting | Sites inlined | Linked bytes | Visits to linked `adler32` | Visits to linked `adler32_z` |
+| --- | ---: | ---: | ---: | ---: |
+| Stock | 13 | 43,788 | 69 | 93 |
+| Cascade disabled | 13 | 43,788 | 69 | 93 |
+| Traversal reversed | 10 | 43,740 | 93 | 69 |
+| Inlining disabled | 0 | 36,684 | 93 | 162 |
+
+Disabling cascade on this workload reproduced the stock image byte for
+byte. Checkpoint 767 exercises a case where the same switch changes both
+the generated program and the calls executed. For all four zlib settings,
+the reconstruction matched the original DLL's enabled passes, function
+ranges, relocations and complete linked image at two load addresses.
+Each compilation passed 69 checks each for `adler32`, `adler32_z` and
+`crc32_z`, plus 12 decompression checks. These workload executions used
+the x86-64 emulator.
+[Full compiler comparison](../tools/audit_intel_zlib_inline_policy.py) · [Call sites, candidate sizes, entry visits and image hashes](../evidence/intel-1.0.10072.1125/zlib-inline-policy.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -18626,6 +18659,8 @@ including instruction visits and return values.
    Checkpoint 767 verifies when stock cascade removes nested calls in cloned
    blocks, how profile counts order those copies, and how execution reaches a
    callee below the frequency cutoff.
+   Checkpoint 768 compares four inlining settings on the measured Windows
+   zlib workload and traces three changed call sites to the evolving `adler32` candidate.
    Checkpoints 499–503 cover
    inlined waits, selected alignment and both output routes for an
    acyclic promoted caller. Checkpoints 504–505 trace a surviving
