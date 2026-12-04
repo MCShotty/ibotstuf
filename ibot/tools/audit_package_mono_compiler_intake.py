@@ -158,6 +158,8 @@ class Compiler(ModuleDiscovery):
         self.vm.reg_write(x.UC_X86_REG_RSP, frame - 0x80)
         self.run(0xa2cd2, 0xa2e26)
         assert self.get(frame + 0x488, 'Q') == (self.loaded,)
+        source_base, = self.get(frame + 0x450 + 0x28, 'Q')
+        assert source_base == self.loaded
         imports, count = self.get(frame + 0x450 + 0x68, '2Q')
         node, = self.get(imports, 'Q')
         self.named_imports = {}
@@ -170,6 +172,12 @@ class Compiler(ModuleDiscovery):
         assert len(self.named_imports) == count
         assert self.named_imports == {e.address-module.OPTIONAL_HEADER.ImageBase: e.name for e in entries if not e.import_by_ordinal}
         translator, = self.get(frame + 0x898, 'Q')
+        # The sixth Translator argument begins with the module name. Its remaining
+        # fields own the output buffers and the index of translated function records.
+        self.run(0xa3e86, 0xa3e97)
+        self.output_metadata = frame - 0x20
+        head, count = self.get(self.output_metadata + 0x50, '2Q')
+        assert count == 0 and self.get(head, '3QH') == (head, head, head, 0x101)
         self.run(0xa40ad, 0xa410e)
         callback, = self.get(frame + 0x898, 'Q')
         self.put(TLS + 8, '2Q', *stack_bounds)
@@ -178,7 +186,8 @@ class Compiler(ModuleDiscovery):
         # Fixed model of a free, 64-KiB-aligned output region following the loaded image.
         self.output = self.loaded + ((self.image_size + 0xffff) & -0x10000)
         for offset, value in ((0xbc8, translator), (0xad8, translator + 0x18), (0xae8, vector),
-                              (0xe80, callback), (0xe88, self.path), (0xe98, self.output)):
+                              (0xe80, callback), (0xe88, self.output_metadata),
+                              (0xe90, source_base), (0xe98, self.output)):
             self.put(FRAME + offset, 'Q', value)
 
 
@@ -282,27 +291,42 @@ def block_vector(p, location):
     return p.get(data, f'{size}Q') if size else ()
 
 
-def instruction_shape(p, functions):
-    digest = hashlib.sha256()
-    block_count = instruction_count = 0
+def function_shapes(p, functions, *, omit_opcodes=frozenset()):
+    shapes = {}
     for rva, function in functions.items():
         blocks = block_vector(p, function + 0x3e0)
         layout = block_vector(p, function + 0x410)
         indices = {b: i for i, b in enumerate(blocks)}
         assert len(indices) == len(blocks)
         h = hashlib.sha256()
+        instruction_count = 0
         h.update(struct.pack(f'<2I{len(layout)}I', len(blocks), len(layout), *(indices[b] for b in layout)))
         for block in blocks:
             lo, hi = p.get(block, '2Q')
             assert hi >= lo and (hi-lo) % 32 == 0
             raw = p.vm.mem_read(lo, hi-lo) if hi != lo else b''
             opcodes = [op for op, in struct.iter_unpack('<I28x', raw)]
+            if omit_opcodes:
+                opcodes = [op for op in opcodes if op not in omit_opcodes]
             h.update(struct.pack(f'<I{len(opcodes)}I', len(opcodes), *opcodes))
             instruction_count += len(opcodes)
-        block_count += len(blocks)
-        digest.update(struct.pack('<I', rva) + h.digest())
-    return dict(functions=len(functions), blocks=block_count, mc_instructions=instruction_count,
+        shapes[rva] = (len(blocks), instruction_count, h.digest())
+    return shapes
+
+
+def summarize_shapes(shapes):
+    digest = hashlib.sha256()
+    block_count = instruction_count = 0
+    for rva, (blocks, instructions, fingerprint) in shapes.items():
+        digest.update(struct.pack('<I', rva) + fingerprint)
+        block_count += blocks
+        instruction_count += instructions
+    return dict(functions=len(shapes), blocks=block_count, mc_instructions=instruction_count,
                 layout_and_opcodes_sha256=digest.hexdigest())
+
+
+def instruction_shape(p, functions):
+    return summarize_shapes(function_shapes(p, functions))
 
 
 class Handoff:

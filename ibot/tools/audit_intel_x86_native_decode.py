@@ -64,6 +64,8 @@ def observe(path, image):
 
 
 class NativeX86Decoder:
+    model_cpp_allocations = True
+
     def __init__(self, image):
         self.vm = Uc(UC_ARCH_X86, UC_MODE_64)
         self.base = image.OPTIONAL_HEADER.ImageBase
@@ -85,10 +87,11 @@ class NativeX86Decoder:
         self.vm.reg_write(UC_X86_REG_GS_BASE, TLS)
         self.put(TLS + 0x10, "Q", STACK)
         self.put(STATE + 0x100, "Q", MODE)
-        for rva, callback in ((NEW, self.allocate), (DELETE, self.release)):
-            address = self.base + rva
-            self.vm.mem_write(address, b"\xc3")
-            self.vm.hook_add(UC_HOOK_CODE, callback, begin=address, end=address)
+        if self.model_cpp_allocations:
+            for rva, callback in ((NEW, self.allocate), (DELETE, self.release)):
+                address = self.base + rva
+                self.vm.mem_write(address, b"\xc3")
+                self.vm.hook_add(UC_HOOK_CODE, callback, begin=address, end=address)
         self.cursor, self.allocations = HEAP, set()
         self.call(INITIALIZE)
         assert self.get(self.base + 0x215B010, "I") == (0,)

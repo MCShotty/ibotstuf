@@ -16272,13 +16272,58 @@ indexes before and after constructing the PE reader and its import callback.
 
 [Initialized whole-module and single-switch replay](../tools/audit_package_mono_initialized_lifting.py) · [Pass-by-pass counts and address fingerprints](../evidence/intel-1.0.10072.1125/package-mono-initialized-lifting.json) · [Original initializer replay](../tools/intel_compiler_startup.py) · [Independent DLL loader check](../tools/fixtures/check_compiler_defaults.c)
 
+## Reconstruction 704 · What Intel's 13 default passes changed across Mono
+
+Intel's original compiler processed all **601 selected functions** from its
+shipped Mono profile at two module load addresses. Both runs agreed after
+each of the 13 default passes. Across the full sequence, 538 functions
+changed their block order, instruction opcodes or block membership at least
+once. The comparison also records function placement, hot and cold fragments,
+and alignment decisions separately.
+
+| Original pass in execution order | Functions with a changed block or opcode sequence | Blocks after pass | Compiler instructions after pass |
+| --- | ---: | ---: | ---: |
+| Input | — | 46,185 | 324,601 |
+| Remove NOPs | 330 | 46,185 | 323,380 |
+| Early CFG normalization | 159 | 45,839 | 323,379 |
+| Indirect call promotion | 22 | 45,921 | 323,529 |
+| Inlining | 115 | 47,597 | 328,632 |
+| Misprediction optimization | 0 | 47,597 | 328,632 |
+| Reorder basic blocks | 520 | 47,597 | 328,632 |
+| Break false dependencies | 0 | 47,597 | 328,632 |
+| Split functions | 477 | 47,597 | 331,178 |
+| Reorder functions | 0 | 47,597 | 331,178 |
+| Fix up branches | 3 | 47,597 | 331,178 |
+| Late CFG normalization | 53 | 47,401 | 331,178 |
+| TPAUSE insertion | 0 | 47,401 | 331,178 |
+| Align blocks | 0 | 47,401 | 331,178 |
+
+Indirect call promotion added 82 blocks. Inlining added another 1,676
+blocks and 5,103 instructions. Reordering basic blocks changed 520 function
+layouts while preserving the aggregate block and instruction counts. A zero
+in the second column leaves operand-only edits outside that measurement.
+Independently removing the seven recognized x86 NOP opcodes predicted the
+complete opcode sequence and block order for every function after the
+first pass. It removed 1,221 instructions. All 13 calls returned successfully.
+
+The function-ordering pass assigned all 601 functions distinct placement
+ranks from 0 through 600. At the end of splitting, 496 functions contained
+both hot and cold blocks and 105 contained only hot blocks. The layout
+covered 14,257 hot blocks and 33,144 cold blocks after late CFG normalization.
+The final pass selected 179 blocks for 16-byte alignment with padding
+budgets ranging from 3 to 15 bytes. The other
+47,222 blocks had one-byte alignment. These are decisions on the supplied
+module and profile.
+
+[Whole-module pass replay](../tools/audit_package_mono_optimization_passes.py) · [Per-pass function RVAs, block and opcode fingerprints, layout fields and final function order](../evidence/intel-1.0.10072.1125/package-mono-optimization-passes.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
-   application callbacks are established. Checkpoint 703 carries all 601
-   selected Mono functions into the initialized compiler and one switch
-   through all 13 passes. Compare the complete module through the passes
-   and the final writer. Checkpoints 499–503 cover
+   application callbacks are established. Checkpoints 703–704 carry all
+   601 selected Mono functions through the initialized compiler and all 13
+   default passes at two load addresses. Compare the complete output image,
+   function records and relocation results at both addresses. Checkpoints 499–503 cover
    inlined waits, selected alignment and both output routes for an
    acyclic promoted caller. Checkpoints 504–505 trace a surviving
    indirect fallback inside a hot loop through admission, scalar
