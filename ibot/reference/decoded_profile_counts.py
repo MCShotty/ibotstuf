@@ -42,3 +42,19 @@ def expand_decoded_ranges(blocks, branches, ranges):
             counts[by_start[dst]] = max(counts[by_start[dst]], weight)
         edges.append(weights)
     return tuple(committed), tuple(edges), tuple(counts)
+
+
+def lifted_branch_counts(blocks, weights, entry_counts):
+    """Initialize incoming flow and apply Intel's default edge and instruction Count repair."""
+    counts = {pc: 0 if seed == U64_MAX else seed for pc, seed in entry_counts.items()}
+    floors = {block.start: block.initial_count for block in blocks}
+    entry = blocks[0].start
+    for block, edges in zip(blocks, weights, strict=True):
+        for target, weight in zip(block.successors, edges, strict=True):
+            if weight == U64_MAX:
+                continue
+            if target != entry:
+                counts[target] = (counts[target] + weight) & U64_MAX
+            floors[block.start] = max(floors[block.start], weight)
+            floors[target] = max(floors[target], weight)
+    return {pc: max(count, floors[pc]) for pc, count in counts.items()}

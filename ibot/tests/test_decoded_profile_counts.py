@@ -1,6 +1,6 @@
 import unittest
 
-from ibot.reference.decoded_profile_counts import CountBlock, expand_decoded_ranges
+from ibot.reference.decoded_profile_counts import CountBlock, expand_decoded_ranges, lifted_branch_counts
 from ibot.reference.profile_records import U64_MAX
 
 
@@ -18,3 +18,14 @@ class DecodedProfileCountsTest(unittest.TestCase):
         self.assertEqual(committed, ((0x102, 0x104, 2), (0x106, 0x108, 2)))
         self.assertEqual(edges, ((1,), (2, 3), (), ()))
         self.assertEqual(counts, (1, 5, 7, 3))
+
+    def test_lifted_counts_repair_each_known_edge_after_incoming_flow(self):
+        blocks = (
+            CountBlock(1, 2, 1, (2, 3, 4), 0), CountBlock(2, 3, 2, (1, 3), 0),
+            CountBlock(3, 4, 3, (), 0), CountBlock(4, 5, 4, (), U64_MAX),
+        )
+        # Block 1 takes the largest of its incoming and outgoing edges. The seed for
+        # block 3 wraps when its two incoming edges are added, then receives their floor.
+        weights = ((9, 5, U64_MAX), (12, U64_MAX - 3), (), ())
+        self.assertEqual(lifted_branch_counts(blocks, weights, {1: 3, 2: 0, 3: 0, 4: U64_MAX}),
+                         {1: 12, 2: U64_MAX - 3, 3: U64_MAX - 3, 4: U64_MAX})

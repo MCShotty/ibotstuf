@@ -16843,6 +16843,40 @@ and switches with image-relative case offsets.
 
 [PE and profile intake](../tools/pe_profile_intake.py) · [Native comparison and export execution](../tools/audit_intel_zlib_pe_pipeline.py) · [Selection, pass and byte comparisons](../evidence/intel-1.0.10072.1125/zlib-pe-dispatch-image.json)
 
+## Reconstruction 722 · Mono function discovery without unwind entries
+
+The shipped Mono DLL and BTF0 independently yield all **68 selected
+functions without Windows unwind entries**. The section scan found
+622 candidate starts outside the exception directory. The profile
+admitted 195 windows for decoding. Among the candidates above the
+frequency threshold, three had a conditional jump out of their
+function. Intel set their exclusion flag during decoding and removed
+them when reconciling function boundaries.
+
+At both load addresses, all 1,135 instructions and 246 symbolic operands
+matched the original dispatcher input. The comparison covers all 364
+block headers and execution counts, both block orders, and the target,
+sample count and misprediction count on each of the 451 ordered edges.
+The trace supplied 167 fallthrough-edge updates. At function selection
+the outgoing edge sum can raise the block count. At dispatcher entry
+Intel repairs counts using each known edge and each scalar call count.
+An indirect target profile carries a separate count for each target.
+
+Three switches read four-byte image-relative offsets. One uses a byte
+lookup to map its input to 23 physical slots. The other two have 16 and
+12 slots. The recovered graph matches every case target, the index
+registers, the placement of the load and address annotations, and all
+15 targets in the two hardware profiles. Two function owners are
+ineligible for inlining because they own these tables.
+
+This comparison uses the registered starts of the other 533 selected
+functions to resolve references into that part of the module. Rebuilding
+their graphs from the PE is still open. The Windows zlib comparison
+continues to produce the same linked bytes and export results at both
+addresses after the count repair.
+
+[PE leaf and switch decoder](../tools/pe_leaf_graph.py) · [Native dispatcher comparison](../tools/audit_package_mono_leaf_intake.py) · [Selection, graph and annotation counts](../evidence/intel-1.0.10072.1125/package-mono-leaf-intake.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -16887,7 +16921,9 @@ and switches with image-relative case offsets.
    linked images at both placements from one initial decoded graph.
    Checkpoint 721 reconstructs zlib's selected graph directly from the
    application PE and measured BTF0 and reproduces both linked images.
-   Extend that intake to Mono's leaf extents and image-relative switches.
+   Checkpoint 722 recovers all 68 selected Mono functions without unwind
+   entries, including three image-relative switches. Extend the intake to
+   unwind-covered functions with embedded case tables and alignment data.
    Checkpoints 499–503 cover
    inlined waits, selected alignment and both output routes for an
    acyclic promoted caller. Checkpoints 504–505 trace a surviving
