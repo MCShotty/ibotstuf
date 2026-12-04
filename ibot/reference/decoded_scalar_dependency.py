@@ -21,6 +21,14 @@ class ScalarDependencyRegisters:
     rsp: int
 
 
+@dataclass(frozen=True)
+class DependencyCall:
+    block: int
+    row: int
+    entry: int
+    returns: tuple[tuple[int, int], ...]
+
+
 def register_access(row, registers):
     desc = registers.descriptors[row.opcode]
     read = fd.false_dependency_register_reads(row, registers.aliases, explicit_definitions=desc.explicit_definitions,
@@ -33,7 +41,7 @@ def register_access(row, registers):
     return tuple(sorted(reads & registers.tracked)), touched
 
 
-def analyze_register_loop(blocks, registers, options=fd.DEFAULT_OPTIONS):
+def analyze_register_loop(blocks, registers, options=fd.DEFAULT_OPTIONS, *, calls=()):
     """Solve the loop's instruction graph and score the effect of cutting each scalar merge operand."""
     # Block and instruction positions start at 1. Zero and the external entry marker are reserved.
     initial_block, anchor = len(blocks) + 1, -1
@@ -58,22 +66,39 @@ def analyze_register_loop(blocks, registers, options=fd.DEFAULT_OPTIONS):
         row = index - starts[label]
         return row if len(blocks) == 1 else [label - 1, row]
 
+    entries, callers, returns, returning_to = {}, {}, {}, {}
+    for call in calls:
+        site = starts[members[call.block]] + call.row
+        entry = starts[members[call.entry]]
+        entries[site], callers[entry] = entry, site
+        returns[site] = tuple(starts[members[b]] + row for b, row in call.returns)
+        returning_to.update((end, site) for end in returns[site])
+
+    successors = {}
+    for i in starts:
+        for index in range(starts[i], ends[i] + 1):
+            successors[index] = (index + 1,) if index < ends[i] else tuple(starts[q] for q in outgoing[i])
     stack_flow, instructions = {}, {}
     for i, block in enumerate(blocks, 1):
         for index, row in enumerate(block.code, starts[i]):
             predecessors = (index - 1,) if index > starts[i] else tuple(ends[p] for p in incoming_blocks[i])
-            successors = (index + 1,) if index < ends[i] else tuple(starts[q] for q in outgoing[i])
+            predecessors = tuple(source for p in predecessors for source in returns.get(p, (p,)))
+            if index in callers:
+                predecessors += (callers[index],)
+            following = (entries[index],) if index in entries else successors[returning_to.get(index, index)]
             reads, touched = register_access(row, registers)
+            admitted = index in entries if registers.flags[row.opcode] & (1 << 7) else None
             adjustment = fd.false_dependency_stack_adjustment(row, registers.rsp, writes_rsp=registers.rsp in touched,
+                                                               admitted_callee=admitted,
                                                                returns=bool(registers.flags[row.opcode] & (1 << 5)))
-            stack_flow[index] = fd.StackFlowPoint(predecessors, successors, adjustment)
-            instructions[index] = (i, row, reads, touched)
+            stack_flow[index] = fd.StackFlowPoint(predecessors, following, adjustment)
+            instructions[index] = (i, row, reads, touched, admitted)
 
     complete, _, offsets = fd.solve_false_dependency_stack_flow(stack_flow, starts[1], options.max_iterations)
     if not complete:
         return blocks, dict(stack_analysis='iteration_limit')
     points, uses, references, slots = {}, {}, [], set()
-    for index, (label, row, reads, touched) in instructions.items():
+    for index, (label, row, reads, touched, admitted) in instructions.items():
         accepted, access = fd.false_dependency_stack_reference(row, offsets[index][0], registers.rsp,
                                                                registers.memory_operands.get(row.opcode))
         position = (label, index)
@@ -83,7 +108,7 @@ def analyze_register_loop(blocks, registers, options=fd.DEFAULT_OPTIONS):
         if access is not None:
             references.append(dict(row=location(position), **access._asdict()))
             slots.add((access.offset, access.width))
-        writes, stack = fd.false_dependency_resource_writes(row.opcode, registers.tracked, touched, access)
+        writes, stack = fd.false_dependency_resource_writes(row.opcode, registers.tracked, touched, access, admitted_call=admitted)
         flow = stack_flow[index]
         points[index] = fd.DependencyFlowPoint(label, counts[label], index == ends[label], flow.sources, flow.successors,
                                               writes, stack)
@@ -93,13 +118,21 @@ def analyze_register_loop(blocks, registers, options=fd.DEFAULT_OPTIONS):
     base = fd.DependencyState(0, dict.fromkeys(registers.tracked, empty), dict.fromkeys((offset for offset, _ in slots), empty))
     complete, _, states = fd.solve_false_dependency_dataflow(base, points, starts[1], initial_block=initial_block,
                                                              anchor=anchor, max_iterations=options.max_iterations)
-    assert complete
+    if not complete:
+        return blocks, dict(dependency_analysis='iteration_limit')
     incoming = {i: state[0] for i, state in states.items()}
     exits = {i: states[end][1].block for i, end in ends.items()}
-    complete, _, carried = fd.collect_false_dependency_uses(uses.values(), incoming, counts, exits, set(incoming_blocks[1]),
+    eligible = set(incoming_blocks[1])
+    diagnostics = {}
+    if calls:
+        marker = exits[1]
+        diagnostics['chain_marker'] = dict(block=marker-1 if marker in starts else None,
+                                           eligible=sorted(i-1 for i in eligible), accepted=marker in eligible)
+    complete, _, carried = fd.collect_false_dependency_uses(uses.values(), incoming, counts, exits, eligible,
                                                             entry_block=1, initial_block=initial_block,
                                                             anchor=anchor, max_iterations=options.max_iterations)
-    assert complete
+    if not complete:
+        return blocks, dict(chain_collection='stopped', **diagnostics)
     order = tuple(r for r in dependency_resource_buckets(carried) if r is not None)
     positions = tuple(use.position for use in uses.values())
 
@@ -110,7 +143,8 @@ def analyze_register_loop(blocks, registers, options=fd.DEFAULT_OPTIONS):
         return path
 
     baseline = score(set())
-    report = dict(carried_registers=[r for kind, r in order if kind == 0], baseline_path=[location(p) for p in baseline], trials=[])
+    report = dict(carried_registers=[r for kind, r in order if kind == 0], baseline_path=[location(p) for p in baseline],
+                  trials=[], **diagnostics)
     if references:
         report.update(stack_slots=sorted(slots), stack_references=references, carried_resources=list(order))
     for position in baseline:

@@ -17437,6 +17437,44 @@ sentinel. Direct calls in both images reached the corresponding kernel entry.
 
 [Stack dependency analysis](../reference/decoded_scalar_dependency.py) · [Intel stack and score comparison](../tools/audit_intel_scalar_stack_dependency.py) · [CPU execution and rounding checks](../tools/scalar_loop_execution.py) · [Measured profiles and complete results](../evidence/intel-1.0.10072.1125/scalar-stack-dependency.json)
 
+## Reconstruction 738 · When a caller’s loop rewrites a separately compiled callee
+
+Intel followed a scalar dependency across a direct call that survived
+inlining. One function converts a signed integer to a scalar float. The
+other multiplies that value and supplies the merge input for the next
+iteration. Moving the conversion into the callee moved the rewrite there
+too. A separate direct call to that callee executed its rewritten entry.
+
+The original compiler first checks which block supplied the state at the
+end of the loop header. In a single-block loop, the marker identified
+the returning callee. The eligible predecessor was the caller’s own loop
+block, so Intel stopped before scoring. Adding a single unconditional
+jump put the call in a separate block that branches back to the header.
+Its marker identified that caller block. Intel then scored the two
+instructions across the call, changed the conversion’s merge operand
+and restored its upper lanes in the same function.
+
+| Function containing the conversion | One loop block at 10,000 backedges | Separate call block at 10,000 | Linked bytes before / after the edit |
+| --- | --- | --- | --- |
+| Caller | Stop before scoring | Edit caller | 112 / 116 |
+| Callee | Stop before scoring | Edit callee | 112 / 112 |
+
+At 9,999 backedges, Intel skipped all four cases. For each conversion
+location, the two low-count source layouts produced identical linked
+bytes. The added jump had already disappeared from those final images.
+At 10,000 it still changed the earlier dependency decision. The measured
+call counts, original marker and eligible set, ordered cross-function
+paths, all 13 default passes and complete images matched at both placements.
+
+The hardware comparison ran 6,144 paired source and reconstructed entries.
+The callers made 55,296 loop iterations, each invoking the corresponding
+callee, and another 3,072 pairs entered the callee directly. The four
+rounding modes matched the expected integer and floating-point results,
+all 16 YMM registers, MXCSR and stack state. These cases cover one
+non-inlined, returning callee with a single basic block.
+
+[Cross-function dependency flow](../reference/decoded_scalar_dependency.py) · [Compiler comparison and direct-entry execution](../tools/audit_intel_scalar_call_dependency.py) · [Measured markers, paths, images and CPU results](../evidence/intel-1.0.10072.1125/scalar-call-dependency.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -17505,8 +17543,10 @@ sentinel. Direct calls in both images reached the corresponding kernel entry.
    a dependency across a four-block loop and verifies the effect of
    exchanging the two paths into a join under identical profile counts.
    Checkpoint 737 follows a stack-carried cycle from the measured profile
-   through the exact score gate, linked image and CPU execution. Compare
-   loops whose dependency crosses a call into another function.
+   through the exact score gate, linked image and CPU execution. Checkpoint
+   738 follows the dependence across a surviving call into a returning
+   callee and verifies edits in either function. Compare callees with
+   multiple exits and the effect of branches that never return to the loop.
    Checkpoints 499–503 cover
    inlined waits, selected alignment and both output routes for an
    acyclic promoted caller. Checkpoints 504–505 trace a surviving

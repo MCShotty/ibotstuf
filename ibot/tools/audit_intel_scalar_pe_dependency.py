@@ -37,14 +37,14 @@ FIXTURE = Path(__file__).with_name('fixtures') / 'scalar_dependency_loop.S'
 NAME = 'scalar-loop.dll'
 
 
-def compile_fixture(directory, cc, double, invariant, *, last_arm=None, stack_source=None):
+def compile_fixture(directory, cc, double, invariant, *, last_arm=None, stack_source=None, fixture=None, definitions=()):
     path = directory / NAME
     subprocess.run([cc, '-shared', '-nostdlib', f'-DDOUBLE_PRECISION={int(double)}', f'-DINVARIANT_MERGE={int(invariant)}',
                     f'-DDIAMOND={int(last_arm is not None)}', f'-DOVERWRITE_LAST={int(last_arm == "overwrite")}',
                     f'-DSTACK_SOURCE={int(stack_source is not None)}', f'-DSTACK_FEEDBACK={int(stack_source == "feedback")}',
                     f'-DSTACK_READ_MODIFY_WRITE={int(stack_source == "read_modify_write")}',
                     '-Wl,--entry,scalar_driver,--image-base,0x240000000,--no-insert-timestamp,--strip-all,--export-all-symbols',
-                    '-o', path, FIXTURE], check=True)
+                    *definitions, '-o', path, fixture or FIXTURE], check=True)
     raw = path.read_bytes()
     module = pefile.PE(data=raw)
     text, = (s for s in module.sections if s.IMAGE_SCN_MEM_EXECUTE)
@@ -124,7 +124,7 @@ def observe_scores(machine, *, stack=False):
 
 
 def compile_profile(image, module, raw, section, exports, wire, decoded, loaded, tool, directory, *, double, invariant,
-                    diamond=False, stack_source=None, inspect=None):
+                    diamond=False, stack_source=None, inspect=None, execute=None):
     source = build(module, section, decoded, wire, tool, loaded)
     predicted = predict(source, tool)
     blocks, forms, order, _, decisions = predicted
@@ -133,9 +133,9 @@ def compile_profile(image, module, raw, section, exports, wire, decoded, loaded,
     built, ranges = rebuild_with_ranges(module, source.discovery, blocks, order, forms, tool, loaded, output)
     source_offsets = {name: rva-section.VirtualAddress for name, rva in exports.items()}
     linked_offsets = {name: ranges[rva][0][0] for name, rva in exports.items()}
-    hardware = check_hardware(directory, module.get_data(section.VirtualAddress, section.Misc_VirtualSize),
-                              source_offsets, built[-1], linked_offsets, double=double, invariant=invariant, diamond=diamond,
-                              stack_source=stack_source)
+    inputs = directory, module.get_data(section.VirtualAddress, section.Misc_VirtualSize), source_offsets, built[-1], linked_offsets
+    hardware = execute(*inputs) if execute else check_hardware(*inputs, double=double, invariant=invariant, diamond=diamond,
+                                                              stack_source=stack_source)
     machine, discovery, _ = z.initialize_compiler(image, module, raw, section, wire, decoded, loaded, filename=NAME)
     assert source.evidence['selected'] == discovery['filters']['frequency_retained']
     compare_entry(source, InlineGraph(machine, image), module, loaded)

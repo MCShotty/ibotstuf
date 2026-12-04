@@ -1,15 +1,17 @@
 """Compose the decoded optimization passes and compare their layout and output to Intel's compiler."""
 
 from dataclasses import replace
+from itertools import chain
 
 from ibot.reference.decoded_block_layout import decoded_block_alignments, place_profiled_blocks
 from ibot.reference.decoded_dependency_loops import decoded_dependency_loops
 from ibot.reference.decoded_function_order import order_decoded_functions
 from ibot.reference.decoded_mispredict import convert_profiled_arm
 from ibot.reference.decoded_module import normalize_decoded_function, remove_decoded_nops
-from ibot.reference.decoded_scalar_dependency import ScalarDependencyRegisters, analyze_register_loop
+from ibot.reference.decoded_scalar_dependency import DependencyCall, ScalarDependencyRegisters, analyze_register_loop
 from ibot.reference.decoded_split import apply_decoded_split
-from ibot.reference.false_dependencies import false_dependency_resources, scalar_merge_source
+from ibot.reference.false_dependencies import (false_dependency_call_form, false_dependency_callee_entry,
+                                               false_dependency_resources, scalar_merge_source)
 from ibot.reference.guarded_block_layout import JCC, fix_guarded_branches
 from ibot.reference.inline_module import inline_decoded_calls
 from ibot.reference.inline_traversal import INDIRECT_BRANCH_OPCODES
@@ -82,12 +84,67 @@ def scalar_dependency_registers(tool):
                                      tracked, xmm, names.index('XMM15'), names.index('RCX'), names.index('RSP'))
 
 
+def dependency_call_sites(body, functions, direct, describe):
+    sites, summaries = [], []
+    valid = True
+    for block in body:
+        for i, row in enumerate(block.code):
+            info = describe(row)
+            if info.returns or info.tail:
+                valid = False
+            if not info.calls:
+                continue
+            allowed, resolve = false_dependency_call_form(row, block.count)
+            if not allowed:
+                valid = False
+                continue
+            if not resolve:
+                continue
+            target = direct.get(prime(row)[0][1])
+            if target is None or target.function not in functions:
+                valid = False
+                continue
+            callee = functions[target.function]
+            rows = [inst for b in callee.blocks for inst in b.code]
+            sites.append((block.label, i, target))
+            summaries.append(dict(rva=target.function, entry=target.entry_ordinal, blocks=len(callee.blocks),
+                                  instructions=len(rows), nested_calls=sum(describe(inst).calls for inst in rows)))
+    return valid, sites, summaries
+
+
+def link_dependency_callees(sites, functions, describe):
+    callees, calls = {}, []
+    for label, row, target in sites:
+        callee = functions[target.function]
+        forest, _ = decoded_dependency_loops(callee)
+        if not false_dependency_callee_entry(target.entry_ordinal, target.function in callees, bool(forest.roots)):
+            return None
+        exits = []
+        for block in callee.blocks:
+            terminal = next((i for i in reversed(range(len(block.code))) if not describe(block.code[i]).pseudo), None)
+            if terminal is None:
+                return None
+            last = block.code[terminal]
+            if describe(last).returns:
+                exits.append((block.label, terminal))
+            elif describe(last).tail:
+                return None
+            elif not block.successors or last.opcode in INDIRECT_BRANCH_OPCODES:
+                raise NotImplementedError('Active scalar dependency in a callee with a non-returning exit or an indirect branch')
+        if any(describe(inst).calls for block in callee.blocks for inst in block.code):
+            return None
+        calls.append(DependencyCall(label, row, callee.entry, tuple(exits)))
+        callees[target.function] = callee
+    return callees, calls
+
+
 def apply_dependency_loops(functions, describe, direct, tool):
     loop_count = 0
     examined = []
     result = dict(functions)
     registers = None
-    for rva, fn in functions.items():
+    for rva in functions:
+        fn = result[rva]
         if not fn.has_optimizable_cfg:
             continue
         forest, candidates = decoded_dependency_loops(fn)
@@ -98,35 +155,35 @@ def apply_dependency_loops(functions, describe, direct, tool):
             pending.extend(loop.children)
         blocks = {b.label: b for b in fn.blocks}
         for loop in candidates:
-            rows = [row for label in loop.blocks for row in blocks[label].code]
-            region = dict(rva=rva, backedges=loop.counts[0], blocks=len(loop.blocks), instructions=len(rows))
-            callees = []
-            for row in rows:
-                if describe(row).calls:
-                    operands = prime(row)
-                    assert len(operands) == 1 and operands[0][0] == 5
-                    target = direct[operands[0][1]]
-                    callee = functions[target.function]
-                    body = [inst for block in callee.blocks for inst in block.code]
-                    # Intel can include blocks from the immediate callee. A nested call
-                    # in those blocks rejects the loop. Checking the entire body covers
-                    # every scalar candidate that can survive either decision.
-                    assert not any(scalar_merge_source(inst.opcode) for inst in body)
-                    callees.append(dict(rva=target.function, entry=target.entry_ordinal, blocks=len(callee.blocks),
-                                        instructions=len(body), nested_calls=sum(describe(inst).calls for inst in body)))
-            if callees:
-                region['callees'] = callees
-            if any(scalar_merge_source(row.opcode) for row in rows):
-                if callees:
-                    raise NotImplementedError('Active scalar dependency across calls')
-                if registers is None:
-                    registers = scalar_dependency_registers(tool)
-                if len(loop.blocks) > 1:
-                    ordinal = {block.label: i for i, block in enumerate(fn.blocks)}
-                    region['block_ordinals'] = [ordinal[label] for label in loop.blocks]
-                updated, region['scalar'] = analyze_register_loop(tuple(blocks[label] for label in loop.blocks), registers)
-                blocks.update((block.label, block) for block in updated)
+            body = tuple(blocks[label] for label in loop.blocks)
+            region = dict(rva=rva, backedges=loop.counts[0], blocks=len(body), instructions=sum(len(b.code) for b in body))
             examined.append(region)
+            valid, sites, summaries = dependency_call_sites(body, result, direct, describe)
+            if summaries:
+                region['callees'] = summaries
+            called_blocks = (b for _, _, target in sites for b in result[target.function].blocks)
+            if not any(scalar_merge_source(row.opcode) for b in chain(body, called_blocks) for row in b.code):
+                continue
+            linked = link_dependency_callees(sites, result, describe) if valid else None
+            if linked is None:
+                region['call_admission'] = 'rejected'
+                continue
+            callees, calls = linked
+            if registers is None:
+                registers = scalar_dependency_registers(tool)
+            ordinal = {b.label: i for i, b in enumerate(fn.blocks)}
+            if len(body) > 1:
+                region['block_ordinals'] = [ordinal[b.label] for b in body]
+            group = (*body, *(b for callee in callees.values() for b in callee.blocks))
+            if calls:
+                region['instruction_blocks'] = [(rva, ordinal[b.label]) for b in body]
+                region['instruction_blocks'].extend((owner, i) for owner, callee in callees.items() for i in range(len(callee.blocks)))
+            updated, region['scalar'] = analyze_register_loop(group, registers, calls=calls)
+            changes = {new.label: new for old, new in zip(group, updated, strict=True) if old is not new}
+            blocks.update((key, changes[key]) for key in blocks.keys() & changes)
+            for owner, callee in callees.items():
+                if any(b.label in changes for b in callee.blocks):
+                    result[owner] = replace(callee, blocks=tuple(changes.get(b.label, b) for b in callee.blocks))
         if any(blocks[b.label] is not b for b in fn.blocks):
             result[rva] = replace(fn, blocks=tuple(blocks[b.label] for b in fn.blocks))
     return result, dict(natural_loops=loop_count, admitted_loops=examined)

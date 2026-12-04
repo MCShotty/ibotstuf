@@ -64,29 +64,47 @@ def direct_kernel_call(code, offsets):
     return call
 
 
-def check_hardware(directory, text, source_offsets, linked, linked_offsets, *, double, invariant, diamond=False,
-                   stack_source=None):
+def state_library(directory, text, source_offsets, linked, linked_offsets, *options):
     (directory / 'scalar-source.bin').write_bytes(text)
     (directory / 'scalar-linked.bin').write_bytes(linked)
     definitions = [f'-D{image}_{name.upper()}={offset}' for image, offsets in
                    (('SOURCE', source_offsets), ('LINKED', linked_offsets)) for name, offset in offsets.items()]
     library = directory / 'scalar-host.so'
+    subprocess.run(['cc', '-shared', '-nostdlib', *options, *definitions, '-o', library, WRAPPER], cwd=directory, check=True)
+    return ctypes.CDLL(str(library))
+
+
+def entry_pair(handle, entry):
+    pair = [getattr(handle, f'{image}_{entry}') for image in ('source', 'linked')]
+    for fn in pair:
+        fn.argtypes, fn.restype = (ctypes.c_void_p, ctypes.c_void_p), None
+    return pair
+
+
+def matching_state(pair, state, size, case):
+    results = []
+    for fn in pair:
+        out = ctypes.create_string_buffer(size)
+        fn(state, out)
+        results.append(out.raw)
+    assert results[0] == results[1], case
+    return results[1]
+
+
+def check_hardware(directory, text, source_offsets, linked, linked_offsets, *, double, invariant, diamond=False,
+                   stack_source=None):
     stack = stack_source is not None
     output_size = 548 + 8 * (diamond or stack) + 8 * stack
     extra = {}
     if stack:
         extra['direct_calls'] = dict(source=direct_kernel_call(text, source_offsets), linked=direct_kernel_call(linked, linked_offsets))
-    subprocess.run(['cc', '-shared', '-nostdlib', f'-DOBSERVE_R9={int(diamond or stack)}',
-                    f'-DOBSERVE_STACK={int(stack)}', *definitions,
-                    '-o', library, WRAPPER], cwd=directory, check=True)
-    handle = ctypes.CDLL(str(library))
+    handle = state_library(directory, text, source_offsets, linked, linked_offsets, f'-DOBSERVE_R9={int(diamond or stack)}',
+                           f'-DOBSERVE_STACK={int(stack)}')
     dest, accumulator, width = (5, 4, 8) if double else (1, 2, 4)
     digest = hashlib.sha256()
     calls = 0
     for entry in ('driver', 'kernel'):
-        pair = [getattr(handle, f'{image}_{entry}') for image in ('source', 'linked')]
-        for fn in pair:
-            fn.argtypes, fn.restype = (ctypes.c_void_p, ctypes.c_void_p), None
+        pair = entry_pair(handle, entry)
         for seed, integer, iterations, rounding in product(range(2), INPUTS, (1, 2, 51), range(4)):
             vectors = hashlib.shake_256(bytes([seed])).digest(512)
             if diamond:
@@ -94,13 +112,7 @@ def check_hardware(directory, text, source_offsets, linked, linked_offsets, *, d
                 vectors = vectors[:16] + struct.pack('<f', -3.5) + vectors[20:]
             mxcsr = 0x1f80 | (rounding << 13) | seed
             state = vectors + struct.pack('<QII', iterations, integer & 0xffffffff, mxcsr)
-            results = []
-            for fn in pair:
-                out = ctypes.create_string_buffer(output_size)
-                fn(state, out)
-                results.append(out.raw)
-            original, actual = results
-            assert original == actual, (entry, seed, integer, iterations, rounding)
+            actual = matching_state(pair, state, output_size, (entry, seed, integer, iterations, rounding))
             returned, count, stack_delta, _, status = struct.unpack_from('<4QI', actual, 512)
             assert (count, stack_delta, status & ~63) == (0, 0, mxcsr & ~63)
             assert actual[15*32:16*32] == vectors[15*32:16*32]

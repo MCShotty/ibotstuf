@@ -18,6 +18,10 @@
     movabsq $0x6db579e1ca03f84b, %r9
     movq %r9, (%rsp)
 #endif
+#if OBSERVE_CALLEE_FRAME
+    movl %edx, %eax
+    cmpl %edx, %edx
+#endif
     call \body + \offset
     movq 40(%rsp), %rsi
     .irp n,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15
@@ -36,6 +40,10 @@
     popq %r10
     andl $0x8d5, %r10d
     movq %r10, 536(%rsi)
+#if OBSERVE_CALLEE_FRAME
+    subq 48(%rsp), %r11
+    movq %r11, 548(%rsi)
+#endif
     movq %rsp, %r10
     subq 48(%rsp), %r10
     movq %r10, 528(%rsi)
