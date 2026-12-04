@@ -2,7 +2,7 @@
   "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
   "trace_agent_sha256": "c810ff30323b00896b6693918006889c7b40be9dc08ca98cfdef8ca976e29441",
   "source_sha256": "146dc260270c825cada3225e570ebfac9eedb7c5ab17abdb572154dabd0982aa",
-  "selection_receipt_sha256": "269985799f0d3af0f4f4eef33c1bb5bed14ca82c58143bf025ce01858b58c526",
+  "selection_receipt_sha256": "61c3710bc58ec3c106298d8f6313e0848428002aa5b2220ea86815c7c308f62b",
   "source_execution": {
     "instructions": 10,
     "calls": 1,

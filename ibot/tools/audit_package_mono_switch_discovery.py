@@ -109,16 +109,19 @@ class DiscoveryCompiler(SectionProfileProbe):
         self.put(addresses + 0x30, '16x2Q', 0, 15)
         self.run(0x18121d, 0x181235)
 
+    def exception_tracker(self, module):
+        directory = module.OPTIONAL_HEADER.DATA_DIRECTORY[3]
+        tracker = self.reserve(0x120)
+        self.put(tracker + 0x88, '3Q', self.loaded, self.loaded + directory.VirtualAddress, directory.Size)
+        return tracker
+
     def prepare_discovery(self, module, serialized, start, end):
         self.section_start = start
         self.settings()
         self.outer_registers(self.loaded, end)
         self.run(0x180be0, 0x180f6c)
         self.run(0x181251, 0x18126a)
-        directory = module.OPTIONAL_HEADER.DATA_DIRECTORY[3]
-        tracker = self.reserve(0x120)
-        self.put(tracker + 0x88, '3Q', self.loaded, self.loaded + directory.VirtualAddress, directory.Size)
-        self.put(FRAME + 0x1d8, 'Q', tracker)
+        self.put(FRAME + 0x1d8, 'Q', self.exception_tracker(module))
         self.put(FRAME + 0xe90, 'Q', self.loaded)
         self.put(FRAME + 0xbd0, 'Q', self.loaded + end)
         headers = module.get_data(0, module.OPTIONAL_HEADER.SizeOfHeaders)

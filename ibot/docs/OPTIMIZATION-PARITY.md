@@ -16184,10 +16184,56 @@ for this module.
 
 [Whole-module replay](../tools/audit_package_mono_module_discovery.py) · [Per-stage address hashes, all table sizes, replacements and surviving jumps](../evidence/intel-1.0.10072.1125/package-mono-module-discovery.json) · [Portable candidate and window rules](../reference/direct_function_discovery.py)
 
+## Reconstruction 702 · Which Mono functions reach the optimization passes
+
+Intel's compiler registered all 115 switch tables, then dropped all 86
+functions that owned them while lifting Mono's decoded code. The other 515
+functions reached the optimization dispatcher with 16,274 basic blocks and
+68,797 compiler instructions. The compiler made the same choices at both
+load addresses. This establishes a second selection step after the 601
+functions reported in checkpoint 701.
+
+| Point in the original DLL | Functions in the decoder index | Functions in the compiler index |
+| --- | ---: | ---: |
+| After constructing the compiler and registering its switch tables | 601 | 0 |
+| After lifting at `0x1646b0` | 515 | 515 |
+| After attaching the branch profile at `0x173a40` | 515 | 515 |
+| On entry to the optimization dispatcher at `0x175ef0` | 515 | 515 |
+
+The original Windows exception reader indexed 19,004 unwind addresses in
+the matched DLL. It found a primary exception record for 533 of the 601
+retained functions. The other 68 fell outside every exception-directory
+extent. The reader
+associated 675 additional chained records with those roots. It assigned
+479 roots to the plain format. For the other 54 it tried reader kinds 2
+and 1 before accepting kind 4. The per-function records and their chains
+matched at both placements.
+
+Intel's PE reader also supplied all 278 named import slots to the compiler
+before lifting. The PE contains 38 further imports identified by ordinal.
+The callback registered exactly the import addresses and names that an
+independent parse of the DLL recovered for its named entries.
+
+This replay uses Intel's 103-setting constructor, a modeled Windows file
+mapping and a controlled output address. It stops at the dispatcher. The
+effect of the embedded compiler library's static initialization on the
+86 omissions, and the lowering decision responsible for each one, remain
+open. Applying this result as a general rule for switch functions would
+require evidence from those decisions.
+
+A historical replay also found a stale source-receipt hash in the
+independent PE inlining comparison. Rerunning it corrected the hash and
+reproduced all 2,104 caller results.
+
+[Whole-module compiler replay](../tools/audit_package_mono_compiler_intake.py) · [Function counts, omitted RVAs, exception records and layout fingerprint](../evidence/intel-1.0.10072.1125/package-mono-compiler-intake.json) · [Corrected PE inlining comparison](../evidence/intel-1.0.10072.1125/independent-pe-inlining.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
-   application callbacks are established. Checkpoints 499–503 cover
+   application callbacks are established. Checkpoint 702 follows the 601
+   selected Mono functions to the 515 reaching the dispatcher. Compare
+   those choices and the passes after running the compiler library's
+   startup initializers. Checkpoints 499–503 cover
    inlined waits, selected alignment and both output routes for an
    acyclic promoted caller. Checkpoints 504–505 trace a surviving
    indirect fallback inside a hot loop through admission, scalar
