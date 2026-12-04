@@ -18,7 +18,7 @@ PROFILE_BRANCH = 0x121ad
 REPETITIONS = 128
 
 
-def controlled_profiles(module, raw, miss_counts, *, branch=PROFILE_BRANCH, repetitions=REPETITIONS):
+def controlled_profiles(module, raw, miss_counts, *, branch=PROFILE_BRANCH, repetitions=REPETITIONS, whole_module=False):
     _, branches, intervals = z.measure_workload(raw, z.PROFILE_BASES[0])
     digest = hashlib.sha512(raw).digest()
     baseline = write_file_hash_profile(z.MODULE, digest, branches, intervals)
@@ -28,7 +28,7 @@ def controlled_profiles(module, raw, miss_counts, *, branch=PROFILE_BRANCH, repe
                        if e.struct.BeginAddress <= branch < e.struct.EndAddress)
 
     def scale(origin, count):
-        return count * repetitions if first <= origin < last else count
+        return count * repetitions if whole_module or first <= origin < last else count
 
     ranges = [(a, b, scale(a, n)) for a, b, n in intervals]
     (pc, target, taken, _), = (row for row in branches if row[0] == branch)
@@ -37,8 +37,9 @@ def controlled_profiles(module, raw, miss_counts, *, branch=PROFILE_BRANCH, repe
         assert 0 <= misses <= scale(pc, taken)
         samples = [(a, b, scale(a, n), misses if a == pc else actual) for a, b, n, actual in branches]
         controls[misses] = write_file_hash_profile(z.MODULE, digest, samples, ranges)
-    return dict(measured_profile_sha256=z.sha(baseline), scaled_function=[first, last], factor=repetitions,
-                branch_rva=pc, target_rva=target, measured_taken=taken, controlled_taken=scale(pc, taken)), controls
+    scope = dict(branch_function=[first, last], scaled_module=True) if whole_module else dict(scaled_function=[first, last])
+    return dict(measured_profile_sha256=z.sha(baseline), **scope, factor=repetitions, branch_rva=pc, target_rva=target,
+                measured_taken=taken, controlled_taken=scale(pc, taken)), controls
 
 
 def audit(dll, library):

@@ -17545,6 +17545,43 @@ the alternating upper lanes of the crossed cycles.
 
 [Candidate selection](../reference/scalar_dependency_rewrite.py) · [PE and CPU comparison](../tools/audit_intel_scalar_pe_candidates.py) · [Measured profiles, score paths and linked output](../evidence/intel-1.0.10072.1125/scalar-pe-candidates.json)
 
+## Reconstruction 741 · Two inlined copies share the miss count for a conditional memory increment
+
+Windows zlib calls the same routine twice from the compression function at
+`0x12af0`. The branch at `0x10ebe` skips a 16-bit increment in a frequency
+table. The two call sites each ran nine times in the measured workload.
+The branch itself ran 135 times through the first site and once through
+the second. Intel split its profile evenly between the inlined copies,
+in proportion to the calls. Each copy received 52,224 branch visits
+and 11,520 taken edges when the measured module profile was repeated 768
+times. The original branch retained zero visits.
+
+The two input profiles differ by one byte in a controlled miss counter.
+Intel rounds down when it assigns that counter to each copy. The
+reconstruction makes the same decisions and emits the same instructions.
+
+| Misses supplied for the original branch | Misses per inlined copy | Intel's decision | Linked image |
+| ---: | ---: | --- | ---: |
+| 19,999 | 9,999 | Keep both branches | 55,424 bytes |
+| 20,000 | 10,000 | Convert both to conditional address selection | 55,488 bytes |
+
+Each conversion replaces a 17-byte sequence with 46 bytes. When the
+original branch would skip the increment, the emitted code selects a
+word in its own 16-byte stack frame, increments that word and restores
+the stack pointer. When it would update the table, the emitted code
+reads and increments the original application word.
+
+The measured workload exercised 106 table increments and 30 skips. A
+10,542-byte input held out from profiling exercised another 15 increments
+and two skips, including a skip through each copy. Executing the Windows
+code under x86-64 emulation verified the address, width and value of each
+memory access in the converted region, the application word at the join,
+and the compressed and decompressed output. Across all 36 functions the
+13 pass results, relocation records and complete linked bytes matched
+Intel at both load addresses.
+
+[Conditional memory lowering](../reference/decoded_mispredict.py) · [Native compilation and execution comparison](../tools/audit_intel_zlib_cloned_increment.py) · [Profile allocation, memory effects and linked output](../evidence/intel-1.0.10072.1125/zlib-cloned-increment.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -17620,6 +17657,8 @@ the alternating upper lanes of the crossed cycles.
    before looking for nested calls. Checkpoint 740 verifies competing
    scalar candidates through the same PE-to-image path and corrects
    the trial selection when only the integer input feeds back.
+   Checkpoint 741 follows one conditional memory increment through both
+   inlined copies, the per-copy miss threshold and execution of both paths.
    Extend branch-conversion region discovery and rejection to profiled
    branches beyond the verified single-arm shapes.
    Checkpoints 499–503 cover

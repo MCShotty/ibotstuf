@@ -50,7 +50,7 @@ def checked_promotion_sites(functions):
 def branch_conversion_tables(tool):
     roots, desc = llvm_lift_tables(tool)
     widths, aliases = register_aliases(tool)
-    return roots, widths, desc, aliases, register_subregisters(tool), instruction_flags(tool)
+    return roots, widths, desc, aliases, register_subregisters(tool), instruction_flags(tool), memory_operand_indices(tool)
 
 
 def convert_mispredictions(functions, tool):

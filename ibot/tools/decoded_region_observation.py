@@ -16,7 +16,7 @@ from .audit_package_mono_early_cfg import EarlyBlocks, decoded
 from .decoded_dispatch_pipeline import convert_mispredictions
 
 
-def observe_regions(machine, image, tool):
+def observe_regions(machine, image, tool, *, inspect_input=None):
     sites = json.loads((z.EVIDENCE / 'pass-sequence.json').read_bytes())['pass_sites']
     (entry, end), = ((int(k), s['return_rva']) for k, s in sites.items() if s['name'] == 'IBTMispredictOpt')
     workers = {row[2]: name for row, name in zip(METHODS, mp.CONVERSION_STAGES, strict=True)}
@@ -45,6 +45,8 @@ def observe_regions(machine, image, tool):
         if site == entry:
             capture = EarlyBlocks(machine, image)
             originals.update(decoded(capture.snapshot(), capture.preserve_nops))
+            if inspect_input is not None:
+                report['input'] = inspect_input(originals)
             for owner, labels in capture.labels.items():
                 for ptr, label in labels.items():
                     locations[ptr] = owner, label
@@ -60,11 +62,18 @@ def observe_regions(machine, image, tool):
         elif site == REGION_CALL:
             owner, label = locations[vm.reg_read(x.UC_X86_REG_RDX)]
             fn, _, metadata = originals[owner]
+
+            def source_rva(block):
+                offset = metadata[block][2]
+                return None if offset == 0xffffffff else owner + offset
+
             head = next(b for b in fn.blocks if b.label == label)
-            edges = [[owner+metadata[e.target][2], e.samples, e.misses] for e in head.successors]
+            edges = [[source_rva(e.target), e.samples, e.misses] for e in head.successors]
             assert mp.branch_is_eligible(len(edges), True, head.count, edges[0][1], edges[1][1], edges[0][2])
-            current = dict(function_rva=owner, head_rva=owner+metadata[label][2], head_count=head.count,
+            current = dict(function_rva=owner, head_rva=source_rva(label), head_count=head.count,
                            edges=edges, stages=[], stage_results=[], predicates=[], unsupported=0, installed=False)
+            if current['head_rva'] is None:
+                current.update(head_ordinal=label, successor_ordinals=[e.target for e in head.successors])
             assert (owner, label) not in pending
             pending[owner, label] = current
             report['regions'].append(current)

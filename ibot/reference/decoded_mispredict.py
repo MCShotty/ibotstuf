@@ -11,6 +11,7 @@ from .x86_shortening import prime_operand_count
 
 RSP = 61
 EFLAGS = 28
+MEMORY_EFFECTS = (1 << 19) | (1 << 20)  # LLVM descriptor bits for mayLoad and mayStore.
 
 
 def prime(row):
@@ -129,7 +130,7 @@ def convert_register_arm(function, head_label, roots, widths, descriptors):
     return install_fallthrough_region(function, head, arm, join, lowered)
 
 
-def integer_arm_address(row, descriptor, aliases):
+def integer_arm_address(row, descriptor, aliases, memory_operands, flags):
     """Locate a scalar address tuple or validate a register-only instruction copied into the arm."""
     operands = prime(row)
     if descriptor.implicit_reads or set(descriptor.implicit_definitions) - {EFLAGS}:
@@ -138,11 +139,14 @@ def integer_arm_address(row, descriptor, aliases):
         if (descriptor.explicit_definitions != 1 or not operands or operands[0][0] != 1
                 or not mp.TEMPORARY_GPR_CANDIDATES.intersection(aliases[operands[0][1]])):
             raise NotImplementedError('Unverified destination in a conditional memory arm')
-    if len(operands) == 6:
-        start = 0 if row.opcode.endswith('mr') else 1
-        if (tuple(k for k, _ in operands[start:start+5]) != (1, 2, 1, 2, 1)
-                or operands[start+4][1] or operands[5 if start == 0 else 0][0] != 1
-                or not row.opcode.startswith(('MOV8', 'MOV16', 'MOV32', 'MOV64', 'MOVSX', 'MOVZX', 'LEA64'))):
+    start = memory_operands.get(row.opcode)
+    if start is not None:
+        address = operands[start:start + 5]
+        other = operands[:start] + operands[start + 5:]
+        transfer = row.opcode.startswith(('MOV8', 'MOV16', 'MOV32', 'MOV64', 'MOVSX', 'MOVZX', 'LEA64'))
+        arithmetic = row.opcode.startswith(('ADD', 'SUB', 'AND', 'OR', 'XOR')) and flags & MEMORY_EFFECTS == MEMORY_EFFECTS
+        if (tuple(k for k, _ in address) != (1, 2, 1, 2, 1) or address[4][1] or len(other) != 1
+                or not ((transfer and other[0][0] == 1) or (arithmetic and start == 0 and other[0][0] in (1, 2)))):
             raise NotImplementedError('Unverified effective address in a conditional memory arm')
         return start
     if (not row.opcode.startswith(('ADD', 'SUB', 'AND', 'SHR', 'MOVSX', 'MOVZX'))
@@ -152,7 +156,7 @@ def integer_arm_address(row, descriptor, aliases):
     return None
 
 
-def convert_memory_arm(function, head_label, widths, descriptors, aliases, subregisters):
+def convert_memory_arm(function, head_label, widths, descriptors, aliases, subregisters, opcode_flags, memory_operands):
     """Lower a conditional integer memory arm, including address spills and predicate reloads."""
     _, head, arm, join = fallthrough_region(function, head_label)
     body = arm.code[:-1] if arm.code[-1].opcode in ('JMP_1', 'JMP_4') else arm.code
@@ -174,13 +178,15 @@ def convert_memory_arm(function, head_label, widths, descriptors, aliases, subre
             # The first eight bytes of a memory region's frame are its substitute address.
             slots[register] = 1 + len(scratch_slots) + len(restore_slots)
 
-    addresses, stack_operands, effects = {}, [], []
+    addresses, stack_operands, effects, first_effect = {}, [], [], []
     for i, row in enumerate(body):
         desc = descriptors[row.opcode]
-        start = integer_arm_address(row, desc, aliases)
+        start = integer_arm_address(row, desc, aliases, memory_operands, opcode_flags[row.opcode])
         stack_operands.append(start)
+        first_effect.append(len(effects))
+        copied_effect = 'define' if EFLAGS in desc.implicit_definitions else 'copy'
         if start is None or row.opcode in ('LEA64r', 'LEA64_32r'):
-            effects.append('define' if EFLAGS in desc.implicit_definitions else 'copy')
+            effects.append(copied_effect)
             continue
         scratch, spill = mp.select_region_scratch_register(before[i], spanning, pool, frozenset(), exclusions,
                                                            aliases[frame_register])
@@ -189,7 +195,8 @@ def convert_memory_arm(function, head_label, widths, descriptors, aliases, subre
         if spill:
             reserve(scratch_slots, scratch)
         addresses[i] = mp.sanitize_memory_address(row, start, scratch)
-        effects.append('predicate')
+        # A predicated address consumes flags before the copied memory operation can change them.
+        effects.extend(('predicate', copied_effect))
 
     for row in body:
         desc = descriptors[row.opcode]
@@ -216,11 +223,12 @@ def convert_memory_arm(function, head_label, widths, descriptors, aliases, subre
     lowered.extend((mp.lower_flag_capture(RSP, condition, prime(head.code[-1])[-1][1]), *flags))
     restore_order = mp.register_slot_order(restore_slots)
     lowered.extend(mp.lower_unconditional_spill(r, False, restore_slots[r], RSP) for r in reversed(restore_order))
+    first_effect.append(len(effects))
     if restore_order:
         effects.append('predicate')
     _, reloads = mp.flag_record_placement(tuple(effects), False)
     for i, row in enumerate(body):
-        if i in reloads:
+        if first_effect[i] in reloads:
             lowered.append(mp.lower_flag_reload(RSP, predicate))
         if i in addresses:
             address, access = addresses[i]
@@ -229,7 +237,7 @@ def convert_memory_arm(function, head_label, widths, descriptors, aliases, subre
             lowered.extend((*selected, access))
         else:
             lowered.append(mp.offset_stack_reference(row, stack_operands[i], RSP, frame) or row)
-    if len(body) in reloads:
+    if first_effect[-1] in reloads:
         lowered.append(mp.lower_flag_reload(RSP, predicate))
     for r in restore_order:
         restore = mp.conditional_move_instruction(mp.lower_unconditional_spill(r, True, restore_slots[r], RSP), 5)
@@ -239,7 +247,7 @@ def convert_memory_arm(function, head_label, widths, descriptors, aliases, subre
     return install_fallthrough_region(function, head, arm, join, (*lowered, leave))
 
 
-def convert_profiled_arm(function, head_label, roots, widths, descriptors, aliases, subregisters, opcode_flags):
+def convert_profiled_arm(function, head_label, roots, widths, descriptors, aliases, subregisters, opcode_flags, memory_operands):
     _, head, taken, arm = conditional_blocks(function, head_label)
     if len(taken.successors) == 1 and taken.successors[0].target == arm.label:
         # Each interior block receives a flag computation. The lowerer declines the direct Jcc leaf.
@@ -249,6 +257,6 @@ def convert_profiled_arm(function, head_label, roots, widths, descriptors, alias
         if not accepted:
             return function
         raise NotImplementedError('Unverified lowering of a direct conditional predicate')
-    if any(opcode_flags[row.opcode] & 0x180000 for row in arm.code):  # LLVM mayLoad or mayStore
-        return convert_memory_arm(function, head_label, widths, descriptors, aliases, subregisters)
+    if any(opcode_flags[row.opcode] & MEMORY_EFFECTS for row in arm.code):
+        return convert_memory_arm(function, head_label, widths, descriptors, aliases, subregisters, opcode_flags, memory_operands)
     return convert_register_arm(function, head_label, roots, widths, descriptors)
