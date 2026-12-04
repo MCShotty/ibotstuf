@@ -78,13 +78,18 @@ def function_records(p, meta, image_size, ranks):
         for name, lo, hi in zip(REGIONS, boundaries[::2], boundaries[1::2], strict=True):
             assert 0 <= lo <= hi <= image_size
             if lo < hi:
-                spans.append((lo, hi))
+                spans.append((lo, hi, name))
                 counts[name] += 1
                 totals[name] += hi - lo
         records.append([rva, eligible, tag, *boundaries])
+    body, body_end = vector_bounds(p, meta + 0x20, 1)
+    assert body_end - body == image_size
     cursor = 0
-    for lo, hi in sorted(spans):
-        assert lo == cursor
+    for lo, hi, name in sorted(spans):
+        if lo != cursor:
+            assert name in ('hot_unwind', 'cold_unwind') and lo == ((cursor + 3) & ~3)
+            assert bytes(p.vm.mem_read(body + cursor, lo - cursor)) == bytes(lo - cursor)
+            totals['unwind_alignment_padding'] += lo - cursor
         cursor = hi
     assert cursor == image_size
     # Both original metadata indexes store the physical rank in source-function order.

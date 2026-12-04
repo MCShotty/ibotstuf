@@ -7,8 +7,9 @@ from ibot.reference.decoded_dependency_loops import decoded_dependency_loops
 from ibot.reference.decoded_function_order import order_decoded_functions
 from ibot.reference.decoded_mispredict import convert_profiled_arm
 from ibot.reference.decoded_module import normalize_decoded_function, remove_decoded_nops
+from ibot.reference.decoded_scalar_dependency import ScalarDependencyRegisters, analyze_register_loop
 from ibot.reference.decoded_split import apply_decoded_split
-from ibot.reference.false_dependencies import scalar_merge_source
+from ibot.reference.false_dependencies import false_dependency_resources, scalar_merge_source
 from ibot.reference.guarded_block_layout import JCC, fix_guarded_branches
 from ibot.reference.inline_module import inline_decoded_calls
 from ibot.reference.inline_traversal import INDIRECT_BRANCH_OPCODES
@@ -22,7 +23,7 @@ from .audit_package_mono_compiler_intake import binary_functions
 from .audit_package_mono_optimization_passes import FRAME, run_passes
 from .audit_package_mono_symbolic_writer import input_digest
 from .decoded_dispatch_inputs import SourceBlock, stage_fingerprint, symbolic_program
-from .llvm19_mc import instruction_flags, register_aliases, register_subregisters
+from .llvm19_mc import instruction_flags, register_aliases, register_parents, register_subregisters
 from .mono_writer_operands import read_program
 
 
@@ -70,9 +71,22 @@ def convert_mispredictions(functions, tool):
     return result, conditional, converted
 
 
-def checked_dependency_loops(functions, describe, direct):
+def scalar_dependency_registers(tool):
+    _, descriptors = llvm_lift_tables(tool)
+    _, aliases = register_aliases(tool)
+    names, roots = register_parents(tool)
+    assert len(roots) == len(aliases)
+    tracked, _ = false_dependency_resources(names, aliases, ())
+    xmm = frozenset(names.index(f'XMM{i}') for i in range(16))
+    return ScalarDependencyRegisters(roots, aliases, descriptors, instruction_flags(tool), tracked, xmm,
+                                     names.index('XMM15'), names.index('RCX'))
+
+
+def apply_dependency_loops(functions, describe, direct, tool):
     loop_count = 0
     examined = []
+    result = dict(functions)
+    registers = None
     for rva, fn in functions.items():
         if not fn.has_optimizable_cfg:
             continue
@@ -82,10 +96,9 @@ def checked_dependency_loops(functions, describe, direct):
             loop = pending.pop()
             loop_count += 1
             pending.extend(loop.children)
-        bodies = {b.label: b.code for b in fn.blocks}
+        blocks = {b.label: b for b in fn.blocks}
         for loop in candidates:
-            rows = [row for label in loop.blocks for row in bodies[label]]
-            assert not any(scalar_merge_source(row.opcode) for row in rows)
+            rows = [row for label in loop.blocks for row in blocks[label].code]
             region = dict(rva=rva, backedges=loop.counts[0], blocks=len(loop.blocks), instructions=len(rows))
             callees = []
             for row in rows:
@@ -103,8 +116,17 @@ def checked_dependency_loops(functions, describe, direct):
                                         instructions=len(body), nested_calls=sum(describe(inst).calls for inst in body)))
             if callees:
                 region['callees'] = callees
+            if any(scalar_merge_source(row.opcode) for row in rows):
+                if callees or len(loop.blocks) != 1:
+                    raise NotImplementedError('Active scalar dependency across blocks or calls')
+                if registers is None:
+                    registers = scalar_dependency_registers(tool)
+                label, = loop.blocks
+                blocks[label], region['scalar'] = analyze_register_loop(blocks[label], registers)
             examined.append(region)
-    return dict(natural_loops=loop_count, admitted_loops=examined)
+        if any(blocks[b.label] is not b for b in fn.blocks):
+            result[rva] = replace(fn, blocks=tuple(blocks[b.label] for b in fn.blocks))
+    return result, dict(natural_loops=loop_count, admitted_loops=examined)
 
 
 def predict_through_inlining(functions, headers, symbols, tags, profile_entries, tool, *, promote=None,
@@ -144,7 +166,7 @@ def predict_decoded(functions, headers, opcodes, ranks, symbols, tags, profile_e
     record('IBTMispredictOpt')
     functions = {r: place_profiled_blocks(f, describe) for r, f in functions.items()}
     record('ReorderBasicBlocks')
-    loops = checked_dependency_loops(functions, describe, symbols)
+    functions, loops = apply_dependency_loops(functions, describe, symbols, tool)
     record('AngelFireFalseDepBreaker')
 
     def size(row):

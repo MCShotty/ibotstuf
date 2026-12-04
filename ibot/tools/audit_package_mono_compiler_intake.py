@@ -172,7 +172,7 @@ class Compiler(ModuleDiscovery):
             node, _, address, name, length = self.get(node, '5Q')
             self.named_imports[address-self.loaded] = bytes(self.vm.mem_read(name, length))
         module.parse_data_directories(directories=[1])
-        entries = [entry for library in module.DIRECTORY_ENTRY_IMPORT for entry in library.imports]
+        entries = [entry for library in getattr(module, 'DIRECTORY_ENTRY_IMPORT', ()) for entry in library.imports]
         self.ordinal_imports = sorted(e.address-module.OPTIONAL_HEADER.ImageBase for e in entries if e.import_by_ordinal)
         assert len(self.named_imports) == count
         assert self.named_imports == {e.address-module.OPTIONAL_HEADER.ImageBase: e.name for e in entries if not e.import_by_ordinal}

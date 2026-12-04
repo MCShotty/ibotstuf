@@ -63,11 +63,12 @@ def compare_entry(source, graph, module, loaded):
                         fetch, = (p for p in b.code if p.location == switch.load)
                         assert fetch.operands[3] == (1, graph.capture.machine.get(handle+8, 'H')[0])
                 handle = annotation_value(row, COUNT)
-                actual_count = annotation_value(actual, graph.tags['Count'])
+                actual_count = annotation_value(actual, graph.tags.get('Count', -1))
                 assert (handle is None) == (actual_count is None)
                 if handle is not None:
                     assert source.counts[handle] == graph.counts[actual_count]
-                assert (annotation_value(row, CALL_PROFILE) is None) == (annotation_value(actual, graph.tags['CallProfile']) is None)
+                actual_profile = annotation_value(actual, graph.tags.get('CallProfile', -1))
+                assert (annotation_value(row, CALL_PROFILE) is None) == (actual_profile is None)
                 assert targets(source.profile_entries(row), source.symbols) == targets(graph.profile_entries(actual), graph.symbols)
 
 

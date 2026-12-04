@@ -57,8 +57,10 @@ def compare_native_writer(p, funcs, order, section, built):
     external, _ = writer.relocation_rows(p, meta, 0xd8)
     linked = writer.relocate(p, meta, body, layout, external)
     output, checksum = symbolic.comparison(built, provisional, positions, native_forms, layout, external, body, linked)
-    records = writer.function_records(p, meta, len(body), {r: i for i, r in enumerate(order)})['rows']
-    return output, checksum, records
+    records = writer.function_records(p, meta, len(body), {r: i for i, r in enumerate(order)})
+    if padding := records['region_bytes'].get('unwind_alignment_padding'):
+        output['unwind_alignment_padding'] = padding
+    return output, checksum, records['rows']
 
 
 def compare_writer(image, module, raw, section, wire, decoded, loaded, encoder, previous):

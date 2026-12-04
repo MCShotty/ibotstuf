@@ -164,6 +164,15 @@ int main(int argc, char **argv) {
             std::cout << i << ' ' << registers->getName(i) << '\n';
         return 0;
     }
+    if (argc == 2 && std::string(argv[1]) == "--superregisters") {
+        for (unsigned reg = 1; reg < registers->getNumRegs(); ++reg) {
+            unsigned parent = reg;
+            for (llvm::MCSuperRegIterator super(reg, registers.get()); super.isValid(); ++super)
+                parent = *super;
+            std::cout << reg << ' ' << registers->getName(reg) << ' ' << parent << '\n';
+        }
+        return 0;
+    }
     if (argc == 2 && std::string(argv[1]) == "--register-aliases") {
         printRegisterAliases(*registers);
         return 0;

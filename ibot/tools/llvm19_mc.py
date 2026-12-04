@@ -32,6 +32,17 @@ def register_subregisters(tool):
     return tuple(result)
 
 
+def register_parents(tool):
+    names, parents = [''], [0]
+    for row in subprocess.check_output([tool, '--superregisters'], text=True).splitlines():
+        reg, name, parent = row.split()
+        if int(reg) != len(names):
+            raise ValueError('Invalid LLVM superregister record')
+        names.append(name)
+        parents.append(int(parent))
+    return tuple(names), tuple(parents)
+
+
 def encode_symbolic_forms(tool, forms, mode):
     """Encode named MC instructions with their flags and symbolic displacement placeholders."""
     if mode not in ("--measure", "--unlinked"):

@@ -17325,6 +17325,46 @@ visit counts at every observed branch head.
 
 [PE switch recovery](../tools/pe_profile_intake.py) · [Combined compilation and execution](../tools/audit_intel_zlib_combined_regions.py) · [Pass, relocation and workload results](../evidence/intel-1.0.10072.1125/zlib-combined-regions.json)
 
+## Reconstruction 735 · When Intel breaks a scalar dependency in a profiled Windows loop
+
+At 9,999 measured loop backedges Intel left both copies of each numerical loop
+alone. At 10,000 it rewrote the inlined copy of the single- and double-precision
+loops. It replaced the conversion's merge input with XMM15 and inserted
+`VMOVSS` or `VMOVSD` before the multiply so the original upper lanes reached
+the next instruction. The standalone callee kept its original instructions.
+
+Changing one byte of the single-precision source made the conversion read a
+register the loop never writes. Intel still admitted the hot loop for analysis
+but found no register cycle. Its completed image was identical on either side
+of the 10,000-backedge threshold.
+
+| Source loop | Linked SHA-256 prefix at 9,999 | At 10,000 | Instructions at 10,000 |
+| --- | --- | --- | ---: |
+| Single precision, loop-carried merge input | `85d1c9854bfd` | `249adc5edb52` | 21 |
+| Single precision, invariant merge input | `b408959f2d38` | `b408959f2d38` | 20 |
+| Double precision, loop-carried merge input | `cf920e8e3976` | `14035a54f541` | 21 |
+
+Each profile came from executing 200 calls to the source PE. For the lower
+count, one call made one fewer iteration. The reconstruction independently
+predicted which loop entered the pass, which registers Intel scored and the
+ordered dependency path before and after the trial. All 13 default pass
+comparisons, symbolic operands, relocation records and complete 132-byte
+images matched at both load addresses. Upstream LLVM and the Intel binary
+also agreed on the parent register of each of the 387 physical registers.
+The single-precision images contained one zero byte between the last code
+byte and the first four-byte-aligned unwind record.
+
+The original and reconstructed functions ran as pairs on an AVX-capable x86-64
+CPU. Both the caller and the standalone callee were exercised. All 4,608 paired
+calls matched across 82,944 loop iterations per version, eight signed inputs
+and four rounding modes. Comparisons included all 16 YMM registers, the
+integer result, loop counter, stack balance, arithmetic flags and MXCSR.
+These cases establish the active register-only rewrite inside a single basic
+block. Loops spanning several blocks, calls or stack-carried values still
+need whole-image comparisons.
+
+[Loop analysis and rewrite](../reference/decoded_scalar_dependency.py) · [Source fixtures and Intel comparison](../tools/audit_intel_scalar_pe_dependency.py) · [CPU execution comparison](../tools/scalar_loop_execution.py) · [Pass, image and hardware results](../evidence/intel-1.0.10072.1125/scalar-pe-dependency.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -17384,10 +17424,13 @@ visit counts at every observed branch head.
    Checkpoints 728–733 carry active register and memory conversions,
    threshold decisions and a rejected direct predicate from a measured
    zlib profile with controlled miss counts through execution of the
-   complete linked images. The active scalar false-dependency rewrite
-   still needs a full PE-to-output comparison.
+   complete linked images.
    Checkpoint 734 follows five simultaneous conversions and a table-relative
    switch promotion through the original and independently compiled images.
+   Checkpoint 735 follows active single- and double-precision scalar
+   false-dependency rewrites from the PE and measured profile through
+   complete image emission and hardware execution. Compare loops that
+   carry the dependency across blocks, calls or stack accesses.
    Checkpoints 499–503 cover
    inlined waits, selected alignment and both output routes for an
    acyclic promoted caller. Checkpoints 504–505 trace a surviving
