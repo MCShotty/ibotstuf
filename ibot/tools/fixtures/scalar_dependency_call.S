@@ -39,7 +39,36 @@ scalar_kernel:
 #else
     vmulss %xmm1, %xmm1, %xmm2
 #endif
+#if MULTIPLE_EXITS
+#if BALANCED_EXITS
+    testl $1, %edx
+    jne .Lalternate
+#else
+    cmpl $0x00abcdef, %edx
+    je .Lalternate
+#endif
+    cmpl %edx, %edx
     ret
+.Lalternate:
+#if NESTED_CALL
+    subq $40, %rsp
+    xorl %edx, %edx
+    movl $1, %ecx
+    call scalar_kernel
+    addq $40, %rsp
+    movq %rsp, %r11
+#else
+    leaq (%r11), %r11
+#endif
+    jmp .Lterminal
+.Lterminal:
+    cmpl %edx, %edx
+#endif
+#if NONRETURNING_EXIT
+    ud2
+#else
+    ret
+#endif
 .seh_endproc
 .data
 .p2align 3

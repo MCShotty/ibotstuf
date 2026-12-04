@@ -28,7 +28,7 @@ from .scalar_loop_execution import (INPUTS, direct_kernel_call, entry_pair, matc
 FIXTURE = Path(__file__).with_name('fixtures') / 'scalar_dependency_call.S'
 
 
-def check_hardware(directory, text, source_offsets, linked, linked_offsets, *, callee_converts):
+def check_hardware(directory, text, source_offsets, linked, linked_offsets, *, callee_converts, inspect_entries=None):
     calls = dict(source=direct_kernel_call(text, source_offsets), linked=direct_kernel_call(linked, linked_offsets))
     handle = state_library(directory, text, source_offsets, linked, linked_offsets, '-DOBSERVE_CALLEE_FRAME=1')
     digest = hashlib.sha256()
@@ -63,8 +63,11 @@ def check_hardware(directory, text, source_offsets, linked, linked_offsets, *, c
             assert balance == 0 and output[:512] == expected and status == (mxcsr | (int(inexact) << 5))
             digest.update(output[:536] + output[544:])
             compared += 1
-    return dict(compared_entry_calls=compared, caller_loop_iterations=iterations_run, direct_kernel_calls=direct_entries,
-                direct_calls=calls, vector_bits_per_call=4096, rounding_modes=4, state_sha256=digest.hexdigest())
+    result = dict(compared_entry_calls=compared, caller_loop_iterations=iterations_run, direct_kernel_calls=direct_entries,
+                  direct_calls=calls, vector_bits_per_call=4096, rounding_modes=4, state_sha256=digest.hexdigest())
+    if inspect_entries:
+        result['alternate_path'] = {entry: inspect_entries(entry, entry_pair(handle, entry)) for entry in ('driver', 'kernel')}
+    return result
 
 
 def observe_provenance(machine):
@@ -88,7 +91,7 @@ def observe_provenance(machine):
     return dict(native_markers=markers)
 
 
-def compare_decision(run, exports, callee_converts, split, backedges):
+def compare_decision(run, exports, callee_converts, split, backedges, *, nested_calls=0):
     decisions = run['compiler']['decisions']
     loops = decisions['false_dependency']
     assert decisions['inlined_sites'] == 0 and loops['natural_loops'] == 1
@@ -99,7 +102,7 @@ def compare_decision(run, exports, callee_converts, split, backedges):
     region, = loops['admitted_loops']
     assert (region['rva'], region['blocks'], region['backedges']) == (exports['driver'], 1+int(split), backedges)
     callee, = region['callees']
-    assert (callee['rva'], callee['entry'], callee['nested_calls']) == (exports['kernel'], 0, 0)
+    assert (callee['rva'], callee['entry'], callee['nested_calls']) == (exports['kernel'], 0, nested_calls)
     locations = region['instruction_blocks']
     prediction = region['scalar']
     marker, = run['native_markers']

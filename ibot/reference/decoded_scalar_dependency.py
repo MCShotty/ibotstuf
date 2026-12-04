@@ -3,7 +3,9 @@
 from dataclasses import dataclass, replace
 
 from . import false_dependencies as fd
+from .decoded_call_promotion import annotation_value
 from .dependency_resource_order import dependency_resource_buckets
+from .inline_traversal import INDIRECT_BRANCH_OPCODES
 from .vector_lift_operands import OperandDescriptor
 
 
@@ -27,6 +29,46 @@ class DependencyCall:
     row: int
     entry: int
     returns: tuple[tuple[int, int], ...]
+
+
+def select_dependency_callee(callee, describe, jump_table_tag):
+    """Keep the portion of a direct callee that can contribute to the caller's dependency region."""
+    returns, nonreturning = [], []
+    for i, block in enumerate(callee.blocks):
+        last = next((j for j in reversed(range(len(block.code))) if not describe(block.code[j]).pseudo), None)
+        if last is None:
+            return None
+        row = block.code[last]
+        info = describe(row)
+        table = annotation_value(row, jump_table_tag) if jump_table_tag is not None else None
+        kind = fd.false_dependency_callee_exit(len(block.successors), has_instruction=True, returns=info.returns,
+                                               tail_call=info.tail, indirect_branch=row.opcode in INDIRECT_BRANCH_OPCODES,
+                                               jump_table_address=table or 0)
+        if kind == fd.CalleeExit.REJECT:
+            return None
+        if kind == fd.CalleeExit.RETURN:
+            returns.append((i, last))
+        elif kind == fd.CalleeExit.NON_RETURNING:
+            nonreturning.append(i)
+
+    indices = range(len(callee.blocks))
+    excluded = []
+    if nonreturning:
+        ordinals = {b.label: i for i, b in enumerate(callee.blocks)}
+        successors = [tuple(ordinals[e.target] for e in b.successors) for b in callee.blocks]
+        rows, cfi, cursor = [], set(), 0
+        for block in callee.blocks:
+            group = range(cursor, cursor + len(block.code))
+            rows.append(group)
+            cfi.update(n for n, row in zip(group, block.code, strict=True) if row.opcode == 'CFI_INSTRUCTION')
+            cursor = group.stop
+        _, before = fd.false_dependency_postdominators(rows, successors, set(indices), cfi)
+        for exit_index in nonreturning:
+            exit_bit = 1 << rows[exit_index][-1]
+            excluded.append({i for i in indices if before[rows[i][-1]] & exit_bit})
+    nested = {i for i in indices if any(describe(row).calls for row in callee.blocks[i].code)}
+    admitted, retained = fd.false_dependency_callee_blocks(indices, excluded, nested)
+    return admitted, sorted(retained), returns, nonreturning
 
 
 def register_access(row, registers):
@@ -69,8 +111,11 @@ def analyze_register_loop(blocks, registers, options=fd.DEFAULT_OPTIONS, *, call
     entries, callers, returns, returning_to = {}, {}, {}, {}
     for call in calls:
         site = starts[members[call.block]] + call.row
-        entry = starts[members[call.entry]]
-        entries[site], callers[entry] = entry, site
+        entries[site] = ()
+        if call.entry in members:
+            entry = starts[members[call.entry]]
+            entries[site] = (entry,)
+            callers[entry] = site
         returns[site] = tuple(starts[members[b]] + row for b, row in call.returns)
         returning_to.update((end, site) for end in returns[site])
 
@@ -85,7 +130,7 @@ def analyze_register_loop(blocks, registers, options=fd.DEFAULT_OPTIONS, *, call
             predecessors = tuple(source for p in predecessors for source in returns.get(p, (p,)))
             if index in callers:
                 predecessors += (callers[index],)
-            following = (entries[index],) if index in entries else successors[returning_to.get(index, index)]
+            following = entries.get(index, successors[returning_to.get(index, index)])
             reads, touched = register_access(row, registers)
             admitted = index in entries if registers.flags[row.opcode] & (1 << 7) else None
             adjustment = fd.false_dependency_stack_adjustment(row, registers.rsp, writes_rsp=registers.rsp in touched,

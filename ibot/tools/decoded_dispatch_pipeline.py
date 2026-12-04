@@ -8,7 +8,8 @@ from ibot.reference.decoded_dependency_loops import decoded_dependency_loops
 from ibot.reference.decoded_function_order import order_decoded_functions
 from ibot.reference.decoded_mispredict import convert_profiled_arm
 from ibot.reference.decoded_module import normalize_decoded_function, remove_decoded_nops
-from ibot.reference.decoded_scalar_dependency import DependencyCall, ScalarDependencyRegisters, analyze_register_loop
+from ibot.reference.decoded_scalar_dependency import (DependencyCall, ScalarDependencyRegisters, analyze_register_loop,
+                                                     select_dependency_callee)
 from ibot.reference.decoded_split import apply_decoded_split
 from ibot.reference.false_dependencies import (false_dependency_call_form, false_dependency_callee_entry,
                                                false_dependency_resources, scalar_merge_source)
@@ -112,33 +113,28 @@ def dependency_call_sites(body, functions, direct, describe):
     return valid, sites, summaries
 
 
-def link_dependency_callees(sites, functions, describe):
+def link_dependency_callees(sites, summaries, functions, describe, jump_table_tag):
     callees, calls = {}, []
-    for label, row, target in sites:
+    for (label, row, target), summary in zip(sites, summaries, strict=True):
         callee = functions[target.function]
         forest, _ = decoded_dependency_loops(callee)
         if not false_dependency_callee_entry(target.entry_ordinal, target.function in callees, bool(forest.roots)):
             return None
-        exits = []
-        for block in callee.blocks:
-            terminal = next((i for i in reversed(range(len(block.code))) if not describe(block.code[i]).pseudo), None)
-            if terminal is None:
-                return None
-            last = block.code[terminal]
-            if describe(last).returns:
-                exits.append((block.label, terminal))
-            elif describe(last).tail:
-                return None
-            elif not block.successors or last.opcode in INDIRECT_BRANCH_OPCODES:
-                raise NotImplementedError('Active scalar dependency in a callee with a non-returning exit or an indirect branch')
-        if any(describe(inst).calls for block in callee.blocks for inst in block.code):
+        selected = select_dependency_callee(callee, describe, jump_table_tag)
+        if selected is None:
             return None
-        calls.append(DependencyCall(label, row, callee.entry, tuple(exits)))
-        callees[target.function] = callee
+        admitted, retained, returns, nonreturning = selected
+        if len(callee.blocks) > 1:
+            summary.update(region_blocks=retained, return_sites=returns, nonreturning_exits=nonreturning)
+        if not admitted:
+            return None
+        exits = tuple((callee.blocks[i].label, j) for i, j in returns)
+        callees[target.function] = [(i, callee.blocks[i]) for i in retained]
+        calls.append(DependencyCall(label, row, callee.entry, exits))
     return callees, calls
 
 
-def apply_dependency_loops(functions, describe, direct, tool):
+def apply_dependency_loops(functions, describe, direct, tool, *, jump_table_tag=None):
     loop_count = 0
     examined = []
     result = dict(functions)
@@ -164,7 +160,7 @@ def apply_dependency_loops(functions, describe, direct, tool):
             called_blocks = (b for _, _, target in sites for b in result[target.function].blocks)
             if not any(scalar_merge_source(row.opcode) for b in chain(body, called_blocks) for row in b.code):
                 continue
-            linked = link_dependency_callees(sites, result, describe) if valid else None
+            linked = link_dependency_callees(sites, summaries, result, describe, jump_table_tag) if valid else None
             if linked is None:
                 region['call_admission'] = 'rejected'
                 continue
@@ -174,15 +170,16 @@ def apply_dependency_loops(functions, describe, direct, tool):
             ordinal = {b.label: i for i, b in enumerate(fn.blocks)}
             if len(body) > 1:
                 region['block_ordinals'] = [ordinal[b.label] for b in body]
-            group = (*body, *(b for callee in callees.values() for b in callee.blocks))
+            group = (*body, *(b for retained in callees.values() for _, b in retained))
             if calls:
                 region['instruction_blocks'] = [(rva, ordinal[b.label]) for b in body]
-                region['instruction_blocks'].extend((owner, i) for owner, callee in callees.items() for i in range(len(callee.blocks)))
+                region['instruction_blocks'].extend((owner, i) for owner, retained in callees.items() for i, _ in retained)
             updated, region['scalar'] = analyze_register_loop(group, registers, calls=calls)
             changes = {new.label: new for old, new in zip(group, updated, strict=True) if old is not new}
             blocks.update((key, changes[key]) for key in blocks.keys() & changes)
-            for owner, callee in callees.items():
-                if any(b.label in changes for b in callee.blocks):
+            for owner, retained in callees.items():
+                if any(b.label in changes for _, b in retained):
+                    callee = result[owner]
                     result[owner] = replace(callee, blocks=tuple(changes.get(b.label, b) for b in callee.blocks))
         if any(blocks[b.label] is not b for b in fn.blocks):
             result[rva] = replace(fn, blocks=tuple(blocks[b.label] for b in fn.blocks))
@@ -226,7 +223,7 @@ def predict_decoded(functions, headers, opcodes, ranks, symbols, tags, profile_e
     record('IBTMispredictOpt')
     functions = {r: place_profiled_blocks(f, describe) for r, f in functions.items()}
     record('ReorderBasicBlocks')
-    functions, loops = apply_dependency_loops(functions, describe, symbols, tool)
+    functions, loops = apply_dependency_loops(functions, describe, symbols, tool, jump_table_tag=tags.get('JumpTableAddress'))
     record('AngelFireFalseDepBreaker')
 
     def size(row):

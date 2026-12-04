@@ -17475,6 +17475,41 @@ non-inlined, returning callee with a single basic block.
 
 [Cross-function dependency flow](../reference/decoded_scalar_dependency.py) · [Compiler comparison and direct-entry execution](../tools/audit_intel_scalar_call_dependency.py) · [Measured markers, paths, images and CPU results](../evidence/intel-1.0.10072.1125/scalar-call-dependency.json)
 
+## Reconstruction 739 · A call on an unsampled branch can veto a hot-loop rewrite
+
+Intel examined both exits of a callee before deciding whether to rewrite
+its conversion. With two ordinary returns, a nested call on the unsampled
+branch disqualified the entire loop. Replacing just that branch’s final
+return with `UD2` changed the decision. Intel excluded the trap block and
+its sole predecessor from dependency analysis. The nested call sat in that
+predecessor, so Intel rewrote the conversion in the hot callee entry.
+The linked program still contained the cold path.
+
+| Callee branch | Sampled returns at 10,000 backedges | Blocks kept for dependency analysis | Intel’s decision |
+| --- | --- | --- | --- |
+| Two returns, both exercised | 5,100 at each return | All four | Rewrite |
+| Two returns, one exercised | 10,200 at one return | All four | Rewrite |
+| Unsampled trap | 10,200 at one return | Entry and ordinary return | Rewrite |
+| Unsampled nested call, then return | 10,200 at one return | All four | Reject before scoring |
+| Unsampled nested call, then trap | 10,200 at one return | Entry and ordinary return | Rewrite |
+
+The four one-return traffic profiles had identical branches, executed
+intervals and instruction counts. Intel’s return-site records, individual
+postdominator tests, surviving block sets and detection of the nested call
+matched the independent analysis. All five programs skipped the pass at
+9,999 backedges. Across both counts and two load addresses, the independent
+compiler matched all 13 pass results, the relocations and every linked byte.
+
+The CPU comparison covered 7,680 ordinary source/linked entry pairs and
+69,120 caller loop iterations per version. An input outside the profile
+then forced the alternate branch through the caller and directly through
+the callee. All 24 returning pairs matched the numerical and register
+checks. In the 16 trapping pairs, both versions raised `SIGILL` on the
+Linux x86-64 host. This checks the emitted trap instruction. Delivery of
+the corresponding Windows exception remains open.
+
+[Callee region selection](../reference/decoded_scalar_dependency.py) · [Intel and hardware comparison](../tools/audit_intel_scalar_callee_exits.py) · [Measured profiles, block sets and execution results](../evidence/intel-1.0.10072.1125/scalar-callee-exits.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -17545,8 +17580,10 @@ non-inlined, returning callee with a single basic block.
    Checkpoint 737 follows a stack-carried cycle from the measured profile
    through the exact score gate, linked image and CPU execution. Checkpoint
    738 follows the dependence across a surviving call into a returning
-   callee and verifies edits in either function. Compare callees with
-   multiple exits and the effect of branches that never return to the loop.
+   callee and verifies edits in either function. Checkpoint 739 compares
+   multiple returns and verifies when Intel excludes a nonreturning arm
+   before looking for nested calls. Carry competing scalar candidates
+   through the same PE-to-image path and compare Intel’s trial selection.
    Checkpoints 499–503 cover
    inlined waits, selected alignment and both output routes for an
    acyclic promoted caller. Checkpoints 504–505 trace a surviving
