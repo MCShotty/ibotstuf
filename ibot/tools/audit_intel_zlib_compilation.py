@@ -61,6 +61,31 @@ def initialize_compiler(image, module, raw, section, wire, decoded, loaded):
     return p, discovery, before
 
 
+def verified_workload_profile(raw):
+    workload, branches, intervals = measure_workload(raw, PROFILE_BASES[0])
+    wire = write_file_hash_profile(MODULE, hashlib.sha512(raw).digest(), branches, intervals)
+    prior = json.loads((EVIDENCE / 'zlib-compilation.json').read_bytes())
+    assert workload == prior['measured_workload'] and sha(wire) == prior['profile_sha256']
+    return wire
+
+
+def compare_measured_pass(dll, library, compare):
+    image, module, raw, section, decoded = program_inputs(dll, library)
+    wire = verified_workload_profile(raw)
+    results = []
+    with TemporaryDirectory() as directory:
+        tool = build_encoder(Path(directory))
+        version = subprocess.check_output([tool, '--version'], text=True).strip()
+        assert version == '19.1.7'
+        for base in BASES:
+            machine, _, _ = initialize_compiler(image, module, raw, section, wire, decoded, base)
+            results.append(compare(machine, image, tool))
+            del machine
+            gc.collect()
+    assert len(results) == 2 and results[0] == results[1]
+    return image, sha(wire), version, results[0]
+
+
 def compile_workload(image, module, raw, section, wire, decoded, loaded, encoder):
     p, discovery, before = initialize_compiler(image, module, raw, section, wire, decoded, loaded)
     ctx, = p.get(writer.FRAME+0x820, 'Q')

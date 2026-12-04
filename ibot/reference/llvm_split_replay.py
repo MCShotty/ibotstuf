@@ -8,8 +8,7 @@ import subprocess
 from .control_flow import Edge, EdgeKind
 from .decoded_function_order import order_decoded_functions
 from .decoded_module import DecodedBlock, DecodedFunction
-from .decoded_split import plan_decoded_split
-from .function_splitting import cold_split_fragments
+from .decoded_split import apply_decoded_split
 from .guarded_block_layout import fix_guarded_branches
 from .inline_module import DirectTarget
 from .inline_traversal import InlineInstruction
@@ -70,21 +69,11 @@ def replay(inputs, encoder):
         for record in case["functions"]:
             address = record["address"]
             source = original[address]
-            plan = plan_decoded_split(source, size, splittable=record["movable"])
+            result = apply_decoded_split(source, size, splittable=record["movable"])
+            plan = result.plan
             fragments = dict(zip(source.layout, plan.fragments, strict=True))
             tags[address] = fragments
-            graph_input[address] = source
-            if plan.measurements:
-                last_trial = fragments
-                if len(plan.measurements) == 2 and not plan.retained:
-                    counts = {b.label: b.count for b in source.blocks}
-                    proposal = cold_split_fragments([counts[b] for b in source.layout],
-                                                    [b in record["movable"] for b in source.layout],
-                                                    (0,) * len(source.layout))
-                    last_trial = dict(zip(source.layout, proposal, strict=True))
-                # The splitter rolls back the fragment table immediately. The
-                # branch instructions it just measured survive until FixupBranches.
-                graph_input[address] = fix_guarded_branches(source, fragments=last_trial)
+            graph_input[address] = result.function
             block_symbols[address] = {label: label for label in source.layout}
             alignments.update(((address, label), (boundary, limit)) for label, boundary, limit in record["alignments"])
             plans.append(dict(retained=plan.retained, fragments=plan.fragments,

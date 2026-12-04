@@ -1,0 +1,332 @@
+{
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "module": "zlib1.dll",
+  "module_sha256": "c17c73cb781ed3b14f7a9b5b28bf59a7ff45af2b8f3f869bd40ef219c2f57688",
+  "profile_sha256": "24e4a23d51f24362c9d1b5c77a5f8ce75e02d10d413f49a86b593df00ad381f2",
+  "load_addresses": [
+    5368709120,
+    139637976727552
+  ],
+  "llvm_version": "19.1.7",
+  "result": {
+    "minimum_function_count": 0,
+    "size_alignment": 2,
+    "minimum_reduction": 0,
+    "worker_visits": 23,
+    "before_sha256": "9f1727ad2bc0f7e383ab0f3563999454827255342e1be316a9d70d097ccf9dd5",
+    "after_sha256": "513e30162da3ee0b5dc73dd431fd5a2a29ca76f56d34256dd036ce421478c684",
+    "totals": {
+      "retained_splits": 14,
+      "rollbacks": 0,
+      "blocks": 1734,
+      "input_instructions": 10375,
+      "output_instructions": 10424,
+      "edges": 2777,
+      "changed_bodies": 469,
+      "changed_successor_vectors": 194,
+      "functions": 23,
+      "cold_blocks": 767,
+      "trials": 33,
+      "unmeasured": 4,
+      "baseline_only": 5,
+      "trial_hot_bytes_before": 39377,
+      "trial_hot_bytes_after": 23659,
+      "trial_cold_bytes": 15745
+    },
+    "functions": [
+      {
+        "rva": 4992,
+        "blocks": 49,
+        "final_cold_blocks": 25,
+        "measured_hot_cold": [
+          [
+            1606,
+            0
+          ],
+          [
+            988,
+            618
+          ]
+        ]
+      },
+      {
+        "rva": 6592,
+        "blocks": 49,
+        "final_cold_blocks": 25,
+        "measured_hot_cold": [
+          [
+            1614,
+            0
+          ],
+          [
+            996,
+            618
+          ]
+        ]
+      },
+      {
+        "rva": 7296,
+        "blocks": 34,
+        "final_cold_blocks": 16,
+        "measured_hot_cold": [
+          [
+            2651,
+            0
+          ],
+          [
+            2050,
+            601
+          ]
+        ]
+      },
+      {
+        "rva": 10640,
+        "blocks": 32,
+        "final_cold_blocks": 1,
+        "measured_hot_cold": [
+          [
+            543,
+            0
+          ],
+          [
+            530,
+            13
+          ]
+        ]
+      },
+      {
+        "rva": 11200,
+        "blocks": 49,
+        "final_cold_blocks": 30,
+        "measured_hot_cold": [
+          [
+            1473,
+            0
+          ],
+          [
+            510,
+            966
+          ]
+        ]
+      },
+      {
+        "rva": 14496,
+        "blocks": 52,
+        "final_cold_blocks": 16,
+        "measured_hot_cold": [
+          [
+            1615,
+            0
+          ],
+          [
+            1117,
+            498
+          ]
+        ]
+      },
+      {
+        "rva": 16000,
+        "blocks": 66,
+        "final_cold_blocks": 23,
+        "measured_hot_cold": [
+          [
+            2076,
+            0
+          ],
+          [
+            1364,
+            712
+          ]
+        ]
+      },
+      {
+        "rva": 46848,
+        "blocks": 172,
+        "final_cold_blocks": 130,
+        "measured_hot_cold": [
+          [
+            4739,
+            0
+          ],
+          [
+            1431,
+            3311
+          ]
+        ]
+      },
+      {
+        "rva": 53696,
+        "blocks": 503,
+        "final_cold_blocks": 283,
+        "measured_hot_cold": [
+          [
+            8863,
+            0
+          ],
+          [
+            4350,
+            4516
+          ]
+        ]
+      },
+      {
+        "rva": 65552,
+        "blocks": 212,
+        "final_cold_blocks": 119,
+        "measured_hot_cold": [
+          [
+            3544,
+            0
+          ],
+          [
+            1834,
+            1710
+          ]
+        ]
+      },
+      {
+        "rva": 69088,
+        "blocks": 23,
+        "final_cold_blocks": 0,
+        "measured_hot_cold": []
+      },
+      {
+        "rva": 69472,
+        "blocks": 41,
+        "final_cold_blocks": 0,
+        "measured_hot_cold": []
+      },
+      {
+        "rva": 71040,
+        "blocks": 25,
+        "final_cold_blocks": 0,
+        "measured_hot_cold": []
+      },
+      {
+        "rva": 72032,
+        "blocks": 14,
+        "final_cold_blocks": 0,
+        "measured_hot_cold": []
+      },
+      {
+        "rva": 72288,
+        "blocks": 149,
+        "final_cold_blocks": 43,
+        "measured_hot_cold": [
+          [
+            3467,
+            0
+          ],
+          [
+            2555,
+            912
+          ]
+        ]
+      },
+      {
+        "rva": 75360,
+        "blocks": 9,
+        "final_cold_blocks": 1,
+        "measured_hot_cold": [
+          [
+            320,
+            0
+          ],
+          [
+            298,
+            26
+          ]
+        ]
+      },
+      {
+        "rva": 76048,
+        "blocks": 5,
+        "final_cold_blocks": 2,
+        "measured_hot_cold": [
+          [
+            138,
+            0
+          ],
+          [
+            28,
+            121
+          ]
+        ]
+      },
+      {
+        "rva": 76528,
+        "blocks": 245,
+        "final_cold_blocks": 53,
+        "measured_hot_cold": [
+          [
+            6728,
+            0
+          ],
+          [
+            5608,
+            1123
+          ]
+        ]
+      },
+      {
+        "rva": 79216,
+        "blocks": 1,
+        "final_cold_blocks": 0,
+        "measured_hot_cold": [
+          [
+            11,
+            0
+          ]
+        ]
+      },
+      {
+        "rva": 79232,
+        "blocks": 1,
+        "final_cold_blocks": 0,
+        "measured_hot_cold": [
+          [
+            8,
+            0
+          ]
+        ]
+      },
+      {
+        "rva": 104808,
+        "blocks": 1,
+        "final_cold_blocks": 0,
+        "measured_hot_cold": [
+          [
+            6,
+            0
+          ]
+        ]
+      },
+      {
+        "rva": 104832,
+        "blocks": 1,
+        "final_cold_blocks": 0,
+        "measured_hot_cold": [
+          [
+            6,
+            0
+          ]
+        ]
+      },
+      {
+        "rva": 104848,
+        "blocks": 1,
+        "final_cold_blocks": 0,
+        "measured_hot_cold": [
+          [
+            6,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  "scope": [
+    "Before the original split pass, the model reads block order, decoded symbolic instructions, raw function and block fields and profile counts. Upstream LLVM measures instruction sizes.",
+    "The comparison covers each trial fragment vector, both section sizes, final fragment and eligibility flags, and all resulting instructions, symbolic prime operands and edge profile words."
+  ]
+}

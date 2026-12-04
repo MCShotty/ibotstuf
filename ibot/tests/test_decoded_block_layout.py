@@ -4,7 +4,7 @@ from dataclasses import replace
 from ibot.reference.control_flow import Edge, EdgeKind, UNKNOWN_COUNT
 from ibot.reference.decoded_block_layout import block_order_method, decoded_block_alignments, place_profiled_blocks, repair_fallthroughs
 from ibot.reference.decoded_module import DecodedBlock, DecodedFunction, normalize_decoded_function
-from ibot.reference.decoded_split import measure_decoded_fragments
+from ibot.reference.decoded_split import apply_decoded_split, measure_decoded_fragments
 from ibot.reference.inline_traversal import InlineInstruction
 from ibot.reference.x86_shortening import Instruction
 
@@ -47,6 +47,23 @@ class DecodedBlockLayoutTest(unittest.TestCase):
         self.assertEqual(instruction, branch._replace(operands=((5, 40), *branch.operands[1:])))
         self.assertEqual(normalized.blocks[0].successors, (replace(edges[0], target=40), edges[1]))
         self.assertEqual(normalized.layout, (10, 30, 40))
+
+    def test_split_rollback_preserves_last_trial_branches_and_unmeasured_function(self):
+        move = Instruction("MOV64rr", 0, 0, ())
+        ret = Instruction("RET64", 0, 0, ())
+        entry = DecodedBlock(10, (move,), 10, (Edge(20, EdgeKind.FALLTHROUGH, 0, 0),))
+        cold = DecodedBlock(20, (ret,), 0)
+        function = DecodedFunction(10, (entry, cold), (10, 20), 10)
+        result = apply_decoded_split(function, lambda _: 1, splittable={20}, threshold=1000)
+        self.assertEqual(result.measured_fragments, ((0, 0), (0, 1)))
+        self.assertFalse(result.plan.retained)
+        self.assertEqual(result.plan.fragments, (0, 0))
+        self.assertEqual(result.function.blocks[0].code, (move, Instruction("JMP_1", 0, 0, ((5, 20),))))
+
+        unmeasured = replace(result.function, count=UNKNOWN_COUNT)
+        skipped = apply_decoded_split(unmeasured, lambda _: 1, splittable={20})
+        self.assertIs(skipped.function, unmeasured)
+        self.assertEqual(skipped.measured_fragments, ())
 
     def test_solver_and_repair_use_physical_order_and_preserve_owned_edges(self):
         mov = Instruction("MOV64rr", 0, 82, ())

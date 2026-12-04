@@ -4,17 +4,12 @@ import argparse
 from collections import Counter
 from dataclasses import replace
 from functools import lru_cache
-import gc
-import hashlib
 import json
 from pathlib import Path
 import struct
-import subprocess
-from tempfile import TemporaryDirectory
 
 from unicorn import x86_const as x
 
-from ibot.reference.branch_profile_writer import write_file_hash_profile
 from ibot.reference.decoded_call_promotion import annotation_value
 from ibot.reference.inline_module import DirectTarget, _summary, inline_decoded_calls, is_tail_call
 from ibot.reference.inline_traversal import INDIRECT_BRANCH_OPCODES, InlineInstruction
@@ -27,7 +22,7 @@ from .audit_intel_x86_shortening import DESCRIPTORS, OPCODE_COUNT, OPCODE_INDEX,
 from .audit_package_mono_compiler_intake import DISPATCH_START, block_vector
 from .audit_package_mono_early_cfg import EarlyBlocks, decoded
 from .audit_package_mono_optimization_passes import FRAME
-from .llvm19_mc import build_encoder, encode_symbolic_forms, instruction_flags, register_aliases
+from .llvm19_mc import encode_symbolic_forms, instruction_flags, register_aliases
 from .mono_decoded_order_inputs import annotation_ids, profile_symbols
 
 
@@ -263,25 +258,10 @@ def compare_pass(machine, image, tool):
 
 
 def audit(dll, library):
-    image, module, raw, section, decoded_program = z.program_inputs(dll, library)
-    workload, branches, intervals = z.measure_workload(raw, z.PROFILE_BASES[0])
-    wire = write_file_hash_profile(z.MODULE, hashlib.sha512(raw).digest(), branches, intervals)
-    prev = json.loads((z.EVIDENCE / 'zlib-compilation.json').read_bytes())
-    assert workload == prev['measured_workload'] and z.sha(wire) == prev['profile_sha256']
-    runs = []
-    with TemporaryDirectory() as directory:
-        tool = build_encoder(Path(directory))
-        version = subprocess.check_output([tool, '--version'], text=True).strip()
-        assert version == '19.1.7'
-        for base in z.BASES:
-            machine, _, _ = z.initialize_compiler(image, module, raw, section, wire, decoded_program, base)
-            runs.append(compare_pass(machine, image, tool))
-            del machine
-            gc.collect()
-    assert runs[0] == runs[1]
+    image, profile_hash, version, result = z.compare_measured_pass(dll, library, compare_pass)
     return dict(dll_sha256=z.REFERENCE_SHA256, module=z.MODULE, module_sha256=z.MODULE_SHA256,
-                profile_sha256=z.sha(wire), load_addresses=z.BASES, llvm_version=version,
-                x86_descriptors=check_trampoline_opcodes(image), result=runs[0],
+                profile_sha256=profile_hash, load_addresses=z.BASES, llvm_version=version,
+                x86_descriptors=check_trampoline_opcodes(image), result=result,
                 scope=['From decoded instructions and profile data at inliner entry, the portable model predicts '
                        'both candidate maps, the caller order, each cloned site, scan continuations, queue registrations, '
                        'all five counters and the final graph.',

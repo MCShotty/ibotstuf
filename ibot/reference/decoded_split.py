@@ -34,6 +34,12 @@ class DecodedSplit(NamedTuple):
     retained: bool
 
 
+class SplitPassResult(NamedTuple):
+    function: DecodedFunction
+    plan: DecodedSplit
+    measured_fragments: tuple[tuple[int, ...], ...]
+
+
 class _Branch(NamedTuple):
     target: int
     condition: int | None
@@ -54,10 +60,14 @@ def measure_decoded_fragments(
     each block's boundary and maximum padding. Branch offsets are section local.
     An external branch keeps its symbol as its target and needs a rel32 relocation.
     """
-    layout = function.layout
-    by_label = dict(zip(layout, fragments, strict=True))
+    by_label = dict(zip(function.layout, fragments, strict=True))
     repaired = fix_guarded_branches(function, symbols, fragments=by_label)
-    blocks = {b.label: b for b in repaired.blocks}
+    return _measure_repaired_fragments(repaired, fragments, fixed_size, symbols, block_alignments)
+
+
+def _measure_repaired_fragments(function, fragments, fixed_size, symbols, block_alignments):
+    layout = function.layout
+    blocks = {b.label: b for b in function.blocks}
     positions = {(symbols.get(label, label) if symbols is not None else label): i for i, label in enumerate(layout)}
     groups = [tuple(items) for _, items in groupby(range(len(layout)), key=fragments.__getitem__)]
     if tuple(fragments[g[0]] for g in groups) != tuple(range(len(groups))):
@@ -111,27 +121,41 @@ def measure_decoded_fragments(
             return FragmentMeasurement(lengths[0], sum(lengths[1:]), tuple(ranges), tuple(measured))
 
 
+def apply_decoded_split(
+    function: DecodedFunction, fixed_size: Callable[[Instruction], int], *, splittable: Collection[int],
+    existing: Sequence[int] | None = None, symbols: Mapping[int, int] | None = None,
+    block_alignments: Mapping[int, tuple[int, int]] | None = None, alignment: int = 2, threshold: int = 0,
+) -> SplitPassResult:
+    """Run the default Windows split worker on a function selected by the dispatcher."""
+    by_label = {b.label: b.count for b in function.blocks}
+    counts = tuple(by_label[label] for label in function.layout)
+    previous = (0,) * len(counts) if existing is None else tuple(existing)
+    if not cold_split_profile_eligible(function.count, function.profile_quality, counts):
+        return SplitPassResult(function, DecodedSplit(previous, (), False), ())
+
+    def measure(source, tags):
+        placement = dict(zip(source.layout, tags, strict=True))
+        repaired = fix_guarded_branches(source, symbols, fragments=placement)
+        return repaired, _measure_repaired_fragments(repaired, tags, fixed_size, symbols, block_alignments)
+
+    repaired, original = measure(function, previous)
+    movable = tuple(label in splittable for label in function.layout)
+    proposed = cold_split_fragments(counts, movable, previous)
+    if proposed == previous:
+        return SplitPassResult(repaired, DecodedSplit(previous, (original,), False), (previous,))
+    repaired, trial = measure(repaired, proposed)
+    retained = cold_split_size_improves(original.hot, trial.hot, alignment, threshold)
+    final = proposed if retained else (0,) * len(counts)
+    # A rollback resets the fragment table. The last measured branches survive
+    # until the later FixupBranches pass.
+    return SplitPassResult(repaired, DecodedSplit(final, (original, trial), retained), (previous, proposed))
+
+
 def plan_decoded_split(
     function: DecodedFunction, fixed_size: Callable[[Instruction], int], *, splittable: Collection[int],
     existing: Sequence[int] | None = None, symbols: Mapping[int, int] | None = None,
     block_alignments: Mapping[int, tuple[int, int]] | None = None, alignment: int = 2, threshold: int = 0,
 ) -> DecodedSplit:
-    """Run the quality, zero-count, contiguous-fragment and aligned hot-size checks in order."""
-    by_label = {b.label: b.count for b in function.blocks}
-    counts = tuple(by_label[label] for label in function.layout)
-    previous = (0,) * len(counts) if existing is None else tuple(existing)
-    if not cold_split_profile_eligible(function.count, function.profile_quality, counts):
-        return DecodedSplit(previous, (), False)
-
-    def measure(tags):
-        return measure_decoded_fragments(function, tags, fixed_size, symbols=symbols, block_alignments=block_alignments)
-
-    original = measure(previous)
-    movable = tuple(label in splittable for label in function.layout)
-    proposed = cold_split_fragments(counts, movable, previous)
-    if proposed == previous:
-        return DecodedSplit(previous, (original,), False)
-    trial = measure(proposed)
-    retained = cold_split_size_improves(original.hot, trial.hot, alignment, threshold)
-    final = proposed if retained else (0,) * len(counts)
-    return DecodedSplit(final, (original, trial), retained)
+    """Return the measured sizes and final fragment assignment of the default split worker."""
+    return apply_decoded_split(function, fixed_size, splittable=splittable, existing=existing, symbols=symbols,
+                               block_alignments=block_alignments, alignment=alignment, threshold=threshold).plan

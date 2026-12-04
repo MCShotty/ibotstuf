@@ -16623,6 +16623,33 @@ default inliner pass on the measured zlib profile.
 
 [Inliner and call-site admission](../reference/inline_module.py) · [Independent prediction and original-pass comparison](../tools/audit_intel_zlib_inlining.py) · [Candidate counts and every selected site](../evidence/intel-1.0.10072.1125/zlib-inlining.json)
 
+## Reconstruction 715 · How Intel splits the measured Windows zlib into hot and cold code
+
+The reconstruction predicted every split decision across the 23 selected
+functions at two load addresses. Intel measured 19 original layouts and
+tried moving blocks in 14 of them. It accepted all 14 proposals. The model
+matched both byte counts from each of the 33 measurements and assigned the
+same 767 of 1,734 blocks to cold code. Across those 14 functions the hot
+code measured 39,377 bytes before splitting and 23,659 bytes afterward.
+The proposed cold code measured 15,745 bytes.
+
+Splitting changes instructions as well as placement. Intel repaired jumps
+while it measured each layout. It left four functions whose block counts
+were all zero untouched, even where repairing a fallthrough would have changed
+their instructions. Across the full pass the reconstruction matched all
+10,424 resulting instructions, including their symbolic operands and flags.
+It matched the 469 changed block bodies, the 194 changes in successor
+order and both profile values on all 2,777 edges.
+
+This comparison starts with Intel's decoded functions at split-pass entry.
+It uses their counts, eligibility fields and physical order, then measures
+instruction sizes with LLVM 19.1.7. The results cover this measured zlib
+workload with Intel's default settings. The next comparison starts before
+the first cleanup pass so that the reconstruction also supplies the
+instructions and order going into splitting.
+
+[Hot/cold split implementation](../reference/decoded_split.py) · [Worker and trial comparison](../tools/audit_intel_zlib_splitting.py) · [Per-function byte counts and graph hashes](../evidence/intel-1.0.10072.1125/zlib-splitting.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -16651,8 +16678,10 @@ default inliner pass on the measured zlib profile.
    splitting remain the main sources of those instructions and fragments.
    Checkpoint 713 reproduces the two early cleanups on Mono and zlib
    from their shared input before no-op removal.
-   Checkpoint 714 reproduces zlib's complete inliner output. Compare the
-   larger Mono inliner run and reproduce hot/cold splitting on both images.
+   Checkpoint 714 reproduces zlib's complete inliner output. Checkpoint
+   715 reproduces all zlib split measurements and the instructions and
+   fragments the pass returns. Compare the larger Mono inliner and split
+   runs, and carry the zlib graph from initial cleanup through linked output.
    Checkpoints 499–503 cover
    inlined waits, selected alignment and both output routes for an
    acyclic promoted caller. Checkpoints 504–505 trace a surviving
