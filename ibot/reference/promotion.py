@@ -1,6 +1,6 @@
 """Offline target selection for indirect promotion in Intel 1.0.10072.1125."""
 
-from collections.abc import Collection, Sequence
+from collections.abc import Collection, Mapping, Sequence
 from dataclasses import dataclass, replace
 from itertools import islice
 
@@ -21,6 +21,17 @@ class CallProfileEntry:
     address: int
     count: int
     misses: int
+
+
+def hardware_call_profile(
+    outgoing: Mapping[int, tuple[int, int]], symbols: Mapping[int, int],
+) -> tuple[CallProfileEntry, ...]:
+    """Attach each target in hardware-profile encounter order at an indirect transfer."""
+    entries = []
+    for target, (count, _) in outgoing.items():
+        symbol = symbols.get(target, 0)
+        entries.append(CallProfileEntry(symbol, 0 if symbol else target, count, 0))
+    return tuple(entries)
 
 
 @dataclass(frozen=True, slots=True)

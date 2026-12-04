@@ -70,6 +70,28 @@ def descriptors(tool, functions):
     return describe
 
 
+def symbolic_functions(snapshot, preserve_nops, attributes, *, unique_locations=False):
+    """Bind owned and layout indices to the same module-wide symbols used by instruction operands."""
+    functions = {}
+    for address, (function, symbols, _) in decoded(snapshot, preserve_nops).items():
+        blocks = []
+        for block in function.blocks:
+            label = symbols[block.label]
+            rows = []
+            for i, row in enumerate(block.code):
+                suffix = attributes.get((address, block.label, i), ())
+                if suffix or unique_locations:
+                    row = row._replace(operands=(*row.operands, *suffix),
+                                       location=(label << 32) + i if unique_locations else row.location)
+                rows.append(row)
+            edges = tuple(replace(e, target=symbols[e.target]) for e in block.successors)
+            blocks.append(replace(block, label=label, code=tuple(rows), successors=edges))
+        functions[address] = replace(function, blocks=tuple(blocks), entry=symbols[function.entry],
+                                     layout=tuple(symbols[b] for b in function.layout),
+                                     anchors=frozenset(symbols[a] for a in function.anchors))
+    return functions
+
+
 class InlineGraph:
     def __init__(self, machine, image):
         self.capture = EarlyBlocks(machine, image)
@@ -112,21 +134,10 @@ class InlineGraph:
                 attributes[address, block, index] = ((6, 0), *saved)
 
         snapshot = capture.snapshot(observe)
-        functions = {}
-        for address, (function, symbols, _) in decoded(snapshot, capture.preserve_nops).items():
+        functions = symbolic_functions(snapshot, capture.preserve_nops, attributes)
+        for address, function in functions.items():
             flags = [machine.get(capture.functions[address] + offset, fmt)[0] for offset, fmt, _ in FLAGS]
-            blocks = []
-            for block in function.blocks:
-                rows = []
-                for i, row in enumerate(block.code):
-                    suffix = attributes.get((address, block.label, i), ())
-                    rows.append(row._replace(operands=(*row.operands, *suffix)) if suffix else row)
-                edges = tuple(replace(e, target=symbols[e.target]) for e in block.successors)
-                blocks.append(replace(block, label=symbols[block.label], code=tuple(rows), successors=edges))
-            functions[address] = replace(function, blocks=tuple(blocks), entry=symbols[function.entry],
-                                         layout=tuple(symbols[b] for b in function.layout),
-                                         anchors=frozenset(symbols[a] for a in function.anchors),
-                                         inline_candidate_allowed=not any(flags[:4]))
+            functions[address] = replace(function, inline_candidate_allowed=not any(flags[:4]))
         return functions
 
     def profile_entries(self, row):

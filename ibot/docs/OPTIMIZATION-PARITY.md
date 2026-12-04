@@ -16739,6 +16739,42 @@ case on production code as well.
 
 [Mono comparison](../tools/audit_package_mono_splitting.py) · [Shared split implementation](../reference/decoded_split.py) · [All function sizes, assignments and graph fingerprints](../evidence/intel-1.0.10072.1125/package-mono-splitting.json)
 
+## Reconstruction 719 · Indirect calls and switch guards in Intel's shipped Mono profile
+
+At two load addresses the reconstruction selected the same 16 indirect
+call sites and 13 switch sites as Intel. Ten of the calls used a memory
+operand and six used a register. Two neighboring calls at RVAs
+`0x70d76` and `0x70d81` each acquired two direct targets. Across the
+22 changed functions, the pass emitted 18 direct calls and 30 switch
+guards and added 82 blocks.
+
+The replay decoded all 656 indirect calls in the selected functions
+from the Windows PE. It read the case words of all 115 retained switch
+tables and recovered each index register from its scaled load. From the
+shipped BTF0 trace it reproduced all 602 ordered target records on 195
+instructions. The compiler resolved 129 records to symbols and kept 473
+as addresses. All 602 stored a zero miss count, including 458 whose
+input miss word was nonzero.
+
+The comparison exposed a source-offset error. Intel assigns the jump's
+offset to newly emitted switch guards and preserves each original
+instruction's offset when moving the table lookup into the fallback.
+The reconstruction had assigned the jump's offset to 26 moved
+instructions. It now preserves them. At three switch sites an intervening
+instruction uses the address register, so the address calculation stays in
+front of the guards.
+
+From the original graph at pass entry, the complete output matched
+323,529 instructions, 51,521 symbolic operands, both block orders and
+both profile words on all 73,595 edges. All 83 promotion marks and 18
+marks that request an original target address matched. The executable
+and trace supply the profile targets and case data. The initial decoded
+graph, the PIC classification and table-discovery boundaries still come
+from the earlier compiler stages. The temporary register-selection and
+liveness annotations have separate tests.
+
+[Mono promotion comparison](../tools/audit_package_mono_promotion.py) · [PE and branch-profile inputs](../tools/mono_promotion_inputs.py) · [Every promoted site, direct destination and guarded case](../evidence/intel-1.0.10072.1125/package-mono-promotion.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -16777,6 +16813,8 @@ case on production code as well.
    the full Mono inliner output from the graph following those promotions.
    Checkpoint 718 reproduces all Mono split trials, including both
    rollbacks, and all instructions and fragments at splitter return.
+   Checkpoint 719 reproduces the indirect calls and indexed switch guards
+   from the shipped Mono trace and the original pre-promotion graph.
    Checkpoints 499–503 cover
    inlined waits, selected alignment and both output routes for an
    acyclic promoted caller. Checkpoints 504–505 trace a surviving

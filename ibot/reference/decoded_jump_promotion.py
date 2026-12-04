@@ -13,7 +13,7 @@ from .promotion import (
     ProfiledEdge, TargetPrefix, TargetProfile, fix_jump_table_promotion_layout, frequency_prefix,
     plan_index_promotion, trial_target_count,
 )
-from .x86_shortening import IMMEDIATE, Instruction
+from .x86_shortening import IMMEDIATE, Instruction, prime_operand_count
 
 
 class JumpTableTarget(NamedTuple):
@@ -21,6 +21,27 @@ class JumpTableTarget(NamedTuple):
     indices: tuple[int, ...]
     count: int
     misses: int
+
+
+def movable_index_fetches(code: Sequence[Instruction], related_tag: int, lea_tag: int, *,
+                          live_out: int | None = None, always_move_lea: bool = False) -> tuple[int, ...]:
+    """Find the fetches to move once an aggressive index rewrite has qualified."""
+    registers = set()
+    moved = []
+    for index in range(len(code) - 1, -1, -1):
+        row = code[index]
+        if annotation_value(row, related_tag) is not None:
+            moved.append(index)
+            registers.clear()
+            continue
+        operands = row.operands[:prime_operand_count(row.operands)]
+        if annotation_value(row, lea_tag) is not None:
+            kind, result = operands[0]
+            assert kind == REGISTER
+            if result not in registers and (always_move_lea or live_out is not None and not live_out & (1 << result)):
+                moved.append(index)
+        registers.update(value for kind, value in operands if kind == REGISTER)
+    return tuple(reversed(moved))
 
 
 def rank_jump_table_targets(labels: Sequence[int], profiles: Mapping[int, tuple[int, int]]) -> list[JumpTableTarget]:
@@ -135,7 +156,8 @@ def _rewrite_guards(function, block, ranked, comparisons, new_labels, fallback_r
         prefix = ()
     fallback_edges = tuple(replace(old, samples=new.count, misses=new.misses)
                            for old, new in zip(block.successors, layout.fallback_edges, strict=True))
-    fallback_code = tuple(located(block.code[i]) for i in fallback_rows)
+    # The original fetches are inserted only after the guard builder assigns its offsets.
+    fallback_code = tuple(block.code[i] for i in fallback_rows)
     replacement.append(DecodedBlock(generated[-1], fallback_code, counts[-1], fallback_edges, block.dynamic_branch))
     position = function.blocks.index(block)
     following = function.layout.index(label) + 1

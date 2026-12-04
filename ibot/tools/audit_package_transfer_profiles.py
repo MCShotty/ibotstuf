@@ -10,11 +10,11 @@ import pefile
 from unicorn import UC_PROT_READ, UC_PROT_WRITE
 
 from ..reference.profile_records import BRANCH, U64_MAX, profile_vectors
-from ..reference.promotion import call_promotion_candidates
+from ..reference.promotion import call_promotion_candidates, hardware_call_profile
 from .audit_intel_application_presets import HEAP as NATIVE_PROFILE_HEAP
 from .audit_intel_icp_call_candidates import CALL_PROFILE_TAG
 from .audit_intel_icp_profile_matching import FUNCTION_ADDRESS, TRANSFERS, ProfileMatchProbe
-from .audit_intel_icp_profile_attachment import CONTROLLER, FIRST, SECOND, UNKNOWN, expected_profile
+from .audit_intel_icp_profile_attachment import CONTROLLER, FIRST, FIRST_SYMBOL, SECOND, SECOND_SYMBOL, UNKNOWN
 from .audit_intel_pass_dispatch import REFERENCE_SHA256, observe_instruction_ranges
 from .audit_package_btf0 import installed_files
 from .audit_package_profile_records import RecordAttachmentProbe
@@ -42,7 +42,7 @@ class NativeTransferProbe(ProfileMatchProbe):
     def compare(self, outgoing, offset, cases):
         pc = FUNCTION_ADDRESS + ((offset or 0) & 0xFFFFFFFF)
         edges = outgoing.get(pc, {})
-        rows = expected_profile(tuple((target, counts[0]) for target, counts in edges.items()))
+        rows = hardware_call_profile(edges, {FIRST: FIRST_SYMBOL, SECOND: SECOND_SYMBOL})
         total = sum(count for count, _ in edges.values()) & U64_MAX
         witnesses = []
         for transfer in TRANSFERS:

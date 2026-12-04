@@ -51,7 +51,7 @@ class MixedModulePromotionTests(unittest.TestCase):
 class JumpIndexRewriteTests(unittest.TestCase):
     def setUp(self):
         jump = set_annotation(Instruction("JMP64r", 3, 19, ((1, 51),)), OFFSET_TAG, 27)
-        rows = (Instruction("LEA64r", 0, 10, ()), Instruction("MOV32rr", 0, 12, ()),
+        rows = (set_annotation(Instruction("LEA64r", 0, 10, ()), OFFSET_TAG, 3), Instruction("MOV32rr", 0, 12, ()),
                 Instruction("MOVSX64rm32", 0, 14, ()), Instruction("ADD64rr", 0, 17, ()), jump)
         edges = (Edge(30, EdgeKind.INDIRECT, 2, 0), Edge(20, EdgeKind.INDIRECT, 8, 2))
         blocks = (DecodedBlock(10, rows, 10, edges, True), DecodedBlock(20, (), 8), DecodedBlock(30, (), 2))
@@ -74,7 +74,7 @@ class JumpIndexRewriteTests(unittest.TestCase):
             self.assertFalse(guard.dynamic_branch)
         self.assertTrue(fallback.dynamic_branch)
         self.assertEqual([r.location for r in fallback.code], [10, 14, 17, 19])
-        self.assertEqual([annotation_value(r, OFFSET_TAG) for r in fallback.code], [27] * 4)
+        self.assertEqual([annotation_value(r, OFFSET_TAG) for r in fallback.code], [3, None, None, 27])
         self.assertEqual(fallback.successors, (Edge(30, EdgeKind.INDIRECT, 2, 0), Edge(20, EdgeKind.INDIRECT, 0, 0)))
 
     def test_unencodable_case_leaves_the_original_graph_intact(self):

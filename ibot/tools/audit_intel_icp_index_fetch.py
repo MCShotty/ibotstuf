@@ -14,6 +14,8 @@ from unicorn.x86_const import (
     UC_X86_REG_RIP, UC_X86_REG_RSI, UC_X86_REG_RSP, UC_X86_REG_R12, UC_X86_REG_R13, UC_X86_REG_R14,
 )
 
+from ..reference.decoded_jump_promotion import movable_index_fetches
+from ..reference.x86_shortening import Instruction
 from .audit_intel_icp_aggressive_index import (
     ADD32rr, ADD64rr, AGGRESSIVE, BC, BITS, ECX, FRAME, INSTRUCTIONS, JMP64r, LEA64r,
     MOVSX64rm32, NAME_IDS, RAX, RCX, RDX, SP, STATE, AggressiveIndexProbe,
@@ -242,6 +244,11 @@ def compare(probe):
         cut = tuple(active and (entry in "MA" or (entry == "L" and lea)) for entry in pattern)
         assert removed == tuple(inst for inst, erase in zip(before, cut) if erase), (pattern, live, always)
         assert retained == tuple(inst for inst, erase in zip(before, cut) if not erase), (pattern, live, always)
+        if active:
+            selected = movable_index_fetches(tuple(Instruction(*row) for row in before),
+                                             NAME_IDS[RELATED_NAME], NAME_IDS[LEA_NAME],
+                                             live_out=live, always_move_lea=always)
+            assert tuple(before[i] for i in selected) == removed
 
     states = (None, 0, 1 << RCX, 1 << ECX)
     counts = dict(mode_gates=0, fetch_and_lea=0, fallback_placements=0)
