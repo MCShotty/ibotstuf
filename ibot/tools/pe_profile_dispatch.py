@@ -5,8 +5,9 @@ from dataclasses import replace
 from ..reference.decoded_call_promotion import annotation_value
 from ..reference.decoded_jump_promotion import movable_index_fetches
 from ..reference.indirect_call_module import BoundIndexJump, PromotionTags, promote_module_calls
+from ..reference.promotion import block_admits_promotion
 from .decoded_dispatch_inputs import SourceBlock
-from .decoded_dispatch_pipeline import predict_decoded
+from .decoded_dispatch_pipeline import indirect_transfer_sites, predict_decoded
 from .pe_profile_intake import CALL_PROFILE, PIC_LEA, PIC_RELATED, SOURCE_TAGS, assemble, import_slots
 
 
@@ -37,8 +38,12 @@ def bound_promotions(functions, source):
     return bound
 
 
-def predict(source, tool):
+def predict(source, tool, *, report_cold_sites=False):
     def promote(functions, headers, tags):
+        if report_cold_sites:
+            sites = indirect_transfer_sites(functions)
+            if all(not block_admits_promotion(site['block_count']) for site in sites):
+                return functions, sites
         eligible = {r: replace(fn, eligible=fn.has_optimizable_cfg) for r, fn in functions.items()}
         bound = bound_promotions(eligible, source)
         first = max(tags.values()) + 1

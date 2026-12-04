@@ -105,13 +105,14 @@ class InlineGraph:
             if owner is not None:
                 self.symbols[self.capture.symbol_id(symbol)] = DirectTarget(owner, int(symbol not in primary[owner]))
 
-    def read(self):
+    def read(self, *, extra_tags=()):
         capture = self.capture
         machine = capture.machine
         capture.register_blocks()
         count_tag = self.tags.get('Count')
         profile_tag = self.tags.get('CallProfile')
         keep = {4, 5, 8, count_tag, profile_tag, self.tags.get('NeedOriginalAddress'), self.tags.get('InlineStack')}
+        keep.update(extra_tags)
         attributes = {}
 
         def observe(address, block, index, trailing):

@@ -32,6 +32,16 @@ SOURCE_TAGS = dict(Count=COUNT, CallProfile=CALL_PROFILE, PICJumpTableLEA=PIC_LE
                    JumpTableAddress=TABLE_ADDRESS, JTIndexReg=INDEX_REGISTER)
 
 
+@dataclass(frozen=True)
+class TableRelativeSwitch:
+    jump: int
+    load: int
+    add: int
+    lea: int
+    address: int
+    targets: tuple[int, ...]
+
+
 def candidate_windows(module, section, decoded, outgoing, incoming):
     _, calls, jumps, indirect_calls, indirect_jumps = decoded
     start = section.VirtualAddress
@@ -125,12 +135,12 @@ def signed_dispatch(module, body, index, roots, descriptors):
     checked, (kind, maximum) = cmp.instruction.operands
     if checked[0] != 1 or roots[checked[1]] != roots[subscript[1]] or kind != 2 or not 0 <= maximum < len(targets):
         raise ValueError('Table is shorter than the checked index range')
-    return table, tuple(targets)
+    return TableRelativeSwitch(jump.address, load.address, add.address, source.address, table, tuple(targets))
 
 
 def dispatch_tables(module, bodies, tool, image_switches, extents):
     roots, descriptors = llvm_lift_tables(tool)
-    tables = {}
+    tables, switches = {}, dict(image_switches)
     for rva, body in bodies.items():
         for i, row in enumerate(body):
             if row.instruction.opcode == 'JMP64r':
@@ -142,9 +152,10 @@ def dispatch_tables(module, bodies, tool, image_switches, extents):
                     continue
                 if i < 2:
                     raise ValueError('Incomplete indirect dispatch')
-                address, targets = signed_dispatch(module, body, i, roots, descriptors)
-                tables[row.address] = rva, address, targets
-    return tables
+                switch = signed_dispatch(module, body, i, roots, descriptors)
+                tables[row.address] = rva, switch.address, switch.targets
+                switches[row.address] = switch
+    return tables, switches
 
 
 def partition(bodies, tables, flags):
@@ -246,7 +257,7 @@ class ProfiledInput:
     discovery: dict
     opcodes: dict[str, int]
     evidence: dict
-    image_switches: dict[int, ImageSwitch | ImageBaseTable]
+    image_switches: dict[int, ImageSwitch | ImageBaseTable | TableRelativeSwitch]
 
     def profile_entries(self, row):
         return self.profiles.get(annotation_value(row, CALL_PROFILE), ())
@@ -301,7 +312,7 @@ def build(module, section, decoded, wire, tool, loaded, *, leaves_only=False, ot
     imports = import_slots(module)
     bodies, thunks, image_switches = source_bodies(module, windows, extents, tool, imports)
     flags = instruction_flags(tool)
-    tables = dispatch_tables(module, bodies, tool, image_switches, extents)
+    tables, image_switches = dispatch_tables(module, bodies, tool, image_switches, extents)
     groups, edges = partition(bodies, tables, flags)
     retained, boundary_excluded = [], []
     exception_rows = tuple(extents.items())
@@ -346,7 +357,7 @@ def assemble(groups, edges, tables, image_switches, weighted, outgoing, imports,
     """Bind the selected LLVM instructions, profile records, block metadata and switch symbols."""
     table_starts = {address for _, address, _ in tables.values()}
     table_owners = {r for r, _, _ in tables.values()}
-    fetches = {s.load: s for s in image_switches.values()}
+    fetches = {s.load: s for s in image_switches.values() if not isinstance(s, TableRelativeSwitch)}
     switch_tags = {}
     for switch in image_switches.values():
         switch_tags[switch.lea] = (PIC_LEA, TABLE_ADDRESS)
@@ -412,11 +423,11 @@ def assemble(groups, edges, tables, image_switches, weighted, outgoing, imports,
         last = next(reversed(groups[owner].values()))[-1]
         end = last.address + last.size
         info = dict(owner=owner, jump=pc, table=address, slots=len(targets))
-        if pc not in image_switches:
+        switch = image_switches.get(pc)
+        if switch is None or isinstance(switch, TableRelativeSwitch):
             info['relative_base_rva'] = address
         # The image-relative worker substitutes the current window limit at a physical zero.
         # A nonzero case can independently target the same address.
-        switch = image_switches.get(pc)
         if isinstance(switch, ImageBaseTable):
             zeros = [(i, switch.upper) for i in switch.zeros]
         else:

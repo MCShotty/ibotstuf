@@ -10,16 +10,19 @@ from tempfile import TemporaryDirectory
 from ..reference.decoded_call_promotion import annotation_value
 from . import audit_intel_zlib_compilation as z
 from .audit_intel_zlib_inlining import InlineGraph, prime
-from .decoded_dispatch_pipeline import predict_decoded, verify_native_prediction
+from .decoded_dispatch_pipeline import verify_native_prediction
 from .decoded_dispatch_inputs import source_blocks, source_resolver
 from .llvm19_mc import build_encoder
 from .mono_symbolic_image import rebuild_with_ranges
-from .pe_profile_intake import CALL_PROFILE, COUNT, build
+from .pe_profile_dispatch import predict
+from .pe_profile_intake import CALL_PROFILE, COUNT, INDEX_REGISTER, SOURCE_TAGS, build
 from .zlib_workload import execute_translated_exports
 
 
 def compare_entry(source, graph, module, loaded):
-    observed = graph.read()
+    switch_tags = {key: graph.tags[name] for name, key in SOURCE_TAGS.items()
+                   if name in graph.tags and key not in (CALL_PROFILE, COUNT)}
+    observed = graph.read(extra_tags=switch_tags.values())
     fields = source_blocks(graph.capture)
     resolve = source_resolver(graph.capture, module)
     locations = {b.label: r + fields[b.label].offset for r, f in observed.items() for b in f.blocks}
@@ -52,6 +55,13 @@ def compare_entry(source, graph, module, loaded):
                 assert operands(row, local, source.targets.__getitem__) == operands(actual, locations, resolve)
                 for tag in (4, 5, 8):
                     assert annotation_value(row, tag) == annotation_value(actual, tag)
+                for tag, original_tag in switch_tags.items():
+                    handle = annotation_value(actual, original_tag)
+                    assert (annotation_value(row, tag) is None) == (handle is None)
+                    if handle is not None and tag == INDEX_REGISTER:
+                        switch = source.image_switches[row.location]
+                        fetch, = (p for p in b.code if p.location == switch.load)
+                        assert fetch.operands[3] == (1, graph.capture.machine.get(handle+8, 'H')[0])
                 handle = annotation_value(row, COUNT)
                 actual_count = annotation_value(actual, graph.tags['Count'])
                 assert (handle is None) == (actual_count is None)
@@ -63,10 +73,7 @@ def compare_entry(source, graph, module, loaded):
 
 def compare_run(image, module, raw, section, decoded, wire, loaded, tool, *, inspect=None, observe_layout=None):
     source = build(module, section, decoded, wire, tool, loaded)
-    ranks = dict.fromkeys(source.functions, 0xffffffff)
-    predicted = predict_decoded(source.functions, source.headers, source.opcodes, ranks, source.symbols,
-                                {'Count': COUNT, 'CallProfile': CALL_PROFILE}, source.profile_entries,
-                                source.targets.__getitem__, tool)
+    predicted = predict(source, tool, report_cold_sites=True)
     blocks, forms, order, _, _ = predicted
     output_rva = (module.OPTIONAL_HEADER.SizeOfImage + 0xffff) & -0x10000
     built, ranges = rebuild_with_ranges(module, source.discovery, blocks, order, forms, tool, loaded, output_rva)

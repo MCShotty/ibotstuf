@@ -45,7 +45,27 @@ class DecodeWindowProbe(SectionScanner):
 
     def runtime(self, image):
         # Single-threaded Win64 synchronization and heap services used by the packaged LLVM MC decoder.
-        completed, allocations = set(), {}
+        completed, allocations, free_blocks = set(), {}, {}
+
+        def allocate(length):
+            size = max(1, length)
+            capacity = (size + 15) & -16
+            if getattr(self, 'reuse_heap_blocks', False) and free_blocks.get(capacity):
+                address = free_blocks[capacity].pop()
+                assert address not in self.allocations
+                self.allocations.add(address)
+                self.vm.mem_write(address, bytes(size))
+            else:
+                address = self.reserve(size)
+            allocations[address] = length
+            return address
+
+        def release(address):
+            length = allocations.pop(address)
+            self.allocations.remove(address)
+            if getattr(self, 'reuse_heap_blocks', False):
+                capacity = (max(1, length) + 15) & -16
+                free_blocks.setdefault(capacity, []).append(address)
 
         def service(vm, pc, size, name):
             rcx, _, r8, r9 = (vm.reg_read(r) for r in (reg.UC_X86_REG_RCX, reg.UC_X86_REG_RDX,
@@ -56,8 +76,7 @@ class DecodeWindowProbe(SectionScanner):
             elif name == 'InitOnceComplete':
                 completed.add(rcx)
             elif name == 'HeapAlloc':
-                value = self.reserve(max(1, r8))
-                allocations[value] = r8
+                value = allocate(r8)
             elif name == 'HeapReAlloc':
                 old = allocations[r8]
                 if vm.reg_read(reg.UC_X86_REG_RDX) & 0x10:
@@ -65,17 +84,14 @@ class DecodeWindowProbe(SectionScanner):
                     if value:
                         allocations[value] = r9
                 else:
-                    value = self.reserve(max(1, r9))
+                    value = allocate(r9)
                     if min(r9, old):
                         vm.mem_write(value, bytes(vm.mem_read(r8, min(r9, old))))
-                    self.allocations.remove(r8)
-                    del allocations[r8]
-                    allocations[value] = r9
+                    release(r8)
             elif name == 'HeapSize':
                 value = allocations[r8]
             elif name == 'HeapFree' and r8:
-                del allocations[r8]
-                self.allocations.remove(r8)
+                release(r8)
             vm.reg_write(reg.UC_X86_REG_RAX, value)
 
         names = ('EnterCriticalSection', 'LeaveCriticalSection', 'AcquireSRWLockExclusive', 'ReleaseSRWLockExclusive',

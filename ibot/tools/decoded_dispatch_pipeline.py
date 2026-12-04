@@ -26,14 +26,20 @@ from .llvm19_mc import instruction_flags, register_aliases, register_subregister
 from .mono_writer_operands import read_program
 
 
-def checked_promotion_sites(functions):
+def indirect_transfer_sites(functions):
     sites = []
     for rva, fn in functions.items():
         for block in fn.blocks:
             for row in block.code:
                 if row.opcode in INDIRECT_BRANCH_OPCODES or row.opcode in ('CALL64m', 'CALL64r'):
                     sites.append(dict(rva=rva, form=row.opcode, block_count=block.count))
-                    assert not block_admits_promotion(block.count), (rva, block.label)
+    return sites
+
+
+def checked_promotion_sites(functions):
+    sites = indirect_transfer_sites(functions)
+    for site in sites:
+        assert not block_admits_promotion(site['block_count']), site
     return sites
 
 

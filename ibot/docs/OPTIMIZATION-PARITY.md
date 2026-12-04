@@ -17290,6 +17290,41 @@ decompressed byte.
 
 [Region comparison](../tools/decoded_region_observation.py) · [Decompression and compiler replay](../tools/audit_intel_zlib_taken_region.py) · [Verified outputs](../evidence/intel-1.0.10072.1125/zlib-taken-region.json)
 
+## Reconstruction 734 · Five branch conversions and a promoted switch in one Windows zlib image
+
+Intel converted five branches across four functions in the same compile.
+It admitted a sixth region, then declined the direct predicate found in
+checkpoint 733. The baseline and combined profiles repeat the same measured
+branch and interval counts 128 times. The combined profile supplies
+controlled miss counts at seven source branches. Six clear the admission
+thresholds. The baseline uses the measured profile's zero miss counts.
+
+The hotter profile also exposed a missing switch promotion. In `inflate`
+the case entries are signed offsets relative to the table. The independent
+front end now identifies the address calculation, signed load, addition
+and jump, and recovers the index register. Intel promotes cases 0, 20 and
+15 and leaves the signed load and addition on the fallback path. In both
+profiles, the 14 indirect transfer promotions introduce 44 blocks and the
+inliner integrates 32 calls.
+
+| Comparison at each of two load addresses | Baseline | Combined |
+| --- | ---: | ---: |
+| Selected functions | 36 | 36 |
+| Branch regions admitted / installed | 0 / 0 | 6 / 5 |
+| Final blocks / instructions | 2,241 / 13,104 | 2,236 / 13,152 |
+| Linked bytes matching Intel | 55,424 | 55,616 |
+| Observed visits to the six branch heads | 6,490 | 6,490 |
+
+The reconstruction matches Intel at each of the 13 default passes and
+through the complete writer. Fourteen absolute source addresses account
+for the difference between placements within each profile. Replacing
+those addresses with their RVAs makes the two images identical. With the
+selected code running together in the x86-64 emulator, all 12 compression
+and decompression runs matched the original streams, recovered data and
+visit counts at every observed branch head.
+
+[PE switch recovery](../tools/pe_profile_intake.py) · [Combined compilation and execution](../tools/audit_intel_zlib_combined_regions.py) · [Pass, relocation and workload results](../evidence/intel-1.0.10072.1125/zlib-combined-regions.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -17351,6 +17386,8 @@ decompressed byte.
    zlib profile with controlled miss counts through execution of the
    complete linked images. The active scalar false-dependency rewrite
    still needs a full PE-to-output comparison.
+   Checkpoint 734 follows five simultaneous conversions and a table-relative
+   switch promotion through the original and independently compiled images.
    Checkpoints 499–503 cover
    inlined waits, selected alignment and both output routes for an
    acyclic promoted caller. Checkpoints 504–505 trace a surviving

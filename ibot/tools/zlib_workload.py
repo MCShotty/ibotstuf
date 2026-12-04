@@ -170,9 +170,7 @@ def decompression_outputs(guest):
             yield [label, level, hashlib.sha256(actual).hexdigest()]
 
 
-def measure_workload(raw, base):
-    trace = BranchTrace(base)
-    guest = ZlibMachine(raw, base, trace=trace)
+def exercise_workload(guest):
     cases = []
     for label, body in workload_inputs().items():
         src = guest.buffer(body)
@@ -194,6 +192,13 @@ def measure_workload(raw, base):
             assert guest.uint32(length) == len(body) and bytes(guest.vm.mem_read(recovered, len(body))) == body
             cases.append([label, level, len(body), len(packed), hashlib.sha256(packed).hexdigest(),
                           packed == zlib.compress(body, level)])
+    return cases
+
+
+def measure_workload(raw, base):
+    trace = BranchTrace(base)
+    guest = ZlibMachine(raw, base, trace=trace)
+    cases = exercise_workload(guest)
     branches = [(a, b, n, 0) for (a, b), n in sorted(trace.branches.items())]
     intervals = [(a, b, n) for (a, b), n in sorted(trace.intervals.items())]
     return dict(cases=cases, instructions=trace.visits, host_zlib=zlib.ZLIB_RUNTIME_VERSION,
