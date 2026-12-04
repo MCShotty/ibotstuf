@@ -208,6 +208,10 @@ def false_dependency_instruction_ordinals(anchor: int, region: Iterable[Iterable
     return indices
 
 
+def is_zeroing_gpr_xor(row: Instruction) -> bool:
+    return row.opcode in ZEROING_XOR_OPCODES and row.operands[0][1] == row.operands[2][1]
+
+
 def false_dependency_register_reads(row: Instruction, register_aliases: Mapping[int, Set[int]], *,
                                     explicit_definitions: int, implicit_reads: Iterable[int],
                                     repeat_register: int, prefix_or_cfi: bool) -> frozenset[int]:
@@ -216,8 +220,7 @@ def false_dependency_register_reads(row: Instruction, register_aliases: Mapping[
     reads = set(implicit_reads)
     if row.flags == REPEAT_PREFIX:
         reads.add(repeat_register)
-    zeroing = row.opcode in ZEROING_XOR_OPCODES and row.operands[0][1] == row.operands[2][1]
-    if not zeroing:
+    if not is_zeroing_gpr_xor(row):
         operands = row.operands[explicit_definitions:prime_operand_count(row.operands)]
         reads.update(value for kind, value in operands if kind == REGISTER)
     return frozenset(alias for register in reads for alias in register_aliases[register])

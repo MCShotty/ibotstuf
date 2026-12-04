@@ -17164,6 +17164,37 @@ are controlled inputs. The execution checks use the original workload.
 
 [Rate comparison and shift semantics](../tools/audit_intel_zlib_branch_rate.py) · [Verified decisions and outputs](../evidence/intel-1.0.10072.1125/zlib-branch-rate.json)
 
+## Reconstruction 730 · Which registers Intel can reuse in conditional memory regions
+
+The reconstruction predicts register liveness from the original Windows
+zlib PE and a controlled branch profile. It runs the preceding compiler
+passes, including inlining, and solves the resulting graph. The comparison
+reads Intel's register masks immediately after its liveness refinement in
+the initialized branch-conversion pass. Every bit matches at both load
+addresses for all three functions.
+
+| Function RVA | Instruction live-in masks | Block live-out masks |
+| --- | ---: | ---: |
+| `0xb700` | 1,191 | 172 |
+| `0x10010` | 800 | 212 |
+| `0x11a60` | 806 | 149 |
+
+Each mask covers 388 registers. All 388 read-alias sets and all 388
+definition/subregister sets from upstream LLVM also match Intel's
+tables. The original transfer worker treats three scalar XOR forms as
+zeroing when the first and third register operands match. The packed
+`PXORrr` and reverse-encoding `XOR32rr_REV` controls still read their
+source registers. Forty-two calls to Intel's original transfer worker
+check these distinctions independently of the surrounding zlib code.
+
+At the first instruction of the conditional arm in `0xb700`, RBX, RCX,
+R8 and R12 are dead. At the corresponding point in `0x11a60`, only
+R14 is dead. These differences affect which temporary Intel can use
+throughout a region. Register choice, stack slots and the redirected
+memory operations need their own comparison against emitted code.
+
+[Decoded liveness](../reference/decoded_liveness.py) · [Compiler comparison](../tools/audit_intel_zlib_region_liveness.py) · [Register-mask results](../evidence/intel-1.0.10072.1125/zlib-region-liveness.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the

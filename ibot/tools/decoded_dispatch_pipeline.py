@@ -96,31 +96,39 @@ def checked_dependency_loops(functions, describe, direct):
     return dict(natural_loops=loop_count, admitted_loops=examined)
 
 
+def predict_through_inlining(functions, headers, symbols, tags, profile_entries, tool, *, promote=None,
+                            observe=lambda name, functions: None):
+    functions = {r: remove_decoded_nops(f) for r, f in functions.items()}
+    observe('RemoveNops', functions)
+    functions = {r: normalize_decoded_function(f) for r, f in functions.items()}
+    observe('NormalizeCFG', functions)
+    if promote is None:
+        promotion = checked_promotion_sites(functions)
+    else:
+        functions, promotion = promote(functions, headers, tags)
+    observe('IndirectCallPromotion', functions)
+    describe = descriptors(tool, functions)
+    kept = frozenset(tags[name] for name in ('NeedOriginalAddress', 'InlineStack') if name in tags)
+    inlining = inline_decoded_calls(functions, symbols, describe, retained_named_tags=kept,
+                                    indirect_symbols=lambda row: tuple(e.symbol for e in profile_entries(row) if e.symbol))
+    observe('AngelFireInliner', inlining.functions)
+    return inlining, describe, promotion
+
+
 def predict_decoded(functions, headers, opcodes, ranks, symbols, tags, profile_entries, original_target, tool, *,
                     promote=None):
     fragments = {r: {label: headers[label].fragment for label in fn.layout} for r, fn in functions.items()}
     alignment = {label: (h.alignment, h.budget) for label, h in headers.items()}
     stages = []
 
-    def record(name):
-        stages.append(dict(name=name, **stage_fingerprint(functions, opcodes, ranks, fragments, alignment)))
+    def record(name, graph=None):
+        graph = functions if graph is None else graph
+        stages.append(dict(name=name, **stage_fingerprint(graph, opcodes, ranks, fragments, alignment)))
 
     record('input')
-    functions = {r: remove_decoded_nops(f) for r, f in functions.items()}
-    record('RemoveNops')
-    functions = {r: normalize_decoded_function(f) for r, f in functions.items()}
-    record('NormalizeCFG')
-    if promote is None:
-        promotion = checked_promotion_sites(functions)
-    else:
-        functions, promotion = promote(functions, headers, tags)
-    record('IndirectCallPromotion')
-    describe = descriptors(tool, functions)
-    kept = frozenset(tags[name] for name in ('NeedOriginalAddress', 'InlineStack') if name in tags)
-    inlining = inline_decoded_calls(functions, symbols, describe, retained_named_tags=kept,
-                                    indirect_symbols=lambda row: tuple(e.symbol for e in profile_entries(row) if e.symbol))
+    inlining, describe, promotion = predict_through_inlining(
+        functions, headers, symbols, tags, profile_entries, tool, promote=promote, observe=record)
     functions = inlining.functions
-    record('AngelFireInliner')
     functions, conditionals, converted = convert_mispredictions(functions, tool)
     record('IBTMispredictOpt')
     functions = {r: place_profiled_blocks(f, describe) for r, f in functions.items()}

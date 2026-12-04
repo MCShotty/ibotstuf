@@ -168,6 +168,15 @@ int main(int argc, char **argv) {
         printRegisterAliases(*registers);
         return 0;
     }
+    if (argc == 2 && std::string(argv[1]) == "--subregisters") {
+        for (unsigned reg = 1; reg < registers->getNumRegs(); ++reg) {
+            std::cout << reg;
+            for (llvm::MCSubRegIterator sub(reg, registers.get(), true); sub.isValid(); ++sub)
+                std::cout << ' ' << *sub;
+            std::cout << '\n';
+        }
+        return 0;
+    }
     llvm::MCTargetOptions options;
     std::unique_ptr<llvm::MCAsmInfo> assembly(target->createMCAsmInfo(*registers, triple, options));
     std::unique_ptr<llvm::MCInstrInfo> instructions(target->createMCInstrInfo());

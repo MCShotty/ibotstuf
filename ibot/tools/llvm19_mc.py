@@ -22,6 +22,16 @@ def register_aliases(tool):
     return tuple(widths), tuple(aliases)
 
 
+def register_subregisters(tool):
+    result = [frozenset((0,))]
+    for line in subprocess.check_output([tool, "--subregisters"], text=True).splitlines():
+        register, *members = map(int, line.split())
+        if register != len(result) or register not in members:
+            raise ValueError("Invalid LLVM subregister record")
+        result.append(frozenset(members))
+    return tuple(result)
+
+
 def encode_symbolic_forms(tool, forms, mode):
     """Encode named MC instructions with their flags and symbolic displacement placeholders."""
     if mode not in ("--measure", "--unlinked"):
