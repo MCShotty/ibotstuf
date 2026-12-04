@@ -60,6 +60,13 @@ def expand_decoded_ranges(blocks, branches, ranges):
     return tuple(committed), tuple(edges), tuple(counts)
 
 
+def lifted_entry_counts(entry, blocks, incoming):
+    """Seed the function entry with all transfers to it before applying local edge weights."""
+    counts = dict.fromkeys(blocks, 0)
+    counts[entry] = sum(n for n, _ in incoming.get(entry, {}).values()) & U64_MAX
+    return counts
+
+
 def lifted_branch_counts(blocks, weights, entry_counts):
     """Initialize incoming flow and apply Intel's default edge and instruction Count repair."""
     counts = {pc: 0 if seed == U64_MAX else seed for pc, seed in entry_counts.items()}

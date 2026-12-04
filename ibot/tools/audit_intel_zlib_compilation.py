@@ -53,10 +53,12 @@ def profile_identity(image, agent, wire, raw):
                 interval_executions=parsed['vectors'][1]['count_total'])
 
 
-def initialize_compiler(image, module, raw, section, wire, decoded, loaded, *, filename=MODULE):
+def initialize_compiler(image, module, raw, section, wire, decoded, loaded, *, filename=MODULE, before_replay=None):
     discovery = replay(image, module, section, wire, decoded, loaded, filename=filename)
     p = writer.ModuleCompiler(image, module, raw, loaded, filename=filename)
     writer.initialize_handler_cache(p, image)
+    if before_replay is not None:
+        before_replay(p)
     before = writer.replay_compiler(p, image, module, section, wire, decoded, discovery, loaded)
     return p, discovery, before
 

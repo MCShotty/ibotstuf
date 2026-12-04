@@ -142,7 +142,7 @@ def function_tables(module, mapped, owner, limit, heads, *, rejected=None):
 
 
 def table_clips(sites):
-    """Yield new slot counts for overlapping four-byte tables in one decoded function."""
+    """Bound four-byte tables by the next distinct start among the supplied sites."""
     addresses = sorted({address for address, _ in sites.values()})
     for pc, (address, slots) in sites.items():
         i = bisect_right(addresses, address)

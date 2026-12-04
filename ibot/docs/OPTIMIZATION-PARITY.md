@@ -6,7 +6,7 @@ and original fingerprints](../evidence/retained-checkpoints.json) identify
 which claims and inputs came from that work. This restart uses a separate
 series of local reconstruction milestones.
 
-[Latest checkpoint · 771 · How the decoder assigns switch-table types and sizes](#reconstruction-771--how-the-decoder-assigns-switch-table-types-and-sizes)
+[Latest checkpoint · 772 · When Intel leaves a switch function in the source image](#reconstruction-772--when-intel-leaves-a-switch-function-in-the-source-image)
 
 The independent compiler reproduces all 13 default passes and the
 complete linked code on the shipped Mono profile (601 selected functions,
@@ -18649,6 +18649,46 @@ Windows services.
 
 [Decoder and section audit](../tools/audit_package_table_kind_handoff.py) · [Adjacent-table fixture](../tools/fixtures/profiled_adjacent_tables.S) · [Portable table discovery](../tools/pe_image_switches.py) · [Original decisions and comparison results](../evidence/intel-1.0.10072.1125/package-table-kind-handoff.json)
 
+## Reconstruction 772 · When Intel leaves a switch function in the source image
+
+Two Windows functions can pass frequency selection, have their switch
+tables registered and still take different paths into the output image.
+When Intel lifts the code, it reads each table up to the next registered
+table in the module. It compares the number of whole entries it recovered
+with the count from function discovery. A mismatch removes the owner from
+optimization. Its translated caller continues to call the original function.
+
+| Windows arithmetic program and profile | First table, discovered → lifted slots | Linked bytes | Execution in 176 calls at each placement |
+| --- | --- | ---: | --- |
+| Two functions, overlapping tables, both sampled | 4 → 2 | 140 | 88 calls reached the first source function |
+| One function owns both tables | 2 → 2 | 172 | All cases ran in translated code |
+| Two functions, tables separated by an end word | 2 → 2 | 212 | All cases ran in translated code |
+| Same separation, with two zero entries in the first table | 4 → 4 | 220 | All cases ran in translated code |
+| Two functions, longer overlap | 6 → 4 | 140 | 88 calls reached the first source function |
+| Same overlapping PE as the first row, only the first function sampled | 4 → 4 | 156 | 88 calls reached the second source function |
+
+The first two rows each cover four byte alignments. In the last row,
+frequency selection removed the second function before it could register
+its table. The first function then kept all four slots and reached the
+writer. This isolates how the profile changes which code stays in the
+source image.
+
+The comparison also exposed a profile-count error. In the two-function
+caller, 72 sampled returns reached a block that already had 72 incoming
+local branches. The reconstruction had added both and reported 144.
+Intel initializes only the function entry from incoming transfers. The
+later block receives 72 from its local edges. Both independent PE paths
+now use the same entry rule.
+
+The original and reconstructed compilers agreed on all 13 default passes,
+relocations and every linked byte in the 12 comparisons at two load
+addresses. Across 4,224 linked calls, hardware and emulation agreed on
+the arithmetic results and instruction paths. The compiler ran with
+modeled Windows services. The Windows zlib and earlier switch and callback
+comparisons reproduced their prior results byte for byte.
+
+[Full compiler and execution audit](../tools/audit_intel_adjacent_table_lifting.py) · [Windows programs](../tools/fixtures/profiled_adjacent_tables.S) · [Table bounds, omitted functions and linked paths](../evidence/intel-1.0.10072.1125/adjacent-table-lifting.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -19067,6 +19107,9 @@ Windows services.
    Checkpoint 771 traces every table type in the shipped Mono run back to
    the uncached decoder's single constant-zero write. An absolute-table
    type would need another producer or a subsequent change to that field.
+   Checkpoint 772 follows a later check on relative tables through the
+   default writer. With the same PE, moving the profile to one of two
+   functions changes which function's cases execute in the source image.
    The packaged memory routines supply 18 real absolute jumps over eight
    referenced tables. Both routines fall outside the Windows unwind index.
    The original default front end leaves their tables unregistered. The

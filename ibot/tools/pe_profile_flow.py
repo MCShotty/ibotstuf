@@ -7,7 +7,7 @@ from dataclasses import dataclass
 import capstone
 
 from ..reference.decoded_profile_counts import (CountBlock, expand_decoded_ranges, lifted_branch_counts,
-                                                lifted_successor_words)
+                                                lifted_entry_counts, lifted_successor_words)
 from ..reference.direct_function_discovery import decoder_window
 from ..reference.llvm_x86_decode import decode_source
 from ..reference.profile_records import U64_MAX
@@ -158,10 +158,8 @@ def lifted_flow(first, blocks, successors, tables, outgoing, incoming):
     last = next(reversed(blocks.values()))[-1]
     bound = last.address + last.size
     entries = incoming.get(first, {})
-    entry = sum(n for n, _ in entries.values()) & U64_MAX
     frequency = sum(n for pc, (n, _) in entries.items() if not first <= pc < bound) & U64_MAX
-    seeds = dict.fromkeys(blocks, 0)
-    seeds[first] = entry
+    seeds = lifted_entry_counts(first, blocks, incoming)
     active = True
     shape, weights = [], {}
     for pc, rows in blocks.items():
@@ -181,7 +179,7 @@ def lifted_flow(first, blocks, successors, tables, outgoing, incoming):
         counts = lifted_branch_counts(shape, [tuple(n for n, _ in group) for group in weights.values()], seeds)
     else:
         counts = dict.fromkeys(blocks, U64_MAX)
-        counts[first] = entry
+        counts[first] = seeds[first]
     return frequency, active, counts, weights
 
 

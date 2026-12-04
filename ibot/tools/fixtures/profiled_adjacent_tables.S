@@ -78,6 +78,12 @@ second:
 .p2align 2
 .Ltable1:
     .rva .Lleftfirst, .Lrightfirst
+#if EXTRA_ZERO_SLOTS
+    .fill EXTRA_ZERO_SLOTS, 4, 0
+#endif
+#if SEPARATE_TABLES
+    .long -1
+#endif
     .fill GAP, 1, 0
 .Ltable2:
     .long 0, 0

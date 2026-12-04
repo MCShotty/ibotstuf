@@ -12,7 +12,7 @@ from ibot.reference.debug_function_addresses import debug_excluded_functions
 from ibot.reference.decoded_call_promotion import RIP, annotation_value, set_annotation
 from ibot.reference.decoded_module import DecodedBlock, DecodedFunction, X86_NOPS
 from ibot.reference.decoded_profile_counts import (CountBlock, expand_decoded_ranges, lifted_branch_counts,
-                                                   lifted_successor_words)
+                                                   lifted_entry_counts, lifted_successor_words)
 from ibot.reference.direct_function_discovery import decoder_window, profiled_candidate_windows, profiled_section_candidates
 from ibot.reference.function_boundaries import reconcile_function_extent
 from ibot.reference.function_frequency import DEFAULT_EXE_FREQUENCY, exe_frequency_threshold
@@ -27,7 +27,7 @@ from ibot.reference.vector_lift_operands import llvm_lift_tables
 from ibot.tools.audit_package_mono_module_discovery import fingerprint, independent_decode
 from ibot.tools.decoded_dispatch_inputs import SourceBlock
 from ibot.tools.llvm19_mc import instruction_flags
-from ibot.tools.pe_image_switches import ImageBaseTable, image_tables, source_code_ends
+from ibot.tools.pe_image_switches import ImageBaseTable, image_tables, source_code_ends, table_clips
 from ibot.tools.pe_leaf_graph import ImageSwitch, reachable_leaf
 
 
@@ -311,7 +311,7 @@ def count_profile(rva, blocks, edges, outgoing, incoming, ranges, *, lifted=Fals
         expanded = outgoing | updates
         branches = {pc: lifted_successor_words(rows, edges[pc], expanded) for pc, rows in blocks.items()}
         weights = [tuple(n for n, _ in group) for group in branches.values()]
-        visits = lifted_branch_counts(scan, weights, {pc: outside_entries(pc) for pc in blocks})
+        visits = lifted_branch_counts(scan, weights, lifted_entry_counts(rva, blocks, incoming))
         return outside_entries(rva), visits, branches, len(committed)
     added = {(a, b) for a, b, _ in committed}
     entering = Counter()
@@ -444,6 +444,15 @@ def build(module, section, decoded, wire, tool, loaded, *, leaves_only=False, ot
         other_functions.difference_update(debug_removed)
     selected = {r: bodies[r] for r in retained}
     tables = {pc: item for pc, item in tables.items() if item[0] in selected and pc <= selected[item[0]][-1].address}
+    # Lifting bounds each table by the next registered table in the image. Intel removes the
+    # whole owner when the lifted slot count differs from the function decoder's count.
+    sites = {pc: (address, len(targets)) for pc, (_, address, targets) in tables.items()}
+    lift_exclusions = [(tables[pc][0], pc, expected, actual) for pc, expected, actual in table_clips(sites)]
+    if lift_exclusions:
+        removed = {owner for owner, _, _, _ in lift_exclusions}
+        selected = {r: body for r, body in selected.items() if r not in removed}
+        tables = {pc: row for pc, row in tables.items() if row[0] not in removed}
+        other_functions = set(other_functions) - removed
     image_switches = {pc: switch for pc, switch in image_switches.items() if pc in tables}
     groups, edges = partition(selected, tables, flags)
     weighted, indirect_tails = {}, set()
@@ -474,6 +483,8 @@ def build(module, section, decoded, wire, tool, loaded, *, leaves_only=False, ot
     rejected = [(r, end) for r, end, large_enough in effective if not large_enough]
     if rejected:
         evidence['short_decode_windows'] = rejected
+    if lift_exclusions:
+        evidence['table_lift_exclusions'] = lift_exclusions
     if debug_no_optimize_func_addresses:
         evidence['debug_address_filter'] = dict(first_text_rva=first_text, removed=sorted(debug_removed))
     source = assemble(groups, edges, tables, image_switches, weighted, outgoing, imports, flags, loaded,
