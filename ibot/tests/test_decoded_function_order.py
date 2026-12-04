@@ -1,11 +1,13 @@
 import unittest
 
 from ibot.reference.control_flow import UNKNOWN_COUNT
-from ibot.reference.decoded_function_order import dispatch_ordered_inlining, order_decoded_functions
+from ibot.reference.decoded_function_order import decoded_call_graph_inputs, dispatch_ordered_inlining, order_decoded_functions
+from ibot.reference.decoded_call_promotion import set_annotation
 from ibot.reference.decoded_module import DecodedBlock, DecodedFunction
 from ibot.reference.indirect_call_module import PromotionTags, dispatch_promoted_inlining
 from ibot.reference.inline_module import DirectTarget, direct_call_target
 from ibot.reference.inline_traversal import InlineInstruction
+from ibot.reference.promotion import CallProfileEntry
 from ibot.reference.x86_shortening import Instruction
 
 
@@ -24,6 +26,17 @@ def function(count, *instructions):
 
 
 class DecodedFunctionOrderTest(unittest.TestCase):
+    def test_only_a_tagged_register_jump_contributes_its_resolved_tail_profile(self):
+        register_jump = instruction("JMP32r", (1, 51))
+        tail = set_annotation(register_jump, 4, 1)
+        profiles = (CallProfileEntry(0, 0x1000, 17, 0), CallProfileEntry(9, 0, 65, 0))
+        functions = {10: function(96, instruction("NOOP"), tail), 20: function(96, register_jump),
+                     30: function(65, instruction("RET64"))}
+        inputs = decoded_call_graph_inputs(functions, {9: DirectTarget(30)}, lambda row: InlineInstruction(1),
+                                           indirect_profiles=lambda row: profiles if row.opcode == "JMP32r" else ())
+        self.assertEqual(inputs.node_addresses, (10, 30, 20))
+        self.assertEqual(inputs.calls, ((0, 1, 65, 1),))
+
     def test_writer_excludes_the_hottest_function_after_it_receives_first_place(self):
         ret = instruction("RET64")
         functions = {100: function(1, ret), 200: function(5, ret), 700: function(50, ret)}

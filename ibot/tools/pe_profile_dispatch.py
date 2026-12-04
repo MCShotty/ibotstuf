@@ -39,7 +39,7 @@ def bound_promotions(functions, source):
     return bound
 
 
-def predict(source, tool, *, report_cold_sites=False, observe_conversion_input=None, ntstore=False,
+def predict(source, tool, *, report_cold_sites=False, observe_conversion_input=None, observe_inline_order=None, ntstore=False,
             ntstore_threshold=NTSTORE_COUNT_THRESHOLD, ntstore_predecessor_order=None):
     def promote(functions, headers, tags):
         if report_cold_sites:
@@ -67,5 +67,6 @@ def predict(source, tool, *, report_cold_sites=False, observe_conversion_input=N
     ranks = dict.fromkeys(source.functions, 0xffffffff)
     return predict_decoded(source.functions, dict(source.headers), source.opcodes, ranks, source.symbols,
                            dict(SOURCE_TAGS), source.profile_entries, source.targets.__getitem__, tool,
-                           promote=promote, observe_conversion_input=observe_conversion_input, ntstore=ntstore,
+                           promote=promote, observe_conversion_input=observe_conversion_input,
+                           observe_inline_order=observe_inline_order, ntstore=ntstore,
                            ntstore_threshold=ntstore_threshold, ntstore_predecessor_order=ntstore_predecessor_order)

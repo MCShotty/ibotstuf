@@ -10,7 +10,7 @@ from .function_order import (
     CallGraph, CallSample, FunctionCluster, FunctionEmissionOrder, FunctionNode, FunctionPlacement, ProfiledFunction,
     assign_function_indices, function_emission_order, hfsort_layout, measure_call_graph_block, normalize_call_graph,
 )
-from .inline_module import DirectTarget, DispatchedInlining, direct_call_target, dispatch_decoded_inlining
+from .inline_module import DirectTarget, DispatchedInlining, direct_call_target, dispatch_decoded_inlining, has_indirect_call_targets
 from .inline_traversal import InlineInstruction
 from .pass_dispatch import DEFAULT_SETTINGS, PassSite
 from .promotion import CallProfileEntry
@@ -42,7 +42,8 @@ def decoded_call_graph_inputs(
     Graph membership describes the decoded state accepted by Intel's graph
     predicate. Functions without an entry count are omitted from the graph.
     A direct call or tagged tail jump uses its block count. Each symbolic target still attached to
-    an indirect call uses its own sample count. An unknown count contributes one.
+    an indirect call, including a tagged register tail jump, uses its own sample
+    count. An unknown count contributes one.
     For a split function the default node size counts sampled block bytes
     while the call walk visits only the primary fragment.
     """
@@ -73,7 +74,7 @@ def decoded_call_graph_inputs(
                 target = direct_call_target(row, symbols, include_tail_calls=True)
                 if target is not None:
                     targets = ((target, block.count),)
-                elif indirect_profiles is not None and row.opcode in ("CALL64r", "CALL64m"):
+                elif indirect_profiles is not None and has_indirect_call_targets(row):
                     targets = ((symbols[entry.symbol], entry.count) for entry in indirect_profiles(row)
                                if entry.symbol and entry.symbol in symbols)
                 else:

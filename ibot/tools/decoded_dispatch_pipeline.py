@@ -251,7 +251,7 @@ def predict_through_inlining(functions, headers, symbols, tags, profile_entries,
 
 
 def predict_decoded(functions, headers, opcodes, ranks, symbols, tags, profile_entries, original_target, tool, *,
-                    promote=None, observe_conversion_input=None, ntstore=False,
+                    promote=None, observe_conversion_input=None, observe_inline_order=None, ntstore=False,
                     ntstore_threshold=NTSTORE_COUNT_THRESHOLD, ntstore_predecessor_order=None):
     fragments = {r: {label: headers[label].fragment for label in fn.layout} for r, fn in functions.items()}
     alignment = {label: (h.alignment, h.budget) for label, h in headers.items()}
@@ -283,6 +283,8 @@ def predict_decoded(functions, headers, opcodes, ranks, symbols, tags, profile_e
     inlining, describe, promotion = predict_through_inlining(
         functions, headers, symbols, tags, profile_entries, tool, promote=promote, observe=record,
         optimize_ntstores=optimize_ntstores if ntstore else None)
+    if observe_inline_order is not None:
+        observe_inline_order(inlining.order)
     functions = inlining.functions
     if observe_conversion_input is not None:
         observe_conversion_input(functions)

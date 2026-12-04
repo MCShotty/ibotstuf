@@ -6,7 +6,7 @@ and original fingerprints](../evidence/retained-checkpoints.json) identify
 which claims and inputs came from that work. This restart uses a separate
 series of local reconstruction milestones.
 
-[Latest checkpoint · 749 · Image-relative switches](#reconstruction-749--image-relative-switches-and-the-cost-of-the-hot-path)
+[Latest checkpoint · 750 · Register tail calls and function placement](#reconstruction-750--register-tail-calls-and-function-placement)
 
 ## Reconstruction 1 · Control flow
 
@@ -17905,6 +17905,46 @@ address calculation, table load and indirect jump.
 
 [PE table discovery](../tools/pe_profile_intake.py) · [Default index promotion](../tools/pe_profile_dispatch.py) · [Original compiler and execution audit](../tools/audit_intel_indexed_image_switch.py) · [Profiles, linked images and executed paths](../evidence/intel-1.0.10072.1125/indexed-image-switch.json)
 
+## Reconstruction 750 · Register tail calls and function placement
+
+Intel's Windows front end treats a register jump at the end of a
+single-block callback dispatcher as a tail call. In a dispatcher with
+multiple blocks, a POP in the jumping block's epilogue also produced a
+tail call. A guarded jump without that restore kept its original opcode
+and left the function's control-flow graph incomplete. Intel retained
+the measured entry count and left the other block counts unknown even
+when both callback targets had samples. The portable front end now
+reproduces those decisions alongside recognition of an ordinary signed
+switch table in the same DLL.
+
+Intel can retain both a target's original image address and another
+target's translated function symbol in the same profile. In the plain
+dispatcher, 20 samples went to a callback outside the selected function
+set and 76 went to a selected callback. In the dispatcher with a helper
+call and an epilogue, the layout pass received a 65-sample edge from the
+dispatcher to the selected callback at byte offset 31. Recovering this
+edge corrected the portable function order. It now puts the dispatcher
+immediately before the frequent callback and matches Intel's complete
+288-byte linked image for that case. The earlier inliner consumes the
+same callback edge. Comparing its actual function visits revealed a
+second discrepancy even though the inlined code matched. The reconstructed
+inliner now visits the driver, dispatcher, helper, frequent callback and
+switch in Intel's order.
+
+Five measured cases covered the plain jump, a sampled and an unvisited
+guarded jump, and epilogues with and without a helper call. Across two
+load addresses the reconstruction matched all 13 default passes, the
+writer and every linked byte. All 960 translated calls returned their
+expected values under x86-64 emulation.
+
+Two additional libraries exchanged the physical order of an unresolved
+jump and a POP followed by a register jump. Intel stopped classifying
+the jumps at the first unresolved one. Only an epilogue preceding it was
+marked as a tail call. Both complete graphs at compiler entry matched
+at both load addresses. [Jump-order comparison](../evidence/intel-1.0.10072.1125/register-tail-cfg-order.json)
+
+[PE control-flow intake](../tools/pe_profile_intake.py) · [Portable function ordering](../reference/decoded_function_order.py) · [Original compiler and execution audit](../tools/audit_intel_register_tail.py) · [Profiles, native call graphs and linked execution](../evidence/intel-1.0.10072.1125/register-tail-pe.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -17989,6 +18029,8 @@ address calculation, table load and indirect jump.
    linked images for two store widths and a conditional early exit.
    Checkpoint 749 verifies image-relative register switches through default
    promotion, including moving an unused table address off the hot path.
+   Checkpoint 750 follows register tail calls and incomplete register jumps
+   through profile intake, the HFSort call graph and linked function placement.
    Checkpoints 499–503 cover
    inlined waits, selected alignment and both output routes for an
    acyclic promoted caller. Checkpoints 504–505 trace a surviving

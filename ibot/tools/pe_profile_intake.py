@@ -27,6 +27,12 @@ from ibot.tools.pe_leaf_graph import ImageSwitch, reachable_leaf
 
 
 DIRECT_JUMPS = frozenset(('JMP_1', 'JMP_2', 'JMP_4'))
+STACK_RESTORES = frozenset((
+    'LEAVE', 'LEAVE64', 'POP16r', 'POP16rmm', 'POP16rmr', 'POP32r', 'POP32rmm', 'POP32rmr',
+    'POP64r', 'POP64rmm', 'POP64rmr', 'POPA16', 'POPA32', 'POPDS16', 'POPDS32', 'POPES16', 'POPES32',
+    'POPF16', 'POPF32', 'POPF64', 'POPFS16', 'POPFS32', 'POPFS64', 'POPGS16', 'POPGS32', 'POPGS64',
+    'POPSS16', 'POPSS32',
+))
 # Named annotation identities are private to this graph. Handles are source instruction RVAs.
 COUNT, CALL_PROFILE = 16, 17
 PIC_LEA, PIC_RELATED, TABLE_ADDRESS, INDEX_REGISTER = 11, 12, 13, 14
@@ -105,14 +111,25 @@ def source_bodies(module, windows, extents, tool, imports, decoded):
 
 
 def signed_dispatch(module, body, index, roots, descriptors):
+    """Recognize a bounded switch whose signed entries are relative to the table."""
+    if index < 4:
+        return None
     load, add, jump = body[index-2:index+1]
     if load.instruction.opcode != 'MOVSX64rm32' or add.instruction.opcode not in ('ADD64rr', 'ADD64rr_REV'):
-        raise ValueError(f'Unsupported register dispatch at {jump.address:#x}')
+        return None
     dst, base, scale, subscript, displacement, segment = load.instruction.operands
     if (scale, displacement, segment) != ((2, 4), (2, 0), (1, 0)) or dst == base or subscript[0] != 1:
-        raise ValueError('Invalid signed four-byte table fetch')
+        return None
     if jump.instruction.operands != (dst,) or add.instruction.operands != (dst, dst, base):
-        raise ValueError('Invalid table-relative jump')
+        return None
+    # Validate the unsigned bounds check on this dispatch, including register aliases.
+    cmp, guard = body[index-4:index-2]
+    if (cmp.instruction.opcode not in ('CMP32ri8', 'CMP32ri', 'CMP64ri8', 'CMP64ri32')
+            or not guard.instruction.opcode.startswith('JCC_') or guard.instruction.operands[1] != (2, 7)):
+        return None
+    checked, (kind, maximum) = cmp.instruction.operands
+    if checked[0] != 1 or roots[checked[1]] != roots[subscript[1]] or kind != 2 or maximum < 0:
+        return None
     # Walk backward to the closest definition of the base or one of its aliases.
     for source in reversed(body[:index-2]):
         row = source.instruction
@@ -121,20 +138,20 @@ def signed_dispatch(module, body, index, roots, descriptors):
         if all(roots[v] != roots[base[1]] for v in (*defined, *descriptor.implicit_definitions)):
             continue
         if row.opcode != 'LEA64r' or row.operands[:4] != (base, (1, RIP), (2, 1), (1, 0)):
-            raise ValueError('Indexed jump lacks a RIP-relative table base')
+            return None
         _, _, _, _, (kind, disp), seg = row.operands
         if kind != 2 or seg != (1, 0):
-            raise ValueError('Unexpected table address')
+            return None
         table = source.address + source.size + disp
         break
     else:
-        raise ValueError('Missing table base definition')
+        return None
     section = module.get_section_by_rva(table)
     if section is None or section.IMAGE_SCN_MEM_EXECUTE:
-        raise ValueError('Expected a separate switch data section')
+        return None
     available = min(section.Misc_VirtualSize, section.SizeOfRawData) - (table - section.VirtualAddress)
     if available < 4:
-        raise ValueError('Incomplete switch table')
+        return None
     words = module.get_data(table, available - available % 4)
     heads = {row.address for row in body}
     end = body[-1].address + body[-1].size
@@ -144,16 +161,8 @@ def signed_dispatch(module, body, index, roots, descriptors):
         if delta and target not in heads:
             break
         targets.append(target)
-    # Validate the unsigned bounds check on this dispatch, including register aliases.
-    if index < 4:
-        raise ValueError('Missing switch bound')
-    cmp, guard = body[index-4:index-2]
-    if (cmp.instruction.opcode not in ('CMP32ri8', 'CMP32ri', 'CMP64ri8', 'CMP64ri32')
-            or not guard.instruction.opcode.startswith('JCC_') or guard.instruction.operands[1] != (2, 7)):
-        raise ValueError('Expected a bounded register switch')
-    checked, (kind, maximum) = cmp.instruction.operands
-    if checked[0] != 1 or roots[checked[1]] != roots[subscript[1]] or kind != 2 or not 0 <= maximum < len(targets):
-        raise ValueError('Table is shorter than the checked index range')
+    if maximum >= len(targets):
+        return None
     return TableRelativeSwitch(jump.address, load.address, add.address, source.address, table, tuple(targets))
 
 
@@ -162,16 +171,12 @@ def dispatch_tables(module, bodies, tool, image_switches, extents):
     tables, switches = {}, dict(image_switches)
     for rva, body in bodies.items():
         for i, row in enumerate(body):
-            if row.instruction.opcode == 'JMP64r':
-                if row.address in image_switches:
-                    switch = image_switches[row.address]
-                    tables[row.address] = rva, switch.address, switch.targets
-                    continue
-                if rva not in extents:
-                    continue
-                if i < 2:
-                    raise ValueError('Incomplete indirect dispatch')
+            if row.instruction.opcode != 'JMP64r':
+                continue
+            switch = image_switches.get(row.address)
+            if switch is None and rva in extents:
                 switch = signed_dispatch(module, body, i, roots, descriptors)
+            if switch is not None:
                 tables[row.address] = rva, switch.address, switch.targets
                 switches[row.address] = switch
     return tables, switches
@@ -291,12 +296,12 @@ class ProfiledInput:
         return self.profiles.get(annotation_value(row, CALL_PROFILE), ())
 
 
-def bind_instruction(source, blocks, selected, table_starts, symbol, import_tail, *, image_switch=None):
+def bind_instruction(source, blocks, selected, table_starts, symbol, import_tail, *, image_switch=None, register_tail=False):
     row = source.instruction
     name = row.opcode
     operands = list(row.operands)
     target = source.direct_target()
-    tail = import_tail or (name in DIRECT_JUMPS and target not in blocks)
+    tail = import_tail or register_tail or (name in DIRECT_JUMPS and target not in blocks)
     if target is not None:
         if not name.startswith('CALL') and target in blocks:
             key = target
@@ -325,6 +330,8 @@ def bind_instruction(source, blocks, selected, table_starts, symbol, import_tail
         if name != 'JMP64m':
             raise ValueError('Unexpected import thunk instruction')
         name = 'JMP32m'
+    elif register_tail:
+        name = 'JMP32r'
     row = row._replace(opcode=name, operands=tuple(operands))
     return row, tail, target
 
@@ -364,24 +371,39 @@ def build(module, section, decoded, wire, tool, loaded, *, leaves_only=False, ot
     tables = {pc: item for pc, item in tables.items() if item[0] in selected}
     image_switches = {pc: switch for pc, switch in image_switches.items() if pc in tables}
     groups, edges = partition(selected, tables, flags)
-    weighted = {}
+    weighted, register_tails = {}, set()
     committed = 0
     for rva, blocks in groups.items():
+        valid = True
+        for rows in blocks.values():
+            jump = rows[-1]
+            if jump.instruction.opcode != 'JMP64r' or jump.address in tables:
+                continue
+            # Intel converts a sole-block jump or an indirect epilogue into a tail call.
+            if len(blocks) == 1 or any(row.instruction.opcode in STACK_RESTORES for row in rows[:-1]):
+                register_tails.add(jump.address)
+            else:
+                valid = False
+                break
         frequency, visits, weights, added = count_profile(rva, blocks, edges, outgoing, incoming, ranges, lifted=True)
-        weighted[rva] = frequency, True, visits, weights
+        if not valid:
+            visits = dict.fromkeys(blocks, U64_MAX)
+            visits[rva] = sum(n for n, _ in incoming.get(rva, {}).values()) & U64_MAX
+        weighted[rva] = frequency, valid, visits, weights
         committed += added
     evidence = dict(branch_rows=len(branch_bytes)//BRANCH.size, range_rows=len(range_bytes)//RANGE.size,
                     candidates=fingerprint(r for r, _, _ in windows), admitted=fingerprint(bodies), admitted_import_thunks=len(thunks),
                     selected=fingerprint(retained), selected_import_thunks=len(thunks.intersection(retained)))
     source = assemble(groups, edges, tables, image_switches, weighted, outgoing, imports, flags, loaded,
-                      evidence=evidence, range_updates=committed, other_functions=other_functions)
+                      evidence=evidence, range_updates=committed, other_functions=other_functions,
+                      register_tails=register_tails)
     if leaves_only:
         source.evidence['boundary_exclusions'] = boundary_excluded
     return source
 
 
 def assemble(groups, edges, tables, image_switches, weighted, outgoing, imports, flags, loaded, *,
-             evidence, range_updates, other_functions=()):
+             evidence, range_updates, other_functions=(), register_tails=()):
     """Bind the selected LLVM instructions, profile records, block metadata and switch symbols."""
     table_starts = {address for _, address, _ in tables.values()}
     table_owners = {r for r, _, _ in tables.values()}
@@ -409,7 +431,8 @@ def assemble(groups, edges, tables, image_switches, weighted, outgoing, imports,
             code = []
             for source in rows:
                 row, tail, target = bind_instruction(source, blocks, registry_rvas, table_starts, symbol,
-                                                     is_import_jump(source, imports), image_switch=fetches.get(source.address))
+                                                     is_import_jump(source, imports), image_switch=fetches.get(source.address),
+                                                     register_tail=source.address in register_tails)
                 name = row.opcode
                 symbolic += sum(k == 5 for k, _ in row.operands)
                 instructions += 1

@@ -48,6 +48,11 @@ def is_tail_call(instruction: Instruction) -> bool:
     return any(annotation_value(instruction, tag) is not None for tag in TAIL_CALL_TAGS)
 
 
+def has_indirect_call_targets(instruction: Instruction) -> bool:
+    return (instruction.opcode in ("CALL64r", "CALL64m")
+            or instruction.opcode == "JMP32r" and is_tail_call(instruction))
+
+
 def direct_call_target(instruction: Instruction, symbols: Mapping[int, DirectTarget], *,
                        include_tail_calls: bool = False) -> DirectTarget | None:
     """Resolve a direct call or an explicitly requested, tagged direct tail jump."""
@@ -87,7 +92,7 @@ def _function_order(functions, symbols, top_down, indirect_symbols):
                 target = direct_call_target(instruction, symbols, include_tail_calls=True)
                 if target is not None:
                     destinations = (target,)
-                elif indirect_symbols is not None and instruction.opcode in ("CALL64r", "CALL64m"):
+                elif indirect_symbols is not None and has_indirect_call_targets(instruction):
                     destinations = (symbols[s] for s in indirect_symbols(instruction) if s in symbols)
                 else:
                     continue
