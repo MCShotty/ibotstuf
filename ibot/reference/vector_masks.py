@@ -11,6 +11,10 @@ class BranchComparison(NamedTuple):
     selector: int | None
 
 
+_LIFTED_PREDICATES = (0, 0, 36, 35, 32, 33, 37, 34, 0, 0, 0, 0, 40, 39, 41, 38)
+_INTEGER_BRANCH_CONDITIONS = {predicate: condition for condition, predicate in enumerate(_LIFTED_PREDICATES) if predicate}
+
+
 def integer_compare_opcode(opcode: int) -> bool:
     return 0x4E6 <= (opcode & 0xFFFFFFFF) <= 0x509
 
@@ -28,8 +32,12 @@ def prescan_marks_branch_or_compare(opcode: int, descriptor_flags: int, operands
 def lifted_branch_predicate(condition: int) -> int:
     """Map the decoded 32-bit x86 condition to the selector stored by the planner."""
     condition &= 0xFFFFFFFF
-    selectors = (0, 0, 36, 35, 32, 33, 37, 34, 0, 0, 0, 0, 40, 39, 41, 38)
-    return selectors[condition] if condition < len(selectors) else 0
+    return _LIFTED_PREDICATES[condition] if condition < len(_LIFTED_PREDICATES) else 0
+
+
+def branch_condition_for_integer_predicate(predicate: int) -> int:
+    """Map a 32-bit VPlan integer predicate to the x86 conditional jump selector."""
+    return _INTEGER_BRANCH_CONDITIONS.get(predicate & 0xFFFFFFFF, 0)
 
 
 def prepare_branch_comparison(opcode: int, condition: int, type_kind: int) -> BranchComparison:
@@ -55,6 +63,11 @@ def integer_compare_immediate(width: int, register: int, immediate: int) -> Inst
     if immediate >= 1 << 63:
         immediate -= 1 << 64
     return Instruction(opcode, 0, 0, ((1, register & 0xFFFF), (2, immediate)))
+
+
+def integer_compare_register_opcode(width: int) -> str | None:
+    """Select the scalar register comparison for the resolved operand type width."""
+    return {32: "CMP32rr", 64: "CMP64rr"}.get(width)
 
 
 def compare_immediate(selector: int) -> int:

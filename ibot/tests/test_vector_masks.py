@@ -2,11 +2,27 @@ import unittest
 
 from ibot.reference.vector_immediates import immediate_broadcast, keeps_vector_immediate, register_broadcast
 from ibot.reference.vector_masks import (
-    integer_compare_immediate, packed_integer_compare, prepare_branch_comparison, prescan_marks_branch_or_compare,
+    branch_condition_for_integer_predicate, integer_compare_immediate, integer_compare_register_opcode,
+    lifted_branch_predicate, packed_integer_compare, prepare_branch_comparison, prescan_marks_branch_or_compare,
 )
 
 
 class BranchComparisonTests(unittest.TestCase):
+    def test_scalar_register_compare_uses_resolved_type_width(self):
+        self.assertEqual(integer_compare_register_opcode(32), "CMP32rr")
+        self.assertEqual(integer_compare_register_opcode(64), "CMP64rr")
+        for width in (16, 128, (1 << 32) + 32):
+            self.assertIsNone(integer_compare_register_opcode(width))
+
+    def test_machine_branch_condition_inverts_integer_predicates(self):
+        conditions = (4, 5, 7, 3, 2, 6, 15, 13, 12, 14)
+        for predicate, condition in enumerate(conditions, 32):
+            self.assertEqual(branch_condition_for_integer_predicate(predicate), condition)
+            self.assertEqual(lifted_branch_predicate(condition), predicate)
+        for predicate in (0, 31, 42, -1):
+            self.assertEqual(branch_condition_for_integer_predicate(predicate), 0)
+        self.assertEqual(branch_condition_for_integer_predicate((1 << 32) + 32), 4)
+
     def test_compare_and_broadcast_read_different_widths(self):
         wide = (1 << 32) + 256
         self.assertEqual(packed_integer_compare(32, 256), "VPCMPEQDYrr")

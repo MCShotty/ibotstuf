@@ -6,7 +6,7 @@ and original fingerprints](../evidence/retained-checkpoints.json) identify
 which claims and inputs came from that work. This restart uses a separate
 series of local reconstruction milestones.
 
-[Latest checkpoint · 747 · Non-temporal stores](#reconstruction-747--non-temporal-stores-from-loop-discovery-to-linked-windows-code)
+[Latest checkpoint · 748 · Integer comparisons in the vectorizer](#reconstruction-748--how-the-vectorizer-lowers-three-kinds-of-integer-comparison)
 
 ## Reconstruction 1 · Control flow
 
@@ -17841,6 +17841,38 @@ reconstruction sizes a block containing instructions between two branches.
 
 [Loop selection and traversal](../reference/ntstore.py) · [Decoded rewrite](../reference/decoded_ntstore.py) · [Original dispatcher comparisons](../evidence/intel-1.0.10072.1125/ntstore-pass.json) · [PE comparison](../tools/audit_intel_ntstore_pe.py) · [Linked images and hardware results](../evidence/intel-1.0.10072.1125/ntstore-pe.json) · [Early-exit library](../evidence/intel-1.0.10072.1125/ntstore-side-exit.json)
 
+## Reconstruction 748 · How the vectorizer lowers three kinds of integer comparison
+
+When a loop body branches after integer arithmetic, the point at which
+the comparison enters Intel's vectorizer affects how Intel widens it.
+Four pairs of ADD and AND examples had identical prepared x86 bytes.
+In each pair, Intel gave a comparison it inserted after the initial
+scan a machine recipe and emitted a packed eight-lane equality
+comparison (`VPCMPEQDYrr`). When the comparison was present before the
+scan, the importer marked it as an external value. Eight further
+32- and 64-bit register comparisons with equality or inequality branches
+also reached operand lookup as external values. These observations end
+at lookup for the preexisting comparisons.
+
+The four successful helper/caller pairs contained another comparison,
+named `cmp.n`, in the block that chooses whether to run the scalar
+remainder. Its operands were the scalar trip count and vector trip count.
+Intel lowered four to `CMP32rr` and four to `CMP64rr`, followed by an
+equality branch. The x86 compare builder chooses the operand width
+after it resolves the incoming registers. The portable read-loop emitter now
+uses this width rule and matches the native branch-condition table for all
+ten integer predicates.
+
+Intel also ships LLVM 19.1.7's typed comparison builder. Forty controls
+covering ten predicates, two integer widths, and scalar and eight-lane
+values all reached it through the typed recipe's virtual method. The
+observed machine recipes used their own virtual methods. This identifies
+which route handles each comparison in the tested plans. Publication for
+an ordinary PE loop whose lane predicate comes from a preexisting integer
+comparison remains open.
+
+[Portable x86 comparison rules](../reference/vector_masks.py) · [Original dispatch audit](../tools/audit_intel_vectorizer_comparison_dispatch.py) · [Machine traces and typed controls](../evidence/intel-1.0.10072.1125/vectorizer-comparison-dispatch.json) · [LLVM 19.1.7 comparison lowering](https://github.com/llvm/llvm-project/blob/cd708029e0b2869e80abe31ddb175f7c35361f90/llvm/lib/Transforms/Vectorize/VPlanRecipes.cpp#L382-L405)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -18087,8 +18119,12 @@ reconstruction sizes a block containing instructions between two branches.
    comparison as an external value and can assign a recipe to a comparison
    introduced after its scan. The typed recipe dispatcher at `0x53ffa0`
    calls the integer comparison builder at `0x540315` for predicate
-   selectors above 15. Whether an ordinary translation sends a preexisting
-   source comparison through that dispatcher remains open.
+   selectors above 15. Checkpoint 748 traces the distinct virtual methods for
+   machine and typed recipes. It follows the machine trip-count comparison
+   through emission and checks four matched loop-body pairs and eight
+   standalone source compares. Preexisting comparisons reached external
+   operand lookup in those examples. A published helper from an ordinary
+   PE loop with that internal predicate remains open.
    Checkpoint 630 verifies publication behind a scalar entry guard on
    two locally computed integers, including wraparound on either input.
    Checkpoint 631 runs independent PE loops through the original caller

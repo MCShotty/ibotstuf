@@ -11,6 +11,7 @@ from .vector_immediates import REGISTER, register_broadcast
 from .vector_integer_recipes import FLOAT_KIND, emit_i32_immediate_operation, has_packed_accumulator_result
 from .vector_lift_operands import LiftedOperands
 from .vector_lift_values import Producer, Value
+from .vector_masks import branch_condition_for_integer_predicate, integer_compare_register_opcode
 from .vector_opcodes import lookup_packed_opcode
 from .vector_register_interference import VIRTUAL_BASE
 from .vector_registers import X86VectorRegisterAllocator, vector_memory_opcode
@@ -276,12 +277,14 @@ def plan_float_read(function: DecodedFunction, preheader: int, header: int, regi
              _instruction("IMUL64rri32", resume, rounded, (IMMEDIATE, 1)), _instruction("MOV32ri", counter, zero_imm),
              _instruction("MOV64rr", index, scalar_index), *hoisted)
     memory = (*load.operands[1:3], index, *load.operands[4:])
+    equality = branch_condition_for_integer_predicate(32)
     body = (_instruction(vector_memory_opcode(256, 1), (REGISTER, packed_result), *memory), *arithmetic,
             _instruction("ADD32ri", counter, counter, eight), _instruction("ADD64ri32", index, index, eight),
-            _instruction("CMP32rr", counter, rounded), jump(packed, 4))
+            _instruction(integer_compare_register_opcode(32), counter, rounded), jump(packed, equality))
     # The original Jcc names the packed block until the writer repairs it from the ordered edges.
-    new = (DecodedBlock(join, (_instruction("MOV64rr", scalar_index, resume), _instruction("CMP64rr", bound, rounded),
-                               jump(exit_label, 4)), count, _two(exit_label, scalar_setup, 1, count)),
+    new = (DecodedBlock(join, (_instruction("MOV64rr", scalar_index, resume),
+                               _instruction(integer_compare_register_opcode(64), bound, rounded), jump(exit_label, equality)),
+                        count, _two(exit_label, scalar_setup, 1, count)),
            DecodedBlock(scalar_setup, (), count, _one(header, count)),
            DecodedBlock(vector_setup, setup, count, _one(packed)), DecodedBlock(packed, body, count, _two(join, packed, count)))
     original = tuple(guard if b.label == preheader else b for b in function.blocks)
