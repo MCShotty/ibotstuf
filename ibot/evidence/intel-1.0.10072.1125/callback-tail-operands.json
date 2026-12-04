@@ -1,0 +1,460 @@
+{
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "llvm_version": "19.1.7",
+  "instruction_ranges": {
+    "base_segment_scale_index": {
+      "start_rva": 3839066,
+      "end_rva": 3839125,
+      "sha256": "421cea5ffbb5f771946a06045308a62d9ea0010830f904e2be0dd6dfd2ae046e",
+      "instructions": 15
+    },
+    "indexed_operand_width": {
+      "start_rva": 3839206,
+      "end_rva": 3839230,
+      "sha256": "bed636cdaf9e0b2c68d366ccd79d334ab8b23cfc743f8f11b9aba3c3fac5aa74",
+      "instructions": 7
+    },
+    "classifier_result_and_memory_record": {
+      "start_rva": 2717049,
+      "end_rva": 2717076,
+      "sha256": "b28629b84211e049fa8b39b1957af17eec4d92ea30438801fab25ff349ab7f26",
+      "instructions": 7
+    },
+    "choose_indirect_action": {
+      "start_rva": 2766933,
+      "end_rva": 2766961,
+      "sha256": "2298cd701261499c208f0cf008839a968eb6db5a9a2371134f6603b93e077ba4",
+      "instructions": 6
+    },
+    "memory_tail_opcode_and_tag": {
+      "start_rva": 3809987,
+      "end_rva": 3810007,
+      "sha256": "d37b6b6af06004761ca6d3abb633f4f25a95c152439a97f66eecd6a2c6ddaa8d",
+      "instructions": 6
+    }
+  },
+  "load_addresses": [
+    25165824,
+    41943040
+  ],
+  "stock_passes": 13,
+  "checked_calls_per_placement": 112,
+  "cases": {
+    "rip_slot": {
+      "pe_sha256": "41365117b2e9d7fe4d15c3185660051dfd66e464f86232bc98294f06892de5cd",
+      "profile_sha256": "e6cde79c322d8ec1f3e7d808e192be74f169ca6a32d502e2c065dd088d47cb80",
+      "linked_sha256": [
+        "48c3e4a04d5a9aeb698e80bca5e6f5a5bd2d38cb8ed0a972eb4b25f91b854d16",
+        "48c3e4a04d5a9aeb698e80bca5e6f5a5bd2d38cb8ed0a972eb4b25f91b854d16"
+      ],
+      "decoder": {
+        "classifier": 5,
+        "memory_record": true,
+        "intake_result": 1
+      },
+      "tail_rewrite": [
+        [
+          3809987,
+          2762080
+        ]
+      ],
+      "jump_opcode": "JMP32m",
+      "tail": true,
+      "complete_cfg": true,
+      "sampled_target_count": 48,
+      "inlined_sites": 1,
+      "linked_bytes": 136,
+      "original_function_calls": 56,
+      "translated_function_calls": 0,
+      "returns_sha256": "7fe3a6caa4452d33065f942b71b5c3a3f3bd6e602755724b37efcf077bbb88bb",
+      "original_path_sha256": "fdf5556d6f11b20186090c9d6e49982e52d54e73b502e1e8e33af50f91dbe7bb",
+      "compiled_path_sha256": "ae6f89058270601128bbe534a6ce33a4cf3fa8a4a456623d2275d92339d890b2"
+    },
+    "absolute_slot": {
+      "pe_sha256": "d315a6cf34d10fca2bc2c6ec3a219488e3b2837590fb5a4a36fa5a139ed8b4ac",
+      "profile_sha256": "204a89bf394a8fdb5323d9d9bac5310df60ab55a1b4fe031cff89cae6157396d",
+      "linked_sha256": [
+        "fb266ca9af2e4e2a6305ba17fee0fdd20f22b62c043a47559ce49cfe669d8b7f",
+        "1400a62d63b0f7088a824a89469bfee7a32b95b3de3eb8768943b50bc05384d2"
+      ],
+      "decoder": {
+        "classifier": 5,
+        "memory_record": true,
+        "intake_result": 1
+      },
+      "tail_rewrite": [
+        [
+          3809987,
+          2762080
+        ]
+      ],
+      "jump_opcode": "JMP32m",
+      "tail": true,
+      "complete_cfg": true,
+      "sampled_target_count": 48,
+      "inlined_sites": 1,
+      "linked_bytes": 136,
+      "original_function_calls": 56,
+      "translated_function_calls": 0,
+      "returns_sha256": "7fe3a6caa4452d33065f942b71b5c3a3f3bd6e602755724b37efcf077bbb88bb",
+      "original_path_sha256": "5256bf65c7b42ac6d82eb96190d38cc968ab008ea033d28da1384930e6d9fc1c",
+      "compiled_path_sha256": "6768ffc8028fb1838e4ee0a549429fa7f936cc3a0d3074f14516fc241ef4dddc"
+    },
+    "register_base": {
+      "pe_sha256": "862bf73a18a949a0b54354004dd048010bf881cd4a7c39c764f1c8db73b50e68",
+      "profile_sha256": "c416fd4de2ce0459b113f250ce6279745a123daae7ddee5a0d776dbedbc9612e",
+      "linked_sha256": [
+        "af193f40f2f845553c33fe601dcebd24d6e51dc10f9344241a7523924a5be95f",
+        "af193f40f2f845553c33fe601dcebd24d6e51dc10f9344241a7523924a5be95f"
+      ],
+      "decoder": {
+        "classifier": 0,
+        "memory_record": false,
+        "intake_result": 0
+      },
+      "tail_rewrite": [],
+      "jump_opcode": "JMP64m",
+      "tail": false,
+      "complete_cfg": false,
+      "sampled_target_count": 48,
+      "inlined_sites": 0,
+      "linked_bytes": 124,
+      "original_function_calls": 56,
+      "translated_function_calls": 0,
+      "returns_sha256": "7fe3a6caa4452d33065f942b71b5c3a3f3bd6e602755724b37efcf077bbb88bb",
+      "original_path_sha256": "2da432e9dd27686f4526b3d43fc4e8260331633241616789255a972500090af3",
+      "compiled_path_sha256": "6c6516272cb6813e8362ce8797166d72c6570736cd6bf5f03c645b9168674b79"
+    },
+    "loaded_register": {
+      "pe_sha256": "2af9e73203014e462838e546243c325bbfa105b1a7a4709f743022ab67c4bfb5",
+      "profile_sha256": "59f9c20824bfd1fb8d8a66aac4f732c90a49705ff194c2d76fe51e8272d9a3ff",
+      "linked_sha256": [
+        "8d57231f008767eae3f4421347f1a827dd9de18d436405f35b46f65fec669008",
+        "8d57231f008767eae3f4421347f1a827dd9de18d436405f35b46f65fec669008"
+      ],
+      "decoder": {
+        "classifier": 0,
+        "memory_record": false,
+        "intake_result": 0
+      },
+      "tail_rewrite": [],
+      "jump_opcode": "JMP64r",
+      "tail": false,
+      "complete_cfg": false,
+      "sampled_target_count": 48,
+      "inlined_sites": 0,
+      "linked_bytes": 124,
+      "original_function_calls": 56,
+      "translated_function_calls": 0,
+      "returns_sha256": "7fe3a6caa4452d33065f942b71b5c3a3f3bd6e602755724b37efcf077bbb88bb",
+      "original_path_sha256": "2da432e9dd27686f4526b3d43fc4e8260331633241616789255a972500090af3",
+      "compiled_path_sha256": "6c6516272cb6813e8362ce8797166d72c6570736cd6bf5f03c645b9168674b79"
+    },
+    "index_scale_1": {
+      "pe_sha256": "e9e02a64c34a6f2213ca40df4ea66172597913c90ba1ae4be7b946079f793a9a",
+      "profile_sha256": "d458a26b5d0f64935d32dcc9f5ff94b7dc093a2f42893b2c523c7cf19cdb656a",
+      "linked_sha256": [
+        "5b72acd07df5de848404257d8a7364056052a776f6f54c36400cfa2539883c94",
+        "5b72acd07df5de848404257d8a7364056052a776f6f54c36400cfa2539883c94"
+      ],
+      "decoder": {
+        "classifier": 0,
+        "memory_record": false,
+        "intake_result": 0
+      },
+      "tail_rewrite": [],
+      "jump_opcode": "JMP64m",
+      "tail": false,
+      "complete_cfg": false,
+      "sampled_target_count": 48,
+      "inlined_sites": 0,
+      "linked_bytes": 124,
+      "original_function_calls": 56,
+      "translated_function_calls": 0,
+      "returns_sha256": "7fe3a6caa4452d33065f942b71b5c3a3f3bd6e602755724b37efcf077bbb88bb",
+      "original_path_sha256": "b86c25d3c632722eab0dde47f22220964732ff246ba3c322dafb98a06b25a538",
+      "compiled_path_sha256": "f7abbc1d2eae641767879f29b9c507b9dc05aec3ff2a261ae4e5e03a7bd6df9a"
+    },
+    "index_scale_2": {
+      "pe_sha256": "b5a3cee7c96f702a5545d92fbbc4d7bc416eb758d328ce8430cd62602823afb3",
+      "profile_sha256": "9e24e7bf5b39993cc8f4e152d5076439ad48d5ec962cb80d8f75be22dd9bdb28",
+      "linked_sha256": [
+        "43dcb1d7c10b57a66f67e159ca88622f480976daec3dd4c87543169537d22dbf",
+        "43dcb1d7c10b57a66f67e159ca88622f480976daec3dd4c87543169537d22dbf"
+      ],
+      "decoder": {
+        "classifier": 0,
+        "memory_record": false,
+        "intake_result": 0
+      },
+      "tail_rewrite": [],
+      "jump_opcode": "JMP64m",
+      "tail": false,
+      "complete_cfg": false,
+      "sampled_target_count": 48,
+      "inlined_sites": 0,
+      "linked_bytes": 124,
+      "original_function_calls": 56,
+      "translated_function_calls": 0,
+      "returns_sha256": "7fe3a6caa4452d33065f942b71b5c3a3f3bd6e602755724b37efcf077bbb88bb",
+      "original_path_sha256": "704d25cd8ee7adb984342f456538b63dc71820abae7a0303128d9b7a449a291e",
+      "compiled_path_sha256": "7cfc2ed39e8412e31903d54450e9ed6214c5771c984400c6e684a4bd03b788a1"
+    },
+    "index_scale_4": {
+      "pe_sha256": "83d6f20c44e353b798e19e9a07435f767597197cc53f98197cb38072030cafde",
+      "profile_sha256": "32abed155eef5ed46da5d0a03c9ccdd51d26de03a46f441849a307797022575e",
+      "linked_sha256": [
+        "abc127b123b5cb152dd891681a551110a31f14ac5089bb0700b2d285a8b37c4c",
+        "abc127b123b5cb152dd891681a551110a31f14ac5089bb0700b2d285a8b37c4c"
+      ],
+      "decoder": {
+        "classifier": 0,
+        "memory_record": false,
+        "intake_result": 0
+      },
+      "tail_rewrite": [],
+      "jump_opcode": "JMP64m",
+      "tail": false,
+      "complete_cfg": false,
+      "sampled_target_count": 48,
+      "inlined_sites": 0,
+      "linked_bytes": 124,
+      "original_function_calls": 56,
+      "translated_function_calls": 0,
+      "returns_sha256": "7fe3a6caa4452d33065f942b71b5c3a3f3bd6e602755724b37efcf077bbb88bb",
+      "original_path_sha256": "c8f20e46e9dc0705bf691cf66f87b3f676a7425acf3679a353f24c6eabaa35f1",
+      "compiled_path_sha256": "b8d61dd004d957f26d89837f1773b5bb9037fed17c68bdacb3199d4bb2e64b8f"
+    },
+    "index_scale_8": {
+      "pe_sha256": "9e76114d5744fcda0e1f92ce60bcf3b9e45a9732ef6e5570e55752b4ad39149b",
+      "profile_sha256": "813ca81dcaccbc3ea3c909eb2499725adf1cc3d2dabd178cffe1b73e6a7c9602",
+      "linked_sha256": [
+        "97fd73ed0f00f63384dba53b1eac49fa3881d25de7f41c92f94e7e8a14a8eaa3",
+        "97fd73ed0f00f63384dba53b1eac49fa3881d25de7f41c92f94e7e8a14a8eaa3"
+      ],
+      "decoder": {
+        "classifier": 0,
+        "memory_record": true,
+        "intake_result": 1
+      },
+      "tail_rewrite": [
+        [
+          3809987,
+          2762080
+        ]
+      ],
+      "jump_opcode": "JMP32m",
+      "tail": true,
+      "complete_cfg": true,
+      "sampled_target_count": 48,
+      "inlined_sites": 1,
+      "linked_bytes": 164,
+      "original_function_calls": 56,
+      "translated_function_calls": 0,
+      "returns_sha256": "7fe3a6caa4452d33065f942b71b5c3a3f3bd6e602755724b37efcf077bbb88bb",
+      "original_path_sha256": "c8f20e46e9dc0705bf691cf66f87b3f676a7425acf3679a353f24c6eabaa35f1",
+      "compiled_path_sha256": "132ae159e34264abc981d65c908f96548e9ad952d4e9b9745a3bfb1d7b595c5d"
+    },
+    "displaced_index_scale_1": {
+      "pe_sha256": "c35e50f21f71e64393a93a485f5ea65de84626b32d9cb56ac4b0f6c6a98e28d8",
+      "profile_sha256": "9c97ecc0016407a9ed9e221357c33f650cbb4edbf3ec2f0c483bf6f1bf901d32",
+      "linked_sha256": [
+        "84b4448d8916804c028f701673df6a19260dca0b73ee4bf11f43f44892ef24ad",
+        "6fe913159c0246192735b46633e2ef9bcec0f3ac1d94255499e91e43d4c25096"
+      ],
+      "decoder": {
+        "classifier": 0,
+        "memory_record": false,
+        "intake_result": 0
+      },
+      "tail_rewrite": [],
+      "jump_opcode": "JMP64m",
+      "tail": false,
+      "complete_cfg": false,
+      "sampled_target_count": 48,
+      "inlined_sites": 0,
+      "linked_bytes": 124,
+      "original_function_calls": 56,
+      "translated_function_calls": 0,
+      "returns_sha256": "7fe3a6caa4452d33065f942b71b5c3a3f3bd6e602755724b37efcf077bbb88bb",
+      "original_path_sha256": "a70d96e89fa9a7e9a96446e8e819114386caa4c22d16b28f105a6a3901892b1d",
+      "compiled_path_sha256": "272623c22798782a7f57d7c523a4403e36520c32fe2688e73dc8d36471c3d0b2"
+    },
+    "displaced_index_scale_8": {
+      "pe_sha256": "1d544fed25c7652528e1828921530e708163eb62eba8ec837dcbbc652113f7f3",
+      "profile_sha256": "d90c4d44007f7662f77d7fd08607c2dc3d6d63d4d741af628374b80515d75bbd",
+      "linked_sha256": [
+        "899cdea7c21daaf371e8c3cf8c30473f1b8b65286fd94b04a1b424ea1e73f36e",
+        "09b2b4b7f13179a310f402e7f249107264a43b92f95e31fe5719dffda3fefe7b"
+      ],
+      "decoder": {
+        "classifier": 0,
+        "memory_record": true,
+        "intake_result": 1
+      },
+      "tail_rewrite": [
+        [
+          3809987,
+          2762080
+        ]
+      ],
+      "jump_opcode": "JMP32m",
+      "tail": true,
+      "complete_cfg": true,
+      "sampled_target_count": 48,
+      "inlined_sites": 1,
+      "linked_bytes": 156,
+      "original_function_calls": 56,
+      "translated_function_calls": 0,
+      "returns_sha256": "7fe3a6caa4452d33065f942b71b5c3a3f3bd6e602755724b37efcf077bbb88bb",
+      "original_path_sha256": "a70d96e89fa9a7e9a96446e8e819114386caa4c22d16b28f105a6a3901892b1d",
+      "compiled_path_sha256": "716b3a444a08c56edbbb52109e76b0b9285ad1b911f7fb2e9d5a2f4484dea185"
+    },
+    "displaced_base": {
+      "pe_sha256": "7338a29c8644e70963bc394dcc7e6ed5a0b89f2611551e4a64c8e99c13285fcb",
+      "profile_sha256": "8f9dbc379d0bfc326dc6ad163acfb22e052683156d665143e2302df65646cd1c",
+      "linked_sha256": [
+        "57669dde3e2d8c0c5abf9e4cacd9cbf8bd63bfb58a5c20181eff317b74d46b17",
+        "67cbcbf407c261cad6867b23a4c5782d2c6af584464095222f67c0daaae836d7"
+      ],
+      "decoder": {
+        "classifier": 0,
+        "memory_record": false,
+        "intake_result": 0
+      },
+      "tail_rewrite": [],
+      "jump_opcode": "JMP64m",
+      "tail": false,
+      "complete_cfg": false,
+      "sampled_target_count": 48,
+      "inlined_sites": 0,
+      "linked_bytes": 124,
+      "original_function_calls": 56,
+      "translated_function_calls": 0,
+      "returns_sha256": "7fe3a6caa4452d33065f942b71b5c3a3f3bd6e602755724b37efcf077bbb88bb",
+      "original_path_sha256": "bff9bab4d2612d46fe4ec4eb0ef097ee608870880c9a82e89b5bfc17bd186d41",
+      "compiled_path_sha256": "0daf8a479e3ba8cda580149148dbe88a03c4f5c7c6a1256a9f65fa68a5e39143"
+    },
+    "register_base_single_block": {
+      "pe_sha256": "b3e4629403e78091d838584805cae5516389788922e82b7ab4e8e089b7314e38",
+      "profile_sha256": "f01e2be7772f32bb24a1fd58f0b66c8d0b1f6d253a2c09985d575cf62f83c385",
+      "linked_sha256": [
+        "ba814a79ec8991615dd97b901d0611be1bdc2be07a17b254913650c99d31f63e",
+        "ba814a79ec8991615dd97b901d0611be1bdc2be07a17b254913650c99d31f63e"
+      ],
+      "decoder": {
+        "classifier": 0,
+        "memory_record": false,
+        "intake_result": 0
+      },
+      "tail_rewrite": [
+        [
+          3809987,
+          2776748
+        ]
+      ],
+      "jump_opcode": "JMP32m",
+      "tail": true,
+      "complete_cfg": true,
+      "sampled_target_count": 96,
+      "inlined_sites": 1,
+      "linked_bytes": 112,
+      "original_function_calls": 112,
+      "translated_function_calls": 0,
+      "returns_sha256": "456ba503e3cff7b54638829a979c7d178eddf40f4d1f3cb39dcd4fd69d402b3c",
+      "original_path_sha256": "c9c468e4d620b50c728b37895a79ded6fefc0295d81c6b00b821daff8b7579c2",
+      "compiled_path_sha256": "8be925638a50906e474e7da2cee4e689de0a3cc4789a09881f772d98f00294f5"
+    },
+    "loaded_register_single_block": {
+      "pe_sha256": "97f9087865331b27080e21df0c619269359573d52153bfc8331f4ad42fa42548",
+      "profile_sha256": "71ae555adeeee0f30e09a60c6bc818e50f1aaa7456d74369eb4e318549a65db6",
+      "linked_sha256": [
+        "d4fd82c910ca5ba403c104d0cd39c257c652762260a969a8768b5b3a3fbab5f9",
+        "d4fd82c910ca5ba403c104d0cd39c257c652762260a969a8768b5b3a3fbab5f9"
+      ],
+      "decoder": {
+        "classifier": 0,
+        "memory_record": false,
+        "intake_result": 0
+      },
+      "tail_rewrite": [
+        [
+          3810018,
+          2776748
+        ]
+      ],
+      "jump_opcode": "JMP32r",
+      "tail": true,
+      "complete_cfg": true,
+      "sampled_target_count": 96,
+      "inlined_sites": 1,
+      "linked_bytes": 112,
+      "original_function_calls": 112,
+      "translated_function_calls": 0,
+      "returns_sha256": "456ba503e3cff7b54638829a979c7d178eddf40f4d1f3cb39dcd4fd69d402b3c",
+      "original_path_sha256": "c9c468e4d620b50c728b37895a79ded6fefc0295d81c6b00b821daff8b7579c2",
+      "compiled_path_sha256": "8be925638a50906e474e7da2cee4e689de0a3cc4789a09881f772d98f00294f5"
+    },
+    "register_base_epilogue": {
+      "pe_sha256": "bdff40d80c496ad4e8f473af6e2ee19c9324d679619c159b489fcc53dc93ca10",
+      "profile_sha256": "a602b61801f28e417c4376a3ef0475f40e2af1e6884abf3439020f8292a30435",
+      "linked_sha256": [
+        "c0cc6e107f1c08eb384e9c0b2a25e917a1b489736060b34bc73e1ad59dd823cb",
+        "c0cc6e107f1c08eb384e9c0b2a25e917a1b489736060b34bc73e1ad59dd823cb"
+      ],
+      "decoder": {
+        "classifier": 0,
+        "memory_record": false,
+        "intake_result": 0
+      },
+      "tail_rewrite": [
+        [
+          3809987,
+          2775608
+        ]
+      ],
+      "jump_opcode": "JMP32m",
+      "tail": true,
+      "complete_cfg": true,
+      "sampled_target_count": 48,
+      "inlined_sites": 1,
+      "linked_bytes": 164,
+      "original_function_calls": 56,
+      "translated_function_calls": 0,
+      "returns_sha256": "7fe3a6caa4452d33065f942b71b5c3a3f3bd6e602755724b37efcf077bbb88bb",
+      "original_path_sha256": "8b5a3d864a1b3029abef9d021544c88920ec7a7e570106f63fab87f25853fd8a",
+      "compiled_path_sha256": "f27fc7c0173c494163bb27f18bbfd4d5d86f7424fc48279441acc330f85c92ad"
+    },
+    "loaded_register_epilogue": {
+      "pe_sha256": "03ecbdbf9a51c70d695f3d30c5ca31f64313223ca84641fa74910e38b98a5cdd",
+      "profile_sha256": "3ad529cff0c17bff2cc5a26ff349981bdeaf7f8e4da27ec7e2887e25bfb5d3de",
+      "linked_sha256": [
+        "403cb9c2d7bf90e29ec2e3476f365f88b168e7f68e9bbb9878e1d1c92746a45e",
+        "403cb9c2d7bf90e29ec2e3476f365f88b168e7f68e9bbb9878e1d1c92746a45e"
+      ],
+      "decoder": {
+        "classifier": 0,
+        "memory_record": false,
+        "intake_result": 0
+      },
+      "tail_rewrite": [
+        [
+          3810018,
+          2775608
+        ]
+      ],
+      "jump_opcode": "JMP32r",
+      "tail": true,
+      "complete_cfg": true,
+      "sampled_target_count": 48,
+      "inlined_sites": 1,
+      "linked_bytes": 164,
+      "original_function_calls": 56,
+      "translated_function_calls": 0,
+      "returns_sha256": "7fe3a6caa4452d33065f942b71b5c3a3f3bd6e602755724b37efcf077bbb88bb",
+      "original_path_sha256": "8b5a3d864a1b3029abef9d021544c88920ec7a7e570106f63fab87f25853fd8a",
+      "compiled_path_sha256": "f27fc7c0173c494163bb27f18bbfd4d5d86f7424fc48279441acc330f85c92ad"
+    }
+  },
+  "scope": "Stock offline compiler. Windows arithmetic calls executed on x86-64 hardware and in emulation."
+}

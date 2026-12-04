@@ -73,6 +73,14 @@ def is_import_jump(source, slots):
     return kind == 2 and segment == (1, 0) and source.address + source.size + displacement in slots
 
 
+def memory_tail_operand(row):
+    """Recognize an AMD64 fixed pointer slot or a pointer-width indexed slot."""
+    if row.opcode != 'JMP64m':
+        return False
+    base, scale, index, _, segment = row.operands
+    return base in ((1, 0), (1, RIP)) and segment == (1, 0) and (index == (1, 0) or scale == (2, 8))
+
+
 def code_at_load_address(module, section, loaded):
     """Use the loader's instruction operands when the selected PE code has base relocations."""
     directories = module.OPTIONAL_HEADER.DATA_DIRECTORY
@@ -447,8 +455,8 @@ def build(module, section, decoded, wire, tool, loaded, *, leaves_only=False, ot
             op = jump.instruction
             if op.opcode not in ('JMP64r', 'JMP64m') or jump.address in tables or is_import_jump(jump, imports):
                 continue
-            fixed_memory = op.opcode == 'JMP64m' and op.operands[0] == (1, 0)
-            if fixed_memory or len(blocks) == 1 or any(row.instruction.opcode in STACK_RESTORES for row in rows[:-1]):
+            restores_stack = any(row.instruction.opcode in STACK_RESTORES for row in rows[:-1])
+            if memory_tail_operand(op) or len(blocks) == 1 or restores_stack:
                 indirect_tails.add(jump.address)
             else:
                 valid = False

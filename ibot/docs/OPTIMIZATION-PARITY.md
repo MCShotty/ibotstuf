@@ -6,7 +6,7 @@ and original fingerprints](../evidence/retained-checkpoints.json) identify
 which claims and inputs came from that work. This restart uses a separate
 series of local reconstruction milestones.
 
-[Latest checkpoint · 769 · Which switch tables Intel copies](#reconstruction-769--which-switch-tables-intel-copies)
+[Latest checkpoint · 770 · When Intel inlines a function that ends in a callback](#reconstruction-770--when-intel-inlines-a-function-that-ends-in-a-callback)
 
 The independent compiler reproduces all 13 default passes and the
 complete linked code on the shipped Mono profile (601 selected functions,
@@ -18578,6 +18578,35 @@ in which Intel actually emits an absolute table remains outstanding.
 
 [Compiler comparison](../tools/audit_intel_profiled_table_addressing.py) · [Windows arithmetic program](../tools/fixtures/profiled_table_addressing.S) · [Per-placement results and executed targets](../evidence/intel-1.0.10072.1125/profiled-table-addressing.json)
 
+## Reconstruction 770 · When Intel inlines a function that ends in a callback
+
+Eleven guarded Windows functions called the same arithmetic callback
+through the same pointer. Intel inlined the function in four forms.
+An ordinary RIP-relative pointer slot and a fixed-address pointer slot
+both qualified. An indexed slot qualified when it had no base register
+and its scale was eight, the width of an AMD64 pointer. This held with
+and without a displacement. Scales one, two and four left the guarded
+function out of line. A general-purpose base register also left it out
+of line, including when the register contained zero.
+
+The optimizer examines two outputs from its x86 classifier. Both indexed
+scale-eight forms returned numeric class zero **and** a record for the
+memory operand. The compiler used that record to mark a tail call.
+For the lower scales it received zero and an empty record. Checkpoint
+769's reconstruction missed local RIP-relative slots and admitted too
+many indexed operands. The independent compiler now reproduces the
+operand checks and the downstream inline decision.
+
+Four further controls isolated a separate rule. A computed memory jump
+and a register jump each qualified in a single-block function and after
+a stack restoration in a guarded function. Intel performed those rewrites
+later in graph construction. Across all 15 forms, the reconstruction
+matched every default pass and every linked byte at two load addresses.
+For each form, 112 calls per placement returned the checked arithmetic
+results with matching hardware and emulator instruction paths.
+
+[Classifier and compiler comparison](../tools/audit_intel_callback_tail_operands.py) · [Callback fixture](../tools/fixtures/profiled_callback_operand.S) · [Operand decisions, linked hashes and execution counts](../evidence/intel-1.0.10072.1125/callback-tail-operands.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -18991,6 +19020,8 @@ in which Intel actually emits an absolute table remains outstanding.
    profiled Windows input through stock discovery, inlining, writing
    and execution. All four use the original case targets. The signed
    control produces a translated table with eight case targets.
+   Checkpoint 770 identifies when the same addressing modes are admitted
+   as a memory tail call and can be inlined in an ordinary application.
    The packaged memory routines supply 18 real absolute jumps over eight
    referenced tables. Both routines fall outside the Windows unwind index.
    The original default front end leaves their tables unregistered. The
