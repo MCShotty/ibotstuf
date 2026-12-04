@@ -9,6 +9,7 @@ import capstone
 from ..reference.decoded_profile_counts import CountBlock, expand_decoded_ranges, lifted_branch_counts
 from ..reference.direct_function_discovery import decoder_window
 from ..reference.profile_records import U64_MAX
+from .pe_image_switches import trim_terminal_breakpoint
 from .pe_profile_intake import DIRECT_JUMPS
 
 
@@ -91,6 +92,8 @@ class DiscoveryFlow:
     owners: dict[int, int]
     hottest: dict[int, int]
     updates: list[tuple[int, int, int]]
+    ends: dict[int, int]
+    with_calls: set[int]
 
     def expanded_branches(self, outgoing):
         expanded = {source: group.copy() for source, group in outgoing.items()}
@@ -109,7 +112,7 @@ def discover(mapped, limits, indexed, failures, tables, incoming, outgoing, rang
     owned = defaultdict(dict)
     for pc, table in tables.items():
         owned[table.owner][pc] = table
-    owners, hottest, updates = {}, {}, []
+    owners, hottest, updates, ends, with_calls = {}, {}, [], {}, set()
     for window, proposed in limits.items():
         upper, admitted = decoder_window(window, proposed, failures)
         if not admitted:
@@ -118,6 +121,7 @@ def discover(mapped, limits, indexed, failures, tables, incoming, outgoing, rang
         bound = min((t.address for t in local.values() if window < t.address < upper), default=upper)
         code = {pc: (size, name.rsplit(' ', 1)[-1], operand)
                 for pc, size, name, operand in decoder.disasm_lite(mapped[window:bound], window)}
+        calls = [pc for pc, (_, name, _) in code.items() if name == 'call']
         # The section-wide scan indexes branches before any one function is built.
         # A jump in a disconnected span can still introduce a leader in reachable code.
         references = {target for pc, (_, name, operand) in code.items() if pc in indexed
@@ -137,10 +141,13 @@ def discover(mapped, limits, indexed, failures, tables, incoming, outgoing, rang
             owners[first] = window
             hottest[first] = max(counts)
             updates.extend(added)
+            ends[first] = trim_terminal_breakpoint(mapped, decoder, end, bound, code[blocks[-1].branch][1] == 'int3')
+            if any(bisect_left(calls, b.start) < bisect_left(calls, b.end) for b in blocks):
+                with_calls.add(first)
             first = end
             while first in code and code[first][1] in ('nop', 'int3'):
                 first += code[first][0]
-    return DiscoveryFlow(owners, hottest, updates)
+    return DiscoveryFlow(owners, hottest, updates, ends, with_calls)
 
 
 def lifted_flow(first, blocks, successors, tables, outgoing, incoming):

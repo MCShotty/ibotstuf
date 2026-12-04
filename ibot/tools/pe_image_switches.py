@@ -25,7 +25,15 @@ class ImageBaseTable:
     zeros: tuple[int, ...]
 
 
-def case_words(mapped, address, section_end, owner, upper, heads):
+@dataclass(frozen=True)
+class OutsideCase:
+    owner: int
+    upper: int
+    slot: int
+    target: int
+
+
+def case_words(mapped, address, section_end, owner, upper, heads, *, outside=None):
     targets, zeros = [], []
     ordinary = 0
     has_boundary = False
@@ -39,6 +47,8 @@ def case_words(mapped, address, section_end, owner, upper, heads):
         elif owner < value < upper and value in heads:
             ordinary += 1
         else:
+            if outside is not None and not owner <= value <= upper:
+                outside.append(OutsideCase(owner, upper, offset, value))
             break
         targets.append(value)
     if ordinary + int(has_boundary) < 2:
@@ -46,7 +56,7 @@ def case_words(mapped, address, section_end, owner, upper, heads):
     return tuple(targets), tuple(zeros)
 
 
-def function_tables(module, mapped, owner, limit, heads):
+def function_tables(module, mapped, owner, limit, heads, *, rejected=None):
     linear = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
     linear.skipdata = True
     detail = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
@@ -120,7 +130,10 @@ def function_tables(module, mapped, owner, limit, heads):
                 section = module.get_section_by_rva(address)
                 if section is not None:
                     end = min(len(mapped), section.VirtualAddress + section.Misc_VirtualSize)
-                    targets, zeros = case_words(mapped, address, end, owner, upper, heads)
+                    outside = [] if rejected is not None else None
+                    targets, zeros = case_words(mapped, address, end, owner, upper, heads, outside=outside)
+                    if outside:
+                        rejected[pc], = outside
                     if targets:
                         found[pc] = ImageBaseTable(owner, pc, load, add, lea, address, upper, targets, zeros)
                         upper = min(upper, address)
@@ -128,12 +141,12 @@ def function_tables(module, mapped, owner, limit, heads):
     return found
 
 
-def image_tables(module, mapped, limits, heads, failures):
+def image_tables(module, mapped, limits, heads, failures, *, rejected=None):
     tables = {}
     for rva, limit in limits.items():
         upper, large_enough = decoder_window(rva, limit, failures)
         if large_enough:
-            tables.update(function_tables(module, mapped, rva, upper, heads))
+            tables.update(function_tables(module, mapped, rva, upper, heads, rejected=rejected))
     addresses = sorted({table.address for table in tables.values()})
     clipped = []
     for pc, table in tables.items():
@@ -145,6 +158,18 @@ def image_tables(module, mapped, limits, heads, failures):
             clipped.append((pc, len(table.targets), size))
             tables[pc] = replace(table, targets=table.targets[:size], zeros=tuple(i for i in table.zeros if i < size))
     return tables, clipped
+
+
+def trim_terminal_breakpoint(mapped, decoder, end, bound, ends_with_breakpoint):
+    if ends_with_breakpoint and end < bound:
+        cursor = end
+        for pc, size, name, _ in decoder.disasm_lite(mapped[end:bound], end):
+            if name != 'nop':
+                break
+            cursor = pc + size
+        if cursor == bound:
+            return end - 1
+    return end
 
 
 def source_code_ends(mapped, limits, tables, failures):
@@ -189,14 +214,7 @@ def source_code_ends(mapped, limits, tables, failures):
             pending.append(pc + size)
         if end == rva:
             raise ValueError(f'Empty source span at {rva:#x}')
-        if last == 'int3' and end < bound:
-            cursor = end
-            for pc, size, name, _ in decoder.disasm_lite(mapped[end:bound], end):
-                if name != 'nop':
-                    break
-                cursor = pc + size
-            if cursor == bound:
-                trimmed.append(end - 1)
-                end -= 1
-        ends[rva] = end
+        ends[rva] = trim_terminal_breakpoint(mapped, decoder, end, bound, last == 'int3')
+        if ends[rva] != end:
+            trimmed.append(ends[rva])
     return ends, trimmed

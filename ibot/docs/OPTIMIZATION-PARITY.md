@@ -16966,6 +16966,51 @@ and the function flags and instruction annotations entering the passes.
 
 [Frequency and edge reconstruction](../tools/pe_profile_flow.py) · [Native comparison](../tools/audit_package_mono_profile_flow.py) · [Selection and profile hashes](../evidence/intel-1.0.10072.1125/package-mono-profile-flow.json)
 
+## Reconstruction 725 · Which 601 Mono functions enter optimization
+
+Starting with the Mono PE and its shipped BTF0, the reconstruction
+derives the final **601 function starts and sizes**. Of 610 functions
+above the frequency threshold, 520 contain a reachable call and 87
+inherit a switch table from their decode window. Intel checks both
+properties when reconciling the decoded span with the PE exception
+directory. Ten arrive with the exclusion flag set. One matches its
+exception-directory extent exactly, clearing the flag. Nine are removed.
+Every decoded size, input flag, reconciled size and final decision
+matches the original compiler at both image load addresses.
+
+Two paths set the flag on a decode window. The first checks conditional
+branches in section instruction order, including branches outside the
+reachable blocks. A conditional with a target outside the current
+window marks it if the fallthrough instruction still lies inside.
+An inline switch table can shorten the window before this test.
+The reconstruction identifies all **15 conditional branch sites**.
+
+The second path looks at the first out-of-range word after a run of
+switch-table entries. Seven such words point into the executable
+section. Intel decodes at those exact byte offsets, even when the
+ordinary section scan found no instruction start there. It classifies
+the destinations encountered in a bounded scan. At six sites every
+destination qualifies and Intel marks the window. At switch RVA
+`0xfc26a`, only one of three destinations qualifies. Intel leaves
+the flag clear. The reconstruction matches the seven source words,
+all **233 instruction addresses** across the scan segments, and all
+**34 leaf destinations and classifications**.
+
+The two paths mark 17 distinct windows. A function decoded after
+alignment inherits its parent window’s flag. This accounts for four
+of the nine removals. At function RVA `0x4ed720`, both paths mark the
+window, and the exact PE exception extent restores the function.
+
+Using the resulting function boundaries, the independent graph
+matches Intel’s 601 function counts, 46,185 block counts and all
+73,812 ordered pairs of edge sample and misprediction counts at
+first-pass entry. The comparison covers the shipped Mono profile.
+The next step is to carry the independently constructed function
+flags, instruction annotations and indirect-call profiles through
+the complete pass sequence.
+
+[Function admission](../tools/pe_function_admission.py) · [Native comparison](../tools/audit_package_mono_boundary_intake.py) · [Boundary decisions and edge hashes](../evidence/intel-1.0.10072.1125/package-mono-boundary-intake.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -17015,8 +17060,10 @@ and the function flags and instruction annotations entering the passes.
    reconstructs the instruction streams, switch cases and complete
    control flow for all 601 selected starts. Checkpoint 724 reproduces
    discovery through the 610 frequency decisions above the threshold
-   and the full weighted graph at first-pass entry. Reconstruct the last
-   boundary decisions and lifting annotations for the unwind-covered set.
+   and the full weighted graph at first-pass entry. Checkpoint 725 derives
+   the final 601 function boundaries from the PE and trace and compares
+   every decision with the original. Reconstruct the remaining lifting
+   annotations and run the full pass sequence on that independent graph.
    Checkpoints 499–503 cover
    inlined waits, selected alignment and both output routes for an
    acyclic promoted caller. Checkpoints 504–505 trace a surviving

@@ -5,14 +5,12 @@ from collections import Counter
 from dataclasses import dataclass
 import json
 from pathlib import Path
-import struct
 import subprocess
 from tempfile import TemporaryDirectory
 
 from unicorn import x86_const as reg
 
 from ..reference.llvm_x86_decode import decode_source
-from ..reference.profile_records import BRANCH, RANGE, attach_sections, profile_sections, profile_vectors
 from .audit_package_mono_compiler_intake import measure, replay_compiler
 from .audit_package_mono_early_cfg import EarlyBlocks
 from .audit_package_mono_image_writer import initialize_handler_cache
@@ -21,10 +19,11 @@ from .audit_package_mono_optimization_passes import ModuleCompiler
 from .audit_package_ranges_to_edges import WRITE_EDGE
 from .audit_package_translation_handoff import DEFAULT_FREQUENCY
 from .llvm19_mc import build_encoder, instruction_flags
-from .pe_image_switches import image_tables, source_code_ends
-from .pe_profile_flow import DiscoveryFlow, discover, lifted_flow
-from .pe_profile_intake import candidate_windows, partition
-from .xed_section_index import build_scanner, section_index
+from .pe_function_admission import scan_profiled_section
+from .pe_image_switches import source_code_ends
+from .pe_profile_flow import DiscoveryFlow, lifted_flow
+from .pe_profile_intake import partition
+from .xed_section_index import build_scanner
 
 
 @dataclass
@@ -35,27 +34,22 @@ class ProfileFlow:
 
 
 def project(module, section, profile, decoded, registered, xed, mc):
-    mapped = module.get_memory_mapped_image()
-    heads, failures = section_index(xed, mapped, section.VirtualAddress, section.Misc_VirtualSize)
-    indexed = set(heads)
-    root, = struct.unpack_from('<I', profile)
-    branches, ranges = profile_vectors(profile, root)
-    outgoing, incoming, ranges = attach_sections(BRANCH.iter_unpack(branches), RANGE.iter_unpack(ranges),
-                                                 (0,), 0, profile_sections(module, 0))
-    _, windows = candidate_windows(module, section, decoded, outgoing, incoming)
-    limits = {r: end for r, end, admitted in windows if admitted}
-    tables, _ = image_tables(module, mapped, limits, indexed, failures)
-    discovery = discover(mapped, limits, indexed, failures, tables, incoming, outgoing, ranges)
-    selected = {r: limits[r] for r in sorted(registered)}
-    selected_tables = {pc: t for pc, t in tables.items() if t.owner in selected}
-    ends, _ = source_code_ends(mapped, selected, selected_tables, failures)
-    bodies = {r: decode_source(mc, mapped[r:end], r) for r, end in ends.items()}
+    scanned = scan_profiled_section(module, section, profile, decoded, xed)
+    selected = {r: scanned.limits[r] for r in sorted(registered)}
+    selected_tables = {pc: t for pc, t in scanned.tables.items() if t.owner in selected}
+    ends, _ = source_code_ends(scanned.mapped, selected, selected_tables, scanned.failures)
+    return project_selected(scanned, ends, mc)
+
+
+def project_selected(section, ends, mc):
+    selected_tables = {pc: t for pc, t in section.tables.items() if t.owner in ends}
+    bodies = {r: decode_source(mc, section.mapped[r:end], r) for r, end in ends.items()}
     cases = {pc: (t.owner, t.address, t.targets) for pc, t in selected_tables.items()}
     groups, edges = partition(bodies, cases, instruction_flags(mc))
-    expanded = discovery.expanded_branches(outgoing)
-    functions = {r: lifted_flow(r, blocks, edges, selected_tables, expanded, incoming)
+    expanded = section.flow.expanded_branches(section.outgoing)
+    functions = {r: lifted_flow(r, blocks, edges, selected_tables, expanded, section.incoming)
                  for r, blocks in groups.items()}
-    return ProfileFlow(discovery, functions, edges)
+    return ProfileFlow(section.flow, functions, edges)
 
 
 def rows_fingerprint(rows):
@@ -71,6 +65,16 @@ def compare(source, native_candidates, native_hottest, native_updates, graph):
     assert hot == sorted(r for r, count in native_hottest.items() if count > DEFAULT_FREQUENCY)
     updates = sorted(discovery.updates)
     assert updates == sorted(native_updates)
+    return dict(decoded_functions=fingerprint(sorted(discovery.owners)),
+                secondary_functions=sum(r != owner for r, owner in discovery.owners.items()),
+                scored_functions=len(native_hottest), scores_sha256=rows_fingerprint(sorted(native_hottest.items()))['sha256'],
+                exactly_at_threshold=sum(n == DEFAULT_FREQUENCY for n in native_hottest.values()),
+                threshold=DEFAULT_FREQUENCY, above_threshold=fingerprint(hot),
+                range_updates=len(updates), range_updates_sha256=rows_fingerprint(updates)['sha256'],
+                first_pass=compare_weights(source, graph))
+
+
+def compare_weights(source, graph):
     assert source.functions.keys() == graph['functions'].keys()
     combined, visits, weights = [], [], []
     counts = Counter()
@@ -89,16 +93,10 @@ def compare(source, native_candidates, native_hottest, native_updates, graph):
             visits.append((r, pc, blocks[pc]))
             weights.extend((r, pc, dst, count, misses)
                            for dst, (count, misses) in zip(source.edges[pc], edges[pc], strict=True))
-    return dict(decoded_functions=fingerprint(sorted(discovery.owners)),
-                secondary_functions=sum(r != owner for r, owner in discovery.owners.items()),
-                scored_functions=len(native_hottest), scores_sha256=rows_fingerprint(sorted(native_hottest.items()))['sha256'],
-                exactly_at_threshold=sum(n == DEFAULT_FREQUENCY for n in native_hottest.values()),
-                threshold=DEFAULT_FREQUENCY, above_threshold=fingerprint(hot),
-                range_updates=len(updates), range_updates_sha256=rows_fingerprint(updates)['sha256'],
-                first_pass=dict(**counts, blocks=len(visits), ordered_edges=len(weights),
-                                function_profile_sha256=rows_fingerprint(combined)['sha256'],
-                                block_visits_sha256=rows_fingerprint(visits)['sha256'],
-                                ordered_edge_profiles_sha256=rows_fingerprint(weights)['sha256']))
+    return dict(**counts, blocks=len(visits), ordered_edges=len(weights),
+                function_profile_sha256=rows_fingerprint(combined)['sha256'],
+                block_visits_sha256=rows_fingerprint(visits)['sha256'],
+                ordered_edge_profiles_sha256=rows_fingerprint(weights)['sha256'])
 
 
 def receipt(prior, runs, versions):
