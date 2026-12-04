@@ -12,6 +12,7 @@ from ibot.reference.vector_induction import InductionFunction, definition_leaves
 from ibot.reference.vector_lift_uses import register_use_graph
 from ibot.reference.vector_lift_values import Value, function_value, resolved_call, unresolved_call
 from ibot.reference.vector_loop_filter import filter_selected_loop
+from ibot.reference.vector_opcodes import admits_packed_opcode
 from ibot.reference.vector_read_allocation import ReadCallee, allocate_float_read
 from ibot.reference.vector_read_loop import FLOAT_REGISTER_BINARY, assign_float_read, plan_float_read, plan_integer_stack_alignment
 from ibot.reference.vectorization import CandidateInstruction, select_loop_candidates
@@ -68,8 +69,12 @@ def memory_uses(model, flags, memory, roots):
     return bases, indices, stores, branches
 
 
-def apply_read_vectorizer(functions, headers, symbols, opcodes, tool, target, *, align_stack=True):
-    """Lower selected unit-stride reads with the original PE dispatch settings."""
+def apply_read_vectorizer(functions, headers, symbols, opcodes, tool, target, *, align_stack=True, selection_only=False):
+    """Lower selected unit-stride reads with the original PE dispatch settings.
+
+    Selection-only callers receive filter verdicts and store opcode membership
+    for surviving candidates. Instruction emission requires the lowering path.
+    """
     if not functions:
         return {}, []
     flags = instruction_flags(tool)
@@ -128,7 +133,7 @@ def apply_read_vectorizer(functions, headers, symbols, opcodes, tool, target, *,
         use_graph = register_use_graph({r: (m.settled, m.outputs) for r, m in lifted.items()})
         access = {r: memory_uses(m, flags, memory, target.roots) for r, m in lifted.items()}
         induction = {r: InductionFunction(m.settled, m.rows, access[r][2]) for r, m in lifted.items()}
-        bases, indices, _, branches = access[rva]
+        bases, indices, stores, branches = access[rva]
         source = relabel(fn, index)
         updated = source
         rewrites = []
@@ -140,8 +145,17 @@ def apply_read_vectorizer(functions, headers, symbols, opcodes, tool, target, *,
             filters = filter_selected_loop(rva, members, induction, use_graph, invariant_bases=valid, opcode_ids=opcodes,
                                            indices=indices, comparisons=compares, bodies=model.decoded,
                                            calls={site: dst for site, dst in direct.items() if dst in called})
-            record = dict(function=rva, header=fn.blocks[head].label, filters=filters.returns, widened=False)
+            record = dict(function=rva, header=fn.blocks[head].label, filters=filters.returns)
             decisions.append(record)
+            if selection_only:
+                record['survives'] = filters.survives
+                if filters.survives:
+                    record['store_membership'] = [
+                        (row.location, row.opcode, admits_packed_opcode(row.opcode))
+                        for i, row in enumerate(rows[head]) if (head, i) in stores
+                    ]
+                continue
+            record['widened'] = False
             if not filters.survives:
                 continue
             entry = tuple(p for p in parents[head] if p != head)

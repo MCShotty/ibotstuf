@@ -1,5 +1,11 @@
 .text
 
+#ifdef FIRST_READ_SQUARE
+#define FIRST_READ_VALUE %xmm1
+#else
+#define FIRST_READ_VALUE %xmm0
+#endif
+
 .macro read_loop offset
     movq 16+\offset(%r15), %r10
     xorq %rax, %rax
@@ -17,6 +23,16 @@
     .if \offset == 0
     vaddss %xmm0, %xmm0, %xmm1
     FIRST_READ_SECOND %xmm1, %xmm0, %xmm2
+    .endif
+#endif
+#if defined(FIRST_READ_STORE_INDEXED) || defined(FIRST_READ_STORE_COMPUTED)
+    .if \offset == 0
+#ifdef FIRST_READ_STORE_COMPUTED
+    leaq (%rdi,%rax,4), %r11
+    vmovss FIRST_READ_VALUE, (%r11)
+#else
+    vmovss FIRST_READ_VALUE, (%rdi,%rax,4)
+#endif
     .endif
 #endif
     addq $1, %rax

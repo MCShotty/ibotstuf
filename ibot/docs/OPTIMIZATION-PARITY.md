@@ -6,7 +6,7 @@ and original fingerprints](../evidence/retained-checkpoints.json) identify
 which claims and inputs came from that work. This restart uses a separate
 series of local reconstruction milestones.
 
-[Latest checkpoint · 752 · Arithmetic inside and after a read loop](#reconstruction-752--arithmetic-inside-and-after-a-read-loop)
+[Latest checkpoint · 753 · Stores inside a profiled loop](#reconstruction-753--stores-inside-a-profiled-loop)
 
 ## Reconstruction 1 · Control flow
 
@@ -18022,6 +18022,31 @@ load addresses the complete 43,788-byte image matched the default
 translation. All 219 checksum and inflate cases passed per placement.
 [Zlib compiler and export comparison](../tools/audit_intel_zlib_vectorizer.py) · [Zlib result](../evidence/intel-1.0.10072.1125/zlib-vectorizer.json)
 
+## Reconstruction 753 · Stores inside a profiled loop
+
+Intel made different widening decisions for two Windows loops that
+write the same squares to memory. With an explicit instruction to
+calculate the destination address on each iteration, the loop failed
+the invariant-base check. The compiler kept the square and store
+scalar and widened the independent read loop that followed. The
+reconstruction matched all 14 enabled passes and the complete
+1,224-byte linked image at both load addresses.
+
+On the CPU, 42 input combinations checked 388 individual float stores
+per placement. The checks covered different source and destination
+alignments, adjacent buffers, and cases where the float stores covered
+more or fewer bytes than the preceding numerical loop. The source and
+both translations produced identical output and preserved the input
+and surrounding bytes in every case.
+
+With the destination index in the store instruction itself, both the
+square and copy loops passed the initial filters. Intel accepted the
+plan, excluded the scalar store from the packed-opcode table, and took
+the generic instruction-builder branch after two specialized predicates
+returned false. This comparison ends at the entry to that builder.
+The emitted code for the indexed form remains unverified.
+[Original and reconstructed decisions](../tools/audit_intel_vectorizer_store_pe.py) · [Hardware memory checks](../tools/vector_store_paths.py) · [Three source profiles, builder observations and linked comparison](../evidence/intel-1.0.10072.1125/vectorizer-store-pe.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -18394,6 +18419,9 @@ translation. All 219 checksum and inflate cases passed per placement.
    linked images and the scalar-to-packed path boundary on the CPU.
    Checkpoint 752 extends that comparison to register arithmetic, an
    observable last product, and the enabled pass on the profiled Windows zlib.
+   Checkpoint 753 compares two address calculations for a store inside the
+   loop, through executed output for the computed-base form and the
+   generic builder's entry for the indexed form.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.

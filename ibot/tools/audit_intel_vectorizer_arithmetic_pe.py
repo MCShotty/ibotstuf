@@ -103,7 +103,8 @@ def compare_variant(directory, cc, tool, vendor, target, defines, *, operations,
     text = module.get_data(section.VirtualAddress, section.Misc_VirtualSize)
     decoded = independent_decode(text, section.VirtualAddress)
     wire, _, _, measurements = measure_source_profile(directory, module, raw, read_pe.WORKLOAD,
-                                                     filename=read_pe.MODULE, check_last_square=live)
+                                                     filename=read_pe.MODULE,
+                                                     trace_calls=partial(trace_fixture_calls, check_last_square=live))
     caller = symbols['read_both']
     source_bytes = module.get_memory_mapped_image()
     source_paths = hardware_paths(directory, source_bytes, caller, sizes[caller], widened=False, operations=operations, live=live)

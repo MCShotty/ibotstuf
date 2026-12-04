@@ -16,47 +16,79 @@ int main(void)
     }
 
     uint32_t offsets[16384];
+#ifdef SQUARE_STORE_ARENA
+    uint32_t input[5];
+#else
     const uint32_t end_of_call = UINT32_MAX;
     uint32_t input[4];
-    for (size_t fields; (fields = fread(input, sizeof(*input), 4, stdin)); ) {
-        if (fields != 4)
+#endif
+    const size_t argument_count = sizeof(input) / sizeof(*input);
+    for (size_t fields; (fields = fread(input, sizeof(*input), argument_count, stdin)); ) {
+        if (fields != argument_count)
             return 4;
-        uint32_t count = input[0], first = input[1], second = input[2], alignment = input[3];
-        if (count > VALUES || first > VALUES || second > VALUES ||
-            (count && (!first || !second)) || (alignment != 0 && alignment != sizeof(float)))
+        uint32_t count = input[0], first = input[1], second = input[2];
+        if (count > VALUES || first > VALUES || second > VALUES || (count && (!first || !second)))
             return 4;
 
+#ifdef SQUARE_STORE_ARENA
+        uint32_t input_offset = input[3], output_offset = input[4];
+        size_t inputs = count > first ? count : first;
+        if (second > inputs)
+            inputs = second;
+        const size_t square_bytes = first * sizeof(float);
+        const size_t output_bytes = count > square_bytes ? count : square_bytes;
+        _Alignas(ALIGNMENT) uint8_t arena[SQUARE_STORE_ARENA];
+        if (input_offset % sizeof(float) || input_offset + inputs * sizeof(float) > sizeof(arena) ||
+            output_offset + output_bytes > sizeof(arena) || fread(arena, 1, sizeof(arena), stdin) != sizeof(arena))
+            return 4;
+        const float *values = (const float *)(arena + input_offset);
+        uint8_t *output = arena + output_offset;
+#else
+        const uint32_t alignment = input[3];
+        if (alignment != 0 && alignment != sizeof(float))
+            return 4;
         _Alignas(ALIGNMENT) float storage[VALUES + 1];
         float *values = storage + alignment / sizeof(float);
         for (size_t i = 0; i < VALUES; ++i)
             values[i] = (float)(i % 43 + 1) / 32.0f;
-        uint8_t output[VALUES + 2 * PADDING];
-        memset(output, SENTINEL, sizeof(output));
+        uint8_t output_storage[VALUES + 2 * PADDING];
+        memset(output_storage, SENTINEL, sizeof(output_storage));
+        uint8_t *output = output_storage + PADDING;
+#endif
         uint64_t record[4] = {UINT64_MAX, UINT64_MAX, first, second};
         struct trace trace = {.offsets = offsets, .capacity = sizeof(offsets) / sizeof(*offsets)};
 
         atomic_store_explicit(&active_trace, &trace, memory_order_relaxed);
-        uint64_t returned = run_fixture(output + PADDING, values, count, record);
+        uint64_t returned = run_fixture(output, values, count, record);
         atomic_store_explicit(&active_trace, NULL, memory_order_relaxed);
         if (!trace.returned || returned != (count ? second : 0) || record[0] != (count ? first : 0) ||
             record[1] != returned || record[2] != first || record[3] != second)
             return 6;
+
+#ifdef SQUARE_STORE_ARENA
+        const uint32_t instruction_count = trace.visits;
+        if (fwrite(&instruction_count, sizeof(instruction_count), 1, stdout) != 1 ||
+            fwrite(offsets, sizeof(*offsets), trace.visits, stdout) != trace.visits ||
+            fwrite(arena, 1, sizeof(arena), stdout) != sizeof(arena))
+            return 8;
+#else
 #ifdef CHECK_LAST_SQUARE
         if (count) {
             float last = values[first - 1];
             float expected = last * last;
-            if (count < sizeof(expected) || memcmp(output + PADDING, &expected, sizeof(expected)) != 0)
+            if (count < sizeof(expected) || memcmp(output, &expected, sizeof(expected)) != 0)
                 return 9;
         }
 #endif
-        for (size_t i = 0; i < sizeof(output); ++i) {
-            if ((i < PADDING || i >= PADDING + count) && output[i] != SENTINEL)
+        for (size_t i = 0; i < sizeof(output_storage); ++i) {
+            if ((i < PADDING || i >= PADDING + count) && output_storage[i] != SENTINEL)
                 return 7;
         }
 
         if (fwrite(offsets, sizeof(*offsets), trace.visits, stdout) != trace.visits ||
             fwrite(&end_of_call, sizeof(end_of_call), 1, stdout) != 1)
             return 8;
+#endif
     }
     return ferror(stdin) || fflush(stdout) == EOF;
 }

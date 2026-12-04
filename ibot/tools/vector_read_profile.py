@@ -11,7 +11,7 @@ from .vector_read_paths import trace_fixture_calls
 from .zlib_workload import BranchTrace
 
 
-def measure_source_profile(directory, module, raw, workload, *, filename, check_last_square=False):
+def measure_source_profile(directory, module, raw, workload, *, filename, trace_calls=trace_fixture_calls):
     """Build BTF0 by tracing one original PE call per distinct workload row."""
     entries = {entry.name.decode(): entry.address for entry in module.DIRECTORY_ENTRY_EXPORT.symbols}
     caller, helper = (entries[name] for name in ('read_both', 'twice'))
@@ -33,7 +33,7 @@ def measure_source_profile(directory, module, raw, workload, *, filename, check_
         frequencies[count, first, second] += repetitions
     alignment = 0
     calls = [(*args, alignment) for args in frequencies]
-    paths = trace_fixture_calls(directory, image, caller, calls, check_last_square=check_last_square)
+    paths = trace_calls(directory, image, caller, calls)
     digest = hashlib.sha256()
     branches, intervals = Counter(), Counter()
     traced, weighted_instructions = [], 0
