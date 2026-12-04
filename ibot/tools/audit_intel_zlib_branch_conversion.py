@@ -17,15 +17,15 @@ import capstone
 from unicorn import UC_HOOK_CODE, x86_const as x
 
 from ibot.reference import mispredict as mp
-from ibot.reference.decoded_mispredict import convert_register_arm
-from ibot.reference.vector_lift_operands import llvm_lift_tables
+from ibot.reference.decoded_mispredict import convert_profiled_arm
 from . import audit_intel_zlib_compilation as z
 from .audit_intel_mispredict_admission import OPTIONS, REWRITE
 from .audit_intel_mispredict_stages import METHODS
 from .audit_intel_zlib_alignment_retention import PROFILE_BRANCH, controlled_profiles
 from .audit_intel_zlib_pe_pipeline import compare_run
 from .audit_package_mono_early_cfg import EarlyBlocks, decoded
-from .llvm19_mc import build_encoder, register_aliases
+from .decoded_dispatch_pipeline import branch_conversion_tables
+from .llvm19_mc import build_encoder
 from .zlib_workload import ZlibMachine, workload_inputs
 
 
@@ -77,9 +77,7 @@ def observe_pass(machine, image, owner, head_rva, tool, expect_conversion):
             assert eligible == expect_conversion
             expected = fn
             if eligible:
-                roots, descriptors = llvm_lift_tables(tool)
-                widths, _ = register_aliases(tool)
-                expected = convert_register_arm(fn, head.label, roots, widths, descriptors)
+                expected = convert_profiled_arm(fn, head.label, *branch_conversion_tables(tool))
             for r, (original, _, _) in before.items():
                 assert (expected if r == owner else original) == after[r][0], hex(r)
             changed = next(b for b in expected.blocks if b.label == head.label)

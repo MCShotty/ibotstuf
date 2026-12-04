@@ -5,7 +5,7 @@ from dataclasses import replace
 from ibot.reference.decoded_block_layout import decoded_block_alignments, place_profiled_blocks
 from ibot.reference.decoded_dependency_loops import decoded_dependency_loops
 from ibot.reference.decoded_function_order import order_decoded_functions
-from ibot.reference.decoded_mispredict import convert_register_arm
+from ibot.reference.decoded_mispredict import convert_profiled_arm
 from ibot.reference.decoded_module import normalize_decoded_function, remove_decoded_nops
 from ibot.reference.decoded_split import apply_decoded_split
 from ibot.reference.false_dependencies import scalar_merge_source
@@ -22,7 +22,7 @@ from .audit_package_mono_compiler_intake import binary_functions
 from .audit_package_mono_optimization_passes import FRAME, run_passes
 from .audit_package_mono_symbolic_writer import input_digest
 from .decoded_dispatch_inputs import SourceBlock, stage_fingerprint, symbolic_program
-from .llvm19_mc import register_aliases
+from .llvm19_mc import instruction_flags, register_aliases, register_subregisters
 from .mono_writer_operands import read_program
 
 
@@ -35,6 +35,12 @@ def checked_promotion_sites(functions):
                     sites.append(dict(rva=rva, form=row.opcode, block_count=block.count))
                     assert not block_admits_promotion(block.count), (rva, block.label)
     return sites
+
+
+def branch_conversion_tables(tool):
+    roots, desc = llvm_lift_tables(tool)
+    widths, aliases = register_aliases(tool)
+    return roots, widths, desc, aliases, register_subregisters(tool), instruction_flags(tool)
 
 
 def convert_mispredictions(functions, tool):
@@ -51,10 +57,8 @@ def convert_mispredictions(functions, tool):
             first, second = original.successors
             if branch_is_eligible(2, True, original.count, first.samples, second.samples, first.misses):
                 if tables is None:
-                    roots, descriptors_by_name = llvm_lift_tables(tool)
-                    widths, _ = register_aliases(tool)
-                    tables = roots, widths, descriptors_by_name
-                result[rva] = convert_register_arm(result[rva], original.label, *tables)
+                    tables = branch_conversion_tables(tool)
+                result[rva] = convert_profiled_arm(result[rva], original.label, *tables)
                 converted += 1
     return result, conditional, converted
 

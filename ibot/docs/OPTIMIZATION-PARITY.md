@@ -17195,6 +17195,42 @@ memory operations need their own comparison against emitted code.
 
 [Decoded liveness](../reference/decoded_liveness.py) · [Compiler comparison](../tools/audit_intel_zlib_region_liveness.py) · [Register-mask results](../evidence/intel-1.0.10072.1125/zlib-region-liveness.json)
 
+## Reconstruction 731 · How Intel predicates loads and stores in two real decompression branches
+
+For each branch, changing one byte in its controlled profile raises the
+miss count from 9,999 to 10,000. Intel then removes the branch and runs
+the memory instructions on every visit. When the source would skip
+the arm, a conditional move redirects each address to the first eight
+bytes of a temporary stack frame. Other slots preserve the live
+destination register and the condition. The reconstructed code matches
+the original compiler at each of two load addresses.
+
+| Source branch | Source operation | Executed | Skipped | Redirected reads | Redirected writes |
+| --- | --- | ---: | ---: | ---: | ---: |
+| `0xc03b` | Copy a byte and advance R8 | 320 | 82 | 82 | 82 |
+| `0x104c8` | Read an indexed stack word and write two words | 983 | 934 | 934 | 1,868 |
+
+The first branch uses RBX for both addresses. The second uses RBX for
+its load and R12 for its two stores. It changes the original stack
+displacement from 96 to 120 to account for the 24-byte frame. Both
+conversions use the register masks recovered in checkpoint 730.
+
+The comparison runs 12 decompressions per layout in an x86-64 emulator.
+It checks every memory read and write between the source decision and
+the join, including access type, address, size and order. It also checks
+the live R8 or R9 value, RSP, the original destination contents and
+the complete decompressed data. For the converted images, this covers
+3,216 memory accesses at the byte copy and 17,253 at the indexed word
+update. With the lower miss count, skipped arms make zero memory accesses.
+
+Both profiles select 23 functions. Each control reproduces all 13 default
+passes and every byte of its complete 43,788-byte unconverted or
+43,836-byte converted image. These two cases have enough unused
+registers for address selection. Cases that need to save additional
+temporaries or reload flags after arithmetic require separate evidence.
+
+[Memory lowering](../reference/decoded_mispredict.py) · [Execution and compiler comparison](../tools/audit_intel_zlib_memory_conversion.py) · [Decisions, memory traces and image hashes](../evidence/intel-1.0.10072.1125/zlib-memory-conversion.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
