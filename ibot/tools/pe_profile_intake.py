@@ -13,6 +13,7 @@ from ibot.reference.decoded_profile_counts import (CountBlock, expand_decoded_ra
                                                    lifted_successor_words)
 from ibot.reference.direct_function_discovery import profiled_candidate_windows, profiled_section_candidates
 from ibot.reference.function_boundaries import reconcile_function_extent
+from ibot.reference.function_frequency import DEFAULT_EXE_FREQUENCY, exe_frequency_threshold
 from ibot.reference.incomplete_function_filter import incomplete_leaf
 from ibot.reference.inline_module import DirectTarget
 from ibot.reference.llvm_x86_decode import decode_source
@@ -21,7 +22,6 @@ from ibot.reference.profile_records import BRANCH, RANGE, U64_MAX, attach_sectio
 from ibot.reference.promotion import CallProfileEntry, hardware_call_profile
 from ibot.reference.vector_lift_operands import llvm_lift_tables
 from ibot.tools.audit_package_mono_module_discovery import fingerprint
-from ibot.tools.audit_package_translation_handoff import DEFAULT_FREQUENCY
 from ibot.tools.decoded_dispatch_inputs import SourceBlock
 from ibot.tools.llvm19_mc import instruction_flags
 from ibot.tools.pe_image_switches import ImageBaseTable, image_tables, source_code_ends
@@ -351,7 +351,7 @@ def bind_instruction(source, blocks, selected, table_starts, symbol, import_tail
 
 
 def build(module, section, decoded, wire, tool, loaded, *, leaves_only=False, other_functions=(), filter_incomplete=False,
-          speculative=False, debug_no_optimize_func_addresses=''):
+          speculative=False, debug_no_optimize_func_addresses='', exe_frequency=DEFAULT_EXE_FREQUENCY):
     root, = struct.unpack_from('<I', wire)
     branch_bytes, range_bytes = profile_vectors(wire, root)
     profiled_sections = profile_sections(module, 0)
@@ -368,9 +368,10 @@ def build(module, section, decoded, wire, tool, loaded, *, leaves_only=False, ot
     retained, boundary_excluded = [], []
     exception_rows = tuple(extents.items())
     table_owners = {owner for owner, _, _ in tables.values()}
+    cutoff = exe_frequency_threshold(exe_frequency)
     for rva, blocks in groups.items():
         _, visits, _, _ = count_profile(rva, blocks, edges, outgoing, incoming, ranges)
-        if not any(n > DEFAULT_FREQUENCY for n in visits.values()):
+        if not any(n > cutoff for n in visits.values()):
             continue
         body = bodies[rva]
         limit = body[-1].address + body[-1].size

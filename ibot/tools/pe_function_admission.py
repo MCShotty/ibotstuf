@@ -1,4 +1,4 @@
-"""Derive function boundaries for Intel's default AMD64 profile-guided selection."""
+"""Derive function boundaries for Intel's AMD64 profile-guided selection."""
 
 from bisect import bisect_left
 from collections import defaultdict
@@ -9,6 +9,7 @@ import capstone
 
 from ..reference.direct_function_discovery import decoder_window
 from ..reference.function_boundaries import reconcile_function_extent
+from ..reference.function_frequency import DEFAULT_EXE_FREQUENCY, exe_frequency_threshold
 from ..reference.profile_records import BRANCH, RANGE, U64_MAX, attach_sections, profile_sections, profile_vectors
 from .pe_image_switches import image_tables
 from .pe_profile_flow import DiscoveryFlow, direct_address, discover
@@ -147,7 +148,8 @@ class FunctionAdmission:
         return {r: r + d.final_size for r, d in self.decisions.items() if not d.excluded}
 
 
-def select_functions(module, section, jumps, threshold, *, speculative=False):
+def select_functions(module, section, jumps, threshold=DEFAULT_EXE_FREQUENCY, *, speculative=False):
+    """Reconcile function extents after applying the configured executable frequency DWORD."""
     decoder = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
     conditions = outbound_conditions(section, jumps, decoder)
     probes = {pc: analyze_outside_case(section, case, decoder) for pc, case in section.outside.items()
@@ -157,8 +159,9 @@ def select_functions(module, section, jumps, threshold, *, speculative=False):
     with_tables = {table.owner for table in section.tables.values()}
     extents = tuple(sorted(section.extents.items()))
     decisions = {}
+    cutoff = exe_frequency_threshold(threshold)
     for r, count in sorted(section.flow.hottest.items()):
-        if count <= threshold:
+        if count <= cutoff:
             continue
         owner = section.flow.owners[r]
         size = section.flow.ends[r] - r

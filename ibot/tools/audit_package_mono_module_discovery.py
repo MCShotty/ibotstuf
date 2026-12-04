@@ -15,11 +15,13 @@ from unicorn import x86_const as x
 
 from ibot.reference.compiler_sections import CompilerSection
 from ibot.reference.direct_function_discovery import decoder_window, profiled_candidate_windows, profiled_section_candidates
+from ibot.reference.function_frequency import exe_frequency_threshold
 from ibot.reference.pe_switch_profile import exception_function_extents
 from .audit_intel_filtered_function_removal import FILTERED
 from .audit_intel_leaf_candidate_discovery import CHANGED, SCANNED
 from .audit_intel_leaf_decode_windows import EFFECTIVE_WINDOW, FRAME, SCAN_OPTIONS, START_WORKER, STOP, WINDOW_READY, WORKER_RETURN
 from .audit_intel_pass_dispatch import REFERENCE_SHA256, observe_instruction_ranges
+from .audit_intel_pass_gates import OPTIONS_GLOBAL
 from .audit_intel_thunk_target_discovery import INSTRUCTION_STARTS
 from .audit_intel_wrapper_profile import later_filters
 from .audit_package_decoded_function_filter import FILTER
@@ -182,7 +184,7 @@ class ModuleDiscovery(DiscoveryCompiler):
                                        str(ok) for _, ok in returns).items())),
                                    effective_windows=len(effective), clipped_windows=sum(b != limits[a] for a, b in effective))
 
-    def select(self, profile):
+    def select(self, profile, *, observe_frequency=None):
         decoded = self.functions()
         self.finish_section(profile)
         self.run(0x181450, EXPAND)
@@ -195,12 +197,17 @@ class ModuleDiscovery(DiscoveryCompiler):
         for rva, ptr in counted.items():
             lo, hi = self.get(ptr + 0x40, '2Q')
             hottest[rva] = max((self.get(self.get(p, 'Q')[0] + 0x1c0, 'Q')[0] for p in range(lo, hi, 8)), default=0)
+        options, = self.get(self.base + OPTIONS_GLOBAL, 'Q')
+        setting, = self.get(options + 0x1d0, 'Q')
+        cutoff = exe_frequency_threshold(self.get(setting + 0x30, 'I')[0])
         self.run(FILTER, FILTERED)
         retained = self.functions()
-        assert tuple(retained) == tuple(rva for rva, freq in hottest.items() if freq > DEFAULT_FREQUENCY)
+        assert tuple(retained) == tuple(rva for rva, freq in hottest.items() if freq > cutoff)
+        if observe_frequency is not None:
+            observe_frequency(hottest)
         return dict(decoded=fingerprint(decoded), structurally_retained=fingerprint(structural),
                     frequency_retained=fingerprint(retained), default_frequency=DEFAULT_FREQUENCY,
-                    exactly_at_threshold=sum(n == DEFAULT_FREQUENCY for n in hottest.values()),
+                    exactly_at_threshold=sum(n == cutoff for n in hottest.values()),
                     tables_after_frequency=sum(self.get(ptr + 0xb8, 'Q')[0] for ptr in retained.values()))
 
 

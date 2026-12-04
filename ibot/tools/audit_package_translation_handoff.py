@@ -10,6 +10,7 @@ import pefile
 from unicorn import UC_PROT_EXEC, UC_PROT_READ, UC_PROT_WRITE
 from unicorn.x86_const import UC_X86_REG_RBP, UC_X86_REG_RDI, UC_X86_REG_RIP, UC_X86_REG_RSI, UC_X86_REG_RSP
 
+from ..reference.function_frequency import DEFAULT_EXE_FREQUENCY as DEFAULT_FREQUENCY
 from ..reference.profile_records import BRANCH, RANGE, profile_vectors
 from ..reference.translation_metadata import _fields, _target, _vector
 from .audit_intel_application_presets import NAME_EQUAL
@@ -24,7 +25,6 @@ SELECT, SELECTED = 0xA3CD5, 0xA3E78
 INVOKE, METHOD, ATTACHED = 0xA40AD, 0x180100, 0x180BE4
 BUILD_INPUT, INPUT_READY = 0x180F8C, 0x180FB4
 TRANSLATOR, CALLBACK = 0x1EC3998, 0x1ECB5A8
-DEFAULT_FREQUENCY = 20
 RANGES = {
     "select_module_frequency": (SELECT, SELECTED),
     "copy_module_names": (0xA11B0, 0xA12A9),

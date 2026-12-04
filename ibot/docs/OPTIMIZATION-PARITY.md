@@ -6,7 +6,17 @@ and original fingerprints](../evidence/retained-checkpoints.json) identify
 which claims and inputs came from that work. This restart uses a separate
 series of local reconstruction milestones.
 
-[Latest checkpoint · 761 · Per-thread processor choices in shipped presets](#reconstruction-761--per-thread-processor-choices-in-shipped-presets)
+[Latest checkpoint · 762 · Which frequency setting controls generated code](#reconstruction-762--which-frequency-setting-controls-generated-code)
+
+The independent compiler reproduces all 13 default passes and the
+complete linked code on the shipped Mono profile (601 selected functions,
+1,504,272 output bytes) and on the measured Windows zlib workload
+(23 selected functions, 43,788 output bytes). The original dispatcher
+has 23 call sites in total. The remaining work includes carrying optional
+passes through the whole compiler on ordinary PEs, establishing the
+production writer behavior for surviving absolute switch tables, and
+verifying exception delivery on Microsoft Windows.
+[Mono](../evidence/intel-1.0.10072.1125/package-mono-pe-dispatch.json) · [zlib](../evidence/intel-1.0.10072.1125/zlib-pe-dispatch-image.json) · [Remaining work and evidence](#rebuild-order)
 
 ## Reconstruction 1 · Control flow
 
@@ -18307,6 +18317,37 @@ requests for active hot threads. Its restoration requests still used the
 full process mask. These observations use emulated Windows service responses.
 [Default worker controls](../tools/audit_intel_hot_thread_automatic_controller.py) · [All 36 default sampling cycles](../evidence/intel-1.0.10072.1125/hot-thread-automatic-controller.json)
 
+## Reconstruction 762 · Which frequency setting controls generated code
+
+The independent compiler now accepts the global `TargetExeFuncFreq`
+setting. Intel keeps a function if any of its decoded blocks has a
+count strictly above that cutoff. It sign-extends the configured
+32-bit value and compares it with the unsigned 64-bit count.
+
+| Global cutoff | Retained functions in the measured DLL | Linked bytes |
+| --- | ---: | ---: |
+| 19 | 5 | 260 |
+| 20 | 4 | 228 |
+| 76 | 3 | 196 |
+| `0x80000000` | 0 | Selection stopped at the frequency filter |
+
+Two callbacks accounted for the changes. One had a hottest block at
+exactly 20 visits and the other at exactly 76. The driver, dispatcher
+and switch each reached 96. At global 19, changing the separately
+published `TargetImageFuncFreq` for the named DLL from 1 to 4,096
+produced the same five functions and the same 260 bytes. The audit
+ran Intel's module-name lookup and read back its published value.
+The harness passed that value into the initialized compiler and set
+the separate global option on the original settings object.
+
+At two load addresses, the reconstruction matched the dispatcher
+input, all 13 passes and final bytes in all eight nonempty runs.
+The translated drivers passed 768 numerical calls in x86-64 emulation.
+Another 40 calls directly exercised retained translated callbacks. In
+the high-bit control the cutoff read back as `0xffffffff80000000` and
+all five functions were removed.
+[Frequency conversion](../reference/function_frequency.py) · [Compiler and execution audit](../tools/audit_intel_executable_frequency_pe.py) · [Retained functions, code hashes and call results](../evidence/intel-1.0.10072.1125/executable-frequency-pe.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -18409,6 +18450,8 @@ full process mask. These observations use emulated Windows service responses.
    inlining, linked output and execution.
    Checkpoint 761 verifies automatic per-thread identity and exclusivity under
    two shipped presets, including exhausted processor choices and empty masks.
+   Checkpoint 762 connects the global frequency cutoff and the separate named
+   module frequency field to the linked output of the complete compiler.
    Checkpoints 499–503 cover
    inlined waits, selected alignment and both output routes for an
    acyclic promoted caller. Checkpoints 504–505 trace a surviving

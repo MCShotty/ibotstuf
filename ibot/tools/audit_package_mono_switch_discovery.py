@@ -167,11 +167,11 @@ class DiscoveryCompiler(SectionProfileProbe):
                      blocks=len(blocks), hottest_block_count=hottest, switch_edges=graph_edges)
         return vector, function, stats
 
-    def finish_section(self, profile):
+    def finish_section(self, profile, *, module_frequency=DEFAULT_FREQUENCY):
         shared = self.reserve(16)
         self.put(shared, '2Q', profile, 0)
         self.put(FRAME + 0xbf8, 'Q', shared)
-        self.put(FRAME + 0x2bc, 'I', DEFAULT_FREQUENCY)
+        self.put(FRAME + 0x2bc, 'I', module_frequency)
         self.run(0x1818bd, 0x181450)
         self.put(FRAME + 0xdc0, 'Q', self.vm.reg_read(x.UC_X86_REG_RBX))
 
