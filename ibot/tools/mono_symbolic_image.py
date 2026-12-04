@@ -138,12 +138,13 @@ def relocation_rows(fields, offsets, staged, handler_slots):
     return layout, external
 
 
-def rebuild(module, discovery, blocks, order, forms, encoder, loaded, translated_rva):
-    built, _ = rebuild_with_ranges(module, discovery, blocks, order, forms, encoder, loaded, translated_rva)
+def rebuild(module, discovery, blocks, order, forms, encoder, loaded, translated_rva, *, exception_handling=True):
+    built, _ = rebuild_with_ranges(module, discovery, blocks, order, forms, encoder, loaded, translated_rva,
+                                   exception_handling=exception_handling)
     return built
 
 
-def rebuild_with_ranges(module, discovery, blocks, order, forms, encoder, loaded, translated_rva):
+def rebuild_with_ranges(module, discovery, blocks, order, forms, encoder, loaded, translated_rva, *, exception_handling=True):
     """Return the linked image and the hot and cold ranges used to emit its unwind data."""
     variants, encoded = llvm_variants(forms, encoder)
     flat = [(rva, i) for fragment in (0, 1) for rva in order
@@ -151,7 +152,8 @@ def rebuild_with_ranges(module, discovery, blocks, order, forms, encoder, loaded
     starts, choices, targets, initial = choose_widths(blocks, flat, forms, variants, encoded, translated_rva)
     finalized, decisions, fields = finalize(blocks, flat, forms, variants, encoded, starts, choices)
     body, offsets, ranges, staged, stats = reconstruct(module, finalized, order, [data for data, fixups in encoded],
-                                                      discovery, block_starts=dict(zip(flat, starts, strict=True)))
+                                                      discovery, block_starts=dict(zip(flat, starts, strict=True)),
+                                                      exception_handling=exception_handling)
     assert list(offsets.items()) == list(zip(flat, starts, strict=True))
     layout, external = relocation_rows(fields, offsets, staged, stats['handler_slots'])
     linked = bytearray(body.payload)

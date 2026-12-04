@@ -77,6 +77,17 @@ def native_rows(p, vector):
     return tuple(rows)
 
 
+def module_descriptor(p, digest):
+    assert len(digest) == 64
+    descriptor = p.reserve(0xc0)
+    stored = p.reserve(len(digest))
+    p.vm.mem_write(stored, digest)
+    p.put(descriptor + 8, 'I', 2)
+    p.put(descriptor + 0x20, '3Q', stored, stored + len(digest), stored + len(digest))
+    p.put(descriptor + 0x98, '16sQQ', b'', 0, 15)
+    return descriptor
+
+
 class CacheCompiler(f.compiler.writer.ModuleCompiler):
     def __init__(self, vendor, module, raw, loaded, filename, settings):
         super().__init__(vendor, module, raw, loaded, filename=filename)
@@ -96,7 +107,10 @@ class CacheCompiler(f.compiler.writer.ModuleCompiler):
     def observe(self, vm, pc, size, site):
         reg = vm.reg_read
         if site == LOOKUP:
-            assert reg(x.UC_X86_REG_RCX) == self.path
+            module = reg(x.UC_X86_REG_RCX)
+            length, capacity = self.get(module + 0x10, '2Q')
+            name = self.get(module, 'Q')[0] if capacity >= 16 else module
+            assert bytes(vm.mem_read(name, length)) == self.filename.encode()
             key = reg(x.UC_X86_REG_RDX)
             assert self.get(key + 0x10, '2Q') == (0, 15)
             sp = reg(x.UC_X86_REG_RSP)
@@ -118,24 +132,22 @@ class CacheCompiler(f.compiler.writer.ModuleCompiler):
             assert vtable == self.base + ROW_VTABLE and flag == (site == APPEND_FUNCTION)
             self.appended.append(DiscoveryRange(rva, size, bool(flag)))
 
-    def serialize(self, raw):
-        # Supply the registry's module identity and a controlled empty auxiliary map.
-        self.descriptor = self.reserve(0xc0)
-        self.put(self.descriptor + 8, 'I', 2)
-        digest = self.reserve(64)
-        self.vm.mem_write(digest, hashlib.sha512(raw).digest())
-        self.put(self.descriptor + 0x20, '3Q', digest, digest + 64, digest + 64)
-        self.put(self.descriptor + 0x98, '16sQQ', b'', 0, 15)
-        pairs = self.reserve(0x50)
-        self.call(0x19ca40, pairs)
+    def serialize(self, raw, *, compiler_pairs=False):
+        self.descriptor = module_descriptor(self, hashlib.sha512(raw).digest())
         vector = FRAME + 0x608
         assert native_rows(self, vector) == self.produced
-        stack = STACK + 0xf008
-        self.put(stack, 'Q', RETURN)
-        for reg, value in ((x.UC_X86_REG_RSP, stack), (x.UC_X86_REG_RCX, self.path),
-                           (x.UC_X86_REG_RDX, vector), (x.UC_X86_REG_R8, pairs)):
-            self.vm.reg_write(reg, value)
-        self.run(WRITE, 0xc1d5e)
+        if compiler_pairs:
+            self.outer_registers(self.loaded, self.loaded + self.image_size)
+            self.run(0x18b267, 0xc1d5e)
+        else:
+            pairs = self.reserve(0x50)
+            self.call(0x19ca40, pairs)
+            stack = STACK + 0xf008
+            self.put(stack, 'Q', RETURN)
+            for reg, value in ((x.UC_X86_REG_RSP, stack), (x.UC_X86_REG_RCX, self.path),
+                               (x.UC_X86_REG_RDX, vector), (x.UC_X86_REG_R8, pairs)):
+                self.vm.reg_write(reg, value)
+            self.run(WRITE, 0xc1d5e)
         builder, = self.get(self.vm.reg_read(x.UC_X86_REG_RBP) + 0x1158, 'Q')
         size, = self.get(builder + 0x38, 'I')
         address, = self.get(builder + 0x48, 'Q')

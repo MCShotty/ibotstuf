@@ -122,9 +122,9 @@ def source_tables(module, discovery, source_labels):
     return tables
 
 
-def reconstruct(module, functions, order, encoded, discovery, *, block_starts=None):
+def reconstruct(module, functions, order, encoded, discovery, *, block_starts=None, exception_handling=True):
     data, offsets, fragments, labels, code_stats = place_code(functions, order, encoded, block_starts=block_starts)
-    headers, source_handlers = source_unwind(module, order)
+    headers, source_handlers = source_unwind(module, order) if exception_handling else ({}, {})
     stubs = {}
     for handler in dict.fromkeys(source_handlers.values()):
         stubs[handler] = len(data)

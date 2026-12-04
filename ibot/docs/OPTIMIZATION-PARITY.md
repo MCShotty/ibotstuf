@@ -6,7 +6,7 @@ and original fingerprints](../evidence/retained-checkpoints.json) identify
 which claims and inputs came from that work. This restart uses a separate
 series of local reconstruction milestones.
 
-[Latest checkpoint · 773 · What Intel saves in the function-discovery cache](#reconstruction-773--what-intel-saves-in-the-function-discovery-cache)
+[Latest checkpoint · 774 · What changes when Intel reuses a discovery cache](#reconstruction-774--what-changes-when-intel-reuses-a-discovery-cache)
 
 The independent compiler reproduces all 13 default passes and the
 complete linked code on the shipped Mono profile (601 selected functions,
@@ -18731,6 +18731,53 @@ comparison.
 
 [Compiler and cache audit](../tools/audit_intel_discovery_cache.py) · [Portable reader and range construction](../reference/discovery_cache.py) · [Nine comparisons and original instruction ranges](../evidence/intel-1.0.10072.1125/discovery-cache.json)
 
+## Reconstruction 774 · What changes when Intel reuses a discovery cache
+
+A cache hit restores the set of functions Intel will translate. The
+current branch profile still guides their optimization. In a two-function
+Windows arithmetic program, learning with both functions sampled saved
+the second switch owner. Learning with only the first sampled saved the
+first owner. Each cache was then used with each of the two profiles at a
+different image address.
+
+| Profile that created the cache | Profile used for this compile | Switch owner translated | Linked bytes | Calls into the other owner's source code |
+| --- | --- | --- | ---: | ---: |
+| Both functions | Both functions | Second | 104 | 88 of 176 |
+| Both functions | First only | Second | 96 | 88 of 176 |
+| First only | Both functions | First | 104 | 88 of 176 |
+| First only | First only | First | 104 | 88 of 176 |
+
+With the second owner cached, changing the profile put the caller first
+in the output and reduced the image by eight bytes. A fresh compile with
+that same profile selected the first owner instead. Hardware instruction
+paths identified which switch cases executed at their original addresses.
+
+Intel also persisted the compiler's auxiliary address map. In these six
+programs its entries were exactly the direct call-site and target RVA
+pairs visible in the PE instructions. The warm reader rebased both
+addresses. Changing one bit of the module digest reached the original
+mismatch branch before the compiler consumed a function.
+
+The study covered 14 fresh and 18 cache-hit compilations at two addresses.
+With the same learning and current profile, all 14 warm images matched
+their cold counterparts byte for byte. The signed switch copied eight case
+slots and each of the four absolute-pointer forms used its original case
+targets. Both paths ran all 13 default optimization passes. They recorded
+different miss values on interval-inferred fallthroughs even when the
+linked bytes matched. The cold path recorded all bits set and the warm
+path recorded zero. Hardware and emulation agreed on all 8,192 linked
+calls and their instruction paths.
+
+Both arms enabled discovery storage and switched off global persistence
+and translated exception handling. The independent PE compiler matched
+the 14 fresh images, including both relocation lists. The warm comparison
+began with Intel's uncompressed payload and exercised its verifier, module
+identity check, constructors, lifter, optimizer, writer and linker with
+modeled Windows services. The exception-enabled warm configuration remains
+open.
+
+[Cache-hit compiler and hardware replay](../tools/audit_intel_cached_translation.py) · [Saved profiles, function order, linked bytes and execution paths](../evidence/intel-1.0.10072.1125/cached-translation.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -19156,6 +19203,9 @@ comparison.
    original producer through serialization into a fresh reader. It saves
    a byte extent for each surviving switch and has no table-kind field.
    The four absolute-pointer forms supplied no table through that route.
+   Checkpoint 774 runs the original warm compiler through linking and
+   execution. The four absolute-pointer forms still use their original
+   case targets, including after the cache was moved to another base.
    The packaged memory routines supply 18 real absolute jumps over eight
    referenced tables. Both routines fall outside the Windows unwind index.
    The original default front end leaves their tables unregistered. The

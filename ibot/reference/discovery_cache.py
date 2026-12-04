@@ -22,20 +22,32 @@ def discovery_ranges(function_sizes, tables_by_owner):
     return (*functions, *tables)
 
 
-def read_discovery_ranges(payload):
-    """Read the third root field of the decompressed FlatBuffer."""
+def _tables(payload, slot):
     if len(payload) < 4:
         raise ValueError('Truncated function-discovery payload')
     root, = struct.unpack_from('<I', payload)
-    slot = _fields(payload, root, (4, 4, 4))[2]
+    field = _fields(payload, root, (4,) * (slot + 1))[slot]
+    return (_target(payload, element) for element in _vector(payload, _target(payload, field)))
+
+
+def _u64(payload, field):
+    return struct.unpack_from('<Q', payload, field)[0] if field is not None else 0
+
+
+def read_discovery_ranges(payload):
+    """Read the third root field of the decompressed FlatBuffer."""
     result = []
-    for element in _vector(payload, _target(payload, slot)):
-        table = _target(payload, element)
+    for table in _tables(payload, 2):
         address, size, tag = _fields(payload, table, (8, 8, 1))
-        result.append(DiscoveryRange(struct.unpack_from('<Q', payload, address)[0] if address is not None else 0,
-                                     struct.unpack_from('<Q', payload, size)[0] if size is not None else 0,
+        result.append(DiscoveryRange(_u64(payload, address), _u64(payload, size),
                                      bool(payload[tag]) if tag is not None else False))
     return tuple(result)
+
+
+def read_discovery_pairs(payload):
+    """Read the fourth root field, containing pairs of module-relative addresses."""
+    return tuple(tuple(_u64(payload, field) for field in _fields(payload, table, (8, 8)))
+                 for table in _tables(payload, 3))
 
 
 def cached_layout(records, loaded):

@@ -1,0 +1,3391 @@
+{
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "instructions": {
+    "save_module_relative_pairs": {
+      "start_rva": 1618581,
+      "end_rva": 1618650,
+      "sha256": "35259a943f530df87ca2fa0b77f7445e85d6ba6bbd0122c26b093fa53bb6aef1",
+      "instructions": 16
+    },
+    "match_digest": {
+      "start_rva": 1618985,
+      "end_rva": 1619039,
+      "sha256": "bf6852f0706a6adb03bc18eeb44d947935dda71503385df25c604dda826f0826",
+      "instructions": 13
+    },
+    "rebase_cached_pairs": {
+      "start_rva": 1620224,
+      "end_rva": 1620267,
+      "sha256": "e19605c0f0820e3ea7dea631b835bfe16c6e024023cc4b4960d295af2de640ab",
+      "instructions": 12
+    },
+    "warm_lift": {
+      "start_rva": 1627047,
+      "end_rva": 1627061,
+      "sha256": "6c9041413bb617bb57a27d356481832ef315004d3bdf31439f3bebf07bb05f37",
+      "instructions": 3
+    },
+    "warm_profile_and_dispatch": {
+      "start_rva": 1628920,
+      "end_rva": 1628946,
+      "sha256": "8cceee11a5a70bf8547f9928b3a1c1c435843de0ea5021c0f4a889258aa7539d",
+      "instructions": 5
+    },
+    "warm_writer": {
+      "start_rva": 1629006,
+      "end_rva": 1629018,
+      "sha256": "ded69de32f377588e93e3c7a34c15a180e2c9f01ce4a9eb4cdd641887ed87f3f",
+      "instructions": 2
+    },
+    "cold_profile_and_dispatch": {
+      "start_rva": 1616847,
+      "end_rva": 1616897,
+      "sha256": "5353c1401e61e7334b27af7f73d3b0331828a0c7f23e4944d01e3b50b3485d51",
+      "instructions": 9
+    }
+  },
+  "cases": {
+    "signed_relative": {
+      "pe_sha256": "b71376704ffc4ba6db5461967b966edbf240e603cfec49b91676b58a6e44bb6e",
+      "profiles": {
+        "measured": "b10cc0a705da87fda137c83e35015559368cff778579d16ec535df7371a2361a"
+      },
+      "histories": {
+        "measured": {
+          "payload_sha256": "e9070d5030a9301ea59402444b1800e6a0c049b69b870f98573cb98083b0d9f2",
+          "rows": [
+            [
+              4096,
+              28,
+              true
+            ],
+            [
+              4128,
+              61,
+              true
+            ],
+            [
+              12288,
+              160,
+              false
+            ]
+          ],
+          "pairs": [
+            [
+              4109,
+              4128
+            ]
+          ]
+        }
+      },
+      "cold": [
+        {
+          "base": 25165824,
+          "current": "measured",
+          "functions": [
+            4096,
+            4128
+          ],
+          "tables": [
+            [
+              12288,
+              4128,
+              8
+            ]
+          ],
+          "table_relative_fixups": 8,
+          "functions_in_writer_order": [
+            4128,
+            4096
+          ],
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "linked_bytes": 128,
+          "linked_sha256": "cfd4eb3a446dc2b79e7ddc4247e5dd7ca97a7bca9658cd69894d395f42a9c3fe",
+          "layout_fixups": 11,
+          "source_fixups": 0,
+          "source_function_visits": {
+            "choose": 0,
+            "driver": 0
+          },
+          "case_visits": [
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19
+          ],
+          "calls": 304,
+          "paths_sha256": "9d8c9f34faa3e9c3047edfc2585d7b18c2204da18784db656d308aa9da10633a",
+          "returns_sha256": "8bb3af46f1d6bf966d7e21605c78f2bee1687832e32fd0e6117969be592b030e"
+        },
+        {
+          "base": 41943040,
+          "current": "measured",
+          "functions": [
+            4096,
+            4128
+          ],
+          "tables": [
+            [
+              12288,
+              4128,
+              8
+            ]
+          ],
+          "table_relative_fixups": 8,
+          "functions_in_writer_order": [
+            4128,
+            4096
+          ],
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "linked_bytes": 128,
+          "linked_sha256": "cfd4eb3a446dc2b79e7ddc4247e5dd7ca97a7bca9658cd69894d395f42a9c3fe",
+          "layout_fixups": 11,
+          "source_fixups": 0,
+          "source_function_visits": {
+            "choose": 0,
+            "driver": 0
+          },
+          "case_visits": [
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19
+          ],
+          "calls": 304,
+          "paths_sha256": "9d8c9f34faa3e9c3047edfc2585d7b18c2204da18784db656d308aa9da10633a",
+          "returns_sha256": "8bb3af46f1d6bf966d7e21605c78f2bee1687832e32fd0e6117969be592b030e"
+        }
+      ],
+      "warm": [
+        {
+          "base": 25165824,
+          "learned": "measured",
+          "current": "measured",
+          "cold_image_matched": true,
+          "profile_changes": [
+            [
+              4128,
+              [
+                4128,
+                256,
+                [
+                  [
+                    4186,
+                    "taken",
+                    128,
+                    0
+                  ],
+                  [
+                    4133,
+                    "fallthrough",
+                    128,
+                    18446744073709551615
+                  ]
+                ]
+              ],
+              [
+                4128,
+                256,
+                [
+                  [
+                    4186,
+                    "taken",
+                    128,
+                    0
+                  ],
+                  [
+                    4133,
+                    "fallthrough",
+                    128,
+                    0
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "functions": [
+            4096,
+            4128
+          ],
+          "tables": [
+            [
+              12288,
+              4128,
+              8
+            ]
+          ],
+          "table_relative_fixups": 8,
+          "functions_in_writer_order": [
+            4128,
+            4096
+          ],
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "linked_bytes": 128,
+          "linked_sha256": "cfd4eb3a446dc2b79e7ddc4247e5dd7ca97a7bca9658cd69894d395f42a9c3fe",
+          "layout_fixups": 11,
+          "source_fixups": 0,
+          "source_function_visits": {
+            "choose": 0,
+            "driver": 0
+          },
+          "case_visits": [
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19
+          ],
+          "calls": 304,
+          "paths_sha256": "9d8c9f34faa3e9c3047edfc2585d7b18c2204da18784db656d308aa9da10633a",
+          "returns_sha256": "8bb3af46f1d6bf966d7e21605c78f2bee1687832e32fd0e6117969be592b030e"
+        },
+        {
+          "base": 41943040,
+          "learned": "measured",
+          "current": "measured",
+          "cold_image_matched": true,
+          "profile_changes": [
+            [
+              4128,
+              [
+                4128,
+                256,
+                [
+                  [
+                    4186,
+                    "taken",
+                    128,
+                    0
+                  ],
+                  [
+                    4133,
+                    "fallthrough",
+                    128,
+                    18446744073709551615
+                  ]
+                ]
+              ],
+              [
+                4128,
+                256,
+                [
+                  [
+                    4186,
+                    "taken",
+                    128,
+                    0
+                  ],
+                  [
+                    4133,
+                    "fallthrough",
+                    128,
+                    0
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "functions": [
+            4096,
+            4128
+          ],
+          "tables": [
+            [
+              12288,
+              4128,
+              8
+            ]
+          ],
+          "table_relative_fixups": 8,
+          "functions_in_writer_order": [
+            4128,
+            4096
+          ],
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "linked_bytes": 128,
+          "linked_sha256": "cfd4eb3a446dc2b79e7ddc4247e5dd7ca97a7bca9658cd69894d395f42a9c3fe",
+          "layout_fixups": 11,
+          "source_fixups": 0,
+          "source_function_visits": {
+            "choose": 0,
+            "driver": 0
+          },
+          "case_visits": [
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19
+          ],
+          "calls": 304,
+          "paths_sha256": "9d8c9f34faa3e9c3047edfc2585d7b18c2204da18784db656d308aa9da10633a",
+          "returns_sha256": "8bb3af46f1d6bf966d7e21605c78f2bee1687832e32fd0e6117969be592b030e"
+        }
+      ]
+    },
+    "absolute_displacement": {
+      "pe_sha256": "3fea5e6296932f993bad867256c358f13ef3c8ff6ca62762aa680a50656003f9",
+      "profiles": {
+        "measured": "3fb256ce0599cbcb48b7913cc4251b96c49d142a3944bbfa42a9e1c220cb8b8a"
+      },
+      "histories": {
+        "measured": {
+          "payload_sha256": "2b400c6aa05f3c8a0d9682ef5b40d484779980636bf585e3fb50e2754b0abbd7",
+          "rows": [
+            [
+              4096,
+              28,
+              true
+            ],
+            [
+              4128,
+              52,
+              true
+            ]
+          ],
+          "pairs": [
+            [
+              4109,
+              4128
+            ]
+          ]
+        }
+      },
+      "cold": [
+        {
+          "base": 25165824,
+          "current": "measured",
+          "functions": [
+            4096,
+            4128
+          ],
+          "tables": [],
+          "table_relative_fixups": 0,
+          "functions_in_writer_order": [
+            4096,
+            4128
+          ],
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "linked_bytes": 116,
+          "linked_sha256": "7e731dd1ac58c972d3018d895f3b575ff364aa69b0180722bd92fe9015df598e",
+          "layout_fixups": 3,
+          "source_fixups": 0,
+          "source_function_visits": {
+            "choose": 0,
+            "driver": 0
+          },
+          "case_visits": [
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19
+          ],
+          "calls": 304,
+          "paths_sha256": "54697422ec826893e4ad1ee3cc8979f9f74d6c5829432a0d067b18662b4a5b3e",
+          "returns_sha256": "8bb3af46f1d6bf966d7e21605c78f2bee1687832e32fd0e6117969be592b030e"
+        },
+        {
+          "base": 41943040,
+          "current": "measured",
+          "functions": [
+            4096,
+            4128
+          ],
+          "tables": [],
+          "table_relative_fixups": 0,
+          "functions_in_writer_order": [
+            4096,
+            4128
+          ],
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "linked_bytes": 116,
+          "linked_sha256": "dcd447557590f5ae8a55a0b93b553821c58a4abbe32e138b08423a6ec6f7bb78",
+          "layout_fixups": 3,
+          "source_fixups": 0,
+          "source_function_visits": {
+            "choose": 0,
+            "driver": 0
+          },
+          "case_visits": [
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19
+          ],
+          "calls": 304,
+          "paths_sha256": "54697422ec826893e4ad1ee3cc8979f9f74d6c5829432a0d067b18662b4a5b3e",
+          "returns_sha256": "8bb3af46f1d6bf966d7e21605c78f2bee1687832e32fd0e6117969be592b030e"
+        }
+      ],
+      "warm": [
+        {
+          "base": 25165824,
+          "learned": "measured",
+          "current": "measured",
+          "cold_image_matched": true,
+          "profile_changes": [
+            [
+              4128,
+              [
+                4128,
+                256,
+                [
+                  [
+                    4177,
+                    "taken",
+                    128,
+                    0
+                  ],
+                  [
+                    4133,
+                    "fallthrough",
+                    128,
+                    18446744073709551615
+                  ]
+                ]
+              ],
+              [
+                4128,
+                256,
+                [
+                  [
+                    4177,
+                    "taken",
+                    128,
+                    0
+                  ],
+                  [
+                    4133,
+                    "fallthrough",
+                    128,
+                    0
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "functions": [
+            4096,
+            4128
+          ],
+          "tables": [],
+          "table_relative_fixups": 0,
+          "functions_in_writer_order": [
+            4096,
+            4128
+          ],
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "linked_bytes": 116,
+          "linked_sha256": "7e731dd1ac58c972d3018d895f3b575ff364aa69b0180722bd92fe9015df598e",
+          "layout_fixups": 3,
+          "source_fixups": 0,
+          "source_function_visits": {
+            "choose": 0,
+            "driver": 0
+          },
+          "case_visits": [
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19
+          ],
+          "calls": 304,
+          "paths_sha256": "54697422ec826893e4ad1ee3cc8979f9f74d6c5829432a0d067b18662b4a5b3e",
+          "returns_sha256": "8bb3af46f1d6bf966d7e21605c78f2bee1687832e32fd0e6117969be592b030e"
+        },
+        {
+          "base": 41943040,
+          "learned": "measured",
+          "current": "measured",
+          "cold_image_matched": true,
+          "profile_changes": [
+            [
+              4128,
+              [
+                4128,
+                256,
+                [
+                  [
+                    4177,
+                    "taken",
+                    128,
+                    0
+                  ],
+                  [
+                    4133,
+                    "fallthrough",
+                    128,
+                    18446744073709551615
+                  ]
+                ]
+              ],
+              [
+                4128,
+                256,
+                [
+                  [
+                    4177,
+                    "taken",
+                    128,
+                    0
+                  ],
+                  [
+                    4133,
+                    "fallthrough",
+                    128,
+                    0
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "functions": [
+            4096,
+            4128
+          ],
+          "tables": [],
+          "table_relative_fixups": 0,
+          "functions_in_writer_order": [
+            4096,
+            4128
+          ],
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "linked_bytes": 116,
+          "linked_sha256": "dcd447557590f5ae8a55a0b93b553821c58a4abbe32e138b08423a6ec6f7bb78",
+          "layout_fixups": 3,
+          "source_fixups": 0,
+          "source_function_visits": {
+            "choose": 0,
+            "driver": 0
+          },
+          "case_visits": [
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19
+          ],
+          "calls": 304,
+          "paths_sha256": "54697422ec826893e4ad1ee3cc8979f9f74d6c5829432a0d067b18662b4a5b3e",
+          "returns_sha256": "8bb3af46f1d6bf966d7e21605c78f2bee1687832e32fd0e6117969be592b030e"
+        }
+      ]
+    },
+    "absolute_register_base": {
+      "pe_sha256": "a4d1f239333302ac8ffe8b74b4f5778eff5c5a7c620e9f47dea593d70e95207e",
+      "profiles": {
+        "measured": "ba271533208882e6f2145904d86806289e07d2bc0e3a8662d3beb3d115cd21e9"
+      },
+      "histories": {
+        "measured": {
+          "payload_sha256": "874b9102ae0578171c517ef68835c3c3098b2c6c187ef15e5a9cbb84caa24f18",
+          "rows": [
+            [
+              4096,
+              28,
+              true
+            ],
+            [
+              4128,
+              56,
+              true
+            ]
+          ],
+          "pairs": [
+            [
+              4109,
+              4128
+            ]
+          ]
+        }
+      },
+      "cold": [
+        {
+          "base": 25165824,
+          "current": "measured",
+          "functions": [
+            4096,
+            4128
+          ],
+          "tables": [],
+          "table_relative_fixups": 0,
+          "functions_in_writer_order": [
+            4128,
+            4096
+          ],
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "linked_bytes": 92,
+          "linked_sha256": "740f7769afec9d53b7a20f3dec419d438c28ef0476da31c1b44d18c3d9d003dc",
+          "layout_fixups": 2,
+          "source_fixups": 1,
+          "source_function_visits": {
+            "choose": 0,
+            "driver": 0
+          },
+          "case_visits": [
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19
+          ],
+          "calls": 304,
+          "paths_sha256": "e2692e89cdd482ec02077fb082ff6179fc2d2a19fb1ff9630a619dd618510724",
+          "returns_sha256": "8bb3af46f1d6bf966d7e21605c78f2bee1687832e32fd0e6117969be592b030e"
+        },
+        {
+          "base": 41943040,
+          "current": "measured",
+          "functions": [
+            4096,
+            4128
+          ],
+          "tables": [],
+          "table_relative_fixups": 0,
+          "functions_in_writer_order": [
+            4128,
+            4096
+          ],
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "linked_bytes": 92,
+          "linked_sha256": "740f7769afec9d53b7a20f3dec419d438c28ef0476da31c1b44d18c3d9d003dc",
+          "layout_fixups": 2,
+          "source_fixups": 1,
+          "source_function_visits": {
+            "choose": 0,
+            "driver": 0
+          },
+          "case_visits": [
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19
+          ],
+          "calls": 304,
+          "paths_sha256": "e2692e89cdd482ec02077fb082ff6179fc2d2a19fb1ff9630a619dd618510724",
+          "returns_sha256": "8bb3af46f1d6bf966d7e21605c78f2bee1687832e32fd0e6117969be592b030e"
+        }
+      ],
+      "warm": [
+        {
+          "base": 25165824,
+          "learned": "measured",
+          "current": "measured",
+          "cold_image_matched": true,
+          "profile_changes": [
+            [
+              4128,
+              [
+                4128,
+                256,
+                [
+                  [
+                    4181,
+                    "taken",
+                    128,
+                    0
+                  ],
+                  [
+                    4133,
+                    "fallthrough",
+                    128,
+                    18446744073709551615
+                  ]
+                ]
+              ],
+              [
+                4128,
+                256,
+                [
+                  [
+                    4181,
+                    "taken",
+                    128,
+                    0
+                  ],
+                  [
+                    4133,
+                    "fallthrough",
+                    128,
+                    0
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "functions": [
+            4096,
+            4128
+          ],
+          "tables": [],
+          "table_relative_fixups": 0,
+          "functions_in_writer_order": [
+            4128,
+            4096
+          ],
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "linked_bytes": 92,
+          "linked_sha256": "740f7769afec9d53b7a20f3dec419d438c28ef0476da31c1b44d18c3d9d003dc",
+          "layout_fixups": 2,
+          "source_fixups": 1,
+          "source_function_visits": {
+            "choose": 0,
+            "driver": 0
+          },
+          "case_visits": [
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19
+          ],
+          "calls": 304,
+          "paths_sha256": "e2692e89cdd482ec02077fb082ff6179fc2d2a19fb1ff9630a619dd618510724",
+          "returns_sha256": "8bb3af46f1d6bf966d7e21605c78f2bee1687832e32fd0e6117969be592b030e"
+        },
+        {
+          "base": 41943040,
+          "learned": "measured",
+          "current": "measured",
+          "cold_image_matched": true,
+          "profile_changes": [
+            [
+              4128,
+              [
+                4128,
+                256,
+                [
+                  [
+                    4181,
+                    "taken",
+                    128,
+                    0
+                  ],
+                  [
+                    4133,
+                    "fallthrough",
+                    128,
+                    18446744073709551615
+                  ]
+                ]
+              ],
+              [
+                4128,
+                256,
+                [
+                  [
+                    4181,
+                    "taken",
+                    128,
+                    0
+                  ],
+                  [
+                    4133,
+                    "fallthrough",
+                    128,
+                    0
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "functions": [
+            4096,
+            4128
+          ],
+          "tables": [],
+          "table_relative_fixups": 0,
+          "functions_in_writer_order": [
+            4128,
+            4096
+          ],
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "linked_bytes": 92,
+          "linked_sha256": "740f7769afec9d53b7a20f3dec419d438c28ef0476da31c1b44d18c3d9d003dc",
+          "layout_fixups": 2,
+          "source_fixups": 1,
+          "source_function_visits": {
+            "choose": 0,
+            "driver": 0
+          },
+          "case_visits": [
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19
+          ],
+          "calls": 304,
+          "paths_sha256": "e2692e89cdd482ec02077fb082ff6179fc2d2a19fb1ff9630a619dd618510724",
+          "returns_sha256": "8bb3af46f1d6bf966d7e21605c78f2bee1687832e32fd0e6117969be592b030e"
+        }
+      ]
+    },
+    "absolute_biased_register_base": {
+      "pe_sha256": "115a9ce51a3649f06e9eb5c5b033a85bbf7f01c1a52b3235111962ee62504b93",
+      "profiles": {
+        "measured": "8430dac40300a5c0bda0051c1dbd13ddee473f3a0eec8d6776ee8022b5c7a1c8"
+      },
+      "histories": {
+        "measured": {
+          "payload_sha256": "e36a91e76ff985c9bba34806da8a942d7efa27e443300012503d1b8b38174f75",
+          "rows": [
+            [
+              4096,
+              28,
+              true
+            ],
+            [
+              4128,
+              57,
+              true
+            ]
+          ],
+          "pairs": [
+            [
+              4109,
+              4128
+            ]
+          ]
+        }
+      },
+      "cold": [
+        {
+          "base": 25165824,
+          "current": "measured",
+          "functions": [
+            4096,
+            4128
+          ],
+          "tables": [],
+          "table_relative_fixups": 0,
+          "functions_in_writer_order": [
+            4128,
+            4096
+          ],
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "linked_bytes": 92,
+          "linked_sha256": "a2b23ed630c9d5ca7e91d4be1c00aa25018e130df461727753abfb2e6c1acfa1",
+          "layout_fixups": 2,
+          "source_fixups": 1,
+          "source_function_visits": {
+            "choose": 0,
+            "driver": 0
+          },
+          "case_visits": [
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19
+          ],
+          "calls": 304,
+          "paths_sha256": "d660ef062a776c4ce861e15fadc4437472d0016dc4fd4fd494b752a397db87a6",
+          "returns_sha256": "8bb3af46f1d6bf966d7e21605c78f2bee1687832e32fd0e6117969be592b030e"
+        },
+        {
+          "base": 41943040,
+          "current": "measured",
+          "functions": [
+            4096,
+            4128
+          ],
+          "tables": [],
+          "table_relative_fixups": 0,
+          "functions_in_writer_order": [
+            4128,
+            4096
+          ],
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "linked_bytes": 92,
+          "linked_sha256": "a2b23ed630c9d5ca7e91d4be1c00aa25018e130df461727753abfb2e6c1acfa1",
+          "layout_fixups": 2,
+          "source_fixups": 1,
+          "source_function_visits": {
+            "choose": 0,
+            "driver": 0
+          },
+          "case_visits": [
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19
+          ],
+          "calls": 304,
+          "paths_sha256": "d660ef062a776c4ce861e15fadc4437472d0016dc4fd4fd494b752a397db87a6",
+          "returns_sha256": "8bb3af46f1d6bf966d7e21605c78f2bee1687832e32fd0e6117969be592b030e"
+        }
+      ],
+      "warm": [
+        {
+          "base": 25165824,
+          "learned": "measured",
+          "current": "measured",
+          "cold_image_matched": true,
+          "profile_changes": [
+            [
+              4128,
+              [
+                4128,
+                256,
+                [
+                  [
+                    4182,
+                    "taken",
+                    128,
+                    0
+                  ],
+                  [
+                    4133,
+                    "fallthrough",
+                    128,
+                    18446744073709551615
+                  ]
+                ]
+              ],
+              [
+                4128,
+                256,
+                [
+                  [
+                    4182,
+                    "taken",
+                    128,
+                    0
+                  ],
+                  [
+                    4133,
+                    "fallthrough",
+                    128,
+                    0
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "functions": [
+            4096,
+            4128
+          ],
+          "tables": [],
+          "table_relative_fixups": 0,
+          "functions_in_writer_order": [
+            4128,
+            4096
+          ],
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "linked_bytes": 92,
+          "linked_sha256": "a2b23ed630c9d5ca7e91d4be1c00aa25018e130df461727753abfb2e6c1acfa1",
+          "layout_fixups": 2,
+          "source_fixups": 1,
+          "source_function_visits": {
+            "choose": 0,
+            "driver": 0
+          },
+          "case_visits": [
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19
+          ],
+          "calls": 304,
+          "paths_sha256": "d660ef062a776c4ce861e15fadc4437472d0016dc4fd4fd494b752a397db87a6",
+          "returns_sha256": "8bb3af46f1d6bf966d7e21605c78f2bee1687832e32fd0e6117969be592b030e"
+        },
+        {
+          "base": 41943040,
+          "learned": "measured",
+          "current": "measured",
+          "cold_image_matched": true,
+          "profile_changes": [
+            [
+              4128,
+              [
+                4128,
+                256,
+                [
+                  [
+                    4182,
+                    "taken",
+                    128,
+                    0
+                  ],
+                  [
+                    4133,
+                    "fallthrough",
+                    128,
+                    18446744073709551615
+                  ]
+                ]
+              ],
+              [
+                4128,
+                256,
+                [
+                  [
+                    4182,
+                    "taken",
+                    128,
+                    0
+                  ],
+                  [
+                    4133,
+                    "fallthrough",
+                    128,
+                    0
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "functions": [
+            4096,
+            4128
+          ],
+          "tables": [],
+          "table_relative_fixups": 0,
+          "functions_in_writer_order": [
+            4128,
+            4096
+          ],
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "linked_bytes": 92,
+          "linked_sha256": "a2b23ed630c9d5ca7e91d4be1c00aa25018e130df461727753abfb2e6c1acfa1",
+          "layout_fixups": 2,
+          "source_fixups": 1,
+          "source_function_visits": {
+            "choose": 0,
+            "driver": 0
+          },
+          "case_visits": [
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19
+          ],
+          "calls": 304,
+          "paths_sha256": "d660ef062a776c4ce861e15fadc4437472d0016dc4fd4fd494b752a397db87a6",
+          "returns_sha256": "8bb3af46f1d6bf966d7e21605c78f2bee1687832e32fd0e6117969be592b030e"
+        }
+      ]
+    },
+    "absolute_load_then_jump": {
+      "pe_sha256": "15c847d426531dae4f63bd651edfff614a309b3f0d3358c746430ba3e3a7cfe3",
+      "profiles": {
+        "measured": "6d44434f65a76a38f274b8a67117388ac733c5aaeaba6f937099deb39c1d20a4"
+      },
+      "histories": {
+        "measured": {
+          "payload_sha256": "a2f7bdba2cff45cc61c37d283721b1c762b04fd6221c2dcb23fe030e51d08fe2",
+          "rows": [
+            [
+              4096,
+              28,
+              true
+            ],
+            [
+              4128,
+              58,
+              true
+            ]
+          ],
+          "pairs": [
+            [
+              4109,
+              4128
+            ]
+          ]
+        }
+      },
+      "cold": [
+        {
+          "base": 25165824,
+          "current": "measured",
+          "functions": [
+            4096,
+            4128
+          ],
+          "tables": [],
+          "table_relative_fixups": 0,
+          "functions_in_writer_order": [
+            4128,
+            4096
+          ],
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "linked_bytes": 92,
+          "linked_sha256": "d5739b122df9aba2d2b6cbc69f49d8a6b95f7dba43f785c405a55bdcd6556f5a",
+          "layout_fixups": 2,
+          "source_fixups": 1,
+          "source_function_visits": {
+            "choose": 0,
+            "driver": 0
+          },
+          "case_visits": [
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19
+          ],
+          "calls": 304,
+          "paths_sha256": "d427b3d94215a4493bcf3b5d4a8e3b433a892abb4fd0151fa60321ebe5a5132e",
+          "returns_sha256": "8bb3af46f1d6bf966d7e21605c78f2bee1687832e32fd0e6117969be592b030e"
+        },
+        {
+          "base": 41943040,
+          "current": "measured",
+          "functions": [
+            4096,
+            4128
+          ],
+          "tables": [],
+          "table_relative_fixups": 0,
+          "functions_in_writer_order": [
+            4128,
+            4096
+          ],
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "linked_bytes": 92,
+          "linked_sha256": "d5739b122df9aba2d2b6cbc69f49d8a6b95f7dba43f785c405a55bdcd6556f5a",
+          "layout_fixups": 2,
+          "source_fixups": 1,
+          "source_function_visits": {
+            "choose": 0,
+            "driver": 0
+          },
+          "case_visits": [
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19
+          ],
+          "calls": 304,
+          "paths_sha256": "d427b3d94215a4493bcf3b5d4a8e3b433a892abb4fd0151fa60321ebe5a5132e",
+          "returns_sha256": "8bb3af46f1d6bf966d7e21605c78f2bee1687832e32fd0e6117969be592b030e"
+        }
+      ],
+      "warm": [
+        {
+          "base": 25165824,
+          "learned": "measured",
+          "current": "measured",
+          "cold_image_matched": true,
+          "profile_changes": [
+            [
+              4128,
+              [
+                4128,
+                256,
+                [
+                  [
+                    4183,
+                    "taken",
+                    128,
+                    0
+                  ],
+                  [
+                    4133,
+                    "fallthrough",
+                    128,
+                    18446744073709551615
+                  ]
+                ]
+              ],
+              [
+                4128,
+                256,
+                [
+                  [
+                    4183,
+                    "taken",
+                    128,
+                    0
+                  ],
+                  [
+                    4133,
+                    "fallthrough",
+                    128,
+                    0
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "functions": [
+            4096,
+            4128
+          ],
+          "tables": [],
+          "table_relative_fixups": 0,
+          "functions_in_writer_order": [
+            4128,
+            4096
+          ],
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "linked_bytes": 92,
+          "linked_sha256": "d5739b122df9aba2d2b6cbc69f49d8a6b95f7dba43f785c405a55bdcd6556f5a",
+          "layout_fixups": 2,
+          "source_fixups": 1,
+          "source_function_visits": {
+            "choose": 0,
+            "driver": 0
+          },
+          "case_visits": [
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19
+          ],
+          "calls": 304,
+          "paths_sha256": "d427b3d94215a4493bcf3b5d4a8e3b433a892abb4fd0151fa60321ebe5a5132e",
+          "returns_sha256": "8bb3af46f1d6bf966d7e21605c78f2bee1687832e32fd0e6117969be592b030e"
+        },
+        {
+          "base": 41943040,
+          "learned": "measured",
+          "current": "measured",
+          "cold_image_matched": true,
+          "profile_changes": [
+            [
+              4128,
+              [
+                4128,
+                256,
+                [
+                  [
+                    4183,
+                    "taken",
+                    128,
+                    0
+                  ],
+                  [
+                    4133,
+                    "fallthrough",
+                    128,
+                    18446744073709551615
+                  ]
+                ]
+              ],
+              [
+                4128,
+                256,
+                [
+                  [
+                    4183,
+                    "taken",
+                    128,
+                    0
+                  ],
+                  [
+                    4133,
+                    "fallthrough",
+                    128,
+                    0
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "functions": [
+            4096,
+            4128
+          ],
+          "tables": [],
+          "table_relative_fixups": 0,
+          "functions_in_writer_order": [
+            4128,
+            4096
+          ],
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "linked_bytes": 92,
+          "linked_sha256": "d5739b122df9aba2d2b6cbc69f49d8a6b95f7dba43f785c405a55bdcd6556f5a",
+          "layout_fixups": 2,
+          "source_fixups": 1,
+          "source_function_visits": {
+            "choose": 0,
+            "driver": 0
+          },
+          "case_visits": [
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19,
+            19
+          ],
+          "calls": 304,
+          "paths_sha256": "d427b3d94215a4493bcf3b5d4a8e3b433a892abb4fd0151fa60321ebe5a5132e",
+          "returns_sha256": "8bb3af46f1d6bf966d7e21605c78f2bee1687832e32fd0e6117969be592b030e"
+        }
+      ]
+    },
+    "overlap": {
+      "pe_sha256": "705f6acfbcd2c2f5a361080f77393420b13767e85d22955f10f86c7b13481ef1",
+      "profiles": {
+        "both": "4627c9bdcd554fd1d5d75912daccae1b49719bf9b3a4f3eb50b309971568473c",
+        "first_only": "31621397bb1099a9b080548e55df79303376a7279520256f6480df27da81074c"
+      },
+      "histories": {
+        "both": {
+          "payload_sha256": "3269efd3eb67d7f81185e944645cab588da37b3cf2bd7784b3c96f38bc483d31",
+          "rows": [
+            [
+              4096,
+              34,
+              true
+            ],
+            [
+              4192,
+              39,
+              true
+            ],
+            [
+              12296,
+              144,
+              false
+            ]
+          ],
+          "pairs": [
+            [
+              4113,
+              4144
+            ],
+            [
+              4120,
+              4192
+            ]
+          ]
+        },
+        "first_only": {
+          "payload_sha256": "cd21a32a28c8ec5c970d48bc61893861edbd75f48bb913080e134dc55c2dfef8",
+          "rows": [
+            [
+              4096,
+              34,
+              true
+            ],
+            [
+              4144,
+              36,
+              true
+            ],
+            [
+              12288,
+              144,
+              false
+            ]
+          ],
+          "pairs": [
+            [
+              4113,
+              4144
+            ],
+            [
+              4120,
+              4192
+            ]
+          ]
+        }
+      },
+      "cold": [
+        {
+          "base": 25165824,
+          "current": "both",
+          "functions": [
+            4096,
+            4192
+          ],
+          "tables": [
+            [
+              12296,
+              4192,
+              4
+            ]
+          ],
+          "table_relative_fixups": 0,
+          "functions_in_writer_order": [
+            4192,
+            4096
+          ],
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "linked_bytes": 104,
+          "linked_sha256": "c774cc008fd2612a0ce3cdc114d88d5946d8d1f1020c19ed1ef7bfc596c39a69",
+          "layout_fixups": 7,
+          "source_fixups": 2,
+          "source_function_visits": {
+            "driver": 0,
+            "first": 88,
+            "second": 0
+          },
+          "case_visits": null,
+          "calls": 176,
+          "paths_sha256": "84f7c5fc635321e77b1d093cea671e498307689bebe72ae11d923214095831b1",
+          "returns_sha256": "f8e03fee6c2043e65ab76934fc6a47ce3cd284f6260d90fd6fa8c8e3e0631067"
+        },
+        {
+          "base": 25165824,
+          "current": "first_only",
+          "functions": [
+            4096,
+            4144
+          ],
+          "tables": [
+            [
+              12288,
+              4144,
+              4
+            ]
+          ],
+          "table_relative_fixups": 0,
+          "functions_in_writer_order": [
+            4144,
+            4096
+          ],
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "linked_bytes": 104,
+          "linked_sha256": "b8c5336b84bdc334a079faccfeed1664bc5220e4c7faa56737595a668206791b",
+          "layout_fixups": 9,
+          "source_fixups": 2,
+          "source_function_visits": {
+            "driver": 0,
+            "first": 0,
+            "second": 88
+          },
+          "case_visits": null,
+          "calls": 176,
+          "paths_sha256": "0231c2e19b82f64f219e64c9ab1e08cd4d6f652c87bbbb179604ec7756b06310",
+          "returns_sha256": "f8e03fee6c2043e65ab76934fc6a47ce3cd284f6260d90fd6fa8c8e3e0631067"
+        },
+        {
+          "base": 41943040,
+          "current": "both",
+          "functions": [
+            4096,
+            4192
+          ],
+          "tables": [
+            [
+              12296,
+              4192,
+              4
+            ]
+          ],
+          "table_relative_fixups": 0,
+          "functions_in_writer_order": [
+            4192,
+            4096
+          ],
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "linked_bytes": 104,
+          "linked_sha256": "c774cc008fd2612a0ce3cdc114d88d5946d8d1f1020c19ed1ef7bfc596c39a69",
+          "layout_fixups": 7,
+          "source_fixups": 2,
+          "source_function_visits": {
+            "driver": 0,
+            "first": 88,
+            "second": 0
+          },
+          "case_visits": null,
+          "calls": 176,
+          "paths_sha256": "84f7c5fc635321e77b1d093cea671e498307689bebe72ae11d923214095831b1",
+          "returns_sha256": "f8e03fee6c2043e65ab76934fc6a47ce3cd284f6260d90fd6fa8c8e3e0631067"
+        },
+        {
+          "base": 41943040,
+          "current": "first_only",
+          "functions": [
+            4096,
+            4144
+          ],
+          "tables": [
+            [
+              12288,
+              4144,
+              4
+            ]
+          ],
+          "table_relative_fixups": 0,
+          "functions_in_writer_order": [
+            4144,
+            4096
+          ],
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "linked_bytes": 104,
+          "linked_sha256": "b8c5336b84bdc334a079faccfeed1664bc5220e4c7faa56737595a668206791b",
+          "layout_fixups": 9,
+          "source_fixups": 2,
+          "source_function_visits": {
+            "driver": 0,
+            "first": 0,
+            "second": 88
+          },
+          "case_visits": null,
+          "calls": 176,
+          "paths_sha256": "0231c2e19b82f64f219e64c9ab1e08cd4d6f652c87bbbb179604ec7756b06310",
+          "returns_sha256": "f8e03fee6c2043e65ab76934fc6a47ce3cd284f6260d90fd6fa8c8e3e0631067"
+        }
+      ],
+      "warm": [
+        {
+          "base": 25165824,
+          "learned": "both",
+          "current": "both",
+          "cold_image_matched": true,
+          "profile_changes": [
+            [
+              4096,
+              [
+                4096,
+                72,
+                [
+                  [
+                    4120,
+                    "taken",
+                    72,
+                    0
+                  ],
+                  [
+                    4113,
+                    "fallthrough",
+                    72,
+                    18446744073709551615
+                  ]
+                ]
+              ],
+              [
+                4096,
+                72,
+                [
+                  [
+                    4120,
+                    "taken",
+                    72,
+                    0
+                  ],
+                  [
+                    4113,
+                    "fallthrough",
+                    72,
+                    0
+                  ]
+                ]
+              ]
+            ],
+            [
+              4192,
+              [
+                4192,
+                72,
+                [
+                  [
+                    4228,
+                    "taken",
+                    0,
+                    0
+                  ],
+                  [
+                    4197,
+                    "fallthrough",
+                    72,
+                    18446744073709551615
+                  ]
+                ]
+              ],
+              [
+                4192,
+                72,
+                [
+                  [
+                    4228,
+                    "taken",
+                    0,
+                    0
+                  ],
+                  [
+                    4197,
+                    "fallthrough",
+                    72,
+                    0
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "functions": [
+            4096,
+            4192
+          ],
+          "tables": [
+            [
+              12296,
+              4192,
+              4
+            ]
+          ],
+          "table_relative_fixups": 0,
+          "functions_in_writer_order": [
+            4192,
+            4096
+          ],
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "linked_bytes": 104,
+          "linked_sha256": "c774cc008fd2612a0ce3cdc114d88d5946d8d1f1020c19ed1ef7bfc596c39a69",
+          "layout_fixups": 7,
+          "source_fixups": 2,
+          "source_function_visits": {
+            "driver": 0,
+            "first": 88,
+            "second": 0
+          },
+          "case_visits": null,
+          "calls": 176,
+          "paths_sha256": "84f7c5fc635321e77b1d093cea671e498307689bebe72ae11d923214095831b1",
+          "returns_sha256": "f8e03fee6c2043e65ab76934fc6a47ce3cd284f6260d90fd6fa8c8e3e0631067"
+        },
+        {
+          "base": 25165824,
+          "learned": "both",
+          "current": "first_only",
+          "cold_image_matched": false,
+          "profile_changes": [
+            [
+              4096,
+              [
+                4096,
+                144,
+                [
+                  [
+                    4120,
+                    "taken",
+                    0,
+                    0
+                  ],
+                  [
+                    4113,
+                    "fallthrough",
+                    144,
+                    18446744073709551615
+                  ]
+                ]
+              ],
+              [
+                4096,
+                144,
+                [
+                  [
+                    4120,
+                    "taken",
+                    0,
+                    0
+                  ],
+                  [
+                    4113,
+                    "fallthrough",
+                    144,
+                    0
+                  ]
+                ]
+              ]
+            ],
+            [
+              4144,
+              [
+                4144,
+                144,
+                [
+                  [
+                    4177,
+                    "taken",
+                    0,
+                    0
+                  ],
+                  [
+                    4149,
+                    "fallthrough",
+                    144,
+                    18446744073709551615
+                  ]
+                ]
+              ],
+              null
+            ],
+            [
+              4149,
+              [
+                4144,
+                144,
+                [
+                  [
+                    4169,
+                    "indirect",
+                    72,
+                    0
+                  ],
+                  [
+                    4173,
+                    "indirect",
+                    72,
+                    0
+                  ]
+                ]
+              ],
+              null
+            ],
+            [
+              4169,
+              [
+                4144,
+                72,
+                []
+              ],
+              null
+            ],
+            [
+              4173,
+              [
+                4144,
+                72,
+                []
+              ],
+              null
+            ],
+            [
+              4177,
+              [
+                4144,
+                0,
+                []
+              ],
+              null
+            ],
+            [
+              4192,
+              null,
+              [
+                4192,
+                0,
+                [
+                  [
+                    4228,
+                    "taken",
+                    0,
+                    0
+                  ],
+                  [
+                    4197,
+                    "fallthrough",
+                    0,
+                    0
+                  ]
+                ]
+              ]
+            ],
+            [
+              4197,
+              null,
+              [
+                4192,
+                0,
+                [
+                  [
+                    4220,
+                    "indirect",
+                    0,
+                    0
+                  ],
+                  [
+                    4224,
+                    "indirect",
+                    0,
+                    0
+                  ]
+                ]
+              ]
+            ],
+            [
+              4220,
+              null,
+              [
+                4192,
+                0,
+                []
+              ]
+            ],
+            [
+              4224,
+              null,
+              [
+                4192,
+                0,
+                []
+              ]
+            ],
+            [
+              4228,
+              null,
+              [
+                4192,
+                0,
+                []
+              ]
+            ]
+          ],
+          "functions": [
+            4096,
+            4192
+          ],
+          "tables": [
+            [
+              12296,
+              4192,
+              4
+            ]
+          ],
+          "table_relative_fixups": 0,
+          "functions_in_writer_order": [
+            4096,
+            4192
+          ],
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "linked_bytes": 96,
+          "linked_sha256": "766e2fc28441e932e9c271d53248346c70cd5a58cd0e1ef68336c576a8fec604",
+          "layout_fixups": 7,
+          "source_fixups": 2,
+          "source_function_visits": {
+            "driver": 0,
+            "first": 88,
+            "second": 0
+          },
+          "case_visits": null,
+          "calls": 176,
+          "paths_sha256": "e26866b53fefae544723b504a9c599d8844157265feb0abb9c525ff58afd5975",
+          "returns_sha256": "f8e03fee6c2043e65ab76934fc6a47ce3cd284f6260d90fd6fa8c8e3e0631067"
+        },
+        {
+          "base": 25165824,
+          "learned": "first_only",
+          "current": "both",
+          "cold_image_matched": false,
+          "profile_changes": [
+            [
+              4096,
+              [
+                4096,
+                72,
+                [
+                  [
+                    4120,
+                    "taken",
+                    72,
+                    0
+                  ],
+                  [
+                    4113,
+                    "fallthrough",
+                    72,
+                    18446744073709551615
+                  ]
+                ]
+              ],
+              [
+                4096,
+                72,
+                [
+                  [
+                    4120,
+                    "taken",
+                    72,
+                    0
+                  ],
+                  [
+                    4113,
+                    "fallthrough",
+                    72,
+                    0
+                  ]
+                ]
+              ]
+            ],
+            [
+              4144,
+              null,
+              [
+                4144,
+                72,
+                [
+                  [
+                    4177,
+                    "taken",
+                    0,
+                    0
+                  ],
+                  [
+                    4149,
+                    "fallthrough",
+                    72,
+                    0
+                  ]
+                ]
+              ]
+            ],
+            [
+              4149,
+              null,
+              [
+                4144,
+                72,
+                [
+                  [
+                    4169,
+                    "indirect",
+                    36,
+                    0
+                  ],
+                  [
+                    4173,
+                    "indirect",
+                    36,
+                    0
+                  ]
+                ]
+              ]
+            ],
+            [
+              4169,
+              null,
+              [
+                4144,
+                36,
+                []
+              ]
+            ],
+            [
+              4173,
+              null,
+              [
+                4144,
+                36,
+                []
+              ]
+            ],
+            [
+              4177,
+              null,
+              [
+                4144,
+                0,
+                []
+              ]
+            ],
+            [
+              4192,
+              [
+                4192,
+                72,
+                [
+                  [
+                    4228,
+                    "taken",
+                    0,
+                    0
+                  ],
+                  [
+                    4197,
+                    "fallthrough",
+                    72,
+                    18446744073709551615
+                  ]
+                ]
+              ],
+              null
+            ],
+            [
+              4197,
+              [
+                4192,
+                72,
+                [
+                  [
+                    4220,
+                    "indirect",
+                    36,
+                    0
+                  ],
+                  [
+                    4224,
+                    "indirect",
+                    36,
+                    0
+                  ]
+                ]
+              ],
+              null
+            ],
+            [
+              4220,
+              [
+                4192,
+                36,
+                []
+              ],
+              null
+            ],
+            [
+              4224,
+              [
+                4192,
+                36,
+                []
+              ],
+              null
+            ],
+            [
+              4228,
+              [
+                4192,
+                0,
+                []
+              ],
+              null
+            ]
+          ],
+          "functions": [
+            4096,
+            4144
+          ],
+          "tables": [
+            [
+              12288,
+              4144,
+              4
+            ]
+          ],
+          "table_relative_fixups": 0,
+          "functions_in_writer_order": [
+            4144,
+            4096
+          ],
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "linked_bytes": 104,
+          "linked_sha256": "9b396793dd159c119312d234e0775fb3024019588c59e56c205bce38b50d0bd1",
+          "layout_fixups": 7,
+          "source_fixups": 2,
+          "source_function_visits": {
+            "driver": 0,
+            "first": 0,
+            "second": 88
+          },
+          "case_visits": null,
+          "calls": 176,
+          "paths_sha256": "b55d3ce22853fb75918f3f2404f0f40f38b702ceebf54e2db25289c4d789d7c2",
+          "returns_sha256": "f8e03fee6c2043e65ab76934fc6a47ce3cd284f6260d90fd6fa8c8e3e0631067"
+        },
+        {
+          "base": 25165824,
+          "learned": "first_only",
+          "current": "first_only",
+          "cold_image_matched": true,
+          "profile_changes": [
+            [
+              4096,
+              [
+                4096,
+                144,
+                [
+                  [
+                    4120,
+                    "taken",
+                    0,
+                    0
+                  ],
+                  [
+                    4113,
+                    "fallthrough",
+                    144,
+                    18446744073709551615
+                  ]
+                ]
+              ],
+              [
+                4096,
+                144,
+                [
+                  [
+                    4120,
+                    "taken",
+                    0,
+                    0
+                  ],
+                  [
+                    4113,
+                    "fallthrough",
+                    144,
+                    0
+                  ]
+                ]
+              ]
+            ],
+            [
+              4144,
+              [
+                4144,
+                144,
+                [
+                  [
+                    4177,
+                    "taken",
+                    0,
+                    0
+                  ],
+                  [
+                    4149,
+                    "fallthrough",
+                    144,
+                    18446744073709551615
+                  ]
+                ]
+              ],
+              [
+                4144,
+                144,
+                [
+                  [
+                    4177,
+                    "taken",
+                    0,
+                    0
+                  ],
+                  [
+                    4149,
+                    "fallthrough",
+                    144,
+                    0
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "functions": [
+            4096,
+            4144
+          ],
+          "tables": [
+            [
+              12288,
+              4144,
+              4
+            ]
+          ],
+          "table_relative_fixups": 0,
+          "functions_in_writer_order": [
+            4144,
+            4096
+          ],
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "linked_bytes": 104,
+          "linked_sha256": "b8c5336b84bdc334a079faccfeed1664bc5220e4c7faa56737595a668206791b",
+          "layout_fixups": 9,
+          "source_fixups": 2,
+          "source_function_visits": {
+            "driver": 0,
+            "first": 0,
+            "second": 88
+          },
+          "case_visits": null,
+          "calls": 176,
+          "paths_sha256": "0231c2e19b82f64f219e64c9ab1e08cd4d6f652c87bbbb179604ec7756b06310",
+          "returns_sha256": "f8e03fee6c2043e65ab76934fc6a47ce3cd284f6260d90fd6fa8c8e3e0631067"
+        },
+        {
+          "base": 41943040,
+          "learned": "both",
+          "current": "both",
+          "cold_image_matched": true,
+          "profile_changes": [
+            [
+              4096,
+              [
+                4096,
+                72,
+                [
+                  [
+                    4120,
+                    "taken",
+                    72,
+                    0
+                  ],
+                  [
+                    4113,
+                    "fallthrough",
+                    72,
+                    18446744073709551615
+                  ]
+                ]
+              ],
+              [
+                4096,
+                72,
+                [
+                  [
+                    4120,
+                    "taken",
+                    72,
+                    0
+                  ],
+                  [
+                    4113,
+                    "fallthrough",
+                    72,
+                    0
+                  ]
+                ]
+              ]
+            ],
+            [
+              4192,
+              [
+                4192,
+                72,
+                [
+                  [
+                    4228,
+                    "taken",
+                    0,
+                    0
+                  ],
+                  [
+                    4197,
+                    "fallthrough",
+                    72,
+                    18446744073709551615
+                  ]
+                ]
+              ],
+              [
+                4192,
+                72,
+                [
+                  [
+                    4228,
+                    "taken",
+                    0,
+                    0
+                  ],
+                  [
+                    4197,
+                    "fallthrough",
+                    72,
+                    0
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "functions": [
+            4096,
+            4192
+          ],
+          "tables": [
+            [
+              12296,
+              4192,
+              4
+            ]
+          ],
+          "table_relative_fixups": 0,
+          "functions_in_writer_order": [
+            4192,
+            4096
+          ],
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "linked_bytes": 104,
+          "linked_sha256": "c774cc008fd2612a0ce3cdc114d88d5946d8d1f1020c19ed1ef7bfc596c39a69",
+          "layout_fixups": 7,
+          "source_fixups": 2,
+          "source_function_visits": {
+            "driver": 0,
+            "first": 88,
+            "second": 0
+          },
+          "case_visits": null,
+          "calls": 176,
+          "paths_sha256": "84f7c5fc635321e77b1d093cea671e498307689bebe72ae11d923214095831b1",
+          "returns_sha256": "f8e03fee6c2043e65ab76934fc6a47ce3cd284f6260d90fd6fa8c8e3e0631067"
+        },
+        {
+          "base": 41943040,
+          "learned": "both",
+          "current": "first_only",
+          "cold_image_matched": false,
+          "profile_changes": [
+            [
+              4096,
+              [
+                4096,
+                144,
+                [
+                  [
+                    4120,
+                    "taken",
+                    0,
+                    0
+                  ],
+                  [
+                    4113,
+                    "fallthrough",
+                    144,
+                    18446744073709551615
+                  ]
+                ]
+              ],
+              [
+                4096,
+                144,
+                [
+                  [
+                    4120,
+                    "taken",
+                    0,
+                    0
+                  ],
+                  [
+                    4113,
+                    "fallthrough",
+                    144,
+                    0
+                  ]
+                ]
+              ]
+            ],
+            [
+              4144,
+              [
+                4144,
+                144,
+                [
+                  [
+                    4177,
+                    "taken",
+                    0,
+                    0
+                  ],
+                  [
+                    4149,
+                    "fallthrough",
+                    144,
+                    18446744073709551615
+                  ]
+                ]
+              ],
+              null
+            ],
+            [
+              4149,
+              [
+                4144,
+                144,
+                [
+                  [
+                    4169,
+                    "indirect",
+                    72,
+                    0
+                  ],
+                  [
+                    4173,
+                    "indirect",
+                    72,
+                    0
+                  ]
+                ]
+              ],
+              null
+            ],
+            [
+              4169,
+              [
+                4144,
+                72,
+                []
+              ],
+              null
+            ],
+            [
+              4173,
+              [
+                4144,
+                72,
+                []
+              ],
+              null
+            ],
+            [
+              4177,
+              [
+                4144,
+                0,
+                []
+              ],
+              null
+            ],
+            [
+              4192,
+              null,
+              [
+                4192,
+                0,
+                [
+                  [
+                    4228,
+                    "taken",
+                    0,
+                    0
+                  ],
+                  [
+                    4197,
+                    "fallthrough",
+                    0,
+                    0
+                  ]
+                ]
+              ]
+            ],
+            [
+              4197,
+              null,
+              [
+                4192,
+                0,
+                [
+                  [
+                    4220,
+                    "indirect",
+                    0,
+                    0
+                  ],
+                  [
+                    4224,
+                    "indirect",
+                    0,
+                    0
+                  ]
+                ]
+              ]
+            ],
+            [
+              4220,
+              null,
+              [
+                4192,
+                0,
+                []
+              ]
+            ],
+            [
+              4224,
+              null,
+              [
+                4192,
+                0,
+                []
+              ]
+            ],
+            [
+              4228,
+              null,
+              [
+                4192,
+                0,
+                []
+              ]
+            ]
+          ],
+          "functions": [
+            4096,
+            4192
+          ],
+          "tables": [
+            [
+              12296,
+              4192,
+              4
+            ]
+          ],
+          "table_relative_fixups": 0,
+          "functions_in_writer_order": [
+            4096,
+            4192
+          ],
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "linked_bytes": 96,
+          "linked_sha256": "766e2fc28441e932e9c271d53248346c70cd5a58cd0e1ef68336c576a8fec604",
+          "layout_fixups": 7,
+          "source_fixups": 2,
+          "source_function_visits": {
+            "driver": 0,
+            "first": 88,
+            "second": 0
+          },
+          "case_visits": null,
+          "calls": 176,
+          "paths_sha256": "e26866b53fefae544723b504a9c599d8844157265feb0abb9c525ff58afd5975",
+          "returns_sha256": "f8e03fee6c2043e65ab76934fc6a47ce3cd284f6260d90fd6fa8c8e3e0631067"
+        },
+        {
+          "base": 41943040,
+          "learned": "first_only",
+          "current": "both",
+          "cold_image_matched": false,
+          "profile_changes": [
+            [
+              4096,
+              [
+                4096,
+                72,
+                [
+                  [
+                    4120,
+                    "taken",
+                    72,
+                    0
+                  ],
+                  [
+                    4113,
+                    "fallthrough",
+                    72,
+                    18446744073709551615
+                  ]
+                ]
+              ],
+              [
+                4096,
+                72,
+                [
+                  [
+                    4120,
+                    "taken",
+                    72,
+                    0
+                  ],
+                  [
+                    4113,
+                    "fallthrough",
+                    72,
+                    0
+                  ]
+                ]
+              ]
+            ],
+            [
+              4144,
+              null,
+              [
+                4144,
+                72,
+                [
+                  [
+                    4177,
+                    "taken",
+                    0,
+                    0
+                  ],
+                  [
+                    4149,
+                    "fallthrough",
+                    72,
+                    0
+                  ]
+                ]
+              ]
+            ],
+            [
+              4149,
+              null,
+              [
+                4144,
+                72,
+                [
+                  [
+                    4169,
+                    "indirect",
+                    36,
+                    0
+                  ],
+                  [
+                    4173,
+                    "indirect",
+                    36,
+                    0
+                  ]
+                ]
+              ]
+            ],
+            [
+              4169,
+              null,
+              [
+                4144,
+                36,
+                []
+              ]
+            ],
+            [
+              4173,
+              null,
+              [
+                4144,
+                36,
+                []
+              ]
+            ],
+            [
+              4177,
+              null,
+              [
+                4144,
+                0,
+                []
+              ]
+            ],
+            [
+              4192,
+              [
+                4192,
+                72,
+                [
+                  [
+                    4228,
+                    "taken",
+                    0,
+                    0
+                  ],
+                  [
+                    4197,
+                    "fallthrough",
+                    72,
+                    18446744073709551615
+                  ]
+                ]
+              ],
+              null
+            ],
+            [
+              4197,
+              [
+                4192,
+                72,
+                [
+                  [
+                    4220,
+                    "indirect",
+                    36,
+                    0
+                  ],
+                  [
+                    4224,
+                    "indirect",
+                    36,
+                    0
+                  ]
+                ]
+              ],
+              null
+            ],
+            [
+              4220,
+              [
+                4192,
+                36,
+                []
+              ],
+              null
+            ],
+            [
+              4224,
+              [
+                4192,
+                36,
+                []
+              ],
+              null
+            ],
+            [
+              4228,
+              [
+                4192,
+                0,
+                []
+              ],
+              null
+            ]
+          ],
+          "functions": [
+            4096,
+            4144
+          ],
+          "tables": [
+            [
+              12288,
+              4144,
+              4
+            ]
+          ],
+          "table_relative_fixups": 0,
+          "functions_in_writer_order": [
+            4144,
+            4096
+          ],
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "linked_bytes": 104,
+          "linked_sha256": "9b396793dd159c119312d234e0775fb3024019588c59e56c205bce38b50d0bd1",
+          "layout_fixups": 7,
+          "source_fixups": 2,
+          "source_function_visits": {
+            "driver": 0,
+            "first": 0,
+            "second": 88
+          },
+          "case_visits": null,
+          "calls": 176,
+          "paths_sha256": "b55d3ce22853fb75918f3f2404f0f40f38b702ceebf54e2db25289c4d789d7c2",
+          "returns_sha256": "f8e03fee6c2043e65ab76934fc6a47ce3cd284f6260d90fd6fa8c8e3e0631067"
+        },
+        {
+          "base": 41943040,
+          "learned": "first_only",
+          "current": "first_only",
+          "cold_image_matched": true,
+          "profile_changes": [
+            [
+              4096,
+              [
+                4096,
+                144,
+                [
+                  [
+                    4120,
+                    "taken",
+                    0,
+                    0
+                  ],
+                  [
+                    4113,
+                    "fallthrough",
+                    144,
+                    18446744073709551615
+                  ]
+                ]
+              ],
+              [
+                4096,
+                144,
+                [
+                  [
+                    4120,
+                    "taken",
+                    0,
+                    0
+                  ],
+                  [
+                    4113,
+                    "fallthrough",
+                    144,
+                    0
+                  ]
+                ]
+              ]
+            ],
+            [
+              4144,
+              [
+                4144,
+                144,
+                [
+                  [
+                    4177,
+                    "taken",
+                    0,
+                    0
+                  ],
+                  [
+                    4149,
+                    "fallthrough",
+                    144,
+                    18446744073709551615
+                  ]
+                ]
+              ],
+              [
+                4144,
+                144,
+                [
+                  [
+                    4177,
+                    "taken",
+                    0,
+                    0
+                  ],
+                  [
+                    4149,
+                    "fallthrough",
+                    144,
+                    0
+                  ]
+                ]
+              ]
+            ]
+          ],
+          "functions": [
+            4096,
+            4144
+          ],
+          "tables": [
+            [
+              12288,
+              4144,
+              4
+            ]
+          ],
+          "table_relative_fixups": 0,
+          "functions_in_writer_order": [
+            4144,
+            4096
+          ],
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "linked_bytes": 104,
+          "linked_sha256": "b8c5336b84bdc334a079faccfeed1664bc5220e4c7faa56737595a668206791b",
+          "layout_fixups": 9,
+          "source_fixups": 2,
+          "source_function_visits": {
+            "driver": 0,
+            "first": 0,
+            "second": 88
+          },
+          "case_visits": null,
+          "calls": 176,
+          "paths_sha256": "0231c2e19b82f64f219e64c9ab1e08cd4d6f652c87bbbb179604ec7756b06310",
+          "returns_sha256": "f8e03fee6c2043e65ab76934fc6a47ce3cd284f6260d90fd6fa8c8e3e0631067"
+        }
+      ]
+    }
+  },
+  "scope": "Stock compiler, cache payload and rebased auxiliary pairs. Hardware and emulation execute the linked PE routines. Windows services and the module registry are modeled. Both arms use EnableBTExceptionHandling=0, EnableAllPersistentStorage=0 and EnableFDPersistentStorage=1. Warm intake starts after decompression."
+}
