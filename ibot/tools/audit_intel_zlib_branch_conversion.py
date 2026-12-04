@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter
+from collections.abc import Callable
 from dataclasses import asdict
 import gc
 import json
@@ -9,6 +10,7 @@ from pathlib import Path
 import struct
 import subprocess
 from tempfile import TemporaryDirectory
+from typing import NamedTuple
 import zlib
 
 import capstone
@@ -27,10 +29,26 @@ from .llvm19_mc import build_encoder, register_aliases
 from .zlib_workload import ZlibMachine, workload_inputs
 
 
-HEAD = 0x12190
+class CompressionBranch(NamedTuple):
+    head: int
+    prefix_start: int
+    branch: int
+    result_registers: tuple[int, ...]
+    expected_at_join: Callable
 
 
-def observe_pass(machine, image, owner, tool, expect_conversion):
+def add_and_move_state(vm):
+    rax, edx, r11, sp, flags = (vm.reg_read(r) for r in
+        (x.UC_X86_REG_RAX, x.UC_X86_REG_EDX, x.UC_X86_REG_R11, x.UC_X86_REG_RSP, x.UC_X86_REG_EFLAGS))
+    skip = bool(flags & 0x80) == bool(flags & 0x800)  # Signed JGE.
+    return skip, (rax if skip else edx, r11 if skip else (r11 + 1) & 0xffffffff, sp)
+
+
+ADD_AND_MOVE = CompressionBranch(0x12190, 0x12190, PROFILE_BRANCH,
+                                 (x.UC_X86_REG_RAX, x.UC_X86_REG_R11, x.UC_X86_REG_RSP), add_and_move_state)
+
+
+def observe_pass(machine, image, owner, head_rva, tool, expect_conversion):
     sites = json.loads((z.EVIDENCE / 'pass-sequence.json').read_bytes())['pass_sites']
     (entry, end), = ((int(k), v['return_rva']) for k, v in sites.items() if v['name'] == 'IBTMispredictOpt')
     workers = {row[2]: name for row, name in zip(METHODS, mp.CONVERSION_STAGES, strict=True)}
@@ -50,7 +68,7 @@ def observe_pass(machine, image, owner, tool, expect_conversion):
             after = decoded(capture.snapshot(), capture.preserve_nops)
             assert before.keys() == after.keys()
             fn, _, metadata = before[owner]
-            head, = (b for b in fn.blocks if owner + metadata[b.label][2] == HEAD)
+            head, = (b for b in fn.blocks if owner + metadata[b.label][2] == head_rva)
             taken, fall = head.successors
             report.update(head_count=head.count, taken_samples=taken.samples, taken_misses=taken.misses,
                           fallthrough_samples=fall.samples, blocks_before=len(fn.blocks),
@@ -79,14 +97,14 @@ def observe_pass(machine, image, owner, tool, expect_conversion):
     return report
 
 
-def run_compression(raw, module, loaded, owner, target, *, body=b'', output_rva=0, hot=None):
+def run_compression(raw, module, loaded, owner, target, control, *, body=b'', output_rva=0, hot=None):
     guest = ZlibMachine(raw, loaded, linked=body, output_rva=output_rva)
-    condition_pc, join_pc = loaded + PROFILE_BRANCH, loaded + target
+    condition_pc, join_pc = loaded + control.branch, loaded + target
     snippet = None
     if body:
         # This unmodified sequence ends with the source CMP. Locate it inside the
         # reconstructed function, then locate the first write shared by both arms.
-        prefix = module.get_data(HEAD, PROFILE_BRANCH - HEAD)
+        prefix = module.get_data(control.prefix_start, control.branch - control.prefix_start)
         join_prefix = module.get_data(target, 7)
         start, finish = hot
         assert body.count(prefix, start, finish) == 1
@@ -116,15 +134,11 @@ def run_compression(raw, module, loaded, owner, target, *, body=b'', output_rva=
         nonlocal at_join
         if pc == condition_pc:
             assert at_join is None
-            rax, edx, r11, sp, flags = (vm.reg_read(r) for r in
-                (x.UC_X86_REG_RAX, x.UC_X86_REG_EDX, x.UC_X86_REG_R11, x.UC_X86_REG_RSP, x.UC_X86_REG_EFLAGS))
-            skip = bool(flags & 0x80) == bool(flags & 0x800)  # The source uses signed JGE.
+            skip, at_join = control.expected_at_join(vm)
             outcomes['skip' if skip else 'execute'] += 1
             sequence.append(skip)
-            at_join = (rax if skip else edx, r11 if skip else (r11 + 1) & 0xffffffff, sp)
         else:
-            assert pc == join_pc and at_join == tuple(vm.reg_read(r) for r in
-                (x.UC_X86_REG_RAX, x.UC_X86_REG_R11, x.UC_X86_REG_RSP))
+            assert pc == join_pc and at_join == tuple(vm.reg_read(r) for r in control.result_registers)
             at_join = None
 
     guest.vm.hook_add(UC_HOOK_CODE, entry, begin=loaded + owner, end=loaded + owner)
@@ -145,10 +159,10 @@ def run_compression(raw, module, loaded, owner, target, *, body=b'', output_rva=
     return dict(calls=entered, outcomes=dict(outcomes), outcome_sequence_sha256=z.sha(sequence), streams=streams), snippet
 
 
-def audit(dll, library):
+def compare_controls(dll, library, control, miss_counts):
     inputs = z.program_inputs(dll, library)
     image, module, raw = inputs[:3]
-    profile, wires = controlled_profiles(module, raw, (9_999, 10_000))
+    profile, wires = controlled_profiles(module, raw, miss_counts, branch=control.branch)
     owner, _ = profile['scaled_function']
     target = profile['target_rva']
     low, high = wires.values()
@@ -159,15 +173,15 @@ def audit(dll, library):
         version = subprocess.check_output([tool, '--version'], text=True).strip()
         assert version == '19.1.7'
         for loaded in z.BASES:
-            source_execution, _ = run_compression(raw, module, loaded, owner, target)
+            source_execution, _ = run_compression(raw, module, loaded, owner, target, control)
             for misses, wire in wires.items():
-                eligible = misses == mp.DEFAULT_OPTIONS.min_mispredict_count
+                eligible = misses == max(miss_counts)
                 def inspect(machine, built, ranges):
-                    executed, snippet = run_compression(raw, module, loaded, owner, target, body=built[-1],
+                    executed, snippet = run_compression(raw, module, loaded, owner, target, control, body=built[-1],
                                                         output_rva=machine.output - loaded, hot=ranges[owner][0])
                     assert executed == source_execution
                     return dict(compression=executed, linked_region=snippet,
-                                native_pass=observe_pass(machine, image, owner, tool, eligible))
+                                native_pass=observe_pass(machine, image, owner, control.head, tool, eligible))
 
                 current = compare_run(*inputs, wire, loaded, tool, inspect=inspect)
                 assert current['decisions']['misprediction_regions'] == current['native_pass']['rewrites'] == int(eligible)
@@ -177,11 +191,16 @@ def audit(dll, library):
                 else:
                     assert current == result[misses]
                 gc.collect()
-    prior = json.loads((z.EVIDENCE / 'zlib-alignment-retention.json').read_bytes())
-    assert prior['profile_sha256'] == z.sha(low)
-    assert all(json.loads(json.dumps(result[9_999][k])) == v for k, v in prior['result'].items())
     return dict(dll_sha256=z.REFERENCE_SHA256, module_sha256=z.MODULE_SHA256, llvm_version=version, profile=profile,
                 load_addresses=z.BASES, profile_sha256={k: z.sha(w) for k, w in wires.items()}, results=result)
+
+
+def audit(dll, library):
+    result = compare_controls(dll, library, ADD_AND_MOVE, (9_999, 10_000))
+    prior = json.loads((z.EVIDENCE / 'zlib-alignment-retention.json').read_bytes())
+    assert prior['profile_sha256'] == result['profile_sha256'][9_999]
+    assert all(json.loads(json.dumps(result['results'][9_999][k])) == v for k, v in prior['result'].items())
+    return result
 
 
 def main():

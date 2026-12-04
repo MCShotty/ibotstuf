@@ -18,20 +18,20 @@ PROFILE_BRANCH = 0x121ad
 REPETITIONS = 128
 
 
-def controlled_profiles(module, raw, miss_counts):
+def controlled_profiles(module, raw, miss_counts, *, branch=PROFILE_BRANCH):
     _, branches, intervals = z.measure_workload(raw, z.PROFILE_BASES[0])
     digest = hashlib.sha512(raw).digest()
     baseline = write_file_hash_profile(z.MODULE, digest, branches, intervals)
     receipt = json.loads((z.EVIDENCE / 'zlib-compilation.json').read_bytes())
     assert z.sha(baseline) == receipt['profile_sha256']
     first, last = next((e.struct.BeginAddress, e.struct.EndAddress) for e in module.DIRECTORY_ENTRY_EXCEPTION
-                       if e.struct.BeginAddress <= PROFILE_BRANCH < e.struct.EndAddress)
+                       if e.struct.BeginAddress <= branch < e.struct.EndAddress)
 
     def scale(origin, count):
         return count * REPETITIONS if first <= origin < last else count
 
     ranges = [(a, b, scale(a, n)) for a, b, n in intervals]
-    (pc, target, taken, _), = (row for row in branches if row[0] == PROFILE_BRANCH)
+    (pc, target, taken, _), = (row for row in branches if row[0] == branch)
     controls = {}
     for misses in miss_counts:
         assert 0 <= misses <= scale(pc, taken)

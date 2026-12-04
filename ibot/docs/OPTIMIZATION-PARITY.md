@@ -17130,6 +17130,40 @@ rewrite still need end-to-end comparison.
 
 [Register-arm conversion](../reference/decoded_mispredict.py) · [Compression and compiler comparison](../tools/audit_intel_zlib_branch_conversion.py) · [Both profiles and load addresses](../evidence/intel-1.0.10072.1125/zlib-branch-conversion.json)
 
+## Reconstruction 729 · The five-percent threshold on an unsigned branch
+
+Intel applies a second admission test after the minimum miss count.
+On the unsigned branch at `0x2a0d`, Intel records a block count of
+216,832. Its rate calculation adds the two edge counts, 216,832 and
+21,376. Five percent of that total is 11,910.4 misses. Using the
+block count as the denominator would predict a conversion for both
+inputs. Intel keeps the branch on the first and converts it when one
+byte in the profile adds a single miss. Both inputs clear the separate
+minimum of 10,000 misses.
+
+| Compared at each of two load addresses | 11,910 misses | 11,911 misses |
+| --- | ---: | ---: |
+| Conversion stages executed | 0 | 9 |
+| Blocks in the linked program | 1,731 | 1,730 |
+| Linked bytes, all matching Intel | 43,804 | 43,820 |
+
+The fallthrough arm shifts R8D right by two bits. With the higher
+miss count Intel runs the shift unconditionally, then conditionally
+restores all 64 bits of R8 when the source would have skipped it.
+The reconstruction from the PE and profile produces the same nine
+instructions, including the 16-byte temporary frame, and the same
+complete linked image. The selected entry, physical registers and
+unsigned condition differ from checkpoint 728. Both cases use the
+same reconstruction code.
+
+The source and both linked layouts each execute this site 1,861 times
+during 12 compression runs. They agree on all 1,694 skips, 167 shifts,
+the live R8 and RSP values at each join, and every compressed byte
+stream. The frequency and miss counters supplied to the compiler
+are controlled inputs. The execution checks use the original workload.
+
+[Rate comparison and shift semantics](../tools/audit_intel_zlib_branch_rate.py) · [Verified decisions and outputs](../evidence/intel-1.0.10072.1125/zlib-branch-rate.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
