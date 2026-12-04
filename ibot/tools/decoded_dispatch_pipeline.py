@@ -4,6 +4,7 @@ from dataclasses import replace
 from itertools import chain
 
 from ibot.reference.decoded_block_layout import decoded_block_alignments, place_profiled_blocks
+from ibot.reference.decoded_cmpxchg import apply_direct_retry_loops
 from ibot.reference.decoded_dependency_loops import decoded_dependency_loops
 from ibot.reference.decoded_function_order import order_decoded_functions
 from ibot.reference.decoded_liveness import decoded_live_registers, primary_register_summaries
@@ -232,7 +233,7 @@ def apply_dependency_loops(functions, describe, direct, tool, *, jump_table_tag=
 
 
 def predict_through_inlining(functions, headers, symbols, tags, profile_entries, tool, *, promote=None,
-                            remove_prefetch=None, optimize_ntstores=None, vectorize_reads=None,
+                            remove_prefetch=None, optimize_ntstores=None, vectorize_reads=None, peek_cmpxchg=None,
                             observe=lambda name, functions: None, inline_options: InlineOptions | None = InlineOptions()):
     functions = {r: remove_decoded_nops(f) for r, f in functions.items()}
     observe('RemoveNops', functions)
@@ -247,6 +248,9 @@ def predict_through_inlining(functions, headers, symbols, tags, profile_entries,
         observe('AngelFireVect', functions)
     functions = {r: normalize_decoded_function(f) for r, f in functions.items()}
     observe('NormalizeCFG', functions)
+    if peek_cmpxchg is not None:
+        functions = peek_cmpxchg(functions)
+        observe('IBTPeekCmpxchg', functions)
     if promote is None:
         promotion = checked_promotion_sites(functions)
     else:
@@ -267,13 +271,14 @@ def predict_decoded(functions, headers, opcodes, ranks, symbols, tags, profile_e
                     promote=None, observe_conversion_input=None, observe_inline_order=None, ntstore=False,
                     ntstore_threshold=NTSTORE_COUNT_THRESHOLD, ntstore_predecessor_order=None,
                     vector_target=None, observe_vectorization=None, prefetch: PrefetchPolicy | None = None,
-                    inline_options: InlineOptions | None = InlineOptions(), static_bt=False):
+                    inline_options: InlineOptions | None = InlineOptions(), static_bt=False, cmpxchg_threshold=None):
     fragments = {r: {label: headers[label].fragment for label in fn.layout} for r, fn in functions.items()}
     alignment = {label: (h.alignment, h.budget) for label, h in headers.items()}
     stages = []
     prefetch_decisions = None
     ntstore_decisions = None
     vector_decisions = None
+    cmpxchg_rewrites = ()
 
     def record(name, graph=None):
         graph = functions if graph is None else graph
@@ -316,12 +321,22 @@ def predict_decoded(functions, headers, opcodes, ranks, symbols, tags, profile_e
             observe_vectorization(result, headers)
         return result
 
+    def rewrite_cmpxchg(graph):
+        nonlocal cmpxchg_rewrites
+        graph, cmpxchg_rewrites = apply_direct_retry_loops(graph, symbols, fragments, cmpxchg_threshold)
+        for rva, _, peek, retry, _ in cmpxchg_rewrites:
+            for label in (peek, retry):
+                headers[label] = SourceBlock(fragment=fragments[rva][label])
+                alignment[label] = (1, 0)
+        return graph
+
     record('input')
     inlining, describe, promotion = predict_through_inlining(
         functions, headers, symbols, tags, profile_entries, tool, promote=promote, observe=record,
         remove_prefetch=remove_prefetch if prefetch is not None else None,
         optimize_ntstores=optimize_ntstores if ntstore else None,
-        vectorize_reads=vectorize_reads if vector_target is not None else None, inline_options=inline_options)
+        vectorize_reads=vectorize_reads if vector_target is not None else None, inline_options=inline_options,
+        peek_cmpxchg=rewrite_cmpxchg if cmpxchg_threshold is not None else None)
     if observe_inline_order is not None:
         observe_inline_order(inlining.order)
     functions = inlining.functions
@@ -380,6 +395,8 @@ def predict_decoded(functions, headers, opcodes, ranks, symbols, tags, profile_e
         decisions['vectorization'] = vector_decisions
     if static_bt:
         decisions['serialized_fences'] = serialized
+    if cmpxchg_threshold is not None:
+        decisions['cmpxchg_rewrites'] = cmpxchg_rewrites
     return blocks, forms, ordering.emission.emitted, stages, decisions
 
 

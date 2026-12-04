@@ -1,0 +1,3223 @@
+{
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "load_addresses": [
+    25165824,
+    41943040
+  ],
+  "results": [
+    {
+      "width": 32,
+      "locked": true,
+      "exit_first": false,
+      "pe_sha256": "9bfb4e887ca4b98f931aea5bf042e0fbf4de0f169aaf4e4894fddddcd8094320",
+      "profile": "busy",
+      "profile_sha256": "bfb8f777f9c5093b161b1844738d4b9e9cd490fd63f98455c5c3823b223d3871",
+      "scheduled_retries": 144,
+      "threshold": null,
+      "backedges_at_gate": [],
+      "transformed": false,
+      "pass_names": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "worker_rva": 4144,
+      "functions": [
+        4096,
+        4144
+      ],
+      "linked_sha256": "c3fe952fb8e5fe83f03a91ebcc09155413695a449997e9b2314b5078e8a3eeec",
+      "writer": {
+        "functions": 2,
+        "blocks": 7,
+        "instructions": 20,
+        "llvm_forms_with_width_alternatives": 14,
+        "branches": 2,
+        "branch_targets": {
+          "block": 2
+        },
+        "widths": [
+          [
+            "JCC_1",
+            "JCC_1",
+            2
+          ]
+        ],
+        "changed_widths": 0,
+        "symbolic_instruction_fields": 2,
+        "llvm_fixup_kinds": [
+          [
+            6,
+            2
+          ]
+        ],
+        "table_slots_with_relocations": 0,
+        "handler_jumps": 0,
+        "block_positions_sha256": "b9a81ae76d79eb9b5b3bbd2d40de4fa2947891ad33462e0b9966b4be13bc1f29",
+        "image_bytes": 104,
+        "unlinked_sha256": "e63210d34f1882ed2fb920599bb95fc19bb92683bc138875cd6fc1188d304768",
+        "initial_descriptors_sha256": "8e8ce3dc43501e350046ecd8cd97ce48fd5f3c79527419e09b11482d77d553f0",
+        "initial_aligned_blocks": 2,
+        "layout_relocations": 2,
+        "source_relocations": 0,
+        "layout_relocations_sha256": "47a77af45983825b19f7977b2df44f41f9e26847729f931374fe0467382075f3",
+        "source_relocations_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unwind_alignment_padding": 2
+      },
+      "execution": {
+        "hardware_pairs": 48,
+        "hardware_accesses": {
+          "source": {
+            "locked": 48
+          },
+          "translated": {
+            "locked": 48
+          }
+        },
+        "scheduled_accesses": {
+          "source": [
+            [
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ]
+          ],
+          "translated": [
+            [
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ]
+          ]
+        },
+        "contention": {
+          "threads_per_round": 4,
+          "rounds_per_image": 8,
+          "source_and_translated_handoffs": 64
+        }
+      }
+    },
+    {
+      "width": 32,
+      "locked": true,
+      "exit_first": false,
+      "pe_sha256": "9bfb4e887ca4b98f931aea5bf042e0fbf4de0f169aaf4e4894fddddcd8094320",
+      "profile": "quiet",
+      "profile_sha256": "2f53ac7c00cf8219afc2422dc55309cd4988318d9cffaaed998b6df9988aa5f5",
+      "scheduled_retries": 0,
+      "threshold": 0,
+      "backedges_at_gate": [
+        0
+      ],
+      "transformed": true,
+      "pass_names": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IBTPeekCmpxchg",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "worker_rva": 4144,
+      "functions": [
+        4096,
+        4144
+      ],
+      "linked_sha256": "8429643ecf4609e65c043a0d77cc7108afee90e64f3693db75bbf83947cd60af",
+      "writer": {
+        "functions": 2,
+        "blocks": 11,
+        "instructions": 35,
+        "llvm_forms_with_width_alternatives": 17,
+        "branches": 9,
+        "branch_targets": {
+          "block": 9
+        },
+        "widths": [
+          [
+            "JCC_1",
+            "JCC_1",
+            6
+          ],
+          [
+            "JMP_1",
+            "JMP_1",
+            3
+          ]
+        ],
+        "changed_widths": 0,
+        "symbolic_instruction_fields": 9,
+        "llvm_fixup_kinds": [
+          [
+            6,
+            9
+          ]
+        ],
+        "table_slots_with_relocations": 0,
+        "handler_jumps": 0,
+        "block_positions_sha256": "2c3fc458451e0bdcd4c3e19a4c3df4450ed6215842f804a460100abfe934f9d1",
+        "image_bytes": 156,
+        "unlinked_sha256": "dc55c703dfa9f87d7f2fbde0913dc3e96a5e94de208c7b5a41cf8e7593686306",
+        "initial_descriptors_sha256": "89ec69887f4edf7b4a49bfba2922bbcc99c1468c6b3ddb5c9f64c731753f91e8",
+        "initial_aligned_blocks": 3,
+        "layout_relocations": 9,
+        "source_relocations": 0,
+        "layout_relocations_sha256": "048dc34785790c45f6603df089628a318000c85c0493cd74458bfec179cd6fbb",
+        "source_relocations_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unwind_alignment_padding": 1
+      },
+      "execution": {
+        "hardware_pairs": 48,
+        "hardware_accesses": {
+          "source": {
+            "locked": 48
+          },
+          "translated": {
+            "peek": 48,
+            "locked": 48
+          }
+        },
+        "scheduled_accesses": {
+          "source": [
+            [
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ]
+          ],
+          "translated": [
+            [
+              "peek",
+              "locked"
+            ],
+            [
+              "peek",
+              "peek",
+              "locked"
+            ],
+            [
+              "peek",
+              "peek",
+              "peek",
+              "peek",
+              "peek",
+              "peek",
+              "peek",
+              "peek",
+              "locked"
+            ],
+            [
+              "peek",
+              "locked",
+              "peek",
+              "peek",
+              "locked"
+            ]
+          ]
+        },
+        "contention": {
+          "threads_per_round": 4,
+          "rounds_per_image": 8,
+          "source_and_translated_handoffs": 64
+        }
+      }
+    },
+    {
+      "width": 32,
+      "locked": true,
+      "exit_first": false,
+      "pe_sha256": "9bfb4e887ca4b98f931aea5bf042e0fbf4de0f169aaf4e4894fddddcd8094320",
+      "profile": "quiet",
+      "profile_sha256": "2f53ac7c00cf8219afc2422dc55309cd4988318d9cffaaed998b6df9988aa5f5",
+      "scheduled_retries": 0,
+      "threshold": 1,
+      "backedges_at_gate": [
+        0
+      ],
+      "transformed": false,
+      "pass_names": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IBTPeekCmpxchg",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "worker_rva": 4144,
+      "functions": [
+        4096,
+        4144
+      ],
+      "linked_sha256": "c3fe952fb8e5fe83f03a91ebcc09155413695a449997e9b2314b5078e8a3eeec",
+      "writer": {
+        "functions": 2,
+        "blocks": 7,
+        "instructions": 20,
+        "llvm_forms_with_width_alternatives": 14,
+        "branches": 2,
+        "branch_targets": {
+          "block": 2
+        },
+        "widths": [
+          [
+            "JCC_1",
+            "JCC_1",
+            2
+          ]
+        ],
+        "changed_widths": 0,
+        "symbolic_instruction_fields": 2,
+        "llvm_fixup_kinds": [
+          [
+            6,
+            2
+          ]
+        ],
+        "table_slots_with_relocations": 0,
+        "handler_jumps": 0,
+        "block_positions_sha256": "b9a81ae76d79eb9b5b3bbd2d40de4fa2947891ad33462e0b9966b4be13bc1f29",
+        "image_bytes": 104,
+        "unlinked_sha256": "e63210d34f1882ed2fb920599bb95fc19bb92683bc138875cd6fc1188d304768",
+        "initial_descriptors_sha256": "8e8ce3dc43501e350046ecd8cd97ce48fd5f3c79527419e09b11482d77d553f0",
+        "initial_aligned_blocks": 2,
+        "layout_relocations": 2,
+        "source_relocations": 0,
+        "layout_relocations_sha256": "47a77af45983825b19f7977b2df44f41f9e26847729f931374fe0467382075f3",
+        "source_relocations_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unwind_alignment_padding": 2
+      },
+      "execution": {
+        "hardware_pairs": 48,
+        "hardware_accesses": {
+          "source": {
+            "locked": 48
+          },
+          "translated": {
+            "locked": 48
+          }
+        },
+        "scheduled_accesses": {
+          "source": [
+            [
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ]
+          ],
+          "translated": [
+            [
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ]
+          ]
+        },
+        "contention": {
+          "threads_per_round": 4,
+          "rounds_per_image": 8,
+          "source_and_translated_handoffs": 64
+        }
+      }
+    },
+    {
+      "width": 32,
+      "locked": true,
+      "exit_first": false,
+      "pe_sha256": "9bfb4e887ca4b98f931aea5bf042e0fbf4de0f169aaf4e4894fddddcd8094320",
+      "profile": "busy",
+      "profile_sha256": "bfb8f777f9c5093b161b1844738d4b9e9cd490fd63f98455c5c3823b223d3871",
+      "scheduled_retries": 144,
+      "threshold": 144,
+      "backedges_at_gate": [
+        144
+      ],
+      "transformed": true,
+      "pass_names": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IBTPeekCmpxchg",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "worker_rva": 4144,
+      "functions": [
+        4096,
+        4144
+      ],
+      "linked_sha256": "8429643ecf4609e65c043a0d77cc7108afee90e64f3693db75bbf83947cd60af",
+      "writer": {
+        "functions": 2,
+        "blocks": 11,
+        "instructions": 35,
+        "llvm_forms_with_width_alternatives": 17,
+        "branches": 9,
+        "branch_targets": {
+          "block": 9
+        },
+        "widths": [
+          [
+            "JCC_1",
+            "JCC_1",
+            6
+          ],
+          [
+            "JMP_1",
+            "JMP_1",
+            3
+          ]
+        ],
+        "changed_widths": 0,
+        "symbolic_instruction_fields": 9,
+        "llvm_fixup_kinds": [
+          [
+            6,
+            9
+          ]
+        ],
+        "table_slots_with_relocations": 0,
+        "handler_jumps": 0,
+        "block_positions_sha256": "2c3fc458451e0bdcd4c3e19a4c3df4450ed6215842f804a460100abfe934f9d1",
+        "image_bytes": 156,
+        "unlinked_sha256": "dc55c703dfa9f87d7f2fbde0913dc3e96a5e94de208c7b5a41cf8e7593686306",
+        "initial_descriptors_sha256": "89ec69887f4edf7b4a49bfba2922bbcc99c1468c6b3ddb5c9f64c731753f91e8",
+        "initial_aligned_blocks": 3,
+        "layout_relocations": 9,
+        "source_relocations": 0,
+        "layout_relocations_sha256": "048dc34785790c45f6603df089628a318000c85c0493cd74458bfec179cd6fbb",
+        "source_relocations_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unwind_alignment_padding": 1
+      },
+      "execution": {
+        "hardware_pairs": 48,
+        "hardware_accesses": {
+          "source": {
+            "locked": 48
+          },
+          "translated": {
+            "peek": 48,
+            "locked": 48
+          }
+        },
+        "scheduled_accesses": {
+          "source": [
+            [
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ]
+          ],
+          "translated": [
+            [
+              "peek",
+              "locked"
+            ],
+            [
+              "peek",
+              "peek",
+              "locked"
+            ],
+            [
+              "peek",
+              "peek",
+              "peek",
+              "peek",
+              "peek",
+              "peek",
+              "peek",
+              "peek",
+              "locked"
+            ],
+            [
+              "peek",
+              "locked",
+              "peek",
+              "peek",
+              "locked"
+            ]
+          ]
+        },
+        "contention": {
+          "threads_per_round": 4,
+          "rounds_per_image": 8,
+          "source_and_translated_handoffs": 64
+        }
+      }
+    },
+    {
+      "width": 32,
+      "locked": true,
+      "exit_first": false,
+      "pe_sha256": "9bfb4e887ca4b98f931aea5bf042e0fbf4de0f169aaf4e4894fddddcd8094320",
+      "profile": "busy",
+      "profile_sha256": "bfb8f777f9c5093b161b1844738d4b9e9cd490fd63f98455c5c3823b223d3871",
+      "scheduled_retries": 144,
+      "threshold": 145,
+      "backedges_at_gate": [
+        144
+      ],
+      "transformed": false,
+      "pass_names": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IBTPeekCmpxchg",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "worker_rva": 4144,
+      "functions": [
+        4096,
+        4144
+      ],
+      "linked_sha256": "c3fe952fb8e5fe83f03a91ebcc09155413695a449997e9b2314b5078e8a3eeec",
+      "writer": {
+        "functions": 2,
+        "blocks": 7,
+        "instructions": 20,
+        "llvm_forms_with_width_alternatives": 14,
+        "branches": 2,
+        "branch_targets": {
+          "block": 2
+        },
+        "widths": [
+          [
+            "JCC_1",
+            "JCC_1",
+            2
+          ]
+        ],
+        "changed_widths": 0,
+        "symbolic_instruction_fields": 2,
+        "llvm_fixup_kinds": [
+          [
+            6,
+            2
+          ]
+        ],
+        "table_slots_with_relocations": 0,
+        "handler_jumps": 0,
+        "block_positions_sha256": "b9a81ae76d79eb9b5b3bbd2d40de4fa2947891ad33462e0b9966b4be13bc1f29",
+        "image_bytes": 104,
+        "unlinked_sha256": "e63210d34f1882ed2fb920599bb95fc19bb92683bc138875cd6fc1188d304768",
+        "initial_descriptors_sha256": "8e8ce3dc43501e350046ecd8cd97ce48fd5f3c79527419e09b11482d77d553f0",
+        "initial_aligned_blocks": 2,
+        "layout_relocations": 2,
+        "source_relocations": 0,
+        "layout_relocations_sha256": "47a77af45983825b19f7977b2df44f41f9e26847729f931374fe0467382075f3",
+        "source_relocations_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unwind_alignment_padding": 2
+      },
+      "execution": {
+        "hardware_pairs": 48,
+        "hardware_accesses": {
+          "source": {
+            "locked": 48
+          },
+          "translated": {
+            "locked": 48
+          }
+        },
+        "scheduled_accesses": {
+          "source": [
+            [
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ]
+          ],
+          "translated": [
+            [
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ]
+          ]
+        },
+        "contention": {
+          "threads_per_round": 4,
+          "rounds_per_image": 8,
+          "source_and_translated_handoffs": 64
+        }
+      }
+    },
+    {
+      "width": 64,
+      "locked": true,
+      "exit_first": false,
+      "pe_sha256": "95bbc50ab13de89b3cb596053383d34d23bd19fdcb5ca009df33aa5557e8f23b",
+      "profile": "busy",
+      "profile_sha256": "6773efcbf747ff74f04927a4a52163e39bc9ce0ded176b0321859f4ee6800c54",
+      "scheduled_retries": 144,
+      "threshold": null,
+      "backedges_at_gate": [],
+      "transformed": false,
+      "pass_names": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "worker_rva": 4144,
+      "functions": [
+        4096,
+        4144
+      ],
+      "linked_sha256": "d218182f7c306b255a2450872e9e271b33f0b685d48d460e1996fc46b1e40cee",
+      "writer": {
+        "functions": 2,
+        "blocks": 7,
+        "instructions": 20,
+        "llvm_forms_with_width_alternatives": 14,
+        "branches": 2,
+        "branch_targets": {
+          "block": 2
+        },
+        "widths": [
+          [
+            "JCC_1",
+            "JCC_1",
+            2
+          ]
+        ],
+        "changed_widths": 0,
+        "symbolic_instruction_fields": 2,
+        "llvm_fixup_kinds": [
+          [
+            6,
+            2
+          ]
+        ],
+        "table_slots_with_relocations": 0,
+        "handler_jumps": 0,
+        "block_positions_sha256": "b9a81ae76d79eb9b5b3bbd2d40de4fa2947891ad33462e0b9966b4be13bc1f29",
+        "image_bytes": 104,
+        "unlinked_sha256": "18b50eb94d791c10d397540c8d67302db90a87a7fc46c7310e528c1b6a6fc0ba",
+        "initial_descriptors_sha256": "8e8ce3dc43501e350046ecd8cd97ce48fd5f3c79527419e09b11482d77d553f0",
+        "initial_aligned_blocks": 2,
+        "layout_relocations": 2,
+        "source_relocations": 0,
+        "layout_relocations_sha256": "47a77af45983825b19f7977b2df44f41f9e26847729f931374fe0467382075f3",
+        "source_relocations_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unwind_alignment_padding": 2
+      },
+      "execution": {
+        "hardware_pairs": 48,
+        "hardware_accesses": {
+          "source": {
+            "locked": 48
+          },
+          "translated": {
+            "locked": 48
+          }
+        },
+        "scheduled_accesses": {
+          "source": [
+            [
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ]
+          ],
+          "translated": [
+            [
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ]
+          ]
+        },
+        "contention": {
+          "threads_per_round": 4,
+          "rounds_per_image": 8,
+          "source_and_translated_handoffs": 64
+        }
+      }
+    },
+    {
+      "width": 64,
+      "locked": true,
+      "exit_first": false,
+      "pe_sha256": "95bbc50ab13de89b3cb596053383d34d23bd19fdcb5ca009df33aa5557e8f23b",
+      "profile": "quiet",
+      "profile_sha256": "d749710cf848adf554e1b2d2f8f6c397614ac0198285c5f1b95fb9ae3e370fff",
+      "scheduled_retries": 0,
+      "threshold": 0,
+      "backedges_at_gate": [
+        0
+      ],
+      "transformed": true,
+      "pass_names": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IBTPeekCmpxchg",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "worker_rva": 4144,
+      "functions": [
+        4096,
+        4144
+      ],
+      "linked_sha256": "f09b8dda1889bf456bd5517e4dc2bf18df7cafe56b6c0122260327093014872b",
+      "writer": {
+        "functions": 2,
+        "blocks": 11,
+        "instructions": 35,
+        "llvm_forms_with_width_alternatives": 17,
+        "branches": 9,
+        "branch_targets": {
+          "block": 9
+        },
+        "widths": [
+          [
+            "JCC_1",
+            "JCC_1",
+            6
+          ],
+          [
+            "JMP_1",
+            "JMP_1",
+            3
+          ]
+        ],
+        "changed_widths": 0,
+        "symbolic_instruction_fields": 9,
+        "llvm_fixup_kinds": [
+          [
+            6,
+            9
+          ]
+        ],
+        "table_slots_with_relocations": 0,
+        "handler_jumps": 0,
+        "block_positions_sha256": "f47116f06a00e331a868ad6abbc014ebea5901b26a45d7ce465ec380a28c61b0",
+        "image_bytes": 156,
+        "unlinked_sha256": "f286c69e41c686e8a5ce610289cffb4b8c73459aea1b43cea21352e5697c7b74",
+        "initial_descriptors_sha256": "8990c57b0d1e6ac6a9d89e29ad1ccdb6c23293939a31600defae3cc50a255e92",
+        "initial_aligned_blocks": 3,
+        "layout_relocations": 9,
+        "source_relocations": 0,
+        "layout_relocations_sha256": "5af11b59e0e0e692a812a2ac480253b8f7ff2bbeb501bad2ed9a23168d2f8268",
+        "source_relocations_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "execution": {
+        "hardware_pairs": 48,
+        "hardware_accesses": {
+          "source": {
+            "locked": 48
+          },
+          "translated": {
+            "peek": 48,
+            "locked": 48
+          }
+        },
+        "scheduled_accesses": {
+          "source": [
+            [
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ]
+          ],
+          "translated": [
+            [
+              "peek",
+              "locked"
+            ],
+            [
+              "peek",
+              "peek",
+              "locked"
+            ],
+            [
+              "peek",
+              "peek",
+              "peek",
+              "peek",
+              "peek",
+              "peek",
+              "peek",
+              "peek",
+              "locked"
+            ],
+            [
+              "peek",
+              "locked",
+              "peek",
+              "peek",
+              "locked"
+            ]
+          ]
+        },
+        "contention": {
+          "threads_per_round": 4,
+          "rounds_per_image": 8,
+          "source_and_translated_handoffs": 64
+        }
+      }
+    },
+    {
+      "width": 64,
+      "locked": true,
+      "exit_first": false,
+      "pe_sha256": "95bbc50ab13de89b3cb596053383d34d23bd19fdcb5ca009df33aa5557e8f23b",
+      "profile": "quiet",
+      "profile_sha256": "d749710cf848adf554e1b2d2f8f6c397614ac0198285c5f1b95fb9ae3e370fff",
+      "scheduled_retries": 0,
+      "threshold": 1,
+      "backedges_at_gate": [
+        0
+      ],
+      "transformed": false,
+      "pass_names": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IBTPeekCmpxchg",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "worker_rva": 4144,
+      "functions": [
+        4096,
+        4144
+      ],
+      "linked_sha256": "d218182f7c306b255a2450872e9e271b33f0b685d48d460e1996fc46b1e40cee",
+      "writer": {
+        "functions": 2,
+        "blocks": 7,
+        "instructions": 20,
+        "llvm_forms_with_width_alternatives": 14,
+        "branches": 2,
+        "branch_targets": {
+          "block": 2
+        },
+        "widths": [
+          [
+            "JCC_1",
+            "JCC_1",
+            2
+          ]
+        ],
+        "changed_widths": 0,
+        "symbolic_instruction_fields": 2,
+        "llvm_fixup_kinds": [
+          [
+            6,
+            2
+          ]
+        ],
+        "table_slots_with_relocations": 0,
+        "handler_jumps": 0,
+        "block_positions_sha256": "b9a81ae76d79eb9b5b3bbd2d40de4fa2947891ad33462e0b9966b4be13bc1f29",
+        "image_bytes": 104,
+        "unlinked_sha256": "18b50eb94d791c10d397540c8d67302db90a87a7fc46c7310e528c1b6a6fc0ba",
+        "initial_descriptors_sha256": "8e8ce3dc43501e350046ecd8cd97ce48fd5f3c79527419e09b11482d77d553f0",
+        "initial_aligned_blocks": 2,
+        "layout_relocations": 2,
+        "source_relocations": 0,
+        "layout_relocations_sha256": "47a77af45983825b19f7977b2df44f41f9e26847729f931374fe0467382075f3",
+        "source_relocations_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unwind_alignment_padding": 2
+      },
+      "execution": {
+        "hardware_pairs": 48,
+        "hardware_accesses": {
+          "source": {
+            "locked": 48
+          },
+          "translated": {
+            "locked": 48
+          }
+        },
+        "scheduled_accesses": {
+          "source": [
+            [
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ]
+          ],
+          "translated": [
+            [
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ]
+          ]
+        },
+        "contention": {
+          "threads_per_round": 4,
+          "rounds_per_image": 8,
+          "source_and_translated_handoffs": 64
+        }
+      }
+    },
+    {
+      "width": 64,
+      "locked": true,
+      "exit_first": false,
+      "pe_sha256": "95bbc50ab13de89b3cb596053383d34d23bd19fdcb5ca009df33aa5557e8f23b",
+      "profile": "busy",
+      "profile_sha256": "6773efcbf747ff74f04927a4a52163e39bc9ce0ded176b0321859f4ee6800c54",
+      "scheduled_retries": 144,
+      "threshold": 144,
+      "backedges_at_gate": [
+        144
+      ],
+      "transformed": true,
+      "pass_names": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IBTPeekCmpxchg",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "worker_rva": 4144,
+      "functions": [
+        4096,
+        4144
+      ],
+      "linked_sha256": "f09b8dda1889bf456bd5517e4dc2bf18df7cafe56b6c0122260327093014872b",
+      "writer": {
+        "functions": 2,
+        "blocks": 11,
+        "instructions": 35,
+        "llvm_forms_with_width_alternatives": 17,
+        "branches": 9,
+        "branch_targets": {
+          "block": 9
+        },
+        "widths": [
+          [
+            "JCC_1",
+            "JCC_1",
+            6
+          ],
+          [
+            "JMP_1",
+            "JMP_1",
+            3
+          ]
+        ],
+        "changed_widths": 0,
+        "symbolic_instruction_fields": 9,
+        "llvm_fixup_kinds": [
+          [
+            6,
+            9
+          ]
+        ],
+        "table_slots_with_relocations": 0,
+        "handler_jumps": 0,
+        "block_positions_sha256": "f47116f06a00e331a868ad6abbc014ebea5901b26a45d7ce465ec380a28c61b0",
+        "image_bytes": 156,
+        "unlinked_sha256": "f286c69e41c686e8a5ce610289cffb4b8c73459aea1b43cea21352e5697c7b74",
+        "initial_descriptors_sha256": "8990c57b0d1e6ac6a9d89e29ad1ccdb6c23293939a31600defae3cc50a255e92",
+        "initial_aligned_blocks": 3,
+        "layout_relocations": 9,
+        "source_relocations": 0,
+        "layout_relocations_sha256": "5af11b59e0e0e692a812a2ac480253b8f7ff2bbeb501bad2ed9a23168d2f8268",
+        "source_relocations_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "execution": {
+        "hardware_pairs": 48,
+        "hardware_accesses": {
+          "source": {
+            "locked": 48
+          },
+          "translated": {
+            "peek": 48,
+            "locked": 48
+          }
+        },
+        "scheduled_accesses": {
+          "source": [
+            [
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ]
+          ],
+          "translated": [
+            [
+              "peek",
+              "locked"
+            ],
+            [
+              "peek",
+              "peek",
+              "locked"
+            ],
+            [
+              "peek",
+              "peek",
+              "peek",
+              "peek",
+              "peek",
+              "peek",
+              "peek",
+              "peek",
+              "locked"
+            ],
+            [
+              "peek",
+              "locked",
+              "peek",
+              "peek",
+              "locked"
+            ]
+          ]
+        },
+        "contention": {
+          "threads_per_round": 4,
+          "rounds_per_image": 8,
+          "source_and_translated_handoffs": 64
+        }
+      }
+    },
+    {
+      "width": 64,
+      "locked": true,
+      "exit_first": false,
+      "pe_sha256": "95bbc50ab13de89b3cb596053383d34d23bd19fdcb5ca009df33aa5557e8f23b",
+      "profile": "busy",
+      "profile_sha256": "6773efcbf747ff74f04927a4a52163e39bc9ce0ded176b0321859f4ee6800c54",
+      "scheduled_retries": 144,
+      "threshold": 145,
+      "backedges_at_gate": [
+        144
+      ],
+      "transformed": false,
+      "pass_names": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IBTPeekCmpxchg",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "worker_rva": 4144,
+      "functions": [
+        4096,
+        4144
+      ],
+      "linked_sha256": "d218182f7c306b255a2450872e9e271b33f0b685d48d460e1996fc46b1e40cee",
+      "writer": {
+        "functions": 2,
+        "blocks": 7,
+        "instructions": 20,
+        "llvm_forms_with_width_alternatives": 14,
+        "branches": 2,
+        "branch_targets": {
+          "block": 2
+        },
+        "widths": [
+          [
+            "JCC_1",
+            "JCC_1",
+            2
+          ]
+        ],
+        "changed_widths": 0,
+        "symbolic_instruction_fields": 2,
+        "llvm_fixup_kinds": [
+          [
+            6,
+            2
+          ]
+        ],
+        "table_slots_with_relocations": 0,
+        "handler_jumps": 0,
+        "block_positions_sha256": "b9a81ae76d79eb9b5b3bbd2d40de4fa2947891ad33462e0b9966b4be13bc1f29",
+        "image_bytes": 104,
+        "unlinked_sha256": "18b50eb94d791c10d397540c8d67302db90a87a7fc46c7310e528c1b6a6fc0ba",
+        "initial_descriptors_sha256": "8e8ce3dc43501e350046ecd8cd97ce48fd5f3c79527419e09b11482d77d553f0",
+        "initial_aligned_blocks": 2,
+        "layout_relocations": 2,
+        "source_relocations": 0,
+        "layout_relocations_sha256": "47a77af45983825b19f7977b2df44f41f9e26847729f931374fe0467382075f3",
+        "source_relocations_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unwind_alignment_padding": 2
+      },
+      "execution": {
+        "hardware_pairs": 48,
+        "hardware_accesses": {
+          "source": {
+            "locked": 48
+          },
+          "translated": {
+            "locked": 48
+          }
+        },
+        "scheduled_accesses": {
+          "source": [
+            [
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ]
+          ],
+          "translated": [
+            [
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ]
+          ]
+        },
+        "contention": {
+          "threads_per_round": 4,
+          "rounds_per_image": 8,
+          "source_and_translated_handoffs": 64
+        }
+      }
+    },
+    {
+      "width": 32,
+      "locked": true,
+      "exit_first": true,
+      "pe_sha256": "f69e267f75a9571bbd3f179258566f9d3733f98b51659cd0f0103440e63c7ef0",
+      "profile": "busy",
+      "profile_sha256": "8be70eb7a7028a65541bf2e380d2031add5044a685c23e354ee69e4c4be89c5a",
+      "scheduled_retries": 144,
+      "threshold": null,
+      "backedges_at_gate": [],
+      "transformed": false,
+      "pass_names": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "worker_rva": 4144,
+      "functions": [
+        4096,
+        4144
+      ],
+      "linked_sha256": "c3fe952fb8e5fe83f03a91ebcc09155413695a449997e9b2314b5078e8a3eeec",
+      "writer": {
+        "functions": 2,
+        "blocks": 7,
+        "instructions": 20,
+        "llvm_forms_with_width_alternatives": 14,
+        "branches": 2,
+        "branch_targets": {
+          "block": 2
+        },
+        "widths": [
+          [
+            "JCC_1",
+            "JCC_1",
+            2
+          ]
+        ],
+        "changed_widths": 0,
+        "symbolic_instruction_fields": 2,
+        "llvm_fixup_kinds": [
+          [
+            6,
+            2
+          ]
+        ],
+        "table_slots_with_relocations": 0,
+        "handler_jumps": 0,
+        "block_positions_sha256": "b9a81ae76d79eb9b5b3bbd2d40de4fa2947891ad33462e0b9966b4be13bc1f29",
+        "image_bytes": 104,
+        "unlinked_sha256": "e63210d34f1882ed2fb920599bb95fc19bb92683bc138875cd6fc1188d304768",
+        "initial_descriptors_sha256": "8e8ce3dc43501e350046ecd8cd97ce48fd5f3c79527419e09b11482d77d553f0",
+        "initial_aligned_blocks": 2,
+        "layout_relocations": 2,
+        "source_relocations": 0,
+        "layout_relocations_sha256": "47a77af45983825b19f7977b2df44f41f9e26847729f931374fe0467382075f3",
+        "source_relocations_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unwind_alignment_padding": 2
+      },
+      "execution": {
+        "hardware_pairs": 48,
+        "hardware_accesses": {
+          "source": {
+            "locked": 48
+          },
+          "translated": {
+            "locked": 48
+          }
+        },
+        "scheduled_accesses": {
+          "source": [
+            [
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ]
+          ],
+          "translated": [
+            [
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ]
+          ]
+        },
+        "contention": {
+          "threads_per_round": 4,
+          "rounds_per_image": 8,
+          "source_and_translated_handoffs": 64
+        }
+      }
+    },
+    {
+      "width": 32,
+      "locked": true,
+      "exit_first": true,
+      "pe_sha256": "f69e267f75a9571bbd3f179258566f9d3733f98b51659cd0f0103440e63c7ef0",
+      "profile": "quiet",
+      "profile_sha256": "7515ec3dda118a1e209f5a7cb279b9cc4c0f03d4fe396a43daace3db45f25d71",
+      "scheduled_retries": 0,
+      "threshold": 0,
+      "backedges_at_gate": [
+        0
+      ],
+      "transformed": true,
+      "pass_names": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IBTPeekCmpxchg",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "worker_rva": 4144,
+      "functions": [
+        4096,
+        4144
+      ],
+      "linked_sha256": "17e3e69f9245558b5c0a94505b8802b946dd005177a87c2193f576a986443ae8",
+      "writer": {
+        "functions": 2,
+        "blocks": 11,
+        "instructions": 35,
+        "llvm_forms_with_width_alternatives": 19,
+        "branches": 9,
+        "branch_targets": {
+          "block": 9
+        },
+        "widths": [
+          [
+            "JCC_1",
+            "JCC_1",
+            6
+          ],
+          [
+            "JMP_1",
+            "JMP_1",
+            3
+          ]
+        ],
+        "changed_widths": 0,
+        "symbolic_instruction_fields": 9,
+        "llvm_fixup_kinds": [
+          [
+            6,
+            9
+          ]
+        ],
+        "table_slots_with_relocations": 0,
+        "handler_jumps": 0,
+        "block_positions_sha256": "2c3fc458451e0bdcd4c3e19a4c3df4450ed6215842f804a460100abfe934f9d1",
+        "image_bytes": 156,
+        "unlinked_sha256": "124292fde2d427e6515e0fe87dadd55a06aa2d8aeb6a04ece230e519b142ae76",
+        "initial_descriptors_sha256": "89ec69887f4edf7b4a49bfba2922bbcc99c1468c6b3ddb5c9f64c731753f91e8",
+        "initial_aligned_blocks": 3,
+        "layout_relocations": 9,
+        "source_relocations": 0,
+        "layout_relocations_sha256": "07e13d9277255ed9b2e6fab8a6da27a6f01b832ffe1e245b5871da2af798abfb",
+        "source_relocations_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unwind_alignment_padding": 1
+      },
+      "execution": {
+        "hardware_pairs": 48,
+        "hardware_accesses": {
+          "source": {
+            "locked": 48
+          },
+          "translated": {
+            "peek": 48,
+            "locked": 48
+          }
+        },
+        "scheduled_accesses": {
+          "source": [
+            [
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ]
+          ],
+          "translated": [
+            [
+              "peek",
+              "locked"
+            ],
+            [
+              "peek",
+              "peek",
+              "locked"
+            ],
+            [
+              "peek",
+              "peek",
+              "peek",
+              "peek",
+              "peek",
+              "peek",
+              "peek",
+              "peek",
+              "locked"
+            ],
+            [
+              "peek",
+              "locked",
+              "peek",
+              "peek",
+              "locked"
+            ]
+          ]
+        },
+        "contention": {
+          "threads_per_round": 4,
+          "rounds_per_image": 8,
+          "source_and_translated_handoffs": 64
+        }
+      }
+    },
+    {
+      "width": 32,
+      "locked": true,
+      "exit_first": true,
+      "pe_sha256": "f69e267f75a9571bbd3f179258566f9d3733f98b51659cd0f0103440e63c7ef0",
+      "profile": "quiet",
+      "profile_sha256": "7515ec3dda118a1e209f5a7cb279b9cc4c0f03d4fe396a43daace3db45f25d71",
+      "scheduled_retries": 0,
+      "threshold": 1,
+      "backedges_at_gate": [
+        0
+      ],
+      "transformed": false,
+      "pass_names": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IBTPeekCmpxchg",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "worker_rva": 4144,
+      "functions": [
+        4096,
+        4144
+      ],
+      "linked_sha256": "c3fe952fb8e5fe83f03a91ebcc09155413695a449997e9b2314b5078e8a3eeec",
+      "writer": {
+        "functions": 2,
+        "blocks": 7,
+        "instructions": 20,
+        "llvm_forms_with_width_alternatives": 14,
+        "branches": 2,
+        "branch_targets": {
+          "block": 2
+        },
+        "widths": [
+          [
+            "JCC_1",
+            "JCC_1",
+            2
+          ]
+        ],
+        "changed_widths": 0,
+        "symbolic_instruction_fields": 2,
+        "llvm_fixup_kinds": [
+          [
+            6,
+            2
+          ]
+        ],
+        "table_slots_with_relocations": 0,
+        "handler_jumps": 0,
+        "block_positions_sha256": "b9a81ae76d79eb9b5b3bbd2d40de4fa2947891ad33462e0b9966b4be13bc1f29",
+        "image_bytes": 104,
+        "unlinked_sha256": "e63210d34f1882ed2fb920599bb95fc19bb92683bc138875cd6fc1188d304768",
+        "initial_descriptors_sha256": "8e8ce3dc43501e350046ecd8cd97ce48fd5f3c79527419e09b11482d77d553f0",
+        "initial_aligned_blocks": 2,
+        "layout_relocations": 2,
+        "source_relocations": 0,
+        "layout_relocations_sha256": "47a77af45983825b19f7977b2df44f41f9e26847729f931374fe0467382075f3",
+        "source_relocations_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unwind_alignment_padding": 2
+      },
+      "execution": {
+        "hardware_pairs": 48,
+        "hardware_accesses": {
+          "source": {
+            "locked": 48
+          },
+          "translated": {
+            "locked": 48
+          }
+        },
+        "scheduled_accesses": {
+          "source": [
+            [
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ]
+          ],
+          "translated": [
+            [
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ]
+          ]
+        },
+        "contention": {
+          "threads_per_round": 4,
+          "rounds_per_image": 8,
+          "source_and_translated_handoffs": 64
+        }
+      }
+    },
+    {
+      "width": 32,
+      "locked": true,
+      "exit_first": true,
+      "pe_sha256": "f69e267f75a9571bbd3f179258566f9d3733f98b51659cd0f0103440e63c7ef0",
+      "profile": "busy",
+      "profile_sha256": "8be70eb7a7028a65541bf2e380d2031add5044a685c23e354ee69e4c4be89c5a",
+      "scheduled_retries": 144,
+      "threshold": 144,
+      "backedges_at_gate": [
+        144
+      ],
+      "transformed": true,
+      "pass_names": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IBTPeekCmpxchg",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "worker_rva": 4144,
+      "functions": [
+        4096,
+        4144
+      ],
+      "linked_sha256": "17e3e69f9245558b5c0a94505b8802b946dd005177a87c2193f576a986443ae8",
+      "writer": {
+        "functions": 2,
+        "blocks": 11,
+        "instructions": 35,
+        "llvm_forms_with_width_alternatives": 19,
+        "branches": 9,
+        "branch_targets": {
+          "block": 9
+        },
+        "widths": [
+          [
+            "JCC_1",
+            "JCC_1",
+            6
+          ],
+          [
+            "JMP_1",
+            "JMP_1",
+            3
+          ]
+        ],
+        "changed_widths": 0,
+        "symbolic_instruction_fields": 9,
+        "llvm_fixup_kinds": [
+          [
+            6,
+            9
+          ]
+        ],
+        "table_slots_with_relocations": 0,
+        "handler_jumps": 0,
+        "block_positions_sha256": "2c3fc458451e0bdcd4c3e19a4c3df4450ed6215842f804a460100abfe934f9d1",
+        "image_bytes": 156,
+        "unlinked_sha256": "124292fde2d427e6515e0fe87dadd55a06aa2d8aeb6a04ece230e519b142ae76",
+        "initial_descriptors_sha256": "89ec69887f4edf7b4a49bfba2922bbcc99c1468c6b3ddb5c9f64c731753f91e8",
+        "initial_aligned_blocks": 3,
+        "layout_relocations": 9,
+        "source_relocations": 0,
+        "layout_relocations_sha256": "07e13d9277255ed9b2e6fab8a6da27a6f01b832ffe1e245b5871da2af798abfb",
+        "source_relocations_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unwind_alignment_padding": 1
+      },
+      "execution": {
+        "hardware_pairs": 48,
+        "hardware_accesses": {
+          "source": {
+            "locked": 48
+          },
+          "translated": {
+            "peek": 48,
+            "locked": 48
+          }
+        },
+        "scheduled_accesses": {
+          "source": [
+            [
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ]
+          ],
+          "translated": [
+            [
+              "peek",
+              "locked"
+            ],
+            [
+              "peek",
+              "peek",
+              "locked"
+            ],
+            [
+              "peek",
+              "peek",
+              "peek",
+              "peek",
+              "peek",
+              "peek",
+              "peek",
+              "peek",
+              "locked"
+            ],
+            [
+              "peek",
+              "locked",
+              "peek",
+              "peek",
+              "locked"
+            ]
+          ]
+        },
+        "contention": {
+          "threads_per_round": 4,
+          "rounds_per_image": 8,
+          "source_and_translated_handoffs": 64
+        }
+      }
+    },
+    {
+      "width": 32,
+      "locked": true,
+      "exit_first": true,
+      "pe_sha256": "f69e267f75a9571bbd3f179258566f9d3733f98b51659cd0f0103440e63c7ef0",
+      "profile": "busy",
+      "profile_sha256": "8be70eb7a7028a65541bf2e380d2031add5044a685c23e354ee69e4c4be89c5a",
+      "scheduled_retries": 144,
+      "threshold": 145,
+      "backedges_at_gate": [
+        144
+      ],
+      "transformed": false,
+      "pass_names": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IBTPeekCmpxchg",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "worker_rva": 4144,
+      "functions": [
+        4096,
+        4144
+      ],
+      "linked_sha256": "c3fe952fb8e5fe83f03a91ebcc09155413695a449997e9b2314b5078e8a3eeec",
+      "writer": {
+        "functions": 2,
+        "blocks": 7,
+        "instructions": 20,
+        "llvm_forms_with_width_alternatives": 14,
+        "branches": 2,
+        "branch_targets": {
+          "block": 2
+        },
+        "widths": [
+          [
+            "JCC_1",
+            "JCC_1",
+            2
+          ]
+        ],
+        "changed_widths": 0,
+        "symbolic_instruction_fields": 2,
+        "llvm_fixup_kinds": [
+          [
+            6,
+            2
+          ]
+        ],
+        "table_slots_with_relocations": 0,
+        "handler_jumps": 0,
+        "block_positions_sha256": "b9a81ae76d79eb9b5b3bbd2d40de4fa2947891ad33462e0b9966b4be13bc1f29",
+        "image_bytes": 104,
+        "unlinked_sha256": "e63210d34f1882ed2fb920599bb95fc19bb92683bc138875cd6fc1188d304768",
+        "initial_descriptors_sha256": "8e8ce3dc43501e350046ecd8cd97ce48fd5f3c79527419e09b11482d77d553f0",
+        "initial_aligned_blocks": 2,
+        "layout_relocations": 2,
+        "source_relocations": 0,
+        "layout_relocations_sha256": "47a77af45983825b19f7977b2df44f41f9e26847729f931374fe0467382075f3",
+        "source_relocations_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unwind_alignment_padding": 2
+      },
+      "execution": {
+        "hardware_pairs": 48,
+        "hardware_accesses": {
+          "source": {
+            "locked": 48
+          },
+          "translated": {
+            "locked": 48
+          }
+        },
+        "scheduled_accesses": {
+          "source": [
+            [
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ]
+          ],
+          "translated": [
+            [
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ]
+          ]
+        },
+        "contention": {
+          "threads_per_round": 4,
+          "rounds_per_image": 8,
+          "source_and_translated_handoffs": 64
+        }
+      }
+    },
+    {
+      "width": 64,
+      "locked": true,
+      "exit_first": true,
+      "pe_sha256": "e0ad461a0230458636afbf1be6add40b3d1a1d7c18407087b8926a5c5a7a9e16",
+      "profile": "busy",
+      "profile_sha256": "d90392a94869c54ee94ba4c05df824e16fcafe6abef0fc69807dd841ea12ca2b",
+      "scheduled_retries": 144,
+      "threshold": null,
+      "backedges_at_gate": [],
+      "transformed": false,
+      "pass_names": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "worker_rva": 4144,
+      "functions": [
+        4096,
+        4144
+      ],
+      "linked_sha256": "d218182f7c306b255a2450872e9e271b33f0b685d48d460e1996fc46b1e40cee",
+      "writer": {
+        "functions": 2,
+        "blocks": 7,
+        "instructions": 20,
+        "llvm_forms_with_width_alternatives": 14,
+        "branches": 2,
+        "branch_targets": {
+          "block": 2
+        },
+        "widths": [
+          [
+            "JCC_1",
+            "JCC_1",
+            2
+          ]
+        ],
+        "changed_widths": 0,
+        "symbolic_instruction_fields": 2,
+        "llvm_fixup_kinds": [
+          [
+            6,
+            2
+          ]
+        ],
+        "table_slots_with_relocations": 0,
+        "handler_jumps": 0,
+        "block_positions_sha256": "b9a81ae76d79eb9b5b3bbd2d40de4fa2947891ad33462e0b9966b4be13bc1f29",
+        "image_bytes": 104,
+        "unlinked_sha256": "18b50eb94d791c10d397540c8d67302db90a87a7fc46c7310e528c1b6a6fc0ba",
+        "initial_descriptors_sha256": "8e8ce3dc43501e350046ecd8cd97ce48fd5f3c79527419e09b11482d77d553f0",
+        "initial_aligned_blocks": 2,
+        "layout_relocations": 2,
+        "source_relocations": 0,
+        "layout_relocations_sha256": "47a77af45983825b19f7977b2df44f41f9e26847729f931374fe0467382075f3",
+        "source_relocations_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unwind_alignment_padding": 2
+      },
+      "execution": {
+        "hardware_pairs": 48,
+        "hardware_accesses": {
+          "source": {
+            "locked": 48
+          },
+          "translated": {
+            "locked": 48
+          }
+        },
+        "scheduled_accesses": {
+          "source": [
+            [
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ]
+          ],
+          "translated": [
+            [
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ]
+          ]
+        },
+        "contention": {
+          "threads_per_round": 4,
+          "rounds_per_image": 8,
+          "source_and_translated_handoffs": 64
+        }
+      }
+    },
+    {
+      "width": 64,
+      "locked": true,
+      "exit_first": true,
+      "pe_sha256": "e0ad461a0230458636afbf1be6add40b3d1a1d7c18407087b8926a5c5a7a9e16",
+      "profile": "quiet",
+      "profile_sha256": "7e1204cf379a628071d827dc41d01a9dbd45e114924ab03401b464bd725cf22c",
+      "scheduled_retries": 0,
+      "threshold": 0,
+      "backedges_at_gate": [
+        0
+      ],
+      "transformed": true,
+      "pass_names": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IBTPeekCmpxchg",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "worker_rva": 4144,
+      "functions": [
+        4096,
+        4144
+      ],
+      "linked_sha256": "baa7100c8805fc6331f3545390d5537140de7ff57e9898ff6664cc8f5d2403d8",
+      "writer": {
+        "functions": 2,
+        "blocks": 11,
+        "instructions": 35,
+        "llvm_forms_with_width_alternatives": 19,
+        "branches": 9,
+        "branch_targets": {
+          "block": 9
+        },
+        "widths": [
+          [
+            "JCC_1",
+            "JCC_1",
+            6
+          ],
+          [
+            "JMP_1",
+            "JMP_1",
+            3
+          ]
+        ],
+        "changed_widths": 0,
+        "symbolic_instruction_fields": 9,
+        "llvm_fixup_kinds": [
+          [
+            6,
+            9
+          ]
+        ],
+        "table_slots_with_relocations": 0,
+        "handler_jumps": 0,
+        "block_positions_sha256": "f47116f06a00e331a868ad6abbc014ebea5901b26a45d7ce465ec380a28c61b0",
+        "image_bytes": 156,
+        "unlinked_sha256": "ebe992e322d2914afade0c32bb4ca3454415903e307509fe67d300045c7d89ae",
+        "initial_descriptors_sha256": "8990c57b0d1e6ac6a9d89e29ad1ccdb6c23293939a31600defae3cc50a255e92",
+        "initial_aligned_blocks": 3,
+        "layout_relocations": 9,
+        "source_relocations": 0,
+        "layout_relocations_sha256": "737b2c0649958d7f87e7c596d12812714cfa3370d2f4a94b50986bffd03bb32d",
+        "source_relocations_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "execution": {
+        "hardware_pairs": 48,
+        "hardware_accesses": {
+          "source": {
+            "locked": 48
+          },
+          "translated": {
+            "peek": 48,
+            "locked": 48
+          }
+        },
+        "scheduled_accesses": {
+          "source": [
+            [
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ]
+          ],
+          "translated": [
+            [
+              "peek",
+              "locked"
+            ],
+            [
+              "peek",
+              "peek",
+              "locked"
+            ],
+            [
+              "peek",
+              "peek",
+              "peek",
+              "peek",
+              "peek",
+              "peek",
+              "peek",
+              "peek",
+              "locked"
+            ],
+            [
+              "peek",
+              "locked",
+              "peek",
+              "peek",
+              "locked"
+            ]
+          ]
+        },
+        "contention": {
+          "threads_per_round": 4,
+          "rounds_per_image": 8,
+          "source_and_translated_handoffs": 64
+        }
+      }
+    },
+    {
+      "width": 64,
+      "locked": true,
+      "exit_first": true,
+      "pe_sha256": "e0ad461a0230458636afbf1be6add40b3d1a1d7c18407087b8926a5c5a7a9e16",
+      "profile": "quiet",
+      "profile_sha256": "7e1204cf379a628071d827dc41d01a9dbd45e114924ab03401b464bd725cf22c",
+      "scheduled_retries": 0,
+      "threshold": 1,
+      "backedges_at_gate": [
+        0
+      ],
+      "transformed": false,
+      "pass_names": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IBTPeekCmpxchg",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "worker_rva": 4144,
+      "functions": [
+        4096,
+        4144
+      ],
+      "linked_sha256": "d218182f7c306b255a2450872e9e271b33f0b685d48d460e1996fc46b1e40cee",
+      "writer": {
+        "functions": 2,
+        "blocks": 7,
+        "instructions": 20,
+        "llvm_forms_with_width_alternatives": 14,
+        "branches": 2,
+        "branch_targets": {
+          "block": 2
+        },
+        "widths": [
+          [
+            "JCC_1",
+            "JCC_1",
+            2
+          ]
+        ],
+        "changed_widths": 0,
+        "symbolic_instruction_fields": 2,
+        "llvm_fixup_kinds": [
+          [
+            6,
+            2
+          ]
+        ],
+        "table_slots_with_relocations": 0,
+        "handler_jumps": 0,
+        "block_positions_sha256": "b9a81ae76d79eb9b5b3bbd2d40de4fa2947891ad33462e0b9966b4be13bc1f29",
+        "image_bytes": 104,
+        "unlinked_sha256": "18b50eb94d791c10d397540c8d67302db90a87a7fc46c7310e528c1b6a6fc0ba",
+        "initial_descriptors_sha256": "8e8ce3dc43501e350046ecd8cd97ce48fd5f3c79527419e09b11482d77d553f0",
+        "initial_aligned_blocks": 2,
+        "layout_relocations": 2,
+        "source_relocations": 0,
+        "layout_relocations_sha256": "47a77af45983825b19f7977b2df44f41f9e26847729f931374fe0467382075f3",
+        "source_relocations_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unwind_alignment_padding": 2
+      },
+      "execution": {
+        "hardware_pairs": 48,
+        "hardware_accesses": {
+          "source": {
+            "locked": 48
+          },
+          "translated": {
+            "locked": 48
+          }
+        },
+        "scheduled_accesses": {
+          "source": [
+            [
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ]
+          ],
+          "translated": [
+            [
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ]
+          ]
+        },
+        "contention": {
+          "threads_per_round": 4,
+          "rounds_per_image": 8,
+          "source_and_translated_handoffs": 64
+        }
+      }
+    },
+    {
+      "width": 64,
+      "locked": true,
+      "exit_first": true,
+      "pe_sha256": "e0ad461a0230458636afbf1be6add40b3d1a1d7c18407087b8926a5c5a7a9e16",
+      "profile": "busy",
+      "profile_sha256": "d90392a94869c54ee94ba4c05df824e16fcafe6abef0fc69807dd841ea12ca2b",
+      "scheduled_retries": 144,
+      "threshold": 144,
+      "backedges_at_gate": [
+        144
+      ],
+      "transformed": true,
+      "pass_names": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IBTPeekCmpxchg",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "worker_rva": 4144,
+      "functions": [
+        4096,
+        4144
+      ],
+      "linked_sha256": "baa7100c8805fc6331f3545390d5537140de7ff57e9898ff6664cc8f5d2403d8",
+      "writer": {
+        "functions": 2,
+        "blocks": 11,
+        "instructions": 35,
+        "llvm_forms_with_width_alternatives": 19,
+        "branches": 9,
+        "branch_targets": {
+          "block": 9
+        },
+        "widths": [
+          [
+            "JCC_1",
+            "JCC_1",
+            6
+          ],
+          [
+            "JMP_1",
+            "JMP_1",
+            3
+          ]
+        ],
+        "changed_widths": 0,
+        "symbolic_instruction_fields": 9,
+        "llvm_fixup_kinds": [
+          [
+            6,
+            9
+          ]
+        ],
+        "table_slots_with_relocations": 0,
+        "handler_jumps": 0,
+        "block_positions_sha256": "f47116f06a00e331a868ad6abbc014ebea5901b26a45d7ce465ec380a28c61b0",
+        "image_bytes": 156,
+        "unlinked_sha256": "ebe992e322d2914afade0c32bb4ca3454415903e307509fe67d300045c7d89ae",
+        "initial_descriptors_sha256": "8990c57b0d1e6ac6a9d89e29ad1ccdb6c23293939a31600defae3cc50a255e92",
+        "initial_aligned_blocks": 3,
+        "layout_relocations": 9,
+        "source_relocations": 0,
+        "layout_relocations_sha256": "737b2c0649958d7f87e7c596d12812714cfa3370d2f4a94b50986bffd03bb32d",
+        "source_relocations_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "execution": {
+        "hardware_pairs": 48,
+        "hardware_accesses": {
+          "source": {
+            "locked": 48
+          },
+          "translated": {
+            "peek": 48,
+            "locked": 48
+          }
+        },
+        "scheduled_accesses": {
+          "source": [
+            [
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ]
+          ],
+          "translated": [
+            [
+              "peek",
+              "locked"
+            ],
+            [
+              "peek",
+              "peek",
+              "locked"
+            ],
+            [
+              "peek",
+              "peek",
+              "peek",
+              "peek",
+              "peek",
+              "peek",
+              "peek",
+              "peek",
+              "locked"
+            ],
+            [
+              "peek",
+              "locked",
+              "peek",
+              "peek",
+              "locked"
+            ]
+          ]
+        },
+        "contention": {
+          "threads_per_round": 4,
+          "rounds_per_image": 8,
+          "source_and_translated_handoffs": 64
+        }
+      }
+    },
+    {
+      "width": 64,
+      "locked": true,
+      "exit_first": true,
+      "pe_sha256": "e0ad461a0230458636afbf1be6add40b3d1a1d7c18407087b8926a5c5a7a9e16",
+      "profile": "busy",
+      "profile_sha256": "d90392a94869c54ee94ba4c05df824e16fcafe6abef0fc69807dd841ea12ca2b",
+      "scheduled_retries": 144,
+      "threshold": 145,
+      "backedges_at_gate": [
+        144
+      ],
+      "transformed": false,
+      "pass_names": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IBTPeekCmpxchg",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "worker_rva": 4144,
+      "functions": [
+        4096,
+        4144
+      ],
+      "linked_sha256": "d218182f7c306b255a2450872e9e271b33f0b685d48d460e1996fc46b1e40cee",
+      "writer": {
+        "functions": 2,
+        "blocks": 7,
+        "instructions": 20,
+        "llvm_forms_with_width_alternatives": 14,
+        "branches": 2,
+        "branch_targets": {
+          "block": 2
+        },
+        "widths": [
+          [
+            "JCC_1",
+            "JCC_1",
+            2
+          ]
+        ],
+        "changed_widths": 0,
+        "symbolic_instruction_fields": 2,
+        "llvm_fixup_kinds": [
+          [
+            6,
+            2
+          ]
+        ],
+        "table_slots_with_relocations": 0,
+        "handler_jumps": 0,
+        "block_positions_sha256": "b9a81ae76d79eb9b5b3bbd2d40de4fa2947891ad33462e0b9966b4be13bc1f29",
+        "image_bytes": 104,
+        "unlinked_sha256": "18b50eb94d791c10d397540c8d67302db90a87a7fc46c7310e528c1b6a6fc0ba",
+        "initial_descriptors_sha256": "8e8ce3dc43501e350046ecd8cd97ce48fd5f3c79527419e09b11482d77d553f0",
+        "initial_aligned_blocks": 2,
+        "layout_relocations": 2,
+        "source_relocations": 0,
+        "layout_relocations_sha256": "47a77af45983825b19f7977b2df44f41f9e26847729f931374fe0467382075f3",
+        "source_relocations_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unwind_alignment_padding": 2
+      },
+      "execution": {
+        "hardware_pairs": 48,
+        "hardware_accesses": {
+          "source": {
+            "locked": 48
+          },
+          "translated": {
+            "locked": 48
+          }
+        },
+        "scheduled_accesses": {
+          "source": [
+            [
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ]
+          ],
+          "translated": [
+            [
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ]
+          ]
+        },
+        "contention": {
+          "threads_per_round": 4,
+          "rounds_per_image": 8,
+          "source_and_translated_handoffs": 64
+        }
+      }
+    },
+    {
+      "width": 8,
+      "locked": true,
+      "exit_first": false,
+      "pe_sha256": "2805846ce28d5eca6a00d36241cff609758841e6117b614872c478084e06974a",
+      "profile": "busy",
+      "profile_sha256": "9a7d76b48f43a99904648c4742c0f28cddb71851b3f8c5f171f7984c2e2408eb",
+      "scheduled_retries": 144,
+      "threshold": 0,
+      "backedges_at_gate": [],
+      "transformed": false,
+      "pass_names": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IBTPeekCmpxchg",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "worker_rva": 4144,
+      "functions": [
+        4096,
+        4144
+      ],
+      "linked_sha256": "c8b3206da8629ccba81668368f00a3cf2b16d83f111f09b91dd0a3f9dd3cd85b",
+      "writer": {
+        "functions": 2,
+        "blocks": 7,
+        "instructions": 20,
+        "llvm_forms_with_width_alternatives": 14,
+        "branches": 2,
+        "branch_targets": {
+          "block": 2
+        },
+        "widths": [
+          [
+            "JCC_1",
+            "JCC_1",
+            2
+          ]
+        ],
+        "changed_widths": 0,
+        "symbolic_instruction_fields": 2,
+        "llvm_fixup_kinds": [
+          [
+            6,
+            2
+          ]
+        ],
+        "table_slots_with_relocations": 0,
+        "handler_jumps": 0,
+        "block_positions_sha256": "b9a81ae76d79eb9b5b3bbd2d40de4fa2947891ad33462e0b9966b4be13bc1f29",
+        "image_bytes": 104,
+        "unlinked_sha256": "61a0dae216377a69e12477348f8f25b88d0bdc5f62b9a537fee4b7f0044f0611",
+        "initial_descriptors_sha256": "8e8ce3dc43501e350046ecd8cd97ce48fd5f3c79527419e09b11482d77d553f0",
+        "initial_aligned_blocks": 2,
+        "layout_relocations": 2,
+        "source_relocations": 0,
+        "layout_relocations_sha256": "47a77af45983825b19f7977b2df44f41f9e26847729f931374fe0467382075f3",
+        "source_relocations_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unwind_alignment_padding": 2
+      },
+      "execution": {
+        "hardware_pairs": 48,
+        "hardware_accesses": {
+          "source": {
+            "locked": 48
+          },
+          "translated": {
+            "locked": 48
+          }
+        },
+        "scheduled_accesses": {
+          "source": [
+            [
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ]
+          ],
+          "translated": [
+            [
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ]
+          ]
+        },
+        "contention": null
+      }
+    },
+    {
+      "width": 16,
+      "locked": true,
+      "exit_first": false,
+      "pe_sha256": "e3113489360f0303a39ed46db09982905f59f415be6be3068d3980a46712d1ad",
+      "profile": "busy",
+      "profile_sha256": "218cac071497f662320a76cb0036c3babd7b8fb066849cbc23a7230fce70a56d",
+      "scheduled_retries": 144,
+      "threshold": 0,
+      "backedges_at_gate": [],
+      "transformed": false,
+      "pass_names": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IBTPeekCmpxchg",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "worker_rva": 4144,
+      "functions": [
+        4096,
+        4144
+      ],
+      "linked_sha256": "2529139c1fc020531fcbd5949ed82a0be0d215fcd6547618045f0edcbce9acd6",
+      "writer": {
+        "functions": 2,
+        "blocks": 7,
+        "instructions": 20,
+        "llvm_forms_with_width_alternatives": 14,
+        "branches": 2,
+        "branch_targets": {
+          "block": 2
+        },
+        "widths": [
+          [
+            "JCC_1",
+            "JCC_1",
+            2
+          ]
+        ],
+        "changed_widths": 0,
+        "symbolic_instruction_fields": 2,
+        "llvm_fixup_kinds": [
+          [
+            6,
+            2
+          ]
+        ],
+        "table_slots_with_relocations": 0,
+        "handler_jumps": 0,
+        "block_positions_sha256": "01a4eea9d75105e9a6de1edf350cc3f92ce5c9aabfd357ebc1d8831ab2d62978",
+        "image_bytes": 120,
+        "unlinked_sha256": "128e0edae61c5fdc65a1591f0644ab79413b1ae129985af7d049c76ad9f5cee0",
+        "initial_descriptors_sha256": "c8042e9f8483ce5c03ce402201a7e4d078911d25f94d60d82dcd1f2bf937b0a1",
+        "initial_aligned_blocks": 2,
+        "layout_relocations": 2,
+        "source_relocations": 0,
+        "layout_relocations_sha256": "ca36acf0a513470b8c0dd3746e79528bc2f27c40316aa3e177e569cccd1def22",
+        "source_relocations_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unwind_alignment_padding": 1
+      },
+      "execution": {
+        "hardware_pairs": 48,
+        "hardware_accesses": {
+          "source": {
+            "locked": 48
+          },
+          "translated": {
+            "locked": 48
+          }
+        },
+        "scheduled_accesses": {
+          "source": [
+            [
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ]
+          ],
+          "translated": [
+            [
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked",
+              "locked"
+            ],
+            [
+              "locked",
+              "locked"
+            ]
+          ]
+        },
+        "contention": null
+      }
+    },
+    {
+      "width": 32,
+      "locked": false,
+      "exit_first": false,
+      "pe_sha256": "4e7e50cb915d9367550fcd9cc2dd14d07d8ca5a25f7cc7b874379abd0ce5458d",
+      "profile": "busy",
+      "profile_sha256": "1286df4188375604a02cc5d14ef0f3b36be36ce0ffeeb04be36a1369e6a8a9f6",
+      "scheduled_retries": 144,
+      "threshold": 0,
+      "backedges_at_gate": [],
+      "transformed": false,
+      "pass_names": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IBTPeekCmpxchg",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "worker_rva": 4144,
+      "functions": [
+        4096,
+        4144
+      ],
+      "linked_sha256": "c56734582988ad5689139dc43ae6664eebe6bd565269842981094992ac150436",
+      "writer": {
+        "functions": 2,
+        "blocks": 7,
+        "instructions": 18,
+        "llvm_forms_with_width_alternatives": 13,
+        "branches": 2,
+        "branch_targets": {
+          "block": 2
+        },
+        "widths": [
+          [
+            "JCC_1",
+            "JCC_1",
+            2
+          ]
+        ],
+        "changed_widths": 0,
+        "symbolic_instruction_fields": 2,
+        "llvm_fixup_kinds": [
+          [
+            6,
+            2
+          ]
+        ],
+        "table_slots_with_relocations": 0,
+        "handler_jumps": 0,
+        "block_positions_sha256": "9e833cd345ee0f2c5db7058f9b05ac72b4313f8fe0d2407ee8a4aa7b496387b2",
+        "image_bytes": 104,
+        "unlinked_sha256": "e392857dd3aa319dd12c5b0f06542a47683ccf89b952a7aa020da87710c6ddeb",
+        "initial_descriptors_sha256": "f216244012fbdfa2d48fa801e6f9f24cba863aad99bcfe67ca1e877c2d3ee9b3",
+        "initial_aligned_blocks": 2,
+        "layout_relocations": 2,
+        "source_relocations": 0,
+        "layout_relocations_sha256": "e325ef17013126eb195a22e7e4959e5ef285e7255915824773c9ec6c963bb823",
+        "source_relocations_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "unwind_alignment_padding": 3
+      },
+      "execution": {
+        "hardware_pairs": 48,
+        "hardware_accesses": {
+          "source": {
+            "plain": 48
+          },
+          "translated": {
+            "plain": 48
+          }
+        },
+        "scheduled_accesses": {
+          "source": [
+            [
+              "plain"
+            ],
+            [
+              "plain",
+              "plain"
+            ],
+            [
+              "plain",
+              "plain",
+              "plain",
+              "plain",
+              "plain",
+              "plain",
+              "plain",
+              "plain"
+            ],
+            [
+              "plain",
+              "plain"
+            ]
+          ],
+          "translated": [
+            [
+              "plain"
+            ],
+            [
+              "plain",
+              "plain"
+            ],
+            [
+              "plain",
+              "plain",
+              "plain",
+              "plain",
+              "plain",
+              "plain",
+              "plain",
+              "plain"
+            ],
+            [
+              "plain",
+              "plain"
+            ]
+          ]
+        },
+        "contention": null
+      }
+    }
+  ],
+  "scope": "Direct zero-accumulator retry loops from ordinary PEs. Intel compiles under modeled Windows services. The CPU runs the source and translated entries, including concurrent publishers on one word. The branch profiles and controlled access schedules use emulation."
+}

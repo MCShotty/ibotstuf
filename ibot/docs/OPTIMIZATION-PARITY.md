@@ -6,7 +6,7 @@ and original fingerprints](../evidence/retained-checkpoints.json) identify
 which claims and inputs came from that work. This restart uses a separate
 series of local reconstruction milestones.
 
-[Latest checkpoint · 777 · Which fences Intel replaces after inlining](#reconstruction-777--which-fences-intel-replaces-after-inlining)
+[Latest checkpoint · 778 · When Intel rewrites an atomic retry loop](#reconstruction-778--when-intel-rewrites-an-atomic-retry-loop)
 
 The independent compiler reproduces all 13 default passes and the
 complete linked code on the shipped Mono profile (601 selected functions,
@@ -6597,7 +6597,7 @@ the pass return values and verifies their ordering and cleanup.
 | `0x1764b5` | Non-temporal stores | Off | Loop eligibility, cloning, aligned guard and emitted replacements. [Pass](../evidence/intel-1.0.10072.1125/ntstore.json) · [Loop and emission](../evidence/intel-1.0.10072.1125/ntstore-loop.json) |
 | `0x17659a` | Vectorization | Off | A later loop inherited its sibling's signature and executed eight-wide loads. Byte, integer and float fills in that position skipped every complete group of eight writes. A generated two-return helper passed the native count check with its original virtual counter. A separate caller reached serialization after one helper-counter relink. [Packed loads](../evidence/intel-1.0.10072.1125/host-vectorizer-sibling-selection.json) · [Fills](../evidence/intel-1.0.10072.1125/host-vectorizer-sibling-fills.json) · [Original helper counter](../evidence/intel-1.0.10072.1125/vectorizer-helper-topology.json) · [Serialized caller](../evidence/intel-1.0.10072.1125/vectorizer-default-pipeline.json) |
 | `0x176611` | Early CFG normalization | On | Empty-block forwarding and successor repair before the inliner. [Early CFG](../evidence/intel-1.0.10072.1125/inline-early-cfg.json) |
-| `0x176683` | Compare-exchange peeking | Off | Locked candidate scan, profile and flag gates, worker and encoded paths. [Candidates](../evidence/intel-1.0.10072.1125/peek-cmpxchg-candidates.json) · [Encoding](../evidence/intel-1.0.10072.1125/peek-cmpxchg-encoding.json) |
+| `0x176683` | Compare-exchange peeking | Off | Candidate, profile and flag checks, emitted retry paths and end-to-end execution on a contended word. [Candidates](../evidence/intel-1.0.10072.1125/peek-cmpxchg-candidates.json) · [Encoding](../evidence/intel-1.0.10072.1125/peek-cmpxchg-encoding.json) · [Measured PE and hardware runs](../evidence/intel-1.0.10072.1125/atomic-retry-pe.json) |
 | `0x176868` | Indirect call promotion | On | Profile attachment, guard selection, call and jump-table CFG rewriting and fixups. [Call CFG](../evidence/intel-1.0.10072.1125/icp-call-cfg.json) · [Jump-table CFG](../evidence/intel-1.0.10072.1125/icp-jump-cfg.json) |
 | `0x1768d8` | Inlining | On | Scheduling, live counts, multiblock cloning, cascade and cleanup. [Pass](../evidence/intel-1.0.10072.1125/inline-pass.json) · [Multiblock pass](../evidence/intel-1.0.10072.1125/inline-pass-multiblock.json) |
 | `0x17694a` | Misprediction optimization | On | Region checks through flag, stack and memory staging and CFG replacement. [Integrated worker](../evidence/intel-1.0.10072.1125/mispredict-integrated.json) |
@@ -18888,6 +18888,44 @@ single-threaded arithmetic.
 
 [Independent fence selection](../reference/decoded_serialize.py) · [Profiled compiler and hardware comparison](../tools/audit_intel_static_fences_pe.py) · [Function counts, sort witnesses, relocations and executed paths](../evidence/intel-1.0.10072.1125/static-fences-pe.json)
 
+## Reconstruction 778 · When Intel rewrites an atomic retry loop
+
+Intel's optional `DoPeekCmpxchg` pass rewrote a Windows program that
+publishes a value into an empty slot using `LOCK CMPXCHG`. With the pass
+enabled and its minimum at zero, even a profile with 96 successful calls
+and zero retries qualified. The compiler added an ordinary comparison
+that waits for an empty slot before attempting the locked update. A
+competing writer can claim the slot after the comparison. The locked
+operation then fails and control returns to the comparison.
+
+| Pass setting | Retries in 96 measured calls | Minimum | Intel's decision |
+| --- | ---: | ---: | --- |
+| Default, off | 144 | 0 | Keep original loop |
+| On | 0 | 0 | Rewrite |
+| On | 0 | 1 | Keep original loop |
+| On | 144 | 144 | Rewrite |
+| On | 144 | 145 | Keep original loop |
+
+The independent compiler reproduced both 32- and 64-bit updates with
+either branch layout. The 8-bit, 16-bit and unlocked controls retained
+their original instructions. Every pass boundary, the writer's relocations
+and the linked bytes matched in all 46 compilations at two image bases.
+Sixteen compilations produced the new loop.
+
+With seven scheduled busy observations, the source executed eight locked
+operations. The translated loop executed eight ordinary comparisons and
+one locked operation. The profile and controlled access schedules ran
+in emulation. On x86-64 hardware, 2,208 source/translated call pairs
+returned the expected values. Four concurrent publishers completed
+2,560 checked handoffs across the source and translated code. Each token
+was delivered once, including 64-bit tokens with nonzero high halves.
+
+This comparison covers a single-block retry with the accumulator explicitly
+cleared before each update. Checkpoints 241–248 also trace Intel's candidate
+selection, register analysis and separate accumulator comparison.
+
+[Independent retry-loop rewrite](../reference/decoded_cmpxchg.py) · [Compiler comparison](../tools/audit_intel_atomic_retry_pe.py) · [Concurrent hardware fixture](../tools/fixtures/check_atomic_retry.c) · [Profiles, thresholds, output and executed accesses](../evidence/intel-1.0.10072.1125/atomic-retry-pe.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -18901,6 +18939,8 @@ single-threaded arithmetic.
    used in both orders against the original compiler's saved discovery caches.
    Checkpoint 777 integrates the optional static fence pass through inlining,
    final layout, static exception-word relocation and hardware execution.
+   Checkpoint 778 follows the optional direct compare-exchange retry rewrite
+   through profile selection, linked code and concurrent hardware execution.
    Checkpoint 706 reproduces all default block-alignment choices from the
    profile and independently measured instruction sizes. Checkpoint 707
    reconstructs the complete call graph and function order from the

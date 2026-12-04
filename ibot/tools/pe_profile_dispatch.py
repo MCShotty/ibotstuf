@@ -44,7 +44,7 @@ def bound_promotions(functions, source):
 def predict(source, tool, *, report_cold_sites=False, observe_conversion_input=None, observe_inline_order=None, ntstore=False,
             ntstore_threshold=NTSTORE_COUNT_THRESHOLD, ntstore_predecessor_order=None,
             vector_target=None, observe_vectorization=None, prefetch: PrefetchPolicy | None = None,
-            inline_options: InlineOptions | None = InlineOptions(), static_bt=False):
+            inline_options: InlineOptions | None = InlineOptions(), static_bt=False, cmpxchg_threshold=None):
     """Predict PE dispatch. A prefetch policy enables hint removal. Passing inline_options=None disables inlining."""
     static_bt = bool(static_bt & 0xff)
 
@@ -78,4 +78,4 @@ def predict(source, tool, *, report_cold_sites=False, observe_conversion_input=N
                            observe_inline_order=observe_inline_order, ntstore=ntstore,
                            ntstore_threshold=ntstore_threshold, ntstore_predecessor_order=ntstore_predecessor_order,
                            vector_target=vector_target, observe_vectorization=observe_vectorization, prefetch=prefetch,
-                           inline_options=inline_options, static_bt=static_bt)
+                           inline_options=inline_options, static_bt=static_bt, cmpxchg_threshold=cmpxchg_threshold)
