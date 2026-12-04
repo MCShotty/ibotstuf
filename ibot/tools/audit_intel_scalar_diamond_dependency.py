@@ -66,6 +66,7 @@ def observe_join(machine):
 
 
 def compare_paths(run, driver, keep_calls, last_arm):
+    assert run['compiler']['decisions']['inlined_sites'] == 1
     analysis = run['compiler']['decisions']['false_dependency']
     region, = analysis['admitted_loops']
     assert analysis['natural_loops'] == 2 and (region['rva'], region['blocks'], region['backedges']) == (driver, 4, 10_000)

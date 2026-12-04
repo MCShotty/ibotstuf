@@ -17400,6 +17400,43 @@ The six combinations also produced the same hardware state digest.
 
 [Register analysis across blocks](../reference/decoded_scalar_dependency.py) · [Original join and full compiler comparison](../tools/audit_intel_scalar_diamond_dependency.py) · [Measured profiles, images and CPU results](../evidence/intel-1.0.10072.1125/scalar-diamond-dependency.json)
 
+## Reconstruction 737 · Intel installs a scalar rewrite even when the dependency score stays at four
+
+Intel’s default reduction setting is 15. In the loop that feeds its result
+back through the stack, the original compiler compared the trial score of
+4 with a bound of 340, calculated as `4 × (100 − 15)`. It accepted the
+trial, changed the conversion’s merge register and inserted a lane restore.
+The independently compiled image contains the same two edits. The four
+instructions carrying the value through memory still form a cycle.
+
+Three Windows kernels use a four-byte value at `[rsp+8]`. The caller
+continues to call the separately translated kernel. At 9,999 measured
+backedges Intel skipped the pass in all three kernels. At 10,000 it
+handled them as follows.
+
+| Stack use | Baseline / trial score | Intel’s decision | Linked bytes at 9,999 / 10,000 |
+| --- | --- | --- | --- |
+| Read the original input each iteration | 2 / 0 | Install the rewrite | 116 / 116 |
+| Store the product’s bits as the next integer input | 4 / 4 | Install the rewrite | 116 / 132 |
+| Apply a read-modify-write OR to the same slot | No scoring | Reject at the OR instruction | 116 / 116 |
+
+The reconstruction matched the native stack references, resource order,
+ordered dependency paths, score comparison and final instructions. The first
+kernel’s image changed bytes while keeping its size. The third kernel’s two
+images were identical. All 13 default passes and every linked byte matched
+the original at both load addresses. A separate comparison checked the x86
+address operand index for all 19,817 opcodes in the pinned DLL. Exactly
+10,322 have an explicit five-component address.
+
+Across 4,608 paired hardware calls and 82,944 loop iterations per version,
+both the caller and the kernel returned the expected results under all four
+MXCSR rounding modes. An integer-arithmetic oracle also matched every result
+bit and precision flag. The checks covered all 16 YMM registers, the loop
+counter, the feedback register, the four written stack bytes and the adjacent
+sentinel. Direct calls in both images reached the corresponding kernel entry.
+
+[Stack dependency analysis](../reference/decoded_scalar_dependency.py) · [Intel stack and score comparison](../tools/audit_intel_scalar_stack_dependency.py) · [CPU execution and rounding checks](../tools/scalar_loop_execution.py) · [Measured profiles and complete results](../evidence/intel-1.0.10072.1125/scalar-stack-dependency.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -17467,7 +17504,9 @@ The six combinations also produced the same hardware state digest.
    complete image emission and hardware execution. Checkpoint 736 follows
    a dependency across a four-block loop and verifies the effect of
    exchanging the two paths into a join under identical profile counts.
-   Compare loops that carry dependencies across calls or stack accesses.
+   Checkpoint 737 follows a stack-carried cycle from the measured profile
+   through the exact score gate, linked image and CPU execution. Compare
+   loops whose dependency crosses a call into another function.
    Checkpoints 499–503 cover
    inlined waits, selected alignment and both output routes for an
    acyclic promoted caller. Checkpoints 504–505 trace a surviving

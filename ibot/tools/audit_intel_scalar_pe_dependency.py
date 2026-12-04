@@ -37,10 +37,12 @@ FIXTURE = Path(__file__).with_name('fixtures') / 'scalar_dependency_loop.S'
 NAME = 'scalar-loop.dll'
 
 
-def compile_fixture(directory, cc, double, invariant, *, last_arm=None):
+def compile_fixture(directory, cc, double, invariant, *, last_arm=None, stack_source=None):
     path = directory / NAME
     subprocess.run([cc, '-shared', '-nostdlib', f'-DDOUBLE_PRECISION={int(double)}', f'-DINVARIANT_MERGE={int(invariant)}',
                     f'-DDIAMOND={int(last_arm is not None)}', f'-DOVERWRITE_LAST={int(last_arm == "overwrite")}',
+                    f'-DSTACK_SOURCE={int(stack_source is not None)}', f'-DSTACK_FEEDBACK={int(stack_source == "feedback")}',
+                    f'-DSTACK_READ_MODIFY_WRITE={int(stack_source == "read_modify_write")}',
                     '-Wl,--entry,scalar_driver,--image-base,0x240000000,--no-insert-timestamp,--strip-all,--export-all-symbols',
                     '-o', path, FIXTURE], check=True)
     raw = path.read_bytes()
@@ -86,7 +88,7 @@ def measure_profile(module, raw, section, exports, backedges):
     return wire, trace
 
 
-def observe_scores(machine):
+def observe_scores(machine, *, stack=False):
     sites = json.loads((z.EVIDENCE / 'pass-sequence.json').read_bytes())['pass_sites']
     entry, = (int(k) for k, v in sites.items() if v['name'] == 'AngelFireFalseDepBreaker')
     positions = {}
@@ -103,9 +105,13 @@ def observe_scores(machine):
         elif site in (0x36CDE8, 0x36D05B):
             evaluations.append(dict(stage='baseline' if site == 0x36CDE8 else 'trial', registers=[]))
         elif site == VISIT_RESOURCE:
-            kind, register = key_at(machine, vm.reg_read(x.UC_X86_REG_RDI))
-            assert kind == 0
-            evaluations[-1]['registers'].append(register)
+            kind, value = key_at(machine, vm.reg_read(x.UC_X86_REG_RDI))
+            if stack:
+                evaluations[-1].setdefault('resources', []).append((kind, value))
+            if kind == 0:
+                evaluations[-1]['registers'].append(value)
+            else:
+                assert stack
         elif site in (BASELINE, TRIAL):
             assert vm.reg_read(x.UC_X86_REG_AL) and evaluations[-1]['stage'] == ('baseline' if site == BASELINE else 'trial')
             start, count = machine.get(vm.reg_read(x.UC_X86_REG_RBP)-0x40, 'QI')
@@ -118,21 +124,22 @@ def observe_scores(machine):
 
 
 def compile_profile(image, module, raw, section, exports, wire, decoded, loaded, tool, directory, *, double, invariant,
-                    diamond=False, inspect=None):
+                    diamond=False, stack_source=None, inspect=None):
     source = build(module, section, decoded, wire, tool, loaded)
     predicted = predict(source, tool)
     blocks, forms, order, _, decisions = predicted
-    assert source.functions.keys() == set(exports.values()) and decisions['inlined_sites'] == 1
+    assert source.functions.keys() == set(exports.values())
     output = (module.OPTIONAL_HEADER.SizeOfImage+65535) & -65536
     built, ranges = rebuild_with_ranges(module, source.discovery, blocks, order, forms, tool, loaded, output)
     source_offsets = {name: rva-section.VirtualAddress for name, rva in exports.items()}
     linked_offsets = {name: ranges[rva][0][0] for name, rva in exports.items()}
     hardware = check_hardware(directory, module.get_data(section.VirtualAddress, section.Misc_VirtualSize),
-                              source_offsets, built[-1], linked_offsets, double=double, invariant=invariant, diamond=diamond)
+                              source_offsets, built[-1], linked_offsets, double=double, invariant=invariant, diamond=diamond,
+                              stack_source=stack_source)
     machine, discovery, _ = z.initialize_compiler(image, module, raw, section, wire, decoded, loaded, filename=NAME)
     assert source.evidence['selected'] == discovery['filters']['frequency_retained']
     compare_entry(source, InlineGraph(machine, image), module, loaded)
-    evaluated, edits = observe_scores(machine)
+    evaluated, edits = observe_scores(machine, stack=stack_source is not None)
     extra = inspect(machine) if inspect else {}
     compiler = verify_native_prediction(machine, image, module, section, predicted, built, ranges)
     return dict(compiler=compiler, native_evaluations=evaluated, native_edits=dict(edits),
@@ -143,6 +150,7 @@ def compare(image, module, raw, section, exports, wire, decoded, loaded, tool, d
     result = compile_profile(image, module, raw, section, exports, wire, decoded, loaded, tool, directory,
                              double=double, invariant=invariant)
     evaluated, edits = result['native_evaluations'], result['native_edits']
+    assert result['compiler']['decisions']['inlined_sites'] == 1
     loops = result['compiler']['decisions']['false_dependency']
     assert loops['natural_loops'] == 2
     if backedges < 10_000:

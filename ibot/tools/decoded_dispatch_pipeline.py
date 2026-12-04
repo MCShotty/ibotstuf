@@ -23,7 +23,7 @@ from .audit_package_mono_compiler_intake import binary_functions
 from .audit_package_mono_optimization_passes import FRAME, run_passes
 from .audit_package_mono_symbolic_writer import input_digest
 from .decoded_dispatch_inputs import SourceBlock, stage_fingerprint, symbolic_program
-from .llvm19_mc import instruction_flags, register_aliases, register_parents, register_subregisters
+from .llvm19_mc import instruction_flags, memory_operand_indices, register_aliases, register_parents, register_subregisters
 from .mono_writer_operands import read_program
 
 
@@ -78,8 +78,8 @@ def scalar_dependency_registers(tool):
     assert len(roots) == len(aliases)
     tracked, _ = false_dependency_resources(names, aliases, ())
     xmm = frozenset(names.index(f'XMM{i}') for i in range(16))
-    return ScalarDependencyRegisters(roots, aliases, descriptors, instruction_flags(tool), tracked, xmm,
-                                     names.index('XMM15'), names.index('RCX'))
+    return ScalarDependencyRegisters(roots, aliases, descriptors, instruction_flags(tool), memory_operand_indices(tool),
+                                     tracked, xmm, names.index('XMM15'), names.index('RCX'), names.index('RSP'))
 
 
 def apply_dependency_loops(functions, describe, direct, tool):

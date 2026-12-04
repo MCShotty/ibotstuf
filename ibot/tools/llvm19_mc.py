@@ -11,6 +11,11 @@ def instruction_flags(tool):
     return {name: int(flags) for name, flags in (line.split() for line in lines)}
 
 
+def memory_operand_indices(tool):
+    lines = subprocess.check_output([tool, "--memory-operands"], text=True).splitlines()
+    return {name: int(index) for name, index in (line.split() for line in lines)}
+
+
 def register_aliases(tool):
     widths, aliases = [0], [frozenset((0,))]
     for line in subprocess.check_output([tool, "--register-aliases"], text=True).splitlines():

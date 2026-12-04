@@ -14,6 +14,10 @@
     movq 512(%rdi), %rcx
     movl 520(%rdi), %edx
     movq %rdi, %r8
+#if OBSERVE_STACK
+    movabsq $0x6db579e1ca03f84b, %r9
+    movq %r9, (%rsp)
+#endif
     call \body + \offset
     movq 40(%rsp), %rsi
     .irp n,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15
@@ -23,6 +27,10 @@
     movq %rcx, 520(%rsi)
 #if OBSERVE_R9
     movq %r9, 548(%rsi)
+#endif
+#if OBSERVE_STACK
+    movq (%rsp), %r10
+    movq %r10, 556(%rsi)
 #endif
     pushfq
     popq %r10

@@ -53,6 +53,29 @@ static void printRegisterAliases(const llvm::MCRegisterInfo &registers) {
     }
 }
 
+static void printMemoryOperands(const llvm::MCInstrInfo &instructions) {
+    for (unsigned opcode = 0; opcode < instructions.getNumOpcodes(); ++opcode) {
+        const auto &desc = instructions.get(opcode);
+        // The low seven X86 TSFlags bits specify the encoding form. Form zero has no encoded address.
+        if ((desc.TSFlags & 0x7f) == 0)
+            continue;
+        const auto name = instructions.getName(opcode);
+        // LLVM marks the five address components of these two LEAs as unknown operands.
+        if (name == "LEA64r" || name == "LEA64_32r") {
+            std::cout << name.str() << " 1\n";
+            continue;
+        }
+        unsigned consecutive = 0;
+        for (unsigned i = 0; i < desc.getNumOperands(); ++i) {
+            consecutive = desc.operands()[i].OperandType == llvm::MCOI::OPERAND_MEMORY ? consecutive + 1 : 0;
+            if (consecutive == 5) {
+                std::cout << name.str() << ' ' << i - 4 << '\n';
+                break;
+            }
+        }
+    }
+}
+
 static void printLiftTables(const llvm::MCRegisterInfo &registers, const llvm::MCInstrInfo &instructions) {
     const auto widths = registerWidths(registers);
     for (unsigned reg = 1; reg < registers.getNumRegs(); ++reg) {
@@ -189,6 +212,10 @@ int main(int argc, char **argv) {
     llvm::MCTargetOptions options;
     std::unique_ptr<llvm::MCAsmInfo> assembly(target->createMCAsmInfo(*registers, triple, options));
     std::unique_ptr<llvm::MCInstrInfo> instructions(target->createMCInstrInfo());
+    if (argc == 2 && std::string(argv[1]) == "--memory-operands") {
+        printMemoryOperands(*instructions);
+        return 0;
+    }
     if (argc == 2 && std::string(argv[1]) == "--instruction-flags") {
         for (unsigned i = 0; i < instructions->getNumOpcodes(); ++i)
             std::cout << instructions->getName(i).str() << ' ' << instructions->get(i).getFlags() << '\n';
