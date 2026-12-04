@@ -15920,6 +15920,62 @@ itself ran in emulation.
 
 [Loop processing order and plan lifetime](../reference/vector_loop_driver.py) · [Native pass and hardware comparison](../tools/audit_intel_competing_read_loops.py) · [Per-loop decisions, measured counts and emitted hashes](../evidence/intel-1.0.10072.1125/competing-read-loops.json)
 
+## Reconstruction 697 · How often the shipped branch counts clear Intel’s conversion thresholds
+
+Intel enables conditional branch conversion by default. Running all 15 compiled
+application callbacks with the setting initially off and initially on preserved
+both dispatcher decisions. Of the 3,689,417 branch records in the 32 packaged
+profiles, 1,223,760 recorded at least one misprediction. Only 519 records
+across 29 profiles reached the default minimum of 10,000. Of those, 48 came
+from source addresses with multiple recorded destinations.
+
+For the remaining 471 source addresses, the audit supplied the recorded
+count and misses as the taken edge of a two-successor conditional. It read
+all 3,271,049 intervals and compared two cases at each source. The first has
+zero fallthrough weight. The second includes the weight of every forward
+interval that starts at or before the source and ends past it. A range
+ending at the branch contributes zero to that edge. The 32-bit denominator
+stayed in range in every case.
+
+| Result of Intel’s 5% rate check | Source addresses |
+| --- | ---: |
+| Passes even with all crossing intervals counted | 345 |
+| Passes with zero fallthrough and fails with all crossing intervals counted | 63 |
+| Fails even with zero fallthrough | 63 |
+
+The original DLL matched the reconstructed rule on 1,721 comparisons,
+including the exact maximum fallthrough weight and one above it wherever
+the taken count allowed a passing rate. These figures describe the recorded
+counts before inlining or inference. Identifying actual game rewrites requires
+the matching code, its function bounds and a region the pass can convert.
+
+Two different CodeView identities for `ACMirage.exe` record a transfer from
+RVA `0x385c826` to `0x385c86d`. Intel’s range reader processed the original
+rows at those addresses on a supplied three-block graph. When the function
+began 198 bytes before the branch, the two sets of counts produced different
+code on the same numerical caller.
+
+| Packaged trace | Taken | Misses | Fallthrough | Miss rate | Emitted caller |
+| --- | ---: | ---: | ---: | ---: | --- |
+| `1710e6a6…` | 42,888 | 12,417 | 207,776 | 4.954% | 10 bytes, retains `JNE` |
+| `1dc82a0c…` | 45,494 | 13,437 | 215,449 | 5.149% | 52 bytes, uses `CMOVE` |
+
+Moving the supplied function start 96 bytes later excluded one crossing
+interval from each trace. For the first trace the fallthrough weight dropped
+to 166,457 and Intel emitted `CMOVE`. Both traces also converted when the
+function started at the branch. The reader kept the original record addresses
+and weights. The numerical caller used a short `JNE` over a register move,
+and its caller and callee entry counts were set equal to preserve both edge
+weights through inlining.
+
+The six emitted images matched the expected return values in 1,536
+source/translated comparisons in emulation. On x86-64 hardware, all 384
+caller comparisons agreed across both branch outcomes and 32 input-register
+patterns. In emulation, the converted callers changed arithmetic status flags
+in 620 comparisons. The caller with the retained jump preserved them throughout.
+
+[Original range reader, branch selector and image comparison](../tools/audit_package_branch_conversion.py) · [All 471 source addresses, interval weights and emitted caller bytes](../evidence/intel-1.0.10072.1125/package-branch-conversion.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -15931,6 +15987,8 @@ itself ran in emulation.
    branch repair within a fragment and across fragment boundaries.
    Checkpoint 544 provides a portable dispatcher for all 23 pass sites
    and runs the recovered wait and alignment workers through it.
+   Checkpoint 697 applies the default branch-conversion thresholds to all 32
+   shipped profiles and follows two recorded count sets through final emission.
    Checkpoint 545 connects NOP removal, both CFG cleanups and ordinary
    direct inlining on one decoded module. Checkpoint 546 connects the
    surviving calls and counts to HFSort and the writer's function order.
