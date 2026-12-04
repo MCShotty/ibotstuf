@@ -620,6 +620,22 @@ def block_spill_records(slots: tuple[tuple[int, str], ...]) -> tuple[tuple[Spill
     return saves, restores
 
 
+def register_slot_order(registers: Collection[int]) -> tuple[int, ...]:
+    """Enumerate Intel's block-local restore map in bucket order."""
+    # The 15 admissible GPRs fit in the initial 64 buckets without a resize.
+    buckets = [None] * 64
+    for register in dict.fromkeys(registers):
+        if register not in TEMPORARY_GPR_CANDIDATES:
+            raise ValueError("Expected a general-purpose restore register")
+        index = register * 37 & 63
+        step = 1
+        while buckets[index] is not None:
+            index = (index + step) & 63
+            step += 1
+        buckets[index] = register
+    return tuple(register for register in buckets if register is not None)
+
+
 def plan_block_restore_slots(candidates: Collection[tuple[int, int]], block_name: str,
                              register_names: tuple[str, ...]) -> dict[int, tuple[int, str]]:
     slots = {}

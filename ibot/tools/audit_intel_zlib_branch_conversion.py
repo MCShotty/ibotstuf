@@ -21,7 +21,7 @@ from ibot.reference.decoded_mispredict import convert_profiled_arm
 from . import audit_intel_zlib_compilation as z
 from .audit_intel_mispredict_admission import OPTIONS, REWRITE
 from .audit_intel_mispredict_stages import METHODS
-from .audit_intel_zlib_alignment_retention import PROFILE_BRANCH, controlled_profiles
+from .audit_intel_zlib_alignment_retention import PROFILE_BRANCH, REPETITIONS, controlled_profiles
 from .audit_intel_zlib_pe_pipeline import compare_run
 from .audit_package_mono_early_cfg import EarlyBlocks, decoded
 from .decoded_dispatch_pipeline import branch_conversion_tables
@@ -95,24 +95,30 @@ def observe_pass(machine, image, owner, head_rva, tool, expect_conversion):
     return report
 
 
-def run_compression(raw, module, loaded, owner, target, control, *, body=b'', output_rva=0, hot=None):
+def run_compression(raw, module, loaded, owner, target, control, *, body=b'', output_rva=0, hot=None, observe=None):
     guest = ZlibMachine(raw, loaded, linked=body, output_rva=output_rva)
     condition_pc, join_pc = loaded + control.branch, loaded + target
     snippet = None
     if body:
-        # This unmodified sequence ends with the source CMP. Locate it inside the
-        # reconstructed function, then locate the first write shared by both arms.
+        # Locate the original comparison and the first instructions of the join in the linked function.
         prefix = module.get_data(control.prefix_start, control.branch - control.prefix_start)
         join_prefix = module.get_data(target, 7)
         start, finish = hot
         assert body.count(prefix, start, finish) == 1
         condition = body.index(prefix, start, finish) + len(prefix)
         scan_end = min(finish, condition + 100)
-        assert body.count(join_prefix, condition, scan_end) == 1
-        join = body.index(join_prefix, condition, scan_end)
+        if body.count(join_prefix, condition, scan_end) == 1:
+            join = body.index(join_prefix, condition, scan_end)
+        else:
+            assert body.count(join_prefix, start, finish) == 1
+            join = body.index(join_prefix, start, finish)
         condition_pc, join_pc = guest.output + condition, guest.output + join
-        code = body[condition:join]
         cs = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
+        code = body[condition:join]
+        if join < condition:
+            branch = next(cs.disasm(body[condition:condition+15], condition))
+            assert branch.mnemonic.startswith('j')
+            code = bytes(branch.bytes)
         rows = list(cs.disasm(code, condition))
         assert rows and sum(r.size for r in rows) == len(code)
         snippet = dict(offset=condition, join_offset=join, x64=code.hex(), instructions=[r.mnemonic for r in rows])
@@ -142,6 +148,8 @@ def run_compression(raw, module, loaded, owner, target, control, *, body=b'', ou
     guest.vm.hook_add(UC_HOOK_CODE, entry, begin=loaded + owner, end=loaded + owner)
     for at in (condition_pc, join_pc):
         guest.vm.hook_add(UC_HOOK_CODE, compare_state, begin=at, end=at)
+    if observe is not None:
+        observe(guest.vm, condition_pc, join_pc)
     streams = []
     for name, data in workload_inputs().items():
         source = guest.buffer(data)
@@ -157,29 +165,43 @@ def run_compression(raw, module, loaded, owner, target, control, *, body=b'', ou
     return dict(calls=entered, outcomes=dict(outcomes), outcome_sequence_sha256=z.sha(sequence), streams=streams), snippet
 
 
-def compare_controls(dll, library, control, miss_counts):
+def compare_controls(dll, library, control, miss_counts, *, repetitions=REPETITIONS, trace=None):
     inputs = z.program_inputs(dll, library)
     image, module, raw = inputs[:3]
-    profile, wires = controlled_profiles(module, raw, miss_counts, branch=control.branch)
+    profile, wires = controlled_profiles(module, raw, miss_counts, branch=control.branch, repetitions=repetitions)
     owner, _ = profile['scaled_function']
     target = profile['target_rva']
     low, high = wires.values()
     assert len(low) == len(high) and sum(a != b for a, b in zip(low, high, strict=True)) == 1
     result = {}
+
+    def execute(loaded, converted=False, **kwargs):
+        stats = {}
+        def observe(vm, decision, join):
+            trace(vm, decision, join, converted, stats)
+        public, snippet = run_compression(raw, module, loaded, owner, target, control,
+                                          observe=observe if trace is not None else None, **kwargs)
+        return public, (dict(code=snippet, memory=stats) if trace is not None else snippet)
+
     with TemporaryDirectory() as directory:
         tool = build_encoder(Path(directory))
         version = subprocess.check_output([tool, '--version'], text=True).strip()
         assert version == '19.1.7'
         for loaded in z.BASES:
-            source_execution, _ = run_compression(raw, module, loaded, owner, target, control)
+            source_execution, source_region = execute(loaded)
             for misses, wire in wires.items():
                 eligible = misses == max(miss_counts)
                 def inspect(machine, built, ranges):
-                    executed, snippet = run_compression(raw, module, loaded, owner, target, control, body=built[-1],
-                                                        output_rva=machine.output - loaded, hot=ranges[owner][0])
+                    executed, snippet = execute(loaded, eligible, body=built[-1], output_rva=machine.output - loaded,
+                                                hot=ranges[owner][0])
                     assert executed == source_execution
-                    return dict(compression=executed, linked_region=snippet,
-                                native_pass=observe_pass(machine, image, owner, control.head, tool, eligible))
+                    extra = dict(compression=executed, linked_region=snippet,
+                                 native_pass=observe_pass(machine, image, owner, control.head, tool, eligible))
+                    if trace is not None:
+                        extra['source_region'] = source_region
+                        if not eligible:
+                            assert snippet['memory'] == source_region['memory']
+                    return extra
 
                 current = compare_run(*inputs, wire, loaded, tool, inspect=inspect)
                 assert current['decisions']['misprediction_regions'] == current['native_pass']['rewrites'] == int(eligible)

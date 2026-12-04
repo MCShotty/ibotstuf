@@ -116,71 +116,113 @@ def convert_register_arm(function, head_label, roots, widths, descriptors):
     return install_fallthrough_region(function, head, arm, join, lowered)
 
 
+def integer_arm_address(row, descriptor, aliases):
+    """Locate a scalar address tuple or validate a register-only instruction copied into the arm."""
+    operands = prime(row)
+    if descriptor.implicit_reads or set(descriptor.implicit_definitions) - {EFLAGS}:
+        raise NotImplementedError('Unverified implicit register effects in a conditional memory arm')
+    if descriptor.explicit_definitions:
+        if (descriptor.explicit_definitions != 1 or not operands or operands[0][0] != 1
+                or not mp.TEMPORARY_GPR_CANDIDATES.intersection(aliases[operands[0][1]])):
+            raise NotImplementedError('Unverified destination in a conditional memory arm')
+    if len(operands) == 6:
+        start = 0 if row.opcode.endswith('mr') else 1
+        if (tuple(k for k, _ in operands[start:start+5]) != (1, 2, 1, 2, 1)
+                or operands[start+4][1] or operands[5 if start == 0 else 0][0] != 1
+                or not row.opcode.startswith(('MOV8', 'MOV16', 'MOV32', 'MOV64', 'MOVSX', 'MOVZX', 'LEA64'))):
+            raise NotImplementedError('Unverified effective address in a conditional memory arm')
+        return start
+    if (not row.opcode.startswith(('ADD', 'SUB', 'AND', 'SHR', 'MOVSX', 'MOVZX'))
+            or descriptor.explicit_definitions != 1 or not all(k in (1, 2) for k, _ in operands)
+            or any(k == 1 and not mp.TEMPORARY_GPR_CANDIDATES.intersection(aliases[r]) for k, r in operands)):
+        raise NotImplementedError('Unverified register operation in a conditional memory arm')
+    return None
+
+
 def convert_memory_arm(function, head_label, widths, descriptors, aliases, subregisters):
-    """Predicate integer loads and stores in a flag-preserving arm with an available address register."""
+    """Lower a conditional integer memory arm, including address spills and predicate reloads."""
     _, head, arm, join = fallthrough_region(function, head_label)
     body = arm.code[:-1] if arm.code[-1].opcode in ('JMP_1', 'JMP_4') else arm.code
     live = decoded_live_registers(function, descriptors, aliases, subregisters)
     if EFLAGS in live.before[join.label][0]:
         raise NotImplementedError('Unverified live flags at the exit of a conditional memory arm')
     pool = mp.TEMPORARY_GPR_CANDIDATES
-    spanning = live.before[arm.label][0] | live.live_out[arm.label]
-    frame_aliases = aliases[52]  # RBP
-    flags_scratch = mp.choose_flags_scratch_registers(live.before[arm.label][0], spanning, pool,
-                                                      frozenset(), frame_aliases)
-    if any(spilled or register is None for register, spilled in flags_scratch):
-        raise NotImplementedError('Unverified flag scratch spills in a conditional memory arm')
+    before = live.before[arm.label]
+    spanning = before[0] | live.live_out[arm.label]
+    frame_register = 52  # RBP
+    touched = {r for row in body for k, r in prime(row) if k == 1}
+    touched.update(r for row in body for r in (*descriptors[row.opcode].implicit_reads,
+                                               *descriptors[row.opcode].implicit_definitions))
+    exclusions = mp.region_spill_exclusions(touched, aliases, widths, frame_register)
+    scratch_slots, restore_slots = {}, {}
 
-    defined, addresses = set(), {}
+    def reserve(slots, register):
+        if register not in slots:
+            # The first eight bytes of a memory region's frame are its substitute address.
+            slots[register] = 1 + len(scratch_slots) + len(restore_slots)
+
+    addresses, stack_operands, effects = {}, [], []
     for i, row in enumerate(body):
-        operands = prime(row)
         desc = descriptors[row.opcode]
-        if desc.implicit_reads or desc.implicit_definitions:
-            raise NotImplementedError('Unverified implicit register effects in a conditional memory arm')
-        start = 0 if row.opcode.endswith('mr') else 1
-        if (len(operands) != 6 or tuple(k for k, _ in operands[start:start+5]) != (1, 2, 1, 2, 1)
-                or operands[start+4][1] or operands[5 if start == 0 else 0][0] != 1):
-            raise NotImplementedError('Unverified effective address in a conditional memory arm')
-        if desc.explicit_definitions:
-            register = operands[0][1]
-            if desc.explicit_definitions != 1 or not pool.intersection(aliases[register]):
-                raise NotImplementedError('Unverified destination in a conditional memory arm')
-            defined.add(register)
-        if row.opcode in ('LEA64r', 'LEA64_32r'):
+        start = integer_arm_address(row, desc, aliases)
+        stack_operands.append(start)
+        if start is None or row.opcode in ('LEA64r', 'LEA64_32r'):
+            effects.append('define' if EFLAGS in desc.implicit_definitions else 'copy')
             continue
-        if not row.opcode.startswith(('MOV8', 'MOV16', 'MOV32', 'MOV64', 'MOVSX', 'MOVZX')):
-            raise NotImplementedError('Unverified memory operation in a conditional arm')
-        scratch, spill = mp.select_region_scratch_register(live.before[arm.label][i], spanning, pool,
-                                                           frozenset(), frozenset(), frame_aliases)
-        if scratch is None or spill:
-            raise NotImplementedError('Unverified address scratch spill in a conditional memory arm')
+        scratch, spill = mp.select_region_scratch_register(before[i], spanning, pool, frozenset(), exclusions,
+                                                           aliases[frame_register])
+        if scratch is None:
+            raise NotImplementedError('No address register available for this conditional memory arm')
+        if spill:
+            reserve(scratch_slots, scratch)
         addresses[i] = mp.sanitize_memory_address(row, start, scratch)
-    saved = {wide for _, wide in mp.region_restore_candidates(defined, pool, aliases, widths,
-                                                               (live.before[join.label][0],))}
-    if not addresses or len(saved) > 1:
-        raise NotImplementedError('Unverified register save order in a conditional memory arm')
+        effects.append('predicate')
 
-    slots, (predicate, condition) = mp.number_conversion_slots(len(saved), 2, True)
-    frame = mp.conversion_frame_size(len(saved), 2, True)
+    for row in body:
+        desc = descriptors[row.opcode]
+        defined = set(desc.implicit_definitions)
+        defined.update(r for k, r in prime(row)[:desc.explicit_definitions] if k == 1)
+        for _, wide in mp.region_restore_candidates(defined, pool, aliases, widths, (live.before[join.label][0],)):
+            reserve(restore_slots, wide)
+    flag_temps = mp.choose_flags_scratch_registers(before[0], spanning, pool, exclusions, aliases[frame_register])
+    for register, spill in flag_temps:
+        if register is None:
+            raise NotImplementedError('No flag scratch register available for this conditional memory arm')
+        if spill:
+            reserve(scratch_slots, register)
+
+    slot_count = len(scratch_slots) + len(restore_slots)
+    _, (predicate, condition) = mp.number_conversion_slots(slot_count, 2, True)
+    frame = mp.conversion_frame_size(slot_count, 2, True)
     enter, leave = mp.conversion_stack_moves(frame, RSP)
     inverse = mp.BranchPredicate('not', terms=(mp.BranchPredicate('jcc', head.label),))
     accepted, flags = mp.lower_flag_computation(inverse, RSP, predicate, 0, 0, {head.label: condition}, {})
     assert accepted
-    lowered = [enter, mp.lower_flag_capture(RSP, condition, prime(head.code[-1])[-1][1]), *flags]
-    saves = tuple(zip(sorted(saved), slots[1:], strict=True))
-    lowered.extend(mp.lower_unconditional_spill(r, False, slot, RSP) for r, slot in saves)
+    lowered = [enter]
+    lowered.extend(mp.lower_unconditional_spill(r, False, slot, RSP) for r, slot in scratch_slots.items())
+    lowered.extend((mp.lower_flag_capture(RSP, condition, prime(head.code[-1])[-1][1]), *flags))
+    restore_order = mp.register_slot_order(restore_slots)
+    lowered.extend(mp.lower_unconditional_spill(r, False, restore_slots[r], RSP) for r in reversed(restore_order))
+    if restore_order:
+        effects.append('predicate')
+    _, reloads = mp.flag_record_placement(tuple(effects), False)
     for i, row in enumerate(body):
+        if i in reloads:
+            lowered.append(mp.lower_flag_reload(RSP, predicate))
         if i in addresses:
             address, access = addresses[i]
             ok, selected = mp.lower_predicated_address(address, frame, RSP, widths, 1)
             assert ok
             lowered.extend((*selected, access))
         else:
-            lowered.append(mp.offset_stack_reference(row, 1, RSP, frame) or row)
-    for r, slot in saves:
-        restore = mp.conditional_move_instruction(mp.lower_unconditional_spill(r, True, slot, RSP), 5)
+            lowered.append(mp.offset_stack_reference(row, stack_operands[i], RSP, frame) or row)
+    if len(body) in reloads:
+        lowered.append(mp.lower_flag_reload(RSP, predicate))
+    for r in restore_order:
+        restore = mp.conditional_move_instruction(mp.lower_unconditional_spill(r, True, restore_slots[r], RSP), 5)
         assert restore is not None
         lowered.append(restore)
+    lowered.extend(mp.lower_unconditional_spill(r, True, scratch_slots[r], RSP) for r in reversed(scratch_slots))
     return install_fallthrough_region(function, head, arm, join, (*lowered, leave))
 
 

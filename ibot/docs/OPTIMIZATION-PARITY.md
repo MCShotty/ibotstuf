@@ -17231,6 +17231,39 @@ temporaries or reload flags after arithmetic require separate evidence.
 
 [Memory lowering](../reference/decoded_mispredict.py) · [Execution and compiler comparison](../tools/audit_intel_zlib_memory_conversion.py) · [Decisions, memory traces and image hashes](../evidence/intel-1.0.10072.1125/zlib-memory-conversion.json)
 
+## Reconstruction 732 · Saving temporary registers and reloading a branch condition after arithmetic
+
+At zlib RVA `0x11f56`, the fallthrough arm subtracts two integers,
+sign-extends the difference, loads a 32-bit word and adds it to EAX.
+Every candidate temporary is live somewhere across this arm. At
+10,000 misses Intel converts the branch, saves RBX for the address
+calculation and saves RDX during flag handling. It gives R14 and RAX
+their own slots for conditional restoration. The four registers, a
+substitute address and the predicate bytes fit in a 48-byte frame.
+
+The reconstruction chooses the same registers, offsets and order from
+the PE and profile. It places two comparisons of the saved predicate,
+one after the subtraction and one after the addition. Intel's restore
+map enumerates registers in hash-bucket order. Fourteen additional
+calls to the original stage verify that order when different registers
+hash to the same bucket, including reversed insertion sequences.
+
+| Measured in 12 x86-64 emulated compression runs | 9,999 misses | 10,000 misses |
+| --- | ---: | ---: |
+| Loads from the source address | 99 | 99 |
+| Loads redirected to the temporary frame | 0 | 1,599 |
+| Reloads of the predicate after arithmetic | 0 | 3,396 |
+| Complete linked bytes matching Intel | 43,772 | 43,852 |
+
+At both load addresses, every one of the 1,698 decisions preserved the
+expected RAX, R14, RBX, RDX and RSP values at the join. Each converted
+run checked the type, address, size and value of all 13,584 reads and
+11,886 writes between decision and join. The compressed streams,
+the before-and-after graphs of all 23 functions, the 13 default pass
+results and the full linked images agree with their respective references.
+
+[Lowering](../reference/decoded_mispredict.py) · [Register, memory and compiler comparison](../tools/audit_intel_zlib_spill_conversion.py) · [Verified outputs](../evidence/intel-1.0.10072.1125/zlib-spill-conversion.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
