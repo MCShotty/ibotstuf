@@ -6,7 +6,7 @@ and original fingerprints](../evidence/retained-checkpoints.json) identify
 which claims and inputs came from that work. This restart uses a separate
 series of local reconstruction milestones.
 
-[Latest checkpoint · 756 · Hot-thread sampling and processor assignment](#reconstruction-756--hot-thread-sampling-and-processor-assignment)
+[Latest checkpoint · 757 · Topology, automatic masks and repeated thread assignment](#reconstruction-757--topology-automatic-masks-and-repeated-thread-assignment)
 
 ## Reconstruction 1 · Control flow
 
@@ -18158,6 +18158,46 @@ topology masks and thread handles were supplied in emulation. The
 affinity checks recorded the arguments Intel would pass to Windows.
 [Affinity model](../reference/hot_thread_affinity.py) · [Native mask and assignment comparisons](../evidence/intel-1.0.10072.1125/hot-thread-affinity.json)
 
+## Reconstruction 757 · Topology, automatic masks and repeated thread assignment
+
+Intel queries Windows CPU-set records first. It records logical
+processor index, core index, efficiency class and processor group.
+It sets one 64-bit mask for nonzero efficiency classes and another
+for class zero. If that query yields no usable rows, Intel reads
+processor-core relationships. In that route the set bits of each
+core's first group mask determine the two masks, and the saved records
+use consecutive ordinals. A successful CPU-set result containing
+only class-zero processors still takes precedence over the fallback.
+
+With eight paired nonzero-class cores followed by sixteen class-zero
+cores in the supplied topology, Intel obtained masks `0x0000ffff` and
+`0xffff0000`. Its automatic chooser shuffled eligible nonzero-class
+bits 2 through 63 and selected the requested count. When too few such
+bits existed, it returned the whole nonzero-class mask, including bits
+0 and 1 if present. In a three-group control the original retained
+all 192 group-tagged rows and combined identically numbered logical
+processor bits in its masks.
+
+With seed 5489, the four-slot choice on the 32-processor topology was
+`0x006c`. Repeated calls matched Intel's masks and all 676 generator
+words across a state refresh. A separate control supplied an extreme
+draw at the bounded shuffle and verified that Intel drew again.
+[Portable topology and mask selection](../reference/hot_thread_topology.py) · [Native discovery, shuffle and fallback results](../evidence/intel-1.0.10072.1125/hot-thread-topology.json)
+
+Three complete cycles of the original worker connected CPU times to
+actual affinity requests in emulation. The Far Cry 6 preset supplied
+its 12% cutoff and identity and exclusive-core settings. The test
+supplied a manual affinity mask of `0x3c` and a process mask of `0xff`.
+On the first cycle, threads 51, 61 and 73 received masks `0x04`,
+`0x08` and `0x10`. On the second, thread 17 qualified and received
+`0x20`. On the third, thread 51 fell below the cutoff and thread 41
+received its freed `0x04`. Intel retained the other bindings and
+requested `0xc3` for the other ranked threads. The original snapshot
+reader, ranking, assignment and next-wakeup logic ran in the same
+worker frame. The Windows service responses and thread handles were
+simulated.
+[Three-cycle worker replay](../tools/audit_intel_hot_thread_controller.py) · [Per-cycle identities and requested affinities](../evidence/intel-1.0.10072.1125/hot-thread-controller.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -18250,6 +18290,8 @@ affinity checks recorded the arguments Intel would pass to Windows.
    function-size reconciliation, the signature worker, inlining and execution.
    Checkpoint 756 reconstructs the runtime's thread sampling and ranking,
    manual processor masks, identity assignment and affinity request handling.
+   Checkpoint 757 verifies both Windows topology inputs, the random automatic
+   mask chooser and three cycles of the shipped identity-assignment policy.
    Checkpoints 499–503 cover
    inlined waits, selected alignment and both output routes for an
    acyclic promoted caller. Checkpoints 504–505 trace a surviving
