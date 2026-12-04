@@ -33,17 +33,21 @@ HANDOFF_STACK, HANDOFF_STACK_SIZE = 0xf0000000, 0x10000
 
 
 class Compiler(ModuleDiscovery):
-    def __init__(self, image, module, raw, loaded):
-        super().__init__(image, module, loaded)
+    def __init__(self, image, module, raw, loaded, *, filename=MODULE):
+        super().__init__(image, module, loaded, filename=filename)
         self.entry = loaded + module.OPTIONAL_HEADER.AddressOfEntryPoint
         self.file_view = self.reserve(len(raw))
         self.vm.mem_write(self.file_view, raw)
-        name = MODULE.encode('ascii')
-        capacity = len(name) | 15
-        text = self.reserve(capacity + 1)
-        self.vm.mem_write(text, name + b'\0')
-        self.path = self.reserve(32)
-        self.put(self.path, '4Q', text, 0, len(name), capacity)
+        name = self.filename.encode('ascii')
+        if len(name) < 16:
+            self.path = self.reserve(32)
+            self.put(self.path, '16s2Q', name, len(name), 15)
+        else:
+            capacity = len(name) | 15
+            text = self.reserve(capacity + 1)
+            self.vm.mem_write(text, name + b'\0')
+            self.path = self.reserve(32)
+            self.put(self.path, '4Q', text, 0, len(name), capacity)
         self.read_events, self.shared = [], Counter()
         imports = {imp.name: imp.address for lib in image.DIRECTORY_ENTRY_IMPORT for imp in lib.imports}
         for index, name in enumerate(('GetModuleHandleW', 'UnmapViewOfFile', 'CloseHandle',
@@ -70,10 +74,11 @@ class Compiler(ModuleDiscovery):
         self.read_events.append(name)
         value = 1
         if name == 'GetModuleHandleW':
-            assert bytes(vm.mem_read(first, 2*(len(MODULE)+1))).decode('utf-16le').rstrip('\0').casefold() == MODULE.casefold()
+            requested = bytes(vm.mem_read(first, 2*(len(self.filename)+1))).decode('utf-16le').rstrip('\0')
+            assert requested.casefold() == self.filename.casefold()
             value = self.loaded
         elif name == 'map_module_file':
-            assert bytes(vm.mem_read(first, len(MODULE)+1)) == MODULE.encode() + b'\0'
+            assert bytes(vm.mem_read(first, len(self.filename)+1)) == self.filename.encode('ascii') + b'\0'
             self.put(second, 'Q', 21)
             self.put(third, 'Q', 22)
             self.put(fourth, 'Q', self.file_view)

@@ -16497,6 +16497,43 @@ before the later hot/cold split and branch repair.
 
 [Block-order selection](../reference/decoded_block_layout.py) · [ExtTSP solver](../reference/ext_tsp.py) · [Whole-module comparison](../tools/audit_package_mono_block_order.py) · [Eligibility controls, solver inputs and placement results](../evidence/intel-1.0.10072.1125/package-mono-block-order.json)
 
+## Reconstruction 711 · Compiling and executing an independently profiled Windows zlib
+
+Intel's original compiler selected **23 functions** from the Windows build
+of zlib 1.3.1 and ran its 13 default passes. The reconstruction predicted
+all **1,734 basic-block placements** at the block-ordering pass. Eighteen
+functions changed order and 1,602 blocks moved. Seven functions used the
+precise solver and 16 used ExtTSP. Every size, count and ordered edge fed
+to ExtTSP matched Intel at both compiler load addresses.
+
+The profile came from executing the unmodified zlib DLL in a private x64
+machine. Three inputs at four compression levels produced 12 compressed
+streams that matched host zlib byte for byte and decompressed to the
+original inputs. Two runs at different addresses gave the same 602 taken
+branch pairs and 803 straight-line intervals across 4,434,028 instruction
+visits. The trace has no hardware misprediction measurements. Its miss
+fields were set to zero. Intel's packaged trace agent accepted the BTF0
+file, and its translator matched the on-disk SHA-512 digest and rejected
+a one-bit change to that digest.
+
+The inflater exposed a difference from the Mono input. Its switch entries
+are signed offsets from the table's own address. The reconstruction matched
+Intel's 31 bound slots, three empty slots and seven PC-relative references
+to the rebuilt table. One instruction boundary found by the original
+whole-section scanner also moved by one byte after rebasing. It lies
+inside the eight-byte relocation at RVA `0x19a78`. Both runs selected
+the same functions and produced identical machine code.
+
+Intel wrote a 43,788-byte image. The portable linker reproduced every byte
+from the original buffer and its 1,674 relocation records. At each load
+address, direct calls to the translated Adler-32 and CRC-32 routines
+matched all 207 reference results. The translated inflater reproduced all
+12 inputs and reported the same consumed and produced byte counts as the
+original. The checks reached 3,183 distinct instruction addresses in the
+translated code, including code in cold fragments.
+
+[Workload and execution checks](../tools/zlib_workload.py) · [Compiler comparison](../tools/audit_intel_zlib_compilation.py) · [Profiles, pass decisions and output hashes](../evidence/intel-1.0.10072.1125/zlib-compilation.json) · [Source Windows library package](https://deb.debian.org/debian/pool/main/libz/libz-mingw-w64/libz-mingw-w64_1.3.1+dfsg-2_all.deb)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -16517,7 +16554,9 @@ before the later hot/cold split and branch repair.
    Checkpoint 710 reproduces every basic-block order from the graph,
    profile and instruction stream at pass entry. Reproduce inlining,
    hot/cold splitting and the preceding passes from their earlier inputs.
-   Check the composed passes on another profiled PE.
+   Checkpoint 711 verifies block ordering, switch-table output and linked
+   execution on an independently profiled Windows zlib. Compare the
+   remaining pass predictions and complete writer inputs on that program.
    Checkpoints 499–503 cover
    inlined waits, selected alignment and both output routes for an
    acyclic promoted caller. Checkpoints 504–505 trace a surviving

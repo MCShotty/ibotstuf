@@ -1,4 +1,4 @@
-"""Compare packed Mono switch tables using the compiler's case symbols before reading its output fixups."""
+"""Compare packed switch tables using the compiler's case symbols before reading its output fixups."""
 
 from bisect import bisect_right
 from collections import Counter
@@ -45,24 +45,29 @@ def compare_table_output(module, previous, bindings, records, body, linked, layo
         return fragments[i][2]
 
     tables, positions, empty, labels, target_owners = [], [], [], {}, {}
+    table_relative = set()
     for address, source in sorted(source_tables.items()):
         owner, placed, targets = bindings[address]
         assert owner == source['owner'] and len(targets) == source['slots']
         raw = module.get_data(address, 4*len(targets))
-        source_rvas = struct.unpack(f'<{len(targets)}i', raw)
+        words = struct.unpack(f'<{len(targets)}i', raw)
+        base = source.get('relative_base_rva', 0)
+        assert base in (0, address)
         unbound = [i for i, target in enumerate(targets) if target is None]
-        assert unbound == [i for i, rva in enumerate(source_rvas) if rva == 0]
+        assert unbound == [i for i, word in enumerate(words) if word == 0]
         assert unbound == [i for i, _ in source['zero_replacements']]
         if unbound:
             empty.append(dict(table_rva=address, slot_indices=unbound))
-        for rva, target in zip(source_rvas, targets, strict=True):
+        for word, target in zip(words, targets, strict=True):
             if target is not None:
                 assert owner_at(target) == owner
-                assert labels.setdefault((owner, rva), target) == target
+                assert labels.setdefault((owner, base + word), target) == target
         assert placed not in target_owners
         target_owners[placed] = owner
         positions.append((address, placed))
-        tables.append(RelativeJumpTable(address, targets, image_relative=True))
+        tables.append(RelativeJumpTable(address, targets, image_relative=base == 0))
+        if base:
+            table_relative.add(placed)
     assert len(set(labels.values())) == len(labels)
 
     # The placed case labels come directly from the native compiler's table registry.
@@ -71,15 +76,18 @@ def compare_table_output(module, previous, bindings, records, body, linked, layo
     staged = stage_jump_tables(body[:start], tables)
     stop = len(staged.data)
     assert staged.table_offsets == tuple(positions) and staged.data == body[:stop]
-    assert staged.relocations == tuple(row for row in layout if row[0] == 5)
+    assert staged.relocations == tuple(row for row in layout if row[0] in (5, 6))
     private = bytearray(staged.data)
     assert apply_runtime_relocations(private, staged.relocations, (), 0, output_rva)
     assert private[start:] == linked[start:stop]
-    references = [row for row in layout if row[0] == 4]
-    assert sorted(r[3] for r in references) == sorted(target_owners)
-    for _, _, _, table, site, field, _ in references:
+    references = [row for row in layout if row[0] == 4 or (row[0] == 1 and row[3] in table_relative)]
+    assert {r[3] for r in references} == target_owners.keys()
+    for kind, _, _, table, site, field, bias in references:
         assert owner_at(site) == target_owners[table]
-        assert struct.unpack_from('<I', linked, field) == (output_rva+table,)
+        if kind == 4:
+            assert struct.unpack_from('<I', linked, field) == (output_rva+table,)
+        else:
+            assert field + bias + struct.unpack_from('<i', linked, field)[0] == table
 
     group_end = max(r[10] for r in records)
     trailing = [(row[5], row[3]) for row in external if row[0] == 0 and stop <= row[5] < group_end]

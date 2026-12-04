@@ -64,8 +64,9 @@ def observe(dll, image):
 class DiscoveryCompiler(SectionProfileProbe):
     arena_size = 48 * 1024 * 1024
 
-    def __init__(self, image, module, loaded):
+    def __init__(self, image, module, loaded, *, filename=MODULE):
         super().__init__(image)
+        self.filename = filename
         self.loaded = loaded
         self.image_size = module.OPTIONAL_HEADER.SizeOfImage
         self.vm.mem_map(loaded + 0x4000, self.image_size - 0x4000, UC_PROT_READ)
@@ -91,7 +92,7 @@ class DiscoveryCompiler(SectionProfileProbe):
     def module_name(self, vm, pc, size, data):
         process, handle, out, capacity = (vm.reg_read(r) for r in
                                           (x.UC_X86_REG_RCX, x.UC_X86_REG_RDX, x.UC_X86_REG_R8, x.UC_X86_REG_R9))
-        name = MODULE.encode('ascii')
+        name = self.filename.encode('ascii')
         assert process == 2**64 - 1 and handle == self.loaded and capacity > len(name)
         vm.mem_write(out, name + b'\0')
         vm.reg_write(x.UC_X86_REG_RAX, len(name))

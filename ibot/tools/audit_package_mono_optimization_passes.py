@@ -68,7 +68,7 @@ def layout_fields(p, functions):
     return fields, ranks
 
 
-def run_passes(p, image, context, expected_input):
+def run_passes(p, image, context, expected_input, *, execute=None):
     sites = {int(k): v for k, v in json.loads((EVIDENCE/'pass-sequence.json').read_bytes())['pass_sites'].items()}
     returns = {v['return_rva']: site for site, v in sites.items()}
     opcodes = nop_ids(image)
@@ -110,7 +110,10 @@ def run_passes(p, image, context, expected_input):
         previous = after
 
     hooks = p.watch((*sites, *returns), observe)
-    p.run(DISPATCH_START, DISPATCH_RETURN)
+    if execute is None:
+        p.run(DISPATCH_START, DISPATCH_RETURN)
+    else:
+        execute()
     for hook in hooks:
         p.vm.hook_del(hook)
     expected = dispatch_passes(lambda *_: None).calls

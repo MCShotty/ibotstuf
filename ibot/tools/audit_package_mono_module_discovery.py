@@ -23,7 +23,7 @@ from .audit_intel_pass_dispatch import REFERENCE_SHA256, observe_instruction_ran
 from .audit_intel_thunk_target_discovery import INSTRUCTION_STARTS
 from .audit_intel_wrapper_profile import later_filters
 from .audit_package_decoded_function_filter import FILTER
-from .audit_package_mono_switch_discovery import BASES, BUILD_FRAME, DiscoveryCompiler, FIND_SECTION
+from .audit_package_mono_switch_discovery import BASES, BUILD_FRAME, DiscoveryCompiler, FIND_SECTION, READ_SLOT
 from .audit_package_profiled_mono_image import MODULE, MODULE_HASH, TRACE
 from .audit_package_ranges_to_edges import EXPAND
 from .audit_package_trace_catalog import EVIDENCE, read_catalog
@@ -122,6 +122,7 @@ class ModuleDiscovery(DiscoveryCompiler):
         assert all(a < b for a, b in zip(heads, heads[1:]))
         head_set = set(heads)
         other, calls, jumps, indirect_calls, indirect_jumps = independent
+        self.intel_only_starts = sorted(head_set - other)
         seeds = profiled_section_candidates(start, end, initial, calls, (), indirect_calls, (), outgoing)
         assert stages[0] == seeds
         expected = profiled_section_candidates(start, end, initial, calls, jumps, indirect_calls, indirect_jumps, outgoing)
@@ -131,7 +132,7 @@ class ModuleDiscovery(DiscoveryCompiler):
             exception_entries=fingerprint(initial), call_and_exception_seeds=fingerprint(seeds),
             shared_jump_rounds=stages[1:], candidates=fingerprint(candidates), failure_positions=fingerprint(failures),
             intel_instruction_starts=fingerprint(heads), independent_instruction_starts=fingerprint(sorted(other)),
-            intel_only=fingerprint(sorted(head_set - other)), independent_only=fingerprint(sorted(other - head_set)),
+            intel_only=fingerprint(self.intel_only_starts), independent_only=fingerprint(sorted(other - head_set)),
             unindexed_profile_sources=sorted(set(outgoing) - head_set),
             unindexed_profile_destinations=sorted(set(incoming) - head_set))
 
@@ -139,6 +140,7 @@ class ModuleDiscovery(DiscoveryCompiler):
         loaded = self.loaded
         observed, admitted, returns, effective = [], [], [], []
         substitutions = defaultdict(dict)
+        self.signed_table_bases = {}
 
         def capture(vm, pc, size, rva):
             owner, = self.get(FRAME + 0xb50, 'Q')
@@ -156,12 +158,17 @@ class ModuleDiscovery(DiscoveryCompiler):
                 inst, = self.get(frame + 0x2a0, 'Q')
                 jump = self.get(inst + 0x50, 'Q')[0] - loaded
                 address = vm.reg_read(x.UC_X86_REG_RDI)
+                table = vm.reg_read(x.UC_X86_REG_R14) - loaded
+                if rva == READ_SLOT:
+                    base = vm.reg_read(x.UC_X86_REG_R15) - loaded
+                    previous = self.signed_table_bases.setdefault((jump, table), base)
+                    assert previous == base
+                    return
                 assert self.get(address, 'i') == (0,) and vm.reg_read(x.UC_X86_REG_RDX) == frame + 0x50
                 target = self.get(frame + 0x50, 'Q')[0] - loaded
-                table = vm.reg_read(x.UC_X86_REG_R14) - loaded
                 substitutions[jump, table][address-loaded] = target
 
-        hooks = self.watch((WINDOW_READY, START_WORKER, EFFECTIVE_WINDOW, WORKER_RETURN, 0x1a525b), capture)
+        hooks = self.watch((WINDOW_READY, START_WORKER, EFFECTIVE_WINDOW, WORKER_RETURN, READ_SLOT, 0x1a525b), capture)
         self.run(0x18167a, 0x1818bd)
         for hook in hooks:
             self.vm.hook_del(hook)
@@ -218,7 +225,8 @@ def table_sections(probe, vector, module, substitutions, outgoing):
             observed_zeros = substitutions.get((site, address), {})
             zeros = [(i, observed_zeros[address + 4*i]) for i, word in enumerate(words) if word == 0]
             replacements = dict(zeros)
-            assert targets == [replacements[i] if value == 0 else value for i, value in enumerate(words)]
+            base = p.signed_table_bases[site, address]
+            assert targets == [replacements[i] if value == 0 else base + value for i, value in enumerate(words)]
             section = module.get_section_by_rva(address).Name.rstrip(b'\0').decode('ascii')
             sampled = outgoing.get(site, {})
             sections.append(dict(owner=owner, jump=site, table=address, source_section=section,
@@ -226,6 +234,8 @@ def table_sections(probe, vector, module, substitutions, outgoing):
                                  sampled_targets=len(set(targets).intersection(sampled)),
                                  profiled_executions=sum(n for n, _ in sampled.values()),
                                  zero_replacements=zeros, targets_sha256=fingerprint(targets)['sha256']))
+            if base:
+                sections[-1]['relative_base_rva'] = base
         else:
             row = sections[-1]
             handle, = p.get(BUILD_FRAME + 0x380, 'Q')
@@ -273,8 +283,8 @@ def finish_replay(p, vector, module, substitutions, outgoing):
                 retained_table_jumps=[row['jump'] for row in final])
 
 
-def replay(image, module, section, serialized, independent, loaded):
-    p = ModuleDiscovery(image, module, loaded)
+def replay(image, module, section, serialized, independent, loaded, *, filename=MODULE):
+    p = ModuleDiscovery(image, module, loaded, filename=filename)
     start = section.VirtualAddress
     end = start + section.Misc_VirtualSize
     relocations = p.apply_image_relocations(module)

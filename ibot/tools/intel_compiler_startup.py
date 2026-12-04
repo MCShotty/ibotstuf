@@ -11,7 +11,7 @@ from .audit_intel_ext_tsp_inputs import NO_THREADS
 from .audit_intel_profile_jump_table_counts import JUMP_TABLES
 from .audit_intel_split_scheduler import BATCHES, THREADS
 from .audit_intel_x86_native_decode import RETURN, TLS
-from .audit_package_mono_compiler_intake import Compiler
+from .audit_package_mono_compiler_intake import Compiler, MODULE
 from .audit_package_mono_module_discovery import fingerprint
 
 
@@ -23,9 +23,9 @@ PROCESS = 2**64 - 1
 
 
 class InitializedCompiler(Compiler):
-    def __init__(self, image, module, raw, loaded):
+    def __init__(self, image, module, raw, loaded, *, filename=MODULE):
         self.mutex_depth = Counter()
-        super().__init__(image, module, raw, loaded)
+        super().__init__(image, module, raw, loaded, filename=filename)
         self.last_error = 0
         self.exit_callbacks = []
         self.install_services(image)
