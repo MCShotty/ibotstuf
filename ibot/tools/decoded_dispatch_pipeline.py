@@ -6,7 +6,7 @@ from itertools import chain
 from ibot.reference.decoded_block_layout import decoded_block_alignments, place_profiled_blocks
 from ibot.reference.decoded_dependency_loops import decoded_dependency_loops
 from ibot.reference.decoded_function_order import order_decoded_functions
-from ibot.reference.decoded_mispredict import convert_profiled_arm, measured_region_size
+from ibot.reference.decoded_mispredict import convert_profiled_arm, region_decisions
 from ibot.reference.decoded_module import normalize_decoded_function, remove_decoded_nops
 from ibot.reference.decoded_scalar_dependency import (DependencyCall, ScalarDependencyRegisters, analyze_register_loop,
                                                      select_dependency_callee)
@@ -16,7 +16,6 @@ from ibot.reference.false_dependencies import (false_dependency_call_form, false
 from ibot.reference.guarded_block_layout import JCC, fix_guarded_branches
 from ibot.reference.inline_module import inline_decoded_calls
 from ibot.reference.inline_traversal import INDIRECT_BRANCH_OPCODES
-from ibot.reference.loop_analysis import block_postdominators
 from ibot.reference.mispredict import branch_is_eligible, region_fits
 from ibot.reference.promotion import block_admits_promotion
 from ibot.reference.vector_lift_operands import llvm_lift_tables
@@ -54,31 +53,30 @@ def branch_conversion_tables(tool):
     return roots, widths, desc, aliases, register_subregisters(tool), instruction_flags(tool), memory_operand_indices(tool)
 
 
-def convert_mispredictions(functions, tool):
+def convert_mispredictions(functions, tool, *, tail_sites=None):
     conditional = converted = 0
     result = dict(functions)
     tables = None
     for rva, fn in functions.items():
         if not fn.has_optimizable_cfg:
             continue
-        joins = None
+        candidates = []
         for original in fn.blocks:
             if len(original.successors) != 2 or not any(row.opcode in JCC for row in original.code[-2:]):
                 continue
             conditional += 1
             first, second = original.successors
             if branch_is_eligible(2, True, original.count, first.samples, second.samples, first.misses):
-                if joins is None:
-                    joins = block_postdominators(fn.blocks)
-                    successors = {b.label: tuple(e.target for e in b.successors) for b in fn.blocks}
-                    instruction_counts = {b.label: len(b.code) for b in fn.blocks}
-                join = joins[original.label]
-                if join is None or not region_fits(*measured_region_size(original.label, join, successors, instruction_counts)):
+                candidates.append(original.label)
+        if candidates:
+            if tables is None:
+                tables = branch_conversion_tables(tool)
+            tails = tail_sites.get(rva, ()) if tail_sites is not None else ()
+            for head, _, size in region_decisions(fn, candidates, tables, tails):
+                if size is None or not region_fits(*size):
                     continue
-                if tables is None:
-                    tables = branch_conversion_tables(tool)
                 current = result[rva]
-                result[rva] = convert_profiled_arm(current, original.label, *tables)
+                result[rva] = convert_profiled_arm(current, head, *tables)
                 converted += result[rva] is not current
     return result, conditional, converted
 

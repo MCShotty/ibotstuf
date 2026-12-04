@@ -1,0 +1,718 @@
+{
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "module_sha256": "c17c73cb781ed3b14f7a9b5b28bf59a7ff45af2b8f3f869bd40ef219c2f57688",
+  "profile_sha256": "70b55fe6c3680196ae618575c4b7c732bfd05ec69c9024ea772090aedab013c5",
+  "load_addresses": [
+    5368709120,
+    139637976727552
+  ],
+  "opcode_catalog": {
+    "opcodes": 19817,
+    "memory_operands": 10322,
+    "address_slots_sha256": "57b4ad9f4d2fdde5200769b948473e23657c61e1726429c0ebcc8aa963728d89",
+    "classes": {
+      "nop": [
+        "NOOP",
+        "NOOPL",
+        "NOOPLr",
+        "NOOPQ",
+        "NOOPQr",
+        "NOOPW",
+        "NOOPWr"
+      ],
+      "lea": [
+        "LEA16r",
+        "LEA32r",
+        "LEA64_32r",
+        "LEA64r"
+      ],
+      "cmp": [
+        "CMP16i16",
+        "CMP16mi",
+        "CMP16mi8",
+        "CMP16mr",
+        "CMP16ri",
+        "CMP16ri8",
+        "CMP16rm",
+        "CMP16rr",
+        "CMP16rr_REV",
+        "CMP32i32",
+        "CMP32mi",
+        "CMP32mi8",
+        "CMP32mr",
+        "CMP32ri",
+        "CMP32ri8",
+        "CMP32rm",
+        "CMP32rr",
+        "CMP32rr_REV",
+        "CMP64i32",
+        "CMP64mi32",
+        "CMP64mi8",
+        "CMP64mr",
+        "CMP64ri32",
+        "CMP64ri8",
+        "CMP64rm",
+        "CMP64rr",
+        "CMP64rr_REV",
+        "CMP8i8",
+        "CMP8mi",
+        "CMP8mi8",
+        "CMP8mr",
+        "CMP8ri",
+        "CMP8ri8",
+        "CMP8rm",
+        "CMP8rr",
+        "CMP8rr_REV"
+      ],
+      "test": [
+        "TEST16i16",
+        "TEST16mi",
+        "TEST16mr",
+        "TEST16ri",
+        "TEST16rr",
+        "TEST32i32",
+        "TEST32mi",
+        "TEST32mr",
+        "TEST32ri",
+        "TEST32rr",
+        "TEST64i32",
+        "TEST64mi32",
+        "TEST64mr",
+        "TEST64ri32",
+        "TEST64rr",
+        "TEST8i8",
+        "TEST8mi",
+        "TEST8mr",
+        "TEST8ri",
+        "TEST8rr"
+      ],
+      "setcc": [
+        "SETCCm",
+        "SETCCm_EVEX",
+        "SETCCr",
+        "SETCCr_EVEX"
+      ],
+      "load": [
+        "MOV16rm",
+        "MOV32rm",
+        "MOV64rm"
+      ],
+      "store": [
+        "MOV16mr",
+        "MOV32mr",
+        "MOV64mr",
+        "MOV8mr"
+      ],
+      "simple": [
+        "LEAVE",
+        "LEAVE64",
+        "MOV16rr",
+        "MOV32rr",
+        "MOV64rr",
+        "MOV8rr"
+      ],
+      "cmovrr": [
+        "CMOV16rr",
+        "CMOV32rr",
+        "CMOV64rr"
+      ],
+      "cmovrm": [
+        "CMOV16rm",
+        "CMOV32rm",
+        "CMOV64rm"
+      ]
+    }
+  },
+  "verdicts": {
+    "functions": 36,
+    "instructions": 13050,
+    "opcodes": 171,
+    "counts": {
+      "accepted": 11591,
+      "call or tail call": 174,
+      "conditional move": 91,
+      "destination register": 321,
+      "implicit definition": 423,
+      "implicit read": 236,
+      "indirect branch": 1,
+      "multiple destinations": 1,
+      "no destination": 3,
+      "return": 39,
+      "stack pointer destination": 51,
+      "stack pointer in LEA": 10,
+      "symbolic address": 109
+    },
+    "tail_sites": 7,
+    "destination_registers": [
+      "R10",
+      "R11",
+      "R12",
+      "R13",
+      "R14",
+      "R15",
+      "R8",
+      "R9",
+      "RAX",
+      "RBP",
+      "RBX",
+      "RCX",
+      "RDI",
+      "RDX",
+      "RSI"
+    ],
+    "decisions_sha256": "7e10186675d69f2ce630f1f697a061fb9e8c349d3f31cc3250f8079cf7e80674",
+    "controls": [
+      {
+        "case": "shift by immediate",
+        "opcode": "SHL32ri",
+        "operands": [
+          [
+            1,
+            "EAX"
+          ],
+          [
+            1,
+            "EAX"
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "rejection": null,
+        "decision_site": null
+      },
+      {
+        "case": "shift by CL",
+        "opcode": "SHL32rCL",
+        "operands": [
+          [
+            1,
+            "EAX"
+          ],
+          [
+            1,
+            "EAX"
+          ]
+        ],
+        "rejection": "implicit read",
+        "decision_site": 8764420
+      },
+      {
+        "case": "compare register",
+        "opcode": "CMP32ri",
+        "operands": [
+          [
+            1,
+            "EAX"
+          ],
+          [
+            2,
+            7
+          ]
+        ],
+        "rejection": null,
+        "decision_site": null
+      },
+      {
+        "case": "compare implicit accumulator",
+        "opcode": "CMP32i32",
+        "operands": [
+          [
+            2,
+            7
+          ]
+        ],
+        "rejection": "implicit read",
+        "decision_site": 8764420
+      },
+      {
+        "case": "set byte from flags",
+        "opcode": "SETCCr",
+        "operands": [
+          [
+            1,
+            "AL"
+          ],
+          [
+            2,
+            5
+          ]
+        ],
+        "rejection": null,
+        "decision_site": null
+      },
+      {
+        "case": "set memory from flags",
+        "opcode": "SETCCm",
+        "operands": [
+          [
+            1,
+            "RAX"
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            null
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            null
+          ],
+          [
+            2,
+            5
+          ]
+        ],
+        "rejection": null,
+        "decision_site": null
+      },
+      {
+        "case": "integer destination",
+        "opcode": "MOV32ri",
+        "operands": [
+          [
+            1,
+            "EAX"
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "rejection": null,
+        "decision_site": null
+      },
+      {
+        "case": "stack pointer destination",
+        "opcode": "MOV32ri",
+        "operands": [
+          [
+            1,
+            "ESP"
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "rejection": "stack pointer destination",
+        "decision_site": 8763808
+      },
+      {
+        "case": "frame leave",
+        "opcode": "LEAVE64",
+        "operands": [],
+        "rejection": "implicit definition",
+        "decision_site": 8764338
+      },
+      {
+        "case": "numeric address",
+        "opcode": "MOV64rm",
+        "operands": [
+          [
+            1,
+            "RAX"
+          ],
+          [
+            1,
+            "RDX"
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            null
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            1,
+            null
+          ]
+        ],
+        "rejection": null,
+        "decision_site": null
+      },
+      {
+        "case": "symbolic address",
+        "opcode": "MOV64rm",
+        "operands": [
+          [
+            1,
+            "RAX"
+          ],
+          [
+            1,
+            "RDX"
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            null
+          ],
+          [
+            5,
+            "symbol"
+          ],
+          [
+            1,
+            null
+          ]
+        ],
+        "rejection": "symbolic address",
+        "decision_site": 8763859
+      },
+      {
+        "case": "ordinary address calculation",
+        "opcode": "LEA64r",
+        "operands": [
+          [
+            1,
+            "RAX"
+          ],
+          [
+            1,
+            "RDX"
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            null
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            1,
+            null
+          ]
+        ],
+        "rejection": null,
+        "decision_site": null
+      },
+      {
+        "case": "stack address calculation",
+        "opcode": "LEA64r",
+        "operands": [
+          [
+            1,
+            "RAX"
+          ],
+          [
+            1,
+            "RSP"
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            null
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            1,
+            null
+          ]
+        ],
+        "rejection": "stack pointer in LEA",
+        "decision_site": 8764067
+      },
+      {
+        "case": "stack base",
+        "opcode": "ADD64mr",
+        "operands": [
+          [
+            1,
+            "RSP"
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            null
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            null
+          ],
+          [
+            1,
+            "RAX"
+          ]
+        ],
+        "rejection": null,
+        "decision_site": null
+      },
+      {
+        "case": "stack source",
+        "opcode": "ADD64mr",
+        "operands": [
+          [
+            1,
+            "RAX"
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            null
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            null
+          ],
+          [
+            1,
+            "RSP"
+          ]
+        ],
+        "rejection": "stack pointer outside address base",
+        "decision_site": 8765143
+      },
+      {
+        "case": "stack base and source",
+        "opcode": "ADD64mr",
+        "operands": [
+          [
+            1,
+            "RSP"
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            null
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            null
+          ],
+          [
+            1,
+            "RSP"
+          ]
+        ],
+        "rejection": "repeated stack pointer input",
+        "decision_site": 8765120
+      },
+      {
+        "case": "one exchange destination",
+        "opcode": "XCHG64rr",
+        "operands": [
+          [
+            1,
+            "RAX"
+          ],
+          [
+            1,
+            "RAX"
+          ],
+          [
+            1,
+            "RAX"
+          ],
+          [
+            1,
+            "RAX"
+          ]
+        ],
+        "rejection": null,
+        "decision_site": null
+      },
+      {
+        "case": "two exchange destinations",
+        "opcode": "XCHG64rr",
+        "operands": [
+          [
+            1,
+            "RAX"
+          ],
+          [
+            1,
+            "RCX"
+          ],
+          [
+            1,
+            "RAX"
+          ],
+          [
+            1,
+            "RCX"
+          ]
+        ],
+        "rejection": "multiple destinations",
+        "decision_site": 8764619
+      },
+      {
+        "case": "integer load",
+        "opcode": "MOV32rm",
+        "operands": [
+          [
+            1,
+            "EAX"
+          ],
+          [
+            1,
+            "RAX"
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            null
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            null
+          ]
+        ],
+        "rejection": null,
+        "decision_site": null
+      },
+      {
+        "case": "vector load",
+        "opcode": "MOVQI2PQIrm",
+        "operands": [
+          [
+            1,
+            "XMM0"
+          ],
+          [
+            1,
+            "RAX"
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            null
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            null
+          ]
+        ],
+        "rejection": "destination register",
+        "decision_site": 8764862
+      },
+      {
+        "case": "register conditional move",
+        "opcode": "CMOV32rr",
+        "operands": [
+          [
+            1,
+            "EAX"
+          ],
+          [
+            1,
+            "EAX"
+          ],
+          [
+            1,
+            "ECX"
+          ],
+          [
+            2,
+            5
+          ]
+        ],
+        "rejection": "conditional move",
+        "decision_site": 8764102
+      },
+      {
+        "case": "memory conditional move",
+        "opcode": "CMOV32rm",
+        "operands": [
+          [
+            1,
+            "EAX"
+          ],
+          [
+            1,
+            "EAX"
+          ],
+          [
+            1,
+            "RAX"
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            null
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            null
+          ],
+          [
+            2,
+            5
+          ]
+        ],
+        "rejection": "conditional move",
+        "decision_site": 8764122
+      }
+    ]
+  }
+}

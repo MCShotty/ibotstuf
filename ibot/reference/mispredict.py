@@ -1,6 +1,6 @@
 """Admission rules for Intel's profile-guided conditional branch conversion."""
 
-from collections.abc import Collection, Iterator, Mapping
+from collections.abc import Callable, Collection, Iterator, Mapping
 from dataclasses import dataclass
 from typing import NamedTuple
 
@@ -218,9 +218,10 @@ def follow_linear_region_arms(head: int, successors: tuple[int, int], exit_block
 
 
 def build_nested_regions(head: int, graph: Mapping[int, tuple[int, ...]], postdominators: Mapping[int, int],
-                         branch_conditions: Mapping[int, int], unsuitable: frozenset[int]) -> NestedRegions:
+                         branch_conditions: Mapping[int, int], unsuitable: frozenset[int] | Callable[[int], bool]) -> NestedRegions:
     entries, visits = [], []
     decisions, members, conditions, links = {}, {}, {}, {}
+    blocked = unsuitable if callable(unsuitable) else unsuitable.__contains__
 
     def attach(parent, target):
         if parent is None:
@@ -240,21 +241,21 @@ def build_nested_regions(head: int, graph: Mapping[int, tuple[int, ...]], postdo
         if current == postdominators[owner] or current in region:
             attach(parent, current)
             return True
-        if current in unsuitable:
+        if blocked(current):
             return False
         region.add(current)
         active.add(current)
         successors = graph[current]
         if len(successors) == 1:
             attach(parent, current)
-            success = follow(owner, successors[0], current, active)
-        elif build(current):
+            success = yield follow(owner, successors[0], current, active)
+        elif (yield build(current)):
             nested = members[current]
             region.update(nested)
             added = nested - active
             active.update(added)
             attach(parent, current)
-            success = follow(owner, postdominators[current], None, active)
+            success = yield follow(owner, postdominators[current], None, active)
             if success:
                 active.difference_update(added)
         else:
@@ -274,16 +275,29 @@ def build_nested_regions(head: int, graph: Mapping[int, tuple[int, ...]], postdo
         exit_block = postdominators[entry]
         paths = tuple(block for block in reversed(graph[entry]) if block != exit_block)
         active = set()
-        valid = not any(block in unsuitable for block in paths) and all(
-            follow(entry, block, entry, active) for block in paths
-        )
+        valid = not any(blocked(block) for block in paths)
+        if valid:
+            for block in paths:
+                if not (yield follow(entry, block, entry, active)):
+                    valid = False
+                    break
         if valid:
             attach(entry, exit_block)
             conditions[entry] = branch_conditions[entry]
         decisions[entry] = valid
         return valid
 
-    admitted = build(head)
+    # A measured function can contain more consecutive blocks than Python's recursion limit.
+    pending, admitted = [build(head)], None
+    while pending:
+        try:
+            child = pending[-1].send(admitted)
+        except StopIteration as done:
+            pending.pop()
+            admitted = done.value
+        else:
+            pending.append(child)
+            admitted = None
     return NestedRegions(admitted, tuple(entries), tuple(visits), tuple(sorted(decisions.items())),
                          tuple((entry, tuple(sorted(nodes))) for entry, nodes in sorted(members.items())),
                          tuple(sorted(conditions.items())),

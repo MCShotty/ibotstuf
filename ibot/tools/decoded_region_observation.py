@@ -6,6 +6,7 @@ import json
 from unicorn import x86_const as x
 
 from ibot.reference import mispredict as mp
+from ibot.reference.inline_module import TAIL_CALL_TAGS
 from . import audit_intel_zlib_compilation as z
 from .audit_intel_mispredict_admission import OPTIONS, REWRITE, STACK_GATE
 from .audit_intel_mispredict_flags_lowering import COMPUTE
@@ -14,6 +15,17 @@ from .audit_intel_profiled_mispredict_branches import REGION_CALL
 from .audit_package_mono_compiler_intake import block_vector
 from .audit_package_mono_early_cfg import EarlyBlocks, decoded
 from .decoded_dispatch_pipeline import convert_mispredictions
+
+
+def snapshot_with_tail_sites(capture):
+    tails = {}
+
+    def annotations(owner, label, index, operands):
+        if any(kind == 2 and ((value >> 56) & 255) in TAIL_CALL_TAGS for kind, value in operands):
+            tails.setdefault(owner, set()).add((label, index))
+
+    state = capture.snapshot(observe_annotations=annotations)
+    return decoded(state, capture.preserve_nops), tails
 
 
 def member_stack_records(machine, node):
@@ -50,17 +62,18 @@ def observe_regions(machine, image, tool, *, inspect_input=None):
     assert options == asdict(mp.DEFAULT_OPTIONS)
     report = dict(options=options, regions=[])
     pending, locations, originals = {}, {}, {}
-    capture = current = None
+    capture = current = tails = None
 
     def region_key(region):
         node, = machine.get(region+0x30, 'Q')
         return locations[machine.get(node, 'Q')[0]]
 
     def observe(vm, pc, size, site):
-        nonlocal capture, current
+        nonlocal capture, current, tails
         if site == entry:
             capture = EarlyBlocks(machine, image)
-            originals.update(decoded(capture.snapshot(), capture.preserve_nops))
+            functions, tails = snapshot_with_tail_sites(capture)
+            originals.update(functions)
             if inspect_input is not None:
                 report['input'] = inspect_input(originals)
             for owner, labels in capture.labels.items():
@@ -69,7 +82,8 @@ def observe_regions(machine, image, tool, *, inspect_input=None):
         elif site == end:
             capture.register_blocks()
             after = decoded(capture.snapshot(), capture.preserve_nops)
-            predicted, conditionals, installed = convert_mispredictions({r: f for r, (f, _, _) in originals.items()}, tool)
+            predicted, conditionals, installed = convert_mispredictions(
+                {r: f for r, (f, _, _) in originals.items()}, tool, tail_sites=tails)
             assert predicted.keys() == after.keys()
             for owner, fn in predicted.items():
                 assert fn == after[owner][0], hex(owner)

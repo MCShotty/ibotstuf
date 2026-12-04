@@ -17647,6 +17647,44 @@ results and branch-entry counts under x86-64 emulation at each address.
 
 [Region counting and register restoration](../reference/decoded_mispredict.py) · [Comparison with Intel](../tools/audit_intel_zlib_nested_limits.py) · [Branch decisions and linked images](../evidence/intel-1.0.10072.1125/zlib-nested-limits.json)
 
+## Reconstruction 744 · Which x86 instructions can enter a branch-conversion region
+
+The reconstruction matched Intel's instruction check on all **13,050**
+instructions in the 36 selected Windows zlib functions. Intel accepted
+11,591 and rejected 1,459. For every rejection the reconstruction also
+identified the reason observed inside the original worker. The comparison
+covered 171 distinct opcodes and seven annotated tail-call sites. It
+produced the same decisions at both load addresses.
+
+Operand values matter even when the opcode stays the same. Intel accepted
+an integer load with an ordinary displacement and rejected the same load
+with a symbolic displacement. It accepted an add to memory using RSP as
+the address base. Using RSP as the value to add made it reject the
+instruction, as did using RSP for both operands. An exchange writing one
+distinct register passed. An exchange writing two distinct registers
+failed. Twenty-two controlled instructions exercise these choices and
+the treatment of implicit registers, conditional moves and vector loads.
+
+Across the full catalog of **19,817** opcodes, the reconstruction matched
+Intel's address operand index for all 10,322 forms with an encoded memory
+operand and its absence for the other forms. Separate comparisons covered
+the complete opcode sets Intel uses for NOPs, simple moves, conditional
+moves, address calculations, compares, tests and conditional byte sets.
+
+One measured compression and decompression profile exercised five early
+rejections. Three branches contained a shift with an implicit CL input.
+A fourth contained a conditional move and a fifth contained a load into
+a vector register. Intel stopped at the predicted instruction in every
+case. Two additional branches reached the size check and exceeded the
+two-block limit. A second profile activated one neighboring branch that
+Intel converted. The miss counts for these comparisons were controlled.
+The reconstruction matched all 13 pass outputs, both relocation vectors
+and every byte of the 55,424-byte and 55,456-byte images at two load
+addresses. Both images matched the original results on all 12 workload
+cases and the visit counts at all eight branch heads under x86-64 emulation.
+
+[Instruction and region decisions](../reference/decoded_mispredict.py) · [Original-worker verdicts and operand controls](../evidence/intel-1.0.10072.1125/mispredict-instruction-suitability.json) · [Full compiler comparison](../tools/audit_intel_zlib_instruction_regions.py) · [Linked images and workload results](../evidence/intel-1.0.10072.1125/zlib-instruction-regions.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -17727,8 +17765,10 @@ results and branch-entry counts under x86-64 emulation at each address.
    Checkpoint 742 computes physical and virtual joins and verifies the
    two-return rejection. Checkpoint 743 reproduces the nested size decisions,
    the eight-record register restoration and the taken-path lowering result.
-   Compare instruction eligibility before the size check across the measured
-   module, including implicit-register and vector instructions.
+   Checkpoint 744 reproduces instruction eligibility across the measured
+   zlib module, including implicit-register and vector instructions.
+   Compare simultaneous branch rewrites across the full set of measured
+   conditionals, including accepted regions that interact in one function.
    Checkpoints 499–503 cover
    inlined waits, selected alignment and both output routes for an
    acyclic promoted caller. Checkpoints 504–505 trace a surviving

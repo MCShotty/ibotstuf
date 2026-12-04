@@ -1,21 +1,128 @@
 """Reconstruct size, register restoration and lowering decisions for profiled x86 branches."""
 
 from dataclasses import replace
+from functools import cache
 
 from . import mispredict as mp
 from .control_flow import Edge, EdgeKind
 from .decoded_liveness import decoded_live_registers
+from .decoded_module import X86_NOPS
 from .guarded_block_layout import JCC
+from .inline_module import is_tail_call
+from .loop_analysis import block_postdominators
 from .x86_shortening import prime_operand_count
 
 
 RSP = 61
 EFLAGS = 28
 MEMORY_EFFECTS = (1 << 19) | (1 << 20)  # LLVM descriptor bits for mayLoad and mayStore.
+MEMORY_MOVES = frozenset(('MOV16rm', 'MOV32rm', 'MOV64rm', 'MOV8mr', 'MOV16mr', 'MOV32mr', 'MOV64mr'))
+ADDRESS_MOVES = frozenset(('LEA16r', 'LEA32r', 'LEA64_32r', 'LEA64r'))
+CONDITIONAL_MOVES = frozenset(mp.CONDITIONAL_MOVE_OPCODES.values())
+SET_CONDITIONS = frozenset(('SETCCm', 'SETCCm_EVEX', 'SETCCr', 'SETCCr_EVEX'))
+COMPARE_AND_TEST = frozenset("""
+    CMP8i8 CMP8mi CMP8mi8 CMP8mr CMP8ri CMP8ri8 CMP8rm CMP8rr CMP8rr_REV
+    CMP16i16 CMP16mi CMP16mi8 CMP16mr CMP16ri CMP16ri8 CMP16rm CMP16rr CMP16rr_REV
+    CMP32i32 CMP32mi CMP32mi8 CMP32mr CMP32ri CMP32ri8 CMP32rm CMP32rr CMP32rr_REV
+    CMP64i32 CMP64mi32 CMP64mi8 CMP64mr CMP64ri32 CMP64ri8 CMP64rm CMP64rr CMP64rr_REV
+    TEST8i8 TEST8mi TEST8mr TEST8ri TEST8rr TEST16i16 TEST16mi TEST16mr TEST16ri TEST16rr
+    TEST32i32 TEST32mi TEST32mr TEST32ri TEST32rr TEST64i32 TEST64mi32 TEST64mr TEST64ri32 TEST64rr
+""".split())
 
 
 def prime(row):
     return row.operands[:prime_operand_count(row.operands)]
+
+
+def instruction_rejection(row, roots, descriptor, flags, memory_index, *, tail_call):
+    """Return the first reason Intel excludes this instruction from a conversion region."""
+    name, operands = row.opcode, prime(row)
+    count = descriptor.explicit_definitions
+    defined = {reg for kind, reg in operands[:count] if kind == 1}
+    if any(roots[reg] == RSP for reg in defined):
+        return 'stack pointer destination'
+
+    address = operands[memory_index:memory_index + 5] if memory_index is not None else ()
+    form = tuple(kind for kind, _ in address)
+    valid_address = form in ((1, 2, 1, 2, 1), (1, 2, 1, 5, 1))
+    if valid_address and address[3][0] == 5:
+        return 'symbolic address'
+
+    if mp.simple_register_move(row) is None:
+        if name in X86_NOPS or name in MEMORY_MOVES:
+            return None
+        if name in ADDRESS_MOVES:
+            if any(kind == 1 and reg and roots[reg] == RSP for kind, reg in operands):
+                return 'stack pointer in LEA'
+            return None
+        if name in CONDITIONAL_MOVES:
+            return 'conditional move'
+        if flags & (1 << 7) or tail_call:
+            return 'call or tail call'
+        if flags & (1 << 5):
+            return 'return'
+        if flags & (1 << 11):
+            return 'indirect branch'
+        if flags & (1 << 10):
+            return None
+
+    if any(reg != EFLAGS for reg in descriptor.implicit_definitions):
+        return 'implicit definition'
+    if descriptor.implicit_reads and (name not in SET_CONDITIONS or any(reg != EFLAGS for reg in descriptor.implicit_reads)):
+        return 'implicit read'
+    if len(defined) > 1:
+        return 'multiple destinations'
+    if not defined and name not in COMPARE_AND_TEST:
+        if not flags & (1 << 20):
+            return 'no destination'
+        if not valid_address:
+            return 'invalid store address'
+    if any(roots[reg] not in mp.TEMPORARY_GPR_CANDIDATES for reg in defined):
+        return 'destination register'
+
+    stack_inputs = sum(kind == 1 and reg != 0 and roots[reg] == RSP for kind, reg in operands[count:])
+    if flags & MEMORY_EFFECTS:
+        if not valid_address:
+            return 'invalid memory address'
+        if stack_inputs > 1:
+            return 'repeated stack pointer input'
+        if stack_inputs == 1 and address[0][1] != RSP:
+            return 'stack pointer outside address base'
+    elif stack_inputs:
+        return 'stack pointer input'
+    return None
+
+
+def region_decisions(function, candidates, tables, tail_sites=()):
+    """Yield the first unsuitable instruction or the measured size for each candidate."""
+    roots, _, descriptors, _, _, flags, memory_indices = tables
+    blocks = {block.label: block for block in function.blocks}
+    successors = {k: tuple(edge.target for edge in b.successors) for k, b in blocks.items()}
+    counts = {k: len(b.code) for k, b in blocks.items()}
+    joins = {k: v for k, v in block_postdominators(function.blocks).items() if v is not None}
+    conditions = {k: prime(row)[1][1] for k, b in blocks.items() if len(b.successors) == 2
+                  for row in b.code[-2:] if row.opcode in JCC}
+
+    @cache
+    def block_rejection(label):
+        for index, row in enumerate(blocks[label].code):
+            name = row.opcode
+            rejection = instruction_rejection(row, roots, descriptors[name], flags[name], memory_indices.get(name),
+                                              tail_call=(label, index) in tail_sites or is_tail_call(row))
+            if rejection is not None:
+                return label, index, name, rejection
+        return None
+
+    def unsuitable(label):
+        nonlocal failure
+        failure = block_rejection(label)
+        return failure is not None
+
+    for head in candidates:
+        failure = None
+        region = mp.build_nested_regions(head, successors, joins, conditions, unsuitable)
+        size = measured_region_size(head, joins[head], successors, counts) if region.admitted else None
+        yield head, failure, size
 
 
 def measured_region_size(head, join, successors, instruction_counts):
