@@ -6,7 +6,7 @@ and original fingerprints](../evidence/retained-checkpoints.json) identify
 which claims and inputs came from that work. This restart uses a separate
 series of local reconstruction milestones.
 
-[Latest checkpoint · 759 · Default automatic thread placement across sampling cycles](#reconstruction-759--default-automatic-thread-placement-across-sampling-cycles)
+[Latest checkpoint · 760 · Address exclusions through inlining and execution](#reconstruction-760--address-exclusions-through-inlining-and-execution)
 
 ## Reconstruction 1 · Control flow
 
@@ -18249,6 +18249,32 @@ aggregate mask was `0x8100`, Intel opened the selected threads and
 skipped their affinity calls because the intersection was empty.
 [Portable cycle decisions](../reference/hot_thread_affinity.py) · [Original worker replay](../tools/audit_intel_hot_thread_automatic_controller.py) · [All 18 cycles and individual requests](../evidence/intel-1.0.10072.1125/hot-thread-automatic-controller.json)
 
+## Reconstruction 760 · Address exclusions through inlining and execution
+
+Two Intel application presets use `DebugNoOptimizeFuncAddresses`. The
+Hollow Knight Silksong preset removes one exact function start and
+Hogwarts Legacy removes four. Intel normalizes each candidate relative
+to the first selected code section and treats its start as
+`0x140001000`. Both presets selected the expected starts from a
+17-entry test index at two load addresses. Every adjacent start
+one byte before or after a configured address survived.
+
+The same filter now runs in the independent PE compiler after frequency
+and boundary selection, before call targets receive function symbols.
+On a profiled numerical DLL, the explicit list removed starts
+`0x1040` and `0x1070`. Listing `0x1051` left the function at
+`0x1050` available for inlining. With an empty list the compiler
+inlined all four helpers and emitted 224 bytes. With the three-entry
+list it emitted 160 bytes. Hardware traces showed the linked caller
+returning to the two excluded helpers in the source image on every
+input. All four numerical results were identical in both configurations.
+
+The independent reconstruction matched Intel's dispatcher input, all
+13 pass outputs and the complete linked code at both load addresses.
+The game presets supplied their original settings for the index test.
+The execution test used the numerical DLL and its own address list.
+[Address normalization](../reference/debug_function_addresses.py) · [PE compiler intake](../tools/pe_profile_intake.py) · [Original compiler and execution audit](../tools/audit_intel_debug_function_addresses.py) · [Settings, code hashes and calls](../evidence/intel-1.0.10072.1125/debug-function-addresses.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -18347,6 +18373,8 @@ skipped their affinity calls because the intersection was empty.
    shipped Mono profile, including 84 additional exclusions.
    Checkpoint 759 follows the default automatic controller through changes in
    selection, empty rankings, recovery and restricted process affinity.
+   Checkpoint 760 carries exact address exclusions through call binding,
+   inlining, linked output and execution.
    Checkpoints 499–503 cover
    inlined waits, selected alignment and both output routes for an
    acyclic promoted caller. Checkpoints 504–505 trace a surviving

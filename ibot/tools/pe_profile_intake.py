@@ -6,6 +6,7 @@ from dataclasses import dataclass
 import struct
 
 from ibot.reference.control_flow import Edge, EdgeKind
+from ibot.reference.debug_function_addresses import debug_excluded_functions
 from ibot.reference.decoded_call_promotion import RIP, annotation_value, set_annotation
 from ibot.reference.decoded_module import DecodedBlock, DecodedFunction, X86_NOPS
 from ibot.reference.decoded_profile_counts import (CountBlock, expand_decoded_ranges, lifted_branch_counts,
@@ -350,11 +351,12 @@ def bind_instruction(source, blocks, selected, table_starts, symbol, import_tail
 
 
 def build(module, section, decoded, wire, tool, loaded, *, leaves_only=False, other_functions=(), filter_incomplete=False,
-          speculative=False):
+          speculative=False, debug_no_optimize_func_addresses=''):
     root, = struct.unpack_from('<I', wire)
     branch_bytes, range_bytes = profile_vectors(wire, root)
+    profiled_sections = profile_sections(module, 0)
     outgoing, incoming, ranges = attach_sections(BRANCH.iter_unpack(branch_bytes), RANGE.iter_unpack(range_bytes),
-                                                 (0,), 0, profile_sections(module, 0))
+                                                 (0,), 0, profiled_sections)
     extents, windows = candidate_windows(module, section, decoded, outgoing, incoming)
     if leaves_only:
         windows = [(r, end, admitted) for r, end, admitted in windows if r not in extents]
@@ -387,6 +389,17 @@ def build(module, section, decoded, wire, tool, loaded, *, leaves_only=False, ot
         if rva + final_size < limit:
             bodies[rva] = tuple(row for row in body if row.address < rva + final_size)
         retained.append(rva)
+    if filter_incomplete or boundary_excluded or debug_no_optimize_func_addresses:
+        other_functions = set(other_functions).difference(row['rva'] for row in boundary_excluded)
+    if debug_no_optimize_func_addresses:
+        # Intel removes these starts from the reconciled index before creating function symbols.
+        if not profiled_sections:
+            raise ValueError('A debug address list requires a selected code section')
+        first_text = profiled_sections[0][0]
+        debug_removed = set(debug_excluded_functions(set(retained) | other_functions, first_text,
+                                                     debug_no_optimize_func_addresses))
+        retained = [rva for rva in retained if rva not in debug_removed]
+        other_functions.difference_update(debug_removed)
     selected = {r: bodies[r] for r in retained}
     tables = {pc: item for pc, item in tables.items() if item[0] in selected and pc <= selected[item[0]][-1].address}
     image_switches = {pc: switch for pc, switch in image_switches.items() if pc in tables}
@@ -414,8 +427,8 @@ def build(module, section, decoded, wire, tool, loaded, *, leaves_only=False, ot
     evidence = dict(branch_rows=len(branch_bytes)//BRANCH.size, range_rows=len(range_bytes)//RANGE.size,
                     candidates=fingerprint(r for r, _, _ in windows), admitted=fingerprint(bodies), admitted_import_thunks=len(thunks),
                     selected=fingerprint(retained), selected_import_thunks=len(thunks.intersection(retained)))
-    if filter_incomplete or boundary_excluded:
-        other_functions = set(other_functions).difference(row['rva'] for row in boundary_excluded)
+    if debug_no_optimize_func_addresses:
+        evidence['debug_address_filter'] = dict(first_text_rva=first_text, removed=sorted(debug_removed))
     source = assemble(groups, edges, tables, image_switches, weighted, outgoing, imports, flags, loaded,
                       evidence=evidence, range_updates=committed, other_functions=other_functions,
                       register_tails=register_tails)
