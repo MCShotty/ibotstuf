@@ -23,6 +23,7 @@ from ibot.reference.inline_traversal import INDIRECT_BRANCH_OPCODES
 from ibot.reference.mispredict import branch_is_eligible, region_fits
 from ibot.reference.pass_dispatch import DEFAULT_SETTINGS
 from ibot.reference.ntstore import NTSTORE_COUNT_THRESHOLD
+from ibot.reference.prefetch import PrefetchPolicy, apply_decoded_prefetch
 from ibot.reference.promotion import block_admits_promotion
 from ibot.reference.vector_lift_operands import llvm_lift_tables
 from ibot.reference.wait_instructions import replace_first_tpause
@@ -230,9 +231,13 @@ def apply_dependency_loops(functions, describe, direct, tool, *, jump_table_tag=
 
 
 def predict_through_inlining(functions, headers, symbols, tags, profile_entries, tool, *, promote=None,
-                            optimize_ntstores=None, vectorize_reads=None, observe=lambda name, functions: None):
+                            remove_prefetch=None, optimize_ntstores=None, vectorize_reads=None,
+                            observe=lambda name, functions: None):
     functions = {r: remove_decoded_nops(f) for r, f in functions.items()}
     observe('RemoveNops', functions)
+    if remove_prefetch is not None:
+        functions = remove_prefetch(functions)
+        observe('AngelFireRemovePrefetch', functions)
     if optimize_ntstores is not None:
         functions = optimize_ntstores(functions)
         observe('AngelFireNtStoreOptimizer', functions)
@@ -257,16 +262,24 @@ def predict_through_inlining(functions, headers, symbols, tags, profile_entries,
 def predict_decoded(functions, headers, opcodes, ranks, symbols, tags, profile_entries, original_target, tool, *,
                     promote=None, observe_conversion_input=None, observe_inline_order=None, ntstore=False,
                     ntstore_threshold=NTSTORE_COUNT_THRESHOLD, ntstore_predecessor_order=None,
-                    vector_target=None, observe_vectorization=None):
+                    vector_target=None, observe_vectorization=None, prefetch: PrefetchPolicy | None = None):
     fragments = {r: {label: headers[label].fragment for label in fn.layout} for r, fn in functions.items()}
     alignment = {label: (h.alignment, h.budget) for label, h in headers.items()}
     stages = []
+    prefetch_decisions = None
     ntstore_decisions = None
     vector_decisions = None
 
     def record(name, graph=None):
         graph = functions if graph is None else graph
         stages.append(dict(name=name, **stage_fingerprint(graph, opcodes, ranks, fragments, alignment)))
+
+    def remove_prefetch(graph):
+        nonlocal prefetch_decisions
+        result = apply_decoded_prefetch(graph, {label: header.offset for label, header in headers.items()}, prefetch)
+        prefetch_decisions = dict(modified_blocks=result.modified_blocks, removed_hints=result.removed_hints,
+                                  consumed_entries=result.consumed_entries)
+        return result.functions
 
     def optimize_ntstores(graph):
         nonlocal ntstore_decisions
@@ -301,6 +314,7 @@ def predict_decoded(functions, headers, opcodes, ranks, symbols, tags, profile_e
     record('input')
     inlining, describe, promotion = predict_through_inlining(
         functions, headers, symbols, tags, profile_entries, tool, promote=promote, observe=record,
+        remove_prefetch=remove_prefetch if prefetch is not None else None,
         optimize_ntstores=optimize_ntstores if ntstore else None,
         vectorize_reads=vectorize_reads if vector_target is not None else None)
     if observe_inline_order is not None:
@@ -350,6 +364,8 @@ def predict_decoded(functions, headers, opcodes, ranks, symbols, tags, profile_e
     blocks, forms = symbolic_program(functions, headers, fragments, alignment, original_target, tags.get('NeedOriginalAddress'))
     decisions = dict(indirect_transfers=promotion, inlined_sites=len(inlining.clones), conditional_blocks=conditionals,
                      misprediction_regions=converted, false_dependency=loops, wait_replacements=waits)
+    if prefetch_decisions is not None:
+        decisions['prefetch'] = prefetch_decisions
     if ntstore_decisions is not None:
         decisions['ntstore'] = ntstore_decisions
     if vector_decisions is not None:

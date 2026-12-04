@@ -6,7 +6,7 @@ and original fingerprints](../evidence/retained-checkpoints.json) identify
 which claims and inputs came from that work. This restart uses a separate
 series of local reconstruction milestones.
 
-[Latest checkpoint · 762 · Which frequency setting controls generated code](#reconstruction-762--which-frequency-setting-controls-generated-code)
+[Latest checkpoint · 763 · Cache-hint policy through linked Windows code](#reconstruction-763--cache-hint-policy-through-linked-windows-code)
 
 The independent compiler reproduces all 13 default passes and the
 complete linked code on the shipped Mono profile (601 selected functions,
@@ -18348,6 +18348,35 @@ the high-bit control the cutoff read back as `0xffffffff80000000` and
 all five functions were removed.
 [Frequency conversion](../reference/function_frequency.py) · [Compiler and execution audit](../tools/audit_intel_executable_frequency_pe.py) · [Retained functions, code hashes and call results](../evidence/intel-1.0.10072.1125/executable-frequency-pe.json)
 
+## Reconstruction 763 · Cache-hint policy through linked Windows code
+
+The independent compiler now applies Intel's optional prefetch pass after
+NOP removal and before CFG normalization. The original worker visits
+functions in ascending source-address order, then owned blocks in order,
+then instructions in reverse within each block. One policy cursor spans
+those visits, so moving a hint can change which later hint is removed or
+retargeted.
+
+A numerical Windows DLL contained seven cache hints in five blocks. Its
+128-call source workload exercised both exported functions and the loop.
+Hardware and x86-64 emulation agreed on its 10,800 executed instructions.
+
+| Setting on the same PE and profile | Hints in the linked code | Linked bytes |
+| --- | ---: | ---: |
+| Constructor default, pass disabled | 7 | 128 |
+| Pass enabled, empty policy | 0 | 104 |
+| Pass enabled, five ordered entries for selected blocks | 5 | 124 |
+
+The empty policy removed all seven hints. The mixed policy removed two,
+changed two displacements to `-32` and `+1024`, and preserved the
+rest. The original compiler and reconstruction agreed on all pass
+outputs, function ranges and linked bytes at both load addresses.
+Across 14 calls to the two exports, the disabled, empty and mixed
+policies executed 2,263, 1,611 and 2,206 linked instructions
+respectively. Hardware traces confirmed which hints ran and all
+three configurations returned the same numerical results.
+[Decoded hint policy](../reference/prefetch.py) · [Compiler and execution audit](../tools/audit_intel_prefetch_pe.py) · [Visits, displacements, linked code and returns](../evidence/intel-1.0.10072.1125/prefetch-pe.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -18452,6 +18481,8 @@ all five functions were removed.
    two shipped presets, including exhausted processor choices and empty masks.
    Checkpoint 762 connects the global frequency cutoff and the separate named
    module frequency field to the linked output of the complete compiler.
+   Checkpoint 763 carries the optional cache-hint policy through block
+   selection, whole-program code layout and execution.
    Checkpoints 499–503 cover
    inlined waits, selected alignment and both output routes for an
    acyclic promoted caller. Checkpoints 504–505 trace a surviving

@@ -1,0 +1,1383 @@
+{
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "llvm_version": "19.1.7",
+  "load_addresses": [
+    5368709120,
+    139637976727552
+  ],
+  "exports": {
+    "driver": 4096,
+    "kernel": 4128
+  },
+  "module_sha256": "8876442bb25283f8f6c4ca08d694c1bb7149f07b0490fc898b08a9976c53d95b",
+  "text_sha256": "5f2340d7c151f5c83d80284ae81e0bc4988f9321d0aea97f082254a8b5e6a98d",
+  "profile_sha256": "99ea34b26c68e5154cb77179f339e364d5d08b4d5e245329da16daced6aa411a",
+  "measured_profile": {
+    "calls": 128,
+    "instructions": 10800,
+    "branches": [
+      [
+        4110,
+        4128,
+        128,
+        0
+      ],
+      [
+        4136,
+        4184,
+        32,
+        0
+      ],
+      [
+        4157,
+        4168,
+        544,
+        0
+      ],
+      [
+        4166,
+        4175,
+        336,
+        0
+      ],
+      [
+        4182,
+        4138,
+        784,
+        0
+      ],
+      [
+        4188,
+        4115,
+        128,
+        0
+      ]
+    ],
+    "intervals": [
+      [
+        4096,
+        4110,
+        128
+      ],
+      [
+        4115,
+        4122,
+        128
+      ],
+      [
+        4128,
+        4136,
+        32
+      ],
+      [
+        4128,
+        4157,
+        48
+      ],
+      [
+        4128,
+        4166,
+        48
+      ],
+      [
+        4138,
+        4157,
+        496
+      ],
+      [
+        4138,
+        4166,
+        288
+      ],
+      [
+        4168,
+        4182,
+        496
+      ],
+      [
+        4168,
+        4188,
+        48
+      ],
+      [
+        4175,
+        4182,
+        288
+      ],
+      [
+        4175,
+        4188,
+        48
+      ],
+      [
+        4184,
+        4188,
+        32
+      ]
+    ],
+    "source_return_sha256": "cfd7a38902b6e2050d10a2b447f4d423beaef7e3eca756d2c74d3c61a20c61df"
+  },
+  "scope": "The full optional pass runs with original native formatting and decimal parsing in the initialized compiler VM. The source profile and executed numerical paths match the x86-64 host and Unicorn. At both image addresses native pass fingerprints and unlinked and linked bytes match the independent decoded compiler.",
+  "controls": {
+    "disabled": {
+      "policy": null,
+      "compiler": {
+        "stages": [
+          {
+            "name": "input",
+            "shape": {
+              "functions": 2,
+              "blocks": 7,
+              "mc_instructions": 26,
+              "layout_and_opcodes_sha256": "c549f2d59dab830658cb10ec919090936ca215e6a588561e3cf58a5577c8f775"
+            },
+            "rank_fragment_alignment_sha256": "d4de80ea473ba2278f0646aebb1c09913363346a85083279aef7378b5a5410c1"
+          },
+          {
+            "name": "RemoveNops",
+            "shape": {
+              "functions": 2,
+              "blocks": 7,
+              "mc_instructions": 26,
+              "layout_and_opcodes_sha256": "c549f2d59dab830658cb10ec919090936ca215e6a588561e3cf58a5577c8f775"
+            },
+            "rank_fragment_alignment_sha256": "d4de80ea473ba2278f0646aebb1c09913363346a85083279aef7378b5a5410c1"
+          },
+          {
+            "name": "NormalizeCFG",
+            "shape": {
+              "functions": 2,
+              "blocks": 7,
+              "mc_instructions": 26,
+              "layout_and_opcodes_sha256": "c549f2d59dab830658cb10ec919090936ca215e6a588561e3cf58a5577c8f775"
+            },
+            "rank_fragment_alignment_sha256": "d4de80ea473ba2278f0646aebb1c09913363346a85083279aef7378b5a5410c1"
+          },
+          {
+            "name": "IndirectCallPromotion",
+            "shape": {
+              "functions": 2,
+              "blocks": 7,
+              "mc_instructions": 26,
+              "layout_and_opcodes_sha256": "c549f2d59dab830658cb10ec919090936ca215e6a588561e3cf58a5577c8f775"
+            },
+            "rank_fragment_alignment_sha256": "d4de80ea473ba2278f0646aebb1c09913363346a85083279aef7378b5a5410c1"
+          },
+          {
+            "name": "AngelFireInliner",
+            "shape": {
+              "functions": 2,
+              "blocks": 7,
+              "mc_instructions": 26,
+              "layout_and_opcodes_sha256": "c549f2d59dab830658cb10ec919090936ca215e6a588561e3cf58a5577c8f775"
+            },
+            "rank_fragment_alignment_sha256": "d4de80ea473ba2278f0646aebb1c09913363346a85083279aef7378b5a5410c1"
+          },
+          {
+            "name": "IBTMispredictOpt",
+            "shape": {
+              "functions": 2,
+              "blocks": 7,
+              "mc_instructions": 26,
+              "layout_and_opcodes_sha256": "c549f2d59dab830658cb10ec919090936ca215e6a588561e3cf58a5577c8f775"
+            },
+            "rank_fragment_alignment_sha256": "d4de80ea473ba2278f0646aebb1c09913363346a85083279aef7378b5a5410c1"
+          },
+          {
+            "name": "ReorderBasicBlocks",
+            "shape": {
+              "functions": 2,
+              "blocks": 7,
+              "mc_instructions": 26,
+              "layout_and_opcodes_sha256": "1093565018d51b6fa5c3697583f6493b4f10887098a8f924cf9fa5604af63dd1"
+            },
+            "rank_fragment_alignment_sha256": "019f87df22752f17bcb9403a7b1c3796db3b9f302e822f46dc3b1649d190a04d"
+          },
+          {
+            "name": "AngelFireFalseDepBreaker",
+            "shape": {
+              "functions": 2,
+              "blocks": 7,
+              "mc_instructions": 26,
+              "layout_and_opcodes_sha256": "1093565018d51b6fa5c3697583f6493b4f10887098a8f924cf9fa5604af63dd1"
+            },
+            "rank_fragment_alignment_sha256": "019f87df22752f17bcb9403a7b1c3796db3b9f302e822f46dc3b1649d190a04d"
+          },
+          {
+            "name": "SplitFunctions",
+            "shape": {
+              "functions": 2,
+              "blocks": 7,
+              "mc_instructions": 26,
+              "layout_and_opcodes_sha256": "bc73b38688d01a5fba513854e6e68051fe387636566b5ad3a78d70595932a429"
+            },
+            "rank_fragment_alignment_sha256": "019f87df22752f17bcb9403a7b1c3796db3b9f302e822f46dc3b1649d190a04d"
+          },
+          {
+            "name": "ReorderFunctions",
+            "shape": {
+              "functions": 2,
+              "blocks": 7,
+              "mc_instructions": 26,
+              "layout_and_opcodes_sha256": "bc73b38688d01a5fba513854e6e68051fe387636566b5ad3a78d70595932a429"
+            },
+            "rank_fragment_alignment_sha256": "ea3ea62cbffa92be2790a5e7d096686563fcb85b9dd1f79e863a2e908957bfb5"
+          },
+          {
+            "name": "FixupBranches",
+            "shape": {
+              "functions": 2,
+              "blocks": 7,
+              "mc_instructions": 26,
+              "layout_and_opcodes_sha256": "bc73b38688d01a5fba513854e6e68051fe387636566b5ad3a78d70595932a429"
+            },
+            "rank_fragment_alignment_sha256": "ea3ea62cbffa92be2790a5e7d096686563fcb85b9dd1f79e863a2e908957bfb5"
+          },
+          {
+            "name": "NormalizeCFG",
+            "shape": {
+              "functions": 2,
+              "blocks": 7,
+              "mc_instructions": 26,
+              "layout_and_opcodes_sha256": "bc73b38688d01a5fba513854e6e68051fe387636566b5ad3a78d70595932a429"
+            },
+            "rank_fragment_alignment_sha256": "ea3ea62cbffa92be2790a5e7d096686563fcb85b9dd1f79e863a2e908957bfb5"
+          },
+          {
+            "name": "AngelFireTPause",
+            "shape": {
+              "functions": 2,
+              "blocks": 7,
+              "mc_instructions": 26,
+              "layout_and_opcodes_sha256": "bc73b38688d01a5fba513854e6e68051fe387636566b5ad3a78d70595932a429"
+            },
+            "rank_fragment_alignment_sha256": "ea3ea62cbffa92be2790a5e7d096686563fcb85b9dd1f79e863a2e908957bfb5"
+          },
+          {
+            "name": "AlignerPass",
+            "shape": {
+              "functions": 2,
+              "blocks": 7,
+              "mc_instructions": 26,
+              "layout_and_opcodes_sha256": "bc73b38688d01a5fba513854e6e68051fe387636566b5ad3a78d70595932a429"
+            },
+            "rank_fragment_alignment_sha256": "906d5255279b532366e5ceaa2e70af1df91a40956672912b12b860cf377592ed"
+          }
+        ],
+        "decisions": {
+          "indirect_transfers": {
+            "switch_tables": 0,
+            "profile_sites": 0,
+            "ranked_sites": 0,
+            "budget": 0,
+            "marked_sites": 0,
+            "rewritten_sites": 0,
+            "added_blocks": 0
+          },
+          "inlined_sites": 0,
+          "conditional_blocks": 3,
+          "misprediction_regions": 0,
+          "false_dependency": {
+            "natural_loops": 1,
+            "admitted_loops": []
+          },
+          "wait_replacements": 0
+        },
+        "function_order": [
+          4128,
+          4096
+        ],
+        "symbolic_inputs_sha256": "f9668e350bed92bd76ce1406148e8bcf8943ab7a8006ba524a26f4ac8e30a522",
+        "writer": {
+          "functions": 2,
+          "blocks": 7,
+          "instructions": 26,
+          "llvm_forms_with_width_alternatives": 27,
+          "branches": 4,
+          "branch_targets": {
+            "block": 4
+          },
+          "widths": [
+            [
+              "JCC_1",
+              "JCC_1",
+              3
+            ],
+            [
+              "JMP_1",
+              "JMP_1",
+              1
+            ]
+          ],
+          "changed_widths": 0,
+          "symbolic_instruction_fields": 5,
+          "llvm_fixup_kinds": [
+            [
+              6,
+              4
+            ],
+            [
+              136,
+              1
+            ]
+          ],
+          "table_slots_with_relocations": 0,
+          "handler_jumps": 0,
+          "block_positions_sha256": "cb7a566af6ba65789022c8fbb5edc4eee774070a1ede8ebd4bb130e9e63e286f",
+          "image_bytes": 128,
+          "unlinked_sha256": "1f9dd247753e369261369227d8b365b7265ea1292527fdaf3e8abc3c83279dcc",
+          "initial_descriptors_sha256": "161564f7a5cb8a9ae336ae65ae5eaa738926ffd8790aa6431c78c8b54438e95c",
+          "initial_aligned_blocks": 2,
+          "layout_relocations": 5,
+          "source_relocations": 0,
+          "layout_relocations_sha256": "d4bc04a5dae4ea05eb335b68528ee8c9e1b5385b49cde96c557b125a2fa74c0f",
+          "source_relocations_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "unwind_alignment_padding": 1
+        },
+        "linked_sha256": "11aaf01731f5a3d8952634c78edd83ffb9522cab5198e7aa797365cad853a6d9",
+        "fragment_ranges_compared": 2
+      },
+      "native_prefetch": {},
+      "execution": {
+        "calls_per_image": 14,
+        "inputs": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            4294967295
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            17,
+            14
+          ],
+          [
+            23,
+            2147483649
+          ],
+          [
+            61,
+            4294967294
+          ]
+        ],
+        "translated_entries": {
+          "driver": 65600,
+          "kernel": 65536
+        },
+        "returns_sha256": "296d6826cfa9b1a451efb11bb77b093d82045ff620e3391db75a962875c3fa03",
+        "executed_linked_hints": [
+          [
+            10,
+            "PREFETCHT2",
+            0,
+            14
+          ],
+          [
+            15,
+            "PREFETCHT1",
+            32,
+            158
+          ],
+          [
+            31,
+            "PREFETCHT2",
+            64,
+            208
+          ],
+          [
+            36,
+            "PREFETCHNTA",
+            96,
+            208
+          ],
+          [
+            52,
+            "PREFETCHT0",
+            40,
+            50
+          ],
+          [
+            68,
+            "PREFETCHT0",
+            24,
+            7
+          ],
+          [
+            73,
+            "PREFETCHT1",
+            56,
+            7
+          ]
+        ],
+        "original_instruction_visits": 2371,
+        "linked_instruction_visits": 2263
+      }
+    },
+    "empty": {
+      "policy": {
+        "decisions": [],
+        "displacements": [],
+        "blocks": []
+      },
+      "compiler": {
+        "stages": [
+          {
+            "name": "input",
+            "shape": {
+              "functions": 2,
+              "blocks": 7,
+              "mc_instructions": 26,
+              "layout_and_opcodes_sha256": "c549f2d59dab830658cb10ec919090936ca215e6a588561e3cf58a5577c8f775"
+            },
+            "rank_fragment_alignment_sha256": "d4de80ea473ba2278f0646aebb1c09913363346a85083279aef7378b5a5410c1"
+          },
+          {
+            "name": "RemoveNops",
+            "shape": {
+              "functions": 2,
+              "blocks": 7,
+              "mc_instructions": 26,
+              "layout_and_opcodes_sha256": "c549f2d59dab830658cb10ec919090936ca215e6a588561e3cf58a5577c8f775"
+            },
+            "rank_fragment_alignment_sha256": "d4de80ea473ba2278f0646aebb1c09913363346a85083279aef7378b5a5410c1"
+          },
+          {
+            "name": "AngelFireRemovePrefetch",
+            "shape": {
+              "functions": 2,
+              "blocks": 7,
+              "mc_instructions": 19,
+              "layout_and_opcodes_sha256": "72795e434384954e3a6785305944387b48ebd2e738940232e205cf9a8eabf5f1"
+            },
+            "rank_fragment_alignment_sha256": "d4de80ea473ba2278f0646aebb1c09913363346a85083279aef7378b5a5410c1"
+          },
+          {
+            "name": "NormalizeCFG",
+            "shape": {
+              "functions": 2,
+              "blocks": 7,
+              "mc_instructions": 19,
+              "layout_and_opcodes_sha256": "72795e434384954e3a6785305944387b48ebd2e738940232e205cf9a8eabf5f1"
+            },
+            "rank_fragment_alignment_sha256": "d4de80ea473ba2278f0646aebb1c09913363346a85083279aef7378b5a5410c1"
+          },
+          {
+            "name": "IndirectCallPromotion",
+            "shape": {
+              "functions": 2,
+              "blocks": 7,
+              "mc_instructions": 19,
+              "layout_and_opcodes_sha256": "72795e434384954e3a6785305944387b48ebd2e738940232e205cf9a8eabf5f1"
+            },
+            "rank_fragment_alignment_sha256": "d4de80ea473ba2278f0646aebb1c09913363346a85083279aef7378b5a5410c1"
+          },
+          {
+            "name": "AngelFireInliner",
+            "shape": {
+              "functions": 2,
+              "blocks": 7,
+              "mc_instructions": 19,
+              "layout_and_opcodes_sha256": "72795e434384954e3a6785305944387b48ebd2e738940232e205cf9a8eabf5f1"
+            },
+            "rank_fragment_alignment_sha256": "d4de80ea473ba2278f0646aebb1c09913363346a85083279aef7378b5a5410c1"
+          },
+          {
+            "name": "IBTMispredictOpt",
+            "shape": {
+              "functions": 2,
+              "blocks": 7,
+              "mc_instructions": 19,
+              "layout_and_opcodes_sha256": "72795e434384954e3a6785305944387b48ebd2e738940232e205cf9a8eabf5f1"
+            },
+            "rank_fragment_alignment_sha256": "d4de80ea473ba2278f0646aebb1c09913363346a85083279aef7378b5a5410c1"
+          },
+          {
+            "name": "ReorderBasicBlocks",
+            "shape": {
+              "functions": 2,
+              "blocks": 7,
+              "mc_instructions": 19,
+              "layout_and_opcodes_sha256": "505f610136970a1eea826a0ebaa44b34b9cb1f90a6c697be2d873f4f58d532b4"
+            },
+            "rank_fragment_alignment_sha256": "019f87df22752f17bcb9403a7b1c3796db3b9f302e822f46dc3b1649d190a04d"
+          },
+          {
+            "name": "AngelFireFalseDepBreaker",
+            "shape": {
+              "functions": 2,
+              "blocks": 7,
+              "mc_instructions": 19,
+              "layout_and_opcodes_sha256": "505f610136970a1eea826a0ebaa44b34b9cb1f90a6c697be2d873f4f58d532b4"
+            },
+            "rank_fragment_alignment_sha256": "019f87df22752f17bcb9403a7b1c3796db3b9f302e822f46dc3b1649d190a04d"
+          },
+          {
+            "name": "SplitFunctions",
+            "shape": {
+              "functions": 2,
+              "blocks": 7,
+              "mc_instructions": 19,
+              "layout_and_opcodes_sha256": "ed9c2b98bd1c37d2924bebf8418c8fd88eef5c07f79d9059a65da31ff571817d"
+            },
+            "rank_fragment_alignment_sha256": "019f87df22752f17bcb9403a7b1c3796db3b9f302e822f46dc3b1649d190a04d"
+          },
+          {
+            "name": "ReorderFunctions",
+            "shape": {
+              "functions": 2,
+              "blocks": 7,
+              "mc_instructions": 19,
+              "layout_and_opcodes_sha256": "ed9c2b98bd1c37d2924bebf8418c8fd88eef5c07f79d9059a65da31ff571817d"
+            },
+            "rank_fragment_alignment_sha256": "ea3ea62cbffa92be2790a5e7d096686563fcb85b9dd1f79e863a2e908957bfb5"
+          },
+          {
+            "name": "FixupBranches",
+            "shape": {
+              "functions": 2,
+              "blocks": 7,
+              "mc_instructions": 19,
+              "layout_and_opcodes_sha256": "ed9c2b98bd1c37d2924bebf8418c8fd88eef5c07f79d9059a65da31ff571817d"
+            },
+            "rank_fragment_alignment_sha256": "ea3ea62cbffa92be2790a5e7d096686563fcb85b9dd1f79e863a2e908957bfb5"
+          },
+          {
+            "name": "NormalizeCFG",
+            "shape": {
+              "functions": 2,
+              "blocks": 7,
+              "mc_instructions": 19,
+              "layout_and_opcodes_sha256": "ed9c2b98bd1c37d2924bebf8418c8fd88eef5c07f79d9059a65da31ff571817d"
+            },
+            "rank_fragment_alignment_sha256": "ea3ea62cbffa92be2790a5e7d096686563fcb85b9dd1f79e863a2e908957bfb5"
+          },
+          {
+            "name": "AngelFireTPause",
+            "shape": {
+              "functions": 2,
+              "blocks": 7,
+              "mc_instructions": 19,
+              "layout_and_opcodes_sha256": "ed9c2b98bd1c37d2924bebf8418c8fd88eef5c07f79d9059a65da31ff571817d"
+            },
+            "rank_fragment_alignment_sha256": "ea3ea62cbffa92be2790a5e7d096686563fcb85b9dd1f79e863a2e908957bfb5"
+          },
+          {
+            "name": "AlignerPass",
+            "shape": {
+              "functions": 2,
+              "blocks": 7,
+              "mc_instructions": 19,
+              "layout_and_opcodes_sha256": "ed9c2b98bd1c37d2924bebf8418c8fd88eef5c07f79d9059a65da31ff571817d"
+            },
+            "rank_fragment_alignment_sha256": "906d5255279b532366e5ceaa2e70af1df91a40956672912b12b860cf377592ed"
+          }
+        ],
+        "decisions": {
+          "indirect_transfers": {
+            "switch_tables": 0,
+            "profile_sites": 0,
+            "ranked_sites": 0,
+            "budget": 0,
+            "marked_sites": 0,
+            "rewritten_sites": 0,
+            "added_blocks": 0
+          },
+          "inlined_sites": 0,
+          "conditional_blocks": 3,
+          "misprediction_regions": 0,
+          "false_dependency": {
+            "natural_loops": 1,
+            "admitted_loops": []
+          },
+          "wait_replacements": 0,
+          "prefetch": {
+            "modified_blocks": 5,
+            "removed_hints": 7,
+            "consumed_entries": 0
+          }
+        },
+        "function_order": [
+          4128,
+          4096
+        ],
+        "symbolic_inputs_sha256": "53be2ae49aea482a9d1be7067cbc5e8bc6c72bbf302d771c5c2b1bee45963225",
+        "writer": {
+          "functions": 2,
+          "blocks": 7,
+          "instructions": 19,
+          "llvm_forms_with_width_alternatives": 20,
+          "branches": 4,
+          "branch_targets": {
+            "block": 4
+          },
+          "widths": [
+            [
+              "JCC_1",
+              "JCC_1",
+              3
+            ],
+            [
+              "JMP_1",
+              "JMP_1",
+              1
+            ]
+          ],
+          "changed_widths": 0,
+          "symbolic_instruction_fields": 5,
+          "llvm_fixup_kinds": [
+            [
+              6,
+              4
+            ],
+            [
+              136,
+              1
+            ]
+          ],
+          "table_slots_with_relocations": 0,
+          "handler_jumps": 0,
+          "block_positions_sha256": "edfd69b09402fee177ff267c6c832e9ef6510a68f37d2a542c63207e0e72adf5",
+          "image_bytes": 104,
+          "unlinked_sha256": "d8bca8a554263652098c2d9def3fab065bded7e80c4c651e269cbdc7253cf8dd",
+          "initial_descriptors_sha256": "9309529e34a094d454cb13c04ecde5571ffcafe4c440d1e71122749a4d3a8be1",
+          "initial_aligned_blocks": 2,
+          "layout_relocations": 5,
+          "source_relocations": 0,
+          "layout_relocations_sha256": "9c5b95b631782bc47b3a513c7853ed8abe7753542e5b8272e967470754b86a77",
+          "source_relocations_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "unwind_alignment_padding": 3
+        },
+        "linked_sha256": "f26d4a915c5f3d7bbfe905e930dabc42fa233651d245f1f10c70c29949665da7",
+        "fragment_ranges_compared": 2
+      },
+      "native_prefetch": {
+        "before": [
+          [
+            4096,
+            0,
+            [
+              [
+                "PREFETCHT0",
+                24
+              ],
+              [
+                "PREFETCHT1",
+                56
+              ]
+            ]
+          ],
+          [
+            4128,
+            10,
+            [
+              [
+                "PREFETCHT2",
+                64
+              ],
+              [
+                "PREFETCHNTA",
+                96
+              ]
+            ]
+          ],
+          [
+            4128,
+            31,
+            [
+              [
+                "PREFETCHT1",
+                32
+              ]
+            ]
+          ],
+          [
+            4128,
+            40,
+            [
+              [
+                "PREFETCHT0",
+                40
+              ]
+            ]
+          ],
+          [
+            4128,
+            56,
+            [
+              [
+                "PREFETCHT2",
+                0
+              ]
+            ]
+          ]
+        ],
+        "visits": [
+          [
+            4096,
+            0,
+            "PREFETCHT1",
+            56,
+            0
+          ],
+          [
+            4096,
+            0,
+            "PREFETCHT0",
+            24,
+            0
+          ],
+          [
+            4128,
+            10,
+            "PREFETCHNTA",
+            96,
+            0
+          ],
+          [
+            4128,
+            10,
+            "PREFETCHT2",
+            64,
+            0
+          ],
+          [
+            4128,
+            31,
+            "PREFETCHT1",
+            32,
+            0
+          ],
+          [
+            4128,
+            40,
+            "PREFETCHT0",
+            40,
+            0
+          ],
+          [
+            4128,
+            56,
+            "PREFETCHT2",
+            0,
+            0
+          ]
+        ],
+        "formatted_blocks": [
+          [
+            4096,
+            0,
+            "140001000"
+          ],
+          [
+            4128,
+            0,
+            "140001020"
+          ],
+          [
+            4128,
+            10,
+            "14000102a"
+          ],
+          [
+            4128,
+            31,
+            "14000103f"
+          ],
+          [
+            4128,
+            40,
+            "140001048"
+          ],
+          [
+            4128,
+            47,
+            "14000104f"
+          ],
+          [
+            4128,
+            56,
+            "140001058"
+          ]
+        ],
+        "after": [],
+        "modified_blocks": 5,
+        "consumed_entries": 0
+      },
+      "execution": {
+        "calls_per_image": 14,
+        "inputs": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            4294967295
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            17,
+            14
+          ],
+          [
+            23,
+            2147483649
+          ],
+          [
+            61,
+            4294967294
+          ]
+        ],
+        "translated_entries": {
+          "driver": 65584,
+          "kernel": 65536
+        },
+        "returns_sha256": "296d6826cfa9b1a451efb11bb77b093d82045ff620e3391db75a962875c3fa03",
+        "executed_linked_hints": [],
+        "original_instruction_visits": 2371,
+        "linked_instruction_visits": 1611
+      }
+    },
+    "mixed": {
+      "policy": {
+        "decisions": [
+          "keep",
+          "true",
+          "false",
+          "false",
+          "true"
+        ],
+        "displacements": [
+          0,
+          0,
+          -32,
+          1024,
+          0
+        ],
+        "blocks": [
+          "140001048",
+          "140001000",
+          "14000102a"
+        ]
+      },
+      "compiler": {
+        "stages": [
+          {
+            "name": "input",
+            "shape": {
+              "functions": 2,
+              "blocks": 7,
+              "mc_instructions": 26,
+              "layout_and_opcodes_sha256": "c549f2d59dab830658cb10ec919090936ca215e6a588561e3cf58a5577c8f775"
+            },
+            "rank_fragment_alignment_sha256": "d4de80ea473ba2278f0646aebb1c09913363346a85083279aef7378b5a5410c1"
+          },
+          {
+            "name": "RemoveNops",
+            "shape": {
+              "functions": 2,
+              "blocks": 7,
+              "mc_instructions": 26,
+              "layout_and_opcodes_sha256": "c549f2d59dab830658cb10ec919090936ca215e6a588561e3cf58a5577c8f775"
+            },
+            "rank_fragment_alignment_sha256": "d4de80ea473ba2278f0646aebb1c09913363346a85083279aef7378b5a5410c1"
+          },
+          {
+            "name": "AngelFireRemovePrefetch",
+            "shape": {
+              "functions": 2,
+              "blocks": 7,
+              "mc_instructions": 24,
+              "layout_and_opcodes_sha256": "8debb3f8cb7e34f8e7177827be87b87ea45aedf01f575054feacb4fb6844d909"
+            },
+            "rank_fragment_alignment_sha256": "d4de80ea473ba2278f0646aebb1c09913363346a85083279aef7378b5a5410c1"
+          },
+          {
+            "name": "NormalizeCFG",
+            "shape": {
+              "functions": 2,
+              "blocks": 7,
+              "mc_instructions": 24,
+              "layout_and_opcodes_sha256": "8debb3f8cb7e34f8e7177827be87b87ea45aedf01f575054feacb4fb6844d909"
+            },
+            "rank_fragment_alignment_sha256": "d4de80ea473ba2278f0646aebb1c09913363346a85083279aef7378b5a5410c1"
+          },
+          {
+            "name": "IndirectCallPromotion",
+            "shape": {
+              "functions": 2,
+              "blocks": 7,
+              "mc_instructions": 24,
+              "layout_and_opcodes_sha256": "8debb3f8cb7e34f8e7177827be87b87ea45aedf01f575054feacb4fb6844d909"
+            },
+            "rank_fragment_alignment_sha256": "d4de80ea473ba2278f0646aebb1c09913363346a85083279aef7378b5a5410c1"
+          },
+          {
+            "name": "AngelFireInliner",
+            "shape": {
+              "functions": 2,
+              "blocks": 7,
+              "mc_instructions": 24,
+              "layout_and_opcodes_sha256": "8debb3f8cb7e34f8e7177827be87b87ea45aedf01f575054feacb4fb6844d909"
+            },
+            "rank_fragment_alignment_sha256": "d4de80ea473ba2278f0646aebb1c09913363346a85083279aef7378b5a5410c1"
+          },
+          {
+            "name": "IBTMispredictOpt",
+            "shape": {
+              "functions": 2,
+              "blocks": 7,
+              "mc_instructions": 24,
+              "layout_and_opcodes_sha256": "8debb3f8cb7e34f8e7177827be87b87ea45aedf01f575054feacb4fb6844d909"
+            },
+            "rank_fragment_alignment_sha256": "d4de80ea473ba2278f0646aebb1c09913363346a85083279aef7378b5a5410c1"
+          },
+          {
+            "name": "ReorderBasicBlocks",
+            "shape": {
+              "functions": 2,
+              "blocks": 7,
+              "mc_instructions": 24,
+              "layout_and_opcodes_sha256": "ae684d0c2f15dbcf9d799023df1bc5de8fc334c634e0d566b32fbad58ef6f28c"
+            },
+            "rank_fragment_alignment_sha256": "019f87df22752f17bcb9403a7b1c3796db3b9f302e822f46dc3b1649d190a04d"
+          },
+          {
+            "name": "AngelFireFalseDepBreaker",
+            "shape": {
+              "functions": 2,
+              "blocks": 7,
+              "mc_instructions": 24,
+              "layout_and_opcodes_sha256": "ae684d0c2f15dbcf9d799023df1bc5de8fc334c634e0d566b32fbad58ef6f28c"
+            },
+            "rank_fragment_alignment_sha256": "019f87df22752f17bcb9403a7b1c3796db3b9f302e822f46dc3b1649d190a04d"
+          },
+          {
+            "name": "SplitFunctions",
+            "shape": {
+              "functions": 2,
+              "blocks": 7,
+              "mc_instructions": 24,
+              "layout_and_opcodes_sha256": "301e7b25e08933495d858b3ec1fbf8c1d19062fc1d8d28d28a502ef6a01e16bf"
+            },
+            "rank_fragment_alignment_sha256": "019f87df22752f17bcb9403a7b1c3796db3b9f302e822f46dc3b1649d190a04d"
+          },
+          {
+            "name": "ReorderFunctions",
+            "shape": {
+              "functions": 2,
+              "blocks": 7,
+              "mc_instructions": 24,
+              "layout_and_opcodes_sha256": "301e7b25e08933495d858b3ec1fbf8c1d19062fc1d8d28d28a502ef6a01e16bf"
+            },
+            "rank_fragment_alignment_sha256": "ea3ea62cbffa92be2790a5e7d096686563fcb85b9dd1f79e863a2e908957bfb5"
+          },
+          {
+            "name": "FixupBranches",
+            "shape": {
+              "functions": 2,
+              "blocks": 7,
+              "mc_instructions": 24,
+              "layout_and_opcodes_sha256": "301e7b25e08933495d858b3ec1fbf8c1d19062fc1d8d28d28a502ef6a01e16bf"
+            },
+            "rank_fragment_alignment_sha256": "ea3ea62cbffa92be2790a5e7d096686563fcb85b9dd1f79e863a2e908957bfb5"
+          },
+          {
+            "name": "NormalizeCFG",
+            "shape": {
+              "functions": 2,
+              "blocks": 7,
+              "mc_instructions": 24,
+              "layout_and_opcodes_sha256": "301e7b25e08933495d858b3ec1fbf8c1d19062fc1d8d28d28a502ef6a01e16bf"
+            },
+            "rank_fragment_alignment_sha256": "ea3ea62cbffa92be2790a5e7d096686563fcb85b9dd1f79e863a2e908957bfb5"
+          },
+          {
+            "name": "AngelFireTPause",
+            "shape": {
+              "functions": 2,
+              "blocks": 7,
+              "mc_instructions": 24,
+              "layout_and_opcodes_sha256": "301e7b25e08933495d858b3ec1fbf8c1d19062fc1d8d28d28a502ef6a01e16bf"
+            },
+            "rank_fragment_alignment_sha256": "ea3ea62cbffa92be2790a5e7d096686563fcb85b9dd1f79e863a2e908957bfb5"
+          },
+          {
+            "name": "AlignerPass",
+            "shape": {
+              "functions": 2,
+              "blocks": 7,
+              "mc_instructions": 24,
+              "layout_and_opcodes_sha256": "301e7b25e08933495d858b3ec1fbf8c1d19062fc1d8d28d28a502ef6a01e16bf"
+            },
+            "rank_fragment_alignment_sha256": "906d5255279b532366e5ceaa2e70af1df91a40956672912b12b860cf377592ed"
+          }
+        ],
+        "decisions": {
+          "indirect_transfers": {
+            "switch_tables": 0,
+            "profile_sites": 0,
+            "ranked_sites": 0,
+            "budget": 0,
+            "marked_sites": 0,
+            "rewritten_sites": 0,
+            "added_blocks": 0
+          },
+          "inlined_sites": 0,
+          "conditional_blocks": 3,
+          "misprediction_regions": 0,
+          "false_dependency": {
+            "natural_loops": 1,
+            "admitted_loops": []
+          },
+          "wait_replacements": 0,
+          "prefetch": {
+            "modified_blocks": 3,
+            "removed_hints": 2,
+            "consumed_entries": 5
+          }
+        },
+        "function_order": [
+          4128,
+          4096
+        ],
+        "symbolic_inputs_sha256": "564b2b04f7034de190d1194ff03c47895c38e1f6514db0ee357c1540ac719ef7",
+        "writer": {
+          "functions": 2,
+          "blocks": 7,
+          "instructions": 24,
+          "llvm_forms_with_width_alternatives": 25,
+          "branches": 4,
+          "branch_targets": {
+            "block": 4
+          },
+          "widths": [
+            [
+              "JCC_1",
+              "JCC_1",
+              3
+            ],
+            [
+              "JMP_1",
+              "JMP_1",
+              1
+            ]
+          ],
+          "changed_widths": 0,
+          "symbolic_instruction_fields": 5,
+          "llvm_fixup_kinds": [
+            [
+              6,
+              4
+            ],
+            [
+              136,
+              1
+            ]
+          ],
+          "table_slots_with_relocations": 0,
+          "handler_jumps": 0,
+          "block_positions_sha256": "923e6575621b02d64978adf7dd64f4b2b8c5fa60ca242c290332bf94fa74fc6e",
+          "image_bytes": 124,
+          "unlinked_sha256": "6cfe727b979df35e175e82eb3248b39ae24a00d67f9644e9e0394f363a4a7f5e",
+          "initial_descriptors_sha256": "fc9665d5f3d5129ac6adaf5a308ac9481577b69ad3ede4ffd9c4c26cc42d3892",
+          "initial_aligned_blocks": 2,
+          "layout_relocations": 5,
+          "source_relocations": 0,
+          "layout_relocations_sha256": "536a789530bf7a2630105f8b37dd4dfab64b06f14c5c7472b042cc1a8c32caae",
+          "source_relocations_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "unwind_alignment_padding": 2
+        },
+        "linked_sha256": "01696b1686aa77424533a70d4436a0ae439cf3b61d0cfec48cf4278e755a819f",
+        "fragment_ranges_compared": 2
+      },
+      "native_prefetch": {
+        "before": [
+          [
+            4096,
+            0,
+            [
+              [
+                "PREFETCHT0",
+                24
+              ],
+              [
+                "PREFETCHT1",
+                56
+              ]
+            ]
+          ],
+          [
+            4128,
+            10,
+            [
+              [
+                "PREFETCHT2",
+                64
+              ],
+              [
+                "PREFETCHNTA",
+                96
+              ]
+            ]
+          ],
+          [
+            4128,
+            31,
+            [
+              [
+                "PREFETCHT1",
+                32
+              ]
+            ]
+          ],
+          [
+            4128,
+            40,
+            [
+              [
+                "PREFETCHT0",
+                40
+              ]
+            ]
+          ],
+          [
+            4128,
+            56,
+            [
+              [
+                "PREFETCHT2",
+                0
+              ]
+            ]
+          ]
+        ],
+        "visits": [
+          [
+            4096,
+            0,
+            "PREFETCHT1",
+            56,
+            0
+          ],
+          [
+            4096,
+            0,
+            "PREFETCHT0",
+            24,
+            1
+          ],
+          [
+            4128,
+            10,
+            "PREFETCHNTA",
+            96,
+            2
+          ],
+          [
+            4128,
+            10,
+            "PREFETCHT2",
+            64,
+            3
+          ],
+          [
+            4128,
+            31,
+            "PREFETCHT1",
+            32,
+            4
+          ],
+          [
+            4128,
+            40,
+            "PREFETCHT0",
+            40,
+            4
+          ],
+          [
+            4128,
+            56,
+            "PREFETCHT2",
+            0,
+            5
+          ]
+        ],
+        "formatted_blocks": [
+          [
+            4096,
+            0,
+            "140001000"
+          ],
+          [
+            4128,
+            0,
+            "140001020"
+          ],
+          [
+            4128,
+            10,
+            "14000102a"
+          ],
+          [
+            4128,
+            31,
+            "14000103f"
+          ],
+          [
+            4128,
+            40,
+            "140001048"
+          ],
+          [
+            4128,
+            47,
+            "14000104f"
+          ],
+          [
+            4128,
+            56,
+            "140001058"
+          ]
+        ],
+        "after": [
+          [
+            4096,
+            0,
+            [
+              [
+                "PREFETCHT1",
+                56
+              ]
+            ]
+          ],
+          [
+            4128,
+            10,
+            [
+              [
+                "PREFETCHT2",
+                1024
+              ],
+              [
+                "PREFETCHNTA",
+                -32
+              ]
+            ]
+          ],
+          [
+            4128,
+            31,
+            [
+              [
+                "PREFETCHT1",
+                32
+              ]
+            ]
+          ],
+          [
+            4128,
+            56,
+            [
+              [
+                "PREFETCHT2",
+                0
+              ]
+            ]
+          ]
+        ],
+        "modified_blocks": 3,
+        "consumed_entries": 5
+      },
+      "execution": {
+        "calls_per_image": 14,
+        "inputs": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            4294967295
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            17,
+            14
+          ],
+          [
+            23,
+            2147483649
+          ],
+          [
+            61,
+            4294967294
+          ]
+        ],
+        "translated_entries": {
+          "driver": 65600,
+          "kernel": 65536
+        },
+        "returns_sha256": "296d6826cfa9b1a451efb11bb77b093d82045ff620e3391db75a962875c3fa03",
+        "executed_linked_hints": [
+          [
+            10,
+            "PREFETCHT2",
+            0,
+            14
+          ],
+          [
+            15,
+            "PREFETCHT1",
+            32,
+            158
+          ],
+          [
+            31,
+            "PREFETCHT2",
+            1024,
+            208
+          ],
+          [
+            39,
+            "PREFETCHNTA",
+            -32,
+            208
+          ],
+          [
+            68,
+            "PREFETCHT1",
+            56,
+            7
+          ]
+        ],
+        "original_instruction_visits": 2371,
+        "linked_instruction_visits": 2206
+      }
+    }
+  }
+}

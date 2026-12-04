@@ -6,6 +6,7 @@ from ..reference.decoded_call_promotion import annotation_value
 from ..reference.decoded_jump_promotion import movable_index_fetches
 from ..reference.indirect_call_module import BoundIndexJump, PromotionTags, promote_module_calls
 from ..reference.ntstore import NTSTORE_COUNT_THRESHOLD
+from ..reference.prefetch import PrefetchPolicy
 from ..reference.promotion import block_admits_promotion
 from .decoded_dispatch_inputs import SourceBlock
 from .decoded_dispatch_pipeline import indirect_transfer_sites, predict_decoded
@@ -41,7 +42,9 @@ def bound_promotions(functions, source):
 
 def predict(source, tool, *, report_cold_sites=False, observe_conversion_input=None, observe_inline_order=None, ntstore=False,
             ntstore_threshold=NTSTORE_COUNT_THRESHOLD, ntstore_predecessor_order=None,
-            vector_target=None, observe_vectorization=None):
+            vector_target=None, observe_vectorization=None, prefetch: PrefetchPolicy | None = None):
+    """Predict PE dispatch. Supply a ``PrefetchPolicy`` to enable prefetch removal."""
+
     def promote(functions, headers, tags):
         if report_cold_sites:
             sites = indirect_transfer_sites(functions)
@@ -71,4 +74,4 @@ def predict(source, tool, *, report_cold_sites=False, observe_conversion_input=N
                            promote=promote, observe_conversion_input=observe_conversion_input,
                            observe_inline_order=observe_inline_order, ntstore=ntstore,
                            ntstore_threshold=ntstore_threshold, ntstore_predecessor_order=ntstore_predecessor_order,
-                           vector_target=vector_target, observe_vectorization=observe_vectorization)
+                           vector_target=vector_target, observe_vectorization=observe_vectorization, prefetch=prefetch)
