@@ -16808,6 +16808,41 @@ graph from the PE and BTF0 remains open.
 
 [Mono comparison](../tools/audit_package_mono_pipeline.py) · [Shared pass sequence](../tools/decoded_dispatch_pipeline.py) · [Pass fingerprints, writer results and both image hashes](../evidence/intel-1.0.10072.1125/package-mono-dispatch-image.json)
 
+## Reconstruction 721 · Windows zlib from the PE and branch trace through execution
+
+Given the original Windows zlib DLL and its measured BTF0, the
+reconstruction selected the same 23 functions as Intel and emitted the
+same **43,788-byte** linked image at two load addresses. It completed
+219 export checks at each address before initializing the Intel compiler
+for comparison. The workload covers Adler-32, CRC-32 and inflate. Its
+trace was recorded by executing the original exports under x86-64
+emulation.
+
+The scan found 239 candidate starts. The profile admitted 41 decode
+windows. The PE's exception directory supplied 33 function extents and
+its import directory identified eight jump thunks. The frequency test
+retained 20 runtime functions and three thunks. All 8,792 decoded
+instructions, 1,396 symbolic operands, 1,632 block counts and both
+profile fields on all 2,524 edges matched Intel at pass entry.
+
+The intake recovered a signed table-relative switch directly from its
+indexed load, register addition, jump, base-address calculation and
+bounds check. Its 31 case words precede three zero words. The compiler
+maps all three zero entries to the source function's end while building
+the graph and emits zero words in their table slots. The table,
+successor order and all 34 destinations matched. The 602 branch records
+and 803 address ranges produced 1,190 fallthrough-edge updates.
+
+The same pass implementation used on Mono then reproduced all 13 pass
+results, the writer's symbolic inputs, both relocation vectors, every
+hot and cold range and the raw and linked bytes. The model executed
+3,183 distinct translated instruction addresses across the export
+checks. On Mono the input still includes Intel's decoded graph. That
+program also exercises ordinary leaf functions without unwind entries
+and switches with image-relative case offsets.
+
+[PE and profile intake](../tools/pe_profile_intake.py) · [Native comparison and export execution](../tools/audit_intel_zlib_pe_pipeline.py) · [Selection, pass and byte comparisons](../evidence/intel-1.0.10072.1125/zlib-pe-dispatch-image.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -16850,6 +16885,9 @@ graph from the PE and BTF0 remains open.
    from the shipped Mono trace and the original pre-promotion graph.
    Checkpoint 720 joins all 13 passes on Mono and reproduces the raw and
    linked images at both placements from one initial decoded graph.
+   Checkpoint 721 reconstructs zlib's selected graph directly from the
+   application PE and measured BTF0 and reproduces both linked images.
+   Extend that intake to Mono's leaf extents and image-relative switches.
    Checkpoints 499–503 cover
    inlined waits, selected alignment and both output routes for an
    acyclic promoted caller. Checkpoints 504–505 trace a surviving

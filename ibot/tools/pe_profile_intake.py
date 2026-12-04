@@ -1,0 +1,327 @@
+"""Construct the profiled AMD64 input graph for PE runtime functions and RIP-relative import thunks."""
+
+from collections import Counter
+from dataclasses import dataclass
+import struct
+
+from ibot.reference.control_flow import Edge, EdgeKind
+from ibot.reference.decoded_call_promotion import RIP, annotation_value, set_annotation
+from ibot.reference.decoded_module import DecodedBlock, DecodedFunction, X86_NOPS
+from ibot.reference.decoded_profile_counts import CountBlock, expand_decoded_ranges
+from ibot.reference.direct_function_discovery import profiled_candidate_windows, profiled_section_candidates
+from ibot.reference.inline_module import DirectTarget
+from ibot.reference.llvm_x86_decode import decode_source
+from ibot.reference.pe_switch_profile import exception_function_extents
+from ibot.reference.profile_records import BRANCH, RANGE, U64_MAX, attach_sections, profile_sections, profile_vectors
+from ibot.reference.promotion import CallProfileEntry, hardware_call_profile
+from ibot.reference.vector_lift_operands import llvm_lift_tables
+from ibot.tools.audit_package_mono_module_discovery import fingerprint
+from ibot.tools.audit_package_translation_handoff import DEFAULT_FREQUENCY
+from ibot.tools.decoded_dispatch_inputs import SourceBlock
+from ibot.tools.llvm19_mc import instruction_flags
+
+
+DIRECT_JUMPS = frozenset(('JMP_1', 'JMP_2', 'JMP_4'))
+# Named annotation identities are private to this graph. Handles are source instruction RVAs.
+COUNT, CALL_PROFILE = 16, 17
+
+
+def source_bodies(module, section, decoded, outgoing, incoming, tool):
+    _, calls, jumps, indirect_calls, indirect_jumps = decoded
+    start = section.VirtualAddress
+    end = start + section.Misc_VirtualSize
+    extents = dict(exception_function_extents(module, section))
+    candidates = profiled_section_candidates(start, end, extents, calls, jumps, indirect_calls, indirect_jumps, outgoing)
+    windows = profiled_candidate_windows(candidates, end, extents.items(), incoming)
+    module.parse_data_directories(directories=[1])
+    imports = {imp.address - module.OPTIONAL_HEADER.ImageBase
+               for lib in getattr(module, 'DIRECTORY_ENTRY_IMPORT', ()) for imp in lib.imports}
+    bodies = {}
+    thunks = set()
+    for rva, limit, admitted in windows:
+        if not admitted:
+            continue
+        if rva not in extents:
+            code = module.get_data(rva, 6)
+            if (len(code) != 6 or code[:2] != b'\xff\x25' or rva + 6 > limit
+                    or rva + 6 + struct.unpack_from('<i', code, 2)[0] not in imports):
+                raise ValueError(f'Unrecognized leaf extent at {rva:#x}')
+            limit = rva + 6
+            thunks.add(rva)
+        bodies[rva] = decode_source(tool, module.get_data(rva, limit - rva), rva)
+    return bodies, thunks, candidates
+
+
+def signed_dispatch(module, body, index, roots, descriptors):
+    load, add, jump = body[index-2:index+1]
+    if load.instruction.opcode != 'MOVSX64rm32' or add.instruction.opcode not in ('ADD64rr', 'ADD64rr_REV'):
+        raise ValueError(f'Unsupported register dispatch at {jump.address:#x}')
+    dst, base, scale, subscript, displacement, segment = load.instruction.operands
+    if (scale, displacement, segment) != ((2, 4), (2, 0), (1, 0)) or dst == base or subscript[0] != 1:
+        raise ValueError('Invalid signed four-byte table fetch')
+    if jump.instruction.operands != (dst,) or add.instruction.operands != (dst, dst, base):
+        raise ValueError('Invalid table-relative jump')
+    # Walk backward to the closest definition of the base or one of its aliases.
+    for source in reversed(body[:index-2]):
+        row = source.instruction
+        descriptor = descriptors[row.opcode]
+        defined = [v for k, v in row.operands[:descriptor.explicit_definitions] if k == 1]
+        if all(roots[v] != roots[base[1]] for v in (*defined, *descriptor.implicit_definitions)):
+            continue
+        if row.opcode != 'LEA64r' or row.operands[:4] != (base, (1, RIP), (2, 1), (1, 0)):
+            raise ValueError('Indexed jump lacks a RIP-relative table base')
+        _, _, _, _, (kind, disp), seg = row.operands
+        if kind != 2 or seg != (1, 0):
+            raise ValueError('Unexpected table address')
+        table = source.address + source.size + disp
+        break
+    else:
+        raise ValueError('Missing table base definition')
+    section = module.get_section_by_rva(table)
+    if section is None or section.IMAGE_SCN_MEM_EXECUTE:
+        raise ValueError('Expected a separate switch data section')
+    available = min(section.Misc_VirtualSize, section.SizeOfRawData) - (table - section.VirtualAddress)
+    if available < 4:
+        raise ValueError('Incomplete switch table')
+    words = module.get_data(table, available - available % 4)
+    heads = {row.address for row in body}
+    end = body[-1].address + body[-1].size
+    targets = []
+    for (delta,) in struct.iter_unpack('<i', words):
+        target = table + delta if delta else end
+        if delta and target not in heads:
+            break
+        targets.append(target)
+    # Validate the unsigned bounds check on this dispatch, including register aliases.
+    if index < 4:
+        raise ValueError('Missing switch bound')
+    cmp, guard = body[index-4:index-2]
+    if (cmp.instruction.opcode not in ('CMP32ri8', 'CMP32ri', 'CMP64ri8', 'CMP64ri32')
+            or not guard.instruction.opcode.startswith('JCC_') or guard.instruction.operands[1] != (2, 7)):
+        raise ValueError('Expected a bounded register switch')
+    checked, (kind, maximum) = cmp.instruction.operands
+    if checked[0] != 1 or roots[checked[1]] != roots[subscript[1]] or kind != 2 or not 0 <= maximum < len(targets):
+        raise ValueError('Table is shorter than the checked index range')
+    return table, tuple(targets)
+
+
+def dispatch_tables(module, bodies, tool):
+    roots, descriptors = llvm_lift_tables(tool)
+    tables = {}
+    for rva, body in bodies.items():
+        for i, row in enumerate(body):
+            if row.instruction.opcode == 'JMP64r':
+                if i < 2:
+                    raise ValueError('Incomplete indirect dispatch')
+                address, targets = signed_dispatch(module, body, i, roots, descriptors)
+                tables[row.address] = rva, address, targets
+    return tables
+
+
+def partition(bodies, tables, flags):
+    references = {dest for body in bodies.values() for row in body if (dest := row.direct_target()) is not None}
+    references.update(dest for _, _, targets in tables.values() for dest in targets)
+    grouped = {}
+    edges = {}
+    for rva, body in bodies.items():
+        leaders = {rva} | {row.address for row in body if row.address in references}
+        for row, following in zip(body, body[1:]):
+            name = row.instruction.opcode
+            if name.startswith('JCC_') and following.instruction.opcode in DIRECT_JUMPS:
+                continue
+            if flags[name] & (1 << 9):
+                leaders.add(following.address)
+        blocks = {}
+        for row in body:
+            if row.address in leaders:
+                at = row.address
+                blocks[at] = []
+            blocks[at].append(row)
+        for pc, rows in blocks.items():
+            last = rows[-1]
+            name = last.instruction.opcode
+            following = last.address + last.size
+            if last.address in tables:
+                targets = sorted(set(tables[last.address][2]))
+            elif name.startswith('JCC_'):
+                targets = (last.direct_target(), following)
+            elif name in DIRECT_JUMPS:
+                targets = [last.direct_target()]
+                if len(rows) > 1 and rows[-2].instruction.opcode.startswith('JCC_'):
+                    targets.insert(0, rows[-2].direct_target())
+            elif flags[name] & (1 << 9):
+                targets = ()
+            else:
+                targets = (following,)
+            edges[pc] = tuple(target for target in targets if target in leaders)
+        grouped[rva] = blocks
+    return grouped, edges
+
+
+def count_profile(rva, blocks, edges, outgoing, incoming, ranges):
+    last_row = next(reversed(blocks.values()))[-1]
+    limit = last_row.address + last_row.size
+
+    def outside_entries(pc):
+        return sum(n for origin, (n, _) in incoming.get(pc, {}).items() if not rva <= origin < limit) & U64_MAX
+
+    initial_edges = {}
+    scan = []
+    for pc, rows in blocks.items():
+        last = rows[-1]
+        for target in edges[pc]:
+            branch = last.address
+            if (len(rows) > 1 and last.instruction.opcode in DIRECT_JUMPS
+                    and rows[-2].instruction.opcode.startswith('JCC_') and rows[-2].direct_target() == target):
+                branch = rows[-2].address
+            if target in outgoing.get(branch, {}):
+                initial_edges[pc, target] = outgoing[branch][target]
+        peak = max((sum(n for n, _ in outgoing.get(row.address, {}).values()) & U64_MAX
+                    for row in rows if row.instruction.opcode.startswith('CALL') or
+                    (row.instruction.opcode.startswith('JMP') and row.direct_target() not in blocks)), default=0)
+        # A dual-terminator block has two source PCs. Raw edges above already use
+        # the appropriate PC, so the range expander can key the result by block.
+        scan.append(CountBlock(pc, last.address + last.size, pc, edges[pc], peak))
+    committed, weights, counts = expand_decoded_ranges(scan, {k: n for k, (n, _) in initial_edges.items()}, ranges)
+    added = {(a, b) for a, b, _ in committed}
+    entering = Counter()
+    branches = {}
+    for pc, ordered in zip(blocks, weights, strict=True):
+        values = []
+        for target, n in zip(edges[pc], ordered, strict=True):
+            entering[target] += n
+            misses = initial_edges.get((pc, target), (0, U64_MAX if (pc, target) in added else 0))[1]
+            values.append((n, misses))
+        branches[pc] = tuple(values)
+    visits = {pc: max(count, (outside_entries(pc) + entering[pc]) & U64_MAX)
+              for pc, count in zip(blocks, counts, strict=True)}
+    return outside_entries(rva), visits, branches, len(committed)
+
+
+@dataclass
+class ProfiledInput:
+    functions: dict[int, DecodedFunction]
+    headers: dict[int, SourceBlock]
+    symbols: dict[int, DirectTarget]
+    targets: dict[int, tuple[str, int]]
+    profiles: dict[int, tuple[CallProfileEntry, ...]]
+    counts: dict[int, int]
+    discovery: dict
+    opcodes: dict[str, int]
+    evidence: dict
+
+    def profile_entries(self, row):
+        return self.profiles.get(annotation_value(row, CALL_PROFILE), ())
+
+
+def bind_instruction(source, blocks, selected, table_starts, symbol, is_thunk):
+    row = source.instruction
+    name = row.opcode
+    operands = list(row.operands)
+    target = source.direct_target()
+    tail = is_thunk or (name in DIRECT_JUMPS and target not in blocks)
+    if target is not None:
+        if not name.startswith('CALL') and target in blocks:
+            key = target
+        else:
+            key = symbol('function' if target in selected else 'source', target)
+        operands[0] = (5, key)
+    else:
+        for i, operand in enumerate(operands[:-3]):
+            if operand == (1, RIP):
+                scale, index, (kind, disp) = operands[i+1:i+4]
+                if (scale[0], index[0], kind) != (2, 1, 2):
+                    raise ValueError('Unexpected RIP displacement')
+                address = source.address + source.size + disp
+                operands[i+3] = (5, symbol('table' if address in table_starts else 'source', address))
+    if is_thunk:
+        if name != 'JMP64m':
+            raise ValueError('Unexpected import thunk instruction')
+        name = 'JMP32m'
+    row = row._replace(opcode=name, operands=tuple(operands))
+    return row, tail, target
+
+
+def build(module, section, decoded, wire, tool, loaded):
+    root, = struct.unpack_from('<I', wire)
+    branch_bytes, range_bytes = profile_vectors(wire, root)
+    outgoing, incoming, ranges = attach_sections(BRANCH.iter_unpack(branch_bytes), RANGE.iter_unpack(range_bytes),
+                                                 (0,), 0, profile_sections(module, 0))
+    bodies, thunks, candidates = source_bodies(module, section, decoded, outgoing, incoming, tool)
+    flags = instruction_flags(tool)
+    tables = dispatch_tables(module, bodies, tool)
+    groups, edges = partition(bodies, tables, flags)
+    retained = []
+    for rva, blocks in groups.items():
+        _, visits, _, _ = count_profile(rva, blocks, edges, outgoing, incoming, ranges)
+        if any(n > DEFAULT_FREQUENCY for n in visits.values()):
+            retained.append(rva)
+    selected = {r: bodies[r] for r in retained}
+    tables = {pc: item for pc, item in tables.items() if item[0] in selected}
+    table_starts = {address for _, address, _ in tables.values()}
+    table_owners = {r for r, _, _ in tables.values()}
+    groups, edges = partition(selected, tables, flags)
+    bindings = {}
+
+    def symbol(kind, rva):
+        return bindings.setdefault((kind, rva), -1 - len(bindings))
+
+    direct = {symbol('function', r): DirectTarget(r, 0) for r in selected}
+    registry = {loaded + target.function: key for key, target in direct.items()}
+    functions, headers, profiles, counts = {}, {}, {}, {}
+    committed = 0
+    symbolic = 0
+    instructions = 0
+    for rva, blocks in groups.items():
+        fn_count, visits, weights, added = count_profile(rva, blocks, edges, outgoing, incoming, ranges)
+        committed += added
+        result = []
+        for pc, rows in blocks.items():
+            code = []
+            for source in rows:
+                row, tail, target = bind_instruction(source, blocks, selected, table_starts, symbol, rva in thunks)
+                name = row.opcode
+                symbolic += sum(k == 5 for k, _ in row.operands)
+                instructions += 1
+                if name in X86_NOPS:
+                    row = set_annotation(row, 8, source.size)
+                if tail:
+                    row = set_annotation(row, 4, 1)
+                transfers = outgoing.get(source.address, {})
+                if transfers and (name.startswith('CALL') or tail) and target is not None:
+                    counts[source.address] = sum(n for n, _ in transfers.values()) & U64_MAX
+                    row = set_annotation(row, COUNT, source.address)
+                elif transfers and (source.address in tables or (tail and target is None)):
+                    absolute = {loaded + dst: sample for dst, sample in transfers.items()}
+                    profiles[source.address] = hardware_call_profile(absolute, registry)
+                    row = set_annotation(row, CALL_PROFILE, source.address)
+                code.append(row)
+            indirect = code[-1].opcode.startswith(('JMP64', 'JMP32'))
+            targets = edges[pc]
+            if indirect:
+                kinds = (EdgeKind.INDIRECT,) * len(targets)
+            elif len(targets) == 2:
+                kinds = (EdgeKind.TAKEN, EdgeKind.FALLTHROUGH)
+            else:
+                kinds = (EdgeKind.JUMP,) * len(targets)
+            successors = tuple(Edge(dst, k, *pair) for dst, k, pair in zip(targets, kinds, weights[pc], strict=True))
+            result.append(DecodedBlock(pc, tuple(code), visits[pc], successors, indirect))
+            headers[pc] = SourceBlock(offset=pc-rva)
+        functions[rva] = DecodedFunction(rva, tuple(result), tuple(blocks), fn_count,
+                                         inline_candidate_allowed=rva not in table_owners)
+    table_info = []
+    for pc, (owner, address, targets) in tables.items():
+        last = selected[owner][-1]
+        end = last.address + last.size
+        table_info.append(dict(owner=owner, jump=pc, table=address, slots=len(targets), relative_base_rva=address,
+                               targets_sha256=fingerprint(targets)['sha256'],
+                               zero_replacements=[(i, end) for i, dest in enumerate(targets) if dest == end]))
+    discovery = dict(tables_after_frequency=table_info, retained_table_jumps=list(tables))
+    evidence = dict(branch_rows=len(branch_bytes)//BRANCH.size, range_rows=len(range_bytes)//RANGE.size,
+                    candidates=fingerprint(candidates), admitted=fingerprint(bodies), admitted_import_thunks=len(thunks),
+                    selected=fingerprint(retained), selected_import_thunks=len(thunks.intersection(retained)),
+                    blocks=len(headers), edges=sum(map(len, edges.values())), instructions=instructions,
+                    symbolic_operands=symbolic, committed_range_edges=committed, direct_count_sites=len(counts),
+                    indirect_profile_sites=len(profiles), switches=table_info)
+    return ProfiledInput(functions, headers, direct, {v: k for k, v in bindings.items()}, profiles, counts,
+                         discovery, {name: i for i, name in enumerate(flags)}, evidence)
