@@ -47,9 +47,10 @@ def source_unwind(module, order):
     return headers, handlers
 
 
-def place_code(functions, order, encoded):
+def place_code(functions, order, encoded, *, block_starts=None):
     data, offsets, fragments, gaps = bytearray(), {}, {}, Counter()
     source_labels = defaultdict(set)
+    retained_gaps = []
     instruction_count = instruction_bytes = over_budget = 0
     assert len(order) == len(functions) and set(order) == functions.keys()
     for blocks in functions.values():
@@ -66,6 +67,16 @@ def place_code(functions, order, encoded):
                 gap = -len(data) % boundary
                 if not entry and block.padding_budget and gap > len(body):
                     gap = 0
+                if block_starts is not None:
+                    # The relaxation sweep can retain a prior aligned address even
+                    # when a fresh layout of the final instruction sizes would drop it.
+                    placed_gap = block_starts[rva, index] - len(data)
+                    assert placed_gap >= 0
+                    if placed_gap != gap:
+                        retained_gaps.append(dict(function=rva, block=index, cursor=len(data), body_bytes=len(body),
+                                                  boundary=boundary, requested_budget=block.padding_budget,
+                                                  recomputed_padding=gap, placed_padding=placed_gap))
+                    gap = placed_gap
                 if gap:
                     gaps[gap] += 1
                     over_budget += bool(not entry and block.padding_budget and gap > block.padding_budget)
@@ -83,6 +94,8 @@ def place_code(functions, order, encoded):
                  instruction_bytes=instruction_bytes, padded_gaps=sum(gaps.values()),
                  padding_bytes=sum(n * count for n, count in gaps.items()), gap_lengths=sorted(gaps.items()),
                  optional_gaps_above_requested_budget=over_budget, size=len(data), sha256=sha256(data))
+    if retained_gaps:
+        stats['retained_gaps'] = retained_gaps
     return data, offsets, fragments, source_labels, stats
 
 
@@ -109,8 +122,8 @@ def source_tables(module, discovery, source_labels):
     return tables
 
 
-def reconstruct(module, functions, order, encoded, discovery):
-    data, offsets, fragments, labels, code_stats = place_code(functions, order, encoded)
+def reconstruct(module, functions, order, encoded, discovery, *, block_starts=None):
+    data, offsets, fragments, labels, code_stats = place_code(functions, order, encoded, block_starts=block_starts)
     headers, source_handlers = source_unwind(module, order)
     stubs = {}
     for handler in dict.fromkeys(source_handlers.values()):

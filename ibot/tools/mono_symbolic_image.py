@@ -152,7 +152,8 @@ def rebuild_with_ranges(module, discovery, blocks, order, forms, encoder, loaded
             for i, block in enumerate(blocks[rva]) if block.fragment == fragment]
     starts, choices, targets, initial = choose_widths(blocks, flat, forms, variants, encoded, translated_rva)
     finalized, decisions, fields = finalize(blocks, flat, forms, variants, encoded, starts, choices)
-    body, offsets, ranges, staged, stats = reconstruct(module, finalized, order, [data for data, fixups in encoded], discovery)
+    body, offsets, ranges, staged, stats = reconstruct(module, finalized, order, [data for data, fixups in encoded],
+                                                      discovery, block_starts=dict(zip(flat, starts, strict=True)))
     assert list(offsets.items()) == list(zip(flat, starts, strict=True))
     layout, external = relocation_rows(fields, offsets, staged, stats['handler_slots'])
     linked = bytearray(body.payload)
@@ -167,4 +168,6 @@ def rebuild_with_ranges(module, discovery, blocks, order, forms, encoder, loaded
                   table_slots_with_relocations=len(staged.relocations), handler_jumps=len(stats['handler_slots']),
                   block_positions_sha256=stats['code']['block_positions_sha256'], image_bytes=len(body.payload),
                   unlinked_sha256=sha256(body.payload))
+    if 'retained_gaps' in stats['code']:
+        result['retained_gaps'] = stats['code']['retained_gaps']
     return (result, decisions, offsets, initial, layout, external, body.payload, bytes(linked)), ranges

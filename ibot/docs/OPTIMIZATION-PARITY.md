@@ -17060,6 +17060,32 @@ Windows exception delivery also remains open.
 
 [Independent pass inputs and promotion](../tools/pe_profile_dispatch.py) · [PE-to-image comparison](../tools/audit_package_mono_pe_dispatch.py) · [Pass fingerprints and linked image hashes](../evidence/intel-1.0.10072.1125/package-mono-pe-dispatch.json)
 
+## Reconstruction 727 · Retained padding after x86 branch relaxation
+
+With 9,999 recorded misses on one zlib branch, the reconstruction and
+Intel each produce the same **43,868 linked bytes** at two load
+addresses. This input exposes a writer error that was invisible on
+the previously verified Mono and zlib layouts. After settling on the
+branch lengths, Intel can keep an aligned block at its earlier
+position. The reconstruction used to decide the padding again from the
+final instruction lengths.
+
+In function `0x11a60`, the preceding block ends at output offset
+8,772. Intel writes 12 bytes of NOP padding and places the next
+eight-byte block at 8,784. Recomputing its optional alignment from
+the eight-byte body gave zero padding. The writer now uses the block
+positions produced by branch relaxation. The comparison checks all
+1,731 block positions, 1,504 branch widths, both relocation vectors,
+the unlinked and linked bytes, and 219 checksum and inflate cases at
+each placement.
+
+The control starts with the measured zlib compression trace and
+multiplies by 128 the branch and interval counts originating in this
+one function. The miss count is a controlled input. Intel keeps the
+conditional jump at this setting.
+
+[Writer](../tools/mono_symbolic_image.py) · [PE and profile comparison](../tools/audit_intel_zlib_alignment_retention.py) · [Two-placement results](../evidence/intel-1.0.10072.1125/zlib-alignment-retention.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
