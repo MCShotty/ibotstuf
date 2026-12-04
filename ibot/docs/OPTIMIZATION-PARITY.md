@@ -6,7 +6,7 @@ and original fingerprints](../evidence/retained-checkpoints.json) identify
 which claims and inputs came from that work. This restart uses a separate
 series of local reconstruction milestones.
 
-[Latest checkpoint · 753 · Stores inside a profiled loop](#reconstruction-753--stores-inside-a-profiled-loop)
+[Latest checkpoint · 754 · A shipped preset changes which functions execute](#reconstruction-754--a-shipped-preset-changes-which-functions-execute)
 
 ## Reconstruction 1 · Control flow
 
@@ -18047,6 +18047,47 @@ returned false. This comparison ends at the entry to that builder.
 The emitted code for the indexed form remains unverified.
 [Original and reconstructed decisions](../tools/audit_intel_vectorizer_store_pe.py) · [Hardware memory checks](../tools/vector_store_paths.py) · [Three source profiles, builder observations and linked comparison](../evidence/intel-1.0.10072.1125/vectorizer-store-pe.json)
 
+## Reconstruction 754 · A shipped preset changes which functions execute
+
+The main process name `RelicCoH3.exe` makes Intel turn on its
+incomplete-function filter. The same seven-function numerical Windows
+executable ran under that name and a neutral name. Both were eligible
+as the main image, and both supplied identical branch observations.
+With the Relic name, Intel examined 13 blocks and removed one
+function. The first qualifying block was at RVA `0x1027` in the
+function starting at `0x1020`. The neutral process kept all seven.
+Both settings ran the same 13 optimization passes at both load addresses.
+
+| Effect on the same workload | Neutral process | Relic preset |
+| --- | ---: | ---: |
+| Functions translated | 7 | 6 |
+| Bytes of linked output | 380 | 348 |
+| Entries into the original function across 96 calls | 72 | 168 |
+| Calls returning the expected result | 96 | 96 |
+
+The direct call and address load in the surviving caller both switched
+to the original function address. The indirect call retained its two
+profile counts. Its 72 samples for the removed function now refer to
+the original address, and its 24 samples for the other function still
+refer to its translation. The reconstructed and Intel instruction
+graphs, function order and linked bytes agreed. The entry counts above
+come from executing each linked image in x86-64 emulation.
+
+The same preset examined all 1,632 blocks in the independently
+profiled Windows zlib and kept all 23 functions. Its 43,788-byte
+linked output matched the default translation. All 219 checksum and
+inflate cases passed at each placement. This control submitted zlib
+directly to the compiler after the process preset had been applied.
+[Whole-image audit](../tools/audit_intel_preset_incomplete_pe.py) · [Profile bindings, executed entries and zlib result](../evidence/intel-1.0.10072.1125/preset-incomplete-pe.json)
+
+Across the full preset catalog, 120 process paths exercised Intel's
+lookup and publisher on the compiler's original 103-option object.
+Forty-four selected a callback, 70 matched a known name with no
+callback, and six were unrecognized. All 15 settings written by the
+shipped callbacks matched the reconstructed policy for every path.
+Intel wrote none of the 20 pass gates during these lookups.
+[Preset lookup and publisher](../tools/compiler_application_preset.py) · [Catalog comparison](../evidence/intel-1.0.10072.1125/compiler-application-presets.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -18133,6 +18174,8 @@ The emitted code for the indexed form remains unverified.
    promotion, including moving an unused table address off the hot path.
    Checkpoint 750 follows register tail calls and incomplete register jumps
    through profile intake, the HFSort call graph and linked function placement.
+   Checkpoint 754 carries the shipped application lookup and incomplete-function
+   filter through symbol binding, all 13 passes and linked execution.
    Checkpoints 499–503 cover
    inlined waits, selected alignment and both output routes for an
    acyclic promoted caller. Checkpoints 504–505 trace a surviving

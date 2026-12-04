@@ -12,6 +12,7 @@ from ibot.reference.decoded_profile_counts import (CountBlock, expand_decoded_ra
                                                    lifted_successor_words)
 from ibot.reference.direct_function_discovery import profiled_candidate_windows, profiled_section_candidates
 from ibot.reference.function_boundaries import reconcile_function_extent
+from ibot.reference.incomplete_function_filter import incomplete_leaf
 from ibot.reference.inline_module import DirectTarget
 from ibot.reference.llvm_x86_decode import decode_source
 from ibot.reference.pe_switch_profile import exception_function_extents
@@ -336,7 +337,7 @@ def bind_instruction(source, blocks, selected, table_starts, symbol, import_tail
     return row, tail, target
 
 
-def build(module, section, decoded, wire, tool, loaded, *, leaves_only=False, other_functions=()):
+def build(module, section, decoded, wire, tool, loaded, *, leaves_only=False, other_functions=(), filter_incomplete=False):
     root, = struct.unpack_from('<I', wire)
     branch_bytes, range_bytes = profile_vectors(wire, root)
     outgoing, incoming, ranges = attach_sections(BRANCH.iter_unpack(branch_bytes), RANGE.iter_unpack(range_bytes),
@@ -394,9 +395,23 @@ def build(module, section, decoded, wire, tool, loaded, *, leaves_only=False, ot
     evidence = dict(branch_rows=len(branch_bytes)//BRANCH.size, range_rows=len(range_bytes)//RANGE.size,
                     candidates=fingerprint(r for r, _, _ in windows), admitted=fingerprint(bodies), admitted_import_thunks=len(thunks),
                     selected=fingerprint(retained), selected_import_thunks=len(thunks.intersection(retained)))
+    if filter_incomplete:
+        other_functions = set(other_functions)
     source = assemble(groups, edges, tables, image_switches, weighted, outgoing, imports, flags, loaded,
                       evidence=evidence, range_updates=committed, other_functions=other_functions,
                       register_tails=register_tails)
+    if filter_incomplete:
+        removed = {rva: block for rva, function in source.functions.items()
+                   if (block := incomplete_leaf(function, flags)) is not None}
+        if removed:
+            # The native removal keeps the lifted blocks of every surviving caller.
+            groups = {rva: blocks for rva, blocks in groups.items() if rva not in removed}
+            tables = {pc: item for pc, item in tables.items() if item[0] not in removed}
+            image_switches = {pc: switch for pc, switch in image_switches.items() if pc in tables}
+            source = assemble(groups, edges, tables, image_switches, weighted, outgoing, imports, flags, loaded,
+                              evidence=evidence, range_updates=committed, other_functions=other_functions - removed.keys(),
+                              register_tails=register_tails)
+        source.evidence['incomplete_filter'] = dict(removed=removed, retained=fingerprint(source.functions))
     if leaves_only:
         source.evidence['boundary_exclusions'] = boundary_excluded
     return source

@@ -35,15 +35,19 @@ FIXTURES = Path(__file__).with_name('fixtures')
 SWITCH_RESULTS = (19, 31, 47, 59)
 
 
-def compile_fixture(directory, cc, *, guarded, framed, call_adjust, restore_first=None):
-    path = directory / NAME
+def compile_fixture(directory, cc, *, guarded, framed, call_adjust, restore_first=None, profile_indirect=False,
+                    executable=False):
+    path = directory / ('preset-numerics.exe' if executable else NAME)
     flags = ['-fno-omit-frame-pointer'] if framed else []
     fixtures = [FIXTURES / 'register_tail.c']
     if restore_first is not None:
         flags.extend(('-DCFG_ORDER_CONTROL', f'-DRESTORE_FIRST={int(restore_first)}'))
         fixtures.append(FIXTURES / 'register_tail_cfg_order.S')
+    if profile_indirect:
+        flags.append('-DPROFILE_INDIRECT_DISPATCH=1')
     fixtures.append(FIXTURES / 'register_tail_switch.S')
-    subprocess.run([cc, '-O2', '-shared', '-nostdlib', f'-DGUARDED={int(guarded)}',
+    link_mode = [] if executable else ['-shared']
+    subprocess.run([cc, '-O2', *link_mode, '-nostdlib', f'-DGUARDED={int(guarded)}',
                     f'-DRESTORE_REGISTER={int(framed)}', f'-DCALL_ADJUST={int(call_adjust)}', *flags,
                     '-Wl,--entry,tail_driver,--image-base,0x240000000,--no-insert-timestamp,--strip-all,--export-all-symbols',
                     '-o', path, *fixtures], check=True)
@@ -52,12 +56,19 @@ def compile_fixture(directory, cc, *, guarded, framed, call_adjust, restore_firs
     text, = (section for section in module.sections if section.IMAGE_SCN_MEM_EXECUTE)
     exports = {symbol.name.decode().removeprefix('tail_'): symbol.address
                for symbol in module.DIRECTORY_ENTRY_EXPORT.symbols}
-    assert exports.keys() == {'driver', 'dispatch', 'low', 'high', 'switch'}
+    expected = {'driver', 'dispatch', 'low', 'high', 'switch'}
+    if profile_indirect:
+        expected.update(('complete', 'invoke'))
+    assert exports.keys() == expected
     assert module.OPTIONAL_HEADER.AddressOfEntryPoint == exports['driver']
     return module, raw, text, exports
 
 
-def workload(*, guarded, cold, framed, call_adjust):
+def callback_result(choose, argument):
+    return ((argument * 5 - 9) ^ 23) if choose else ((argument * 3 + 5) ^ 17)
+
+
+def workload(*, guarded, cold, framed, call_adjust, profile_indirect=False):
     rows = []
     for index in range(96):
         choose = int(index % 5 != 0)
@@ -67,7 +78,10 @@ def workload(*, guarded, cold, framed, call_adjust):
             result = value + 2
         else:
             arg = ((value * 3 + 5) ^ 42) if call_adjust else value + 1
-            result = ((arg * 5 - 9) ^ 23) if choose else ((arg * 3 + 5) ^ 17)
+            result = callback_result(choose, arg)
+        if profile_indirect:
+            second = result if value & 3 else callback_result(choose, value + 2)
+            result += second + 1
         rows.append((choose, value, (result + SWITCH_RESULTS[value & 3]) & 0xffffffff))
     return rows
 
@@ -113,13 +127,13 @@ def normalized_targets(source, row, loaded):
             for entry in source.profile_entries(row)]
 
 
-def measure_profile(raw, module, exports, inputs):
+def measure_profile(raw, module, exports, inputs, *, filename=NAME):
     base = module.OPTIONAL_HEADER.ImageBase
     trace = BranchTrace(base)
     measured = execute(raw, base, exports['driver'], inputs, trace=trace)
     branches = [(src, dst, n, 0) for (src, dst), n in sorted(trace.branches.items())]
     ranges = [(src, end, n) for (src, end), n in sorted(trace.intervals.items())]
-    wire = write_file_hash_profile(NAME, hashlib.sha512(raw).digest(), branches, ranges)
+    wire = write_file_hash_profile(filename, hashlib.sha512(raw).digest(), branches, ranges)
     return wire, trace, dict(measured=measured, branches=branches, ranges=ranges)
 
 

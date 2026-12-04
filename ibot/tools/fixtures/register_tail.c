@@ -35,11 +35,27 @@ KEEP int tail_dispatch(callback function, int value) {
 }
 #endif
 
+#if PROFILE_INDIRECT_DISPATCH
+typedef int (*dispatcher)(callback, int);
+
+KEEP int tail_complete(callback function, int value) {
+    return function(value + 2);
+}
+
+__attribute__((noipa)) int tail_invoke(dispatcher function, callback target, int value) {
+    return function(target, value) + 1;
+}
+#endif
+
 extern int tail_switch(unsigned);
 
 KEEP int tail_driver(unsigned choose, int value) {
     callback function = choose ? tail_high : tail_low;
     int result = tail_dispatch(function, value);
+#if PROFILE_INDIRECT_DISPATCH
+    dispatcher dispatch = ((unsigned)value & 3) ? tail_dispatch : tail_complete;
+    result += tail_invoke(dispatch, function, value);
+#endif
     return result + tail_switch((unsigned)value & 3);
 }
 
