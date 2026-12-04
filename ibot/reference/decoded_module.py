@@ -30,6 +30,9 @@ class DecodedFunction:
     preserve_nops: bool = False
     eligible: bool = True
     profile_quality: float = field(default=1.0, repr=False)
+    translatable: bool = field(default=True, repr=False)
+    state: int = field(default=2, repr=False)
+    excluded: bool = field(default=False, repr=False)
 
     def __post_init__(self):
         owned = {b.label for b in self.blocks}

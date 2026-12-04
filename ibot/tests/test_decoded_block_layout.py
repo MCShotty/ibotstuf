@@ -2,7 +2,7 @@ import unittest
 from dataclasses import replace
 
 from ibot.reference.control_flow import Edge, EdgeKind, UNKNOWN_COUNT
-from ibot.reference.decoded_block_layout import decoded_block_alignments, place_profiled_blocks, repair_fallthroughs
+from ibot.reference.decoded_block_layout import block_order_method, decoded_block_alignments, place_profiled_blocks, repair_fallthroughs
 from ibot.reference.decoded_module import DecodedBlock, DecodedFunction, normalize_decoded_function
 from ibot.reference.decoded_split import measure_decoded_fragments
 from ibot.reference.inline_traversal import InlineInstruction
@@ -67,3 +67,13 @@ class DecodedBlockLayoutTest(unittest.TestCase):
         self.assertEqual(repair_fallthroughs(replace(repaired, layout=labels), symbols), source)
         missing = replace(source, count=UNKNOWN_COUNT)
         self.assertIs(place_profiled_blocks(missing, lambda row: InlineInstruction(1)), missing)
+        for skipped in (replace(source, translatable=False), replace(source, state=1), replace(source, excluded=True)):
+            self.assertIsNone(block_order_method(skipped))
+            self.assertIs(place_profiled_blocks(skipped, lambda row: InlineInstruction(1)), skipped)
+        self.assertEqual(block_order_method(source, minimum_count=70), 'precise')
+        self.assertIsNone(block_order_method(source, minimum_count=71))
+
+    def test_the_small_solver_accepts_a_single_profiled_block(self):
+        function = DecodedFunction(0, (DecodedBlock(0, (), 0),), (0,), 0)
+        self.assertEqual(block_order_method(function), 'precise')
+        self.assertIs(place_profiled_blocks(function, lambda row: InlineInstruction(0)), function)

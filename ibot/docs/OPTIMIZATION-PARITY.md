@@ -16470,6 +16470,33 @@ hot and cold assignments produced by Intel's earlier passes.
 
 [Branch relaxation and relocation reconstruction](../tools/mono_symbolic_image.py) · [Pre-writer symbol resolution](../tools/mono_writer_operands.py) · [Comparison with Intel](../tools/audit_package_mono_symbolic_writer.py) · [Branch widths, relocation counts and linked image hashes](../evidence/intel-1.0.10072.1125/package-mono-symbolic-writer.json)
 
+## Reconstruction 710 · Reproducing Intel's block order for every selected Mono function
+
+The reconstruction predicted which functions Intel would reorder, which
+algorithm it would call and where it would put each of **47,597 basic
+blocks**. It matched the original compiler at both load addresses. Of 601
+functions, 520 changed order. In total, **44,564 blocks** changed position.
+In the largest function, 13,012 of 13,049 blocks moved.
+
+The earlier reconstruction also tried to reorder five functions that Intel
+left alone. All five had branch counts and full profile quality, but the
+compiler had cleared the flag marking each function as translatable. The
+recovered pass predicate checks that flag, the function state, an exclusion
+flag and a minimum execution count. Direct calls to Intel's predicate
+verified 240 combinations, including counts above 32 bits and the unknown
+count. The worker additionally requires a known count and profile quality
+equal to one.
+
+With Intel's initialized defaults, 175 functions went to the precise solver,
+including 41 with a single block. The other 421 eligible functions had more
+than ten blocks and used ExtTSP. Starting from the decoded instructions,
+block counts and successor profiles at pass entry, the reconstruction
+reproduced every size and count for 46,063 ExtTSP nodes and all 74,287
+ordered edges supplied to the solver. The comparison covers placement
+before the later hot/cold split and branch repair.
+
+[Block-order selection](../reference/decoded_block_layout.py) · [ExtTSP solver](../reference/ext_tsp.py) · [Whole-module comparison](../tools/audit_package_mono_block_order.py) · [Eligibility controls, solver inputs and placement results](../evidence/intel-1.0.10072.1125/package-mono-block-order.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -16487,8 +16514,10 @@ hot and cold assignments produced by Intel's earlier passes.
    unlinked code, switch data, handler jumps and unwind records. Checkpoint
    709 predicts the branch widths, constructs both relocation vectors and
    reproduces both linked images from one pre-writer instruction stream.
-   Reproduce the earlier block-order, inlining and split decisions for
-   these functions and check the composed passes on another profiled PE.
+   Checkpoint 710 reproduces every basic-block order from the graph,
+   profile and instruction stream at pass entry. Reproduce inlining,
+   hot/cold splitting and the preceding passes from their earlier inputs.
+   Check the composed passes on another profiled PE.
    Checkpoints 499–503 cover
    inlined waits, selected alignment and both output routes for an
    acyclic promoted caller. Checkpoints 504–505 trace a surviving

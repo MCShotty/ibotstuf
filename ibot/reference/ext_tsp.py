@@ -146,6 +146,7 @@ class _Chain:
     execution_count: float
     score: float = 0.0
     edges: dict["_Chain", list[Jump]] = field(default_factory=dict)
+    pair_scores: dict["_Chain", tuple[float, tuple[int, ...]]] = field(default_factory=dict)
 
     @property
     def head(self) -> int:
@@ -193,6 +194,11 @@ class _Solver:
 
     def merge(self, into: _Chain, source: _Chain, order: tuple[int, ...]) -> ChainMerge:
         merge = ChainMerge(into.head, source.head, order)
+        # A directed score depends on the members and jumps of just these two chains.
+        for chain in (into, source):
+            for neighbor in chain.edges:
+                neighbor.pair_scores.pop(chain, None)
+            chain.pair_scores.clear()
         into.nodes = order
         into.size = (into.size + source.size) & UNKNOWN_COUNT
         into.execution_count += source.execution_count
@@ -282,7 +288,9 @@ class _Solver:
                     low, high = sorted((into.density, source.density))
                     if high / low > self.parameters.max_merge_density_ratio:
                         continue
-                    gain, order = self.best_pair_order(into, source, jumps)
+                    if source not in into.pair_scores:
+                        into.pair_scores[source] = self.best_pair_order(into, source, jumps)
+                    gain, order = into.pair_scores[source]
                     if gain <= SCORE_EPSILON:
                         continue
                     pair = into.head, source.head

@@ -30,15 +30,25 @@ def decoded_block_alignments(function: DecodedFunction, instruction_size: Callab
     return {label: choice for label, choice in zip(function.layout, choices, strict=True) if choice is not None}
 
 
+def block_order_method(function: DecodedFunction, *, minimum_count: int = 0,
+                       precise_max_blocks: int = DEFAULT_PRECISE_MAX_BLOCKS) -> str | None:
+    """Select Intel's profiled block-order solver from the function fields at pass entry."""
+    if (not function.translatable or function.state != 2 or function.excluded or
+            function.count == UNKNOWN_COUNT or function.count < minimum_count or function.profile_quality != 1.0):
+        return None
+    return 'precise' if len(function.layout) <= precise_max_blocks else 'extended'
+
+
 def place_profiled_blocks(function: DecodedFunction, describe: Callable[[Instruction], InlineInstruction], *,
-                          precise_max_blocks: int = DEFAULT_PRECISE_MAX_BLOCKS) -> DecodedFunction:
-    """Select the block-order solver using the configured inclusive TSP threshold."""
-    if function.count == UNKNOWN_COUNT or function.profile_quality != 1.0 or len(function.layout) <= 1:
+                          precise_max_blocks: int = DEFAULT_PRECISE_MAX_BLOCKS, minimum_count: int = 0) -> DecodedFunction:
+    """Apply the solver selected by the function filter and the inclusive block-count threshold."""
+    method = block_order_method(function, minimum_count=minimum_count, precise_max_blocks=precise_max_blocks)
+    if method is None:
         return function
     owned = function.control_flow()
     blocks = {b.label: b for b in owned.blocks}
     graph = replace(owned, blocks=tuple(blocks[label] for label in function.layout))
-    if len(graph.blocks) <= precise_max_blocks:
+    if method == 'precise':
         layout = precise_tsp_order(graph)
     else:
         by_label = {b.label: b for b in function.blocks}
