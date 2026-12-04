@@ -77,7 +77,7 @@ class BasicUnwindProbe(FH4ImageProbe):
             map_ranges(self.machine, image, ((table, table + count * 8),), UC_PROT_READ, reuse_pages=True)
             self.put(table, f"{count}Q", *vtable_entries(image, table, count))
 
-    def emit(self, *, gs, registered, split, mode, slots, placement):
+    def emit(self, *, gs, registered, split, mode, slots, placement, plain_header=None):
         base, hot_start, origin = placement
         hot_end = hot_start + 0x60
         cold_start, cold_end = (hot_start + 0xA20, hot_start + 0xAA0) if split else (0, 0)
@@ -98,6 +98,9 @@ class BasicUnwindProbe(FH4ImageProbe):
             self.put(OUT, "2Q", obj, control)
         raw = bytes((9 if gs else 1, slots * 2, slots, 0x35 if slots else 0))
         raw += bytes(range(2 * ((slots + 1) & -2)))
+        if plain_header is not None:
+            assert not gs and plain_header[2] == slots and len(plain_header) == len(raw)
+            raw = plain_header
         if gs:
             raw += struct.pack("<4I", PERSONALITY, *GS_DATA)
         self.machine.mem_write(IMAGE + RAW_UNWIND, raw + b"\xa5" * 16)

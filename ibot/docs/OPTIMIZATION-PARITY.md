@@ -16405,6 +16405,39 @@ ranking matched the function records physically emitted by Intel's writer.
 
 [Decoded call-graph implementation](../reference/decoded_function_order.py) · [Comparison with the original function-ordering pass](../tools/audit_package_mono_function_order.py) · [Node sizes, individual calls, merges, cluster membership and final order](../evidence/intel-1.0.10072.1125/package-mono-function-order.json)
 
+## Reconstruction 708 · Rebuilding every byte of the Mono writer's unlinked image
+
+The reconstruction produced the same **1,504,272 bytes** as Intel's writer
+at both module load addresses. It starts with the finalized decoded
+instructions, including Intel's branch widths, and the physical block
+order and fragment assignments. Function ranks come from checkpoint 707
+and the alignment requests from checkpoint 706. Intel's output bytes and
+final label addresses enter the comparison after the reconstruction finishes.
+
+Upstream LLVM 19.1.7 encoded 331,178 instructions across 24,920 distinct
+forms. Their 1,463,515 bytes and another 5,273 bytes of padding reproduced
+all 47,401 block positions across 601 hot and 496 cold fragments. Six
+blocks received more padding than their earlier requested budget.
+The writer tests whether the gap fits the block's encoded size at layout.
+
+The original PE supplied the destinations for all 115 switch tables.
+Matching their source RVAs to the placed blocks reproduced all 2,767
+bound slot relocations. Twenty-eight empty slots retained their zeros.
+The source exception directory supplied 479 plain unwind records and
+54 records using two GS handlers. The reconstruction placed both handler
+jumps and their pointer slots, then reproduced all 24,080 unwind bytes,
+including 482 cold records that chain to a hot entry.
+
+One plain source record, at function RVA `0x4eddb0`, uses AMD64 unwind
+version two. The original writer copied its epilogue slots and their
+padding. The portable writer now does the same. Separate runs of Intel's
+plain unwind writer verified the source header and all address fields
+with and without a cold fragment. The complete image comparison ends
+before relocation. Checkpoint 705 covers application of Intel's emitted
+relocation rows at both addresses.
+
+[Portable image reconstruction](../tools/mono_finalized_image.py) · [Comparison with the original writer](../tools/audit_package_mono_portable_image.py) · [Counts, version-two controls and image hashes](../evidence/intel-1.0.10072.1125/package-mono-portable-image.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -16417,7 +16450,11 @@ ranking matched the function records physically emitted by Intel's writer.
    Checkpoint 706 reproduces all default block-alignment choices from the
    profile and independently measured instruction sizes. Checkpoint 707
    reconstructs the complete call graph and function order from the
-   compiler's decoded blocks and symbolic calls.
+   compiler's decoded blocks and symbolic calls. Checkpoint 708 independently
+   encodes and places the finalized instructions and reproduces the complete
+   unlinked code, switch data, handler jumps and unwind records. Recover
+   the writer's branch widths from the instructions before relaxation and
+   reconstruct the remaining instruction relocation rows.
    Checkpoints 499–503 cover
    inlined waits, selected alignment and both output routes for an
    acyclic promoted caller. Checkpoints 504–505 trace a surviving

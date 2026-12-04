@@ -31,6 +31,13 @@ class PrologueOffsets(unittest.TestCase):
 
 
 class FragmentRecords(unittest.TestCase):
+    def test_version_two_epilogue_slots_are_copied_into_the_hot_record(self):
+        record = bytes.fromhex("020103000216000601700000")
+        result = append_fragment_unwind(bytes(32), {1: ((0, 16), (16, 32))}, {1: record}, {})
+        self.assertEqual(result.payload[32:48], struct.pack("<4I", 16, 32, 44, 0x21))
+        self.assertEqual(result.payload[48:], struct.pack("<3I", 0, 16, 60) + record)
+        self.assertEqual(result.word_offsets, (32, 36, 40, 48, 52, 56))
+
     def test_first_use_handler_fixups_for_every_pointer_alignment(self):
         for length in range(8):
             with self.subTest(length=length):

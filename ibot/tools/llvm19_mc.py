@@ -22,6 +22,19 @@ def register_aliases(tool):
     return tuple(widths), tuple(aliases)
 
 
+def encode_symbolic_forms(tool, forms, mode):
+    """Encode named MC instructions with their flags and symbolic displacement placeholders."""
+    if mode not in ("--measure", "--unlinked"):
+        raise ValueError("Expected an LLVM symbolic encoding mode")
+    lines = []
+    for name, flags, operands in forms:
+        fields = [name, str(len(operands)), str(flags)]
+        for kind, value in operands:
+            fields.extend(({1: "r", 2: "i", 5: "s"}[kind], str(value)))
+        lines.append(" ".join(fields))
+    return subprocess.check_output([tool, mode], input="\n".join(lines), text=True).splitlines()
+
+
 def build_encoder(directory):
     include = os.environ.get("LLVM19_INCLUDE_DIR")
     if include is None:

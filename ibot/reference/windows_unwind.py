@@ -1,4 +1,4 @@
-"""Emit and adjust version-one AMD64 unwind records for translated PE code."""
+"""Emit AMD64 unwind records for translated PE code and remap version-one prologues."""
 
 from collections.abc import Mapping
 import struct
@@ -60,15 +60,15 @@ def append_fragment_unwind(code: bytes, extents: Mapping[int, tuple[tuple[int, i
         if record is None:
             ranges.append((0, 0, 0, 0))
             continue
-        if len(record) < 4 or record[0] & 7 != 1:
-            raise ValueError("Expected an AMD64 version-one unwind header")
+        if len(record) < 4:
+            raise ValueError("Truncated AMD64 unwind header")
         header_size = 4 + 2 * ((record[2] + 1) & ~1)
         gs = function in gs_handler_words
         if gs:
-            if record[0] >> 3 not in (1, 2, 3) or len(record) != header_size + 16:
+            if record[0] not in (9, 17, 25) or len(record) != header_size + 16:
                 raise ValueError("Expected a GS handler and three language words after the unwind codes")
-        elif record[0] != 1 or len(record) != header_size:
-            raise ValueError("Expected a complete version-one AMD64 unwind record without a handler")
+        elif record[0] not in (1, 2) or len(record) != header_size:
+            raise ValueError("Expected a complete version-one or version-two AMD64 unwind record without a handler")
         origin = len(payload)
         if cold is not None:
             payload.extend(struct.pack("<4I", *cold, origin + 12, 0x21 | record[3] << 24))

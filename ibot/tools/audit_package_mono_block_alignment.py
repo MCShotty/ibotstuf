@@ -19,7 +19,7 @@ from ibot.tools.audit_intel_x86_shortening import OPCODE_COUNT, OPCODE_INDEX, OP
 from ibot.tools.audit_package_mono_compiler_intake import DISPATCH_START, binary_functions, block_vector, measure, replay_compiler
 from ibot.tools.audit_package_mono_module_discovery import BASES, EVIDENCE, MODULE, MODULE_HASH, REFERENCE_SHA256, TRACE
 from ibot.tools.audit_package_mono_optimization_passes import ModuleCompiler
-from ibot.tools.llvm19_mc import build_encoder
+from ibot.tools.llvm19_mc import build_encoder, encode_symbolic_forms
 
 
 def placement_inputs(p, image, functions, options):
@@ -76,14 +76,7 @@ def placement_inputs(p, image, functions, options):
 
 def instruction_sizes(encoder, candidates):
     forms = sorted({(name, flags, operands) for code in candidates.values() for name, flags, operands, _ in code})
-    records = []
-    for name, flags, operands in forms:
-        fields = [name, str(len(operands)), str(flags)]
-        for kind, value in operands:
-            fields.extend(({1: 'r', 2: 'i', 5: 's'}[kind], str(value)))
-        records.append(' '.join(fields))
-    proc = subprocess.run([encoder, '--measure'], input='\n'.join(records), text=True, capture_output=True, check=True)
-    measured = dict(zip(forms, map(int, proc.stdout.splitlines()), strict=True))
+    measured = dict(zip(forms, map(int, encode_symbolic_forms(encoder, forms, '--measure')), strict=True))
     sizes = {}
     for key, code in candidates.items():
         values = []

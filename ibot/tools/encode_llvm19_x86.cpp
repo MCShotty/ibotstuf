@@ -77,21 +77,32 @@ static void printLiftTables(const llvm::MCRegisterInfo &registers, const llvm::M
     }
 }
 
+enum class EncodingOutput { Fixed, Decoded, Length, Unlinked };
+
 static bool writeEncoding(const llvm::MCInst &row, llvm::MCCodeEmitter &emitter,
-                          const llvm::MCSubtargetInfo &subtarget, bool reportFixups = false) {
+                          const llvm::MCSubtargetInfo &subtarget, EncodingOutput output) {
     llvm::SmallVector<char, 16> bytes;
     llvm::SmallVector<llvm::MCFixup, 2> fixups;
     emitter.encodeInstruction(row, bytes, fixups, subtarget);
-    if ((!fixups.empty() && !reportFixups) || bytes.empty())
+    if (output == EncodingOutput::Length) {
+        std::cout << bytes.size() << '\n';
+        return true;
+    }
+    if ((!fixups.empty() && output == EncodingOutput::Fixed) || (bytes.empty() && output != EncodingOutput::Unlinked))
         return false;
+    if (bytes.empty())
+        std::cout << '-';
     for (unsigned char byte : bytes)
         std::cout << std::hex << std::setw(2) << std::setfill('0') << static_cast<unsigned>(byte);
     std::cout << std::dec;
     for (const auto &fixup : fixups) {
-        int64_t value;
-        if (!fixup.getValue()->evaluateAsAbsolute(value))
-            return false;
-        std::cout << ',' << fixup.getOffset() << ',' << fixup.getKind() << ',' << value;
+        std::cout << ',' << fixup.getOffset() << ',' << fixup.getKind();
+        if (output == EncodingOutput::Decoded) {
+            int64_t value;
+            if (!fixup.getValue()->evaluateAsAbsolute(value))
+                return false;
+            std::cout << ',' << value;
+        }
     }
     std::cout << '\n';
     return true;
@@ -124,7 +135,7 @@ static int decode(llvm::MCDisassembler &decoder, const llvm::MCInstrInfo &instru
                     return 1;
             }
             std::cout << ' ';
-            if (!writeEncoding(row, emitter, subtarget, true))
+            if (!writeEncoding(row, emitter, subtarget, EncodingOutput::Decoded))
                 return 1;
             origin += size;
             remaining = remaining.drop_front(size);
@@ -181,30 +192,35 @@ int main(int argc, char **argv) {
     for (unsigned i = 0; i < instructions->getNumOpcodes(); ++i)
         opcodes.emplace(instructions->getName(i).str(), i);
 
-    const bool measure = argc == 2 && std::string(argv[1]) == "--measure";
-    const llvm::MCExpr *label = measure ? llvm::MCSymbolRefExpr::create(context.createTempSymbol(), context) : nullptr;
+    EncodingOutput output = EncodingOutput::Fixed;
+    if (argc == 2 && std::string(argv[1]) == "--measure")
+        output = EncodingOutput::Length;
+    else if (argc == 2 && std::string(argv[1]) == "--unlinked")
+        output = EncodingOutput::Unlinked;
+    const bool symbolic = output != EncodingOutput::Fixed;
+    const llvm::MCExpr *label = symbolic ? llvm::MCSymbolRefExpr::create(context.createTempSymbol(), context) : nullptr;
     std::string name;
     while (std::cin >> name) {
         unsigned count;
         if (!(std::cin >> count))
             return 1;
         auto found = opcodes.find(name);
-        if (found == opcodes.end() || (!measure && instructions->get(found->second).isPseudo())) {
+        if (found == opcodes.end() || (!symbolic && instructions->get(found->second).isPseudo())) {
             std::cerr << "Unsupported fixed instruction " << name << '\n';
             return 1;
         }
         const auto &description = instructions->get(found->second);
         unsigned flags = 0;
-        if (measure && !(std::cin >> flags))
+        if (symbolic && !(std::cin >> flags))
             return 1;
-        if (measure && description.isPseudo()) {
+        if (symbolic && description.isPseudo()) {
             for (unsigned i = 0; i < count; ++i) {
                 char kind;
                 std::int64_t value;
                 if (!(std::cin >> kind >> value))
                     return 1;
             }
-            std::cout << "0\n";
+            std::cout << (output == EncodingOutput::Unlinked ? "-" : "0") << '\n';
             continue;
         }
         const unsigned explicitCount = description.getNumOperands();
@@ -229,20 +245,15 @@ int main(int argc, char **argv) {
             }
             if (kind == 'r' && value >= 0 && static_cast<std::uint64_t>(value) < registers->getNumRegs())
                 row.addOperand(llvm::MCOperand::createReg(value));
-            else if (measure && kind == 's' && value == 0)
+            else if (symbolic && kind == 's' && value == 0)
                 row.addOperand(llvm::MCOperand::createExpr(label));
             else if (kind == 'i')
                 row.addOperand(llvm::MCOperand::createImm(value));
             else
                 return 1;
         }
-        if (measure) {
-            llvm::SmallVector<char, 16> bytes;
-            llvm::SmallVector<llvm::MCFixup, 2> fixups;
-            emitter->encodeInstruction(row, bytes, fixups, *subtarget);
-            std::cout << bytes.size() << '\n';
-        } else if (!writeEncoding(row, *emitter, *subtarget)) {
-            std::cerr << "Expected fixed instruction bytes for " << name << '\n';
+        if (!writeEncoding(row, *emitter, *subtarget, output)) {
+            std::cerr << "Cannot encode " << name << '\n';
             return 1;
         }
     }
