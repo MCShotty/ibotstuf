@@ -33,7 +33,7 @@ def bound_promotions(functions, source):
             load, = (row for row in block.code if row.location == table.load)
             kind, index_register = load.operands[3]
             assert kind == 1
-            movable = movable_index_fetches(block.code, PIC_RELATED, PIC_LEA)
+            movable = movable_index_fetches(block.code, PIC_RELATED, PIC_LEA, always_move_lea=True)
             bound[rva, jump.location] = BoundIndexJump(tuple(t if t in labels else 0 for t in table.targets),
                                                        index_register, tuple(block.code[i].location for i in movable))
     return bound

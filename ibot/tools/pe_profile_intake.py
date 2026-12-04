@@ -1,5 +1,6 @@
 """Construct profiled AMD64 input graphs from Windows PE code, unwind and import directories, and BTF0."""
 
+from bisect import bisect_left
 from collections import Counter
 from dataclasses import dataclass
 import struct
@@ -21,7 +22,7 @@ from ibot.tools.audit_package_mono_module_discovery import fingerprint
 from ibot.tools.audit_package_translation_handoff import DEFAULT_FREQUENCY
 from ibot.tools.decoded_dispatch_inputs import SourceBlock
 from ibot.tools.llvm19_mc import instruction_flags
-from ibot.tools.pe_image_switches import ImageBaseTable
+from ibot.tools.pe_image_switches import ImageBaseTable, image_tables, source_code_ends
 from ibot.tools.pe_leaf_graph import ImageSwitch, reachable_leaf
 
 
@@ -66,8 +67,24 @@ def is_import_jump(source, slots):
     return kind == 2 and segment == (1, 0) and source.address + source.size + displacement in slots
 
 
-def source_bodies(module, windows, extents, tool, imports):
-    bodies, image_switches = {}, {}
+def source_bodies(module, windows, extents, tool, imports, decoded):
+    heads, _, _, _, indirect_jumps = decoded
+    indexed = {}
+    for rva, limit, admitted in windows:
+        if admitted and rva in extents:
+            i = bisect_left(indirect_jumps, rva)
+            if i < len(indirect_jumps) and indirect_jumps[i] < limit:
+                indexed[rva] = limit
+    image_switches = {}
+    code_ends = {}
+    if indexed:
+        mapped = module.get_memory_mapped_image()
+        image_switches, _ = image_tables(module, mapped, indexed, heads, ())
+        embedded = {t.owner: indexed[t.owner] for t in image_switches.values()
+                    if t.owner < t.address < indexed[t.owner]}
+        if embedded:
+            code_ends, _ = source_code_ends(mapped, embedded, image_switches, ())
+    bodies = {}
     thunks = set()
     for rva, limit, admitted in windows:
         if not admitted:
@@ -82,7 +99,8 @@ def source_bodies(module, windows, extents, tool, imports):
                 bodies[rva], switches = reachable_leaf(module, rva, limit, tool)
                 image_switches.update(switches)
                 continue
-        bodies[rva] = decode_source(tool, module.get_data(rva, limit - rva), rva)
+        end = code_ends.get(rva, limit)
+        bodies[rva] = decode_source(tool, module.get_data(rva, end - rva), rva)
     return bodies, thunks, image_switches
 
 
@@ -299,7 +317,7 @@ def bind_instruction(source, blocks, selected, table_starts, symbol, import_tail
                     kind = 'function'
                 operands[i+3] = (5, symbol(kind, address))
     if image_switch is not None:
-        if name != 'MOV32rm' or operands[4] != (2, image_switch.address):
+        if name not in ('MOV32rm', 'MOVSX64rm32') or operands[4] != (2, image_switch.address):
             raise ValueError('Unexpected image-relative table load')
         name = 'MOVSX64rm32'
         operands[4] = (5, symbol('image_relative_table', image_switch.address))
@@ -320,7 +338,7 @@ def build(module, section, decoded, wire, tool, loaded, *, leaves_only=False, ot
     if leaves_only:
         windows = [(r, end, admitted) for r, end, admitted in windows if r not in extents]
     imports = import_slots(module)
-    bodies, thunks, image_switches = source_bodies(module, windows, extents, tool, imports)
+    bodies, thunks, image_switches = source_bodies(module, windows, extents, tool, imports, decoded)
     flags = instruction_flags(tool)
     tables, image_switches = dispatch_tables(module, bodies, tool, image_switches, extents)
     groups, edges = partition(bodies, tables, flags)

@@ -6,7 +6,7 @@ and original fingerprints](../evidence/retained-checkpoints.json) identify
 which claims and inputs came from that work. This restart uses a separate
 series of local reconstruction milestones.
 
-[Latest checkpoint · 748 · Integer comparisons in the vectorizer](#reconstruction-748--how-the-vectorizer-lowers-three-kinds-of-integer-comparison)
+[Latest checkpoint · 749 · Image-relative switches](#reconstruction-749--image-relative-switches-and-the-cost-of-the-hot-path)
 
 ## Reconstruction 1 · Control flow
 
@@ -17873,6 +17873,38 @@ comparison remains open.
 
 [Portable x86 comparison rules](../reference/vector_masks.py) · [Original dispatch audit](../tools/audit_intel_vectorizer_comparison_dispatch.py) · [Machine traces and typed controls](../evidence/intel-1.0.10072.1125/vectorizer-comparison-dispatch.json) · [LLVM 19.1.7 comparison lowering](https://github.com/llvm/llvm-project/blob/cd708029e0b2869e80abe31ddb175f7c35361f90/llvm/lib/Transforms/Vectorize/VPlanRecipes.cpp#L382-L405)
 
+## Reconstruction 749 · Image-relative switches and the cost of the hot path
+
+The generic PE input path previously rejected a Windows switch in a
+function with a `.pdata` entry when the instruction added the image base
+to a four-byte table entry. Intel recognized the table with a zero-extending
+load and with a sign-extending load. Both encodings produced the same
+translated code. The reconstruction now uses the image-relative table
+decoder at this entry point. When the table lies inside the indexed code
+range, it follows the reachable instructions to find the code end,
+excluding the alignment padding and table words.
+
+Two measured profiles established what Intel does with the table. With
+100 visits to each of the four cases, Intel kept the indirect jump. With
+800 visits to the first case and 40 to each of the others, Intel inserted
+a direct guard for that case. The remaining 80 calls took the original
+out-of-range return and never reached the switch. On the promoted case,
+the emitted code skipped the table load and the indirect jump. It also
+skipped the address calculation when only the table dispatch used it. A
+control that copied the address into another register kept that address
+calculation on the hot path. The reconstruction had previously left it
+there unconditionally.
+
+Five Windows libraries exercised both load forms, tables in `.rdata` or
+`.text`, and the extra register use. The full reconstruction matched
+Intel's 13 pass results, function ranges, relocations and 132-byte linked
+image in all 20 compilations across both profiles and two load addresses.
+All 200 linked entry calls returned the expected case value under x86-64
+emulation. Their instruction traces also checked which paths executed the
+address calculation, table load and indirect jump.
+
+[PE table discovery](../tools/pe_profile_intake.py) · [Default index promotion](../tools/pe_profile_dispatch.py) · [Original compiler and execution audit](../tools/audit_intel_indexed_image_switch.py) · [Profiles, linked images and executed paths](../evidence/intel-1.0.10072.1125/indexed-image-switch.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -17955,6 +17987,8 @@ comparison remains open.
    of the packaged Mono workload. Checkpoint 747 composes the optional
    non-temporal store pass with this sequence and verifies the complete
    linked images for two store widths and a conditional early exit.
+   Checkpoint 749 verifies image-relative register switches through default
+   promotion, including moving an unused table address off the hot path.
    Checkpoints 499–503 cover
    inlined waits, selected alignment and both output routes for an
    acyclic promoted caller. Checkpoints 504–505 trace a surviving
