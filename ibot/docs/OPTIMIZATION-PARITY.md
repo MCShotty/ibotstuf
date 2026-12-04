@@ -16379,6 +16379,32 @@ padding depends on the block's eventual address in the writer.
 
 [Full alignment comparison](../tools/audit_package_mono_block_alignment.py) · [Selected blocks, execution counts, encoded lengths and requested padding](../evidence/intel-1.0.10072.1125/package-mono-block-alignment.json)
 
+## Reconstruction 707 · Rebuilding Mono's call graph and physical function order
+
+Starting from Intel's decoded blocks after hot and cold splitting, the
+portable implementation predicted the physical order of **all 601
+functions** in checkpoint 705's output. It independently built the call
+graph used by the original function-ordering pass at both load addresses.
+The input contained 47,597 blocks and 331,178 instructions. Upstream LLVM
+measured their 24,919 distinct instruction forms.
+
+Each of the 601 graph nodes matched its original function RVA, size and
+sample count. The portable walk found the same 2,052 individual call
+contributions in the same order, including each caller, callee, weight and
+byte offset. Combining them produced 1,299 distinct caller–callee pairs.
+Every resulting edge weight, probability, mean call offset and neighbor
+list matched the original graph.
+
+HFSort visited 499 functions with nonzero entry counts. The reconstruction
+made the same 404 merges, in order, and produced the same 95 clusters.
+The largest contained 102 functions. It reproduced every cluster member,
+density and byte offset. The other 102 functions received ranks after the
+clusters in source-address order. Compared with sorting all functions by
+source address, 600 of 601 occupied a different rank. The independent
+ranking matched the function records physically emitted by Intel's writer.
+
+[Decoded call-graph implementation](../reference/decoded_function_order.py) · [Comparison with the original function-ordering pass](../tools/audit_package_mono_function_order.py) · [Node sizes, individual calls, merges, cluster membership and final order](../evidence/intel-1.0.10072.1125/package-mono-function-order.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -16389,7 +16415,9 @@ padding depends on the block's eventual address in the writer.
    emission at both addresses. Reproduce the pass decisions and machine code
    independently on the profiled module, then repeat on a different PE.
    Checkpoint 706 reproduces all default block-alignment choices from the
-   profile and independently measured instruction sizes.
+   profile and independently measured instruction sizes. Checkpoint 707
+   reconstructs the complete call graph and function order from the
+   compiler's decoded blocks and symbolic calls.
    Checkpoints 499–503 cover
    inlined waits, selected alignment and both output routes for an
    acyclic promoted caller. Checkpoints 504–505 trace a surviving

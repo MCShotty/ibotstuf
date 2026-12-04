@@ -25,22 +25,26 @@ class DecodedOrder(NamedTuple):
     emission: FunctionEmissionOrder
 
 
-def order_decoded_functions(
+class DecodedCallGraphInputs(NamedTuple):
+    node_addresses: tuple[int, ...]
+    nodes: tuple[FunctionNode, ...]
+    calls: tuple[CallSample, ...]
+
+
+def decoded_call_graph_inputs(
     functions: Mapping[int, DecodedFunction], symbols: Mapping[int, DirectTarget],
     describe: Callable[[Instruction], InlineInstruction], *, graph_members: Collection[int] | None = None,
     indirect_profiles: Callable[[Instruction], Sequence[CallProfileEntry]] | None = None,
     block_fragments: Mapping[int, Mapping[int, int]] | None = None,
-    excluded_from_output: Collection[int] = (),
-) -> DecodedOrder:
-    """Apply default HFSort to functions with current, quality-one profiles.
+) -> DecodedCallGraphInputs:
+    """Collect the functions and individual call weights and offsets used by default HFSort.
 
     Graph membership describes the decoded state accepted by Intel's graph
     predicate. Functions without an entry count are omitted from the graph.
     A direct call or tagged tail jump uses its block count. Each symbolic target still attached to
     an indirect call uses its own sample count. An unknown count contributes one.
     For a split function the default node size counts sampled block bytes
-    while the call walk visits only the primary fragment. The writer applies
-    function exclusions after HFSort publishes all placement indices.
+    while the call walk visits only the primary fragment.
     """
     members = functions.keys() if graph_members is None else graph_members
     admitted = {a for a in members if a in functions and functions[a].count != UNKNOWN_COUNT}
@@ -85,6 +89,21 @@ def order_decoded_functions(
         sizes[address] = size
     addresses = tuple(ordinals)
     nodes = tuple(FunctionNode(sizes[a], functions[a].count) for a in addresses)
+    return DecodedCallGraphInputs(addresses, nodes, tuple(calls))
+
+
+def order_decoded_functions(
+    functions: Mapping[int, DecodedFunction], symbols: Mapping[int, DirectTarget],
+    describe: Callable[[Instruction], InlineInstruction], *, graph_members: Collection[int] | None = None,
+    indirect_profiles: Callable[[Instruction], Sequence[CallProfileEntry]] | None = None,
+    block_fragments: Mapping[int, Mapping[int, int]] | None = None,
+    excluded_from_output: Collection[int] = (),
+) -> DecodedOrder:
+    """Assign HFSort indices and apply the writer's output exclusions."""
+    addresses, nodes, calls = decoded_call_graph_inputs(
+        functions, symbols, describe, graph_members=graph_members, indirect_profiles=indirect_profiles,
+        block_fragments=block_fragments,
+    )
     graph = normalize_call_graph(nodes, calls)
     clusters = hfsort_layout(graph).clusters
     profiles = tuple(ProfiledFunction(a, None, f.count, f.profile_quality) for a, f in functions.items())
