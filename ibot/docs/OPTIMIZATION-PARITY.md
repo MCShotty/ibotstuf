@@ -6,7 +6,7 @@ and original fingerprints](../evidence/retained-checkpoints.json) identify
 which claims and inputs came from that work. This restart uses a separate
 series of local reconstruction milestones.
 
-[Latest checkpoint · 772 · When Intel leaves a switch function in the source image](#reconstruction-772--when-intel-leaves-a-switch-function-in-the-source-image)
+[Latest checkpoint · 773 · What Intel saves in the function-discovery cache](#reconstruction-773--what-intel-saves-in-the-function-discovery-cache)
 
 The independent compiler reproduces all 13 default passes and the
 complete linked code on the shipped Mono profile (601 selected functions,
@@ -18689,6 +18689,48 @@ comparisons reproduced their prior results byte for byte.
 
 [Full compiler and execution audit](../tools/audit_intel_adjacent_table_lifting.py) · [Windows programs](../tools/fixtures/profiled_adjacent_tables.S) · [Table bounds, omitted functions and linked paths](../evidence/intel-1.0.10072.1125/adjacent-table-lifting.json)
 
+## Reconstruction 773 · What Intel saves in the function-discovery cache
+
+The stock compiler creates the function-discovery cache after it has
+finished lifting the program and removing ineligible functions. It first
+saves an address and byte length for each surviving function, ordered by
+source address. It then saves the switch tables of those same functions.
+Each table gets four bytes per discovered slot plus 128 bytes of padding.
+The record contains a function flag, an offset and a size. It carries no
+field for the switch encoding or its entry width.
+
+| Windows input and measured profile | Functions saved | Table extents restored by Intel |
+| --- | ---: | --- |
+| Signed-offset switch | 2 | 160 bytes for 8 slots |
+| Four absolute-pointer switch forms | 2 per form | None in all four |
+| Two overlapping tables owned by separate functions | 2 | The second owner's 144-byte table |
+| Both tables in the same function | 2 | 136 and 144 bytes |
+| Same two-function PE, only the first owner sampled | 2 | The first owner's 144-byte table |
+| Windows zlib compression workload | 23 | 264 bytes for 34 slots |
+
+The cache writer ran twice for each of these nine input and profile
+combinations. Its serialized bytes matched across load addresses. A
+fresh instance of Intel's FlatBuffer verifier and reader consumed each
+payload at the opposite address. The reader recovered the module name,
+file digest, function ranges and named table sections. In the overlapping
+case, the function that failed the lifter's slot-count check and its table
+were both absent from the cache.
+
+Of the four persistent-storage switch combinations, only global storage
+off with function-discovery storage on requested these records after the
+modeled registry lookup missed. The factory and the lifter received
+that request directly. The other three combinations produced zero rows,
+including Intel's constructor defaults. A scan of executable sections
+also found three direct calls to the ordinary decoder's table-kind accessor.
+One writes zero. The other two copy a value between maps.
+
+The comparison covers the uncompressed discovery payload. The module
+registry, Windows services and an empty auxiliary address map were
+controlled. Execution of a complete warm-cache translation is a separate
+comparison.
+
+[Compiler and cache audit](../tools/audit_intel_discovery_cache.py) · [Portable reader and range construction](../reference/discovery_cache.py) · [Nine comparisons and original instruction ranges](../evidence/intel-1.0.10072.1125/discovery-cache.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -19110,6 +19152,10 @@ comparisons reproduced their prior results byte for byte.
    Checkpoint 772 follows a later check on relative tables through the
    default writer. With the same PE, moving the profile to one of two
    functions changes which function's cases execute in the source image.
+   Checkpoint 773 follows the separate function-discovery cache from the
+   original producer through serialization into a fresh reader. It saves
+   a byte extent for each surviving switch and has no table-kind field.
+   The four absolute-pointer forms supplied no table through that route.
    The packaged memory routines supply 18 real absolute jumps over eight
    referenced tables. Both routines fall outside the Windows unwind index.
    The original default front end leaves their tables unregistered. The

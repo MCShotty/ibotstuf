@@ -124,6 +124,7 @@ class DiscoveryCompiler(SectionProfileProbe):
         self.settings()
         self.outer_registers(self.loaded, end)
         self.run(0x180be0, 0x180f6c)
+        self.run(0x18121d, 0x18123f)
         self.run(0x181251, 0x18126a)
         self.put(FRAME + 0x1d8, 'Q', self.exception_tracker(module))
         self.put(FRAME + 0xe90, 'Q', self.loaded)

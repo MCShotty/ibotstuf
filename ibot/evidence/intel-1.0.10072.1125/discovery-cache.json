@@ -1,0 +1,722 @@
+{
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "instructions": {
+    "ranges": {
+      "storage_gate": {
+        "start_rva": 1577501,
+        "end_rva": 1577535,
+        "sha256": "bdf408f320cc981fe72676b24ac61bc4fe00d98b27bca9b498f4a9047a57ff32",
+        "instructions": 5
+      },
+      "discovery_storage": {
+        "start_rva": 1577786,
+        "end_rva": 1577874,
+        "sha256": "3076d2cc54ac614c4526fc4cc726fc668737eacaa4e7b340e27892f21bec8a29",
+        "instructions": 14
+      },
+      "missing_descriptor": {
+        "start_rva": 1600112,
+        "end_rva": 1600119,
+        "sha256": "7e1b224e3d9158ae44b16009d73884577e09f3650a29b551e6a761ce51b58c76",
+        "instructions": 2
+      },
+      "request_new_records": {
+        "start_rva": 1629332,
+        "end_rva": 1629349,
+        "sha256": "97f58b4d213edfb7e138038790f75a18f62614a86480cb51081eac4a298e039b",
+        "instructions": 4
+      },
+      "forward_request": {
+        "start_rva": 1616450,
+        "end_rva": 1616460,
+        "sha256": "3a4e7847effd42066ba52e5a4a01f0cd65c7da5c41c91891d2b8f886a95e4bc0",
+        "instructions": 2
+      },
+      "compiler_request": {
+        "start_rva": 1282107,
+        "end_rva": 1282116,
+        "sha256": "5700b7f620b63f07af7653a660d54be59e76f32f00ce210e4199ba4573a52cdd",
+        "instructions": 2
+      },
+      "test_request": {
+        "start_rva": 1480877,
+        "end_rva": 1480900,
+        "sha256": "a9905da5f699ed31ada044a69c52e67d3fc66b797f3b5651c716c13d51fb186d",
+        "instructions": 4
+      },
+      "function_range": {
+        "start_rva": 1480975,
+        "end_rva": 1481042,
+        "sha256": "f22a50246c2a447de65cdc5a5e3366604c6f595cc5b81ef16345e803f0c8ffd1",
+        "instructions": 12
+      },
+      "table_extent": {
+        "start_rva": 1481601,
+        "end_rva": 1481678,
+        "sha256": "7358126fb42817addcf5d9b1b7d530850ee389f0a239345b44ea7093e5a0890f",
+        "instructions": 15
+      },
+      "save_vector": {
+        "start_rva": 1618624,
+        "end_rva": 1618650,
+        "sha256": "95f8645b5e465877b08ecc4d36d27563dd2378f1bb0917d26106641d3b6402b5",
+        "instructions": 4
+      },
+      "serialize_row": {
+        "start_rva": 860647,
+        "end_rva": 860699,
+        "sha256": "560d6417dbba9f1858990ca863d21b466ed7c61925bd3e8a620009bdedf3e519",
+        "instructions": 13
+      },
+      "finish_cache_root": {
+        "start_rva": 793893,
+        "end_rva": 793950,
+        "sha256": "1bd1ff05bf6e1733c5f462209a1bee3e3773d4dd32bb6b9f5f670956b894b5ca",
+        "instructions": 13
+      },
+      "file_header": {
+        "start_rva": 794287,
+        "end_rva": 794342,
+        "sha256": "7827b3a0f424fc6d8f0ce8ba37198f006f7729c2011845412665a6566dfc714f",
+        "instructions": 7
+      },
+      "read_file_header": {
+        "start_rva": 1603224,
+        "end_rva": 1603251,
+        "sha256": "1b46db749472050ff362b41c3035bae43e4ad4696d73f41f768ca4ff5a2fd378",
+        "instructions": 7
+      },
+      "accept_file_type": {
+        "start_rva": 1603301,
+        "end_rva": 1603323,
+        "sha256": "65be319633ce86e4f1b1b399e673471cac2c7fe83e61bbe23c24c6a1da56ee41",
+        "instructions": 5
+      },
+      "read_typed_row": {
+        "start_rva": 1612354,
+        "end_rva": 1612433,
+        "sha256": "ac6af8ad29e411a4f61486db690815fe96f34790cd1550ade01c7e029e58779e",
+        "instructions": 17
+      },
+      "function_prefix": {
+        "start_rva": 1619616,
+        "end_rva": 1619642,
+        "sha256": "bd8f36467219b12ca49b8232626407abd5db86fc7c472f5323168908dcc2a3cf",
+        "instructions": 5
+      },
+      "restore_extent": {
+        "start_rva": 1619726,
+        "end_rva": 1619774,
+        "sha256": "739e25720fd0a09f6ffe13422fe961c0203ab54519a469da1d33e5d33cc1025b",
+        "instructions": 9
+      },
+      "table_suffix": {
+        "start_rva": 1625184,
+        "end_rva": 1625251,
+        "sha256": "39a022f7b9d3f7e9daf8a8c89ad719ab3387f9abba1cfcd17600f98bdc08a48c",
+        "instructions": 14
+      },
+      "kind_default": {
+        "start_rva": 2033098,
+        "end_rva": 2033105,
+        "sha256": "9f9ce0ee97ae09915a69a92c414fe8bee88839578aff7dbb2ddeac4dc73b6dbd",
+        "instructions": 1
+      },
+      "factory_default": {
+        "start_rva": 1285310,
+        "end_rva": 1285317,
+        "sha256": "9f9ce0ee97ae09915a69a92c414fe8bee88839578aff7dbb2ddeac4dc73b6dbd",
+        "instructions": 1
+      },
+      "decoder_store": {
+        "start_rva": 1724850,
+        "end_rva": 1724862,
+        "sha256": "ab100efa01cb251f99ea94271fb2bec82abf53fb6447b39e7a69697370dc6013",
+        "instructions": 3
+      },
+      "copy_read_write": {
+        "start_rva": 1749305,
+        "end_rva": 1749330,
+        "sha256": "ff981c2eefa68d36d972592cce08f5263a904a2fa3cd804b86b9e448c55e320e",
+        "instructions": 7
+      },
+      "copy_store": {
+        "start_rva": 1749184,
+        "end_rva": 1749188,
+        "sha256": "5d2949a4573700bc476e1dac6003d00a35f65a2d7ce160862b257046bc471542",
+        "instructions": 2
+      }
+    },
+    "direct_rel32_kind_accessor_sites": [
+      1724850,
+      1749305,
+      1749320
+    ]
+  },
+  "gate_order": [
+    "all_storage",
+    "discovery_storage"
+  ],
+  "other_gate_controls": {
+    "(0, 0)": {
+      "lookup": false,
+      "factory_and_lifter": [
+        0,
+        0
+      ],
+      "records": 0
+    },
+    "(1, 0)": {
+      "lookup": false,
+      "factory_and_lifter": [
+        0,
+        0
+      ],
+      "records": 0
+    },
+    "(1, 1)": {
+      "lookup": false,
+      "factory_and_lifter": [
+        0,
+        0
+      ],
+      "records": 0
+    }
+  },
+  "cases": {
+    "signed_relative": {
+      "filename": "profiled-table.dll",
+      "pe_sha256": "b71376704ffc4ba6db5461967b966edbf240e603cfec49b91676b58a6e44bb6e",
+      "profile_sha256": "b10cc0a705da87fda137c83e35015559368cff778579d16ec535df7371a2361a",
+      "cold_bases": [
+        25165824,
+        41943040
+      ],
+      "warm_bases": [
+        41943040,
+        25165824
+      ],
+      "lookup": true,
+      "factory_and_lifter": [
+        1,
+        1
+      ],
+      "rows": [
+        [
+          4096,
+          28,
+          true
+        ],
+        [
+          4128,
+          61,
+          true
+        ],
+        [
+          12288,
+          160,
+          false
+        ]
+      ],
+      "table_sections": [
+        [
+          12288,
+          160,
+          1,
+          3
+        ]
+      ],
+      "early_tables": [
+        [
+          4128,
+          12288,
+          8
+        ]
+      ],
+      "omitted_at_lift": [],
+      "payload_bytes": 280,
+      "payload_sha256": "58b35f3dcf95cf13b3b4f4c343f3fb7db04af6ebbe09ce811a6a637f8a4929d8"
+    },
+    "absolute_displacement": {
+      "filename": "profiled-table.dll",
+      "pe_sha256": "3fea5e6296932f993bad867256c358f13ef3c8ff6ca62762aa680a50656003f9",
+      "profile_sha256": "3fb256ce0599cbcb48b7913cc4251b96c49d142a3944bbfa42a9e1c220cb8b8a",
+      "cold_bases": [
+        25165824,
+        41943040
+      ],
+      "warm_bases": [
+        41943040,
+        25165824
+      ],
+      "lookup": true,
+      "factory_and_lifter": [
+        1,
+        1
+      ],
+      "rows": [
+        [
+          4096,
+          28,
+          true
+        ],
+        [
+          4128,
+          52,
+          true
+        ]
+      ],
+      "table_sections": [],
+      "early_tables": [],
+      "omitted_at_lift": [],
+      "payload_bytes": 240,
+      "payload_sha256": "ef919265bb35fd7d7830e01ae48a7d25329fd7e371a9cae1212eba2992057801"
+    },
+    "absolute_register_base": {
+      "filename": "profiled-table.dll",
+      "pe_sha256": "a4d1f239333302ac8ffe8b74b4f5778eff5c5a7c620e9f47dea593d70e95207e",
+      "profile_sha256": "ba271533208882e6f2145904d86806289e07d2bc0e3a8662d3beb3d115cd21e9",
+      "cold_bases": [
+        25165824,
+        41943040
+      ],
+      "warm_bases": [
+        41943040,
+        25165824
+      ],
+      "lookup": true,
+      "factory_and_lifter": [
+        1,
+        1
+      ],
+      "rows": [
+        [
+          4096,
+          28,
+          true
+        ],
+        [
+          4128,
+          56,
+          true
+        ]
+      ],
+      "table_sections": [],
+      "early_tables": [],
+      "omitted_at_lift": [],
+      "payload_bytes": 240,
+      "payload_sha256": "c565fc5bf7a58de3a306d0f91cdce0974582dc9b44c9dfbe5989626a38ae6358"
+    },
+    "absolute_biased_register_base": {
+      "filename": "profiled-table.dll",
+      "pe_sha256": "115a9ce51a3649f06e9eb5c5b033a85bbf7f01c1a52b3235111962ee62504b93",
+      "profile_sha256": "8430dac40300a5c0bda0051c1dbd13ddee473f3a0eec8d6776ee8022b5c7a1c8",
+      "cold_bases": [
+        25165824,
+        41943040
+      ],
+      "warm_bases": [
+        41943040,
+        25165824
+      ],
+      "lookup": true,
+      "factory_and_lifter": [
+        1,
+        1
+      ],
+      "rows": [
+        [
+          4096,
+          28,
+          true
+        ],
+        [
+          4128,
+          57,
+          true
+        ]
+      ],
+      "table_sections": [],
+      "early_tables": [],
+      "omitted_at_lift": [],
+      "payload_bytes": 240,
+      "payload_sha256": "08cf8f33c09965a33dc6d42bcf3ef319ca61da181c9cab1f677a1084c22c2907"
+    },
+    "absolute_load_then_jump": {
+      "filename": "profiled-table.dll",
+      "pe_sha256": "15c847d426531dae4f63bd651edfff614a309b3f0d3358c746430ba3e3a7cfe3",
+      "profile_sha256": "6d44434f65a76a38f274b8a67117388ac733c5aaeaba6f937099deb39c1d20a4",
+      "cold_bases": [
+        25165824,
+        41943040
+      ],
+      "warm_bases": [
+        41943040,
+        25165824
+      ],
+      "lookup": true,
+      "factory_and_lifter": [
+        1,
+        1
+      ],
+      "rows": [
+        [
+          4096,
+          28,
+          true
+        ],
+        [
+          4128,
+          58,
+          true
+        ]
+      ],
+      "table_sections": [],
+      "early_tables": [],
+      "omitted_at_lift": [],
+      "payload_bytes": 240,
+      "payload_sha256": "04661f6621148bbb4a1b5a6e0aa5e20fb9e2842c568a84a4c5d13cba510a3e64"
+    },
+    "overlap": {
+      "filename": "adjacent-tables.dll",
+      "pe_sha256": "705f6acfbcd2c2f5a361080f77393420b13767e85d22955f10f86c7b13481ef1",
+      "profile_sha256": "4627c9bdcd554fd1d5d75912daccae1b49719bf9b3a4f3eb50b309971568473c",
+      "cold_bases": [
+        25165824,
+        41943040
+      ],
+      "warm_bases": [
+        41943040,
+        25165824
+      ],
+      "lookup": true,
+      "factory_and_lifter": [
+        1,
+        1
+      ],
+      "rows": [
+        [
+          4096,
+          34,
+          true
+        ],
+        [
+          4192,
+          39,
+          true
+        ],
+        [
+          12296,
+          144,
+          false
+        ]
+      ],
+      "table_sections": [
+        [
+          12296,
+          144,
+          1,
+          3
+        ]
+      ],
+      "early_tables": [
+        [
+          4144,
+          12288,
+          4
+        ],
+        [
+          4192,
+          12296,
+          4
+        ]
+      ],
+      "omitted_at_lift": [
+        4144
+      ],
+      "payload_bytes": 280,
+      "payload_sha256": "1af0959227b6304c947b85686dad9ac0b36d41a7b566808b304b92dec7642f4d"
+    },
+    "same_owner": {
+      "filename": "adjacent-tables.dll",
+      "pe_sha256": "3ebaabf73ddcda485847963b1c8842e5bf76dc163935b11a9be8de7b9d21bbb5",
+      "profile_sha256": "ea147a020f26cc279d343ad4cae62734676c3ab4777244f8c4f189f03aa80881",
+      "cold_bases": [
+        25165824,
+        41943040
+      ],
+      "warm_bases": [
+        41943040,
+        25165824
+      ],
+      "lookup": true,
+      "factory_and_lifter": [
+        1,
+        1
+      ],
+      "rows": [
+        [
+          4096,
+          16,
+          true
+        ],
+        [
+          4112,
+          89,
+          true
+        ],
+        [
+          12288,
+          136,
+          false
+        ],
+        [
+          12296,
+          144,
+          false
+        ]
+      ],
+      "table_sections": [
+        [
+          12288,
+          136,
+          1,
+          3
+        ],
+        [
+          12296,
+          144,
+          1,
+          3
+        ]
+      ],
+      "early_tables": [
+        [
+          4112,
+          12288,
+          2
+        ],
+        [
+          4112,
+          12296,
+          4
+        ]
+      ],
+      "omitted_at_lift": [],
+      "payload_bytes": 312,
+      "payload_sha256": "6f4a8da09d54e7d623833fd1592b746a5b769dda65bf0e031b060887bedd947d"
+    },
+    "first_only": {
+      "filename": "adjacent-tables.dll",
+      "pe_sha256": "705f6acfbcd2c2f5a361080f77393420b13767e85d22955f10f86c7b13481ef1",
+      "profile_sha256": "31621397bb1099a9b080548e55df79303376a7279520256f6480df27da81074c",
+      "cold_bases": [
+        25165824,
+        41943040
+      ],
+      "warm_bases": [
+        41943040,
+        25165824
+      ],
+      "lookup": true,
+      "factory_and_lifter": [
+        1,
+        1
+      ],
+      "rows": [
+        [
+          4096,
+          34,
+          true
+        ],
+        [
+          4144,
+          36,
+          true
+        ],
+        [
+          12288,
+          144,
+          false
+        ]
+      ],
+      "table_sections": [
+        [
+          12288,
+          144,
+          1,
+          3
+        ]
+      ],
+      "early_tables": [
+        [
+          4144,
+          12288,
+          4
+        ]
+      ],
+      "omitted_at_lift": [],
+      "payload_bytes": 280,
+      "payload_sha256": "6301b696fcaa90ecad0d094dd01d2b645b33875e23078b0f74055796fab92a8e"
+    },
+    "zlib": {
+      "filename": "zlib1.dll",
+      "pe_sha256": "c17c73cb781ed3b14f7a9b5b28bf59a7ff45af2b8f3f869bd40ef219c2f57688",
+      "profile_sha256": "24e4a23d51f24362c9d1b5c77a5f8ce75e02d10d413f49a86b593df00ad381f2",
+      "cold_bases": [
+        5368709120,
+        139637976727552
+      ],
+      "warm_bases": [
+        139637976727552,
+        5368709120
+      ],
+      "lookup": true,
+      "factory_and_lifter": [
+        1,
+        1
+      ],
+      "rows": [
+        [
+          4992,
+          1592,
+          true
+        ],
+        [
+          6592,
+          8,
+          true
+        ],
+        [
+          7296,
+          2624,
+          true
+        ],
+        [
+          10640,
+          546,
+          true
+        ],
+        [
+          11200,
+          1510,
+          true
+        ],
+        [
+          14496,
+          1501,
+          true
+        ],
+        [
+          16000,
+          1951,
+          true
+        ],
+        [
+          46848,
+          4791,
+          true
+        ],
+        [
+          53696,
+          9058,
+          true
+        ],
+        [
+          65552,
+          3530,
+          true
+        ],
+        [
+          69088,
+          381,
+          true
+        ],
+        [
+          69472,
+          1566,
+          true
+        ],
+        [
+          71040,
+          990,
+          true
+        ],
+        [
+          72032,
+          241,
+          true
+        ],
+        [
+          72288,
+          3058,
+          true
+        ],
+        [
+          75360,
+          311,
+          true
+        ],
+        [
+          76048,
+          138,
+          true
+        ],
+        [
+          76528,
+          1996,
+          true
+        ],
+        [
+          79216,
+          11,
+          true
+        ],
+        [
+          79232,
+          8,
+          true
+        ],
+        [
+          104808,
+          6,
+          true
+        ],
+        [
+          104832,
+          6,
+          true
+        ],
+        [
+          104848,
+          6,
+          true
+        ],
+        [
+          124344,
+          264,
+          false
+        ]
+      ],
+      "table_sections": [
+        [
+          124344,
+          264,
+          1,
+          3
+        ]
+      ],
+      "early_tables": [
+        [
+          53696,
+          124344,
+          34
+        ]
+      ],
+      "omitted_at_lift": [],
+      "payload_bytes": 872,
+      "payload_sha256": "b00d5fb0fc9e763e6d256b02c6dcf20037e4e032d0b9724d9ba2710e992f2be7"
+    }
+  },
+  "scope": "The compiler, uncompressed cache writer, FlatBuffer verifier, row reader and section constructors execute in the stock DLL. Module registry lookup, Windows services and the empty auxiliary map are controlled. Each payload is consumed in a fresh machine at the opposite load address."
+}
