@@ -10,7 +10,7 @@ import struct
 from unicorn import x86_const as x
 
 from ibot.reference.decoded_module import X86_NOPS
-from ibot.reference.pass_dispatch import dispatch_passes
+from ibot.reference.pass_dispatch import DEFAULT_SETTINGS, dispatch_passes
 from .audit_intel_leaf_decode_windows import FRAME
 from .audit_intel_x86_shortening import OPCODE_COUNT, OPCODE_INDEX, OPCODE_TEXT
 from .audit_package_mono_compiler_intake import (
@@ -68,7 +68,7 @@ def layout_fields(p, functions):
     return fields, ranks
 
 
-def run_passes(p, image, context, expected_input, *, execute=None):
+def run_passes(p, image, context, expected_input, *, execute=None, settings=DEFAULT_SETTINGS):
     sites = {int(k): v for k, v in json.loads((EVIDENCE/'pass-sequence.json').read_bytes())['pass_sites'].items()}
     returns = {v['return_rva']: site for site, v in sites.items()}
     opcodes = nop_ids(image)
@@ -116,7 +116,7 @@ def run_passes(p, image, context, expected_input, *, execute=None):
         execute()
     for hook in hooks:
         p.vm.hook_del(hook)
-    expected = dispatch_passes(lambda *_: None).calls
+    expected = dispatch_passes(lambda *_: None, settings).calls
     assert [(s['name'], s['site']) for s in steps] == list(expected)
     assert result_slot is None and nop_comparison is not None
     returned, (end_fields, end_ranks) = snapshot()

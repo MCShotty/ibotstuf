@@ -44,6 +44,7 @@ class _Branch(NamedTuple):
     target: int
     condition: int | None
     near: bool
+    fixed_before: int
 
     def size(self, near):
         return 5 + int(self.condition is not None) if near else 2
@@ -82,12 +83,9 @@ def _measure_repaired_fragments(function, fragments, fixed_size, symbols, block_
                 if kind != SYMBOL:
                     raise ValueError("Expected a symbol for a decoded branch")
                 condition = row.operands[1][1] if row.opcode in JCC else None
-                outgoing.append(_Branch(target, condition, row.opcode.endswith("_4")))
+                outgoing.append(_Branch(target, condition, row.opcode.endswith("_4"), prefix))
             else:
-                size = fixed_size(row)
-                if size and outgoing:
-                    raise ValueError("A local branch must terminate its block")
-                prefix += size
+                prefix += fixed_size(row)
         fixed.append(prefix)
         branches.append(outgoing)
         alignments.append(block_alignments.get(label, (1, 0)) if block_alignments is not None else (1, 0))
@@ -106,17 +104,19 @@ def _measure_repaired_fragments(function, fragments, fixed_size, symbols, block_
         changed = False
         measured = []
         for i, row in enumerate(branches):
-            offset = ranges[i][0] + fixed[i]
+            branch_base = ranges[i][0]
             for j, branch in enumerate(row):
                 form = near[i][j]
-                end = offset + branch.size(form)
+                offset = branch_base + branch.fixed_before
+                length = branch.size(form)
+                end = offset + length
                 position = positions.get(branch.target)
                 if not form and position is not None and fixup_needs_relaxation(ranges[position][0] - end, True):
                     near[i][j] = True
                     changed = True
                 target = branch.target if position is None else layout[position]
                 measured.append(SplitBranch(layout[i], target, offset, branch.condition, 4 if form else 1))
-                offset = end
+                branch_base += length
         if not changed:
             return FragmentMeasurement(lengths[0], sum(lengths[1:]), tuple(ranges), tuple(measured))
 

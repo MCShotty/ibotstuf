@@ -37,23 +37,24 @@ FIXTURE = Path(__file__).with_name('fixtures') / 'scalar_dependency_loop.S'
 NAME = 'scalar-loop.dll'
 
 
-def compile_fixture(directory, cc, double, invariant, *, last_arm=None, stack_source=None, fixture=None, definitions=()):
-    path = directory / NAME
+def compile_fixture(directory, cc, double, invariant, *, last_arm=None, stack_source=None, fixture=None, definitions=(),
+                    filename=NAME, export_prefix='scalar'):
+    path = directory / filename
     subprocess.run([cc, '-shared', '-nostdlib', f'-DDOUBLE_PRECISION={int(double)}', f'-DINVARIANT_MERGE={int(invariant)}',
                     f'-DDIAMOND={int(last_arm is not None)}', f'-DOVERWRITE_LAST={int(last_arm == "overwrite")}',
                     f'-DSTACK_SOURCE={int(stack_source is not None)}', f'-DSTACK_FEEDBACK={int(stack_source == "feedback")}',
                     f'-DSTACK_READ_MODIFY_WRITE={int(stack_source == "read_modify_write")}',
-                    '-Wl,--entry,scalar_driver,--image-base,0x240000000,--no-insert-timestamp,--strip-all,--export-all-symbols',
+                    f'-Wl,--entry,{export_prefix}_driver,--image-base,0x240000000,--no-insert-timestamp,--strip-all,--export-all-symbols',
                     *definitions, '-o', path, fixture or FIXTURE], check=True)
     raw = path.read_bytes()
     module = pefile.PE(data=raw)
     text, = (s for s in module.sections if s.IMAGE_SCN_MEM_EXECUTE)
-    exports = {s.name.decode().removeprefix('scalar_'): s.address for s in module.DIRECTORY_ENTRY_EXPORT.symbols}
+    exports = {s.name.decode().removeprefix(export_prefix + '_'): s.address for s in module.DIRECTORY_ENTRY_EXPORT.symbols}
     assert exports.keys() == {'driver', 'kernel'} and module.OPTIONAL_HEADER.AddressOfEntryPoint == exports['driver']
     return module, raw, text, exports
 
 
-def trace_calls(module, raw, section, exports, inputs):
+def trace_calls(module, raw, section, exports, inputs, *, filename=NAME):
     base = module.OPTIONAL_HEADER.ImageBase
     trace = BranchTrace(base)
     guest = Uc(UC_ARCH_X86, UC_MODE_64)
@@ -77,7 +78,7 @@ def trace_calls(module, raw, section, exports, inputs):
         trace.leave()
     branches = [(a, b, n, 0) for (a, b), n in sorted(trace.branches.items())]
     intervals = [(a, b, n) for (a, b), n in sorted(trace.intervals.items())]
-    wire = write_file_hash_profile(NAME, hashlib.sha512(raw).digest(), branches, intervals)
+    wire = write_file_hash_profile(filename, hashlib.sha512(raw).digest(), branches, intervals)
     return wire, dict(branches=branches, intervals=intervals, instructions=trace.visits, sha256=z.sha(wire))
 
 

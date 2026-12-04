@@ -6,6 +6,8 @@ and original fingerprints](../evidence/retained-checkpoints.json) identify
 which claims and inputs came from that work. This restart uses a separate
 series of local reconstruction milestones.
 
+[Latest checkpoint · 747 · Non-temporal stores](#reconstruction-747--non-temporal-stores-from-loop-discovery-to-linked-windows-code)
+
 ## Reconstruction 1 · Control flow
 
 Checkpoint 380 recorded 28 late empty-block removals and 28 edge forwards.
@@ -3335,7 +3337,8 @@ The 70 CFG replays include native fallback allocation, adoption, and
 branch repair. The encoder and fixup worker matched 100 non-temporal
 stores and 280 branches. Another 140 runs executed the emitted guard
 to the selected block. The fixtures supply the decoded loops and layout
-offsets. Loop discovery and Windows image emission remain open.
+offsets. Checkpoint 747 follows loop discovery through Windows image
+emission for two store widths.
 [Non-temporal loop audit receipt](../evidence/intel-1.0.10072.1125/ntstore-loop.json)
 
 ## Reconstruction 159 · Cascading through cloned branches
@@ -17778,6 +17781,66 @@ still matches the original output recorded at checkpoint 726.
 
 [Function-scoped screening](../reference/decoded_mispredict.py) · [Original zlib walk and linked images](../evidence/intel-1.0.10072.1125/zlib-all-measured-branches.json) · [Original Mono instruction comparison](../tools/audit_package_mono_instruction_suitability.py) · [Mono decisions and per-function fingerprints](../evidence/intel-1.0.10072.1125/package-mono-instruction-suitability.json)
 
+## Reconstruction 747 · Non-temporal stores from loop discovery to linked Windows code
+
+Intel leaves `DoNtStoreOptimizer` off by default. Enabling this setting
+runs the pass after no-op removal and before the first control-flow
+normalization. It traverses each function's natural loop tree in preorder
+and checks children even after rejecting a parent. The unsigned execution
+count of the loop header must meet the threshold, which defaults to
+100,000. The function's entry count and profile quality can vary without
+changing that decision.
+
+Across 208 original dispatches on controlled graphs, Intel visited 212
+functions, attempted 280 loops, created 91 fallback loops and changed 112
+store opcodes. In 35 accepted loops the qualifying vector moves were loads
+or register copies, and zero stores changed. The pass counter labeled
+`funcs` counts successful loop rewrites. For multiple entry predecessors,
+Intel guards the last external predecessor in its stored order. When this
+block also had a side exit, Intel used its first outgoing count to
+calculate the 90/10 split.
+
+Applied to the archived graphs immediately after no-op removal, the selector
+found zero qualifying loops among 6,820 in the shipped Mono profile and
+90 in the measured zlib workload. Nineteen Mono loops reached opcode
+screening. Fourteen contained an ineligible instruction and five lacked a
+second qualifying vector move. All zlib loops failed on loop size or count.
+[Mono stage counts](../evidence/intel-1.0.10072.1125/package-mono-optimization-passes.json) · [Zlib starting graph](../evidence/intel-1.0.10072.1125/zlib-pe-dispatch-image.json)
+
+Two Windows test libraries exercised a pair of adjacent stores per iteration.
+One used 128-bit stores and the other used 256-bit stores. At 99,999 loop
+visits the enabled pass retained the ordinary stores. At 100,000 the
+enabled pass produced streaming stores and an alignment guard in the
+kernel. The inliner also carried the guarded loop into its caller. With
+the setting at its default, 100,000 visits produced ordinary stores.
+For both widths, the reconstruction matched every dispatched stage,
+both function ranges, the relocations and the complete linked translation
+at both load addresses. The controls occupied 112 bytes and the enabled
+translation at the threshold occupied 204 bytes.
+
+In these two libraries the emitted guards chose streaming stores at a
+32-byte-aligned destination and ordinary stores at offsets 1, 16 and 31.
+The source and reconstructed code passed 288 paired entry calls on
+x86-64 hardware across the twelve width, placement and policy combinations.
+Each call checked the written
+region and the surrounding bytes. Hardware instruction traces measured
+each PE independently over 1,000 calls per profile. Each width executed
+505,995 or 506,000 instructions and produced the same branch and interval
+rows at the corresponding threshold. The 128-bit emulation independently
+reproduced both hardware profiles byte for byte.
+
+A third Windows library already had a conditional early exit in the loop's
+predecessor. Intel preserved that jump, then appended the alignment test
+and a second conditional jump to the same block. This changed which copy
+executed. On the ordinary path, Intel's code used temporal stores at
+offset 0 and streaming stores at offset 16 for the 128-bit store pair.
+In x86-64 emulation the early exit bypassed both copies and left the buffer
+untouched. The reconstruction matched all 14 pass outputs, the relocations and the
+complete linked image at both addresses. This case also corrected how the
+reconstruction sizes a block containing instructions between two branches.
+
+[Loop selection and traversal](../reference/ntstore.py) · [Decoded rewrite](../reference/decoded_ntstore.py) · [Original dispatcher comparisons](../evidence/intel-1.0.10072.1125/ntstore-pass.json) · [PE comparison](../tools/audit_intel_ntstore_pe.py) · [Linked images and hardware results](../evidence/intel-1.0.10072.1125/ntstore-pe.json) · [Early-exit library](../evidence/intel-1.0.10072.1125/ntstore-side-exit.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -17857,7 +17920,9 @@ still matches the original output recorded at checkpoint 726.
    conditionals and verifies the overlapping rewrites through linked-image
    execution. Checkpoint 746 reproduces the function-wide screening caches
    and extends the instruction and operand checks to every eligible block
-   of the packaged Mono workload.
+   of the packaged Mono workload. Checkpoint 747 composes the optional
+   non-temporal store pass with this sequence and verifies the complete
+   linked images for two store widths and a conditional early exit.
    Checkpoints 499–503 cover
    inlined waits, selected alignment and both output routes for an
    acyclic promoted caller. Checkpoints 504–505 trace a surviving

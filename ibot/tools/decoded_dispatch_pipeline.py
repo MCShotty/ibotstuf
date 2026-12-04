@@ -10,6 +10,7 @@ from ibot.reference.decoded_liveness import decoded_live_registers, primary_regi
 from ibot.reference.decoded_mispredict import lower_single_arm, screen_function_regions
 from ibot.reference.decoded_module import normalize_decoded_function, remove_decoded_nops
 from ibot.reference.decoded_nested_mispredict import plan_nested_region, terminal_jcc_index
+from ibot.reference.decoded_ntstore import LOOP_ALIGNMENT, apply_decoded_ntstore
 from ibot.reference.decoded_region_rewrite import apply_region_rewrites, rewrite_decoded_region_head
 from ibot.reference.decoded_scalar_dependency import (DependencyCall, ScalarDependencyRegisters, analyze_register_loop,
                                                      select_dependency_callee)
@@ -20,6 +21,8 @@ from ibot.reference.guarded_block_layout import JCC, fix_guarded_branches
 from ibot.reference.inline_module import inline_decoded_calls
 from ibot.reference.inline_traversal import INDIRECT_BRANCH_OPCODES
 from ibot.reference.mispredict import branch_is_eligible, region_fits
+from ibot.reference.pass_dispatch import DEFAULT_SETTINGS
+from ibot.reference.ntstore import NTSTORE_COUNT_THRESHOLD
 from ibot.reference.promotion import block_admits_promotion
 from ibot.reference.vector_lift_operands import llvm_lift_tables
 from ibot.reference.wait_instructions import replace_first_tpause
@@ -226,9 +229,12 @@ def apply_dependency_loops(functions, describe, direct, tool, *, jump_table_tag=
 
 
 def predict_through_inlining(functions, headers, symbols, tags, profile_entries, tool, *, promote=None,
-                            observe=lambda name, functions: None):
+                            optimize_ntstores=None, observe=lambda name, functions: None):
     functions = {r: remove_decoded_nops(f) for r, f in functions.items()}
     observe('RemoveNops', functions)
+    if optimize_ntstores is not None:
+        functions = optimize_ntstores(functions)
+        observe('AngelFireNtStoreOptimizer', functions)
     functions = {r: normalize_decoded_function(f) for r, f in functions.items()}
     observe('NormalizeCFG', functions)
     if promote is None:
@@ -245,18 +251,38 @@ def predict_through_inlining(functions, headers, symbols, tags, profile_entries,
 
 
 def predict_decoded(functions, headers, opcodes, ranks, symbols, tags, profile_entries, original_target, tool, *,
-                    promote=None, observe_conversion_input=None):
+                    promote=None, observe_conversion_input=None, ntstore=False,
+                    ntstore_threshold=NTSTORE_COUNT_THRESHOLD, ntstore_predecessor_order=None):
     fragments = {r: {label: headers[label].fragment for label in fn.layout} for r, fn in functions.items()}
     alignment = {label: (h.alignment, h.budget) for label, h in headers.items()}
     stages = []
+    ntstore_decisions = None
 
     def record(name, graph=None):
         graph = functions if graph is None else graph
         stages.append(dict(name=name, **stage_fingerprint(graph, opcodes, ranks, fragments, alignment)))
 
+    def optimize_ntstores(graph):
+        nonlocal ntstore_decisions
+        result = apply_decoded_ntstore(graph, opcodes, instruction_flags(tool), threshold=ntstore_threshold,
+                                       symbols=symbols, block_fragments=fragments,
+                                       predecessor_order=ntstore_predecessor_order)
+        for change in result.rewrites:
+            fragment = fragments[change.rva][change.header]
+            fragments[change.rva][change.fallback] = fragment
+            headers[change.fallback] = SourceBlock(fragment=fragment, alignment=LOOP_ALIGNMENT)
+            alignment[change.header] = (LOOP_ALIGNMENT, alignment[change.header][1])
+            alignment[change.fallback] = (LOOP_ALIGNMENT, 0)
+        ntstore_decisions = dict(threshold=ntstore_threshold, natural_loops=len(result.attempted),
+                                 rewritten_loops=len(result.rewrites),
+                                 rewritten_stores=sum(change.stores for change in result.rewrites),
+                                 loops=[change._asdict() for change in result.rewrites])
+        return result.functions
+
     record('input')
     inlining, describe, promotion = predict_through_inlining(
-        functions, headers, symbols, tags, profile_entries, tool, promote=promote, observe=record)
+        functions, headers, symbols, tags, profile_entries, tool, promote=promote, observe=record,
+        optimize_ntstores=optimize_ntstores if ntstore else None)
     functions = inlining.functions
     if observe_conversion_input is not None:
         observe_conversion_input(functions)
@@ -302,13 +328,15 @@ def predict_decoded(functions, headers, opcodes, ranks, symbols, tags, profile_e
     blocks, forms = symbolic_program(functions, headers, fragments, alignment, original_target, tags.get('NeedOriginalAddress'))
     decisions = dict(indirect_transfers=promotion, inlined_sites=len(inlining.clones), conditional_blocks=conditionals,
                      misprediction_regions=converted, false_dependency=loops, wait_replacements=waits)
+    if ntstore_decisions is not None:
+        decisions['ntstore'] = ntstore_decisions
     return blocks, forms, ordering.emission.emitted, stages, decisions
 
 
-def verify_native_prediction(machine, image, module, section, predicted, built, ranges):
+def verify_native_prediction(machine, image, module, section, predicted, built, ranges, *, settings=DEFAULT_SETTINGS):
     blocks, forms, order, stages, decisions = predicted
     context, = machine.get(FRAME + 0x820, 'Q')
-    actual = run_passes(machine, image, context, stages[0]['shape'])
+    actual = run_passes(machine, image, context, stages[0]['shape'], settings=settings)
     assert actual['initial_layout_fields']['rank_fragment_alignment_sha256'] == stages[0]['rank_fragment_alignment_sha256']
     for expected, observed in zip(stages[1:], actual['passes'], strict=True):
         assert expected['name'] == observed['name'] and not observed['returned_error']

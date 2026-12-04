@@ -5,6 +5,7 @@ from dataclasses import replace
 from ..reference.decoded_call_promotion import annotation_value
 from ..reference.decoded_jump_promotion import movable_index_fetches
 from ..reference.indirect_call_module import BoundIndexJump, PromotionTags, promote_module_calls
+from ..reference.ntstore import NTSTORE_COUNT_THRESHOLD
 from ..reference.promotion import block_admits_promotion
 from .decoded_dispatch_inputs import SourceBlock
 from .decoded_dispatch_pipeline import indirect_transfer_sites, predict_decoded
@@ -38,7 +39,8 @@ def bound_promotions(functions, source):
     return bound
 
 
-def predict(source, tool, *, report_cold_sites=False, observe_conversion_input=None):
+def predict(source, tool, *, report_cold_sites=False, observe_conversion_input=None, ntstore=False,
+            ntstore_threshold=NTSTORE_COUNT_THRESHOLD, ntstore_predecessor_order=None):
     def promote(functions, headers, tags):
         if report_cold_sites:
             sites = indirect_transfer_sites(functions)
@@ -65,4 +67,5 @@ def predict(source, tool, *, report_cold_sites=False, observe_conversion_input=N
     ranks = dict.fromkeys(source.functions, 0xffffffff)
     return predict_decoded(source.functions, dict(source.headers), source.opcodes, ranks, source.symbols,
                            dict(SOURCE_TAGS), source.profile_entries, source.targets.__getitem__, tool,
-                           promote=promote, observe_conversion_input=observe_conversion_input)
+                           promote=promote, observe_conversion_input=observe_conversion_input, ntstore=ntstore,
+                           ntstore_threshold=ntstore_threshold, ntstore_predecessor_order=ntstore_predecessor_order)

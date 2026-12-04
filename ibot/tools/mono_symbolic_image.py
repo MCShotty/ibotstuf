@@ -52,7 +52,7 @@ def choose_widths(blocks, flat, forms, variants, encoded, translated_rva):
     targets, bodies, alignments = Counter(), [], []
     for rva, index in flat:
         block = blocks[rva][index]
-        prefix, branches = bytearray(), []
+        fixed, branches = bytearray(), []
         for form_id in block.instructions:
             form = forms[form_id]
             if form.name in BRANCH_NAMES:
@@ -63,9 +63,8 @@ def choose_widths(blocks, flat, forms, variants, encoded, translated_rva):
                 branches.append(_Branch(destination, condition, form.name.endswith('1'), external))
                 targets[target[0]] += 1
             else:
-                assert not branches, 'Expected direct jumps at the end of a writer block'
-                prefix.extend(encoded[variants[form_id][form.name]][0])
-        bodies.append(_BlockBody(bytes(prefix), (), (), tuple(branches), ()))
+                fixed.extend(encoded[variants[form_id][form.name]][0])
+        bodies.append(_BlockBody(bytes(fixed), (), (), tuple(branches), ()))
         if index == 0:
             alignments.append((16, False))
         else:
