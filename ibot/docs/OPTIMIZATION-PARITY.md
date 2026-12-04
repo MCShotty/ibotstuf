@@ -16186,12 +16186,13 @@ for this module.
 
 ## Reconstruction 702 · Which Mono functions reach the optimization passes
 
+In a replay that skipped the embedded compiler's static initialization,
 Intel's compiler registered all 115 switch tables, then dropped all 86
 functions that owned them while lifting Mono's decoded code. The other 515
 functions reached the optimization dispatcher with 16,274 basic blocks and
 68,797 compiler instructions. The compiler made the same choices at both
-load addresses. This establishes a second selection step after the 601
-functions reported in checkpoint 701.
+load addresses. Checkpoint 703 shows how normal startup changes that
+second selection step for the 601 functions from checkpoint 701.
 
 | Point in the original DLL | Functions in the decoder index | Functions in the compiler index |
 | --- | ---: | ---: |
@@ -16215,11 +16216,8 @@ The callback registered exactly the import addresses and names that an
 independent parse of the DLL recovered for its named entries.
 
 This replay uses Intel's 103-setting constructor, a modeled Windows file
-mapping and a controlled output address. It stops at the dispatcher. The
-effect of the embedded compiler library's static initialization on the
-86 omissions, and the lowering decision responsible for each one, remain
-open. Applying this result as a general rule for switch functions would
-require evidence from those decisions.
+mapping and a controlled output address. It stops at the dispatcher.
+The 515-function result serves as the uninitialized control for checkpoint 703.
 
 A historical replay also found a stale source-receipt hash in the
 independent PE inlining comparison. Rerunning it corrected the hash and
@@ -16227,13 +16225,60 @@ reproduced all 2,104 caller results.
 
 [Whole-module compiler replay](../tools/audit_package_mono_compiler_intake.py) · [Function counts, omitted RVAs, exception records and layout fingerprint](../evidence/intel-1.0.10072.1125/package-mono-compiler-intake.json) · [Corrected PE inlining comparison](../evidence/intel-1.0.10072.1125/independent-pe-inlining.json)
 
+## Reconstruction 703 · The initialized compiler retains every Mono switch owner
+
+With Intel's compiler-library startup applied, all **601 functions** reached
+the optimization dispatcher. This includes the 86 functions owning all 115
+switches registered from the shipped Mono profile. Both module placements
+produced the same function addresses, block orders and opcode sequences.
+
+| Input to the optimization passes | Startup skipped | Compiler initializers run |
+| --- | ---: | ---: |
+| Functions | 515 | 601 |
+| Switch owners | 0 | 86 |
+| Basic blocks | 16,274 | 46,185 |
+| Compiler instructions | 68,797 | 324,601 |
+
+The replay ran 1,313 original compiler initializers in PE table order after
+loading Intel’s thread-local storage template. The resulting jump-table
+mode was 1, the compiler’s basic setting. An independent test loaded the
+original DLL normally under Wine. Both runs gave jump-table mode 1,
+serial scheduling enabled, thread count 1 and batch count 20. The
+original table binder advanced the mode to 2 while processing Mono.
+
+For the six-slot switch at `0xcf306`, setting only the initialized
+jump-table mode to zero caused Intel to queue its owner for removal at
+three points in lifting. At the default setting the same function reached
+all 13 default pass calls. These comparisons used the same function bytes
+and shipped branch profile at both load addresses.
+
+| Stage for the six-slot switch | Basic blocks | Compiler instructions |
+| --- | ---: | ---: |
+| Input to the first pass | 10 | 40 |
+| After NOP removal | 10 | 39 |
+| After the `IndirectCallPromotion` pass | 12 | 43 |
+| After block reordering | 12 | 43 |
+| After function splitting and at dispatcher return | 12 | 44 |
+
+Block reordering changed the recorded layout at the same instruction count.
+The comparison hashes block order and opcodes. Operand-only changes require
+a separate comparison. The whole-module measurement ends at dispatcher
+entry. The completed pass trace in the table is for the single switch.
+
+The audit also corrected a replay defect. The modeled PE reader previously
+used a stack that could grow into a neighboring branch-profile record.
+It now uses a separate mapping and checks the contents of both branch
+indexes before and after constructing the PE reader and its import callback.
+
+[Initialized whole-module and single-switch replay](../tools/audit_package_mono_initialized_lifting.py) · [Pass-by-pass counts and address fingerprints](../evidence/intel-1.0.10072.1125/package-mono-initialized-lifting.json) · [Original initializer replay](../tools/intel_compiler_startup.py) · [Independent DLL loader check](../tools/fixtures/check_compiler_defaults.c)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
-   application callbacks are established. Checkpoint 702 follows the 601
-   selected Mono functions to the 515 reaching the dispatcher. Compare
-   those choices and the passes after running the compiler library's
-   startup initializers. Checkpoints 499–503 cover
+   application callbacks are established. Checkpoint 703 carries all 601
+   selected Mono functions into the initialized compiler and one switch
+   through all 13 passes. Compare the complete module through the passes
+   and the final writer. Checkpoints 499–503 cover
    inlined waits, selected alignment and both output routes for an
    acyclic promoted caller. Checkpoints 504–505 trace a surviving
    indirect fallback inside a hot loop through admission, scalar

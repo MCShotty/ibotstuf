@@ -9,7 +9,7 @@ from pathlib import Path
 import struct
 
 import pefile
-from unicorn import UC_HOOK_CODE
+from unicorn import UC_HOOK_CODE, UC_PROT_READ, UC_PROT_WRITE
 from unicorn import x86_const as x
 
 from ibot.reference.pe_switch_profile import exception_function_extents, extent_at
@@ -19,15 +19,17 @@ from .audit_intel_pass_dispatch import DISPATCH_START, REFERENCE_SHA256, observe
 from .audit_intel_pass_gates import OPTIONS_GLOBAL
 from .audit_intel_retained_unwind_intake import ACCEPTED, DONE, Intake, MESSAGE, READ, SET_TRANSLATOR, THROW, VALIDATE
 from .audit_intel_thunk_overlap import MARKED
-from .audit_intel_x86_native_decode import RETURN, STACK
+from .audit_intel_x86_native_decode import RETURN, STACK, TLS
 from .audit_package_mono_module_discovery import BASES, EVIDENCE, MODULE, MODULE_HASH, TRACE, ModuleDiscovery, fingerprint, independent_decode
 from .audit_package_profile_identity import MAP_FILE
+from .audit_package_profile_records import RecordAttachmentProbe
 from .audit_package_trace_catalog import read_catalog
 
 
 OPTION_CTOR, TRACKER_CTOR = 0x61530, 0xf4ae0
 FACTORY, FACTORY_RETURN, CONTEXT_READY = 0x18aa8f, 0x18aa94, 0x139365
 TABLE_VECTOR, TABLE_INSTALLED = 0x13a30e, 0x13a518
+HANDOFF_STACK, HANDOFF_STACK_SIZE = 0xf0000000, 0x10000
 
 
 class Compiler(ModuleDiscovery):
@@ -126,9 +128,30 @@ class Compiler(ModuleDiscovery):
         self.unwind_keys = fingerprint(sorted(keys))
         return self.tracker
 
+    def branch_profile(self):
+        profile, = self.get(FRAME + 0x2a8, 'Q')
+        mask = (1 << 64) - 1
+        summary = {}
+        for offset, name in ((0x10, 'outgoing'), (0x20, 'incoming')):
+            tree = RecordAttachmentProbe.read_tree(self, profile + offset)
+            digest = hashlib.sha256()
+            edges = 0
+            for source, group in sorted(tree.items()):
+                for target, (count, misses) in sorted(group.items()):
+                    digest.update(struct.pack('<4Q', (source-self.loaded) & mask, (target-self.loaded) & mask, count, misses))
+                edges += len(group)
+            summary[name] = dict(addresses=len(tree), edges=edges, sha256=digest.hexdigest())
+        return summary
+
     def handoff(self, vector, module):
+        self.profile_at_handoff = self.branch_profile()
         outer = self.vm.context_save()
-        frame = self.reserve(0x2000) + 0x400
+        # The native PE reader nests several Win64 frames. Its callback also retains
+        # the PEInfo object on this stack until the compiler has registered imports.
+        self.vm.mem_map(HANDOFF_STACK, HANDOFF_STACK_SIZE, UC_PROT_READ | UC_PROT_WRITE)
+        stack_bounds = self.get(TLS + 8, '2Q')
+        self.put(TLS + 8, '2Q', HANDOFF_STACK + HANDOFF_STACK_SIZE, HANDOFF_STACK)
+        frame = HANDOFF_STACK + HANDOFF_STACK_SIZE - 0x1000
         self.put(frame + 0x880, 'Q', self.reserve(0x48))
         self.put(frame + 0x890, 'Q', self.path)
         self.vm.reg_write(x.UC_X86_REG_RBP, frame)
@@ -149,7 +172,9 @@ class Compiler(ModuleDiscovery):
         translator, = self.get(frame + 0x898, 'Q')
         self.run(0xa40ad, 0xa410e)
         callback, = self.get(frame + 0x898, 'Q')
+        self.put(TLS + 8, '2Q', *stack_bounds)
         self.vm.context_restore(outer)
+        assert self.profile_at_handoff == self.branch_profile()
         # Fixed model of a free, 64-KiB-aligned output region following the loaded image.
         self.output = self.loaded + ((self.image_size + 0xffff) & -0x10000)
         for offset, value in ((0xbc8, translator), (0xad8, translator + 0x18), (0xae8, vector),
@@ -357,6 +382,10 @@ class Handoff:
 
 def replay(image, module, raw, section, profile, decoded, previous, loaded):
     p = Compiler(image, module, raw, loaded)
+    return replay_compiler(p, image, module, section, profile, decoded, previous, loaded)
+
+
+def replay_compiler(p, image, module, section, profile, decoded, previous, loaded):
     assert p.apply_image_relocations(module) == previous['dir64_relocations']
     first = section.VirtualAddress
     vct, root, outgoing, incoming, _ = p.prepare_discovery(module, profile, first, first+section.Misc_VirtualSize)
@@ -403,7 +432,7 @@ def compare(dll, image, prior, runs):
                     'outside this replay. Observation ends on entry to the pass dispatcher.'])
 
 
-def audit(dll, module_path, tables, members):
+def measure(dll, module_path, tables, members, replay_one):
     raw = module_path.read_bytes()
     assert hashlib.sha256(raw).hexdigest() == MODULE_HASH and hashlib.sha256(dll.read_bytes()).hexdigest() == REFERENCE_SHA256
     image = pefile.PE(str(dll), fast_load=True)
@@ -418,8 +447,13 @@ def audit(dll, module_path, tables, members):
     decoded = independent_decode(module.get_data(section.VirtualAddress, section.Misc_VirtualSize), section.VirtualAddress)
     runs = []
     for loaded in BASES:
-        runs.append(replay(image, module, raw, section, profile, decoded, prior['result'], loaded))
+        runs.append(replay_one(image, module, raw, section, profile, decoded, prior['result'], loaded))
         gc.collect()
+    return image, prior, runs
+
+
+def audit(dll, module_path, tables, members):
+    image, prior, runs = measure(dll, module_path, tables, members, replay)
     return compare(dll, image, prior, runs)
 
 
