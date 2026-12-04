@@ -1,0 +1,31 @@
+import unittest
+
+from ibot.reference.hot_thread_affinity import (
+    ConfiguredPins, choose_identity_mask, configured_pins, group_affinity_request, legacy_affinity_request, pin_is_active,
+)
+
+
+class HotThreadAffinityTests(unittest.TestCase):
+    def test_configured_pairs_keep_the_even_bits_before_counting_seats(self):
+        self.assertEqual(configured_pins(0, True), ConfiguredPins(0, 4, True, True))
+        self.assertEqual(configured_pins(0x22, True), ConfiguredPins(0, 4, False, False))
+        self.assertEqual(configured_pins(0x80000005, True), ConfiguredPins(0xF, 2, False, True))
+
+    def test_identity_binding_reuses_mask_and_keeps_last_collision_on_exhaustion(self):
+        self.assertEqual(choose_identity_mask(8, 0xF, {8: 0}, True), 0)
+        self.assertEqual(choose_identity_mask(8, 0xF, {1: 1}, True), 3)
+        self.assertEqual(choose_identity_mask(8, 0xF, {1: 3, 2: 12}, True), 12)
+        self.assertEqual(choose_identity_mask(8, 0x5, {}, True), 2)
+
+    def test_group_and_legacy_exclusive_requests_have_distinct_mask_rules(self):
+        self.assertEqual(legacy_affinity_request(1, 0xF, 3, 3, active=False, exclusive=True, thread_id=4), 12)
+        self.assertEqual(group_affinity_request(1, 0xF, 3, 3, active=False, exclusive=True), 0)
+        self.assertTrue(pin_is_active(4, ((4, 2, 1),)))
+        self.assertFalse(pin_is_active(0, ((0, 1, 1),)))
+
+    def test_active_legacy_request_uses_identity_or_performance_mask(self):
+        settings = dict(active=True, exclusive=False, thread_id=8)
+        self.assertEqual(legacy_affinity_request(1, 0xF, 3, 12, **settings), 3)
+        self.assertEqual(legacy_affinity_request(1, 0xF, 3, 12, identities={}, **settings), 12)
+        self.assertEqual(legacy_affinity_request(1, 0xF, 3, 12, identities={8: 4}, **settings), 4)
+        self.assertIsNone(legacy_affinity_request(1, 0xF, 3, 12, identities={8: 16}, **settings))

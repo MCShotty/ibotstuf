@@ -6,7 +6,7 @@ and original fingerprints](../evidence/retained-checkpoints.json) identify
 which claims and inputs came from that work. This restart uses a separate
 series of local reconstruction milestones.
 
-[Latest checkpoint · 755 · Function boundaries under the speculative filter](#reconstruction-755--function-boundaries-under-the-speculative-filter)
+[Latest checkpoint · 756 · Hot-thread sampling and processor assignment](#reconstruction-756--hot-thread-sampling-and-processor-assignment)
 
 ## Reconstruction 1 · Control flow
 
@@ -18118,6 +18118,46 @@ the original process-name lookup and shipped settings on independently
 compiled numerical code.
 [Windows PE comparison](../tools/audit_intel_speculative_filter_pe.py) · [Admission, inlining, execution and final bytes](../evidence/intel-1.0.10072.1125/speculative-filter-pe.json)
 
+## Reconstruction 756 · Hot-thread sampling and processor assignment
+
+Intel's runtime has a scheduling policy in addition to its compiler.
+With the default settings, it considers up to four threads that each
+account for at least 6% of the process's cumulative kernel and user CPU
+time. A thread at the cutoff qualifies. The default detection interval
+is five seconds. The Far Cry 6 preset raises the cutoff to 12%, and the
+Cyberpunk 2077 preset disables hot-thread pinning at startup.
+
+| On the same synthetic CPU times | Eligible slots | Thread shares admitted |
+| --- | ---: | --- |
+| Neutral process, 6% cutoff | 4 | 16%, 13%, 12%, 11% |
+| Far Cry 6, 12% cutoff | 4 | 16%, 13%, 12% |
+| Cyberpunk 2077 | — | Sampling disabled |
+
+The sampler takes its first sample when it lacks a baseline. During
+its initial activity checks, process CPU time above 1% of the change in
+system CPU time admits another sample. At exactly 1%, a loaded graphics
+module can still admit it. In the cold control the fifth consecutive
+idle check stopped the experiment. Failed thread-time queries and
+zero-time threads did not enter the ranking. Native and reconstructed
+rank order also agreed on 32, 33, 42 and 64 threads with ties
+straddling the four-thread cutoff.
+[Timing and ranking model](../reference/hot_thread_sampling.py) · [Original sampling paths, preset settings and selected threads](../evidence/intel-1.0.10072.1125/hot-thread-sampling.json)
+
+With a manual affinity mask and paired logical processors enabled,
+Intel keeps the even bits, counts those positions and includes each
+adjacent odd bit in the resulting mask. In identity mode it keeps a
+thread's existing assignment. For a new identity it searches eligible
+processors or pairs in ascending order. The legacy and processor-group
+affinity APIs apply exclusivity differently. For an unselected thread
+on process mask `0x0f` with `0x03` reserved and a request for `0x01`,
+the legacy route forwards `0x0c` and the group route produces `0x00`.
+
+The original instructions and portable model agreed on 72 startup mask
+cases, 652 identity assignments and 960 affinity requests. CPU times,
+topology masks and thread handles were supplied in emulation. The
+affinity checks recorded the arguments Intel would pass to Windows.
+[Affinity model](../reference/hot_thread_affinity.py) · [Native mask and assignment comparisons](../evidence/intel-1.0.10072.1125/hot-thread-affinity.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -18208,6 +18248,8 @@ compiled numerical code.
    filter through symbol binding, all 13 passes and linked execution.
    Checkpoint 755 follows the two shipped speculative-filter presets through
    function-size reconciliation, the signature worker, inlining and execution.
+   Checkpoint 756 reconstructs the runtime's thread sampling and ranking,
+   manual processor masks, identity assignment and affinity request handling.
    Checkpoints 499–503 cover
    inlined waits, selected alignment and both output routes for an
    acyclic promoted caller. Checkpoints 504–505 trace a surviving
