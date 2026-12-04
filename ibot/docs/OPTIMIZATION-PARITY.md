@@ -6,7 +6,7 @@ and original fingerprints](../evidence/retained-checkpoints.json) identify
 which claims and inputs came from that work. This restart uses a separate
 series of local reconstruction milestones.
 
-[Latest checkpoint · 754 · A shipped preset changes which functions execute](#reconstruction-754--a-shipped-preset-changes-which-functions-execute)
+[Latest checkpoint · 755 · Function boundaries under the speculative filter](#reconstruction-755--function-boundaries-under-the-speculative-filter)
 
 ## Reconstruction 1 · Control flow
 
@@ -18088,6 +18088,36 @@ shipped callbacks matched the reconstructed policy for every path.
 Intel wrote none of the 20 pass gates during these lookups.
 [Preset lookup and publisher](../tools/compiler_application_preset.py) · [Catalog comparison](../evidence/intel-1.0.10072.1125/compiler-application-presets.json)
 
+## Reconstruction 755 · Function boundaries under the speculative filter
+
+The shipped Far Cry 6 and Naraka presets both enable
+`DoSpecFilter`. Intel's compiler used it to omit two numerical
+functions whose reachable instructions occupied nine bytes inside
+a 12-byte Windows unwind record. It kept a third nine-byte function
+with a ten-byte record and a fourth with an exact nine-byte record.
+In the neutral control it kept all four. One omitted function had
+a return at the end of its unwind range and the other had padding.
+The return changed the size Intel recorded before its decision. Both
+functions were omitted when the preset was active.
+
+The same numerical caller was compiled under module names targeted
+by each preset. Under neutral settings Intel inlined all four calls.
+Both presets inlined two and emitted calls to the two original
+functions. The reconstructed compiler matched all 13 optimization
+passes and the complete output at both load addresses. The default
+image was 224 bytes and the preset image was 160 bytes. Hardware
+traces confirmed that each omitted function was called once per
+driver invocation, and all 128 linked-entry checks returned the
+expected values.
+
+The Far Cry module name also selected a 702-byte signature. Intel
+compared the length of each of the three remaining functions and
+found no candidate for a byte comparison. The Unity module name in
+the Naraka preset selected no signatures. These fixtures exercise
+the original process-name lookup and shipped settings on independently
+compiled numerical code.
+[Windows PE comparison](../tools/audit_intel_speculative_filter_pe.py) · [Admission, inlining, execution and final bytes](../evidence/intel-1.0.10072.1125/speculative-filter-pe.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -18176,6 +18206,8 @@ Intel wrote none of the 20 pass gates during these lookups.
    through profile intake, the HFSort call graph and linked function placement.
    Checkpoint 754 carries the shipped application lookup and incomplete-function
    filter through symbol binding, all 13 passes and linked execution.
+   Checkpoint 755 follows the two shipped speculative-filter presets through
+   function-size reconciliation, the signature worker, inlining and execution.
    Checkpoints 499–503 cover
    inlined waits, selected alignment and both output routes for an
    acyclic promoted caller. Checkpoints 504–505 trace a surviving

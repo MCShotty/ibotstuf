@@ -223,6 +223,18 @@ def partition(bodies, tables, flags):
     return grouped, edges
 
 
+def reachable_code_end(rva, blocks, edges):
+    """Find the provisional function end from the local decoded CFG."""
+    pending, reached = [rva], set()
+    while pending:
+        pc = pending.pop()
+        if pc not in reached:
+            reached.add(pc)
+            pending.extend(edges[pc])
+    last = blocks[max(reached)][-1]
+    return last.address + last.size
+
+
 def count_profile(rva, blocks, edges, outgoing, incoming, ranges, *, lifted=False):
     last_row = next(reversed(blocks.values()))[-1]
     limit = last_row.address + last_row.size
@@ -337,7 +349,8 @@ def bind_instruction(source, blocks, selected, table_starts, symbol, import_tail
     return row, tail, target
 
 
-def build(module, section, decoded, wire, tool, loaded, *, leaves_only=False, other_functions=(), filter_incomplete=False):
+def build(module, section, decoded, wire, tool, loaded, *, leaves_only=False, other_functions=(), filter_incomplete=False,
+          speculative=False):
     root, = struct.unpack_from('<I', wire)
     branch_bytes, range_bytes = profile_vectors(wire, root)
     outgoing, incoming, ranges = attach_sections(BRANCH.iter_unpack(branch_bytes), RANGE.iter_unpack(range_bytes),
@@ -352,24 +365,30 @@ def build(module, section, decoded, wire, tool, loaded, *, leaves_only=False, ot
     groups, edges = partition(bodies, tables, flags)
     retained, boundary_excluded = [], []
     exception_rows = tuple(extents.items())
+    table_owners = {owner for owner, _, _ in tables.values()}
     for rva, blocks in groups.items():
         _, visits, _, _ = count_profile(rva, blocks, edges, outgoing, incoming, ranges)
         if not any(n > DEFAULT_FREQUENCY for n in visits.values()):
             continue
-        if rva not in extents:
-            body = bodies[rva]
-            end = body[-1].address + body[-1].size
-            calls = any(row.instruction.opcode.startswith('CALL') for row in body)
-            outbound = [row for row in body if row.instruction.opcode.startswith('JCC_') and row.direct_target() not in blocks]
-            _, exclusion = reconcile_function_extent(rva, end-rva, exception_rows, module.get_data,
-                                                      call_flag=calls, exclusion=bool(outbound))
-            if exclusion:
-                boundary_excluded.append(dict(rva=rva, calls=calls, outbound_conditions=[
-                    (row.address, row.direct_target()) for row in outbound]))
-                continue
+        body = bodies[rva]
+        limit = body[-1].address + body[-1].size
+        indexed = rva in extents
+        end = reachable_code_end(rva, blocks, edges) if indexed else limit
+        calls = any(row.address < end and row.instruction.opcode.startswith('CALL') for row in body)
+        outbound = [row for row in body if row.instruction.opcode.startswith('JCC_') and row.direct_target() not in blocks
+                    and (not indexed or row.address + row.size < limit)]
+        final_size, exclusion = reconcile_function_extent(rva, end-rva, exception_rows, module.get_data,
+                                                           call_flag=calls, exclusion=bool(outbound),
+                                                           preserve_size=rva in table_owners, speculative=speculative)
+        if exclusion:
+            boundary_excluded.append(dict(rva=rva, calls=calls, outbound_conditions=[
+                (row.address, row.direct_target()) for row in outbound]))
+            continue
+        if rva + final_size < limit:
+            bodies[rva] = tuple(row for row in body if row.address < rva + final_size)
         retained.append(rva)
     selected = {r: bodies[r] for r in retained}
-    tables = {pc: item for pc, item in tables.items() if item[0] in selected}
+    tables = {pc: item for pc, item in tables.items() if item[0] in selected and pc <= selected[item[0]][-1].address}
     image_switches = {pc: switch for pc, switch in image_switches.items() if pc in tables}
     groups, edges = partition(selected, tables, flags)
     weighted, register_tails = {}, set()
@@ -395,8 +414,8 @@ def build(module, section, decoded, wire, tool, loaded, *, leaves_only=False, ot
     evidence = dict(branch_rows=len(branch_bytes)//BRANCH.size, range_rows=len(range_bytes)//RANGE.size,
                     candidates=fingerprint(r for r, _, _ in windows), admitted=fingerprint(bodies), admitted_import_thunks=len(thunks),
                     selected=fingerprint(retained), selected_import_thunks=len(thunks.intersection(retained)))
-    if filter_incomplete:
-        other_functions = set(other_functions)
+    if filter_incomplete or boundary_excluded:
+        other_functions = set(other_functions).difference(row['rva'] for row in boundary_excluded)
     source = assemble(groups, edges, tables, image_switches, weighted, outgoing, imports, flags, loaded,
                       evidence=evidence, range_updates=committed, other_functions=other_functions,
                       register_tails=register_tails)
@@ -412,7 +431,7 @@ def build(module, section, decoded, wire, tool, loaded, *, leaves_only=False, ot
                               evidence=evidence, range_updates=committed, other_functions=other_functions - removed.keys(),
                               register_tails=register_tails)
         source.evidence['incomplete_filter'] = dict(removed=removed, retained=fingerprint(source.functions))
-    if leaves_only:
+    if leaves_only or speculative:
         source.evidence['boundary_exclusions'] = boundary_excluded
     return source
 
