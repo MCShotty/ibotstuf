@@ -1,4 +1,4 @@
-"""Reconstruct profiled single-arm x86 branch conversions."""
+"""Reconstruct size, register restoration and lowering decisions for profiled x86 branches."""
 
 from dataclasses import replace
 
@@ -16,6 +16,16 @@ MEMORY_EFFECTS = (1 << 19) | (1 << 20)  # LLVM descriptor bits for mayLoad and m
 
 def prime(row):
     return row.operands[:prime_operand_count(row.operands)]
+
+
+def measured_region_size(head, join, successors, instruction_counts):
+    """Count every interior visit and its complete instruction vector, including transfers."""
+    instructions = blocks = 0
+    for label in mp.walk_region_successors(head, join, successors):
+        if label != head and label != join:
+            instructions += instruction_counts[label]
+            blocks += 1
+    return instructions & mp.MASK32, blocks & mp.MASK32
 
 
 def read_on_a_path(blocks, start, register, roots, widths, descriptors):
@@ -73,7 +83,7 @@ def fallthrough_region(function, head_label):
     return blocks, head, arm, join
 
 
-def single_arm_predicate(head, arm):
+def head_arm_predicate(head, arm):
     links = tuple((head.label, slot, edge.target) for slot, edge in enumerate(head.successors))
     accepted, predicates = mp.linear_region_predicates(head.label, (arm.label,), links, {head.label, arm.label}, {head.label})
     assert accepted
@@ -120,7 +130,7 @@ def convert_register_arm(function, head_label, roots, widths, descriptors):
     (spill,), (predicate_slot, condition_slot) = mp.number_conversion_slots(1, 2, False)
     enter, leave = mp.conversion_stack_moves(mp.conversion_frame_size(1, 2, False), RSP)
     condition = prime(head.code[-1])[-1][1]
-    inverse = single_arm_predicate(head, arm)
+    inverse = head_arm_predicate(head, arm)
     accepted, flags = mp.lower_flag_computation(inverse, RSP, predicate_slot, 0, 0, {head_label: condition_slot}, {})
     restore = mp.conditional_move_instruction(mp.lower_unconditional_spill(saved, True, spill, RSP), 5)
     assert accepted and restore is not None
@@ -154,6 +164,22 @@ def integer_arm_address(row, descriptor, aliases, memory_operands, flags):
             or any(k == 1 and not mp.TEMPORARY_GPR_CANDIDATES.intersection(aliases[r]) for k, r in operands)):
         raise NotImplementedError('Unverified register operation in a conditional memory arm')
     return None
+
+
+def arm_restore_registers(body, widths, descriptors, aliases, live_at_join):
+    """Find block-local save slots for original and copied instructions on one path to a join."""
+    registers = {}
+    for row in body:
+        if row.opcode in JCC or row.opcode in ('JMP_1', 'JMP_4'):
+            break
+        if mp.simple_register_move(row) is not None:
+            continue
+        desc = descriptors[row.opcode]
+        defined = set(desc.implicit_definitions)
+        defined.update(r for k, r in prime(row)[:desc.explicit_definitions] if k == 1)
+        for _, wide in mp.region_restore_candidates(defined, mp.TEMPORARY_GPR_CANDIDATES, aliases, widths, (live_at_join,)):
+            registers[wide] = None
+    return tuple(registers)
 
 
 def convert_memory_arm(function, head_label, widths, descriptors, aliases, subregisters, opcode_flags, memory_operands):
@@ -198,12 +224,10 @@ def convert_memory_arm(function, head_label, widths, descriptors, aliases, subre
         # A predicated address consumes flags before the copied memory operation can change them.
         effects.extend(('predicate', copied_effect))
 
-    for row in body:
-        desc = descriptors[row.opcode]
-        defined = set(desc.implicit_definitions)
-        defined.update(r for k, r in prime(row)[:desc.explicit_definitions] if k == 1)
-        for _, wide in mp.region_restore_candidates(defined, pool, aliases, widths, (live.before[join.label][0],)):
-            reserve(restore_slots, wide)
+    for wide in arm_restore_registers(body, widths, descriptors, aliases, live.before[join.label][0]):
+        reserve(restore_slots, wide)
+    if not mp.stack_fits(2 * len(restore_slots)):
+        return function
     flag_temps = mp.choose_flags_scratch_registers(before[0], spanning, pool, exclusions, aliases[frame_register])
     for register, spill in flag_temps:
         if register is None:
@@ -215,7 +239,7 @@ def convert_memory_arm(function, head_label, widths, descriptors, aliases, subre
     _, (predicate, condition) = mp.number_conversion_slots(slot_count, 2, True)
     frame = mp.conversion_frame_size(slot_count, 2, True)
     enter, leave = mp.conversion_stack_moves(frame, RSP)
-    inverse = single_arm_predicate(head, arm)
+    inverse = head_arm_predicate(head, arm)
     accepted, flags = mp.lower_flag_computation(inverse, RSP, predicate, 0, 0, {head.label: condition}, {})
     assert accepted
     lowered = [enter]
@@ -248,10 +272,19 @@ def convert_memory_arm(function, head_label, widths, descriptors, aliases, subre
 
 
 def convert_profiled_arm(function, head_label, roots, widths, descriptors, aliases, subregisters, opcode_flags, memory_operands):
-    _, head, taken, arm = conditional_blocks(function, head_label)
-    if len(taken.successors) == 1 and taken.successors[0].target == arm.label:
-        # Each interior block receives a flag computation. The lowerer declines the direct Jcc leaf.
-        predicate = single_arm_predicate(head, taken)
+    blocks, head, taken, arm = conditional_blocks(function, head_label)
+    taken_only = len(taken.successors) == 1 and taken.successors[0].target == arm.label
+    diamond = len(taken.successors) == len(arm.successors) == 1 and taken.successors[0].target == arm.successors[0].target
+    if diamond:
+        join = blocks[taken.successors[0].target]
+        live = decoded_live_registers(function, descriptors, aliases, subregisters)
+        at_join = live.before[join.label][0] if join.code else live.live_out[join.label]
+        pairs = sum(len(arm_restore_registers(b.code, widths, descriptors, aliases, at_join)) for b in (taken, arm))
+        if not mp.stack_fits(2 * pairs):
+            return function
+    if taken_only or diamond:
+        # Both a taken-only arm and a two-arm diamond require the direct Jcc predicate on the taken block.
+        predicate = head_arm_predicate(head, taken)
         assert predicate.operator == 'jcc'
         accepted, _ = mp.lower_flag_computation(predicate, RSP, 0, 0, 0, {}, {})
         if not accepted:

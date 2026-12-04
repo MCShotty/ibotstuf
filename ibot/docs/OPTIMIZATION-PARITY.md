@@ -17613,6 +17613,40 @@ its blocks.
 
 [Block postdominators](../reference/loop_analysis.py) · [Native tree and linked-image comparison](../tools/audit_intel_zlib_exit_branches.py) · [Tree fingerprints, branch decisions and outputs](../evidence/intel-1.0.10072.1125/zlib-exit-branches.json)
 
+## Reconstruction 743 · Nested branches reach three different conversion limits
+
+Intel's default branch-conversion region allows ten instructions and two
+interior blocks. Two profiled Windows zlib branches each reached exactly
+ten instructions across three blocks. Intel counted jumps among those ten.
+Both outer branches kept their jumps at the block limit, before the first
+conversion stage.
+
+The inner decompression branch at `0x105d6` contained eight instructions in
+two blocks. It passed the size check and all nine conversion stages. Each
+path wrote R9 and R10 while both registers were live at the join. Intel
+saved R10 then R9 on each path and restored them in reverse order. Those
+eight stack records exceeded its default limit of five. Raising that limit
+alone to seven still rejected the branch. At eight, Intel reached lowering
+and declined the taken-path condition. A neighboring compression branch at
+`0x12190` used two records for R11 and an inverted condition. Intel rewrote it.
+
+A constructed graph isolated a detail that affects the size decision.
+Intel marks a block as visited when it takes the block off its worklist.
+A block queued by two paths can therefore count twice. Reversing the
+successors of one branch in the same graph changed the result from
+13 instructions and four interior visits to ten instructions and three
+visits. The reconstruction reproduced both visit orders and both totals.
+
+The whole-image comparison used a measured compression and decompression
+profile scaled 2,048 times. One set of controlled miss counts activated
+the two outer branches and produced a 55,424-byte image. A second set
+activated all four sites and produced a 55,456-byte image. All 13 pass
+outputs, relocations and linked bytes matched Intel at both load addresses.
+The 12 input cases also reproduced the original compression and decompression
+results and branch-entry counts under x86-64 emulation at each address.
+
+[Region counting and register restoration](../reference/decoded_mispredict.py) · [Comparison with Intel](../tools/audit_intel_zlib_nested_limits.py) · [Branch decisions and linked images](../evidence/intel-1.0.10072.1125/zlib-nested-limits.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -17691,8 +17725,10 @@ its blocks.
    Checkpoint 741 follows one conditional memory increment through both
    inlined copies, the per-copy miss threshold and execution of both paths.
    Checkpoint 742 computes physical and virtual joins and verifies the
-   two-return rejection. Extend discovery to profiled nested conditionals
-   and compare the interior block and instruction counts at the size limits.
+   two-return rejection. Checkpoint 743 reproduces the nested size decisions,
+   the eight-record register restoration and the taken-path lowering result.
+   Compare instruction eligibility before the size check across the measured
+   module, including implicit-register and vector instructions.
    Checkpoints 499–503 cover
    inlined waits, selected alignment and both output routes for an
    acyclic promoted caller. Checkpoints 504–505 trace a surviving

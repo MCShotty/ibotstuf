@@ -26,27 +26,30 @@ BRANCHES = (0x2A0D, 0xC03B, 0x104C8, 0x10659, 0x10EBE, 0x11F56, 0x121AD)
 HEADS = {0x2990: (0x2990,), 0xB700: (0xC02C,), 0x10010: (0x104C0, 0x10657), 0x11A60: (0x11F44, 0x12190)}
 
 
-def combined_profiles(raw):
+def combined_profiles(raw, *, branches_to_control=BRANCHES, repetitions=128, selections=None):
     workload, branches, intervals = z.measure_workload(raw, z.PROFILE_BASES[0])
     identity = hashlib.sha512(raw).digest()
     baseline = write_file_hash_profile(z.MODULE, identity, branches, intervals)
     assert z.sha(baseline) == json.loads((z.EVIDENCE / 'zlib-compilation.json').read_bytes())['profile_sha256']
-    visits = {pc: sum(n for a, b, n in intervals if a <= pc <= b) for pc in BRANCHES}
-    scaled = [(a, b, n * 128) for a, b, n in intervals]
+    visits = {pc: sum(n for a, b, n in intervals if a <= pc <= b) for pc in branches_to_control}
+    scaled = [(a, b, n * repetitions) for a, b, n in intervals]
     controls = {}
     for a, b, n, _ in branches:
         if a in visits:
             assert a not in controls
-            many = n * 128
+            many = n * repetitions
             controls[a] = dict(target_rva=b, measured_visits=visits[a], measured_taken=n,
-                               controlled_misses=min(many, max(10_000, (visits[a] * 128 + 9) // 10)))
+                               controlled_misses=min(many, max(10_000, (visits[a] * repetitions + 9) // 10)))
     assert controls.keys() == visits.keys()
     wires = {}
-    for mode in ('baseline', 'combined'):
-        rows = [(a, b, n * 128, controls[a]['controlled_misses'] if mode == 'combined' and a in controls else m)
+    if selections is None:
+        selections = {'baseline': (), 'combined': branches_to_control}
+    for mode, enabled in selections.items():
+        assert set(enabled) <= controls.keys()
+        rows = [(a, b, n * repetitions, controls[a]['controlled_misses'] if a in enabled else m)
                 for a, b, n, m in branches]
         wires[mode] = write_file_hash_profile(z.MODULE, identity, rows, scaled)
-    return workload['cases'], dict(measured_profile_sha256=z.sha(baseline), repetitions=128, branches=controls), wires
+    return workload['cases'], dict(measured_profile_sha256=z.sha(baseline), repetitions=repetitions, branches=controls), wires
 
 
 def exercise_regions(raw, loaded, *, linked=b'', output_rva=0, ranges=None, offsets=None, heads=None):

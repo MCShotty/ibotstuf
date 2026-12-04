@@ -6,7 +6,7 @@ from itertools import chain
 from ibot.reference.decoded_block_layout import decoded_block_alignments, place_profiled_blocks
 from ibot.reference.decoded_dependency_loops import decoded_dependency_loops
 from ibot.reference.decoded_function_order import order_decoded_functions
-from ibot.reference.decoded_mispredict import convert_profiled_arm
+from ibot.reference.decoded_mispredict import convert_profiled_arm, measured_region_size
 from ibot.reference.decoded_module import normalize_decoded_function, remove_decoded_nops
 from ibot.reference.decoded_scalar_dependency import (DependencyCall, ScalarDependencyRegisters, analyze_register_loop,
                                                      select_dependency_callee)
@@ -17,7 +17,7 @@ from ibot.reference.guarded_block_layout import JCC, fix_guarded_branches
 from ibot.reference.inline_module import inline_decoded_calls
 from ibot.reference.inline_traversal import INDIRECT_BRANCH_OPCODES
 from ibot.reference.loop_analysis import block_postdominators
-from ibot.reference.mispredict import branch_is_eligible
+from ibot.reference.mispredict import branch_is_eligible, region_fits
 from ibot.reference.promotion import block_admits_promotion
 from ibot.reference.vector_lift_operands import llvm_lift_tables
 from ibot.reference.wait_instructions import replace_first_tpause
@@ -70,7 +70,10 @@ def convert_mispredictions(functions, tool):
             if branch_is_eligible(2, True, original.count, first.samples, second.samples, first.misses):
                 if joins is None:
                     joins = block_postdominators(fn.blocks)
-                if joins[original.label] is None:
+                    successors = {b.label: tuple(e.target for e in b.successors) for b in fn.blocks}
+                    instruction_counts = {b.label: len(b.code) for b in fn.blocks}
+                join = joins[original.label]
+                if join is None or not region_fits(*measured_region_size(original.label, join, successors, instruction_counts)):
                     continue
                 if tables is None:
                     tables = branch_conversion_tables(tool)

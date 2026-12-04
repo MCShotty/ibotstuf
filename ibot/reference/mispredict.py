@@ -308,21 +308,24 @@ def conversion_stage_order(results: tuple[bool, ...], previously_ready: bool = F
     return CONVERSION_STAGES[:failure + 1], previously_ready
 
 
-def walk_region(head: int, exit_block: int, links: tuple[tuple[int, int, int], ...]) -> Iterator[int]:
-    """Visit a region in first-arm-first depth order without following its exit."""
-    first = {parent: target for parent, slot, target in links if slot == 0}
-    second = {parent: target for parent, slot, target in links if slot == 1}
+def walk_region_successors(head: int, exit_block: int, successors: Mapping[int, tuple[int, ...]]) -> Iterator[int]:
+    """Reproduce the native worklist, including a second visit to a node already queued."""
     pending, visited = [head], set()
     while pending:
         current = pending.pop()
         visited.add(current)
         yield current
-        if current == exit_block:
-            continue
-        if current in second and second[current] not in visited:
-            pending.append(second[current])
-        if current in first and first[current] not in visited:
-            pending.append(first[current])
+        if current != exit_block:
+            pending.extend(target for target in reversed(successors.get(current, ())) if target not in visited)
+
+
+def walk_region(head: int, exit_block: int, links: tuple[tuple[int, int, int], ...]) -> Iterator[int]:
+    """Visit a region in first-arm-first depth order without following its exit."""
+    arms = {}
+    for parent, slot, target in links:
+        arms.setdefault(parent, {})[slot] = target
+    successors = {p: tuple(edges[slot] for slot in (0, 1) if slot in edges) for p, edges in arms.items()}
+    yield from walk_region_successors(head, exit_block, successors)
 
 
 def region_flags_are_legal(head: int, exit_block: int, links: tuple[tuple[int, int, int], ...],

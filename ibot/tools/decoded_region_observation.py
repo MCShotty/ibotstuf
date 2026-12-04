@@ -16,6 +16,31 @@ from .audit_package_mono_early_cfg import EarlyBlocks, decoded
 from .decoded_dispatch_pipeline import convert_mispredictions
 
 
+def member_stack_records(machine, node):
+    sentinel = node + 0x50
+    link, = machine.get(sentinel+8, 'Q')
+    records = []
+    while link != sentinel:
+        if machine.get(link+0x18, 'I') == (5,):
+            records.append(machine.get(link+0x28, 'BxH4xQH'))
+        link, = machine.get(link+8, 'Q')
+    return records
+
+
+def computed_predicate(machine, record):
+    node, = machine.get(record+0x28, 'Q')
+    predicate, = machine.get(node+0xa8, 'Q')
+    kind, = machine.get(predicate+8, 'B')
+    if kind == 2:
+        conjunction, vector, count = machine.get(predicate+0x10, 'B7xQI')
+        assert not conjunction and count == 1
+        predicate, = machine.get(vector, 'Q')
+    assert machine.get(predicate+8, 'B') == (0,)
+    head_node, = machine.get(predicate+0x10, 'Q')
+    head, = machine.get(head_node, 'Q')
+    return head, 'not(jcc)' if kind == 2 else 'jcc'
+
+
 def observe_regions(machine, image, tool, *, inspect_input=None):
     sites = json.loads((z.EVIDENCE / 'pass-sequence.json').read_bytes())['pass_sites']
     (entry, end), = ((int(k), s['return_rva']) for k, s in sites.items() if s['name'] == 'IBTMispredictOpt')
@@ -30,15 +55,6 @@ def observe_regions(machine, image, tool, *, inspect_input=None):
     def region_key(region):
         node, = machine.get(region+0x30, 'Q')
         return locations[machine.get(node, 'Q')[0]]
-
-    def spill_count(node):
-        sentinel = node + 0x50
-        link, = machine.get(sentinel+8, 'Q')
-        count = 0
-        while link != sentinel:
-            count += machine.get(link+0x18, 'I')[0] == 5
-            link, = machine.get(link+8, 'Q')
-        return count
 
     def observe(vm, pc, size, site):
         nonlocal capture, current
@@ -85,24 +101,15 @@ def observe_regions(machine, image, tool, *, inspect_input=None):
         elif site == STACK_GATE:
             region = vm.reg_read(x.UC_X86_REG_RCX)
             current = pending[region_key(region)]
-            current['stack_records'] = sum(spill_count(node) for node in block_vector(machine, region+0x50))
+            current['stack_records'] = sum(len(member_stack_records(machine, node)) for node in block_vector(machine, region+0x50))
         elif site == 0x859BE6:
             assert vm.reg_read(x.UC_X86_REG_R8D) == current['stack_records']
         elif site == 0x369FB8:
             current['stack_accepted'] = bool(vm.reg_read(x.UC_X86_REG_AL))
         elif site == COMPUTE:
-            node, = machine.get(vm.reg_read(x.UC_X86_REG_RCX)+0x28, 'Q')
-            predicate, = machine.get(node+0xA8, 'Q')
-            kind, = machine.get(predicate+8, 'B')
-            if kind == 2:
-                conjunction, vector, count = machine.get(predicate+0x10, 'B7xQI')
-                assert not conjunction and count == 1
-                predicate, = machine.get(vector, 'Q')
-            assert machine.get(predicate+8, 'B') == (0,)
-            head_node, = machine.get(predicate+0x10, 'Q')
-            owner, label = locations[machine.get(head_node, 'Q')[0]]
-            assert pending[owner, label] is current
-            current['predicates'].append('not(jcc)' if kind == 2 else 'jcc')
+            head, predicate = computed_predicate(machine, vm.reg_read(x.UC_X86_REG_RCX))
+            assert pending[locations[head]] is current
+            current['predicates'].append(predicate)
         elif site == 0x1161DD7:
             current['unsupported'] += 1
         elif site == 0x36A00E:
