@@ -6,7 +6,7 @@ and original fingerprints](../evidence/retained-checkpoints.json) identify
 which claims and inputs came from that work. This restart uses a separate
 series of local reconstruction milestones.
 
-[Latest checkpoint · 751 · Vectorization from a Windows image and its branch profile](#reconstruction-751--vectorization-from-a-windows-image-and-its-branch-profile)
+[Latest checkpoint · 752 · Arithmetic inside and after a read loop](#reconstruction-752--arithmetic-inside-and-after-a-read-loop)
 
 ## Reconstruction 1 · Control flow
 
@@ -17987,6 +17987,41 @@ PE pipeline remains open.
 
 [Portable read-loop dispatch](../tools/decoded_read_vectorizer.py) · [Compiler and writer comparison](../tools/audit_intel_vectorizer_read_pe.py) · [Source profile trace](../tools/vector_read_profile.py) · [Linked path trace](../tools/vector_read_paths.py) · [Pass decisions, native graphs, hardware results and linked bytes](../evidence/intel-1.0.10072.1125/vectorizer-read-pe.json)
 
+## Reconstruction 752 · Arithmetic inside and after a read loop
+
+Two profiled Windows libraries contained the same bytes for a loop that
+loads a float and squares it. In the first library, the product was local
+to the loop. Intel widened the multiply and kept the scalar instructions
+for the remainder. In the second library, a store immediately after the
+loop consumed the last product. Intel passed the memory-base and counter
+checks, then rejected widening at the loop-output check. The neighboring
+read loop still widened. At 16 elements the first loop executed two
+packed multiplies in the first library and 16 scalar multiplies in the
+second. On the specified input the source and both linked placements
+stored the same four bytes for the last square, binary32 `0x3e800000`.
+
+Three further libraries exercised dependent arithmetic within the loop.
+Intel generated a packed multiply followed by an add, an add followed by
+a subtract, and an add followed by a divide. The latter two controls used
+different left and right operands. Each chain followed the packed load.
+The reconstruction derives the instructions and their operands from the
+original image. Hardware traces checked how often each arithmetic
+instruction executed at trip counts 0, 7, 8, 9, 16 and 17.
+
+Across these five libraries and two load addresses, all 14 enabled pass
+results, the vectorizer's instruction and profile fields, the final
+symbolic graph and the linked bytes matched Intel. Each branch profile
+was constructed from hardware execution of the original PE.
+[Arithmetic and live-value audit](../tools/audit_intel_vectorizer_arithmetic_pe.py) · [Five profiles, packed operands, linked images and executed operations](../evidence/intel-1.0.10072.1125/vectorizer-arithmetic-pe.json)
+
+The same option on the independently profiled Windows zlib produced
+zero changes across 23 selected functions and 1,632 blocks, including
+33 edges that returned directly to the same block. Intel ran the pass
+and reached none of the candidate filter or lowering hooks. At both
+load addresses the complete 43,788-byte image matched the default
+translation. All 219 checksum and inflate cases passed per placement.
+[Zlib compiler and export comparison](../tools/audit_intel_zlib_vectorizer.py) · [Zlib result](../evidence/intel-1.0.10072.1125/zlib-vectorizer.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -18357,6 +18392,8 @@ PE pipeline remains open.
    Checkpoint 751 carries contiguous read loops from a Windows PE and its
    hardware-verified branch profile through both compiler settings, final
    linked images and the scalar-to-packed path boundary on the CPU.
+   Checkpoint 752 extends that comparison to register arithmetic, an
+   observable last product, and the enabled pass on the profiled Windows zlib.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.

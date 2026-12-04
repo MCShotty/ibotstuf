@@ -13,7 +13,7 @@ from ibot.reference.vector_lift_uses import register_use_graph
 from ibot.reference.vector_lift_values import Value, function_value, resolved_call, unresolved_call
 from ibot.reference.vector_loop_filter import filter_selected_loop
 from ibot.reference.vector_read_allocation import ReadCallee, allocate_float_read
-from ibot.reference.vector_read_loop import assign_float_read, plan_float_read, plan_integer_stack_alignment
+from ibot.reference.vector_read_loop import FLOAT_REGISTER_BINARY, assign_float_read, plan_float_read, plan_integer_stack_alignment
 from ibot.reference.vectorization import CandidateInstruction, select_loop_candidates
 from ibot.reference.x86_shortening import prime_operand_count
 from .audit_intel_vector_call_snapshots import predict_rows
@@ -145,7 +145,7 @@ def apply_read_vectorizer(functions, headers, symbols, opcodes, tool, target, *,
             if not filters.survives:
                 continue
             entry = tuple(p for p in parents[head] if p != head)
-            if len(entry) != 1 or len(rows[head]) != 4:
+            if len(entry) != 1 or any(row.opcode not in FLOAT_REGISTER_BINARY for row in rows[head][1:-3]):
                 raise NotImplementedError(f"Read-loop vectorization at {record['header']:#x} needs a new lowering rule")
             preheader = entry[0]
             original_plan = plan_float_read(source, preheader, head, registers)

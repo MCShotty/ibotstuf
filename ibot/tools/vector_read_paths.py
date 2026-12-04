@@ -50,13 +50,14 @@ def _load_slots(linked, caller_range, enabled):
     return [dict(scalar=s, packed=p, guard=g) for s, p, g in zip(scalar, packed, guards, strict=True)]
 
 
-def trace_fixture_calls(directory, image, entry, calls):
+def trace_fixture_calls(directory, image, entry, calls, *, check_last_square=False):
     """Run this fixture's Windows ABI and return each call's executed RVAs."""
     with TemporaryDirectory(dir=Path(directory).resolve(), prefix='vector-read-paths-') as temporary:
         scratch = Path(temporary)
         (scratch / 'vector-read-image.bin').write_bytes(image)
         runner = scratch / 'vector-read-paths'
-        subprocess.run(['cc', '-O2', '-o', runner, f'-DENTRY_RVA={entry}', RUNNER.with_suffix('.S'), RUNNER],
+        options = ['-DCHECK_LAST_SQUARE'] if check_last_square else []
+        subprocess.run(['cc', '-O2', '-o', runner, f'-DENTRY_RVA={entry}', *options, RUNNER.with_suffix('.S'), RUNNER],
                        cwd=scratch, check=True)
         inputs = b''.join(struct.pack('<4I', *call) for call in calls)
         offsets = subprocess.run([runner], input=inputs, stdout=subprocess.PIPE, check=True).stdout

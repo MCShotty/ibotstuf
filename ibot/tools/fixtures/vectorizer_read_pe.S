@@ -5,10 +5,29 @@
     xorq %rax, %rax
 .Lread\@:
     vmovss (%rsi,%rax,4), %xmm0
+#ifdef FIRST_READ_SQUARE
+    .if \offset == 0
+    vmulss %xmm0, %xmm0, %xmm1
+#ifdef FIRST_READ_ADD_CONSUMER
+    vaddss %xmm1, %xmm0, %xmm2
+#endif
+    .endif
+#endif
+#ifdef FIRST_READ_SECOND
+    .if \offset == 0
+    vaddss %xmm0, %xmm0, %xmm1
+    FIRST_READ_SECOND %xmm1, %xmm0, %xmm2
+    .endif
+#endif
     addq $1, %rax
     cmpq %r10, %rax
     jne .Lread\@
     movq %rax, \offset(%r15)
+#ifdef FIRST_READ_LIVE_RESULT
+    .if \offset == 0
+    vmovss %xmm1, (%rdi)
+    .endif
+#endif
 .endm
 
 .macro finish

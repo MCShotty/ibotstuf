@@ -11,8 +11,8 @@ from .vector_read_paths import trace_fixture_calls
 from .zlib_workload import BranchTrace
 
 
-def verify_source_profile(directory, module, raw, workload, wire, measurements, *, filename):
-    """Match the canonical BTF0 by tracing one source call per distinct workload row."""
+def measure_source_profile(directory, module, raw, workload, *, filename, check_last_square=False):
+    """Build BTF0 by tracing one original PE call per distinct workload row."""
     entries = {entry.name.decode(): entry.address for entry in module.DIRECTORY_ENTRY_EXPORT.symbols}
     caller, helper = (entries[name] for name in ('read_both', 'twice'))
     assert caller == module.OPTIONAL_HEADER.AddressOfEntryPoint
@@ -33,7 +33,7 @@ def verify_source_profile(directory, module, raw, workload, wire, measurements, 
         frequencies[count, first, second] += repetitions
     alignment = 0
     calls = [(*args, alignment) for args in frequencies]
-    paths = trace_fixture_calls(directory, image, caller, calls)
+    paths = trace_fixture_calls(directory, image, caller, calls, check_last_square=check_last_square)
     digest = hashlib.sha256()
     branches, intervals = Counter(), Counter()
     traced, weighted_instructions = [], 0
@@ -54,14 +54,20 @@ def verify_source_profile(directory, module, raw, workload, wire, measurements, 
 
     branch_rows = [(source, target, count, 0) for (source, target), count in sorted(branches.items())]
     interval_rows = [(first, last, count) for (first, last), count in sorted(intervals.items())]
+    wire = write_file_hash_profile(filename, hashlib.sha512(raw).digest(), branch_rows, interval_rows)
+    report = dict(traced_workload=traced, input_alignment=alignment, hardware_calls=len(paths),
+                  represented_calls=sum(frequencies.values()), executed_instructions=weighted_instructions,
+                  branch_rows=len(branch_rows), interval_rows=len(interval_rows),
+                  path_sha256=digest.hexdigest(), profile_sha256=hashlib.sha256(wire).hexdigest())
+    return wire, branch_rows, interval_rows, report
+
+
+def verify_source_profile(directory, module, raw, workload, wire, measurements, *, filename):
+    """Match the modeled BTF0 and each measured row against the original PE trace."""
+    actual_wire, branch_rows, interval_rows, report = measure_source_profile(directory, module, raw, workload,
+                                                                            filename=filename)
     assert branch_rows == [tuple(row) for row in measurements['branches']]
     assert interval_rows == [tuple(row) for row in measurements['intervals']]
-    assert weighted_instructions == measurements['executed_instructions']
-    actual_wire = write_file_hash_profile(filename, hashlib.sha512(raw).digest(), branch_rows, interval_rows)
-    assert actual_wire == wire
-    profile_sha256 = hashlib.sha256(actual_wire).hexdigest()
-    assert profile_sha256 == measurements['profile_sha256']
-    return dict(traced_workload=traced, input_alignment=alignment, hardware_calls=len(paths),
-                represented_calls=sum(frequencies.values()), executed_instructions=weighted_instructions,
-                branch_rows=len(branch_rows), interval_rows=len(interval_rows),
-                path_sha256=digest.hexdigest(), profile_sha256=profile_sha256)
+    assert report['executed_instructions'] == measurements['executed_instructions']
+    assert actual_wire == wire and report['profile_sha256'] == measurements['profile_sha256']
+    return report

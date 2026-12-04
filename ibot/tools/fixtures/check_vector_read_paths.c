@@ -41,6 +41,14 @@ int main(void)
         if (!trace.returned || returned != (count ? second : 0) || record[0] != (count ? first : 0) ||
             record[1] != returned || record[2] != first || record[3] != second)
             return 6;
+#ifdef CHECK_LAST_SQUARE
+        if (count) {
+            float last = values[first - 1];
+            float expected = last * last;
+            if (count < sizeof(expected) || memcmp(output + PADDING, &expected, sizeof(expected)) != 0)
+                return 9;
+        }
+#endif
         for (size_t i = 0; i < sizeof(output); ++i) {
             if ((i < PADDING || i >= PADDING + count) && output[i] != SENTINEL)
                 return 7;

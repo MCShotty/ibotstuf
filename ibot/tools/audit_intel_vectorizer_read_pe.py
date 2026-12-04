@@ -72,13 +72,14 @@ def observe_stack_option(dll, image):
     return dict(name=name, default=1, option_rva=STACK_ALIGNMENT, ranges=ranges)
 
 
-def compile_pe(directory, cc):
+def compile_pe(directory, cc, *, defines=()):
     objects = ['kernels-win.o', 'leaf-win.o']
     subprocess.run([cc, '-mavx2', '-mfma', '-O2', '-fno-tree-vectorize', '-DHELPER_LOADS=16',
                     '-fno-ident', '-c', KERNELS, '-o', objects[0]], cwd=directory, check=True)
     subprocess.run(['objcopy', '--globalize-symbol=twice', *objects], cwd=directory, check=True)
     subprocess.run([cc, '-shared', '-nostdlib', '-Wl,--entry,read_both,--image-base,0x240000000',
-                    '-Wl,--no-insert-timestamp,--export-all-symbols,--strip-all', FIXTURE, objects[1], '-o', MODULE],
+                    '-Wl,--no-insert-timestamp,--export-all-symbols,--strip-all', *(f'-D{name}' for name in defines),
+                    FIXTURE, objects[1], '-o', MODULE],
                    cwd=directory, check=True)
     raw = (directory / MODULE).read_bytes()
     module = pefile.PE(data=raw)
@@ -228,24 +229,25 @@ def compare_stage(graph, headers, snapshot, external, *, bind_sources=False):
     return dict(counts)
 
 
-def check_graph(trace, source, graph, headers, decisions, symbols):
+def check_graph(trace, source, graph, headers, decisions, symbols, *, expected_widened=(4, 6)):
     address = symbols['read_both']
     before = {r: remove_decoded_nops(fn) for r, fn in source.functions.items()}
     ordinals = {b.label: i for i, b in enumerate(before[address].blocks)}
     candidates = tuple(ordinals[loop['header']] for loop in decisions)
     widened = tuple(ordinals[loop['header']] for loop in decisions if loop['widened'])
-    assert candidates == (2, 4, 6) and widened == (4, 6)
+    assert candidates == (2, 4, 6) and widened == expected_widened
     assert trace.filters == [test for loop in decisions for test in loop['filters']]
     assert [pair for pair in trace.events if pair[0] in ('lower', 'clear')] == [
         (event, head) for head in widened for event in ('lower', 'clear')]
-    assert [pair for pair in trace.events if pair[0] in ('accepted', 'returned')] == [('accepted', 1), ('returned', 1)] * 2
+    assert [pair for pair in trace.events if pair[0] in ('accepted', 'returned')] == [
+        ('accepted', 1), ('returned', 1)] * len(widened)
     external = {}
     compared = dict(before=compare_stage(before, source.headers, trace.before, external, bind_sources=True),
                     after=compare_stage(graph, headers, trace.after, external))
     old, new = (snapshot['functions'][address][-1] for snapshot in (trace.before, trace.after))
     forms = trace.after['forms']
     assert trace.before['functions'][symbols['twice']] == trace.after['functions'][symbols['twice']]
-    assert len(old) == 9 and len(new) == 21
+    assert len(old) == 9 and len(new) == len(old) + 6 * len(widened)
     for rva, fn in graph.items():
         for original, block in zip(before[rva].blocks, fn.blocks):
             assert block.code[:len(original.code)] == original.code
@@ -256,7 +258,7 @@ def check_graph(trace, source, graph, headers, decisions, symbols):
     for block, row in zip(graph[address].blocks, new, strict=True):
         for native in (forms[i] for i in row[7] if forms[i][0] == 'VMOVDQUYrm'):
             packed.append(dict(block=row[0], operands=native[2], samples=block.count))
-    assert len(packed) == 2
+    assert len(packed) == len(widened)
     return dict(filters=trace.filters, lowering_events=trace.events, stack_frame_calls=trace.frames,
                 blocks_before=len(old), blocks_after=len(new),
                 loop_headers=[dict(block=n, rva=address + old[n][3], visits=old[n][4]) for n in candidates],
@@ -264,7 +266,8 @@ def check_graph(trace, source, graph, headers, decisions, symbols):
                 compared=compared)
 
 
-def run_case(vendor, module, raw, section, symbols, wire, decoded, base, tool, source, target, enabled):
+def run_case(vendor, module, raw, section, symbols, wire, decoded, base, tool, source, target, enabled, *,
+             check_vectorization=check_graph):
     predicted_stage = []
     prediction = predict(source, tool, vector_target=target if enabled else None,
                          observe_vectorization=lambda graph, headers: predicted_stage.append((graph, dict(headers))))
@@ -288,7 +291,7 @@ def run_case(vendor, module, raw, section, symbols, wire, decoded, base, tool, s
     if enabled:
         assert stages[0] == (PASS, [symbols['read_both']])
         (stage, headers), = predicted_stage
-        transform = check_graph(trace, source, stage, headers, decisions['vectorization'], symbols)
+        transform = check_vectorization(trace, source, stage, headers, decisions['vectorization'], symbols)
     else:
         assert not predicted_stage and trace.before is None and trace.after is None and not (trace.events or trace.filters or trace.frames)
         transform = None

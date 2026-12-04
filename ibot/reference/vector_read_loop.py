@@ -81,7 +81,7 @@ def _two(taken, fallthrough, taken_count=0, fallthrough_count=0):
     return (Edge(taken, EdgeKind.TAKEN, taken_count, 0), Edge(fallthrough, EdgeKind.FALLTHROUGH, fallthrough_count, 0))
 
 
-_FLOAT_BINARY = {"VADDSSrr_Int", "VMULSSrr_Int", "VSUBSSrr_Int", "VDIVSSrr_Int"}
+FLOAT_REGISTER_BINARY = frozenset({"VADDSSrr_Int", "VMULSSrr_Int", "VSUBSSrr_Int", "VDIVSSrr_Int"})
 _FLOAT_FUSED = {"VFMADD213SSr_Int", "VFMADD231SSr_Int"}
 _VECTOR_LOGICAL = {"VANDPSrr", "VORPSrr", "VXORPSrr"}
 _MEMORY_BINARY = {"VADDSSrm_Int", "VMULSSrm_Int", "VMINSSrm_Int", "VMAXSSrm_Int"}
@@ -194,7 +194,7 @@ def _widen_float_operations(rows, registers, scalar_input, packed_input, scalar_
                 immediate, setup=setup, constants=constants)
             continue
         has_memory = opcode in _MEMORY_BINARY or opcode in _MEMORY_FUSED
-        if opcode in _FLOAT_BINARY or opcode in _MEMORY_BINARY or opcode in _VECTOR_LOGICAL:
+        if opcode in FLOAT_REGISTER_BINARY or opcode in _MEMORY_BINARY or opcode in _VECTOR_LOGICAL:
             register_count = 2 if has_memory else 3
         elif opcode in _FLOAT_FUSED or opcode in _MEMORY_FUSED:
             register_count = 3 if has_memory else 4
@@ -223,7 +223,7 @@ def _widen_float_operations(rows, registers, scalar_input, packed_input, scalar_
                 operands += ((REGISTER, broadcast),)
             else:
                 raise ValueError("Expected a fixed address or a unit-stride float index")
-        elif opcode in _FLOAT_BINARY or opcode in _FLOAT_FUSED:
+        elif opcode in FLOAT_REGISTER_BINARY or opcode in _FLOAT_FUSED:
             operands += ((REGISTER, registers["MXCSR"]),)
         packed_opcode = lookup_packed_opcode(opcode, 32, 256, alternate=alternate)
         if packed_opcode is None:

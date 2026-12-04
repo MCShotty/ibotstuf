@@ -1,0 +1,33 @@
+{
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "module": "zlib1.dll",
+  "module_sha256": "c17c73cb781ed3b14f7a9b5b28bf59a7ff45af2b8f3f869bd40ef219c2f57688",
+  "profile_sha256": "24e4a23d51f24362c9d1b5c77a5f8ce75e02d10d413f49a86b593df00ad381f2",
+  "load_addresses": [
+    5368709120,
+    139637976727552
+  ],
+  "result": {
+    "selected_functions": 23,
+    "blocks": 1632,
+    "self_edges": 33,
+    "changed_functions": [],
+    "native_filter_or_lowering_visits": 0,
+    "checked_passes": 14,
+    "linked_bytes": 43788,
+    "linked_sha256": "8319c99d668282971f45f18dfcad2e757aa7e93847cba6895768c9cd6dcfb1c4",
+    "execution": {
+      "cases": {
+        "adler32": 69,
+        "adler32_z": 69,
+        "crc32_z": 69,
+        "inflate": 12
+      },
+      "distinct_instruction_addresses": 3183,
+      "instruction_visits": {
+        "cold": 3066,
+        "hot": 1651115
+      }
+    }
+  }
+}
