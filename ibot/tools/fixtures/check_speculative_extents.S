@@ -17,6 +17,7 @@ fixture_return:
     ret
 .size run_fixture, .-run_fixture
 
+.section .fixture_code,"ax",@progbits
 .p2align 12
 .globl fixture_start
 fixture_start:

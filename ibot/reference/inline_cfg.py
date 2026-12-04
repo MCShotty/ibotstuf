@@ -6,7 +6,7 @@ from typing import NamedTuple
 
 from .control_flow import Edge, EdgeKind, UNKNOWN_COUNT
 from .decoded_module import DecodedBlock, DecodedFunction
-from .inline_traversal import InlineInstruction
+from .inline_traversal import INDIRECT_BRANCH_OPCODES, InlineInstruction
 from .x86_shortening import ANNOTATION_MARKER, Instruction, prime_operand_count
 
 
@@ -110,7 +110,8 @@ def clone_multiblock_call(
         if not tail_site and not edges and continuation is not None and (not rows or rows[-1].opcode != "INT3"):
             edges = (Edge(continuation, EdgeKind.FALLTHROUGH, count, 0),)
         code = (*prefix, *rows) if label == entry else tuple(rows)
-        copies[label] = DecodedBlock(label, code, count, edges, source.dynamic_branch)
+        indirect = source.dynamic_branch and bool(code) and code[-1].opcode in INDIRECT_BRANCH_OPCODES
+        copies[label] = DecodedBlock(label, code, count, edges, indirect)
 
     allocations = [entry] if entry != block.label else []
     registered = [entry]

@@ -73,7 +73,7 @@ def compile_fixture(directory, cc, filename):
     return module, raw, section, exports
 
 
-def trace_integer_calls(directory, image, cases):
+def trace_integer_calls(directory, image, cases, *, fixture_base=None):
     """Return the hardware result and instruction offsets of each one-argument Windows x64 call."""
     cases = tuple(cases)
     inputs = b''.join(struct.pack('<2I', entry, n & 0xffffffff) for entry, n in cases)
@@ -81,7 +81,8 @@ def trace_integer_calls(directory, image, cases):
         scratch = Path(temporary)
         (scratch/'speculative-extents.bin').write_bytes(image)
         runner = scratch/'check-speculative-extents'
-        subprocess.run(['cc', '-O2', '-o', runner, RUNNER.with_suffix('.S'), RUNNER], cwd=scratch, check=True)
+        placement = [] if fixture_base is None else ['-no-pie', f'-Wl,--section-start,.fixture_code={fixture_base:#x}']
+        subprocess.run(['cc', '-O2', *placement, '-o', runner, RUNNER.with_suffix('.S'), RUNNER], cwd=scratch, check=True)
         data = subprocess.run([runner], input=inputs, stdout=subprocess.PIPE, check=True).stdout
     cursor = 0
     results = []

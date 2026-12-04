@@ -92,9 +92,9 @@ def stack_operations(image):
     return result
 
 
-def compile_numerical_dll(directory, cc, filename, assembly, prefix, *, flags=()):
+def compile_numerical_dll(directory, cc, filename, assembly, prefix, *, flags=(), preferred_base=0x240000000):
     target = directory / filename
-    subprocess.run([cc, '-shared', '-nostdlib', *flags, f'-Wl,--entry,{prefix}driver,--image-base,0x240000000',
+    subprocess.run([cc, '-shared', '-nostdlib', *flags, f'-Wl,--entry,{prefix}driver,--image-base,{preferred_base:#x}',
                     '-Wl,--no-insert-timestamp,--strip-all,--export-all-symbols', assembly, '-o', target], check=True)
     raw = target.read_bytes()
     module = pefile.PE(data=raw)
@@ -136,11 +136,12 @@ class InstructionPaths(BranchTrace):
         return compiler.sha(b''.join(struct.pack(f'<I{len(path)}I', len(path), *path) for path in self.paths))
 
 
-def hardware_paths(directory, image, entry, inputs, expected_result=expected):
+def hardware_paths(directory, image, entry, inputs, expected_result=expected, *, fixture_base=None):
     trace = InstructionPaths(0)
     view = FixtureText(0, image)
     reached = Counter()
-    for n, (value, path) in zip(inputs, trace_integer_calls(directory, image, [(entry, n) for n in inputs]), strict=True):
+    results = trace_integer_calls(directory, image, [(entry, n) for n in inputs], fixture_base=fixture_base)
+    for n, (value, path) in zip(inputs, results, strict=True):
         assert value == expected_result(n)
         reached.update(path)
         for pc in path:

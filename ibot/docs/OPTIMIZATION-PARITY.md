@@ -6,7 +6,7 @@ and original fingerprints](../evidence/retained-checkpoints.json) identify
 which claims and inputs came from that work. This restart uses a separate
 series of local reconstruction milestones.
 
-[Latest checkpoint · 768 · Inlining order in the Windows zlib workload](#reconstruction-768--inlining-order-in-the-windows-zlib-workload)
+[Latest checkpoint · 769 · Which switch tables Intel copies](#reconstruction-769--which-switch-tables-intel-copies)
 
 The independent compiler reproduces all 13 default passes and the
 complete linked code on the shipped Mono profile (601 selected functions,
@@ -18544,6 +18544,40 @@ Each compilation passed 69 checks each for `adler32`, `adler32_z` and
 the x86-64 emulator.
 [Full compiler comparison](../tools/audit_intel_zlib_inline_policy.py) · [Call sites, candidate sizes, entry visits and image hashes](../evidence/intel-1.0.10072.1125/zlib-inline-policy.json)
 
+## Reconstruction 769 · Which switch tables Intel copies
+
+Intel's stock compiler copied all eight cases of a signed, table-relative
+Windows switch into its output. Four equivalent switches that used
+absolute addresses continued to execute their case bodies in the
+source image. All five used the same arithmetic, Windows unwind records
+and 256 profiling inputs. Each of the eight targets had 16 branch samples.
+Intel selected both the caller and the switch function in every run.
+
+| Source dispatch | Case edges recovered | Calls inlined | Linked bytes | Where the eight cases ran |
+| --- | ---: | ---: | ---: | --- |
+| Signed offsets from a table address | 8 | 0 | 164 | Translated code |
+| Absolute pointers, displacement and scaled index | 0 | 1 | 152 | Source code |
+| Absolute pointers, register base and scaled index | 0 | 0 | 128 | Source code |
+| Same register base adjusted by 16 bytes | 0 | 0 | 128 | Source code |
+| Load an absolute pointer and jump through a register | 0 | 0 | 128 | Source code |
+
+For the displacement form, Intel recognized a memory tail call and
+inlined the switch into its caller. It converted the copied tail jump
+into an indirect call that still read the source table. Intel's caller
+size estimate grew from 27 to 39 bytes. The other three absolute forms
+kept an unresolved indirect branch and were ineligible for the same
+control-flow optimizations.
+
+The reconstruction now reproduces the decisions at both PE load addresses,
+including the relocated displacement, all 13 default pass results, the
+relocation records and every linked byte. At each address, 304 arithmetic
+inputs per form ran on x86-64 hardware and under emulation. Every instruction
+path agreed, including the 152 invocations taking a table case. The Intel
+compiler ran offline with modeled Windows services. A production capture
+in which Intel actually emits an absolute table remains outstanding.
+
+[Compiler comparison](../tools/audit_intel_profiled_table_addressing.py) · [Windows arithmetic program](../tools/fixtures/profiled_table_addressing.S) · [Per-placement results and executed targets](../evidence/intel-1.0.10072.1125/profiled-table-addressing.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -18953,6 +18987,10 @@ the x86-64 emulator.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.
+   Checkpoint 769 follows four absolute-pointer forms from ordinary
+   profiled Windows input through stock discovery, inlining, writing
+   and execution. All four use the original case targets. The signed
+   control produces a translated table with eight case targets.
    The packaged memory routines supply 18 real absolute jumps over eight
    referenced tables. Both routines fall outside the Windows unwind index.
    The original default front end leaves their tables unregistered. The

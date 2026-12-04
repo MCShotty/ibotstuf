@@ -5,6 +5,8 @@ from collections import Counter
 from dataclasses import dataclass
 import struct
 
+import pefile
+
 from ibot.reference.control_flow import Edge, EdgeKind
 from ibot.reference.debug_function_addresses import debug_excluded_functions
 from ibot.reference.decoded_call_promotion import RIP, annotation_value, set_annotation
@@ -71,6 +73,23 @@ def is_import_jump(source, slots):
     return kind == 2 and segment == (1, 0) and source.address + source.size + displacement in slots
 
 
+def code_at_load_address(module, section, loaded):
+    """Use the loader's instruction operands when the selected PE code has base relocations."""
+    directories = module.OPTIONAL_HEADER.DATA_DIRECTORY
+    if loaded == module.OPTIONAL_HEADER.ImageBase or len(directories) <= 5 or not directories[5].Size:
+        return module
+    if not hasattr(module, 'DIRECTORY_ENTRY_BASERELOC'):
+        module.parse_data_directories(directories=[5])
+    if not any(entry.type and section.contains_rva(entry.rva)
+               for block in getattr(module, 'DIRECTORY_ENTRY_BASERELOC', ()) for entry in block.entries):
+        return module
+    # pefile rebases in place. Keep the input available at its preferred base for other placements.
+    copy = pefile.PE(data=module.__data__[:], fast_load=True)
+    copy.parse_data_directories(directories=[5])
+    copy.relocate_image(loaded)
+    return copy
+
+
 def source_bodies(module, windows, extents, tool, imports, decoded):
     heads, _, _, _, indirect_jumps = decoded
     indexed = {}
@@ -121,7 +140,19 @@ def signed_dispatch(module, body, index, roots, descriptors):
     if jump.instruction.operands != (dst,) or add.instruction.operands != (dst, dst, base):
         return None
     # Validate the unsigned bounds check on this dispatch, including register aliases.
-    cmp, guard = body[index-4:index-2]
+    guard_index = index - 3
+    while guard_index >= 1:
+        row = body[guard_index].instruction
+        if row.opcode == 'LEA64r' and row.operands[0] == base and roots[base[1]] != roots[subscript[1]]:
+            guard_index -= 1
+        elif (row.opcode in ('MOV32rr', 'MOV32rr_REV') and row.operands[0] == row.operands[1]
+              and roots[row.operands[0][1]] == roots[subscript[1]]):
+            guard_index -= 1
+        else:
+            break
+    if guard_index < 1:
+        return None
+    cmp, guard = body[guard_index-1:guard_index+1]
     if (cmp.instruction.opcode not in ('CMP32ri8', 'CMP32ri', 'CMP64ri8', 'CMP64ri32')
             or not guard.instruction.opcode.startswith('JCC_') or guard.instruction.operands[1] != (2, 7)):
         return None
@@ -306,12 +337,12 @@ class ProfiledInput:
         return self.profiles.get(annotation_value(row, CALL_PROFILE), ())
 
 
-def bind_instruction(source, blocks, selected, table_starts, symbol, import_tail, *, image_switch=None, register_tail=False):
+def bind_instruction(source, blocks, selected, table_starts, symbol, import_tail, *, image_switch=None, indirect_tail=False):
     row = source.instruction
     name = row.opcode
     operands = list(row.operands)
     target = source.direct_target()
-    tail = import_tail or register_tail or (name in DIRECT_JUMPS and target not in blocks)
+    tail = import_tail or indirect_tail or (name in DIRECT_JUMPS and target not in blocks)
     if target is not None:
         if not name.startswith('CALL') and target in blocks:
             key = target
@@ -336,12 +367,8 @@ def bind_instruction(source, blocks, selected, table_starts, symbol, import_tail
             raise ValueError('Unexpected image-relative table load')
         name = 'MOVSX64rm32'
         operands[4] = (5, symbol('image_relative_table', image_switch.address))
-    if import_tail:
-        if name != 'JMP64m':
-            raise ValueError('Unexpected import thunk instruction')
-        name = 'JMP32m'
-    elif register_tail:
-        name = 'JMP32r'
+    if import_tail or indirect_tail:
+        name = {'JMP64m': 'JMP32m', 'JMP64r': 'JMP32r'}[name]
     elif tail and name in DIRECT_JUMPS:
         # The builder gives a cross-function jump a full displacement before writer relaxation.
         name = 'JMP_4'
@@ -351,6 +378,7 @@ def bind_instruction(source, blocks, selected, table_starts, symbol, import_tail
 
 def build(module, section, decoded, wire, tool, loaded, *, leaves_only=False, other_functions=(), filter_incomplete=False,
           speculative=False, debug_no_optimize_func_addresses='', exe_frequency=DEFAULT_EXE_FREQUENCY, decoder_failures=None):
+    module = code_at_load_address(module, section, loaded)
     root, = struct.unpack_from('<I', wire)
     branch_bytes, range_bytes = profile_vectors(wire, root)
     profiled_sections = profile_sections(module, 0)
@@ -410,17 +438,18 @@ def build(module, section, decoded, wire, tool, loaded, *, leaves_only=False, ot
     tables = {pc: item for pc, item in tables.items() if item[0] in selected and pc <= selected[item[0]][-1].address}
     image_switches = {pc: switch for pc, switch in image_switches.items() if pc in tables}
     groups, edges = partition(selected, tables, flags)
-    weighted, register_tails = {}, set()
+    weighted, indirect_tails = {}, set()
     committed = 0
     for rva, blocks in groups.items():
         valid = True
         for rows in blocks.values():
             jump = rows[-1]
-            if jump.instruction.opcode != 'JMP64r' or jump.address in tables:
+            op = jump.instruction
+            if op.opcode not in ('JMP64r', 'JMP64m') or jump.address in tables or is_import_jump(jump, imports):
                 continue
-            # Intel converts a sole-block jump or an indirect epilogue into a tail call.
-            if len(blocks) == 1 or any(row.instruction.opcode in STACK_RESTORES for row in rows[:-1]):
-                register_tails.add(jump.address)
+            fixed_memory = op.opcode == 'JMP64m' and op.operands[0] == (1, 0)
+            if fixed_memory or len(blocks) == 1 or any(row.instruction.opcode in STACK_RESTORES for row in rows[:-1]):
+                indirect_tails.add(jump.address)
             else:
                 valid = False
                 break
@@ -441,7 +470,7 @@ def build(module, section, decoded, wire, tool, loaded, *, leaves_only=False, ot
         evidence['debug_address_filter'] = dict(first_text_rva=first_text, removed=sorted(debug_removed))
     source = assemble(groups, edges, tables, image_switches, weighted, outgoing, imports, flags, loaded,
                       evidence=evidence, range_updates=committed, other_functions=other_functions,
-                      register_tails=register_tails)
+                      indirect_tails=indirect_tails)
     if filter_incomplete:
         removed = {rva: block for rva, function in source.functions.items()
                    if (block := incomplete_leaf(function, flags)) is not None}
@@ -452,7 +481,7 @@ def build(module, section, decoded, wire, tool, loaded, *, leaves_only=False, ot
             image_switches = {pc: switch for pc, switch in image_switches.items() if pc in tables}
             source = assemble(groups, edges, tables, image_switches, weighted, outgoing, imports, flags, loaded,
                               evidence=evidence, range_updates=committed, other_functions=other_functions - removed.keys(),
-                              register_tails=register_tails)
+                              indirect_tails=indirect_tails)
         source.evidence['incomplete_filter'] = dict(removed=removed, retained=fingerprint(source.functions))
     if leaves_only or speculative:
         source.evidence['boundary_exclusions'] = boundary_excluded
@@ -460,7 +489,7 @@ def build(module, section, decoded, wire, tool, loaded, *, leaves_only=False, ot
 
 
 def assemble(groups, edges, tables, image_switches, weighted, outgoing, imports, flags, loaded, *,
-             evidence, range_updates, other_functions=(), register_tails=()):
+             evidence, range_updates, other_functions=(), indirect_tails=()):
     """Bind the selected LLVM instructions, profile records, block metadata and switch symbols."""
     table_starts = {address for _, address, _ in tables.values()}
     table_owners = {r for r, _, _ in tables.values()}
@@ -489,7 +518,7 @@ def assemble(groups, edges, tables, image_switches, weighted, outgoing, imports,
             for source in rows:
                 row, tail, target = bind_instruction(source, blocks, registry_rvas, table_starts, symbol,
                                                      is_import_jump(source, imports), image_switch=fetches.get(source.address),
-                                                     register_tail=source.address in register_tails)
+                                                     indirect_tail=source.address in indirect_tails)
                 name = row.opcode
                 symbolic += sum(k == 5 for k, _ in row.operands)
                 instructions += 1
@@ -508,7 +537,7 @@ def assemble(groups, edges, tables, image_switches, weighted, outgoing, imports,
                     counts[source.address] = sum(n for n, _ in transfers.values()) & U64_MAX
                     row = set_annotation(row, COUNT, source.address)
                 elif transfers and (source.address in tables or
-                                    target is None and (name.startswith('CALL') or name == 'JMP64r' or tail)):
+                                    target is None and (name.startswith('CALL') or name in ('JMP64r', 'JMP64m') or tail)):
                     absolute = {loaded + dst: sample for dst, sample in transfers.items()}
                     profiles[source.address] = hardware_call_profile(absolute, registry)
                     row = set_annotation(row, CALL_PROFILE, source.address)

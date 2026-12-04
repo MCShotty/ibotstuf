@@ -227,7 +227,7 @@ def check_outputs(functions, native):
         assert predicted.count == target.count and predicted.profile_quality == target.profile_quality, hex(address)
         assert tuple(bindings[label] for label in predicted.layout) == target.layout, hex(address)
         for pos, (ours, theirs) in enumerate(zip(predicted.blocks, target.blocks, strict=True)):
-            assert ours.count == theirs.count, (hex(address), pos)
+            assert (ours.count, ours.dynamic_branch) == (theirs.count, theirs.dynamic_branch), (hex(address), pos)
             assert [(bindings[e.target], e.samples, e.misses) for e in ours.successors] == [
                 (e.target, e.samples, e.misses) for e in theirs.successors], (hex(address), pos)
             assert len(ours.code) == len(theirs.code), (hex(address), pos)

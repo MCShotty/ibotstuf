@@ -69,7 +69,10 @@ class DiscoveryCompiler(SectionProfileProbe):
         self.filename = filename
         self.loaded = loaded
         self.image_size = module.OPTIONAL_HEADER.SizeOfImage
-        self.vm.mem_map(loaded + 0x4000, self.image_size - 0x4000, UC_PROT_READ)
+        # The section scanner pre-maps the first four pages at its two standard bases.
+        prefix = min(self.image_size, 0x4000) if loaded in BASES else 0
+        if self.image_size > prefix:
+            self.vm.mem_map(loaded + prefix, self.image_size - prefix, UC_PROT_READ)
         self.vm.mem_write(loaded, module.get_memory_mapped_image())
         self.handle_queries = []
         imports = {imp.name: imp.address for library in image.DIRECTORY_ENTRY_IMPORT for imp in library.imports}

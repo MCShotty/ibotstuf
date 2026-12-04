@@ -82,15 +82,19 @@ class ModuleDiscovery(DiscoveryCompiler):
         mapped = bytearray(module.get_memory_mapped_image())
         delta = self.loaded - module.OPTIONAL_HEADER.ImageBase
         counts = Counter()
-        for block in module.DIRECTORY_ENTRY_BASERELOC:
+        for block in getattr(module, 'DIRECTORY_ENTRY_BASERELOC', ()):
             for entry in block.entries:
                 if entry.type == 0:
                     continue
-                assert entry.type == pefile.RELOCATION_TYPE['IMAGE_REL_BASED_DIR64']
-                value, = struct.unpack_from('<Q', mapped, entry.rva)
-                struct.pack_into('<Q', mapped, entry.rva, (value + delta) & ((1 << 64) - 1))
-                section = module.get_section_by_rva(entry.rva)
-                counts[section.Name.rstrip(b'\0').decode('ascii')] += 1
+                if entry.type == pefile.RELOCATION_TYPE['IMAGE_REL_BASED_HIGHLOW']:
+                    value, = struct.unpack_from('<I', mapped, entry.rva)
+                    struct.pack_into('<I', mapped, entry.rva, (value + delta) & 0xffffffff)
+                else:
+                    assert entry.type == pefile.RELOCATION_TYPE['IMAGE_REL_BASED_DIR64']
+                    value, = struct.unpack_from('<Q', mapped, entry.rva)
+                    struct.pack_into('<Q', mapped, entry.rva, (value + delta) & ((1 << 64) - 1))
+                    section = module.get_section_by_rva(entry.rva)
+                    counts[section.Name.rstrip(b'\0').decode('ascii')] += 1
         self.vm.mem_write(self.loaded, bytes(mapped))
         return dict(sorted(counts.items()))
 
