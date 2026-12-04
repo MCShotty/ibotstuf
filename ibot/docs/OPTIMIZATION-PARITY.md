@@ -16686,6 +16686,34 @@ the larger shipped Mono profile, remain separate milestones.
 
 [Full comparison and execution](../tools/audit_intel_zlib_pipeline.py) · [Source symbols and block metadata](../tools/decoded_dispatch_inputs.py) · [Pass fingerprints, branch widths and execution counts](../evidence/intel-1.0.10072.1125/zlib-dispatch-image.json)
 
+## Reconstruction 717 · Every inlined call in Intel's shipped Mono profile
+
+On the 601 selected functions, the reconstruction predicted all **351
+inlined calls** at two load addresses. Each prediction matched the
+caller, block, instruction position and callee in Intel's execution
+order. The 351 sites spanned 155 callers and 69 distinct callees.
+Intel visited 596 functions as potential callers. The initial table had
+514 candidate callees, including 444 eligible only at tail calls.
+The model also matched the 91 candidate summaries that changed as
+inlining proceeded.
+
+The comparison followed the scan after every inlined call and matched
+all 2,027 block registrations for subsequent scanning. The copies
+created 1,676 blocks. Intel charged 89,573 executions from block counts
+and recorded 47,988 executions from instruction and call profiles.
+The reconstruction matched both counters and Intel's estimated code
+growth of 18,737 bytes.
+
+At pass return both runs agreed on every decoded opcode, instruction flag,
+prime operand and tail-call classification. The result covered 328,632
+instructions, including 52,800 symbolic operands, across 47,597 blocks.
+Their physical and owned order, block counts and 76,300 ordered edges
+with both profile words also matched. The input to this comparison starts
+after Intel's indirect-call promotion pass. On this profile that preceding
+pass changes 22 functions.
+
+[Mono inliner replay](../tools/audit_package_mono_inlining.py) · [Inliner implementation](../reference/inline_module.py) · [Counters and all 351 selected sites](../evidence/intel-1.0.10072.1125/package-mono-inlining.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -16720,7 +16748,8 @@ the larger shipped Mono profile, remain separate milestones.
    runs. Checkpoint 716 carries the zlib graph from the input to the first
    pass through linked output and execution at both placements. Reconstruct
    the earlier PE-to-graph input and compose the larger Mono case with
-   its active indirect-call promotions.
+   its active indirect-call promotions. Checkpoint 717 reproduces
+   the full Mono inliner output from the graph following those promotions.
    Checkpoints 499–503 cover
    inlined waits, selected alignment and both output routes for an
    acyclic promoted caller. Checkpoints 504–505 trace a surviving
