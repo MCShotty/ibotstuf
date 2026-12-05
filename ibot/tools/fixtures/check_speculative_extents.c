@@ -18,6 +18,10 @@ int main(void)
             return 4;
 
         struct trace trace = {.offsets = offsets, .capacity = sizeof(offsets) / sizeof(*offsets)};
+#ifdef TRACE_LOAD_ADDRESSES
+        struct address_registers addresses[sizeof(offsets) / sizeof(*offsets)];
+        trace.addresses = addresses;
+#endif
         atomic_store_explicit(&active_trace, &trace, memory_order_relaxed);
         uint32_t result = run_fixture(input[0], input[1]);
         atomic_store_explicit(&active_trace, NULL, memory_order_relaxed);
@@ -25,6 +29,10 @@ int main(void)
         if (!trace.returned || fwrite(summary, sizeof(*summary), 2, stdout) != 2 ||
             fwrite(offsets, sizeof(*offsets), trace.visits, stdout) != trace.visits)
             return 5;
+#ifdef TRACE_LOAD_ADDRESSES
+        if (fwrite(addresses, sizeof(*addresses), trace.visits, stdout) != trace.visits)
+            return 5;
+#endif
     }
     return ferror(stdin) || fflush(stdout) == EOF;
 }

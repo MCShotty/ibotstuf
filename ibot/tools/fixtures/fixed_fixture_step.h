@@ -9,12 +9,21 @@
 
 extern const uint8_t fixture_start[], fixture_end[], fixture_return[];
 
+#ifdef TRACE_LOAD_ADDRESSES
+struct address_registers {
+    uint64_t r10, rdx;
+};
+#endif
+
 struct trace {
     uint32_t *offsets;
     size_t visits;
     size_t capacity;
     int returned;
     uint64_t rcx;
+#ifdef TRACE_LOAD_ADDRESSES
+    struct address_registers *addresses;
+#endif
 };
 
 static _Atomic(struct trace *) active_trace;
@@ -41,6 +50,9 @@ static void single_step(int signum, siginfo_t *info, void *context)
     }
     if (pc < (uintptr_t)fixture_start || pc >= (uintptr_t)fixture_end || trace->visits == trace->capacity)
         _Exit(3);
+#ifdef TRACE_LOAD_ADDRESSES
+    trace->addresses[trace->visits] = (struct address_registers){registers[REG_R10], registers[REG_RDX]};
+#endif
     trace->offsets[trace->visits++] = pc - (uintptr_t)fixture_start;
 }
 

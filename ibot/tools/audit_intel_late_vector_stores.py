@@ -108,7 +108,7 @@ def cpu_readback(folder, mapped, entry, base, add_bits, store_bits, step):
                 scalar_readback=readback[0], paths_sha256=digest.hexdigest())
 
 
-def compare(folder, vendor, bundle, tool, raw_profile, base, bits, enabled, expected):
+def compile_and_compare(vendor, bundle, tool, raw_profile, base, enabled, expected):
     module, raw, section, exports = bundle
     mapped = pefile.PE(data=raw).get_memory_mapped_image(ImageBase=base)
     decoded = z.independent_decode(module.get_data(section.VirtualAddress, section.Misc_VirtualSize), section.VirtualAddress)
@@ -149,25 +149,31 @@ def compare(folder, vendor, bundle, tool, raw_profile, base, bits, enabled, expe
         native, _ = loops.summary()
         assert decisions['late_vector_checks'][REVECTOR] == [[*row, n] for row, n in sorted(native[REVECTOR].items())]
         phase, = (row for row in actual['passes'] if row['name'] == REVECTOR)
-        assert phase['changed_function_rvas'] == ([exports['kernel']] if expected != 'unchanged' else [])
+        assert phase['changed_function_rvas'] == ([exports['kernel']] if expected in ('complete', 'prefix') else [])
     pairs = decisions.get('late_vector_pairs', {}).get(REVECTOR, [])
     assert len(pairs) == events['pair'] == events['widen'] == int(expected != 'unchanged')
     assert events['finished_block'] == int(expected == 'complete')
-    assert events['diagnostic_block'] == int(expected == 'prefix')
+    assert events['diagnostic_block'] == int(expected in ('prefix', 'rejected_first'))
     if pairs:
         assert pairs[0]['widening']['completed'] == (expected == 'complete')
     exact = verify_native_prediction(machine, vendor, module, section, predicted, built, ranges,
                                      settings=settings, observed_passes=actual)
-    original = cpu_readback(folder, mapped, exports['driver'], base, bits, bits, 16)
+    report = dict(original_events=dict(events), predicted_pairs=pairs, pass_names=[p['name'] for p in actual['passes']],
+                  linked_bytes=len(built[-1]), linked_sha256=exact['linked_sha256'], symbolic_inputs_sha256=exact['symbolic_inputs_sha256'])
+    linked = mapped.ljust(output, b'\0') + built[-1]
+    return report, (mapped, exports['driver']), (linked, output + ranges[exports['driver']][0][0])
+
+
+def compare(folder, vendor, bundle, tool, raw_profile, base, bits, enabled, expected):
+    report, source_image, linked_image = compile_and_compare(vendor, bundle, tool, raw_profile, base, enabled, expected)
+    original = cpu_readback(folder, *source_image, base, bits, bits, 16)
     add_bits = bits if expected == 'unchanged' else bits * 2
     store_bits, step = (bits * 2, 32) if expected == 'complete' else (bits, 16)
-    linked = cpu_readback(folder, mapped.ljust(output, b'\0') + built[-1], output + ranges[exports['driver']][0][0],
-                          base, add_bits, store_bits, step)
+    linked = cpu_readback(folder, *linked_image, base, add_bits, store_bits, step)
+    pairs = report['predicted_pairs']
     assert sum(v for k, v in linked['dynamic_operations']['packed'].items() if k.startswith('vinsert')) == (
         pairs[0]['widening']['upper_lane_instructions'] if pairs else 0)
-    return dict(original_events=dict(events), predicted_pairs=pairs, pass_names=[p['name'] for p in actual['passes']],
-                linked_bytes=len(built[-1]), linked_sha256=exact['linked_sha256'], symbolic_inputs_sha256=exact['symbolic_inputs_sha256'],
-                source_cpu=original, linked_cpu=linked)
+    return dict(report, source_cpu=original, linked_cpu=linked)
 
 
 def audit(dll, cc):

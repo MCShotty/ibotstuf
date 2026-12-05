@@ -1,0 +1,1911 @@
+{
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "placements": [
+    25165824,
+    41943040
+  ],
+  "scenarios": {
+    "direct_scaled_stride": {
+      "address_scale": 2,
+      "input_rva": 8192,
+      "linked_bytes": 232,
+      "linked_cpu": {
+        "calls": 64,
+        "load_bits": 512,
+        "load_operands": [
+          [
+            "zmm0",
+            "zmm0",
+            24
+          ]
+        ],
+        "packed_readback_in_128ths": [
+          1804,
+          1814,
+          1824,
+          1834,
+          1844,
+          1854,
+          1864,
+          1874,
+          1986,
+          1997,
+          2008,
+          2019,
+          2030,
+          2041,
+          2052,
+          2063,
+          2184,
+          2196,
+          2208,
+          2220,
+          2232,
+          2244,
+          2256,
+          2268,
+          2280,
+          2292,
+          2304,
+          2316,
+          2328,
+          2340,
+          2352,
+          2364
+        ],
+        "paths_sha256": "bd9b37a51a2d0f42bee9bc7cddd073a27810d5a1b12f6b6e3c925edc7cf3fd25",
+        "routes": {
+          "packed": {
+            "input_word_indices": [
+              38,
+              54,
+              70,
+              38,
+              54,
+              70,
+              38,
+              54,
+              70,
+              38,
+              54,
+              70
+            ],
+            "result_copies": 0,
+            "split_joins": 0,
+            "store_byte_offsets": [
+              0,
+              32,
+              64,
+              0,
+              32,
+              64,
+              0,
+              32,
+              64,
+              0,
+              32,
+              64
+            ],
+            "upper_lane_setup": 1
+          },
+          "scalar": {
+            "input_word_indices": [],
+            "result_copies": 0,
+            "scalar_adds": 12,
+            "split_joins": 0,
+            "store_byte_offsets": [],
+            "upper_lane_setup": 1
+          }
+        },
+        "store_bits": 512
+      },
+      "linked_sha256": "78669147b390fbc82251d21afbbb87cee3eb5980ad2dce278d9f2f134ebf46fc",
+      "measured": {
+        "observed_instructions": 306000,
+        "profile_sha256": "1787323285b655382e5d58fdbaf188ef83447a1ad54a45dccae2e9d936b4147a",
+        "scalar_calls": 0,
+        "training_calls": 3000,
+        "vector_calls": 3000
+      },
+      "mode": "direct",
+      "module_sha256": "31676fb34147406867aeb8be82ed7dc8dcc0cb5fd8183eb008a11e08f64e8cb5",
+      "original_displacement": 12,
+      "original_events": {
+        "finished_block": 1,
+        "pair": 1,
+        "widen": 1
+      },
+      "pass_names": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireReVectorizer",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "predicted_pairs": [
+        {
+          "common_dominator": 4191,
+          "header": 4191,
+          "owner": 4128,
+          "sibling": 4201,
+          "sibling_samples": 0,
+          "vector": 4216,
+          "vector_samples": 36000,
+          "widening": {
+            "completed": true,
+            "upper_lane_instructions": 1
+          }
+        }
+      ],
+      "source_bits": 256,
+      "source_cpu": {
+        "calls": 64,
+        "load_bits": 256,
+        "load_operands": [
+          [
+            "ymm0",
+            "ymm0",
+            12
+          ]
+        ],
+        "packed_readback_in_128ths": [
+          1702,
+          1712,
+          1722,
+          1732,
+          1873,
+          1884,
+          1895,
+          1906,
+          2052,
+          2064,
+          2076,
+          2088,
+          2100,
+          2112,
+          2124,
+          2136,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "paths_sha256": "c7514cde2abd60e16c19dbe574afa1ad33226de3f9eba166d9451a635b91ab19",
+        "routes": {
+          "packed": {
+            "input_word_indices": [
+              35,
+              43,
+              51,
+              35,
+              43,
+              51,
+              35,
+              43,
+              51,
+              35,
+              43,
+              51
+            ],
+            "result_copies": 0,
+            "split_joins": 0,
+            "store_byte_offsets": [
+              0,
+              16,
+              32,
+              0,
+              16,
+              32,
+              0,
+              16,
+              32,
+              0,
+              16,
+              32
+            ]
+          },
+          "scalar": {
+            "input_word_indices": [],
+            "result_copies": 0,
+            "scalar_adds": 12,
+            "split_joins": 0,
+            "store_byte_offsets": []
+          }
+        },
+        "store_bits": 256
+      },
+      "symbolic_inputs_sha256": "a5998d42546c5b55f1d3f0de89961c27be3c937bde10a7eb5d97cf502d59ae41"
+    },
+    "direct_unscaled_stride": {
+      "address_scale": 4,
+      "input_rva": 8192,
+      "linked_bytes": 216,
+      "linked_cpu": {
+        "calls": 64,
+        "load_bits": 256,
+        "load_operands": [
+          [
+            "ymm0",
+            "ymm0",
+            -24
+          ]
+        ],
+        "packed_readback_in_128ths": [
+          1828,
+          1838,
+          1848,
+          1858,
+          1868,
+          1878,
+          1888,
+          1898,
+          2014,
+          2025,
+          2036,
+          2047,
+          2058,
+          2069,
+          2080,
+          2091,
+          2232,
+          2244,
+          2256,
+          2268,
+          2280,
+          2292,
+          2304,
+          2316,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "paths_sha256": "761dd9c788fad8fbbb02a9f9a2d880593277f8cf2af1a3fb315edb5812cdaed8",
+        "routes": {
+          "packed": {
+            "input_word_indices": [
+              26,
+              58,
+              90,
+              26,
+              58,
+              90,
+              26,
+              58,
+              90,
+              26,
+              58,
+              90
+            ],
+            "result_copies": 0,
+            "split_joins": 0,
+            "store_byte_offsets": [
+              0,
+              32,
+              64,
+              0,
+              32,
+              64,
+              0,
+              32,
+              64,
+              0,
+              32,
+              64
+            ],
+            "upper_lane_setup": 1
+          },
+          "scalar": {
+            "input_word_indices": [],
+            "result_copies": 0,
+            "scalar_adds": 12,
+            "split_joins": 0,
+            "store_byte_offsets": [],
+            "upper_lane_setup": 1
+          }
+        },
+        "store_bits": 256
+      },
+      "linked_sha256": "9e54898a37e98a6fd0ab9b96b1874fe7bc1dc991e268e504cf306d9bdfc10d76",
+      "measured": {
+        "observed_instructions": 306000,
+        "profile_sha256": "5fd9cbdd2ab74c6066106eca7ca9ed26de9d42dd296c973b33804bb28bb0d103",
+        "scalar_calls": 0,
+        "training_calls": 3000,
+        "vector_calls": 3000
+      },
+      "mode": "direct",
+      "module_sha256": "f499eb1f4df35368d2cd987fca442b3101243470919661441f172a26dde57804",
+      "original_displacement": -12,
+      "original_events": {
+        "finished_block": 1,
+        "pair": 1,
+        "widen": 1
+      },
+      "pass_names": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireReVectorizer",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "predicted_pairs": [
+        {
+          "common_dominator": 4191,
+          "header": 4191,
+          "owner": 4128,
+          "sibling": 4201,
+          "sibling_samples": 0,
+          "vector": 4216,
+          "vector_samples": 36000,
+          "widening": {
+            "completed": true,
+            "upper_lane_instructions": 1
+          }
+        }
+      ],
+      "source_bits": 128,
+      "source_cpu": {
+        "calls": 64,
+        "load_bits": 128,
+        "load_operands": [
+          [
+            "xmm0",
+            "xmm0",
+            -12
+          ]
+        ],
+        "packed_readback_in_128ths": [
+          1714,
+          1724,
+          1734,
+          1744,
+          1887,
+          1898,
+          1909,
+          1920,
+          2076,
+          2088,
+          2100,
+          2112,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "paths_sha256": "c704da572e53be78194ec860d2b380801ad94dab2036c01074dd7005489d4430",
+        "routes": {
+          "packed": {
+            "input_word_indices": [
+              29,
+              45,
+              61,
+              29,
+              45,
+              61,
+              29,
+              45,
+              61,
+              29,
+              45,
+              61
+            ],
+            "result_copies": 0,
+            "split_joins": 0,
+            "store_byte_offsets": [
+              0,
+              16,
+              32,
+              0,
+              16,
+              32,
+              0,
+              16,
+              32,
+              0,
+              16,
+              32
+            ]
+          },
+          "scalar": {
+            "input_word_indices": [],
+            "result_copies": 0,
+            "scalar_adds": 12,
+            "split_joins": 0,
+            "store_byte_offsets": []
+          }
+        },
+        "store_bits": 128
+      },
+      "symbolic_inputs_sha256": "2dd54134452568a266abf6294d5ad4607c206204b8d6625828e5b7d610b1ebcc"
+    },
+    "disabled": {
+      "address_scale": 1,
+      "input_rva": 8192,
+      "linked_bytes": 216,
+      "linked_cpu": {
+        "calls": 64,
+        "load_bits": 256,
+        "load_operands": [
+          [
+            "ymm0",
+            "ymm0",
+            0
+          ]
+        ],
+        "packed_readback_in_128ths": [
+          1636,
+          1646,
+          1656,
+          1666,
+          1800,
+          1811,
+          1822,
+          1833,
+          1968,
+          1980,
+          1992,
+          2004,
+          2016,
+          2028,
+          2040,
+          2052,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "paths_sha256": "1226fa2485a2375f51984220ac4507807468344143ab4a07b0228f253203adec",
+        "routes": {
+          "packed": {
+            "input_word_indices": [
+              32,
+              36,
+              40,
+              32,
+              36,
+              40,
+              32,
+              36,
+              40,
+              32,
+              36,
+              40
+            ],
+            "result_copies": 0,
+            "split_joins": 0,
+            "store_byte_offsets": [
+              0,
+              16,
+              32,
+              0,
+              16,
+              32,
+              0,
+              16,
+              32,
+              0,
+              16,
+              32
+            ]
+          },
+          "scalar": {
+            "input_word_indices": [],
+            "result_copies": 0,
+            "scalar_adds": 12,
+            "split_joins": 0,
+            "store_byte_offsets": []
+          }
+        },
+        "store_bits": 256
+      },
+      "linked_sha256": "3ccb6e385a98d2b06744959508bb5e70fc29027a6d898884eba44c410039e734",
+      "measured": {
+        "observed_instructions": 306000,
+        "profile_sha256": "6d371206c11f3a03fca3cd608fd9fe27bd302557255f3cc4d32c6b41b1043860",
+        "scalar_calls": 0,
+        "training_calls": 3000,
+        "vector_calls": 3000
+      },
+      "mode": "disabled",
+      "module_sha256": "d904b76964f11afa33071bff191981ba1a13e78909ac6edbb70173a0f518c930",
+      "original_displacement": 0,
+      "original_events": {},
+      "pass_names": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "predicted_pairs": [],
+      "source_bits": 256,
+      "source_cpu": {
+        "calls": 64,
+        "load_bits": 256,
+        "load_operands": [
+          [
+            "ymm0",
+            "ymm0",
+            0
+          ]
+        ],
+        "packed_readback_in_128ths": [
+          1636,
+          1646,
+          1656,
+          1666,
+          1800,
+          1811,
+          1822,
+          1833,
+          1968,
+          1980,
+          1992,
+          2004,
+          2016,
+          2028,
+          2040,
+          2052,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "paths_sha256": "8f0805ea24ff0a50c73cff361a0b956dd880fa3f89ffbb3d5a02890c0383fb6c",
+        "routes": {
+          "packed": {
+            "input_word_indices": [
+              32,
+              36,
+              40,
+              32,
+              36,
+              40,
+              32,
+              36,
+              40,
+              32,
+              36,
+              40
+            ],
+            "result_copies": 0,
+            "split_joins": 0,
+            "store_byte_offsets": [
+              0,
+              16,
+              32,
+              0,
+              16,
+              32,
+              0,
+              16,
+              32,
+              0,
+              16,
+              32
+            ]
+          },
+          "scalar": {
+            "input_word_indices": [],
+            "result_copies": 0,
+            "scalar_adds": 12,
+            "split_joins": 0,
+            "store_byte_offsets": []
+          }
+        },
+        "store_bits": 256
+      },
+      "symbolic_inputs_sha256": "0417783c0150c2b818b370c3f8a294b05e62c260dfa241699d3eb7c93da1f098"
+    },
+    "split_positive_displacement": {
+      "address_scale": 1,
+      "input_rva": 8192,
+      "linked_bytes": 248,
+      "linked_cpu": {
+        "calls": 64,
+        "load_bits": 256,
+        "load_operands": [
+          [
+            "ymm0",
+            "ymm0",
+            24
+          ],
+          [
+            "ymm16",
+            "ymm0",
+            40
+          ]
+        ],
+        "packed_readback_in_128ths": [
+          1732,
+          1742,
+          1752,
+          1762,
+          1772,
+          1782,
+          1792,
+          1802,
+          1906,
+          1917,
+          1928,
+          1939,
+          1950,
+          1961,
+          1972,
+          1983,
+          2088,
+          2100,
+          2112,
+          2124,
+          2136,
+          2148,
+          2160,
+          2172,
+          2274,
+          2287,
+          2300,
+          2313,
+          2326,
+          2339,
+          2352,
+          2365
+        ],
+        "paths_sha256": "e83ec6fe5802740bf88d155de5e69be36367036a2caba2af30076b3bc05debb8",
+        "routes": {
+          "packed": {
+            "input_word_indices": [
+              38,
+              42,
+              46,
+              50,
+              54,
+              58,
+              38,
+              42,
+              46,
+              50,
+              54,
+              58,
+              38,
+              42,
+              46,
+              50,
+              54,
+              58,
+              38,
+              42,
+              46,
+              50,
+              54,
+              58
+            ],
+            "result_copies": 0,
+            "split_joins": 12,
+            "store_byte_offsets": [
+              0,
+              32,
+              64,
+              0,
+              32,
+              64,
+              0,
+              32,
+              64,
+              0,
+              32,
+              64
+            ],
+            "upper_lane_setup": 1
+          },
+          "scalar": {
+            "input_word_indices": [],
+            "result_copies": 0,
+            "scalar_adds": 12,
+            "split_joins": 0,
+            "store_byte_offsets": [],
+            "upper_lane_setup": 1
+          }
+        },
+        "store_bits": 512
+      },
+      "linked_sha256": "e6e49d9def88572e0de1a961d29090ddf3c02f94e4b68744b2fff7a3a71b24e1",
+      "measured": {
+        "observed_instructions": 306000,
+        "profile_sha256": "23b60bb50361f84c0565575ceb654ab8840fb2920a8a7db3874cc85811bd3a57",
+        "scalar_calls": 0,
+        "training_calls": 3000,
+        "vector_calls": 3000
+      },
+      "mode": "split",
+      "module_sha256": "d41e980ca81b484ff48176c4818ad43570ed5525e1c8debd3c1777b537377148",
+      "original_displacement": 12,
+      "original_events": {
+        "finished_block": 1,
+        "pair": 1,
+        "widen": 1
+      },
+      "pass_names": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireReVectorizer",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "predicted_pairs": [
+        {
+          "common_dominator": 4191,
+          "header": 4191,
+          "owner": 4128,
+          "sibling": 4201,
+          "sibling_samples": 0,
+          "vector": 4216,
+          "vector_samples": 36000,
+          "widening": {
+            "completed": true,
+            "upper_lane_instructions": 1
+          }
+        }
+      ],
+      "source_bits": 256,
+      "source_cpu": {
+        "calls": 64,
+        "load_bits": 256,
+        "load_operands": [
+          [
+            "ymm0",
+            "ymm0",
+            12
+          ]
+        ],
+        "packed_readback_in_128ths": [
+          1666,
+          1676,
+          1686,
+          1696,
+          1833,
+          1844,
+          1855,
+          1866,
+          2004,
+          2016,
+          2028,
+          2040,
+          2052,
+          2064,
+          2076,
+          2088,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "paths_sha256": "6bf691a3dbe1eed9746c25f57d25b2f053a87fc82ffc8c144a70677fc19f606a",
+        "routes": {
+          "packed": {
+            "input_word_indices": [
+              35,
+              39,
+              43,
+              35,
+              39,
+              43,
+              35,
+              39,
+              43,
+              35,
+              39,
+              43
+            ],
+            "result_copies": 0,
+            "split_joins": 0,
+            "store_byte_offsets": [
+              0,
+              16,
+              32,
+              0,
+              16,
+              32,
+              0,
+              16,
+              32,
+              0,
+              16,
+              32
+            ]
+          },
+          "scalar": {
+            "input_word_indices": [],
+            "result_copies": 0,
+            "scalar_adds": 12,
+            "split_joins": 0,
+            "store_byte_offsets": []
+          }
+        },
+        "store_bits": 256
+      },
+      "symbolic_inputs_sha256": "a36cd8d90d08ce551183596106a9429c7cea77b563ab4eb2577d32660b03df95"
+    },
+    "split_scaled_negative_displacement": {
+      "address_scale": 4,
+      "input_rva": 8192,
+      "linked_bytes": 248,
+      "linked_cpu": {
+        "calls": 64,
+        "load_bits": 256,
+        "load_operands": [
+          [
+            "ymm0",
+            "ymm0",
+            -24
+          ],
+          [
+            "ymm16",
+            "ymm0",
+            -8
+          ]
+        ],
+        "packed_readback_in_128ths": [
+          1828,
+          1838,
+          1848,
+          1858,
+          1868,
+          1878,
+          1888,
+          1898,
+          2014,
+          2025,
+          2036,
+          2047,
+          2058,
+          2069,
+          2080,
+          2091,
+          2232,
+          2244,
+          2256,
+          2268,
+          2280,
+          2292,
+          2304,
+          2316,
+          2454,
+          2467,
+          2480,
+          2493,
+          2506,
+          2519,
+          2532,
+          2545
+        ],
+        "paths_sha256": "c245e2292dba8d6f0a58088b1fb811fd7d7b0e043f24ed417dc5cee30c253903",
+        "routes": {
+          "packed": {
+            "input_word_indices": [
+              26,
+              30,
+              58,
+              62,
+              90,
+              94,
+              26,
+              30,
+              58,
+              62,
+              90,
+              94,
+              26,
+              30,
+              58,
+              62,
+              90,
+              94,
+              26,
+              30,
+              58,
+              62,
+              90,
+              94
+            ],
+            "result_copies": 0,
+            "split_joins": 12,
+            "store_byte_offsets": [
+              0,
+              32,
+              64,
+              0,
+              32,
+              64,
+              0,
+              32,
+              64,
+              0,
+              32,
+              64
+            ],
+            "upper_lane_setup": 1
+          },
+          "scalar": {
+            "input_word_indices": [],
+            "result_copies": 0,
+            "scalar_adds": 12,
+            "split_joins": 0,
+            "store_byte_offsets": [],
+            "upper_lane_setup": 1
+          }
+        },
+        "store_bits": 512
+      },
+      "linked_sha256": "9fde3625a8be2df79ef7c4aa040dfbfc4e2d73aeb05df204f0b2bbc6bff57c11",
+      "measured": {
+        "observed_instructions": 306000,
+        "profile_sha256": "0d72391dcedbc09afe290b86a59624510e646a9339057dac4573bc3908db4e88",
+        "scalar_calls": 0,
+        "training_calls": 3000,
+        "vector_calls": 3000
+      },
+      "mode": "split",
+      "module_sha256": "ead9774516fec0e09ef21758776359c36681139ea0a40551ed26d520daca25c3",
+      "original_displacement": -12,
+      "original_events": {
+        "finished_block": 1,
+        "pair": 1,
+        "widen": 1
+      },
+      "pass_names": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireReVectorizer",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "predicted_pairs": [
+        {
+          "common_dominator": 4191,
+          "header": 4191,
+          "owner": 4128,
+          "sibling": 4201,
+          "sibling_samples": 0,
+          "vector": 4216,
+          "vector_samples": 36000,
+          "widening": {
+            "completed": true,
+            "upper_lane_instructions": 1
+          }
+        }
+      ],
+      "source_bits": 256,
+      "source_cpu": {
+        "calls": 64,
+        "load_bits": 256,
+        "load_operands": [
+          [
+            "ymm0",
+            "ymm0",
+            -12
+          ]
+        ],
+        "packed_readback_in_128ths": [
+          1714,
+          1724,
+          1734,
+          1744,
+          1887,
+          1898,
+          1909,
+          1920,
+          2076,
+          2088,
+          2100,
+          2112,
+          2124,
+          2136,
+          2148,
+          2160,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "paths_sha256": "34882de16e126d9fb45e28a9ea6c72266f793158b3c7b1a3f43808953498a758",
+        "routes": {
+          "packed": {
+            "input_word_indices": [
+              29,
+              45,
+              61,
+              29,
+              45,
+              61,
+              29,
+              45,
+              61,
+              29,
+              45,
+              61
+            ],
+            "result_copies": 0,
+            "split_joins": 0,
+            "store_byte_offsets": [
+              0,
+              16,
+              32,
+              0,
+              16,
+              32,
+              0,
+              16,
+              32,
+              0,
+              16,
+              32
+            ]
+          },
+          "scalar": {
+            "input_word_indices": [],
+            "result_copies": 0,
+            "scalar_adds": 12,
+            "split_joins": 0,
+            "store_byte_offsets": []
+          }
+        },
+        "store_bits": 256
+      },
+      "symbolic_inputs_sha256": "3e85d2bb71e06b86627175776b90798d52293363cc276ce36ff7ad46d85fc8d3"
+    },
+    "split_separate_result": {
+      "address_scale": 1,
+      "input_rva": 8192,
+      "linked_bytes": 248,
+      "linked_cpu": {
+        "calls": 64,
+        "load_bits": 256,
+        "load_operands": [
+          [
+            "ymm2",
+            "ymm0",
+            0
+          ],
+          [
+            "ymm16",
+            "ymm0",
+            16
+          ]
+        ],
+        "packed_readback_in_128ths": [
+          1672,
+          1682,
+          1692,
+          1702,
+          1712,
+          1722,
+          1732,
+          1742,
+          1840,
+          1851,
+          1862,
+          1873,
+          1884,
+          1895,
+          1906,
+          1917,
+          2016,
+          2028,
+          2040,
+          2052,
+          2064,
+          2076,
+          2088,
+          2100,
+          2020,
+          2032,
+          2044,
+          2056,
+          2068,
+          2080,
+          2092,
+          2104
+        ],
+        "paths_sha256": "8412802efa0744571d2610773490182131ad13b5b6f62418ba502d224a51ee35",
+        "routes": {
+          "packed": {
+            "input_word_indices": [
+              32,
+              36,
+              40,
+              44,
+              48,
+              52,
+              32,
+              36,
+              40,
+              44,
+              48,
+              52,
+              32,
+              36,
+              40,
+              44,
+              48,
+              52,
+              32,
+              36,
+              40,
+              44,
+              48,
+              52
+            ],
+            "result_copies": 12,
+            "split_joins": 12,
+            "store_byte_offsets": [
+              0,
+              32,
+              64,
+              0,
+              32,
+              64,
+              0,
+              32,
+              64,
+              0,
+              32,
+              64
+            ],
+            "upper_lane_setup": 1
+          },
+          "scalar": {
+            "input_word_indices": [],
+            "result_copies": 0,
+            "scalar_adds": 12,
+            "split_joins": 0,
+            "store_byte_offsets": [],
+            "upper_lane_setup": 1
+          }
+        },
+        "store_bits": 512
+      },
+      "linked_sha256": "45bf3c080a00617aa65b1264fc1927cb141ec4d74ae6e7b5f4492fdb45855d75",
+      "measured": {
+        "observed_instructions": 342000,
+        "profile_sha256": "07ca677398646c51a15fbdd3ac926bedb11120ed0b334c466299207edab6e468",
+        "scalar_calls": 0,
+        "training_calls": 3000,
+        "vector_calls": 3000
+      },
+      "mode": "split",
+      "module_sha256": "60e6347a20275c8909271e3b206fa819175332578bab00f362da8502e1756241",
+      "original_displacement": 0,
+      "original_events": {
+        "finished_block": 1,
+        "pair": 1,
+        "widen": 1
+      },
+      "pass_names": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireReVectorizer",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "predicted_pairs": [
+        {
+          "common_dominator": 4191,
+          "header": 4191,
+          "owner": 4128,
+          "sibling": 4201,
+          "sibling_samples": 0,
+          "vector": 4216,
+          "vector_samples": 36000,
+          "widening": {
+            "completed": true,
+            "upper_lane_instructions": 1
+          }
+        }
+      ],
+      "source_bits": 256,
+      "source_cpu": {
+        "calls": 64,
+        "load_bits": 256,
+        "load_operands": [
+          [
+            "ymm2",
+            "ymm0",
+            0
+          ]
+        ],
+        "packed_readback_in_128ths": [
+          1636,
+          1646,
+          1656,
+          1666,
+          1800,
+          1811,
+          1822,
+          1833,
+          1968,
+          1980,
+          1992,
+          2004,
+          2016,
+          2028,
+          2040,
+          2052,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "paths_sha256": "15536cca588c9ef3b8b2a4cadfef4b2dc64671a814e33ca36409aa72266258f2",
+        "routes": {
+          "packed": {
+            "input_word_indices": [
+              32,
+              36,
+              40,
+              32,
+              36,
+              40,
+              32,
+              36,
+              40,
+              32,
+              36,
+              40
+            ],
+            "result_copies": 12,
+            "split_joins": 0,
+            "store_byte_offsets": [
+              0,
+              16,
+              32,
+              0,
+              16,
+              32,
+              0,
+              16,
+              32,
+              0,
+              16,
+              32
+            ]
+          },
+          "scalar": {
+            "input_word_indices": [],
+            "result_copies": 0,
+            "scalar_adds": 12,
+            "split_joins": 0,
+            "store_byte_offsets": []
+          }
+        },
+        "store_bits": 256
+      },
+      "symbolic_inputs_sha256": "adb53ffccd3ff0d12feda53c3bae86f47c2d5880304fab51ece68ff8d8fece9a"
+    },
+    "split_tied": {
+      "address_scale": 1,
+      "input_rva": 8192,
+      "linked_bytes": 248,
+      "linked_cpu": {
+        "calls": 64,
+        "load_bits": 256,
+        "load_operands": [
+          [
+            "ymm0",
+            "ymm0",
+            0
+          ],
+          [
+            "ymm16",
+            "ymm0",
+            16
+          ]
+        ],
+        "packed_readback_in_128ths": [
+          1672,
+          1682,
+          1692,
+          1702,
+          1712,
+          1722,
+          1732,
+          1742,
+          1840,
+          1851,
+          1862,
+          1873,
+          1884,
+          1895,
+          1906,
+          1917,
+          2016,
+          2028,
+          2040,
+          2052,
+          2064,
+          2076,
+          2088,
+          2100,
+          2196,
+          2209,
+          2222,
+          2235,
+          2248,
+          2261,
+          2274,
+          2287
+        ],
+        "paths_sha256": "fbd7d5bcc6dde0bf29ab1d00125fb8fc8e64f910f207078dfbb8a5975c54b476",
+        "routes": {
+          "packed": {
+            "input_word_indices": [
+              32,
+              36,
+              40,
+              44,
+              48,
+              52,
+              32,
+              36,
+              40,
+              44,
+              48,
+              52,
+              32,
+              36,
+              40,
+              44,
+              48,
+              52,
+              32,
+              36,
+              40,
+              44,
+              48,
+              52
+            ],
+            "result_copies": 0,
+            "split_joins": 12,
+            "store_byte_offsets": [
+              0,
+              32,
+              64,
+              0,
+              32,
+              64,
+              0,
+              32,
+              64,
+              0,
+              32,
+              64
+            ],
+            "upper_lane_setup": 1
+          },
+          "scalar": {
+            "input_word_indices": [],
+            "result_copies": 0,
+            "scalar_adds": 12,
+            "split_joins": 0,
+            "store_byte_offsets": [],
+            "upper_lane_setup": 1
+          }
+        },
+        "store_bits": 512
+      },
+      "linked_sha256": "7e7584ca10e016e8a2386908dab446fd9562784b09a43b8b28d886477115bc40",
+      "measured": {
+        "observed_instructions": 306000,
+        "profile_sha256": "6d371206c11f3a03fca3cd608fd9fe27bd302557255f3cc4d32c6b41b1043860",
+        "scalar_calls": 0,
+        "training_calls": 3000,
+        "vector_calls": 3000
+      },
+      "mode": "split",
+      "module_sha256": "d904b76964f11afa33071bff191981ba1a13e78909ac6edbb70173a0f518c930",
+      "original_displacement": 0,
+      "original_events": {
+        "finished_block": 1,
+        "pair": 1,
+        "widen": 1
+      },
+      "pass_names": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireReVectorizer",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "predicted_pairs": [
+        {
+          "common_dominator": 4191,
+          "header": 4191,
+          "owner": 4128,
+          "sibling": 4201,
+          "sibling_samples": 0,
+          "vector": 4216,
+          "vector_samples": 36000,
+          "widening": {
+            "completed": true,
+            "upper_lane_instructions": 1
+          }
+        }
+      ],
+      "source_bits": 256,
+      "source_cpu": {
+        "calls": 64,
+        "load_bits": 256,
+        "load_operands": [
+          [
+            "ymm0",
+            "ymm0",
+            0
+          ]
+        ],
+        "packed_readback_in_128ths": [
+          1636,
+          1646,
+          1656,
+          1666,
+          1800,
+          1811,
+          1822,
+          1833,
+          1968,
+          1980,
+          1992,
+          2004,
+          2016,
+          2028,
+          2040,
+          2052,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "paths_sha256": "8f0805ea24ff0a50c73cff361a0b956dd880fa3f89ffbb3d5a02890c0383fb6c",
+        "routes": {
+          "packed": {
+            "input_word_indices": [
+              32,
+              36,
+              40,
+              32,
+              36,
+              40,
+              32,
+              36,
+              40,
+              32,
+              36,
+              40
+            ],
+            "result_copies": 0,
+            "split_joins": 0,
+            "store_byte_offsets": [
+              0,
+              16,
+              32,
+              0,
+              16,
+              32,
+              0,
+              16,
+              32,
+              0,
+              16,
+              32
+            ]
+          },
+          "scalar": {
+            "input_word_indices": [],
+            "result_copies": 0,
+            "scalar_adds": 12,
+            "split_joins": 0,
+            "store_byte_offsets": []
+          }
+        },
+        "store_bits": 256
+      },
+      "symbolic_inputs_sha256": "142e10dab836bab12bb3c73557cc16ca96e7203b6d62241c7accda512a81423b"
+    },
+    "unrecognized_stride": {
+      "address_scale": 1,
+      "input_rva": 8192,
+      "linked_bytes": 216,
+      "linked_cpu": {
+        "calls": 64,
+        "load_bits": 256,
+        "load_operands": [
+          [
+            "ymm0",
+            "ymm0",
+            12
+          ]
+        ],
+        "packed_readback_in_128ths": [
+          1666,
+          1676,
+          1686,
+          1696,
+          1833,
+          1844,
+          1855,
+          1866,
+          2004,
+          2016,
+          2028,
+          2040,
+          2052,
+          2064,
+          2076,
+          2088,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "paths_sha256": "217b0c06fd712956481bb501d7bccc9aa524b7a6cf81fab965dfca107e6973a0",
+        "routes": {
+          "packed": {
+            "input_word_indices": [
+              35,
+              39,
+              43,
+              35,
+              39,
+              43,
+              35,
+              39,
+              43,
+              35,
+              39,
+              43
+            ],
+            "result_copies": 0,
+            "split_joins": 0,
+            "store_byte_offsets": [
+              0,
+              16,
+              32,
+              0,
+              16,
+              32,
+              0,
+              16,
+              32,
+              0,
+              16,
+              32
+            ]
+          },
+          "scalar": {
+            "input_word_indices": [],
+            "result_copies": 0,
+            "scalar_adds": 12,
+            "split_joins": 0,
+            "store_byte_offsets": []
+          }
+        },
+        "store_bits": 256
+      },
+      "linked_sha256": "46e83aded4d349a1f96847c45f7f9d134334ca27689ef93a1e5658afd01a680b",
+      "measured": {
+        "observed_instructions": 306000,
+        "profile_sha256": "d3fe86f3102d8a72d456a57c23515d1d20818d7d45e22c67ca6582f62a4018ab",
+        "scalar_calls": 0,
+        "training_calls": 3000,
+        "vector_calls": 3000
+      },
+      "mode": "rejected_first",
+      "module_sha256": "acba398607d847fa6616f209809f30853f9c843011b64898359cf83ec764c09f",
+      "original_displacement": 12,
+      "original_events": {
+        "diagnostic_block": 1,
+        "pair": 1,
+        "widen": 1
+      },
+      "pass_names": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireReVectorizer",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "predicted_pairs": [
+        {
+          "common_dominator": 4191,
+          "header": 4191,
+          "owner": 4128,
+          "sibling": 4201,
+          "sibling_samples": 0,
+          "vector": 4216,
+          "vector_samples": 36000,
+          "widening": {
+            "completed": false,
+            "upper_lane_instructions": 0
+          }
+        }
+      ],
+      "source_bits": 256,
+      "source_cpu": {
+        "calls": 64,
+        "load_bits": 256,
+        "load_operands": [
+          [
+            "ymm0",
+            "ymm0",
+            12
+          ]
+        ],
+        "packed_readback_in_128ths": [
+          1666,
+          1676,
+          1686,
+          1696,
+          1833,
+          1844,
+          1855,
+          1866,
+          2004,
+          2016,
+          2028,
+          2040,
+          2052,
+          2064,
+          2076,
+          2088,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "paths_sha256": "6bf691a3dbe1eed9746c25f57d25b2f053a87fc82ffc8c144a70677fc19f606a",
+        "routes": {
+          "packed": {
+            "input_word_indices": [
+              35,
+              39,
+              43,
+              35,
+              39,
+              43,
+              35,
+              39,
+              43,
+              35,
+              39,
+              43
+            ],
+            "result_copies": 0,
+            "split_joins": 0,
+            "store_byte_offsets": [
+              0,
+              16,
+              32,
+              0,
+              16,
+              32,
+              0,
+              16,
+              32,
+              0,
+              16,
+              32
+            ]
+          },
+          "scalar": {
+            "input_word_indices": [],
+            "result_copies": 0,
+            "scalar_adds": 12,
+            "split_joins": 0,
+            "store_byte_offsets": []
+          }
+        },
+        "store_bits": 256
+      },
+      "symbolic_inputs_sha256": "1752b2aaac8950e8335eae73cc0b4699d8c9fed494a03199466cf439c046746c"
+    }
+  },
+  "scope": "Original compiler with modeled Windows services. The hardware check records R10 and RDX at each packed memory add and RDX at each indexed store in the source and linked x86-64 PE functions. Both routes query all 32 output words. For the rejected block the diagnostic text formatter is omitted."
+}

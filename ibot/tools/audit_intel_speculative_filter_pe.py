@@ -73,8 +73,8 @@ def compile_fixture(directory, cc, filename):
     return module, raw, section, exports
 
 
-def trace_integer_calls(directory, image, cases, *, fixture_base=None):
-    """Return the hardware result and instruction offsets of each one-argument Windows x64 call."""
+def trace_integer_calls(directory, image, cases, *, fixture_base=None, load_registers=False):
+    """Trace a fixture call, optionally recording R10 and RDX before each instruction."""
     cases = tuple(cases)
     inputs = b''.join(struct.pack('<2I', entry, n & 0xffffffff) for entry, n in cases)
     with TemporaryDirectory(dir=directory, prefix='speculative-extents-') as temporary:
@@ -82,7 +82,8 @@ def trace_integer_calls(directory, image, cases, *, fixture_base=None):
         (scratch/'speculative-extents.bin').write_bytes(image)
         runner = scratch/'check-speculative-extents'
         placement = [] if fixture_base is None else ['-no-pie', f'-Wl,--section-start,.fixture_code={fixture_base:#x}']
-        subprocess.run(['cc', '-O2', *placement, '-o', runner, RUNNER.with_suffix('.S'), RUNNER], cwd=scratch, check=True)
+        flags = ['-DTRACE_LOAD_ADDRESSES'] if load_registers else []
+        subprocess.run(['cc', '-O2', *flags, *placement, '-o', runner, RUNNER.with_suffix('.S'), RUNNER], cwd=scratch, check=True)
         data = subprocess.run([runner], input=inputs, stdout=subprocess.PIPE, check=True).stdout
     cursor = 0
     results = []
@@ -90,8 +91,14 @@ def trace_integer_calls(directory, image, cases, *, fixture_base=None):
         value, size = struct.unpack_from('<2I', data, cursor)
         path = struct.unpack_from(f'<{size}I', data, cursor + 8)
         assert path and path[0] == entry
-        results.append((value, path))
         cursor += 8 + 4*size
+        if load_registers:
+            registers = tuple(struct.iter_unpack('<QQ', data[cursor:cursor+16*size]))
+            assert len(registers) == size
+            results.append((value, path, registers))
+            cursor += 16*size
+        else:
+            results.append((value, path))
     assert cursor == len(data)
     return results
 

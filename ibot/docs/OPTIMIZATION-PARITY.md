@@ -6,7 +6,7 @@ and original fingerprints](../evidence/retained-checkpoints.json) identify
 which claims and inputs came from that work. This restart uses a separate
 series of local reconstruction milestones.
 
-[Latest checkpoint · 789 · Moving loop spills with Intel's optional hoist](#reconstruction-789--moving-loop-spills-with-intels-optional-hoist)
+[Latest checkpoint · 790 · How Intel widens a load that overlaps the next iteration](#reconstruction-790--how-intel-widens-a-load-that-overlaps-the-next-iteration)
 
 The independent compiler reproduces all 13 default passes and the
 complete linked code on the shipped Mono profile (601 selected functions,
@@ -23,6 +23,8 @@ Checkpoint 787 follows successive block merges through to executed code.
 Checkpoint 788 matches how Intel selects temporary registers and removes
 stack accesses from the surviving loop. Checkpoint 789 follows the
 default-off spill hoist from Intel's option parser to the executed stores.
+Checkpoint 790 verifies which addresses the late vectorizer reads and
+which accumulator each half of a widened operation sees.
 Remaining work includes indexed stores in the forward vectorizer, a production
 absolute switch-table handoff, and exception delivery on Windows.
 [Mono](../evidence/intel-1.0.10072.1125/package-mono-pe-dispatch.json) · [zlib](../evidence/intel-1.0.10072.1125/zlib-pe-dispatch-image.json) · [Remaining work and evidence](#rebuild-order)
@@ -19383,6 +19385,42 @@ and callee. The comparison also checked the affected blocks before and
 after hoisting and the unchanged edge profiles at each successful move.
 [Hoist and spill cleanup](../reference/late_vector_spills.py) · [Original option and PE comparison](../tools/audit_intel_late_spill_hoist.py) · [Linked hashes, parser values and executed store offsets](../evidence/intel-1.0.10072.1125/late-spill-hoist.json)
 
+## Reconstruction 790 · How Intel widens a load that overlaps the next iteration
+
+Two 256-bit loops returned identical values before optimization. In one,
+the packed add wrote back to its input register. In the other, it wrote
+to a second register and then copied the result. Intel widened both loops
+using two 256-bit adds and a lane insert. Both read exactly the same
+addresses. The upper add in the first loop saw the lower add's newly
+written accumulator. In the second it saw the accumulator from the start
+of the iteration. At output word 24 the linked programs returned
+`17.15625` and `15.78125`, respectively.
+
+| Source and address rule | Instructions that read memory per iteration | First two input word indices |
+| --- | --- | --- |
+| 256-bit add, 16-byte stride, scale 1 | Two 256-bit adds | 32 and 36 |
+| Same load, displacement +12 | Two 256-bit adds | 38 and 42 |
+| Same load, scale 4, displacement −12 | Two 256-bit adds | 26 and 30 |
+| 256-bit add, scale 2, displacement +12 | One 512-bit add | 38, then 54 on the next iteration |
+| 128-bit add, scale 4, displacement −12 | One 256-bit add | 26, then 58 on the next iteration |
+
+Intel doubled the signed displacement before it chose either form. In
+the split form it added the original 16-byte stride to get the second
+address, even at scale 4. The direct form accepted either the original
+stride or the scaled stride matching the source register width. Computing
+the same increment with `LEA` made Intel reject the first load and request
+a diagnostic. The entire source-width loop survived. The disabled pass
+also kept the original loads.
+
+Eight cases matched the original compiler through linking at two load
+addresses. The comparison used the Intel DLL with modeled Windows services.
+The source and linked Windows functions ran on x86-64 hardware. At each
+packed add, the trace recorded the base and index registers before the
+instruction executed. Distinct values in the input table and 2,048 calls
+checked all 32 output words on both routes of every image. The rejected
+case records the diagnostic request and omits its text formatting.
+[Memory widening rule](../reference/late_vector_widening.py) · [PE and hardware comparison](../tools/audit_intel_late_vector_loads.py) · [Addresses, readback and linked hashes](../evidence/intel-1.0.10072.1125/late-vector-loads.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -19422,6 +19460,8 @@ after hoisting and the unchanged edge profiles at each successful move.
    successful and rejected spill removals and counts the executed stack accesses.
    Checkpoint 789 follows the optional load/store hoist through the original
    option parser, predecessor selection, instruction movement and CPU execution.
+   Checkpoint 790 follows packed memory adds through direct and split widening
+   and checks the addresses and accumulator values used by the CPU.
    Checkpoint 706 reproduces all default block-alignment choices from the
    profile and independently measured instruction sizes. Checkpoint 707
    reconstructs the complete call graph and function order from the

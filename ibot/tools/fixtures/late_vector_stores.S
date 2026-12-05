@@ -1,9 +1,11 @@
 #if SOURCE_BITS == 128
 #define ACC %xmm0
 #define ADDEND %xmm1
+#define OTHER_RESULT %xmm2
 #else
 #define ACC %ymm0
 #define ADDEND %ymm1
+#define OTHER_RESULT %ymm2
 #endif
 
 .text
@@ -33,6 +35,9 @@ kernel:
     vmovups %ymm0,32(%rsp)
     vmovups %ymm0,64(%rsp)
     vmovups %ymm0,96(%rsp)
+#if PACKED_LOAD_SCALE
+    leaq .Linput+128(%rip),%r10
+#endif
     movl $4,%r8d
 .Louter:
     xorl %edx,%edx
@@ -45,7 +50,16 @@ kernel:
     jb .Lscalar
     jmp .Lnext
 .Lvector:
+#if PACKED_LOAD_SCALE
+#if SEPARATE_RESULT
+    vaddps PACKED_LOAD_OFFSET(%r10,%rdx,PACKED_LOAD_SCALE),ACC,OTHER_RESULT
+    vmovups OTHER_RESULT,ACC
+#else
+    vaddps PACKED_LOAD_OFFSET(%r10,%rdx,PACKED_LOAD_SCALE),ACC,ACC
+#endif
+#else
     vaddps ADDEND,ACC,ACC
+#endif
     vmovups ACC,(%rsp,%rdx,1)
 #if STRIDE_VIA_LEA
     leaq 16(%rdx),%rdx
@@ -64,3 +78,14 @@ kernel:
     addq $264,%rsp
     ret
 .seh_endproc
+
+#if PACKED_LOAD_SCALE
+.section .rdata,"dr"
+.p2align 6
+.Linput:
+    .set .Lword,0
+    .rept 128
+    .long 0x3f800000 + (.Lword << 16)
+    .set .Lword,.Lword+1
+    .endr
+#endif
