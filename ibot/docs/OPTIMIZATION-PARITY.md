@@ -6,7 +6,7 @@ and original fingerprints](../evidence/retained-checkpoints.json) identify
 which claims and inputs came from that work. This restart uses a separate
 series of local reconstruction milestones.
 
-[Latest checkpoint · 779 · What Intel compares in a 64-bit retry loop](#reconstruction-779--what-intel-compares-in-a-64-bit-retry-loop)
+[Latest checkpoint · 780 · Why data reordering keeps the zlib image intact](#reconstruction-780--why-data-reordering-keeps-the-zlib-image-intact)
 
 The independent compiler reproduces all 13 default passes and the
 complete linked code on the shipped Mono profile (601 selected functions,
@@ -6607,8 +6607,8 @@ the pass return values and verifies their ordering and cleanup.
 | `0x176da8` | Function reordering | On | Default HFSort graph and output positions through the image writer. [HFSort](../evidence/intel-1.0.10072.1125/hfsort-placement.json) · [Emission order](../evidence/intel-1.0.10072.1125/function-emission-order.json) |
 | `0x176e19` | Branch fixup | Always | Native per-function repair and emitted destinations. [Branch repair](../evidence/intel-1.0.10072.1125/vectorizer-lowering-branches.json) |
 | `0x176e83` | Late CFG normalization | On | Same native normalizer and profile-preserving edge repair. [CFG repair](../evidence/intel-1.0.10072.1125/cfg-repair.json) |
-| `0x176f00` | Memory access profiles | Off | Scheduled record creation and consumption by data ordering. [MAPAdder](../evidence/intel-1.0.10072.1125/map-adder-pass.json) · [Data pipeline](../evidence/intel-1.0.10072.1125/reorder-data-pipeline.json) |
-| `0x17705a` | Data reordering | Off | Section selection, packing and relocation updates. [Driver](../evidence/intel-1.0.10072.1125/reorder-data-driver.json) |
+| `0x176f00` | Memory access profiles | Off | Scheduled record creation, operand filtering and section lookup. [MAPAdder](../evidence/intel-1.0.10072.1125/map-adder-pass.json) · [Data pipeline](../evidence/intel-1.0.10072.1125/reorder-data-pipeline.json) · [Windows PE references](../evidence/intel-1.0.10072.1125/pe-data-reorder.json) |
+| `0x17705a` | Data reordering | Off | Section selection, packing, relocation updates and the empty queue on Windows zlib. [Driver](../evidence/intel-1.0.10072.1125/reorder-data-driver.json) · [Windows zlib](../evidence/intel-1.0.10072.1125/pe-data-reorder.json) |
 | `0x177117` | De-vectorization | Off | Scheduled pass through loop and graph edits on supplied analysis inputs. [Pass](../evidence/intel-1.0.10072.1125/devector-pass.json) |
 | `0x177194` | Re-vectorization | Off | Scheduled changes and counters on supplied analysis inputs. [Pass](../evidence/intel-1.0.10072.1125/revector-pass.json) |
 | `0x17720d` | TPAUSE | On | First-wait replacement in each block, instruction encoding and its effect on the following Aligner. [Pass](../evidence/intel-1.0.10072.1125/tpause.json) · [Wait and alignment](../evidence/intel-1.0.10072.1125/wait-alignment-pipeline.json) |
@@ -18963,6 +18963,37 @@ and 4,096 concurrent handoffs. Both branch layouts used profiles with
 
 [Accumulator and width rules](../reference/decoded_cmpxchg.py) · [Compiler and hardware comparison](../tools/audit_intel_atomic_accumulator_pe.py) · [Linked operands, checks and output](../evidence/intel-1.0.10072.1125/atomic-accumulator-pe.json)
 
+## Reconstruction 780 · Why data reordering keeps the zlib image intact
+
+Enabling `DoReorderData` on the measured Windows zlib workload added
+two passes. Neither moved data. Intel's PE reader selected the executable
+`.text` section from the complete set of file headers. The compiler also
+registered its absolute-symbol section and one discovered jump table.
+At the data pass, the requested `.rdata` section was absent from that
+registry, so the placement queue was empty.
+
+| Windows zlib setting | Named references found | Internal sections of the resolved objects | Recorded accesses |
+| --- | ---: | --- | ---: |
+| Default address-calculation filter | 19 | 19 absolute symbols | 0 |
+| Include address calculations (`LEA`) | 75 | 74 absolute symbols, 1 jump table | 0 |
+
+All 75 source addresses fell in zlib's on-disk `.rdata`. Intel found each
+object by name and attached a typed memory profile to each instruction.
+The next check tested the section associated with that object. Every
+profile stayed empty, and all 23 functions kept their memory-profile flag
+clear. The original and independent compilers produced the same 43,788
+bytes as the default build at both load addresses.
+
+A separate arithmetic PE used both read-only and writable globals.
+Changing a direct load to a load through `LEA` reduced the default
+annotation count from eight to six across the helper and its inlined copy.
+Including address calculations restored both annotations. Reversing the
+hot branch preserved the empty placement queue. Across the 28 builds,
+3,228 pairs of source and translated calls matched on x86-64 hardware.
+The linked zlib images also completed 48 decompressions in emulation.
+
+[Section, instruction and writer comparison](../tools/audit_intel_pe_data_reorder.py) · [Arithmetic PE source](../tools/fixtures/profiled_data_reads.S) · [Section registrations, annotation sites and resulting images](../evidence/intel-1.0.10072.1125/pe-data-reorder.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -18980,6 +19011,8 @@ and 4,096 concurrent handoffs. Both branch layouts used profiles with
    through profile selection, linked code and concurrent hardware execution.
    Checkpoint 779 adds nonzero constants and separate accumulator comparisons,
    and identifies a full-width equality error in the original optional pass.
+   Checkpoint 780 follows both optional data passes on Windows zlib and
+   records why the compiler's internal section lookup yields zero moves.
    Checkpoint 706 reproduces all default block-alignment choices from the
    profile and independently measured instruction sizes. Checkpoint 707
    reconstructs the complete call graph and function order from the

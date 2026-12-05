@@ -1,0 +1,2194 @@
+{
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ordinary_reads": [
+    {
+      "through_lea": false,
+      "odd_calls": 12,
+      "module": "profiled-data.dll",
+      "module_sha256": "1b1835a8fb79697a00f9d85fe28c58a6849f56e00c466214215f09569b93e0ef",
+      "profile_sha256": "a1e84d2d26ad78f226e0947828ca7da277c41f38a68eba18e536cc09a263a65f",
+      "file_sections": [
+        ".text",
+        ".data",
+        ".rdata",
+        ".pdata",
+        ".xdata",
+        ".edata",
+        ".idata",
+        ".reloc"
+      ],
+      "load_addresses": [
+        25165824,
+        41943040
+      ],
+      "settings": [
+        {
+          "skip_lea": null,
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "data": null,
+          "functions": [
+            4096,
+            4128
+          ],
+          "image_bytes": 140,
+          "linked_sha256": "4abbb696813504e55b475e86de89777ab9f36afc9190302c6755a5205162557a",
+          "execution": {
+            "source_and_translated_pairs": 100
+          }
+        },
+        {
+          "skip_lea": true,
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireMAPAdder",
+            "ReorderData",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "data": {
+            "selected_pe_sections": [
+              [
+                ".text",
+                4096,
+                80,
+                1610612768
+              ]
+            ],
+            "registered": [
+              [
+                ".text",
+                4096,
+                80
+              ],
+              [
+                "<absolute>",
+                0,
+                0
+              ]
+            ],
+            "requested": [
+              ".rdata"
+            ],
+            "queued": [],
+            "jump_mode": 1,
+            "functions_visited": 2,
+            "typed_annotations": 8,
+            "recorded_accesses": 0,
+            "name_lookup": {
+              "found": 8
+            },
+            "resolved_sections": {
+              "<absolute>": 8
+            },
+            "sites": [
+              [
+                4096,
+                1,
+                0,
+                12288,
+                "MOV32rm",
+                ".rdata"
+              ],
+              [
+                4096,
+                1,
+                1,
+                12292,
+                "ADD32rm",
+                ".rdata"
+              ],
+              [
+                4096,
+                3,
+                0,
+                12296,
+                "MOV32rm",
+                ".rdata"
+              ],
+              [
+                4096,
+                3,
+                1,
+                8200,
+                "ADD32rm",
+                ".data"
+              ],
+              [
+                4128,
+                1,
+                0,
+                12288,
+                "MOV32rm",
+                ".rdata"
+              ],
+              [
+                4128,
+                1,
+                1,
+                12292,
+                "ADD32rm",
+                ".rdata"
+              ],
+              [
+                4128,
+                2,
+                0,
+                12296,
+                "MOV32rm",
+                ".rdata"
+              ],
+              [
+                4128,
+                2,
+                1,
+                8200,
+                "ADD32rm",
+                ".data"
+              ]
+            ]
+          },
+          "functions": [
+            4096,
+            4128
+          ],
+          "image_bytes": 140,
+          "linked_sha256": "4abbb696813504e55b475e86de89777ab9f36afc9190302c6755a5205162557a",
+          "execution": {
+            "source_and_translated_pairs": 100
+          }
+        },
+        {
+          "skip_lea": false,
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireMAPAdder",
+            "ReorderData",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "data": {
+            "selected_pe_sections": [
+              [
+                ".text",
+                4096,
+                80,
+                1610612768
+              ]
+            ],
+            "registered": [
+              [
+                ".text",
+                4096,
+                80
+              ],
+              [
+                "<absolute>",
+                0,
+                0
+              ]
+            ],
+            "requested": [
+              ".rdata"
+            ],
+            "queued": [],
+            "jump_mode": 1,
+            "functions_visited": 2,
+            "typed_annotations": 8,
+            "recorded_accesses": 0,
+            "name_lookup": {
+              "found": 8
+            },
+            "resolved_sections": {
+              "<absolute>": 8
+            },
+            "sites": [
+              [
+                4096,
+                1,
+                0,
+                12288,
+                "MOV32rm",
+                ".rdata"
+              ],
+              [
+                4096,
+                1,
+                1,
+                12292,
+                "ADD32rm",
+                ".rdata"
+              ],
+              [
+                4096,
+                3,
+                0,
+                12296,
+                "MOV32rm",
+                ".rdata"
+              ],
+              [
+                4096,
+                3,
+                1,
+                8200,
+                "ADD32rm",
+                ".data"
+              ],
+              [
+                4128,
+                1,
+                0,
+                12288,
+                "MOV32rm",
+                ".rdata"
+              ],
+              [
+                4128,
+                1,
+                1,
+                12292,
+                "ADD32rm",
+                ".rdata"
+              ],
+              [
+                4128,
+                2,
+                0,
+                12296,
+                "MOV32rm",
+                ".rdata"
+              ],
+              [
+                4128,
+                2,
+                1,
+                8200,
+                "ADD32rm",
+                ".data"
+              ]
+            ]
+          },
+          "functions": [
+            4096,
+            4128
+          ],
+          "image_bytes": 140,
+          "linked_sha256": "4abbb696813504e55b475e86de89777ab9f36afc9190302c6755a5205162557a",
+          "execution": {
+            "source_and_translated_pairs": 100
+          }
+        }
+      ]
+    },
+    {
+      "through_lea": false,
+      "odd_calls": 84,
+      "module": "profiled-data.dll",
+      "module_sha256": "1b1835a8fb79697a00f9d85fe28c58a6849f56e00c466214215f09569b93e0ef",
+      "profile_sha256": "37d6afd037aea9b925cb9208cd97ce7c0239c7505e88f713fd2451e5a81e6171",
+      "file_sections": [
+        ".text",
+        ".data",
+        ".rdata",
+        ".pdata",
+        ".xdata",
+        ".edata",
+        ".idata",
+        ".reloc"
+      ],
+      "load_addresses": [
+        25165824,
+        41943040
+      ],
+      "settings": [
+        {
+          "skip_lea": null,
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "data": null,
+          "functions": [
+            4096,
+            4128
+          ],
+          "image_bytes": 140,
+          "linked_sha256": "07e221374b81926480870120274ae7d419396f3dc37b56fc43c216169e586a33",
+          "execution": {
+            "source_and_translated_pairs": 100
+          }
+        },
+        {
+          "skip_lea": true,
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireMAPAdder",
+            "ReorderData",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "data": {
+            "selected_pe_sections": [
+              [
+                ".text",
+                4096,
+                80,
+                1610612768
+              ]
+            ],
+            "registered": [
+              [
+                ".text",
+                4096,
+                80
+              ],
+              [
+                "<absolute>",
+                0,
+                0
+              ]
+            ],
+            "requested": [
+              ".rdata"
+            ],
+            "queued": [],
+            "jump_mode": 1,
+            "functions_visited": 2,
+            "typed_annotations": 8,
+            "recorded_accesses": 0,
+            "name_lookup": {
+              "found": 8
+            },
+            "resolved_sections": {
+              "<absolute>": 8
+            },
+            "sites": [
+              [
+                4096,
+                1,
+                0,
+                12296,
+                "MOV32rm",
+                ".rdata"
+              ],
+              [
+                4096,
+                1,
+                1,
+                8200,
+                "ADD32rm",
+                ".data"
+              ],
+              [
+                4096,
+                3,
+                0,
+                12288,
+                "MOV32rm",
+                ".rdata"
+              ],
+              [
+                4096,
+                3,
+                1,
+                12292,
+                "ADD32rm",
+                ".rdata"
+              ],
+              [
+                4128,
+                1,
+                0,
+                12288,
+                "MOV32rm",
+                ".rdata"
+              ],
+              [
+                4128,
+                1,
+                1,
+                12292,
+                "ADD32rm",
+                ".rdata"
+              ],
+              [
+                4128,
+                2,
+                0,
+                12296,
+                "MOV32rm",
+                ".rdata"
+              ],
+              [
+                4128,
+                2,
+                1,
+                8200,
+                "ADD32rm",
+                ".data"
+              ]
+            ]
+          },
+          "functions": [
+            4096,
+            4128
+          ],
+          "image_bytes": 140,
+          "linked_sha256": "07e221374b81926480870120274ae7d419396f3dc37b56fc43c216169e586a33",
+          "execution": {
+            "source_and_translated_pairs": 100
+          }
+        },
+        {
+          "skip_lea": false,
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireMAPAdder",
+            "ReorderData",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "data": {
+            "selected_pe_sections": [
+              [
+                ".text",
+                4096,
+                80,
+                1610612768
+              ]
+            ],
+            "registered": [
+              [
+                ".text",
+                4096,
+                80
+              ],
+              [
+                "<absolute>",
+                0,
+                0
+              ]
+            ],
+            "requested": [
+              ".rdata"
+            ],
+            "queued": [],
+            "jump_mode": 1,
+            "functions_visited": 2,
+            "typed_annotations": 8,
+            "recorded_accesses": 0,
+            "name_lookup": {
+              "found": 8
+            },
+            "resolved_sections": {
+              "<absolute>": 8
+            },
+            "sites": [
+              [
+                4096,
+                1,
+                0,
+                12296,
+                "MOV32rm",
+                ".rdata"
+              ],
+              [
+                4096,
+                1,
+                1,
+                8200,
+                "ADD32rm",
+                ".data"
+              ],
+              [
+                4096,
+                3,
+                0,
+                12288,
+                "MOV32rm",
+                ".rdata"
+              ],
+              [
+                4096,
+                3,
+                1,
+                12292,
+                "ADD32rm",
+                ".rdata"
+              ],
+              [
+                4128,
+                1,
+                0,
+                12288,
+                "MOV32rm",
+                ".rdata"
+              ],
+              [
+                4128,
+                1,
+                1,
+                12292,
+                "ADD32rm",
+                ".rdata"
+              ],
+              [
+                4128,
+                2,
+                0,
+                12296,
+                "MOV32rm",
+                ".rdata"
+              ],
+              [
+                4128,
+                2,
+                1,
+                8200,
+                "ADD32rm",
+                ".data"
+              ]
+            ]
+          },
+          "functions": [
+            4096,
+            4128
+          ],
+          "image_bytes": 140,
+          "linked_sha256": "07e221374b81926480870120274ae7d419396f3dc37b56fc43c216169e586a33",
+          "execution": {
+            "source_and_translated_pairs": 100
+          }
+        }
+      ]
+    },
+    {
+      "through_lea": true,
+      "odd_calls": 12,
+      "module": "profiled-data.dll",
+      "module_sha256": "e55b8a8af56f6b5c2f00532e12a9d214e95edb8e4bb7f65a4683ae24d1402ef5",
+      "profile_sha256": "903a55e77527831c3f2d585573388e8d216dd56e1b8d56ec51778fa8aa6bd9f0",
+      "file_sections": [
+        ".text",
+        ".data",
+        ".rdata",
+        ".pdata",
+        ".xdata",
+        ".edata",
+        ".idata",
+        ".reloc"
+      ],
+      "load_addresses": [
+        25165824,
+        41943040
+      ],
+      "settings": [
+        {
+          "skip_lea": null,
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "data": null,
+          "functions": [
+            4096,
+            4128
+          ],
+          "image_bytes": 160,
+          "linked_sha256": "0ee189505225312d4b335536c2410524e973e9a7eb857bd22d9532f1858dddad",
+          "execution": {
+            "source_and_translated_pairs": 100
+          }
+        },
+        {
+          "skip_lea": true,
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireMAPAdder",
+            "ReorderData",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "data": {
+            "selected_pe_sections": [
+              [
+                ".text",
+                4096,
+                80,
+                1610612768
+              ]
+            ],
+            "registered": [
+              [
+                ".text",
+                4096,
+                80
+              ],
+              [
+                "<absolute>",
+                0,
+                0
+              ]
+            ],
+            "requested": [
+              ".rdata"
+            ],
+            "queued": [],
+            "jump_mode": 1,
+            "functions_visited": 2,
+            "typed_annotations": 6,
+            "recorded_accesses": 0,
+            "name_lookup": {
+              "found": 6
+            },
+            "resolved_sections": {
+              "<absolute>": 6
+            },
+            "sites": [
+              [
+                4096,
+                1,
+                0,
+                12288,
+                "MOV32rm",
+                ".rdata"
+              ],
+              [
+                4096,
+                1,
+                1,
+                12292,
+                "ADD32rm",
+                ".rdata"
+              ],
+              [
+                4096,
+                3,
+                2,
+                8200,
+                "ADD32rm",
+                ".data"
+              ],
+              [
+                4128,
+                1,
+                0,
+                12288,
+                "MOV32rm",
+                ".rdata"
+              ],
+              [
+                4128,
+                1,
+                1,
+                12292,
+                "ADD32rm",
+                ".rdata"
+              ],
+              [
+                4128,
+                2,
+                2,
+                8200,
+                "ADD32rm",
+                ".data"
+              ]
+            ]
+          },
+          "functions": [
+            4096,
+            4128
+          ],
+          "image_bytes": 160,
+          "linked_sha256": "0ee189505225312d4b335536c2410524e973e9a7eb857bd22d9532f1858dddad",
+          "execution": {
+            "source_and_translated_pairs": 100
+          }
+        },
+        {
+          "skip_lea": false,
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireMAPAdder",
+            "ReorderData",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "data": {
+            "selected_pe_sections": [
+              [
+                ".text",
+                4096,
+                80,
+                1610612768
+              ]
+            ],
+            "registered": [
+              [
+                ".text",
+                4096,
+                80
+              ],
+              [
+                "<absolute>",
+                0,
+                0
+              ]
+            ],
+            "requested": [
+              ".rdata"
+            ],
+            "queued": [],
+            "jump_mode": 1,
+            "functions_visited": 2,
+            "typed_annotations": 8,
+            "recorded_accesses": 0,
+            "name_lookup": {
+              "found": 8
+            },
+            "resolved_sections": {
+              "<absolute>": 8
+            },
+            "sites": [
+              [
+                4096,
+                1,
+                0,
+                12288,
+                "MOV32rm",
+                ".rdata"
+              ],
+              [
+                4096,
+                1,
+                1,
+                12292,
+                "ADD32rm",
+                ".rdata"
+              ],
+              [
+                4096,
+                3,
+                0,
+                12296,
+                "LEA64r",
+                ".rdata"
+              ],
+              [
+                4096,
+                3,
+                2,
+                8200,
+                "ADD32rm",
+                ".data"
+              ],
+              [
+                4128,
+                1,
+                0,
+                12288,
+                "MOV32rm",
+                ".rdata"
+              ],
+              [
+                4128,
+                1,
+                1,
+                12292,
+                "ADD32rm",
+                ".rdata"
+              ],
+              [
+                4128,
+                2,
+                0,
+                12296,
+                "LEA64r",
+                ".rdata"
+              ],
+              [
+                4128,
+                2,
+                2,
+                8200,
+                "ADD32rm",
+                ".data"
+              ]
+            ]
+          },
+          "functions": [
+            4096,
+            4128
+          ],
+          "image_bytes": 160,
+          "linked_sha256": "0ee189505225312d4b335536c2410524e973e9a7eb857bd22d9532f1858dddad",
+          "execution": {
+            "source_and_translated_pairs": 100
+          }
+        }
+      ]
+    },
+    {
+      "through_lea": true,
+      "odd_calls": 84,
+      "module": "profiled-data.dll",
+      "module_sha256": "e55b8a8af56f6b5c2f00532e12a9d214e95edb8e4bb7f65a4683ae24d1402ef5",
+      "profile_sha256": "1e41e6cccb28423465178263f7bd0c1221f024ca289f34174b19865031fd86ad",
+      "file_sections": [
+        ".text",
+        ".data",
+        ".rdata",
+        ".pdata",
+        ".xdata",
+        ".edata",
+        ".idata",
+        ".reloc"
+      ],
+      "load_addresses": [
+        25165824,
+        41943040
+      ],
+      "settings": [
+        {
+          "skip_lea": null,
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "data": null,
+          "functions": [
+            4096,
+            4128
+          ],
+          "image_bytes": 144,
+          "linked_sha256": "496d9f2a15735404d0d7666c94be12be468bd17082c4d04e9703e04607955645",
+          "execution": {
+            "source_and_translated_pairs": 100
+          }
+        },
+        {
+          "skip_lea": true,
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireMAPAdder",
+            "ReorderData",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "data": {
+            "selected_pe_sections": [
+              [
+                ".text",
+                4096,
+                80,
+                1610612768
+              ]
+            ],
+            "registered": [
+              [
+                ".text",
+                4096,
+                80
+              ],
+              [
+                "<absolute>",
+                0,
+                0
+              ]
+            ],
+            "requested": [
+              ".rdata"
+            ],
+            "queued": [],
+            "jump_mode": 1,
+            "functions_visited": 2,
+            "typed_annotations": 6,
+            "recorded_accesses": 0,
+            "name_lookup": {
+              "found": 6
+            },
+            "resolved_sections": {
+              "<absolute>": 6
+            },
+            "sites": [
+              [
+                4096,
+                1,
+                2,
+                8200,
+                "ADD32rm",
+                ".data"
+              ],
+              [
+                4096,
+                3,
+                0,
+                12288,
+                "MOV32rm",
+                ".rdata"
+              ],
+              [
+                4096,
+                3,
+                1,
+                12292,
+                "ADD32rm",
+                ".rdata"
+              ],
+              [
+                4128,
+                1,
+                0,
+                12288,
+                "MOV32rm",
+                ".rdata"
+              ],
+              [
+                4128,
+                1,
+                1,
+                12292,
+                "ADD32rm",
+                ".rdata"
+              ],
+              [
+                4128,
+                2,
+                2,
+                8200,
+                "ADD32rm",
+                ".data"
+              ]
+            ]
+          },
+          "functions": [
+            4096,
+            4128
+          ],
+          "image_bytes": 144,
+          "linked_sha256": "496d9f2a15735404d0d7666c94be12be468bd17082c4d04e9703e04607955645",
+          "execution": {
+            "source_and_translated_pairs": 100
+          }
+        },
+        {
+          "skip_lea": false,
+          "pass_names": [
+            "RemoveNops",
+            "NormalizeCFG",
+            "IndirectCallPromotion",
+            "AngelFireInliner",
+            "IBTMispredictOpt",
+            "ReorderBasicBlocks",
+            "AngelFireFalseDepBreaker",
+            "SplitFunctions",
+            "ReorderFunctions",
+            "FixupBranches",
+            "NormalizeCFG",
+            "AngelFireMAPAdder",
+            "ReorderData",
+            "AngelFireTPause",
+            "AlignerPass"
+          ],
+          "data": {
+            "selected_pe_sections": [
+              [
+                ".text",
+                4096,
+                80,
+                1610612768
+              ]
+            ],
+            "registered": [
+              [
+                ".text",
+                4096,
+                80
+              ],
+              [
+                "<absolute>",
+                0,
+                0
+              ]
+            ],
+            "requested": [
+              ".rdata"
+            ],
+            "queued": [],
+            "jump_mode": 1,
+            "functions_visited": 2,
+            "typed_annotations": 8,
+            "recorded_accesses": 0,
+            "name_lookup": {
+              "found": 8
+            },
+            "resolved_sections": {
+              "<absolute>": 8
+            },
+            "sites": [
+              [
+                4096,
+                1,
+                0,
+                12296,
+                "LEA64r",
+                ".rdata"
+              ],
+              [
+                4096,
+                1,
+                2,
+                8200,
+                "ADD32rm",
+                ".data"
+              ],
+              [
+                4096,
+                3,
+                0,
+                12288,
+                "MOV32rm",
+                ".rdata"
+              ],
+              [
+                4096,
+                3,
+                1,
+                12292,
+                "ADD32rm",
+                ".rdata"
+              ],
+              [
+                4128,
+                1,
+                0,
+                12288,
+                "MOV32rm",
+                ".rdata"
+              ],
+              [
+                4128,
+                1,
+                1,
+                12292,
+                "ADD32rm",
+                ".rdata"
+              ],
+              [
+                4128,
+                2,
+                0,
+                12296,
+                "LEA64r",
+                ".rdata"
+              ],
+              [
+                4128,
+                2,
+                2,
+                8200,
+                "ADD32rm",
+                ".data"
+              ]
+            ]
+          },
+          "functions": [
+            4096,
+            4128
+          ],
+          "image_bytes": 144,
+          "linked_sha256": "496d9f2a15735404d0d7666c94be12be468bd17082c4d04e9703e04607955645",
+          "execution": {
+            "source_and_translated_pairs": 100
+          }
+        }
+      ]
+    }
+  ],
+  "zlib": {
+    "module": "zlib1.dll",
+    "module_sha256": "c17c73cb781ed3b14f7a9b5b28bf59a7ff45af2b8f3f869bd40ef219c2f57688",
+    "profile_sha256": "24e4a23d51f24362c9d1b5c77a5f8ce75e02d10d413f49a86b593df00ad381f2",
+    "file_sections": [
+      ".text",
+      ".data",
+      ".rdata",
+      ".pdata",
+      ".xdata",
+      ".bss",
+      ".edata",
+      ".idata",
+      ".CRT",
+      ".tls",
+      ".rsrc",
+      ".reloc"
+    ],
+    "load_addresses": [
+      5368709120,
+      139637976727552
+    ],
+    "settings": [
+      {
+        "skip_lea": true,
+        "pass_names": [
+          "RemoveNops",
+          "NormalizeCFG",
+          "IndirectCallPromotion",
+          "AngelFireInliner",
+          "IBTMispredictOpt",
+          "ReorderBasicBlocks",
+          "AngelFireFalseDepBreaker",
+          "SplitFunctions",
+          "ReorderFunctions",
+          "FixupBranches",
+          "NormalizeCFG",
+          "AngelFireMAPAdder",
+          "ReorderData",
+          "AngelFireTPause",
+          "AlignerPass"
+        ],
+        "data": {
+          "selected_pe_sections": [
+            [
+              ".text",
+              4096,
+              101016,
+              1610612832
+            ]
+          ],
+          "registered": [
+            [
+              ".text",
+              4096,
+              101016
+            ],
+            [
+              "<absolute>",
+              0,
+              0
+            ],
+            [
+              "HWPGO_JUMP_TABLE",
+              124344,
+              264
+            ]
+          ],
+          "requested": [
+            ".rdata"
+          ],
+          "queued": [],
+          "jump_mode": 2,
+          "functions_visited": 23,
+          "typed_annotations": 19,
+          "recorded_accesses": 0,
+          "name_lookup": {
+            "found": 19
+          },
+          "resolved_sections": {
+            "<absolute>": 19
+          },
+          "sites": [
+            [
+              11200,
+              0,
+              13,
+              120200,
+              "MOVQI2PQIrm",
+              ".rdata"
+            ],
+            [
+              14496,
+              2,
+              1,
+              131664,
+              "MOV64rm",
+              ".rdata"
+            ],
+            [
+              14496,
+              3,
+              9,
+              131680,
+              "MOV64rm",
+              ".rdata"
+            ],
+            [
+              14496,
+              4,
+              0,
+              131664,
+              "MOV64rm",
+              ".rdata"
+            ],
+            [
+              16000,
+              0,
+              10,
+              131680,
+              "MOV64rm",
+              ".rdata"
+            ],
+            [
+              16000,
+              0,
+              11,
+              131664,
+              "MOV64rm",
+              ".rdata"
+            ],
+            [
+              46848,
+              26,
+              7,
+              123776,
+              "MOVDQUrm",
+              ".rdata"
+            ],
+            [
+              46848,
+              26,
+              15,
+              123792,
+              "MOVDQUrm",
+              ".rdata"
+            ],
+            [
+              46848,
+              26,
+              17,
+              123760,
+              "PADDDrm",
+              ".rdata"
+            ],
+            [
+              46848,
+              29,
+              0,
+              123808,
+              "PADDDrm",
+              ".rdata"
+            ],
+            [
+              46848,
+              29,
+              3,
+              123824,
+              "MOVDQUrm",
+              ".rdata"
+            ],
+            [
+              46848,
+              29,
+              6,
+              123840,
+              "MOVDQUrm",
+              ".rdata"
+            ],
+            [
+              46848,
+              60,
+              3,
+              123776,
+              "MOVDQUrm",
+              ".rdata"
+            ],
+            [
+              46848,
+              60,
+              14,
+              123792,
+              "MOVDQUrm",
+              ".rdata"
+            ],
+            [
+              46848,
+              60,
+              16,
+              123760,
+              "PADDDrm",
+              ".rdata"
+            ],
+            [
+              46848,
+              147,
+              0,
+              123808,
+              "PADDDrm",
+              ".rdata"
+            ],
+            [
+              46848,
+              147,
+              3,
+              123824,
+              "MOVDQUrm",
+              ".rdata"
+            ],
+            [
+              53696,
+              235,
+              0,
+              126712,
+              "MOV64rm",
+              ".rdata"
+            ],
+            [
+              72288,
+              0,
+              16,
+              129816,
+              "MOV64rm",
+              ".rdata"
+            ]
+          ]
+        },
+        "functions": [
+          79232,
+          104808,
+          79216,
+          104832,
+          76048,
+          16000,
+          10640,
+          11200,
+          104848,
+          76528,
+          72288,
+          75360,
+          6592,
+          53696,
+          4992,
+          65552,
+          46848,
+          14496,
+          7296,
+          69088,
+          69472,
+          71040,
+          72032
+        ],
+        "image_bytes": 43788,
+        "linked_sha256": "8319c99d668282971f45f18dfcad2e757aa7e93847cba6895768c9cd6dcfb1c4",
+        "execution": {
+          "source_and_translated_pairs": 207,
+          "input_and_expected_results_sha256": "b8ba48dad03f65b85220e347fdbc391792008ff9954e23b09f16a654e46dd012",
+          "emulated_decompressions": 12
+        }
+      },
+      {
+        "skip_lea": false,
+        "pass_names": [
+          "RemoveNops",
+          "NormalizeCFG",
+          "IndirectCallPromotion",
+          "AngelFireInliner",
+          "IBTMispredictOpt",
+          "ReorderBasicBlocks",
+          "AngelFireFalseDepBreaker",
+          "SplitFunctions",
+          "ReorderFunctions",
+          "FixupBranches",
+          "NormalizeCFG",
+          "AngelFireMAPAdder",
+          "ReorderData",
+          "AngelFireTPause",
+          "AlignerPass"
+        ],
+        "data": {
+          "selected_pe_sections": [
+            [
+              ".text",
+              4096,
+              101016,
+              1610612832
+            ]
+          ],
+          "registered": [
+            [
+              ".text",
+              4096,
+              101016
+            ],
+            [
+              "<absolute>",
+              0,
+              0
+            ],
+            [
+              "HWPGO_JUMP_TABLE",
+              124344,
+              264
+            ]
+          ],
+          "requested": [
+            ".rdata"
+          ],
+          "queued": [],
+          "jump_mode": 2,
+          "functions_visited": 23,
+          "typed_annotations": 75,
+          "recorded_accesses": 0,
+          "name_lookup": {
+            "found": 75
+          },
+          "resolved_sections": {
+            "<absolute>": 74,
+            "HWPGO_JUMP_TABLE": 1
+          },
+          "sites": [
+            [
+              7296,
+              3,
+              1,
+              118944,
+              "LEA64r",
+              ".rdata"
+            ],
+            [
+              7296,
+              6,
+              4,
+              110752,
+              "LEA64r",
+              ".rdata"
+            ],
+            [
+              7296,
+              11,
+              2,
+              118944,
+              "LEA64r",
+              ".rdata"
+            ],
+            [
+              7296,
+              18,
+              0,
+              118944,
+              "LEA64r",
+              ".rdata"
+            ],
+            [
+              7296,
+              25,
+              2,
+              118944,
+              "LEA64r",
+              ".rdata"
+            ],
+            [
+              11200,
+              0,
+              13,
+              120200,
+              "MOVQI2PQIrm",
+              ".rdata"
+            ],
+            [
+              14496,
+              2,
+              1,
+              131664,
+              "MOV64rm",
+              ".rdata"
+            ],
+            [
+              14496,
+              3,
+              9,
+              131680,
+              "MOV64rm",
+              ".rdata"
+            ],
+            [
+              14496,
+              4,
+              0,
+              131664,
+              "MOV64rm",
+              ".rdata"
+            ],
+            [
+              16000,
+              0,
+              10,
+              131680,
+              "MOV64rm",
+              ".rdata"
+            ],
+            [
+              16000,
+              0,
+              11,
+              131664,
+              "MOV64rm",
+              ".rdata"
+            ],
+            [
+              46848,
+              26,
+              7,
+              123776,
+              "MOVDQUrm",
+              ".rdata"
+            ],
+            [
+              46848,
+              26,
+              15,
+              123792,
+              "MOVDQUrm",
+              ".rdata"
+            ],
+            [
+              46848,
+              26,
+              17,
+              123760,
+              "PADDDrm",
+              ".rdata"
+            ],
+            [
+              46848,
+              29,
+              0,
+              123808,
+              "PADDDrm",
+              ".rdata"
+            ],
+            [
+              46848,
+              29,
+              3,
+              123824,
+              "MOVDQUrm",
+              ".rdata"
+            ],
+            [
+              46848,
+              29,
+              6,
+              123840,
+              "MOVDQUrm",
+              ".rdata"
+            ],
+            [
+              46848,
+              46,
+              0,
+              123710,
+              "LEA64r",
+              ".rdata"
+            ],
+            [
+              46848,
+              48,
+              0,
+              123732,
+              "LEA64r",
+              ".rdata"
+            ],
+            [
+              46848,
+              60,
+              3,
+              123776,
+              "MOVDQUrm",
+              ".rdata"
+            ],
+            [
+              46848,
+              60,
+              14,
+              123792,
+              "MOVDQUrm",
+              ".rdata"
+            ],
+            [
+              46848,
+              60,
+              16,
+              123760,
+              "PADDDrm",
+              ".rdata"
+            ],
+            [
+              46848,
+              103,
+              0,
+              123680,
+              "LEA64r",
+              ".rdata"
+            ],
+            [
+              46848,
+              147,
+              0,
+              123808,
+              "PADDDrm",
+              ".rdata"
+            ],
+            [
+              46848,
+              147,
+              3,
+              123824,
+              "MOVDQUrm",
+              ".rdata"
+            ],
+            [
+              53696,
+              9,
+              1,
+              124480,
+              "LEA64r",
+              ".rdata"
+            ],
+            [
+              53696,
+              9,
+              4,
+              124608,
+              "LEA64r",
+              ".rdata"
+            ],
+            [
+              53696,
+              100,
+              0,
+              126656,
+              "LEA64r",
+              ".rdata"
+            ],
+            [
+              53696,
+              108,
+              2,
+              126656,
+              "LEA64r",
+              ".rdata"
+            ],
+            [
+              53696,
+              108,
+              6,
+              126658,
+              "LEA64r",
+              ".rdata"
+            ],
+            [
+              53696,
+              233,
+              0,
+              124271,
+              "LEA64r",
+              ".rdata"
+            ],
+            [
+              53696,
+              235,
+              0,
+              126712,
+              "MOV64rm",
+              ".rdata"
+            ],
+            [
+              53696,
+              240,
+              0,
+              124241,
+              "LEA64r",
+              ".rdata"
+            ],
+            [
+              53696,
+              244,
+              0,
+              124219,
+              "LEA64r",
+              ".rdata"
+            ],
+            [
+              53696,
+              277,
+              0,
+              124104,
+              "LEA64r",
+              ".rdata"
+            ],
+            [
+              53696,
+              291,
+              0,
+              124292,
+              "LEA64r",
+              ".rdata"
+            ],
+            [
+              53696,
+              351,
+              1,
+              123897,
+              "LEA64r",
+              ".rdata"
+            ],
+            [
+              53696,
+              353,
+              0,
+              124006,
+              "LEA64r",
+              ".rdata"
+            ],
+            [
+              53696,
+              354,
+              0,
+              124040,
+              "LEA64r",
+              ".rdata"
+            ],
+            [
+              53696,
+              371,
+              0,
+              123967,
+              "LEA64r",
+              ".rdata"
+            ],
+            [
+              53696,
+              429,
+              0,
+              123897,
+              "LEA64r",
+              ".rdata"
+            ],
+            [
+              53696,
+              444,
+              1,
+              123872,
+              "LEA64r",
+              ".rdata"
+            ],
+            [
+              53696,
+              451,
+              0,
+              123987,
+              "LEA64r",
+              ".rdata"
+            ],
+            [
+              53696,
+              452,
+              0,
+              124076,
+              "LEA64r",
+              ".rdata"
+            ],
+            [
+              53696,
+              455,
+              0,
+              124191,
+              "LEA64r",
+              ".rdata"
+            ],
+            [
+              53696,
+              457,
+              1,
+              123924,
+              "LEA64r",
+              ".rdata"
+            ],
+            [
+              53696,
+              494,
+              0,
+              123947,
+              "LEA64r",
+              ".rdata"
+            ],
+            [
+              53696,
+              495,
+              0,
+              124141,
+              "LEA64r",
+              ".rdata"
+            ],
+            [
+              53696,
+              498,
+              0,
+              124315,
+              "LEA64r",
+              ".rdata"
+            ],
+            [
+              53696,
+              500,
+              0,
+              124169,
+              "LEA64r",
+              ".rdata"
+            ],
+            [
+              65552,
+              60,
+              0,
+              126784,
+              "LEA64r",
+              ".rdata"
+            ],
+            [
+              65552,
+              60,
+              3,
+              126720,
+              "LEA64r",
+              ".rdata"
+            ],
+            [
+              65552,
+              62,
+              0,
+              126848,
+              "LEA64r",
+              ".rdata"
+            ],
+            [
+              65552,
+              62,
+              3,
+              126912,
+              "LEA64r",
+              ".rdata"
+            ],
+            [
+              71040,
+              1,
+              1,
+              127392,
+              "LEA64r",
+              ".rdata"
+            ],
+            [
+              71040,
+              5,
+              0,
+              129696,
+              "LEA64r",
+              ".rdata"
+            ],
+            [
+              71040,
+              6,
+              0,
+              127264,
+              "LEA64r",
+              ".rdata"
+            ],
+            [
+              71040,
+              9,
+              1,
+              127648,
+              "LEA64r",
+              ".rdata"
+            ],
+            [
+              71040,
+              12,
+              0,
+              129568,
+              "LEA64r",
+              ".rdata"
+            ],
+            [
+              71040,
+              13,
+              0,
+              127136,
+              "LEA64r",
+              ".rdata"
+            ],
+            [
+              71040,
+              23,
+              1,
+              127648,
+              "LEA64r",
+              ".rdata"
+            ],
+            [
+              72288,
+              0,
+              16,
+              129816,
+              "MOV64rm",
+              ".rdata"
+            ],
+            [
+              75360,
+              0,
+              0,
+              127104,
+              "LEA64r",
+              ".rdata"
+            ],
+            [
+              75360,
+              0,
+              1,
+              127072,
+              "LEA64r",
+              ".rdata"
+            ],
+            [
+              75360,
+              0,
+              3,
+              127040,
+              "LEA64r",
+              ".rdata"
+            ],
+            [
+              76528,
+              67,
+              0,
+              129440,
+              "LEA64r",
+              ".rdata"
+            ],
+            [
+              76528,
+              110,
+              1,
+              127392,
+              "LEA64r",
+              ".rdata"
+            ],
+            [
+              76528,
+              149,
+              0,
+              129696,
+              "LEA64r",
+              ".rdata"
+            ],
+            [
+              76528,
+              150,
+              0,
+              127264,
+              "LEA64r",
+              ".rdata"
+            ],
+            [
+              76528,
+              153,
+              1,
+              127648,
+              "LEA64r",
+              ".rdata"
+            ],
+            [
+              76528,
+              155,
+              0,
+              129568,
+              "LEA64r",
+              ".rdata"
+            ],
+            [
+              76528,
+              156,
+              0,
+              127136,
+              "LEA64r",
+              ".rdata"
+            ],
+            [
+              76528,
+              159,
+              1,
+              127648,
+              "LEA64r",
+              ".rdata"
+            ],
+            [
+              76528,
+              216,
+              1,
+              128160,
+              "LEA64r",
+              ".rdata"
+            ],
+            [
+              76528,
+              216,
+              2,
+              128288,
+              "LEA64r",
+              ".rdata"
+            ]
+          ]
+        },
+        "functions": [
+          79232,
+          104808,
+          79216,
+          104832,
+          76048,
+          16000,
+          10640,
+          11200,
+          104848,
+          76528,
+          72288,
+          75360,
+          6592,
+          53696,
+          4992,
+          65552,
+          46848,
+          14496,
+          7296,
+          69088,
+          69472,
+          71040,
+          72032
+        ],
+        "image_bytes": 43788,
+        "linked_sha256": "8319c99d668282971f45f18dfcad2e757aa7e93847cba6895768c9cd6dcfb1c4",
+        "execution": {
+          "source_and_translated_pairs": 207,
+          "input_and_expected_results_sha256": "b8ba48dad03f65b85220e347fdbc391792008ff9954e23b09f16a654e46dd012",
+          "emulated_decompressions": 12
+        }
+      }
+    ]
+  },
+  "scope": "The real PE compiler registers its code, absolute symbols and discovered jump-table sections. The empty data queue is checked before predicting equal writer output. Workload execution uses native CPU calls and emulated zlib decompression."
+}
