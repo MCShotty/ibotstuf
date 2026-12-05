@@ -6,7 +6,7 @@ and original fingerprints](../evidence/retained-checkpoints.json) identify
 which claims and inputs came from that work. This restart uses a separate
 series of local reconstruction milestones.
 
-[Latest checkpoint · 781 · Executing the data Intel actually moved](#reconstruction-781--executing-the-data-intel-actually-moved)
+[Latest checkpoint · 782 · Taking the address of a packed constant](#reconstruction-782--taking-the-address-of-a-packed-constant)
 
 The independent compiler reproduces all 13 default passes and the
 complete linked code on the shipped Mono profile (601 selected functions,
@@ -19032,6 +19032,41 @@ image.
 
 [Decoded counts and packing](../reference/decoded_data_layout.py) · [Symbolic image writer](../tools/mono_symbolic_image.py) · [Compiler comparison and hardware data views](../tools/audit_intel_pe_packed_data.py) · [Layouts, relocations and execution results](../evidence/intel-1.0.10072.1125/pe-packed-data.json)
 
+## Reconstruction 782 · Taking the address of a packed constant
+
+The Intel compiler's optional data pass can count a constant twice when
+one instruction takes its address and another reads it directly. On a
+controlled Windows PE, the final `LEA` continued to point at the source
+constant. The direct `ADD` read the packed copy. This held in the
+original function and in the copy the compiler had inlined.
+
+Two variants of the checkpoint 781 PE take the address of the value
+`81` on the odd branch. The second also reads that value directly. We
+profiled 12, 40, 84 and 96 odd inputs out of 96 calls, compiled at two
+load addresses, and compared both settings of Intel's `skip-lea` option.
+
+| Accesses to 81 | With the default `skip-lea` | With address sampling enabled |
+| --- | --- | --- |
+| Address taken, then read through a register | The address contributes no samples. | The object has positive weight and zero size. It ranks first, contributes zero bytes and leaves the linked image identical. |
+| Address taken and read through a register, plus one direct read | Each odd call counts once toward a four-byte object. | Each odd call counts twice. At 40 odd calls the weight rises from 40 to 80, ahead of the other two objects at 56. Packed order changes from `41, 7, 81` to `81, 41, 7`. |
+
+For the address-only variant with all 96 calls odd, Intel selected no
+objects under the default setting and one zero-size object with address
+sampling enabled. Both outputs contained just the eight-byte zero entry
+before page padding.
+
+On hardware, input `1` returned `145` in both versions of the mixed-access
+program. Changing the source constants, including `81` to `132`, made the
+source return `319` and the translation return `236`. Changing only the
+packed constants left the source at `145` and made the translation return `236`.
+The effective address decoded from each final RIP-relative instruction
+matched its native relocation. Across all 32 compilations the independent
+compiler matched Intel's pass outputs, placement and linked bytes.
+All 2,816 hardware comparisons matched the expected values in their
+respective data views. Intel's compiler ran with modeled Windows services.
+
+[Data layout reconstruction](../reference/decoded_data_layout.py) · [PE and hardware comparison](../tools/audit_intel_pe_data_addresses.py) · [Per-instruction targets, sample counts and hardware results](../evidence/intel-1.0.10072.1125/pe-data-addresses.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -19053,6 +19088,8 @@ image.
    records why the compiler's internal section lookup yields zero moves.
    Checkpoint 781 checks a positive PE path through data ranking, packing,
    the page-aligned code start, updated relocations and executed loads.
+   Checkpoint 782 follows address-taking through the same compiler and
+   verifies which accesses use the source and packed copies of one object.
    Checkpoint 706 reproduces all default block-alignment choices from the
    profile and independently measured instruction sizes. Checkpoint 707
    reconstructs the complete call graph and function order from the

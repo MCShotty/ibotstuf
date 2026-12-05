@@ -25,6 +25,9 @@ select_word:
 #if THROUGH_LEA
     leaq .Lthird(%rip),%r8
     movl (%r8),%eax
+#if DIRECT_SAME
+    addl .Lthird(%rip),%eax
+#endif
 #else
     movl .Lthird(%rip),%eax
 #endif

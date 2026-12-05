@@ -8,7 +8,9 @@ from pathlib import Path
 import struct
 from tempfile import TemporaryDirectory
 
+import capstone
 import pefile
+from capstone.x86_const import X86_OP_MEM, X86_REG_RIP
 from unicorn import UC_HOOK_CODE, x86_const as x
 
 from ibot.reference.compiler_sections import CompilerSection
@@ -30,10 +32,28 @@ INPUTS = (*range(16), 0x7ffffffe, 0x7fffffff, 0x80000000, 0x80000001, 0xfffffffe
 PAGE = 4096
 
 
-def fixture(folder, cc, section_name):
+def linked_data_references(p, linked, output_rva):
+    decoder = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
+    decoder.detail = True
+    references = []
+    for name, table in (('packed', 0xf0), ('source', 0xd8)):
+        rows, _ = data.WRITER.relocation_rows(p, p.output_metadata, table)
+        for kind, _, _, target, site, _, _ in rows:
+            if kind != 1:
+                continue
+            ins = next(decoder.disasm(linked[site:site + 15], output_rva + site, count=1))
+            mem, = (op.mem for op in ins.operands if op.type == X86_OP_MEM and op.mem.base == X86_REG_RIP)
+            address = ins.address + ins.size + mem.disp
+            assert address == target + (output_rva if name == 'packed' else 0)
+            references.append((site, ins.mnemonic, name, target))
+    return sorted(references)
+
+
+def fixture(folder, cc, section_name, *, through_lea=False, also_direct=False):
     # Change only names in our source PE. Code, section permissions, constants and exception records stay the same.
+    flags = ('-DMERGE_CONSTANTS=1', f'-DTHROUGH_LEA={int(through_lea)}', f'-DDIRECT_SAME={int(also_direct)}')
     module, raw, text, exports = f.compile_numerical_dll(folder, cc, data.MODULE, data.READS, '',
-                                                         flags=('-DMERGE_CONSTANTS=1',), preferred_base=f.BASES[0])
+                                                         flags=flags, preferred_base=f.BASES[0])
     image = bytearray(raw)
     for s in module.sections:
         old = s.Name.rstrip(b'\0')
@@ -83,7 +103,7 @@ class NativePlacement:
         p.watch((data.MAP_END, SECTION_QUEUE, PLACE, WRITE_SECTION, data.REORDER_END), observe)
 
 
-def check_views(folder, module, raw, section, exports, base, output, linked, ranges, packing):
+def check_views(folder, module, raw, section, exports, base, output, linked, ranges, packing, through_lea, also_direct):
     values = (41, 7, 81)
     words = struct.pack('<3I', *values)
     section_bytes = module.get_data(section.VirtualAddress, section.Misc_VirtualSize)
@@ -106,31 +126,39 @@ def check_views(folder, module, raw, section, exports, base, output, linked, ran
             struct.pack_into('<I', mapped, mutable, extra)
         for i, (address, value) in enumerate(zip(addresses, values, strict=True)):
             changed = value + 17 * (i + 1)
+            copied = address in packing.offsets and packing.sizes[address] > 0
             if mode == 'source_constants_changed':
                 struct.pack_into('<I', mapped, address, changed)
                 source_values[i] = changed
-                if address not in packing.offsets:
+                if not copied:
                     translated_values[i] = changed
-            if mode == 'packed_constants_changed' and address in packing.offsets:
+            if mode == 'packed_constants_changed' and copied:
                 struct.pack_into('<I', mapped, output + packing.offsets[address], changed)
                 translated_values[i] = changed
         outputs = []
         for entry, (first, second, third) in zip(entries, (source_values, translated_values), strict=True):
             results = trace_integer_calls(folder, mapped, [(entry, n) for n in INPUTS], fixture_base=base)
-            expected = [((((third + extra) ^ n) if n & 1 else first + second + n) ^ 53) & 0xffffffff for n in INPUTS]
+            odd_value = (source_values[2] if through_lea else third) + extra
+            if also_direct:
+                odd_value += third
+            expected = [(((odd_value ^ n) if n & 1 else first + second + n) ^ 53) & 0xffffffff for n in INPUTS]
             assert [value for value, _ in results] == expected
             outputs.append(expected)
         observed[mode] = dict(pairs=len(INPUTS), different_results=sum(a != b for a, b in zip(*outputs, strict=True)))
+        if through_lea:
+            observed[mode]['input_one'] = [out[INPUTS.index(1)] for out in outputs]
     return observed
 
 
-def compare(folder, vendor, module, raw, section, exports, decoded, wire, encoder, base):
+def compare(folder, vendor, module, raw, section, exports, decoded, wire, encoder, base, *,
+            through_lea=False, also_direct=False, skip_lea=True):
     source = f.build(module, section, decoded, wire, encoder, base)
     section_name = section.Name.rstrip(b'\0').decode('ascii')
     registered = [CompilerSection.code(section_name, section.VirtualAddress, section.Misc_VirtualSize)]
     plans = []
     def profile(graph):
-        plans.append(pack_scalar_reads(graph, source.targets, registered, WIDTHS, module.get_data))
+        widths = WIDTHS if skip_lea else WIDTHS | {'LEA64r': 0}
+        plans.append(pack_scalar_reads(graph, source.targets, registered, widths, module.get_data))
     predicted = f.predict(source, encoder, profile_data=profile)
     blocks, forms, order, _, _ = predicted
     packing, = plans
@@ -144,7 +172,7 @@ def compare(folder, vendor, module, raw, section, exports, decoded, wire, encode
     built, ranges = f.rebuild_with_ranges(module, source.discovery, blocks, order, forms, encoder, base, output,
                                           data_prefix=prefix, data_operands=operands)
     prior = f.compiler.replay(vendor, module, section, wire, decoded, base, filename=data.MODULE)
-    p = data.DataCompiler(vendor, module, raw, base, data.MODULE, True)
+    p = data.DataCompiler(vendor, module, raw, base, data.MODULE, skip_lea)
     data.WRITER.initialize_handler_cache(p, vendor)
     data.WRITER.replay_compiler(p, vendor, module, section, wire, decoded, prior, base)
     assert p.output == base + output and p.selected_sections[0][0] == section_name
@@ -154,7 +182,7 @@ def compare(folder, vendor, module, raw, section, exports, decoded, wire, encode
     settings = dict(DoReorderData=1)
     stages = run_passes(p, vendor, context, instruction_shape(p, binary_functions(p, context)), settings=settings)
     records, flags = actual.profiles[0]
-    expected = {key: [(rva, 4, rva, count)] if section == '.rdata' else []
+    expected = {key: [(rva, packing.sizes[rva], rva, count)] if section == '.rdata' else []
                 for key, (rva, section, count) in packing.sites.items()}
     assert records == expected and flags == sorted({key[0] for key, value in expected.items() if value})
     assert actual.queue == ([['.rdata']] if selected else [[]])
@@ -164,8 +192,12 @@ def compare(folder, vendor, module, raw, section, exports, decoded, wire, encode
     linked = verify_native_prediction(p, vendor, module, section, predicted, built, ranges, settings=settings,
                                       observed_passes=stages, code_start=len(prefix))
     assert bool(actual.system_queries) == selected
-    views = check_views(folder, module, raw, section, exports, base, output, built[-1], ranges, packing)
-    return dict(registered=data.registry(p, context), profiles=[[list(key), rows] for key, rows in sorted(records.items())],
+    views = check_views(folder, module, raw, section, exports, base, output, built[-1], ranges, packing, through_lea, also_direct)
+    details = {}
+    if through_lea:
+        details = dict(object_sizes=sorted(packing.sizes.items()), packed_offsets=sorted(packing.offsets.items()),
+                       linked_data_references=linked_data_references(p, built[-1], output))
+    return dict(**details, registered=data.registry(p, context), profiles=[[list(key), rows] for key, rows in sorted(records.items())],
                 counts=sorted(packing.counts.items()), moved_rvas=list(packing.offsets), section_bytes=hot.hex(),
                 code_start=len(prefix), address_forms=len(operands), system_page_queries=actual.system_queries,
                 writer=linked['writer'], linked_sha256=linked['linked_sha256'], hardware_views=views)

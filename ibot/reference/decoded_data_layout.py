@@ -1,4 +1,4 @@
-"""Count and pack independent fixed-width RIP-relative reads in Intel's split .rdata path."""
+"""Count RIP-relative uses and pack observed scalar widths in Intel's split .rdata path."""
 
 from collections import Counter
 from dataclasses import dataclass
@@ -14,12 +14,13 @@ from .x86_shortening import prime_operand_count
 class ScalarPacking:
     sites: dict[tuple[int, int, int], tuple[int, str, int]]
     counts: dict[int, int]
+    sizes: dict[int, int]
     offsets: dict[int, int]
     data: bytes
 
 
 def pack_scalar_reads(functions, targets, registered, widths, read):
-    """Use decoded block counts and object widths for direct reads with byte-aligned placement."""
+    """Accumulate samples per object. An address-only use has width zero until a sized read."""
     sites, sizes, counts = {}, {}, Counter()
     for owner, fn in functions.items():
         indices = {label: index for index, label in enumerate(fn.layout)}
@@ -40,13 +41,21 @@ def pack_scalar_reads(functions, targets, registered, widths, read):
                     name = section.name if section else '<absolute>'
                     sites[owner, indices[block.label], ordinal] = (rva, name, count)
                     if name == '.rdata':
-                        sizes.setdefault(rva, widths[row.opcode])
+                        if not sizes.get(rva):
+                            sizes[rva] = widths[row.opcode]
                         counts[rva] = (counts[rva] + count) & UNKNOWN_COUNT
     offsets, data = {}, bytearray()
-    for rva in sorted((r for r in counts if counts[r]), key=lambda r: (-counts[r] / sizes[r], sizes[r], r)):
+
+    def key(rva):
+        density = counts[rva] / sizes[rva] if sizes[rva] else float('inf')
+        return -density, sizes[rva], rva
+
+    for rva in sorted((r for r in counts if counts[r]), key=key):
         offsets[rva] = len(data)
+        if not sizes[rva]:
+            continue
         value = read(rva, sizes[rva])
         if len(value) != sizes[rva]:
             raise ValueError('Short read of a selected data object')
         data.extend(value)
-    return ScalarPacking(sites, dict(counts), offsets, bytes(data))
+    return ScalarPacking(sites, dict(counts), sizes, offsets, bytes(data))

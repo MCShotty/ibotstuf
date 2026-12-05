@@ -27,3 +27,22 @@ class ScalarDataLayoutTests(unittest.TestCase):
         self.assertEqual(result.offsets, {0x1010: 0, 0x1014: 4, 0x1020: 8})
         self.assertEqual(result.data, blob[16:24] + blob[32:40])
         self.assertEqual(result.sites[200, 2, 1], (0x3000, '<absolute>', 0))
+
+    def test_address_only_object_and_later_sized_read(self):
+        block = DecodedBlock(20, (load('LEA64r', 1), load('LEA64r', 2), load('MOV32rm', 2),
+                                  load('MOV32rm', 3), load('LEA64r', 3), load('MOV64rm', 3)), 7)
+        fn = DecodedFunction(20, (block,), (20,), 7)
+        targets = {index: ('source', 0x1000 + 4 * index) for index in (1, 2, 3)}
+        widths = {'LEA64r': 0, 'MOV32rm': 4, 'MOV64rm': 8}
+        reads = []
+
+        def read(rva, size):
+            reads.append((rva, size))
+            return bytes([rva & 0xff]) * size
+
+        packed = pack_scalar_reads({20: fn}, targets, [CompilerSection.code('.rdata', 0x1000, 64)], widths, read)
+        self.assertEqual(packed.counts, {0x1004: 7, 0x1008: 14, 0x100c: 21})
+        self.assertEqual(packed.sizes, {0x1004: 0, 0x1008: 4, 0x100c: 4})
+        self.assertEqual(list(packed.offsets.items()), [(0x1004, 0), (0x100c, 0), (0x1008, 4)])
+        self.assertEqual(reads, [(0x100c, 4), (0x1008, 4)])
+        self.assertEqual(packed.data, bytes([12]) * 4 + bytes([8]) * 4)
