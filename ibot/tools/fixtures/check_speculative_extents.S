@@ -7,9 +7,11 @@ run_fixture:
     addq %r10, %rax
     movl %esi, %ecx
     subq $40, %rsp
+#ifndef FIXTURE_VALUES_ONLY
     pushfq
     orq $0x100, (%rsp)
     popfq
+#endif
     call *%rax
 .globl fixture_return
 fixture_return:

@@ -73,18 +73,29 @@ def compile_fixture(directory, cc, filename):
     return module, raw, section, exports
 
 
-def trace_integer_calls(directory, image, cases, *, fixture_base=None, load_registers=False):
-    """Trace a fixture call, optionally recording R10 and RDX before each instruction."""
-    cases = tuple(cases)
+def _run_integer_fixture(directory, image, cases, fixture_base, flags):
     inputs = b''.join(struct.pack('<2I', entry, n & 0xffffffff) for entry, n in cases)
     with TemporaryDirectory(dir=directory, prefix='speculative-extents-') as temporary:
         scratch = Path(temporary)
         (scratch/'speculative-extents.bin').write_bytes(image)
         runner = scratch/'check-speculative-extents'
         placement = [] if fixture_base is None else ['-no-pie', f'-Wl,--section-start,.fixture_code={fixture_base:#x}']
-        flags = ['-DTRACE_LOAD_ADDRESSES'] if load_registers else []
         subprocess.run(['cc', '-O2', *flags, *placement, '-o', runner, RUNNER.with_suffix('.S'), RUNNER], cwd=scratch, check=True)
-        data = subprocess.run([runner], input=inputs, stdout=subprocess.PIPE, check=True).stdout
+        return subprocess.run([runner], input=inputs, stdout=subprocess.PIPE, check=True).stdout
+
+
+def integer_call_values(directory, image, cases, *, fixture_base=None):
+    """Run the fixed numerical fixture without collecting instruction paths."""
+    cases = tuple(cases)
+    data = _run_integer_fixture(directory, image, cases, fixture_base, ['-DFIXTURE_VALUES_ONLY'])
+    return struct.unpack(f'<{len(cases)}I', data)
+
+
+def trace_integer_calls(directory, image, cases, *, fixture_base=None, load_registers=False):
+    """Trace a fixture call, optionally recording R10 and RDX before each instruction."""
+    cases = tuple(cases)
+    flags = ['-DTRACE_LOAD_ADDRESSES'] if load_registers else []
+    data = _run_integer_fixture(directory, image, cases, fixture_base, flags)
     cursor = 0
     results = []
     for entry, _ in cases:

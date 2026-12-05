@@ -6,7 +6,7 @@ and original fingerprints](../evidence/retained-checkpoints.json) identify
 which claims and inputs came from that work. This restart uses a separate
 series of local reconstruction milestones.
 
-[Latest checkpoint · 792 · Preserving vector registers in an aligned stack frame](#reconstruction-792--preserving-vector-registers-in-an-aligned-stack-frame)
+[Latest checkpoint · 793 · Default optimization on upstream xxHash](#reconstruction-793--default-optimization-on-upstream-xxhash)
 
 The independent compiler reproduces all 13 default passes and the
 complete linked code on the shipped Mono profile (601 selected functions,
@@ -29,6 +29,9 @@ Checkpoint 791 connects fused multiply-add and coefficient broadcasts to
 the PE compiler and checks every executed result lane against binary32 arithmetic.
 Checkpoint 792 recovers how Intel orders mixed register saves and verifies
 the addresses of their stack slots on both the scalar and packed paths.
+Checkpoint 793 matches all 13 default passes on five workloads for a
+third codebase, upstream xxHash. It follows changes in function selection,
+inlining and block order through to the hashes returned on hardware.
 Remaining work includes indexed stores in the forward vectorizer, a production
 absolute switch-table handoff, and exception delivery on Windows.
 [Mono](../evidence/intel-1.0.10072.1125/package-mono-pe-dispatch.json) · [zlib](../evidence/intel-1.0.10072.1125/zlib-pe-dispatch-image.json) · [Remaining work and evidence](#rebuild-order)
@@ -19498,6 +19501,54 @@ stack pointer. The Intel compiler used modeled Windows services. The
 replay sets the alignment field in the initialized compiler.
 [Register-frame calculation](../reference/vector_read_loop.py) · [Compiler and CPU comparison](../tools/audit_intel_vector_mixed_frames.py) · [Save order, stack slots and linked hashes](../evidence/intel-1.0.10072.1125/vector-mixed-frames.json)
 
+## Reconstruction 793 · Default optimization on upstream xxHash
+
+The original Intel compiler and the reconstruction produced identical
+linked code for five workloads using upstream xxHash 0.8.3. MinGW
+compiled the unmodified one-shot `XXH32` and `XXH64` implementations
+into a Windows DLL. A driver in a separate compilation unit selected
+the routine, byte length, input address and seed. All five profiles
+used that same DLL. Each contained 192 measured hardware calls. The
+comparison supplied zero in the branch-miss field.
+
+| Training workload | Hash functions selected and inlined | Linked bytes |
+| --- | --- | ---: |
+| Both routines, inputs through 15 bytes | XXH32 and XXH64 | 2,292 |
+| Both routines, inputs of 63–255 bytes | XXH32 and XXH64 | 2,252 |
+| Both routines, mixed lengths | XXH32 and XXH64 | 2,252 |
+| XXH32 alone, mixed lengths | XXH32 | 880 |
+| XXH64 alone, mixed lengths | XXH64 | 1,520 |
+
+The short and mixed profiles produced the same instruction sequence
+through inlining. Their layouts first differed at `ReorderBasicBlocks`.
+The instruction counts first differed at `SplitFunctions`, which left
+557 instructions for the short profile and 554 for the mixed one.
+The writer lengthened nine branches in the short image and five in the
+mixed image. Long-only and mixed training produced identical linked bytes.
+
+With short-input training Intel split the inlined driver into a 637-byte
+hot fragment and a 506-byte cold fragment. Mixed training kept its
+1,118-byte driver together. The separately emitted hash routines occupied
+the same ranges in both images. Of the 40-byte total difference, 25 bytes
+fell in the driver's code and 15 followed the final code range. Among the
+traced input sizes, XXH32 first entered the cold fragment at 16 bytes
+and XXH64 at 32 bytes. Each took that fragment on every larger size traced.
+
+When training used one hash function, hardware traces showed the trained
+routine executing inside the translated driver. Calls requesting the
+other routine went through the driver's cold fragment to the original PE
+entry at every traced size. The comparison checked both
+routes at both image addresses. Each profile matched Intel's input graph,
+all 13 default passes, both relocation lists and the entire linked image.
+
+The verification covered every byte length from 0 through 255 at eight
+input offsets with four seeds. It checked the full XXH32 value and both
+halves of every XXH64 value against the native Linux xxHash 0.8.3 library.
+Across the source and translated images, all 294,912 returned words matched.
+Another 684 calls recorded instruction paths. The PE code ran on x86-64
+hardware, and the Intel compiler ran with modeled Windows services.
+[Upstream source](https://raw.githubusercontent.com/Cyan4973/xxHash/v0.8.3/xxhash.h) · [Compiler and execution comparison](../tools/audit_intel_xxhash_pe.py) · [Profile selection, pass comparisons, function ranges and returned hashes](../evidence/intel-1.0.10072.1125/xxhash-pe.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -19541,6 +19592,8 @@ replay sets the alignment field in the initialized compiler.
    and checks the addresses and accumulator values used by the CPU.
    Checkpoint 791 connects fused arithmetic to the full forward-vectorizer
    path, including the fixed-address and preloaded-register broadcasts.
+   Checkpoint 793 compares all 13 default passes on five independently
+   measured xxHash workloads and traces the trained and untrained hash calls.
    Checkpoint 706 reproduces all default block-alignment choices from the
    profile and independently measured instruction sizes. Checkpoint 707
    reconstructs the complete call graph and function order from the
