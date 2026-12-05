@@ -3,6 +3,7 @@
 from dataclasses import replace
 from functools import cache
 from itertools import chain
+import json
 
 from ibot.reference.decoded_block_layout import decoded_block_alignments, place_profiled_blocks
 from ibot.reference.decoded_cmpxchg import apply_direct_retry_loops
@@ -25,6 +26,7 @@ from ibot.reference.inline_module import InlineOptions, InlineResult, inline_dec
 from ibot.reference.inline_traversal import INDIRECT_BRANCH_OPCODES
 from ibot.reference.late_vector_opcodes import classify_opcodes
 from ibot.reference.late_vector_screen import DEVECTOR, REVECTOR, apply_late_pass
+from ibot.reference.late_vector_widening import WideningTarget
 from ibot.reference.mispredict import branch_is_eligible, region_fits
 from ibot.reference.pass_dispatch import DEFAULT_SETTINGS
 from ibot.reference.ntstore import NTSTORE_COUNT_THRESHOLD
@@ -33,7 +35,7 @@ from ibot.reference.promotion import block_admits_promotion
 from ibot.reference.vector_lift_operands import llvm_lift_tables
 from ibot.reference.wait_instructions import replace_first_tpause
 from .audit_intel_zlib_inlining import descriptors, prime
-from .audit_intel_zlib_symbolic_writer import COLD_WRITER, compare_native_writer
+from .audit_intel_zlib_symbolic_writer import COLD_WRITER, EVIDENCE, compare_native_writer
 from .audit_package_mono_compiler_intake import binary_functions
 from .audit_package_mono_optimization_passes import FRAME, run_passes
 from .audit_package_mono_symbolic_writer import input_digest
@@ -65,6 +67,15 @@ def branch_conversion_tables(tool):
     roots, desc = llvm_lift_tables(tool)
     widths, aliases = register_aliases(tool)
     return roots, widths, desc, aliases, register_subregisters(tool), instruction_flags(tool), memory_operand_indices(tool)
+
+
+def late_widening_target(tool, opcodes, flags, memory):
+    maps = json.loads((EVIDENCE / 'vector-widening.json').read_bytes())['opcode_maps']
+    split = json.loads((EVIDENCE / 'vector-recipes.json').read_bytes())['split_table']['pairs']
+    widths, aliases = register_aliases(tool)
+    return WideningTarget(opcodes, dict(maps['128_to_256'] + maps['256_to_512']),
+                          {wide: half for half, wide in split}, flags, llvm_lift_tables(tool)[1],
+                          memory, register_parents(tool)[0], widths, aliases, register_subregisters(tool))
 
 
 def convert_mispredictions(functions, tool, *, tail_sites=None, symbols=None, indirect_profiles=None):
@@ -396,11 +407,17 @@ def predict_decoded(functions, headers, opcodes, ranks, symbols, tags, profile_e
             return (classify_opcodes(opcodes, wide_register_opcodes(tool)), instruction_flags(tool),
                     memory_operand_indices(tool), register_aliases(tool)[1])
 
+        @cache
+        def widening_target():
+            _, flags, memory, _ = late_tables()
+            return late_widening_target(tool, opcodes, flags, memory)
+
         if set(late_vector_passes) - {DEVECTOR, REVECTOR}:
             raise ValueError('Unknown late vector pass')
         for name in (DEVECTOR, REVECTOR):
             if name in late_vector_passes:
-                functions, attempts, pairs = apply_late_pass(name, functions, dominator_cache, fragments, late_tables)
+                functions, attempts, pairs = apply_late_pass(name, functions, dominator_cache, fragments,
+                                                            late_tables, widening_target)
                 late_results[name] = [[*row, n] for row, n in sorted(attempts.items())]
                 if pairs:
                     late_pairs[name] = pairs

@@ -65,13 +65,13 @@ def result_bits(inner, unequal, packed, caller):
     return struct.unpack('<I', struct.pack('<f', value))[0] ^ (53 if caller else 0)
 
 
-def collect_profile(folder, raw, entry, total, vector_calls, inner, unequal):
+def collect_profile(folder, raw, entry, total, vector_calls, expected_result, *, module_name=MODULE):
     mapped = pefile.PE(data=raw).get_memory_mapped_image()
     inputs = [int(i < vector_calls) for i in range(total)]
     observations = trace_integer_calls(folder, mapped, [(entry, n) for n in inputs], fixture_base=BASES[0])
     paths = Counter()
     for n, (answer, path) in zip(inputs, observations, strict=True):
-        assert answer == result_bits(inner, unequal, n, True)
+        assert answer == expected_result(n)
         paths[path] += 1
     branches, intervals = Counter(), Counter()
     for path, occurrences in paths.items():
@@ -88,7 +88,7 @@ def collect_profile(folder, raw, entry, total, vector_calls, inner, unequal):
             branches[key] += count * occurrences
         for key, count in trace.intervals.items():
             intervals[key] += count * occurrences
-    wire = write_file_hash_profile(MODULE, sha512(raw).digest(),
+    wire = write_file_hash_profile(module_name, sha512(raw).digest(),
                                    [(a, b, n, 0) for (a, b), n in sorted(branches.items())],
                                    [(a, b, n) for (a, b), n in sorted(intervals.items())])
     return wire, dict(training_calls=total, scalar_calls=total-vector_calls, vector_calls=vector_calls,
@@ -201,7 +201,8 @@ def audit(dll, cc):
             _, raw, _, exports = bundle
             key = inner, unequal, total, vectors
             if key not in profiles:
-                profiles[key] = collect_profile(folder, raw, exports['driver'], total, vectors, inner, unequal)
+                profiles[key] = collect_profile(folder, raw, exports['driver'], total, vectors,
+                                                lambda n: result_bits(inner, unequal, n, True))
             wire, measured = profiles[key]
             records = [compare(folder, vendor, bundle, wire, tool, base, passes, inline,
                                expect_pair=pairs, expect_cut=cuts, inner=inner, unequal=unequal) for base in BASES]

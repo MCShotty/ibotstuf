@@ -8,6 +8,7 @@ from .decoded_region_rewrite import reachable_labels
 from .devectorization import deferred_zero_indices, dominator_cold_edge_index, one_sided_branch_index
 from .guarded_block_layout import JCC, JMP, fix_guarded_branches
 from .inline_traversal import PUSH_OPCODES
+from .late_vector_widening import widen_loop
 from .loop_analysis import analyze_natural_loops
 
 
@@ -150,7 +151,7 @@ def _prune(fn, dominators, fragments, flags, aliases):
     return fix_guarded_branches(fn, fragments=fragments), cuts, retired
 
 
-def apply_late_pass(name, functions, dominator_cache, fragments, opcode_tables):
+def apply_late_pass(name, functions, dominator_cache, fragments, opcode_tables, widening_target):
     result = dict(functions)
     attempts = Counter()
     decisions = []
@@ -167,17 +168,22 @@ def apply_late_pass(name, functions, dominator_cache, fragments, opcode_tables):
                 continue
             source, partner = pair
             common = _common_dominator(source.label, partner.label, parents)
-            accepted.add(loop.blocks[0])
             decisions.append(dict(owner=owner, header=loop.blocks[0], vector=source.label, sibling=partner.label,
                                   common_dominator=common, vector_samples=source.count, sibling_samples=partner.count))
             if common is None:
                 continue
             if name == DEVECTOR:
+                accepted.add(loop.blocks[0])
                 dominators.append(common)
             elif common not in (source.label, partner.label):
                 vector_ops = (i.opcode for i in source.code if classes[i.opcode].vector)
                 if any(op in PUSH_OPCODES or (op in memory_indices and flags[op] & (1 << 20)) for op in vector_ops):
-                    raise NotImplementedError('A selected re-vector loop requires store widening')
+                    fn, edits = widen_loop(fn, loop, source, common, parents, widening_target())
+                    decisions[-1]['widening'] = edits
+                    if edits['completed']:
+                        accepted.add(loop.blocks[0])
+                    result[owner] = fn
+                    blocks = {b.label: b for b in fn.blocks}
         if dominators:
             result[owner], cuts, retired = _prune(fn, dominators, fragments[owner], flags, aliases)
             if cuts:

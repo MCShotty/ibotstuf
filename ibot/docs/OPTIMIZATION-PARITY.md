@@ -6,7 +6,7 @@ and original fingerprints](../evidence/retained-checkpoints.json) identify
 which claims and inputs came from that work. This restart uses a separate
 series of local reconstruction milestones.
 
-[Latest checkpoint · 784 · Removing a cold vector loop in a linked Windows PE](#reconstruction-784--removing-a-cold-vector-loop-in-a-linked-windows-pe)
+[Latest checkpoint · 785 · Widening packed stores in a linked Windows PE](#reconstruction-785--widening-packed-stores-in-a-linked-windows-pe)
 
 The independent compiler reproduces all 13 default passes and the
 complete linked code on the shipped Mono profile (601 selected functions,
@@ -16,8 +16,10 @@ complete linked code on the shipped Mono profile (601 selected functions,
 optimization together on that zlib workload. Checkpoint 784 matches a
 positive late de-vectorization rewrite through linked code and hardware
 execution. It also identifies an input on which the original rewrite changes
-the returned value. Remaining work includes linked vector widening, a
-production absolute switch-table handoff, and exception delivery on Windows.
+the returned value. Checkpoint 785 follows the complementary widening pass through linked
+output and reads back the memory it changed. Remaining work includes
+late-pass cleanup on larger programs, a production absolute switch-table
+handoff, and exception delivery on Windows.
 [Mono](../evidence/intel-1.0.10072.1125/package-mono-pe-dispatch.json) · [zlib](../evidence/intel-1.0.10072.1125/zlib-pe-dispatch-image.json) · [Remaining work and evidence](#rebuild-order)
 
 ## Reconstruction 1 · Control flow
@@ -19168,9 +19170,55 @@ The classifier comparison covered every one of the 19,817 LLVM opcode
 names in the pinned Intel build. Upstream LLVM supplied the register
 classes. The recovered exclusions, scalar mnemonic rule and arithmetic
 family tables reproduced all four Intel answers for every opcode. This
-PE exercises pruning without zero-definition motion. Positive widening,
-zero motion and spill cleanup on linked PE workloads remain open.
+PE exercises pruning without zero-definition motion. Checkpoint 785
+follows positive widening. Zero motion and spill cleanup on linked PE
+workloads remain open.
 [Loop selection and pruning](../reference/late_vector_screen.py) · [Opcode classifications](../reference/late_vector_opcodes.py) · [Windows PE and CPU comparison](../tools/audit_intel_late_vector_siblings.py) · [Profiles, decisions, returns and linked hashes](../evidence/intel-1.0.10072.1125/late-vector-siblings.json)
+
+## Reconstruction 785 · Widening packed stores in a linked Windows PE
+
+Intel's optional re-vectorizer widened an arithmetic loop that wrote to
+a local array. The reconstruction matched the original compiler's pass
+outputs, symbolic instructions, relocations, and complete linked section
+for eight code and profile combinations at two load addresses. For every
+combination we executed the source and linked caller on x86-64 hardware.
+Across 64 inputs per image, the caller returned every one of the array's
+32 words after taking each branch.
+
+| Source loop | Linked packed add | Linked indexed store | Address increment | Array words written |
+| --- | ---: | ---: | ---: | ---: |
+| 128-bit arithmetic and store | 256 bits | 256 bits | 16 to 32 bytes | 12 to 24 |
+| 256-bit arithmetic and store | 512 bits | 512 bits | 16 to 32 bytes | 16 to 32 |
+| 256-bit loop with the same increment expressed by `LEA` | 512 bits | 256 bits | 16 bytes | 16 |
+
+Both successful rewrites doubled the loop bound from 48 to 96 and ran
+the packed add and store twelve times. The compiler placed two
+`VINSERTI32X8` instructions before the loop, including on the 128-bit
+input. These instructions use ZMM registers. The source and linked
+scalar branches returned zero for every word. In the 256-bit packed
+case, 28 of the 32 returned words changed. The original instructions
+left the upper 16 words zero. After widening, all 16 contained 12.
+The 128-bit case changed 20 words. Both complete linked sections were
+216 bytes and each matched its corresponding Intel output.
+
+Intel admitted a pair with exactly 30,000 vector and 30,000 scalar
+iterations. Giving the scalar side 12 additional iterations kept both
+original widths. Giving the scalar side just one of 3,000 training calls
+still allowed widening. On the `LEA` control Intel widened the add,
+failed to recognize the store stride, requested a diagnostic dump and
+kept the edit it had already made. The reconstruction reproduced the
+200-byte partial result. Its stored values matched the source.
+
+The decoded memory recipes also matched Intel on 576 combinations of
+opcode, addressing scale, displacement and stride. These included 138
+empty replacements, 258 single instructions and 180 three-instruction
+split loads. The compiler runs used modeled Windows services, and the
+diagnostic check recorded the block identity at the dump call. The CPU
+checks used an AVX-512-capable host. The tested compiler's startup
+settings disable both late passes. The previous run across 57 archived
+application names recorded zero writes to compiler pass gates. This
+checkpoint explicitly enabled widening to recover its behavior.
+[Decoded widening](../reference/late_vector_widening.py) · [PE, compiler and CPU comparison](../tools/audit_intel_late_vector_stores.py) · [Linked hashes, instruction widths and all 32 returned words](../evidence/intel-1.0.10072.1125/late-vector-stores.json) · [Original preset and startup gates](../evidence/intel-1.0.10072.1125/compiler-application-presets.json)
 
 ## Rebuild order
 
@@ -19201,6 +19249,8 @@ zero motion and spill cleanup on linked PE workloads remain open.
    Checkpoint 784 carries an admitted late de-vectorization candidate through
    edge removal, linked output and execution, and verifies how an unseen
    packed input can change its result.
+   Checkpoint 785 follows successful and partially applied re-vectorization
+   through linked code, instruction widths and the values stored in memory.
    Checkpoint 706 reproduces all default block-alignment choices from the
    profile and independently measured instruction sizes. Checkpoint 707
    reconstructs the complete call graph and function order from the
