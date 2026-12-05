@@ -6,7 +6,7 @@ and original fingerprints](../evidence/retained-checkpoints.json) identify
 which claims and inputs came from that work. This restart uses a separate
 series of local reconstruction milestones.
 
-[Latest checkpoint · 798 · How many indirect targets earn a direct path](#reconstruction-798--how-many-indirect-targets-earn-a-direct-path)
+[Latest checkpoint · 799 · How branch misses change switch promotion](#reconstruction-799--how-branch-misses-change-switch-promotion)
 
 The independent compiler reproduces all 13 default passes and the
 complete linked code on the shipped Mono profile (601 selected functions,
@@ -45,6 +45,8 @@ pointer. Wine verified the resulting function table at every byte of the
 translated section in 18 DLLs saved by Intel's static writer.
 Checkpoint 798 connects nine frequency controls to the PE compiler and
 verifies which callback and switch targets take a direct path on the CPU.
+Checkpoint 799 follows the two branch-miss controls through selection,
+shared switch cases and the table loads that execute on each path.
 Remaining work includes the final linked behavior of admitted indexed stores,
 a production absolute switch-table handoff, and exception delivery on Microsoft Windows.
 [Mono](../evidence/intel-1.0.10072.1125/package-mono-pe-dispatch.json) · [zlib](../evidence/intel-1.0.10072.1125/zlib-pe-dispatch-image.json) · [Remaining work and evidence](#rebuild-order)
@@ -19760,6 +19762,53 @@ and 560 hardware calls per image returned the expected values, for
 measured zlib comparisons also reproduced their archived results.
 [Frequency selection](../reference/callsite_selection.py) · [PE compiler comparison](../tools/audit_intel_promotion_options_pe.py) · [Option values and executed paths](../evidence/intel-1.0.10072.1125/promotion-options-pe.json)
 
+## Reconstruction 799 · How branch misses change switch promotion
+
+Intel uses the miss threshold in two ways. In frequency mode it first
+chooses the hottest targets and then checks what share of all site
+executions their combined misses represent. In miss-selection mode it
+visits targets in the same frequency order and stops when their misses
+reach the threshold. This second mode needs a positive miss rate.
+Setting its threshold to zero produced no guards.
+
+On a switch with 100 visits, the three most frequent destinations had
+1, 5 and 12 misses. In frequency mode their combined 18 misses qualified
+at 18% and failed at 19%. In miss-selection mode, thresholds of 1%, 6%
+and 7% selected one, two and three destinations respectively. Expanding
+the trial limit from three to four admitted the fourth destination at
+19%. The original selector then reported 22%.
+
+| Switch setting | Indices with a direct path | Indices that read the table |
+| --- | --- | --- |
+| Frequency selection, 18% miss threshold | 0, 1, 2 | 3 through 7 |
+| Miss selection, 18% threshold | 0, 1, 2 | All eight |
+| Miss selection, 1% threshold, indices 0 and 7 share the hottest destination | 0, 7 | All eight |
+| Miss selection, 6% threshold, indices 1 and 7 share the second destination | 0, 1, 7 | All eight |
+
+The frequency path moved the table lookup into the indirect fallback.
+The miss-selected path calculated the table target before the first
+comparison, including when the comparison succeeded. For shared
+destinations, Intel checks the number of comparisons before starting a
+group of indices and finishes the whole group. One selected destination
+could therefore emit two comparisons. The reconstruction now reproduces
+both the case comparisons and the position of the table load.
+
+The experiment measured branch counts and ranges on x86-64 and assigned
+the miss fields in the BTF0 inputs. Intel kept the assigned misses on
+switch edges. It attached zero misses to all five callback targets,
+including a target with 30 misses in the input. A separate comparison
+supplied nonzero misses directly to decoded ordinary calls and verified
+four complete pass outputs, including rewritten calls and annotations.
+
+Across 25 workload and policy combinations at two load addresses, the
+original and independent compilers agreed at all 13 pass boundaries
+and on every linked byte. Hardware traces identified the table read
+and indirect transfer for each case. All 28,000 numerical calls to the
+translated images returned the expected values. The Mono and zlib
+default comparisons and checkpoint 798's frequency comparisons also
+reproduced their recorded results.
+[Target selection and index guards](../reference/decoded_jump_promotion.py) · [Compiler and CPU comparison](../tools/audit_intel_promotion_misses_pe.py) · [Selector returns, table reads and linked hashes](../evidence/intel-1.0.10072.1125/promotion-misses-pe.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -19775,6 +19824,8 @@ measured zlib comparisons also reproduced their archived results.
    through to the source, separately translated or inlined code on hardware.
    Checkpoint 798 verifies the joint site budget, individual block minimum,
    per-transfer limits and frequency thresholds through linked execution.
+   Checkpoint 799 verifies how a positive miss threshold changes those
+   choices, the number of comparisons and the location of the switch load.
    Checkpoint 777 integrates the optional static fence pass through inlining,
    final layout, static exception-word relocation and hardware execution.
    Checkpoint 778 follows the optional direct compare-exchange retry rewrite

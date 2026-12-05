@@ -10,6 +10,7 @@ from .x86_shortening import shorten_opcode
 
 @dataclass(frozen=True, slots=True)
 class PromotionOptions:
+    """Initialized target-selection options for ordinary calls and indexed switch guards."""
     site_percentage: int = 99
     minimum_block_count: int = 100
     general_limit: int = 3
@@ -19,6 +20,8 @@ class PromotionOptions:
     call_remaining_percent: int = 50
     jump_table_total_percent: int = 5
     jump_table_remaining_percent: int = 30
+    minimum_miss_percent: int = 0
+    use_mispredicts: bool = False
 
 
 @dataclass(frozen=True, slots=True)
@@ -51,6 +54,9 @@ def hardware_call_profile(
 class TargetPrefix:
     length: int
     misses: int
+
+    def passes_miss_threshold(self, site_count: int, percentage: int) -> bool:
+        return not percentage or bool(site_count and 100.0 * self.misses / site_count >= percentage)
 
 
 @dataclass(frozen=True, slots=True)

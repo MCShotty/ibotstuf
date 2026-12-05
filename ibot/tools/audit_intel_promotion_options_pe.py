@@ -54,21 +54,22 @@ def expected(n):
     return callback(min(n & 7, 5)) & 0xffffffff
 
 
-def configure(machine, changed):
-    """Submit each supplied number to the original registered LLVM option's occurrence method."""
+def configure(machine, changed, *, registered=OPTIONS):
+    """Submit each supplied value to the original registered LLVM option's occurrence method."""
     defaults = asdict(PromotionOptions())
-    assert OPTIONS.keys() == defaults.keys() and changed.keys() <= defaults.keys()
+    assert changed.keys() <= registered.keys() <= defaults.keys()
     settings = {}
-    for field, (spelling, rva, default) in OPTIONS.items():
+    for field, (spelling, rva, default) in registered.items():
+        fmt = 'B' if isinstance(default, bool) else 'I'
         obj = machine.base + rva - 0x80
         table, = machine.get(obj, 'Q')
         name, length = machine.get(obj + 0x10, '2Q')
         assert bytes(machine.vm.mem_read(name, length)) == spelling.encode('ascii')
-        assert machine.get(obj + 8, 'H') == (0,) and machine.get(obj + 0x80, 'I') == (default,)
+        assert machine.get(obj + 8, 'H') == (0,) and machine.get(obj + 0x80, fmt) == (default,)
         assert default == defaults[field]
         occurrence, = machine.get(table + 9 * 8, 'Q')
         if field in changed:
-            raw = str(changed[field]).encode('ascii')
+            raw = str(changed[field]).lower().encode('ascii')
             argument, view = machine.reserve(len(raw) + 1), machine.reserve(16)
             machine.vm.mem_write(argument, raw + b'\0')
             machine.put(view, '2Q', argument, len(raw))
@@ -80,14 +81,16 @@ def configure(machine, changed):
             finally:
                 machine.vm.context_restore(saved)
         count, = machine.get(obj + 8, 'H')
-        value, = machine.get(obj + 0x80, 'I')
+        value, = machine.get(obj + 0x80, fmt)
         assert count == int(field in changed) and value == changed.get(field, default)
         settings[field] = dict(name=spelling, variable_rva=rva, parser_rva=occurrence-machine.base, default=default)
     return settings
 
 
-def executed_guards(directory, image, entry, loaded, unseen_callback):
-    trace, _ = hardware_paths(directory, image, entry, TRACE_INPUTS, expected, fixture_base=loaded)
+def executed_guards(directory, image, entry, loaded, unseen_callback, expected_result=expected, *, observe_paths=None):
+    trace, _ = hardware_paths(directory, image, entry, TRACE_INPUTS, expected_result, fixture_base=loaded)
+    if observe_paths is not None:
+        observe_paths(trace, image)
     indirect = {}
     for pc in trace.instructions:
         insn, = trace.decode.disasm(image[pc:pc+15], pc, count=1)
@@ -110,16 +113,16 @@ def executed_guards(directory, image, entry, loaded, unseen_callback):
     return calls, switches, trace.digest()
 
 
-def check_values(directory, image, entry, loaded):
+def check_values(directory, image, entry, loaded, expected_result=expected):
     values = integer_call_values(directory, image, ((entry, n) for n in CHECK_INPUTS), fixture_base=loaded)
-    assert values == tuple(map(expected, CHECK_INPUTS))
+    assert values == tuple(map(expected_result, CHECK_INPUTS))
     return compiler.sha(struct.pack(f'<{len(values)}I', *values))
 
 
 # Each expected prefix is counted from the actual indirect transfers the CPU executes.
 CASES = (
     ('stock', {}, 2, 3),
-    ('explicit_defaults', asdict(PromotionOptions()), 2, 3),
+    ('explicit_defaults', {k: getattr(PromotionOptions(), k) for k in OPTIONS}, 2, 3),
     ('budget_80', dict(site_percentage=80), 2, 0),
     ('budget_81', dict(site_percentage=81), 2, 3),
     ('budget_disabled', dict(site_percentage=0), 2, 3),
@@ -149,11 +152,12 @@ SHORT_CASES = (
 )
 
 
-def compare(directory, vendor, module, raw, text, exports, wire, decoded, tool, loaded, source, changed, report_cold):
+def compare(directory, vendor, module, raw, text, exports, wire, decoded, tool, loaded, source, changed, report_cold,
+            *, configure_compiler=configure, expected_result=expected, observe_paths=None):
     machine, native, _ = compiler.initialize_compiler(vendor, module, raw, text, wire, decoded, loaded, filename=MODULE)
     compare_entry(source, InlineGraph(machine, vendor), module, loaded)
     assert source.evidence['selected'] == native['filters']['frequency_retained']
-    options = configure(machine, changed)
+    options = configure_compiler(machine, changed)
     predicted = predict(source, tool, promotion_options=replace(PromotionOptions(), **changed), report_cold_sites=report_cold)
     blocks, forms, order, stages, decisions = predicted
     output = machine.output - loaded
@@ -163,11 +167,12 @@ def compare(directory, vendor, module, raw, text, exports, wire, decoded, tool, 
     entry = output + ranges[exports['driver']][0][0]
     linked = built[-1]
     mapped = pefile.PE(data=raw).get_memory_mapped_image(ImageBase=loaded).ljust(output, b'\0') + linked
-    calls, switches, paths = executed_guards(directory, mapped, entry, loaded, exports['f5'])
+    calls, switches, paths = executed_guards(directory, mapped, entry, loaded, exports['f5'], expected_result,
+                                            observe_paths=observe_paths)
     return options, dict(load_address=loaded, pass_count=len(stages)-1, promotion=decisions['indirect_transfers'],
                          inlined_calls=decisions['inlined_sites'], guarded_callbacks=calls, guarded_switch_indices=switches,
                          linked_bytes=len(linked), linked_sha256=original['linked_sha256'], paths_sha256=paths,
-                         returns_sha256=check_values(directory, mapped, entry, loaded))
+                         returns_sha256=check_values(directory, mapped, entry, loaded, expected_result))
 
 
 def check_profile(source, exports, trace, call_counts, switch_counts):

@@ -8,7 +8,7 @@ from typing import NamedTuple
 from .callsite_selection import CallSite, CallSiteProfile, HotCallSites, plan_profiled_calls
 from .control_flow import UNKNOWN_COUNT
 from .decoded_call_promotion import annotation_value, call_scratch_register, rewrite_profiled_call, set_annotation
-from .decoded_jump_promotion import pic_frequency_prefixes, rank_jump_table_targets, rewrite_jump_table_indices
+from .decoded_jump_promotion import rank_jump_table_targets, rewrite_jump_table_indices, selected_index_guards
 from .decoded_block_layout import place_profiled_blocks
 from .decoded_function_order import DecodedOrder, order_decoded_functions
 from .decoded_module import DecodedFunction
@@ -54,7 +54,7 @@ def promote_module_calls(
     options: PromotionOptions = PromotionOptions(),
     index_jumps: Mapping[tuple[int, int], BoundIndexJump] | None = None,
 ) -> ModuleCallPromotion:
-    """Rank profiled calls and bound PIC dispatches together, then apply their respective frequency rules.
+    """Rank profiled calls and bound PIC dispatches together, then apply their respective target selectors.
 
     Source coordinates refer to owned blocks and instruction indices at entry.
     Generated labels are fresh across the module. Equal-weight sites share
@@ -118,7 +118,8 @@ def promote_module_calls(
         ranked = call_promotion_candidates(candidates[site].entries, original_calls=original_calls)
         total = sum(target.count for target in ranked) & UNKNOWN_COUNT
         if total and selection.admits(site) and block_admits_promotion(block.count, options.minimum_block_count):
-            row = set_annotation(row, tags.by_target_or_index, 0)
+            if not options.use_mispredicts:
+                row = set_annotation(row, tags.by_target_or_index, 0)
             if plans[site]:
                 row = set_annotation(row, tags.jt_index_by_target, 0)
         if row != original:
@@ -143,14 +144,12 @@ def promote_module_calls(
             block = replace(block, code=(*block.code[:-1], jump))
             function = replace(function, blocks=(*function.blocks[:position], block, *function.blocks[position + 1:]))
         if selection.admits(site) and block_admits_promotion(block.count, options.minimum_block_count):
-            attempts = pic_frequency_prefixes(
-                ranked, jump_weights[site], general_limit=options.general_limit, override=options.jump_table_limit,
-                total_percent=options.jump_table_total_percent, remaining_percent=options.jump_table_remaining_percent)
-            # Both by-target options are off in the initialized compiler.
-            if len(attempts) == 1 and attempts[0].length and bound.index_register:
-                new = tuple(next(labels) for _ in range(attempts[0].length))
-                fetch = tuple(i for i, row in enumerate(block.code[:-1]) if row.location in bound.fetch_locations)
-                function = rewrite_jump_table_indices(function, label, ranked, len(new), new,
+            groups, guards = selected_index_guards(ranked, jump_weights[site], options)
+            if guards and bound.index_register:
+                new = tuple(next(labels) for _ in range(guards))
+                fetch = () if options.use_mispredicts else tuple(
+                    i for i, row in enumerate(block.code[:-1]) if row.location in bound.fetch_locations)
+                function = rewrite_jump_table_indices(function, label, ranked, groups, new,
                                                       index_register=bound.index_register, fetch_rows=fetch)
                 generated[location] = new
         current[address] = function

@@ -4,7 +4,7 @@ from ibot.reference.control_flow import Edge, EdgeKind
 from ibot.reference.decoded_call_promotion import OFFSET_TAG, annotation_value, set_annotation
 from ibot.reference.decoded_jump_promotion import (
     JumpTableTarget, pic_frequency_prefixes, rank_jump_table_targets,
-    rewrite_jump_table_indices, rewrite_jump_table_target_slots,
+    rewrite_jump_table_indices, rewrite_jump_table_target_slots, selected_index_guards,
 )
 from ibot.reference.decoded_module import DecodedBlock, DecodedFunction
 from ibot.reference.indirect_call_module import BoundIndexJump, PromotionTags, SourceCall, promote_module_calls
@@ -16,6 +16,17 @@ class MixedModulePromotionTests(unittest.TestCase):
     tags = PromotionTags(0x70, 0x71, 0x72, 0x73, 0x74)
     jump = Instruction("JMP64r", 0, 32, ((1, 51),))
     call = set_annotation(Instruction("CALL64r", 0, 16, ((1, 119),)), tags.call_profile, 5)
+
+    def test_miss_selection_can_reach_a_target_after_the_frequency_cutoff(self):
+        source = DecodedFunction(10, (DecodedBlock(10, (self.call,), 100),), (10,), 100)
+        entries = (CallProfileEntry(500, 0, 70, 0), CallProfileEntry(501, 0, 20, 8), CallProfileEntry(502, 0, 10, 9))
+        for use_misses, length in ((False, 0), (True, 2)):
+            with self.subTest(use_mispredicts=use_misses):
+                options = PromotionOptions(use_mispredicts=use_misses, minimum_miss_percent=8)
+                result = promote_module_calls({1: source}, {5: entries}, self.tags, options=options)
+                self.assertEqual(result.targets[SourceCall(1, 10, 0)], entries[:length])
+                row, = (r for block in result.functions[1].blocks for r in block.code if r.opcode == 'CALL64r')
+                self.assertEqual(annotation_value(row, self.tags.by_target_or_index), None if use_misses else 0)
 
     def test_frequency_options_apply_to_calls_and_tables_at_their_respective_cutoffs(self):
         edges = (Edge(20, EdgeKind.INDIRECT, 7, 0), Edge(30, EdgeKind.INDIRECT, 3, 0))
@@ -66,6 +77,14 @@ class MixedModulePromotionTests(unittest.TestCase):
 
 
 class JumpIndexRewriteTests(unittest.TestCase):
+    def test_miss_selection_finishes_the_shared_index_group_that_reaches_the_requested_count(self):
+        ranked = (JumpTableTarget(10, (0, 7), 51, 1), JumpTableTarget(20, (1,), 25, 5),
+                  JumpTableTarget(30, (2,), 12, 12))
+        for threshold, expected in ((0, (0, 0)), (1, (1, 2)), (6, (1, 2)), (7, (2, 3)), (19, (0, 0))):
+            with self.subTest(threshold=threshold):
+                options = PromotionOptions(use_mispredicts=True, minimum_miss_percent=threshold)
+                self.assertEqual(selected_index_guards(ranked, 100, options), expected)
+
     def setUp(self):
         jump = set_annotation(Instruction("JMP64r", 3, 19, ((1, 51),)), OFFSET_TAG, 27)
         rows = (set_annotation(Instruction("LEA64r", 0, 10, ()), OFFSET_TAG, 3), Instruction("MOV32rr", 0, 12, ()),

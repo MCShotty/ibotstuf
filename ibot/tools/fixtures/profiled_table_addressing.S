@@ -64,6 +64,12 @@ choose:
 .irp n,0,1,2,3,4,5,6,7
 #if ADDRESSING
     .quad .Lc\n
+#elif defined(SHARED_LAST_CASE)
+    .if \n == 7
+    .long SHARED_LAST_CASE - .Ltable
+    .else
+    .long .Lc\n - .Ltable
+    .endif
 #else
     .long .Lc\n - .Ltable
 #endif

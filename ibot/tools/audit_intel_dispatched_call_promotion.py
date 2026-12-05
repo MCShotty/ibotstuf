@@ -194,9 +194,10 @@ class NativePromotedInlining(NativePromotionModule):
         self.put(head, "2Q", head, head)
         self.put(buckets, "16Q", *([head] * 16))
 
-    def promote(self, pct, original, relative):
-        for _, _, _, rva, value, width in OPTIONS:
-            self.put(self.base + rva, "B" if width == 1 else "I", value)
+    def promote(self, pct, original, relative, *, option_values=None):
+        overrides = {} if option_values is None else option_values
+        for name, _, _, rva, value, width in OPTIONS:
+            self.put(self.base + rva, "B" if width == 1 else "I", overrides.get(name, value))
         for rva, fmt, value in ((MODE, "B", 3), (PERCENTAGE, "I", pct), (RELATIVIZER, "B", relative),
                                 (OLD_SEQUENCE, "B", 1), (ORIGINAL_CALLS, "B", original)):
             self.put(self.base + rva, fmt, value)

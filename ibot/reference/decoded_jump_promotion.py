@@ -10,8 +10,8 @@ from .decoded_call_promotion import OFFSET_TAG, REGISTER, RIP, SYMBOL, annotatio
 from .decoded_module import DecodedBlock, DecodedFunction
 from .msvc_sort import msvc_sort
 from .promotion import (
-    ProfiledEdge, TargetPrefix, TargetProfile, fix_jump_table_promotion_layout, frequency_prefix,
-    plan_index_promotion, trial_target_count,
+    ProfiledEdge, PromotionOptions, TargetPrefix, TargetProfile, fix_jump_table_promotion_layout, frequency_prefix,
+    mispredict_prefix, plan_index_promotion, trial_target_count,
 )
 from .x86_shortening import IMMEDIATE, Instruction, prime_operand_count
 
@@ -71,6 +71,29 @@ def pic_frequency_prefixes(
     if all(len(t.indices) == 1 for t in ranked[:target.length]):
         return (target,)
     return frequency_prefix(*args, by_target=False), target
+
+
+def selected_index_guards(ranked: Sequence[JumpTableTarget], site_count: int,
+                          options: PromotionOptions) -> tuple[int, int]:
+    """Return the number of destination groups and index comparisons built with the stock address-guard options."""
+    if options.use_mispredicts:
+        trial = trial_target_count(len(ranked), options.general_limit, options.jump_table_limit)
+        targets = [TargetProfile(t.count, t.misses, len(t.indices)) for t in ranked]
+        selected = mispredict_prefix(targets, site_count, trial, options.minimum_miss_percent).length
+        # Intel tests the number of comparisons before starting each group. It emits every index in that group.
+        groups = guards = 0
+        for target in ranked:
+            if guards >= selected:
+                break
+            groups += 1
+            guards += len(target.indices)
+        return groups, guards
+    attempts = pic_frequency_prefixes(ranked, site_count, general_limit=options.general_limit,
+                                      override=options.jump_table_limit, total_percent=options.jump_table_total_percent,
+                                      remaining_percent=options.jump_table_remaining_percent)
+    if len(attempts) == 1 and attempts[0].passes_miss_threshold(site_count, options.minimum_miss_percent):
+        return attempts[0].length, attempts[0].length
+    return 0, 0
 
 
 def rewrite_jump_table_indices(

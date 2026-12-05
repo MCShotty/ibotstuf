@@ -8,7 +8,7 @@ from typing import NamedTuple
 from .control_flow import UNKNOWN_COUNT
 from .promotion import (
     CallProfileEntry, PromotionOptions, TargetProfile, block_admits_promotion, call_promotion_candidates,
-    frequency_prefix, trial_target_count,
+    frequency_prefix, mispredict_prefix, trial_target_count,
 )
 
 
@@ -85,7 +85,7 @@ def plan_profiled_calls(
     percentage: int | None = None, original_calls: bool = False, options: PromotionOptions = PromotionOptions(),
     jump_table_weights: Mapping[CallSite, int] | None = None,
 ) -> tuple[HotCallSites, dict[CallSite, tuple[CallProfileEntry, ...]]]:
-    """Return the ordinary-call frequency prefix at each scanned, profiled call site."""
+    """Return the selected target prefix at each scanned, profiled ordinary call."""
     candidates = {site: call_promotion_candidates(profile.entries, original_calls=original_calls)
                   for site, profile in profiles.items()}
     weights = {site: sum(entry.count for entry in entries) & UNKNOWN_COUNT for site, entries in candidates.items()}
@@ -100,7 +100,12 @@ def plan_profiled_calls(
         if selection.admits(site) and block_admits_promotion(profiles[site].block_count, options.minimum_block_count):
             targets = tuple(TargetProfile(entry.count, entry.misses) for entry in entries)
             trial = trial_target_count(len(targets), options.general_limit, options.call_limit)
-            admitted = frequency_prefix(targets, weights[site], trial, options.call_total_percent,
-                                        options.call_remaining_percent).length
+            if options.use_mispredicts:
+                admitted = mispredict_prefix(targets, weights[site], trial, options.minimum_miss_percent).length
+            else:
+                prefix = frequency_prefix(targets, weights[site], trial, options.call_total_percent,
+                                          options.call_remaining_percent)
+                if prefix.passes_miss_threshold(weights[site], options.minimum_miss_percent):
+                    admitted = prefix.length
         plans[site] = entries[:admitted]
     return selection, plans
