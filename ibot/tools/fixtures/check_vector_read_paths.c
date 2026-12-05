@@ -66,6 +66,10 @@ int main(void)
 #endif
         uint64_t record[4] = {UINT64_MAX, UINT64_MAX, first, second};
         struct trace trace = {.offsets = offsets, .capacity = sizeof(offsets) / sizeof(*offsets)};
+#ifdef TRACE_VECTOR_FRAME
+        int32_t depth[sizeof(offsets) / sizeof(*offsets)];
+        trace.depth = depth;
+#endif
 
         atomic_store_explicit(&active_trace, &trace, memory_order_relaxed);
         uint64_t returned = run_fixture(output, values, count, record);
@@ -102,6 +106,12 @@ int main(void)
         if (fwrite(offsets, sizeof(*offsets), trace.visits, stdout) != trace.visits ||
             fwrite(&end_of_call, sizeof(end_of_call), 1, stdout) != 1)
             return 8;
+#ifdef TRACE_VECTOR_FRAME
+        uint32_t residue = trace.entry_sp & 31;
+        if (fwrite(&residue, sizeof(residue), 1, stdout) != 1 ||
+            fwrite(depth, sizeof(*depth), trace.visits, stdout) != trace.visits)
+            return 8;
+#endif
 #ifdef CAPTURE_READ_ARITHMETIC
         if (fwrite(&result_count, sizeof(result_count), 1, stdout) != 1)
             return 8;

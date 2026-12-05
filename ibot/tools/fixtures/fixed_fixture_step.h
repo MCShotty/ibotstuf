@@ -21,6 +21,10 @@ struct trace {
     size_t capacity;
     int returned;
     uint64_t rcx;
+#ifdef TRACE_VECTOR_FRAME
+    uintptr_t entry_sp;
+    int32_t *depth;
+#endif
 #ifdef TRACE_LOAD_ADDRESSES
     struct address_registers *addresses;
 #endif
@@ -50,6 +54,11 @@ static void single_step(int signum, siginfo_t *info, void *context)
     }
     if (pc < (uintptr_t)fixture_start || pc >= (uintptr_t)fixture_end || trace->visits == trace->capacity)
         _Exit(3);
+#ifdef TRACE_VECTOR_FRAME
+    if (trace->visits == 0)
+        trace->entry_sp = registers[REG_RSP];
+    trace->depth[trace->visits] = (int32_t)(trace->entry_sp - (uintptr_t)registers[REG_RSP]);
+#endif
 #ifdef CAPTURE_READ_ARITHMETIC
     capture_read_result(pc - (uintptr_t)fixture_start, frame);
 #endif

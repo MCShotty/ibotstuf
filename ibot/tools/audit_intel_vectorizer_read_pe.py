@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter
+from functools import partial
 import gc
 import hashlib
 import json
@@ -229,7 +230,7 @@ def compare_stage(graph, headers, snapshot, external, *, bind_sources=False):
     return dict(counts)
 
 
-def check_graph(trace, source, graph, headers, decisions, symbols, *, expected_widened=(4, 6)):
+def check_graph(trace, source, graph, headers, decisions, symbols, *, expected_widened=(4, 6), align_stack=True):
     address = symbols['read_both']
     before = {r: remove_decoded_nops(fn) for r, fn in source.functions.items()}
     ordinals = {b.label: i for i, b in enumerate(before[address].blocks)}
@@ -253,11 +254,14 @@ def check_graph(trace, source, graph, headers, decisions, symbols, *, expected_w
             assert block.code[:len(original.code)] == original.code
             assert all(row.location == 0 for row in block.code[len(original.code):])
         assert all(row.location == 0 for block in fn.blocks[len(before[rva].blocks):] for row in block.code)
-    assert Counter((head, kind) for head, kind, _ in trace.frames) == {(n, op): 2 for n in widened for op in ('save', 'restore')}
+    expected_frames = {(n, op): 2 for n in widened for op in ('save', 'restore')} if align_stack else {}
+    assert Counter((head, kind) for head, kind, _ in trace.frames) == expected_frames
     packed = []
     for block, row in zip(graph[address].blocks, new, strict=True):
-        for native in (forms[i] for i in row[7] if forms[i][0] == 'VMOVDQUYrm'):
-            packed.append(dict(block=row[0], operands=native[2], samples=block.count))
+        for form in row[7]:
+            op, _, operands = forms[form]
+            if op == 'VMOVDQUYrm' and operands[3][1]:
+                packed.append(dict(block=row[0], operands=operands, samples=block.count))
     assert len(packed) == len(widened)
     return dict(filters=trace.filters, lowering_events=trace.events, stack_frame_calls=trace.frames,
                 blocks_before=len(old), blocks_after=len(new),
@@ -267,9 +271,9 @@ def check_graph(trace, source, graph, headers, decisions, symbols, *, expected_w
 
 
 def run_case(vendor, module, raw, section, symbols, wire, decoded, base, tool, source, target, enabled, *,
-             check_vectorization=check_graph):
+             check_vectorization=None, align_stack=True, trace_type=NativeTrace):
     predicted_stage = []
-    prediction = predict(source, tool, vector_target=target if enabled else None,
+    prediction = predict(source, tool, vector_target=target if enabled else None, vector_align_stack=align_stack,
                          observe_vectorization=lambda graph, headers: predicted_stage.append((graph, dict(headers))))
     blocks, forms, order, _, decisions = prediction
     machine, discovery, initial = compiler.initialize_compiler(vendor, module, raw, section, wire, decoded, base, filename=MODULE)
@@ -280,10 +284,12 @@ def run_case(vendor, module, raw, section, symbols, wire, decoded, base, tool, s
     option, = machine.get(settings + SLOT, 'Q')
     assert machine.get(option + 0x30, 'I') == (0,)
     assert machine.get(machine.base + STACK_ALIGNMENT, 'B') == (1,)
+    if not align_stack:
+        machine.put(machine.base + STACK_ALIGNMENT, 'B', 0)
     if enabled:
         machine.put(option + 0x30, 'I', 1)
     context, = machine.get(FRAME + 0x820, 'Q')
-    trace = NativeTrace(machine, vendor, symbols['read_both'])
+    trace = trace_type(machine, vendor, symbols['read_both'])
     passes = run_passes(machine, vendor, context, initial['compiler']['dispatch_input'], settings={SETTING: int(enabled)})
     trace.finish()
     assert len(passes['passes']) == 13 + enabled and all(not step['returned_error'] for step in passes['passes'])
@@ -291,7 +297,8 @@ def run_case(vendor, module, raw, section, symbols, wire, decoded, base, tool, s
     if enabled:
         assert stages[0] == (PASS, [symbols['read_both']])
         (stage, headers), = predicted_stage
-        transform = check_vectorization(trace, source, stage, headers, decisions['vectorization'], symbols)
+        check = check_vectorization or partial(check_graph, align_stack=align_stack)
+        transform = check(trace, source, stage, headers, decisions['vectorization'], symbols)
     else:
         assert not predicted_stage and trace.before is None and trace.after is None and not (trace.events or trace.filters or trace.frames)
         transform = None

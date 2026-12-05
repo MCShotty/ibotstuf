@@ -84,6 +84,6 @@ def integer_save_plan(region_preserves: Collection[int], assigned_roots: Iterabl
 
 def register_save_plan(region_preserves: Collection[int], assigned_roots: Iterable[int],
                        exempt_roots: Collection[int], stack_aliases: Mapping[int, int]) -> tuple[int, ...]:
-    """Use the stack-width alias for each required root and emit saves in physical register order."""
+    """Build the allocator's register-number order using each required root's stack-width alias."""
     required = set(region_preserves) | set(assigned_roots).difference(exempt_roots)
     return tuple(sorted({stack_aliases.get(r, r) for r in required}))

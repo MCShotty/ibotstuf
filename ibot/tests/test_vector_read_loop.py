@@ -6,7 +6,7 @@ from ibot.reference.decoded_module import DecodedBlock, DecodedFunction
 from ibot.reference.vector_lift_operands import LiftedOperands
 from ibot.reference.vector_lift_values import Value
 from ibot.reference.vector_read_loop import (ReadLoopAllocation, assign_float_read, lower_float_read, plan_float_read,
-                                           plan_integer_stack_alignment, read_loop_invariants)
+                                           plan_integer_stack_alignment, plan_read_stack_alignment, read_loop_invariants)
 from ibot.reference.vector_registers import X86VectorRegisterAllocator
 from ibot.reference.x86_shortening import Instruction
 
@@ -65,6 +65,12 @@ class VectorReadLoopTest(unittest.TestCase):
         self.assertEqual(result, lower_float_read(self.function(self.rows), 3, 8, registers, self.allocation))
         with self.assertRaisesRegex(ValueError, "YMM destination"):
             assign_float_read(plan, registers, replace(self.allocation, packed_result=10))
+
+    def test_mixed_frame_counts_saved_bytes_and_uses_exact_register_ids_for_scratch(self):
+        rax, rbx, eax, ymm6 = 1, 2, 3, 4
+        widths = {rax: 8, rbx: 8, eax: 4, ymm6: 32}
+        self.assertEqual(plan_read_stack_alignment((rax, rbx), (ymm6, eax), widths), (rax, 12))
+        self.assertEqual(plan_read_stack_alignment((rax, rbx), (ymm6, rax), widths), (rbx, 8))
 
     def test_integer_stack_frame_places_padding_between_saves_and_the_body(self):
         registers = {**self.regs, "XMM6": 8, "YMM6": 7}

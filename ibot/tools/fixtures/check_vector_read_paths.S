@@ -2,7 +2,14 @@
 .globl run_fixture
 .type run_fixture, @function
 run_fixture:
+#ifdef TRACE_VECTOR_FRAME
+    pushq %rbp
+    movq %rsp,%rbp
+    andq $-32,%rsp
+    subq $(32+FRAME_BIAS),%rsp
+#else
     subq $40, %rsp
+#endif
     movq %rcx, %r9
     movq %rdx, %r8
     movq %rsi, %rdx
@@ -14,7 +21,12 @@ run_fixture:
 .globl fixture_return
 fixture_return:
     vzeroupper
+#ifdef TRACE_VECTOR_FRAME
+    movq %rbp,%rsp
+    popq %rbp
+#else
     addq $40, %rsp
+#endif
     ret
 .size run_fixture, .-run_fixture
 

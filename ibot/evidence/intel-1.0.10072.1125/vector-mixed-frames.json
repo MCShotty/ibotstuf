@@ -1,0 +1,2970 @@
+{
+  "cases": {
+    "addends_3": {
+      "configurations": [
+        {
+          "aligned": false,
+          "frames": {
+            "4": {
+              "allocator_order": [
+                "RCX",
+                "RDI",
+                "RDX",
+                "R8",
+                "R15"
+              ],
+              "frame_order": [
+                "RCX",
+                "RDI",
+                "RDX",
+                "R8",
+                "R15"
+              ],
+              "padding": 0,
+              "saved_bytes": 40,
+              "scratch": null
+            },
+            "6": {
+              "allocator_order": [
+                "RCX",
+                "RDI",
+                "RDX",
+                "R15"
+              ],
+              "frame_order": [
+                "RCX",
+                "RDI",
+                "RDX",
+                "R15"
+              ],
+              "padding": 0,
+              "saved_bytes": 32,
+              "scratch": null
+            }
+          },
+          "linked": {
+            "0": [
+              {
+                "maximum_depth": 88,
+                "trips": 0,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 128,
+                "trips": 7,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 128,
+                "trips": 8,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 144,
+                "trips": 9,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 144,
+                "trips": 16,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 144,
+                "trips": 17,
+                "vector_slots": []
+              }
+            ],
+            "16": [
+              {
+                "maximum_depth": 88,
+                "trips": 0,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 128,
+                "trips": 7,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 128,
+                "trips": 8,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 144,
+                "trips": 9,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 144,
+                "trips": 16,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 144,
+                "trips": 17,
+                "vector_slots": []
+              }
+            ]
+          },
+          "linked_bytes": 1448,
+          "linked_sha256": "2da14406e67c514aa9d4c325555ff63ebfa5681fa613b544981b4db3c769d04f",
+          "source": {
+            "0": [
+              {
+                "maximum_depth": 88,
+                "trips": 0,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 7,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 8,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 9,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 16,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 17,
+                "vector_slots": []
+              }
+            ],
+            "16": [
+              {
+                "maximum_depth": 88,
+                "trips": 0,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 7,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 8,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 9,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 16,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 17,
+                "vector_slots": []
+              }
+            ]
+          },
+          "symbolic_inputs_sha256": "34fc6fb868d1d7b78b767e17a748e250f5527ac8d54c85e7af6f86e3032a3969"
+        },
+        {
+          "aligned": true,
+          "frames": {
+            "4": {
+              "allocator_order": [
+                "RCX",
+                "RDI",
+                "RDX",
+                "R8",
+                "R15"
+              ],
+              "frame_order": [
+                "RCX",
+                "RDI",
+                "RDX",
+                "R8",
+                "R15"
+              ],
+              "padding": 8,
+              "saved_bytes": 40,
+              "scratch": "RAX"
+            },
+            "6": {
+              "allocator_order": [
+                "RCX",
+                "RDI",
+                "RDX",
+                "R15"
+              ],
+              "frame_order": [
+                "RCX",
+                "RDI",
+                "RDX",
+                "R15"
+              ],
+              "padding": 0,
+              "saved_bytes": 32,
+              "scratch": "RAX"
+            }
+          },
+          "linked": {
+            "0": [
+              {
+                "maximum_depth": 88,
+                "trips": 0,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 200,
+                "trips": 7,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 200,
+                "trips": 8,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 216,
+                "trips": 9,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 216,
+                "trips": 16,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 216,
+                "trips": 17,
+                "vector_slots": []
+              }
+            ],
+            "16": [
+              {
+                "maximum_depth": 88,
+                "trips": 0,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 184,
+                "trips": 7,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 184,
+                "trips": 8,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 200,
+                "trips": 9,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 200,
+                "trips": 16,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 200,
+                "trips": 17,
+                "vector_slots": []
+              }
+            ]
+          },
+          "linked_bytes": 1576,
+          "linked_sha256": "3031601a5055e50a37af9d2eb9a7648077de503c97af600ef08c776e09f537c3",
+          "source": {
+            "0": [
+              {
+                "maximum_depth": 88,
+                "trips": 0,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 7,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 8,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 9,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 16,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 17,
+                "vector_slots": []
+              }
+            ],
+            "16": [
+              {
+                "maximum_depth": 88,
+                "trips": 0,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 7,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 8,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 9,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 16,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 17,
+                "vector_slots": []
+              }
+            ]
+          },
+          "symbolic_inputs_sha256": "93e3c6c6d4e8eee900b62f0db990ded3f44548a8b1b0998920ec08f37d26e9f4"
+        }
+      ],
+      "measured": {
+        "branch_rows": 10,
+        "executed_instructions": 890816,
+        "hardware_calls": 3,
+        "input_alignment": 0,
+        "interval_rows": 13,
+        "path_sha256": "83f0c200db032e45795d3329cd954c5f9dac88e57e4569bf483d94db9ea07f74",
+        "profile_sha256": "a355bf735cce867b508d0ee7fa15d41070bef0f00905e927be172d7d824f4b2a",
+        "represented_calls": 144,
+        "traced_workload": [
+          {
+            "helper_calls": 0,
+            "inputs": [
+              0,
+              0,
+              0
+            ],
+            "instructions": 20,
+            "repetitions": 16
+          },
+          {
+            "helper_calls": 192,
+            "inputs": [
+              64,
+              16,
+              16
+            ],
+            "instructions": 7917,
+            "repetitions": 96
+          },
+          {
+            "helper_calls": 96,
+            "inputs": [
+              32,
+              16,
+              16
+            ],
+            "instructions": 4077,
+            "repetitions": 32
+          }
+        ]
+      },
+      "pe_sha256": "9d8780c54106ee1b51819063f4286f75f4c07e215a10320b48b9277991bde600"
+    },
+    "addends_6": {
+      "configurations": [
+        {
+          "aligned": false,
+          "frames": {
+            "4": {
+              "allocator_order": [
+                "RCX",
+                "RDI",
+                "RDX",
+                "R8",
+                "R15",
+                "YMM6",
+                "YMM7"
+              ],
+              "frame_order": [
+                "RCX",
+                "RDI",
+                "RDX",
+                "R8",
+                "R15",
+                "YMM6",
+                "YMM7"
+              ],
+              "padding": 0,
+              "saved_bytes": 104,
+              "scratch": null
+            },
+            "6": {
+              "allocator_order": [
+                "RCX",
+                "RDI",
+                "RDX",
+                "R15"
+              ],
+              "frame_order": [
+                "RCX",
+                "RDI",
+                "RDX",
+                "R15"
+              ],
+              "padding": 0,
+              "saved_bytes": 32,
+              "scratch": null
+            }
+          },
+          "linked": {
+            "0": [
+              {
+                "maximum_depth": 88,
+                "trips": 0,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 192,
+                "trips": 7,
+                "vector_slots": [
+                  [
+                    "YMM6",
+                    160,
+                    24
+                  ],
+                  [
+                    "YMM7",
+                    192,
+                    24
+                  ]
+                ]
+              },
+              {
+                "maximum_depth": 192,
+                "trips": 8,
+                "vector_slots": [
+                  [
+                    "YMM6",
+                    160,
+                    24
+                  ],
+                  [
+                    "YMM7",
+                    192,
+                    24
+                  ]
+                ]
+              },
+              {
+                "maximum_depth": 208,
+                "trips": 9,
+                "vector_slots": [
+                  [
+                    "YMM6",
+                    160,
+                    24
+                  ],
+                  [
+                    "YMM7",
+                    192,
+                    24
+                  ]
+                ]
+              },
+              {
+                "maximum_depth": 208,
+                "trips": 16,
+                "vector_slots": [
+                  [
+                    "YMM6",
+                    160,
+                    24
+                  ],
+                  [
+                    "YMM7",
+                    192,
+                    24
+                  ]
+                ]
+              },
+              {
+                "maximum_depth": 208,
+                "trips": 17,
+                "vector_slots": [
+                  [
+                    "YMM6",
+                    160,
+                    24
+                  ],
+                  [
+                    "YMM7",
+                    192,
+                    24
+                  ]
+                ]
+              }
+            ],
+            "16": [
+              {
+                "maximum_depth": 88,
+                "trips": 0,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 192,
+                "trips": 7,
+                "vector_slots": [
+                  [
+                    "YMM6",
+                    160,
+                    8
+                  ],
+                  [
+                    "YMM7",
+                    192,
+                    8
+                  ]
+                ]
+              },
+              {
+                "maximum_depth": 192,
+                "trips": 8,
+                "vector_slots": [
+                  [
+                    "YMM6",
+                    160,
+                    8
+                  ],
+                  [
+                    "YMM7",
+                    192,
+                    8
+                  ]
+                ]
+              },
+              {
+                "maximum_depth": 208,
+                "trips": 9,
+                "vector_slots": [
+                  [
+                    "YMM6",
+                    160,
+                    8
+                  ],
+                  [
+                    "YMM7",
+                    192,
+                    8
+                  ]
+                ]
+              },
+              {
+                "maximum_depth": 208,
+                "trips": 16,
+                "vector_slots": [
+                  [
+                    "YMM6",
+                    160,
+                    8
+                  ],
+                  [
+                    "YMM7",
+                    192,
+                    8
+                  ]
+                ]
+              },
+              {
+                "maximum_depth": 208,
+                "trips": 17,
+                "vector_slots": [
+                  [
+                    "YMM6",
+                    160,
+                    8
+                  ],
+                  [
+                    "YMM7",
+                    192,
+                    8
+                  ]
+                ]
+              }
+            ]
+          },
+          "linked_bytes": 1624,
+          "linked_sha256": "fa0fc660ee579ed98f97c0f6a3799ef4445dc7f7725930b6da789725865eafaa",
+          "source": {
+            "0": [
+              {
+                "maximum_depth": 88,
+                "trips": 0,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 7,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 8,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 9,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 16,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 17,
+                "vector_slots": []
+              }
+            ],
+            "16": [
+              {
+                "maximum_depth": 88,
+                "trips": 0,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 7,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 8,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 9,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 16,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 17,
+                "vector_slots": []
+              }
+            ]
+          },
+          "symbolic_inputs_sha256": "372603da92dee42df5dd0ae6f3d9081034ed092e3b6587d21fe9fb9b7a54aee8"
+        },
+        {
+          "aligned": true,
+          "frames": {
+            "4": {
+              "allocator_order": [
+                "RCX",
+                "RDI",
+                "RDX",
+                "R8",
+                "R15",
+                "YMM6",
+                "YMM7"
+              ],
+              "frame_order": [
+                "YMM6",
+                "YMM7",
+                "RCX",
+                "RDI",
+                "RDX",
+                "R8",
+                "R15"
+              ],
+              "padding": 8,
+              "saved_bytes": 104,
+              "scratch": "RAX"
+            },
+            "6": {
+              "allocator_order": [
+                "RCX",
+                "RDI",
+                "RDX",
+                "R15"
+              ],
+              "frame_order": [
+                "RCX",
+                "RDI",
+                "RDX",
+                "R15"
+              ],
+              "padding": 0,
+              "saved_bytes": 32,
+              "scratch": "RAX"
+            }
+          },
+          "linked": {
+            "0": [
+              {
+                "maximum_depth": 88,
+                "trips": 0,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 264,
+                "trips": 7,
+                "vector_slots": [
+                  [
+                    "YMM6",
+                    184,
+                    0
+                  ],
+                  [
+                    "YMM7",
+                    216,
+                    0
+                  ]
+                ]
+              },
+              {
+                "maximum_depth": 264,
+                "trips": 8,
+                "vector_slots": [
+                  [
+                    "YMM6",
+                    184,
+                    0
+                  ],
+                  [
+                    "YMM7",
+                    216,
+                    0
+                  ]
+                ]
+              },
+              {
+                "maximum_depth": 280,
+                "trips": 9,
+                "vector_slots": [
+                  [
+                    "YMM6",
+                    184,
+                    0
+                  ],
+                  [
+                    "YMM7",
+                    216,
+                    0
+                  ]
+                ]
+              },
+              {
+                "maximum_depth": 280,
+                "trips": 16,
+                "vector_slots": [
+                  [
+                    "YMM6",
+                    184,
+                    0
+                  ],
+                  [
+                    "YMM7",
+                    216,
+                    0
+                  ]
+                ]
+              },
+              {
+                "maximum_depth": 280,
+                "trips": 17,
+                "vector_slots": [
+                  [
+                    "YMM6",
+                    184,
+                    0
+                  ],
+                  [
+                    "YMM7",
+                    216,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "16": [
+              {
+                "maximum_depth": 88,
+                "trips": 0,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 248,
+                "trips": 7,
+                "vector_slots": [
+                  [
+                    "YMM6",
+                    168,
+                    0
+                  ],
+                  [
+                    "YMM7",
+                    200,
+                    0
+                  ]
+                ]
+              },
+              {
+                "maximum_depth": 248,
+                "trips": 8,
+                "vector_slots": [
+                  [
+                    "YMM6",
+                    168,
+                    0
+                  ],
+                  [
+                    "YMM7",
+                    200,
+                    0
+                  ]
+                ]
+              },
+              {
+                "maximum_depth": 264,
+                "trips": 9,
+                "vector_slots": [
+                  [
+                    "YMM6",
+                    168,
+                    0
+                  ],
+                  [
+                    "YMM7",
+                    200,
+                    0
+                  ]
+                ]
+              },
+              {
+                "maximum_depth": 264,
+                "trips": 16,
+                "vector_slots": [
+                  [
+                    "YMM6",
+                    168,
+                    0
+                  ],
+                  [
+                    "YMM7",
+                    200,
+                    0
+                  ]
+                ]
+              },
+              {
+                "maximum_depth": 264,
+                "trips": 17,
+                "vector_slots": [
+                  [
+                    "YMM6",
+                    168,
+                    0
+                  ],
+                  [
+                    "YMM7",
+                    200,
+                    0
+                  ]
+                ]
+              }
+            ]
+          },
+          "linked_bytes": 1736,
+          "linked_sha256": "17941750bb498c85e01db5e3690654d3871c5df816ea7a18c954516498298990",
+          "source": {
+            "0": [
+              {
+                "maximum_depth": 88,
+                "trips": 0,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 7,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 8,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 9,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 16,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 17,
+                "vector_slots": []
+              }
+            ],
+            "16": [
+              {
+                "maximum_depth": 88,
+                "trips": 0,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 7,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 8,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 9,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 16,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 17,
+                "vector_slots": []
+              }
+            ]
+          },
+          "symbolic_inputs_sha256": "3fcb4e3c83a9bbc1fb58453563fed7aa46bde9eefa026984c8dba2fc0f845084"
+        }
+      ],
+      "measured": {
+        "branch_rows": 10,
+        "executed_instructions": 896960,
+        "hardware_calls": 3,
+        "input_alignment": 0,
+        "interval_rows": 13,
+        "path_sha256": "9cda4e6c75418bb3e2ccd2ab1219505ec276bb78df322ed1ba8480fd39972234",
+        "profile_sha256": "9d2f888eb6ba0f58b5078b5fe00d2027163a2b8855e6ac5f928139506f1abd49",
+        "represented_calls": 144,
+        "traced_workload": [
+          {
+            "helper_calls": 0,
+            "inputs": [
+              0,
+              0,
+              0
+            ],
+            "instructions": 20,
+            "repetitions": 16
+          },
+          {
+            "helper_calls": 192,
+            "inputs": [
+              64,
+              16,
+              16
+            ],
+            "instructions": 7965,
+            "repetitions": 96
+          },
+          {
+            "helper_calls": 96,
+            "inputs": [
+              32,
+              16,
+              16
+            ],
+            "instructions": 4125,
+            "repetitions": 32
+          }
+        ]
+      },
+      "pe_sha256": "3be8e0ebf43e69037cf6f1b5e97f283c7161eea5e9202e61af47f72712c97214"
+    },
+    "addends_9": {
+      "configurations": [
+        {
+          "aligned": false,
+          "frames": {
+            "4": {
+              "allocator_order": [
+                "RCX",
+                "RDI",
+                "RDX",
+                "R8",
+                "R15",
+                "YMM6",
+                "YMM7",
+                "YMM8",
+                "YMM9",
+                "YMM10"
+              ],
+              "frame_order": [
+                "RCX",
+                "RDI",
+                "RDX",
+                "R8",
+                "R15",
+                "YMM6",
+                "YMM7",
+                "YMM8",
+                "YMM9",
+                "YMM10"
+              ],
+              "padding": 0,
+              "saved_bytes": 200,
+              "scratch": null
+            },
+            "6": {
+              "allocator_order": [
+                "RCX",
+                "RDI",
+                "RDX",
+                "R15"
+              ],
+              "frame_order": [
+                "RCX",
+                "RDI",
+                "RDX",
+                "R15"
+              ],
+              "padding": 0,
+              "saved_bytes": 32,
+              "scratch": null
+            }
+          },
+          "linked": {
+            "0": [
+              {
+                "maximum_depth": 88,
+                "trips": 0,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 288,
+                "trips": 7,
+                "vector_slots": [
+                  [
+                    "YMM6",
+                    160,
+                    24
+                  ],
+                  [
+                    "YMM7",
+                    192,
+                    24
+                  ],
+                  [
+                    "YMM8",
+                    224,
+                    24
+                  ],
+                  [
+                    "YMM9",
+                    256,
+                    24
+                  ],
+                  [
+                    "YMM10",
+                    288,
+                    24
+                  ]
+                ]
+              },
+              {
+                "maximum_depth": 288,
+                "trips": 8,
+                "vector_slots": [
+                  [
+                    "YMM6",
+                    160,
+                    24
+                  ],
+                  [
+                    "YMM7",
+                    192,
+                    24
+                  ],
+                  [
+                    "YMM8",
+                    224,
+                    24
+                  ],
+                  [
+                    "YMM9",
+                    256,
+                    24
+                  ],
+                  [
+                    "YMM10",
+                    288,
+                    24
+                  ]
+                ]
+              },
+              {
+                "maximum_depth": 304,
+                "trips": 9,
+                "vector_slots": [
+                  [
+                    "YMM6",
+                    160,
+                    24
+                  ],
+                  [
+                    "YMM7",
+                    192,
+                    24
+                  ],
+                  [
+                    "YMM8",
+                    224,
+                    24
+                  ],
+                  [
+                    "YMM9",
+                    256,
+                    24
+                  ],
+                  [
+                    "YMM10",
+                    288,
+                    24
+                  ]
+                ]
+              },
+              {
+                "maximum_depth": 304,
+                "trips": 16,
+                "vector_slots": [
+                  [
+                    "YMM6",
+                    160,
+                    24
+                  ],
+                  [
+                    "YMM7",
+                    192,
+                    24
+                  ],
+                  [
+                    "YMM8",
+                    224,
+                    24
+                  ],
+                  [
+                    "YMM9",
+                    256,
+                    24
+                  ],
+                  [
+                    "YMM10",
+                    288,
+                    24
+                  ]
+                ]
+              },
+              {
+                "maximum_depth": 304,
+                "trips": 17,
+                "vector_slots": [
+                  [
+                    "YMM6",
+                    160,
+                    24
+                  ],
+                  [
+                    "YMM7",
+                    192,
+                    24
+                  ],
+                  [
+                    "YMM8",
+                    224,
+                    24
+                  ],
+                  [
+                    "YMM9",
+                    256,
+                    24
+                  ],
+                  [
+                    "YMM10",
+                    288,
+                    24
+                  ]
+                ]
+              }
+            ],
+            "16": [
+              {
+                "maximum_depth": 88,
+                "trips": 0,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 288,
+                "trips": 7,
+                "vector_slots": [
+                  [
+                    "YMM6",
+                    160,
+                    8
+                  ],
+                  [
+                    "YMM7",
+                    192,
+                    8
+                  ],
+                  [
+                    "YMM8",
+                    224,
+                    8
+                  ],
+                  [
+                    "YMM9",
+                    256,
+                    8
+                  ],
+                  [
+                    "YMM10",
+                    288,
+                    8
+                  ]
+                ]
+              },
+              {
+                "maximum_depth": 288,
+                "trips": 8,
+                "vector_slots": [
+                  [
+                    "YMM6",
+                    160,
+                    8
+                  ],
+                  [
+                    "YMM7",
+                    192,
+                    8
+                  ],
+                  [
+                    "YMM8",
+                    224,
+                    8
+                  ],
+                  [
+                    "YMM9",
+                    256,
+                    8
+                  ],
+                  [
+                    "YMM10",
+                    288,
+                    8
+                  ]
+                ]
+              },
+              {
+                "maximum_depth": 304,
+                "trips": 9,
+                "vector_slots": [
+                  [
+                    "YMM6",
+                    160,
+                    8
+                  ],
+                  [
+                    "YMM7",
+                    192,
+                    8
+                  ],
+                  [
+                    "YMM8",
+                    224,
+                    8
+                  ],
+                  [
+                    "YMM9",
+                    256,
+                    8
+                  ],
+                  [
+                    "YMM10",
+                    288,
+                    8
+                  ]
+                ]
+              },
+              {
+                "maximum_depth": 304,
+                "trips": 16,
+                "vector_slots": [
+                  [
+                    "YMM6",
+                    160,
+                    8
+                  ],
+                  [
+                    "YMM7",
+                    192,
+                    8
+                  ],
+                  [
+                    "YMM8",
+                    224,
+                    8
+                  ],
+                  [
+                    "YMM9",
+                    256,
+                    8
+                  ],
+                  [
+                    "YMM10",
+                    288,
+                    8
+                  ]
+                ]
+              },
+              {
+                "maximum_depth": 304,
+                "trips": 17,
+                "vector_slots": [
+                  [
+                    "YMM6",
+                    160,
+                    8
+                  ],
+                  [
+                    "YMM7",
+                    192,
+                    8
+                  ],
+                  [
+                    "YMM8",
+                    224,
+                    8
+                  ],
+                  [
+                    "YMM9",
+                    256,
+                    8
+                  ],
+                  [
+                    "YMM10",
+                    288,
+                    8
+                  ]
+                ]
+              }
+            ]
+          },
+          "linked_bytes": 1864,
+          "linked_sha256": "de69eb56dc42df9074729e42eaad71f2117f924f265ce17c74be6619969717b9",
+          "source": {
+            "0": [
+              {
+                "maximum_depth": 88,
+                "trips": 0,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 7,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 8,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 9,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 16,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 17,
+                "vector_slots": []
+              }
+            ],
+            "16": [
+              {
+                "maximum_depth": 88,
+                "trips": 0,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 7,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 8,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 9,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 16,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 17,
+                "vector_slots": []
+              }
+            ]
+          },
+          "symbolic_inputs_sha256": "dd7120472fdde19214b069bb492d577215195243ed586ce3d4da971e303bba11"
+        },
+        {
+          "aligned": true,
+          "frames": {
+            "4": {
+              "allocator_order": [
+                "RCX",
+                "RDI",
+                "RDX",
+                "R8",
+                "R15",
+                "YMM6",
+                "YMM7",
+                "YMM8",
+                "YMM9",
+                "YMM10"
+              ],
+              "frame_order": [
+                "YMM6",
+                "YMM7",
+                "YMM8",
+                "YMM9",
+                "YMM10",
+                "RCX",
+                "RDI",
+                "RDX",
+                "R8",
+                "R15"
+              ],
+              "padding": 8,
+              "saved_bytes": 200,
+              "scratch": "RAX"
+            },
+            "6": {
+              "allocator_order": [
+                "RCX",
+                "RDI",
+                "RDX",
+                "R15"
+              ],
+              "frame_order": [
+                "RCX",
+                "RDI",
+                "RDX",
+                "R15"
+              ],
+              "padding": 0,
+              "saved_bytes": 32,
+              "scratch": "RAX"
+            }
+          },
+          "linked": {
+            "0": [
+              {
+                "maximum_depth": 88,
+                "trips": 0,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 360,
+                "trips": 7,
+                "vector_slots": [
+                  [
+                    "YMM6",
+                    184,
+                    0
+                  ],
+                  [
+                    "YMM7",
+                    216,
+                    0
+                  ],
+                  [
+                    "YMM8",
+                    248,
+                    0
+                  ],
+                  [
+                    "YMM9",
+                    280,
+                    0
+                  ],
+                  [
+                    "YMM10",
+                    312,
+                    0
+                  ]
+                ]
+              },
+              {
+                "maximum_depth": 360,
+                "trips": 8,
+                "vector_slots": [
+                  [
+                    "YMM6",
+                    184,
+                    0
+                  ],
+                  [
+                    "YMM7",
+                    216,
+                    0
+                  ],
+                  [
+                    "YMM8",
+                    248,
+                    0
+                  ],
+                  [
+                    "YMM9",
+                    280,
+                    0
+                  ],
+                  [
+                    "YMM10",
+                    312,
+                    0
+                  ]
+                ]
+              },
+              {
+                "maximum_depth": 376,
+                "trips": 9,
+                "vector_slots": [
+                  [
+                    "YMM6",
+                    184,
+                    0
+                  ],
+                  [
+                    "YMM7",
+                    216,
+                    0
+                  ],
+                  [
+                    "YMM8",
+                    248,
+                    0
+                  ],
+                  [
+                    "YMM9",
+                    280,
+                    0
+                  ],
+                  [
+                    "YMM10",
+                    312,
+                    0
+                  ]
+                ]
+              },
+              {
+                "maximum_depth": 376,
+                "trips": 16,
+                "vector_slots": [
+                  [
+                    "YMM6",
+                    184,
+                    0
+                  ],
+                  [
+                    "YMM7",
+                    216,
+                    0
+                  ],
+                  [
+                    "YMM8",
+                    248,
+                    0
+                  ],
+                  [
+                    "YMM9",
+                    280,
+                    0
+                  ],
+                  [
+                    "YMM10",
+                    312,
+                    0
+                  ]
+                ]
+              },
+              {
+                "maximum_depth": 376,
+                "trips": 17,
+                "vector_slots": [
+                  [
+                    "YMM6",
+                    184,
+                    0
+                  ],
+                  [
+                    "YMM7",
+                    216,
+                    0
+                  ],
+                  [
+                    "YMM8",
+                    248,
+                    0
+                  ],
+                  [
+                    "YMM9",
+                    280,
+                    0
+                  ],
+                  [
+                    "YMM10",
+                    312,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "16": [
+              {
+                "maximum_depth": 88,
+                "trips": 0,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 344,
+                "trips": 7,
+                "vector_slots": [
+                  [
+                    "YMM6",
+                    168,
+                    0
+                  ],
+                  [
+                    "YMM7",
+                    200,
+                    0
+                  ],
+                  [
+                    "YMM8",
+                    232,
+                    0
+                  ],
+                  [
+                    "YMM9",
+                    264,
+                    0
+                  ],
+                  [
+                    "YMM10",
+                    296,
+                    0
+                  ]
+                ]
+              },
+              {
+                "maximum_depth": 344,
+                "trips": 8,
+                "vector_slots": [
+                  [
+                    "YMM6",
+                    168,
+                    0
+                  ],
+                  [
+                    "YMM7",
+                    200,
+                    0
+                  ],
+                  [
+                    "YMM8",
+                    232,
+                    0
+                  ],
+                  [
+                    "YMM9",
+                    264,
+                    0
+                  ],
+                  [
+                    "YMM10",
+                    296,
+                    0
+                  ]
+                ]
+              },
+              {
+                "maximum_depth": 360,
+                "trips": 9,
+                "vector_slots": [
+                  [
+                    "YMM6",
+                    168,
+                    0
+                  ],
+                  [
+                    "YMM7",
+                    200,
+                    0
+                  ],
+                  [
+                    "YMM8",
+                    232,
+                    0
+                  ],
+                  [
+                    "YMM9",
+                    264,
+                    0
+                  ],
+                  [
+                    "YMM10",
+                    296,
+                    0
+                  ]
+                ]
+              },
+              {
+                "maximum_depth": 360,
+                "trips": 16,
+                "vector_slots": [
+                  [
+                    "YMM6",
+                    168,
+                    0
+                  ],
+                  [
+                    "YMM7",
+                    200,
+                    0
+                  ],
+                  [
+                    "YMM8",
+                    232,
+                    0
+                  ],
+                  [
+                    "YMM9",
+                    264,
+                    0
+                  ],
+                  [
+                    "YMM10",
+                    296,
+                    0
+                  ]
+                ]
+              },
+              {
+                "maximum_depth": 360,
+                "trips": 17,
+                "vector_slots": [
+                  [
+                    "YMM6",
+                    168,
+                    0
+                  ],
+                  [
+                    "YMM7",
+                    200,
+                    0
+                  ],
+                  [
+                    "YMM8",
+                    232,
+                    0
+                  ],
+                  [
+                    "YMM9",
+                    264,
+                    0
+                  ],
+                  [
+                    "YMM10",
+                    296,
+                    0
+                  ]
+                ]
+              }
+            ]
+          },
+          "linked_bytes": 1944,
+          "linked_sha256": "ce44a452bb4f33fcccdc3f64ec14af1ce685fbe9d329016d55f2c5b78003cf62",
+          "source": {
+            "0": [
+              {
+                "maximum_depth": 88,
+                "trips": 0,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 7,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 8,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 9,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 16,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 17,
+                "vector_slots": []
+              }
+            ],
+            "16": [
+              {
+                "maximum_depth": 88,
+                "trips": 0,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 7,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 8,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 9,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 16,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 17,
+                "vector_slots": []
+              }
+            ]
+          },
+          "symbolic_inputs_sha256": "35e949214679fa0989816f83cbd8c4fdfb0aa9e6da2aacd1f226796fbb7c34fa"
+        }
+      ],
+      "measured": {
+        "branch_rows": 10,
+        "executed_instructions": 903104,
+        "hardware_calls": 3,
+        "input_alignment": 0,
+        "interval_rows": 13,
+        "path_sha256": "25fb3695d0539c18f3c75180075dc35ef4f0a7924d0a48dfb4bc7397d251f00a",
+        "profile_sha256": "d94e712c411cd9046fa49dbd317beb88417f0c2f08159f818664368f902a6e1d",
+        "represented_calls": 144,
+        "traced_workload": [
+          {
+            "helper_calls": 0,
+            "inputs": [
+              0,
+              0,
+              0
+            ],
+            "instructions": 20,
+            "repetitions": 16
+          },
+          {
+            "helper_calls": 192,
+            "inputs": [
+              64,
+              16,
+              16
+            ],
+            "instructions": 8013,
+            "repetitions": 96
+          },
+          {
+            "helper_calls": 96,
+            "inputs": [
+              32,
+              16,
+              16
+            ],
+            "instructions": 4173,
+            "repetitions": 32
+          }
+        ]
+      },
+      "pe_sha256": "2fa4e1ce7e5fa319a3d2a6c30f1764eaf55182952d577b4e35478a108561f900"
+    },
+    "round": {
+      "configurations": [
+        {
+          "aligned": false,
+          "frames": {
+            "4": {
+              "allocator_order": [
+                "RCX",
+                "RDI",
+                "RDX",
+                "R15",
+                "YMM1"
+              ],
+              "frame_order": [
+                "RCX",
+                "RDI",
+                "RDX",
+                "R15",
+                "YMM1"
+              ],
+              "padding": 0,
+              "saved_bytes": 64,
+              "scratch": null
+            },
+            "6": {
+              "allocator_order": [
+                "RCX",
+                "RDI",
+                "RDX",
+                "R15"
+              ],
+              "frame_order": [
+                "RCX",
+                "RDI",
+                "RDX",
+                "R15"
+              ],
+              "padding": 0,
+              "saved_bytes": 32,
+              "scratch": null
+            }
+          },
+          "linked": {
+            "0": [
+              {
+                "maximum_depth": 88,
+                "trips": 0,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 152,
+                "trips": 7,
+                "vector_slots": [
+                  [
+                    "YMM1",
+                    152,
+                    0
+                  ]
+                ]
+              },
+              {
+                "maximum_depth": 152,
+                "trips": 8,
+                "vector_slots": [
+                  [
+                    "YMM1",
+                    152,
+                    0
+                  ]
+                ]
+              },
+              {
+                "maximum_depth": 168,
+                "trips": 9,
+                "vector_slots": [
+                  [
+                    "YMM1",
+                    152,
+                    0
+                  ]
+                ]
+              },
+              {
+                "maximum_depth": 168,
+                "trips": 16,
+                "vector_slots": [
+                  [
+                    "YMM1",
+                    152,
+                    0
+                  ]
+                ]
+              },
+              {
+                "maximum_depth": 168,
+                "trips": 17,
+                "vector_slots": [
+                  [
+                    "YMM1",
+                    152,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "16": [
+              {
+                "maximum_depth": 88,
+                "trips": 0,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 152,
+                "trips": 7,
+                "vector_slots": [
+                  [
+                    "YMM1",
+                    152,
+                    16
+                  ]
+                ]
+              },
+              {
+                "maximum_depth": 152,
+                "trips": 8,
+                "vector_slots": [
+                  [
+                    "YMM1",
+                    152,
+                    16
+                  ]
+                ]
+              },
+              {
+                "maximum_depth": 168,
+                "trips": 9,
+                "vector_slots": [
+                  [
+                    "YMM1",
+                    152,
+                    16
+                  ]
+                ]
+              },
+              {
+                "maximum_depth": 168,
+                "trips": 16,
+                "vector_slots": [
+                  [
+                    "YMM1",
+                    152,
+                    16
+                  ]
+                ]
+              },
+              {
+                "maximum_depth": 168,
+                "trips": 17,
+                "vector_slots": [
+                  [
+                    "YMM1",
+                    152,
+                    16
+                  ]
+                ]
+              }
+            ]
+          },
+          "linked_bytes": 1416,
+          "linked_sha256": "22175917acbafd522ff216bddf98a10f0dcd80231d1a1b69c46e5c7e18139564",
+          "source": {
+            "0": [
+              {
+                "maximum_depth": 88,
+                "trips": 0,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 7,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 8,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 9,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 16,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 17,
+                "vector_slots": []
+              }
+            ],
+            "16": [
+              {
+                "maximum_depth": 88,
+                "trips": 0,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 7,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 8,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 9,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 16,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 17,
+                "vector_slots": []
+              }
+            ]
+          },
+          "symbolic_inputs_sha256": "3b1461588236246d7ae874cf67f20a79827d584bfe7216b2f34cdb42aa15b096"
+        },
+        {
+          "aligned": true,
+          "frames": {
+            "4": {
+              "allocator_order": [
+                "RCX",
+                "RDI",
+                "RDX",
+                "R15",
+                "YMM1"
+              ],
+              "frame_order": [
+                "YMM1",
+                "RCX",
+                "RDI",
+                "RDX",
+                "R15"
+              ],
+              "padding": 0,
+              "saved_bytes": 64,
+              "scratch": "RAX"
+            },
+            "6": {
+              "allocator_order": [
+                "RCX",
+                "RDI",
+                "RDX",
+                "R15"
+              ],
+              "frame_order": [
+                "RCX",
+                "RDI",
+                "RDX",
+                "R15"
+              ],
+              "padding": 0,
+              "saved_bytes": 32,
+              "scratch": "RAX"
+            }
+          },
+          "linked": {
+            "0": [
+              {
+                "maximum_depth": 88,
+                "trips": 0,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 216,
+                "trips": 7,
+                "vector_slots": [
+                  [
+                    "YMM1",
+                    184,
+                    0
+                  ]
+                ]
+              },
+              {
+                "maximum_depth": 216,
+                "trips": 8,
+                "vector_slots": [
+                  [
+                    "YMM1",
+                    184,
+                    0
+                  ]
+                ]
+              },
+              {
+                "maximum_depth": 232,
+                "trips": 9,
+                "vector_slots": [
+                  [
+                    "YMM1",
+                    184,
+                    0
+                  ]
+                ]
+              },
+              {
+                "maximum_depth": 232,
+                "trips": 16,
+                "vector_slots": [
+                  [
+                    "YMM1",
+                    184,
+                    0
+                  ]
+                ]
+              },
+              {
+                "maximum_depth": 232,
+                "trips": 17,
+                "vector_slots": [
+                  [
+                    "YMM1",
+                    184,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "16": [
+              {
+                "maximum_depth": 88,
+                "trips": 0,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 200,
+                "trips": 7,
+                "vector_slots": [
+                  [
+                    "YMM1",
+                    168,
+                    0
+                  ]
+                ]
+              },
+              {
+                "maximum_depth": 200,
+                "trips": 8,
+                "vector_slots": [
+                  [
+                    "YMM1",
+                    168,
+                    0
+                  ]
+                ]
+              },
+              {
+                "maximum_depth": 216,
+                "trips": 9,
+                "vector_slots": [
+                  [
+                    "YMM1",
+                    168,
+                    0
+                  ]
+                ]
+              },
+              {
+                "maximum_depth": 216,
+                "trips": 16,
+                "vector_slots": [
+                  [
+                    "YMM1",
+                    168,
+                    0
+                  ]
+                ]
+              },
+              {
+                "maximum_depth": 216,
+                "trips": 17,
+                "vector_slots": [
+                  [
+                    "YMM1",
+                    168,
+                    0
+                  ]
+                ]
+              }
+            ]
+          },
+          "linked_bytes": 1528,
+          "linked_sha256": "7b47fb37558d377066022d5df885ac5b524002d494f7176edd5ba67108e9aded",
+          "source": {
+            "0": [
+              {
+                "maximum_depth": 88,
+                "trips": 0,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 7,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 8,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 9,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 16,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 17,
+                "vector_slots": []
+              }
+            ],
+            "16": [
+              {
+                "maximum_depth": 88,
+                "trips": 0,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 7,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 8,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 9,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 16,
+                "vector_slots": []
+              },
+              {
+                "maximum_depth": 96,
+                "trips": 17,
+                "vector_slots": []
+              }
+            ]
+          },
+          "symbolic_inputs_sha256": "fd2e362404283d8399bbc362c038318299138c9d5b77ff5b7571f3c6a7dae859"
+        }
+      ],
+      "measured": {
+        "branch_rows": 10,
+        "executed_instructions": 884672,
+        "hardware_calls": 3,
+        "input_alignment": 0,
+        "interval_rows": 13,
+        "path_sha256": "4294685e7c95f3cbca9f07cce67a7593d60d625b877e0b177d09418153d26a0a",
+        "profile_sha256": "f623d738b926c188b59bbdab204298366f55437f72f014b6a1ecd927af7775ba",
+        "represented_calls": 144,
+        "traced_workload": [
+          {
+            "helper_calls": 0,
+            "inputs": [
+              0,
+              0,
+              0
+            ],
+            "instructions": 20,
+            "repetitions": 16
+          },
+          {
+            "helper_calls": 192,
+            "inputs": [
+              64,
+              16,
+              16
+            ],
+            "instructions": 7869,
+            "repetitions": 96
+          },
+          {
+            "helper_calls": 96,
+            "inputs": [
+              32,
+              16,
+              16
+            ],
+            "instructions": 4029,
+            "repetitions": 32
+          }
+        ]
+      },
+      "pe_sha256": "09d576253acba3c13067dd8a9b4f00f3f632cd6ce66133002ba38c77317ea05b"
+    }
+  },
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "placements": [
+    25165824,
+    41943040
+  ],
+  "scope": "The Intel compiler ran with modeled Windows services. Both incoming stack alignments were exercised on x86-64 hardware. The PE fixtures return their loop counts and the trace records the actual stack pointer at each instruction in the original and linked functions. The short-list sort is checked separately.",
+  "workers": {
+    "cases": [
+      {
+        "input": [
+          "RCX",
+          "RDI",
+          "YMM6",
+          "YMM1"
+        ],
+        "padding": 0,
+        "scratch": "RAX",
+        "stored": [
+          "YMM6",
+          "YMM1",
+          "RCX",
+          "RDI"
+        ]
+      },
+      {
+        "input": [
+          "RCX",
+          "RDI",
+          "YMM1",
+          "YMM6"
+        ],
+        "padding": 0,
+        "scratch": "RAX",
+        "stored": [
+          "YMM1",
+          "YMM6",
+          "RCX",
+          "RDI"
+        ]
+      },
+      {
+        "input": [
+          "RCX",
+          "YMM6",
+          "RDI",
+          "YMM1"
+        ],
+        "padding": 0,
+        "scratch": "RAX",
+        "stored": [
+          "YMM6",
+          "YMM1",
+          "RCX",
+          "RDI"
+        ]
+      },
+      {
+        "input": [
+          "RCX",
+          "YMM6",
+          "YMM1",
+          "RDI"
+        ],
+        "padding": 0,
+        "scratch": "RAX",
+        "stored": [
+          "YMM6",
+          "YMM1",
+          "RCX",
+          "RDI"
+        ]
+      },
+      {
+        "input": [
+          "RCX",
+          "YMM1",
+          "RDI",
+          "YMM6"
+        ],
+        "padding": 0,
+        "scratch": "RAX",
+        "stored": [
+          "YMM1",
+          "YMM6",
+          "RCX",
+          "RDI"
+        ]
+      },
+      {
+        "input": [
+          "RCX",
+          "YMM1",
+          "YMM6",
+          "RDI"
+        ],
+        "padding": 0,
+        "scratch": "RAX",
+        "stored": [
+          "YMM1",
+          "YMM6",
+          "RCX",
+          "RDI"
+        ]
+      },
+      {
+        "input": [
+          "RDI",
+          "RCX",
+          "YMM6",
+          "YMM1"
+        ],
+        "padding": 0,
+        "scratch": "RAX",
+        "stored": [
+          "YMM6",
+          "YMM1",
+          "RDI",
+          "RCX"
+        ]
+      },
+      {
+        "input": [
+          "RDI",
+          "RCX",
+          "YMM1",
+          "YMM6"
+        ],
+        "padding": 0,
+        "scratch": "RAX",
+        "stored": [
+          "YMM1",
+          "YMM6",
+          "RDI",
+          "RCX"
+        ]
+      },
+      {
+        "input": [
+          "RDI",
+          "YMM6",
+          "RCX",
+          "YMM1"
+        ],
+        "padding": 0,
+        "scratch": "RAX",
+        "stored": [
+          "YMM6",
+          "YMM1",
+          "RDI",
+          "RCX"
+        ]
+      },
+      {
+        "input": [
+          "RDI",
+          "YMM6",
+          "YMM1",
+          "RCX"
+        ],
+        "padding": 0,
+        "scratch": "RAX",
+        "stored": [
+          "YMM6",
+          "YMM1",
+          "RDI",
+          "RCX"
+        ]
+      },
+      {
+        "input": [
+          "RDI",
+          "YMM1",
+          "RCX",
+          "YMM6"
+        ],
+        "padding": 0,
+        "scratch": "RAX",
+        "stored": [
+          "YMM1",
+          "YMM6",
+          "RDI",
+          "RCX"
+        ]
+      },
+      {
+        "input": [
+          "RDI",
+          "YMM1",
+          "YMM6",
+          "RCX"
+        ],
+        "padding": 0,
+        "scratch": "RAX",
+        "stored": [
+          "YMM1",
+          "YMM6",
+          "RDI",
+          "RCX"
+        ]
+      },
+      {
+        "input": [
+          "YMM6",
+          "RCX",
+          "RDI",
+          "YMM1"
+        ],
+        "padding": 0,
+        "scratch": "RAX",
+        "stored": [
+          "YMM6",
+          "YMM1",
+          "RCX",
+          "RDI"
+        ]
+      },
+      {
+        "input": [
+          "YMM6",
+          "RCX",
+          "YMM1",
+          "RDI"
+        ],
+        "padding": 0,
+        "scratch": "RAX",
+        "stored": [
+          "YMM6",
+          "YMM1",
+          "RCX",
+          "RDI"
+        ]
+      },
+      {
+        "input": [
+          "YMM6",
+          "RDI",
+          "RCX",
+          "YMM1"
+        ],
+        "padding": 0,
+        "scratch": "RAX",
+        "stored": [
+          "YMM6",
+          "YMM1",
+          "RDI",
+          "RCX"
+        ]
+      },
+      {
+        "input": [
+          "YMM6",
+          "RDI",
+          "YMM1",
+          "RCX"
+        ],
+        "padding": 0,
+        "scratch": "RAX",
+        "stored": [
+          "YMM6",
+          "YMM1",
+          "RDI",
+          "RCX"
+        ]
+      },
+      {
+        "input": [
+          "YMM6",
+          "YMM1",
+          "RCX",
+          "RDI"
+        ],
+        "padding": 0,
+        "scratch": "RAX",
+        "stored": [
+          "YMM6",
+          "YMM1",
+          "RCX",
+          "RDI"
+        ]
+      },
+      {
+        "input": [
+          "YMM6",
+          "YMM1",
+          "RDI",
+          "RCX"
+        ],
+        "padding": 0,
+        "scratch": "RAX",
+        "stored": [
+          "YMM6",
+          "YMM1",
+          "RDI",
+          "RCX"
+        ]
+      },
+      {
+        "input": [
+          "YMM1",
+          "RCX",
+          "RDI",
+          "YMM6"
+        ],
+        "padding": 0,
+        "scratch": "RAX",
+        "stored": [
+          "YMM1",
+          "YMM6",
+          "RCX",
+          "RDI"
+        ]
+      },
+      {
+        "input": [
+          "YMM1",
+          "RCX",
+          "YMM6",
+          "RDI"
+        ],
+        "padding": 0,
+        "scratch": "RAX",
+        "stored": [
+          "YMM1",
+          "YMM6",
+          "RCX",
+          "RDI"
+        ]
+      },
+      {
+        "input": [
+          "YMM1",
+          "RDI",
+          "RCX",
+          "YMM6"
+        ],
+        "padding": 0,
+        "scratch": "RAX",
+        "stored": [
+          "YMM1",
+          "YMM6",
+          "RDI",
+          "RCX"
+        ]
+      },
+      {
+        "input": [
+          "YMM1",
+          "RDI",
+          "YMM6",
+          "RCX"
+        ],
+        "padding": 0,
+        "scratch": "RAX",
+        "stored": [
+          "YMM1",
+          "YMM6",
+          "RDI",
+          "RCX"
+        ]
+      },
+      {
+        "input": [
+          "YMM1",
+          "YMM6",
+          "RCX",
+          "RDI"
+        ],
+        "padding": 0,
+        "scratch": "RAX",
+        "stored": [
+          "YMM1",
+          "YMM6",
+          "RCX",
+          "RDI"
+        ]
+      },
+      {
+        "input": [
+          "YMM1",
+          "YMM6",
+          "RDI",
+          "RCX"
+        ],
+        "padding": 0,
+        "scratch": "RAX",
+        "stored": [
+          "YMM1",
+          "YMM6",
+          "RDI",
+          "RCX"
+        ]
+      },
+      {
+        "input": [
+          "RAX",
+          "YMM3",
+          "RDI"
+        ],
+        "padding": 0,
+        "scratch": "RBP",
+        "stored": [
+          "YMM3",
+          "RAX",
+          "RDI"
+        ]
+      },
+      {
+        "input": [
+          "EAX",
+          "YMM6"
+        ],
+        "padding": 12,
+        "scratch": "RAX",
+        "stored": [
+          "YMM6",
+          "EAX"
+        ]
+      },
+      {
+        "input": [
+          "AL",
+          "RDI",
+          "YMM2"
+        ],
+        "padding": 7,
+        "scratch": "RAX",
+        "stored": [
+          "YMM2",
+          "RDI",
+          "AL"
+        ]
+      },
+      {
+        "input": [
+          "XMM5",
+          "ZMM1",
+          "YMM2"
+        ],
+        "padding": 0,
+        "scratch": "RAX",
+        "stored": [
+          "ZMM1",
+          "YMM2",
+          "XMM5"
+        ]
+      },
+      {
+        "input": [
+          "YMM5",
+          "YMM5",
+          "RDX"
+        ],
+        "padding": 8,
+        "scratch": "RAX",
+        "stored": [
+          "YMM5",
+          "YMM5",
+          "RDX"
+        ]
+      }
+    ],
+    "ranges": {
+      "choose_save_order": {
+        "end_rva": 8724079,
+        "instructions": 17,
+        "sha256": "2c50e6e30a7b2ad0f9fda7abcb4f70aa65c131d40c0bbd1106f9afedd6b08ed9",
+        "start_rva": 8724010
+      },
+      "measure_saved_bytes": {
+        "end_rva": 8728472,
+        "instructions": 22,
+        "sha256": "1cca71ba1bdb1c030ee52c9f1013cddd9edb8cbcf3b9d6897cc615f625d4e82d",
+        "start_rva": 8728388
+      },
+      "order_short_save_lists": {
+        "end_rva": 3452451,
+        "instructions": 71,
+        "sha256": "577db66e060ce03ea7c9b37c4231934accc77907c014457a926e23a842aba760",
+        "start_rva": 3452192
+      }
+    }
+  }
+}

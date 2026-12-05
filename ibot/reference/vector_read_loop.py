@@ -48,15 +48,20 @@ class ReadStackAlignment(NamedTuple):
     padding: int
 
 
-def plan_integer_stack_alignment(candidates: Sequence[int], saved: Sequence[int]) -> ReadStackAlignment:
-    """Choose the first physical GPR outside the save vector and round the push area to 16 bytes."""
-    registers = set(candidates)
-    if not registers.issuperset(saved):
-        raise NotImplementedError("Read-loop stack alignment with vector saves")
-    scratch = min(registers.difference(saved), default=None)
+def plan_read_stack_alignment(candidates: Sequence[int], saved: Sequence[int],
+                              widths: Sequence[int] | Mapping[int, int]) -> ReadStackAlignment:
+    """Choose the first unsaved GPR ID and pad the sum of the saved register widths to 16 bytes."""
+    scratch = min(set(candidates).difference(saved), default=None)
     if scratch is None:
         raise NotImplementedError("Read-loop stack alignment requires a GPR outside the save vector")
-    return ReadStackAlignment(scratch, (-8 * len(saved)) & 15)
+    return ReadStackAlignment(scratch, -sum(widths[r] for r in saved) & 15)
+
+
+def plan_integer_stack_alignment(candidates: Sequence[int], saved: Sequence[int]) -> ReadStackAlignment:
+    """Calculate alignment for a save vector containing only full-width integer registers."""
+    if not set(candidates).issuperset(saved):
+        raise NotImplementedError("Mixed register saves require register widths")
+    return plan_read_stack_alignment(candidates, saved, dict.fromkeys(candidates, 8))
 
 
 @dataclass(frozen=True)

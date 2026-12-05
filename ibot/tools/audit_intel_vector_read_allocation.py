@@ -37,7 +37,8 @@ def target_registers(vendor, tables, catalog):
                               discovery_integers=frozenset(r for addr, _, _, _, members in classes if addr in CLASSES for r in members),
                               export_eligible=frozenset().union(*(aliases[r] for r in (*GPR_ROOTS, *VECTOR_ROOTS))),
                               gprs=frozenset(GPR_ROOTS), partial_registers=frozenset((*classes[0][-1], *classes[7][-1])),
-                              low32=low32, vector256=vector256, fallback_call_reads=(roots[0x87], roots[0x88]))
+                              low32=low32, vector256=vector256, fallback_call_reads=(roots[0x87], roots[0x88]),
+                              widths=widths)
 
 
 class SourceAllocatedProbe(VirtualReadProbe):

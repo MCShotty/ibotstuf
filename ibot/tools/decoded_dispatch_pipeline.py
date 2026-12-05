@@ -287,7 +287,7 @@ def predict_through_inlining(functions, headers, symbols, tags, profile_entries,
 def predict_decoded(functions, headers, opcodes, ranks, symbols, tags, profile_entries, original_target, tool, *,
                     promote=None, observe_conversion_input=None, observe_inline_order=None, ntstore=False,
                     ntstore_threshold=NTSTORE_COUNT_THRESHOLD, ntstore_predecessor_order=None,
-                    vector_target=None, observe_vectorization=None, prefetch: PrefetchPolicy | None = None,
+                    vector_target=None, vector_align_stack=True, observe_vectorization=None, prefetch: PrefetchPolicy | None = None,
                     inline_options: InlineOptions | None = InlineOptions(), static_bt=False, cmpxchg_threshold=None,
                     profile_data=None, late_vector_passes=(), devector_hoist=False):
     fragments = {r: {label: headers[label].fragment for label in fn.layout} for r, fn in functions.items()}
@@ -330,7 +330,8 @@ def predict_decoded(functions, headers, opcodes, ranks, symbols, tags, profile_e
 
     def vectorize_reads(graph):
         nonlocal vector_decisions
-        result, vector_decisions = apply_read_vectorizer(graph, headers, symbols, opcodes, tool, vector_target)
+        result, vector_decisions = apply_read_vectorizer(graph, headers, symbols, opcodes, tool, vector_target,
+                                                        align_stack=vector_align_stack)
         for rva, fn in result.items():
             for label in fn.layout:
                 if label not in fragments[rva]:

@@ -36,6 +36,7 @@ class ReadRegisterTarget:
     low32: Mapping[int, int]
     vector256: Mapping[int, int]
     fallback_call_reads: tuple[int, ...]
+    widths: Sequence[int]
 
 
 @dataclass(frozen=True)

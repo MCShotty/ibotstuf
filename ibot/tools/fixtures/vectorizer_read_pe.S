@@ -45,6 +45,22 @@
     FIRST_READ_SECOND %xmm1, %xmm0, %xmm2
     .endif
 #endif
+#if defined(FIRST_READ_ROUND) || defined(FIRST_READ_CONSTANTS)
+    .if \offset == 0
+#ifdef FIRST_READ_ROUND
+    vaddss %xmm0, %xmm0, %xmm2
+    vroundss $0, %xmm2, %xmm0, %xmm1
+#else
+    vmovd %xmm0, %r11d
+    .set .Laddend,1
+    .rept FIRST_READ_CONSTANTS
+    addl $.Laddend, %r11d
+    .set .Laddend,.Laddend+1
+    .endr
+    vmovd %r11d, %xmm1
+#endif
+    .endif
+#endif
 #if defined(FIRST_READ_STORE_INDEXED) || defined(FIRST_READ_STORE_COMPUTED)
     .if \offset == 0
 #ifdef FIRST_READ_STORE_COMPUTED

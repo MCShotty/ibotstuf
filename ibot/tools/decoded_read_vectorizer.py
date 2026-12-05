@@ -14,7 +14,7 @@ from ibot.reference.vector_lift_values import Value, function_value, resolved_ca
 from ibot.reference.vector_loop_filter import filter_selected_loop
 from ibot.reference.vector_opcodes import admits_packed_opcode
 from ibot.reference.vector_read_allocation import ReadCallee, allocate_float_read
-from ibot.reference.vector_read_loop import assign_float_read, plan_float_read, plan_integer_stack_alignment, read_loop_invariants
+from ibot.reference.vector_read_loop import assign_float_read, plan_float_read, plan_read_stack_alignment, read_loop_invariants
 from ibot.reference.vectorization import CandidateInstruction, select_loop_candidates
 from ibot.reference.x86_shortening import prime_operand_count
 from .audit_intel_vector_call_snapshots import predict_rows
@@ -173,7 +173,10 @@ def apply_read_vectorizer(functions, headers, symbols, opcodes, tool, target, *,
             allocation = analysis.allocation
             stack_alignment = None
             if align_stack:
-                stack_alignment = plan_integer_stack_alignment(target.candidates[0], allocation.saved)
+                # The initialized frame builder keeps the allocator's order among equally wide saves.
+                ordered = tuple(sorted(allocation.saved, key=target.widths.__getitem__, reverse=True))
+                allocation = replace(allocation, saved=ordered)
+                stack_alignment = plan_read_stack_alignment(target.candidates[0], allocation.saved, target.widths)
             stage_plan = original_plan if updated is source else plan(updated)
             updated = assign_float_read(stage_plan, registers, allocation, replay_original_saves=True,
                                          repair_branches=False, stack_alignment=stack_alignment, low32=target.low32)

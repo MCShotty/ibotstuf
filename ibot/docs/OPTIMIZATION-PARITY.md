@@ -6,7 +6,7 @@ and original fingerprints](../evidence/retained-checkpoints.json) identify
 which claims and inputs came from that work. This restart uses a separate
 series of local reconstruction milestones.
 
-[Latest checkpoint · 791 · Fused multiply-add in the forward vectorizer](#reconstruction-791--fused-multiply-add-in-the-forward-vectorizer)
+[Latest checkpoint · 792 · Preserving vector registers in an aligned stack frame](#reconstruction-792--preserving-vector-registers-in-an-aligned-stack-frame)
 
 The independent compiler reproduces all 13 default passes and the
 complete linked code on the shipped Mono profile (601 selected functions,
@@ -27,6 +27,8 @@ Checkpoint 790 verifies which addresses the late vectorizer reads and
 which accumulator each half of a widened operation sees.
 Checkpoint 791 connects fused multiply-add and coefficient broadcasts to
 the PE compiler and checks every executed result lane against binary32 arithmetic.
+Checkpoint 792 recovers how Intel orders mixed register saves and verifies
+the addresses of their stack slots on both the scalar and packed paths.
 Remaining work includes indexed stores in the forward vectorizer, a production
 absolute switch-table handoff, and exception delivery on Windows.
 [Mono](../evidence/intel-1.0.10072.1125/package-mono-pe-dispatch.json) · [zlib](../evidence/intel-1.0.10072.1125/zlib-pe-dispatch-image.json) · [Remaining work and evidence](#rebuild-order)
@@ -19456,6 +19458,46 @@ would give `0x3f87338c`. The fixed-memory and preloaded-register programs
 agreed on every value with both operand orders.
 [PE vectorizer](../tools/decoded_read_vectorizer.py) · [Arithmetic and hardware comparison](../tools/audit_intel_vectorizer_fma_pe.py) · [Loop decisions, broadcast counts and lane results](../evidence/intel-1.0.10072.1125/vectorizer-fma-pe.json)
 
+## Reconstruction 792 · Preserving vector registers in an aligned stack frame
+
+The PE compiler can now widen loops that need to preserve both SIMD and
+integer registers. The original allocator gives the frame builder a list
+in register-number order. With its default alignment setting, the frame
+builder sorts that list by decreasing byte width and keeps the order of
+equal-width registers. Both entry paths save in that order. Both exits
+restore in reverse. Disabling `ibt-vec-save-restore-align-stack` leaves
+the allocator's order in place and omits the alignment frame.
+
+| First read loop | Vector registers saved | Integer registers saved | Saved bytes | Extra padding when aligned |
+| --- | --- | ---: | ---: | ---: |
+| Scalar rounding | YMM1 | 4 | 64 | 0 |
+| Three distinct integer addends | None | 5 | 40 | 8 |
+| Six distinct addends | YMM6–YMM7 | 5 | 104 | 8 |
+| Nine distinct addends | YMM6–YMM10 | 5 | 200 | 8 |
+
+The original frame worker sums the byte widths of the saved registers
+and pads the total to a multiple of 16. Its scratch choice compares exact
+register IDs. Supplying EAX in a worker-level comparison left RAX
+available. Supplying RAX itself selected the next candidate. The original
+sort and frame workers matched 29 lists, including all 24 permutations
+of two integer and two vector registers.
+
+Hardware traced the stack pointer before every instruction. With the
+default setting, every 32-byte vector slot began on a 32-byte boundary
+for both tested incoming stack alignments. With alignment disabled, the
+six- and nine-addend loops placed their vector slots 8 or 24 bytes past
+a boundary. Seven- and eight-element reads still saved and restored the
+registers even though they used the scalar path. A zero-length call skipped
+the frame entirely.
+
+Four Windows PEs ran with each alignment setting at two image addresses.
+The reconstruction matched all 14 enabled passes and every linked byte.
+Across 384 source and linked calls, the CPU traces recorded 320 vector
+saves and 320 matching restores. Every call returned with its original
+stack pointer. The Intel compiler used modeled Windows services. The
+replay sets the alignment field in the initialized compiler.
+[Register-frame calculation](../reference/vector_read_loop.py) · [Compiler and CPU comparison](../tools/audit_intel_vector_mixed_frames.py) · [Save order, stack slots and linked hashes](../evidence/intel-1.0.10072.1125/vector-mixed-frames.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -19896,6 +19938,8 @@ agreed on every value with both operand orders.
    Checkpoint 753 compares two address calculations for a store inside the
    loop, through executed output for the computed-base form and the
    generic builder's entry for the indexed form.
+   Checkpoint 792 follows width-ordered SIMD and integer saves through
+   the initialized compiler and hardware execution with both frame settings.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.
