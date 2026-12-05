@@ -117,7 +117,7 @@ def execute_checks(folder, mapped, entries, inner, unequal, specialized, base):
 
 
 def compare(folder, vendor, bundle, wire, tool, base, passes, inline, *, expect_pair, expect_cut, inner, unequal,
-            observe=None):
+            observe=None, specialized_owner=None):
     module, raw, section, exports = bundle
     mapped = pefile.PE(data=raw).get_memory_mapped_image(ImageBase=base)
     decoded = z.independent_decode(module.get_data(section.VirtualAddress, section.Misc_VirtualSize), section.VirtualAddress)
@@ -158,9 +158,9 @@ def compare(folder, vendor, bundle, wire, tool, base, passes, inline, *, expect_
     specialized = set()
     changed = {row['name']: row['changed_function_rvas'] for row in actual['passes'] if row['name'] in passes}
     if expect_cut:
-        owner = 'driver' if inline else 'kernel'
+        owner = specialized_owner or ('driver' if inline else 'kernel')
         assert changed[DEVECTOR] == [exports[owner]]
-        specialized = {'driver'} if inline else {'kernel', 'driver'}
+        specialized = {'driver'} if owner == 'driver' else {'kernel', 'driver'}
     linked_check, linked_returns = execute_checks(folder, mapped.ljust(output, b'\0') + built[-1], entries, inner,
                                                  unequal, specialized, base)
     differences = [[name, n] for (name, n), value in original_returns.items() if value != linked_returns[name, n]]

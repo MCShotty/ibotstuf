@@ -403,9 +403,26 @@ def predict_decoded(functions, headers, opcodes, ranks, symbols, tags, profile_e
     late_pairs = {}
     if late_vector_passes:
         @cache
+        def register_tables():
+            return register_aliases(tool)
+
+        @cache
         def late_tables():
             return (classify_opcodes(opcodes, wide_register_opcodes(tool)), instruction_flags(tool),
-                    memory_operand_indices(tool), register_aliases(tool)[1], opcodes, llvm_lift_tables(tool)[1])
+                    memory_operand_indices(tool), register_tables()[1], opcodes, llvm_lift_tables(tool)[1])
+
+        @cache
+        def spill_tables():
+            _, flags, _, aliases, _, desc = late_tables()
+            primary = primary_register_summaries(functions, symbols, desc, aliases, flags, indirect_profiles=profile_entries)
+            summaries = {symbol: primary.get(target.function, frozenset()) for symbol, target in symbols.items()}
+            return register_subregisters(tool), summaries
+
+        def spill_liveness(fn):
+            _, flags, _, aliases, _, desc = late_tables()
+            subs, summaries = spill_tables()
+            live = decoded_live_registers(fn, desc, aliases, subs, call_summaries=summaries, opcode_flags=flags)
+            return register_tables()[0], live.before
 
         @cache
         def widening_target():
@@ -417,7 +434,7 @@ def predict_decoded(functions, headers, opcodes, ranks, symbols, tags, profile_e
         for name in (DEVECTOR, REVECTOR):
             if name in late_vector_passes:
                 functions, attempts, pairs = apply_late_pass(name, functions, dominator_cache, fragments,
-                                                            late_tables, widening_target, symbols=symbols)
+                                                            late_tables, widening_target, spill_liveness, symbols=symbols)
                 late_results[name] = [[*row, n] for row, n in sorted(attempts.items())]
                 if pairs:
                     late_pairs[name] = pairs

@@ -12,6 +12,7 @@ from .devectorization import (DEFAULT_BLOCK_THRESHOLD, CleanupFacts, dead_instru
 from .guarded_block_layout import JCC, JMP, fix_guarded_branches
 from .inline_module import _label_generator
 from .inline_traversal import PUSH_OPCODES
+from .late_vector_spills import remove_loop_spills
 from .late_vector_widening import widen_loop
 from .loop_analysis import analyze_natural_loops
 from .ntstore import ARITHMETIC_OPCODES
@@ -238,7 +239,7 @@ def _prune(fn, loops, dominators, fragments, flags, aliases, labels):
     return fn, cuts, retired, moves
 
 
-def apply_late_pass(name, functions, dominator_cache, fragments, opcode_tables, widening_target, *, symbols=()):
+def apply_late_pass(name, functions, dominator_cache, fragments, opcode_tables, widening_target, spill_liveness, *, symbols=()):
     result = dict(functions)
     attempts = Counter()
     decisions = []
@@ -286,4 +287,7 @@ def apply_late_pass(name, functions, dominator_cache, fragments, opcode_tables, 
                 result[owner], removed = _cleanup_pruned(result[owner], opcodes, descriptors, flags, aliases)
                 if removed:
                     decisions.append(dict(owner=owner, removed_instructions=removed))
+                result[owner], spills = remove_loop_spills(result[owner], dominators, spill_liveness)
+                if spills:
+                    decisions.append(dict(owner=owner, spill_attempts=spills))
     return result, attempts, decisions

@@ -6,7 +6,7 @@ and original fingerprints](../evidence/retained-checkpoints.json) identify
 which claims and inputs came from that work. This restart uses a separate
 series of local reconstruction milestones.
 
-[Latest checkpoint · 787 · Repeated block merging after a cold path is removed](#reconstruction-787--repeated-block-merging-after-a-cold-path-is-removed)
+[Latest checkpoint · 788 · Removing stack spills in linked Windows loops](#reconstruction-788--removing-stack-spills-in-linked-windows-loops)
 
 The independent compiler reproduces all 13 default passes and the
 complete linked code on the shipped Mono profile (601 selected functions,
@@ -20,8 +20,10 @@ the returned value. Checkpoint 785 follows the complementary widening pass throu
 output and reads back the memory it changed. Checkpoint 786 matches how
 Intel moves zero definitions, repairs jumps, and removes stale flag writes.
 Checkpoint 787 follows successive block merges through to executed code.
-Remaining work includes late spill cleanup on linked programs, a production
-absolute switch-table handoff, and exception delivery on Windows.
+Checkpoint 788 matches how Intel selects temporary registers and removes
+stack accesses from the surviving loop. Remaining work includes the
+optional spill hoist, a production absolute switch-table handoff, and
+exception delivery on Windows.
 [Mono](../evidence/intel-1.0.10072.1125/package-mono-pe-dispatch.json) · [zlib](../evidence/intel-1.0.10072.1125/zlib-pe-dispatch-image.json) · [Remaining work and evidence](#rebuild-order)
 
 ## Reconstruction 1 · Control flow
@@ -19298,8 +19300,46 @@ its body after Intel copied it into its predecessor. In a chain with
 unequal profile words, the first predecessor's unknown count and miss
 value of three survived all three merges. The comparison also checks
 branches that still reference a retired block immediately after merging.
-Windows exception dispatch and linked spill cleanup remain open here.
+Checkpoint 788 follows the spill cleanup that runs after the merges.
 [Decoded merger](../reference/late_vector_screen.py) · [PE and native graph comparison](../tools/audit_intel_late_block_merging.py) · [Merge order, profiles and linked hashes](../evidence/intel-1.0.10072.1125/late-block-merging.json)
+
+## Reconstruction 788 · Removing stack spills in linked Windows loops
+
+After cutting the cold path, Intel recomputed loop membership and register
+liveness. It found a load followed by a store of the loaded register and a
+later subtract from the same stack displacement. When a register was free
+across the intervening instructions, Intel redirected the load to it,
+deleted the store and changed the subtract to use the register. The
+independent compiler matched the complete linked output and the full
+live-register mask at each observed lookup across eight cases and two
+load addresses. The original compiler ran with modeled Windows services.
+The source and linked x86-64 routines ran on hardware.
+
+| Compiled case | Chosen register or decision | Stack stores per scalar call, source → linked |
+| --- | --- | ---: |
+| 32-bit value | EAX | 12 → 0 |
+| 64-bit value | RAX | 12 → 0 |
+| EAX live at the subtract | R10D | 12 → 0 |
+| EAX live only at an intervening instruction | R10D | 12 → 0 |
+| Both candidates live | Keep the store | 12 → 12 |
+| Two stores in one block | R10D then EAX | 24 → 0 |
+| Subtract from a different stack displacement | Keep the store | 12 → 12 |
+| One packed training call among 3,000 | Skip specialization | 12 → 12 |
+
+In the two-store case the driver executed 24 register subtracts in place
+of the 24 memory subtracts. Intel solved and refined liveness again
+after each removal. In the intervening-read case EAX became available
+by the subtract, but it was still live when the preceding instruction
+read it. Intel selected R10D across that whole interval. With both
+candidates live, the register search returned empty and the translated
+loop kept all 12 store and subtract pairs.
+
+This callee reserved its own stack frame. With Intel's default inlining
+policy enabled the edits stayed in the separately emitted callee. The
+caller and callee returned the expected values on all eight checked
+inputs. The optional, default-off hoist is a separate step after this
+cleanup.
+[Loop selection and spill edits](../reference/late_vector_spills.py) · [Native compiler and hardware comparison](../tools/audit_intel_late_spill_cleanup.py) · [Live masks, register choices and executed accesses](../evidence/intel-1.0.10072.1125/late-spill-cleanup.json)
 
 ## Rebuild order
 
@@ -19336,6 +19376,8 @@ Windows exception dispatch and linked spill cleanup remain open here.
    and through the original branch-repair and flag-cleanup order.
    Checkpoint 787 verifies repeated block merging and profile forwarding
    through the linker and execution, including the separately emitted callee.
+   Checkpoint 788 checks the refreshed loop and register analyses through
+   successful and rejected spill removals and counts the executed stack accesses.
    Checkpoint 706 reproduces all default block-alignment choices from the
    profile and independently measured instruction sizes. Checkpoint 707
    reconstructs the complete call graph and function order from the

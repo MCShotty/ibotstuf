@@ -12,7 +12,7 @@ int main(void)
         return 1;
     }
 
-    uint32_t input[2], offsets[128];
+    uint32_t input[2], offsets[256];
     for (size_t count; (count = fread(input, sizeof(*input), 2, stdin)); ) {
         if (count != 2 || input[0] >= (uintptr_t)fixture_end - (uintptr_t)fixture_start)
             return 4;
