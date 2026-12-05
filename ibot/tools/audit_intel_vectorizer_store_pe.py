@@ -53,11 +53,12 @@ def observe_builder(dll, vendor):
 
 
 class StoreDecisionTrace(read_pe.NativeTrace):
-    def __init__(self, machine, vendor, owner):
+    def __init__(self, machine, vendor, owner, *, stop_at_generic=True):
         super().__init__(machine, vendor, owner)
         self.vendor = vendor
         self.selected, self.surviving = (), ()
         self.store_active = False
+        self.stop_at_generic = stop_at_generic
         self.decisions = []
         self.hooks += machine.watch((AFTER_LOOPS, SURVIVORS, ADMITTED, REQUEST, SECOND_LOOKUP,
                                      FIRST_PREDICATE, SECOND_PREDICATE, GENERIC), self.observe)
@@ -83,7 +84,8 @@ class StoreDecisionTrace(read_pe.NativeTrace):
         elif self.store_active:
             if site == GENERIC:
                 self.decisions.append(('generic_builder_entry', site))
-                vm.emu_stop()
+                if self.stop_at_generic:
+                    vm.emu_stop()
             elif site in (FIRST_PREDICATE, SECOND_PREDICATE):
                 self.decisions.append(('specialized_predicate', site, vm.reg_read(x86.UC_X86_REG_AL)))
             else:

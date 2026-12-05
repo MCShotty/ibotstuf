@@ -6,7 +6,7 @@ and original fingerprints](../evidence/retained-checkpoints.json) identify
 which claims and inputs came from that work. This restart uses a separate
 series of local reconstruction milestones.
 
-[Latest checkpoint · 793 · Default optimization on upstream xxHash](#reconstruction-793--default-optimization-on-upstream-xxhash)
+[Latest checkpoint · 794 · Indexed stores and the last value of a loop](#reconstruction-794--indexed-stores-and-the-last-value-of-a-loop)
 
 The independent compiler reproduces all 13 default passes and the
 complete linked code on the shipped Mono profile (601 selected functions,
@@ -32,8 +32,10 @@ the addresses of their stack slots on both the scalar and packed paths.
 Checkpoint 793 matches all 13 default passes on five workloads for a
 third codebase, upstream xxHash. It follows changes in function selection,
 inlining and block order through to the hashes returned on hardware.
-Remaining work includes indexed stores in the forward vectorizer, a production
-absolute switch-table handoff, and exception delivery on Windows.
+Checkpoint 794 follows indexed stores through the forward vectorizer's x86
+builder and checks the linked result when the last register value stays live.
+Remaining work includes the final linked behavior of admitted indexed stores,
+a production absolute switch-table handoff, and exception delivery on Windows.
 [Mono](../evidence/intel-1.0.10072.1125/package-mono-pe-dispatch.json) · [zlib](../evidence/intel-1.0.10072.1125/zlib-pe-dispatch-image.json) · [Remaining work and evidence](#rebuild-order)
 
 ## Reconstruction 1 · Control flow
@@ -19549,6 +19551,42 @@ Another 684 calls recorded instruction paths. The PE code ran on x86-64
 hardware, and the Intel compiler ran with modeled Windows services.
 [Upstream source](https://raw.githubusercontent.com/Cyan4973/xxHash/v0.8.3/xxhash.h) · [Compiler and execution comparison](../tools/audit_intel_xxhash_pe.py) · [Profile selection, pass comparisons, function ranges and returned hashes](../evidence/intel-1.0.10072.1125/xxhash-pe.json)
 
+## Reconstruction 794 · Indexed stores and the last value of a loop
+
+Two Windows programs wrote the same array and then copied its last element
+over its first. When the exit used the vector register from the last
+iteration, Intel's loop-output check kept the store loop scalar. When
+the exit reloaded the same word from the destination array, the loop
+passed that check and Intel accepted its vector plan. This held for
+both a float copy and a float square. The source programs produced
+identical buffers for each pair across all 42 inputs at both load addresses.
+
+| How the program uses the last element | Intel's decision with forward vectorization enabled | Observation |
+| --- | --- | --- |
+| Only the indexed store uses it | Accept the store loop | The x86 block inserter receives an empty instruction for the store |
+| Reload from the array after the loop | Accept the store loop | The block inserter receives the same empty instruction |
+| Use the register after the loop | Retain the scalar store loop and widen the separate read loop | Both 1,224-byte linked images match Intel and execute all the indexed stores |
+
+For the admitted loops the working block already held a 256-bit indexed
+load. The square loop also held a packed multiply. Their opcodes and
+operands matched the independent read-loop planner. The scalar store had
+six machine operands. Its separate x86 builder received zero resolved
+arguments and a width of 256 bits. It returned its initial opcode zero
+(`PHI`) with zero operands. The compiler copied that instruction into a
+one-element batch for insertion. Intel's standalone encoder emitted zero
+bytes and zero fixups for the copied row. The initialized compiler replay
+ends at insertion for these four cases. Their final linked output is open.
+
+All six default translations and both register-live translations matched
+the reconstruction through every enabled pass, relocation and linked byte
+at two load addresses. For the register-live programs, a 17-element call
+executed 17 scalar indexed stores and one final register store. The
+separate read loop executed two packed loads and one scalar load.
+Hardware returned the expected complete 1,024-byte buffer in all 1,176
+source and translated comparisons, including adjacent input and output
+buffers. Intel's compiler ran with modeled Windows services.
+[Compiler comparison](../tools/audit_intel_indexed_store_recipes.py) · [Windows loop source](../tools/fixtures/vectorizer_read_pe.S) · [Builder inputs, linked images and hardware counts](../evidence/intel-1.0.10072.1125/indexed-store-recipes.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -19993,6 +20031,9 @@ hardware, and the Intel compiler ran with modeled Windows services.
    generic builder's entry for the indexed form.
    Checkpoint 792 follows width-ordered SIMD and integer saves through
    the initialized compiler and hardware execution with both frame settings.
+   Checkpoint 794 follows an admitted indexed store through its x86
+   instruction batch and verifies the linked scalar store when the last
+   register value is read after the loop.
 3. **Verify a production absolute-table handoff.** Locate an original
    source-to-translation pair with an absolute table and compare the
    writer's relocation state and output with the pinned replays.

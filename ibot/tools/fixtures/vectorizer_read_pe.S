@@ -75,6 +75,16 @@
     cmpq %r10, %rax
     jne .Lread\@
     movq %rax, \offset(%r15)
+#if defined(FIRST_READ_LAST_FROM_REGISTER) || defined(FIRST_READ_LAST_FROM_ARRAY)
+    .if \offset == 0
+#ifdef FIRST_READ_LAST_FROM_ARRAY
+    vmovss -4(%rdi,%rax,4), %xmm5
+    vmovss %xmm5, (%rdi)
+#else
+    vmovss FIRST_READ_VALUE, (%rdi)
+#endif
+    .endif
+#endif
 #ifdef FIRST_READ_LIVE_RESULT
     .if \offset == 0
     vmovss %xmm1, (%rdi)

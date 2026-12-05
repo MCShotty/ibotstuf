@@ -22,7 +22,7 @@ ADJACENT_COUNTS = ((32, 7, 8), (8, 9, 7), (64, 16, 17))
 ALIGNMENTS = (0, 4)
 
 
-def _measure(directory, image, entry, calls, square):
+def _measure(directory, image, entry, calls, square, *, copy_last_to_first=False, fixture_base=None):
     fmaf = ctypes.CDLL('libm.so.6').fmaf
     fmaf.argtypes, fmaf.restype = (ctypes.c_float,) * 3, ctypes.c_float
     numerical = bytes(expected_byte(x, 16, fmaf, arithmetic=True) for x in INPUTS)
@@ -42,11 +42,15 @@ def _measure(directory, image, entry, calls, square):
         expected = initial.copy()
         expected[output_offset:output_offset+count] = numerical[:count]
         expected[output_offset:output_offset+written_words*WORD_BYTES] = word_values[:written_words*WORD_BYTES]
+        if copy_last_to_first and written_words:
+            last = (written_words - 1) * WORD_BYTES
+            expected[output_offset:output_offset+WORD_BYTES] = word_values[last:last+WORD_BYTES]
         request.extend(struct.pack('<5I', count, first, second, input_offset, output_offset))
         request.extend(initial)
         cases.append((input_offset, input_bytes, output_offset, output_bytes, written_words, expected))
 
-    data = run_fixture_trace(directory, image, entry, request, f'-DSQUARE_STORE_ARENA={ARENA_BYTES}')
+    data = run_fixture_trace(directory, image, entry, request, f'-DSQUARE_STORE_ARENA={ARENA_BYTES}',
+                             fixture_base=fixture_base)
     paths, comparisons = [], []
     expected_digest, actual_digest = hashlib.sha256(), hashlib.sha256()
     cursor = 0
@@ -77,9 +81,10 @@ def _measure(directory, image, entry, calls, square):
     return paths, comparisons, expected_digest.hexdigest(), actual_digest.hexdigest()
 
 
-def trace_store_calls(directory, image, entry, calls, *, square=True):
+def trace_store_calls(directory, image, entry, calls, *, square=True, copy_last_to_first=False, fixture_base=None):
     """Trace a profile workload while checking its full output and boundary bytes."""
-    paths, comparisons, _, _ = _measure(directory, image, entry, [(*call, 0, False) for call in calls], square)
+    paths, comparisons, _, _ = _measure(directory, image, entry, [(*call, 0, False) for call in calls], square,
+                                        copy_last_to_first=copy_last_to_first, fixture_base=fixture_base)
     assert all(case['first_difference'] is None for case in comparisons), comparisons
     return paths
 
@@ -99,13 +104,15 @@ def _store_slots(image, entry, size):
     return slots
 
 
-def check_store_paths(directory, image, entry, size, *, square=True):
+def check_store_paths(directory, image, entry, size, *, square=True, copy_last_to_first=False, fixture_base=None):
     """Compare each indexed float store and the surrounding memory against the source semantics."""
     calls = [(*counts, input_alignment, output_alignment, False)
              for counts, input_alignment, output_alignment in product(COUNTS, ALIGNMENTS, ALIGNMENTS)]
     for (count, first, second), out in product(ADJACENT_COUNTS, ALIGNMENTS):
         calls.append((count, first, second, (out + max(count, first * WORD_BYTES)) % 32, out, True))
-    paths, comparisons, expected_sha256, actual_sha256 = _measure(directory, image, entry, calls, square)
+    paths, comparisons, expected_sha256, actual_sha256 = _measure(directory, image, entry, calls, square,
+                                                                 copy_last_to_first=copy_last_to_first,
+                                                                 fixture_base=fixture_base)
     slots = _store_slots(image, entry, size)
     cases = []
     for call, path, comparison in zip(calls, paths, comparisons, strict=True):
