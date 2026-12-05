@@ -116,7 +116,8 @@ def execute_checks(folder, mapped, entries, inner, unequal, specialized, base):
     return dict(checked_calls=len(cases), paths_sha256=digest.hexdigest(), routes=routes), results
 
 
-def compare(folder, vendor, bundle, wire, tool, base, passes, inline, *, expect_pair, expect_cut, inner, unequal):
+def compare(folder, vendor, bundle, wire, tool, base, passes, inline, *, expect_pair, expect_cut, inner, unequal,
+            observe=None):
     module, raw, section, exports = bundle
     mapped = pefile.PE(data=raw).get_memory_mapped_image(ImageBase=base)
     decoded = z.independent_decode(module.get_data(section.VirtualAddress, section.Misc_VirtualSize), section.VirtualAddress)
@@ -135,6 +136,7 @@ def compare(folder, vendor, bundle, wire, tool, base, passes, inline, *, expect_
     built, ranges = rebuild_with_ranges(module, source.discovery, blocks, order, forms, tool, base, output)
     ctx, = machine.get(FRAME + 0x820, 'Q')
     loops = LateLoops(machine, ctx)
+    extra = observe(machine, vendor) if observe is not None else None
     visits = Counter()
     sites = {DE_PAIR: 'de_pair', RE_PAIR: 're_pair', CUT_EDGE: 'cut', WIDEN_VECTOR_BLOCK: 'widen'}
     machine.watch(sites, lambda vm, pc, size, site: visits.update((sites[site],)))
@@ -163,11 +165,14 @@ def compare(folder, vendor, bundle, wire, tool, base, passes, inline, *, expect_
                                                  unequal, specialized, base)
     differences = [[name, n] for (name, n), value in original_returns.items() if value != linked_returns[name, n]]
     assert len(differences) == (len(specialized) * len(CHECK_INPUTS) // 2 if unequal else 0)
-    return dict(inline=inline, settings=settings, native_events=dict(visits), pairs=edges,
+    result = dict(inline=inline, settings=settings, native_events=dict(visits), pairs=edges,
                 initial_loop_checks=decisions.get('late_vector_checks', {}), changed_functions=changed,
                 passes=[r['name'] for r in actual['passes']], symbolic_inputs_sha256=exact['symbolic_inputs_sha256'],
                 linked_bytes=len(built[-1]), linked_sha256=exact['linked_sha256'], source_cpu=source_check,
                 linked_cpu=linked_check, changed_returns=differences)
+    if extra is not None:
+        result.update(extra.check(folder, mapped, exports, output, built[-1], entries, base, specialized, edges))
+    return result
 
 
 def audit(dll, cc):

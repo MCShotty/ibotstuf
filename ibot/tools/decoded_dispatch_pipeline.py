@@ -405,11 +405,11 @@ def predict_decoded(functions, headers, opcodes, ranks, symbols, tags, profile_e
         @cache
         def late_tables():
             return (classify_opcodes(opcodes, wide_register_opcodes(tool)), instruction_flags(tool),
-                    memory_operand_indices(tool), register_aliases(tool)[1])
+                    memory_operand_indices(tool), register_aliases(tool)[1], opcodes, llvm_lift_tables(tool)[1])
 
         @cache
         def widening_target():
-            _, flags, memory, _ = late_tables()
+            _, flags, memory, _, _, _ = late_tables()
             return late_widening_target(tool, opcodes, flags, memory)
 
         if set(late_vector_passes) - {DEVECTOR, REVECTOR}:
@@ -417,7 +417,7 @@ def predict_decoded(functions, headers, opcodes, ranks, symbols, tags, profile_e
         for name in (DEVECTOR, REVECTOR):
             if name in late_vector_passes:
                 functions, attempts, pairs = apply_late_pass(name, functions, dominator_cache, fragments,
-                                                            late_tables, widening_target)
+                                                            late_tables, widening_target, symbols=symbols)
                 late_results[name] = [[*row, n] for row, n in sorted(attempts.items())]
                 if pairs:
                     late_pairs[name] = pairs

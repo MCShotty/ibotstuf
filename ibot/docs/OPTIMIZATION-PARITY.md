@@ -6,7 +6,7 @@ and original fingerprints](../evidence/retained-checkpoints.json) identify
 which claims and inputs came from that work. This restart uses a separate
 series of local reconstruction milestones.
 
-[Latest checkpoint · 785 · Widening packed stores in a linked Windows PE](#reconstruction-785--widening-packed-stores-in-a-linked-windows-pe)
+[Latest checkpoint · 786 · Moving zero definitions through a temporary block](#reconstruction-786--moving-zero-definitions-through-a-temporary-block)
 
 The independent compiler reproduces all 13 default passes and the
 complete linked code on the shipped Mono profile (601 selected functions,
@@ -17,9 +17,10 @@ optimization together on that zlib workload. Checkpoint 784 matches a
 positive late de-vectorization rewrite through linked code and hardware
 execution. It also identifies an input on which the original rewrite changes
 the returned value. Checkpoint 785 follows the complementary widening pass through linked
-output and reads back the memory it changed. Remaining work includes
-late-pass cleanup on larger programs, a production absolute switch-table
-handoff, and exception delivery on Windows.
+output and reads back the memory it changed. Checkpoint 786 matches how
+Intel moves zero definitions, repairs jumps, and removes stale flag writes.
+Remaining work includes late spill cleanup on linked programs, a production
+absolute switch-table handoff, and exception delivery on Windows.
 [Mono](../evidence/intel-1.0.10072.1125/package-mono-pe-dispatch.json) · [zlib](../evidence/intel-1.0.10072.1125/zlib-pe-dispatch-image.json) · [Remaining work and evidence](#rebuild-order)
 
 ## Reconstruction 1 · Control flow
@@ -19171,8 +19172,8 @@ names in the pinned Intel build. Upstream LLVM supplied the register
 classes. The recovered exclusions, scalar mnemonic rule and arithmetic
 family tables reproduced all four Intel answers for every opcode. This
 PE exercises pruning without zero-definition motion. Checkpoint 785
-follows positive widening. Zero motion and spill cleanup on linked PE
-workloads remain open.
+follows positive widening. Checkpoint 786 follows zero motion and flag
+cleanup on a linked PE. Late spill cleanup remains open.
 [Loop selection and pruning](../reference/late_vector_screen.py) · [Opcode classifications](../reference/late_vector_opcodes.py) · [Windows PE and CPU comparison](../tools/audit_intel_late_vector_siblings.py) · [Profiles, decisions, returns and linked hashes](../evidence/intel-1.0.10072.1125/late-vector-siblings.json)
 
 ## Reconstruction 785 · Widening packed stores in a linked Windows PE
@@ -19220,6 +19221,49 @@ application names recorded zero writes to compiler pass gates. This
 checkpoint explicitly enabled widening to recover its behavior.
 [Decoded widening](../reference/late_vector_widening.py) · [PE, compiler and CPU comparison](../tools/audit_intel_late_vector_stores.py) · [Linked hashes, instruction widths and all 32 returned words](../evidence/intel-1.0.10072.1125/late-vector-stores.json) · [Original preset and startup gates](../evidence/intel-1.0.10072.1125/compiler-application-presets.json)
 
+## Reconstruction 786 · Moving zero definitions through a temporary block
+
+On a selected scalar/vector loop pair, Intel can move zero assignments
+out of the branch that chooses between the loops. We added a zeroing
+`MOV` and `XOR` to that branch and followed both instructions from the
+original PE to the final linked code. Five code, training and inlining
+cases matched the original compiler at two load addresses. All checked
+source and linked calls returned the same value.
+
+The worker scans the member blocks of the selected loop. It takes the
+instructions in source order, prepends each to the sampled successor,
+and gives a copy to a new block on the other path. The new block keeps
+the original order. Intel inserts it in the physical layout immediately
+after the last block in the function's ownership list. In the inlined
+caller, that position was between two blocks that previously shared a
+fallthrough. Intel inserted a jump from the first to the second. It then
+cut the cold edge and retired the temporary block and the packed loop.
+The jump survived, even though its destination was adjacent again.
+
+| Compiled case | Zero instructions executed per caller invocation before / after | Linked bytes |
+| --- | ---: | ---: |
+| One zeroing move | 4 / 12 | 196 |
+| Independent zeroing move and XOR | 8 / 24 | 216 |
+| Same pair, with inlining disabled | 8 / 24 | 136 |
+| Later byte read of the zeroed register in the guard | 4 / 4 | 196 |
+| One training call takes the packed loop | 8 / 8 | 232 |
+
+Hardware traces showed the moved pair executing in reverse order in
+the scalar loop. Disabling inlining moved the edit into the separately
+emitted callee. A `TEST` of `R10B` after the zeroing write to `R10D`
+prevented the motion. Intel still removed the cold loop. Its cleanup then
+removed the byte test because the next instruction overwrote EFLAGS.
+The snapshots distinguish that later removal from the earlier alias
+check that retained the move.
+
+The comparison records the owned blocks, physical order, zeroing
+instructions, edges and both edge profile words before motion, after
+motion, after the cut, and after retirement whenever those stages ran.
+It also checks the reconstructed complete linked image against Intel's
+writer. Linear block merging and spill cleanup remain to be exercised
+through the linked PE pipeline.
+[Loop edits and cleanup](../reference/late_vector_screen.py) · [PE and hardware comparison](../tools/audit_intel_late_zero_motion.py) · [Intermediate layouts, execution order and linked hashes](../evidence/intel-1.0.10072.1125/late-zero-motion.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -19251,6 +19295,8 @@ checkpoint explicitly enabled widening to recover its behavior.
    packed input can change its result.
    Checkpoint 785 follows successful and partially applied re-vectorization
    through linked code, instruction widths and the values stored in memory.
+   Checkpoint 786 follows zero definitions into the surviving scalar loop
+   and through the original branch-repair and flag-cleanup order.
    Checkpoint 706 reproduces all default block-alignment choices from the
    profile and independently measured instruction sizes. Checkpoint 707
    reconstructs the complete call graph and function order from the

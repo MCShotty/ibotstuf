@@ -1,0 +1,4233 @@
+{
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "placements": [
+    25165824,
+    41943040
+  ],
+  "scenarios": {
+    "later_byte_read": {
+      "changed_functions": {
+        "AngelFireDeVector": [
+          4096
+        ]
+      },
+      "changed_returns": [],
+      "initial_loop_checks": {
+        "AngelFireDeVector": [
+          [
+            4096,
+            1,
+            4,
+            2,
+            36000,
+            "inspect_children",
+            1
+          ],
+          [
+            4096,
+            2,
+            1,
+            0,
+            36000,
+            "child_count",
+            1
+          ],
+          [
+            4096,
+            6,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ],
+          [
+            4128,
+            1,
+            4,
+            2,
+            0,
+            "sample_threshold",
+            2
+          ],
+          [
+            4128,
+            2,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ],
+          [
+            4128,
+            3,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ]
+        ]
+      },
+      "inline": true,
+      "linked_bytes": 196,
+      "linked_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "aa01cf96aab386ed66d77d5be1222befc6c486c3d3e55d3f70637911578a0c44",
+        "routes": {
+          "driver_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 67
+          },
+          "driver_odd": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 67
+          },
+          "kernel_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 76
+          },
+          "kernel_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713344,
+            "scalar_adds": 0,
+            "steps": 72
+          }
+        }
+      },
+      "linked_sha256": "09c128a4089214517a1d743ed17a76ca7a548f2e529a3860d3a6374ef015792b",
+      "module_sha256": "3a15e8bbb8ca7b901d9a9d8398b858293f0b36a2e7c59b2bb2cdc70552359294",
+      "native_events": {
+        "cut": 1,
+        "de_pair": 1
+      },
+      "pairs": {
+        "AngelFireDeVector": [
+          {
+            "common_dominator": 4199,
+            "header": 4199,
+            "owner": 4096,
+            "sibling": 4200,
+            "sibling_samples": 36000,
+            "vector": 4201,
+            "vector_samples": 0
+          },
+          {
+            "cut_edges": [
+              [
+                4199,
+                4201,
+                4200
+              ]
+            ],
+            "owner": 4096,
+            "retired_blocks": [
+              4201
+            ]
+          },
+          {
+            "owner": 4096,
+            "removed_instructions": [
+              [
+                4199,
+                "TEST8rr"
+              ]
+            ]
+          }
+        ]
+      },
+      "passes": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireDeVector",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "profile": {
+        "observed_instructions": 243000,
+        "profile_sha256": "761551d1b148e15c6821e59bf865126edd10cf1482e9e39bb7f3fcbf330ad878",
+        "scalar_calls": 3000,
+        "training_calls": 3000,
+        "vector_calls": 0
+      },
+      "settings": {
+        "DoDeVector": 1
+      },
+      "source_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "37e771f0b6690ab66252378c86512442ef4884d74273f599136ee63d1d23abce",
+        "routes": {
+          "driver_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 81
+          },
+          "driver_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713397,
+            "scalar_adds": 0,
+            "steps": 77
+          },
+          "kernel_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 76
+          },
+          "kernel_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713344,
+            "scalar_adds": 0,
+            "steps": 72
+          }
+        }
+      },
+      "symbolic_inputs_sha256": "9d15da7705b71131fb31d50889b2ea30c56cd521d96570119442877235503b0b",
+      "zero_motion": {
+        "layout_stages": {
+          "cut": {
+            "blocks": {
+              "0": {
+                "edge_profiles": [
+                  [
+                    3000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  2
+                ],
+                "ends_in_jump": false,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              },
+              "1": {
+                "edge_profiles": [],
+                "edges": [],
+                "ends_in_jump": false,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              },
+              "2": {
+                "edge_profiles": [
+                  [
+                    12000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  3
+                ],
+                "ends_in_jump": false,
+                "samples": 12000,
+                "tests": [
+                  "TEST8rr",
+                  "TEST32ri"
+                ],
+                "zeroes": [
+                  "MOV32ri"
+                ]
+              },
+              "3": {
+                "edge_profiles": [
+                  [
+                    24000,
+                    0
+                  ],
+                  [
+                    12000,
+                    0
+                  ]
+                ],
+                "edges": [
+                  3,
+                  5
+                ],
+                "ends_in_jump": false,
+                "samples": 36000,
+                "tests": [],
+                "zeroes": []
+              },
+              "4": {
+                "edge_profiles": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "edges": [
+                  4,
+                  5
+                ],
+                "ends_in_jump": true,
+                "samples": 0,
+                "tests": [],
+                "zeroes": []
+              },
+              "5": {
+                "edge_profiles": [
+                  [
+                    9000,
+                    0
+                  ],
+                  [
+                    3000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  2,
+                  6
+                ],
+                "ends_in_jump": false,
+                "samples": 12000,
+                "tests": [],
+                "zeroes": []
+              },
+              "6": {
+                "edge_profiles": [
+                  [
+                    3000,
+                    0
+                  ]
+                ],
+                "edges": [
+                  1
+                ],
+                "ends_in_jump": false,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              }
+            },
+            "layout": [
+              0,
+              2,
+              3,
+              5,
+              6,
+              1,
+              4
+            ],
+            "owned": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          "end": {
+            "blocks": {
+              "0": {
+                "edge_profiles": [
+                  [
+                    3000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  2
+                ],
+                "ends_in_jump": false,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              },
+              "1": {
+                "edge_profiles": [],
+                "edges": [],
+                "ends_in_jump": false,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              },
+              "2": {
+                "edge_profiles": [
+                  [
+                    12000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  3
+                ],
+                "ends_in_jump": false,
+                "samples": 12000,
+                "tests": [
+                  "TEST32ri"
+                ],
+                "zeroes": [
+                  "MOV32ri"
+                ]
+              },
+              "3": {
+                "edge_profiles": [
+                  [
+                    24000,
+                    0
+                  ],
+                  [
+                    12000,
+                    0
+                  ]
+                ],
+                "edges": [
+                  3,
+                  5
+                ],
+                "ends_in_jump": false,
+                "samples": 36000,
+                "tests": [],
+                "zeroes": []
+              },
+              "5": {
+                "edge_profiles": [
+                  [
+                    9000,
+                    0
+                  ],
+                  [
+                    3000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  2,
+                  6
+                ],
+                "ends_in_jump": false,
+                "samples": 12000,
+                "tests": [],
+                "zeroes": []
+              },
+              "6": {
+                "edge_profiles": [
+                  [
+                    3000,
+                    0
+                  ]
+                ],
+                "edges": [
+                  1
+                ],
+                "ends_in_jump": false,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              }
+            },
+            "layout": [
+              0,
+              2,
+              3,
+              5,
+              6,
+              1
+            ],
+            "owned": [
+              0,
+              1,
+              2,
+              3,
+              5,
+              6
+            ]
+          },
+          "entry": {
+            "blocks": {
+              "0": {
+                "edge_profiles": [
+                  [
+                    3000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  2
+                ],
+                "ends_in_jump": false,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              },
+              "1": {
+                "edge_profiles": [],
+                "edges": [],
+                "ends_in_jump": false,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              },
+              "2": {
+                "edge_profiles": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    12000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  4,
+                  3
+                ],
+                "ends_in_jump": false,
+                "samples": 12000,
+                "tests": [
+                  "TEST8rr",
+                  "TEST32ri"
+                ],
+                "zeroes": [
+                  "MOV32ri"
+                ]
+              },
+              "3": {
+                "edge_profiles": [
+                  [
+                    24000,
+                    0
+                  ],
+                  [
+                    12000,
+                    0
+                  ]
+                ],
+                "edges": [
+                  3,
+                  5
+                ],
+                "ends_in_jump": false,
+                "samples": 36000,
+                "tests": [],
+                "zeroes": []
+              },
+              "4": {
+                "edge_profiles": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "edges": [
+                  4,
+                  5
+                ],
+                "ends_in_jump": true,
+                "samples": 0,
+                "tests": [],
+                "zeroes": []
+              },
+              "5": {
+                "edge_profiles": [
+                  [
+                    9000,
+                    0
+                  ],
+                  [
+                    3000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  2,
+                  6
+                ],
+                "ends_in_jump": false,
+                "samples": 12000,
+                "tests": [],
+                "zeroes": []
+              },
+              "6": {
+                "edge_profiles": [
+                  [
+                    3000,
+                    0
+                  ]
+                ],
+                "edges": [
+                  1
+                ],
+                "ends_in_jump": false,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              }
+            },
+            "layout": [
+              0,
+              2,
+              3,
+              5,
+              6,
+              1,
+              4
+            ],
+            "owned": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          "moved": {
+            "blocks": {
+              "0": {
+                "edge_profiles": [
+                  [
+                    3000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  2
+                ],
+                "ends_in_jump": false,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              },
+              "1": {
+                "edge_profiles": [],
+                "edges": [],
+                "ends_in_jump": false,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              },
+              "2": {
+                "edge_profiles": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    12000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  4,
+                  3
+                ],
+                "ends_in_jump": false,
+                "samples": 12000,
+                "tests": [
+                  "TEST8rr",
+                  "TEST32ri"
+                ],
+                "zeroes": [
+                  "MOV32ri"
+                ]
+              },
+              "3": {
+                "edge_profiles": [
+                  [
+                    24000,
+                    0
+                  ],
+                  [
+                    12000,
+                    0
+                  ]
+                ],
+                "edges": [
+                  3,
+                  5
+                ],
+                "ends_in_jump": false,
+                "samples": 36000,
+                "tests": [],
+                "zeroes": []
+              },
+              "4": {
+                "edge_profiles": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "edges": [
+                  4,
+                  5
+                ],
+                "ends_in_jump": true,
+                "samples": 0,
+                "tests": [],
+                "zeroes": []
+              },
+              "5": {
+                "edge_profiles": [
+                  [
+                    9000,
+                    0
+                  ],
+                  [
+                    3000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  2,
+                  6
+                ],
+                "ends_in_jump": false,
+                "samples": 12000,
+                "tests": [],
+                "zeroes": []
+              },
+              "6": {
+                "edge_profiles": [
+                  [
+                    3000,
+                    0
+                  ]
+                ],
+                "edges": [
+                  1
+                ],
+                "ends_in_jump": false,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              }
+            },
+            "layout": [
+              0,
+              2,
+              3,
+              5,
+              6,
+              1,
+              4
+            ],
+            "owned": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          "retired": {
+            "blocks": {
+              "0": {
+                "edge_profiles": [
+                  [
+                    3000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  2
+                ],
+                "ends_in_jump": false,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              },
+              "1": {
+                "edge_profiles": [],
+                "edges": [],
+                "ends_in_jump": false,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              },
+              "2": {
+                "edge_profiles": [
+                  [
+                    12000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  3
+                ],
+                "ends_in_jump": false,
+                "samples": 12000,
+                "tests": [
+                  "TEST8rr",
+                  "TEST32ri"
+                ],
+                "zeroes": [
+                  "MOV32ri"
+                ]
+              },
+              "3": {
+                "edge_profiles": [
+                  [
+                    24000,
+                    0
+                  ],
+                  [
+                    12000,
+                    0
+                  ]
+                ],
+                "edges": [
+                  3,
+                  5
+                ],
+                "ends_in_jump": false,
+                "samples": 36000,
+                "tests": [],
+                "zeroes": []
+              },
+              "5": {
+                "edge_profiles": [
+                  [
+                    9000,
+                    0
+                  ],
+                  [
+                    3000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  2,
+                  6
+                ],
+                "ends_in_jump": false,
+                "samples": 12000,
+                "tests": [],
+                "zeroes": []
+              },
+              "6": {
+                "edge_profiles": [
+                  [
+                    3000,
+                    0
+                  ]
+                ],
+                "edges": [
+                  1
+                ],
+                "ends_in_jump": false,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              }
+            },
+            "layout": [
+              0,
+              2,
+              3,
+              5,
+              6,
+              1
+            ],
+            "owned": [
+              0,
+              1,
+              2,
+              3,
+              5,
+              6
+            ]
+          }
+        },
+        "linked_cpu": {
+          "driver_0": {
+            "order_per_iteration": [
+              "MOV32ri"
+            ],
+            "total": 4
+          },
+          "driver_1": {
+            "order_per_iteration": [
+              "MOV32ri"
+            ],
+            "total": 4
+          },
+          "kernel_0": {
+            "order_per_iteration": [
+              "MOV32ri"
+            ],
+            "total": 4
+          },
+          "kernel_1": {
+            "order_per_iteration": [
+              "MOV32ri"
+            ],
+            "total": 4
+          }
+        },
+        "native_moves": 0,
+        "source_cpu": {
+          "driver_0": {
+            "order_per_iteration": [
+              "MOV32ri"
+            ],
+            "total": 4
+          },
+          "driver_1": {
+            "order_per_iteration": [
+              "MOV32ri"
+            ],
+            "total": 4
+          },
+          "kernel_0": {
+            "order_per_iteration": [
+              "MOV32ri"
+            ],
+            "total": 4
+          },
+          "kernel_1": {
+            "order_per_iteration": [
+              "MOV32ri"
+            ],
+            "total": 4
+          }
+        }
+      }
+    },
+    "one_vector_call": {
+      "changed_functions": {
+        "AngelFireDeVector": []
+      },
+      "changed_returns": [],
+      "initial_loop_checks": {
+        "AngelFireDeVector": [
+          [
+            4096,
+            1,
+            4,
+            2,
+            35988,
+            "inspect_children",
+            2
+          ],
+          [
+            4096,
+            2,
+            1,
+            0,
+            35988,
+            "child_count",
+            1
+          ],
+          [
+            4096,
+            6,
+            1,
+            0,
+            12,
+            "sample_threshold",
+            1
+          ],
+          [
+            4128,
+            1,
+            4,
+            2,
+            0,
+            "sample_threshold",
+            2
+          ],
+          [
+            4128,
+            2,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ],
+          [
+            4128,
+            3,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ]
+        ]
+      },
+      "inline": true,
+      "linked_bytes": 232,
+      "linked_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "eb6342a771eaae35c8abb9382fbd563140a9ca073df0bf537baa840c3a839954",
+        "routes": {
+          "driver_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 76
+          },
+          "driver_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713397,
+            "scalar_adds": 0,
+            "steps": 80
+          },
+          "kernel_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 77
+          },
+          "kernel_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713344,
+            "scalar_adds": 0,
+            "steps": 73
+          }
+        }
+      },
+      "linked_sha256": "2916c3f9317701b943e89626c8b12ee90eccdff030f4a162a93118b9fd396735",
+      "module_sha256": "9684588700c3aa7d7d6340518186cfa57f3c7e72c187c17edca110a4e962e411",
+      "native_events": {},
+      "pairs": {},
+      "passes": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireDeVector",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "profile": {
+        "observed_instructions": 245996,
+        "profile_sha256": "911bfe1eb0b80c39da3aa3c4b628615947d66e75f07a8984dbaa5a7b3316123a",
+        "scalar_calls": 2999,
+        "training_calls": 3000,
+        "vector_calls": 1
+      },
+      "settings": {
+        "DoDeVector": 1
+      },
+      "source_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "ed65852af75b9e0f9cab45996d7af56a91e7f9a1253cfa23c1d7ee1500fd2635",
+        "routes": {
+          "driver_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 82
+          },
+          "driver_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713397,
+            "scalar_adds": 0,
+            "steps": 78
+          },
+          "kernel_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 77
+          },
+          "kernel_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713344,
+            "scalar_adds": 0,
+            "steps": 73
+          }
+        }
+      },
+      "symbolic_inputs_sha256": "b97f4bee3cd437d64c04f41269a4dbd74296567b1ad646f55bd1ef33875e082e",
+      "zero_motion": {
+        "layout_stages": {
+          "end": {
+            "blocks": {
+              "0": {
+                "edge_profiles": [
+                  [
+                    3000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  2
+                ],
+                "ends_in_jump": false,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              },
+              "1": {
+                "edge_profiles": [],
+                "edges": [],
+                "ends_in_jump": false,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              },
+              "2": {
+                "edge_profiles": [
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    11996,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  4,
+                  3
+                ],
+                "ends_in_jump": false,
+                "samples": 12000,
+                "tests": [
+                  "TEST32ri"
+                ],
+                "zeroes": [
+                  "MOV32ri",
+                  "XOR32rr"
+                ]
+              },
+              "3": {
+                "edge_profiles": [
+                  [
+                    23992,
+                    0
+                  ],
+                  [
+                    11996,
+                    0
+                  ]
+                ],
+                "edges": [
+                  3,
+                  5
+                ],
+                "ends_in_jump": false,
+                "samples": 35988,
+                "tests": [],
+                "zeroes": []
+              },
+              "4": {
+                "edge_profiles": [
+                  [
+                    8,
+                    0
+                  ],
+                  [
+                    4,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  4,
+                  5
+                ],
+                "ends_in_jump": true,
+                "samples": 12,
+                "tests": [],
+                "zeroes": []
+              },
+              "5": {
+                "edge_profiles": [
+                  [
+                    9000,
+                    0
+                  ],
+                  [
+                    3000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  2,
+                  6
+                ],
+                "ends_in_jump": false,
+                "samples": 12000,
+                "tests": [],
+                "zeroes": []
+              },
+              "6": {
+                "edge_profiles": [
+                  [
+                    3000,
+                    0
+                  ]
+                ],
+                "edges": [
+                  1
+                ],
+                "ends_in_jump": false,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              }
+            },
+            "layout": [
+              0,
+              2,
+              3,
+              5,
+              6,
+              1,
+              4
+            ],
+            "owned": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          "entry": {
+            "blocks": {
+              "0": {
+                "edge_profiles": [
+                  [
+                    3000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  2
+                ],
+                "ends_in_jump": false,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              },
+              "1": {
+                "edge_profiles": [],
+                "edges": [],
+                "ends_in_jump": false,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              },
+              "2": {
+                "edge_profiles": [
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    11996,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  4,
+                  3
+                ],
+                "ends_in_jump": false,
+                "samples": 12000,
+                "tests": [
+                  "TEST32ri"
+                ],
+                "zeroes": [
+                  "MOV32ri",
+                  "XOR32rr"
+                ]
+              },
+              "3": {
+                "edge_profiles": [
+                  [
+                    23992,
+                    0
+                  ],
+                  [
+                    11996,
+                    0
+                  ]
+                ],
+                "edges": [
+                  3,
+                  5
+                ],
+                "ends_in_jump": false,
+                "samples": 35988,
+                "tests": [],
+                "zeroes": []
+              },
+              "4": {
+                "edge_profiles": [
+                  [
+                    8,
+                    0
+                  ],
+                  [
+                    4,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  4,
+                  5
+                ],
+                "ends_in_jump": true,
+                "samples": 12,
+                "tests": [],
+                "zeroes": []
+              },
+              "5": {
+                "edge_profiles": [
+                  [
+                    9000,
+                    0
+                  ],
+                  [
+                    3000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  2,
+                  6
+                ],
+                "ends_in_jump": false,
+                "samples": 12000,
+                "tests": [],
+                "zeroes": []
+              },
+              "6": {
+                "edge_profiles": [
+                  [
+                    3000,
+                    0
+                  ]
+                ],
+                "edges": [
+                  1
+                ],
+                "ends_in_jump": false,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              }
+            },
+            "layout": [
+              0,
+              2,
+              3,
+              5,
+              6,
+              1,
+              4
+            ],
+            "owned": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          }
+        },
+        "linked_cpu": {
+          "driver_0": {
+            "order_per_iteration": [
+              "MOV32ri",
+              "XOR32rr"
+            ],
+            "total": 8
+          },
+          "driver_1": {
+            "order_per_iteration": [
+              "MOV32ri",
+              "XOR32rr"
+            ],
+            "total": 8
+          },
+          "kernel_0": {
+            "order_per_iteration": [
+              "MOV32ri",
+              "XOR32rr"
+            ],
+            "total": 8
+          },
+          "kernel_1": {
+            "order_per_iteration": [
+              "MOV32ri",
+              "XOR32rr"
+            ],
+            "total": 8
+          }
+        },
+        "native_moves": 0,
+        "source_cpu": {
+          "driver_0": {
+            "order_per_iteration": [
+              "MOV32ri",
+              "XOR32rr"
+            ],
+            "total": 8
+          },
+          "driver_1": {
+            "order_per_iteration": [
+              "MOV32ri",
+              "XOR32rr"
+            ],
+            "total": 8
+          },
+          "kernel_0": {
+            "order_per_iteration": [
+              "MOV32ri",
+              "XOR32rr"
+            ],
+            "total": 8
+          },
+          "kernel_1": {
+            "order_per_iteration": [
+              "MOV32ri",
+              "XOR32rr"
+            ],
+            "total": 8
+          }
+        }
+      }
+    },
+    "one_zero": {
+      "changed_functions": {
+        "AngelFireDeVector": [
+          4096
+        ]
+      },
+      "changed_returns": [],
+      "initial_loop_checks": {
+        "AngelFireDeVector": [
+          [
+            4096,
+            1,
+            4,
+            2,
+            36000,
+            "inspect_children",
+            1
+          ],
+          [
+            4096,
+            2,
+            1,
+            0,
+            36000,
+            "child_count",
+            1
+          ],
+          [
+            4096,
+            6,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ],
+          [
+            4128,
+            1,
+            4,
+            2,
+            0,
+            "sample_threshold",
+            2
+          ],
+          [
+            4128,
+            2,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ],
+          [
+            4128,
+            3,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ]
+        ]
+      },
+      "inline": true,
+      "linked_bytes": 196,
+      "linked_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "327d7382153398a30b10d7d2b6dcb29a341cb0bc24e8d4b2e37e7c49b96cc42c",
+        "routes": {
+          "driver_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 76
+          },
+          "driver_odd": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 76
+          },
+          "kernel_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 72
+          },
+          "kernel_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713344,
+            "scalar_adds": 0,
+            "steps": 68
+          }
+        }
+      },
+      "linked_sha256": "ec8d885ac537a9d942654eb1bfc9026e3838a80941a8e7bd8ee25b0dbf851f39",
+      "module_sha256": "87ed81f13a8343f1019086aa2d1c6692dd275a85f2894623919981326fe0e0cc",
+      "native_events": {
+        "cut": 1,
+        "de_pair": 1
+      },
+      "pairs": {
+        "AngelFireDeVector": [
+          {
+            "common_dominator": 4196,
+            "header": 4196,
+            "owner": 4096,
+            "sibling": 4197,
+            "sibling_samples": 36000,
+            "vector": 4198,
+            "vector_samples": 0
+          },
+          {
+            "owner": 4096,
+            "zero_motion": [
+              {
+                "cold": 4198,
+                "guard": 4196,
+                "hot": 4197,
+                "opcodes": [
+                  "MOV32ri"
+                ],
+                "temporary": 4201
+              }
+            ]
+          },
+          {
+            "cut_edges": [
+              [
+                4196,
+                4201,
+                4197
+              ]
+            ],
+            "owner": 4096,
+            "retired_blocks": [
+              4201,
+              4198
+            ]
+          }
+        ]
+      },
+      "passes": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireDeVector",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "profile": {
+        "observed_instructions": 231000,
+        "profile_sha256": "497b26207b47afbb49ae7b9e82f95fce22283010938066c7c764834062dbd726",
+        "scalar_calls": 3000,
+        "training_calls": 3000,
+        "vector_calls": 0
+      },
+      "settings": {
+        "DoDeVector": 1
+      },
+      "source_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "5ebdaee9d7d142dfbc852b58af5ff17d4b8c3c8757723fe55607ca043fcf2234",
+        "routes": {
+          "driver_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 77
+          },
+          "driver_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713397,
+            "scalar_adds": 0,
+            "steps": 73
+          },
+          "kernel_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 72
+          },
+          "kernel_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713344,
+            "scalar_adds": 0,
+            "steps": 68
+          }
+        }
+      },
+      "symbolic_inputs_sha256": "2b56f16750e8f0aceb774d80a8735a00f0275c66307b9c22ee22696603d1758b",
+      "zero_motion": {
+        "layout_stages": {
+          "cut": {
+            "blocks": {
+              "0": {
+                "edge_profiles": [
+                  [
+                    3000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  2
+                ],
+                "ends_in_jump": false,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              },
+              "1": {
+                "edge_profiles": [],
+                "edges": [],
+                "ends_in_jump": false,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              },
+              "2": {
+                "edge_profiles": [
+                  [
+                    12000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  3
+                ],
+                "ends_in_jump": false,
+                "samples": 12000,
+                "tests": [
+                  "TEST32ri"
+                ],
+                "zeroes": []
+              },
+              "3": {
+                "edge_profiles": [
+                  [
+                    24000,
+                    0
+                  ],
+                  [
+                    12000,
+                    0
+                  ]
+                ],
+                "edges": [
+                  3,
+                  5
+                ],
+                "ends_in_jump": false,
+                "samples": 36000,
+                "tests": [],
+                "zeroes": [
+                  "MOV32ri"
+                ]
+              },
+              "4": {
+                "edge_profiles": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "edges": [
+                  4,
+                  5
+                ],
+                "ends_in_jump": true,
+                "samples": 0,
+                "tests": [],
+                "zeroes": []
+              },
+              "5": {
+                "edge_profiles": [
+                  [
+                    9000,
+                    0
+                  ],
+                  [
+                    3000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  2,
+                  6
+                ],
+                "ends_in_jump": false,
+                "samples": 12000,
+                "tests": [],
+                "zeroes": []
+              },
+              "6": {
+                "edge_profiles": [
+                  [
+                    3000,
+                    0
+                  ]
+                ],
+                "edges": [
+                  1
+                ],
+                "ends_in_jump": true,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              },
+              "7": {
+                "edge_profiles": [
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "edges": [
+                  4
+                ],
+                "ends_in_jump": true,
+                "samples": 0,
+                "tests": [],
+                "zeroes": [
+                  "MOV32ri"
+                ]
+              }
+            },
+            "layout": [
+              0,
+              2,
+              3,
+              5,
+              6,
+              7,
+              1,
+              4
+            ],
+            "owned": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "end": {
+            "blocks": {
+              "0": {
+                "edge_profiles": [
+                  [
+                    3000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  2
+                ],
+                "ends_in_jump": false,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              },
+              "1": {
+                "edge_profiles": [],
+                "edges": [],
+                "ends_in_jump": false,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              },
+              "2": {
+                "edge_profiles": [
+                  [
+                    12000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  3
+                ],
+                "ends_in_jump": false,
+                "samples": 12000,
+                "tests": [
+                  "TEST32ri"
+                ],
+                "zeroes": []
+              },
+              "3": {
+                "edge_profiles": [
+                  [
+                    24000,
+                    0
+                  ],
+                  [
+                    12000,
+                    0
+                  ]
+                ],
+                "edges": [
+                  3,
+                  5
+                ],
+                "ends_in_jump": false,
+                "samples": 36000,
+                "tests": [],
+                "zeroes": [
+                  "MOV32ri"
+                ]
+              },
+              "5": {
+                "edge_profiles": [
+                  [
+                    9000,
+                    0
+                  ],
+                  [
+                    3000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  2,
+                  6
+                ],
+                "ends_in_jump": false,
+                "samples": 12000,
+                "tests": [],
+                "zeroes": []
+              },
+              "6": {
+                "edge_profiles": [
+                  [
+                    3000,
+                    0
+                  ]
+                ],
+                "edges": [
+                  1
+                ],
+                "ends_in_jump": true,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              }
+            },
+            "layout": [
+              0,
+              2,
+              3,
+              5,
+              6,
+              1
+            ],
+            "owned": [
+              0,
+              1,
+              2,
+              3,
+              5,
+              6
+            ]
+          },
+          "entry": {
+            "blocks": {
+              "0": {
+                "edge_profiles": [
+                  [
+                    3000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  2
+                ],
+                "ends_in_jump": false,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              },
+              "1": {
+                "edge_profiles": [],
+                "edges": [],
+                "ends_in_jump": false,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              },
+              "2": {
+                "edge_profiles": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    12000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  4,
+                  3
+                ],
+                "ends_in_jump": false,
+                "samples": 12000,
+                "tests": [
+                  "TEST32ri"
+                ],
+                "zeroes": [
+                  "MOV32ri"
+                ]
+              },
+              "3": {
+                "edge_profiles": [
+                  [
+                    24000,
+                    0
+                  ],
+                  [
+                    12000,
+                    0
+                  ]
+                ],
+                "edges": [
+                  3,
+                  5
+                ],
+                "ends_in_jump": false,
+                "samples": 36000,
+                "tests": [],
+                "zeroes": []
+              },
+              "4": {
+                "edge_profiles": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "edges": [
+                  4,
+                  5
+                ],
+                "ends_in_jump": true,
+                "samples": 0,
+                "tests": [],
+                "zeroes": []
+              },
+              "5": {
+                "edge_profiles": [
+                  [
+                    9000,
+                    0
+                  ],
+                  [
+                    3000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  2,
+                  6
+                ],
+                "ends_in_jump": false,
+                "samples": 12000,
+                "tests": [],
+                "zeroes": []
+              },
+              "6": {
+                "edge_profiles": [
+                  [
+                    3000,
+                    0
+                  ]
+                ],
+                "edges": [
+                  1
+                ],
+                "ends_in_jump": false,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              }
+            },
+            "layout": [
+              0,
+              2,
+              3,
+              5,
+              6,
+              1,
+              4
+            ],
+            "owned": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          "moved": {
+            "blocks": {
+              "0": {
+                "edge_profiles": [
+                  [
+                    3000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  2
+                ],
+                "ends_in_jump": false,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              },
+              "1": {
+                "edge_profiles": [],
+                "edges": [],
+                "ends_in_jump": false,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              },
+              "2": {
+                "edge_profiles": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    12000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  7,
+                  3
+                ],
+                "ends_in_jump": false,
+                "samples": 12000,
+                "tests": [
+                  "TEST32ri"
+                ],
+                "zeroes": []
+              },
+              "3": {
+                "edge_profiles": [
+                  [
+                    24000,
+                    0
+                  ],
+                  [
+                    12000,
+                    0
+                  ]
+                ],
+                "edges": [
+                  3,
+                  5
+                ],
+                "ends_in_jump": false,
+                "samples": 36000,
+                "tests": [],
+                "zeroes": [
+                  "MOV32ri"
+                ]
+              },
+              "4": {
+                "edge_profiles": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "edges": [
+                  4,
+                  5
+                ],
+                "ends_in_jump": true,
+                "samples": 0,
+                "tests": [],
+                "zeroes": []
+              },
+              "5": {
+                "edge_profiles": [
+                  [
+                    9000,
+                    0
+                  ],
+                  [
+                    3000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  2,
+                  6
+                ],
+                "ends_in_jump": false,
+                "samples": 12000,
+                "tests": [],
+                "zeroes": []
+              },
+              "6": {
+                "edge_profiles": [
+                  [
+                    3000,
+                    0
+                  ]
+                ],
+                "edges": [
+                  1
+                ],
+                "ends_in_jump": true,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              },
+              "7": {
+                "edge_profiles": [
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "edges": [
+                  4
+                ],
+                "ends_in_jump": true,
+                "samples": 0,
+                "tests": [],
+                "zeroes": [
+                  "MOV32ri"
+                ]
+              }
+            },
+            "layout": [
+              0,
+              2,
+              3,
+              5,
+              6,
+              7,
+              1,
+              4
+            ],
+            "owned": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "retired": {
+            "blocks": {
+              "0": {
+                "edge_profiles": [
+                  [
+                    3000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  2
+                ],
+                "ends_in_jump": false,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              },
+              "1": {
+                "edge_profiles": [],
+                "edges": [],
+                "ends_in_jump": false,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              },
+              "2": {
+                "edge_profiles": [
+                  [
+                    12000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  3
+                ],
+                "ends_in_jump": false,
+                "samples": 12000,
+                "tests": [
+                  "TEST32ri"
+                ],
+                "zeroes": []
+              },
+              "3": {
+                "edge_profiles": [
+                  [
+                    24000,
+                    0
+                  ],
+                  [
+                    12000,
+                    0
+                  ]
+                ],
+                "edges": [
+                  3,
+                  5
+                ],
+                "ends_in_jump": false,
+                "samples": 36000,
+                "tests": [],
+                "zeroes": [
+                  "MOV32ri"
+                ]
+              },
+              "5": {
+                "edge_profiles": [
+                  [
+                    9000,
+                    0
+                  ],
+                  [
+                    3000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  2,
+                  6
+                ],
+                "ends_in_jump": false,
+                "samples": 12000,
+                "tests": [],
+                "zeroes": []
+              },
+              "6": {
+                "edge_profiles": [
+                  [
+                    3000,
+                    0
+                  ]
+                ],
+                "edges": [
+                  1
+                ],
+                "ends_in_jump": true,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              }
+            },
+            "layout": [
+              0,
+              2,
+              3,
+              5,
+              6,
+              1
+            ],
+            "owned": [
+              0,
+              1,
+              2,
+              3,
+              5,
+              6
+            ]
+          }
+        },
+        "linked_cpu": {
+          "driver_0": {
+            "order_per_iteration": [
+              "MOV32ri"
+            ],
+            "total": 12
+          },
+          "driver_1": {
+            "order_per_iteration": [
+              "MOV32ri"
+            ],
+            "total": 12
+          },
+          "kernel_0": {
+            "order_per_iteration": [
+              "MOV32ri"
+            ],
+            "total": 4
+          },
+          "kernel_1": {
+            "order_per_iteration": [
+              "MOV32ri"
+            ],
+            "total": 4
+          }
+        },
+        "native_moves": 1,
+        "source_cpu": {
+          "driver_0": {
+            "order_per_iteration": [
+              "MOV32ri"
+            ],
+            "total": 4
+          },
+          "driver_1": {
+            "order_per_iteration": [
+              "MOV32ri"
+            ],
+            "total": 4
+          },
+          "kernel_0": {
+            "order_per_iteration": [
+              "MOV32ri"
+            ],
+            "total": 4
+          },
+          "kernel_1": {
+            "order_per_iteration": [
+              "MOV32ri"
+            ],
+            "total": 4
+          }
+        }
+      }
+    },
+    "separate_callee": {
+      "changed_functions": {
+        "AngelFireDeVector": [
+          4128
+        ]
+      },
+      "changed_returns": [],
+      "initial_loop_checks": {
+        "AngelFireDeVector": [
+          [
+            4128,
+            1,
+            4,
+            2,
+            36000,
+            "inspect_children",
+            1
+          ],
+          [
+            4128,
+            2,
+            1,
+            0,
+            36000,
+            "child_count",
+            1
+          ],
+          [
+            4128,
+            5,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ]
+        ]
+      },
+      "inline": false,
+      "linked_bytes": 136,
+      "linked_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "2fb34f28e3c9b5d45355dbf96678c039ba71f120b02bf2f47c76158e272ce927",
+        "routes": {
+          "driver_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 90
+          },
+          "driver_odd": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 90
+          },
+          "kernel_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 85
+          },
+          "kernel_odd": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 85
+          }
+        }
+      },
+      "linked_sha256": "9463cd43abaca99527f7b9393d03cd7df3a1b838a6d52ff1569b7d35f935e45b",
+      "module_sha256": "9684588700c3aa7d7d6340518186cfa57f3c7e72c187c17edca110a4e962e411",
+      "native_events": {
+        "cut": 1,
+        "de_pair": 1
+      },
+      "pairs": {
+        "AngelFireDeVector": [
+          {
+            "common_dominator": 4149,
+            "header": 4149,
+            "owner": 4128,
+            "sibling": 4171,
+            "sibling_samples": 36000,
+            "vector": 4182,
+            "vector_samples": 0
+          },
+          {
+            "owner": 4128,
+            "zero_motion": [
+              {
+                "cold": 4182,
+                "guard": 4149,
+                "hot": 4171,
+                "opcodes": [
+                  "MOV32ri",
+                  "XOR32rr"
+                ],
+                "temporary": 4198
+              }
+            ]
+          },
+          {
+            "cut_edges": [
+              [
+                4149,
+                4198,
+                4171
+              ]
+            ],
+            "owner": 4128,
+            "retired_blocks": [
+              4198,
+              4182
+            ]
+          }
+        ]
+      },
+      "passes": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireDeVector",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "profile": {
+        "observed_instructions": 246000,
+        "profile_sha256": "70e7257a009c55272160006aa52bef2cdf6bdc437edc0328a47f0ebf7f9142a1",
+        "scalar_calls": 3000,
+        "training_calls": 3000,
+        "vector_calls": 0
+      },
+      "settings": {
+        "DoDeVector": 1,
+        "DoInline": 0
+      },
+      "source_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "ed65852af75b9e0f9cab45996d7af56a91e7f9a1253cfa23c1d7ee1500fd2635",
+        "routes": {
+          "driver_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 82
+          },
+          "driver_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713397,
+            "scalar_adds": 0,
+            "steps": 78
+          },
+          "kernel_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 77
+          },
+          "kernel_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713344,
+            "scalar_adds": 0,
+            "steps": 73
+          }
+        }
+      },
+      "symbolic_inputs_sha256": "d51a3372151f84347f8c4356a3f6fc59f46a536a3d173423f6b4a44c1b8db559",
+      "zero_motion": {
+        "layout_stages": {
+          "cut": {
+            "blocks": {
+              "0": {
+                "edge_profiles": [
+                  [
+                    3000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  1
+                ],
+                "ends_in_jump": false,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              },
+              "1": {
+                "edge_profiles": [
+                  [
+                    12000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  2
+                ],
+                "ends_in_jump": false,
+                "samples": 12000,
+                "tests": [
+                  "TEST32ri"
+                ],
+                "zeroes": []
+              },
+              "2": {
+                "edge_profiles": [
+                  [
+                    24000,
+                    0
+                  ],
+                  [
+                    12000,
+                    0
+                  ]
+                ],
+                "edges": [
+                  2,
+                  4
+                ],
+                "ends_in_jump": false,
+                "samples": 36000,
+                "tests": [],
+                "zeroes": [
+                  "XOR32rr",
+                  "MOV32ri"
+                ]
+              },
+              "3": {
+                "edge_profiles": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "edges": [
+                  3,
+                  4
+                ],
+                "ends_in_jump": true,
+                "samples": 0,
+                "tests": [],
+                "zeroes": []
+              },
+              "4": {
+                "edge_profiles": [
+                  [
+                    9000,
+                    0
+                  ],
+                  [
+                    3000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  1,
+                  5
+                ],
+                "ends_in_jump": false,
+                "samples": 12000,
+                "tests": [],
+                "zeroes": []
+              },
+              "5": {
+                "edge_profiles": [],
+                "edges": [],
+                "ends_in_jump": false,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              },
+              "6": {
+                "edge_profiles": [
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "edges": [
+                  3
+                ],
+                "ends_in_jump": true,
+                "samples": 0,
+                "tests": [],
+                "zeroes": [
+                  "MOV32ri",
+                  "XOR32rr"
+                ]
+              }
+            },
+            "layout": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6,
+              3
+            ],
+            "owned": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          "end": {
+            "blocks": {
+              "0": {
+                "edge_profiles": [
+                  [
+                    3000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  1
+                ],
+                "ends_in_jump": false,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              },
+              "1": {
+                "edge_profiles": [
+                  [
+                    12000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  2
+                ],
+                "ends_in_jump": false,
+                "samples": 12000,
+                "tests": [
+                  "TEST32ri"
+                ],
+                "zeroes": []
+              },
+              "2": {
+                "edge_profiles": [
+                  [
+                    24000,
+                    0
+                  ],
+                  [
+                    12000,
+                    0
+                  ]
+                ],
+                "edges": [
+                  2,
+                  4
+                ],
+                "ends_in_jump": false,
+                "samples": 36000,
+                "tests": [],
+                "zeroes": [
+                  "XOR32rr",
+                  "MOV32ri"
+                ]
+              },
+              "4": {
+                "edge_profiles": [
+                  [
+                    9000,
+                    0
+                  ],
+                  [
+                    3000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  1,
+                  5
+                ],
+                "ends_in_jump": false,
+                "samples": 12000,
+                "tests": [],
+                "zeroes": []
+              },
+              "5": {
+                "edge_profiles": [],
+                "edges": [],
+                "ends_in_jump": false,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              }
+            },
+            "layout": [
+              0,
+              1,
+              2,
+              4,
+              5
+            ],
+            "owned": [
+              0,
+              1,
+              2,
+              4,
+              5
+            ]
+          },
+          "entry": {
+            "blocks": {
+              "0": {
+                "edge_profiles": [
+                  [
+                    3000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  1
+                ],
+                "ends_in_jump": false,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              },
+              "1": {
+                "edge_profiles": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    12000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  3,
+                  2
+                ],
+                "ends_in_jump": false,
+                "samples": 12000,
+                "tests": [
+                  "TEST32ri"
+                ],
+                "zeroes": [
+                  "MOV32ri",
+                  "XOR32rr"
+                ]
+              },
+              "2": {
+                "edge_profiles": [
+                  [
+                    24000,
+                    0
+                  ],
+                  [
+                    12000,
+                    0
+                  ]
+                ],
+                "edges": [
+                  2,
+                  4
+                ],
+                "ends_in_jump": false,
+                "samples": 36000,
+                "tests": [],
+                "zeroes": []
+              },
+              "3": {
+                "edge_profiles": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "edges": [
+                  3,
+                  4
+                ],
+                "ends_in_jump": true,
+                "samples": 0,
+                "tests": [],
+                "zeroes": []
+              },
+              "4": {
+                "edge_profiles": [
+                  [
+                    9000,
+                    0
+                  ],
+                  [
+                    3000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  1,
+                  5
+                ],
+                "ends_in_jump": false,
+                "samples": 12000,
+                "tests": [],
+                "zeroes": []
+              },
+              "5": {
+                "edge_profiles": [],
+                "edges": [],
+                "ends_in_jump": false,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              }
+            },
+            "layout": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              3
+            ],
+            "owned": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "moved": {
+            "blocks": {
+              "0": {
+                "edge_profiles": [
+                  [
+                    3000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  1
+                ],
+                "ends_in_jump": false,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              },
+              "1": {
+                "edge_profiles": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    12000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  6,
+                  2
+                ],
+                "ends_in_jump": false,
+                "samples": 12000,
+                "tests": [
+                  "TEST32ri"
+                ],
+                "zeroes": []
+              },
+              "2": {
+                "edge_profiles": [
+                  [
+                    24000,
+                    0
+                  ],
+                  [
+                    12000,
+                    0
+                  ]
+                ],
+                "edges": [
+                  2,
+                  4
+                ],
+                "ends_in_jump": false,
+                "samples": 36000,
+                "tests": [],
+                "zeroes": [
+                  "XOR32rr",
+                  "MOV32ri"
+                ]
+              },
+              "3": {
+                "edge_profiles": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "edges": [
+                  3,
+                  4
+                ],
+                "ends_in_jump": true,
+                "samples": 0,
+                "tests": [],
+                "zeroes": []
+              },
+              "4": {
+                "edge_profiles": [
+                  [
+                    9000,
+                    0
+                  ],
+                  [
+                    3000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  1,
+                  5
+                ],
+                "ends_in_jump": false,
+                "samples": 12000,
+                "tests": [],
+                "zeroes": []
+              },
+              "5": {
+                "edge_profiles": [],
+                "edges": [],
+                "ends_in_jump": false,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              },
+              "6": {
+                "edge_profiles": [
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "edges": [
+                  3
+                ],
+                "ends_in_jump": true,
+                "samples": 0,
+                "tests": [],
+                "zeroes": [
+                  "MOV32ri",
+                  "XOR32rr"
+                ]
+              }
+            },
+            "layout": [
+              0,
+              1,
+              2,
+              4,
+              5,
+              6,
+              3
+            ],
+            "owned": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          "retired": {
+            "blocks": {
+              "0": {
+                "edge_profiles": [
+                  [
+                    3000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  1
+                ],
+                "ends_in_jump": false,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              },
+              "1": {
+                "edge_profiles": [
+                  [
+                    12000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  2
+                ],
+                "ends_in_jump": false,
+                "samples": 12000,
+                "tests": [
+                  "TEST32ri"
+                ],
+                "zeroes": []
+              },
+              "2": {
+                "edge_profiles": [
+                  [
+                    24000,
+                    0
+                  ],
+                  [
+                    12000,
+                    0
+                  ]
+                ],
+                "edges": [
+                  2,
+                  4
+                ],
+                "ends_in_jump": false,
+                "samples": 36000,
+                "tests": [],
+                "zeroes": [
+                  "XOR32rr",
+                  "MOV32ri"
+                ]
+              },
+              "4": {
+                "edge_profiles": [
+                  [
+                    9000,
+                    0
+                  ],
+                  [
+                    3000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  1,
+                  5
+                ],
+                "ends_in_jump": false,
+                "samples": 12000,
+                "tests": [],
+                "zeroes": []
+              },
+              "5": {
+                "edge_profiles": [],
+                "edges": [],
+                "ends_in_jump": false,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              }
+            },
+            "layout": [
+              0,
+              1,
+              2,
+              4,
+              5
+            ],
+            "owned": [
+              0,
+              1,
+              2,
+              4,
+              5
+            ]
+          }
+        },
+        "linked_cpu": {
+          "driver_0": {
+            "order_per_iteration": [
+              "XOR32rr",
+              "MOV32ri"
+            ],
+            "total": 24
+          },
+          "driver_1": {
+            "order_per_iteration": [
+              "XOR32rr",
+              "MOV32ri"
+            ],
+            "total": 24
+          },
+          "kernel_0": {
+            "order_per_iteration": [
+              "XOR32rr",
+              "MOV32ri"
+            ],
+            "total": 24
+          },
+          "kernel_1": {
+            "order_per_iteration": [
+              "XOR32rr",
+              "MOV32ri"
+            ],
+            "total": 24
+          }
+        },
+        "native_moves": 2,
+        "source_cpu": {
+          "driver_0": {
+            "order_per_iteration": [
+              "MOV32ri",
+              "XOR32rr"
+            ],
+            "total": 8
+          },
+          "driver_1": {
+            "order_per_iteration": [
+              "MOV32ri",
+              "XOR32rr"
+            ],
+            "total": 8
+          },
+          "kernel_0": {
+            "order_per_iteration": [
+              "MOV32ri",
+              "XOR32rr"
+            ],
+            "total": 8
+          },
+          "kernel_1": {
+            "order_per_iteration": [
+              "MOV32ri",
+              "XOR32rr"
+            ],
+            "total": 8
+          }
+        }
+      }
+    },
+    "two_zeroes": {
+      "changed_functions": {
+        "AngelFireDeVector": [
+          4096
+        ]
+      },
+      "changed_returns": [],
+      "initial_loop_checks": {
+        "AngelFireDeVector": [
+          [
+            4096,
+            1,
+            4,
+            2,
+            36000,
+            "inspect_children",
+            1
+          ],
+          [
+            4096,
+            2,
+            1,
+            0,
+            36000,
+            "child_count",
+            1
+          ],
+          [
+            4096,
+            6,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ],
+          [
+            4128,
+            1,
+            4,
+            2,
+            0,
+            "sample_threshold",
+            2
+          ],
+          [
+            4128,
+            2,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ],
+          [
+            4128,
+            3,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ]
+        ]
+      },
+      "inline": true,
+      "linked_bytes": 216,
+      "linked_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "ac0e72594c32a5db490395158f4566b7b0cbc76bf298f588e0280c22fd13fedf",
+        "routes": {
+          "driver_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 89
+          },
+          "driver_odd": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 89
+          },
+          "kernel_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 77
+          },
+          "kernel_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713344,
+            "scalar_adds": 0,
+            "steps": 73
+          }
+        }
+      },
+      "linked_sha256": "48568c69d9417209dee3fae8a6423ef10a00209435f5aa76b5d9b9073e30c87c",
+      "module_sha256": "9684588700c3aa7d7d6340518186cfa57f3c7e72c187c17edca110a4e962e411",
+      "native_events": {
+        "cut": 1,
+        "de_pair": 1
+      },
+      "pairs": {
+        "AngelFireDeVector": [
+          {
+            "common_dominator": 4199,
+            "header": 4199,
+            "owner": 4096,
+            "sibling": 4200,
+            "sibling_samples": 36000,
+            "vector": 4201,
+            "vector_samples": 0
+          },
+          {
+            "owner": 4096,
+            "zero_motion": [
+              {
+                "cold": 4201,
+                "guard": 4199,
+                "hot": 4200,
+                "opcodes": [
+                  "MOV32ri",
+                  "XOR32rr"
+                ],
+                "temporary": 4204
+              }
+            ]
+          },
+          {
+            "cut_edges": [
+              [
+                4199,
+                4204,
+                4200
+              ]
+            ],
+            "owner": 4096,
+            "retired_blocks": [
+              4204,
+              4201
+            ]
+          }
+        ]
+      },
+      "passes": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireDeVector",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "profile": {
+        "observed_instructions": 246000,
+        "profile_sha256": "70e7257a009c55272160006aa52bef2cdf6bdc437edc0328a47f0ebf7f9142a1",
+        "scalar_calls": 3000,
+        "training_calls": 3000,
+        "vector_calls": 0
+      },
+      "settings": {
+        "DoDeVector": 1
+      },
+      "source_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "ed65852af75b9e0f9cab45996d7af56a91e7f9a1253cfa23c1d7ee1500fd2635",
+        "routes": {
+          "driver_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 82
+          },
+          "driver_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713397,
+            "scalar_adds": 0,
+            "steps": 78
+          },
+          "kernel_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 77
+          },
+          "kernel_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713344,
+            "scalar_adds": 0,
+            "steps": 73
+          }
+        }
+      },
+      "symbolic_inputs_sha256": "ba5badb05e597908290e269fce0fce90aa26f45d9cc07d0298f4c05de322baf0",
+      "zero_motion": {
+        "layout_stages": {
+          "cut": {
+            "blocks": {
+              "0": {
+                "edge_profiles": [
+                  [
+                    3000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  2
+                ],
+                "ends_in_jump": false,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              },
+              "1": {
+                "edge_profiles": [],
+                "edges": [],
+                "ends_in_jump": false,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              },
+              "2": {
+                "edge_profiles": [
+                  [
+                    12000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  3
+                ],
+                "ends_in_jump": false,
+                "samples": 12000,
+                "tests": [
+                  "TEST32ri"
+                ],
+                "zeroes": []
+              },
+              "3": {
+                "edge_profiles": [
+                  [
+                    24000,
+                    0
+                  ],
+                  [
+                    12000,
+                    0
+                  ]
+                ],
+                "edges": [
+                  3,
+                  5
+                ],
+                "ends_in_jump": false,
+                "samples": 36000,
+                "tests": [],
+                "zeroes": [
+                  "XOR32rr",
+                  "MOV32ri"
+                ]
+              },
+              "4": {
+                "edge_profiles": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "edges": [
+                  4,
+                  5
+                ],
+                "ends_in_jump": true,
+                "samples": 0,
+                "tests": [],
+                "zeroes": []
+              },
+              "5": {
+                "edge_profiles": [
+                  [
+                    9000,
+                    0
+                  ],
+                  [
+                    3000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  2,
+                  6
+                ],
+                "ends_in_jump": false,
+                "samples": 12000,
+                "tests": [],
+                "zeroes": []
+              },
+              "6": {
+                "edge_profiles": [
+                  [
+                    3000,
+                    0
+                  ]
+                ],
+                "edges": [
+                  1
+                ],
+                "ends_in_jump": true,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              },
+              "7": {
+                "edge_profiles": [
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "edges": [
+                  4
+                ],
+                "ends_in_jump": true,
+                "samples": 0,
+                "tests": [],
+                "zeroes": [
+                  "MOV32ri",
+                  "XOR32rr"
+                ]
+              }
+            },
+            "layout": [
+              0,
+              2,
+              3,
+              5,
+              6,
+              7,
+              1,
+              4
+            ],
+            "owned": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "end": {
+            "blocks": {
+              "0": {
+                "edge_profiles": [
+                  [
+                    3000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  2
+                ],
+                "ends_in_jump": false,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              },
+              "1": {
+                "edge_profiles": [],
+                "edges": [],
+                "ends_in_jump": false,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              },
+              "2": {
+                "edge_profiles": [
+                  [
+                    12000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  3
+                ],
+                "ends_in_jump": false,
+                "samples": 12000,
+                "tests": [
+                  "TEST32ri"
+                ],
+                "zeroes": []
+              },
+              "3": {
+                "edge_profiles": [
+                  [
+                    24000,
+                    0
+                  ],
+                  [
+                    12000,
+                    0
+                  ]
+                ],
+                "edges": [
+                  3,
+                  5
+                ],
+                "ends_in_jump": false,
+                "samples": 36000,
+                "tests": [],
+                "zeroes": [
+                  "XOR32rr",
+                  "MOV32ri"
+                ]
+              },
+              "5": {
+                "edge_profiles": [
+                  [
+                    9000,
+                    0
+                  ],
+                  [
+                    3000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  2,
+                  6
+                ],
+                "ends_in_jump": false,
+                "samples": 12000,
+                "tests": [],
+                "zeroes": []
+              },
+              "6": {
+                "edge_profiles": [
+                  [
+                    3000,
+                    0
+                  ]
+                ],
+                "edges": [
+                  1
+                ],
+                "ends_in_jump": true,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              }
+            },
+            "layout": [
+              0,
+              2,
+              3,
+              5,
+              6,
+              1
+            ],
+            "owned": [
+              0,
+              1,
+              2,
+              3,
+              5,
+              6
+            ]
+          },
+          "entry": {
+            "blocks": {
+              "0": {
+                "edge_profiles": [
+                  [
+                    3000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  2
+                ],
+                "ends_in_jump": false,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              },
+              "1": {
+                "edge_profiles": [],
+                "edges": [],
+                "ends_in_jump": false,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              },
+              "2": {
+                "edge_profiles": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    12000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  4,
+                  3
+                ],
+                "ends_in_jump": false,
+                "samples": 12000,
+                "tests": [
+                  "TEST32ri"
+                ],
+                "zeroes": [
+                  "MOV32ri",
+                  "XOR32rr"
+                ]
+              },
+              "3": {
+                "edge_profiles": [
+                  [
+                    24000,
+                    0
+                  ],
+                  [
+                    12000,
+                    0
+                  ]
+                ],
+                "edges": [
+                  3,
+                  5
+                ],
+                "ends_in_jump": false,
+                "samples": 36000,
+                "tests": [],
+                "zeroes": []
+              },
+              "4": {
+                "edge_profiles": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "edges": [
+                  4,
+                  5
+                ],
+                "ends_in_jump": true,
+                "samples": 0,
+                "tests": [],
+                "zeroes": []
+              },
+              "5": {
+                "edge_profiles": [
+                  [
+                    9000,
+                    0
+                  ],
+                  [
+                    3000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  2,
+                  6
+                ],
+                "ends_in_jump": false,
+                "samples": 12000,
+                "tests": [],
+                "zeroes": []
+              },
+              "6": {
+                "edge_profiles": [
+                  [
+                    3000,
+                    0
+                  ]
+                ],
+                "edges": [
+                  1
+                ],
+                "ends_in_jump": false,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              }
+            },
+            "layout": [
+              0,
+              2,
+              3,
+              5,
+              6,
+              1,
+              4
+            ],
+            "owned": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          "moved": {
+            "blocks": {
+              "0": {
+                "edge_profiles": [
+                  [
+                    3000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  2
+                ],
+                "ends_in_jump": false,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              },
+              "1": {
+                "edge_profiles": [],
+                "edges": [],
+                "ends_in_jump": false,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              },
+              "2": {
+                "edge_profiles": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    12000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  7,
+                  3
+                ],
+                "ends_in_jump": false,
+                "samples": 12000,
+                "tests": [
+                  "TEST32ri"
+                ],
+                "zeroes": []
+              },
+              "3": {
+                "edge_profiles": [
+                  [
+                    24000,
+                    0
+                  ],
+                  [
+                    12000,
+                    0
+                  ]
+                ],
+                "edges": [
+                  3,
+                  5
+                ],
+                "ends_in_jump": false,
+                "samples": 36000,
+                "tests": [],
+                "zeroes": [
+                  "XOR32rr",
+                  "MOV32ri"
+                ]
+              },
+              "4": {
+                "edge_profiles": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "edges": [
+                  4,
+                  5
+                ],
+                "ends_in_jump": true,
+                "samples": 0,
+                "tests": [],
+                "zeroes": []
+              },
+              "5": {
+                "edge_profiles": [
+                  [
+                    9000,
+                    0
+                  ],
+                  [
+                    3000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  2,
+                  6
+                ],
+                "ends_in_jump": false,
+                "samples": 12000,
+                "tests": [],
+                "zeroes": []
+              },
+              "6": {
+                "edge_profiles": [
+                  [
+                    3000,
+                    0
+                  ]
+                ],
+                "edges": [
+                  1
+                ],
+                "ends_in_jump": true,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              },
+              "7": {
+                "edge_profiles": [
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "edges": [
+                  4
+                ],
+                "ends_in_jump": true,
+                "samples": 0,
+                "tests": [],
+                "zeroes": [
+                  "MOV32ri",
+                  "XOR32rr"
+                ]
+              }
+            },
+            "layout": [
+              0,
+              2,
+              3,
+              5,
+              6,
+              7,
+              1,
+              4
+            ],
+            "owned": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "retired": {
+            "blocks": {
+              "0": {
+                "edge_profiles": [
+                  [
+                    3000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  2
+                ],
+                "ends_in_jump": false,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              },
+              "1": {
+                "edge_profiles": [],
+                "edges": [],
+                "ends_in_jump": false,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              },
+              "2": {
+                "edge_profiles": [
+                  [
+                    12000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  3
+                ],
+                "ends_in_jump": false,
+                "samples": 12000,
+                "tests": [
+                  "TEST32ri"
+                ],
+                "zeroes": []
+              },
+              "3": {
+                "edge_profiles": [
+                  [
+                    24000,
+                    0
+                  ],
+                  [
+                    12000,
+                    0
+                  ]
+                ],
+                "edges": [
+                  3,
+                  5
+                ],
+                "ends_in_jump": false,
+                "samples": 36000,
+                "tests": [],
+                "zeroes": [
+                  "XOR32rr",
+                  "MOV32ri"
+                ]
+              },
+              "5": {
+                "edge_profiles": [
+                  [
+                    9000,
+                    0
+                  ],
+                  [
+                    3000,
+                    18446744073709551615
+                  ]
+                ],
+                "edges": [
+                  2,
+                  6
+                ],
+                "ends_in_jump": false,
+                "samples": 12000,
+                "tests": [],
+                "zeroes": []
+              },
+              "6": {
+                "edge_profiles": [
+                  [
+                    3000,
+                    0
+                  ]
+                ],
+                "edges": [
+                  1
+                ],
+                "ends_in_jump": true,
+                "samples": 3000,
+                "tests": [],
+                "zeroes": []
+              }
+            },
+            "layout": [
+              0,
+              2,
+              3,
+              5,
+              6,
+              1
+            ],
+            "owned": [
+              0,
+              1,
+              2,
+              3,
+              5,
+              6
+            ]
+          }
+        },
+        "linked_cpu": {
+          "driver_0": {
+            "order_per_iteration": [
+              "XOR32rr",
+              "MOV32ri"
+            ],
+            "total": 24
+          },
+          "driver_1": {
+            "order_per_iteration": [
+              "XOR32rr",
+              "MOV32ri"
+            ],
+            "total": 24
+          },
+          "kernel_0": {
+            "order_per_iteration": [
+              "MOV32ri",
+              "XOR32rr"
+            ],
+            "total": 8
+          },
+          "kernel_1": {
+            "order_per_iteration": [
+              "MOV32ri",
+              "XOR32rr"
+            ],
+            "total": 8
+          }
+        },
+        "native_moves": 2,
+        "source_cpu": {
+          "driver_0": {
+            "order_per_iteration": [
+              "MOV32ri",
+              "XOR32rr"
+            ],
+            "total": 8
+          },
+          "driver_1": {
+            "order_per_iteration": [
+              "MOV32ri",
+              "XOR32rr"
+            ],
+            "total": 8
+          },
+          "kernel_0": {
+            "order_per_iteration": [
+              "MOV32ri",
+              "XOR32rr"
+            ],
+            "total": 8
+          },
+          "kernel_1": {
+            "order_per_iteration": [
+              "MOV32ri",
+              "XOR32rr"
+            ],
+            "total": 8
+          }
+        }
+      }
+    }
+  }
+}

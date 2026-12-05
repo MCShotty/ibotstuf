@@ -30,6 +30,15 @@ kernel:
     movl $4,%r8d
 .Louter:
     movl $.Linner_count,%edx
+#if ZERO_DEFINITIONS
+    movl $0,%r10d
+#if ZERO_DEFINITIONS == 2
+    xorl %r11d,%r11d
+#endif
+#if READ_ZERO_ALIAS
+    testb %r10b,%r10b
+#endif
+#endif
     testl $1,%ecx
     jnz .Lvector
 .Lscalar:
@@ -49,6 +58,12 @@ kernel:
     subl $1,%r8d
     jnz .Louter
     vmovd %xmm0,%eax
+#if ZERO_DEFINITIONS
+    xorl %r10d,%eax
+#if ZERO_DEFINITIONS == 2
+    xorl %r11d,%eax
+#endif
+#endif
     vzeroupper
     ret
 .seh_endproc
