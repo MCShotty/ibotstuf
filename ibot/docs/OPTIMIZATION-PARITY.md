@@ -6,7 +6,7 @@ and original fingerprints](../evidence/retained-checkpoints.json) identify
 which claims and inputs came from that work. This restart uses a separate
 series of local reconstruction milestones.
 
-[Latest checkpoint · 795 · Which code runs when the learned workload changes](#reconstruction-795--which-code-runs-when-the-learned-workload-changes)
+[Latest checkpoint · 796 · Catching exceptions through translated hot and cold frames](#reconstruction-796--catching-exceptions-through-translated-hot-and-cold-frames)
 
 The independent compiler reproduces all 13 default passes and the
 complete linked code on the shipped Mono profile (601 selected functions,
@@ -37,8 +37,11 @@ builder and checks the linked result when the last register value stays live.
 Checkpoint 795 distinguishes source calls, translated calls and inlining
 after a change of workload. It also corrects the writer's trailing padding
 when exception output is disabled.
+Checkpoint 796 verifies live exception delivery through one and two translated
+frames under Wine. Changing the training profile moved the throwing call
+between hot code and a cold fragment with a chained unwind record.
 Remaining work includes the final linked behavior of admitted indexed stores,
-a production absolute switch-table handoff, and exception delivery on Windows.
+a production absolute switch-table handoff, and exception delivery on Microsoft Windows.
 [Mono](../evidence/intel-1.0.10072.1125/package-mono-pe-dispatch.json) · [zlib](../evidence/intel-1.0.10072.1125/zlib-pe-dispatch-image.json) · [Remaining work and evidence](#rebuild-order)
 
 ## Reconstruction 1 · Control flow
@@ -19633,6 +19636,41 @@ both exception-output settings. Cache-hit compilations used exception
 output off. Intel's compiler ran with modeled Windows services.
 [Writer alignment](../reference/windows_unwind.py) · [Cache and execution comparison](../tools/audit_intel_xxhash_cache.py) · [Selections, linked bytes, unwind ranges and hardware routes](../evidence/intel-1.0.10072.1125/xxhash-cache.json)
 
+## Reconstruction 796 · Catching exceptions through translated hot and cold frames
+
+A numerical callback raised an application-defined Windows exception from
+two different call sites. With both branches in the training profile,
+Intel kept both callers' return addresses inside the hot fragment of
+the invoking function. Training on even inputs alone moved the odd call
+site into a cold fragment. Training on odd inputs alone moved the even
+call site there. The cold unwind record chained to the same function's
+hot entry, which described the stack allocation and saved registers.
+
+| Training inputs | Linked bytes | Inner frame for even inputs | Inner frame for odd inputs |
+| --- | ---: | --- | --- |
+| Both | 188 | Hot | Hot |
+| Even only | 216 | Hot | Chained cold |
+| Odd only | 212 | Chained cold | Hot |
+
+Wine 10 delivered all 192 exceptions to the caller's C handler. Of these,
+96 crossed the source code, 64 crossed a translated hot frame and 32
+crossed a translated cold frame. Half of the 96 translated cases also
+unwound a second translated function. The callback recorded its live
+stack trace and looked up each return address in the loaded PE's function
+table. The outer handler checked both exception arguments. On return,
+the caller checked its stack pointer and five nonvolatile registers.
+All 192 ordinary calls before the exceptions and all 192 calls after
+recovery returned the expected numerical result.
+
+The independent compiler matched Intel's 13 default passes, relocations
+and linked bytes for all three profiles at two load addresses. Each
+result was statically linked into a Windows test executable alongside
+the corresponding source code. The harness rebased the address words in
+the PE exception records and verified every embedded byte and directory
+entry before execution. The six executable runs used two measured image
+bases on x86-64 under Wine. The handler lived in the test caller.
+[Compiler and runtime comparison](../tools/audit_intel_exception_delivery.py) · [Numerical functions](../tools/fixtures/exception_callback.S) · [Exception and stack checks](../tools/fixtures/exception_delivery.c) · [Per-profile records and return addresses](../evidence/intel-1.0.10072.1125/exception-delivery.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -20203,8 +20241,9 @@ output off. Intel's compiler ran with modeled Windows services.
    Checkpoint 585 verifies three affected orders selected by the original
    default callback on the complete function using modeled profiles.
    Compare its final linked layout when a matching application profile is available.
-   Verify Windows exception dispatch separately against the recorded
-   instruction offsets when a Windows runtime is available.
+   Checkpoint 796 verifies live exception delivery across plain hot and
+   chained cold frames to the caller's C handler under Wine. Verify
+   dispatch through a translated handler and on Microsoft Windows.
    Resume the Windows LBR format comparison from the checkpoint 379 input
    fingerprint when the exact kernel is available.
 
