@@ -50,3 +50,42 @@ class DecodedCompareExchangeTests(unittest.TestCase):
                     self.assertEqual(changes[0][-1], UNKNOWN_COUNT)
                 else:
                     self.assertIs(result[10], original)
+
+    def test_emitted_immediate_preserves_equality_at_the_exchange_width(self):
+        for width, opcode, register, value, expected in (
+                (32, 'MOV32ri', 22, 0x80000000, -0x80000000),
+                (64, 'MOV32ri', 22, 0x7fffffff, 0x7fffffff),
+                (64, 'MOV64ri', 51, -0x80000000, -0x80000000),
+                (64, 'MOV32ri', 22, 0x80000000, None),
+                (64, 'MOV64ri', 51, 0x100000005, None)):
+            with self.subTest(width=width, opcode=opcode, value=value):
+                original = retry_loop()
+                entry, body, leave = original.blocks
+                _, lock, exchange, branch = body.code
+                init = Instruction(opcode, 0, 0, ((1, register), (2, value)))
+                exchange = exchange._replace(opcode=f'CMPXCHG{width}rm')
+                fn = replace(original, blocks=(entry, replace(body, code=(init, lock, exchange, branch)), leave))
+                result, changes = apply_direct_retry_loops({10: fn}, {}, {10: dict.fromkeys(fn.layout, 0)}, 0)
+                if expected is None:
+                    self.assertEqual(changes, ())
+                    self.assertIs(result[10], fn)
+                else:
+                    guard = result[10].blocks[-2]
+                    self.assertEqual(guard.code[1].operands[-1], (2, expected))
+
+    def test_separate_full_accumulator_compare_remains_in_the_locked_retry(self):
+        original = retry_loop()
+        entry, body, leave = original.blocks
+        _, lock, exchange, branch = body.code
+        init = Instruction('MOV32ri', 0, 0, ((1, 22), (2, 40000)))
+        for compare, admitted in ((Instruction('CMP64i32', 0, 25, ((2, 40000),)), True),
+                                  (Instruction('CMP64ri32', 0, 25, ((1, 51), (2, 40000))), True),
+                                  (Instruction('CMP64ri32', 0, 25, ((1, 51), (2, 39999))), False),
+                                  (Instruction('CMP32ri', 0, 25, ((1, 22), (2, 40000))), False)):
+            with self.subTest(compare=compare):
+                code = (init, lock, exchange, compare, branch)
+                fn = replace(original, blocks=(entry, replace(body, code=code), leave))
+                result, changes = apply_direct_retry_loops({10: fn}, {}, {10: dict.fromkeys(fn.layout, 0)}, 0)
+                self.assertEqual(bool(changes), admitted)
+                if admitted:
+                    self.assertEqual(result[10].blocks[-1].code[:3], (lock, exchange, compare))

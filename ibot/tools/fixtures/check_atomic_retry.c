@@ -12,6 +12,9 @@ typedef uint64_t slot_word;
 #else
 typedef uint32_t slot_word;
 #endif
+#ifndef EMPTY_VALUE
+#define EMPTY_VALUE 0
+#endif
 
 enum { workers = 4, rounds = 8 };
 static struct {
@@ -43,7 +46,7 @@ int main(void) {
             struct job jobs[workers];
             unsigned seen = 0;
             slot.guard = UINT32_C(0xbf19ac3d);
-            atomic_store(&slot.value, (slot_word)-1);
+            atomic_store(&slot.value, ~(slot_word)EMPTY_VALUE);
             for (unsigned i = 0; i < workers; ++i) {
                 uint64_t token = 32 + round * workers + i;
 #if WIDTH == 64
@@ -55,9 +58,9 @@ int main(void) {
             }
             pthread_barrier_wait(&ready);
             for (unsigned j = 0; j < workers; ++j) {
-                atomic_store(&slot.value, 0);
+                atomic_store(&slot.value, (slot_word)EMPTY_VALUE);
                 slot_word token;
-                while (!(token = atomic_load(&slot.value)))
+                while ((token = atomic_load(&slot.value)) == (slot_word)EMPTY_VALUE)
                     sched_yield();
                 unsigned index = 0;
                 while (index < workers && token != jobs[index].token)

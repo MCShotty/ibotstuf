@@ -45,9 +45,11 @@ def access_kind(decoder, data, pc):
 class SlotTrace(f.InstructionPaths):
     """Schedule competing writes to the fixture's local slot before each observed access."""
 
-    def __init__(self, base, width, schedule):
+    def __init__(self, base, width, schedule, *, empty_value=0, busy_mask=None):
         super().__init__(base)
         self.width, self.schedule = width, schedule
+        self.empty = empty_value & ((1 << width) - 1)
+        self.busy = self.empty ^ (1 << (width - 1) if busy_mask is None else busy_mask)
         self.kinds, self.accesses, self.completed = {}, [], []
 
     def observe(self, vm, pc, size):
@@ -63,9 +65,8 @@ class SlotTrace(f.InstructionPaths):
                     busy = not self.accesses
             else:
                 busy = len(self.accesses) < busy_reads
-            # The 64-bit busy value has a zero low DWORD to distinguish the widths.
-            busy_value = 1 << (self.width - 1)
-            vm.mem_write(vm.reg_read(x.UC_X86_REG_RCX), (busy_value if busy else 0).to_bytes(self.width//8, 'little'))
+            value = self.busy if busy else self.empty
+            vm.mem_write(vm.reg_read(x.UC_X86_REG_RCX), value.to_bytes(self.width//8, 'little'))
             self.accesses.append(kind)
         super().observe(vm, pc, size)
 
@@ -97,21 +98,23 @@ class RetryCompiler(WRITER.ModuleCompiler):
         self.put(self.base + gate.MIN_COUNT, 'I', self.threshold or 0)
 
 
-def host_contention(folder, mapped, base, original, translated, width):
+def host_contention(folder, mapped, base, original, translated, width, empty_value):
     (folder/'atomic-image.bin').write_bytes(mapped)
     (folder/'atomic.S').write_text('\n'.join((
         '.section .atomic_code,"ax",@progbits', 'atomic_image:', '.incbin "atomic-image.bin"',
         '.section .rodata', '.balign 8', '.globl update_entries', 'update_entries:',
         f'.quad atomic_image+{original}, atomic_image+{translated}', '.section .note.GNU-stack,"",@progbits', '')))
     runner = folder/'contention'
-    subprocess.run(['cc', '-O2', '-pthread', '-no-pie', f'-DWIDTH={width}', f'-Wl,--section-start,.atomic_code={base:#x}',
+    empty = empty_value & ((1 << width) - 1)
+    subprocess.run(['cc', '-O2', '-pthread', '-no-pie', f'-DWIDTH={width}', f'-DEMPTY_VALUE={empty:#x}ULL',
+                    f'-Wl,--section-start,.atomic_code={base:#x}',
                     '-o', runner, 'atomic.S', FIXTURES/'check_atomic_retry.c'], cwd=folder, check=True)
     result = subprocess.run([runner], stdout=subprocess.PIPE, check=True, timeout=30)
     assert int(result.stdout) == 64
     return dict(threads_per_round=4, rounds_per_image=8, source_and_translated_handoffs=64)
 
 
-def execution(folder, raw, base, linked, out, ranges, exports, width, locked, transformed):
+def execution(folder, raw, base, linked, out, ranges, exports, width, locked, transformed, *, empty_value=0, busy_mask=None):
     mapped = pefile.PE(data=raw).get_memory_mapped_image(ImageBase=base).ljust(out, b'\0') + linked
     entries = [exports['driver'], out + ranges[exports['driver']][0][0]]
     exchange = 'locked' if locked else 'plain'
@@ -133,25 +136,33 @@ def execution(folder, raw, base, linked, out, ranges, exports, width, locked, tr
             visits.update(events)
         hardware[variant] = dict(visits)
         patterns = (0, 1, 7, None)
-        trace = SlotTrace(base, width, patterns)
+        trace = SlotTrace(base, width, patterns, empty_value=empty_value, busy_mask=busy_mask)
         calls = [(n, 0, expected(n, width)) for n in (0, 1, 0xffffffff, 0x80000003)]
         f.execute(raw, base, entry, calls, trace=trace, linked=linked if translated else None, output=out)
         for events, busy in zip(trace.completed, patterns, strict=True):
             check_schedule(events, busy, exchange, changed)
         scheduled[variant] = trace.completed
     threaded = host_contention(folder, mapped, base, exports['update_slot'], out + ranges[exports['update_slot']][0][0],
-                               width) if locked and width in (32, 64) else None
+                               width, empty_value) if locked and width in (32, 64) else None
     return dict(hardware_pairs=len(CHECKS), hardware_accesses=hardware, scheduled_accesses=scheduled, contention=threaded)
 
 
-def compare(folder, vendor, module, raw, section, decoded, exports, wire, encoder, base,
-            width, locked, threshold, retries):
+def compile_profile(vendor, module, raw, section, decoded, wire, encoder, base, threshold):
     prior = f.compiler.replay(vendor, module, section, wire, decoded, base, filename=MODULE)
     p = RetryCompiler(vendor, module, raw, base, threshold)
     WRITER.initialize_handler_cache(p, vendor)
     WRITER.replay_compiler(p, vendor, module, section, wire, decoded, prior, base)
     source = f.build(module, section, decoded, wire, encoder, base)
     f.compare_entry(source, f.InlineGraph(p, vendor), module, base)
+    return p, source
+
+
+def compare(folder, vendor, module, raw, section, decoded, exports, wire, encoder, base,
+            width, locked, threshold, retries, *, accumulator_eligible=True, empty_value=0, busy_mask=None,
+            observe_pass=None):
+    p, source = compile_profile(vendor, module, raw, section, decoded, wire, encoder, base, threshold)
+    if observe_pass is not None:
+        observe_pass(p)
     predicted = f.predict(source, encoder, cmpxchg_threshold=threshold)
     blocks, forms, order, _, decisions = predicted
     out = p.output - base
@@ -170,8 +181,10 @@ def compare(folder, vendor, module, raw, section, decoded, exports, wire, encode
     mode = dict(DoPeekCmpxchg=int(threshold is not None))
     passes = run_passes(p, vendor, context, instruction_shape(p, binary_functions(p, context)), settings=mode)
     enters_gate = locked and width in (32, 64) and threshold is not None
-    transformed = enters_gate and retries >= threshold
-    assert counts == ([retries] if enters_gate else []) and len(admitted) == len(rewritten) == int(transformed)
+    profiled = enters_gate and retries >= threshold
+    transformed = profiled and accumulator_eligible
+    assert counts == ([retries] if enters_gate else []) and len(admitted) == int(profiled)
+    assert len(rewritten) == int(transformed)
     decisions = decisions.get('cmpxchg_rewrites', ())
     assert [(r, n) for r, _, _, _, n in decisions] == ([(exports['update_slot'], retries)] if transformed else [])
     verified = verify_native_prediction(p, vendor, module, section, predicted, built, ranges,
@@ -179,7 +192,8 @@ def compare(folder, vendor, module, raw, section, decoded, exports, wire, encode
     return dict(backedges_at_gate=counts, transformed=transformed, pass_names=[s['name'] for s in passes['passes']],
                 worker_rva=exports['update_slot'], functions=order, linked_sha256=verified['linked_sha256'],
                 writer=verified['writer'], execution=execution(folder, raw, base, built[-1], out, ranges, exports,
-                                                               width, locked, transformed))
+                                                               width, locked, transformed, empty_value=empty_value,
+                                                               busy_mask=busy_mask))
 
 
 def audit(dll, cc):

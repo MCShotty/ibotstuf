@@ -6,7 +6,12 @@ driver:
     .seh_stackalloc 56
     .seh_endprologue
     leal 7(%rcx,%rcx,2), %edx
+#if EMPTY_VALUE
+    movabsq $EMPTY_VALUE, %r10
+    movq %r10, 32(%rsp)
+#else
     movq $0, 32(%rsp)
+#endif
     leaq 32(%rsp), %rcx
     call update_slot
     addl 32(%rsp), %eax
@@ -22,7 +27,15 @@ update_slot:
     leaq 13(%rdx), %r8
     jmp .Lagain
 .Lagain:
+#if INITIALIZER == 3
+    movabsq $EMPTY_VALUE, %rax
+#elif INITIALIZER == 2
+    movq $EMPTY_VALUE, %rax
+#elif INITIALIZER == 1
+    movl $EMPTY_VALUE, %eax
+#else
     xorl %eax, %eax
+#endif
 #if LOCKED
     lock
 #endif
@@ -34,6 +47,11 @@ update_slot:
     cmpxchgw %r8w, (%rcx)
 #elif WIDTH == 8
     cmpxchgb %r8b, (%rcx)
+#endif
+#if COMPARE_WIDTH == 64
+    cmpq $EMPTY_VALUE, %rax
+#elif COMPARE_WIDTH == 32
+    cmpl $EMPTY_VALUE, %eax
 #endif
 #if EXIT_FIRST
     je .Ldone

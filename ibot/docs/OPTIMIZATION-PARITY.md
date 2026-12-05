@@ -6,7 +6,7 @@ and original fingerprints](../evidence/retained-checkpoints.json) identify
 which claims and inputs came from that work. This restart uses a separate
 series of local reconstruction milestones.
 
-[Latest checkpoint · 778 · When Intel rewrites an atomic retry loop](#reconstruction-778--when-intel-rewrites-an-atomic-retry-loop)
+[Latest checkpoint · 779 · What Intel compares in a 64-bit retry loop](#reconstruction-779--what-intel-compares-in-a-64-bit-retry-loop)
 
 The independent compiler reproduces all 13 default passes and the
 complete linked code on the shipped Mono profile (601 selected functions,
@@ -18926,6 +18926,43 @@ selection, register analysis and separate accumulator comparison.
 
 [Independent retry-loop rewrite](../reference/decoded_cmpxchg.py) · [Compiler comparison](../tools/audit_intel_atomic_retry_pe.py) · [Concurrent hardware fixture](../tools/fixtures/check_atomic_retry.c) · [Profiles, thresholds, output and executed accesses](../evidence/intel-1.0.10072.1125/atomic-retry-pe.json)
 
+## Reconstruction 779 · What Intel compares in a 64-bit retry loop
+
+Intel can optimize a loop waiting for a nonzero value. We traced two
+forms in compiled Windows programs. In the first, the branch uses the
+flags produced by the locked update. In the second, a separate
+comparison tests the accumulator. Intel kept that second comparison
+inside the locked retry block when the 64-bit register, the immediate
+value and the branch outcome passed its checks.
+
+The exact instruction used to load the accumulator mattered. Intel
+recognized a 64-bit immediate move loading `-5`. With a subsequent
+`CMP RAX,-5`, its separate-comparison check rejected the site when it
+compared the known 64-bit value with a zero-extended 32-bit immediate.
+A shorter sign-extending move loading the same `-5` stopped one check
+earlier because the register analysis had no known value there.
+
+The direct rewrite exposed a correctness limit. Its 64-bit memory
+comparison sign-extends a 32-bit immediate. We extracted that instruction
+from Intel's final linked image and executed it on the CPU against both
+the source program's expected value and the value the instruction encodes.
+
+| Source value | Value compared by Intel | CPU reported equal on source value | CPU reported equal on encoded value |
+| --- | --- | --- | --- |
+| `0x0000000080000000` | `0xffffffff80000000` | No | Yes |
+| `0x0000000100000005` | `0x0000000000000005` | No | Yes |
+
+For these inputs the independent compiler keeps the original loop.
+Its linked bytes matched Intel with the optional pass disabled in all
+eight controls across the two branch layouts and two load addresses.
+For the other 56 enabled compilations the independent and Intel outputs
+matched through the final linked bytes. These included 36 rewrites.
+The source and translated routines completed 3,072 checked call pairs
+and 4,096 concurrent handoffs. Both branch layouts used profiles with
+96 calls and 144 measured retries.
+
+[Accumulator and width rules](../reference/decoded_cmpxchg.py) · [Compiler and hardware comparison](../tools/audit_intel_atomic_accumulator_pe.py) · [Linked operands, checks and output](../evidence/intel-1.0.10072.1125/atomic-accumulator-pe.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -18941,6 +18978,8 @@ selection, register analysis and separate accumulator comparison.
    final layout, static exception-word relocation and hardware execution.
    Checkpoint 778 follows the optional direct compare-exchange retry rewrite
    through profile selection, linked code and concurrent hardware execution.
+   Checkpoint 779 adds nonzero constants and separate accumulator comparisons,
+   and identifies a full-width equality error in the original optional pass.
    Checkpoint 706 reproduces all default block-alignment choices from the
    profile and independently measured instruction sizes. Checkpoint 707
    reconstructs the complete call graph and function order from the
