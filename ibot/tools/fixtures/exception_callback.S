@@ -25,13 +25,39 @@ bridge:
     .seh_endprologue
     leal 13(%rcx), %r12d
     leal 37(%rcx,%rcx,4), %r13d
+#if BRIDGE_RECOVERY
+.Lprotected:
+#endif
     call invoke
+#if BRIDGE_RECOVERY
+    nop
+.Lafter:
+#endif
     addl %r12d, %eax
     xorl %r13d, %eax
+#if BRIDGE_RECOVERY
+    jmp .Lreturn
+.Llanding:
+    movl $0x6653, %eax
+#if BRIDGE_RECOVERY == 2
+    addl %r12d, %eax
+    xorl %r13d, %eax
+#endif
+.Lreturn:
+#endif
     addq $40, %rsp
     popq %r13
     popq %r12
     ret
+#if BRIDGE_RECOVERY
+    .seh_handler __C_specific_handler, @except
+    .seh_handlerdata
+    .long 1
+    .rva .Lprotected, .Lafter
+    .long 1
+    .rva .Llanding
+    .text
+#endif
 .seh_endproc
 
 .p2align 4
@@ -77,3 +103,14 @@ operation:
     leal 17(%rcx,%rcx,2), %eax
     ret
 .seh_endproc
+
+#ifdef LAYOUT_TEST_DLL
+.p2align 4
+.globl dll_entry
+.seh_proc dll_entry
+dll_entry:
+    .seh_endprologue
+    movl $1, %eax
+    ret
+.seh_endproc
+#endif

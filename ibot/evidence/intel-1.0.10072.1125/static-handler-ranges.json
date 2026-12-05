@@ -1,0 +1,4735 @@
+{
+  "cases": {
+    "constant_recovery": [
+      {
+        "base": 25165824,
+        "profiles": {
+          "even": {
+            "live": {
+              "byte_lookups": 269,
+              "covered": 144,
+              "loaded_at_preferred_base": false,
+              "outside": 125,
+              "source_and_translated_results": 16,
+              "source_handler_deliveries": 8
+            },
+            "pointer_range": {
+              "fragment": "cold",
+              "handler_rva": 4256,
+              "jump": 136,
+              "owner": 4176,
+              "padding_bytes": 2,
+              "padding_range": [
+                142,
+                144
+              ],
+              "pointer_slot": 144
+            },
+            "private_compiler": {
+              "address_words": [],
+              "linked_bytes": 268,
+              "linked_sha256": "458472abc9074342ce34040796b2ae71bf619df0de70ef0fe72226c694190ee4",
+              "pass_names": [
+                "RemoveNops",
+                "NormalizeCFG",
+                "IndirectCallPromotion",
+                "AngelFireInliner",
+                "IBTMispredictOpt",
+                "ReorderBasicBlocks",
+                "AngelFireFalseDepBreaker",
+                "SplitFunctions",
+                "ReorderFunctions",
+                "FixupBranches",
+                "NormalizeCFG",
+                "AngelFireTPause",
+                "AlignerPass"
+              ],
+              "reader_kinds": [
+                [
+                  0,
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  4,
+                  1
+                ]
+              ],
+              "records": [
+                [
+                  4128,
+                  1,
+                  4,
+                  0,
+                  48,
+                  117,
+                  124,
+                  0,
+                  0,
+                  144,
+                  152,
+                  168,
+                  208,
+                  152,
+                  168
+                ],
+                [
+                  4176,
+                  1,
+                  0,
+                  48,
+                  96,
+                  124,
+                  144,
+                  0,
+                  0,
+                  0,
+                  0,
+                  224,
+                  248,
+                  208,
+                  224
+                ],
+                [
+                  4096,
+                  0,
+                  0,
+                  96,
+                  117,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  248,
+                  268,
+                  248,
+                  248
+                ]
+              ],
+              "unlinked_sha256": "a6ffaa3505761cbb0b85b675a304f773596bbbc36bc41f70f4e85fc5824527a5"
+            },
+            "profile_sha256": "0947b5e6e2b5f4dc7e0341af14fafac7b6193d5dcc9dbe8164f8163bcab6d3ff",
+            "saved": {
+              "directory_rva": 32768,
+              "pe_sha256": "acc7e22cb31fbb89c8a59961563072c2c3da62554ce4c452bf6dff7ea8b818c8",
+              "source_rows": [
+                [
+                  4096,
+                  4117,
+                  16384
+                ],
+                [
+                  4128,
+                  4173,
+                  16392
+                ],
+                [
+                  4176,
+                  4222,
+                  16428
+                ],
+                [
+                  4224,
+                  4229,
+                  16440
+                ],
+                [
+                  4240,
+                  4246,
+                  16444
+                ]
+              ],
+              "static_rva": 28672,
+              "static_sha256": "b5af1a9f5cbc4948b334eb5e55689a5e23488646577539eaa15ba13a670debba",
+              "translated_rows": [
+                [
+                  28672,
+                  28720,
+                  28852
+                ],
+                [
+                  28789,
+                  28796,
+                  28836
+                ],
+                [
+                  28720,
+                  28768,
+                  28908
+                ],
+                [
+                  28796,
+                  28816,
+                  28892
+                ],
+                [
+                  28768,
+                  28789,
+                  28932
+                ]
+              ]
+            },
+            "static_compiler": {
+              "address_words": [
+                152,
+                156,
+                160,
+                168,
+                172,
+                176,
+                192,
+                208,
+                212,
+                216,
+                224,
+                228,
+                232,
+                248,
+                252,
+                256
+              ],
+              "linked_bytes": 268,
+              "linked_sha256": "77b4d785ba59c789ea6a78e5b054fd28d8547689825e09a795afbcd083dfa8e0",
+              "pass_names": [
+                "RemoveNops",
+                "NormalizeCFG",
+                "IndirectCallPromotion",
+                "AngelFireInliner",
+                "IBTMispredictOpt",
+                "ReorderBasicBlocks",
+                "AngelFireFalseDepBreaker",
+                "SplitFunctions",
+                "ReorderFunctions",
+                "FixupBranches",
+                "NormalizeCFG",
+                "AngelFireTPause",
+                "AngelFireSerialize",
+                "AlignerPass"
+              ],
+              "reader_kinds": [
+                [
+                  0,
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  4,
+                  1
+                ]
+              ],
+              "records": [
+                [
+                  4128,
+                  1,
+                  4,
+                  0,
+                  48,
+                  117,
+                  124,
+                  0,
+                  0,
+                  144,
+                  152,
+                  168,
+                  208,
+                  152,
+                  168
+                ],
+                [
+                  4176,
+                  1,
+                  0,
+                  48,
+                  96,
+                  124,
+                  144,
+                  0,
+                  0,
+                  0,
+                  0,
+                  224,
+                  248,
+                  208,
+                  224
+                ],
+                [
+                  4096,
+                  0,
+                  0,
+                  96,
+                  117,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  248,
+                  268,
+                  248,
+                  248
+                ]
+              ],
+              "unlinked_sha256": "a6ffaa3505761cbb0b85b675a304f773596bbbc36bc41f70f4e85fc5824527a5"
+            }
+          },
+          "mixed": {
+            "live": {
+              "byte_lookups": 245,
+              "covered": 136,
+              "loaded_at_preferred_base": false,
+              "outside": 109,
+              "source_and_translated_results": 16,
+              "source_handler_deliveries": 8
+            },
+            "pointer_range": {
+              "fragment": "cold",
+              "handler_rva": 4256,
+              "jump": 124,
+              "owner": 4128,
+              "padding_bytes": 6,
+              "padding_range": [
+                130,
+                136
+              ],
+              "pointer_slot": 136
+            },
+            "private_compiler": {
+              "address_words": [],
+              "linked_bytes": 244,
+              "linked_sha256": "3ef08745d057939938c2167317491f1779473f878f0c653b92e6ab003d36c9bf",
+              "pass_names": [
+                "RemoveNops",
+                "NormalizeCFG",
+                "IndirectCallPromotion",
+                "AngelFireInliner",
+                "IBTMispredictOpt",
+                "ReorderBasicBlocks",
+                "AngelFireFalseDepBreaker",
+                "SplitFunctions",
+                "ReorderFunctions",
+                "FixupBranches",
+                "NormalizeCFG",
+                "AngelFireTPause",
+                "AlignerPass"
+              ],
+              "reader_kinds": [
+                [
+                  0,
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  4,
+                  1
+                ]
+              ],
+              "records": [
+                [
+                  4128,
+                  1,
+                  4,
+                  0,
+                  48,
+                  117,
+                  136,
+                  0,
+                  0,
+                  136,
+                  144,
+                  160,
+                  200,
+                  144,
+                  160
+                ],
+                [
+                  4176,
+                  1,
+                  0,
+                  48,
+                  96,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  200,
+                  224,
+                  200,
+                  200
+                ],
+                [
+                  4096,
+                  0,
+                  0,
+                  96,
+                  117,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  224,
+                  244,
+                  224,
+                  224
+                ]
+              ],
+              "unlinked_sha256": "a0d3aff159e81573baf8898a6171e52c86f56fa0f004c51b6c8bd897c6136fef"
+            },
+            "profile_sha256": "e14b55c0efa1129b47c0e866e3c57fbd7e33ffef585b27334381e5d1e210c153",
+            "saved": {
+              "directory_rva": 32768,
+              "pe_sha256": "53cf66c03ae106f63d78c771e6f5f3a7fdfd83752ba11bda1d9076dc00d0ceda",
+              "source_rows": [
+                [
+                  4096,
+                  4117,
+                  16384
+                ],
+                [
+                  4128,
+                  4173,
+                  16392
+                ],
+                [
+                  4176,
+                  4222,
+                  16428
+                ],
+                [
+                  4224,
+                  4229,
+                  16440
+                ],
+                [
+                  4240,
+                  4246,
+                  16444
+                ]
+              ],
+              "static_rva": 28672,
+              "static_sha256": "21511d50a9665d707131feeaf0d9b8e0dca0fb9b67ef69f038ae5ea5db29894b",
+              "translated_rows": [
+                [
+                  28672,
+                  28720,
+                  28844
+                ],
+                [
+                  28789,
+                  28808,
+                  28828
+                ],
+                [
+                  28720,
+                  28768,
+                  28884
+                ],
+                [
+                  28768,
+                  28789,
+                  28908
+                ]
+              ]
+            },
+            "static_compiler": {
+              "address_words": [
+                144,
+                148,
+                152,
+                160,
+                164,
+                168,
+                184,
+                200,
+                204,
+                208,
+                224,
+                228,
+                232
+              ],
+              "linked_bytes": 244,
+              "linked_sha256": "3b9c4225c6e8d96ba80e5ebfd600602c444a934082035b76179bbfa7f4b3874e",
+              "pass_names": [
+                "RemoveNops",
+                "NormalizeCFG",
+                "IndirectCallPromotion",
+                "AngelFireInliner",
+                "IBTMispredictOpt",
+                "ReorderBasicBlocks",
+                "AngelFireFalseDepBreaker",
+                "SplitFunctions",
+                "ReorderFunctions",
+                "FixupBranches",
+                "NormalizeCFG",
+                "AngelFireTPause",
+                "AngelFireSerialize",
+                "AlignerPass"
+              ],
+              "reader_kinds": [
+                [
+                  0,
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  4,
+                  1
+                ]
+              ],
+              "records": [
+                [
+                  4128,
+                  1,
+                  4,
+                  0,
+                  48,
+                  117,
+                  136,
+                  0,
+                  0,
+                  136,
+                  144,
+                  160,
+                  200,
+                  144,
+                  160
+                ],
+                [
+                  4176,
+                  1,
+                  0,
+                  48,
+                  96,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  200,
+                  224,
+                  200,
+                  200
+                ],
+                [
+                  4096,
+                  0,
+                  0,
+                  96,
+                  117,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  224,
+                  244,
+                  224,
+                  224
+                ]
+              ],
+              "unlinked_sha256": "a0d3aff159e81573baf8898a6171e52c86f56fa0f004c51b6c8bd897c6136fef"
+            }
+          },
+          "odd": {
+            "live": {
+              "byte_lookups": 269,
+              "covered": 144,
+              "loaded_at_preferred_base": false,
+              "outside": 125,
+              "source_and_translated_results": 16,
+              "source_handler_deliveries": 8
+            },
+            "pointer_range": {
+              "fragment": "cold",
+              "handler_rva": 4256,
+              "jump": 135,
+              "owner": 4176,
+              "padding_bytes": 3,
+              "padding_range": [
+                141,
+                144
+              ],
+              "pointer_slot": 144
+            },
+            "private_compiler": {
+              "address_words": [],
+              "linked_bytes": 268,
+              "linked_sha256": "a19b3c47d5eecfe1c592337aa39c8e72dcceb901972e8a4d066cc8081be4207d",
+              "pass_names": [
+                "RemoveNops",
+                "NormalizeCFG",
+                "IndirectCallPromotion",
+                "AngelFireInliner",
+                "IBTMispredictOpt",
+                "ReorderBasicBlocks",
+                "AngelFireFalseDepBreaker",
+                "SplitFunctions",
+                "ReorderFunctions",
+                "FixupBranches",
+                "NormalizeCFG",
+                "AngelFireTPause",
+                "AlignerPass"
+              ],
+              "reader_kinds": [
+                [
+                  0,
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  4,
+                  1
+                ]
+              ],
+              "records": [
+                [
+                  4128,
+                  1,
+                  4,
+                  0,
+                  48,
+                  117,
+                  124,
+                  0,
+                  0,
+                  144,
+                  152,
+                  168,
+                  208,
+                  152,
+                  168
+                ],
+                [
+                  4176,
+                  1,
+                  0,
+                  48,
+                  96,
+                  124,
+                  144,
+                  0,
+                  0,
+                  0,
+                  0,
+                  224,
+                  248,
+                  208,
+                  224
+                ],
+                [
+                  4096,
+                  0,
+                  0,
+                  96,
+                  117,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  248,
+                  268,
+                  248,
+                  248
+                ]
+              ],
+              "unlinked_sha256": "0cd146ced05bb01f43a6149249c880a440d1e30fb079a199d8b88233db735602"
+            },
+            "profile_sha256": "9c5eb86e4fac1c9471d1f8efc01082cc177dd0507c913eed23e333458ff91dec",
+            "saved": {
+              "directory_rva": 32768,
+              "pe_sha256": "e1740dc41a404377ab5c7207d0fc1026448c3a4646022d680c90a853b0f67c64",
+              "source_rows": [
+                [
+                  4096,
+                  4117,
+                  16384
+                ],
+                [
+                  4128,
+                  4173,
+                  16392
+                ],
+                [
+                  4176,
+                  4222,
+                  16428
+                ],
+                [
+                  4224,
+                  4229,
+                  16440
+                ],
+                [
+                  4240,
+                  4246,
+                  16444
+                ]
+              ],
+              "static_rva": 28672,
+              "static_sha256": "d9b206b47b7a43eb1a93b5ce60329f767bfe56f2bb79d140a236b84c1db7da09",
+              "translated_rows": [
+                [
+                  28672,
+                  28720,
+                  28852
+                ],
+                [
+                  28789,
+                  28796,
+                  28836
+                ],
+                [
+                  28720,
+                  28768,
+                  28908
+                ],
+                [
+                  28796,
+                  28816,
+                  28892
+                ],
+                [
+                  28768,
+                  28789,
+                  28932
+                ]
+              ]
+            },
+            "static_compiler": {
+              "address_words": [
+                152,
+                156,
+                160,
+                168,
+                172,
+                176,
+                192,
+                208,
+                212,
+                216,
+                224,
+                228,
+                232,
+                248,
+                252,
+                256
+              ],
+              "linked_bytes": 268,
+              "linked_sha256": "b8e9f7a3d990d2f5a64339d58006bf18e9eecaac1758705d40ad880cd7d48be8",
+              "pass_names": [
+                "RemoveNops",
+                "NormalizeCFG",
+                "IndirectCallPromotion",
+                "AngelFireInliner",
+                "IBTMispredictOpt",
+                "ReorderBasicBlocks",
+                "AngelFireFalseDepBreaker",
+                "SplitFunctions",
+                "ReorderFunctions",
+                "FixupBranches",
+                "NormalizeCFG",
+                "AngelFireTPause",
+                "AngelFireSerialize",
+                "AlignerPass"
+              ],
+              "reader_kinds": [
+                [
+                  0,
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  4,
+                  1
+                ]
+              ],
+              "records": [
+                [
+                  4128,
+                  1,
+                  4,
+                  0,
+                  48,
+                  117,
+                  124,
+                  0,
+                  0,
+                  144,
+                  152,
+                  168,
+                  208,
+                  152,
+                  168
+                ],
+                [
+                  4176,
+                  1,
+                  0,
+                  48,
+                  96,
+                  124,
+                  144,
+                  0,
+                  0,
+                  0,
+                  0,
+                  224,
+                  248,
+                  208,
+                  224
+                ],
+                [
+                  4096,
+                  0,
+                  0,
+                  96,
+                  117,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  248,
+                  268,
+                  248,
+                  248
+                ]
+              ],
+              "unlinked_sha256": "0cd146ced05bb01f43a6149249c880a440d1e30fb079a199d8b88233db735602"
+            }
+          }
+        },
+        "source_sha256": "15ba0d22431ae43f355ee18360eb558812884a7e658cf000b775dfbae1e6cf3b"
+      },
+      {
+        "base": 41943040,
+        "profiles": {
+          "even": {
+            "live": {
+              "byte_lookups": 269,
+              "covered": 144,
+              "loaded_at_preferred_base": false,
+              "outside": 125,
+              "source_and_translated_results": 16,
+              "source_handler_deliveries": 8
+            },
+            "pointer_range": {
+              "fragment": "cold",
+              "handler_rva": 4256,
+              "jump": 136,
+              "owner": 4176,
+              "padding_bytes": 2,
+              "padding_range": [
+                142,
+                144
+              ],
+              "pointer_slot": 144
+            },
+            "private_compiler": {
+              "address_words": [],
+              "linked_bytes": 268,
+              "linked_sha256": "b4cf79483b3ba3b1ed789fe30dfd766ace31127f51704787cdaec40c1a075b9f",
+              "pass_names": [
+                "RemoveNops",
+                "NormalizeCFG",
+                "IndirectCallPromotion",
+                "AngelFireInliner",
+                "IBTMispredictOpt",
+                "ReorderBasicBlocks",
+                "AngelFireFalseDepBreaker",
+                "SplitFunctions",
+                "ReorderFunctions",
+                "FixupBranches",
+                "NormalizeCFG",
+                "AngelFireTPause",
+                "AlignerPass"
+              ],
+              "reader_kinds": [
+                [
+                  0,
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  4,
+                  1
+                ]
+              ],
+              "records": [
+                [
+                  4128,
+                  1,
+                  4,
+                  0,
+                  48,
+                  117,
+                  124,
+                  0,
+                  0,
+                  144,
+                  152,
+                  168,
+                  208,
+                  152,
+                  168
+                ],
+                [
+                  4176,
+                  1,
+                  0,
+                  48,
+                  96,
+                  124,
+                  144,
+                  0,
+                  0,
+                  0,
+                  0,
+                  224,
+                  248,
+                  208,
+                  224
+                ],
+                [
+                  4096,
+                  0,
+                  0,
+                  96,
+                  117,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  248,
+                  268,
+                  248,
+                  248
+                ]
+              ],
+              "unlinked_sha256": "a6ffaa3505761cbb0b85b675a304f773596bbbc36bc41f70f4e85fc5824527a5"
+            },
+            "profile_sha256": "05cd806ebdf99eac6b908152020532bde125ee01445cc75185eeff20b94979ea",
+            "saved": {
+              "directory_rva": 32768,
+              "pe_sha256": "21c04c47674bb3d9e0f4ccc1299866082de22c833ef42ade340c0a70d50af3b4",
+              "source_rows": [
+                [
+                  4096,
+                  4117,
+                  16384
+                ],
+                [
+                  4128,
+                  4173,
+                  16392
+                ],
+                [
+                  4176,
+                  4222,
+                  16428
+                ],
+                [
+                  4224,
+                  4229,
+                  16440
+                ],
+                [
+                  4240,
+                  4246,
+                  16444
+                ]
+              ],
+              "static_rva": 28672,
+              "static_sha256": "b5af1a9f5cbc4948b334eb5e55689a5e23488646577539eaa15ba13a670debba",
+              "translated_rows": [
+                [
+                  28672,
+                  28720,
+                  28852
+                ],
+                [
+                  28789,
+                  28796,
+                  28836
+                ],
+                [
+                  28720,
+                  28768,
+                  28908
+                ],
+                [
+                  28796,
+                  28816,
+                  28892
+                ],
+                [
+                  28768,
+                  28789,
+                  28932
+                ]
+              ]
+            },
+            "static_compiler": {
+              "address_words": [
+                152,
+                156,
+                160,
+                168,
+                172,
+                176,
+                192,
+                208,
+                212,
+                216,
+                224,
+                228,
+                232,
+                248,
+                252,
+                256
+              ],
+              "linked_bytes": 268,
+              "linked_sha256": "77b4d785ba59c789ea6a78e5b054fd28d8547689825e09a795afbcd083dfa8e0",
+              "pass_names": [
+                "RemoveNops",
+                "NormalizeCFG",
+                "IndirectCallPromotion",
+                "AngelFireInliner",
+                "IBTMispredictOpt",
+                "ReorderBasicBlocks",
+                "AngelFireFalseDepBreaker",
+                "SplitFunctions",
+                "ReorderFunctions",
+                "FixupBranches",
+                "NormalizeCFG",
+                "AngelFireTPause",
+                "AngelFireSerialize",
+                "AlignerPass"
+              ],
+              "reader_kinds": [
+                [
+                  0,
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  4,
+                  1
+                ]
+              ],
+              "records": [
+                [
+                  4128,
+                  1,
+                  4,
+                  0,
+                  48,
+                  117,
+                  124,
+                  0,
+                  0,
+                  144,
+                  152,
+                  168,
+                  208,
+                  152,
+                  168
+                ],
+                [
+                  4176,
+                  1,
+                  0,
+                  48,
+                  96,
+                  124,
+                  144,
+                  0,
+                  0,
+                  0,
+                  0,
+                  224,
+                  248,
+                  208,
+                  224
+                ],
+                [
+                  4096,
+                  0,
+                  0,
+                  96,
+                  117,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  248,
+                  268,
+                  248,
+                  248
+                ]
+              ],
+              "unlinked_sha256": "a6ffaa3505761cbb0b85b675a304f773596bbbc36bc41f70f4e85fc5824527a5"
+            }
+          },
+          "mixed": {
+            "live": {
+              "byte_lookups": 245,
+              "covered": 136,
+              "loaded_at_preferred_base": false,
+              "outside": 109,
+              "source_and_translated_results": 16,
+              "source_handler_deliveries": 8
+            },
+            "pointer_range": {
+              "fragment": "cold",
+              "handler_rva": 4256,
+              "jump": 124,
+              "owner": 4128,
+              "padding_bytes": 6,
+              "padding_range": [
+                130,
+                136
+              ],
+              "pointer_slot": 136
+            },
+            "private_compiler": {
+              "address_words": [],
+              "linked_bytes": 244,
+              "linked_sha256": "5b0ad216aa004d303a0a3347d6906773d41b93f9b0cb0fc7aa6680bb56b07d2b",
+              "pass_names": [
+                "RemoveNops",
+                "NormalizeCFG",
+                "IndirectCallPromotion",
+                "AngelFireInliner",
+                "IBTMispredictOpt",
+                "ReorderBasicBlocks",
+                "AngelFireFalseDepBreaker",
+                "SplitFunctions",
+                "ReorderFunctions",
+                "FixupBranches",
+                "NormalizeCFG",
+                "AngelFireTPause",
+                "AlignerPass"
+              ],
+              "reader_kinds": [
+                [
+                  0,
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  4,
+                  1
+                ]
+              ],
+              "records": [
+                [
+                  4128,
+                  1,
+                  4,
+                  0,
+                  48,
+                  117,
+                  136,
+                  0,
+                  0,
+                  136,
+                  144,
+                  160,
+                  200,
+                  144,
+                  160
+                ],
+                [
+                  4176,
+                  1,
+                  0,
+                  48,
+                  96,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  200,
+                  224,
+                  200,
+                  200
+                ],
+                [
+                  4096,
+                  0,
+                  0,
+                  96,
+                  117,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  224,
+                  244,
+                  224,
+                  224
+                ]
+              ],
+              "unlinked_sha256": "a0d3aff159e81573baf8898a6171e52c86f56fa0f004c51b6c8bd897c6136fef"
+            },
+            "profile_sha256": "e1289d85f88054cca94fd84a5ecae51dddd6e120c50bec297bf7f593fa82e0bd",
+            "saved": {
+              "directory_rva": 32768,
+              "pe_sha256": "abcf848b89a87417febc8fe24ba7beb99cdd2d0a740aae7801bcd770cc2d4edb",
+              "source_rows": [
+                [
+                  4096,
+                  4117,
+                  16384
+                ],
+                [
+                  4128,
+                  4173,
+                  16392
+                ],
+                [
+                  4176,
+                  4222,
+                  16428
+                ],
+                [
+                  4224,
+                  4229,
+                  16440
+                ],
+                [
+                  4240,
+                  4246,
+                  16444
+                ]
+              ],
+              "static_rva": 28672,
+              "static_sha256": "21511d50a9665d707131feeaf0d9b8e0dca0fb9b67ef69f038ae5ea5db29894b",
+              "translated_rows": [
+                [
+                  28672,
+                  28720,
+                  28844
+                ],
+                [
+                  28789,
+                  28808,
+                  28828
+                ],
+                [
+                  28720,
+                  28768,
+                  28884
+                ],
+                [
+                  28768,
+                  28789,
+                  28908
+                ]
+              ]
+            },
+            "static_compiler": {
+              "address_words": [
+                144,
+                148,
+                152,
+                160,
+                164,
+                168,
+                184,
+                200,
+                204,
+                208,
+                224,
+                228,
+                232
+              ],
+              "linked_bytes": 244,
+              "linked_sha256": "3b9c4225c6e8d96ba80e5ebfd600602c444a934082035b76179bbfa7f4b3874e",
+              "pass_names": [
+                "RemoveNops",
+                "NormalizeCFG",
+                "IndirectCallPromotion",
+                "AngelFireInliner",
+                "IBTMispredictOpt",
+                "ReorderBasicBlocks",
+                "AngelFireFalseDepBreaker",
+                "SplitFunctions",
+                "ReorderFunctions",
+                "FixupBranches",
+                "NormalizeCFG",
+                "AngelFireTPause",
+                "AngelFireSerialize",
+                "AlignerPass"
+              ],
+              "reader_kinds": [
+                [
+                  0,
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  4,
+                  1
+                ]
+              ],
+              "records": [
+                [
+                  4128,
+                  1,
+                  4,
+                  0,
+                  48,
+                  117,
+                  136,
+                  0,
+                  0,
+                  136,
+                  144,
+                  160,
+                  200,
+                  144,
+                  160
+                ],
+                [
+                  4176,
+                  1,
+                  0,
+                  48,
+                  96,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  200,
+                  224,
+                  200,
+                  200
+                ],
+                [
+                  4096,
+                  0,
+                  0,
+                  96,
+                  117,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  224,
+                  244,
+                  224,
+                  224
+                ]
+              ],
+              "unlinked_sha256": "a0d3aff159e81573baf8898a6171e52c86f56fa0f004c51b6c8bd897c6136fef"
+            }
+          },
+          "odd": {
+            "live": {
+              "byte_lookups": 269,
+              "covered": 144,
+              "loaded_at_preferred_base": false,
+              "outside": 125,
+              "source_and_translated_results": 16,
+              "source_handler_deliveries": 8
+            },
+            "pointer_range": {
+              "fragment": "cold",
+              "handler_rva": 4256,
+              "jump": 135,
+              "owner": 4176,
+              "padding_bytes": 3,
+              "padding_range": [
+                141,
+                144
+              ],
+              "pointer_slot": 144
+            },
+            "private_compiler": {
+              "address_words": [],
+              "linked_bytes": 268,
+              "linked_sha256": "63a05f8083e8d738faaf14339b3c1e8f4e362ef7e19fe9de2c2397181f337d6b",
+              "pass_names": [
+                "RemoveNops",
+                "NormalizeCFG",
+                "IndirectCallPromotion",
+                "AngelFireInliner",
+                "IBTMispredictOpt",
+                "ReorderBasicBlocks",
+                "AngelFireFalseDepBreaker",
+                "SplitFunctions",
+                "ReorderFunctions",
+                "FixupBranches",
+                "NormalizeCFG",
+                "AngelFireTPause",
+                "AlignerPass"
+              ],
+              "reader_kinds": [
+                [
+                  0,
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  4,
+                  1
+                ]
+              ],
+              "records": [
+                [
+                  4128,
+                  1,
+                  4,
+                  0,
+                  48,
+                  117,
+                  124,
+                  0,
+                  0,
+                  144,
+                  152,
+                  168,
+                  208,
+                  152,
+                  168
+                ],
+                [
+                  4176,
+                  1,
+                  0,
+                  48,
+                  96,
+                  124,
+                  144,
+                  0,
+                  0,
+                  0,
+                  0,
+                  224,
+                  248,
+                  208,
+                  224
+                ],
+                [
+                  4096,
+                  0,
+                  0,
+                  96,
+                  117,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  248,
+                  268,
+                  248,
+                  248
+                ]
+              ],
+              "unlinked_sha256": "0cd146ced05bb01f43a6149249c880a440d1e30fb079a199d8b88233db735602"
+            },
+            "profile_sha256": "cd28d29c1457486929842aabc3073c849e6ca5898c95617f3eee406bcb356a45",
+            "saved": {
+              "directory_rva": 32768,
+              "pe_sha256": "5c0924c4f9827993dd9507ff37946b57966af0704990075b1c01dfd8b3bcddb0",
+              "source_rows": [
+                [
+                  4096,
+                  4117,
+                  16384
+                ],
+                [
+                  4128,
+                  4173,
+                  16392
+                ],
+                [
+                  4176,
+                  4222,
+                  16428
+                ],
+                [
+                  4224,
+                  4229,
+                  16440
+                ],
+                [
+                  4240,
+                  4246,
+                  16444
+                ]
+              ],
+              "static_rva": 28672,
+              "static_sha256": "d9b206b47b7a43eb1a93b5ce60329f767bfe56f2bb79d140a236b84c1db7da09",
+              "translated_rows": [
+                [
+                  28672,
+                  28720,
+                  28852
+                ],
+                [
+                  28789,
+                  28796,
+                  28836
+                ],
+                [
+                  28720,
+                  28768,
+                  28908
+                ],
+                [
+                  28796,
+                  28816,
+                  28892
+                ],
+                [
+                  28768,
+                  28789,
+                  28932
+                ]
+              ]
+            },
+            "static_compiler": {
+              "address_words": [
+                152,
+                156,
+                160,
+                168,
+                172,
+                176,
+                192,
+                208,
+                212,
+                216,
+                224,
+                228,
+                232,
+                248,
+                252,
+                256
+              ],
+              "linked_bytes": 268,
+              "linked_sha256": "b8e9f7a3d990d2f5a64339d58006bf18e9eecaac1758705d40ad880cd7d48be8",
+              "pass_names": [
+                "RemoveNops",
+                "NormalizeCFG",
+                "IndirectCallPromotion",
+                "AngelFireInliner",
+                "IBTMispredictOpt",
+                "ReorderBasicBlocks",
+                "AngelFireFalseDepBreaker",
+                "SplitFunctions",
+                "ReorderFunctions",
+                "FixupBranches",
+                "NormalizeCFG",
+                "AngelFireTPause",
+                "AngelFireSerialize",
+                "AlignerPass"
+              ],
+              "reader_kinds": [
+                [
+                  0,
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  4,
+                  1
+                ]
+              ],
+              "records": [
+                [
+                  4128,
+                  1,
+                  4,
+                  0,
+                  48,
+                  117,
+                  124,
+                  0,
+                  0,
+                  144,
+                  152,
+                  168,
+                  208,
+                  152,
+                  168
+                ],
+                [
+                  4176,
+                  1,
+                  0,
+                  48,
+                  96,
+                  124,
+                  144,
+                  0,
+                  0,
+                  0,
+                  0,
+                  224,
+                  248,
+                  208,
+                  224
+                ],
+                [
+                  4096,
+                  0,
+                  0,
+                  96,
+                  117,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  248,
+                  268,
+                  248,
+                  248
+                ]
+              ],
+              "unlinked_sha256": "0cd146ced05bb01f43a6149249c880a440d1e30fb079a199d8b88233db735602"
+            }
+          }
+        },
+        "source_sha256": "54bf9b1af775b9437e7f02d70023544831dde45cd39864207775cbc71eed4562"
+      }
+    ],
+    "input_recovery": [
+      {
+        "base": 25165824,
+        "profiles": {
+          "even": {
+            "live": {
+              "byte_lookups": 277,
+              "covered": 152,
+              "loaded_at_preferred_base": false,
+              "outside": 125,
+              "source_and_translated_results": 16,
+              "source_handler_deliveries": 8
+            },
+            "pointer_range": {
+              "fragment": "cold",
+              "handler_rva": 4272,
+              "jump": 142,
+              "owner": 4192,
+              "padding_bytes": 4,
+              "padding_range": [
+                148,
+                152
+              ],
+              "pointer_slot": 152
+            },
+            "private_compiler": {
+              "address_words": [],
+              "linked_bytes": 276,
+              "linked_sha256": "3ef6c993c2fedcc674ef5eda6246278a169751609b56e9d055adadc120b50076",
+              "pass_names": [
+                "RemoveNops",
+                "NormalizeCFG",
+                "IndirectCallPromotion",
+                "AngelFireInliner",
+                "IBTMispredictOpt",
+                "ReorderBasicBlocks",
+                "AngelFireFalseDepBreaker",
+                "SplitFunctions",
+                "ReorderFunctions",
+                "FixupBranches",
+                "NormalizeCFG",
+                "AngelFireTPause",
+                "AlignerPass"
+              ],
+              "reader_kinds": [
+                [
+                  0,
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  4,
+                  1
+                ]
+              ],
+              "records": [
+                [
+                  4128,
+                  1,
+                  4,
+                  0,
+                  48,
+                  117,
+                  130,
+                  0,
+                  0,
+                  152,
+                  160,
+                  176,
+                  216,
+                  160,
+                  176
+                ],
+                [
+                  4192,
+                  1,
+                  0,
+                  48,
+                  96,
+                  130,
+                  152,
+                  0,
+                  0,
+                  0,
+                  0,
+                  232,
+                  256,
+                  216,
+                  232
+                ],
+                [
+                  4096,
+                  0,
+                  0,
+                  96,
+                  117,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  256,
+                  276,
+                  256,
+                  256
+                ]
+              ],
+              "unlinked_sha256": "145a522c7f290c4c4b9a5ec8d01f1d02f52c8cfb82887af7223ce8c3dac9ffb4"
+            },
+            "profile_sha256": "a7fa1091768be96bcfb4b7f46671abe5ba08695c46bf31e973146a36cdcb9a98",
+            "saved": {
+              "directory_rva": 32768,
+              "pe_sha256": "1619d5a5b67b99d00f61f9b828fda247e905c1ea9b8e5ef3afd3b5c7237e0fe5",
+              "source_rows": [
+                [
+                  4096,
+                  4117,
+                  16384
+                ],
+                [
+                  4128,
+                  4179,
+                  16392
+                ],
+                [
+                  4192,
+                  4238,
+                  16428
+                ],
+                [
+                  4240,
+                  4245,
+                  16440
+                ],
+                [
+                  4256,
+                  4262,
+                  16444
+                ]
+              ],
+              "static_rva": 28672,
+              "static_sha256": "b4a903135e794c233b71334dc2495e4e3289a2ee32f26d50909645669468cb86",
+              "translated_rows": [
+                [
+                  28672,
+                  28720,
+                  28860
+                ],
+                [
+                  28789,
+                  28802,
+                  28844
+                ],
+                [
+                  28720,
+                  28768,
+                  28916
+                ],
+                [
+                  28802,
+                  28824,
+                  28900
+                ],
+                [
+                  28768,
+                  28789,
+                  28940
+                ]
+              ]
+            },
+            "static_compiler": {
+              "address_words": [
+                160,
+                164,
+                168,
+                176,
+                180,
+                184,
+                200,
+                216,
+                220,
+                224,
+                232,
+                236,
+                240,
+                256,
+                260,
+                264
+              ],
+              "linked_bytes": 276,
+              "linked_sha256": "0ada405719b1441e3c0654a02c127eb7b47e0ade48501af163a8a305fde86c42",
+              "pass_names": [
+                "RemoveNops",
+                "NormalizeCFG",
+                "IndirectCallPromotion",
+                "AngelFireInliner",
+                "IBTMispredictOpt",
+                "ReorderBasicBlocks",
+                "AngelFireFalseDepBreaker",
+                "SplitFunctions",
+                "ReorderFunctions",
+                "FixupBranches",
+                "NormalizeCFG",
+                "AngelFireTPause",
+                "AngelFireSerialize",
+                "AlignerPass"
+              ],
+              "reader_kinds": [
+                [
+                  0,
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  4,
+                  1
+                ]
+              ],
+              "records": [
+                [
+                  4128,
+                  1,
+                  4,
+                  0,
+                  48,
+                  117,
+                  130,
+                  0,
+                  0,
+                  152,
+                  160,
+                  176,
+                  216,
+                  160,
+                  176
+                ],
+                [
+                  4192,
+                  1,
+                  0,
+                  48,
+                  96,
+                  130,
+                  152,
+                  0,
+                  0,
+                  0,
+                  0,
+                  232,
+                  256,
+                  216,
+                  232
+                ],
+                [
+                  4096,
+                  0,
+                  0,
+                  96,
+                  117,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  256,
+                  276,
+                  256,
+                  256
+                ]
+              ],
+              "unlinked_sha256": "145a522c7f290c4c4b9a5ec8d01f1d02f52c8cfb82887af7223ce8c3dac9ffb4"
+            }
+          },
+          "mixed": {
+            "live": {
+              "byte_lookups": 245,
+              "covered": 136,
+              "loaded_at_preferred_base": false,
+              "outside": 109,
+              "source_and_translated_results": 16,
+              "source_handler_deliveries": 8
+            },
+            "pointer_range": {
+              "fragment": "cold",
+              "handler_rva": 4272,
+              "jump": 130,
+              "owner": 4128,
+              "padding_bytes": 0,
+              "padding_range": [
+                136,
+                136
+              ],
+              "pointer_slot": 136
+            },
+            "private_compiler": {
+              "address_words": [],
+              "linked_bytes": 244,
+              "linked_sha256": "1eceb89d128b3012edf94361bab7dc178cbbc86915a9c71ccfe51951084c7da4",
+              "pass_names": [
+                "RemoveNops",
+                "NormalizeCFG",
+                "IndirectCallPromotion",
+                "AngelFireInliner",
+                "IBTMispredictOpt",
+                "ReorderBasicBlocks",
+                "AngelFireFalseDepBreaker",
+                "SplitFunctions",
+                "ReorderFunctions",
+                "FixupBranches",
+                "NormalizeCFG",
+                "AngelFireTPause",
+                "AlignerPass"
+              ],
+              "reader_kinds": [
+                [
+                  0,
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  4,
+                  1
+                ]
+              ],
+              "records": [
+                [
+                  4128,
+                  1,
+                  4,
+                  0,
+                  48,
+                  117,
+                  136,
+                  0,
+                  0,
+                  136,
+                  144,
+                  160,
+                  200,
+                  144,
+                  160
+                ],
+                [
+                  4192,
+                  1,
+                  0,
+                  48,
+                  96,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  200,
+                  224,
+                  200,
+                  200
+                ],
+                [
+                  4096,
+                  0,
+                  0,
+                  96,
+                  117,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  224,
+                  244,
+                  224,
+                  224
+                ]
+              ],
+              "unlinked_sha256": "0e5ffae96451a6c0dc14e8dd943237e110994283767b8f39c753c1e927ef2e92"
+            },
+            "profile_sha256": "9b943e3b91fc0d5fb75fd68b64df2c43b1036af71a38e198e3fc78323701aa9d",
+            "saved": {
+              "directory_rva": 32768,
+              "pe_sha256": "00975d7eb8cd1c91ce963b769a9d7cd2ba4c38992eba41ef901a10d5d11629f3",
+              "source_rows": [
+                [
+                  4096,
+                  4117,
+                  16384
+                ],
+                [
+                  4128,
+                  4179,
+                  16392
+                ],
+                [
+                  4192,
+                  4238,
+                  16428
+                ],
+                [
+                  4240,
+                  4245,
+                  16440
+                ],
+                [
+                  4256,
+                  4262,
+                  16444
+                ]
+              ],
+              "static_rva": 28672,
+              "static_sha256": "fca0b2558aca31dccf7b1753aad0727596b06fb045ac04546175c75e0a496eab",
+              "translated_rows": [
+                [
+                  28672,
+                  28720,
+                  28844
+                ],
+                [
+                  28789,
+                  28808,
+                  28828
+                ],
+                [
+                  28720,
+                  28768,
+                  28884
+                ],
+                [
+                  28768,
+                  28789,
+                  28908
+                ]
+              ]
+            },
+            "static_compiler": {
+              "address_words": [
+                144,
+                148,
+                152,
+                160,
+                164,
+                168,
+                184,
+                200,
+                204,
+                208,
+                224,
+                228,
+                232
+              ],
+              "linked_bytes": 244,
+              "linked_sha256": "ce9d5165f03adf7f1715e2404a6d510efd88b79c24f587321246cdf7f504ef44",
+              "pass_names": [
+                "RemoveNops",
+                "NormalizeCFG",
+                "IndirectCallPromotion",
+                "AngelFireInliner",
+                "IBTMispredictOpt",
+                "ReorderBasicBlocks",
+                "AngelFireFalseDepBreaker",
+                "SplitFunctions",
+                "ReorderFunctions",
+                "FixupBranches",
+                "NormalizeCFG",
+                "AngelFireTPause",
+                "AngelFireSerialize",
+                "AlignerPass"
+              ],
+              "reader_kinds": [
+                [
+                  0,
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  4,
+                  1
+                ]
+              ],
+              "records": [
+                [
+                  4128,
+                  1,
+                  4,
+                  0,
+                  48,
+                  117,
+                  136,
+                  0,
+                  0,
+                  136,
+                  144,
+                  160,
+                  200,
+                  144,
+                  160
+                ],
+                [
+                  4192,
+                  1,
+                  0,
+                  48,
+                  96,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  200,
+                  224,
+                  200,
+                  200
+                ],
+                [
+                  4096,
+                  0,
+                  0,
+                  96,
+                  117,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  224,
+                  244,
+                  224,
+                  224
+                ]
+              ],
+              "unlinked_sha256": "0e5ffae96451a6c0dc14e8dd943237e110994283767b8f39c753c1e927ef2e92"
+            }
+          },
+          "odd": {
+            "live": {
+              "byte_lookups": 277,
+              "covered": 152,
+              "loaded_at_preferred_base": false,
+              "outside": 125,
+              "source_and_translated_results": 16,
+              "source_handler_deliveries": 8
+            },
+            "pointer_range": {
+              "fragment": "cold",
+              "handler_rva": 4272,
+              "jump": 141,
+              "owner": 4192,
+              "padding_bytes": 5,
+              "padding_range": [
+                147,
+                152
+              ],
+              "pointer_slot": 152
+            },
+            "private_compiler": {
+              "address_words": [],
+              "linked_bytes": 276,
+              "linked_sha256": "1d28059a26ae076c54d7a55d1fab5e4bb7571b54d0495f50942f040da1476c93",
+              "pass_names": [
+                "RemoveNops",
+                "NormalizeCFG",
+                "IndirectCallPromotion",
+                "AngelFireInliner",
+                "IBTMispredictOpt",
+                "ReorderBasicBlocks",
+                "AngelFireFalseDepBreaker",
+                "SplitFunctions",
+                "ReorderFunctions",
+                "FixupBranches",
+                "NormalizeCFG",
+                "AngelFireTPause",
+                "AlignerPass"
+              ],
+              "reader_kinds": [
+                [
+                  0,
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  4,
+                  1
+                ]
+              ],
+              "records": [
+                [
+                  4128,
+                  1,
+                  4,
+                  0,
+                  48,
+                  117,
+                  130,
+                  0,
+                  0,
+                  152,
+                  160,
+                  176,
+                  216,
+                  160,
+                  176
+                ],
+                [
+                  4192,
+                  1,
+                  0,
+                  48,
+                  96,
+                  130,
+                  152,
+                  0,
+                  0,
+                  0,
+                  0,
+                  232,
+                  256,
+                  216,
+                  232
+                ],
+                [
+                  4096,
+                  0,
+                  0,
+                  96,
+                  117,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  256,
+                  276,
+                  256,
+                  256
+                ]
+              ],
+              "unlinked_sha256": "1b811bbb77d38e627230238f22d464084f021c67e733a82c3f0dba9d1fb20b1c"
+            },
+            "profile_sha256": "61de42f50929c7a0d26f1e3aa9e555643de84daf83694410adfcdde01db53ad1",
+            "saved": {
+              "directory_rva": 32768,
+              "pe_sha256": "08c16b628e54dff155e3542b53618c08ad7ad650c21bc3af1d10bfc86bc0e949",
+              "source_rows": [
+                [
+                  4096,
+                  4117,
+                  16384
+                ],
+                [
+                  4128,
+                  4179,
+                  16392
+                ],
+                [
+                  4192,
+                  4238,
+                  16428
+                ],
+                [
+                  4240,
+                  4245,
+                  16440
+                ],
+                [
+                  4256,
+                  4262,
+                  16444
+                ]
+              ],
+              "static_rva": 28672,
+              "static_sha256": "84e15cd68eec861dac57ce9acd22872aa25795ff1ff62e371d041ce1608caf80",
+              "translated_rows": [
+                [
+                  28672,
+                  28720,
+                  28860
+                ],
+                [
+                  28789,
+                  28802,
+                  28844
+                ],
+                [
+                  28720,
+                  28768,
+                  28916
+                ],
+                [
+                  28802,
+                  28824,
+                  28900
+                ],
+                [
+                  28768,
+                  28789,
+                  28940
+                ]
+              ]
+            },
+            "static_compiler": {
+              "address_words": [
+                160,
+                164,
+                168,
+                176,
+                180,
+                184,
+                200,
+                216,
+                220,
+                224,
+                232,
+                236,
+                240,
+                256,
+                260,
+                264
+              ],
+              "linked_bytes": 276,
+              "linked_sha256": "6f04139cb8f35ec959cb9d5aed797ad6187b66b026af43a3b7b86b771689e2df",
+              "pass_names": [
+                "RemoveNops",
+                "NormalizeCFG",
+                "IndirectCallPromotion",
+                "AngelFireInliner",
+                "IBTMispredictOpt",
+                "ReorderBasicBlocks",
+                "AngelFireFalseDepBreaker",
+                "SplitFunctions",
+                "ReorderFunctions",
+                "FixupBranches",
+                "NormalizeCFG",
+                "AngelFireTPause",
+                "AngelFireSerialize",
+                "AlignerPass"
+              ],
+              "reader_kinds": [
+                [
+                  0,
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  4,
+                  1
+                ]
+              ],
+              "records": [
+                [
+                  4128,
+                  1,
+                  4,
+                  0,
+                  48,
+                  117,
+                  130,
+                  0,
+                  0,
+                  152,
+                  160,
+                  176,
+                  216,
+                  160,
+                  176
+                ],
+                [
+                  4192,
+                  1,
+                  0,
+                  48,
+                  96,
+                  130,
+                  152,
+                  0,
+                  0,
+                  0,
+                  0,
+                  232,
+                  256,
+                  216,
+                  232
+                ],
+                [
+                  4096,
+                  0,
+                  0,
+                  96,
+                  117,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  256,
+                  276,
+                  256,
+                  256
+                ]
+              ],
+              "unlinked_sha256": "1b811bbb77d38e627230238f22d464084f021c67e733a82c3f0dba9d1fb20b1c"
+            }
+          }
+        },
+        "source_sha256": "eb5f5be342e7ca89fcc64a20a76ff7cce32fc08eb9efb23ac172216d2166659f"
+      },
+      {
+        "base": 41943040,
+        "profiles": {
+          "even": {
+            "live": {
+              "byte_lookups": 277,
+              "covered": 152,
+              "loaded_at_preferred_base": false,
+              "outside": 125,
+              "source_and_translated_results": 16,
+              "source_handler_deliveries": 8
+            },
+            "pointer_range": {
+              "fragment": "cold",
+              "handler_rva": 4272,
+              "jump": 142,
+              "owner": 4192,
+              "padding_bytes": 4,
+              "padding_range": [
+                148,
+                152
+              ],
+              "pointer_slot": 152
+            },
+            "private_compiler": {
+              "address_words": [],
+              "linked_bytes": 276,
+              "linked_sha256": "40d31b5b507e05402266dcce759fc534a285bb490e71a0be9639fa77fe671aba",
+              "pass_names": [
+                "RemoveNops",
+                "NormalizeCFG",
+                "IndirectCallPromotion",
+                "AngelFireInliner",
+                "IBTMispredictOpt",
+                "ReorderBasicBlocks",
+                "AngelFireFalseDepBreaker",
+                "SplitFunctions",
+                "ReorderFunctions",
+                "FixupBranches",
+                "NormalizeCFG",
+                "AngelFireTPause",
+                "AlignerPass"
+              ],
+              "reader_kinds": [
+                [
+                  0,
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  4,
+                  1
+                ]
+              ],
+              "records": [
+                [
+                  4128,
+                  1,
+                  4,
+                  0,
+                  48,
+                  117,
+                  130,
+                  0,
+                  0,
+                  152,
+                  160,
+                  176,
+                  216,
+                  160,
+                  176
+                ],
+                [
+                  4192,
+                  1,
+                  0,
+                  48,
+                  96,
+                  130,
+                  152,
+                  0,
+                  0,
+                  0,
+                  0,
+                  232,
+                  256,
+                  216,
+                  232
+                ],
+                [
+                  4096,
+                  0,
+                  0,
+                  96,
+                  117,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  256,
+                  276,
+                  256,
+                  256
+                ]
+              ],
+              "unlinked_sha256": "145a522c7f290c4c4b9a5ec8d01f1d02f52c8cfb82887af7223ce8c3dac9ffb4"
+            },
+            "profile_sha256": "1343969b2cf5ea71bf56144f24f2a1e1457ae4b44c4a6ba2f93c97502943d388",
+            "saved": {
+              "directory_rva": 32768,
+              "pe_sha256": "451b3eb425c2b1d2ca6ca17b36d4fce5298c440c5dbe4d9ab87604e81ccf9af9",
+              "source_rows": [
+                [
+                  4096,
+                  4117,
+                  16384
+                ],
+                [
+                  4128,
+                  4179,
+                  16392
+                ],
+                [
+                  4192,
+                  4238,
+                  16428
+                ],
+                [
+                  4240,
+                  4245,
+                  16440
+                ],
+                [
+                  4256,
+                  4262,
+                  16444
+                ]
+              ],
+              "static_rva": 28672,
+              "static_sha256": "b4a903135e794c233b71334dc2495e4e3289a2ee32f26d50909645669468cb86",
+              "translated_rows": [
+                [
+                  28672,
+                  28720,
+                  28860
+                ],
+                [
+                  28789,
+                  28802,
+                  28844
+                ],
+                [
+                  28720,
+                  28768,
+                  28916
+                ],
+                [
+                  28802,
+                  28824,
+                  28900
+                ],
+                [
+                  28768,
+                  28789,
+                  28940
+                ]
+              ]
+            },
+            "static_compiler": {
+              "address_words": [
+                160,
+                164,
+                168,
+                176,
+                180,
+                184,
+                200,
+                216,
+                220,
+                224,
+                232,
+                236,
+                240,
+                256,
+                260,
+                264
+              ],
+              "linked_bytes": 276,
+              "linked_sha256": "0ada405719b1441e3c0654a02c127eb7b47e0ade48501af163a8a305fde86c42",
+              "pass_names": [
+                "RemoveNops",
+                "NormalizeCFG",
+                "IndirectCallPromotion",
+                "AngelFireInliner",
+                "IBTMispredictOpt",
+                "ReorderBasicBlocks",
+                "AngelFireFalseDepBreaker",
+                "SplitFunctions",
+                "ReorderFunctions",
+                "FixupBranches",
+                "NormalizeCFG",
+                "AngelFireTPause",
+                "AngelFireSerialize",
+                "AlignerPass"
+              ],
+              "reader_kinds": [
+                [
+                  0,
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  4,
+                  1
+                ]
+              ],
+              "records": [
+                [
+                  4128,
+                  1,
+                  4,
+                  0,
+                  48,
+                  117,
+                  130,
+                  0,
+                  0,
+                  152,
+                  160,
+                  176,
+                  216,
+                  160,
+                  176
+                ],
+                [
+                  4192,
+                  1,
+                  0,
+                  48,
+                  96,
+                  130,
+                  152,
+                  0,
+                  0,
+                  0,
+                  0,
+                  232,
+                  256,
+                  216,
+                  232
+                ],
+                [
+                  4096,
+                  0,
+                  0,
+                  96,
+                  117,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  256,
+                  276,
+                  256,
+                  256
+                ]
+              ],
+              "unlinked_sha256": "145a522c7f290c4c4b9a5ec8d01f1d02f52c8cfb82887af7223ce8c3dac9ffb4"
+            }
+          },
+          "mixed": {
+            "live": {
+              "byte_lookups": 245,
+              "covered": 136,
+              "loaded_at_preferred_base": false,
+              "outside": 109,
+              "source_and_translated_results": 16,
+              "source_handler_deliveries": 8
+            },
+            "pointer_range": {
+              "fragment": "cold",
+              "handler_rva": 4272,
+              "jump": 130,
+              "owner": 4128,
+              "padding_bytes": 0,
+              "padding_range": [
+                136,
+                136
+              ],
+              "pointer_slot": 136
+            },
+            "private_compiler": {
+              "address_words": [],
+              "linked_bytes": 244,
+              "linked_sha256": "718289fcaaf8dcbfebf3f66761bbfd85b680a56ff52499de29accea47926c50a",
+              "pass_names": [
+                "RemoveNops",
+                "NormalizeCFG",
+                "IndirectCallPromotion",
+                "AngelFireInliner",
+                "IBTMispredictOpt",
+                "ReorderBasicBlocks",
+                "AngelFireFalseDepBreaker",
+                "SplitFunctions",
+                "ReorderFunctions",
+                "FixupBranches",
+                "NormalizeCFG",
+                "AngelFireTPause",
+                "AlignerPass"
+              ],
+              "reader_kinds": [
+                [
+                  0,
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  4,
+                  1
+                ]
+              ],
+              "records": [
+                [
+                  4128,
+                  1,
+                  4,
+                  0,
+                  48,
+                  117,
+                  136,
+                  0,
+                  0,
+                  136,
+                  144,
+                  160,
+                  200,
+                  144,
+                  160
+                ],
+                [
+                  4192,
+                  1,
+                  0,
+                  48,
+                  96,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  200,
+                  224,
+                  200,
+                  200
+                ],
+                [
+                  4096,
+                  0,
+                  0,
+                  96,
+                  117,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  224,
+                  244,
+                  224,
+                  224
+                ]
+              ],
+              "unlinked_sha256": "0e5ffae96451a6c0dc14e8dd943237e110994283767b8f39c753c1e927ef2e92"
+            },
+            "profile_sha256": "7d69b99967e9a958d3752fda5e83842fd5949510d6248cd758fff8ea8f577088",
+            "saved": {
+              "directory_rva": 32768,
+              "pe_sha256": "d09247866c9a49417c9433128718264bd953cdc0ea58da137f39181e7f2cc252",
+              "source_rows": [
+                [
+                  4096,
+                  4117,
+                  16384
+                ],
+                [
+                  4128,
+                  4179,
+                  16392
+                ],
+                [
+                  4192,
+                  4238,
+                  16428
+                ],
+                [
+                  4240,
+                  4245,
+                  16440
+                ],
+                [
+                  4256,
+                  4262,
+                  16444
+                ]
+              ],
+              "static_rva": 28672,
+              "static_sha256": "fca0b2558aca31dccf7b1753aad0727596b06fb045ac04546175c75e0a496eab",
+              "translated_rows": [
+                [
+                  28672,
+                  28720,
+                  28844
+                ],
+                [
+                  28789,
+                  28808,
+                  28828
+                ],
+                [
+                  28720,
+                  28768,
+                  28884
+                ],
+                [
+                  28768,
+                  28789,
+                  28908
+                ]
+              ]
+            },
+            "static_compiler": {
+              "address_words": [
+                144,
+                148,
+                152,
+                160,
+                164,
+                168,
+                184,
+                200,
+                204,
+                208,
+                224,
+                228,
+                232
+              ],
+              "linked_bytes": 244,
+              "linked_sha256": "ce9d5165f03adf7f1715e2404a6d510efd88b79c24f587321246cdf7f504ef44",
+              "pass_names": [
+                "RemoveNops",
+                "NormalizeCFG",
+                "IndirectCallPromotion",
+                "AngelFireInliner",
+                "IBTMispredictOpt",
+                "ReorderBasicBlocks",
+                "AngelFireFalseDepBreaker",
+                "SplitFunctions",
+                "ReorderFunctions",
+                "FixupBranches",
+                "NormalizeCFG",
+                "AngelFireTPause",
+                "AngelFireSerialize",
+                "AlignerPass"
+              ],
+              "reader_kinds": [
+                [
+                  0,
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  4,
+                  1
+                ]
+              ],
+              "records": [
+                [
+                  4128,
+                  1,
+                  4,
+                  0,
+                  48,
+                  117,
+                  136,
+                  0,
+                  0,
+                  136,
+                  144,
+                  160,
+                  200,
+                  144,
+                  160
+                ],
+                [
+                  4192,
+                  1,
+                  0,
+                  48,
+                  96,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  200,
+                  224,
+                  200,
+                  200
+                ],
+                [
+                  4096,
+                  0,
+                  0,
+                  96,
+                  117,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  224,
+                  244,
+                  224,
+                  224
+                ]
+              ],
+              "unlinked_sha256": "0e5ffae96451a6c0dc14e8dd943237e110994283767b8f39c753c1e927ef2e92"
+            }
+          },
+          "odd": {
+            "live": {
+              "byte_lookups": 277,
+              "covered": 152,
+              "loaded_at_preferred_base": false,
+              "outside": 125,
+              "source_and_translated_results": 16,
+              "source_handler_deliveries": 8
+            },
+            "pointer_range": {
+              "fragment": "cold",
+              "handler_rva": 4272,
+              "jump": 141,
+              "owner": 4192,
+              "padding_bytes": 5,
+              "padding_range": [
+                147,
+                152
+              ],
+              "pointer_slot": 152
+            },
+            "private_compiler": {
+              "address_words": [],
+              "linked_bytes": 276,
+              "linked_sha256": "6cd27ad3e4eeba82be163dd6c10cbe61388445a564022e8bf55ce404950b0156",
+              "pass_names": [
+                "RemoveNops",
+                "NormalizeCFG",
+                "IndirectCallPromotion",
+                "AngelFireInliner",
+                "IBTMispredictOpt",
+                "ReorderBasicBlocks",
+                "AngelFireFalseDepBreaker",
+                "SplitFunctions",
+                "ReorderFunctions",
+                "FixupBranches",
+                "NormalizeCFG",
+                "AngelFireTPause",
+                "AlignerPass"
+              ],
+              "reader_kinds": [
+                [
+                  0,
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  4,
+                  1
+                ]
+              ],
+              "records": [
+                [
+                  4128,
+                  1,
+                  4,
+                  0,
+                  48,
+                  117,
+                  130,
+                  0,
+                  0,
+                  152,
+                  160,
+                  176,
+                  216,
+                  160,
+                  176
+                ],
+                [
+                  4192,
+                  1,
+                  0,
+                  48,
+                  96,
+                  130,
+                  152,
+                  0,
+                  0,
+                  0,
+                  0,
+                  232,
+                  256,
+                  216,
+                  232
+                ],
+                [
+                  4096,
+                  0,
+                  0,
+                  96,
+                  117,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  256,
+                  276,
+                  256,
+                  256
+                ]
+              ],
+              "unlinked_sha256": "1b811bbb77d38e627230238f22d464084f021c67e733a82c3f0dba9d1fb20b1c"
+            },
+            "profile_sha256": "d83a149f6e810c9350d131b2efcb9f8d989c57ec24898f7e3702dd6af19f151d",
+            "saved": {
+              "directory_rva": 32768,
+              "pe_sha256": "c5e988fe8d75451a1294f7a44f3923c242ff3e0ad89c280d10482fcd7ad77525",
+              "source_rows": [
+                [
+                  4096,
+                  4117,
+                  16384
+                ],
+                [
+                  4128,
+                  4179,
+                  16392
+                ],
+                [
+                  4192,
+                  4238,
+                  16428
+                ],
+                [
+                  4240,
+                  4245,
+                  16440
+                ],
+                [
+                  4256,
+                  4262,
+                  16444
+                ]
+              ],
+              "static_rva": 28672,
+              "static_sha256": "84e15cd68eec861dac57ce9acd22872aa25795ff1ff62e371d041ce1608caf80",
+              "translated_rows": [
+                [
+                  28672,
+                  28720,
+                  28860
+                ],
+                [
+                  28789,
+                  28802,
+                  28844
+                ],
+                [
+                  28720,
+                  28768,
+                  28916
+                ],
+                [
+                  28802,
+                  28824,
+                  28900
+                ],
+                [
+                  28768,
+                  28789,
+                  28940
+                ]
+              ]
+            },
+            "static_compiler": {
+              "address_words": [
+                160,
+                164,
+                168,
+                176,
+                180,
+                184,
+                200,
+                216,
+                220,
+                224,
+                232,
+                236,
+                240,
+                256,
+                260,
+                264
+              ],
+              "linked_bytes": 276,
+              "linked_sha256": "6f04139cb8f35ec959cb9d5aed797ad6187b66b026af43a3b7b86b771689e2df",
+              "pass_names": [
+                "RemoveNops",
+                "NormalizeCFG",
+                "IndirectCallPromotion",
+                "AngelFireInliner",
+                "IBTMispredictOpt",
+                "ReorderBasicBlocks",
+                "AngelFireFalseDepBreaker",
+                "SplitFunctions",
+                "ReorderFunctions",
+                "FixupBranches",
+                "NormalizeCFG",
+                "AngelFireTPause",
+                "AngelFireSerialize",
+                "AlignerPass"
+              ],
+              "reader_kinds": [
+                [
+                  0,
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  4,
+                  1
+                ]
+              ],
+              "records": [
+                [
+                  4128,
+                  1,
+                  4,
+                  0,
+                  48,
+                  117,
+                  130,
+                  0,
+                  0,
+                  152,
+                  160,
+                  176,
+                  216,
+                  160,
+                  176
+                ],
+                [
+                  4192,
+                  1,
+                  0,
+                  48,
+                  96,
+                  130,
+                  152,
+                  0,
+                  0,
+                  0,
+                  0,
+                  232,
+                  256,
+                  216,
+                  232
+                ],
+                [
+                  4096,
+                  0,
+                  0,
+                  96,
+                  117,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  256,
+                  276,
+                  256,
+                  256
+                ]
+              ],
+              "unlinked_sha256": "1b811bbb77d38e627230238f22d464084f021c67e733a82c3f0dba9d1fb20b1c"
+            }
+          }
+        },
+        "source_sha256": "b89ff7afb1e7d2bc981f6d8606ffafbdaac7afce259f240cc623d94b38aadcb0"
+      }
+    ],
+    "plain": [
+      {
+        "base": 25165824,
+        "profiles": {
+          "even": {
+            "live": {
+              "byte_lookups": 217,
+              "covered": 129,
+              "loaded_at_preferred_base": false,
+              "outside": 88,
+              "source_and_translated_results": 16,
+              "source_handler_deliveries": 0
+            },
+            "pointer_range": null,
+            "private_compiler": {
+              "address_words": [],
+              "linked_bytes": 216,
+              "linked_sha256": "e4d2a7d3921572afdf4f948f495e9b8d6fdcd326ee9c2cf782ce851ec3c273c9",
+              "pass_names": [
+                "RemoveNops",
+                "NormalizeCFG",
+                "IndirectCallPromotion",
+                "AngelFireInliner",
+                "IBTMispredictOpt",
+                "ReorderBasicBlocks",
+                "AngelFireFalseDepBreaker",
+                "SplitFunctions",
+                "ReorderFunctions",
+                "FixupBranches",
+                "NormalizeCFG",
+                "AngelFireTPause",
+                "AlignerPass"
+              ],
+              "reader_kinds": [
+                [
+                  0,
+                  0,
+                  3
+                ]
+              ],
+              "records": [
+                [
+                  4128,
+                  0,
+                  0,
+                  0,
+                  48,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  132,
+                  156,
+                  132,
+                  132
+                ],
+                [
+                  4176,
+                  1,
+                  0,
+                  48,
+                  96,
+                  117,
+                  129,
+                  0,
+                  0,
+                  0,
+                  0,
+                  172,
+                  196,
+                  156,
+                  172
+                ],
+                [
+                  4096,
+                  0,
+                  0,
+                  96,
+                  117,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  196,
+                  216,
+                  196,
+                  196
+                ]
+              ],
+              "unlinked_sha256": "65fbd07ff6482064ef25e8c2f665197aec172e1ee629edd91205ffd392f3c78c"
+            },
+            "profile_sha256": "ef7ef40ff54aa29c413936eeb81979c3fedd2d0b65bbcfd4b1f6f58cd43a3fb1",
+            "saved": {
+              "directory_rva": 32768,
+              "pe_sha256": "9bff9dd7a3c9fe96d2485ae119c9c05db40a90e83edbc1ec5e843ea64bfac58e",
+              "source_rows": [
+                [
+                  4096,
+                  4117,
+                  16384
+                ],
+                [
+                  4128,
+                  4165,
+                  16392
+                ],
+                [
+                  4176,
+                  4222,
+                  16404
+                ],
+                [
+                  4224,
+                  4229,
+                  16416
+                ],
+                [
+                  4240,
+                  4246,
+                  16420
+                ]
+              ],
+              "static_rva": 28672,
+              "static_sha256": "d19718cee1370a5600310aacb2e75e93066b02a2bb977b40e8736f51db3c8c13",
+              "translated_rows": [
+                [
+                  28672,
+                  28720,
+                  28816
+                ],
+                [
+                  28720,
+                  28768,
+                  28856
+                ],
+                [
+                  28789,
+                  28801,
+                  28840
+                ],
+                [
+                  28768,
+                  28789,
+                  28880
+                ]
+              ]
+            },
+            "static_compiler": {
+              "address_words": [
+                132,
+                136,
+                140,
+                156,
+                160,
+                164,
+                172,
+                176,
+                180,
+                196,
+                200,
+                204
+              ],
+              "linked_bytes": 216,
+              "linked_sha256": "612976727511cf150c3fb36a2d3e1fb10b6669c816d908e5bcb8171f6ffbfc54",
+              "pass_names": [
+                "RemoveNops",
+                "NormalizeCFG",
+                "IndirectCallPromotion",
+                "AngelFireInliner",
+                "IBTMispredictOpt",
+                "ReorderBasicBlocks",
+                "AngelFireFalseDepBreaker",
+                "SplitFunctions",
+                "ReorderFunctions",
+                "FixupBranches",
+                "NormalizeCFG",
+                "AngelFireTPause",
+                "AngelFireSerialize",
+                "AlignerPass"
+              ],
+              "reader_kinds": [
+                [
+                  0,
+                  0,
+                  3
+                ]
+              ],
+              "records": [
+                [
+                  4128,
+                  0,
+                  0,
+                  0,
+                  48,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  132,
+                  156,
+                  132,
+                  132
+                ],
+                [
+                  4176,
+                  1,
+                  0,
+                  48,
+                  96,
+                  117,
+                  129,
+                  0,
+                  0,
+                  0,
+                  0,
+                  172,
+                  196,
+                  156,
+                  172
+                ],
+                [
+                  4096,
+                  0,
+                  0,
+                  96,
+                  117,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  196,
+                  216,
+                  196,
+                  196
+                ]
+              ],
+              "unlinked_sha256": "65fbd07ff6482064ef25e8c2f665197aec172e1ee629edd91205ffd392f3c78c"
+            }
+          },
+          "mixed": {
+            "live": {
+              "byte_lookups": 189,
+              "covered": 117,
+              "loaded_at_preferred_base": false,
+              "outside": 72,
+              "source_and_translated_results": 16,
+              "source_handler_deliveries": 0
+            },
+            "pointer_range": null,
+            "private_compiler": {
+              "address_words": [],
+              "linked_bytes": 188,
+              "linked_sha256": "388a32ddbde4a11c53001be3a91106aa1c5160c755a4c463e13815b87f3c433b",
+              "pass_names": [
+                "RemoveNops",
+                "NormalizeCFG",
+                "IndirectCallPromotion",
+                "AngelFireInliner",
+                "IBTMispredictOpt",
+                "ReorderBasicBlocks",
+                "AngelFireFalseDepBreaker",
+                "SplitFunctions",
+                "ReorderFunctions",
+                "FixupBranches",
+                "NormalizeCFG",
+                "AngelFireTPause",
+                "AlignerPass"
+              ],
+              "reader_kinds": [
+                [
+                  0,
+                  0,
+                  3
+                ]
+              ],
+              "records": [
+                [
+                  4128,
+                  0,
+                  0,
+                  0,
+                  48,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  120,
+                  144,
+                  120,
+                  120
+                ],
+                [
+                  4176,
+                  1,
+                  0,
+                  48,
+                  96,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  144,
+                  168,
+                  144,
+                  144
+                ],
+                [
+                  4096,
+                  0,
+                  0,
+                  96,
+                  117,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  168,
+                  188,
+                  168,
+                  168
+                ]
+              ],
+              "unlinked_sha256": "708be6eaddc0bd9eeaf39894d7ebe036f14fe09267e6ea34be73ef5bbf104472"
+            },
+            "profile_sha256": "15f7feabdd830a57f20b3f504cee89ac13d22bdbf0c42cd1a2ab2938bee9a573",
+            "saved": {
+              "directory_rva": 32768,
+              "pe_sha256": "8a5070046a8372818b617df31ffcd282359b4b2867aa041225ab2a60c5014f3d",
+              "source_rows": [
+                [
+                  4096,
+                  4117,
+                  16384
+                ],
+                [
+                  4128,
+                  4165,
+                  16392
+                ],
+                [
+                  4176,
+                  4222,
+                  16404
+                ],
+                [
+                  4224,
+                  4229,
+                  16416
+                ],
+                [
+                  4240,
+                  4246,
+                  16420
+                ]
+              ],
+              "static_rva": 28672,
+              "static_sha256": "2ad4e8b4bbe377d1bd09f2e83c1b5dd84c6801970f2ecf6d766dfc0d32b05dec",
+              "translated_rows": [
+                [
+                  28672,
+                  28720,
+                  28804
+                ],
+                [
+                  28720,
+                  28768,
+                  28828
+                ],
+                [
+                  28768,
+                  28789,
+                  28852
+                ]
+              ]
+            },
+            "static_compiler": {
+              "address_words": [
+                120,
+                124,
+                128,
+                144,
+                148,
+                152,
+                168,
+                172,
+                176
+              ],
+              "linked_bytes": 188,
+              "linked_sha256": "3b398fa5ebe5290116552336cb2709ac2367cc1ea2dfa862084ff40004c769a0",
+              "pass_names": [
+                "RemoveNops",
+                "NormalizeCFG",
+                "IndirectCallPromotion",
+                "AngelFireInliner",
+                "IBTMispredictOpt",
+                "ReorderBasicBlocks",
+                "AngelFireFalseDepBreaker",
+                "SplitFunctions",
+                "ReorderFunctions",
+                "FixupBranches",
+                "NormalizeCFG",
+                "AngelFireTPause",
+                "AngelFireSerialize",
+                "AlignerPass"
+              ],
+              "reader_kinds": [
+                [
+                  0,
+                  0,
+                  3
+                ]
+              ],
+              "records": [
+                [
+                  4128,
+                  0,
+                  0,
+                  0,
+                  48,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  120,
+                  144,
+                  120,
+                  120
+                ],
+                [
+                  4176,
+                  1,
+                  0,
+                  48,
+                  96,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  144,
+                  168,
+                  144,
+                  144
+                ],
+                [
+                  4096,
+                  0,
+                  0,
+                  96,
+                  117,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  168,
+                  188,
+                  168,
+                  168
+                ]
+              ],
+              "unlinked_sha256": "708be6eaddc0bd9eeaf39894d7ebe036f14fe09267e6ea34be73ef5bbf104472"
+            }
+          },
+          "odd": {
+            "live": {
+              "byte_lookups": 213,
+              "covered": 128,
+              "loaded_at_preferred_base": false,
+              "outside": 85,
+              "source_and_translated_results": 16,
+              "source_handler_deliveries": 0
+            },
+            "pointer_range": null,
+            "private_compiler": {
+              "address_words": [],
+              "linked_bytes": 212,
+              "linked_sha256": "4b6eab3a62d8e403a94d1e66d3ed32d87e11ce46f1ce63f7d5c48ecc066f5fc1",
+              "pass_names": [
+                "RemoveNops",
+                "NormalizeCFG",
+                "IndirectCallPromotion",
+                "AngelFireInliner",
+                "IBTMispredictOpt",
+                "ReorderBasicBlocks",
+                "AngelFireFalseDepBreaker",
+                "SplitFunctions",
+                "ReorderFunctions",
+                "FixupBranches",
+                "NormalizeCFG",
+                "AngelFireTPause",
+                "AlignerPass"
+              ],
+              "reader_kinds": [
+                [
+                  0,
+                  0,
+                  3
+                ]
+              ],
+              "records": [
+                [
+                  4128,
+                  0,
+                  0,
+                  0,
+                  48,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  128,
+                  152,
+                  128,
+                  128
+                ],
+                [
+                  4176,
+                  1,
+                  0,
+                  48,
+                  96,
+                  117,
+                  128,
+                  0,
+                  0,
+                  0,
+                  0,
+                  168,
+                  192,
+                  152,
+                  168
+                ],
+                [
+                  4096,
+                  0,
+                  0,
+                  96,
+                  117,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  192,
+                  212,
+                  192,
+                  192
+                ]
+              ],
+              "unlinked_sha256": "01e999adb4ef9dd98a9ee29f80134f82201d812fdfed66b6a66656e3da47c436"
+            },
+            "profile_sha256": "7f3385134116ec84c14470220ede340d9e9bf18d5f204e8cd043356983fc8a73",
+            "saved": {
+              "directory_rva": 32768,
+              "pe_sha256": "e1434a9c8d928648dc963dde46514fd2a621df16b284800444cd44a7eedee784",
+              "source_rows": [
+                [
+                  4096,
+                  4117,
+                  16384
+                ],
+                [
+                  4128,
+                  4165,
+                  16392
+                ],
+                [
+                  4176,
+                  4222,
+                  16404
+                ],
+                [
+                  4224,
+                  4229,
+                  16416
+                ],
+                [
+                  4240,
+                  4246,
+                  16420
+                ]
+              ],
+              "static_rva": 28672,
+              "static_sha256": "fb10fc322f0abc1ad413e96c619118da586d5b313f9f989fd98850ad2b0bb5be",
+              "translated_rows": [
+                [
+                  28672,
+                  28720,
+                  28812
+                ],
+                [
+                  28720,
+                  28768,
+                  28852
+                ],
+                [
+                  28789,
+                  28800,
+                  28836
+                ],
+                [
+                  28768,
+                  28789,
+                  28876
+                ]
+              ]
+            },
+            "static_compiler": {
+              "address_words": [
+                128,
+                132,
+                136,
+                152,
+                156,
+                160,
+                168,
+                172,
+                176,
+                192,
+                196,
+                200
+              ],
+              "linked_bytes": 212,
+              "linked_sha256": "663feb77e49125ed0ac024d39b07ed56d1b81d7f88d89b1ba97ca432d9634eb1",
+              "pass_names": [
+                "RemoveNops",
+                "NormalizeCFG",
+                "IndirectCallPromotion",
+                "AngelFireInliner",
+                "IBTMispredictOpt",
+                "ReorderBasicBlocks",
+                "AngelFireFalseDepBreaker",
+                "SplitFunctions",
+                "ReorderFunctions",
+                "FixupBranches",
+                "NormalizeCFG",
+                "AngelFireTPause",
+                "AngelFireSerialize",
+                "AlignerPass"
+              ],
+              "reader_kinds": [
+                [
+                  0,
+                  0,
+                  3
+                ]
+              ],
+              "records": [
+                [
+                  4128,
+                  0,
+                  0,
+                  0,
+                  48,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  128,
+                  152,
+                  128,
+                  128
+                ],
+                [
+                  4176,
+                  1,
+                  0,
+                  48,
+                  96,
+                  117,
+                  128,
+                  0,
+                  0,
+                  0,
+                  0,
+                  168,
+                  192,
+                  152,
+                  168
+                ],
+                [
+                  4096,
+                  0,
+                  0,
+                  96,
+                  117,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  192,
+                  212,
+                  192,
+                  192
+                ]
+              ],
+              "unlinked_sha256": "01e999adb4ef9dd98a9ee29f80134f82201d812fdfed66b6a66656e3da47c436"
+            }
+          }
+        },
+        "source_sha256": "d02af831196784a539628ca76accc5dfdbdefe39ea1704d0421f991f22294486"
+      },
+      {
+        "base": 41943040,
+        "profiles": {
+          "even": {
+            "live": {
+              "byte_lookups": 217,
+              "covered": 129,
+              "loaded_at_preferred_base": false,
+              "outside": 88,
+              "source_and_translated_results": 16,
+              "source_handler_deliveries": 0
+            },
+            "pointer_range": null,
+            "private_compiler": {
+              "address_words": [],
+              "linked_bytes": 216,
+              "linked_sha256": "e4d2a7d3921572afdf4f948f495e9b8d6fdcd326ee9c2cf782ce851ec3c273c9",
+              "pass_names": [
+                "RemoveNops",
+                "NormalizeCFG",
+                "IndirectCallPromotion",
+                "AngelFireInliner",
+                "IBTMispredictOpt",
+                "ReorderBasicBlocks",
+                "AngelFireFalseDepBreaker",
+                "SplitFunctions",
+                "ReorderFunctions",
+                "FixupBranches",
+                "NormalizeCFG",
+                "AngelFireTPause",
+                "AlignerPass"
+              ],
+              "reader_kinds": [
+                [
+                  0,
+                  0,
+                  3
+                ]
+              ],
+              "records": [
+                [
+                  4128,
+                  0,
+                  0,
+                  0,
+                  48,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  132,
+                  156,
+                  132,
+                  132
+                ],
+                [
+                  4176,
+                  1,
+                  0,
+                  48,
+                  96,
+                  117,
+                  129,
+                  0,
+                  0,
+                  0,
+                  0,
+                  172,
+                  196,
+                  156,
+                  172
+                ],
+                [
+                  4096,
+                  0,
+                  0,
+                  96,
+                  117,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  196,
+                  216,
+                  196,
+                  196
+                ]
+              ],
+              "unlinked_sha256": "65fbd07ff6482064ef25e8c2f665197aec172e1ee629edd91205ffd392f3c78c"
+            },
+            "profile_sha256": "4992cd39f7009d638703f70cbcf178781ccec1f08f3ee51921ec6f57c367771b",
+            "saved": {
+              "directory_rva": 32768,
+              "pe_sha256": "10d36a71d36f076b10eb6130047d7353cd5cfc95e992cdcc2d9f5723748aeb8c",
+              "source_rows": [
+                [
+                  4096,
+                  4117,
+                  16384
+                ],
+                [
+                  4128,
+                  4165,
+                  16392
+                ],
+                [
+                  4176,
+                  4222,
+                  16404
+                ],
+                [
+                  4224,
+                  4229,
+                  16416
+                ],
+                [
+                  4240,
+                  4246,
+                  16420
+                ]
+              ],
+              "static_rva": 28672,
+              "static_sha256": "d19718cee1370a5600310aacb2e75e93066b02a2bb977b40e8736f51db3c8c13",
+              "translated_rows": [
+                [
+                  28672,
+                  28720,
+                  28816
+                ],
+                [
+                  28720,
+                  28768,
+                  28856
+                ],
+                [
+                  28789,
+                  28801,
+                  28840
+                ],
+                [
+                  28768,
+                  28789,
+                  28880
+                ]
+              ]
+            },
+            "static_compiler": {
+              "address_words": [
+                132,
+                136,
+                140,
+                156,
+                160,
+                164,
+                172,
+                176,
+                180,
+                196,
+                200,
+                204
+              ],
+              "linked_bytes": 216,
+              "linked_sha256": "612976727511cf150c3fb36a2d3e1fb10b6669c816d908e5bcb8171f6ffbfc54",
+              "pass_names": [
+                "RemoveNops",
+                "NormalizeCFG",
+                "IndirectCallPromotion",
+                "AngelFireInliner",
+                "IBTMispredictOpt",
+                "ReorderBasicBlocks",
+                "AngelFireFalseDepBreaker",
+                "SplitFunctions",
+                "ReorderFunctions",
+                "FixupBranches",
+                "NormalizeCFG",
+                "AngelFireTPause",
+                "AngelFireSerialize",
+                "AlignerPass"
+              ],
+              "reader_kinds": [
+                [
+                  0,
+                  0,
+                  3
+                ]
+              ],
+              "records": [
+                [
+                  4128,
+                  0,
+                  0,
+                  0,
+                  48,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  132,
+                  156,
+                  132,
+                  132
+                ],
+                [
+                  4176,
+                  1,
+                  0,
+                  48,
+                  96,
+                  117,
+                  129,
+                  0,
+                  0,
+                  0,
+                  0,
+                  172,
+                  196,
+                  156,
+                  172
+                ],
+                [
+                  4096,
+                  0,
+                  0,
+                  96,
+                  117,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  196,
+                  216,
+                  196,
+                  196
+                ]
+              ],
+              "unlinked_sha256": "65fbd07ff6482064ef25e8c2f665197aec172e1ee629edd91205ffd392f3c78c"
+            }
+          },
+          "mixed": {
+            "live": {
+              "byte_lookups": 189,
+              "covered": 117,
+              "loaded_at_preferred_base": false,
+              "outside": 72,
+              "source_and_translated_results": 16,
+              "source_handler_deliveries": 0
+            },
+            "pointer_range": null,
+            "private_compiler": {
+              "address_words": [],
+              "linked_bytes": 188,
+              "linked_sha256": "388a32ddbde4a11c53001be3a91106aa1c5160c755a4c463e13815b87f3c433b",
+              "pass_names": [
+                "RemoveNops",
+                "NormalizeCFG",
+                "IndirectCallPromotion",
+                "AngelFireInliner",
+                "IBTMispredictOpt",
+                "ReorderBasicBlocks",
+                "AngelFireFalseDepBreaker",
+                "SplitFunctions",
+                "ReorderFunctions",
+                "FixupBranches",
+                "NormalizeCFG",
+                "AngelFireTPause",
+                "AlignerPass"
+              ],
+              "reader_kinds": [
+                [
+                  0,
+                  0,
+                  3
+                ]
+              ],
+              "records": [
+                [
+                  4128,
+                  0,
+                  0,
+                  0,
+                  48,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  120,
+                  144,
+                  120,
+                  120
+                ],
+                [
+                  4176,
+                  1,
+                  0,
+                  48,
+                  96,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  144,
+                  168,
+                  144,
+                  144
+                ],
+                [
+                  4096,
+                  0,
+                  0,
+                  96,
+                  117,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  168,
+                  188,
+                  168,
+                  168
+                ]
+              ],
+              "unlinked_sha256": "708be6eaddc0bd9eeaf39894d7ebe036f14fe09267e6ea34be73ef5bbf104472"
+            },
+            "profile_sha256": "16c89107af6ea2f086fee1eb3c792c766d6f60735cc718b7983e4c565bde1e7c",
+            "saved": {
+              "directory_rva": 32768,
+              "pe_sha256": "b40415a5f3941430bd4063cdb53d7b525f4b6d0b8088e51d3ac370d370cfd1d4",
+              "source_rows": [
+                [
+                  4096,
+                  4117,
+                  16384
+                ],
+                [
+                  4128,
+                  4165,
+                  16392
+                ],
+                [
+                  4176,
+                  4222,
+                  16404
+                ],
+                [
+                  4224,
+                  4229,
+                  16416
+                ],
+                [
+                  4240,
+                  4246,
+                  16420
+                ]
+              ],
+              "static_rva": 28672,
+              "static_sha256": "2ad4e8b4bbe377d1bd09f2e83c1b5dd84c6801970f2ecf6d766dfc0d32b05dec",
+              "translated_rows": [
+                [
+                  28672,
+                  28720,
+                  28804
+                ],
+                [
+                  28720,
+                  28768,
+                  28828
+                ],
+                [
+                  28768,
+                  28789,
+                  28852
+                ]
+              ]
+            },
+            "static_compiler": {
+              "address_words": [
+                120,
+                124,
+                128,
+                144,
+                148,
+                152,
+                168,
+                172,
+                176
+              ],
+              "linked_bytes": 188,
+              "linked_sha256": "3b398fa5ebe5290116552336cb2709ac2367cc1ea2dfa862084ff40004c769a0",
+              "pass_names": [
+                "RemoveNops",
+                "NormalizeCFG",
+                "IndirectCallPromotion",
+                "AngelFireInliner",
+                "IBTMispredictOpt",
+                "ReorderBasicBlocks",
+                "AngelFireFalseDepBreaker",
+                "SplitFunctions",
+                "ReorderFunctions",
+                "FixupBranches",
+                "NormalizeCFG",
+                "AngelFireTPause",
+                "AngelFireSerialize",
+                "AlignerPass"
+              ],
+              "reader_kinds": [
+                [
+                  0,
+                  0,
+                  3
+                ]
+              ],
+              "records": [
+                [
+                  4128,
+                  0,
+                  0,
+                  0,
+                  48,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  120,
+                  144,
+                  120,
+                  120
+                ],
+                [
+                  4176,
+                  1,
+                  0,
+                  48,
+                  96,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  144,
+                  168,
+                  144,
+                  144
+                ],
+                [
+                  4096,
+                  0,
+                  0,
+                  96,
+                  117,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  168,
+                  188,
+                  168,
+                  168
+                ]
+              ],
+              "unlinked_sha256": "708be6eaddc0bd9eeaf39894d7ebe036f14fe09267e6ea34be73ef5bbf104472"
+            }
+          },
+          "odd": {
+            "live": {
+              "byte_lookups": 213,
+              "covered": 128,
+              "loaded_at_preferred_base": false,
+              "outside": 85,
+              "source_and_translated_results": 16,
+              "source_handler_deliveries": 0
+            },
+            "pointer_range": null,
+            "private_compiler": {
+              "address_words": [],
+              "linked_bytes": 212,
+              "linked_sha256": "4b6eab3a62d8e403a94d1e66d3ed32d87e11ce46f1ce63f7d5c48ecc066f5fc1",
+              "pass_names": [
+                "RemoveNops",
+                "NormalizeCFG",
+                "IndirectCallPromotion",
+                "AngelFireInliner",
+                "IBTMispredictOpt",
+                "ReorderBasicBlocks",
+                "AngelFireFalseDepBreaker",
+                "SplitFunctions",
+                "ReorderFunctions",
+                "FixupBranches",
+                "NormalizeCFG",
+                "AngelFireTPause",
+                "AlignerPass"
+              ],
+              "reader_kinds": [
+                [
+                  0,
+                  0,
+                  3
+                ]
+              ],
+              "records": [
+                [
+                  4128,
+                  0,
+                  0,
+                  0,
+                  48,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  128,
+                  152,
+                  128,
+                  128
+                ],
+                [
+                  4176,
+                  1,
+                  0,
+                  48,
+                  96,
+                  117,
+                  128,
+                  0,
+                  0,
+                  0,
+                  0,
+                  168,
+                  192,
+                  152,
+                  168
+                ],
+                [
+                  4096,
+                  0,
+                  0,
+                  96,
+                  117,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  192,
+                  212,
+                  192,
+                  192
+                ]
+              ],
+              "unlinked_sha256": "01e999adb4ef9dd98a9ee29f80134f82201d812fdfed66b6a66656e3da47c436"
+            },
+            "profile_sha256": "6a8f64069364193305293d2773f3f84d99a8deea7e902c61be7bf42e90bda9dc",
+            "saved": {
+              "directory_rva": 32768,
+              "pe_sha256": "fa917915870f82ff8b3603be22ef5b0352d37b66e080fa0dca40849f7c47ef7b",
+              "source_rows": [
+                [
+                  4096,
+                  4117,
+                  16384
+                ],
+                [
+                  4128,
+                  4165,
+                  16392
+                ],
+                [
+                  4176,
+                  4222,
+                  16404
+                ],
+                [
+                  4224,
+                  4229,
+                  16416
+                ],
+                [
+                  4240,
+                  4246,
+                  16420
+                ]
+              ],
+              "static_rva": 28672,
+              "static_sha256": "fb10fc322f0abc1ad413e96c619118da586d5b313f9f989fd98850ad2b0bb5be",
+              "translated_rows": [
+                [
+                  28672,
+                  28720,
+                  28812
+                ],
+                [
+                  28720,
+                  28768,
+                  28852
+                ],
+                [
+                  28789,
+                  28800,
+                  28836
+                ],
+                [
+                  28768,
+                  28789,
+                  28876
+                ]
+              ]
+            },
+            "static_compiler": {
+              "address_words": [
+                128,
+                132,
+                136,
+                152,
+                156,
+                160,
+                168,
+                172,
+                176,
+                192,
+                196,
+                200
+              ],
+              "linked_bytes": 212,
+              "linked_sha256": "663feb77e49125ed0ac024d39b07ed56d1b81d7f88d89b1ba97ca432d9634eb1",
+              "pass_names": [
+                "RemoveNops",
+                "NormalizeCFG",
+                "IndirectCallPromotion",
+                "AngelFireInliner",
+                "IBTMispredictOpt",
+                "ReorderBasicBlocks",
+                "AngelFireFalseDepBreaker",
+                "SplitFunctions",
+                "ReorderFunctions",
+                "FixupBranches",
+                "NormalizeCFG",
+                "AngelFireTPause",
+                "AngelFireSerialize",
+                "AlignerPass"
+              ],
+              "reader_kinds": [
+                [
+                  0,
+                  0,
+                  3
+                ]
+              ],
+              "records": [
+                [
+                  4128,
+                  0,
+                  0,
+                  0,
+                  48,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  128,
+                  152,
+                  128,
+                  128
+                ],
+                [
+                  4176,
+                  1,
+                  0,
+                  48,
+                  96,
+                  117,
+                  128,
+                  0,
+                  0,
+                  0,
+                  0,
+                  168,
+                  192,
+                  152,
+                  168
+                ],
+                [
+                  4096,
+                  0,
+                  0,
+                  96,
+                  117,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  192,
+                  212,
+                  192,
+                  192
+                ]
+              ],
+              "unlinked_sha256": "01e999adb4ef9dd98a9ee29f80134f82201d812fdfed66b6a66656e3da47c436"
+            }
+          }
+        },
+        "source_sha256": "19585b12f313992d402c77dcb44a050fc97e3841f5541913b0c110e601023d6d"
+      }
+    ]
+  },
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "scope": "Each private and static compilation was compared with the original under modeled Windows services. The original static PE writer saved each numerical DLL. Wine loaded that complete DLL, looked up every byte of its translated section, and executed its source and translated drivers. Exception delivery in this comparison was exercised only through the source C handler.",
+  "wine_version": "wine-10.0 (Debian 10.0~repack-6)"
+}

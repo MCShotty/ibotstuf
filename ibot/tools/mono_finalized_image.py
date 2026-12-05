@@ -140,9 +140,15 @@ def reconstruct(module, functions, order, encoded, discovery, *, block_starts=No
         handler_slots.append((handler, stub, len(prefix)))
         prefix.extend(bytes(8))
 
-    # The final fragment owns the alignment gap before the first table, like
-    # the earlier fragments own the gap before the next function's entry.
-    code_end = staged.table_offsets[0][1] if staged.table_offsets else len(data)
+    # The final fragment owns the alignment before the first jump table or
+    # handler pointer. The pointer itself belongs to the data region.
+    if staged.table_offsets:
+        code_end = staged.table_offsets[0][1]
+    elif handler_slots:
+        code_end = handler_slots[0][2]
+    else:
+        code_end = len(data)
+    table_bytes = len(staged.data) - code_end if staged.table_offsets else 0
     ends = [*list(fragments.values())[1:], code_end]
     spans = {key: (start, end) for (key, start), end in zip(fragments.items(), ends, strict=True)}
     bounds = {rva: (spans[rva, 0], spans.get((rva, 1))) for rva in order}
@@ -160,7 +166,7 @@ def reconstruct(module, functions, order, encoded, discovery, *, block_starts=No
     result = dict(functions=len(order), code=code_stats, hot_fragments=len(order), hot_bytes=hot_bytes,
                   cold_fragments=len(fragments)-len(order), cold_bytes=code_end-len(code_prefix)-hot_bytes, handler_slots=handler_slots,
                   tables=len(tables), slots=slots, bound_slots=len(staged.relocations), unbound_slots=slots-len(staged.relocations),
-                  table_bytes=len(staged.data)-code_end, table_padding_bytes=len(staged.data)-code_end-slots*4,
+                  table_bytes=table_bytes, table_padding_bytes=table_bytes-slots*4,
                   prefix_bytes=len(prefix), prefix_sha256=sha256(prefix), unwind=unwind,
                   image_bytes=len(final.payload), image_sha256=sha256(final.payload))
     return final, offsets, bounds, staged, result

@@ -6,7 +6,7 @@ and original fingerprints](../evidence/retained-checkpoints.json) identify
 which claims and inputs came from that work. This restart uses a separate
 series of local reconstruction milestones.
 
-[Latest checkpoint · 796 · Catching exceptions through translated hot and cold frames](#reconstruction-796--catching-exceptions-through-translated-hot-and-cold-frames)
+[Latest checkpoint · 797 · Where the final unwind range ends](#reconstruction-797--where-the-final-unwind-range-ends)
 
 The independent compiler reproduces all 13 default passes and the
 complete linked code on the shipped Mono profile (601 selected functions,
@@ -40,6 +40,9 @@ when exception output is disabled.
 Checkpoint 796 verifies live exception delivery through one and two translated
 frames under Wine. Changing the training profile moved the throwing call
 between hot code and a cold fragment with a chained unwind record.
+Checkpoint 797 corrects which function owns the padding before a handler
+pointer. Wine verified the resulting function table at every byte of the
+translated section in 18 DLLs saved by Intel's static writer.
 Remaining work includes the final linked behavior of admitted indexed stores,
 a production absolute switch-table handoff, and exception delivery on Microsoft Windows.
 [Mono](../evidence/intel-1.0.10072.1125/package-mono-pe-dispatch.json) · [zlib](../evidence/intel-1.0.10072.1125/zlib-pe-dispatch-image.json) · [Remaining work and evidence](#rebuild-order)
@@ -19640,7 +19643,7 @@ output off. Intel's compiler ran with modeled Windows services.
 
 A numerical callback raised an application-defined Windows exception from
 two different call sites. With both branches in the training profile,
-Intel kept both callers' return addresses inside the hot fragment of
+Intel kept both call sites inside the hot fragment of
 the invoking function. Training on even inputs alone moved the odd call
 site into a cold fragment. Training on odd inputs alone moved the even
 call site there. The cold unwind record chained to the same function's
@@ -19670,6 +19673,49 @@ the PE exception records and verified every embedded byte and directory
 entry before execution. The six executable runs used two measured image
 bases on x86-64 under Wine. The handler lived in the test caller.
 [Compiler and runtime comparison](../tools/audit_intel_exception_delivery.py) · [Numerical functions](../tools/fixtures/exception_callback.S) · [Exception and stack checks](../tools/fixtures/exception_delivery.c) · [Per-profile records and return addresses](../evidence/intel-1.0.10072.1125/exception-delivery.json)
+
+## Reconstruction 797 · Where the final unwind range ends
+
+Intel ends the last function range at the first aligned data slot after
+the code. The reconstruction already did this for jump tables. When the
+first data item was a handler pointer, it ended the range immediately
+after the six-byte jump that reads the pointer. That left up to six
+alignment bytes outside the unwind range in the measured images.
+The corrected writer includes those bytes and ends the range at the
+first byte of the pointer.
+
+Changing the numerical workload changed which function owned those
+bytes. With both branches trained, the final cold fragment belonged
+to the bridge that declared the handler. With only one branch trained,
+the invoking function's cold fragment came last and owned the padding.
+These offsets are relative to the beginning of the translated section.
+
+| Bridge recovery calculation | Training inputs | End of handler jump | First pointer byte | Function covering the last code byte |
+| --- | --- | ---: | ---: | --- |
+| Constant | Both | 130 | 136 | Bridge |
+| Constant | Even only | 142 | 144 | Invoking function |
+| Constant | Odd only | 141 | 144 | Invoking function |
+| Input dependent | Both | 136 | 136 | Bridge |
+| Input dependent | Even only | 148 | 152 | Invoking function |
+| Input dependent | Odd only | 147 | 152 | Invoking function |
+
+Across both handler forms and a plain control, the independent compiler
+matched all 18 default and 18 static compilations at two load addresses.
+Intel ran 13 optimization passes in default mode and 14 in static mode.
+Its original PE writer emitted the translated section and merged the
+original and translated function tables in all 18 saved DLLs.
+Wine 10 loaded every DLL away from its preferred base. Live lookups agreed
+at all 4,402 tested byte addresses, including each section's exclusive
+end. All 288 source and translated numerical returns matched.
+
+The two source C handlers also recovered from 96 application exceptions
+with the expected constant or input-dependent value. For these inputs
+Intel's reader recorded kind 4 for the handled function. Live recovery
+through its translated handler remains open. The regression test covers
+all eight possible padding lengths with either a hot or a cold final
+fragment. The complete linked-image comparisons on Mono and zlib also
+reproduced their previous evidence byte for byte.
+[Writer correction](../tools/mono_finalized_image.py) · [Compiler and saved-PE comparison](../tools/audit_intel_static_handler_ranges.py) · [Live Windows API checks](../tools/fixtures/static_handler_ranges.c) · [Ranges, reader kinds and lookup counts](../evidence/intel-1.0.10072.1125/static-handler-ranges.json)
 
 ## Rebuild order
 
@@ -20242,8 +20288,10 @@ bases on x86-64 under Wine. The handler lived in the test caller.
    default callback on the complete function using modeled profiles.
    Compare its final linked layout when a matching application profile is available.
    Checkpoint 796 verifies live exception delivery across plain hot and
-   chained cold frames to the caller's C handler under Wine. Verify
-   dispatch through a translated handler and on Microsoft Windows.
+   chained cold frames to the caller's C handler under Wine. Checkpoint
+   797 verifies the final fragment's coverage up to the handler pointer
+   in Intel's saved static DLLs. Verify dispatch through a translated
+   handler and on Microsoft Windows.
    Resume the Windows LBR format comparison from the checkpoint 379 input
    fingerprint when the exact kernel is available.
 
