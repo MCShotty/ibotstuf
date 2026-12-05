@@ -47,8 +47,8 @@ def source_unwind(module, order):
     return headers, handlers
 
 
-def place_code(functions, order, encoded, *, block_starts=None):
-    data, offsets, fragments, gaps = bytearray(), {}, {}, Counter()
+def place_code(functions, order, encoded, *, block_starts=None, code_prefix=b''):
+    data, offsets, fragments, gaps = bytearray(code_prefix), {}, {}, Counter()
     source_labels = defaultdict(set)
     retained_gaps = []
     instruction_count = instruction_bytes = over_budget = 0
@@ -122,8 +122,9 @@ def source_tables(module, discovery, source_labels):
     return tables
 
 
-def reconstruct(module, functions, order, encoded, discovery, *, block_starts=None, exception_handling=True):
-    data, offsets, fragments, labels, code_stats = place_code(functions, order, encoded, block_starts=block_starts)
+def reconstruct(module, functions, order, encoded, discovery, *, block_starts=None, exception_handling=True, code_prefix=b''):
+    data, offsets, fragments, labels, code_stats = place_code(functions, order, encoded, block_starts=block_starts,
+                                                            code_prefix=code_prefix)
     headers, source_handlers = source_unwind(module, order) if exception_handling else ({}, {})
     stubs = {}
     for handler in dict.fromkeys(source_handlers.values()):
@@ -157,7 +158,7 @@ def reconstruct(module, functions, order, encoded, discovery, *, block_starts=No
                   size=len(final.payload)-len(prefix), sha256=sha256(final.payload[len(prefix):]),
                   address_word_offsets=len(final.word_offsets))
     result = dict(functions=len(order), code=code_stats, hot_fragments=len(order), hot_bytes=hot_bytes,
-                  cold_fragments=len(fragments)-len(order), cold_bytes=code_end-hot_bytes, handler_slots=handler_slots,
+                  cold_fragments=len(fragments)-len(order), cold_bytes=code_end-len(code_prefix)-hot_bytes, handler_slots=handler_slots,
                   tables=len(tables), slots=slots, bound_slots=len(staged.relocations), unbound_slots=slots-len(staged.relocations),
                   table_bytes=len(staged.data)-code_end, table_padding_bytes=len(staged.data)-code_end-slots*4,
                   prefix_bytes=len(prefix), prefix_sha256=sha256(prefix), unwind=unwind,

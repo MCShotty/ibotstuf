@@ -116,7 +116,7 @@ def relocation_rows(fields, offsets, staged, handler_slots):
             assert field.kind == 132
             layout.append((4, 1, 1, table_offsets[target[1]], field.start, location, 0))
             continue
-        if absolute:
+        if absolute or target[0] == 'packed_data':
             destination = target[1]
         elif target[0] == 'table':
             destination = table_offsets[target[1]]
@@ -139,24 +139,34 @@ def relocation_rows(fields, offsets, staged, handler_slots):
 
 
 def rebuild(module, discovery, blocks, order, forms, encoder, loaded, translated_rva, *,
-            exception_handling=True, static_bt=False):
+            exception_handling=True, static_bt=False, data_prefix=b'', data_operands=None):
     built, _ = rebuild_with_ranges(module, discovery, blocks, order, forms, encoder, loaded, translated_rva,
-                                   exception_handling=exception_handling, static_bt=static_bt)
+                                   exception_handling=exception_handling, static_bt=static_bt, data_prefix=data_prefix,
+                                   data_operands=data_operands)
     return built
 
 
 def rebuild_with_ranges(module, discovery, blocks, order, forms, encoder, loaded, translated_rva, *,
-                        exception_handling=True, static_bt=False):
+                        exception_handling=True, static_bt=False, data_prefix=b'', data_operands=None):
     """Return the linked image and the hot and cold ranges used to emit its unwind data."""
     static_bt = bool(static_bt & 0xff)
+    if len(data_prefix) % 16:
+        raise ValueError('The code following a packed data prefix must start on a 16-byte boundary')
+    if data_operands:
+        forms = list(forms)
+        for index, offset in data_operands.items():
+            assert forms[index].target[0] == 'source' and 0 <= offset < len(data_prefix)
+            forms[index] = forms[index]._replace(target=('packed_data', offset))
     variants, encoded = llvm_variants(forms, encoder)
     flat = [(rva, i) for fragment in (0, 1) for rva in order
             for i, block in enumerate(blocks[rva]) if block.fragment == fragment]
-    starts, choices, targets, initial = choose_widths(blocks, flat, forms, variants, encoded, translated_rva)
+    starts, choices, targets, initial = choose_widths(blocks, flat, forms, variants, encoded, translated_rva + len(data_prefix))
+    if data_prefix:
+        starts = [len(data_prefix) + offset for offset in starts]
     finalized, decisions, fields = finalize(blocks, flat, forms, variants, encoded, starts, choices)
     body, offsets, ranges, staged, stats = reconstruct(module, finalized, order, [data for data, fixups in encoded],
                                                       discovery, block_starts=dict(zip(flat, starts, strict=True)),
-                                                      exception_handling=exception_handling)
+                                                      exception_handling=exception_handling, code_prefix=data_prefix)
     assert list(offsets.items()) == list(zip(flat, starts, strict=True))
     layout, external = relocation_rows(fields, offsets, staged, stats['handler_slots'])
     linked = bytearray(body.payload)

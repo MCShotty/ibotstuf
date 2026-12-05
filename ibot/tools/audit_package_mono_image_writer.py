@@ -64,7 +64,7 @@ def vector_bounds(p, location, width):
     return first, last
 
 
-def function_records(p, meta, image_size, ranks):
+def function_records(p, meta, image_size, ranks, *, code_start=0):
     first, last = vector_bounds(p, meta + 0x60, RECORD_SIZE)
     ordered = sorted(ranks, key=ranks.get)
     assert sorted(ranks.values()) == list(range(len(ordered))) and (last-first)//RECORD_SIZE == len(ordered)
@@ -84,7 +84,7 @@ def function_records(p, meta, image_size, ranks):
         records.append([rva, eligible, tag, *boundaries])
     body, body_end = vector_bounds(p, meta + 0x20, 1)
     assert body_end - body == image_size
-    cursor = 0
+    cursor = code_start
     for lo, hi, name in sorted(spans):
         if lo != cursor:
             assert name in ('hot_unwind', 'cold_unwind') and lo == ((cursor + 3) & ~3)

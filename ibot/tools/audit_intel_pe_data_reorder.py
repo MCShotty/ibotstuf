@@ -88,11 +88,12 @@ def registry(p, context):
     return sorted(found)
 
 
-def read_annotations(p, context):
+def data_profile(p, context):
     tag = annotation_ids(p, context)['MemoryAccessProfile']
-    owners, sites = set(), []
+    owners, sites, profiled = set(), {}, []
     for rva, function in binary_functions(p, context).items():
-        assert p.get(function + 0x102, 'B') == (0,)
+        if p.get(function + 0x102, 'B')[0]:
+            profiled.append(rva)
         for idx, block in enumerate(block_vector(p, function + 0x410)):
             lo, hi = p.get(block, '2Q')
             for ordinal, (_, _, _, ops, size, _) in enumerate(struct.iter_unpack('<IIQQII', p.vm.mem_read(lo, hi - lo))):
@@ -104,10 +105,16 @@ def read_annotations(p, context):
                     if marked and kind == 2 and value >> 56 == tag:
                         owner = value & annotations.POINTER_MASK
                         assert owner not in owners and p.get(owner, 'Q') == (p.base + annotations.OWNER_VTABLE,)
-                        assert p.get(owner + 0x10, 'Q2I') == (owner + 0x20, 0, 4)
+                        data, entries, capacity = p.get(owner + 0x10, 'Q2I')
+                        assert entries <= capacity and (data == owner + 0x20) == (capacity == 4)
                         owners.add(owner)
-                        sites.append((rva, idx, ordinal))
-    return sites
+                        records = []
+                        for i in range(entries):
+                            obj, address, count = p.get(data + 24 * i, '3Q')
+                            location, size_bytes = p.get(obj + 0x30, '2Q')
+                            records.append((location - p.loaded, size_bytes, address - p.loaded, count))
+                        sites[rva, idx, ordinal] = records
+    return sites, profiled
 
 
 class ObservedData:
@@ -139,7 +146,9 @@ class ObservedData:
             elif site == 0x388a6b:
                 self.records += 1
             elif site == MAP_END or site == REORDER_END:
-                self.annotated.append(read_annotations(p, context))
+                sites, flagged = data_profile(p, context)
+                assert not flagged and not any(sites.values())
+                self.annotated.append(list(sites))
             elif site == sections.DRIVER:
                 self.mode, = p.get(p.base + sections.JUMP_TABLE_MODE, 'B')
             else:

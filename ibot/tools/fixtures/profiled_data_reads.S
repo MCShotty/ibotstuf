@@ -32,7 +32,11 @@ select_word:
     xorl %ecx,%eax
     ret
 .seh_endproc
+#if MERGE_CONSTANTS
+.text
+#else
 .section .rdata,"dr"
+#endif
 .p2align 5
 .Lfirst:
     .long 41

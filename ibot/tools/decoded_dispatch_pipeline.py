@@ -271,7 +271,8 @@ def predict_decoded(functions, headers, opcodes, ranks, symbols, tags, profile_e
                     promote=None, observe_conversion_input=None, observe_inline_order=None, ntstore=False,
                     ntstore_threshold=NTSTORE_COUNT_THRESHOLD, ntstore_predecessor_order=None,
                     vector_target=None, observe_vectorization=None, prefetch: PrefetchPolicy | None = None,
-                    inline_options: InlineOptions | None = InlineOptions(), static_bt=False, cmpxchg_threshold=None):
+                    inline_options: InlineOptions | None = InlineOptions(), static_bt=False, cmpxchg_threshold=None,
+                    profile_data=None):
     fragments = {r: {label: headers[label].fragment for label in fn.layout} for r, fn in functions.items()}
     alignment = {label: (h.alignment, h.budget) for label, h in headers.items()}
     stages = []
@@ -374,6 +375,10 @@ def predict_decoded(functions, headers, opcodes, ranks, symbols, tags, profile_e
     record('FixupBranches')
     functions = {r: normalize_decoded_function(f, fragments=fragments[r]) for r, f in functions.items()}
     record('NormalizeCFG')
+    if profile_data is not None:
+        profile_data(functions)
+        record('AngelFireMAPAdder')
+        record('ReorderData')
     waits = sum(any(row.opcode == 'TPAUSE' for row in b.code) for f in functions.values() for b in f.blocks)
     functions = {r: replace(f, blocks=tuple(replace(b, code=replace_first_tpause(b.code)) for b in f.blocks))
                  for r, f in functions.items()}
@@ -411,7 +416,7 @@ def compare_pass_stages(stages, order, actual):
 
 
 def verify_native_prediction(machine, image, module, section, predicted, built, ranges, *, settings=DEFAULT_SETTINGS,
-                             observed_passes=None, writer_bounds=COLD_WRITER):
+                             observed_passes=None, writer_bounds=COLD_WRITER, code_start=0):
     blocks, forms, order, stages, decisions = predicted
     context, = machine.get(FRAME + 0x820, 'Q')
     actual = observed_passes if observed_passes is not None else run_passes(
@@ -422,7 +427,7 @@ def verify_native_prediction(machine, image, module, section, predicted, built, 
     native_blocks, native_forms, _ = read_program(machine, image, module, context, functions, requests)
     assert blocks == native_blocks and forms == native_forms
     output, checksum, records = compare_native_writer(machine, functions, order, section, built, bounds=writer_bounds,
-                                                      static_bt=bool(settings.get('StaticBT', 0) & 0xff))
+                                                      static_bt=bool(settings.get('StaticBT', 0) & 0xff), code_start=code_start)
     for row in records:
         assert ranges[row[0]] == ((row[3], row[4]), (row[5], row[6]) if row[5] < row[6] else None)
     return dict(stages=stages, decisions=decisions, function_order=order, symbolic_inputs_sha256=input_digest(blocks, forms),

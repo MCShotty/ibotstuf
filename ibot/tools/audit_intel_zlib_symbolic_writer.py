@@ -46,8 +46,8 @@ def final_fragment(blocks, forms, built, encoder, records, table_start):
 COLD_WRITER = (writer.DISPATCH_RETURN, writer.WRITER_RETURN)
 
 
-def compare_native_writer(p, funcs, order, section, built, *, bounds=COLD_WRITER, static_bt=False):
-    capacity = (section.Misc_VirtualSize + 4095) & -4096
+def compare_native_writer(p, funcs, order, section, built, *, bounds=COLD_WRITER, static_bt=False, code_start=0):
+    capacity = (code_start + section.Misc_VirtualSize + 4095) & -4096
     p.vm.mem_map(p.output, capacity, UC_PROT_READ | UC_PROT_WRITE)
     entry, end = bounds
     p.run(entry, symbolic.RELAXATION)
@@ -65,7 +65,7 @@ def compare_native_writer(p, funcs, order, section, built, *, bounds=COLD_WRITER
     else:
         linked = writer.relocate(p, meta, body, layout, external)
     output, checksum = symbolic.comparison(built, provisional, positions, native_forms, layout, external, body, linked)
-    records = writer.function_records(p, meta, len(body), {r: i for i, r in enumerate(order)})
+    records = writer.function_records(p, meta, len(body), {r: i for i, r in enumerate(order)}, code_start=code_start)
     if padding := records['region_bytes'].get('unwind_alignment_padding'):
         output['unwind_alignment_padding'] = padding
     return output, checksum, records['rows']
