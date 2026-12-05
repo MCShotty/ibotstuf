@@ -3,7 +3,8 @@
 from dataclasses import replace
 
 from .decoded_liveness import EFLAGS
-from .devectorization import SPILL_CONSUMERS, SPILL_LOADS, SPILL_STORES, spill_register_candidates
+from .devectorization import SPILL_CONSUMERS, SPILL_LOADS, SPILL_STORES, hoist_predecessors, spill_register_candidates
+from .inline_module import is_tail_call
 from .loop_analysis import analyze_natural_loops
 
 
@@ -21,10 +22,14 @@ def selected_loop_bodies(fn, dominators):
     return tuple(by_header[h] for h in headers)
 
 
+def reload_store_pair(load, store):
+    return load.opcode in SPILL_LOADS and store.opcode in SPILL_STORES and load.operands[0] == store.operands[5]
+
+
 def next_spill(code, start):
     for i in range(start, len(code)):
         load, store = code[i - 1], code[i]
-        if load.opcode not in SPILL_LOADS or store.opcode not in SPILL_STORES or load.operands[0] != store.operands[5]:
+        if not reload_store_pair(load, store):
             continue
         disp = store.operands[3]
         if disp[0] != 2:
@@ -36,12 +41,12 @@ def next_spill(code, start):
     return None
 
 
-def remove_loop_spills(fn, dominators, register_liveness):
+def remove_loop_spills(fn, loops, register_liveness):
     """Select from current live-in masks and refresh them after each successful rewrite."""
     blocks = {b.label: b for b in fn.blocks}
     attempts = []
     masks = None
-    for loop in selected_loop_bodies(fn, dominators):
+    for loop in loops:
         for label in loop:
             block = blocks[label]
             if not block.count:
@@ -73,3 +78,35 @@ def remove_loop_spills(fn, dominators, register_liveness):
             # An empty register list abandons the rest of this loop's blocks.
             break
     return fn, attempts
+
+
+def hoist_loop_spills(fn, loops, flags):
+    counts = {b.label: b.count for b in fn.blocks}
+    incoming = {b.label: [] for b in fn.blocks}
+    for block in fn.blocks:
+        for edge in block.successors:
+            incoming[edge.target].append(block.label)
+    outside = hoist_predecessors(loops, counts, incoming)
+    plan = dict(outside_predecessors=outside, moved=[])
+    if len(outside) != 1:
+        return fn, plan
+    dest, = outside
+    code = {b.label: list(b.code) for b in fn.blocks}
+    index = next((i for i, row in enumerate(code[dest]) if flags[row.opcode] & (1 << 10) and not is_tail_call(row)), 0)
+    plan['insertion'] = index
+    for loop in loops:
+        for label in loop:
+            if not counts[label]:
+                continue
+            rows = code[label]
+            i = 0
+            while i + 1 < len(rows):
+                load, store = rows[i:i + 2]
+                if reload_store_pair(load, store):
+                    code[dest][index:index] = (load, store)
+                    del rows[i:i + 2]
+                    plan['moved'].append((label, i, load.opcode, store.opcode))
+                i += 1
+    if plan['moved']:
+        fn = replace(fn, blocks=tuple(replace(b, code=tuple(code[b.label])) for b in fn.blocks))
+    return fn, plan

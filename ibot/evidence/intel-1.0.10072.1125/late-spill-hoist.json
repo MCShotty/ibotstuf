@@ -1,0 +1,3461 @@
+{
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "load_addresses": [
+    25165824,
+    41943040
+  ],
+  "scenarios": {
+    "adjacent_pairs": {
+      "changed_functions": {
+        "AngelFireDeVector": [
+          4128
+        ]
+      },
+      "changed_returns": [],
+      "hoist": {
+        "insertion": 9,
+        "linked_store_offsets": {
+          "driver_0": [
+            16,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32
+          ],
+          "driver_1": [
+            16,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32
+          ],
+          "driver_2": [
+            16,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32
+          ],
+          "driver_3": [
+            16,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32
+          ],
+          "kernel_0": [
+            16,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32
+          ],
+          "kernel_1": [
+            16,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32
+          ],
+          "kernel_2": [
+            16,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32
+          ],
+          "kernel_3": [
+            16,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32
+          ]
+        },
+        "moved_stack_offsets": [
+          16
+        ],
+        "option": {
+          "argument": "true",
+          "name": "de-vector-do-hoist",
+          "occurrence_method_rva": 3221600,
+          "occurrences": 1,
+          "value": 1
+        },
+        "outside_predecessors": [
+          0
+        ],
+        "source_store_offsets": {
+          "driver_0": [
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32
+          ],
+          "driver_1": [],
+          "driver_2": [
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32
+          ],
+          "driver_3": [],
+          "kernel_0": [
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32
+          ],
+          "kernel_1": [],
+          "kernel_2": [
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32
+          ],
+          "kernel_3": []
+        }
+      },
+      "initial_loop_checks": {
+        "AngelFireDeVector": [
+          [
+            4128,
+            1,
+            4,
+            2,
+            36000,
+            "inspect_children",
+            1
+          ],
+          [
+            4128,
+            2,
+            1,
+            0,
+            36000,
+            "child_count",
+            1
+          ],
+          [
+            4128,
+            5,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ]
+        ]
+      },
+      "inline": true,
+      "linked_bytes": 204,
+      "linked_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "86dfc12c15f04c60e904601b874da438687e03d4e4130d9cb7d9080f6b37713a",
+        "routes": {
+          "driver_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 147
+          },
+          "driver_odd": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 147
+          },
+          "kernel_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 142
+          },
+          "kernel_odd": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 142
+          }
+        }
+      },
+      "linked_sha256": "9b9b890f37c21be4a00a7488fc996d4b9564ea6a74109dafc9e611a0d7bf6847",
+      "measured": {
+        "observed_instructions": 531000,
+        "profile_sha256": "32c216c008b20c4b0496e9ee24ddfb6ac0d55e0945cc0c1b42d41a6272850e90",
+        "scalar_calls": 3000,
+        "training_calls": 3000,
+        "vector_calls": 0
+      },
+      "module_sha256": "ba7e5ef9031b5325b5a000cb9e71eb54bd4a7bfdedd0753bad68526a28910094",
+      "native_events": {
+        "cut": 1,
+        "de_pair": 1
+      },
+      "pairs": {
+        "AngelFireDeVector": [
+          {
+            "common_dominator": 4180,
+            "header": 4180,
+            "owner": 4128,
+            "sibling": 4193,
+            "sibling_samples": 36000,
+            "vector": 4238,
+            "vector_samples": 0
+          },
+          {
+            "cut_edges": [
+              [
+                4180,
+                4238,
+                4193
+              ]
+            ],
+            "owner": 4128,
+            "retired_blocks": [
+              4238
+            ]
+          },
+          {
+            "owner": 4128,
+            "spill_hoist": {
+              "insertion": 9,
+              "moved": [
+                [
+                  4193,
+                  0,
+                  "MOV32rm",
+                  "MOV32mr"
+                ]
+              ],
+              "outside_predecessors": [
+                4128
+              ]
+            }
+          }
+        ]
+      },
+      "passes": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireDeVector",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "settings": {
+        "DoDeVector": 1
+      },
+      "source_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "a9fc067e8a60dae27c9cfc8ba654d7ec583e07f2da5df0e1d9ea22dbf95e35ce",
+        "routes": {
+          "driver_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 177
+          },
+          "driver_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713397,
+            "scalar_adds": 0,
+            "steps": 89
+          },
+          "kernel_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 172
+          },
+          "kernel_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713344,
+            "scalar_adds": 0,
+            "steps": 84
+          }
+        }
+      },
+      "source_settings": {
+        "both_warm": false,
+        "option": "true",
+        "packed": 0,
+        "pairs": 2,
+        "separated": false,
+        "subtract_from_slot": false,
+        "two_entries": false
+      },
+      "symbolic_inputs_sha256": "7b9b112dc3015f7c6c4fc5b26d0051216dd3fba722f6efed3ba31c44df43ef79"
+    },
+    "explicit_false": {
+      "changed_functions": {
+        "AngelFireDeVector": [
+          4128
+        ]
+      },
+      "changed_returns": [],
+      "hoist": {
+        "insertion": null,
+        "linked_store_offsets": {
+          "driver_0": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "driver_1": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "driver_2": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "driver_3": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "kernel_0": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "kernel_1": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "kernel_2": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "kernel_3": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        "moved_stack_offsets": [],
+        "option": {
+          "argument": "false",
+          "name": "de-vector-do-hoist",
+          "occurrence_method_rva": 3221600,
+          "occurrences": 1,
+          "value": 0
+        },
+        "outside_predecessors": null,
+        "source_store_offsets": {
+          "driver_0": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "driver_1": [],
+          "driver_2": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "driver_3": [],
+          "kernel_0": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "kernel_1": [],
+          "kernel_2": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "kernel_3": []
+        }
+      },
+      "initial_loop_checks": {
+        "AngelFireDeVector": [
+          [
+            4128,
+            1,
+            4,
+            2,
+            36000,
+            "inspect_children",
+            1
+          ],
+          [
+            4128,
+            2,
+            1,
+            0,
+            36000,
+            "child_count",
+            1
+          ],
+          [
+            4128,
+            5,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ]
+        ]
+      },
+      "inline": true,
+      "linked_bytes": 172,
+      "linked_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "c339a1b23b52859ec67084181fa23c1ac4d6c20a7bbffdc574b4a856b4c0bc8e",
+        "routes": {
+          "driver_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 120
+          },
+          "driver_odd": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 120
+          },
+          "kernel_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 115
+          },
+          "kernel_odd": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 115
+          }
+        }
+      },
+      "linked_sha256": "9722263642d0b2f1ae8fe53c596f40885e29d2212a7cc0718a1f48ee8f3fbf0f",
+      "measured": {
+        "observed_instructions": 384000,
+        "profile_sha256": "bb79c9e48a94611e8e9afc720248012f9c7990ce9d08c2a7fd54de267fe5ff6c",
+        "scalar_calls": 3000,
+        "training_calls": 3000,
+        "vector_calls": 0
+      },
+      "module_sha256": "b7d5c963b5c9670c6d151f2eb9c1e99b6b8d3342de5861054c4be2615678058f",
+      "native_events": {
+        "cut": 1,
+        "de_pair": 1
+      },
+      "pairs": {
+        "AngelFireDeVector": [
+          {
+            "common_dominator": 4172,
+            "header": 4172,
+            "owner": 4128,
+            "sibling": 4185,
+            "sibling_samples": 36000,
+            "vector": 4213,
+            "vector_samples": 0
+          },
+          {
+            "cut_edges": [
+              [
+                4172,
+                4213,
+                4185
+              ]
+            ],
+            "owner": 4128,
+            "retired_blocks": [
+              4213
+            ]
+          }
+        ]
+      },
+      "passes": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireDeVector",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "settings": {
+        "DoDeVector": 1
+      },
+      "source_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "4abc61e3aa4ecb78e91fe216dd595ff77703e35ddae161897592503ca814400d",
+        "routes": {
+          "driver_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 128
+          },
+          "driver_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713397,
+            "scalar_adds": 0,
+            "steps": 88
+          },
+          "kernel_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 123
+          },
+          "kernel_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713344,
+            "scalar_adds": 0,
+            "steps": 83
+          }
+        }
+      },
+      "source_settings": {
+        "both_warm": false,
+        "option": "false",
+        "packed": 0,
+        "pairs": 1,
+        "separated": false,
+        "subtract_from_slot": false,
+        "two_entries": false
+      },
+      "symbolic_inputs_sha256": "0c89d5f6a5d3c00c25fce3dc7bb8d63f0b37f6aa8e08830f2378d84a49344770"
+    },
+    "native_default": {
+      "changed_functions": {
+        "AngelFireDeVector": [
+          4128
+        ]
+      },
+      "changed_returns": [],
+      "hoist": {
+        "insertion": null,
+        "linked_store_offsets": {
+          "driver_0": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "driver_1": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "driver_2": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "driver_3": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "kernel_0": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "kernel_1": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "kernel_2": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "kernel_3": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        "moved_stack_offsets": [],
+        "option": {
+          "argument": null,
+          "name": "de-vector-do-hoist",
+          "occurrence_method_rva": 3221600,
+          "occurrences": 0,
+          "value": 0
+        },
+        "outside_predecessors": null,
+        "source_store_offsets": {
+          "driver_0": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "driver_1": [],
+          "driver_2": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "driver_3": [],
+          "kernel_0": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "kernel_1": [],
+          "kernel_2": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "kernel_3": []
+        }
+      },
+      "initial_loop_checks": {
+        "AngelFireDeVector": [
+          [
+            4128,
+            1,
+            4,
+            2,
+            36000,
+            "inspect_children",
+            1
+          ],
+          [
+            4128,
+            2,
+            1,
+            0,
+            36000,
+            "child_count",
+            1
+          ],
+          [
+            4128,
+            5,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ]
+        ]
+      },
+      "inline": true,
+      "linked_bytes": 172,
+      "linked_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "c339a1b23b52859ec67084181fa23c1ac4d6c20a7bbffdc574b4a856b4c0bc8e",
+        "routes": {
+          "driver_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 120
+          },
+          "driver_odd": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 120
+          },
+          "kernel_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 115
+          },
+          "kernel_odd": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 115
+          }
+        }
+      },
+      "linked_sha256": "9722263642d0b2f1ae8fe53c596f40885e29d2212a7cc0718a1f48ee8f3fbf0f",
+      "measured": {
+        "observed_instructions": 384000,
+        "profile_sha256": "bb79c9e48a94611e8e9afc720248012f9c7990ce9d08c2a7fd54de267fe5ff6c",
+        "scalar_calls": 3000,
+        "training_calls": 3000,
+        "vector_calls": 0
+      },
+      "module_sha256": "b7d5c963b5c9670c6d151f2eb9c1e99b6b8d3342de5861054c4be2615678058f",
+      "native_events": {
+        "cut": 1,
+        "de_pair": 1
+      },
+      "pairs": {
+        "AngelFireDeVector": [
+          {
+            "common_dominator": 4172,
+            "header": 4172,
+            "owner": 4128,
+            "sibling": 4185,
+            "sibling_samples": 36000,
+            "vector": 4213,
+            "vector_samples": 0
+          },
+          {
+            "cut_edges": [
+              [
+                4172,
+                4213,
+                4185
+              ]
+            ],
+            "owner": 4128,
+            "retired_blocks": [
+              4213
+            ]
+          }
+        ]
+      },
+      "passes": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireDeVector",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "settings": {
+        "DoDeVector": 1
+      },
+      "source_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "4abc61e3aa4ecb78e91fe216dd595ff77703e35ddae161897592503ca814400d",
+        "routes": {
+          "driver_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 128
+          },
+          "driver_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713397,
+            "scalar_adds": 0,
+            "steps": 88
+          },
+          "kernel_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 123
+          },
+          "kernel_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713344,
+            "scalar_adds": 0,
+            "steps": 83
+          }
+        }
+      },
+      "source_settings": {
+        "both_warm": false,
+        "option": null,
+        "packed": 0,
+        "pairs": 1,
+        "separated": false,
+        "subtract_from_slot": false,
+        "two_entries": false
+      },
+      "symbolic_inputs_sha256": "0c89d5f6a5d3c00c25fce3dc7bb8d63f0b37f6aa8e08830f2378d84a49344770"
+    },
+    "numeric_false": {
+      "changed_functions": {
+        "AngelFireDeVector": [
+          4128
+        ]
+      },
+      "changed_returns": [],
+      "hoist": {
+        "insertion": null,
+        "linked_store_offsets": {
+          "driver_0": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "driver_1": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "driver_2": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "driver_3": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "kernel_0": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "kernel_1": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "kernel_2": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "kernel_3": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        "moved_stack_offsets": [],
+        "option": {
+          "argument": "0",
+          "name": "de-vector-do-hoist",
+          "occurrence_method_rva": 3221600,
+          "occurrences": 1,
+          "value": 0
+        },
+        "outside_predecessors": null,
+        "source_store_offsets": {
+          "driver_0": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "driver_1": [],
+          "driver_2": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "driver_3": [],
+          "kernel_0": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "kernel_1": [],
+          "kernel_2": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "kernel_3": []
+        }
+      },
+      "initial_loop_checks": {
+        "AngelFireDeVector": [
+          [
+            4128,
+            1,
+            4,
+            2,
+            36000,
+            "inspect_children",
+            1
+          ],
+          [
+            4128,
+            2,
+            1,
+            0,
+            36000,
+            "child_count",
+            1
+          ],
+          [
+            4128,
+            5,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ]
+        ]
+      },
+      "inline": true,
+      "linked_bytes": 172,
+      "linked_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "c339a1b23b52859ec67084181fa23c1ac4d6c20a7bbffdc574b4a856b4c0bc8e",
+        "routes": {
+          "driver_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 120
+          },
+          "driver_odd": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 120
+          },
+          "kernel_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 115
+          },
+          "kernel_odd": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 115
+          }
+        }
+      },
+      "linked_sha256": "9722263642d0b2f1ae8fe53c596f40885e29d2212a7cc0718a1f48ee8f3fbf0f",
+      "measured": {
+        "observed_instructions": 384000,
+        "profile_sha256": "bb79c9e48a94611e8e9afc720248012f9c7990ce9d08c2a7fd54de267fe5ff6c",
+        "scalar_calls": 3000,
+        "training_calls": 3000,
+        "vector_calls": 0
+      },
+      "module_sha256": "b7d5c963b5c9670c6d151f2eb9c1e99b6b8d3342de5861054c4be2615678058f",
+      "native_events": {
+        "cut": 1,
+        "de_pair": 1
+      },
+      "pairs": {
+        "AngelFireDeVector": [
+          {
+            "common_dominator": 4172,
+            "header": 4172,
+            "owner": 4128,
+            "sibling": 4185,
+            "sibling_samples": 36000,
+            "vector": 4213,
+            "vector_samples": 0
+          },
+          {
+            "cut_edges": [
+              [
+                4172,
+                4213,
+                4185
+              ]
+            ],
+            "owner": 4128,
+            "retired_blocks": [
+              4213
+            ]
+          }
+        ]
+      },
+      "passes": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireDeVector",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "settings": {
+        "DoDeVector": 1
+      },
+      "source_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "4abc61e3aa4ecb78e91fe216dd595ff77703e35ddae161897592503ca814400d",
+        "routes": {
+          "driver_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 128
+          },
+          "driver_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713397,
+            "scalar_adds": 0,
+            "steps": 88
+          },
+          "kernel_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 123
+          },
+          "kernel_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713344,
+            "scalar_adds": 0,
+            "steps": 83
+          }
+        }
+      },
+      "source_settings": {
+        "both_warm": false,
+        "option": "0",
+        "packed": 0,
+        "pairs": 1,
+        "separated": false,
+        "subtract_from_slot": false,
+        "two_entries": false
+      },
+      "symbolic_inputs_sha256": "0c89d5f6a5d3c00c25fce3dc7bb8d63f0b37f6aa8e08830f2378d84a49344770"
+    },
+    "one_packed_call": {
+      "changed_functions": {
+        "AngelFireDeVector": []
+      },
+      "changed_returns": [],
+      "hoist": {
+        "insertion": null,
+        "linked_store_offsets": {
+          "driver_0": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "driver_1": [],
+          "driver_2": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "driver_3": [],
+          "kernel_0": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "kernel_1": [],
+          "kernel_2": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "kernel_3": []
+        },
+        "moved_stack_offsets": [],
+        "option": {
+          "argument": "true",
+          "name": "de-vector-do-hoist",
+          "occurrence_method_rva": 3221600,
+          "occurrences": 1,
+          "value": 1
+        },
+        "outside_predecessors": null,
+        "source_store_offsets": {
+          "driver_0": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "driver_1": [],
+          "driver_2": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "driver_3": [],
+          "kernel_0": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "kernel_1": [],
+          "kernel_2": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "kernel_3": []
+        }
+      },
+      "initial_loop_checks": {
+        "AngelFireDeVector": [
+          [
+            4128,
+            1,
+            4,
+            2,
+            35988,
+            "inspect_children",
+            2
+          ],
+          [
+            4128,
+            2,
+            1,
+            0,
+            35988,
+            "child_count",
+            1
+          ],
+          [
+            4128,
+            5,
+            1,
+            0,
+            12,
+            "sample_threshold",
+            1
+          ]
+        ]
+      },
+      "inline": true,
+      "linked_bytes": 188,
+      "linked_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "4d828ac6cf75242cf61bb778dcf4933d779f1e95f78ef813f3f946da8b668e01",
+        "routes": {
+          "driver_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 124
+          },
+          "driver_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713397,
+            "scalar_adds": 0,
+            "steps": 92
+          },
+          "kernel_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 119
+          },
+          "kernel_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713344,
+            "scalar_adds": 0,
+            "steps": 87
+          }
+        }
+      },
+      "linked_sha256": "882c96861db05a1a08c368c6742d7bc53cae568fee9f4c01f5af4cd879f3d611",
+      "measured": {
+        "observed_instructions": 383960,
+        "profile_sha256": "bf042e621422add9454906267e98f564e0c262524ef2f25ac981cde67c23fcf5",
+        "scalar_calls": 2999,
+        "training_calls": 3000,
+        "vector_calls": 1
+      },
+      "module_sha256": "b7d5c963b5c9670c6d151f2eb9c1e99b6b8d3342de5861054c4be2615678058f",
+      "native_events": {},
+      "pairs": {},
+      "passes": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireDeVector",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "settings": {
+        "DoDeVector": 1
+      },
+      "source_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "4abc61e3aa4ecb78e91fe216dd595ff77703e35ddae161897592503ca814400d",
+        "routes": {
+          "driver_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 128
+          },
+          "driver_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713397,
+            "scalar_adds": 0,
+            "steps": 88
+          },
+          "kernel_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 123
+          },
+          "kernel_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713344,
+            "scalar_adds": 0,
+            "steps": 83
+          }
+        }
+      },
+      "source_settings": {
+        "both_warm": false,
+        "option": "true",
+        "packed": 1,
+        "pairs": 1,
+        "separated": false,
+        "subtract_from_slot": false,
+        "two_entries": false
+      },
+      "symbolic_inputs_sha256": "6da08917c87a973928eba3825bd3b4e75c284406a762b7c0fca7c277050c4d7e"
+    },
+    "one_pair": {
+      "changed_functions": {
+        "AngelFireDeVector": [
+          4128
+        ]
+      },
+      "changed_returns": [],
+      "hoist": {
+        "insertion": 8,
+        "linked_store_offsets": {
+          "driver_0": [
+            16
+          ],
+          "driver_1": [
+            16
+          ],
+          "driver_2": [
+            16
+          ],
+          "driver_3": [
+            16
+          ],
+          "kernel_0": [
+            16
+          ],
+          "kernel_1": [
+            16
+          ],
+          "kernel_2": [
+            16
+          ],
+          "kernel_3": [
+            16
+          ]
+        },
+        "moved_stack_offsets": [
+          16
+        ],
+        "option": {
+          "argument": "true",
+          "name": "de-vector-do-hoist",
+          "occurrence_method_rva": 3221600,
+          "occurrences": 1,
+          "value": 1
+        },
+        "outside_predecessors": [
+          0
+        ],
+        "source_store_offsets": {
+          "driver_0": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "driver_1": [],
+          "driver_2": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "driver_3": [],
+          "kernel_0": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "kernel_1": [],
+          "kernel_2": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "kernel_3": []
+        }
+      },
+      "initial_loop_checks": {
+        "AngelFireDeVector": [
+          [
+            4128,
+            1,
+            4,
+            2,
+            36000,
+            "inspect_children",
+            1
+          ],
+          [
+            4128,
+            2,
+            1,
+            0,
+            36000,
+            "child_count",
+            1
+          ],
+          [
+            4128,
+            5,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ]
+        ]
+      },
+      "inline": true,
+      "linked_bytes": 172,
+      "linked_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "95e947659e0cb6f4f384393f676322ef9afab82e18481a1632f7a7983b0c0e04",
+        "routes": {
+          "driver_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 98
+          },
+          "driver_odd": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 98
+          },
+          "kernel_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 93
+          },
+          "kernel_odd": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 93
+          }
+        }
+      },
+      "linked_sha256": "0e5b723cbd86dcf48ae9a4fd4171feb0ea939ea0d4cd5244b369ce90922112be",
+      "measured": {
+        "observed_instructions": 384000,
+        "profile_sha256": "bb79c9e48a94611e8e9afc720248012f9c7990ce9d08c2a7fd54de267fe5ff6c",
+        "scalar_calls": 3000,
+        "training_calls": 3000,
+        "vector_calls": 0
+      },
+      "module_sha256": "b7d5c963b5c9670c6d151f2eb9c1e99b6b8d3342de5861054c4be2615678058f",
+      "native_events": {
+        "cut": 1,
+        "de_pair": 1
+      },
+      "pairs": {
+        "AngelFireDeVector": [
+          {
+            "common_dominator": 4172,
+            "header": 4172,
+            "owner": 4128,
+            "sibling": 4185,
+            "sibling_samples": 36000,
+            "vector": 4213,
+            "vector_samples": 0
+          },
+          {
+            "cut_edges": [
+              [
+                4172,
+                4213,
+                4185
+              ]
+            ],
+            "owner": 4128,
+            "retired_blocks": [
+              4213
+            ]
+          },
+          {
+            "owner": 4128,
+            "spill_hoist": {
+              "insertion": 8,
+              "moved": [
+                [
+                  4185,
+                  0,
+                  "MOV32rm",
+                  "MOV32mr"
+                ]
+              ],
+              "outside_predecessors": [
+                4128
+              ]
+            }
+          }
+        ]
+      },
+      "passes": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireDeVector",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "settings": {
+        "DoDeVector": 1
+      },
+      "source_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "4abc61e3aa4ecb78e91fe216dd595ff77703e35ddae161897592503ca814400d",
+        "routes": {
+          "driver_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 128
+          },
+          "driver_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713397,
+            "scalar_adds": 0,
+            "steps": 88
+          },
+          "kernel_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 123
+          },
+          "kernel_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713344,
+            "scalar_adds": 0,
+            "steps": 83
+          }
+        }
+      },
+      "source_settings": {
+        "both_warm": false,
+        "option": "true",
+        "packed": 0,
+        "pairs": 1,
+        "separated": false,
+        "subtract_from_slot": false,
+        "two_entries": false
+      },
+      "symbolic_inputs_sha256": "154fc832c7dd1c4e1e8f576e4f9f257ff6b1f9954223857c0b1883a0cdc0dff7"
+    },
+    "one_warm_entry": {
+      "changed_functions": {
+        "AngelFireDeVector": [
+          4128
+        ]
+      },
+      "changed_returns": [],
+      "hoist": {
+        "insertion": 0,
+        "linked_store_offsets": {
+          "driver_0": [
+            16
+          ],
+          "driver_1": [
+            16
+          ],
+          "driver_2": [],
+          "driver_3": [],
+          "kernel_0": [
+            16
+          ],
+          "kernel_1": [
+            16
+          ],
+          "kernel_2": [],
+          "kernel_3": []
+        },
+        "moved_stack_offsets": [
+          16
+        ],
+        "option": {
+          "argument": "true",
+          "name": "de-vector-do-hoist",
+          "occurrence_method_rva": 3221600,
+          "occurrences": 1,
+          "value": 1
+        },
+        "outside_predecessors": [
+          1
+        ],
+        "source_store_offsets": {
+          "driver_0": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "driver_1": [],
+          "driver_2": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "driver_3": [],
+          "kernel_0": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "kernel_1": [],
+          "kernel_2": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "kernel_3": []
+        }
+      },
+      "initial_loop_checks": {
+        "AngelFireDeVector": [
+          [
+            4128,
+            2,
+            4,
+            2,
+            36000,
+            "inspect_children",
+            1
+          ],
+          [
+            4128,
+            3,
+            1,
+            0,
+            36000,
+            "child_count",
+            1
+          ],
+          [
+            4128,
+            7,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ]
+        ]
+      },
+      "inline": true,
+      "linked_bytes": 212,
+      "linked_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "beb5dfe76a830480d987d298ecf5e887751cc855e4f65c8f8d6371e9e3399164",
+        "routes": {
+          "driver_even_entry_a": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 99
+          },
+          "driver_even_entry_b": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 98
+          },
+          "driver_odd_entry_a": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 99
+          },
+          "driver_odd_entry_b": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 98
+          },
+          "kernel_even_entry_a": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 94
+          },
+          "kernel_even_entry_b": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 93
+          },
+          "kernel_odd_entry_a": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 94
+          },
+          "kernel_odd_entry_b": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 93
+          }
+        }
+      },
+      "linked_sha256": "4a74d612c6a680ec37c8e779aeb67ed0f629b315a60b03346ecea9d6f340cb77",
+      "measured": {
+        "observed_instructions": 390000,
+        "profile_sha256": "8809b67d21f39d3958c3c5fa6a298ec1450b815bd7f7ebb7ac83ced5e68ee4c2",
+        "scalar_calls": 3000,
+        "training_calls": 3000,
+        "vector_calls": 0
+      },
+      "module_sha256": "9cfb0000d6acf036151b9dc410838b108523c36e2c33c535c8bac73774bbf8ae",
+      "native_events": {
+        "cut": 1,
+        "de_pair": 1
+      },
+      "pairs": {
+        "AngelFireDeVector": [
+          {
+            "common_dominator": 4191,
+            "header": 4191,
+            "owner": 4128,
+            "sibling": 4204,
+            "sibling_samples": 36000,
+            "vector": 4232,
+            "vector_samples": 0
+          },
+          {
+            "cut_edges": [
+              [
+                4191,
+                4232,
+                4204
+              ]
+            ],
+            "owner": 4128,
+            "retired_blocks": [
+              4232
+            ]
+          },
+          {
+            "owner": 4128,
+            "spill_hoist": {
+              "insertion": 0,
+              "moved": [
+                [
+                  4204,
+                  0,
+                  "MOV32rm",
+                  "MOV32mr"
+                ]
+              ],
+              "outside_predecessors": [
+                4177
+              ]
+            }
+          }
+        ]
+      },
+      "passes": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireDeVector",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "settings": {
+        "DoDeVector": 1
+      },
+      "source_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "846a7e29db9e581f0aa7ccdae7619d8152b2a3c873f821a961a108764db81f68",
+        "routes": {
+          "driver_even_entry_a": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 130
+          },
+          "driver_even_entry_b": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 129
+          },
+          "driver_odd_entry_a": {
+            "packed_adds": 12,
+            "return_bits": 1094713397,
+            "scalar_adds": 0,
+            "steps": 90
+          },
+          "driver_odd_entry_b": {
+            "packed_adds": 12,
+            "return_bits": 1094713397,
+            "scalar_adds": 0,
+            "steps": 89
+          },
+          "kernel_even_entry_a": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 125
+          },
+          "kernel_even_entry_b": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 124
+          },
+          "kernel_odd_entry_a": {
+            "packed_adds": 12,
+            "return_bits": 1094713344,
+            "scalar_adds": 0,
+            "steps": 85
+          },
+          "kernel_odd_entry_b": {
+            "packed_adds": 12,
+            "return_bits": 1094713344,
+            "scalar_adds": 0,
+            "steps": 84
+          }
+        }
+      },
+      "source_settings": {
+        "both_warm": false,
+        "option": "true",
+        "packed": 0,
+        "pairs": 1,
+        "separated": false,
+        "subtract_from_slot": false,
+        "two_entries": true
+      },
+      "symbolic_inputs_sha256": "d0bf25e83c9639040a139ccf7ecf976303c1ba9328f64c9b94839ea7d04d8c46"
+    },
+    "separated_pairs": {
+      "changed_functions": {
+        "AngelFireDeVector": [
+          4128
+        ]
+      },
+      "changed_returns": [],
+      "hoist": {
+        "insertion": 9,
+        "linked_store_offsets": {
+          "driver_0": [
+            32,
+            16
+          ],
+          "driver_1": [
+            32,
+            16
+          ],
+          "driver_2": [
+            32,
+            16
+          ],
+          "driver_3": [
+            32,
+            16
+          ],
+          "kernel_0": [
+            32,
+            16
+          ],
+          "kernel_1": [
+            32,
+            16
+          ],
+          "kernel_2": [
+            32,
+            16
+          ],
+          "kernel_3": [
+            32,
+            16
+          ]
+        },
+        "moved_stack_offsets": [
+          16,
+          32
+        ],
+        "option": {
+          "argument": "1",
+          "name": "de-vector-do-hoist",
+          "occurrence_method_rva": 3221600,
+          "occurrences": 1,
+          "value": 1
+        },
+        "outside_predecessors": [
+          0
+        ],
+        "source_store_offsets": {
+          "driver_0": [
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32
+          ],
+          "driver_1": [],
+          "driver_2": [
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32
+          ],
+          "driver_3": [],
+          "kernel_0": [
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32
+          ],
+          "kernel_1": [],
+          "kernel_2": [
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32,
+            16,
+            32
+          ],
+          "kernel_3": []
+        }
+      },
+      "initial_loop_checks": {
+        "AngelFireDeVector": [
+          [
+            4128,
+            1,
+            4,
+            2,
+            36000,
+            "inspect_children",
+            1
+          ],
+          [
+            4128,
+            2,
+            1,
+            0,
+            36000,
+            "child_count",
+            1
+          ],
+          [
+            4128,
+            5,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ]
+        ]
+      },
+      "inline": true,
+      "linked_bytes": 204,
+      "linked_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "565946f585c5ae7987c22f0a7245790c71420c449ec36accafb54dd33354818e",
+        "routes": {
+          "driver_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 137
+          },
+          "driver_odd": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 137
+          },
+          "kernel_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 132
+          },
+          "kernel_odd": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 132
+          }
+        }
+      },
+      "linked_sha256": "8fd525094ee8d1c126f02a6787f2714df4c7bd98ef518c1202bf4dd367b6780b",
+      "measured": {
+        "observed_instructions": 567000,
+        "profile_sha256": "f9c8bda363828ed4de36d180a1403a00179c72178b791db488400eb3974f58d1",
+        "scalar_calls": 3000,
+        "training_calls": 3000,
+        "vector_calls": 0
+      },
+      "module_sha256": "ac48c3285456c0c1e26e2592313cf6af682286f40877a4b834c4e786c1bd566d",
+      "native_events": {
+        "cut": 1,
+        "de_pair": 1
+      },
+      "pairs": {
+        "AngelFireDeVector": [
+          {
+            "common_dominator": 4180,
+            "header": 4180,
+            "owner": 4128,
+            "sibling": 4193,
+            "sibling_samples": 36000,
+            "vector": 4243,
+            "vector_samples": 0
+          },
+          {
+            "cut_edges": [
+              [
+                4180,
+                4243,
+                4193
+              ]
+            ],
+            "owner": 4128,
+            "retired_blocks": [
+              4243
+            ]
+          },
+          {
+            "owner": 4128,
+            "spill_hoist": {
+              "insertion": 9,
+              "moved": [
+                [
+                  4193,
+                  0,
+                  "MOV32rm",
+                  "MOV32mr"
+                ],
+                [
+                  4193,
+                  1,
+                  "MOV32rm",
+                  "MOV32mr"
+                ]
+              ],
+              "outside_predecessors": [
+                4128
+              ]
+            }
+          }
+        ]
+      },
+      "passes": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireDeVector",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "settings": {
+        "DoDeVector": 1
+      },
+      "source_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "f8f5f943cc29d51c50f0397da453c3344b62f16a08fdf8c88a01ba2ecf03b99f",
+        "routes": {
+          "driver_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 189
+          },
+          "driver_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713397,
+            "scalar_adds": 0,
+            "steps": 89
+          },
+          "kernel_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 184
+          },
+          "kernel_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713344,
+            "scalar_adds": 0,
+            "steps": 84
+          }
+        }
+      },
+      "source_settings": {
+        "both_warm": false,
+        "option": "1",
+        "packed": 0,
+        "pairs": 2,
+        "separated": true,
+        "subtract_from_slot": false,
+        "two_entries": false
+      },
+      "symbolic_inputs_sha256": "cf3381bd0b33429b9482cc4da5d3394fa87e268992e72c37b94b5c3005395636"
+    },
+    "store_already_removed": {
+      "changed_functions": {
+        "AngelFireDeVector": [
+          4128
+        ]
+      },
+      "changed_returns": [],
+      "hoist": {
+        "insertion": 8,
+        "linked_store_offsets": {
+          "driver_0": [],
+          "driver_1": [],
+          "driver_2": [],
+          "driver_3": [],
+          "kernel_0": [],
+          "kernel_1": [],
+          "kernel_2": [],
+          "kernel_3": []
+        },
+        "moved_stack_offsets": [],
+        "option": {
+          "argument": "true",
+          "name": "de-vector-do-hoist",
+          "occurrence_method_rva": 3221600,
+          "occurrences": 1,
+          "value": 1
+        },
+        "outside_predecessors": [
+          0
+        ],
+        "source_store_offsets": {
+          "driver_0": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "driver_1": [],
+          "driver_2": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "driver_3": [],
+          "kernel_0": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "kernel_1": [],
+          "kernel_2": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "kernel_3": []
+        }
+      },
+      "initial_loop_checks": {
+        "AngelFireDeVector": [
+          [
+            4128,
+            1,
+            4,
+            2,
+            36000,
+            "inspect_children",
+            1
+          ],
+          [
+            4128,
+            2,
+            1,
+            0,
+            36000,
+            "child_count",
+            1
+          ],
+          [
+            4128,
+            5,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ]
+        ]
+      },
+      "inline": true,
+      "linked_bytes": 156,
+      "linked_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "750e178f04ae4823356e7cd56cdbcfe0ea7a052d865f2791e4d20e77bf4b58e5",
+        "routes": {
+          "driver_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 96
+          },
+          "driver_odd": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 96
+          },
+          "kernel_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 91
+          },
+          "kernel_odd": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 91
+          }
+        }
+      },
+      "linked_sha256": "af8f8a66e6947bb33a79a5daaaa5bef3b834fd2d7e257d8de3a8d2c2bce4d41e",
+      "measured": {
+        "observed_instructions": 348000,
+        "profile_sha256": "c7c2681c06e4fbc52b6c308744b860c1cf3a0eae579c055c29555bbd7658ff6f",
+        "scalar_calls": 3000,
+        "training_calls": 3000,
+        "vector_calls": 0
+      },
+      "module_sha256": "e81ee41a83b6bb2cad0ce09deeca9c6857fcb29f39c28aba2b8f8180b43d81f1",
+      "native_events": {
+        "cut": 1,
+        "de_pair": 1
+      },
+      "pairs": {
+        "AngelFireDeVector": [
+          {
+            "common_dominator": 4172,
+            "header": 4172,
+            "owner": 4128,
+            "sibling": 4185,
+            "sibling_samples": 36000,
+            "vector": 4211,
+            "vector_samples": 0
+          },
+          {
+            "cut_edges": [
+              [
+                4172,
+                4211,
+                4185
+              ]
+            ],
+            "owner": 4128,
+            "retired_blocks": [
+              4211
+            ]
+          },
+          {
+            "owner": 4128,
+            "spill_attempts": [
+              {
+                "available_registers": [
+                  22,
+                  169
+                ],
+                "block": 4185,
+                "consumer": 2,
+                "loop": 4172,
+                "source_register": 169,
+                "store": 1
+              }
+            ]
+          },
+          {
+            "owner": 4128,
+            "spill_hoist": {
+              "insertion": 8,
+              "moved": [],
+              "outside_predecessors": [
+                4128
+              ]
+            }
+          }
+        ]
+      },
+      "passes": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireDeVector",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "settings": {
+        "DoDeVector": 1
+      },
+      "source_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "bbf404bd973fca735d1b78998f6acb6d4d0b82ae115675c9a5a437265ebcb5a4",
+        "routes": {
+          "driver_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 116
+          },
+          "driver_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713397,
+            "scalar_adds": 0,
+            "steps": 88
+          },
+          "kernel_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 111
+          },
+          "kernel_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713344,
+            "scalar_adds": 0,
+            "steps": 83
+          }
+        }
+      },
+      "source_settings": {
+        "both_warm": false,
+        "option": "true",
+        "packed": 0,
+        "pairs": 1,
+        "separated": false,
+        "subtract_from_slot": true,
+        "two_entries": false
+      },
+      "symbolic_inputs_sha256": "7ce3eeadf5b4522006ef943120889b681832daf5182dd1d8dfdb7a25d199be56"
+    },
+    "two_warm_entries": {
+      "changed_functions": {
+        "AngelFireDeVector": [
+          4128
+        ]
+      },
+      "changed_returns": [],
+      "hoist": {
+        "insertion": null,
+        "linked_store_offsets": {
+          "driver_0": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "driver_1": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "driver_2": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "driver_3": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "kernel_0": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "kernel_1": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "kernel_2": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "kernel_3": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        "moved_stack_offsets": [],
+        "option": {
+          "argument": "true",
+          "name": "de-vector-do-hoist",
+          "occurrence_method_rva": 3221600,
+          "occurrences": 1,
+          "value": 1
+        },
+        "outside_predecessors": [
+          1,
+          2
+        ],
+        "source_store_offsets": {
+          "driver_0": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "driver_1": [],
+          "driver_2": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "driver_3": [],
+          "kernel_0": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "kernel_1": [],
+          "kernel_2": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "kernel_3": []
+        }
+      },
+      "initial_loop_checks": {
+        "AngelFireDeVector": [
+          [
+            4128,
+            2,
+            4,
+            2,
+            36000,
+            "inspect_children",
+            1
+          ],
+          [
+            4128,
+            3,
+            1,
+            0,
+            36000,
+            "child_count",
+            1
+          ],
+          [
+            4128,
+            7,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ]
+        ]
+      },
+      "inline": true,
+      "linked_bytes": 188,
+      "linked_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "7918bdbe7529b5f2dc03fa52bf299290ed4761e585580007d29edf75e79437f5",
+        "routes": {
+          "driver_even_entry_a": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 121
+          },
+          "driver_even_entry_b": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 122
+          },
+          "driver_odd_entry_a": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 121
+          },
+          "driver_odd_entry_b": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 122
+          },
+          "kernel_even_entry_a": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 116
+          },
+          "kernel_even_entry_b": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 117
+          },
+          "kernel_odd_entry_a": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 116
+          },
+          "kernel_odd_entry_b": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 117
+          }
+        }
+      },
+      "linked_sha256": "84553f31f7c48efb4a0599a690cfd3f1f74157bc69b3c974056bd2b7c1f55a80",
+      "measured": {
+        "observed_instructions": 388500,
+        "profile_sha256": "9317816495288d6a008e084874d1dff1db1584796fe70dde19b91314ec991e3f",
+        "scalar_calls": 3000,
+        "training_calls": 3000,
+        "vector_calls": 0
+      },
+      "module_sha256": "9cfb0000d6acf036151b9dc410838b108523c36e2c33c535c8bac73774bbf8ae",
+      "native_events": {
+        "cut": 1,
+        "de_pair": 1
+      },
+      "pairs": {
+        "AngelFireDeVector": [
+          {
+            "common_dominator": 4191,
+            "header": 4191,
+            "owner": 4128,
+            "sibling": 4204,
+            "sibling_samples": 36000,
+            "vector": 4232,
+            "vector_samples": 0
+          },
+          {
+            "cut_edges": [
+              [
+                4191,
+                4232,
+                4204
+              ]
+            ],
+            "owner": 4128,
+            "retired_blocks": [
+              4232
+            ]
+          },
+          {
+            "owner": 4128,
+            "spill_hoist": {
+              "moved": [],
+              "outside_predecessors": [
+                4177,
+                4185
+              ]
+            }
+          }
+        ]
+      },
+      "passes": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireDeVector",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "settings": {
+        "DoDeVector": 1
+      },
+      "source_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "846a7e29db9e581f0aa7ccdae7619d8152b2a3c873f821a961a108764db81f68",
+        "routes": {
+          "driver_even_entry_a": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 130
+          },
+          "driver_even_entry_b": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 129
+          },
+          "driver_odd_entry_a": {
+            "packed_adds": 12,
+            "return_bits": 1094713397,
+            "scalar_adds": 0,
+            "steps": 90
+          },
+          "driver_odd_entry_b": {
+            "packed_adds": 12,
+            "return_bits": 1094713397,
+            "scalar_adds": 0,
+            "steps": 89
+          },
+          "kernel_even_entry_a": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 125
+          },
+          "kernel_even_entry_b": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 124
+          },
+          "kernel_odd_entry_a": {
+            "packed_adds": 12,
+            "return_bits": 1094713344,
+            "scalar_adds": 0,
+            "steps": 85
+          },
+          "kernel_odd_entry_b": {
+            "packed_adds": 12,
+            "return_bits": 1094713344,
+            "scalar_adds": 0,
+            "steps": 84
+          }
+        }
+      },
+      "source_settings": {
+        "both_warm": true,
+        "option": "true",
+        "packed": 0,
+        "pairs": 1,
+        "separated": false,
+        "subtract_from_slot": false,
+        "two_entries": true
+      },
+      "symbolic_inputs_sha256": "96a53c68934b5e9eda59bc74a92a4ee4d2ed7e1f179b080eb2557d5e03f3c640"
+    }
+  }
+}

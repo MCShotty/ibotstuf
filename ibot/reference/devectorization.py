@@ -143,8 +143,8 @@ def spill_register_candidates(
 
 def hoist_predecessors(
     loops: Sequence[Sequence[int]],
-    counts: Sequence[int],
-    predecessors: Sequence[Sequence[int]],
+    counts: Sequence[int] | Mapping[int, int],
+    predecessors: Sequence[Sequence[int]] | Mapping[int, Sequence[int]],
 ) -> tuple[int, ...]:
     """Collect warm outside predecessor occurrences across the selected loops."""
     return tuple(predecessor for loop in loops for block in loop if counts[block]

@@ -65,9 +65,11 @@ def result_bits(inner, unequal, packed, caller):
     return struct.unpack('<I', struct.pack('<f', value))[0] ^ (53 if caller else 0)
 
 
-def collect_profile(folder, raw, entry, total, vector_calls, expected_result, *, module_name=MODULE):
+def collect_profile(folder, raw, entry, total, vector_calls, expected_result, *, module_name=MODULE, inputs=None):
     mapped = pefile.PE(data=raw).get_memory_mapped_image()
-    inputs = [int(i < vector_calls) for i in range(total)]
+    if inputs is None:
+        inputs = [int(i < vector_calls) for i in range(total)]
+    assert len(inputs) == total and sum(n & 1 for n in inputs) == vector_calls
     observations = trace_integer_calls(folder, mapped, [(entry, n) for n in inputs], fixture_base=BASES[0])
     paths = Counter()
     for n, (answer, path) in zip(inputs, observations, strict=True):
@@ -95,7 +97,7 @@ def collect_profile(folder, raw, entry, total, vector_calls, expected_result, *,
                       observed_instructions=sum(len(path)*n for path, n in paths.items()), profile_sha256=z.sha(wire))
 
 
-def execute_checks(folder, mapped, entries, inner, unequal, specialized, base):
+def execute_checks(folder, mapped, entries, inner, unequal, specialized, base, *, alternate_entry_bit=0):
     cases = [(name, addr, n) for name, addr in sorted(entries.items()) for n in CHECK_INPUTS]
     observed = trace_integer_calls(folder, mapped, [(addr, n) for _, addr, n in cases], fixture_base=base)
     decoder = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
@@ -109,6 +111,8 @@ def execute_checks(folder, mapped, entries, inner, unequal, specialized, base):
         assert (counts['vaddss'], counts['vaddps']) == ((0, 4*inner) if packed else (4*inner, 0))
         assert answer == result_bits(inner, unequal, packed, name == 'driver')
         route = name + ('_odd' if n & 1 else '_even')
+        if alternate_entry_bit:
+            route += '_entry_b' if n & alternate_entry_bit else '_entry_a'
         row = dict(scalar_adds=counts['vaddss'], packed_adds=counts['vaddps'], steps=len(path), return_bits=answer)
         assert routes.setdefault(route, row) == row
         results[name, n] = answer
@@ -117,7 +121,7 @@ def execute_checks(folder, mapped, entries, inner, unequal, specialized, base):
 
 
 def compare(folder, vendor, bundle, wire, tool, base, passes, inline, *, expect_pair, expect_cut, inner, unequal,
-            observe=None, specialized_owner=None):
+            observe=None, specialized_owner=None, devector_hoist=False, alternate_entry_bit=0):
     module, raw, section, exports = bundle
     mapped = pefile.PE(data=raw).get_memory_mapped_image(ImageBase=base)
     decoded = z.independent_decode(module.get_data(section.VirtualAddress, section.Misc_VirtualSize), section.VirtualAddress)
@@ -130,7 +134,8 @@ def compare(folder, vendor, bundle, wire, tool, base, passes, inline, *, expect_
     discovery = z.replay(vendor, module, section, wire, decoded, base, filename=MODULE)
     z.writer.replay_compiler(machine, vendor, module, section, wire, decoded, discovery, base)
     compare_entry(source, InlineGraph(machine, vendor), module, base)
-    prediction = predict(source, tool, late_vector_passes=passes, inline_options=InlineOptions() if inline else None)
+    prediction = predict(source, tool, late_vector_passes=passes, inline_options=InlineOptions() if inline else None,
+                         devector_hoist=devector_hoist)
     blocks, forms, order, _, decisions = prediction
     output = machine.output - base
     built, ranges = rebuild_with_ranges(module, source.discovery, blocks, order, forms, tool, base, output)
@@ -153,7 +158,8 @@ def compare(folder, vendor, bundle, wire, tool, base, passes, inline, *, expect_
     assert not visits['widen']
     exact = verify_native_prediction(machine, vendor, module, section, prediction, built, ranges,
                                      settings=settings, observed_passes=actual)
-    source_check, original_returns = execute_checks(folder, mapped, exports, inner, unequal, set(), base)
+    source_check, original_returns = execute_checks(folder, mapped, exports, inner, unequal, set(), base,
+                                                   alternate_entry_bit=alternate_entry_bit)
     entries = {name: output + ranges[rva][0][0] for name, rva in exports.items()}
     specialized = set()
     changed = {row['name']: row['changed_function_rvas'] for row in actual['passes'] if row['name'] in passes}
@@ -162,7 +168,7 @@ def compare(folder, vendor, bundle, wire, tool, base, passes, inline, *, expect_
         assert changed[DEVECTOR] == [exports[owner]]
         specialized = {'driver'} if owner == 'driver' else {'kernel', 'driver'}
     linked_check, linked_returns = execute_checks(folder, mapped.ljust(output, b'\0') + built[-1], entries, inner,
-                                                 unequal, specialized, base)
+                                                 unequal, specialized, base, alternate_entry_bit=alternate_entry_bit)
     differences = [[name, n] for (name, n), value in original_returns.items() if value != linked_returns[name, n]]
     assert len(differences) == (len(specialized) * len(CHECK_INPUTS) // 2 if unequal else 0)
     result = dict(inline=inline, settings=settings, native_events=dict(visits), pairs=edges,

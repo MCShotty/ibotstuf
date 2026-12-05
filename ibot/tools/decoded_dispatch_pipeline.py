@@ -289,7 +289,7 @@ def predict_decoded(functions, headers, opcodes, ranks, symbols, tags, profile_e
                     ntstore_threshold=NTSTORE_COUNT_THRESHOLD, ntstore_predecessor_order=None,
                     vector_target=None, observe_vectorization=None, prefetch: PrefetchPolicy | None = None,
                     inline_options: InlineOptions | None = InlineOptions(), static_bt=False, cmpxchg_threshold=None,
-                    profile_data=None, late_vector_passes=()):
+                    profile_data=None, late_vector_passes=(), devector_hoist=False):
     fragments = {r: {label: headers[label].fragment for label in fn.layout} for r, fn in functions.items()}
     alignment = {label: (h.alignment, h.budget) for label, h in headers.items()}
     stages = []
@@ -434,7 +434,8 @@ def predict_decoded(functions, headers, opcodes, ranks, symbols, tags, profile_e
         for name in (DEVECTOR, REVECTOR):
             if name in late_vector_passes:
                 functions, attempts, pairs = apply_late_pass(name, functions, dominator_cache, fragments,
-                                                            late_tables, widening_target, spill_liveness, symbols=symbols)
+                                                            late_tables, widening_target, spill_liveness, symbols=symbols,
+                                                            devector_hoist=devector_hoist)
                 late_results[name] = [[*row, n] for row, n in sorted(attempts.items())]
                 if pairs:
                     late_pairs[name] = pairs

@@ -45,7 +45,7 @@ def predict(source, tool, *, report_cold_sites=False, observe_conversion_input=N
             ntstore_threshold=NTSTORE_COUNT_THRESHOLD, ntstore_predecessor_order=None,
             vector_target=None, observe_vectorization=None, prefetch: PrefetchPolicy | None = None,
             inline_options: InlineOptions | None = InlineOptions(), static_bt=False, cmpxchg_threshold=None,
-            profile_data=None, late_vector_passes=()):
+            profile_data=None, late_vector_passes=(), devector_hoist=False):
     """Predict PE dispatch. A prefetch policy enables hint removal and inline_options=None disables inlining.
 
     A data profiler receives the final normalized graph at MAPAdder entry.
@@ -83,4 +83,4 @@ def predict(source, tool, *, report_cold_sites=False, observe_conversion_input=N
                            ntstore_threshold=ntstore_threshold, ntstore_predecessor_order=ntstore_predecessor_order,
                            vector_target=vector_target, observe_vectorization=observe_vectorization, prefetch=prefetch,
                            inline_options=inline_options, static_bt=static_bt, cmpxchg_threshold=cmpxchg_threshold,
-                           profile_data=profile_data, late_vector_passes=late_vector_passes)
+                           profile_data=profile_data, late_vector_passes=late_vector_passes, devector_hoist=devector_hoist)

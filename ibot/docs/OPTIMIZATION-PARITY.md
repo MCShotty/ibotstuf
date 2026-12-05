@@ -6,7 +6,7 @@ and original fingerprints](../evidence/retained-checkpoints.json) identify
 which claims and inputs came from that work. This restart uses a separate
 series of local reconstruction milestones.
 
-[Latest checkpoint · 788 · Removing stack spills in linked Windows loops](#reconstruction-788--removing-stack-spills-in-linked-windows-loops)
+[Latest checkpoint · 789 · Moving loop spills with Intel's optional hoist](#reconstruction-789--moving-loop-spills-with-intels-optional-hoist)
 
 The independent compiler reproduces all 13 default passes and the
 complete linked code on the shipped Mono profile (601 selected functions,
@@ -21,9 +21,10 @@ output and reads back the memory it changed. Checkpoint 786 matches how
 Intel moves zero definitions, repairs jumps, and removes stale flag writes.
 Checkpoint 787 follows successive block merges through to executed code.
 Checkpoint 788 matches how Intel selects temporary registers and removes
-stack accesses from the surviving loop. Remaining work includes the
-optional spill hoist, a production absolute switch-table handoff, and
-exception delivery on Windows.
+stack accesses from the surviving loop. Checkpoint 789 follows the
+default-off spill hoist from Intel's option parser to the executed stores.
+Remaining work includes indexed stores in the forward vectorizer, a production
+absolute switch-table handoff, and exception delivery on Windows.
 [Mono](../evidence/intel-1.0.10072.1125/package-mono-pe-dispatch.json) · [zlib](../evidence/intel-1.0.10072.1125/zlib-pe-dispatch-image.json) · [Remaining work and evidence](#rebuild-order)
 
 ## Reconstruction 1 · Control flow
@@ -19176,7 +19177,8 @@ classes. The recovered exclusions, scalar mnemonic rule and arithmetic
 family tables reproduced all four Intel answers for every opcode. This
 PE exercises pruning without zero-definition motion. Checkpoint 785
 follows positive widening. Checkpoint 786 follows zero motion and flag
-cleanup on a linked PE. Late spill cleanup remains open.
+cleanup on a linked PE. Checkpoints 787–789 follow block merging, spill
+removal and the optional hoist through execution.
 [Loop selection and pruning](../reference/late_vector_screen.py) · [Opcode classifications](../reference/late_vector_opcodes.py) · [Windows PE and CPU comparison](../tools/audit_intel_late_vector_siblings.py) · [Profiles, decisions, returns and linked hashes](../evidence/intel-1.0.10072.1125/late-vector-siblings.json)
 
 ## Reconstruction 785 · Widening packed stores in a linked Windows PE
@@ -19337,9 +19339,49 @@ loop kept all 12 store and subtract pairs.
 This callee reserved its own stack frame. With Intel's default inlining
 policy enabled the edits stayed in the separately emitted callee. The
 caller and callee returned the expected values on all eight checked
-inputs. The optional, default-off hoist is a separate step after this
-cleanup.
+inputs. Checkpoint 789 follows the optional hoist after this cleanup.
 [Loop selection and spill edits](../reference/late_vector_spills.py) · [Native compiler and hardware comparison](../tools/audit_intel_late_spill_cleanup.py) · [Live masks, register choices and executed accesses](../evidence/intel-1.0.10072.1125/late-spill-cleanup.json)
+
+## Reconstruction 789 · Moving loop spills with Intel's optional hoist
+
+Intel's `de-vector-do-hoist` option defaults to off. The comparison
+passed text to the original DLL's option object. Its occurrence handler
+accepted `true` and `1` to enable hoisting and `false` and `0` to disable
+it. The untouched default and both false spellings produced identical
+linked images. This verifies the compiler's parsing and behavior. How a
+retail application profile might set this option remains unverified.
+
+With the option enabled, Intel visited the outside predecessors of each
+sampled loop block and counted every occurrence whose predecessor also
+had a nonzero block count. With exactly one, it moved eligible adjacent
+load/store pairs to a fixed position in that predecessor. On the guarded
+entry the position was immediately before its branch. On the entry
+without a branch it was instruction zero. Two sampled entries prevented
+the move.
+
+| Loop and training | Source stack stores per scalar call | Linked stack stores |
+| --- | ---: | ---: |
+| One pair, untouched default or explicitly disabled | 12 | 12 |
+| One pair, enabled | 12 | 1 |
+| Two adjacent pairs | 24 | 13 |
+| Two pairs with an instruction between them | 24 | 2 |
+| Two possible entries, only the first trained | 12 | 1 on the trained entry, 0 on the other |
+| Both entries trained | 12 | 12 |
+| The preceding spill cleanup already removed the store | 12 | 0 |
+| One packed training call among 3,000 | 12 | 12 |
+
+Moving the first adjacent pair advanced Intel's scan past the second
+load. When an instruction separated the pairs, Intel moved both. Both
+went to the same insertion index, so hardware executed the store to
+offset 32 before the store to offset 16. The alternate-entry fixture
+initialized its destination slot before branching. Its return values
+therefore remained deterministic on the untrained entry as well.
+
+Ten cases matched Intel's complete linked output at two load addresses.
+CPU traces checked the actual order and number of stores in the caller
+and callee. The comparison also checked the affected blocks before and
+after hoisting and the unchanged edge profiles at each successful move.
+[Hoist and spill cleanup](../reference/late_vector_spills.py) · [Original option and PE comparison](../tools/audit_intel_late_spill_hoist.py) · [Linked hashes, parser values and executed store offsets](../evidence/intel-1.0.10072.1125/late-spill-hoist.json)
 
 ## Rebuild order
 
@@ -19378,6 +19420,8 @@ cleanup.
    through the linker and execution, including the separately emitted callee.
    Checkpoint 788 checks the refreshed loop and register analyses through
    successful and rejected spill removals and counts the executed stack accesses.
+   Checkpoint 789 follows the optional load/store hoist through the original
+   option parser, predecessor selection, instruction movement and CPU execution.
    Checkpoint 706 reproduces all default block-alignment choices from the
    profile and independently measured instruction sizes. Checkpoint 707
    reconstructs the complete call graph and function order from the
