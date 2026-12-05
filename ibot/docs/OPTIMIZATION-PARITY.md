@@ -6,14 +6,15 @@ and original fingerprints](../evidence/retained-checkpoints.json) identify
 which claims and inputs came from that work. This restart uses a separate
 series of local reconstruction milestones.
 
-[Latest checkpoint · 782 · Taking the address of a packed constant](#reconstruction-782--taking-the-address-of-a-packed-constant)
+[Latest checkpoint · 783 · Running all optimization passes together on Windows zlib](#reconstruction-783--running-all-optimization-passes-together-on-windows-zlib)
 
 The independent compiler reproduces all 13 default passes and the
 complete linked code on the shipped Mono profile (601 selected functions,
 1,504,272 output bytes) and on the measured Windows zlib workload
 (23 selected functions, 43,788 output bytes). Intel's dispatcher has
-23 optimization-pass call sites in total. The remaining work includes carrying
-optional passes through the whole compiler on ordinary PEs, finding whether a
+23 call sites. Checkpoint 783 also compares the 22 sites that perform
+optimization together on that zlib workload. The remaining work includes
+carrying active late vector rewrites through linked PE output, finding whether a
 production path supplies an absolute switch table to the writer, and verifying
 exception delivery on Microsoft Windows.
 [Mono](../evidence/intel-1.0.10072.1125/package-mono-pe-dispatch.json) · [zlib](../evidence/intel-1.0.10072.1125/zlib-pe-dispatch-image.json) · [Remaining work and evidence](#rebuild-order)
@@ -17828,6 +17829,10 @@ both function ranges, the relocations and the complete linked translation
 at both load addresses. The controls occupied 112 bytes and the enabled
 translation at the threshold occupied 204 bytes.
 
+Checkpoint 783 corrects the later false-dependency loop counts in this
+comparison and verifies them at Intel's worker entry and profile gate.
+[Corrected loop counts](../evidence/intel-1.0.10072.1125/ntstore-pe-loop-history.json)
+
 In these two libraries the emitted guards chose streaming stores at a
 32-byte-aligned destination and ordinary stores at offsets 1, 16 and 31.
 The source and reconstructed code passed 288 paired entry calls on
@@ -19067,6 +19072,62 @@ respective data views. Intel's compiler ran with modeled Windows services.
 
 [Data layout reconstruction](../reference/decoded_data_layout.py) · [PE and hardware comparison](../tools/audit_intel_pe_data_addresses.py) · [Per-instruction targets, sample counts and hardware results](../evidence/intel-1.0.10072.1125/pe-data-addresses.json)
 
+## Reconstruction 783 · Running all optimization passes together on Windows zlib
+
+The reconstruction matched the Intel compiler at all 22 optimization
+call sites and through the final 43,788-byte zlib image, at both load
+addresses. The remaining dispatcher site is the debug dump. We also compiled
+the same measured input with two smaller sets of enabled passes.
+
+| Enabled passes | First pass to build dominators | De-vectorization checks | Re-vectorization checks |
+| --- | --- | ---: | ---: |
+| 13 defaults, data profiling, data reordering and both late vector passes | False-dependency pass | 1,100 | 102 |
+| The same 17 sites plus the non-temporal store optimizer | Non-temporal store pass | 931 | 89 |
+| All 22 optimization sites, including static translation | Non-temporal store pass | 931 | 89 |
+
+A dominator tree records which blocks execution must pass through to
+reach another block. Ordinarily Intel first builds it after inlining
+in this workload. The optional non-temporal store pass builds it before
+inlining, even though it rewrites zero stores. All 23 functions kept
+that earlier tree through both late vector passes. Intel rebuilt the
+loop information from the current graph using the saved tree.
+The change affected three functions, including the exported `adler32`.
+
+Carrying the first tree through the independently decoded passes
+reproduced every observed loop header, member count, child count,
+sample peak, rejection and number of visits. The de-vectorizer retries a
+rejected loop from each nonempty member block assigned to it. The
+re-vectorizer visits each loop once on this input. With the store pass
+enabled, the former rejected 530 checks at its 40-block limit and 401
+at the 30,000-sample threshold. The latter rejected 14 at its 11-block
+limit and 75 at the sample threshold.
+
+The 17- and 18-site builds produced byte-identical linked images. All
+three configurations matched Intel's block placements, branch widths,
+both relocation tables and unlinked bytes. Static relocation changed
+102 bytes, all in the Windows unwind records. Sixty were in the hot
+fragments' unwind records and 42 in the cold fragments' unwind records.
+The linked machine code stayed identical. Across six builds, all
+1,242 source/translated checksum comparisons ran on x86-64 hardware.
+All 72 translated inflate cases returned the expected decompressed data
+under emulation. The Intel compiler ran with modeled Windows services.
+
+Replaying the two checkpoint 747 programs exposed an earlier counting
+error in the reconstruction. With the store pass enabled it had reported
+two loops below the store threshold and four at the threshold. Intel's
+later false-dependency worker visited one loop and admitted zero in both
+cases, at both store widths and both load addresses. Carrying the original
+dominator tree forward reproduced all those counts. The emitted code, store
+selection and hardware results matched the original checkpoint.
+[Corrected checkpoint 747 comparison](../evidence/intel-1.0.10072.1125/ntstore-pe-loop-history.json)
+
+The thresholds account for every late-vector attempt on this workload.
+The pass-level work on successful loop-pair rewrites is recorded at
+checkpoints 168–178. Executing an independently translated PE that takes
+one of those rewrites remains open.
+
+[Loop checks](../reference/late_vector_screen.py) · [Dominator reuse](../reference/loop_analysis.py) · [Decoded pass pipeline](../tools/decoded_dispatch_pipeline.py) · [Zlib compiler and execution comparison](../tools/audit_intel_zlib_late_vectors.py) · [Per-loop decisions, writer results and execution counts](../evidence/intel-1.0.10072.1125/zlib-late-vector-passes.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -19090,6 +19151,9 @@ respective data views. Intel's compiler ran with modeled Windows services.
    the page-aligned code start, updated relocations and executed loads.
    Checkpoint 782 follows address-taking through the same compiler and
    verifies which accesses use the source and packed copies of one object.
+   Checkpoint 783 verifies all 22 optimization sites in combination on
+   zlib and recovers the effect of an earlier dominator tree on both late
+   vector passes, including the checks lost after inlining.
    Checkpoint 706 reproduces all default block-alignment choices from the
    profile and independently measured instruction sizes. Checkpoint 707
    reconstructs the complete call graph and function order from the

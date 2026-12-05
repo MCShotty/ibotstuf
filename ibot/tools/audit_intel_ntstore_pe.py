@@ -14,6 +14,7 @@ import pefile
 from unicorn import Uc, UC_ARCH_X86, UC_MODE_64, x86_const as x
 
 from . import audit_intel_zlib_compilation as z
+from . import audit_intel_false_dep_admission as false_dep
 from .audit_intel_ntstore import DEFAULT_THRESHOLD, THRESHOLD_RVA
 from .audit_intel_pass_gates import OPTIONS_GLOBAL
 from .audit_intel_scalar_pe_dependency import compile_fixture, trace_calls
@@ -109,8 +110,17 @@ def compare(image, module, raw, section, exports, wire, decoded, loaded, tool, d
     if enabled:
         machine.put(option + 0x30, 'I', 1)
     native = observe_kernel(machine, image, exports['kernel'])
+    loop_checks = Counter()
+
+    def count_loop(vm, pc, size, site):
+        loop_checks[site] += 1
+
+    machine.watch((false_dep.ENTRY, false_dep.PROFILE), count_loop)
     compiler = verify_native_prediction(machine, image, module, section, predicted, built, ranges,
                                         settings={OPTION: int(enabled)})
+    loops = compiler['decisions']['false_dependency']
+    assert loop_checks[false_dep.ENTRY] == loops['natural_loops']
+    assert loop_checks[false_dep.PROFILE] == len(loops['admitted_loops'])
     paths = guard_paths(built[-1], ranges)
     active = enabled and visits >= DEFAULT_THRESHOLD
     assert bool(paths) == active and len(compiler['stages']) - 1 == 13 + int(enabled)

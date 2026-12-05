@@ -65,7 +65,7 @@ def _install(function, plan, body, preheader, label, fragments):
 
 
 def apply_decoded_ntstore(functions, opcodes, flags, *, threshold=NTSTORE_COUNT_THRESHOLD, symbols=(),
-                          block_fragments=None, predecessor_order=None):
+                          block_fragments=None, predecessor_order=None, dominator_cache=None):
     """Discover and rewrite the original pass's one-block loops in function order.
 
     Optional predecessor vectors are keyed by function address and block label.
@@ -75,6 +75,8 @@ def apply_decoded_ntstore(functions, opcodes, flags, *, threshold=NTSTORE_COUNT_
     new_label = _label_generator(functions, symbols)
     for rva, function in sorted(functions.items()):
         plan = select_ntstore_loops(function, opcodes, flags, threshold)
+        if dominator_cache is not None:
+            dominator_cache[rva] = dict(plan.analysis.dominators)
         attempted.extend((rva, header) for header in plan.attempted)
         if not plan.selected:
             continue

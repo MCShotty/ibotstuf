@@ -132,8 +132,10 @@ def analyze_natural_loops(
     block_counts: Mapping[int, int],
     function_count: int,
     profile_quality: float,
+    *,
+    dominator_parents: Mapping[int, int | None] | None = None,
 ) -> LoopAnalysis:
-    """Find reachable natural loops from the function's entry and summarize their profiles."""
+    """Find natural loops for the current edges using fresh or previously constructed dominators."""
     blocks = {block.label: block for block in graph.blocks}
     successors = {label: tuple(edge.target for edge in block.successors) for label, block in blocks.items()}
     postorder = _postorder(graph.entry, successors)
@@ -141,9 +143,17 @@ def analyze_natural_loops(
     for source in postorder:
         for target in successors[source]:
             incoming[target].append(source)
-    parents = _dominator_parents(graph.entry, postorder, incoming)
+    if dominator_parents is None:
+        parents = _dominator_parents(graph.entry, postorder, incoming)
+    else:
+        parents = dict(dominator_parents)
+        if graph.entry not in parents:
+            raise ValueError("The cached dominator tree requires the function entry")
+        parents[graph.entry] = graph.entry
     backedges: dict[int, set[int]] = {}
     for source in postorder:
+        if source not in parents:
+            continue
         ancestors = {source}
         candidate = source
         while candidate != graph.entry:
@@ -158,7 +168,7 @@ def analyze_natural_loops(
         pending = list(latches)
         while pending:
             block = pending.pop()
-            if block not in loop:
+            if block not in loop and block in parents:
                 loop.add(block)
                 pending.extend(incoming[block])
         members[header] = loop

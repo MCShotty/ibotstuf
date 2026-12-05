@@ -12,9 +12,11 @@ class DependencyLoops(NamedTuple):
     candidates: tuple[NaturalLoop, ...]
 
 
-def decoded_dependency_loops(function: DecodedFunction, options: FalseDependencyOptions = DEFAULT_OPTIONS) -> DependencyLoops:
+def decoded_dependency_loops(function: DecodedFunction, options: FalseDependencyOptions = DEFAULT_OPTIONS,
+                             *, dominator_parents=None) -> DependencyLoops:
     counts = {block.label: block.count for block in function.blocks}
-    analysis = analyze_natural_loops(function.control_flow(), counts, function.count, function.profile_quality)
+    analysis = analyze_natural_loops(function.control_flow(), counts, function.count, function.profile_quality,
+                                     dominator_parents=dominator_parents)
     candidates = []
 
     def visit(loop):

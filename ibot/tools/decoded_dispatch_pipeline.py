@@ -22,6 +22,7 @@ from ibot.reference.false_dependencies import (false_dependency_call_form, false
 from ibot.reference.guarded_block_layout import JCC, fix_guarded_branches
 from ibot.reference.inline_module import InlineOptions, InlineResult, inline_decoded_calls
 from ibot.reference.inline_traversal import INDIRECT_BRANCH_OPCODES
+from ibot.reference.late_vector_screen import DEVECTOR, REVECTOR, loop_checks
 from ibot.reference.mispredict import branch_is_eligible, region_fits
 from ibot.reference.pass_dispatch import DEFAULT_SETTINGS
 from ibot.reference.ntstore import NTSTORE_COUNT_THRESHOLD
@@ -180,7 +181,7 @@ def link_dependency_callees(sites, summaries, functions, describe, jump_table_ta
     return callees, calls
 
 
-def apply_dependency_loops(functions, describe, direct, tool, *, jump_table_tag=None):
+def apply_dependency_loops(functions, describe, direct, tool, *, jump_table_tag=None, dominator_cache=None):
     loop_count = 0
     examined = []
     result = dict(functions)
@@ -189,7 +190,10 @@ def apply_dependency_loops(functions, describe, direct, tool, *, jump_table_tag=
         fn = result[rva]
         if not fn.has_optimizable_cfg:
             continue
-        forest, candidates = decoded_dependency_loops(fn)
+        parents = dominator_cache.get(rva) if dominator_cache is not None else None
+        forest, candidates = decoded_dependency_loops(fn, dominator_parents=parents)
+        if dominator_cache is not None and parents is None:
+            dominator_cache[rva] = dict(forest.dominators)
         pending = list(forest.roots)
         while pending:
             loop = pending.pop()
@@ -272,7 +276,7 @@ def predict_decoded(functions, headers, opcodes, ranks, symbols, tags, profile_e
                     ntstore_threshold=NTSTORE_COUNT_THRESHOLD, ntstore_predecessor_order=None,
                     vector_target=None, observe_vectorization=None, prefetch: PrefetchPolicy | None = None,
                     inline_options: InlineOptions | None = InlineOptions(), static_bt=False, cmpxchg_threshold=None,
-                    profile_data=None):
+                    profile_data=None, late_vector_passes=()):
     fragments = {r: {label: headers[label].fragment for label in fn.layout} for r, fn in functions.items()}
     alignment = {label: (h.alignment, h.budget) for label, h in headers.items()}
     stages = []
@@ -280,6 +284,7 @@ def predict_decoded(functions, headers, opcodes, ranks, symbols, tags, profile_e
     ntstore_decisions = None
     vector_decisions = None
     cmpxchg_rewrites = ()
+    dominator_cache = {} if ntstore or late_vector_passes else None
 
     def record(name, graph=None):
         graph = functions if graph is None else graph
@@ -295,6 +300,7 @@ def predict_decoded(functions, headers, opcodes, ranks, symbols, tags, profile_e
     def optimize_ntstores(graph):
         nonlocal ntstore_decisions
         result = apply_decoded_ntstore(graph, opcodes, instruction_flags(tool), threshold=ntstore_threshold,
+                                       dominator_cache=dominator_cache,
                                        symbols=symbols, block_fragments=fragments,
                                        predecessor_order=ntstore_predecessor_order)
         for change in result.rewrites:
@@ -348,7 +354,8 @@ def predict_decoded(functions, headers, opcodes, ranks, symbols, tags, profile_e
     record('IBTMispredictOpt')
     functions = {r: place_profiled_blocks(f, describe) for r, f in functions.items()}
     record('ReorderBasicBlocks')
-    functions, loops = apply_dependency_loops(functions, describe, symbols, tool, jump_table_tag=tags.get('JumpTableAddress'))
+    functions, loops = apply_dependency_loops(functions, describe, symbols, tool, jump_table_tag=tags.get('JumpTableAddress'),
+                                             dominator_cache=dominator_cache)
     record('AngelFireFalseDepBreaker')
 
     def size(row):
@@ -379,6 +386,17 @@ def predict_decoded(functions, headers, opcodes, ranks, symbols, tags, profile_e
         profile_data(functions)
         record('AngelFireMAPAdder')
         record('ReorderData')
+    late_results = {}
+    if late_vector_passes:
+        attempts = loop_checks(functions, dominator_cache)
+        if set(late_vector_passes) - attempts.keys():
+            raise ValueError('Unknown late vector pass')
+        for name in (DEVECTOR, REVECTOR):
+            if name in late_vector_passes:
+                if any(row[-1] == 'inspect_children' for row in attempts[name]):
+                    raise NotImplementedError(f'{name} reached child inspection in the decoded PE pipeline')
+                late_results[name] = [[*row, n] for row, n in sorted(attempts[name].items())]
+                record(name)
     waits = sum(any(row.opcode == 'TPAUSE' for row in b.code) for f in functions.values() for b in f.blocks)
     functions = {r: replace(f, blocks=tuple(replace(b, code=replace_first_tpause(b.code)) for b in f.blocks))
                  for r, f in functions.items()}
@@ -402,6 +420,8 @@ def predict_decoded(functions, headers, opcodes, ranks, symbols, tags, profile_e
         decisions['serialized_fences'] = serialized
     if cmpxchg_threshold is not None:
         decisions['cmpxchg_rewrites'] = cmpxchg_rewrites
+    if late_results:
+        decisions['late_vector_checks'] = late_results
     return blocks, forms, ordering.emission.emitted, stages, decisions
 
 
