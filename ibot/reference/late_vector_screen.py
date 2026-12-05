@@ -7,8 +7,8 @@ from .control_flow import Edge, EdgeKind, UNKNOWN_COUNT
 from .decoded_liveness import EFLAGS
 from .decoded_module import DecodedBlock
 from .decoded_region_rewrite import reachable_labels
-from .devectorization import (DEFAULT_BLOCK_THRESHOLD, CleanupFacts, dead_instruction_indices,
-                              deferred_zero_indices, dominator_cold_edge_index, one_sided_branch_index)
+from .devectorization import (DEFAULT_BLOCK_THRESHOLD, CleanupFacts, dead_instruction_indices, deferred_zero_indices,
+                              dominator_cold_edge_index, linear_merge_candidate, one_sided_branch_index)
 from .guarded_block_layout import JCC, JMP, fix_guarded_branches
 from .inline_module import _label_generator
 from .inline_traversal import PUSH_OPCODES
@@ -122,6 +122,30 @@ def _branch_profile(block, flags):
     return conditional, counts
 
 
+def _retire_unreachable(fn, blocks):
+    reachable = reachable_labels(fn, blocks)
+    retired = [label for label in fn.layout if label not in reachable]
+    return replace(fn, blocks=tuple(block for label, block in blocks.items() if label in reachable),
+                   layout=tuple(label for label in fn.layout if label in reachable)), retired
+
+
+def merge_pruned_blocks(fn):
+    """Append one eligible block at a time, retaining the predecessor's edge profile."""
+    states = {b.label: b.exception_state for b in fn.blocks}
+    merges = []
+    while (pair := linear_merge_candidate(fn.control_flow(), states)) is not None:
+        predecessor, target = pair
+        if predecessor == target:
+            raise NotImplementedError('The native merge scan would revisit the same self-edge')
+        blocks = {b.label: b for b in fn.blocks}
+        earlier, later = blocks[predecessor], blocks[target]
+        edge = replace(earlier.successors[0], target=later.successors[0].target)
+        blocks[predecessor] = replace(earlier, code=earlier.code + later.code, successors=(edge,))
+        fn, _ = _retire_unreachable(fn, blocks)
+        merges.append(pair)
+    return fn, merges
+
+
 def _cleanup_pruned(fn, opcodes, descriptors, flags, aliases):
     blocks, removed = [], []
     for block in fn.blocks:
@@ -210,10 +234,7 @@ def _prune(fn, loops, dominators, fragments, flags, aliases, labels):
     # Branch repair sees the pre-retirement layout, including any temporary block.
     fn = fix_guarded_branches(replace(fn, blocks=tuple(blocks.values())), fragments=fragments)
     blocks = {b.label: b for b in fn.blocks}
-    reachable = reachable_labels(fn, blocks)
-    retired = [label for label in fn.layout if label not in reachable]
-    fn = replace(fn, blocks=tuple(b for b in blocks.values() if b.label in reachable),
-                 layout=tuple(label for label in fn.layout if label in reachable))
+    fn, retired = _retire_unreachable(fn, blocks)
     return fn, cuts, retired, moves
 
 
@@ -259,6 +280,9 @@ def apply_late_pass(name, functions, dominator_cache, fragments, opcode_tables, 
             if cuts:
                 dominator_cache.pop(owner, None)
                 decisions.append(dict(owner=owner, cut_edges=cuts, retired_blocks=retired))
+                result[owner], merges = merge_pruned_blocks(result[owner])
+                if merges:
+                    decisions.append(dict(owner=owner, merged_blocks=merges))
                 result[owner], removed = _cleanup_pruned(result[owner], opcodes, descriptors, flags, aliases)
                 if removed:
                     decisions.append(dict(owner=owner, removed_instructions=removed))

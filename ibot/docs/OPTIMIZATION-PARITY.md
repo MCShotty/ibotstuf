@@ -6,7 +6,7 @@ and original fingerprints](../evidence/retained-checkpoints.json) identify
 which claims and inputs came from that work. This restart uses a separate
 series of local reconstruction milestones.
 
-[Latest checkpoint · 786 · Moving zero definitions through a temporary block](#reconstruction-786--moving-zero-definitions-through-a-temporary-block)
+[Latest checkpoint · 787 · Repeated block merging after a cold path is removed](#reconstruction-787--repeated-block-merging-after-a-cold-path-is-removed)
 
 The independent compiler reproduces all 13 default passes and the
 complete linked code on the shipped Mono profile (601 selected functions,
@@ -19,6 +19,7 @@ execution. It also identifies an input on which the original rewrite changes
 the returned value. Checkpoint 785 follows the complementary widening pass through linked
 output and reads back the memory it changed. Checkpoint 786 matches how
 Intel moves zero definitions, repairs jumps, and removes stale flag writes.
+Checkpoint 787 follows successive block merges through to executed code.
 Remaining work includes late spill cleanup on linked programs, a production
 absolute switch-table handoff, and exception delivery on Windows.
 [Mono](../evidence/intel-1.0.10072.1125/package-mono-pe-dispatch.json) · [zlib](../evidence/intel-1.0.10072.1125/zlib-pe-dispatch-image.json) · [Remaining work and evidence](#rebuild-order)
@@ -19260,9 +19261,45 @@ The comparison records the owned blocks, physical order, zeroing
 instructions, edges and both edge profile words before motion, after
 motion, after the cut, and after retirement whenever those stages ran.
 It also checks the reconstructed complete linked image against Intel's
-writer. Linear block merging and spill cleanup remain to be exercised
-through the linked PE pipeline.
+writer. Checkpoint 787 follows the subsequent linear block merges on
+programs with separate loop setup blocks.
 [Loop edits and cleanup](../reference/late_vector_screen.py) · [PE and hardware comparison](../tools/audit_intel_late_zero_motion.py) · [Intermediate layouts, execution order and linked hashes](../evidence/intel-1.0.10072.1125/late-zero-motion.json)
+
+## Reconstruction 787 · Repeated block merging after a cold path is removed
+
+Removing a cold packed loop can leave several small blocks on the
+surviving scalar path. In two Windows PEs, Intel appended each eligible
+setup block to its predecessor, forwarded the predecessor's existing edge
+profile to the new destination, retired unreachable blocks, and restarted
+its scan in owned-block order. The reconstruction matched every final
+linked byte at two load addresses. At each address it also ran eight
+inputs through each of the two source and two translated functions per case.
+
+| Training and layout | Merges | Linked bytes |
+| --- | ---: | ---: |
+| One scalar setup block, 3,000 scalar calls | 1 | 192 |
+| Two setup blocks, 3,000 scalar calls | 2 | 196 |
+| Two setup blocks, inlining disabled | 2 | 120 |
+| Two setup blocks, 2,500 scalar calls | 2 | 196 |
+| Two setup blocks, 2,499 scalar calls | 0 | 232 |
+| Two setup blocks, one packed call among 3,000 | 0 | 212 |
+
+The two-step case started with ten blocks in the inlined caller. Intel
+retired the two cold blocks, then retired one setup block per scan. The
+surviving guard acquired a move followed by an add. Its six-block final
+layout and both execution routes matched. Disabling inlining put both
+merges in the separately emitted callee.
+
+All observed PE blocks had exception state `-2`. Five additional native
+graph controls supplied distinct profile words and explicit exception
+states. Changing the state across an edge prevented that merge. Changing
+only the fragment allowed the merge. An address-taken target retained
+its body after Intel copied it into its predecessor. In a chain with
+unequal profile words, the first predecessor's unknown count and miss
+value of three survived all three merges. The comparison also checks
+branches that still reference a retired block immediately after merging.
+Windows exception dispatch and linked spill cleanup remain open here.
+[Decoded merger](../reference/late_vector_screen.py) · [PE and native graph comparison](../tools/audit_intel_late_block_merging.py) · [Merge order, profiles and linked hashes](../evidence/intel-1.0.10072.1125/late-block-merging.json)
 
 ## Rebuild order
 
@@ -19297,6 +19334,8 @@ through the linked PE pipeline.
    through linked code, instruction widths and the values stored in memory.
    Checkpoint 786 follows zero definitions into the surviving scalar loop
    and through the original branch-repair and flag-cleanup order.
+   Checkpoint 787 verifies repeated block merging and profile forwarding
+   through the linker and execution, including the separately emitted callee.
    Checkpoint 706 reproduces all default block-alignment choices from the
    profile and independently measured instruction sizes. Checkpoint 707
    reconstructs the complete call graph and function order from the

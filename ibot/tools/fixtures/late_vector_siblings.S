@@ -29,7 +29,9 @@ kernel:
     vxorps %ymm0,%ymm0,%ymm0
     movl $4,%r8d
 .Louter:
+#if !SETUP_BLOCKS
     movl $.Linner_count,%edx
+#endif
 #if ZERO_DEFINITIONS
     movl $0,%r10d
 #if ZERO_DEFINITIONS == 2
@@ -40,12 +42,31 @@ kernel:
 #endif
 #endif
     testl $1,%ecx
+#if SETUP_BLOCKS
+    jnz .Lvector_setup
+#if SETUP_BLOCKS == 2
+    movl $(.Linner_count-1),%edx
+.Lscalar_mid:
+    addl $1,%edx
+#else
+    movl $.Linner_count,%edx
+#endif
+#else
     jnz .Lvector
+#endif
 .Lscalar:
     vaddss %xmm1,%xmm0,%xmm0
     subl $1,%edx
     jnz .Lscalar
     jmp .Lnext
+#if SETUP_BLOCKS
+.Lvector_setup:
+    movl $.Linner_count,%edx
+#if SETUP_BLOCKS == 2
+    testl %edx,%edx
+    jz .Lscalar_mid
+#endif
+#endif
 .Lvector:
 #if UNEQUAL_ADDENDS
     vaddps %ymm2,%ymm0,%ymm0

@@ -1,0 +1,1978 @@
+{
+  "decoded_controls": {
+    "anchored_target": {
+      "anchored": 2,
+      "fragment_boundary": 0,
+      "initially_distinct_edges": [
+        [
+          [
+            2,
+            18446744073709551615,
+            3
+          ]
+        ],
+        [
+          [
+            3,
+            601,
+            5
+          ]
+        ],
+        [
+          [
+            1,
+            702,
+            7
+          ]
+        ],
+        [
+          [
+            4,
+            803,
+            9
+          ]
+        ],
+        []
+      ],
+      "layout": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "merges": [
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "owned_order": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "remaining_edges": {
+        "0": [
+          [
+            3,
+            18446744073709551615,
+            3
+          ]
+        ],
+        "2": [
+          [
+            3,
+            702,
+            7
+          ]
+        ],
+        "3": [
+          [
+            4,
+            803,
+            9
+          ]
+        ],
+        "4": []
+      },
+      "retained_branch_references": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "retired": [
+        1
+      ],
+      "states": [
+        7,
+        7,
+        7,
+        7,
+        7
+      ]
+    },
+    "every_state_differs_from_predecessor": {
+      "anchored": null,
+      "fragment_boundary": 0,
+      "initially_distinct_edges": [
+        [
+          [
+            2,
+            18446744073709551615,
+            3
+          ]
+        ],
+        [
+          [
+            3,
+            601,
+            5
+          ]
+        ],
+        [
+          [
+            1,
+            702,
+            7
+          ]
+        ],
+        [
+          [
+            4,
+            803,
+            9
+          ]
+        ],
+        []
+      ],
+      "layout": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "merges": [],
+      "owned_order": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "remaining_edges": {
+        "0": [
+          [
+            2,
+            18446744073709551615,
+            3
+          ]
+        ],
+        "1": [
+          [
+            3,
+            601,
+            5
+          ]
+        ],
+        "2": [
+          [
+            1,
+            702,
+            7
+          ]
+        ],
+        "3": [
+          [
+            4,
+            803,
+            9
+          ]
+        ],
+        "4": []
+      },
+      "retained_branch_references": [],
+      "retired": [],
+      "states": [
+        7,
+        7,
+        8,
+        8,
+        7
+      ]
+    },
+    "reversed_owned_order_across_fragments": {
+      "anchored": null,
+      "fragment_boundary": 2,
+      "initially_distinct_edges": [
+        [
+          [
+            2,
+            18446744073709551615,
+            3
+          ]
+        ],
+        [
+          [
+            3,
+            601,
+            5
+          ]
+        ],
+        [
+          [
+            1,
+            702,
+            7
+          ]
+        ],
+        [
+          [
+            4,
+            803,
+            9
+          ]
+        ],
+        []
+      ],
+      "layout": [
+        0,
+        4
+      ],
+      "merges": [
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "owned_order": [
+        0,
+        3,
+        2,
+        1,
+        4
+      ],
+      "remaining_edges": {
+        "0": [
+          [
+            4,
+            18446744073709551615,
+            3
+          ]
+        ],
+        "4": []
+      },
+      "retained_branch_references": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "retired": [
+        3,
+        2,
+        1
+      ],
+      "states": [
+        7,
+        7,
+        7,
+        7,
+        7
+      ]
+    },
+    "state_boundary": {
+      "anchored": null,
+      "fragment_boundary": 0,
+      "initially_distinct_edges": [
+        [
+          [
+            2,
+            18446744073709551615,
+            3
+          ]
+        ],
+        [
+          [
+            3,
+            601,
+            5
+          ]
+        ],
+        [
+          [
+            1,
+            702,
+            7
+          ]
+        ],
+        [
+          [
+            4,
+            803,
+            9
+          ]
+        ],
+        []
+      ],
+      "layout": [
+        0,
+        1,
+        4
+      ],
+      "merges": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "owned_order": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "remaining_edges": {
+        "0": [
+          [
+            1,
+            18446744073709551615,
+            3
+          ]
+        ],
+        "1": [
+          [
+            4,
+            601,
+            5
+          ]
+        ],
+        "4": []
+      },
+      "retained_branch_references": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "retired": [
+        2,
+        3
+      ],
+      "states": [
+        7,
+        8,
+        7,
+        8,
+        8
+      ]
+    },
+    "uniform": {
+      "anchored": null,
+      "fragment_boundary": 0,
+      "initially_distinct_edges": [
+        [
+          [
+            2,
+            18446744073709551615,
+            3
+          ]
+        ],
+        [
+          [
+            3,
+            601,
+            5
+          ]
+        ],
+        [
+          [
+            1,
+            702,
+            7
+          ]
+        ],
+        [
+          [
+            4,
+            803,
+            9
+          ]
+        ],
+        []
+      ],
+      "layout": [
+        0,
+        4
+      ],
+      "merges": [
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "owned_order": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "remaining_edges": {
+        "0": [
+          [
+            4,
+            18446744073709551615,
+            3
+          ]
+        ],
+        "4": []
+      },
+      "retained_branch_references": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "retired": [
+        1,
+        2,
+        3
+      ],
+      "states": [
+        -2,
+        -2,
+        -2,
+        -2,
+        -2
+      ]
+    }
+  },
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "load_addresses": [
+    25165824,
+    41943040
+  ],
+  "scenarios": {
+    "at_threshold": {
+      "changed_functions": {
+        "AngelFireDeVector": [
+          4096
+        ]
+      },
+      "changed_returns": [],
+      "initial_loop_checks": {
+        "AngelFireDeVector": [
+          [
+            4096,
+            1,
+            7,
+            2,
+            30000,
+            "inspect_children",
+            1
+          ],
+          [
+            4096,
+            4,
+            1,
+            0,
+            30000,
+            "child_count",
+            1
+          ],
+          [
+            4096,
+            9,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ],
+          [
+            4128,
+            1,
+            7,
+            2,
+            0,
+            "sample_threshold",
+            5
+          ],
+          [
+            4128,
+            4,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ],
+          [
+            4128,
+            6,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ]
+        ]
+      },
+      "inline": true,
+      "linked_bytes": 196,
+      "linked_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "350193e9ff3cf8b4abd4cb911d281528ee2f3760a40d31fd7f566125e218b8d3",
+        "routes": {
+          "driver_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 66
+          },
+          "driver_odd": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 66
+          },
+          "kernel_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 71
+          },
+          "kernel_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713344,
+            "scalar_adds": 0,
+            "steps": 71
+          }
+        }
+      },
+      "linked_sha256": "9e550b47dedf475f0b28339a616d278287bb7354b4cfc036a7a639f7be4f6feb",
+      "measured": {
+        "observed_instructions": 190000,
+        "profile_sha256": "b28839e2efe7b0f960b3699e64346efe2bf7ae4c0f4a95a27847adb47c82793a",
+        "scalar_calls": 2500,
+        "training_calls": 2500,
+        "vector_calls": 0
+      },
+      "merging": {
+        "entry_layout": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          8,
+          9,
+          1,
+          6,
+          7
+        ],
+        "final_layout": [
+          0,
+          2,
+          5,
+          8,
+          9,
+          1
+        ],
+        "layout_after_cold_retirement": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          8,
+          9,
+          1
+        ],
+        "native_merges": [
+          {
+            "consumed": 3,
+            "consumed_edge_words": [
+              10000,
+              18446744073709551615
+            ],
+            "copied_opcodes": [
+              "MOV32ri"
+            ],
+            "destination": 4,
+            "exception_state": -2,
+            "kept_block_samples": 10000,
+            "kept_edge_words": [
+              10000,
+              18446744073709551615
+            ],
+            "layout_after": [
+              0,
+              2,
+              4,
+              5,
+              8,
+              9,
+              1
+            ],
+            "predecessor": 2,
+            "predecessor_opcodes_after": [
+              "TEST32ri",
+              "MOV32ri"
+            ]
+          },
+          {
+            "consumed": 4,
+            "consumed_edge_words": [
+              10000,
+              18446744073709551615
+            ],
+            "copied_opcodes": [
+              "ADD32ri8"
+            ],
+            "destination": 5,
+            "exception_state": -2,
+            "kept_block_samples": 10000,
+            "kept_edge_words": [
+              10000,
+              18446744073709551615
+            ],
+            "layout_after": [
+              0,
+              2,
+              5,
+              8,
+              9,
+              1
+            ],
+            "predecessor": 2,
+            "predecessor_opcodes_after": [
+              "TEST32ri",
+              "MOV32ri",
+              "ADD32ri8"
+            ]
+          }
+        ]
+      },
+      "module_sha256": "a3eb8d46f10e0803e7e0ba083903d435b63ab13041467b3544239450f657b5f4",
+      "native_events": {
+        "cut": 1,
+        "de_pair": 1
+      },
+      "pairs": {
+        "AngelFireDeVector": [
+          {
+            "common_dominator": 4202,
+            "header": 4202,
+            "owner": 4096,
+            "sibling": 4205,
+            "sibling_samples": 30000,
+            "vector": 4207,
+            "vector_samples": 0
+          },
+          {
+            "cut_edges": [
+              [
+                4202,
+                4206,
+                4203
+              ]
+            ],
+            "owner": 4096,
+            "retired_blocks": [
+              4206,
+              4207
+            ]
+          },
+          {
+            "merged_blocks": [
+              [
+                4202,
+                4203
+              ],
+              [
+                4202,
+                4204
+              ]
+            ],
+            "owner": 4096
+          }
+        ]
+      },
+      "passes": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireDeVector",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "settings": {
+        "DoDeVector": 1
+      },
+      "source_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "4d0419d5fe8ffd97a62ee3115634cff663984230574276d8b965e88453585388",
+        "routes": {
+          "driver_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 76
+          },
+          "driver_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713397,
+            "scalar_adds": 0,
+            "steps": 76
+          },
+          "kernel_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 71
+          },
+          "kernel_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713344,
+            "scalar_adds": 0,
+            "steps": 71
+          }
+        }
+      },
+      "symbolic_inputs_sha256": "8510654b8e0f0a07768e18a08657d5b12735df133d60eb376eaf4cb138a3e01a"
+    },
+    "below_threshold": {
+      "changed_functions": {
+        "AngelFireDeVector": []
+      },
+      "changed_returns": [],
+      "initial_loop_checks": {
+        "AngelFireDeVector": [
+          [
+            4096,
+            1,
+            7,
+            2,
+            29988,
+            "sample_threshold",
+            5
+          ],
+          [
+            4096,
+            4,
+            1,
+            0,
+            29988,
+            "sample_threshold",
+            1
+          ],
+          [
+            4096,
+            9,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ],
+          [
+            4128,
+            1,
+            7,
+            2,
+            0,
+            "sample_threshold",
+            5
+          ],
+          [
+            4128,
+            4,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ],
+          [
+            4128,
+            6,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ]
+        ]
+      },
+      "inline": true,
+      "linked_bytes": 232,
+      "linked_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "96bb3d43eca0aeb8882c6c31cbfc062d11d8988d2ae19a2224b7a8736994d7da",
+        "routes": {
+          "driver_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 70
+          },
+          "driver_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713397,
+            "scalar_adds": 0,
+            "steps": 78
+          },
+          "kernel_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 71
+          },
+          "kernel_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713344,
+            "scalar_adds": 0,
+            "steps": 71
+          }
+        }
+      },
+      "linked_sha256": "1a0ed2d78f466def5d5473c1c99d0e4171a68e99dd7339cf3e48be7385f65403",
+      "measured": {
+        "observed_instructions": 189924,
+        "profile_sha256": "3b4fa603b4d4840f4fe03344c32f58dac68984854a65fe5a98d47772e033d067",
+        "scalar_calls": 2499,
+        "training_calls": 2499,
+        "vector_calls": 0
+      },
+      "merging": {
+        "entry_layout": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          8,
+          9,
+          1,
+          6,
+          7
+        ],
+        "final_layout": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          8,
+          9,
+          1,
+          6,
+          7
+        ],
+        "layout_after_cold_retirement": null,
+        "native_merges": []
+      },
+      "module_sha256": "a3eb8d46f10e0803e7e0ba083903d435b63ab13041467b3544239450f657b5f4",
+      "native_events": {},
+      "pairs": {},
+      "passes": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireDeVector",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "settings": {
+        "DoDeVector": 1
+      },
+      "source_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "4d0419d5fe8ffd97a62ee3115634cff663984230574276d8b965e88453585388",
+        "routes": {
+          "driver_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 76
+          },
+          "driver_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713397,
+            "scalar_adds": 0,
+            "steps": 76
+          },
+          "kernel_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 71
+          },
+          "kernel_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713344,
+            "scalar_adds": 0,
+            "steps": 71
+          }
+        }
+      },
+      "symbolic_inputs_sha256": "c117907426e9b1445ba336c14def17c6244bb0afa9dc0df1fe74a5db121ba955"
+    },
+    "cascade": {
+      "changed_functions": {
+        "AngelFireDeVector": [
+          4096
+        ]
+      },
+      "changed_returns": [],
+      "initial_loop_checks": {
+        "AngelFireDeVector": [
+          [
+            4096,
+            1,
+            7,
+            2,
+            36000,
+            "inspect_children",
+            1
+          ],
+          [
+            4096,
+            4,
+            1,
+            0,
+            36000,
+            "child_count",
+            1
+          ],
+          [
+            4096,
+            9,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ],
+          [
+            4128,
+            1,
+            7,
+            2,
+            0,
+            "sample_threshold",
+            5
+          ],
+          [
+            4128,
+            4,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ],
+          [
+            4128,
+            6,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ]
+        ]
+      },
+      "inline": true,
+      "linked_bytes": 196,
+      "linked_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "350193e9ff3cf8b4abd4cb911d281528ee2f3760a40d31fd7f566125e218b8d3",
+        "routes": {
+          "driver_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 66
+          },
+          "driver_odd": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 66
+          },
+          "kernel_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 71
+          },
+          "kernel_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713344,
+            "scalar_adds": 0,
+            "steps": 71
+          }
+        }
+      },
+      "linked_sha256": "9e550b47dedf475f0b28339a616d278287bb7354b4cfc036a7a639f7be4f6feb",
+      "measured": {
+        "observed_instructions": 228000,
+        "profile_sha256": "2d77d5bbd4b5d2a717ccb02fc24715d2f2fa4ceaeebf4fecdb8a5ee4cbabad1b",
+        "scalar_calls": 3000,
+        "training_calls": 3000,
+        "vector_calls": 0
+      },
+      "merging": {
+        "entry_layout": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          8,
+          9,
+          1,
+          6,
+          7
+        ],
+        "final_layout": [
+          0,
+          2,
+          5,
+          8,
+          9,
+          1
+        ],
+        "layout_after_cold_retirement": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          8,
+          9,
+          1
+        ],
+        "native_merges": [
+          {
+            "consumed": 3,
+            "consumed_edge_words": [
+              12000,
+              18446744073709551615
+            ],
+            "copied_opcodes": [
+              "MOV32ri"
+            ],
+            "destination": 4,
+            "exception_state": -2,
+            "kept_block_samples": 12000,
+            "kept_edge_words": [
+              12000,
+              18446744073709551615
+            ],
+            "layout_after": [
+              0,
+              2,
+              4,
+              5,
+              8,
+              9,
+              1
+            ],
+            "predecessor": 2,
+            "predecessor_opcodes_after": [
+              "TEST32ri",
+              "MOV32ri"
+            ]
+          },
+          {
+            "consumed": 4,
+            "consumed_edge_words": [
+              12000,
+              18446744073709551615
+            ],
+            "copied_opcodes": [
+              "ADD32ri8"
+            ],
+            "destination": 5,
+            "exception_state": -2,
+            "kept_block_samples": 12000,
+            "kept_edge_words": [
+              12000,
+              18446744073709551615
+            ],
+            "layout_after": [
+              0,
+              2,
+              5,
+              8,
+              9,
+              1
+            ],
+            "predecessor": 2,
+            "predecessor_opcodes_after": [
+              "TEST32ri",
+              "MOV32ri",
+              "ADD32ri8"
+            ]
+          }
+        ]
+      },
+      "module_sha256": "a3eb8d46f10e0803e7e0ba083903d435b63ab13041467b3544239450f657b5f4",
+      "native_events": {
+        "cut": 1,
+        "de_pair": 1
+      },
+      "pairs": {
+        "AngelFireDeVector": [
+          {
+            "common_dominator": 4202,
+            "header": 4202,
+            "owner": 4096,
+            "sibling": 4205,
+            "sibling_samples": 36000,
+            "vector": 4207,
+            "vector_samples": 0
+          },
+          {
+            "cut_edges": [
+              [
+                4202,
+                4206,
+                4203
+              ]
+            ],
+            "owner": 4096,
+            "retired_blocks": [
+              4206,
+              4207
+            ]
+          },
+          {
+            "merged_blocks": [
+              [
+                4202,
+                4203
+              ],
+              [
+                4202,
+                4204
+              ]
+            ],
+            "owner": 4096
+          }
+        ]
+      },
+      "passes": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireDeVector",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "settings": {
+        "DoDeVector": 1
+      },
+      "source_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "4d0419d5fe8ffd97a62ee3115634cff663984230574276d8b965e88453585388",
+        "routes": {
+          "driver_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 76
+          },
+          "driver_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713397,
+            "scalar_adds": 0,
+            "steps": 76
+          },
+          "kernel_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 71
+          },
+          "kernel_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713344,
+            "scalar_adds": 0,
+            "steps": 71
+          }
+        }
+      },
+      "symbolic_inputs_sha256": "8510654b8e0f0a07768e18a08657d5b12735df133d60eb376eaf4cb138a3e01a"
+    },
+    "one_packed_call": {
+      "changed_functions": {
+        "AngelFireDeVector": []
+      },
+      "changed_returns": [],
+      "initial_loop_checks": {
+        "AngelFireDeVector": [
+          [
+            4096,
+            1,
+            7,
+            2,
+            35988,
+            "inspect_children",
+            5
+          ],
+          [
+            4096,
+            4,
+            1,
+            0,
+            35988,
+            "child_count",
+            1
+          ],
+          [
+            4096,
+            9,
+            1,
+            0,
+            12,
+            "sample_threshold",
+            1
+          ],
+          [
+            4128,
+            1,
+            7,
+            2,
+            0,
+            "sample_threshold",
+            5
+          ],
+          [
+            4128,
+            4,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ],
+          [
+            4128,
+            6,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ]
+        ]
+      },
+      "inline": true,
+      "linked_bytes": 212,
+      "linked_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "347d057b15fee6c23edb5fda9ba7752d86a5002f54df5459b9711ee6619c3c8e",
+        "routes": {
+          "driver_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 70
+          },
+          "driver_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713397,
+            "scalar_adds": 0,
+            "steps": 78
+          },
+          "kernel_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 71
+          },
+          "kernel_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713344,
+            "scalar_adds": 0,
+            "steps": 71
+          }
+        }
+      },
+      "linked_sha256": "c1404b1b34913e6261e8b176a5b3669e666823afdea80057e2fa9fcb34ef29a4",
+      "measured": {
+        "observed_instructions": 228000,
+        "profile_sha256": "464ad0f87a658da3f011f63db66dfeabf44d807babca0652bfb28e75cbf1e5c9",
+        "scalar_calls": 2999,
+        "training_calls": 3000,
+        "vector_calls": 1
+      },
+      "merging": {
+        "entry_layout": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          8,
+          9,
+          1,
+          6,
+          7
+        ],
+        "final_layout": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          8,
+          9,
+          1,
+          6,
+          7
+        ],
+        "layout_after_cold_retirement": null,
+        "native_merges": []
+      },
+      "module_sha256": "a3eb8d46f10e0803e7e0ba083903d435b63ab13041467b3544239450f657b5f4",
+      "native_events": {},
+      "pairs": {},
+      "passes": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireDeVector",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "settings": {
+        "DoDeVector": 1
+      },
+      "source_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "4d0419d5fe8ffd97a62ee3115634cff663984230574276d8b965e88453585388",
+        "routes": {
+          "driver_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 76
+          },
+          "driver_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713397,
+            "scalar_adds": 0,
+            "steps": 76
+          },
+          "kernel_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 71
+          },
+          "kernel_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713344,
+            "scalar_adds": 0,
+            "steps": 71
+          }
+        }
+      },
+      "symbolic_inputs_sha256": "01e6e0d62bc46830e4faa16ae7590c49b45bea59d134144767b33dce696ec78d"
+    },
+    "separate_callee": {
+      "changed_functions": {
+        "AngelFireDeVector": [
+          4128
+        ]
+      },
+      "changed_returns": [],
+      "initial_loop_checks": {
+        "AngelFireDeVector": [
+          [
+            4128,
+            1,
+            7,
+            2,
+            36000,
+            "inspect_children",
+            1
+          ],
+          [
+            4128,
+            4,
+            1,
+            0,
+            36000,
+            "child_count",
+            1
+          ],
+          [
+            4128,
+            8,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ]
+        ]
+      },
+      "inline": false,
+      "linked_bytes": 120,
+      "linked_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "e0c21c110b3f7933b5cf927a8fb3cf70bd5e557ec30824995e8639b33f9ccba3",
+        "routes": {
+          "driver_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 68
+          },
+          "driver_odd": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 68
+          },
+          "kernel_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 63
+          },
+          "kernel_odd": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 63
+          }
+        }
+      },
+      "linked_sha256": "e17e77e586f9219e3258169ca44c854e06b8fc0e5c032f1f13bf253bbf3a0cc1",
+      "measured": {
+        "observed_instructions": 228000,
+        "profile_sha256": "2d77d5bbd4b5d2a717ccb02fc24715d2f2fa4ceaeebf4fecdb8a5ee4cbabad1b",
+        "scalar_calls": 3000,
+        "training_calls": 3000,
+        "vector_calls": 0
+      },
+      "merging": {
+        "entry_layout": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          7,
+          8,
+          5,
+          6
+        ],
+        "final_layout": [
+          0,
+          1,
+          4,
+          7,
+          8
+        ],
+        "layout_after_cold_retirement": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          7,
+          8
+        ],
+        "native_merges": [
+          {
+            "consumed": 2,
+            "consumed_edge_words": [
+              12000,
+              18446744073709551615
+            ],
+            "copied_opcodes": [
+              "MOV32ri"
+            ],
+            "destination": 3,
+            "exception_state": -2,
+            "kept_block_samples": 12000,
+            "kept_edge_words": [
+              12000,
+              18446744073709551615
+            ],
+            "layout_after": [
+              0,
+              1,
+              3,
+              4,
+              7,
+              8
+            ],
+            "predecessor": 1,
+            "predecessor_opcodes_after": [
+              "TEST32ri",
+              "MOV32ri"
+            ]
+          },
+          {
+            "consumed": 3,
+            "consumed_edge_words": [
+              12000,
+              18446744073709551615
+            ],
+            "copied_opcodes": [
+              "ADD32ri8"
+            ],
+            "destination": 4,
+            "exception_state": -2,
+            "kept_block_samples": 12000,
+            "kept_edge_words": [
+              12000,
+              18446744073709551615
+            ],
+            "layout_after": [
+              0,
+              1,
+              4,
+              7,
+              8
+            ],
+            "predecessor": 1,
+            "predecessor_opcodes_after": [
+              "TEST32ri",
+              "MOV32ri",
+              "ADD32ri8"
+            ]
+          }
+        ]
+      },
+      "module_sha256": "a3eb8d46f10e0803e7e0ba083903d435b63ab13041467b3544239450f657b5f4",
+      "native_events": {
+        "cut": 1,
+        "de_pair": 1
+      },
+      "pairs": {
+        "AngelFireDeVector": [
+          {
+            "common_dominator": 4149,
+            "header": 4149,
+            "owner": 4128,
+            "sibling": 4165,
+            "sibling_samples": 36000,
+            "vector": 4185,
+            "vector_samples": 0
+          },
+          {
+            "cut_edges": [
+              [
+                4149,
+                4176,
+                4157
+              ]
+            ],
+            "owner": 4128,
+            "retired_blocks": [
+              4176,
+              4185
+            ]
+          },
+          {
+            "merged_blocks": [
+              [
+                4149,
+                4157
+              ],
+              [
+                4149,
+                4162
+              ]
+            ],
+            "owner": 4128
+          }
+        ]
+      },
+      "passes": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireDeVector",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "settings": {
+        "DoDeVector": 1,
+        "DoInline": 0
+      },
+      "source_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "4d0419d5fe8ffd97a62ee3115634cff663984230574276d8b965e88453585388",
+        "routes": {
+          "driver_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 76
+          },
+          "driver_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713397,
+            "scalar_adds": 0,
+            "steps": 76
+          },
+          "kernel_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 71
+          },
+          "kernel_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713344,
+            "scalar_adds": 0,
+            "steps": 71
+          }
+        }
+      },
+      "symbolic_inputs_sha256": "f172d581f9274e60287206e63e1766ad98976251d4567479603a80992e5603b9"
+    },
+    "single": {
+      "changed_functions": {
+        "AngelFireDeVector": [
+          4096
+        ]
+      },
+      "changed_returns": [],
+      "initial_loop_checks": {
+        "AngelFireDeVector": [
+          [
+            4096,
+            1,
+            6,
+            2,
+            36000,
+            "inspect_children",
+            1
+          ],
+          [
+            4096,
+            3,
+            1,
+            0,
+            36000,
+            "child_count",
+            1
+          ],
+          [
+            4096,
+            8,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ],
+          [
+            4128,
+            1,
+            6,
+            2,
+            0,
+            "sample_threshold",
+            4
+          ],
+          [
+            4128,
+            3,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ],
+          [
+            4128,
+            5,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ]
+        ]
+      },
+      "inline": true,
+      "linked_bytes": 192,
+      "linked_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "994cf16b692682a2d13d27826f4d8cd83e031ffc1f3e26d393483447f02f433f",
+        "routes": {
+          "driver_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 62
+          },
+          "driver_odd": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 62
+          },
+          "kernel_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 67
+          },
+          "kernel_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713344,
+            "scalar_adds": 0,
+            "steps": 63
+          }
+        }
+      },
+      "linked_sha256": "e48783e999d79c1cfaba4e40102c5f6803a4816a650349daa6c2db65865365c2",
+      "measured": {
+        "observed_instructions": 216000,
+        "profile_sha256": "2ff9ae0296b4e1ca4ea00fbf1221c20d31f6e878260bff7b34281fbd0ab6416b",
+        "scalar_calls": 3000,
+        "training_calls": 3000,
+        "vector_calls": 0
+      },
+      "merging": {
+        "entry_layout": [
+          0,
+          2,
+          3,
+          4,
+          7,
+          8,
+          1,
+          5,
+          6
+        ],
+        "final_layout": [
+          0,
+          2,
+          4,
+          7,
+          8,
+          1
+        ],
+        "layout_after_cold_retirement": [
+          0,
+          2,
+          3,
+          4,
+          7,
+          8,
+          1
+        ],
+        "native_merges": [
+          {
+            "consumed": 3,
+            "consumed_edge_words": [
+              12000,
+              18446744073709551615
+            ],
+            "copied_opcodes": [
+              "MOV32ri"
+            ],
+            "destination": 4,
+            "exception_state": -2,
+            "kept_block_samples": 12000,
+            "kept_edge_words": [
+              12000,
+              18446744073709551615
+            ],
+            "layout_after": [
+              0,
+              2,
+              4,
+              7,
+              8,
+              1
+            ],
+            "predecessor": 2,
+            "predecessor_opcodes_after": [
+              "TEST32ri",
+              "MOV32ri"
+            ]
+          }
+        ]
+      },
+      "module_sha256": "8df88b47a71e5a231e221c34130f366f515ce5dba7b1e6b0c94ae8df0070102d",
+      "native_events": {
+        "cut": 1,
+        "de_pair": 1
+      },
+      "pairs": {
+        "AngelFireDeVector": [
+          {
+            "common_dominator": 4195,
+            "header": 4195,
+            "owner": 4096,
+            "sibling": 4197,
+            "sibling_samples": 36000,
+            "vector": 4199,
+            "vector_samples": 0
+          },
+          {
+            "cut_edges": [
+              [
+                4195,
+                4198,
+                4196
+              ]
+            ],
+            "owner": 4096,
+            "retired_blocks": [
+              4198,
+              4199
+            ]
+          },
+          {
+            "merged_blocks": [
+              [
+                4195,
+                4196
+              ]
+            ],
+            "owner": 4096
+          }
+        ]
+      },
+      "passes": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireDeVector",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "settings": {
+        "DoDeVector": 1
+      },
+      "source_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "9f1ac56129e5d4a22662e7e81343ea0476644a3f3f64ff0fe450872d3c1ed0eb",
+        "routes": {
+          "driver_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 72
+          },
+          "driver_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713397,
+            "scalar_adds": 0,
+            "steps": 68
+          },
+          "kernel_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 67
+          },
+          "kernel_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713344,
+            "scalar_adds": 0,
+            "steps": 63
+          }
+        }
+      },
+      "symbolic_inputs_sha256": "93dc237347683e8a96875d45a5831c64beb0ee7c8f8229ca80c27245b4497ec2"
+    }
+  }
+}

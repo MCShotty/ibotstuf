@@ -18,6 +18,7 @@ class DecodedBlock:
     count: int
     successors: tuple[Edge, ...] = ()
     dynamic_branch: bool = False
+    exception_state: int = -2  # Intel's initial signed block state at +0xb4.
 
 
 @dataclass(frozen=True, slots=True)
