@@ -43,12 +43,15 @@ def append_plain_unwind(code: bytes, extents: Mapping[int, tuple[int, int]],
 
 
 def append_fragment_unwind(code: bytes, extents: Mapping[int, tuple[tuple[int, int], tuple[int, int] | None]],
-                           headers: Mapping[int, bytes], gs_handler_words: Mapping[int, int]) -> PlainUnwindImage:
+                           headers: Mapping[int, bytes], gs_handler_words: Mapping[int, int], *,
+                           enabled: bool = True) -> PlainUnwindImage:
     """Append Intel's plain and GS-only records, including cold ranges chained to the hot entry.
 
     Bounds and reference positions use section offsets. A resolved GS handler word can wrap
     modulo 2**32 when its symbol precedes the translated section.
     """
+    if not enabled:
+        return PlainUnwindImage(bytes(code), (), ((0, 0, 0, 0),) * len(extents))
     payload = bytearray(code)
     payload.extend(bytes(-len(code) % 4))
     words, ranges = [], []

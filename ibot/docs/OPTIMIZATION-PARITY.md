@@ -6,7 +6,7 @@ and original fingerprints](../evidence/retained-checkpoints.json) identify
 which claims and inputs came from that work. This restart uses a separate
 series of local reconstruction milestones.
 
-[Latest checkpoint · 794 · Indexed stores and the last value of a loop](#reconstruction-794--indexed-stores-and-the-last-value-of-a-loop)
+[Latest checkpoint · 795 · Which code runs when the learned workload changes](#reconstruction-795--which-code-runs-when-the-learned-workload-changes)
 
 The independent compiler reproduces all 13 default passes and the
 complete linked code on the shipped Mono profile (601 selected functions,
@@ -34,6 +34,9 @@ third codebase, upstream xxHash. It follows changes in function selection,
 inlining and block order through to the hashes returned on hardware.
 Checkpoint 794 follows indexed stores through the forward vectorizer's x86
 builder and checks the linked result when the last register value stays live.
+Checkpoint 795 distinguishes source calls, translated calls and inlining
+after a change of workload. It also corrects the writer's trailing padding
+when exception output is disabled.
 Remaining work includes the final linked behavior of admitted indexed stores,
 a production absolute switch-table handoff, and exception delivery on Windows.
 [Mono](../evidence/intel-1.0.10072.1125/package-mono-pe-dispatch.json) · [zlib](../evidence/intel-1.0.10072.1125/zlib-pe-dispatch-image.json) · [Remaining work and evidence](#rebuild-order)
@@ -19587,6 +19590,49 @@ source and translated comparisons, including adjacent input and output
 buffers. Intel's compiler ran with modeled Windows services.
 [Compiler comparison](../tools/audit_intel_indexed_store_recipes.py) · [Windows loop source](../tools/fixtures/vectorizer_read_pe.S) · [Builder inputs, linked images and hardware counts](../evidence/intel-1.0.10072.1125/indexed-store-recipes.json)
 
+## Reconstruction 795 · Which code runs when the learned workload changes
+
+On upstream xxHash, Intel's function-discovery cache fixed which functions
+entered the compiler. The current profile decided which of those functions
+to inline. A routine missing from the saved selection continued to execute
+in the source DLL even when every call in the new workload used it.
+When the cache held both routines and the new workload used just one,
+Intel inlined the currently used routine. The other remained callable at
+its separately translated entry.
+
+| Cache learned from | Current profile | Where XXH32 ran | Where XXH64 ran | Linked bytes |
+| --- | --- | --- | --- | ---: |
+| Both routines, short inputs | Both routines, short inputs | Inlined | Inlined | 2,199 |
+| Both routines, short inputs | XXH32 only | Inlined | Translated entry | 1,508 |
+| Both routines, short inputs | XXH64 only | Translated entry | Inlined | 1,820 |
+| XXH32 only | XXH64 only | Translated entry | Source DLL | 463 |
+| XXH64 only | XXH32 only | Source DLL | Translated entry | 783 |
+
+The table shows five of the nine cache and profile combinations. The
+original reader loaded each cache at the opposite PE address from the
+one used to create it. Instruction traces distinguished all three routes
+at each of 19 input lengths. A same-profile cache hit reproduced the
+fresh linked image byte for byte with the same exception-output setting.
+
+Changing exception output during a fresh compile preserved the saved
+discovery bytes and every byte of executable code in all three profiles.
+For the short profile, code ended at byte offset 2,199. With exception
+output enabled, Intel added one alignment byte and 92 bytes of unwind
+records. With it disabled, Intel returned exactly 2,199 bytes. The
+reconstruction had added a zero byte before looking for any records.
+It now tests the setting before applying that alignment, as the original
+writer does. The discovery payload occupied 296 bytes for both routines
+and 264 bytes for either one alone.
+
+The comparison covered 12 fresh compilations and 18 cache hits at two
+load addresses. All 13 default optimization passes, the relocations and
+the linked bytes matched for each compilation. Across all 30 images,
+the CPU returned 737,280 words matching the independent xxHash library.
+Another 1,710 calls recorded instruction paths. Fresh compilations used
+both exception-output settings. Cache-hit compilations used exception
+output off. Intel's compiler ran with modeled Windows services.
+[Writer alignment](../reference/windows_unwind.py) · [Cache and execution comparison](../tools/audit_intel_xxhash_cache.py) · [Selections, linked bytes, unwind ranges and hardware routes](../evidence/intel-1.0.10072.1125/xxhash-cache.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -19598,6 +19644,8 @@ buffers. Intel's compiler ran with modeled Windows services.
    comparison from the original PE and profile to the linked image on zlib and Mono.
    Checkpoint 776 also verifies zlib with full and decompression-only profiles
    used in both orders against the original compiler's saved discovery caches.
+   Checkpoint 795 follows all nine xxHash cache and workload combinations
+   through to the source, separately translated or inlined code on hardware.
    Checkpoint 777 integrates the optional static fence pass through inlining,
    final layout, static exception-word relocation and hardware execution.
    Checkpoint 778 follows the optional direct compare-exchange retry rewrite

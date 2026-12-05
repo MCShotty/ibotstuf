@@ -147,7 +147,7 @@ def reconstruct(module, functions, order, encoded, discovery, *, block_starts=No
     spans = {key: (start, end) for (key, start), end in zip(fragments.items(), ends, strict=True)}
     bounds = {rva: (spans[rva, 0], spans.get((rva, 1))) for rva in order}
     words = {rva: stubs[h] for rva, h in source_handlers.items()}
-    final = append_fragment_unwind(prefix, bounds, headers, words)
+    final = append_fragment_unwind(prefix, bounds, headers, words, enabled=exception_handling)
     hot_bytes = sum(end - start for (start, end), cold in bounds.values())
     slots = sum(len(t.target_offsets) for t in tables)
     metadata = final.metadata_ranges

@@ -31,6 +31,17 @@ class PrologueOffsets(unittest.TestCase):
 
 
 class FragmentRecords(unittest.TestCase):
+    def test_disabling_exception_output_skips_its_alignment_padding(self):
+        for size in (4, 5, 6, 7):
+            code = b'\x90' * size
+            layout = {1: ((0, size), None)}
+            with self.subTest(size=size):
+                skipped = append_fragment_unwind(code, layout, {1: bytes.fromhex('01000000')}, {}, enabled=False)
+                self.assertEqual(skipped.payload, code)
+                self.assertEqual(skipped.word_offsets, ())
+                self.assertEqual(skipped.metadata_ranges, ((0, 0, 0, 0),))
+                self.assertEqual(append_fragment_unwind(code, layout, {}, {}).payload, code + bytes(-size % 4))
+
     def test_version_two_epilogue_slots_are_copied_into_the_hot_record(self):
         record = bytes.fromhex("020103000216000601700000")
         result = append_fragment_unwind(bytes(32), {1: ((0, 16), (16, 32))}, {1: record}, {})

@@ -125,9 +125,10 @@ def finish(p, vendor, module, raw, exports, folder, inputs, expected, *, warm, a
     return details, linked
 
 
-def prepare_cold(vendor, inputs, wire, base):
+def prepare_cold(vendor, inputs, wire, base, *, exception_handling=False):
     module, raw, section, decoded, filename = inputs
-    p = ColdCompiler(vendor, module, raw, base, filename, (0, 1))
+    compiler = cache.CacheCompiler if exception_handling else ColdCompiler
+    p = compiler(vendor, module, raw, base, filename, (0, 1))
     writer.initialize_handler_cache(p, vendor)
     prior = f.compiler.replay(vendor, module, section, wire, decoded, base, filename=filename)
     writer.replay_compiler(p, vendor, module, section, wire, decoded, prior, base)
