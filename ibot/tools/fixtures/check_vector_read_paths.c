@@ -1,4 +1,7 @@
 #define _GNU_SOURCE
+#ifdef CAPTURE_READ_ARITHMETIC
+#include "capture_read_result.h"
+#endif
 #include "fixed_fixture_step.h"
 
 #include <stdio.h>
@@ -49,8 +52,14 @@ int main(void)
             return 4;
         _Alignas(ALIGNMENT) float storage[VALUES + 1];
         float *values = storage + alignment / sizeof(float);
+#ifdef CAPTURE_READ_ARITHMETIC
+        if (fread(values, sizeof(*values), VALUES, stdin) != VALUES)
+            return 4;
+        result_count = 0;
+#else
         for (size_t i = 0; i < VALUES; ++i)
             values[i] = (float)(i % 43 + 1) / 32.0f;
+#endif
         uint8_t output_storage[VALUES + 2 * PADDING];
         memset(output_storage, SENTINEL, sizeof(output_storage));
         uint8_t *output = output_storage + PADDING;
@@ -80,6 +89,11 @@ int main(void)
                 return 9;
         }
 #endif
+#ifdef CHECK_LAST_FMA
+        if (count && (!result_count || result_samples[result_count - 1][0] != 1 ||
+            memcmp(output, &result_samples[result_count - 1][1], sizeof(float)) != 0))
+            return 9;
+#endif
         for (size_t i = 0; i < sizeof(output_storage); ++i) {
             if ((i < PADDING || i >= PADDING + count) && output_storage[i] != SENTINEL)
                 return 7;
@@ -88,6 +102,15 @@ int main(void)
         if (fwrite(offsets, sizeof(*offsets), trace.visits, stdout) != trace.visits ||
             fwrite(&end_of_call, sizeof(end_of_call), 1, stdout) != 1)
             return 8;
+#ifdef CAPTURE_READ_ARITHMETIC
+        if (fwrite(&result_count, sizeof(result_count), 1, stdout) != 1)
+            return 8;
+        for (uint32_t i = 0; i < result_count; ++i) {
+            size_t count = 1 + result_samples[i][0];
+            if (fwrite(result_samples[i], sizeof(uint32_t), count, stdout) != count)
+                return 8;
+        }
+#endif
 #endif
     }
     return ferror(stdin) || fflush(stdout) == EOF;

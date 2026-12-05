@@ -6,7 +6,7 @@ and original fingerprints](../evidence/retained-checkpoints.json) identify
 which claims and inputs came from that work. This restart uses a separate
 series of local reconstruction milestones.
 
-[Latest checkpoint · 790 · How Intel widens a load that overlaps the next iteration](#reconstruction-790--how-intel-widens-a-load-that-overlaps-the-next-iteration)
+[Latest checkpoint · 791 · Fused multiply-add in the forward vectorizer](#reconstruction-791--fused-multiply-add-in-the-forward-vectorizer)
 
 The independent compiler reproduces all 13 default passes and the
 complete linked code on the shipped Mono profile (601 selected functions,
@@ -25,6 +25,8 @@ stack accesses from the surviving loop. Checkpoint 789 follows the
 default-off spill hoist from Intel's option parser to the executed stores.
 Checkpoint 790 verifies which addresses the late vectorizer reads and
 which accumulator each half of a widened operation sees.
+Checkpoint 791 connects fused multiply-add and coefficient broadcasts to
+the PE compiler and checks every executed result lane against binary32 arithmetic.
 Remaining work includes indexed stores in the forward vectorizer, a production
 absolute switch-table handoff, and exception delivery on Windows.
 [Mono](../evidence/intel-1.0.10072.1125/package-mono-pe-dispatch.json) · [zlib](../evidence/intel-1.0.10072.1125/zlib-pe-dispatch-image.json) · [Remaining work and evidence](#rebuild-order)
@@ -19421,6 +19423,39 @@ checked all 32 output words on both routes of every image. The rejected
 case records the diagnostic request and omits its text formatting.
 [Memory widening rule](../reference/late_vector_widening.py) · [PE and hardware comparison](../tools/audit_intel_late_vector_loads.py) · [Addresses, readback and linked hashes](../evidence/intel-1.0.10072.1125/late-vector-loads.json)
 
+## Reconstruction 791 · Fused multiply-add in the forward vectorizer
+
+The forward vectorizer now compiles measured Windows PE loops containing
+fused multiply-adds. The independent PE path previously stopped after four
+supported register arithmetic opcodes. It now uses the existing instruction
+planner and supplies the reaching definitions for registers read by the
+loop. This connects the recovered register, indexed-memory and broadcast
+recipes to function selection, register allocation and final image emission.
+
+| Coefficient supplied to the FMA | Intel's packed code | Broadcasts during a 17-element read |
+| --- | --- | ---: |
+| Current element in a register | FMA reads the packed register | 0 |
+| Product with the next element | Packed multiply reads the adjacent elements, then FMA reads the product register | 0 |
+| Scalar at a fixed memory address | Broadcast the word from memory in the packed loop | 2 |
+| Same scalar loaded into a register before the loop | Broadcast that register before the packed loop | 1 |
+
+Intel retained the operand order of both `VFMADD213SS` and `VFMADD231SS`
+when it generated their eight-lane forms. Eight elements took the scalar
+path. Nine took one packed FMA and one scalar FMA. Seventeen took two
+packed FMAs and one scalar FMA. When the program stored the last result
+after the loop, Intel's output-use check kept the FMA loop scalar and still
+widened its independent sibling. Switching off the pass kept both loops scalar.
+
+Ten cases matched the original Intel compiler through every enabled pass,
+relocation and linked byte at two load addresses. The compiler ran with
+modeled Windows services. Hardware executed 800 source and linked calls
+and exposed 10,400 individual binary32 results immediately after the FMA.
+All agreed with a single-rounded reference. For one fixed-address input,
+lane seven produced `0x3f87338d`. Rounding the multiplication separately
+would give `0x3f87338c`. The fixed-memory and preloaded-register programs
+agreed on every value with both operand orders.
+[PE vectorizer](../tools/decoded_read_vectorizer.py) · [Arithmetic and hardware comparison](../tools/audit_intel_vectorizer_fma_pe.py) · [Loop decisions, broadcast counts and lane results](../evidence/intel-1.0.10072.1125/vectorizer-fma-pe.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -19462,6 +19497,8 @@ case records the diagnostic request and omits its text formatting.
    option parser, predecessor selection, instruction movement and CPU execution.
    Checkpoint 790 follows packed memory adds through direct and split widening
    and checks the addresses and accumulator values used by the CPU.
+   Checkpoint 791 connects fused arithmetic to the full forward-vectorizer
+   path, including the fixed-address and preloaded-register broadcasts.
    Checkpoint 706 reproduces all default block-alignment choices from the
    profile and independently measured instruction sizes. Checkpoint 707
    reconstructs the complete call graph and function order from the

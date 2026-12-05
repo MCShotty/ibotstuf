@@ -8,6 +8,11 @@
 
 .macro read_loop offset
     movq 16+\offset(%r15), %r10
+#ifdef FIRST_READ_INVARIANT
+    .if \offset == 0
+    vmovss 4(%rsi), %xmm5
+    .endif
+#endif
     xorq %rax, %rax
 .Lread\@:
     vmovss (%rsi,%rax,4), %xmm0
@@ -16,6 +21,21 @@
     vmulss %xmm0, %xmm0, %xmm1
 #ifdef FIRST_READ_ADD_CONSUMER
     vaddss %xmm1, %xmm0, %xmm2
+#endif
+    .endif
+#endif
+#ifdef FIRST_READ_FMA
+    .if \offset == 0
+    vaddss %xmm0, %xmm0, %xmm1
+#if defined(FIRST_READ_INDEXED)
+    vmulss 4(%rsi,%rax,4), %xmm0, %xmm2
+    FIRST_READ_FMA %xmm2, %xmm0, %xmm1
+#elif defined(FIRST_READ_FIXED)
+    FIRST_READ_FMA 4(%rsi), %xmm0, %xmm1
+#elif defined(FIRST_READ_INVARIANT)
+    FIRST_READ_FMA %xmm5, %xmm0, %xmm1
+#else
+    FIRST_READ_FMA %xmm0, %xmm0, %xmm1
 #endif
     .endif
 #endif

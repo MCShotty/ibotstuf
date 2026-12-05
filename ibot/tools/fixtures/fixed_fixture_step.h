@@ -50,6 +50,9 @@ static void single_step(int signum, siginfo_t *info, void *context)
     }
     if (pc < (uintptr_t)fixture_start || pc >= (uintptr_t)fixture_end || trace->visits == trace->capacity)
         _Exit(3);
+#ifdef CAPTURE_READ_ARITHMETIC
+    capture_read_result(pc - (uintptr_t)fixture_start, frame);
+#endif
 #ifdef TRACE_LOAD_ADDRESSES
     trace->addresses[trace->visits] = (struct address_registers){registers[REG_R10], registers[REG_RDX]};
 #endif

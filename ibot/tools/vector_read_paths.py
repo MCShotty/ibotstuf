@@ -50,13 +50,15 @@ def _load_slots(linked, caller_range, enabled):
     return [dict(scalar=s, packed=p, guard=g) for s, p, g in zip(scalar, packed, guards, strict=True)]
 
 
-def run_fixture_trace(directory, image, entry, inputs, *options):
+def run_fixture_trace(directory, image, entry, inputs, *options, fixture_base=None):
     """Run the fixed Windows ABI fixture with the selected trace protocol."""
     with TemporaryDirectory(dir=Path(directory).resolve(), prefix='vector-read-paths-') as temporary:
         scratch = Path(temporary)
         (scratch / 'vector-read-image.bin').write_bytes(image)
         runner = scratch / 'vector-read-paths'
-        subprocess.run(['cc', '-O2', '-o', runner, f'-DENTRY_RVA={entry}', *options, RUNNER.with_suffix('.S'), RUNNER],
+        placement = [] if fixture_base is None else ['-DFIXED_READ_PLACEMENT', '-no-pie',
+                                                     f'-Wl,--section-start,.fixture_code={fixture_base:#x}']
+        subprocess.run(['cc', '-O2', *placement, '-o', runner, f'-DENTRY_RVA={entry}', *options, RUNNER.with_suffix('.S'), RUNNER],
                        cwd=scratch, check=True)
         return subprocess.run([runner], input=inputs, stdout=subprocess.PIPE, check=True).stdout
 

@@ -18,6 +18,9 @@ fixture_return:
     ret
 .size run_fixture, .-run_fixture
 
+#ifdef FIXED_READ_PLACEMENT
+.section .fixture_code,"ax",@progbits
+#endif
 .p2align 12
 .globl fixture_start
 fixture_start:

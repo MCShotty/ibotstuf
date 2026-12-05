@@ -1,7 +1,7 @@
 """Apply the recovered read-loop vectorizer to a decoded PE graph."""
 
 from dataclasses import replace
-from functools import cache
+from functools import cache, partial
 
 from ibot.reference.guarded_block_layout import JCC, JMP, SYMBOL
 from ibot.reference.rip_relative import rip_displacement_operand
@@ -14,7 +14,7 @@ from ibot.reference.vector_lift_values import Value, function_value, resolved_ca
 from ibot.reference.vector_loop_filter import filter_selected_loop
 from ibot.reference.vector_opcodes import admits_packed_opcode
 from ibot.reference.vector_read_allocation import ReadCallee, allocate_float_read
-from ibot.reference.vector_read_loop import FLOAT_REGISTER_BINARY, assign_float_read, plan_float_read, plan_integer_stack_alignment
+from ibot.reference.vector_read_loop import assign_float_read, plan_float_read, plan_integer_stack_alignment, read_loop_invariants
 from ibot.reference.vectorization import CandidateInstruction, select_loop_candidates
 from ibot.reference.x86_shortening import prime_operand_count
 from .audit_intel_vector_call_snapshots import predict_rows
@@ -159,17 +159,22 @@ def apply_read_vectorizer(functions, headers, symbols, opcodes, tool, target, *,
             if not filters.survives:
                 continue
             entry = tuple(p for p in parents[head] if p != head)
-            if len(entry) != 1 or any(row.opcode not in FLOAT_REGISTER_BINARY for row in rows[head][1:-3]):
-                raise NotImplementedError(f"Read-loop vectorization at {record['header']:#x} needs a new lowering rule")
-            preheader = entry[0]
-            original_plan = plan_float_read(source, preheader, head, registers)
+            if len(entry) != 1:
+                raise NotImplementedError(f"Read loop at {record['header']:#x} needs a single preheader")
+            invariants = read_loop_invariants(head, model.settled[head].entry, model.decoded, registers, target.roots)
+            plan = partial(plan_float_read, preheader=entry[0], header=head, registers=registers, invariant_sources=invariants,
+                           replay_original_round_source=True, replay_original_float_to_int=True)
+            try:
+                original_plan = plan(source)
+            except ValueError as error:
+                raise NotImplementedError(f"Read loop at {record['header']:#x}: {error}") from error
             analysis = allocate_float_read(original_plan, target, rva, model.settled, dict(enumerate(parents)), calls,
                                            {r: ReadCallee(m.settled, m.outputs, m.decoded) for r, m in called.items()})
             allocation = analysis.allocation
             stack_alignment = None
             if align_stack:
                 stack_alignment = plan_integer_stack_alignment(target.candidates[0], allocation.saved)
-            stage_plan = plan_float_read(updated, preheader, head, registers)
+            stage_plan = original_plan if updated is source else plan(updated)
             updated = assign_float_read(stage_plan, registers, allocation, replay_original_saves=True,
                                          repair_branches=False, stack_alignment=stack_alignment, low32=target.low32)
             record.update(widened=True, saves=allocation.saved, stack_scratch=stack_alignment.scratch if stack_alignment else None)
