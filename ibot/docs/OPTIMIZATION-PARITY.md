@@ -6,7 +6,7 @@ and original fingerprints](../evidence/retained-checkpoints.json) identify
 which claims and inputs came from that work. This restart uses a separate
 series of local reconstruction milestones.
 
-[Latest checkpoint · 797 · Where the final unwind range ends](#reconstruction-797--where-the-final-unwind-range-ends)
+[Latest checkpoint · 798 · How many indirect targets earn a direct path](#reconstruction-798--how-many-indirect-targets-earn-a-direct-path)
 
 The independent compiler reproduces all 13 default passes and the
 complete linked code on the shipped Mono profile (601 selected functions,
@@ -43,6 +43,8 @@ between hot code and a cold fragment with a chained unwind record.
 Checkpoint 797 corrects which function owns the padding before a handler
 pointer. Wine verified the resulting function table at every byte of the
 translated section in 18 DLLs saved by Intel's static writer.
+Checkpoint 798 connects nine frequency controls to the PE compiler and
+verifies which callback and switch targets take a direct path on the CPU.
 Remaining work includes the final linked behavior of admitted indexed stores,
 a production absolute switch-table handoff, and exception delivery on Microsoft Windows.
 [Mono](../evidence/intel-1.0.10072.1125/package-mono-pe-dispatch.json) · [zlib](../evidence/intel-1.0.10072.1125/zlib-pe-dispatch-image.json) · [Remaining work and evidence](#rebuild-order)
@@ -19717,6 +19719,47 @@ fragment. The complete linked-image comparisons on Mono and zlib also
 reproduced their previous evidence byte for byte.
 [Writer correction](../tools/mono_finalized_image.py) · [Compiler and saved-PE comparison](../tools/audit_intel_static_handler_ranges.py) · [Live Windows API checks](../tools/fixtures/static_handler_ranges.c) · [Ranges, reader kinds and lookup counts](../evidence/intel-1.0.10072.1125/static-handler-ranges.json)
 
+## Reconstruction 798 · How many indirect targets earn a direct path
+
+Intel applies one sample budget across indirect calls and switch tables.
+It then checks the execution count of each marked block and tests its
+targets against two percentages. One uses the total count at the site.
+The other uses the count remaining after previously selected targets.
+The reconstruction now carries all nine registered frequency options
+through the PE compiler. The audit submitted decimal values to Intel's
+own option parser and compared the resulting compiled code.
+
+The Windows test program calls through a pointer at one site and
+dispatches an eight-way switch at another. In the larger profile, the
+five trained callbacks received 200, 120, 44, 24 and 12 calls. The switch
+received 100 visits. Intel's stock settings gave two callbacks and three
+switch cases direct paths. The second callback qualified at exactly 30%
+of all calls. Raising the call threshold to 31% removed its direct path.
+
+| Profile and setting | Call targets with a direct path | Switch cases with a direct path | Linked bytes |
+| --- | ---: | ---: | ---: |
+| Larger profile, stock | 2 | 3 | 604 |
+| Larger profile, 80% site budget | 2 | 0 | 588 |
+| Larger profile, 81% site budget | 2 | 3 | 604 |
+| Larger profile, one call target and four switch targets | 1 | 4 | 572 |
+| Larger profile, unlimited targets and zero frequency thresholds | 5 | 8 | 772 |
+| Short profile, stock minimum of 100 | 0 | 0 | 508 |
+| Short profile, minimum of 40 | 2 | 0 | 572 |
+| Short profile, minimum of 32 | 2 | 3 | 588 |
+
+The short profile contained 40 indirect calls and 32 switch visits.
+Both sites qualified at exactly their respective block minimums.
+An untrained sixth callback still reached its source implementation
+through the indirect call in every configuration.
+
+Across both profiles, 22 configurations and two load addresses produced
+44 compilations. All 13 pass results, relocation records and linked
+bytes matched Intel. Instruction traces identified the executed paths,
+and 560 hardware calls per image returned the expected values, for
+24,640 checked returns from the translated entry. The shipped Mono and
+measured zlib comparisons also reproduced their archived results.
+[Frequency selection](../reference/callsite_selection.py) · [PE compiler comparison](../tools/audit_intel_promotion_options_pe.py) · [Option values and executed paths](../evidence/intel-1.0.10072.1125/promotion-options-pe.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -19730,6 +19773,8 @@ reproduced their previous evidence byte for byte.
    used in both orders against the original compiler's saved discovery caches.
    Checkpoint 795 follows all nine xxHash cache and workload combinations
    through to the source, separately translated or inlined code on hardware.
+   Checkpoint 798 verifies the joint site budget, individual block minimum,
+   per-transfer limits and frequency thresholds through linked execution.
    Checkpoint 777 integrates the optional static fence pass through inlining,
    final layout, static exception-word relocation and hardware execution.
    Checkpoint 778 follows the optional direct compare-exchange retry rewrite

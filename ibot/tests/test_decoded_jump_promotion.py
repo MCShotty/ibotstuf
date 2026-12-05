@@ -8,7 +8,7 @@ from ibot.reference.decoded_jump_promotion import (
 )
 from ibot.reference.decoded_module import DecodedBlock, DecodedFunction
 from ibot.reference.indirect_call_module import BoundIndexJump, PromotionTags, SourceCall, promote_module_calls
-from ibot.reference.promotion import CallProfileEntry, TargetPrefix
+from ibot.reference.promotion import CallProfileEntry, PromotionOptions, TargetPrefix
 from ibot.reference.x86_shortening import Instruction
 
 
@@ -16,6 +16,23 @@ class MixedModulePromotionTests(unittest.TestCase):
     tags = PromotionTags(0x70, 0x71, 0x72, 0x73, 0x74)
     jump = Instruction("JMP64r", 0, 32, ((1, 51),))
     call = set_annotation(Instruction("CALL64r", 0, 16, ((1, 119),)), tags.call_profile, 5)
+
+    def test_frequency_options_apply_to_calls_and_tables_at_their_respective_cutoffs(self):
+        edges = (Edge(20, EdgeKind.INDIRECT, 7, 0), Edge(30, EdgeKind.INDIRECT, 3, 0))
+        blocks = (DecodedBlock(10, (self.jump,), 10, edges, True),
+                  DecodedBlock(20, (), 7), DecodedBlock(30, (), 3), DecodedBlock(40, (self.call,), 20))
+        source = DecodedFunction(10, blocks, (10, 20, 30, 40), 30)
+        profiles = {5: (CallProfileEntry(500, 0, 12, 0), CallProfileEntry(501, 0, 8, 0))}
+        bound = {(1, 32): BoundIndexJump((20, 30), 54)}
+        for minimum, table_guards in ((10, 1), (11, 0)):
+            with self.subTest(minimum=minimum):
+                options = PromotionOptions(site_percentage=0, minimum_block_count=minimum, general_limit=1,
+                                           call_limit=2, call_total_percent=40, call_remaining_percent=60,
+                                           jump_table_total_percent=30, jump_table_remaining_percent=70)
+                out = promote_module_calls({1: source}, profiles, self.tags, options=options, index_jumps=bound)
+                self.assertIsNone(out.selection.budget)
+                self.assertEqual(out.targets[SourceCall(1, 40, 0)], profiles[5])
+                self.assertEqual(len(out.generated.get(SourceCall(1, 10, 0), ())), table_guards)
 
     def test_shared_destination_can_spend_the_budget_without_emitting_a_guard(self):
         table = {(1, 32): BoundIndexJump((20, 20), 54)}

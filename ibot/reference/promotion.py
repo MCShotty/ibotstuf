@@ -9,6 +9,19 @@ from .x86_shortening import shorten_opcode
 
 
 @dataclass(frozen=True, slots=True)
+class PromotionOptions:
+    site_percentage: int = 99
+    minimum_block_count: int = 100
+    general_limit: int = 3
+    call_limit: int = 0
+    jump_table_limit: int = 0
+    call_total_percent: int = 30
+    call_remaining_percent: int = 50
+    jump_table_total_percent: int = 5
+    jump_table_remaining_percent: int = 30
+
+
+@dataclass(frozen=True, slots=True)
 class TargetProfile:
     count: int
     misses: int

@@ -16,7 +16,7 @@ from .guarded_block_layout import fix_guarded_branches
 from .inline_module import DirectTarget, DispatchedInlining, dispatch_decoded_inlining
 from .inline_traversal import InlineInstruction
 from .pass_dispatch import DEFAULT_SETTINGS, PassSite
-from .promotion import CallProfileEntry, block_admits_promotion, call_promotion_candidates
+from .promotion import CallProfileEntry, PromotionOptions, block_admits_promotion, call_promotion_candidates
 from .x86_shortening import ANNOTATION_MARKER, Instruction, prime_operand_count
 
 
@@ -50,10 +50,11 @@ class ModuleCallPromotion(NamedTuple):
 
 def promote_module_calls(
     functions: Mapping[int, DecodedFunction], profiles: Mapping[int, tuple[CallProfileEntry, ...]],
-    tags: PromotionTags, *, percentage: int = 99, original_calls: bool = False, relative: bool = False,
+    tags: PromotionTags, *, percentage: int | None = None, original_calls: bool = False, relative: bool = False,
+    options: PromotionOptions = PromotionOptions(),
     index_jumps: Mapping[tuple[int, int], BoundIndexJump] | None = None,
 ) -> ModuleCallPromotion:
-    """Rank profiled calls and bound PIC dispatches together, then apply their respective default rules.
+    """Rank profiled calls and bound PIC dispatches together, then apply their respective frequency rules.
 
     Source coordinates refer to owned blocks and instruction indices at entry.
     Generated labels are fresh across the module. Equal-weight sites share
@@ -97,7 +98,7 @@ def promote_module_calls(
                 locations[site] = SourceCall(address, block.label, index)
                 candidates[site] = CallSiteProfile(block.count, entries)
     selection, plans = plan_profiled_calls(functions, candidates, percentage=percentage, original_calls=original_calls,
-                                          jump_table_weights=jump_weights)
+                                          jump_table_weights=jump_weights, options=options)
     labels = count(largest + 1)
     current = dict(functions)
     split = {}
@@ -116,7 +117,7 @@ def promote_module_calls(
             row = set_annotation(row, tags.do_icp, 1)
         ranked = call_promotion_candidates(candidates[site].entries, original_calls=original_calls)
         total = sum(target.count for target in ranked) & UNKNOWN_COUNT
-        if total and selection.admits(site) and block_admits_promotion(block.count):
+        if total and selection.admits(site) and block_admits_promotion(block.count, options.minimum_block_count):
             row = set_annotation(row, tags.by_target_or_index, 0)
             if plans[site]:
                 row = set_annotation(row, tags.jt_index_by_target, 0)
@@ -141,8 +142,10 @@ def promote_module_calls(
             jump = set_annotation(block.code[-1], tags.do_icp, 1)
             block = replace(block, code=(*block.code[:-1], jump))
             function = replace(function, blocks=(*function.blocks[:position], block, *function.blocks[position + 1:]))
-        if selection.admits(site) and block_admits_promotion(block.count):
-            attempts = pic_frequency_prefixes(ranked, jump_weights[site])
+        if selection.admits(site) and block_admits_promotion(block.count, options.minimum_block_count):
+            attempts = pic_frequency_prefixes(
+                ranked, jump_weights[site], general_limit=options.general_limit, override=options.jump_table_limit,
+                total_percent=options.jump_table_total_percent, remaining_percent=options.jump_table_remaining_percent)
             # Both by-target options are off in the initialized compiler.
             if len(attempts) == 1 and attempts[0].length and bound.index_register:
                 new = tuple(next(labels) for _ in range(attempts[0].length))
@@ -172,7 +175,8 @@ class DispatchedPromotion(NamedTuple):
 def dispatch_promoted_inlining(
     functions: Mapping[int, DecodedFunction], symbols: Mapping[int, DirectTarget],
     describe: Callable[[Instruction], InlineInstruction], profiles: Mapping[int, tuple[CallProfileEntry, ...]],
-    tags: PromotionTags, settings: Mapping[str, int] = DEFAULT_SETTINGS, *, percentage: int = 99,
+    tags: PromotionTags, settings: Mapping[str, int] = DEFAULT_SETTINGS, *, percentage: int | None = None,
+    options: PromotionOptions = PromotionOptions(),
     original_calls: bool = False, top_down: bool = False, cascade: bool = True, with_block_layout: bool = False,
     index_jumps: Mapping[tuple[int, int], BoundIndexJump] | None = None,
     retained_named_tags: frozenset[int] = frozenset(),
@@ -186,7 +190,8 @@ def dispatch_promoted_inlining(
     def promote(module):
         nonlocal promotion
         promotion = promote_module_calls(module, profiles, tags, percentage=percentage, original_calls=original_calls,
-                                         relative=bool(settings.get("StaticBT", 0) & 0xff), index_jumps=index_jumps)
+                                         relative=bool(settings.get("StaticBT", 0) & 0xff), index_jumps=index_jumps,
+                                         options=options)
         return promotion.functions
 
     def profile_entries(row):

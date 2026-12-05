@@ -7,7 +7,7 @@ from typing import NamedTuple
 
 from .control_flow import UNKNOWN_COUNT
 from .promotion import (
-    CallProfileEntry, TargetProfile, block_admits_promotion, call_promotion_candidates,
+    CallProfileEntry, PromotionOptions, TargetProfile, block_admits_promotion, call_promotion_candidates,
     frequency_prefix, trial_target_count,
 )
 
@@ -82,7 +82,7 @@ def select_hot_callsites(
 
 def plan_profiled_calls(
     functions: Collection[int], profiles: Mapping[CallSite, CallSiteProfile], *,
-    percentage: int = 99, original_calls: bool = False,
+    percentage: int | None = None, original_calls: bool = False, options: PromotionOptions = PromotionOptions(),
     jump_table_weights: Mapping[CallSite, int] | None = None,
 ) -> tuple[HotCallSites, dict[CallSite, tuple[CallProfileEntry, ...]]]:
     """Return the ordinary-call frequency prefix at each scanned, profiled call site."""
@@ -93,12 +93,14 @@ def plan_profiled_calls(
         if weights.keys() & jump_table_weights.keys():
             raise ValueError("A call and a jump table cannot own the same instruction")
         weights.update(jump_table_weights)
-    selection = select_hot_callsites(functions, weights, percentage)
+    selection = select_hot_callsites(functions, weights, options.site_percentage if percentage is None else percentage)
     plans = {}
     for site, entries in candidates.items():
         admitted = 0
-        if selection.admits(site) and block_admits_promotion(profiles[site].block_count):
+        if selection.admits(site) and block_admits_promotion(profiles[site].block_count, options.minimum_block_count):
             targets = tuple(TargetProfile(entry.count, entry.misses) for entry in entries)
-            admitted = frequency_prefix(targets, weights[site], trial_target_count(len(targets)), 30, 50).length
+            trial = trial_target_count(len(targets), options.general_limit, options.call_limit)
+            admitted = frequency_prefix(targets, weights[site], trial, options.call_total_percent,
+                                        options.call_remaining_percent).length
         plans[site] = entries[:admitted]
     return selection, plans

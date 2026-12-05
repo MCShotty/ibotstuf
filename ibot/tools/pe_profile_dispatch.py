@@ -8,7 +8,7 @@ from ..reference.indirect_call_module import BoundIndexJump, PromotionTags, prom
 from ..reference.inline_module import InlineOptions
 from ..reference.ntstore import NTSTORE_COUNT_THRESHOLD
 from ..reference.prefetch import PrefetchPolicy
-from ..reference.promotion import block_admits_promotion
+from ..reference.promotion import PromotionOptions, block_admits_promotion
 from .decoded_dispatch_inputs import SourceBlock
 from .decoded_dispatch_pipeline import indirect_transfer_sites, predict_decoded
 from .pe_profile_intake import CALL_PROFILE, PIC_LEA, PIC_RELATED, SOURCE_TAGS, assemble, import_slots
@@ -45,7 +45,8 @@ def predict(source, tool, *, report_cold_sites=False, observe_conversion_input=N
             ntstore_threshold=NTSTORE_COUNT_THRESHOLD, ntstore_predecessor_order=None,
             vector_target=None, vector_align_stack=True, observe_vectorization=None, prefetch: PrefetchPolicy | None = None,
             inline_options: InlineOptions | None = InlineOptions(), static_bt=False, cmpxchg_threshold=None,
-            profile_data=None, late_vector_passes=(), devector_hoist=False):
+            profile_data=None, late_vector_passes=(), devector_hoist=False,
+            promotion_options: PromotionOptions = PromotionOptions()):
     """Predict PE dispatch. A prefetch policy enables hint removal and inline_options=None disables inlining.
 
     A data profiler receives the final normalized graph at MAPAdder entry.
@@ -55,14 +56,15 @@ def predict(source, tool, *, report_cold_sites=False, observe_conversion_input=N
     def promote(functions, headers, tags):
         if report_cold_sites:
             sites = indirect_transfer_sites(functions)
-            if all(not block_admits_promotion(site['block_count']) for site in sites):
+            if all(not block_admits_promotion(site['block_count'], promotion_options.minimum_block_count) for site in sites):
                 return functions, sites
         eligible = {r: replace(fn, eligible=fn.has_optimizable_cfg) for r, fn in functions.items()}
         bound = bound_promotions(eligible, source)
         first = max(tags.values()) + 1
         assigned = PromotionTags(CALL_PROFILE, *range(first, first + 4))
         tags['NeedOriginalAddress'] = assigned.original_address
-        result = promote_module_calls(eligible, source.profiles, assigned, relative=static_bt, index_jumps=bound)
+        result = promote_module_calls(eligible, source.profiles, assigned, relative=static_bt, index_jumps=bound,
+                                      options=promotion_options)
         # The site indices refer to the graph after NOP removal and CFG normalization.
         source_rows = {(r, b.label): b.code for r, fn in functions.items() for b in fn.blocks}
         for site, generated in result.generated.items():
