@@ -40,9 +40,9 @@ PASSED = {0x390d12: 'sample_threshold', 0x394b64: 'sample_threshold',
 
 
 class Compiler(AddressFilterCompiler):
-    def __init__(self, vendor, module, raw, base, settings):
+    def __init__(self, vendor, module, raw, base, settings, *, filename=z.MODULE):
         self.requested = settings
-        super().__init__(vendor, module, raw, base, filename=z.MODULE)
+        super().__init__(vendor, module, raw, base, filename=filename)
 
     def settings(self):
         super().settings()

@@ -28,7 +28,8 @@ def rewrite_decoded_region_head(head: DecodedBlock, join: int, lowered: tuple[In
     return replace(head, code=rows, successors=(Edge(join, EdgeKind.JUMP, count, misses),), dynamic_branch=False)
 
 
-def _reachable_labels(function: DecodedFunction, blocks: Mapping[int, DecodedBlock]) -> set[int]:
+def reachable_labels(function: DecodedFunction, blocks: Mapping[int, DecodedBlock]) -> set[int]:
+    """Follow edges from the function entry and every independently reachable block."""
     pending = [function.entry, *function.anchors]
     for block in blocks.values():
         # Decoded indirect successors denote the local destinations of a bound jump table.
@@ -78,7 +79,7 @@ def apply_region_rewrites(function: DecodedFunction, rewrites: Mapping[int, Deco
             installed.append(label)
 
     if selected:
-        reachable = _reachable_labels(function, blocks)
+        reachable = reachable_labels(function, blocks)
         if installed or len(reachable) != len(blocks):
             function = replace(function, blocks=tuple(block for label, block in blocks.items() if label in reachable),
                                layout=tuple(label for label in function.layout if label in reachable))

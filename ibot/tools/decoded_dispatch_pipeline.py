@@ -1,6 +1,7 @@
 """Compose the decoded optimization passes and compare their layout and output to Intel's compiler."""
 
 from dataclasses import replace
+from functools import cache
 from itertools import chain
 
 from ibot.reference.decoded_block_layout import decoded_block_alignments, place_profiled_blocks
@@ -22,7 +23,8 @@ from ibot.reference.false_dependencies import (false_dependency_call_form, false
 from ibot.reference.guarded_block_layout import JCC, fix_guarded_branches
 from ibot.reference.inline_module import InlineOptions, InlineResult, inline_decoded_calls
 from ibot.reference.inline_traversal import INDIRECT_BRANCH_OPCODES
-from ibot.reference.late_vector_screen import DEVECTOR, REVECTOR, loop_checks
+from ibot.reference.late_vector_opcodes import classify_opcodes
+from ibot.reference.late_vector_screen import DEVECTOR, REVECTOR, apply_late_pass
 from ibot.reference.mispredict import branch_is_eligible, region_fits
 from ibot.reference.pass_dispatch import DEFAULT_SETTINGS
 from ibot.reference.ntstore import NTSTORE_COUNT_THRESHOLD
@@ -38,7 +40,7 @@ from .audit_package_mono_symbolic_writer import input_digest
 from .decoded_dispatch_inputs import SourceBlock, stage_fingerprint, symbolic_program
 from .decoded_read_vectorizer import apply_read_vectorizer
 from .llvm19_mc import (instruction_flags, memory_fold_opcodes, memory_operand_indices, register_aliases,
-                        register_parents, register_subregisters)
+                        register_parents, register_subregisters, wide_register_opcodes)
 from .mono_writer_operands import read_program
 
 
@@ -387,15 +389,21 @@ def predict_decoded(functions, headers, opcodes, ranks, symbols, tags, profile_e
         record('AngelFireMAPAdder')
         record('ReorderData')
     late_results = {}
+    late_pairs = {}
     if late_vector_passes:
-        attempts = loop_checks(functions, dominator_cache)
-        if set(late_vector_passes) - attempts.keys():
+        @cache
+        def late_tables():
+            return (classify_opcodes(opcodes, wide_register_opcodes(tool)), instruction_flags(tool),
+                    memory_operand_indices(tool), register_aliases(tool)[1])
+
+        if set(late_vector_passes) - {DEVECTOR, REVECTOR}:
             raise ValueError('Unknown late vector pass')
         for name in (DEVECTOR, REVECTOR):
             if name in late_vector_passes:
-                if any(row[-1] == 'inspect_children' for row in attempts[name]):
-                    raise NotImplementedError(f'{name} reached child inspection in the decoded PE pipeline')
-                late_results[name] = [[*row, n] for row, n in sorted(attempts[name].items())]
+                functions, attempts, pairs = apply_late_pass(name, functions, dominator_cache, fragments, late_tables)
+                late_results[name] = [[*row, n] for row, n in sorted(attempts.items())]
+                if pairs:
+                    late_pairs[name] = pairs
                 record(name)
     waits = sum(any(row.opcode == 'TPAUSE' for row in b.code) for f in functions.values() for b in f.blocks)
     functions = {r: replace(f, blocks=tuple(replace(b, code=replace_first_tpause(b.code)) for b in f.blocks))
@@ -422,6 +430,8 @@ def predict_decoded(functions, headers, opcodes, ranks, symbols, tags, profile_e
         decisions['cmpxchg_rewrites'] = cmpxchg_rewrites
     if late_results:
         decisions['late_vector_checks'] = late_results
+    if late_pairs:
+        decisions['late_vector_pairs'] = late_pairs
     return blocks, forms, ordering.emission.emitted, stages, decisions
 
 

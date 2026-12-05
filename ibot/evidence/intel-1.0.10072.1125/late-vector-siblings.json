@@ -1,0 +1,1746 @@
+{
+  "check_inputs": [
+    0,
+    1,
+    2,
+    3,
+    2147483647,
+    2147483648,
+    4294967294,
+    4294967295
+  ],
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "load_addresses": [
+    25165824,
+    41943040
+  ],
+  "opcode_classification": {
+    "opcodes": 19817,
+    "sha256": "3cd44419325d4070bbf49128ef6915d0d42434f05ff1fc41c90140e4f7295a7d",
+    "totals": {
+      "arithmetic_family": 94,
+      "excluded": 1464,
+      "re_excluded": 74,
+      "vector": 14396
+    },
+    "upstream_wide_operand": 14613
+  },
+  "scenarios": {
+    "at_both_thresholds": {
+      "changed_functions": {
+        "AngelFireDeVector": [
+          4096
+        ]
+      },
+      "changed_returns": [],
+      "initial_loop_checks": {
+        "AngelFireDeVector": [
+          [
+            4096,
+            1,
+            4,
+            2,
+            30000,
+            "inspect_children",
+            1
+          ],
+          [
+            4096,
+            2,
+            1,
+            0,
+            30000,
+            "child_count",
+            1
+          ],
+          [
+            4096,
+            6,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ],
+          [
+            4128,
+            1,
+            4,
+            2,
+            0,
+            "sample_threshold",
+            2
+          ],
+          [
+            4128,
+            2,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ],
+          [
+            4128,
+            3,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ]
+        ]
+      },
+      "inline": true,
+      "inner_trips": 3,
+      "linked_bytes": 184,
+      "linked_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "25ed77b07d84a0efb5b64580e851fc1a903cb5ef27c824935599176c94e1602a",
+        "routes": {
+          "driver_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 62
+          },
+          "driver_odd": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 62
+          },
+          "kernel_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 67
+          },
+          "kernel_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713344,
+            "scalar_adds": 0,
+            "steps": 63
+          }
+        }
+      },
+      "linked_sha256": "122eee33cf28a25d19f8f9b93211359f8440d3bc553181035a48975a705dd05b",
+      "measured": {
+        "observed_instructions": 180000,
+        "profile_sha256": "544825f68f5e7f83a753c3a07783df179fbbe81aa2288021c5db4b302c2dd9ca",
+        "scalar_calls": 2500,
+        "training_calls": 2500,
+        "vector_calls": 0
+      },
+      "module_sha256": "6e172e68fc9869ad7a5aba058b8e99d0009213f83b5fcd508919690d74db6b7f",
+      "native_events": {
+        "cut": 1,
+        "de_pair": 1
+      },
+      "pairs": {
+        "AngelFireDeVector": [
+          {
+            "common_dominator": 4190,
+            "header": 4190,
+            "owner": 4096,
+            "sibling": 4191,
+            "sibling_samples": 30000,
+            "vector": 4192,
+            "vector_samples": 0
+          },
+          {
+            "cut_edges": [
+              [
+                4190,
+                4192,
+                4191
+              ]
+            ],
+            "owner": 4096,
+            "retired_blocks": [
+              4192
+            ]
+          }
+        ]
+      },
+      "passes": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireDeVector",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "settings": {
+        "DoDeVector": 1
+      },
+      "source_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "3d86cd594bbd43f2da2ec04fdf6bf1628dbe029d007e2f858eb55da1b91c12cb",
+        "routes": {
+          "driver_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 72
+          },
+          "driver_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713397,
+            "scalar_adds": 0,
+            "steps": 68
+          },
+          "kernel_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 67
+          },
+          "kernel_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713344,
+            "scalar_adds": 0,
+            "steps": 63
+          }
+        }
+      },
+      "symbolic_inputs_sha256": "8dac4c4be7c4be4edea3af9f5ced17f62abfff1a50cf409d9aac12a03e66a418",
+      "unequal_addends": false
+    },
+    "below_guard_threshold": {
+      "changed_functions": {
+        "AngelFireDeVector": []
+      },
+      "changed_returns": [],
+      "initial_loop_checks": {
+        "AngelFireDeVector": [
+          [
+            4096,
+            1,
+            4,
+            2,
+            39984,
+            "inspect_children",
+            1
+          ],
+          [
+            4096,
+            2,
+            1,
+            0,
+            39984,
+            "child_count",
+            1
+          ],
+          [
+            4096,
+            6,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ],
+          [
+            4128,
+            1,
+            4,
+            2,
+            0,
+            "sample_threshold",
+            2
+          ],
+          [
+            4128,
+            2,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ],
+          [
+            4128,
+            3,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ]
+        ]
+      },
+      "inline": true,
+      "inner_trips": 4,
+      "linked_bytes": 212,
+      "linked_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "68b087033d61a47ebd570a9c8f276f7678ef6fa13aeef2e461f855d22925761c",
+        "routes": {
+          "driver_even": {
+            "packed_adds": 0,
+            "return_bits": 1098907701,
+            "scalar_adds": 16,
+            "steps": 78
+          },
+          "driver_odd": {
+            "packed_adds": 16,
+            "return_bits": 1098907701,
+            "scalar_adds": 0,
+            "steps": 82
+          },
+          "kernel_even": {
+            "packed_adds": 0,
+            "return_bits": 1098907648,
+            "scalar_adds": 16,
+            "steps": 79
+          },
+          "kernel_odd": {
+            "packed_adds": 16,
+            "return_bits": 1098907648,
+            "scalar_adds": 0,
+            "steps": 75
+          }
+        }
+      },
+      "linked_sha256": "5d2dda8fa5eb3126ba61e8de3eb10424b6cdca1c1ae6c18e1381f51044219150",
+      "measured": {
+        "observed_instructions": 209916,
+        "profile_sha256": "a789e24338208fcc96b501e08456387dc8c54210a4f2ecd7726c8227cafe9b15",
+        "scalar_calls": 2499,
+        "training_calls": 2499,
+        "vector_calls": 0
+      },
+      "module_sha256": "bd8370f3c94452306a1467540922c31f0ed3797fd192f9070cfdecd1bda63b45",
+      "native_events": {
+        "de_pair": 1
+      },
+      "pairs": {
+        "AngelFireDeVector": [
+          {
+            "common_dominator": 4190,
+            "header": 4190,
+            "owner": 4096,
+            "sibling": 4191,
+            "sibling_samples": 39984,
+            "vector": 4192,
+            "vector_samples": 0
+          }
+        ]
+      },
+      "passes": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireDeVector",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "settings": {
+        "DoDeVector": 1
+      },
+      "source_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "234757661e42807295cdc69d64fa40f916ab47f6cdd1fa754275187d5662c1b6",
+        "routes": {
+          "driver_even": {
+            "packed_adds": 0,
+            "return_bits": 1098907701,
+            "scalar_adds": 16,
+            "steps": 84
+          },
+          "driver_odd": {
+            "packed_adds": 16,
+            "return_bits": 1098907701,
+            "scalar_adds": 0,
+            "steps": 80
+          },
+          "kernel_even": {
+            "packed_adds": 0,
+            "return_bits": 1098907648,
+            "scalar_adds": 16,
+            "steps": 79
+          },
+          "kernel_odd": {
+            "packed_adds": 16,
+            "return_bits": 1098907648,
+            "scalar_adds": 0,
+            "steps": 75
+          }
+        }
+      },
+      "symbolic_inputs_sha256": "9e5605917c67bcd36b7f15d6148b3fa1128eb916eb3729d3d8df039ed63d9bc3",
+      "unequal_addends": false
+    },
+    "below_loop_threshold": {
+      "changed_functions": {
+        "AngelFireDeVector": []
+      },
+      "changed_returns": [],
+      "initial_loop_checks": {
+        "AngelFireDeVector": [
+          [
+            4096,
+            1,
+            4,
+            2,
+            29988,
+            "sample_threshold",
+            2
+          ],
+          [
+            4096,
+            2,
+            1,
+            0,
+            29988,
+            "sample_threshold",
+            1
+          ],
+          [
+            4096,
+            6,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ],
+          [
+            4128,
+            1,
+            4,
+            2,
+            0,
+            "sample_threshold",
+            2
+          ],
+          [
+            4128,
+            2,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ],
+          [
+            4128,
+            3,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ]
+        ]
+      },
+      "inline": true,
+      "inner_trips": 3,
+      "linked_bytes": 212,
+      "linked_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "234c0c4142f4d786be830ca2d9337d82c9c099bf38672bdcd1485413f86aefa6",
+        "routes": {
+          "driver_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 66
+          },
+          "driver_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713397,
+            "scalar_adds": 0,
+            "steps": 70
+          },
+          "kernel_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 67
+          },
+          "kernel_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713344,
+            "scalar_adds": 0,
+            "steps": 63
+          }
+        }
+      },
+      "linked_sha256": "0c77126ee6d16fc41506e7c865ac5e624fc14ee4f88cf1b8cdb7d6692df806d4",
+      "measured": {
+        "observed_instructions": 179928,
+        "profile_sha256": "03f2ece3861b3e916d846a408764e7cb8447520c532d9faf87073a88f516f565",
+        "scalar_calls": 2499,
+        "training_calls": 2499,
+        "vector_calls": 0
+      },
+      "module_sha256": "6e172e68fc9869ad7a5aba058b8e99d0009213f83b5fcd508919690d74db6b7f",
+      "native_events": {},
+      "pairs": {},
+      "passes": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireDeVector",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "settings": {
+        "DoDeVector": 1
+      },
+      "source_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "3d86cd594bbd43f2da2ec04fdf6bf1628dbe029d007e2f858eb55da1b91c12cb",
+        "routes": {
+          "driver_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 72
+          },
+          "driver_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713397,
+            "scalar_adds": 0,
+            "steps": 68
+          },
+          "kernel_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 67
+          },
+          "kernel_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713344,
+            "scalar_adds": 0,
+            "steps": 63
+          }
+        }
+      },
+      "symbolic_inputs_sha256": "4e7a79c817cfd1f848760b9c51cfc335976e7fef189ac3c267566665cbf552f6",
+      "unequal_addends": false
+    },
+    "disabled": {
+      "changed_functions": {},
+      "changed_returns": [],
+      "initial_loop_checks": {},
+      "inline": true,
+      "inner_trips": 3,
+      "linked_bytes": 212,
+      "linked_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "234c0c4142f4d786be830ca2d9337d82c9c099bf38672bdcd1485413f86aefa6",
+        "routes": {
+          "driver_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 66
+          },
+          "driver_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713397,
+            "scalar_adds": 0,
+            "steps": 70
+          },
+          "kernel_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 67
+          },
+          "kernel_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713344,
+            "scalar_adds": 0,
+            "steps": 63
+          }
+        }
+      },
+      "linked_sha256": "0c77126ee6d16fc41506e7c865ac5e624fc14ee4f88cf1b8cdb7d6692df806d4",
+      "measured": {
+        "observed_instructions": 216000,
+        "profile_sha256": "cf567436b66052f73be12aaa366ad194954bc58318ebbeed71cc0329b0fe6393",
+        "scalar_calls": 3000,
+        "training_calls": 3000,
+        "vector_calls": 0
+      },
+      "module_sha256": "6e172e68fc9869ad7a5aba058b8e99d0009213f83b5fcd508919690d74db6b7f",
+      "native_events": {},
+      "pairs": {},
+      "passes": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "settings": {},
+      "source_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "3d86cd594bbd43f2da2ec04fdf6bf1628dbe029d007e2f858eb55da1b91c12cb",
+        "routes": {
+          "driver_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 72
+          },
+          "driver_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713397,
+            "scalar_adds": 0,
+            "steps": 68
+          },
+          "kernel_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 67
+          },
+          "kernel_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713344,
+            "scalar_adds": 0,
+            "steps": 63
+          }
+        }
+      },
+      "symbolic_inputs_sha256": "4e7a79c817cfd1f848760b9c51cfc335976e7fef189ac3c267566665cbf552f6",
+      "unequal_addends": false
+    },
+    "one_vector_call": {
+      "changed_functions": {
+        "AngelFireDeVector": []
+      },
+      "changed_returns": [],
+      "initial_loop_checks": {
+        "AngelFireDeVector": [
+          [
+            4096,
+            1,
+            4,
+            2,
+            35988,
+            "inspect_children",
+            2
+          ],
+          [
+            4096,
+            2,
+            1,
+            0,
+            35988,
+            "child_count",
+            1
+          ],
+          [
+            4096,
+            6,
+            1,
+            0,
+            12,
+            "sample_threshold",
+            1
+          ],
+          [
+            4128,
+            1,
+            4,
+            2,
+            0,
+            "sample_threshold",
+            2
+          ],
+          [
+            4128,
+            2,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ],
+          [
+            4128,
+            3,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ]
+        ]
+      },
+      "inline": true,
+      "inner_trips": 3,
+      "linked_bytes": 200,
+      "linked_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "91d0cf7e4172af6f81de403aa7fc133c0db817b1aeeaf4b69aa725cf2cebbcd0",
+        "routes": {
+          "driver_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 66
+          },
+          "driver_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713397,
+            "scalar_adds": 0,
+            "steps": 70
+          },
+          "kernel_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 67
+          },
+          "kernel_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713344,
+            "scalar_adds": 0,
+            "steps": 63
+          }
+        }
+      },
+      "linked_sha256": "dc0f76bfcbdd4588b1ee1096d81c7861c6201b722b3fcfe5e5aa4ef3435d4a21",
+      "measured": {
+        "observed_instructions": 215996,
+        "profile_sha256": "cf17e4040d429f5391405ce2e0f71c8c9b57c32d54081e60d7e351094eda34be",
+        "scalar_calls": 2999,
+        "training_calls": 3000,
+        "vector_calls": 1
+      },
+      "module_sha256": "6e172e68fc9869ad7a5aba058b8e99d0009213f83b5fcd508919690d74db6b7f",
+      "native_events": {},
+      "pairs": {},
+      "passes": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireDeVector",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "settings": {
+        "DoDeVector": 1
+      },
+      "source_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "3d86cd594bbd43f2da2ec04fdf6bf1628dbe029d007e2f858eb55da1b91c12cb",
+        "routes": {
+          "driver_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 72
+          },
+          "driver_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713397,
+            "scalar_adds": 0,
+            "steps": 68
+          },
+          "kernel_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 67
+          },
+          "kernel_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713344,
+            "scalar_adds": 0,
+            "steps": 63
+          }
+        }
+      },
+      "symbolic_inputs_sha256": "d0d0d52ecfca6ea183f692e4416f397c169de30d5ad5394d49f4576d4462566a",
+      "unequal_addends": false
+    },
+    "scalar_only": {
+      "changed_functions": {
+        "AngelFireDeVector": [
+          4096
+        ],
+        "AngelFireReVectorizer": []
+      },
+      "changed_returns": [],
+      "initial_loop_checks": {
+        "AngelFireDeVector": [
+          [
+            4096,
+            1,
+            4,
+            2,
+            36000,
+            "inspect_children",
+            1
+          ],
+          [
+            4096,
+            2,
+            1,
+            0,
+            36000,
+            "child_count",
+            1
+          ],
+          [
+            4096,
+            6,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ],
+          [
+            4128,
+            1,
+            4,
+            2,
+            0,
+            "sample_threshold",
+            2
+          ],
+          [
+            4128,
+            2,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ],
+          [
+            4128,
+            3,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ]
+        ],
+        "AngelFireReVectorizer": [
+          [
+            4096,
+            1,
+            3,
+            1,
+            36000,
+            "child_count",
+            1
+          ],
+          [
+            4096,
+            2,
+            1,
+            0,
+            36000,
+            "child_count",
+            1
+          ],
+          [
+            4128,
+            1,
+            4,
+            2,
+            0,
+            "sample_threshold",
+            1
+          ],
+          [
+            4128,
+            2,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ],
+          [
+            4128,
+            3,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ]
+        ]
+      },
+      "inline": true,
+      "inner_trips": 3,
+      "linked_bytes": 184,
+      "linked_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "25ed77b07d84a0efb5b64580e851fc1a903cb5ef27c824935599176c94e1602a",
+        "routes": {
+          "driver_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 62
+          },
+          "driver_odd": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 62
+          },
+          "kernel_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 67
+          },
+          "kernel_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713344,
+            "scalar_adds": 0,
+            "steps": 63
+          }
+        }
+      },
+      "linked_sha256": "122eee33cf28a25d19f8f9b93211359f8440d3bc553181035a48975a705dd05b",
+      "measured": {
+        "observed_instructions": 216000,
+        "profile_sha256": "cf567436b66052f73be12aaa366ad194954bc58318ebbeed71cc0329b0fe6393",
+        "scalar_calls": 3000,
+        "training_calls": 3000,
+        "vector_calls": 0
+      },
+      "module_sha256": "6e172e68fc9869ad7a5aba058b8e99d0009213f83b5fcd508919690d74db6b7f",
+      "native_events": {
+        "cut": 1,
+        "de_pair": 1
+      },
+      "pairs": {
+        "AngelFireDeVector": [
+          {
+            "common_dominator": 4190,
+            "header": 4190,
+            "owner": 4096,
+            "sibling": 4191,
+            "sibling_samples": 36000,
+            "vector": 4192,
+            "vector_samples": 0
+          },
+          {
+            "cut_edges": [
+              [
+                4190,
+                4192,
+                4191
+              ]
+            ],
+            "owner": 4096,
+            "retired_blocks": [
+              4192
+            ]
+          }
+        ]
+      },
+      "passes": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireDeVector",
+        "AngelFireReVectorizer",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "settings": {
+        "DoDeVector": 1,
+        "DoReVectorizer": 1
+      },
+      "source_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "3d86cd594bbd43f2da2ec04fdf6bf1628dbe029d007e2f858eb55da1b91c12cb",
+        "routes": {
+          "driver_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 72
+          },
+          "driver_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713397,
+            "scalar_adds": 0,
+            "steps": 68
+          },
+          "kernel_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 67
+          },
+          "kernel_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713344,
+            "scalar_adds": 0,
+            "steps": 63
+          }
+        }
+      },
+      "symbolic_inputs_sha256": "8dac4c4be7c4be4edea3af9f5ced17f62abfff1a50cf409d9aac12a03e66a418",
+      "unequal_addends": false
+    },
+    "separate_callee": {
+      "changed_functions": {
+        "AngelFireDeVector": [
+          4128
+        ]
+      },
+      "changed_returns": [],
+      "initial_loop_checks": {
+        "AngelFireDeVector": [
+          [
+            4128,
+            1,
+            4,
+            2,
+            36000,
+            "inspect_children",
+            1
+          ],
+          [
+            4128,
+            2,
+            1,
+            0,
+            36000,
+            "child_count",
+            1
+          ],
+          [
+            4128,
+            5,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ]
+        ]
+      },
+      "inline": false,
+      "inner_trips": 3,
+      "linked_bytes": 120,
+      "linked_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "07b74454cfa0babbc7ed82f25028ecc28f88051916a01ff5cde3c45642c64262",
+        "routes": {
+          "driver_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 64
+          },
+          "driver_odd": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 64
+          },
+          "kernel_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 59
+          },
+          "kernel_odd": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 59
+          }
+        }
+      },
+      "linked_sha256": "0b093da550a0ce0d36947a549ebf19b8bc932cd64f5b16b64890e82fc12f2862",
+      "measured": {
+        "observed_instructions": 216000,
+        "profile_sha256": "cf567436b66052f73be12aaa366ad194954bc58318ebbeed71cc0329b0fe6393",
+        "scalar_calls": 3000,
+        "training_calls": 3000,
+        "vector_calls": 0
+      },
+      "module_sha256": "6e172e68fc9869ad7a5aba058b8e99d0009213f83b5fcd508919690d74db6b7f",
+      "native_events": {
+        "cut": 1,
+        "de_pair": 1
+      },
+      "pairs": {
+        "AngelFireDeVector": [
+          {
+            "common_dominator": 4149,
+            "header": 4149,
+            "owner": 4128,
+            "sibling": 4162,
+            "sibling_samples": 36000,
+            "vector": 4173,
+            "vector_samples": 0
+          },
+          {
+            "cut_edges": [
+              [
+                4149,
+                4173,
+                4162
+              ]
+            ],
+            "owner": 4128,
+            "retired_blocks": [
+              4173
+            ]
+          }
+        ]
+      },
+      "passes": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireDeVector",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "settings": {
+        "DoDeVector": 1,
+        "DoInline": 0
+      },
+      "source_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "3d86cd594bbd43f2da2ec04fdf6bf1628dbe029d007e2f858eb55da1b91c12cb",
+        "routes": {
+          "driver_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 72
+          },
+          "driver_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713397,
+            "scalar_adds": 0,
+            "steps": 68
+          },
+          "kernel_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 67
+          },
+          "kernel_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713344,
+            "scalar_adds": 0,
+            "steps": 63
+          }
+        }
+      },
+      "symbolic_inputs_sha256": "fee5e54ae861f3905d1f37eb5d72b90a17040edf4d4c853aae8af99f4ec60313",
+      "unequal_addends": false
+    },
+    "unequal_addends": {
+      "changed_functions": {
+        "AngelFireDeVector": [
+          4096
+        ]
+      },
+      "changed_returns": [
+        [
+          "driver",
+          1
+        ],
+        [
+          "driver",
+          3
+        ],
+        [
+          "driver",
+          2147483647
+        ],
+        [
+          "driver",
+          4294967295
+        ]
+      ],
+      "initial_loop_checks": {
+        "AngelFireDeVector": [
+          [
+            4096,
+            1,
+            4,
+            2,
+            36000,
+            "inspect_children",
+            1
+          ],
+          [
+            4096,
+            2,
+            1,
+            0,
+            36000,
+            "child_count",
+            1
+          ],
+          [
+            4096,
+            6,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ],
+          [
+            4128,
+            1,
+            4,
+            2,
+            0,
+            "sample_threshold",
+            2
+          ],
+          [
+            4128,
+            2,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ],
+          [
+            4128,
+            3,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ]
+        ]
+      },
+      "inline": true,
+      "inner_trips": 3,
+      "linked_bytes": 196,
+      "linked_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "9fc5b5f82770bddfe37197bc30ed49231c7032f5e3e5ab774d307b373bdf6d09",
+        "routes": {
+          "driver_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 64
+          },
+          "driver_odd": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 64
+          },
+          "kernel_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 69
+          },
+          "kernel_odd": {
+            "packed_adds": 12,
+            "return_bits": 1103101952,
+            "scalar_adds": 0,
+            "steps": 65
+          }
+        }
+      },
+      "linked_sha256": "901272ab87937163809ec4f0ef5c82f3bbbf9ff799d8aeee86cb49a19144361f",
+      "measured": {
+        "observed_instructions": 222000,
+        "profile_sha256": "940ab1887cb64dd8603d48cad470a1158a9d1e77c848cc2ff4f4ac8d62aa4b06",
+        "scalar_calls": 3000,
+        "training_calls": 3000,
+        "vector_calls": 0
+      },
+      "module_sha256": "3e5f162b8d6f54c5f6b7b87f7df79b997fb70b1792b9f4169ddf6fbd1316527c",
+      "native_events": {
+        "cut": 1,
+        "de_pair": 1
+      },
+      "pairs": {
+        "AngelFireDeVector": [
+          {
+            "common_dominator": 4201,
+            "header": 4201,
+            "owner": 4096,
+            "sibling": 4202,
+            "sibling_samples": 36000,
+            "vector": 4203,
+            "vector_samples": 0
+          },
+          {
+            "cut_edges": [
+              [
+                4201,
+                4203,
+                4202
+              ]
+            ],
+            "owner": 4096,
+            "retired_blocks": [
+              4203
+            ]
+          }
+        ]
+      },
+      "passes": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireDeVector",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "settings": {
+        "DoDeVector": 1
+      },
+      "source_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "027151ddf20dec6048f93b5011655e617dfe6dbb087002f657c1d0a7ae269212",
+        "routes": {
+          "driver_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 74
+          },
+          "driver_odd": {
+            "packed_adds": 12,
+            "return_bits": 1103102005,
+            "scalar_adds": 0,
+            "steps": 70
+          },
+          "kernel_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 69
+          },
+          "kernel_odd": {
+            "packed_adds": 12,
+            "return_bits": 1103101952,
+            "scalar_adds": 0,
+            "steps": 65
+          }
+        }
+      },
+      "symbolic_inputs_sha256": "d01fb74c4269ac898f0353c758a25781dcdbc6162db267c42e0497cb483ef4b1",
+      "unequal_addends": true
+    },
+    "unequal_one_vector_call": {
+      "changed_functions": {
+        "AngelFireDeVector": []
+      },
+      "changed_returns": [],
+      "initial_loop_checks": {
+        "AngelFireDeVector": [
+          [
+            4096,
+            1,
+            4,
+            2,
+            35988,
+            "inspect_children",
+            2
+          ],
+          [
+            4096,
+            2,
+            1,
+            0,
+            35988,
+            "child_count",
+            1
+          ],
+          [
+            4096,
+            6,
+            1,
+            0,
+            12,
+            "sample_threshold",
+            1
+          ],
+          [
+            4128,
+            1,
+            4,
+            2,
+            0,
+            "sample_threshold",
+            2
+          ],
+          [
+            4128,
+            2,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ],
+          [
+            4128,
+            3,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ]
+        ]
+      },
+      "inline": true,
+      "inner_trips": 3,
+      "linked_bytes": 212,
+      "linked_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "6b38e322576b5aa1e3a985e4a2ce5b9028833735771309ed260a6a0865c7f557",
+        "routes": {
+          "driver_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 68
+          },
+          "driver_odd": {
+            "packed_adds": 12,
+            "return_bits": 1103102005,
+            "scalar_adds": 0,
+            "steps": 72
+          },
+          "kernel_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 69
+          },
+          "kernel_odd": {
+            "packed_adds": 12,
+            "return_bits": 1103101952,
+            "scalar_adds": 0,
+            "steps": 65
+          }
+        }
+      },
+      "linked_sha256": "a0fa54fc0d7305dfa7054a4fb80c6abb5f27cb8ab48fa512d1fe0669a16c2ac0",
+      "measured": {
+        "observed_instructions": 221996,
+        "profile_sha256": "7440a1b2ca3f739f871a73e31ac196e6c577b19eb4d602932d19cc4cff655874",
+        "scalar_calls": 2999,
+        "training_calls": 3000,
+        "vector_calls": 1
+      },
+      "module_sha256": "3e5f162b8d6f54c5f6b7b87f7df79b997fb70b1792b9f4169ddf6fbd1316527c",
+      "native_events": {},
+      "pairs": {},
+      "passes": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireDeVector",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "settings": {
+        "DoDeVector": 1
+      },
+      "source_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "027151ddf20dec6048f93b5011655e617dfe6dbb087002f657c1d0a7ae269212",
+        "routes": {
+          "driver_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 74
+          },
+          "driver_odd": {
+            "packed_adds": 12,
+            "return_bits": 1103102005,
+            "scalar_adds": 0,
+            "steps": 70
+          },
+          "kernel_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 69
+          },
+          "kernel_odd": {
+            "packed_adds": 12,
+            "return_bits": 1103101952,
+            "scalar_adds": 0,
+            "steps": 65
+          }
+        }
+      },
+      "symbolic_inputs_sha256": "d16416e38be1a240508d18d201534d947c3d2df40707a19e1bff3128d73589cc",
+      "unequal_addends": true
+    },
+    "vector_without_store": {
+      "changed_functions": {
+        "AngelFireReVectorizer": []
+      },
+      "changed_returns": [],
+      "initial_loop_checks": {
+        "AngelFireReVectorizer": [
+          [
+            4096,
+            1,
+            4,
+            2,
+            36000,
+            "inspect_children",
+            1
+          ],
+          [
+            4096,
+            2,
+            1,
+            0,
+            36000,
+            "child_count",
+            1
+          ],
+          [
+            4096,
+            6,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ],
+          [
+            4128,
+            1,
+            4,
+            2,
+            0,
+            "sample_threshold",
+            1
+          ],
+          [
+            4128,
+            2,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ],
+          [
+            4128,
+            3,
+            1,
+            0,
+            0,
+            "sample_threshold",
+            1
+          ]
+        ]
+      },
+      "inline": true,
+      "inner_trips": 3,
+      "linked_bytes": 212,
+      "linked_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "2ab3c427a5a087512d35db2441447ba2d7635c6655a9351af716f86d8e1e9d31",
+        "routes": {
+          "driver_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 70
+          },
+          "driver_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713397,
+            "scalar_adds": 0,
+            "steps": 66
+          },
+          "kernel_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 67
+          },
+          "kernel_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713344,
+            "scalar_adds": 0,
+            "steps": 63
+          }
+        }
+      },
+      "linked_sha256": "bf3bc7559249d81151bb3f312162c26c61320c9bcbaf010ddff383eb39b1c46a",
+      "measured": {
+        "observed_instructions": 204000,
+        "profile_sha256": "9be8bd3eb0452f821494edea4cfc9342e3bec4db37bf732632fcc82ba3e71e5f",
+        "scalar_calls": 0,
+        "training_calls": 3000,
+        "vector_calls": 3000
+      },
+      "module_sha256": "6e172e68fc9869ad7a5aba058b8e99d0009213f83b5fcd508919690d74db6b7f",
+      "native_events": {
+        "re_pair": 1
+      },
+      "pairs": {
+        "AngelFireReVectorizer": [
+          {
+            "common_dominator": 4190,
+            "header": 4190,
+            "owner": 4096,
+            "sibling": 4191,
+            "sibling_samples": 0,
+            "vector": 4192,
+            "vector_samples": 36000
+          }
+        ]
+      },
+      "passes": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireReVectorizer",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "settings": {
+        "DoReVectorizer": 1
+      },
+      "source_cpu": {
+        "checked_calls": 16,
+        "paths_sha256": "3d86cd594bbd43f2da2ec04fdf6bf1628dbe029d007e2f858eb55da1b91c12cb",
+        "routes": {
+          "driver_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713397,
+            "scalar_adds": 12,
+            "steps": 72
+          },
+          "driver_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713397,
+            "scalar_adds": 0,
+            "steps": 68
+          },
+          "kernel_even": {
+            "packed_adds": 0,
+            "return_bits": 1094713344,
+            "scalar_adds": 12,
+            "steps": 67
+          },
+          "kernel_odd": {
+            "packed_adds": 12,
+            "return_bits": 1094713344,
+            "scalar_adds": 0,
+            "steps": 63
+          }
+        }
+      },
+      "symbolic_inputs_sha256": "cb2f75f42154ea02c2b43a54f606fc62e1346653444b0519218165435ff1a81d",
+      "unequal_addends": false
+    }
+  }
+}

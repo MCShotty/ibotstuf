@@ -6,17 +6,18 @@ and original fingerprints](../evidence/retained-checkpoints.json) identify
 which claims and inputs came from that work. This restart uses a separate
 series of local reconstruction milestones.
 
-[Latest checkpoint · 783 · Running all optimization passes together on Windows zlib](#reconstruction-783--running-all-optimization-passes-together-on-windows-zlib)
+[Latest checkpoint · 784 · Removing a cold vector loop in a linked Windows PE](#reconstruction-784--removing-a-cold-vector-loop-in-a-linked-windows-pe)
 
 The independent compiler reproduces all 13 default passes and the
 complete linked code on the shipped Mono profile (601 selected functions,
 1,504,272 output bytes) and on the measured Windows zlib workload
 (23 selected functions, 43,788 output bytes). Intel's dispatcher has
 23 call sites. Checkpoint 783 also compares the 22 sites that perform
-optimization together on that zlib workload. The remaining work includes
-carrying active late vector rewrites through linked PE output, finding whether a
-production path supplies an absolute switch table to the writer, and verifying
-exception delivery on Microsoft Windows.
+optimization together on that zlib workload. Checkpoint 784 matches a
+positive late de-vectorization rewrite through linked code and hardware
+execution. It also identifies an input on which the original rewrite changes
+the returned value. Remaining work includes linked vector widening, a
+production absolute switch-table handoff, and exception delivery on Windows.
 [Mono](../evidence/intel-1.0.10072.1125/package-mono-pe-dispatch.json) · [zlib](../evidence/intel-1.0.10072.1125/zlib-pe-dispatch-image.json) · [Remaining work and evidence](#rebuild-order)
 
 ## Reconstruction 1 · Control flow
@@ -19128,6 +19129,49 @@ one of those rewrites remains open.
 
 [Loop checks](../reference/late_vector_screen.py) · [Dominator reuse](../reference/loop_analysis.py) · [Decoded pass pipeline](../tools/decoded_dispatch_pipeline.py) · [Zlib compiler and execution comparison](../tools/audit_intel_zlib_late_vectors.py) · [Per-loop decisions, writer results and execution counts](../evidence/intel-1.0.10072.1125/zlib-late-vector-passes.json)
 
+## Reconstruction 784 · Removing a cold vector loop in a linked Windows PE
+
+Intel's optional de-vectorizer can remove the only branch to a packed
+arithmetic loop. We compiled a Windows PE with a caller, a scalar loop
+using `VADDSS`, and a sibling using `VADDPS`. Each training call ran on
+an x86-64 CPU. Ten combinations of code, profile and pass settings went
+through the original compiler and the reconstruction at two image bases.
+Every pass fingerprint, final symbolic instruction, relocation and linked
+byte matched. The source and linked functions also ran on hardware.
+
+| Training case | Guard executions | Scalar / packed loop iterations | Original Intel decision |
+| --- | ---: | ---: | --- |
+| 3,000 scalar calls | 12,000 | 36,000 / 0 | Remove the packed loop |
+| One of those calls uses the packed loop | 12,000 | 35,988 / 12 | Keep both loops |
+| 2,499 scalar calls, three inner iterations | 9,996 | 29,988 / 0 | Fail the 30,000 loop threshold |
+| 2,500 scalar calls, three inner iterations | 10,000 | 30,000 / 0 | Remove the packed loop |
+| 2,499 scalar calls, four inner iterations | 9,996 | 39,984 / 0 | Select the pair and keep the branch |
+
+With inlining enabled, Intel removed the packed loop from the caller and
+kept both paths in the separately emitted callee. Disabling inlining moved
+the same rewrite into the callee. On the 3,000-call profile the linked
+section was 184 bytes with the late passes enabled and 212 bytes with
+them disabled. An odd input originally ran twelve packed adds. After
+specialization it ran twelve scalar adds in the caller. The low-lane sum
+was 12 in both versions. The re-vectorizer also selected a hot packed
+loop with arithmetic alone and returned before widening it.
+
+Changing the packed loop's addend from 1 to 2 exposed a correctness limit
+in Intel's original decision. Scalar-only training still removed the packed
+loop. On all four odd verification inputs the original code computed 24
+and the linked caller computed 12, before the caller's final XOR. One
+observed call through the packed path preserved all four original results.
+The selection checks arithmetic family and profile counts. Those checks
+can succeed when the two paths compute different values.
+
+The classifier comparison covered every one of the 19,817 LLVM opcode
+names in the pinned Intel build. Upstream LLVM supplied the register
+classes. The recovered exclusions, scalar mnemonic rule and arithmetic
+family tables reproduced all four Intel answers for every opcode. This
+PE exercises pruning without zero-definition motion. Positive widening,
+zero motion and spill cleanup on linked PE workloads remain open.
+[Loop selection and pruning](../reference/late_vector_screen.py) · [Opcode classifications](../reference/late_vector_opcodes.py) · [Windows PE and CPU comparison](../tools/audit_intel_late_vector_siblings.py) · [Profiles, decisions, returns and linked hashes](../evidence/intel-1.0.10072.1125/late-vector-siblings.json)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -19154,6 +19198,9 @@ one of those rewrites remains open.
    Checkpoint 783 verifies all 22 optimization sites in combination on
    zlib and recovers the effect of an earlier dominator tree on both late
    vector passes, including the checks lost after inlining.
+   Checkpoint 784 carries an admitted late de-vectorization candidate through
+   edge removal, linked output and execution, and verifies how an unseen
+   packed input can change its result.
    Checkpoint 706 reproduces all default block-alignment choices from the
    profile and independently measured instruction sizes. Checkpoint 707
    reconstructs the complete call graph and function order from the

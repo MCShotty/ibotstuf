@@ -84,6 +84,7 @@ def observe(path, image):
 class VectorPairProbe(InlineCloneProbe):
     def __init__(self, image):
         super().__init__(image)
+        self.heap_cursor, self.allocations = self.heap_base, {}
         handlers = ((0x172D390, self.length), (0x17097D0, self.is_lower))
         map_ranges(self.machine, image, (*RANGES.values(), *TABLES, *((site, site + 1) for site, _ in handlers)),
                    UC_PROT_READ | UC_PROT_EXEC, reuse_pages=True)
@@ -123,10 +124,13 @@ class VectorPairProbe(InlineCloneProbe):
 
     def opcode_classes(self, names):
         rows = {}
+        cursor = self.heap_cursor
         for name in names:
             self.put(INST, "I", self.opcodes[name])
             rows[name] = tuple(self.call(method, ((UC_X86_REG_RCX, BUILDER), (UC_X86_REG_RDX, INST)), count=20_000) & 0xFF
                                for _, method in METHODS)
+            # The original routine frees its temporary mnemonic string before returning.
+            self.heap_cursor = cursor
         return rows
 
     def make_loop(self, blocks, children):

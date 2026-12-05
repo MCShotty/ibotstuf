@@ -10,6 +10,10 @@ import subprocess
 INTEL_X86_MEMORY_FOLD_SHA256 = "a8bbe699506fdd525577669bb009ef373271c8cdee7bbf01b5833b915758f010"
 
 
+def wide_register_opcodes(tool):
+    return set(subprocess.check_output([tool, "--wide-register-opcodes"], text=True).splitlines())
+
+
 def instruction_flags(tool):
     lines = subprocess.check_output([tool, "--instruction-flags"], text=True).splitlines()
     return {name: int(flags) for name, flags in (line.split() for line in lines)}

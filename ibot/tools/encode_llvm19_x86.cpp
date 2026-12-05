@@ -292,6 +292,20 @@ int main(int argc, char **argv) {
     llvm::MCTargetOptions options;
     std::unique_ptr<llvm::MCAsmInfo> assembly(target->createMCAsmInfo(*registers, triple, options));
     std::unique_ptr<llvm::MCInstrInfo> instructions(target->createMCInstrInfo());
+    if (argc == 2 && std::string(argv[1]) == "--wide-register-opcodes") {
+        for (unsigned i = 0; i < instructions->getNumOpcodes(); ++i) {
+            for (const auto &operand : instructions->get(i).operands()) {
+                if (operand.OperandType != llvm::MCOI::OPERAND_REGISTER || operand.RegClass < 0)
+                    continue;
+                unsigned bits = registers->getRegClass(operand.RegClass).getSizeInBits();
+                if (bits == 128 || bits == 256 || bits == 512) {
+                    std::cout << instructions->getName(i).str() << '\n';
+                    break;
+                }
+            }
+        }
+        return 0;
+    }
     if (argc == 2 && std::string(argv[1]) == "--memory-operands") {
         printMemoryOperands(*instructions);
         return 0;
