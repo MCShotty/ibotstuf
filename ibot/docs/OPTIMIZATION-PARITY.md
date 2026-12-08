@@ -6,7 +6,7 @@ and original fingerprints](../evidence/retained-checkpoints.json) identify
 which claims and inputs came from that work. This restart uses a separate
 series of local reconstruction milestones.
 
-[Latest checkpoint · 799 · How branch misses change switch promotion](#reconstruction-799--how-branch-misses-change-switch-promotion)
+[Latest checkpoint · 800 · Which miss-selected switches get guards](#reconstruction-800--which-miss-selected-switches-get-guards)
 
 The independent compiler reproduces all 13 default passes and the
 complete linked code on the shipped Mono profile (601 selected functions,
@@ -47,6 +47,9 @@ Checkpoint 798 connects nine frequency controls to the PE compiler and
 verifies which callback and switch targets take a direct path on the CPU.
 Checkpoint 799 follows the two branch-miss controls through selection,
 shared switch cases and the table loads that execute on each path.
+Checkpoint 800 reproduces the miss-selected switch decisions on Intel's
+shipped Mono profile. Both runs agree through all 13 pass boundaries.
+The original writer comparison for this setting is pending.
 Remaining work includes the final linked behavior of admitted indexed stores,
 a production absolute switch-table handoff, and exception delivery on Microsoft Windows.
 [Mono](../evidence/intel-1.0.10072.1125/package-mono-pe-dispatch.json) · [zlib](../evidence/intel-1.0.10072.1125/zlib-pe-dispatch-image.json) · [Remaining work and evidence](#rebuild-order)
@@ -19809,6 +19812,36 @@ default comparisons and checkpoint 798's frequency comparisons also
 reproduced their recorded results.
 [Target selection and index guards](../reference/decoded_jump_promotion.py) · [Compiler and CPU comparison](../tools/audit_intel_promotion_misses_pe.py) · [Selector returns, table reads and linked hashes](../evidence/intel-1.0.10072.1125/promotion-misses-pe.json)
 
+## Reconstruction 800 · Which miss-selected switches get guards
+
+Intel's shipped Mono profile contains 17,135 branch records, including
+4,884 with positive miss counts. Changing the compiler to use its
+miss-based selector with a 1% minimum kept the same 601 functions and
+changed the output of the indirect promotion pass.
+
+| Policy | Rewritten indirect call sites | Rewritten switch sites | Switch comparisons |
+| --- | ---: | ---: | ---: |
+| Shipped frequency policy | 16 | 13 | 30 |
+| Miss-based selection at 1% | 0 | 18 | 43 |
+
+The miss selector returned a positive prefix at 25 switches. Seven had
+a live index and an available scratch register. Intel chose the
+target-address comparison mode for those switches, then discarded their
+prefixes because the target-address option was disabled. Intel used the
+unrefined live-out register set at the terminal jump. The reconstruction
+now uses that set for the same decision. At one of the 18 rewritten
+switches, a single selected destination produced nine index comparisons.
+In another switch, the order in which local branches and table entries
+acquired symbols put case 265 ahead of case 14. This placed the wider
+comparison in the same position as Intel's pass output.
+
+At both load addresses the independent compiler matched the original's
+opcode and block layout fingerprints, function ranks, fragments and
+alignment across all 13 passes. The independent writer produced
+1,503,640 bytes per placement. Comparison against the original writer's
+linked bytes remains open for this policy.
+[Original pass and selector capture](../evidence/intel-1.0.10072.1125/package-mono-miss-promotion-pass-capture.json) · [Placement comparisons](../evidence/intel-1.0.10072.1125/package-mono-miss-promotion.json) · [Reproduction tool](../tools/audit_package_mono_miss_promotion.py)
+
 ## Rebuild order
 
 1. **Compose the default passes.** The 13-call default sequence and the
@@ -19826,6 +19859,9 @@ reproduced their recorded results.
    per-transfer limits and frequency thresholds through linked execution.
    Checkpoint 799 verifies how a positive miss threshold changes those
    choices, the number of comparisons and the location of the switch load.
+   Checkpoint 800 verifies the miss selector and the following register
+   gate on the shipped Mono profile through every pass boundary. The
+   linked image from the original writer remains to be compared.
    Checkpoint 777 integrates the optional static fence pass through inlining,
    final layout, static exception-word relocation and hardware execution.
    Checkpoint 778 follows the optional direct compare-exchange retry rewrite

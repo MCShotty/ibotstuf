@@ -113,6 +113,51 @@ def register_transfer(row, descriptor, aliases, subregisters, *, call_summary=No
     return killed, frozenset().union(*(aliases[r] for r in reads))
 
 
+def raw_block_live_out(function, descriptors, aliases, subregisters, call_summaries, opcode_flags):
+    """Solve the unrefined live-out masks read at terminal switches by indirect promotion."""
+    @cache
+    def mask(registers):
+        return sum(1 << register for register in registers)
+
+    successors = {block.label: tuple(edge.target for edge in block.successors) for block in function.blocks}
+    predecessors = {label: [] for label in successors}
+    transfers = {}
+    for block in function.blocks:
+        killed = generated = 0
+        for row in reversed(block.code):
+            kills, reads = register_transfer(
+                row, descriptors[row.opcode], aliases, subregisters,
+                call_summary=call_summaries.get(call_symbol(row)), is_call=bool(opcode_flags[row.opcode] & (1 << 7)))
+            kill = mask(kills)
+            killed |= kill
+            generated = (generated & ~kill) | mask(reads)
+        transfers[block.label] = killed, generated
+        for successor in successors[block.label]:
+            predecessors[successor].append(block.label)
+
+    entries = dict.fromkeys(successors, 0)
+    outputs = {}
+    exit_mask = ((1 << len(aliases)) - 1) & ~(1 << EFLAGS)
+    queue = deque(reversed(function.layout))
+    pending = set(queue)
+    while queue:
+        label = queue.popleft()
+        pending.remove(label)
+        live = 0 if successors[label] else exit_mask
+        for successor in successors[label]:
+            live |= entries[successor]
+        outputs[label] = live
+        killed, generated = transfers[label]
+        entry = (live & ~killed) | generated
+        if entries[label] != entry:
+            entries[label] = entry
+            for previous in predecessors[label]:
+                if previous not in pending:
+                    queue.append(previous)
+                    pending.add(previous)
+    return outputs
+
+
 def decoded_live_registers(function, descriptors, aliases, subregisters, *, call_summaries=None, tail_sites=(),
                            opcode_flags=None):
     """Compute the refined instruction live-in and block live-out masks."""

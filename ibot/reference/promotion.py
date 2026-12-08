@@ -8,6 +8,10 @@ from .control_flow import UNKNOWN_COUNT
 from .x86_shortening import shorten_opcode
 
 
+# The ordered LLVM GR64 class returned by this Intel build, including its extended registers.
+JUMP_TABLE_SCRATCH_REGISTERS = (51, 54, 56, 60, 55, 119, 120, 121, 122, *range(292, 308), 53, 125, 126, 123, 124, 52)
+
+
 @dataclass(frozen=True, slots=True)
 class PromotionOptions:
     """Initialized target-selection options for ordinary calls and indexed switch guards."""

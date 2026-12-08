@@ -8,7 +8,7 @@ from ibot.reference.decoded_jump_promotion import (
 )
 from ibot.reference.decoded_module import DecodedBlock, DecodedFunction
 from ibot.reference.indirect_call_module import BoundIndexJump, PromotionTags, SourceCall, promote_module_calls
-from ibot.reference.promotion import CallProfileEntry, PromotionOptions, TargetPrefix
+from ibot.reference.promotion import JUMP_TABLE_SCRATCH_REGISTERS, CallProfileEntry, PromotionOptions, TargetPrefix
 from ibot.reference.x86_shortening import Instruction
 
 
@@ -27,6 +27,21 @@ class MixedModulePromotionTests(unittest.TestCase):
                 self.assertEqual(result.targets[SourceCall(1, 10, 0)], entries[:length])
                 row, = (r for block in result.functions[1].blocks for r in block.code if r.opcode == 'CALL64r')
                 self.assertEqual(annotation_value(row, self.tags.by_target_or_index), None if use_misses else 0)
+
+    def test_miss_selector_preserves_the_register_mode_until_the_target_guard_gate(self):
+        edges = (Edge(20, EdgeKind.INDIRECT, 90, 9), Edge(30, EdgeKind.INDIRECT, 10, 0))
+        blocks = (DecodedBlock(10, (self.jump,), 100, edges, True), DecodedBlock(20, (), 90), DecodedBlock(30, (), 10))
+        fn = DecodedFunction(10, blocks, (10, 20, 30), 100)
+        bound = {(1, 32): BoundIndexJump((20, 30), 54)}
+        full = set(JUMP_TABLE_SCRATCH_REGISTERS)
+        for live, use_misses, guards in ((full, True, 1), (full - {125}, True, 0), (full - {54, 125}, True, 1),
+                                         (full | {28}, True, 0), (full - {125}, False, 1)):
+            with self.subTest(live=live, use_misses=use_misses):
+                options = PromotionOptions(site_percentage=0, minimum_miss_percent=1, use_mispredicts=use_misses,
+                                           general_limit=1)
+                result = promote_module_calls({1: fn}, {}, self.tags, options=options, index_jumps=bound,
+                                              jump_live_out=lambda _fn, _label: live)
+                self.assertEqual(len(result.generated.get(SourceCall(1, 10, 0), ())), guards)
 
     def test_frequency_options_apply_to_calls_and_tables_at_their_respective_cutoffs(self):
         edges = (Edge(20, EdgeKind.INDIRECT, 7, 0), Edge(30, EdgeKind.INDIRECT, 3, 0))

@@ -1,0 +1,986 @@
+{
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "module_sha256": "9fa3acd4d3a7e99f3c9123b98f47cae1449e82018171ed3557a1ef7c65fb96ed",
+  "profile_sha256": "9b9ef6268c46bdf51565d52904abae3e1464d35723ac4173d4225851859589a8",
+  "shipped_profile": "2f1a30e6-35d5-4b5e-bdd4-e3be119db54a",
+  "branch_records_by_misses": {
+    "positive": 4884,
+    "zero": 12251
+  },
+  "xed_version": "v2025.06.08",
+  "llvm_version": "19.1.7",
+  "parsed_values": {
+    "use_mispredicts": true,
+    "minimum_miss_percent": 1
+  },
+  "stock": {
+    "promotion": {
+      "switch_tables": 115,
+      "profile_sites": 195,
+      "ranked_sites": 212,
+      "budget": 130892,
+      "marked_sites": 83,
+      "rewritten_sites": 29,
+      "added_blocks": 82
+    },
+    "inlined_calls": 351,
+    "linked_bytes": 1504272,
+    "switch_sites": 13,
+    "call_sites": 16
+  },
+  "first_different_pass": "IndirectCallPromotion",
+  "switches_added": [
+    749901,
+    762067,
+    762915,
+    1607631,
+    1621376,
+    1630642,
+    2683571,
+    2762588,
+    2811601,
+    3799883,
+    4391433
+  ],
+  "switches_removed": [
+    848646,
+    849414,
+    1633586,
+    1872966,
+    3190408,
+    3744156
+  ],
+  "original_linked_image_verified": false,
+  "result": {
+    "selected_functions": 601,
+    "promotion": {
+      "switch_tables": 115,
+      "profile_sites": 195,
+      "ranked_sites": 212,
+      "budget": 130892,
+      "marked_sites": 83,
+      "rewritten_sites": 18,
+      "added_blocks": 43
+    },
+    "switches": [
+      {
+        "function_rva": 749856,
+        "jump_rva": 749901,
+        "block_offset": 32,
+        "block_count": 144,
+        "site_count": 151,
+        "index": 51,
+        "used": [
+          54
+        ],
+        "index_live": true,
+        "register_choice": 0,
+        "target_mode": false,
+        "native_prefix": 1,
+        "selected_destinations": [
+          {
+            "case_indices": [
+              2,
+              3
+            ],
+            "samples": 91,
+            "misses": 11
+          }
+        ],
+        "case_indices": [
+          2,
+          3
+        ]
+      },
+      {
+        "function_rva": 750144,
+        "jump_rva": 750257,
+        "block_offset": 94,
+        "block_count": 102,
+        "site_count": 105,
+        "index": 51,
+        "used": [
+          54
+        ],
+        "index_live": true,
+        "register_choice": 124,
+        "target_mode": true,
+        "native_prefix": 1,
+        "selected_destinations": [
+          {
+            "case_indices": [
+              4
+            ],
+            "samples": 46,
+            "misses": 8
+          }
+        ],
+        "case_indices": []
+      },
+      {
+        "function_rva": 761984,
+        "jump_rva": 762067,
+        "block_offset": 64,
+        "block_count": 1843,
+        "site_count": 1876,
+        "index": 51,
+        "used": [
+          54
+        ],
+        "index_live": true,
+        "register_choice": 0,
+        "target_mode": false,
+        "native_prefix": 1,
+        "selected_destinations": [
+          {
+            "case_indices": [
+              16,
+              17
+            ],
+            "samples": 1067,
+            "misses": 321
+          }
+        ],
+        "case_indices": [
+          16,
+          17
+        ]
+      },
+      {
+        "function_rva": 762832,
+        "jump_rva": 762915,
+        "block_offset": 64,
+        "block_count": 1702,
+        "site_count": 1767,
+        "index": 51,
+        "used": [
+          54
+        ],
+        "index_live": true,
+        "register_choice": 0,
+        "target_mode": false,
+        "native_prefix": 1,
+        "selected_destinations": [
+          {
+            "case_indices": [
+              16,
+              17
+            ],
+            "samples": 1021,
+            "misses": 47
+          }
+        ],
+        "case_indices": [
+          16,
+          17
+        ]
+      },
+      {
+        "function_rva": 786592,
+        "jump_rva": 786662,
+        "block_offset": 48,
+        "block_count": 108,
+        "site_count": 111,
+        "index": 51,
+        "used": [
+          54
+        ],
+        "index_live": true,
+        "register_choice": 0,
+        "target_mode": false,
+        "native_prefix": 1,
+        "selected_destinations": [
+          {
+            "case_indices": [
+              5
+            ],
+            "samples": 42,
+            "misses": 2
+          }
+        ],
+        "case_indices": [
+          5
+        ]
+      },
+      {
+        "function_rva": 847472,
+        "jump_rva": 847526,
+        "block_offset": 32,
+        "block_count": 8352,
+        "site_count": 8613,
+        "index": 51,
+        "used": [
+          54
+        ],
+        "index_live": true,
+        "register_choice": 0,
+        "target_mode": false,
+        "native_prefix": 1,
+        "selected_destinations": [
+          {
+            "case_indices": [
+              0
+            ],
+            "samples": 7407,
+            "misses": 272
+          }
+        ],
+        "case_indices": [
+          0
+        ]
+      },
+      {
+        "function_rva": 1607456,
+        "jump_rva": 1607631,
+        "block_offset": 163,
+        "block_count": 118,
+        "site_count": 122,
+        "index": 51,
+        "used": [
+          54
+        ],
+        "index_live": true,
+        "register_choice": 0,
+        "target_mode": false,
+        "native_prefix": 1,
+        "selected_destinations": [
+          {
+            "case_indices": [
+              2,
+              3
+            ],
+            "samples": 73,
+            "misses": 11
+          }
+        ],
+        "case_indices": [
+          2,
+          3
+        ]
+      },
+      {
+        "function_rva": 1621312,
+        "jump_rva": 1621376,
+        "block_offset": 45,
+        "block_count": 130,
+        "site_count": 136,
+        "index": 51,
+        "used": [
+          54
+        ],
+        "index_live": true,
+        "register_choice": 0,
+        "target_mode": false,
+        "native_prefix": 1,
+        "selected_destinations": [
+          {
+            "case_indices": [
+              2,
+              5,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13
+            ],
+            "samples": 69,
+            "misses": 6
+          }
+        ],
+        "case_indices": [
+          2,
+          5,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ]
+      },
+      {
+        "function_rva": 1630576,
+        "jump_rva": 1630642,
+        "block_offset": 46,
+        "block_count": 550,
+        "site_count": 569,
+        "index": 51,
+        "used": [
+          54
+        ],
+        "index_live": true,
+        "register_choice": 0,
+        "target_mode": false,
+        "native_prefix": 1,
+        "selected_destinations": [
+          {
+            "case_indices": [
+              2,
+              3,
+              14
+            ],
+            "samples": 405,
+            "misses": 16
+          }
+        ],
+        "case_indices": [
+          2,
+          3,
+          14
+        ]
+      },
+      {
+        "function_rva": 1633408,
+        "jump_rva": 1633586,
+        "block_offset": 151,
+        "block_count": 443,
+        "site_count": 472,
+        "index": 51,
+        "used": [
+          54
+        ],
+        "index_live": true,
+        "register_choice": 125,
+        "target_mode": true,
+        "native_prefix": 1,
+        "selected_destinations": [
+          {
+            "case_indices": [
+              2
+            ],
+            "samples": 394,
+            "misses": 8
+          }
+        ],
+        "case_indices": []
+      },
+      {
+        "function_rva": 1761856,
+        "jump_rva": 1762064,
+        "block_offset": 197,
+        "block_count": 266,
+        "site_count": 278,
+        "index": 119,
+        "used": [
+          54
+        ],
+        "index_live": true,
+        "register_choice": 53,
+        "target_mode": true,
+        "native_prefix": 1,
+        "selected_destinations": [
+          {
+            "case_indices": [
+              0
+            ],
+            "samples": 151,
+            "misses": 4
+          }
+        ],
+        "case_indices": []
+      },
+      {
+        "function_rva": 1764272,
+        "jump_rva": 1764418,
+        "block_offset": 135,
+        "block_count": 615,
+        "site_count": 648,
+        "index": 119,
+        "used": [
+          54
+        ],
+        "index_live": true,
+        "register_choice": 53,
+        "target_mode": true,
+        "native_prefix": 1,
+        "selected_destinations": [
+          {
+            "case_indices": [
+              0
+            ],
+            "samples": 360,
+            "misses": 86
+          }
+        ],
+        "case_indices": []
+      },
+      {
+        "function_rva": 2683536,
+        "jump_rva": 2683571,
+        "block_offset": 15,
+        "block_count": 195,
+        "site_count": 201,
+        "index": 51,
+        "used": [
+          119
+        ],
+        "index_live": true,
+        "register_choice": 0,
+        "target_mode": false,
+        "native_prefix": 1,
+        "selected_destinations": [
+          {
+            "case_indices": [
+              0,
+              1,
+              2,
+              3,
+              6,
+              7
+            ],
+            "samples": 103,
+            "misses": 9
+          }
+        ],
+        "case_indices": [
+          0,
+          1,
+          2,
+          3,
+          6,
+          7
+        ]
+      },
+      {
+        "function_rva": 2685664,
+        "jump_rva": 2685766,
+        "block_offset": 82,
+        "block_count": 200,
+        "site_count": 204,
+        "index": 51,
+        "used": [
+          54
+        ],
+        "index_live": true,
+        "register_choice": 0,
+        "target_mode": false,
+        "native_prefix": 1,
+        "selected_destinations": [
+          {
+            "case_indices": [
+              0
+            ],
+            "samples": 162,
+            "misses": 4
+          }
+        ],
+        "case_indices": [
+          0
+        ]
+      },
+      {
+        "function_rva": 2690144,
+        "jump_rva": 2690262,
+        "block_offset": 98,
+        "block_count": 318,
+        "site_count": 323,
+        "index": 51,
+        "used": [
+          54
+        ],
+        "index_live": true,
+        "register_choice": 0,
+        "target_mode": false,
+        "native_prefix": 2,
+        "selected_destinations": [
+          {
+            "case_indices": [
+              5
+            ],
+            "samples": 157,
+            "misses": 3
+          },
+          {
+            "case_indices": [
+              1
+            ],
+            "samples": 63,
+            "misses": 2
+          }
+        ],
+        "case_indices": [
+          5,
+          1
+        ]
+      },
+      {
+        "function_rva": 2762416,
+        "jump_rva": 2762588,
+        "block_offset": 161,
+        "block_count": 300,
+        "site_count": 307,
+        "index": 54,
+        "used": [
+          54
+        ],
+        "index_live": true,
+        "register_choice": 0,
+        "target_mode": false,
+        "native_prefix": 1,
+        "selected_destinations": [
+          {
+            "case_indices": [
+              0
+            ],
+            "samples": 181,
+            "misses": 33
+          }
+        ],
+        "case_indices": [
+          0
+        ]
+      },
+      {
+        "function_rva": 2782016,
+        "jump_rva": 2782079,
+        "block_offset": 52,
+        "block_count": 368,
+        "site_count": 381,
+        "index": 119,
+        "used": [
+          54
+        ],
+        "index_live": true,
+        "register_choice": 53,
+        "target_mode": true,
+        "native_prefix": 1,
+        "selected_destinations": [
+          {
+            "case_indices": [
+              0
+            ],
+            "samples": 193,
+            "misses": 26
+          }
+        ],
+        "case_indices": []
+      },
+      {
+        "function_rva": 2782336,
+        "jump_rva": 2811601,
+        "block_offset": 29241,
+        "block_count": 347,
+        "site_count": 357,
+        "index": 51,
+        "used": [
+          51
+        ],
+        "index_live": true,
+        "register_choice": 0,
+        "target_mode": false,
+        "native_prefix": 1,
+        "selected_destinations": [
+          {
+            "case_indices": [
+              2,
+              3,
+              4,
+              5,
+              265,
+              14
+            ],
+            "samples": 56,
+            "misses": 10
+          }
+        ],
+        "case_indices": [
+          2,
+          3,
+          4,
+          5,
+          265,
+          14
+        ]
+      },
+      {
+        "function_rva": 3190096,
+        "jump_rva": 3190408,
+        "block_offset": 290,
+        "block_count": 243,
+        "site_count": 251,
+        "index": 51,
+        "used": [
+          54
+        ],
+        "index_live": true,
+        "register_choice": 126,
+        "target_mode": true,
+        "native_prefix": 2,
+        "selected_destinations": [
+          {
+            "case_indices": [
+              9
+            ],
+            "samples": 232,
+            "misses": 2
+          },
+          {
+            "case_indices": [
+              8
+            ],
+            "samples": 6,
+            "misses": 3
+          }
+        ],
+        "case_indices": []
+      },
+      {
+        "function_rva": 3289552,
+        "jump_rva": 3289651,
+        "block_offset": 77,
+        "block_count": 261,
+        "site_count": 275,
+        "index": 51,
+        "used": [
+          54
+        ],
+        "index_live": true,
+        "register_choice": 0,
+        "target_mode": false,
+        "native_prefix": 1,
+        "selected_destinations": [
+          {
+            "case_indices": [
+              0
+            ],
+            "samples": 179,
+            "misses": 14
+          }
+        ],
+        "case_indices": [
+          0
+        ]
+      },
+      {
+        "function_rva": 3612080,
+        "jump_rva": 3612162,
+        "block_offset": 53,
+        "block_count": 635,
+        "site_count": 651,
+        "index": 51,
+        "used": [
+          54
+        ],
+        "index_live": true,
+        "register_choice": 0,
+        "target_mode": false,
+        "native_prefix": 1,
+        "selected_destinations": [
+          {
+            "case_indices": [
+              7
+            ],
+            "samples": 429,
+            "misses": 74
+          }
+        ],
+        "case_indices": [
+          7
+        ]
+      },
+      {
+        "function_rva": 3743856,
+        "jump_rva": 3744156,
+        "block_offset": 272,
+        "block_count": 1082,
+        "site_count": 1106,
+        "index": 54,
+        "used": [
+          56
+        ],
+        "index_live": true,
+        "register_choice": 51,
+        "target_mode": true,
+        "native_prefix": 1,
+        "selected_destinations": [
+          {
+            "case_indices": [
+              3
+            ],
+            "samples": 829,
+            "misses": 46
+          }
+        ],
+        "case_indices": []
+      },
+      {
+        "function_rva": 3799472,
+        "jump_rva": 3799883,
+        "block_offset": 389,
+        "block_count": 103,
+        "site_count": 105,
+        "index": 51,
+        "used": [
+          54
+        ],
+        "index_live": true,
+        "register_choice": 0,
+        "target_mode": false,
+        "native_prefix": 1,
+        "selected_destinations": [
+          {
+            "case_indices": [
+              7
+            ],
+            "samples": 30,
+            "misses": 5
+          }
+        ],
+        "case_indices": [
+          7
+        ]
+      },
+      {
+        "function_rva": 4013840,
+        "jump_rva": 4014163,
+        "block_offset": 301,
+        "block_count": 156,
+        "site_count": 160,
+        "index": 51,
+        "used": [
+          54
+        ],
+        "index_live": true,
+        "register_choice": 0,
+        "target_mode": false,
+        "native_prefix": 1,
+        "selected_destinations": [
+          {
+            "case_indices": [
+              6
+            ],
+            "samples": 82,
+            "misses": 19
+          }
+        ],
+        "case_indices": [
+          6
+        ]
+      },
+      {
+        "function_rva": 4389072,
+        "jump_rva": 4391433,
+        "block_offset": 2336,
+        "block_count": 529,
+        "site_count": 537,
+        "index": 51,
+        "used": [
+          51
+        ],
+        "index_live": true,
+        "register_choice": 0,
+        "target_mode": false,
+        "native_prefix": 1,
+        "selected_destinations": [
+          {
+            "case_indices": [
+              27
+            ],
+            "samples": 77,
+            "misses": 20
+          }
+        ],
+        "case_indices": [
+          27
+        ]
+      }
+    ],
+    "native_selectors": {
+      "call": {
+        "visited": 57,
+        "reached_miss_selector": 16,
+        "prefix_lengths": [
+          [
+            0,
+            16
+          ]
+        ],
+        "positive_prefixes": 0
+      },
+      "switch": {
+        "visited": 54,
+        "reached_miss_selector": 28,
+        "prefix_lengths": [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            23
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "positive_prefixes": 25
+      }
+    },
+    "inlined_calls": 334,
+    "stages": [
+      {
+        "name": "input",
+        "shape": {
+          "functions": 601,
+          "blocks": 46185,
+          "mc_instructions": 324601,
+          "layout_and_opcodes_sha256": "d05573d4af90789efdf4e98fa442ae47fb2afa21f7a4087704393fd2947b983d"
+        },
+        "rank_fragment_alignment_sha256": "78b35508122928006a4830785264da160b20c1eab0341c21814cd764cc7fbbae"
+      },
+      {
+        "name": "RemoveNops",
+        "shape": {
+          "functions": 601,
+          "blocks": 46185,
+          "mc_instructions": 323380,
+          "layout_and_opcodes_sha256": "c7d9a8d151e192c50cd6d91c7aee1730470fb07cd0c0d61c6f022753c2a8bfe7"
+        },
+        "rank_fragment_alignment_sha256": "78b35508122928006a4830785264da160b20c1eab0341c21814cd764cc7fbbae"
+      },
+      {
+        "name": "NormalizeCFG",
+        "shape": {
+          "functions": 601,
+          "blocks": 45839,
+          "mc_instructions": 323379,
+          "layout_and_opcodes_sha256": "b22a59274ff7a558790f7f769db231697b5324d5d6b5f660775e9bf8c7d50d47"
+        },
+        "rank_fragment_alignment_sha256": "e01b3284b694e16e74fbf86fc7bc3644f5b712d28e452398e02f457213a8d580"
+      },
+      {
+        "name": "IndirectCallPromotion",
+        "shape": {
+          "functions": 601,
+          "blocks": 45882,
+          "mc_instructions": 323465,
+          "layout_and_opcodes_sha256": "0b0ecd541dab9aa20a8b7d14e151d8ec5392f97a656bda45903b065c0bf291e3"
+        },
+        "rank_fragment_alignment_sha256": "884465636c516d96c496ccbbcdb60b39d5e485e75e313708253bb2cb8cd8b4f7"
+      },
+      {
+        "name": "AngelFireInliner",
+        "shape": {
+          "functions": 601,
+          "blocks": 47549,
+          "mc_instructions": 328528,
+          "layout_and_opcodes_sha256": "5a116f255a13fb144069b017a48fe8986e5ac3bb17ff0ac695c3c083615c0ca8"
+        },
+        "rank_fragment_alignment_sha256": "39208b9d7abe0727dfee7bd91e330d4b3abe3ff0144668562f040e060bc9375c"
+      },
+      {
+        "name": "IBTMispredictOpt",
+        "shape": {
+          "functions": 601,
+          "blocks": 47549,
+          "mc_instructions": 328528,
+          "layout_and_opcodes_sha256": "5a116f255a13fb144069b017a48fe8986e5ac3bb17ff0ac695c3c083615c0ca8"
+        },
+        "rank_fragment_alignment_sha256": "39208b9d7abe0727dfee7bd91e330d4b3abe3ff0144668562f040e060bc9375c"
+      },
+      {
+        "name": "ReorderBasicBlocks",
+        "shape": {
+          "functions": 601,
+          "blocks": 47549,
+          "mc_instructions": 328528,
+          "layout_and_opcodes_sha256": "282bcbe8e85ab9ed80bbe7f63cde4913826e735c0ba64908f9f7461e34522da0"
+        },
+        "rank_fragment_alignment_sha256": "75eec8d3b19cb9cee327b7e9d24500d02b3471404d7455fbb1b7e5c15fed754f"
+      },
+      {
+        "name": "AngelFireFalseDepBreaker",
+        "shape": {
+          "functions": 601,
+          "blocks": 47549,
+          "mc_instructions": 328528,
+          "layout_and_opcodes_sha256": "282bcbe8e85ab9ed80bbe7f63cde4913826e735c0ba64908f9f7461e34522da0"
+        },
+        "rank_fragment_alignment_sha256": "75eec8d3b19cb9cee327b7e9d24500d02b3471404d7455fbb1b7e5c15fed754f"
+      },
+      {
+        "name": "SplitFunctions",
+        "shape": {
+          "functions": 601,
+          "blocks": 47549,
+          "mc_instructions": 331067,
+          "layout_and_opcodes_sha256": "df79b08b34ee5f1e1af6992ab088916c01abd9fd8b46c6157c7b58b369db9bbc"
+        },
+        "rank_fragment_alignment_sha256": "22c64120eb04937ea4ffdb162116f315ae01995c9dbce3f8b0724b893cf47297"
+      },
+      {
+        "name": "ReorderFunctions",
+        "shape": {
+          "functions": 601,
+          "blocks": 47549,
+          "mc_instructions": 331067,
+          "layout_and_opcodes_sha256": "df79b08b34ee5f1e1af6992ab088916c01abd9fd8b46c6157c7b58b369db9bbc"
+        },
+        "rank_fragment_alignment_sha256": "0946f14b5f43d3ef94aa82cda2a7f36ac877f422b3888aa81769c99b4ed329cf"
+      },
+      {
+        "name": "FixupBranches",
+        "shape": {
+          "functions": 601,
+          "blocks": 47549,
+          "mc_instructions": 331067,
+          "layout_and_opcodes_sha256": "0213d8424a302974a43c8c46ee3854a8fa95b52755f6589edf03570935eaad28"
+        },
+        "rank_fragment_alignment_sha256": "0946f14b5f43d3ef94aa82cda2a7f36ac877f422b3888aa81769c99b4ed329cf"
+      },
+      {
+        "name": "NormalizeCFG",
+        "shape": {
+          "functions": 601,
+          "blocks": 47353,
+          "mc_instructions": 331067,
+          "layout_and_opcodes_sha256": "9613d18dd9cbe5c5b231ba6dd130f95a9b2309bc296ffdf5a036f389ff1620c8"
+        },
+        "rank_fragment_alignment_sha256": "6dc255699d783ec569c7d7e3f0fcb090743b47e96fae99c87be6603c74c6014d"
+      },
+      {
+        "name": "AngelFireTPause",
+        "shape": {
+          "functions": 601,
+          "blocks": 47353,
+          "mc_instructions": 331067,
+          "layout_and_opcodes_sha256": "9613d18dd9cbe5c5b231ba6dd130f95a9b2309bc296ffdf5a036f389ff1620c8"
+        },
+        "rank_fragment_alignment_sha256": "6dc255699d783ec569c7d7e3f0fcb090743b47e96fae99c87be6603c74c6014d"
+      },
+      {
+        "name": "AlignerPass",
+        "shape": {
+          "functions": 601,
+          "blocks": 47353,
+          "mc_instructions": 331067,
+          "layout_and_opcodes_sha256": "9613d18dd9cbe5c5b231ba6dd130f95a9b2309bc296ffdf5a036f389ff1620c8"
+        },
+        "rank_fragment_alignment_sha256": "e649927f4862218b55b2b4b8caf66ac88b78f0b0e3f4057e1e3c4e5bbb545dab"
+      }
+    ],
+    "function_order": {
+      "count": 601,
+      "sha256": "35f874fa13b59aa82cec73ca5dda96a0c24b013fb3bb9cdab8759adb7b9a52c3"
+    },
+    "symbolic_inputs_sha256": "3d3bffc3657e1c9fcc1ccbca0469c37ad85a46cc99b527f94b6c54391632580e",
+    "layout_relocations": 46082,
+    "source_relocations": 11976,
+    "unlinked_sha256": "7be3dc9d984afb17051f314ff4dd4beca8f3b625a9b1cfbb5e1fca16bbfe2c41",
+    "linked_bytes": 1503640
+  },
+  "placements": [
+    {
+      "load_address": 5368709120,
+      "independent_linked_sha256": "453c1e1f148c08345030bca96b4af53f34a4ff68057fa4bf2610354675aaa023"
+    },
+    {
+      "load_address": 139637976727552,
+      "independent_linked_sha256": "e16ef3f86246f3f22b59199916478594d32cba9678b03296345ef91fb8c6d31c"
+    }
+  ]
+}

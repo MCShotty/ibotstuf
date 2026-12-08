@@ -44,10 +44,14 @@ def movable_index_fetches(code: Sequence[Instruction], related_tag: int, lea_tag
     return tuple(reversed(moved))
 
 
-def rank_jump_table_targets(labels: Sequence[int], profiles: Mapping[int, tuple[int, int]]) -> list[JumpTableTarget]:
+def rank_jump_table_targets(labels: Sequence[int], profiles: Mapping[int, tuple[int, int]], *,
+                            symbol_order: Mapping[int, int] | None = None) -> list[JumpTableTarget]:
     """Rank one bound subtable. Each eligible symbol has the profile of its first matching successor."""
     slots = [(label, index) for index, label in enumerate(labels) if label in profiles]
-    msvc_sort(slots, lambda a, b: a[0] < b[0])
+    if symbol_order is None:
+        msvc_sort(slots, lambda a, b: a[0] < b[0])
+    else:
+        msvc_sort(slots, lambda a, b: symbol_order[a[0]] < symbol_order[b[0]])
     indices = defaultdict(list)
     for label, index in slots:
         indices[label].append(index)

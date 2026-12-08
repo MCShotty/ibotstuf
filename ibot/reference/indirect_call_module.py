@@ -11,12 +11,14 @@ from .decoded_call_promotion import annotation_value, call_scratch_register, rew
 from .decoded_jump_promotion import rank_jump_table_targets, rewrite_jump_table_indices, selected_index_guards
 from .decoded_block_layout import place_profiled_blocks
 from .decoded_function_order import DecodedOrder, order_decoded_functions
+from .decoded_liveness import EFLAGS
 from .decoded_module import DecodedFunction
 from .guarded_block_layout import fix_guarded_branches
 from .inline_module import DirectTarget, DispatchedInlining, dispatch_decoded_inlining
 from .inline_traversal import InlineInstruction
 from .pass_dispatch import DEFAULT_SETTINGS, PassSite
-from .promotion import CallProfileEntry, PromotionOptions, block_admits_promotion, call_promotion_candidates
+from .promotion import (JUMP_TABLE_SCRATCH_REGISTERS, CallProfileEntry, PromotionOptions, block_admits_promotion,
+                        call_promotion_candidates, select_jump_table_register)
 from .x86_shortening import ANNOTATION_MARKER, Instruction, prime_operand_count
 
 
@@ -39,6 +41,7 @@ class BoundIndexJump(NamedTuple):
     case_labels: tuple[int, ...]
     index_register: int
     fetch_locations: tuple[int, ...] = ()
+    symbol_order: Mapping[int, int] | None = None
 
 
 class ModuleCallPromotion(NamedTuple):
@@ -53,6 +56,7 @@ def promote_module_calls(
     tags: PromotionTags, *, percentage: int | None = None, original_calls: bool = False, relative: bool = False,
     options: PromotionOptions = PromotionOptions(),
     index_jumps: Mapping[tuple[int, int], BoundIndexJump] | None = None,
+    jump_live_out: Callable[[DecodedFunction, int], Collection[int]] | None = None,
 ) -> ModuleCallPromotion:
     """Rank profiled calls and bound PIC dispatches together, then apply their respective target selectors.
 
@@ -60,7 +64,8 @@ def promote_module_calls(
     Generated labels are fresh across the module. Equal-weight sites share
     the cutoff, independent of the concrete allocation addresses used to break ties.
     Bound tables are keyed by function and original instruction location. An empty
-    fetch list leaves the table lookup ahead of the guards.
+    fetch list leaves the table lookup ahead of the guards. The PE path supplies the original unrefined
+    live-out set for the current terminal jump, including earlier rewrites to the function.
     """
     locations, candidates = {}, {}
     jumps, jump_weights = {}, {}
@@ -84,7 +89,7 @@ def promote_module_calls(
                     bound = index_jumps[address, row.location]
                     edges = {e.target: (UNKNOWN_COUNT if e.samples is None else e.samples,
                                         UNKNOWN_COUNT if e.misses is None else e.misses) for e in reversed(block.successors)}
-                    ranked = rank_jump_table_targets(bound.case_labels, edges)
+                    ranked = rank_jump_table_targets(bound.case_labels, edges, symbol_order=bound.symbol_order)
                     jumps[site] = (SourceCall(address, block.label, index), bound, ranked)
                     jump_weights[site] = sum(t.count for t in ranked) & UNKNOWN_COUNT
                 if row.opcode not in ("CALL64r", "CALL64m"):
@@ -145,6 +150,18 @@ def promote_module_calls(
             function = replace(function, blocks=(*function.blocks[:position], block, *function.blocks[position + 1:]))
         if selection.admits(site) and block_admits_promotion(block.count, options.minimum_block_count):
             groups, guards = selected_index_guards(ranked, jump_weights[site], options)
+            if guards and jump_live_out is not None:
+                live = jump_live_out(function, label)
+                if EFLAGS in live:
+                    guards = 0
+                elif options.use_mispredicts:
+                    jump = block.code[-1]
+                    used = {reg for kind, reg in jump.operands[:prime_operand_count(jump.operands)] if kind == 1}
+                    _, by_target = select_jump_table_register(bound.index_register, used, live,
+                                                              JUMP_TABLE_SCRATCH_REGISTERS, by_target=False)
+                    # The miss selector preserves this mode. The default target-address guard option is off.
+                    if by_target:
+                        guards = 0
             if guards and bound.index_register:
                 new = tuple(next(labels) for _ in range(guards))
                 fetch = () if options.use_mispredicts else tuple(
