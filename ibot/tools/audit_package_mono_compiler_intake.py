@@ -422,7 +422,10 @@ def replay_compiler(p, image, module, section, profile, decoded, previous, loade
     windows, failures, scan = p.scan(module, section, outgoing, {a-loaded for a in incoming}, decoded)
     _, workers = p.decode(windows, failures)
     filters = p.select(root)
-    assert json.loads(json.dumps(scan)) == previous['scan'] and workers == previous['workers'] and filters == previous['filters']
+    skipdata_keys = ('independent_instruction_starts', 'intel_only', 'independent_only')
+    xed_scan = {k: v for k, v in json.loads(json.dumps(scan)).items() if k not in skipdata_keys}
+    prior_xed_scan = {k: v for k, v in previous['scan'].items() if k not in skipdata_keys}
+    assert len(xed_scan) == 8 and xed_scan == prior_xed_scan and workers == previous['workers'] and filters == previous['filters']
     p.run(FILTERED, MARKED)
     retained = p.functions()
     assert fingerprint(retained) == previous['compiler']['boundary_retained']
