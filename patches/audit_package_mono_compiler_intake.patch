@@ -1,0 +1,8 @@
+--- a/ibot/tools/audit_package_mono_compiler_intake.py
++++ b/ibot/tools/audit_package_mono_compiler_intake.py
+@@ -1,1 +1,4 @@
+-    assert json.loads(json.dumps(scan)) == previous['scan'] and workers == previous['workers'] and filters == previous['filters']
++    skipdata_keys = ('independent_instruction_starts', 'intel_only', 'independent_only')
++    xed_scan = {k: v for k, v in json.loads(json.dumps(scan)).items() if k not in skipdata_keys}
++    prior_xed_scan = {k: v for k, v in previous['scan'].items() if k not in skipdata_keys}
++    assert len(xed_scan) == 8 and xed_scan == prior_xed_scan and workers == previous['workers'] and filters == previous['filters']

@@ -1,9 +1,0 @@
-{
-  "input_sha256": "b9c08cf290014632d043baa7c6e5564493cf81ce564b0ce5dbef3f8a945b166c",
-  "host": "Linux x86_64",
-  "conditions": 16,
-  "arithmetic_flag_combinations": 64,
-  "register_pairs": 4,
-  "return_value_comparisons": 4096,
-  "differing_return_status_flags": 4032
-}

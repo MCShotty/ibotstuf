@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ibotstuf"
+version = "0.806.0"
+description = "Clean-room reverse engineering, binary anatomy, SEH unwind, and compiler-parity models for Intel iBOT (ibtpgo64.dll)."
+readme = "README.md"
+requires-python = ">=3.10"
+keywords = ["intel", "ibot", "pgo", "bolt", "reverse-engineering", "pe", "seh", "flatbuffers"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+    "Topic :: Software Development :: Compilers",
+    "Topic :: Software Development :: Disassemblers",
+]
+
+[project.optional-dependencies]
+audit = [
+    "pefile>=2023.2.7",
+    "unicorn>=2.0.1",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
