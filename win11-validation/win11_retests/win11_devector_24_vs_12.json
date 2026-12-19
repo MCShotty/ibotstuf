@@ -1,0 +1,29 @@
+{
+  "ibtpgo64_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "scalar_only_training": {
+    "scalar_training_calls": 3000,
+    "vector_training_calls": 0,
+    "devector_edge_cuts": 1,
+    "linked_bytes": 196,
+    "translated_driver_vaddss": 1,
+    "translated_driver_vaddps": 0,
+    "native_win11_orig_even_float": 12.0,
+    "native_win11_orig_odd_float": 24.0,
+    "native_win11_trans_even_float": 12.0,
+    "native_win11_trans_odd_float": 12.0,
+    "diverged_on_odd_input": true
+  },
+  "one_vector_call_control": {
+    "scalar_training_calls": 2999,
+    "vector_training_calls": 1,
+    "devector_edge_cuts": 0,
+    "linked_bytes": 212,
+    "translated_driver_vaddss": 1,
+    "translated_driver_vaddps": 1,
+    "native_win11_orig_even_float": 12.0,
+    "native_win11_orig_odd_float": 24.0,
+    "native_win11_trans_even_float": 12.0,
+    "native_win11_trans_odd_float": 24.0,
+    "diverged_on_odd_input": false
+  }
+}

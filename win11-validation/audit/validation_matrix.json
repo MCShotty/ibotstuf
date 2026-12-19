@@ -1,0 +1,3547 @@
+{
+  "repository": {
+    "url": "https://github.com/MCShotty/ibotstuf",
+    "local_path": "C:\\Users\\23j20\\Downloads\\iBOT Article\\work\\repo",
+    "branch": "main",
+    "head_commit": "3325857e3912612acb6aaf807daf47a974d94ada",
+    "head_date": "2026-12-19 11:16:53 +0530",
+    "head_message": "Unify repository: restore Reconstructions 1-802 ibot/ tree with Reconstructions 803-806, docs, and packaging",
+    "referenced_commit_in_article": "3325857e3912612acb6aaf807daf47a974d94ada",
+    "referenced_commit_equals_head": true,
+    "commits_ahead_of_referenced": 0,
+    "total_commits": 809,
+    "tags": [],
+    "recent_commits": [
+      {
+        "hash": "3325857e3912612acb6aaf807daf47a974d94ada",
+        "date": "2026-12-19",
+        "msg": "Unify repository: restore Reconstructions 1-802 ibot/ tree with Reconstructions 803-806, docs, and packaging"
+      },
+      {
+        "hash": "2c60a6803300fb9a2811b01d19e0c538e3a697a7",
+        "date": "2026-12-15",
+        "msg": "Reorganize repository into src/ibotstuf layout with docs, tools, tests, and patches"
+      },
+      {
+        "hash": "d6bdb7f39e2cc843254b3cc29064e7473d61e14d",
+        "date": "2026-12-09",
+        "msg": "Add Reconstructions 803-806: ibtpgo64.dll anatomy, SEH unwind, apo.config decoder, Mono miss writer, tests & docs"
+      },
+      {
+        "hash": "b1a23b095ae996e0127c1a88963e68a7fac8b71f",
+        "date": "2026-12-08",
+        "msg": "Match Intel miss-selected switch decisions on the shipped Mono profile"
+      },
+      {
+        "hash": "f557bbff6f19c18c4b24e9b6c91d837e61220fc9",
+        "date": "2026-12-05",
+        "msg": "Reproduce miss-based promotion, shared switch guards and table reads"
+      }
+    ]
+  },
+  "inventory_summary": {
+    "total_files": 2021,
+    "total_bytes": 42104728,
+    "file_inventory_json": "C:\\Users\\23j20\\Downloads\\iBOT Article\\work\\audit\\repo_file_inventory.json",
+    "extension_counts": {
+      ".py": 1039,
+      ".json": 837,
+      ".md": 78,
+      ".s": 39,
+      ".c": 19,
+      ".cpp": 2,
+      ".h": 2,
+      "<noext>": 1,
+      ".png": 1,
+      ".pdf": 1,
+      ".patch": 1,
+      ".toml": 1
+    },
+    "top_level_counts": {
+      "ibot/tools": 922,
+      "ibot/evidence": 901,
+      "ibot/reference": 115,
+      "ibot/tests": 65,
+      "docs/reference": 4,
+      "ibot/docs": 4,
+      "<root>": 3,
+      "docs/article": 3,
+      "docs/ARCHITECTURE.md": 1,
+      "ibot/README.md": 1,
+      "patches/README.md": 1,
+      "patches/audit_package_mono_compiler_intake.patch": 1
+    },
+    "bundled_executables_or_dlls": [],
+    "bundled_binary_doc_assets": [
+      {
+        "path": "docs/article/figures/ibot_benchmarks_chart.png",
+        "size_bytes": 313111,
+        "sha256": "6d2b0158fa5f4705d343a4728996072d7defbee005770ea6384f8256613a4a63",
+        "ext": ".png"
+      },
+      {
+        "path": "docs/article/intel-ibot-pgo-cyberpunk2077-geekbench.pdf",
+        "size_bytes": 609508,
+        "sha256": "92e1adee55ae9e6f40ecc7dfc71dc8d806367d49d7c3725c3d0f8586581ece04",
+        "ext": ".pdf"
+      }
+    ],
+    "evidence_json_count": 834,
+    "evidence_dll_hashes": {
+      "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1": 809
+    },
+    "evidence_module_hashes": {
+      "c17c73cb781ed3b14f7a9b5b28bf59a7ff45af2b8f3f869bd40ef219c2f57688": 27,
+      "9fa3acd4d3a7e99f3c9123b98f47cae1449e82018171ed3557a1ef7c65fb96ed": 26,
+      "7b3e1c000f545cab2f80dcf71c09bd8ae3c8ba6fd656333bd06939268fef7855": 2,
+      "f441c5b46bea666598da3af3a8d53568989806ac3c507a28d6776b8221757861": 1,
+      "8876442bb25283f8f6c4ca08d694c1bb7149f07b0490fc898b08a9976c53d95b": 1,
+      "21ea1fecf31a48bb9917edf159ec0d351141b4bbc327248d9d30e56f5093b6f1": 1
+    },
+    "trace_agent_sha256_count": {
+      "c810ff30323b00896b6693918006889c7b40be9dc08ca98cfdef8ca976e29441": 11
+    },
+    "historical_chapters_md_count": 65,
+    "reference_module_count": 115,
+    "reference_domain_counts": {
+      "binary_anatomy_and_dispatch": 3,
+      "cfg_decode_relocation_core": 19,
+      "icp_and_switch_promotion": 8,
+      "inliner": 4,
+      "ipc_profiles_presets_cache": 9,
+      "layout_splitting_ordering": 14,
+      "microarch_passes": 11,
+      "mispredict_opt": 3,
+      "performance_controller_affinity": 4,
+      "seh_and_unwind": 5,
+      "vectorizer": 35
+    },
+    "tools_file_count": 922,
+    "tools_domain_counts": {
+      "fixtures_asm_c": 56,
+      "host_execution_checks": 4,
+      "icp_switch_audits": 68,
+      "inliner_audits": 29,
+      "layout_split_order_audits": 116,
+      "microarch_pass_audits": 50,
+      "mispredict_audits": 28,
+      "native_helpers_c_cpp": 7,
+      "other_intel_audits": 236,
+      "package_and_mono_audits": 57,
+      "reconstructions_803_806_and_unwind": 8,
+      "runtime_config_cache_affinity_audits": 20,
+      "seh_eh_audits": 26,
+      "vectorizer_audits": 192,
+      "zlib_audits": 25
+    },
+    "tools_external_deps": {
+      "pefile": 752,
+      "unicorn": 697,
+      "capstone": 242,
+      "subprocess": 117,
+      "llvm19_mc": 164,
+      "wine": 11
+    },
+    "test_file_count": 65,
+    "test_method_count": 266,
+    "test_files_with_conditional_skip": [
+      {
+        "file": "test_translated_handler_unwind.py",
+        "test_methods": 6,
+        "has_conditional_skip": true
+      }
+    ],
+    "optimization_parity_headings": {
+      "total_lines": 20532,
+      "reconstruction_count": 804,
+      "min": 1,
+      "max": 806,
+      "missing_nums": [
+        801,
+        802
+      ]
+    },
+    "duplicate_docs_identical": {
+      "docs/reference/REVERSE-ENGINEERING.md == ibot/docs/REVERSE-ENGINEERING.md": true,
+      "docs/article/PGO-CYBERPUNK2077-GEEKBENCH6.md == ibot/docs/PGO-CYBERPUNK2077-GEEKBENCH6.md": true
+    }
+  },
+  "key_verified_constants": {
+    "zlib_branch_rate": {
+      "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+      "module_sha256": "c17c73cb781ed3b14f7a9b5b28bf59a7ff45af2b8f3f869bd40ef219c2f57688",
+      "llvm_version": "19.1.7",
+      "profile": {
+        "measured_profile_sha256": "24e4a23d51f24362c9d1b5c77a5f8ce75e02d10d413f49a86b593df00ad381f2",
+        "scaled_function": [
+          10640,
+          11186
+        ],
+        "factor": 128,
+        "branch_rva": 10765,
+        "target_rva": 10771,
+        "measured_taken": 1694,
+        "controlled_taken": 216832
+      },
+      "profile_sha256": {
+        "11910": "a3dc7a857b77c83b062627c68cfecc63f581fe04c9780663b4b86ed71f38e762",
+        "11911": "10d35392089190281af57239525412817bfe6afdeebb70a54cd0dd069ff90f7d"
+      },
+      "results": {
+        "11910": {
+          "blocks_before": 32,
+          "blocks_after": 32,
+          "rewrites": 0,
+          "head_count": 216832,
+          "taken_samples": 216832,
+          "taken_misses": 11910,
+          "fallthrough_samples": 21376,
+          "linked_region": {
+            "offset": 1613,
+            "join_offset": 1619,
+            "x64": "0f831d000000",
+            "instructions": [
+              "jae"
+            ]
+          },
+          "compression_calls": 1861,
+          "compression_outcomes": {
+            "skip": 1694,
+            "execute": 167
+          },
+          "outcome_sequence_sha256": "9e1d7f2081b4822441e4de56df9604a217c5345a963eefe2d9045b423d227362",
+          "image_bytes": 43804,
+          "unlinked_sha256": "1d2da8c09a927a53cbac087b1658fd1a3da1f679f4e5aff006436d31a130429c",
+          "linked_sha256": "f9872d928096ec77a1dc70173bd08745e90fff3f0ac0f5d3858ecc0e7d426361",
+          "default_options": {
+            "min_execution_count": 1000,
+            "min_known_rate_percent": 5,
+            "min_mispredict_count": 10000,
+            "max_region_instructions": 10,
+            "max_region_blocks": 2,
+            "max_stack_instructions": 5,
+            "function_limit": 0,
+            "region_start": 0,
+            "dry_run": 0
+          }
+        },
+        "11911": {
+          "blocks_before": 32,
+          "blocks_after": 31,
+          "rewrites": 1,
+          "head_count": 216832,
+          "taken_samples": 216832,
+          "taken_misses": 11911,
+          "fallthrough_samples": 21376,
+          "linked_region": {
+            "offset": 1613,
+            "join_offset": 1656,
+            "x64": "488d6424f00f9244240980442409000f944424084c89042441c1e802807c2408014c0f450424488d642410",
+            "instructions": [
+              "lea",
+              "setb",
+              "add",
+              "sete",
+              "mov",
+              "shr",
+              "cmp",
+              "cmovne",
+              "lea"
+            ]
+          },
+          "compression_calls": 1861,
+          "compression_outcomes": {
+            "skip": 1694,
+            "execute": 167
+          },
+          "outcome_sequence_sha256": "9e1d7f2081b4822441e4de56df9604a217c5345a963eefe2d9045b423d227362",
+          "image_bytes": 43820,
+          "unlinked_sha256": "c589b568d41ded596a5ae4a49e0f94b7249925721878e8381cee9c58eeebb14c",
+          "linked_sha256": "be812e077a4741338ac7507c0ef7ba609c00b13219acb83eb2af32b04297e9bf",
+          "default_options": {
+            "min_execution_count": 1000,
+            "min_known_rate_percent": 5,
+            "min_mispredict_count": 10000,
+            "max_region_instructions": 10,
+            "max_region_blocks": 2,
+            "max_stack_instructions": 5,
+            "function_limit": 0,
+            "region_start": 0,
+            "dry_run": 0
+          }
+        }
+      }
+    },
+    "zlib_branch_conversion_121ad_10000": {
+      "linked_region": {
+        "offset": 9299,
+        "join_offset": 9345,
+        "x64": "488d6424f00f9d44240980442409000f944424084c891c244183c301807c2408010f44c24c0f451c24488d642410",
+        "instructions": [
+          "lea",
+          "setge",
+          "add",
+          "sete",
+          "mov",
+          "add",
+          "cmp",
+          "cmove",
+          "cmovne",
+          "lea"
+        ]
+      },
+      "native_pass": {
+        "default_options": {
+          "min_execution_count": 1000,
+          "min_known_rate_percent": 5,
+          "min_mispredict_count": 10000,
+          "max_region_instructions": 10,
+          "max_region_blocks": 2,
+          "max_stack_instructions": 5,
+          "function_limit": 0,
+          "region_start": 0,
+          "dry_run": 0
+        },
+        "stages": [
+          "LegalityCheck",
+          "LinearizeRegion",
+          "ConvertSimpleMOV",
+          "SanitizeLoadStore",
+          "RestoreRegisters",
+          "AddComputeEFLAGS",
+          "SpillAndRestoreEFLAGS",
+          "OffsetStackRef",
+          "MoveStackPointer"
+        ],
+        "rewrites": 1,
+        "head_count": 18176,
+        "taken_samples": 17920,
+        "taken_misses": 10000,
+        "fallthrough_samples": 256,
+        "blocks_before": 149,
+        "blocks_after": 148,
+        "compared_functions": 23,
+        "exit_edges": [
+          [
+            74165,
+            18176,
+            0
+          ]
+        ],
+        "replacement": [
+          "LEA64r",
+          "SETCCm",
+          "ADD8mi",
+          "SETCCm",
+          "MOV64mr",
+          "ADD32ri8",
+          "CMP8mi",
+          "CMOV32rr",
+          "CMOV64rm",
+          "LEA64r"
+        ]
+      }
+    },
+    "zlib_all_measured_branches_summary": {
+      "regions_total": 292,
+      "regions_entered_9_stages": 26,
+      "regions_rewritten_installed": 18,
+      "screening_outcomes": {
+        "cached_block": 4,
+        "cached_head": 83,
+        "instruction": 128,
+        "size": 42,
+        "structural": 35
+      }
+    },
+    "pass_sites_23": [
+      {
+        "site_dec": 1532715,
+        "site_hex": "0x17632b",
+        "name": "IBTDebugDumpPass",
+        "run_hex": "0x3333e0",
+        "vtable_hex": "0x1ec7898",
+        "option_slot": 408,
+        "value_bytes": 4
+      },
+      {
+        "site_dec": 1532836,
+        "site_hex": "0x1763a4",
+        "name": "RemoveNops",
+        "run_hex": "0x331560",
+        "vtable_hex": "0x1ec7968",
+        "option_slot": 512,
+        "value_bytes": 4
+      },
+      {
+        "site_dec": 1532958,
+        "site_hex": "0x17641e",
+        "name": "AngelFireRemovePrefetch",
+        "run_hex": "0x336cb0",
+        "vtable_hex": "0x1ec79f8",
+        "option_slot": 624,
+        "value_bytes": 4
+      },
+      {
+        "site_dec": 1533109,
+        "site_hex": "0x1764b5",
+        "name": "AngelFireNtStoreOptimizer",
+        "run_hex": "0x3378b0",
+        "vtable_hex": "0x1ec7a88",
+        "option_slot": 560,
+        "value_bytes": 4
+      },
+      {
+        "site_dec": 1533338,
+        "site_hex": "0x17659a",
+        "name": "AngelFireVect",
+        "run_hex": "0x346f40",
+        "vtable_hex": "0x1ec7b18",
+        "option_slot": 400,
+        "value_bytes": 4
+      },
+      {
+        "site_dec": 1533457,
+        "site_hex": "0x176611",
+        "name": "NormalizeCFG",
+        "run_hex": "0x330050",
+        "vtable_hex": "0x1ec7ba8",
+        "option_slot": 504,
+        "value_bytes": 4
+      },
+      {
+        "site_dec": 1533571,
+        "site_hex": "0x176683",
+        "name": "IBTPeekCmpxchg",
+        "run_hex": "0x34d0b0",
+        "vtable_hex": "0x1ec7c38",
+        "option_slot": 424,
+        "value_bytes": 4
+      },
+      {
+        "site_dec": 1534056,
+        "site_hex": "0x176868",
+        "name": "IndirectCallPromotion",
+        "run_hex": "0x359b60",
+        "vtable_hex": "0x1ec7cc8",
+        "option_slot": 376,
+        "value_bytes": 4
+      },
+      {
+        "site_dec": 1534168,
+        "site_hex": "0x1768d8",
+        "name": "AngelFireInliner",
+        "run_hex": "0x3657c0",
+        "vtable_hex": "0x1ec7d58",
+        "option_slot": 392,
+        "value_bytes": 4
+      },
+      {
+        "site_dec": 1534282,
+        "site_hex": "0x17694a",
+        "name": "IBTMispredictOpt",
+        "run_hex": "0x369720",
+        "vtable_hex": "0x1ec7de8",
+        "option_slot": 384,
+        "value_bytes": 4
+      },
+      {
+        "site_dec": 1534396,
+        "site_hex": "0x1769bc",
+        "name": "ReorderBasicBlocks",
+        "run_hex": "0x3307c0",
+        "vtable_hex": "0x1ec7e78",
+        "option_slot": 352,
+        "value_bytes": 4
+      },
+      {
+        "site_dec": 1534510,
+        "site_hex": "0x176a2e",
+        "name": "AngelFireFalseDepBreaker",
+        "run_hex": "0x36a890",
+        "vtable_hex": "0x1ec7f08",
+        "option_slot": 416,
+        "value_bytes": 4
+      },
+      {
+        "site_dec": 1534635,
+        "site_hex": "0x176aab",
+        "name": "SplitFunctions",
+        "run_hex": "0x37b730",
+        "vtable_hex": "0x1ec7f98",
+        "option_slot": 360,
+        "value_bytes": 4
+      },
+      {
+        "site_dec": 1535400,
+        "site_hex": "0x176da8",
+        "name": "ReorderFunctions",
+        "run_hex": "0x3824b0",
+        "vtable_hex": "0x1ec8028",
+        "option_slot": 368,
+        "value_bytes": 4
+      },
+      {
+        "site_dec": 1535513,
+        "site_hex": "0x176e19",
+        "name": "FixupBranches",
+        "run_hex": "0x331480",
+        "vtable_hex": "0x1ec80b8",
+        "option_slot": null,
+        "value_bytes": null
+      },
+      {
+        "site_dec": 1535619,
+        "site_hex": "0x176e83",
+        "name": "NormalizeCFG",
+        "run_hex": "0x330050",
+        "vtable_hex": "0x1ec7ba8",
+        "option_slot": 504,
+        "value_bytes": 4
+      },
+      {
+        "site_dec": 1535744,
+        "site_hex": "0x176f00",
+        "name": "AngelFireMAPAdder",
+        "run_hex": "0x388b80",
+        "vtable_hex": "0x1ec8148",
+        "option_slot": 608,
+        "value_bytes": 4
+      },
+      {
+        "site_dec": 1536090,
+        "site_hex": "0x17705a",
+        "name": "ReorderData",
+        "run_hex": "0x38c130",
+        "vtable_hex": "0x1ec81d8",
+        "option_slot": 608,
+        "value_bytes": 4
+      },
+      {
+        "site_dec": 1536279,
+        "site_hex": "0x177117",
+        "name": "AngelFireDeVector",
+        "run_hex": "0x3929b0",
+        "vtable_hex": "0x1ec8268",
+        "option_slot": 552,
+        "value_bytes": 4
+      },
+      {
+        "site_dec": 1536404,
+        "site_hex": "0x177194",
+        "name": "AngelFireReVectorizer",
+        "run_hex": "0x395400",
+        "vtable_hex": "0x1ec82f8",
+        "option_slot": 632,
+        "value_bytes": 4
+      },
+      {
+        "site_dec": 1536525,
+        "site_hex": "0x17720d",
+        "name": "AngelFireTPause",
+        "run_hex": "0x3975c0",
+        "vtable_hex": "0x1ec8388",
+        "option_slot": 520,
+        "value_bytes": 4
+      },
+      {
+        "site_dec": 1536646,
+        "site_hex": "0x177286",
+        "name": "AngelFireSerialize",
+        "run_hex": "0x397930",
+        "vtable_hex": "0x1ec8418",
+        "option_slot": 864,
+        "value_bytes": 1
+      },
+      {
+        "site_dec": 1536798,
+        "site_hex": "0x17731e",
+        "name": "AlignerPass",
+        "run_hex": "0x398790",
+        "vtable_hex": "0x1ec84a8",
+        "option_slot": 528,
+        "value_bytes": 4
+      }
+    ],
+    "default_pass_order_13": [
+      "RemoveNops",
+      "NormalizeCFG",
+      "IndirectCallPromotion",
+      "AngelFireInliner",
+      "IBTMispredictOpt",
+      "ReorderBasicBlocks",
+      "AngelFireFalseDepBreaker",
+      "SplitFunctions",
+      "ReorderFunctions",
+      "FixupBranches",
+      "NormalizeCFG",
+      "AngelFireTPause",
+      "AlignerPass"
+    ],
+    "link_order_zones_13": [
+      {
+        "name": "skr_ipc_and_bt_messages",
+        "start_rva": "0x0001000",
+        "end_rva": "0x00537F0"
+      },
+      {
+        "name": "ibtpgo_core_config_and_cache",
+        "start_rva": "0x00537F0",
+        "end_rva": "0x009FD40"
+      },
+      {
+        "name": "ibtpgo_translator_sdk_staticbt",
+        "start_rva": "0x009FD40",
+        "end_rva": "0x00E8230"
+      },
+      {
+        "name": "ibtpgo_eh_engine_and_writers",
+        "start_rva": "0x00E8230",
+        "end_rva": "0x01730C0"
+      },
+      {
+        "name": "ibtpgo_dispatch_fd_xed_exports",
+        "start_rva": "0x01730C0",
+        "end_rva": "0x02089F0"
+      },
+      {
+        "name": "crt_xcu_static_initializers",
+        "start_rva": "0x02089F0",
+        "end_rva": "0x026A130"
+      },
+      {
+        "name": "apc_detours_and_dbghelp",
+        "start_rva": "0x026A130",
+        "end_rva": "0x0275000"
+      },
+      {
+        "name": "llvm_bolt_and_angelfire_passes",
+        "start_rva": "0x0275000",
+        "end_rva": "0x03B4000"
+      },
+      {
+        "name": "msvc_cxx_eh_and_rtti_runtime",
+        "start_rva": "0x03B4000",
+        "end_rva": "0x03BE000"
+      },
+      {
+        "name": "llvm19_mc_and_target_core",
+        "start_rva": "0x03BE000",
+        "end_rva": "0x0820000"
+      },
+      {
+        "name": "angelfire_ir_vect_misp_helpers",
+        "start_rva": "0x0820000",
+        "end_rva": "0x0879000"
+      },
+      {
+        "name": "llvm19_codegen_and_analysis",
+        "start_rva": "0x0879000",
+        "end_rva": "0x16ECC00"
+      },
+      {
+        "name": "ucrt_vcruntime_and_iat_thunks",
+        "start_rva": "0x16ECC00",
+        "end_rva": "0x1753000"
+      }
+    ],
+    "config_exports_registered_ids": [
+      {
+        "id": 4294966665,
+        "option": "Settings::PinnedThreadAffinity",
+        "option_index": 79,
+        "setter_rva": 538704
+      },
+      {
+        "id": 4294966666,
+        "option": "Settings::TargetImageList",
+        "option_index": 26,
+        "setter_rva": 546448
+      }
+    ],
+    "config_exports_dispatch_count": 103,
+    "application_presets_57": [
+      {
+        "name": "ibtpgo_test",
+        "text_rva": 32318490,
+        "callback_rva": 555120,
+        "record_offset": -80
+      },
+      {
+        "name": "CitySample",
+        "text_rva": 32331051,
+        "callback_rva": 0,
+        "record_offset": -40
+      },
+      {
+        "name": "blender",
+        "text_rva": 32322682,
+        "callback_rva": 0,
+        "record_offset": 0
+      },
+      {
+        "name": "b1-Win64-Shipping",
+        "text_rva": 32327451,
+        "callback_rva": 0,
+        "record_offset": 40
+      },
+      {
+        "name": "Cyberpunk2077",
+        "text_rva": 32338518,
+        "callback_rva": 575456,
+        "record_offset": 80
+      },
+      {
+        "name": "cpLauncher",
+        "text_rva": 32322567,
+        "callback_rva": 0,
+        "record_offset": 120
+      },
+      {
+        "name": "SOTTR",
+        "text_rva": 32335711,
+        "callback_rva": 563520,
+        "record_offset": 160
+      },
+      {
+        "name": "NarakaBladepoint",
+        "text_rva": 32319313,
+        "callback_rva": 568432,
+        "record_offset": 200
+      },
+      {
+        "name": "Borderlands3",
+        "text_rva": 32338790,
+        "callback_rva": 0,
+        "record_offset": 240
+      },
+      {
+        "name": "Wonderlands",
+        "text_rva": 32321217,
+        "callback_rva": 0,
+        "record_offset": 280
+      },
+      {
+        "name": "bg3_dx11",
+        "text_rva": 32339244,
+        "callback_rva": 0,
+        "record_offset": 320
+      },
+      {
+        "name": "bg3",
+        "text_rva": 32338807,
+        "callback_rva": 0,
+        "record_offset": 360
+      },
+      {
+        "name": "ffxiv_dx11",
+        "text_rva": 32339233,
+        "callback_rva": 576160,
+        "record_offset": 400
+      },
+      {
+        "name": "DOOMEternalx64vk",
+        "text_rva": 32325883,
+        "callback_rva": 0,
+        "record_offset": 440
+      },
+      {
+        "name": "RDR2",
+        "text_rva": 32338959,
+        "callback_rva": 0,
+        "record_offset": 480
+      },
+      {
+        "name": "Avowed-Win64-Shipping",
+        "text_rva": 32327323,
+        "callback_rva": 0,
+        "record_offset": 520
+      },
+      {
+        "name": "Avowed-Win64-Test",
+        "text_rva": 32318657,
+        "callback_rva": 0,
+        "record_offset": 560
+      },
+      {
+        "name": "Civ7_Win64_DX12_FinalRelease",
+        "text_rva": 32330216,
+        "callback_rva": 0,
+        "record_offset": 600
+      },
+      {
+        "name": "FortniteClient-Win64-Shipping",
+        "text_rva": 32327202,
+        "callback_rva": 0,
+        "record_offset": 640
+      },
+      {
+        "name": "FortniteClient-Win64-Test",
+        "text_rva": 32318609,
+        "callback_rva": 0,
+        "record_offset": 680
+      },
+      {
+        "name": "RelicCoH3",
+        "text_rva": 32338885,
+        "callback_rva": 562816,
+        "record_offset": 720
+      },
+      {
+        "name": "FlightSimulator",
+        "text_rva": 32321801,
+        "callback_rva": 0,
+        "record_offset": 760
+      },
+      {
+        "name": "mcf_r_base",
+        "text_rva": 32330290,
+        "callback_rva": 0,
+        "record_offset": 800
+      },
+      {
+        "name": "omnetpp_r_base",
+        "text_rva": 32330260,
+        "callback_rva": 0,
+        "record_offset": 840
+      },
+      {
+        "name": "blender_r_base",
+        "text_rva": 32330245,
+        "callback_rva": 0,
+        "record_offset": 880
+      },
+      {
+        "name": "imagick_r_base",
+        "text_rva": 32330275,
+        "callback_rva": 0,
+        "record_offset": 920
+      },
+      {
+        "name": "blender_r.asm-align4",
+        "text_rva": 32338692,
+        "callback_rva": 0,
+        "record_offset": 960
+      },
+      {
+        "name": "cs2",
+        "text_rva": 32338926,
+        "callback_rva": 0,
+        "record_offset": 1000
+      },
+      {
+        "name": "CitySample-Win64-Test",
+        "text_rva": 32318635,
+        "callback_rva": 0,
+        "record_offset": 1040
+      },
+      {
+        "name": "eFootball",
+        "text_rva": 32325532,
+        "callback_rva": 0,
+        "record_offset": 1080
+      },
+      {
+        "name": "FarCry6",
+        "text_rva": 32338532,
+        "callback_rva": 564224,
+        "record_offset": 1120
+      },
+      {
+        "name": "WatchDogsLegion",
+        "text_rva": 32324943,
+        "callback_rva": 0,
+        "record_offset": 1160
+      },
+      {
+        "name": "CivilizationVI_DX12",
+        "text_rva": 32339012,
+        "callback_rva": 0,
+        "record_offset": 1200
+      },
+      {
+        "name": "Warhammer 40000 Space Marine 2 - Retail",
+        "text_rva": 32325574,
+        "callback_rva": 0,
+        "record_offset": 1240
+      },
+      {
+        "name": "spider-man",
+        "text_rva": 32325068,
+        "callback_rva": 0,
+        "record_offset": 1280
+      },
+      {
+        "name": "HogwartsLegacy",
+        "text_rva": 32316362,
+        "callback_rva": 583024,
+        "record_offset": 1320
+      },
+      {
+        "name": "Homeworld3",
+        "text_rva": 32338817,
+        "callback_rva": 576864,
+        "record_offset": 1360
+      },
+      {
+        "name": "HITMAN3",
+        "text_rva": 32338873,
+        "callback_rva": 570656,
+        "record_offset": 1400
+      },
+      {
+        "name": "Remnant2-Win64-Shipping",
+        "text_rva": 32327403,
+        "callback_rva": 0,
+        "record_offset": 1440
+      },
+      {
+        "name": "Starfield",
+        "text_rva": 32332532,
+        "callback_rva": 0,
+        "record_offset": 1480
+      },
+      {
+        "name": "tlou-i",
+        "text_rva": 32326342,
+        "callback_rva": 0,
+        "record_offset": 1520
+      },
+      {
+        "name": "tlou-ii",
+        "text_rva": 32326308,
+        "callback_rva": 575456,
+        "record_offset": 1560
+      },
+      {
+        "name": "metroexodus",
+        "text_rva": 32319974,
+        "callback_rva": 575456,
+        "record_offset": 1600
+      },
+      {
+        "name": "Stalker2-Win64-Shipping",
+        "text_rva": 32327427,
+        "callback_rva": 575456,
+        "record_offset": 1640
+      },
+      {
+        "name": "HorizonZeroDawnRemastered",
+        "text_rva": 32333840,
+        "callback_rva": 0,
+        "record_offset": 1680
+      },
+      {
+        "name": "ACMirage",
+        "text_rva": 32331729,
+        "callback_rva": 575456,
+        "record_offset": 1720
+      },
+      {
+        "name": "LittleNightmaresIII",
+        "text_rva": 32336060,
+        "callback_rva": 576160,
+        "record_offset": 1760
+      },
+      {
+        "name": "DeltaForceClient-Win64-Shipping",
+        "text_rva": 32327232,
+        "callback_rva": 578256,
+        "record_offset": 1800
+      },
+      {
+        "name": "oriwotw",
+        "text_rva": 32316975,
+        "callback_rva": 573904,
+        "record_offset": 1840
+      },
+      {
+        "name": "Hollow Knight Silksong",
+        "text_rva": 32326798,
+        "callback_rva": 571360,
+        "record_offset": 1880
+      },
+      {
+        "name": "Warframe.x64",
+        "text_rva": 32338769,
+        "callback_rva": 0,
+        "record_offset": 1920
+      },
+      {
+        "name": "TheCallistoProtocol-Win64-Shipping",
+        "text_rva": 32327264,
+        "callback_rva": 0,
+        "record_offset": 1960
+      },
+      {
+        "name": "VALORANT-Win64-Shipping",
+        "text_rva": 32327379,
+        "callback_rva": 578256,
+        "record_offset": 2000
+      },
+      {
+        "name": "League of Legends",
+        "text_rva": 32321199,
+        "callback_rva": 578256,
+        "record_offset": 2040
+      },
+      {
+        "name": "OblivionRemastered-Win64-Shipping",
+        "text_rva": 32327345,
+        "callback_rva": 0,
+        "record_offset": 2080
+      },
+      {
+        "name": "Returnal-Win64-Shipping",
+        "text_rva": 32327299,
+        "callback_rva": 580048,
+        "record_offset": 2120
+      },
+      {
+        "name": "KingdomCome",
+        "text_rva": 32330949,
+        "callback_rva": 581536,
+        "record_offset": 2160
+      }
+    ],
+    "compiler_preset_summary": {
+      "applications": 57,
+      "paths": 120,
+      "lookup_results": {
+        "callback": 44,
+        "known_without_callback": 70,
+        "unknown": 6
+      },
+      "native_pass_gate_writes": 0,
+      "pass_gate_changes": 0,
+      "DoVect_startup": 0,
+      "PinHotThreads_startup": 1,
+      "cyberpunk_callback": [
+        {
+          "callback_rva": 575456,
+          "settings_changes": {
+            "PinHotThreads": {
+              "before": 1,
+              "after": 0
+            }
+          }
+        }
+      ],
+      "callbacks_changing_DoVect": []
+    },
+    "trace_catalog_32_profiles": [
+      {
+        "manifest_key": "SHA512_File_0d14ebcd-b705-87c3-90b7-b827a441733f.json",
+        "module": "UnityPlayer.dll",
+        "identity": "SHA512_File_0d14ebcdb70527c310b7b827a441733fbf17b5c13499b1548085d2f8a80cc8ce5753f344ffa1e93d52b90e0f77b46bf74d96ed1334f0b08babb8ede25c562044",
+        "member": "flsjThiXCvyj0AIcMMnaMZc4uI0kvc",
+        "profile_bin": "e3aee33d-ba43-44c0-967e-c65b11578881.bin",
+        "manifest_sha256": "2febc8c3b4bbe6a25bfb189c3262bc881b71429525bc73c8ac99de9edbc9744a",
+        "branch_rows_40b": 74446,
+        "range_rows_32b": 70394,
+        "reply_size_bytes": 5230744,
+        "reply_sha256": "c2ee4d46c606914cc1abae5fcbcc2a56ece096e3da293d7cf5828c043e2ca6da"
+      },
+      {
+        "manifest_key": "SHA512_File_c0d02f98-78da-837c-a4cd-2e29dcf813b7.json",
+        "module": "UnityPlayer_LVB.dll",
+        "identity": "SHA512_File_c0d02f9878dab37ca4cd2e29dcf813b7b81b39275ec2076f114bd8b813912aae8385de86c5d2c56490f1be6fabfb97ad6691313dc409217e7c64ec7c2aacdf0a",
+        "member": "flszF7AcBis_K6FNxmlvk8rg3LJVdg",
+        "profile_bin": "80eb0d34-17d7-4ff6-ae9a-ec8e625c7c59.bin",
+        "manifest_sha256": "0f44cfef3264991899280b3bbc5e578bd29055b5d8ba933fbe415bace399079d",
+        "branch_rows_40b": 61858,
+        "range_rows_32b": 63694,
+        "reply_size_bytes": 4512824,
+        "reply_sha256": "39869acaacc8a14a359b2dd29afca7aeae2f5cbf8f9bc65eda2246333f79cd31"
+      },
+      {
+        "manifest_key": "rsds_050edc7e-3453-4797-8fdc-f6a12ecec175_62.json",
+        "module": "Spider-Man.exe",
+        "identity": "rsds_050edc7e-3453-4797-8fdc-f6a12ecec175_62",
+        "member": "flsibkHXEpwSMiheo3FKjHCYtOoDoM",
+        "profile_bin": "d9c5bdd4-2291-47f3-965a-b693dec29488.bin",
+        "manifest_sha256": "6da67f155791168791408c6d495200085bc9b184e428fe6fc880c747060f9766",
+        "branch_rows_40b": 119820,
+        "range_rows_32b": 108375,
+        "reply_size_bytes": 8261032,
+        "reply_sha256": "bddae436a277747d7db977603749fc5ad5b4c751d5fec23485a57de472849089"
+      },
+      {
+        "manifest_key": "rsds_0eed5c10-66d7-4c90-918c-15d360e9b0a5_1.json",
+        "module": "UnityPlayer.dll",
+        "identity": "rsds_0eed5c10-66d7-4c90-918c-15d360e9b0a5_1",
+        "member": "flsgz6kWJHAmc._pucnM_0HjWCbGGI",
+        "profile_bin": "cbd7dcc2-270f-4b4c-911e-31cffe2227aa.bin",
+        "manifest_sha256": "8e338889cb8f36e4d282ad47abebb9b47e1ae47805c549ce97e8be402271eee0",
+        "branch_rows_40b": 46201,
+        "range_rows_32b": 43154,
+        "reply_size_bytes": 3229200,
+        "reply_sha256": "1489b213d73c3306c91a426054b7b375fd5e940a33ff06839972810da0309e5f"
+      },
+      {
+        "manifest_key": "rsds_13eef054-b963-4906-921e-378692e07969_1.json",
+        "module": "MetroExodus.exe",
+        "identity": "rsds_13eef054-b963-4906-921e-378692e07969_1",
+        "member": "flsYaQuRsCje8Mnz.BQ.2Hj_.G2aHM",
+        "profile_bin": "005128fe-06a5-400f-8cda-c481add2a651.bin",
+        "manifest_sha256": "a7df639d89a568d55aff6bcdbcaa762aaec3109cda121d8f5fb00c55a49e33b6",
+        "branch_rows_40b": 62408,
+        "range_rows_32b": 58156,
+        "reply_size_bytes": 4357544,
+        "reply_sha256": "aaaad195cdad65130b73a56737a742ebc13c719443a8e76a172f6013ae18a718"
+      },
+      {
+        "manifest_key": "rsds_14427261-f681-4c66-a9f7-5b91f27f0052_1.json",
+        "module": "nvwgf2umx.dll",
+        "identity": "rsds_14427261-f681-4c66-a9f7-5b91f27f0052_1",
+        "member": "flspU7I1DarnE5EgBJCXTixQprEBsY",
+        "profile_bin": "42f84e7a-a8d3-45dc-982a-6378fc35db2d.bin",
+        "manifest_sha256": "cf3ea58d2a96deb2a2c8435044bc3e04df0d3c11bfc387423b8c1bf98e0c724f",
+        "branch_rows_40b": 67889,
+        "range_rows_32b": 65548,
+        "reply_size_bytes": 4813328,
+        "reply_sha256": "842edfab8b72c546025ee9ed4ee33e95fda639f041b466872493d87592865e2b"
+      },
+      {
+        "manifest_key": "rsds_15aaaa95-55b4-4213-9abd-9eee2120adda_3.json",
+        "module": "FC_m64d3d12.dll",
+        "identity": "rsds_15aaaa95-55b4-4213-9abd-9eee2120adda_3",
+        "member": "flstzmPWL1tLSOpubmiIfkYb7BsVA4",
+        "profile_bin": "10aabafd-97d8-4e05-aada-696f24a2371c.bin",
+        "manifest_sha256": "c0282e1234e2ee11873c750c0e6da9c97b4f5e89634ddb0b4606a364d32418d0",
+        "branch_rows_40b": 250287,
+        "range_rows_32b": 204750,
+        "reply_size_bytes": 16563712,
+        "reply_sha256": "4260b85c5bf9ecdb6a239a7b10b7fa3c8589099c7ffe22ea0b1f2285bb2f53b1"
+      },
+      {
+        "manifest_key": "rsds_17e2e5b4-c554-43ad-a498-9f81123c6914_1.json",
+        "module": "GameAssembly.dll",
+        "identity": "rsds_17e2e5b4-c554-43ad-a498-9f81123c6914_1",
+        "member": "flsxL1TVNAP5I3cQWTsIauZAyn7ynk",
+        "profile_bin": "586092c7-eaaf-4f0d-bd48-77da423a9586.bin",
+        "manifest_sha256": "f6e96811dc445d5b2c9e54dc226c03d8c495ff0589f7735631896ec842fad4b0",
+        "branch_rows_40b": 57489,
+        "range_rows_32b": 48067,
+        "reply_size_bytes": 3837944,
+        "reply_sha256": "1c0a9547dcf670d244b5164eeb651c78b2c63d5289ca1a9ca89ccd02ab651914"
+      },
+      {
+        "manifest_key": "rsds_1ac8b2fe-0be0-43e6-af5a-5d51027cfad5_1.json",
+        "module": "tlou-ii.exe",
+        "identity": "rsds_1ac8b2fe-0be0-43e6-af5a-5d51027cfad5_1",
+        "member": "flsRz0vQIya7goYgUxvHlyIzigvtq0",
+        "profile_bin": "2d47c61f-974b-4a3e-8537-328e3940a945.bin",
+        "manifest_sha256": "db1cc27a1efc76df3a337974398ee378ea5e6243d18044139ec7e30ec5752b36",
+        "branch_rows_40b": 190170,
+        "range_rows_32b": 160241,
+        "reply_size_bytes": 12734744,
+        "reply_sha256": "edf225d32efb41118063417b69484ae248b32d837e58b975319eb95e0d0bbfd9"
+      },
+      {
+        "manifest_key": "rsds_2c38ac59-1900-4dba-9e8c-52a43cc1de98_1.json",
+        "module": "ffxiv_dx11.exe",
+        "identity": "rsds_2c38ac59-1900-4dba-9e8c-52a43cc1de98_1",
+        "member": "flsT60miwsgv1gLxkbMtVyD_Lzox28",
+        "profile_bin": "3f3df77f-8a58-4e54-aa28-858774e93039.bin",
+        "manifest_sha256": "ed7d92760afd8bcd182a7fad9ab809ca7c2c595c5ad12cc53d99a0d73194c248",
+        "branch_rows_40b": 77108,
+        "range_rows_32b": 71511,
+        "reply_size_bytes": 5372904,
+        "reply_sha256": "4f519d804259aeb5457fb193a41be37b1bc44623d028f8ccf2d291ddf065438c"
+      },
+      {
+        "manifest_key": "rsds_300825fe-3fd0-461e-950b-62804f883fcc_18.json",
+        "module": "WHGame.dll",
+        "identity": "rsds_300825fe-3fd0-461e-950b-62804f883fcc_18",
+        "member": "flsAmLn9b5k.zczQBEr9nxrjC42UeM",
+        "profile_bin": "fba415b5-d181-43e0-b373-df7afc14dc6c.bin",
+        "manifest_sha256": "f62a8080c47f86cbbba6917a8c4473063757cc4118fc68078fe338da208e4a46",
+        "branch_rows_40b": 242737,
+        "range_rows_32b": 206038,
+        "reply_size_bytes": 16302928,
+        "reply_sha256": "8401eaad582effb9c8912065722694b9520a9b5d237cea740a32b78b95820465"
+      },
+      {
+        "manifest_key": "rsds_35d34730-b7b0-45f2-a275-1777cd71ff76_1.json",
+        "module": "Remnant2-Win64-Shipping.exe",
+        "identity": "rsds_35d34730-b7b0-45f2-a275-1777cd71ff76_1",
+        "member": "fls_vaWevU6gVO98W82QjPeQYIqmxc",
+        "profile_bin": "cc8a3289-b037-4a4d-a613-ff4c7b31e274.bin",
+        "manifest_sha256": "ed1573cd65621b77c5b94ebee8a2010c0aef227902c76225cedac01b1b159cde",
+        "branch_rows_40b": 153482,
+        "range_rows_32b": 138802,
+        "reply_size_bytes": 10581192,
+        "reply_sha256": "03ed0df8cef8b4d3d6fa30336a8011e98cea11ae268709367f3b814fe5af2d4b"
+      },
+      {
+        "manifest_key": "rsds_38e88e5b-b72d-4a9e-8791-8ef8b5fc226c_1.json",
+        "module": "ffxiv_dx11.exe",
+        "identity": "rsds_38e88e5b-b72d-4a9e-8791-8ef8b5fc226c_1",
+        "member": "flsui5H72LWmehWmi_4PRCu7zLxpx0",
+        "profile_bin": "93a8f7fa-0637-4e24-adaf-21353b756037.bin",
+        "manifest_sha256": "1de552d28f051dd9ddf6ee94ba84a5fe9b1c92551962160c08ee4927a65540f1",
+        "branch_rows_40b": 62312,
+        "range_rows_32b": 59193,
+        "reply_size_bytes": 4386888,
+        "reply_sha256": "c8ac40827cf1f422745b65aee1729ea6e2632d69bdf402ed275c0073021ea880"
+      },
+      {
+        "manifest_key": "rsds_3c339fcf-bd02-4900-9aca-357c3ba40971_1.json",
+        "module": "Returnal-Engine-Win64-Shipping.dll",
+        "identity": "rsds_3c339fcf-bd02-4900-9aca-357c3ba40971_1",
+        "member": "flsI.A_VTsbpx0etSRGPg8tRf1fRho",
+        "profile_bin": "30fa9ba0-d776-4473-8bc6-a149a9619af2.bin",
+        "manifest_sha256": "d46c039b8d1157d1ec9e5b9a2c6bebb15fa07741e466abbcd7d085cf797b52c4",
+        "branch_rows_40b": 27863,
+        "range_rows_32b": 33817,
+        "reply_size_bytes": 2196920,
+        "reply_sha256": "48edee69b789679445484b51b235fda76b2bccd2b9f93b7ba843b54d011674db"
+      },
+      {
+        "manifest_key": "rsds_59e4cb50-218b-41fa-bab5-fd6be08a52b3_1.json",
+        "module": "UnityPlayer.dll",
+        "identity": "rsds_59e4cb50-218b-41fa-bab5-fd6be08a52b3_1",
+        "member": "flsoFIFj2AXVD2QzDM4mMFH686A1Es",
+        "profile_bin": "a7b2a922-c2a7-4762-9db3-f05d26aa1c8a.bin",
+        "manifest_sha256": "2355ad35567356121d22478f968f68667319142ca95972fbc116e9c4912b4df2",
+        "branch_rows_40b": 39964,
+        "range_rows_32b": 37485,
+        "reply_size_bytes": 2798312,
+        "reply_sha256": "f3449431c2baafd738c477c1e173cd9816b50d9a900059fa6ab2e747aa121114"
+      },
+      {
+        "manifest_key": "rsds_5e907f04-bcbd-48dd-8b7d-04dcc889d10f_2.json",
+        "module": "HogwartsLegacy.exe",
+        "identity": "rsds_5e907f04-bcbd-48dd-8b7d-04dcc889d10f_2",
+        "member": "flsJZG8Ju4slbjkqW1R4NBZVhhdzu8",
+        "profile_bin": "b8bbeea6-7cc1-42f3-af75-0e660d798240.bin",
+        "manifest_sha256": "70040e9b8213c702826155b24711e2654c930df0487add9b079d2f5d3d78fb32",
+        "branch_rows_40b": 227872,
+        "range_rows_32b": 200756,
+        "reply_size_bytes": 15539312,
+        "reply_sha256": "11f7afe989db25e7317407d19f46cc82e597e3667e93a08555667ee690ea968d"
+      },
+      {
+        "manifest_key": "rsds_5f61a3a1-f554-4d26-a2f3-78ff8a6f6923_3.json",
+        "module": "ACMirage.exe",
+        "identity": "rsds_5f61a3a1-f554-4d26-a2f3-78ff8a6f6923_3",
+        "member": "flsJO9mljPlk6HtTohqsewG_EFs6Gw",
+        "profile_bin": "1710e6a6-e018-4905-8411-79a9e23fc420.bin",
+        "manifest_sha256": "a996a9f0ab69cf57a3b279e395f7147ef2fc6653a37bbccb063127d5be508744",
+        "branch_rows_40b": 302722,
+        "range_rows_32b": 251904,
+        "reply_size_bytes": 20170040,
+        "reply_sha256": "12dac2f56b07e0c018dc3889345756f4891740f4c29f5e2089da896b2f5d3c19"
+      },
+      {
+        "manifest_key": "rsds_6ca524df-d340-4fd6-a916-6e0af0b1550e_1.json",
+        "module": "mono-2.0-bdwgc.dll",
+        "identity": "rsds_6ca524df-d340-4fd6-a916-6e0af0b1550e_1",
+        "member": "flskbmjX6L1KXVE5kIqPbuYuZMFk4s",
+        "profile_bin": "2f1a30e6-35d5-4b5e-bdd4-e3be119db54a.bin",
+        "manifest_sha256": "ac5166846f7b244be34a0c0cdd05d743a5f2a93ee76b3572da487fb0d4088c86",
+        "branch_rows_40b": 17135,
+        "range_rows_32b": 15910,
+        "reply_size_bytes": 1194760,
+        "reply_sha256": "0380f307858f6ed36751831c722a661c797e6b6f1247610f3e24eef0b4a8dd82"
+      },
+      {
+        "manifest_key": "rsds_84db6758-d055-4532-873e-7a689d64b46f_1.json",
+        "module": "TheCallistoProtocol-Win64-Shipping.exe",
+        "identity": "rsds_84db6758-d055-4532-873e-7a689d64b46f_1",
+        "member": "flsG5P9s3bERNzGJ3ehqXfVyD7_pHU",
+        "profile_bin": "b86e9f2b-53bc-4b7c-8e05-21865acbe7fb.bin",
+        "manifest_sha256": "7997e8c00c81d33b184b2d4caa6c820d07769a8301cb8f0dc206563baacc3993",
+        "branch_rows_40b": 123725,
+        "range_rows_32b": 111000,
+        "reply_size_bytes": 8501256,
+        "reply_sha256": "005c677f0632d1b3414cb0668837f345efcb95420e1a282643e2657cc3141d18"
+      },
+      {
+        "manifest_key": "rsds_85288180-9fd2-d35f-4349-c83eaad3cbb0_2.json",
+        "module": "OblivionRemastered-Win64-Shipping.exe",
+        "identity": "rsds_85288180-9fd2-d35f-4349-c83eaad3cbb0_2",
+        "member": "flsur7nXTN0cgC0MBjYKarzebzXYRg",
+        "profile_bin": "f4b06e35-cea6-4550-9944-257e515c2e12.bin",
+        "manifest_sha256": "a9324d8daf694c385aa9b2e55fe13d45d6cb693578c5732809c1169ba5f7502b",
+        "branch_rows_40b": 118207,
+        "range_rows_32b": 102903,
+        "reply_size_bytes": 8021432,
+        "reply_sha256": "432019626a3838104cf8487329f90f0ceb844e78a24dbc6ab9d9e746973040c5"
+      },
+      {
+        "manifest_key": "rsds_897c60ac-6ccc-4d1e-93f7-fd952c3d31ed_1.json",
+        "module": "MetroExodus.exe",
+        "identity": "rsds_897c60ac-6ccc-4d1e-93f7-fd952c3d31ed_1",
+        "member": "flsRzUv6UYuDQoSWbY_fZR8zEGBf_Q",
+        "profile_bin": "f98d558b-2c7b-4aca-beaf-3abfb08ec582.bin",
+        "manifest_sha256": "b5b8780aba120adcf9436c777ba0e845cd47f3f8d0ca99c96c3d6337ceabb85d",
+        "branch_rows_40b": 62017,
+        "range_rows_32b": 57804,
+        "reply_size_bytes": 4330640,
+        "reply_sha256": "5a7ae5d451bcde426813cf94c1bc96d6ee3488239dbcbe58a57fe49c89c5bdf4"
+      },
+      {
+        "manifest_key": "rsds_a2c6e341-2954-4557-baaa-5969d736b5f2_1.json",
+        "module": "Wonderlands.exe",
+        "identity": "rsds_a2c6e341-2954-4557-baaa-5969d736b5f2_1",
+        "member": "fls1dTNfmlwaT2pYMwSE0_nwuMUwV0",
+        "profile_bin": "f48edb60-d041-4610-9661-d9264cd0c1b9.bin",
+        "manifest_sha256": "15b73cb2a4f6cc8dc86808c5772b1ec0ecf70c6596e254f102bd049bf977994e",
+        "branch_rows_40b": 145731,
+        "range_rows_32b": 131453,
+        "reply_size_bytes": 10035968,
+        "reply_sha256": "38a53e50fe701ce9151e6e6c3f09de107a4f0a6f6fff03b50b62bd58763be5f9"
+      },
+      {
+        "manifest_key": "rsds_a995de62-74bf-49d8-a0b6-6d1d63ff41b0_1.json",
+        "module": "ffxiv_dx11.exe",
+        "identity": "rsds_a995de62-74bf-49d8-a0b6-6d1d63ff41b0_1",
+        "member": "flsECQ4zOhIJs6KY8GHWOYqbfC6yc4",
+        "profile_bin": "ea6394aa-fa77-402c-bdf1-59dbc7bca52d.bin",
+        "manifest_sha256": "54adbe448567137a42422602e77f9f023f577d84d54e70a78661320edefc783d",
+        "branch_rows_40b": 66536,
+        "range_rows_32b": 61557,
+        "reply_size_bytes": 4631496,
+        "reply_sha256": "2d683564a0fb65be9354d4c77f1ec38c84b5a323ae8bab1234e6d48bd5f8bcbd"
+      },
+      {
+        "manifest_key": "rsds_b0385946-e0c4-4bac-bebc-afab8fa12f51_1.json",
+        "module": "Borderlands3.exe",
+        "identity": "rsds_b0385946-e0c4-4bac-bebc-afab8fa12f51_1",
+        "member": "flswNDKelcCDS75viQdJizGYKbsWFA",
+        "profile_bin": "c8d6f4cc-f373-413a-bde8-12f237121cde.bin",
+        "manifest_sha256": "494fc41aab0a0eec8b0bfe16a58aea439626f19d8db60295871abc1674468e0f",
+        "branch_rows_40b": 153449,
+        "range_rows_32b": 136644,
+        "reply_size_bytes": 10510808,
+        "reply_sha256": "f710bd239bd478c55b3139baadb4a75e1d65ba3c0cb50b59ef95db91fa603b1d"
+      },
+      {
+        "manifest_key": "rsds_cabd3fa6-4e04-4222-b764-108d6753e234_1.json",
+        "module": "Returnal-Renderer-Win64-Shipping.dll",
+        "identity": "rsds_cabd3fa6-4e04-4222-b764-108d6753e234_1",
+        "member": "flsEH_HC8SV2CJoBA3hZ5PE71FPWc4",
+        "profile_bin": "f1d65d50-9413-4aae-b83e-5e71cc56241b.bin",
+        "manifest_sha256": "9205b0f9abf0f3e779af038bcf67e9a4436845b20f37e2a76e58dca1e19ec0f6",
+        "branch_rows_40b": 17572,
+        "range_rows_32b": 20484,
+        "reply_size_bytes": 1358624,
+        "reply_sha256": "c7ef222db26899b3714fd89b059e5c615d4aeb109b9082d48e3b56f1144f202c"
+      },
+      {
+        "manifest_key": "rsds_dfdefe2e-bdab-4481-b903-93626c80a2e7_5.json",
+        "module": "Warframe.x64.exe",
+        "identity": "rsds_dfdefe2e-bdab-4481-b903-93626c80a2e7_5",
+        "member": "fls8E8Y099OkF27mkYiAuwazFqBwEg",
+        "profile_bin": "7ea09e57-28fb-4d43-8797-9eda83721777.bin",
+        "manifest_sha256": "0d4be3bbc7d4dda8e98eba454b2d09808dbe015e6a0ff5bf0255a0c2b2a05495",
+        "branch_rows_40b": 88626,
+        "range_rows_32b": 72283,
+        "reply_size_bytes": 5858336,
+        "reply_sha256": "a28a185188beb7537475ddaf51c0544cb7f1b54216e78ae9d6aebb76e89f9d6d"
+      },
+      {
+        "manifest_key": "rsds_e1a7d0d5-c6da-4948-b788-ecfdaa4a7aef_1.json",
+        "module": "LittleNightmaresIII.exe",
+        "identity": "rsds_e1a7d0d5-c6da-4948-b788-ecfdaa4a7aef_1",
+        "member": "flstSfgZ8ckEexU_ed3QtLoxDOe4jc",
+        "profile_bin": "ce1fc526-0925-417b-b47c-112d65940655.bin",
+        "manifest_sha256": "d0738b1fe380ff8ef76bb153efbc73745a656ef5f7d48d30e14b7c2c7c65dbb0",
+        "branch_rows_40b": 122094,
+        "range_rows_32b": 113529,
+        "reply_size_bytes": 8516928,
+        "reply_sha256": "5f7015f800d145d8003ee3cfdc0fd39c1edbc815946894931010fd9719471a61"
+      },
+      {
+        "manifest_key": "rsds_e5511a07-7a41-4c6a-a0de-ae297103edd7_2.json",
+        "module": "HITMAN3.exe",
+        "identity": "rsds_e5511a07-7a41-4c6a-a0de-ae297103edd7_2",
+        "member": "flsdnIN4lmyMC174YxvdmTCDk8F27o",
+        "profile_bin": "ca71066f-3753-4252-ad28-c866f9f9e96b.bin",
+        "manifest_sha256": "cce35a0d484133ab933fa0f7cb028b6125cb319125a11ca7d06488b8d282d938",
+        "branch_rows_40b": 90111,
+        "range_rows_32b": 87210,
+        "reply_size_bytes": 6395392,
+        "reply_sha256": "e08964eb661964676d4e60cfba14cedf4a3210f8d1dad3f752faabd7a3f847ab"
+      },
+      {
+        "manifest_key": "rsds_e6709b9e-14fd-49ff-adac-3d19b3ebd946_1.json",
+        "module": "Homeworld3.exe",
+        "identity": "rsds_e6709b9e-14fd-49ff-adac-3d19b3ebd946_1",
+        "member": "flsUCNLNOVZo1hLmhTOI9MUZkHwCVU",
+        "profile_bin": "2978004a-3499-4a36-91b2-c4011d9c1a10.bin",
+        "manifest_sha256": "81656c28b53802c74e73f6e6fcd69750cac6993ea87d98a20ccf757c3cab2007",
+        "branch_rows_40b": 150857,
+        "range_rows_32b": 131527,
+        "reply_size_bytes": 10243376,
+        "reply_sha256": "e41a2d753db12c286f74d81066945e8aa1cf7f8a1f891e7159d960688afc4c26"
+      },
+      {
+        "manifest_key": "rsds_ecbf7617-1a06-43e9-8f88-29d0e56a9cfe_1.json",
+        "module": "ffxiv_dx11.exe",
+        "identity": "rsds_ecbf7617-1a06-43e9-8f88-29d0e56a9cfe_1",
+        "member": "flsm2bW5I6MI6E8LgpW6G_BTampuW0",
+        "profile_bin": "9385fb2b-c245-43bb-a2ed-1e7572249655.bin",
+        "manifest_sha256": "e1b2b9b602dcf51cfcd78b7bb87a86d01ba70ac3321cae60703f95f4a924df3e",
+        "branch_rows_40b": 77490,
+        "range_rows_32b": 71021,
+        "reply_size_bytes": 5372504,
+        "reply_sha256": "819bd0fdd9428b228c74d45f23ef8536bb70ee75c6843b7d44692ec4a179a654"
+      },
+      {
+        "manifest_key": "rsds_efa210c4-5b63-4543-920a-de1d24548b52_10.json",
+        "module": "SOTTR.exe",
+        "identity": "rsds_efa210c4-5b63-4543-920a-de1d24548b52_10",
+        "member": "flsNfum16eSZJgwhStbSmCdhfE2Blc",
+        "profile_bin": "5a32250a-a46c-48d4-b885-19402d92d119.bin",
+        "manifest_sha256": "ed7dd5a84b1b5970e31a2831adf1d9b056e398faf545e2e24d3cb23c4fbca792",
+        "branch_rows_40b": 95571,
+        "range_rows_32b": 90292,
+        "reply_size_bytes": 6712416,
+        "reply_sha256": "9f7e82019e2ddda8c0000fd67c3ead2fb96fad08580d12cf1e0207d892568631"
+      },
+      {
+        "manifest_key": "rsds_f40641ba-724b-47ca-b935-ebc62a45ff40_3.json",
+        "module": "ACMirage.exe",
+        "identity": "rsds_f40641ba-724b-47ca-b935-ebc62a45ff40_3",
+        "member": "fls5NRJ1ZbfP2fHMsYRMUtp7n1fmmI",
+        "profile_bin": "1dc82a0c-6133-412b-8e72-bd63ef090186.bin",
+        "manifest_sha256": "32f1d2c66f1119b115f143032b280391fcd943b6df1858f48fe89f32928a6fee",
+        "branch_rows_40b": 295668,
+        "range_rows_32b": 245547,
+        "reply_size_bytes": 19684456,
+        "reply_sha256": "f420bffbb46d094d6931761e9be295fe354d9a91e61ef88ff09c9cf59c3b7c40"
+      }
+    ],
+    "trace_catalog_totals": {
+      "single_image": 32,
+      "image_bindings": 2100,
+      "branch_rows_delivered": 3689417,
+      "interval_rows_delivered": 3271049,
+      "two_image_orderings": 992,
+      "all_images": 2,
+      "unseen_identity": 1,
+      "same_identity_new_name": 1,
+      "changed_age": 1,
+      "changed_hash_tail": 2,
+      "constructed_catalogs": 8
+    }
+  },
+  "discrepancies": [
+    {
+      "id": "DISC-01",
+      "severity": "medium",
+      "area": "docs/reference/UPSTREAM-BUNDLE-MANIFEST.md",
+      "summary": "12 files match manifest SHA-256 only after CRLF->LF normalization; 3 files have genuine content mismatches even after LF normalization; 1 file is missing; 2 binary assets match exactly.",
+      "details": [
+        {
+          "manifest_path": "ibot/reference/binary_anatomy.py",
+          "actual_path": "ibot/reference/binary_anatomy.py",
+          "status": "LF_MATCH_ONLY",
+          "expected_size": 35410,
+          "actual_size": 36376,
+          "lf_size": 35410,
+          "expected_sha": "7212f37dae602af2df54bf391f087b4bdd0d68bb44ffecc2210aef5009a14f08",
+          "actual_sha": "ee0dd2ec5a0a909ae08c4cfd6c66e838b894e13ac85ecb748625275a21299878",
+          "lf_sha": "7212f37dae602af2df54bf391f087b4bdd0d68bb44ffecc2210aef5009a14f08"
+        },
+        {
+          "manifest_path": "ibot/reference/pdata_unwind_index.py",
+          "actual_path": "ibot/reference/pdata_unwind_index.py",
+          "status": "LF_MATCH_ONLY",
+          "expected_size": 12158,
+          "actual_size": 12477,
+          "lf_size": 12158,
+          "expected_sha": "081ed919710efd4aaebdda3725f63a09431d7cd4f95c9f9209e98846938c684b",
+          "actual_sha": "73d51845d91994207880ec4fabd5efe4585237ab5c1196fcf0595e08dbefe1c1",
+          "lf_sha": "081ed919710efd4aaebdda3725f63a09431d7cd4f95c9f9209e98846938c684b"
+        },
+        {
+          "manifest_path": "ibot/reference/seh_handler_unwind.py",
+          "actual_path": "ibot/reference/seh_handler_unwind.py",
+          "status": "LF_MATCH_ONLY",
+          "expected_size": 24912,
+          "actual_size": 25480,
+          "lf_size": 24912,
+          "expected_sha": "c731cdc216a73eb8dae87779cfa159ba2620bb213ce1b8d9b794fc9e1aeff14c",
+          "actual_sha": "3ac3fe87e45293e034b19094cc8b89485cf441cc3d44fbc0c236d895aa07eb31",
+          "lf_sha": "c731cdc216a73eb8dae87779cfa159ba2620bb213ce1b8d9b794fc9e1aeff14c"
+        },
+        {
+          "manifest_path": "ibot/tools/audit_ibtpgo_binary_anatomy.py",
+          "actual_path": "ibot/tools/audit_ibtpgo_binary_anatomy.py",
+          "status": "LF_MATCH_ONLY",
+          "expected_size": 12728,
+          "actual_size": 13041,
+          "lf_size": 12728,
+          "expected_sha": "f0c001ad9d47812d88a6c4c78bf6a7a9cb87ee311cfe79aa58176764db145a50",
+          "actual_sha": "9266c79f67952356631cf856b0d1892314335c813420fe2ca3386082f30a8556",
+          "lf_sha": "f0c001ad9d47812d88a6c4c78bf6a7a9cb87ee311cfe79aa58176764db145a50"
+        },
+        {
+          "manifest_path": "ibot/tools/audit_package_mono_miss_writer.py",
+          "actual_path": "ibot/tools/audit_package_mono_miss_writer.py",
+          "status": "LF_MATCH_ONLY",
+          "expected_size": 14999,
+          "actual_size": 15339,
+          "lf_size": 14999,
+          "expected_sha": "0b38df1d28c5c8de333503fca23343fc55ee19acdb5aab69fc932ef2e8dfc63b",
+          "actual_sha": "79e79a25f8ec951e9cb2b42f6e117b7f481b99c141566fc7d75be477fcb44665",
+          "lf_sha": "0b38df1d28c5c8de333503fca23343fc55ee19acdb5aab69fc932ef2e8dfc63b"
+        },
+        {
+          "manifest_path": "ibot/tools/check_translated_handler_unwind.py",
+          "actual_path": "ibot/tools/check_translated_handler_unwind.py",
+          "status": "LF_MATCH_ONLY",
+          "expected_size": 4811,
+          "actual_size": 4928,
+          "lf_size": 4811,
+          "expected_sha": "264047983f852082c2c1bd1860f3be2475a511efac58831f801ce51b3c6fe774",
+          "actual_sha": "216d7b33f4c970692f1173313e009c30756033b4e8ac2cb70db78b6ac6d06990",
+          "lf_sha": "264047983f852082c2c1bd1860f3be2475a511efac58831f801ce51b3c6fe774"
+        },
+        {
+          "manifest_path": "ibot/tools/decode_apo_config.py",
+          "actual_path": "ibot/tools/decode_apo_config.py",
+          "status": "LF_MATCH_ONLY",
+          "expected_size": 11423,
+          "actual_size": 11735,
+          "lf_size": 11423,
+          "expected_sha": "8afb39ba09abd1df51ffe5c6f9fb0036cc3ee467c4a0d6992634c24ec06aa245",
+          "actual_sha": "df79cbf96e78d5e7012696c4783741f71b6730c2165dbb1422ef2e03ca2d4ef1",
+          "lf_sha": "8afb39ba09abd1df51ffe5c6f9fb0036cc3ee467c4a0d6992634c24ec06aa245"
+        },
+        {
+          "manifest_path": "ibot/tests/test_binary_anatomy.py",
+          "actual_path": "ibot/tests/test_binary_anatomy.py",
+          "status": "MISMATCH",
+          "expected_size": 18373,
+          "actual_size": 18977,
+          "lf_size": 18555,
+          "expected_sha": "bf77cf88fbe09e903ebd0e4575c93baed7be96bfc8c8f62e944238622ca8f939",
+          "actual_sha": "f379034da9dd196b786302fac44fe0316e5dec7215e132b01fb0138e6e44a615",
+          "lf_sha": "2fa29612ffc9d77905d01c0e91a7efcb62109fef0c4c7ce4ff51d0dd45058abd"
+        },
+        {
+          "manifest_path": "ibot/tests/test_decode_apo_config.py",
+          "actual_path": "ibot/tests/test_decode_apo_config.py",
+          "status": "LF_MATCH_ONLY",
+          "expected_size": 6235,
+          "actual_size": 6390,
+          "lf_size": 6235,
+          "expected_sha": "f39ebf0429e9123deb0fc904ef81dcb162b88aa34a4ca94551329645142bcf7d",
+          "actual_sha": "fb2e15ae2e93856ad322c5a358602fa55d071833036e9ede1314cfe977103cdd",
+          "lf_sha": "f39ebf0429e9123deb0fc904ef81dcb162b88aa34a4ca94551329645142bcf7d"
+        },
+        {
+          "manifest_path": "ibot/tests/test_mono_miss_writer_and_pdata_index.py",
+          "actual_path": "ibot/tests/test_mono_miss_writer_and_pdata_index.py",
+          "status": "LF_MATCH_ONLY",
+          "expected_size": 6620,
+          "actual_size": 6754,
+          "lf_size": 6620,
+          "expected_sha": "1e39ae219d7b2eae64df7a1e5bb85c07dd2c5aedbbdeefe5ab1df2257fa32fe6",
+          "actual_sha": "aad24d02b31f1150cab201697b2098a397256c61455232ca697b16a07c25c3a2",
+          "lf_sha": "1e39ae219d7b2eae64df7a1e5bb85c07dd2c5aedbbdeefe5ab1df2257fa32fe6"
+        },
+        {
+          "manifest_path": "ibot/tests/test_translated_handler_unwind.py",
+          "actual_path": "ibot/tests/test_translated_handler_unwind.py",
+          "status": "MISMATCH",
+          "expected_size": 9184,
+          "actual_size": 9710,
+          "lf_size": 9479,
+          "expected_sha": "c499320accc2f5c8a81d294973b70f3ec1ee557c8ff48ab33c95eb22c3748127",
+          "actual_sha": "15f6ac4c4e0e177b2b2741bc49efcfed1f514fcdb3ad9660fc24a912007fbe6f",
+          "lf_sha": "28c584e798a386a29f2fb29463411b64274fe85c7f1238adb2184f0834b3058c"
+        },
+        {
+          "manifest_path": "ibot/docs/REVERSE-ENGINEERING.md",
+          "actual_path": "ibot/docs/REVERSE-ENGINEERING.md",
+          "status": "LF_MATCH_ONLY",
+          "expected_size": 36028,
+          "actual_size": 36280,
+          "lf_size": 36028,
+          "expected_sha": "a80f070b59389c50c46f7fbab5c328e28f2db2da17a8316f33c62f341070f0e1",
+          "actual_sha": "20a42812a275d71650c80279d358161403699f341dd7f3ededdaf5c593ac99bc",
+          "lf_sha": "a80f070b59389c50c46f7fbab5c328e28f2db2da17a8316f33c62f341070f0e1"
+        },
+        {
+          "manifest_path": "ibot/docs/PGO-CYBERPUNK2077-GEEKBENCH6.md",
+          "actual_path": "ibot/docs/PGO-CYBERPUNK2077-GEEKBENCH6.md",
+          "status": "MISMATCH",
+          "expected_size": 49952,
+          "actual_size": 51928,
+          "lf_size": 51641,
+          "expected_sha": "a4722f9c5b462e3eb1f88aa88f9a96f66a7069e0dff2d4879e222ed4a712a7ee",
+          "actual_sha": "51195a3a8a85a193002e352157e6886384bcd383d48862c53e54f15b922c99cd",
+          "lf_sha": "83a87a70701e060bb3e96e8dc0a3fa9b15b7195d705414f33e4066c00f7262ce"
+        },
+        {
+          "manifest_path": "patches/audit_package_mono_compiler_intake.patch",
+          "actual_path": "patches/audit_package_mono_compiler_intake.patch",
+          "status": "LF_MATCH_ONLY",
+          "expected_size": 669,
+          "actual_size": 677,
+          "lf_size": 669,
+          "expected_sha": "b51f0ce05c59c556641fa974df7e0fb6ffd3231818634eb7aa706ff1b9054e5e",
+          "actual_sha": "2d087cd9fc01728d4d230f5f008cbf952239912264d6dc974405de1888fd56db",
+          "lf_sha": "b51f0ce05c59c556641fa974df7e0fb6ffd3231818634eb7aa706ff1b9054e5e"
+        },
+        {
+          "manifest_path": "patches/OPTIMIZATION-PARITY-reconstructions-803-806.md",
+          "actual_path": "docs/reference/OPTIMIZATION-PARITY-reconstructions-803-806.md",
+          "status": "LF_MATCH_ONLY",
+          "expected_size": 6158,
+          "actual_size": 6257,
+          "lf_size": 6158,
+          "expected_sha": "b69baa8a04177e7a398f39439da632c5e73f9dcbd8889d067d7dcdad3b6b9f8d",
+          "actual_sha": "53cb23f954ffddfff8ad0600e0730a4e5e328d9c3f9b6a33ed8aa43896974d2d",
+          "lf_sha": "b69baa8a04177e7a398f39439da632c5e73f9dcbd8889d067d7dcdad3b6b9f8d"
+        },
+        {
+          "manifest_path": "apply_to_ibotstuf.py",
+          "status": "MISSING",
+          "expected_size": "6,884",
+          "expected_sha": "2fa3eccf6813e97bf70524ee37b9e99e92689304f17bafba03df547ad7b6042c"
+        }
+      ]
+    },
+    {
+      "id": "DISC-02",
+      "severity": "high",
+      "area": "ibot/evidence/intel-1.0.10072.1125/",
+      "summary": "5 evidence JSON receipts referenced in README.md / docs/reference/* are NOT committed in the repository.",
+      "missing_files": [
+        "ibtpgo-full-binary-anatomy.json",
+        "wine-translated-handler-unwind.json",
+        "cleanroom-translated-handler-unwind.json",
+        "ibtpgo-pdata-symbol-index.json",
+        "apo-config-policy-summary.json"
+      ]
+    },
+    {
+      "id": "DISC-03",
+      "severity": "medium",
+      "area": "package-mono-miss-promotion.json",
+      "summary": "Docs cite receipt SHA-256 af1391d62f05ae8376a105170764845b47aba1b8536da407f2b90feedd1b8558, while committed file SHA-256 is 0ea88bcda13779b3fb549ad2a2f41cedf02b4f878f1d67512f2d0b1740dab13e (CRLF) / c31eb6b9acb3b450830e026a414b512fae69cfb55be60914e9e55a0bdea6d65a (LF). Internal linked/unlinked digests match."
+    },
+    {
+      "id": "DISC-04",
+      "severity": "medium",
+      "area": "ibot/docs/OPTIMIZATION-PARITY.md & README.md",
+      "summary": "OPTIMIZATION-PARITY.md jumps from Reconstruction 800 -> 'Rebuild order' -> Reconstruction 803..806; Reconstructions 801 and 802 headings are absent. README.md also labels commit d6bdb7f as 'Reconstructions 1-802' even though d6bdb7f's commit message is 'Add Reconstructions 803-806'."
+    },
+    {
+      "id": "DISC-05",
+      "severity": "low",
+      "area": "docs/ARCHITECTURE.md line 55",
+      "summary": "References stale path 'src/ibotstuf/binary_anatomy.py' from commit 2c60a68; unified HEAD 3325857 places it at 'ibot/reference/binary_anatomy.py'."
+    },
+    {
+      "id": "DISC-06",
+      "severity": "low",
+      "area": "docs/reference/REVERSE-ENGINEERING.md",
+      "summary": "Claims '256/256 unit tests passing'; AST scan of ibot/tests/*.py at HEAD 3325857 finds 65 test files containing 266 test_* methods (with test_translated_handler_unwind.py conditionally skipping 1 test if pefile is absent)."
+    },
+    {
+      "id": "DISC-07",
+      "severity": "low",
+      "area": "ibot/evidence/retained-checkpoints.json vs intel-1.0.10072.1125",
+      "summary": "retained-checkpoints.json pins an earlier ibtpgo64.dll (36,277,824 B, SHA-256 450c09e3...) from checkpoint 380; intel-1.0.10072.1125 evidence pins 36,988,664 B, SHA-256 a76bf4c8... (acquisition.json explicitly sets matches_checkpoint_380_sha256: false)."
+    },
+    {
+      "id": "DISC-08",
+      "severity": "medium",
+      "area": "External test binaries absent",
+      "summary": "Repo bundles zero executables/DLLs. Re-running zlib audits requires external Debian libz-mingw-w64 1.3.1+dfsg-2 zlib1.dll (c17c73cb...); Mono audits require external Unity mono-2.0-bdwgc.dll (9fa3acd4...); xxHash/test PE audits require external or rebuilt fixtures; many audits also require LLVM 19.1.7 mc encoder build or Wine 10 ntdll.dll."
+    },
+    {
+      "id": "DISC-09",
+      "severity": "low",
+      "area": "ibot/evidence/intel-1.0.10072.1125/acquisition.json",
+      "summary": "Reports ibtpgo64.dll FileVersion = '1.0.10072.1125' vs FixedFileVersion = '1.1.0.0'; Inside-Intel-iBOT.md only cites '1.0.10072.1125'. Static RE should verify VS_VERSIONINFO strings and VS_FIXEDFILEINFO."
+    },
+    {
+      "id": "DISC-10",
+      "severity": "low",
+      "area": "docs/reference/REVERSE-ENGINEERING.md vs Inside-Intel-iBOT.md",
+      "summary": "REVERSE-ENGINEERING.md describes 'July 2026 retail' build dated 2026-07-13 04:05:48, while Inside-Intel-iBOT.md mentions 'March 2026' Geekbench test and 'later DLL'. Static RE must confirm actual PE TimeDateStamp and Authenticode signing timestamp in PlatformPerformancePackageInstaller (1).exe."
+    }
+  ],
+  "lane_a_static_re": [
+    {
+      "id": "A-001",
+      "category": "installer_and_package",
+      "claim": "Installer binary is PlatformPerformancePackageInstaller.exe v26.08.100.3, 103,793,648 B, SHA-256 33a77d76cde1923e153098cbe56d85504741c5430ec6449ae7dbd41be599b786, WiX Burn with ux.cab (0x1a0c00, 215,282 B, sha256 10212b7f...), attached.cab (0x1d8378, 101,847,544 B, sha256 1e10f2d3..., sha512 13f331ef...), KPEInstallerPackage.msi (member a7, 55,812,096 B, sha256 5a51948d..., sha512 f178b0fd...), KPE artifacts cabinet sha256 571eddeb...",
+      "source_refs": [
+        "ibot/evidence/intel-1.0.10072.1125/acquisition.json",
+        "docs/ARCHITECTURE.md",
+        "docs/reference/REVERSE-ENGINEERING.md"
+      ],
+      "verify_method": "Compare against @extractor manifest.json & installer SHA-256/offsets/MSI tables.",
+      "priority": "critical"
+    },
+    {
+      "id": "A-002",
+      "category": "ippp_7_components",
+      "claim": "7 extracted IPPP runtime components match exact byte sizes, versions, and SHA-256 digests: ibtpgo64.dll (v1.0.10072.1125, fixed 1.1.0.0, 36,988,664 B, a76bf4c8...), kpe_apo.sys (133,880 B, c9dd2db9...), APO_PROCS64.dll (59,640 B, 97fef0e3...), apo.config (9.1.10011.2963, 25,735 B, 5775fc9e...), DptfPolicyApplicationOptimizer.dll (2,087,160 B, b023241f...), trace-agent.exe (v1.9.78.5, 4,155,480 B, c810ff30...), IbtWer.dll (v1.0.10072.1125, 1,168,120 B, 9c78746f...).",
+      "source_refs": [
+        "docs/ARCHITECTURE.md",
+        "docs/reference/REVERSE-ENGINEERING.md"
+      ],
+      "verify_method": "Cross-check every extracted file's SHA-256, size, and VS_VERSIONINFO against manifest.json.",
+      "priority": "critical"
+    },
+    {
+      "id": "A-003",
+      "category": "pe_header_sections_imports",
+      "claim": "ibtpgo64.dll PE metadata: ImageBase=0x180000000, build timestamp 2026-07-13 04:05:48, 14 PE sections (.text RVA 0x0001000 size 24,450,326; .rdata 0x1753000 10,516,108; .data 0x215b000 1,024,976; .pdata 0x2256000 1,097,568; .detourc 8,752; .detourd 24; .fptable 256; .retplne 200; .tls 81; _RDATA 5,120; data 240; text 233; .rsrc 1,192; .reloc 217,872), 270 IAT imports (KERNEL32:228, ADVAPI32:21, dbghelp:13, Cabinet:7 ordinals 30,31,33,35,40,43,45, VERSION:1), AddressOfEntryPoint=0x16ecda0, DllMain=0x569d0 ('mov eax, 1; ret').",
+      "source_refs": [
+        "docs/reference/REVERSE-ENGINEERING.md",
+        "ibot/reference/binary_anatomy.py"
+      ],
+      "verify_method": "Parse extracted ibtpgo64.dll PE headers, sections, IAT, Cabinet ordinals, TimeDateStamp, and disasm 0x569d0.",
+      "priority": "critical"
+    },
+    {
+      "id": "A-004",
+      "category": "pdata_zones_and_dual_toolchain",
+      "claim": "91,464 .pdata RUNTIME_FUNCTION records (62,781 roots + 28,683 UNW_FLAG_CHAININFO fragments) partition .text (0x0001000..0x1753000) into 13 link-order zones with dual-toolchain split at 0x02089f0: Zones 1-5 (clang-cl) have 11,709 roots & 0 chained fragments; Zones 6-13 (MSVC PGO) have 51,072 roots & all 28,683 chained fragments. Note embedded strings: C:\\skr\\build\\ninja-clang-release\\..., LLVM 19.1.7, AngelFire, x86_64-pc-linux-gnu, Intel XED v2025.06.08.",
+      "source_refs": [
+        "ibot/reference/binary_anatomy.py",
+        "ibot/reference/pdata_unwind_index.py",
+        "docs/ARCHITECTURE.md",
+        "docs/reference/OPTIMIZATION-PARITY-reconstructions-803-806.md"
+      ],
+      "expected_zones": [
+        {
+          "name": "skr_ipc_and_bt_messages",
+          "start_rva": "0x0001000",
+          "end_rva": "0x00537F0"
+        },
+        {
+          "name": "ibtpgo_core_config_and_cache",
+          "start_rva": "0x00537F0",
+          "end_rva": "0x009FD40"
+        },
+        {
+          "name": "ibtpgo_translator_sdk_staticbt",
+          "start_rva": "0x009FD40",
+          "end_rva": "0x00E8230"
+        },
+        {
+          "name": "ibtpgo_eh_engine_and_writers",
+          "start_rva": "0x00E8230",
+          "end_rva": "0x01730C0"
+        },
+        {
+          "name": "ibtpgo_dispatch_fd_xed_exports",
+          "start_rva": "0x01730C0",
+          "end_rva": "0x02089F0"
+        },
+        {
+          "name": "crt_xcu_static_initializers",
+          "start_rva": "0x02089F0",
+          "end_rva": "0x026A130"
+        },
+        {
+          "name": "apc_detours_and_dbghelp",
+          "start_rva": "0x026A130",
+          "end_rva": "0x0275000"
+        },
+        {
+          "name": "llvm_bolt_and_angelfire_passes",
+          "start_rva": "0x0275000",
+          "end_rva": "0x03B4000"
+        },
+        {
+          "name": "msvc_cxx_eh_and_rtti_runtime",
+          "start_rva": "0x03B4000",
+          "end_rva": "0x03BE000"
+        },
+        {
+          "name": "llvm19_mc_and_target_core",
+          "start_rva": "0x03BE000",
+          "end_rva": "0x0820000"
+        },
+        {
+          "name": "angelfire_ir_vect_misp_helpers",
+          "start_rva": "0x0820000",
+          "end_rva": "0x0879000"
+        },
+        {
+          "name": "llvm19_codegen_and_analysis",
+          "start_rva": "0x0879000",
+          "end_rva": "0x16ECC00"
+        },
+        {
+          "name": "ucrt_vcruntime_and_iat_thunks",
+          "start_rva": "0x16ECC00",
+          "end_rva": "0x1753000"
+        }
+      ],
+      "verify_method": "Enumerate all .pdata entries in ibtpgo64.dll, verify UNW_FLAG_CHAININFO counts per zone, and search strings for LLVM/XED/AngelFire/clang build paths.",
+      "priority": "high"
+    },
+    {
+      "id": "A-005",
+      "category": "rtti_vtables_and_exports",
+      "claim": "592 MSVC x64 RTTI TypeDescriptors (SHA-256 83ba8ab4...), 207 CompleteObjectLocators, 207 vtables (791 virtual slots, SHA-256 e3e90fb2...), including WinCompressor (vt=0x1ec2a28, slots 0x53800, 0x53870, 0x539e0, 0x53ae0), IpcClientChannel (vt=0x1bf7048), PerformanceController (vt=0x1ec2b20). 5 exports: Ord 1 (0x26a260), Ord 2 ?findme@@YAXPEBX@Z (0x202aa0, tag 4776c1f7003cf64f94aa606ed010ded2), Ord 3 IbtInit (0x1f6610-0x1f8806), Ord 4 SetIbtConfig (0x202ac0), Ord 5 SetIbtConfigProxy (0x203a00).",
+      "source_refs": [
+        "docs/reference/REVERSE-ENGINEERING.md",
+        "ibot/reference/binary_anatomy.py",
+        "ibot/evidence/intel-1.0.10072.1125/config-exports.json"
+      ],
+      "verify_method": "Run RTTI/vtable/export scan on ibtpgo64.dll; verify canonical lists and export RVAs.",
+      "priority": "high"
+    },
+    {
+      "id": "A-006",
+      "category": "silicon_gating_and_apo_config",
+      "claim": "kpe_apo_ext.inf binds PCI\\VEN_8086&DEV_AD03 (Arrow Lake) and DEV_B01D (Panther Lake). apo.config (25,735 B, 5775fc9e...) contains 21 LZMA_ALONE JSON segments (decompressed via ipf_cmp.dll!IpfDecompress 0x11e0): non-Plus Arrow Lake IBTSupported=false; Arrow Lake Refresh Plus (Segs 03-05, including canceled Core Ultra 9 290K Plus fossil in Seg 05) IBTSupported=true (19 games, IBTDefaultEnabled=false); Panther Lake-H (Seg 09: 386H/356H, CPUIDs 0xC06C/0xC06D) IBTSupported=true (5 games). ibtpgo64.dll itself checks only CPUID(0)==GenuineIntel at 0x1fd8ae..0x1fd8dd (fail -> 0x1fd9c5) with zero SKU/290K strings.",
+      "source_refs": [
+        "docs/ARCHITECTURE.md",
+        "docs/reference/REVERSE-ENGINEERING.md",
+        "ibot/tools/decode_apo_config.py",
+        "ibot/reference/binary_anatomy.py"
+      ],
+      "verify_method": "Inspect kpe_apo_ext.inf, decode apo.config with decode_apo_config.py (or verify bytes statically), disassemble 0x1fd8ae..0x1fd8dd and 0x1fd9c5, grep ibtpgo64.dll for SKU strings ('290K', '270K', 'geekbench_avx2').",
+      "priority": "high"
+    },
+    {
+      "id": "A-007",
+      "category": "set_ibt_config_and_retail_lockout",
+      "claim": "SetIbtConfig (0x202ac0) has 103-case switch jump table (0x1ecea2c), including ProfileFile (0x0d), DoVect (0x21), StaticBT (0x5b). register_compiled_numeric_ids (0x69426..0x69987) exposes ONLY 2 external numeric IDs: 0xFFFFFD89 (-631) = Settings::PinnedThreadAffinity (setter 0x83850, idx 79) and 0xFFFFFD8A (-630) = Settings::TargetImageList (setter 0x85690, idx 26). Geekbench_avx2.exe absent from 57-stem preset whitelist (appears only in 4 diagnostic log strings).",
+      "source_refs": [
+        "ibot/evidence/intel-1.0.10072.1125/config-exports.json",
+        "docs/reference/REVERSE-ENGINEERING.md"
+      ],
+      "verify_method": "Disassemble 0x69426..0x69987, 0x202ac0, jump table 0x1ecea2c, parsers 0x83850 & 0x85690; verify all 103 options and search 'geekbench' strings in ibtpgo64.dll.",
+      "priority": "high"
+    },
+    {
+      "id": "A-008",
+      "category": "application_presets_57_stems",
+      "claim": "57 executable stem presets initialized at 0x1fc4f0..0x1fcf52 (2082096..2084754), 22 rows with callback, 15 distinct callbacks (0x87870..0x8e570), 23 heap-backed names. Cyberpunk2077 (callback 0x8c7e0 / 575456) sets PinHotThreads 1->0. FarCry6 (0x89be0 / 564224) raises HotThreadThreshold 6->12, adds FC_m64d3d12.dll. TargetImageList defaults to ['nvwgf2umx.dll']. NONE of the 15 callbacks or 120 tested paths changes DoVect/DoDeVector/DoReVectorizer (DoVect starts at 0). Geekbench absent from 57 stems.",
+      "source_refs": [
+        "ibot/evidence/intel-1.0.10072.1125/application-presets.json",
+        "ibot/evidence/intel-1.0.10072.1125/compiler-application-presets.json",
+        "ibot/reference/application_presets.py"
+      ],
+      "expected_preset_count": 57,
+      "expected_callbacks": 15,
+      "verify_method": "Verify preset table strings/hashes/callbacks in ibtpgo64.dll; disassemble all 15 callbacks (esp. 575456, 563520, 564224, 571360) and verify startup ConfigOption defaults.",
+      "priority": "critical"
+    },
+    {
+      "id": "A-009",
+      "category": "trace_catalog_and_responses_32_profiles",
+      "claim": "KPEInstallerPackage.msi tables (!File ee720034..., !_StringPool 60a27846..., !_StringData 10d80c5b...) + trace-agent.exe contain 32 bundled BTF0 trace profiles across 25 unique filenames (3,689,417 40-byte branch rows + 3,271,049 32-byte range rows = 252,257,960 reply bytes). Includes 4x ffxiv_dx11.exe (2c38ac59, 38e88e5b, a995de62, ecbf7617), 1x SOTTR.exe (efa210c4, 95,571 branches, 90,292 ranges, 6,712,416 B; records=6,712,184 B, overhead=232 B), 1x nvwgf2umx.dll (14427261), 0x Cyberpunk2077.exe, 1x mono-2.0-bdwgc.dll (6ca524df).",
+      "source_refs": [
+        "ibot/evidence/intel-1.0.10072.1125/package-trace-catalog.json",
+        "ibot/evidence/intel-1.0.10072.1125/package-trace-response.json",
+        "ibot/reference/profile_records.py",
+        "ibot/reference/trace_catalog.py"
+      ],
+      "expected_profiles": [
+        {
+          "manifest_key": "SHA512_File_0d14ebcd-b705-87c3-90b7-b827a441733f.json",
+          "module": "UnityPlayer.dll",
+          "identity": "SHA512_File_0d14ebcdb70527c310b7b827a441733fbf17b5c13499b1548085d2f8a80cc8ce5753f344ffa1e93d52b90e0f77b46bf74d96ed1334f0b08babb8ede25c562044",
+          "member": "flsjThiXCvyj0AIcMMnaMZc4uI0kvc",
+          "profile_bin": "e3aee33d-ba43-44c0-967e-c65b11578881.bin",
+          "manifest_sha256": "2febc8c3b4bbe6a25bfb189c3262bc881b71429525bc73c8ac99de9edbc9744a",
+          "branch_rows_40b": 74446,
+          "range_rows_32b": 70394,
+          "reply_size_bytes": 5230744,
+          "reply_sha256": "c2ee4d46c606914cc1abae5fcbcc2a56ece096e3da293d7cf5828c043e2ca6da"
+        },
+        {
+          "manifest_key": "SHA512_File_c0d02f98-78da-837c-a4cd-2e29dcf813b7.json",
+          "module": "UnityPlayer_LVB.dll",
+          "identity": "SHA512_File_c0d02f9878dab37ca4cd2e29dcf813b7b81b39275ec2076f114bd8b813912aae8385de86c5d2c56490f1be6fabfb97ad6691313dc409217e7c64ec7c2aacdf0a",
+          "member": "flszF7AcBis_K6FNxmlvk8rg3LJVdg",
+          "profile_bin": "80eb0d34-17d7-4ff6-ae9a-ec8e625c7c59.bin",
+          "manifest_sha256": "0f44cfef3264991899280b3bbc5e578bd29055b5d8ba933fbe415bace399079d",
+          "branch_rows_40b": 61858,
+          "range_rows_32b": 63694,
+          "reply_size_bytes": 4512824,
+          "reply_sha256": "39869acaacc8a14a359b2dd29afca7aeae2f5cbf8f9bc65eda2246333f79cd31"
+        },
+        {
+          "manifest_key": "rsds_050edc7e-3453-4797-8fdc-f6a12ecec175_62.json",
+          "module": "Spider-Man.exe",
+          "identity": "rsds_050edc7e-3453-4797-8fdc-f6a12ecec175_62",
+          "member": "flsibkHXEpwSMiheo3FKjHCYtOoDoM",
+          "profile_bin": "d9c5bdd4-2291-47f3-965a-b693dec29488.bin",
+          "manifest_sha256": "6da67f155791168791408c6d495200085bc9b184e428fe6fc880c747060f9766",
+          "branch_rows_40b": 119820,
+          "range_rows_32b": 108375,
+          "reply_size_bytes": 8261032,
+          "reply_sha256": "bddae436a277747d7db977603749fc5ad5b4c751d5fec23485a57de472849089"
+        },
+        {
+          "manifest_key": "rsds_0eed5c10-66d7-4c90-918c-15d360e9b0a5_1.json",
+          "module": "UnityPlayer.dll",
+          "identity": "rsds_0eed5c10-66d7-4c90-918c-15d360e9b0a5_1",
+          "member": "flsgz6kWJHAmc._pucnM_0HjWCbGGI",
+          "profile_bin": "cbd7dcc2-270f-4b4c-911e-31cffe2227aa.bin",
+          "manifest_sha256": "8e338889cb8f36e4d282ad47abebb9b47e1ae47805c549ce97e8be402271eee0",
+          "branch_rows_40b": 46201,
+          "range_rows_32b": 43154,
+          "reply_size_bytes": 3229200,
+          "reply_sha256": "1489b213d73c3306c91a426054b7b375fd5e940a33ff06839972810da0309e5f"
+        },
+        {
+          "manifest_key": "rsds_13eef054-b963-4906-921e-378692e07969_1.json",
+          "module": "MetroExodus.exe",
+          "identity": "rsds_13eef054-b963-4906-921e-378692e07969_1",
+          "member": "flsYaQuRsCje8Mnz.BQ.2Hj_.G2aHM",
+          "profile_bin": "005128fe-06a5-400f-8cda-c481add2a651.bin",
+          "manifest_sha256": "a7df639d89a568d55aff6bcdbcaa762aaec3109cda121d8f5fb00c55a49e33b6",
+          "branch_rows_40b": 62408,
+          "range_rows_32b": 58156,
+          "reply_size_bytes": 4357544,
+          "reply_sha256": "aaaad195cdad65130b73a56737a742ebc13c719443a8e76a172f6013ae18a718"
+        },
+        {
+          "manifest_key": "rsds_14427261-f681-4c66-a9f7-5b91f27f0052_1.json",
+          "module": "nvwgf2umx.dll",
+          "identity": "rsds_14427261-f681-4c66-a9f7-5b91f27f0052_1",
+          "member": "flspU7I1DarnE5EgBJCXTixQprEBsY",
+          "profile_bin": "42f84e7a-a8d3-45dc-982a-6378fc35db2d.bin",
+          "manifest_sha256": "cf3ea58d2a96deb2a2c8435044bc3e04df0d3c11bfc387423b8c1bf98e0c724f",
+          "branch_rows_40b": 67889,
+          "range_rows_32b": 65548,
+          "reply_size_bytes": 4813328,
+          "reply_sha256": "842edfab8b72c546025ee9ed4ee33e95fda639f041b466872493d87592865e2b"
+        },
+        {
+          "manifest_key": "rsds_15aaaa95-55b4-4213-9abd-9eee2120adda_3.json",
+          "module": "FC_m64d3d12.dll",
+          "identity": "rsds_15aaaa95-55b4-4213-9abd-9eee2120adda_3",
+          "member": "flstzmPWL1tLSOpubmiIfkYb7BsVA4",
+          "profile_bin": "10aabafd-97d8-4e05-aada-696f24a2371c.bin",
+          "manifest_sha256": "c0282e1234e2ee11873c750c0e6da9c97b4f5e89634ddb0b4606a364d32418d0",
+          "branch_rows_40b": 250287,
+          "range_rows_32b": 204750,
+          "reply_size_bytes": 16563712,
+          "reply_sha256": "4260b85c5bf9ecdb6a239a7b10b7fa3c8589099c7ffe22ea0b1f2285bb2f53b1"
+        },
+        {
+          "manifest_key": "rsds_17e2e5b4-c554-43ad-a498-9f81123c6914_1.json",
+          "module": "GameAssembly.dll",
+          "identity": "rsds_17e2e5b4-c554-43ad-a498-9f81123c6914_1",
+          "member": "flsxL1TVNAP5I3cQWTsIauZAyn7ynk",
+          "profile_bin": "586092c7-eaaf-4f0d-bd48-77da423a9586.bin",
+          "manifest_sha256": "f6e96811dc445d5b2c9e54dc226c03d8c495ff0589f7735631896ec842fad4b0",
+          "branch_rows_40b": 57489,
+          "range_rows_32b": 48067,
+          "reply_size_bytes": 3837944,
+          "reply_sha256": "1c0a9547dcf670d244b5164eeb651c78b2c63d5289ca1a9ca89ccd02ab651914"
+        },
+        {
+          "manifest_key": "rsds_1ac8b2fe-0be0-43e6-af5a-5d51027cfad5_1.json",
+          "module": "tlou-ii.exe",
+          "identity": "rsds_1ac8b2fe-0be0-43e6-af5a-5d51027cfad5_1",
+          "member": "flsRz0vQIya7goYgUxvHlyIzigvtq0",
+          "profile_bin": "2d47c61f-974b-4a3e-8537-328e3940a945.bin",
+          "manifest_sha256": "db1cc27a1efc76df3a337974398ee378ea5e6243d18044139ec7e30ec5752b36",
+          "branch_rows_40b": 190170,
+          "range_rows_32b": 160241,
+          "reply_size_bytes": 12734744,
+          "reply_sha256": "edf225d32efb41118063417b69484ae248b32d837e58b975319eb95e0d0bbfd9"
+        },
+        {
+          "manifest_key": "rsds_2c38ac59-1900-4dba-9e8c-52a43cc1de98_1.json",
+          "module": "ffxiv_dx11.exe",
+          "identity": "rsds_2c38ac59-1900-4dba-9e8c-52a43cc1de98_1",
+          "member": "flsT60miwsgv1gLxkbMtVyD_Lzox28",
+          "profile_bin": "3f3df77f-8a58-4e54-aa28-858774e93039.bin",
+          "manifest_sha256": "ed7d92760afd8bcd182a7fad9ab809ca7c2c595c5ad12cc53d99a0d73194c248",
+          "branch_rows_40b": 77108,
+          "range_rows_32b": 71511,
+          "reply_size_bytes": 5372904,
+          "reply_sha256": "4f519d804259aeb5457fb193a41be37b1bc44623d028f8ccf2d291ddf065438c"
+        },
+        {
+          "manifest_key": "rsds_300825fe-3fd0-461e-950b-62804f883fcc_18.json",
+          "module": "WHGame.dll",
+          "identity": "rsds_300825fe-3fd0-461e-950b-62804f883fcc_18",
+          "member": "flsAmLn9b5k.zczQBEr9nxrjC42UeM",
+          "profile_bin": "fba415b5-d181-43e0-b373-df7afc14dc6c.bin",
+          "manifest_sha256": "f62a8080c47f86cbbba6917a8c4473063757cc4118fc68078fe338da208e4a46",
+          "branch_rows_40b": 242737,
+          "range_rows_32b": 206038,
+          "reply_size_bytes": 16302928,
+          "reply_sha256": "8401eaad582effb9c8912065722694b9520a9b5d237cea740a32b78b95820465"
+        },
+        {
+          "manifest_key": "rsds_35d34730-b7b0-45f2-a275-1777cd71ff76_1.json",
+          "module": "Remnant2-Win64-Shipping.exe",
+          "identity": "rsds_35d34730-b7b0-45f2-a275-1777cd71ff76_1",
+          "member": "fls_vaWevU6gVO98W82QjPeQYIqmxc",
+          "profile_bin": "cc8a3289-b037-4a4d-a613-ff4c7b31e274.bin",
+          "manifest_sha256": "ed1573cd65621b77c5b94ebee8a2010c0aef227902c76225cedac01b1b159cde",
+          "branch_rows_40b": 153482,
+          "range_rows_32b": 138802,
+          "reply_size_bytes": 10581192,
+          "reply_sha256": "03ed0df8cef8b4d3d6fa30336a8011e98cea11ae268709367f3b814fe5af2d4b"
+        },
+        {
+          "manifest_key": "rsds_38e88e5b-b72d-4a9e-8791-8ef8b5fc226c_1.json",
+          "module": "ffxiv_dx11.exe",
+          "identity": "rsds_38e88e5b-b72d-4a9e-8791-8ef8b5fc226c_1",
+          "member": "flsui5H72LWmehWmi_4PRCu7zLxpx0",
+          "profile_bin": "93a8f7fa-0637-4e24-adaf-21353b756037.bin",
+          "manifest_sha256": "1de552d28f051dd9ddf6ee94ba84a5fe9b1c92551962160c08ee4927a65540f1",
+          "branch_rows_40b": 62312,
+          "range_rows_32b": 59193,
+          "reply_size_bytes": 4386888,
+          "reply_sha256": "c8ac40827cf1f422745b65aee1729ea6e2632d69bdf402ed275c0073021ea880"
+        },
+        {
+          "manifest_key": "rsds_3c339fcf-bd02-4900-9aca-357c3ba40971_1.json",
+          "module": "Returnal-Engine-Win64-Shipping.dll",
+          "identity": "rsds_3c339fcf-bd02-4900-9aca-357c3ba40971_1",
+          "member": "flsI.A_VTsbpx0etSRGPg8tRf1fRho",
+          "profile_bin": "30fa9ba0-d776-4473-8bc6-a149a9619af2.bin",
+          "manifest_sha256": "d46c039b8d1157d1ec9e5b9a2c6bebb15fa07741e466abbcd7d085cf797b52c4",
+          "branch_rows_40b": 27863,
+          "range_rows_32b": 33817,
+          "reply_size_bytes": 2196920,
+          "reply_sha256": "48edee69b789679445484b51b235fda76b2bccd2b9f93b7ba843b54d011674db"
+        },
+        {
+          "manifest_key": "rsds_59e4cb50-218b-41fa-bab5-fd6be08a52b3_1.json",
+          "module": "UnityPlayer.dll",
+          "identity": "rsds_59e4cb50-218b-41fa-bab5-fd6be08a52b3_1",
+          "member": "flsoFIFj2AXVD2QzDM4mMFH686A1Es",
+          "profile_bin": "a7b2a922-c2a7-4762-9db3-f05d26aa1c8a.bin",
+          "manifest_sha256": "2355ad35567356121d22478f968f68667319142ca95972fbc116e9c4912b4df2",
+          "branch_rows_40b": 39964,
+          "range_rows_32b": 37485,
+          "reply_size_bytes": 2798312,
+          "reply_sha256": "f3449431c2baafd738c477c1e173cd9816b50d9a900059fa6ab2e747aa121114"
+        },
+        {
+          "manifest_key": "rsds_5e907f04-bcbd-48dd-8b7d-04dcc889d10f_2.json",
+          "module": "HogwartsLegacy.exe",
+          "identity": "rsds_5e907f04-bcbd-48dd-8b7d-04dcc889d10f_2",
+          "member": "flsJZG8Ju4slbjkqW1R4NBZVhhdzu8",
+          "profile_bin": "b8bbeea6-7cc1-42f3-af75-0e660d798240.bin",
+          "manifest_sha256": "70040e9b8213c702826155b24711e2654c930df0487add9b079d2f5d3d78fb32",
+          "branch_rows_40b": 227872,
+          "range_rows_32b": 200756,
+          "reply_size_bytes": 15539312,
+          "reply_sha256": "11f7afe989db25e7317407d19f46cc82e597e3667e93a08555667ee690ea968d"
+        },
+        {
+          "manifest_key": "rsds_5f61a3a1-f554-4d26-a2f3-78ff8a6f6923_3.json",
+          "module": "ACMirage.exe",
+          "identity": "rsds_5f61a3a1-f554-4d26-a2f3-78ff8a6f6923_3",
+          "member": "flsJO9mljPlk6HtTohqsewG_EFs6Gw",
+          "profile_bin": "1710e6a6-e018-4905-8411-79a9e23fc420.bin",
+          "manifest_sha256": "a996a9f0ab69cf57a3b279e395f7147ef2fc6653a37bbccb063127d5be508744",
+          "branch_rows_40b": 302722,
+          "range_rows_32b": 251904,
+          "reply_size_bytes": 20170040,
+          "reply_sha256": "12dac2f56b07e0c018dc3889345756f4891740f4c29f5e2089da896b2f5d3c19"
+        },
+        {
+          "manifest_key": "rsds_6ca524df-d340-4fd6-a916-6e0af0b1550e_1.json",
+          "module": "mono-2.0-bdwgc.dll",
+          "identity": "rsds_6ca524df-d340-4fd6-a916-6e0af0b1550e_1",
+          "member": "flskbmjX6L1KXVE5kIqPbuYuZMFk4s",
+          "profile_bin": "2f1a30e6-35d5-4b5e-bdd4-e3be119db54a.bin",
+          "manifest_sha256": "ac5166846f7b244be34a0c0cdd05d743a5f2a93ee76b3572da487fb0d4088c86",
+          "branch_rows_40b": 17135,
+          "range_rows_32b": 15910,
+          "reply_size_bytes": 1194760,
+          "reply_sha256": "0380f307858f6ed36751831c722a661c797e6b6f1247610f3e24eef0b4a8dd82"
+        },
+        {
+          "manifest_key": "rsds_84db6758-d055-4532-873e-7a689d64b46f_1.json",
+          "module": "TheCallistoProtocol-Win64-Shipping.exe",
+          "identity": "rsds_84db6758-d055-4532-873e-7a689d64b46f_1",
+          "member": "flsG5P9s3bERNzGJ3ehqXfVyD7_pHU",
+          "profile_bin": "b86e9f2b-53bc-4b7c-8e05-21865acbe7fb.bin",
+          "manifest_sha256": "7997e8c00c81d33b184b2d4caa6c820d07769a8301cb8f0dc206563baacc3993",
+          "branch_rows_40b": 123725,
+          "range_rows_32b": 111000,
+          "reply_size_bytes": 8501256,
+          "reply_sha256": "005c677f0632d1b3414cb0668837f345efcb95420e1a282643e2657cc3141d18"
+        },
+        {
+          "manifest_key": "rsds_85288180-9fd2-d35f-4349-c83eaad3cbb0_2.json",
+          "module": "OblivionRemastered-Win64-Shipping.exe",
+          "identity": "rsds_85288180-9fd2-d35f-4349-c83eaad3cbb0_2",
+          "member": "flsur7nXTN0cgC0MBjYKarzebzXYRg",
+          "profile_bin": "f4b06e35-cea6-4550-9944-257e515c2e12.bin",
+          "manifest_sha256": "a9324d8daf694c385aa9b2e55fe13d45d6cb693578c5732809c1169ba5f7502b",
+          "branch_rows_40b": 118207,
+          "range_rows_32b": 102903,
+          "reply_size_bytes": 8021432,
+          "reply_sha256": "432019626a3838104cf8487329f90f0ceb844e78a24dbc6ab9d9e746973040c5"
+        },
+        {
+          "manifest_key": "rsds_897c60ac-6ccc-4d1e-93f7-fd952c3d31ed_1.json",
+          "module": "MetroExodus.exe",
+          "identity": "rsds_897c60ac-6ccc-4d1e-93f7-fd952c3d31ed_1",
+          "member": "flsRzUv6UYuDQoSWbY_fZR8zEGBf_Q",
+          "profile_bin": "f98d558b-2c7b-4aca-beaf-3abfb08ec582.bin",
+          "manifest_sha256": "b5b8780aba120adcf9436c777ba0e845cd47f3f8d0ca99c96c3d6337ceabb85d",
+          "branch_rows_40b": 62017,
+          "range_rows_32b": 57804,
+          "reply_size_bytes": 4330640,
+          "reply_sha256": "5a7ae5d451bcde426813cf94c1bc96d6ee3488239dbcbe58a57fe49c89c5bdf4"
+        },
+        {
+          "manifest_key": "rsds_a2c6e341-2954-4557-baaa-5969d736b5f2_1.json",
+          "module": "Wonderlands.exe",
+          "identity": "rsds_a2c6e341-2954-4557-baaa-5969d736b5f2_1",
+          "member": "fls1dTNfmlwaT2pYMwSE0_nwuMUwV0",
+          "profile_bin": "f48edb60-d041-4610-9661-d9264cd0c1b9.bin",
+          "manifest_sha256": "15b73cb2a4f6cc8dc86808c5772b1ec0ecf70c6596e254f102bd049bf977994e",
+          "branch_rows_40b": 145731,
+          "range_rows_32b": 131453,
+          "reply_size_bytes": 10035968,
+          "reply_sha256": "38a53e50fe701ce9151e6e6c3f09de107a4f0a6f6fff03b50b62bd58763be5f9"
+        },
+        {
+          "manifest_key": "rsds_a995de62-74bf-49d8-a0b6-6d1d63ff41b0_1.json",
+          "module": "ffxiv_dx11.exe",
+          "identity": "rsds_a995de62-74bf-49d8-a0b6-6d1d63ff41b0_1",
+          "member": "flsECQ4zOhIJs6KY8GHWOYqbfC6yc4",
+          "profile_bin": "ea6394aa-fa77-402c-bdf1-59dbc7bca52d.bin",
+          "manifest_sha256": "54adbe448567137a42422602e77f9f023f577d84d54e70a78661320edefc783d",
+          "branch_rows_40b": 66536,
+          "range_rows_32b": 61557,
+          "reply_size_bytes": 4631496,
+          "reply_sha256": "2d683564a0fb65be9354d4c77f1ec38c84b5a323ae8bab1234e6d48bd5f8bcbd"
+        },
+        {
+          "manifest_key": "rsds_b0385946-e0c4-4bac-bebc-afab8fa12f51_1.json",
+          "module": "Borderlands3.exe",
+          "identity": "rsds_b0385946-e0c4-4bac-bebc-afab8fa12f51_1",
+          "member": "flswNDKelcCDS75viQdJizGYKbsWFA",
+          "profile_bin": "c8d6f4cc-f373-413a-bde8-12f237121cde.bin",
+          "manifest_sha256": "494fc41aab0a0eec8b0bfe16a58aea439626f19d8db60295871abc1674468e0f",
+          "branch_rows_40b": 153449,
+          "range_rows_32b": 136644,
+          "reply_size_bytes": 10510808,
+          "reply_sha256": "f710bd239bd478c55b3139baadb4a75e1d65ba3c0cb50b59ef95db91fa603b1d"
+        },
+        {
+          "manifest_key": "rsds_cabd3fa6-4e04-4222-b764-108d6753e234_1.json",
+          "module": "Returnal-Renderer-Win64-Shipping.dll",
+          "identity": "rsds_cabd3fa6-4e04-4222-b764-108d6753e234_1",
+          "member": "flsEH_HC8SV2CJoBA3hZ5PE71FPWc4",
+          "profile_bin": "f1d65d50-9413-4aae-b83e-5e71cc56241b.bin",
+          "manifest_sha256": "9205b0f9abf0f3e779af038bcf67e9a4436845b20f37e2a76e58dca1e19ec0f6",
+          "branch_rows_40b": 17572,
+          "range_rows_32b": 20484,
+          "reply_size_bytes": 1358624,
+          "reply_sha256": "c7ef222db26899b3714fd89b059e5c615d4aeb109b9082d48e3b56f1144f202c"
+        },
+        {
+          "manifest_key": "rsds_dfdefe2e-bdab-4481-b903-93626c80a2e7_5.json",
+          "module": "Warframe.x64.exe",
+          "identity": "rsds_dfdefe2e-bdab-4481-b903-93626c80a2e7_5",
+          "member": "fls8E8Y099OkF27mkYiAuwazFqBwEg",
+          "profile_bin": "7ea09e57-28fb-4d43-8797-9eda83721777.bin",
+          "manifest_sha256": "0d4be3bbc7d4dda8e98eba454b2d09808dbe015e6a0ff5bf0255a0c2b2a05495",
+          "branch_rows_40b": 88626,
+          "range_rows_32b": 72283,
+          "reply_size_bytes": 5858336,
+          "reply_sha256": "a28a185188beb7537475ddaf51c0544cb7f1b54216e78ae9d6aebb76e89f9d6d"
+        },
+        {
+          "manifest_key": "rsds_e1a7d0d5-c6da-4948-b788-ecfdaa4a7aef_1.json",
+          "module": "LittleNightmaresIII.exe",
+          "identity": "rsds_e1a7d0d5-c6da-4948-b788-ecfdaa4a7aef_1",
+          "member": "flstSfgZ8ckEexU_ed3QtLoxDOe4jc",
+          "profile_bin": "ce1fc526-0925-417b-b47c-112d65940655.bin",
+          "manifest_sha256": "d0738b1fe380ff8ef76bb153efbc73745a656ef5f7d48d30e14b7c2c7c65dbb0",
+          "branch_rows_40b": 122094,
+          "range_rows_32b": 113529,
+          "reply_size_bytes": 8516928,
+          "reply_sha256": "5f7015f800d145d8003ee3cfdc0fd39c1edbc815946894931010fd9719471a61"
+        },
+        {
+          "manifest_key": "rsds_e5511a07-7a41-4c6a-a0de-ae297103edd7_2.json",
+          "module": "HITMAN3.exe",
+          "identity": "rsds_e5511a07-7a41-4c6a-a0de-ae297103edd7_2",
+          "member": "flsdnIN4lmyMC174YxvdmTCDk8F27o",
+          "profile_bin": "ca71066f-3753-4252-ad28-c866f9f9e96b.bin",
+          "manifest_sha256": "cce35a0d484133ab933fa0f7cb028b6125cb319125a11ca7d06488b8d282d938",
+          "branch_rows_40b": 90111,
+          "range_rows_32b": 87210,
+          "reply_size_bytes": 6395392,
+          "reply_sha256": "e08964eb661964676d4e60cfba14cedf4a3210f8d1dad3f752faabd7a3f847ab"
+        },
+        {
+          "manifest_key": "rsds_e6709b9e-14fd-49ff-adac-3d19b3ebd946_1.json",
+          "module": "Homeworld3.exe",
+          "identity": "rsds_e6709b9e-14fd-49ff-adac-3d19b3ebd946_1",
+          "member": "flsUCNLNOVZo1hLmhTOI9MUZkHwCVU",
+          "profile_bin": "2978004a-3499-4a36-91b2-c4011d9c1a10.bin",
+          "manifest_sha256": "81656c28b53802c74e73f6e6fcd69750cac6993ea87d98a20ccf757c3cab2007",
+          "branch_rows_40b": 150857,
+          "range_rows_32b": 131527,
+          "reply_size_bytes": 10243376,
+          "reply_sha256": "e41a2d753db12c286f74d81066945e8aa1cf7f8a1f891e7159d960688afc4c26"
+        },
+        {
+          "manifest_key": "rsds_ecbf7617-1a06-43e9-8f88-29d0e56a9cfe_1.json",
+          "module": "ffxiv_dx11.exe",
+          "identity": "rsds_ecbf7617-1a06-43e9-8f88-29d0e56a9cfe_1",
+          "member": "flsm2bW5I6MI6E8LgpW6G_BTampuW0",
+          "profile_bin": "9385fb2b-c245-43bb-a2ed-1e7572249655.bin",
+          "manifest_sha256": "e1b2b9b602dcf51cfcd78b7bb87a86d01ba70ac3321cae60703f95f4a924df3e",
+          "branch_rows_40b": 77490,
+          "range_rows_32b": 71021,
+          "reply_size_bytes": 5372504,
+          "reply_sha256": "819bd0fdd9428b228c74d45f23ef8536bb70ee75c6843b7d44692ec4a179a654"
+        },
+        {
+          "manifest_key": "rsds_efa210c4-5b63-4543-920a-de1d24548b52_10.json",
+          "module": "SOTTR.exe",
+          "identity": "rsds_efa210c4-5b63-4543-920a-de1d24548b52_10",
+          "member": "flsNfum16eSZJgwhStbSmCdhfE2Blc",
+          "profile_bin": "5a32250a-a46c-48d4-b885-19402d92d119.bin",
+          "manifest_sha256": "ed7dd5a84b1b5970e31a2831adf1d9b056e398faf545e2e24d3cb23c4fbca792",
+          "branch_rows_40b": 95571,
+          "range_rows_32b": 90292,
+          "reply_size_bytes": 6712416,
+          "reply_sha256": "9f7e82019e2ddda8c0000fd67c3ead2fb96fad08580d12cf1e0207d892568631"
+        },
+        {
+          "manifest_key": "rsds_f40641ba-724b-47ca-b935-ebc62a45ff40_3.json",
+          "module": "ACMirage.exe",
+          "identity": "rsds_f40641ba-724b-47ca-b935-ebc62a45ff40_3",
+          "member": "fls5NRJ1ZbfP2fHMsYRMUtp7n1fmmI",
+          "profile_bin": "1dc82a0c-6133-412b-8e72-bd63ef090186.bin",
+          "manifest_sha256": "32f1d2c66f1119b115f143032b280391fcd943b6df1858f48fe89f32928a6fee",
+          "branch_rows_40b": 295668,
+          "range_rows_32b": 245547,
+          "reply_size_bytes": 19684456,
+          "reply_sha256": "f420bffbb46d094d6931761e9be295fe354d9a91e61ef88ff09c9cf59c3b7c40"
+        }
+      ],
+      "verify_method": "Inspect extracted MSI !File/!_StringPool/!_StringData tables and CAB members; verify all 32 manifests, member hashes, BTF0 row counts, and exact 232-byte SOTTR framing overhead.",
+      "priority": "critical"
+    },
+    {
+      "id": "A-010",
+      "category": "skr_ipc_and_bt_protocol_schemas",
+      "claim": "\\\\.\\pipe\\bt_ipc security checks SECURITY_LOCAL_SYSTEM_RID (0x33c0b) or DOMAIN_ALIAS_RID_ADMINS (0x33efe) via GetSecurityInfo (0x23ffd) & sid_utils.cpp (0x33a44). 16-byte <BBHIQ BtMessageHeader validated at 0x34000 (major in {0,1}, type in 1..8 per table at 0x1bf6fa8). 5 FlatBuffers codecs: GTQ0 (0x20a20/0x21ab0), GTR0 (0x210b0 / 0x5c00->0x5ef0->0x6340), UCQ0 (0x21510), UCR0 (0x21650 default status=3), GBQ0 (0x21780). Nested BTF0 uses BRANCH=<2I4Q (40 B) and RANGE=<2I3Q (32 B). trace-agent.exe endpoints include https://traces.optimize.intel.com/v1 and response builder RVAs 0xa3e70/0xa4110/0xa71b0.",
+      "source_refs": [
+        "ibot/reference/binary_anatomy.py",
+        "ibot/reference/profile_records.py",
+        "ibot/evidence/intel-1.0.10072.1125/package-trace-response.json",
+        "ibot/evidence/intel-1.0.10072.1125/package-trace-catalog.json"
+      ],
+      "verify_method": "Disassemble ibtpgo64.dll 0x34000, 0x20a20-0x21780, 0x33a44, 0x1bf6fa8 and trace-agent.exe 0xa3e70-0xa737f + URL/SQL strings.",
+      "priority": "high"
+    },
+    {
+      "id": "A-011",
+      "category": "aglf_cache_and_wincompressor",
+      "claim": "PersistentStorage (0xb9018..0xbd260) stores %LOCALAPPDATA%\\ibt\\<stem>[_admin].{fd,bt,btmc,omc}. AGLF v4.0 magic 'AGLF\\x04\\0\\0\\0' + 8 zero bytes, header <3Q8s16sQH6x, 3 aligned extension blobs terminated by u64(0), then WinCompressor <2I [compressed_size, uncompressed_size] via Cabinet.dll ordinals (30,31,33,35,40,43,45). Header eligibility requires version==(4,0), identity_type in (1,2), 0 < header_flags <= 0xff. IbtWer.dll OutOfProcessExceptionEventCallback (0x67e40) marks faulting .bt '::crashed'.",
+      "source_refs": [
+        "ibot/reference/translation_cache.py",
+        "ibot/reference/translation_metadata.py",
+        "ibot/reference/binary_anatomy.py",
+        "docs/ARCHITECTURE.md"
+      ],
+      "verify_method": "Disassemble ibtpgo64.dll 0x53800-0x53ae0, 0xb9018-0xbd260, and IbtWer.dll 0x67e40; verify AGLF/::crashed strings and header check logic.",
+      "priority": "high"
+    },
+    {
+      "id": "A-012",
+      "category": "pass_dispatcher_23_sites",
+      "claim": "23-site optimization pass dispatcher (0x175ef0..0x1773ea / 1531632..1537002, 1,309 instructions, sha256 a24ccd80...) calls 13 default-enabled pass invocations (NormalizeCFG twice) + 9 default-off (AngelFireMAPAdder/ReorderData share DoReorderData; AngelFireSerialize auto-on for StaticBT) + 1 debug (IBTDebugDumpPass). AngelFireVect run_rva=0x346f40 (3436352), option_slot=400 (DoVect=0). IBTMispredictOpt run_rva=0x369720 (3577632), option_slot=384 (DoMispredictOpt=1). AngelFireMAPAdder & ReorderData share option_slot=608.",
+      "source_refs": [
+        "ibot/evidence/intel-1.0.10072.1125/pass-sequence.json",
+        "ibot/reference/pass_dispatch.py",
+        "docs/ARCHITECTURE.md"
+      ],
+      "expected_pass_sites": [
+        {
+          "site_dec": 1532715,
+          "site_hex": "0x17632b",
+          "name": "IBTDebugDumpPass",
+          "run_hex": "0x3333e0",
+          "vtable_hex": "0x1ec7898",
+          "option_slot": 408,
+          "value_bytes": 4
+        },
+        {
+          "site_dec": 1532836,
+          "site_hex": "0x1763a4",
+          "name": "RemoveNops",
+          "run_hex": "0x331560",
+          "vtable_hex": "0x1ec7968",
+          "option_slot": 512,
+          "value_bytes": 4
+        },
+        {
+          "site_dec": 1532958,
+          "site_hex": "0x17641e",
+          "name": "AngelFireRemovePrefetch",
+          "run_hex": "0x336cb0",
+          "vtable_hex": "0x1ec79f8",
+          "option_slot": 624,
+          "value_bytes": 4
+        },
+        {
+          "site_dec": 1533109,
+          "site_hex": "0x1764b5",
+          "name": "AngelFireNtStoreOptimizer",
+          "run_hex": "0x3378b0",
+          "vtable_hex": "0x1ec7a88",
+          "option_slot": 560,
+          "value_bytes": 4
+        },
+        {
+          "site_dec": 1533338,
+          "site_hex": "0x17659a",
+          "name": "AngelFireVect",
+          "run_hex": "0x346f40",
+          "vtable_hex": "0x1ec7b18",
+          "option_slot": 400,
+          "value_bytes": 4
+        },
+        {
+          "site_dec": 1533457,
+          "site_hex": "0x176611",
+          "name": "NormalizeCFG",
+          "run_hex": "0x330050",
+          "vtable_hex": "0x1ec7ba8",
+          "option_slot": 504,
+          "value_bytes": 4
+        },
+        {
+          "site_dec": 1533571,
+          "site_hex": "0x176683",
+          "name": "IBTPeekCmpxchg",
+          "run_hex": "0x34d0b0",
+          "vtable_hex": "0x1ec7c38",
+          "option_slot": 424,
+          "value_bytes": 4
+        },
+        {
+          "site_dec": 1534056,
+          "site_hex": "0x176868",
+          "name": "IndirectCallPromotion",
+          "run_hex": "0x359b60",
+          "vtable_hex": "0x1ec7cc8",
+          "option_slot": 376,
+          "value_bytes": 4
+        },
+        {
+          "site_dec": 1534168,
+          "site_hex": "0x1768d8",
+          "name": "AngelFireInliner",
+          "run_hex": "0x3657c0",
+          "vtable_hex": "0x1ec7d58",
+          "option_slot": 392,
+          "value_bytes": 4
+        },
+        {
+          "site_dec": 1534282,
+          "site_hex": "0x17694a",
+          "name": "IBTMispredictOpt",
+          "run_hex": "0x369720",
+          "vtable_hex": "0x1ec7de8",
+          "option_slot": 384,
+          "value_bytes": 4
+        },
+        {
+          "site_dec": 1534396,
+          "site_hex": "0x1769bc",
+          "name": "ReorderBasicBlocks",
+          "run_hex": "0x3307c0",
+          "vtable_hex": "0x1ec7e78",
+          "option_slot": 352,
+          "value_bytes": 4
+        },
+        {
+          "site_dec": 1534510,
+          "site_hex": "0x176a2e",
+          "name": "AngelFireFalseDepBreaker",
+          "run_hex": "0x36a890",
+          "vtable_hex": "0x1ec7f08",
+          "option_slot": 416,
+          "value_bytes": 4
+        },
+        {
+          "site_dec": 1534635,
+          "site_hex": "0x176aab",
+          "name": "SplitFunctions",
+          "run_hex": "0x37b730",
+          "vtable_hex": "0x1ec7f98",
+          "option_slot": 360,
+          "value_bytes": 4
+        },
+        {
+          "site_dec": 1535400,
+          "site_hex": "0x176da8",
+          "name": "ReorderFunctions",
+          "run_hex": "0x3824b0",
+          "vtable_hex": "0x1ec8028",
+          "option_slot": 368,
+          "value_bytes": 4
+        },
+        {
+          "site_dec": 1535513,
+          "site_hex": "0x176e19",
+          "name": "FixupBranches",
+          "run_hex": "0x331480",
+          "vtable_hex": "0x1ec80b8",
+          "option_slot": null,
+          "value_bytes": null
+        },
+        {
+          "site_dec": 1535619,
+          "site_hex": "0x176e83",
+          "name": "NormalizeCFG",
+          "run_hex": "0x330050",
+          "vtable_hex": "0x1ec7ba8",
+          "option_slot": 504,
+          "value_bytes": 4
+        },
+        {
+          "site_dec": 1535744,
+          "site_hex": "0x176f00",
+          "name": "AngelFireMAPAdder",
+          "run_hex": "0x388b80",
+          "vtable_hex": "0x1ec8148",
+          "option_slot": 608,
+          "value_bytes": 4
+        },
+        {
+          "site_dec": 1536090,
+          "site_hex": "0x17705a",
+          "name": "ReorderData",
+          "run_hex": "0x38c130",
+          "vtable_hex": "0x1ec81d8",
+          "option_slot": 608,
+          "value_bytes": 4
+        },
+        {
+          "site_dec": 1536279,
+          "site_hex": "0x177117",
+          "name": "AngelFireDeVector",
+          "run_hex": "0x3929b0",
+          "vtable_hex": "0x1ec8268",
+          "option_slot": 552,
+          "value_bytes": 4
+        },
+        {
+          "site_dec": 1536404,
+          "site_hex": "0x177194",
+          "name": "AngelFireReVectorizer",
+          "run_hex": "0x395400",
+          "vtable_hex": "0x1ec82f8",
+          "option_slot": 632,
+          "value_bytes": 4
+        },
+        {
+          "site_dec": 1536525,
+          "site_hex": "0x17720d",
+          "name": "AngelFireTPause",
+          "run_hex": "0x3975c0",
+          "vtable_hex": "0x1ec8388",
+          "option_slot": 520,
+          "value_bytes": 4
+        },
+        {
+          "site_dec": 1536646,
+          "site_hex": "0x177286",
+          "name": "AngelFireSerialize",
+          "run_hex": "0x397930",
+          "vtable_hex": "0x1ec8418",
+          "option_slot": 864,
+          "value_bytes": 1
+        },
+        {
+          "site_dec": 1536798,
+          "site_hex": "0x17731e",
+          "name": "AlignerPass",
+          "run_hex": "0x398790",
+          "vtable_hex": "0x1ec84a8",
+          "option_slot": 528,
+          "value_bytes": 4
+        }
+      ],
+      "expected_default_order": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "verify_method": "Disassemble 0x175ef0..0x1773ea in ibtpgo64.dll, verify exact 1,309-instruction range hash, all 23 call RVAs, vtable RVAs, delete RVAs, option slots, and failure message strings ('SplitFunction fail', 'FunctionReorder fail', 'AlignerPass fail').",
+      "priority": "critical"
+    },
+    {
+      "id": "A-013",
+      "category": "mispredict_algorithm_and_thresholds",
+      "claim": "IBTMispredictOpt (.?AVIBTMispredictOpt@mispopt@bolt@llvm@@, vt=0x1ec7de8) CLI defaults (verified at 0x212310..0x212759 & 0x232e70..0x233640): min_exec_count=1000, min_known_rate=5%, min_known_misp_count=10000, max_instr_count=10, max_region_block_count=2, stack_inst_count_threshold=5, func_threshold=0, exec_regions_range_start=0, dry_run=0. Gate at 0x85c620 checks conditional, 2 successors, exec_count>=1000, miss!=U64_MAX && miss>=10000, total=(edge0+edge1)&0xFFFFFFFF, total==0 || float(miss)/float(total) >= 0.05 (rate scale 100.0 at 0x1753f88, comisd at 0x85c6a6). 9 conversion stages: LegalityCheck..MoveStackPointer. Flag inversion lowers 'not(jcc)' as ADD8mi [slot], 0 + SETCCm [dst], 4 (SETE) -> causes redundant setb; add 0; sete pattern!",
+      "source_refs": [
+        "ibot/reference/mispredict.py",
+        "ibot/tools/audit_intel_mispredict_admission.py",
+        "ibot/tools/audit_intel_mispredict_stages.py"
+      ],
+      "verify_method": "Disassemble 0x32fe40, 0x369e46, 0x85c620, 0x85c68a, 0x85c6a6, 0x85c734, 0x859b60, 0x36a04f, 0x36a410, 0x855806, 0x1753f88, and option initializers; confirm 32-bit masked edge-sum denominator and ADD8mi+SETCCm lowering.",
+      "priority": "critical"
+    },
+    {
+      "id": "A-014",
+      "category": "performance_controller_and_pci_scan",
+      "claim": "PerformanceController (0x10b823, vt=0x1ec2b20) samples every 5s (>=1% idle, pauses after 5 inactive windows), pins up to 4 hot threads (>=6% CPU default, >=12% FarCry6) via mt19937(5489). PCI enum (0x10a3ce) scans SYSTEM\\CurrentControlSet\\Enum\\PCI for VEN_10DE to auto-include nvwgf2umx.dll. Also verify kpe_apo.sys (\\BaseNamedObjects\\APOParameters, 0x268-byte records), APO_PROCS64.dll (HookMask), DptfPolicyApplicationOptimizer.dll (16 prefetcher regs + RDT L3 CAT).",
+      "source_refs": [
+        "docs/ARCHITECTURE.md",
+        "docs/reference/REVERSE-ENGINEERING.md",
+        "ibot/reference/hot_thread_affinity.py",
+        "ibot/reference/hot_thread_sampling.py"
+      ],
+      "verify_method": "Static disassembly/string verification across ibtpgo64.dll (0x10b823, 0x10a3ce), kpe_apo.sys, APO_PROCS64.dll, DptfPolicyApplicationOptimizer.dll.",
+      "priority": "medium"
+    },
+    {
+      "id": "A-015",
+      "category": "eh_gswriter_relocator_staticbt",
+      "claim": "GSWriter (0x11f180 / 0x11d7e0) emits FF 25 [rip+disp] + 8B ptr (live) or E9 <rel32> 90 (StaticBT) for untranslated SEH handlers, elides stub for co-translated handlers, and 0xdc456 emits 5B E9 thunk at source handler. Chained cold UNWIND_INFO header byte = 0x21. TranslationImageMetadata ctor (0xd98d0, called from 0xa3e91) initializes meta+0x58==0. Whole-module writer (0x14f410) -> apply_runtime_relocations (0xe1ba0) accepts layout relocation kinds {1,3,4,5,6} (rejects kind=0 absolute 64-bit switch tables in both live 0xc3947->0xc3ed9 and StaticBT 0xc370a->fixups_rejected). Thunk overlap filter at 0x183ee7 rejects <5B or interior branch targets [entry+1..entry+4]. StaticBT (0xdad40..0xde23f) writes .modified.exe/.modified.dll.",
+      "source_refs": [
+        "ibot/reference/seh_handler_unwind.py",
+        "ibot/reference/pdata_unwind_index.py",
+        "docs/reference/OPTIMIZATION-PARITY-reconstructions-803-806.md"
+      ],
+      "verify_method": "Disassemble 0x11f180, 0x11d7e0, 0xdc456, 0xa3e91, 0xd98d0, 0x14f410, 0xe1ba0, 0xc3947, 0xc370a, 0x183ee7, 0xdad40..0xde23f.",
+      "priority": "high"
+    },
+    {
+      "id": "A-016",
+      "category": "reference_models_inventory",
+      "claim": "115 clean-room Python reference modules across 11 domains (115 total files) implementing binary anatomy, IPC/profiles/presets/cache, XED/LLVM decoding, CFG/relocation, inliner, ICP/switch promotion, mispredict opt, layout/split/order, SEH/unwind, microarch passes (prefetch/ntstore/cmpxchg/serialize/false-dep), and AngelFireVect (35 modules). Also check 65 historical chapters in ibot/evidence/historical-chapters/ (plus index.json) and retained-checkpoints.json (earlier 36,277,824 B ibtpgo64.dll).",
+      "source_refs": [
+        "ibot/reference/",
+        "ibot/evidence/historical-chapters/",
+        "ibot/evidence/retained-checkpoints.json",
+        "ibot/docs/HISTORICAL-REVIEW.md"
+      ],
+      "domain_counts": {
+        "binary_anatomy_and_dispatch": 3,
+        "cfg_decode_relocation_core": 19,
+        "icp_and_switch_promotion": 8,
+        "inliner": 4,
+        "ipc_profiles_presets_cache": 9,
+        "layout_splitting_ordering": 14,
+        "microarch_passes": 11,
+        "mispredict_opt": 3,
+        "performance_controller_affinity": 4,
+        "seh_and_unwind": 5,
+        "vectorizer": 35
+      },
+      "verify_method": "Spot-check reference model logic (profile_records.py, translation_cache.py, mispredict.py, pass_dispatch.py, binary_anatomy.py, seh_handler_unwind.py, pdata_unwind_index.py, application_presets.py) against disassembly; confirm historical chapter provenance.",
+      "priority": "medium"
+    },
+    {
+      "id": "A-017",
+      "category": "doc_integrity_and_discrepancies",
+      "claim": "Verify all 10 discovered repository discrepancies (DISC-01..DISC-10), especially: missing 5 receipts (ibtpgo-full-binary-anatomy.json, wine-translated-handler-unwind.json, cleanroom-translated-handler-unwind.json, ibtpgo-pdata-symbol-index.json, apo-config-policy-summary.json), package-mono-miss-promotion.json SHA mismatch (0ea88bcd vs af1391d6), UPSTREAM-BUNDLE-MANIFEST.md 3 content mismatches + 1 missing file, OPTIMIZATION-PARITY.md missing 801/802, ARCHITECTURE.md stale src/ibotstuf path, and FileVersion 1.0.10072.1125 vs FixedFileVersion 1.1.0.0.",
+      "source_refs": [
+        "docs/reference/UPSTREAM-BUNDLE-MANIFEST.md",
+        "docs/ARCHITECTURE.md",
+        "docs/reference/REVERSE-ENGINEERING.md",
+        "ibot/docs/OPTIMIZATION-PARITY.md"
+      ],
+      "verify_method": "Cross-check against extracted binaries and report clearly to @verifier.",
+      "priority": "high"
+    },
+    {
+      "id": "A-018",
+      "category": "zlib_43byte_and_46byte_codegen_static",
+      "claim": "In zlib-branch-rate.json (Debian libz-mingw-w64 1.3.1+dfsg-2 zlib1.dll sha256 c17c73cb..., branch RVA 0x2a0d / 10765, target 0x2a13 / 10771, func [10640,11186]): at 11,910 misses (4.99983% of 238,208 edges) output keeps branch as 6-byte jae (0f831d000000, 32 blocks, image 43,804 B); at 11,911 misses (5.00025% of 238,208 edges) output replaces with 43-byte sequence 488d6424f00f9244240980442409000f944424084c89042441c1e802807c2408014c0f450424488d642410 (lea/setb/add/sete/mov/shr/cmp/cmovne/lea, 31 blocks, image 43,820 B). Separate site zlib-branch-conversion.json (RVA 0x121ad, 10,000 misses) emits 46-byte sequence (lea/setge/add/sete/mov/add/cmp/cmove/cmovne/lea).",
+      "source_refs": [
+        "ibot/evidence/intel-1.0.10072.1125/zlib-branch-rate.json",
+        "ibot/evidence/intel-1.0.10072.1125/zlib-branch-conversion.json",
+        "ibot/reference/mispredict.py"
+      ],
+      "verify_method": "Verify exact byte disassembly of both hex strings (length=43 & 46, instruction semantics, flag/stack effects) and confirm ADD8mi+SETCCm lowering inside ibtpgo64.dll matches why Intel emits setb; add 0; sete instead of setae.",
+      "priority": "critical"
+    },
+    {
+      "id": "A-019",
+      "category": "patch_and_mono_intake",
+      "claim": "patches/audit_package_mono_compiler_intake.patch is already applied at lines 425-427 of ibot/tools/audit_package_mono_compiler_intake.py (ignoring skipdata_keys: independent_instruction_starts, intel_only, independent_only while asserting 8 core XED scan keys match).",
+      "source_refs": [
+        "patches/README.md",
+        "patches/audit_package_mono_compiler_intake.patch",
+        "ibot/tools/audit_package_mono_compiler_intake.py"
+      ],
+      "verify_method": "Verify lines 420-435 of audit_package_mono_compiler_intake.py statically match patch intent.",
+      "priority": "low"
+    }
+  ],
+  "lane_b_runtime_bench": [
+    {
+      "id": "B-001",
+      "category": "unit_test_suite",
+      "claim": "Full clean-room unittest suite: ibot/tests/ has 65 test files and 266 test_* methods (docs claim 256/256 passing in 0.058s). Note test_translated_handler_unwind.py conditionally skips validate_wine_unwind_receipt if pefile is missing.",
+      "source_refs": [
+        "ibot/tests/",
+        "README.md",
+        "docs/reference/REVERSE-ENGINEERING.md"
+      ],
+      "command": "python3 -m unittest discover -s ibot/tests -v",
+      "expected": "Report exact discovered, passed, failed, skipped counts (both without and with pefile installed if applicable).",
+      "priority": "critical"
+    },
+    {
+      "id": "B-002",
+      "category": "reconstruction_803_806_cli_tools",
+      "claim": "Run Reconstruction 803-806 CLI tools against extracted IPPP v26.08.100.3 binaries (ibtpgo64.dll, apo.config) to regenerate and compare missing evidence receipts.",
+      "source_refs": [
+        "ibot/tools/audit_ibtpgo_binary_anatomy.py",
+        "ibot/tools/decode_apo_config.py",
+        "ibot/tools/check_translated_handler_unwind.py",
+        "ibot/reference/pdata_unwind_index.py",
+        "docs/reference/UPSTREAM-BUNDLE-MANIFEST.md"
+      ],
+      "commands": [
+        "python -m ibot.tools.check_translated_handler_unwind --self-test --pe <ibtpgo64.dll> --out <out>/seh_report.json",
+        "python -m ibot.tools.decode_apo_config <apo.config> --dump-dir <out>/apo_segments --out <out>/apo-config-policy-summary.json",
+        "python -m ibot.tools.audit_ibtpgo_binary_anatomy <ibtpgo64.dll> --out <out>/ibtpgo-full-binary-anatomy.json",
+        "python -m ibot.reference.pdata_unwind_index <ibtpgo64.dll> --out <out>/ibtpgo-pdata-symbol-index.json"
+      ],
+      "expected": "Verify 57/57 Unicorn tests at 0x34000, DllMain(0x569d0)==1, CPUID GenuineIntel check, 21 LZMA_ALONE segments (incl. canceled 290K Plus), 91,464 .pdata records, 592 RTTI TypeDescriptors, 207 vtables, and 20-register SEH matrix.",
+      "priority": "critical"
+    },
+    {
+      "id": "B-003",
+      "category": "core_dispatch_presets_config_audits",
+      "claim": "Re-run Unicorn/Capstone/pefile audits against extracted ibtpgo64.dll & trace-agent.exe for pass sequence (78 cases, 1,629 invocations), config exports (49 cases, 2 numeric IDs), application presets (57 stems, 120 paths, 0 DoVect writes), trace catalog (32 profiles, 2,100 bindings), and trace responses (32 profiles, 252,257,960 B).",
+      "source_refs": [
+        "ibot/tools/audit_intel_pass_dispatch.py",
+        "ibot/tools/audit_intel_config_exports.py",
+        "ibot/tools/audit_intel_application_presets.py",
+        "ibot/tools/audit_package_trace_catalog.py",
+        "ibot/tools/audit_package_trace_response.py",
+        "ibot/tools/audit_intel_mispredict_admission.py",
+        "ibot/tools/audit_intel_mispredict_stages.py"
+      ],
+      "expected": "Exact match against committed pass-sequence.json, config-exports.json, application-presets.json, compiler-application-presets.json, package-trace-catalog.json, package-trace-response.json.",
+      "priority": "critical"
+    },
+    {
+      "id": "B-004",
+      "category": "zlib_unicorn_compilation_and_thresholds",
+      "claim": "All 25 zlib tools & 25 zlib evidence JSONs (incl. zlib_workload.py, audit_intel_zlib_compilation.py, audit_intel_zlib_alignment_retention.py, audit_intel_zlib_branch_conversion.py, audit_intel_zlib_branch_rate.py, audit_intel_zlib_all_measured_branches.py, audit_intel_zlib_vectorizer.py). Requires external Windows zlib1.dll (Debian libz-mingw-w64 1.3.1+dfsg-2, sha256 c17c73cb...) and LLVM 19.1.7 MC encoder (encode_llvm19_x86.cpp).",
+      "source_refs": [
+        "audit_intel_zlib_alignment_retention.py",
+        "audit_intel_zlib_all_measured_branches.py",
+        "audit_intel_zlib_branch_conversion.py",
+        "audit_intel_zlib_branch_rate.py",
+        "audit_intel_zlib_cached_translation.py",
+        "audit_intel_zlib_cloned_increment.py",
+        "audit_intel_zlib_combined_regions.py",
+        "audit_intel_zlib_compilation.py",
+        "audit_intel_zlib_exit_branches.py",
+        "audit_intel_zlib_inline_policy.py",
+        "audit_intel_zlib_inlining.py",
+        "audit_intel_zlib_instruction_regions.py",
+        "audit_intel_zlib_late_vectors.py",
+        "audit_intel_zlib_measured_liveness.py",
+        "audit_intel_zlib_memory_conversion.py",
+        "audit_intel_zlib_nested_limits.py",
+        "audit_intel_zlib_pe_pipeline.py",
+        "audit_intel_zlib_pipeline.py",
+        "audit_intel_zlib_region_liveness.py",
+        "audit_intel_zlib_spill_conversion.py",
+        "audit_intel_zlib_splitting.py",
+        "audit_intel_zlib_symbolic_writer.py",
+        "audit_intel_zlib_taken_region.py",
+        "audit_intel_zlib_vectorizer.py",
+        "zlib_workload.py"
+      ],
+      "evidence_refs": [
+        "zlib-alignment-retention.json",
+        "zlib-all-measured-branches-zero.json",
+        "zlib-all-measured-branches.json",
+        "zlib-branch-conversion.json",
+        "zlib-branch-rate.json",
+        "zlib-cached-translation.json",
+        "zlib-cloned-increment.json",
+        "zlib-combined-regions.json",
+        "zlib-compilation.json",
+        "zlib-dispatch-image.json",
+        "zlib-exit-branches.json",
+        "zlib-inline-policy.json",
+        "zlib-inlining.json",
+        "zlib-instruction-regions.json",
+        "zlib-late-vector-passes.json",
+        "zlib-measured-liveness.json",
+        "zlib-memory-conversion.json",
+        "zlib-nested-limits.json",
+        "zlib-pe-dispatch-image.json",
+        "zlib-region-liveness.json",
+        "zlib-spill-conversion.json",
+        "zlib-splitting.json",
+        "zlib-symbolic-writer.json",
+        "zlib-taken-region.json",
+        "zlib-vectorizer.json"
+      ],
+      "expected": "Verify 12 compressed stream SHA-256s, 1,861 calls (1,694 skip / 167 execute, outcome_sequence_sha256=9e1d7f20...), 11,910 (jae, 32 blocks, 43,804 B) vs 11,911 (43-byte sequence, 31 blocks, 43,820 B), 292 regions -> 26 entered 9 stages -> 18 rewritten. Also test availability/feasibility of obtaining exact Debian zlib1.dll 1.3.1+dfsg-2 and building LLVM 19.1.7 encoder.",
+      "priority": "critical"
+    },
+    {
+      "id": "B-005",
+      "category": "zlib_independent_c_build_and_12_stream_check",
+      "claim": "Independently compile zlib 1.3.1 (GCC/MSVC/Clang with -O2 -mno-red-zone, reserving R10) in 4 variants (Branch 6B jae, Intel 43B, SETAE 33B, BMI2 SHRX 15B) + instrumented build logging every longest_match comparison decision and chain-decrement count. Verify exact 1,861 decisions match outcome_sequence_sha256 (9e1d7f20...), per-input/level table (Text 0/27,0/27,1/28; HighEntropy 0/261 x3; Mixed 0/264,88/320,78/412), decrement stats (1,468/1,861 never ran; lvl6 82/88 zero, max 8; lvl9 77/78 ran, max 97), and 33rd-candidate repro (30x BCD? 183B->48B vs 48B; 31x BCD? 187B->49B vs 48B).",
+      "source_refs": [
+        "Inside-Intel-iBOT.md",
+        "ibot/tools/zlib_workload.py",
+        "ibot/evidence/intel-1.0.10072.1125/zlib-branch-rate.json"
+      ],
+      "expected": "Verify 524,288 register-check combinations (u16, ~u16, u16<<16, (u16<<48)|0x80000003, CF=0/1), all 12 stream SHA-256s, exact decision counts, and 33rd candidate compressed sizes.",
+      "priority": "critical"
+    },
+    {
+      "id": "B-006",
+      "category": "core0_pcore_microbenchmarks_and_zlib_timing",
+      "claim": "Re-run the article's microbenchmarks on physical Windows host pinned to Core 0 (P-Core) with real hardware branch-prediction/PMU insight if available (article ran on Xeon Platinum 8573C Linux VM without branch miss counters): (1) Independent loop (32 copies = 59,552 entries, 5,344 shifts): zlib, Shuffled, Random bit across Branch/Intel 43B/SETAE 33B/BMI2 15B; (2) Requested-shift rate sweep 0%,2%,4%,5%,6%,7%,8%,10%,12%,15%,20%; (3) Dependent R8 pointer-chase loop vs R9=0 control (16-byte record XOR offset); (4) Full zlib compress2() benchmark on 6,120-byte mixed input at levels 6 and 9 (144 batches x 192 calls, 24 orderings x 2 x 3 sessions).",
+      "source_refs": [
+        "Inside-Intel-iBOT.md"
+      ],
+      "expected": "Record exact hardware CPU model, pinning method, frequency/power notes, median + IQR timings, round wins, and compare directly against article's Xeon Platinum 8573C VM numbers.",
+      "priority": "critical"
+    },
+    {
+      "id": "B-007",
+      "category": "all_remaining_tool_suites_922_files",
+      "claim": "Catalog of all 15 tool domains (922 total files in ibot/tools/): 752 import pefile, 697 import unicorn, 242 import capstone, 117 use subprocess, 164 use llvm19_mc (encode_llvm19_x86.cpp / cdsort_llvm19_bridge.cpp), 11 mention wine. Includes 56 fixtures (.S/.c), 7 C/C++ helpers (check_linked_scoring_pair.c, check_memory_dispatch.c, check_packaged_distance.c, check_packaged_memory.c, xed_section_lengths.c, encode_llvm19_x86.cpp, cdsort_llvm19_bridge.cpp).",
+      "source_refs": [
+        "ibot/tools/"
+      ],
+      "domain_counts": {
+        "fixtures_asm_c": 56,
+        "host_execution_checks": 4,
+        "icp_switch_audits": 68,
+        "inliner_audits": 29,
+        "layout_split_order_audits": 116,
+        "microarch_pass_audits": 50,
+        "mispredict_audits": 28,
+        "native_helpers_c_cpp": 7,
+        "other_intel_audits": 236,
+        "package_and_mono_audits": 57,
+        "reconstructions_803_806_and_unwind": 8,
+        "runtime_config_cache_affinity_audits": 20,
+        "seh_eh_audits": 26,
+        "vectorizer_audits": 192,
+        "zlib_audits": 25
+      },
+      "evidence_domain_counts": {
+        "host_and_wine_executions": 26,
+        "icp_and_switches": 49,
+        "inliner": 29,
+        "layout_split_order": 113,
+        "microarch_passes": 49,
+        "mispredict": 28,
+        "other_evidence": 239,
+        "package_and_mono": 49,
+        "runtime_config_presets_acquisition": 21,
+        "seh_and_eh": 25,
+        "vectorizer": 181,
+        "zlib": 25
+      },
+      "expected": "Verify environment dependencies (pefile/capstone/unicorn/LLVM 19.1.7/gcc/clang/wine) and execute representative audits across key domains (at minimum: Reconstructions 803-806, pass dispatch, presets, config exports, trace catalog/response, mispredict, zlib, plus Mono if available).",
+      "priority": "medium"
+    },
+    {
+      "id": "B-008",
+      "category": "mono_and_wine_seh_verification",
+      "claim": "Reconstruction 804 Wine 10 RtlVirtualUnwind receipt (96 dispatches, 2,124 checks, 20 regs, 0 diffs) and Reconstruction 805 Mono whole-module writer (601 funcs, 47,353 blocks, 331,067 MCInsts, 1,503,640 B, unlinked 7be3dc9d..., linked 453c1e1f... @ 0x140000000 & e16ef3f8... @ 0x7f0000000000). On native Windows, optionally probe real ntdll.dll RtlVirtualUnwind on the clean-room synthetic SEH matrix from seh_handler_unwind.py / check_translated_handler_unwind.py!",
+      "source_refs": [
+        "ibot/tools/audit_package_mono_miss_writer.py",
+        "ibot/tools/check_translated_handler_unwind.py",
+        "ibot/evidence/intel-1.0.10072.1125/package-mono-miss-promotion.json"
+      ],
+      "expected": "Document whether Mono DLL / XED kit / Wine are present; run native Windows RtlVirtualUnwind check if feasible without mutating OS.",
+      "priority": "medium"
+    },
+    {
+      "id": "B-009",
+      "category": "live_ibot_execution_feasibility",
+      "claim": "Check whether ibtpgo64.dll can be executed directly/emulated in Unicorn or safely invoked via test harness on Windows without installing kpe_apo.sys (note README warns against live OS install without coordinator approval).",
+      "source_refs": [
+        "ibot/tools/audit_ibtpgo_binary_anatomy.py",
+        "ibot/tools/audit_package_mono_pipeline.py",
+        "ibot/reference/binary_anatomy.py"
+      ],
+      "expected": "Safe Unicorn emulation verified on extracted ibtpgo64.dll (0x34000, 0x569d0, 0x1fd8ae, 0x175ef0..0x18ac01, etc.). Do NOT install kpe_apo.sys.",
+      "priority": "high"
+    }
+  ],
+  "article_cross_reference": [
+    {
+      "id": "ART-001",
+      "line": 5,
+      "type": "external_fact",
+      "claim": "Core i7-8700K (6C), Shadow of the Tomb Raider Sept 2018, ~7.5 years before Core Ultra 7 270K Plus",
+      "depends_on": "external_sources (Intel ARK, Square Enix press)"
+    },
+    {
+      "id": "ART-002",
+      "line": 7,
+      "type": "external_fact",
+      "claim": "Intel APO thread scheduling; BOT enabled in APO advanced mode",
+      "depends_on": "external_sources (Intel 000095419, 000102604, gaming/bot)"
+    },
+    {
+      "id": "ART-003",
+      "line": 9,
+      "type": "external_bench",
+      "claim": "Tom's Hardware (Jake Roach): SOTTR +18% avg FPS on 270K Plus (APO on, RTX 5090, 1080p); 250K Plus Remnant II +10.9%, Cyberpunk 2077 +1.8%",
+      "depends_on": "external_press (Tom's Hardware)"
+    },
+    {
+      "id": "ART-004",
+      "line": 11,
+      "type": "external_bench",
+      "claim": "PC Gamer (Nick Evanson): SOTTR CPU game figure +35% on 270K Plus (RTX 4070, 1080p High, APO+iBOT on together -> <=4-5% avg FPS)",
+      "depends_on": "external_press (PC Gamer)"
+    },
+    {
+      "id": "ART-005",
+      "line": 13,
+      "type": "repo_link",
+      "claim": "MCShotty/ibotstuf commit 3325857e3912612acb6aaf807daf47a974d94ada",
+      "depends_on": "REPO HEAD == exact match (verified!)"
+    },
+    {
+      "id": "ART-006",
+      "line": 19,
+      "type": "repo_and_binary",
+      "claim": "trace-agent.exe supplies profile; ibtpgo64.dll contains XED, LLVM 19.1.7, AngelFire passes; version 1.0.10072.1125 from IPPP 26.08.100.3",
+      "depends_on": "Lane A (A-001, A-002, A-003, A-004, DISC-09) + docs/ARCHITECTURE.md"
+    },
+    {
+      "id": "ART-007",
+      "line": 21,
+      "type": "repo_evidence",
+      "claim": "32 profiles for 25 filenames; 4 for ffxiv_dx11.exe",
+      "depends_on": "Lane A (A-009) & Lane B (B-003); verified in JSON: 32 profiles, 25 unique filenames, 4 ffxiv_dx11.exe"
+    },
+    {
+      "id": "ART-008",
+      "line": "25-29",
+      "type": "repo_evidence_table",
+      "claim": "ffxiv 2c38ac59 (77,108 / 71,511 / 5,372,904), 38e88e5b (62,312 / 59,193 / 4,386,888), a995de62 (66,536 / 61,557 / 4,631,496), ecbf7617 (77,490 / 71,021 / 5,372,504), SOTTR efa210c4 (95,571 / 90,292 / 6,712,416)",
+      "depends_on": "Lane A (A-009); ALL 15 numbers verified exact match against JSON"
+    },
+    {
+      "id": "ART-009",
+      "line": 33,
+      "type": "derived_fact",
+      "claim": "Two ffxiv_dx11 replies within 400 bytes (5,372,904 - 5,372,504 = 400 B exactly!)",
+      "depends_on": "Note wording: 'within 400 bytes' matches exact diff=400"
+    },
+    {
+      "id": "ART-010",
+      "line": 35,
+      "type": "repo_evidence",
+      "claim": "40 B/branch, 32 B/range -> SOTTR records = 6,712,184 B, leaving 232 B; compiler caches code",
+      "depends_on": "Lane A (A-009, A-010, A-011); math verified: 40*95571 + 32*90292 = 6,712,184, 6,712,416 - 6,712,184 = 232"
+    },
+    {
+      "id": "ART-011",
+      "line": 39,
+      "type": "repo_evidence",
+      "claim": "Cyberpunk2077 preset turns off PinHotThreads (1->0); no Cyberpunk2077.exe in 32 profiles; nvwgf2umx.dll IS present; service fetches more profiles",
+      "depends_on": "Lane A (A-008, A-009, A-010); verified in JSON (cb 575456, 0 Cyberpunk2077 in catalog, 1 nvwgf2umx.dll)"
+    },
+    {
+      "id": "ART-012",
+      "line": 41,
+      "type": "external_bench",
+      "claim": "Primate Labs (John Poole, March 2026, Panther Lake): GB 6.3 2,955->3,119 (+5.55%), GB 6.7 2,938->2,937, +2s startup, +40s first run of 6.3",
+      "depends_on": "external_press (geekbench.com/blog/2026/03)"
+    },
+    {
+      "id": "ART-013",
+      "line": "45-53",
+      "type": "external_bench",
+      "claim": "100 HDR iterations SDE counts: Scalar 220B->84.6B (-135.4B), Vector 1.25B->18.3B (+17.05B), Total 1.26T->1.08T; ratio 7.94 scalar/vector",
+      "depends_on": "external_press; arithmetic verified: 135.4/17.05 = 7.9413; note ~62B unexplained gap = (1260-1080)-(135.4-17.05)=180-118.35=61.65B"
+    },
+    {
+      "id": "ART-014",
+      "line": 55,
+      "type": "repo_evidence",
+      "claim": "AngelFireVect exists; DoVect starts cleared (0); none of 120 tested paths sets it; Geekbench absent from 57 presets; IBTMispredictOpt enabled",
+      "depends_on": "Lane A (A-007, A-008, A-012, DISC-10); verified in JSON"
+    },
+    {
+      "id": "ART-015",
+      "line": "59-61",
+      "type": "repo_evidence",
+      "claim": "zlib 1.3.1 longest_match level 6 allowance 128 -> 32 if prev_match >= 8; Windows build offset 0x2a0d (jb skipping 4-byte shr r8d, 2)",
+      "depends_on": "Lane A (A-018) & Lane B (B-004); 0x2a0d == 10765 verified in zlib-branch-rate.json"
+    },
+    {
+      "id": "ART-016",
+      "line": 63,
+      "type": "repo_evidence",
+      "claim": "3 inputs x 4 levels under Unicorn: 1,694 skip / 1,861 visits (91.03%)",
+      "depends_on": "Lane B (B-004, B-005); verified in zlib-branch-rate.json (1694 skip, 167 execute, total 1861)"
+    },
+    {
+      "id": "ART-017",
+      "line": "65-74",
+      "type": "repo_evidence_table",
+      "claim": "Counts multiplied by 128; profiles differ by 1 byte; 11,910 (4.99983%, 32 blocks, keep branch) vs 11,911 (5.00025%, 31 blocks, remove branch); taken=216,832, fall=21,376, edge_sum=238,208, 5%=11,910.4; min_miss=10,000, min_rate=5%",
+      "depends_on": "Lane A (A-013, A-018) & Lane B (B-004); all math verified exact"
+    },
+    {
+      "id": "ART-018",
+      "line": 76,
+      "type": "repo_evidence",
+      "claim": "Separate run with inflated miss counts (zlib-all-measured-branches.json): 26 of 292 regions entered conversion stages, 18 rewritten",
+      "depends_on": "Lane B (B-004); verified in JSON (regions=292, len(stages)==9: 26, installed==True: 18)"
+    },
+    {
+      "id": "ART-019",
+      "line": 80,
+      "type": "repo_evidence",
+      "claim": "At 11,910 misses: shift moved out of line, 6-byte jae (0f831d000000)",
+      "depends_on": "Lane A (A-018) & Lane B (B-004); verified in zlib-branch-rate.json"
+    },
+    {
+      "id": "ART-020",
+      "line": "82-98",
+      "type": "repo_evidence_asm",
+      "claim": "At 11,911 misses: 43-byte 9-instruction sequence (lea/setb/add/sete/mov/shr/cmp/cmovne/lea) from zlib-branch-rate.json#L935-L1000",
+      "depends_on": "Lane A (A-018) & Lane B (B-004); exact hex length=43 B, 9 instructions verified"
+    },
+    {
+      "id": "ART-021",
+      "line": "106-120",
+      "type": "article_asm",
+      "claim": "SETAE alternative (33 B) and BMI2 SHRX alternative (15 B)",
+      "depends_on": "Lane B (B-005) \u2014 assemble & verify exact byte sizes (33 B & 15 B) and equivalence"
+    },
+    {
+      "id": "ART-022",
+      "line": "122-134",
+      "type": "article_bench",
+      "claim": "524,288 combinations agree; Linux zlib 1.3.1 matches all 12 streams & 1,861 decisions; Text 0/27,0/27,1/28; HighEntropy 0/261 x3; Mixed 0/264,88/320,78/412; first 1,129 -> 1 shift, remaining 732 -> 166 shifts",
+      "depends_on": "Lane B (B-005); note 27+27+28+261*3+264 = 1,129 (1 shift), 320+412 = 732 (166 shifts), total 1,861 (167 shifts)"
+    },
+    {
+      "id": "ART-023",
+      "line": "140-150",
+      "type": "article_bench",
+      "claim": "Independent loop (32x=59,552, 5,344 shifts) on Xeon Platinum 8573C VM (3x48=144 batches): zlib (0.73/1.60/1.22/0.79 ns), Shuffled (1.99/1.67/1.21/0.78), Random bit (5.67/1.63/1.23/0.78); branch beats Intel 144/144 zlib, 20/144 shuffled",
+      "depends_on": "Lane B (B-006) \u2014 re-measure on Core 0 P-Core Windows host! (59,552 = 32*1,861; 5,344 = 32*167)"
+    },
+    {
+      "id": "ART-024",
+      "line": "154-163",
+      "type": "article_bench",
+      "claim": "Requested-shift rate sweep 0..20% (crossover between 6% and 7%: 1.59 vs 1.62, 1.67 vs 1.59)",
+      "depends_on": "Lane B (B-006) \u2014 re-measure on Core 0 P-Core!"
+    },
+    {
+      "id": "ART-025",
+      "line": "169-190",
+      "type": "article_bench",
+      "claim": "Dependent R8 pointer-chase loop vs R9=0 control: Offset alone zlib 2.93/3.19/3.24/2.87 vs Offset needs R8 2.98/9.07/6.35/3.61 (SETAE recovers 2.72 ns); Shuffled & Random bit rows",
+      "depends_on": "Lane B (B-006) \u2014 re-measure on Core 0 P-Core!"
+    },
+    {
+      "id": "ART-026",
+      "line": "198-200",
+      "type": "article_instrument",
+      "claim": "Decrement counter never ran in 1,468/1,861 calls; lvl6 mixed shortened 88x (82 zero, max 8/32); lvl9 mixed shortened 78x (77 ran, max 97/1024)",
+      "depends_on": "Lane B (B-005) \u2014 verify with instrumented zlib 1.3.1!"
+    },
+    {
+      "id": "ART-027",
+      "line": "202-213",
+      "type": "article_bench",
+      "claim": "4 GCC 14.2 builds of zlib 1.3.1, 6,120 B mixed input, 144x192 calls: lvl6 medians 59.11/62.18/60.44/60.66 us (branch ahead 91/144), lvl9 64.88/66.94/65.45/68.00 us (branch ahead 86/144)",
+      "depends_on": "Lane B (B-006) \u2014 re-measure on Core 0 P-Core!"
+    },
+    {
+      "id": "ART-028",
+      "line": "221-238",
+      "type": "article_repro",
+      "claim": "33rd candidate repro: 30x BCD? (183 B -> 48 B normal vs 48 B allow-128), 31x BCD? (187 B -> 49 B normal vs 48 B allow-128)",
+      "depends_on": "Lane B (B-005) \u2014 verify directly with zlib 1.3.1!"
+    },
+    {
+      "id": "ART-029",
+      "line": 242,
+      "type": "missing_companion",
+      "claim": "References accompanying iBOT-replay.py and iBOT-timings.csv (12,672 batch measurements)",
+      "depends_on": "NOT in work/repo or workspace root \u2014 note for article author! (12,672 = (3+11+6+2)*4*144?)"
+    },
+    {
+      "id": "ART-030",
+      "line": 252,
+      "type": "derived_math",
+      "claim": "320 ns out of ~60,000 ns = 0.53% (other 99.5%)",
+      "depends_on": "Math verified: 320/60000 = 0.533%"
+    },
+    {
+      "id": "ART-031",
+      "line": 256,
+      "type": "external_fact",
+      "claim": "Geekbench 6.7 flags BOT-enabled runs; 5.5% gain (3119/2955 = 1.0555)",
+      "depends_on": "external_press (geekbench.com/blog/2026/04/geekbench-67/)"
+    }
+  ],
+  "domain_file_lists": {
+    "reference_domains": {
+      "binary_anatomy_and_dispatch": [
+        "binary_anatomy.py",
+        "compiler_sections.py",
+        "pass_dispatch.py"
+      ],
+      "cfg_decode_relocation_core": [
+        "amd64_direct_references.py",
+        "branch_repair.py",
+        "control_flow.py",
+        "debug_function_addresses.py",
+        "decoded_liveness.py",
+        "decoded_module.py",
+        "decoded_region_rewrite.py",
+        "direct_call_image.py",
+        "direct_function_discovery.py",
+        "function_boundaries.py",
+        "function_frequency.py",
+        "incomplete_function_filter.py",
+        "liveness.py",
+        "llvm_x86_decode.py",
+        "memory_dispatch.py",
+        "rip_relative.py",
+        "wait_instructions.py",
+        "x86_relaxation.py",
+        "x86_shortening.py"
+      ],
+      "icp_and_switch_promotion": [
+        "callsite_selection.py",
+        "decoded_call_promotion.py",
+        "decoded_jump_promotion.py",
+        "indirect_call_module.py",
+        "indirect_edges.py",
+        "jump_tables.py",
+        "pe_switch_profile.py",
+        "promotion.py"
+      ],
+      "inliner": [
+        "inline_cfg.py",
+        "inline_heap.py",
+        "inline_module.py",
+        "inline_traversal.py"
+      ],
+      "ipc_profiles_presets_cache": [
+        "application_presets.py",
+        "application_profiles.py",
+        "branch_profile_writer.py",
+        "decoded_profile_counts.py",
+        "discovery_cache.py",
+        "profile_records.py",
+        "trace_catalog.py",
+        "translation_cache.py",
+        "translation_metadata.py"
+      ],
+      "layout_splitting_ordering": [
+        "alignment.py",
+        "block_order.py",
+        "decoded_block_layout.py",
+        "decoded_data_layout.py",
+        "decoded_function_order.py",
+        "decoded_split.py",
+        "ext_tsp.py",
+        "function_order.py",
+        "function_splitting.py",
+        "guarded_block_layout.py",
+        "llvm_split_replay.py",
+        "msvc_sort.py",
+        "raw_pic_layout.py",
+        "split_call_image.py"
+      ],
+      "microarch_passes": [
+        "decoded_cmpxchg.py",
+        "decoded_dependency_loops.py",
+        "decoded_ntstore.py",
+        "decoded_scalar_dependency.py",
+        "decoded_serialize.py",
+        "dependency_resource_order.py",
+        "false_dependencies.py",
+        "loop_analysis.py",
+        "ntstore.py",
+        "prefetch.py",
+        "scalar_dependency_rewrite.py"
+      ],
+      "mispredict_opt": [
+        "decoded_mispredict.py",
+        "decoded_nested_mispredict.py",
+        "mispredict.py"
+      ],
+      "performance_controller_affinity": [
+        "hot_thread_affinity.py",
+        "hot_thread_identity_placement.py",
+        "hot_thread_sampling.py",
+        "hot_thread_topology.py"
+      ],
+      "seh_and_unwind": [
+        "pdata_unwind_index.py",
+        "seh_dispatch.py",
+        "seh_handler_unwind.py",
+        "seh_scopes.py",
+        "windows_unwind.py"
+      ],
+      "vectorizer": [
+        "devectorization.py",
+        "late_vector_opcodes.py",
+        "late_vector_screen.py",
+        "late_vector_spills.py",
+        "late_vector_widening.py",
+        "vector_call_outputs.py",
+        "vector_callee_selection.py",
+        "vector_carried_values.py",
+        "vector_counter_uses.py",
+        "vector_exit_values.py",
+        "vector_immediates.py",
+        "vector_induction.py",
+        "vector_integer_recipes.py",
+        "vector_lift_operands.py",
+        "vector_lift_uses.py",
+        "vector_lift_values.py",
+        "vector_loop_driver.py",
+        "vector_loop_filter.py",
+        "vector_loop_outputs.py",
+        "vector_masks.py",
+        "vector_memory_bases.py",
+        "vector_memory_dependencies.py",
+        "vector_opcodes.py",
+        "vector_plan_operands.py",
+        "vector_read_allocation.py",
+        "vector_read_loop.py",
+        "vector_register_coloring.py",
+        "vector_register_interference.py",
+        "vector_register_intervals.py",
+        "vector_register_regions.py",
+        "vector_register_saves.py",
+        "vector_registers.py",
+        "vector_special_recipes.py",
+        "vector_uses.py",
+        "vectorization.py"
+      ]
+    },
+    "zlib_tools": [
+      "audit_intel_zlib_alignment_retention.py",
+      "audit_intel_zlib_all_measured_branches.py",
+      "audit_intel_zlib_branch_conversion.py",
+      "audit_intel_zlib_branch_rate.py",
+      "audit_intel_zlib_cached_translation.py",
+      "audit_intel_zlib_cloned_increment.py",
+      "audit_intel_zlib_combined_regions.py",
+      "audit_intel_zlib_compilation.py",
+      "audit_intel_zlib_exit_branches.py",
+      "audit_intel_zlib_inline_policy.py",
+      "audit_intel_zlib_inlining.py",
+      "audit_intel_zlib_instruction_regions.py",
+      "audit_intel_zlib_late_vectors.py",
+      "audit_intel_zlib_measured_liveness.py",
+      "audit_intel_zlib_memory_conversion.py",
+      "audit_intel_zlib_nested_limits.py",
+      "audit_intel_zlib_pe_pipeline.py",
+      "audit_intel_zlib_pipeline.py",
+      "audit_intel_zlib_region_liveness.py",
+      "audit_intel_zlib_spill_conversion.py",
+      "audit_intel_zlib_splitting.py",
+      "audit_intel_zlib_symbolic_writer.py",
+      "audit_intel_zlib_taken_region.py",
+      "audit_intel_zlib_vectorizer.py",
+      "zlib_workload.py"
+    ],
+    "zlib_evidence": [
+      "zlib-alignment-retention.json",
+      "zlib-all-measured-branches-zero.json",
+      "zlib-all-measured-branches.json",
+      "zlib-branch-conversion.json",
+      "zlib-branch-rate.json",
+      "zlib-cached-translation.json",
+      "zlib-cloned-increment.json",
+      "zlib-combined-regions.json",
+      "zlib-compilation.json",
+      "zlib-dispatch-image.json",
+      "zlib-exit-branches.json",
+      "zlib-inline-policy.json",
+      "zlib-inlining.json",
+      "zlib-instruction-regions.json",
+      "zlib-late-vector-passes.json",
+      "zlib-measured-liveness.json",
+      "zlib-memory-conversion.json",
+      "zlib-nested-limits.json",
+      "zlib-pe-dispatch-image.json",
+      "zlib-region-liveness.json",
+      "zlib-spill-conversion.json",
+      "zlib-splitting.json",
+      "zlib-symbolic-writer.json",
+      "zlib-taken-region.json",
+      "zlib-vectorizer.json"
+    ],
+    "tests": [
+      {
+        "file": "test_amd64_direct_references.py",
+        "test_methods": 1,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_binary_anatomy.py",
+        "test_methods": 8,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_block_postdominators.py",
+        "test_methods": 2,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_compiler_sections.py",
+        "test_methods": 4,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_control_flow.py",
+        "test_methods": 9,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_decode_apo_config.py",
+        "test_methods": 3,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_decoded_block_layout.py",
+        "test_methods": 7,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_decoded_call_liveness.py",
+        "test_methods": 2,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_decoded_cmpxchg.py",
+        "test_methods": 4,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_decoded_data_layout.py",
+        "test_methods": 2,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_decoded_function_order.py",
+        "test_methods": 6,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_decoded_jump_promotion.py",
+        "test_methods": 11,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_decoded_ntstore.py",
+        "test_methods": 4,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_decoded_prefetch.py",
+        "test_methods": 1,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_decoded_profile_counts.py",
+        "test_methods": 4,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_decoded_region_rewrite.py",
+        "test_methods": 2,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_decoded_serialize.py",
+        "test_methods": 2,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_dependency_resources.py",
+        "test_methods": 3,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_direct_call_image.py",
+        "test_methods": 13,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_dispatched_inlining.py",
+        "test_methods": 8,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_finalized_handler_range.py",
+        "test_methods": 1,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_function_boundaries.py",
+        "test_methods": 3,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_function_frequency.py",
+        "test_methods": 2,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_hot_thread_affinity.py",
+        "test_methods": 7,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_hot_thread_identity_placement.py",
+        "test_methods": 2,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_incomplete_function_filter.py",
+        "test_methods": 3,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_indirect_edges.py",
+        "test_methods": 3,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_inline_heap.py",
+        "test_methods": 3,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_jump_tables.py",
+        "test_methods": 6,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_late_vector_screen.py",
+        "test_methods": 2,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_mispredict_region_size.py",
+        "test_methods": 4,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_mono_miss_writer_and_pdata_index.py",
+        "test_methods": 4,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_ntstore.py",
+        "test_methods": 3,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_pass_dispatch.py",
+        "test_methods": 2,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_profile_records.py",
+        "test_methods": 1,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_profiled_section_candidates.py",
+        "test_methods": 2,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_promotion.py",
+        "test_methods": 19,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_scalar_dependency_rewrite.py",
+        "test_methods": 3,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_translated_handler_unwind.py",
+        "test_methods": 6,
+        "has_conditional_skip": true
+      },
+      {
+        "file": "test_translation_cache.py",
+        "test_methods": 2,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_vector_call_outputs.py",
+        "test_methods": 2,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_vector_callee_selection.py",
+        "test_methods": 3,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_vector_carried_values.py",
+        "test_methods": 2,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_vector_counter_uses.py",
+        "test_methods": 2,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_vector_induction.py",
+        "test_methods": 2,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_vector_integer_recipes.py",
+        "test_methods": 3,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_vector_lift_operands.py",
+        "test_methods": 2,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_vector_lift_uses.py",
+        "test_methods": 4,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_vector_lift_values.py",
+        "test_methods": 8,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_vector_loop_driver.py",
+        "test_methods": 1,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_vector_masks.py",
+        "test_methods": 7,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_vector_memory_bases.py",
+        "test_methods": 2,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_vector_memory_dependencies.py",
+        "test_methods": 2,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_vector_opcodes.py",
+        "test_methods": 2,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_vector_read_loop.py",
+        "test_methods": 15,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_vector_register_coloring.py",
+        "test_methods": 3,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_vector_register_interference.py",
+        "test_methods": 3,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_vector_register_intervals.py",
+        "test_methods": 2,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_vector_register_regions.py",
+        "test_methods": 3,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_vector_register_saves.py",
+        "test_methods": 4,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_vector_registers.py",
+        "test_methods": 3,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_vector_uses.py",
+        "test_methods": 2,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_windows_unwind.py",
+        "test_methods": 7,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_x86_relaxation.py",
+        "test_methods": 4,
+        "has_conditional_skip": false
+      },
+      {
+        "file": "test_x86_shortening.py",
+        "test_methods": 4,
+        "has_conditional_skip": false
+      }
+    ]
+  },
+  "summary_counts": {
+    "lane_a_items": 19,
+    "lane_b_items": 9,
+    "article_xref_items": 31,
+    "discrepancies": 10
+  }
+}

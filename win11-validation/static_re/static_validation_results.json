@@ -1,0 +1,2414 @@
+{
+  "meta": {
+    "worker": "static-re",
+    "installer_path": "C:\\Users\\23j20\\Downloads\\iBOT Article\\PlatformPerformancePackageInstaller (1).exe",
+    "installer_sha256": "33a77d76cde1923e153098cbe56d85504741c5430ec6449ae7dbd41be599b786",
+    "ibtpgo64_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+    "trace_agent_sha256": "c810ff30323b00896b6693918006889c7b40be9dc08ca98cfdef8ca976e29441",
+    "repo_head": "3325857e3912612acb6aaf807daf47a974d94ada",
+    "total_items": 19,
+    "verdict_counts": {
+      "VERIFIED": 14,
+      "PARTIAL/DIFF": 5
+    }
+  },
+  "items": [
+    {
+      "id": "A-001",
+      "category": "installer_and_package",
+      "verdict": "VERIFIED",
+      "summary": "Outer installer PlatformPerformancePackageInstaller (1).exe v26.08.100.3 (103,793,648 B, SHA-256 33a77d76...) and all Burn/MSI/OLE cabinet hashes match exactly.",
+      "evidence": {
+        "installer_size": 103793648,
+        "installer_sha256": "33a77d76cde1923e153098cbe56d85504741c5430ec6449ae7dbd41be599b786",
+        "installer_version": "26.8.100.3",
+        "ux_cab": {
+          "offset_hex": "0x1a0c00",
+          "size": 215282,
+          "sha256": "10212b7feb2984c6c0dae42d78efbb8d2ffaacd82dd6f1952a6da6a4c85b13ad",
+          "sha512": "fea0858f2165c7cd65e9f95f26e4ba4e4084b79e2aff0edf40dc2ff4f460508f63bb63791fdc3f3048fa5e2af9d715f9a8b45394d6b3d1fad0269e534abe44f0"
+        },
+        "attached_cab": {
+          "offset_hex": "0x1d8378",
+          "size": 101847544,
+          "sha256": "1e10f2d305a116d9713e086dda61ec06d476e0edf0d15addf7981bc7fc5b9701",
+          "sha512": "13f331efa38f50c8b99cd05ad7e4d4e9ebda8658bef5a0defb81bdcd34a7588ae9a1ccce42788b76128adde6a7c2c047727c31ffa0218a6e5e19e2897695a551"
+        },
+        "kpe_msi_size": 55812096,
+        "kpe_msi_sha256": "5a51948d8675bd890a8852ee2d349919b98ef957ae10abca5e284309b699a53a",
+        "kpe_msi_sha512": "f178b0fd83978a8e50bd75c11bb395a5168638ee142a1c48213b99fab897dcac6b2ce2bb988fabfb35656d8145dba807829ac52eec288e9dca4087c05d7986dc",
+        "kpe_artifacts_cab_ole_stream_sha256": "571eddebd61ed67128174f824030f52ece7caa04baac989d55c87d4c998d4c04",
+        "note": "Raw contiguous carve at MSI offset 0xa5000 hashes differently (62b64fd2...) because OLE CFBF fragments the 54,977,193 B stream across FAT sectors; reading the OLE stream via CFBF reproduces 571eddeb... exactly."
+      },
+      "scripts": [
+        "work/static_re/verify_a001_a005.py",
+        "work/static_re/check_ole_and_remaining.py"
+      ]
+    },
+    {
+      "id": "A-002",
+      "category": "ippp_7_components",
+      "verdict": "VERIFIED",
+      "summary": "All 7 IPPP runtime components match exact byte sizes, versions, SHA-256 digests, and Valid Intel Authenticode signatures (with Sectigo timestamps). Note ibtpgo64.dll and IbtWer.dll dual version: VS_FIXEDFILEINFO=1.1.0.0 vs string FileVersion=1.0.10072.1125.",
+      "evidence": {
+        "ibtpgo64.dll": {
+          "size": 36988664,
+          "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+          "fixed_version": "1.1.0.0",
+          "string_file_version": "1.0.10072.1125",
+          "pe_timestamp_utc": "2026-07-13T11:06:03+00:00"
+        },
+        "kpe_apo.sys": {
+          "size": 133880,
+          "sha256": "c9dd2db9c3d776b77b95bbd1ac4fc74c98c8c9abb47c8fcbe6e0d8c56bd02ac6",
+          "fixed_version": "9.1.10011.2963",
+          "string_file_version": "9.1.10011.2963",
+          "pe_timestamp_utc": "2026-07-22T15:38:52+00:00"
+        },
+        "APO_PROCS64.dll": {
+          "size": 59640,
+          "sha256": "97fef0e3ad94fc8c7497a1905c32936a93ffd308549932e60de804c76cf43aff",
+          "fixed_version": "9.1.10011.2963",
+          "string_file_version": "9.1.10011.2963",
+          "pe_timestamp_utc": "2026-07-22T15:38:59+00:00"
+        },
+        "apo.config": {
+          "size": 25735,
+          "sha256": "5775fc9e150983e812bfd895d1efba3a6363bef49ab80ce63a14fe43bf268757",
+          "fixed_version": null,
+          "string_file_version": null,
+          "pe_timestamp_utc": null
+        },
+        "DptfPolicyApplicationOptimizer.dll": {
+          "size": 2087160,
+          "sha256": "b023241f699e86fac1e006b05da911932578aeae7e9f050f2ac9249a2b6b19df",
+          "fixed_version": "9.1.10011.2963",
+          "string_file_version": "9.1.10011.2963",
+          "pe_timestamp_utc": "2026-07-22T15:37:21+00:00"
+        },
+        "trace-agent.exe": {
+          "size": 4155480,
+          "sha256": "c810ff30323b00896b6693918006889c7b40be9dc08ca98cfdef8ca976e29441",
+          "fixed_version": "1.9.78.5",
+          "string_file_version": "1.9.78.5",
+          "pe_timestamp_utc": "2043-06-23T14:11:03+00:00"
+        },
+        "IbtWer.dll": {
+          "size": 1168120,
+          "sha256": "9c78746f197949e6af184fe0fe2617234a944f1a72699663fa8a944d92f59477",
+          "fixed_version": "1.1.0.0",
+          "string_file_version": "1.0.10072.1125",
+          "pe_timestamp_utc": "2026-07-13T11:06:09+00:00"
+        }
+      },
+      "notes": [
+        "Installer iBOT version (1.0.10072.1125 / fixed 1.1.0.0) matches ibotstuf evidence directory intel-1.0.10072.1125 exactly (SHA-256 a76bf4c8... identical across 809 evidence JSONs).",
+        "Inside-Intel-iBOT.md cites only 1.0.10072.1125 (omitting VS_FIXEDFILEINFO 1.1.0.0)."
+      ],
+      "scripts": [
+        "work/static_re/verify_a001_a005.py"
+      ]
+    },
+    {
+      "id": "A-003",
+      "category": "pe_header_sections_imports",
+      "verdict": "PARTIAL/DIFF",
+      "summary": "ImageBase=0x180000000, 14 PE sections, 270 IAT imports (KERNEL32:228, ADVAPI32:21, dbghelp:13, Cabinet:7 ordinals [30,31,33,35,40,43,45], VERSION:1), EP=0x16ecda0, DllMain=0x569d0 (mov eax,1; ret) ALL match exactly. DIFF on build timestamp string in REVERSE-ENGINEERING.md.",
+      "evidence": {
+        "image_base": "0x180000000",
+        "pe_timestamp_hex": "0x6a54c69b",
+        "pe_timestamp_utc": "2026-07-13T11:06:03+00:00",
+        "codeview_debug_dir_ts_utc": "2026-07-13T11:06:03+00:00",
+        "doc_timestamp_claim": "2026-07-13 04:05:48",
+        "entry_point_rva": "0x16ecda0",
+        "section_count": 14,
+        "total_imports": 270,
+        "imports_by_dll": {
+          "KERNEL32.dll": 228,
+          "ADVAPI32.dll": 21,
+          "VERSION.dll": 1,
+          "dbghelp.dll": 13,
+          "Cabinet.dll": 7
+        },
+        "cabinet_ordinals": [
+          30,
+          31,
+          33,
+          35,
+          40,
+          43,
+          45
+        ],
+        "dllmain_0x569d0": [
+          "0x569d0: b801000000           mov eax, 1",
+          "0x569d5: c3                   ret ",
+          "0x569d6: cc                   int3 ",
+          "0x569d7: cc                   int3 ",
+          "0x569d8: cc                   int3 ",
+          "0x569d9: cc                   int3 ",
+          "0x569da: cc                   int3 ",
+          "0x569db: cc                   int3 ",
+          "0x569dc: cc                   int3 ",
+          "0x569dd: cc                   int3 ",
+          "0x569de: cc                   int3 ",
+          "0x569df: cc                   int3 "
+        ]
+      },
+      "discrepancies": [
+        "PE header TimeDateStamp and CodeView Debug Directory (type 2) are both 0x6a54c69b = 2026-07-13T11:06:03Z (04:06:03 PDT / UTC-7), whereas REVERSE-ENGINEERING.md cites '2026-07-13 04:05:48' (15s earlier than PDT, and missing timezone label)."
+      ],
+      "scripts": [
+        "work/static_re/verify_a001_a005.py",
+        "work/static_re/deep_dive_1.py"
+      ]
+    },
+    {
+      "id": "A-004",
+      "category": "pdata_zones_and_dual_toolchain",
+      "verdict": "VERIFIED",
+      "summary": "All 91,464 .pdata RUNTIME_FUNCTION records (62,781 roots + 28,683 UNW_FLAG_CHAININFO fragments) partition .text into 13 exact link-order zones with unmapped=0. Zones 1-5 have 11,709 roots / 0 chained (clang-cl); Zones 6-13 have 51,072 roots / all 28,683 chained (MSVC PGO, first chained RVA 0x208c13 > 0x2089f0).",
+      "evidence": {
+        "pdata_records": 91464,
+        "roots": 62781,
+        "chained": 28683,
+        "unmapped": 0,
+        "first_chained_rva": "0x208c13",
+        "zones_1_5_totals": {
+          "roots": 11709,
+          "chained": 0
+        },
+        "zones_6_13_totals": {
+          "roots": 51072,
+          "chained": 28683
+        },
+        "zones": {
+          "skr_ipc_and_bt_messages": {
+            "start": "0x1000",
+            "end": "0x537f0",
+            "roots": 1128,
+            "chained": 0
+          },
+          "ibtpgo_core_config_and_cache": {
+            "start": "0x537f0",
+            "end": "0x9fd40",
+            "roots": 2105,
+            "chained": 0
+          },
+          "ibtpgo_translator_sdk_staticbt": {
+            "start": "0x9fd40",
+            "end": "0xe8230",
+            "roots": 2005,
+            "chained": 0
+          },
+          "ibtpgo_eh_engine_and_writers": {
+            "start": "0xe8230",
+            "end": "0x1730c0",
+            "roots": 3357,
+            "chained": 0
+          },
+          "ibtpgo_dispatch_fd_xed_exports": {
+            "start": "0x1730c0",
+            "end": "0x2089f0",
+            "roots": 3114,
+            "chained": 0
+          },
+          "crt_xcu_static_initializers": {
+            "start": "0x2089f0",
+            "end": "0x26a130",
+            "roots": 1279,
+            "chained": 96
+          },
+          "apc_detours_and_dbghelp": {
+            "start": "0x26a130",
+            "end": "0x275000",
+            "roots": 157,
+            "chained": 32
+          },
+          "llvm_bolt_and_angelfire_passes": {
+            "start": "0x275000",
+            "end": "0x3b4000",
+            "roots": 2584,
+            "chained": 2436
+          },
+          "msvc_cxx_eh_and_rtti_runtime": {
+            "start": "0x3b4000",
+            "end": "0x3be000",
+            "roots": 150,
+            "chained": 16
+          },
+          "llvm19_mc_and_target_core": {
+            "start": "0x3be000",
+            "end": "0x820000",
+            "roots": 8917,
+            "chained": 7122
+          },
+          "angelfire_ir_vect_misp_helpers": {
+            "start": "0x820000",
+            "end": "0x879000",
+            "roots": 498,
+            "chained": 641
+          },
+          "llvm19_codegen_and_analysis": {
+            "start": "0x879000",
+            "end": "0x16ecc00",
+            "roots": 35329,
+            "chained": 18232
+          },
+          "ucrt_vcruntime_and_iat_thunks": {
+            "start": "0x16ecc00",
+            "end": "0x1753000",
+            "roots": 2158,
+            "chained": 108
+          }
+        },
+        "embedded_strings": {
+          "C:\\skr\\build\\ninja-clang-release": true,
+          "19.1.7": false,
+          "AngelFire": true,
+          "x86_64-pc-linux-gnu": true,
+          "XED": true,
+          "2025.06.08": false,
+          "v2025.06.08": false,
+          "v202": false,
+          "clang-cl": false
+        },
+        "date_version_strings": []
+      },
+      "scripts": [
+        "work/static_re/verify_a001_a005.py"
+      ]
+    },
+    {
+      "id": "A-005",
+      "category": "rtti_vtables_and_exports",
+      "verdict": "VERIFIED",
+      "summary": "592 MSVC x64 RTTI TypeDescriptors (incl. 19 lambda descriptors >256 B), 207 CompleteObjectLocators, 207 vtables, 791 virtual slots match exactly. All 5 exports and key vtables (WinCompressor 0x1ec2a28, IpcClientChannel 0x1bf7048, PerformanceController 0x1ec2b20, IBTMispredictOpt 0x1ec7de8, AngelFireVect 0x1ec7b18) match exactly.",
+      "evidence": {
+        "rtti": {
+          "tds_count": 592,
+          "long_names_gt_256": 19,
+          "cols_count": 207,
+          "vtables_count": 207,
+          "total_slots": 791,
+          "sample_long_names": [
+            ".?AV?$_Func_impl_no_alloc@V<lambda_0>@?0??SerializeFuncDiscovery@BTResource@@AEA... (len=503)",
+            ".?AV<lambda_0>@?0??SerializeFuncDiscovery@BTResource@@AEAA?AV?$unique_ptr@UISeri... (len=409)",
+            ".?AV?$_Func_impl_no_alloc@V<lambda_1>@?0??SerializeTranslationImageInformation@T... (len=297)",
+            ".?AV?$_Func_impl_no_alloc@V<lambda_2>@?0??SerializeTranslationImageInformation@T... (len=277)",
+            ".?AV?$_Func_impl_no_alloc@V<lambda_3>@?0??SerializeTranslationImageInformation@T... (len=277)"
+          ]
+        },
+        "exports": [
+          {
+            "ordinal": 2,
+            "name": "?findme@@YAXPEBX@Z",
+            "rva": "0x202aa0",
+            "rva_dec": 2108064
+          },
+          {
+            "ordinal": 3,
+            "name": "IbtInit",
+            "rva": "0x1f6610",
+            "rva_dec": 2057744
+          },
+          {
+            "ordinal": 4,
+            "name": "SetIbtConfig",
+            "rva": "0x202ac0",
+            "rva_dec": 2108096
+          },
+          {
+            "ordinal": 5,
+            "name": "SetIbtConfigProxy",
+            "rva": "0x203a00",
+            "rva_dec": 2112000
+          },
+          {
+            "ordinal": 1,
+            "name": null,
+            "rva": "0x26a260",
+            "rva_dec": 2531936
+          }
+        ],
+        "ibt_init_pdata_bounds": [
+          "0x1f6610",
+          "0x1f8806"
+        ],
+        "findme_tag_rva": "0x21f11a8",
+        "findme_0x202aa0_head": [
+          "movdqu xmm0, [rip+0x1fee700]",
+          "movdqu xmm1, [rcx]",
+          "pcmpeqb xmm1, xmm0"
+        ],
+        "named_vtables": {
+          "IpcClientChannel": [
+            [
+              "0x1753808",
+              ".?AV?$_Ref_count_obj2@VIpcClientChannel@ipc@skr@@@std@@",
+              [
+                "0x72a0",
+                "0x72c0",
+                "0x72e0",
+                "0x3a130"
+              ]
+            ],
+            [
+              "0x1bf7048",
+              ".?AVIpcClientChannel@ipc@skr@@",
+              [
+                "0x24ad0",
+                "0x22a60",
+                "0x22bb0",
+                "0x23530",
+                "0x235d0",
+                "0x23d10",
+                "0x24780",
+                "0x248c0",
+                "0x240b0",
+                "0x24440"
+              ]
+            ]
+          ],
+          "WinCompressor": [
+            [
+              "0x1ec2a28",
+              ".?AVWinCompressor@@",
+              [
+                "0x53800",
+                "0x53870",
+                "0x539e0",
+                "0x53ae0"
+              ]
+            ]
+          ],
+          "PerformanceController": [
+            [
+              "0x1ec2b20",
+              ".?AVPerformanceController@@",
+              [
+                "0x53e30"
+              ]
+            ],
+            [
+              "0x1ec39b8",
+              ".?AVPerformanceControllerObserver@@",
+              [
+                "0x9ff00",
+                "0x9ff70",
+                "0xa0010"
+              ]
+            ]
+          ],
+          "AngelFireVect": [
+            [
+              "0x1ec7b18",
+              ".?AVAngelFireVect@bolt@llvm@@",
+              [
+                "0x32fe40",
+                "0x17a140",
+                "0x17a270",
+                "0x32fe60",
+                "0x346f40"
+              ]
+            ]
+          ],
+          "IBTMispredictOpt": [
+            [
+              "0x1ec7de8",
+              ".?AVIBTMispredictOpt@mispopt@bolt@llvm@@",
+              [
+                "0x32fe40",
+                "0x370e0",
+                "0x179cc0",
+                "0x32fe60",
+                "0x369720"
+              ]
+            ]
+          ]
+        }
+      },
+      "scripts": [
+        "work/static_re/verify_a001_a005.py",
+        "work/static_re/deep_dive_1.py"
+      ]
+    },
+    {
+      "id": "A-006",
+      "category": "silicon_gating_and_apo_config",
+      "verdict": "VERIFIED",
+      "summary": "kpe_apo_ext.inf binds PCI\\VEN_8086&DEV_AD03 and DEV_B01D. apo.config (25,735 B, 5775fc9e...) contains 21 LZMA_ALONE JSON segments (Seg 00-02 Arrow Lake IBTSupported=false; Seg 03-05 Refresh Plus incl. canceled 290K Plus in Seg 05 + 290HX Plus in Seg 03, 19 games, IBTSupported=true, IBTDefaultEnabled=false; Seg 09 Panther Lake-H 386H/356H CPUIDs 0xC06C/0xC06D, 5 games). ibtpgo64.dll checks only GenuineIntel and contains zero SKU/290K strings.",
+      "evidence": {
+        "kpe_apo_ext_pci_ids": [
+          "PCI\\VEN_8086&DEV_AD03",
+          "PCI\\VEN_8086&DEV_B01D"
+        ],
+        "apo_config_size": 25735,
+        "apo_config_sha256": "5775fc9e150983e812bfd895d1efba3a6363bef49ab80ce63a14fe43bf268757",
+        "lzma_segments_count": 21,
+        "key_segments": [
+          {
+            "idx": 0,
+            "off": "0x10",
+            "comp": 969,
+            "uncomp": 12683,
+            "ibt_true_count": 0,
+            "ibt_true_names": [],
+            "has_ibt_default_true": false,
+            "meta_keys": [
+              "Version",
+              "ApplicableEnvironment",
+              "MergeHint",
+              "Configuration"
+            ],
+            "head_200": "{\r\n    \"Version\": 2,\r\n    \"ApplicableEnvironment\": {\r\n        \"Version\": 2,\r\n        \"PlatformName\": \"ARL\",\r\n        \"PlatformSKU\": \"Mobile\",\r\n        \"PlatformCpuIds\": [\r\n            \"0xC066\",\r\n     ",
+            "sku_hits": [
+              "\"0xAD03\"",
+              "\"0xC066\"",
+              "\"0xC06A\""
+            ],
+            "has_290k": false
+          },
+          {
+            "idx": 3,
+            "off": "0xc25",
+            "comp": 1641,
+            "uncomp": 27714,
+            "ibt_true_count": 19,
+            "ibt_true_names": [
+              ".Configuration.Applications[0]",
+              ".Configuration.Applications[1]",
+              ".Configuration.Applications[2]",
+              ".Configuration.Applications[3]",
+              ".Configuration.Applications[6]",
+              ".Configuration.Applications[9]",
+              ".Configuration.Applications[10]",
+              ".Configuration.Applications[11]",
+              ".Configuration.Applications[12]",
+              ".Configuration.Applications[13]",
+              ".Configuration.Applications[15]",
+              ".Configuration.Applications[16]",
+              ".Configuration.Applications[17]",
+              ".Configuration.Applications[18]",
+              ".Configuration.Applications[19]",
+              ".Configuration.Applications[20]",
+              ".Configuration.Applications[21]",
+              ".Configuration.Applications[22]",
+              ".Configuration.Applications[23]"
+            ],
+            "has_ibt_default_true": false,
+            "meta_keys": [
+              "Version",
+              "x-ignored-validation-rules",
+              "ApplicableEnvironment",
+              "MergeHint",
+              "Configuration"
+            ],
+            "head_200": "{\r\n    \"Version\": 2,\r\n    \"x-ignored-validation-rules\": [\r\n        \"apo_default_settings_warning\"\r\n    ],\r\n    \"ApplicableEnvironment\": {\r\n        \"Version\": 2,\r\n        \"PlatformName\": \"ARL-R\",\r\n    ",
+            "sku_hits": [
+              "\"0xAD03\"",
+              "\"0xC066\"",
+              "\"0xC06A\"",
+              "\"Intel(R) Core(TM) Ultra 7 270HX Plus\"",
+              "\"Intel(R) Core(TM) Ultra 9 290HX Plus\""
+            ],
+            "has_290k": true
+          },
+          {
+            "idx": 4,
+            "off": "0x129e",
+            "comp": 1696,
+            "uncomp": 28508,
+            "ibt_true_count": 19,
+            "ibt_true_names": [
+              ".Configuration.Applications[0]",
+              ".Configuration.Applications[2]",
+              ".Configuration.Applications[4]",
+              ".Configuration.Applications[8]",
+              ".Configuration.Applications[10]",
+              ".Configuration.Applications[11]",
+              ".Configuration.Applications[12]",
+              ".Configuration.Applications[13]",
+              ".Configuration.Applications[14]",
+              ".Configuration.Applications[15]",
+              ".Configuration.Applications[16]",
+              ".Configuration.Applications[17]",
+              ".Configuration.Applications[18]",
+              ".Configuration.Applications[19]",
+              ".Configuration.Applications[20]",
+              ".Configuration.Applications[21]",
+              ".Configuration.Applications[22]",
+              ".Configuration.Applications[23]",
+              ".Configuration.Applications[24]"
+            ],
+            "has_ibt_default_true": false,
+            "meta_keys": [
+              "Version",
+              "ApplicableEnvironment",
+              "MergeHint",
+              "Configuration"
+            ],
+            "head_200": "{\r\n    \"Version\": 2,\r\n    \"ApplicableEnvironment\": {\r\n        \"Version\": 2,\r\n        \"PlatformName\": \"ARL-R\",\r\n        \"PlatformSKU\": \"Desktop\",\r\n        \"PlatformCpuIds\": [\r\n            \"0xC066\",\r\n  ",
+            "sku_hits": [
+              "\"0xAD03\"",
+              "\"0xC066\"",
+              "\"0xC06A\"",
+              "\"Intel(R) Core(TM) Ultra 5 250K Plus\"",
+              "\"Intel(R) Core(TM) Ultra 5 250KF Plus\""
+            ],
+            "has_290k": false
+          },
+          {
+            "idx": 5,
+            "off": "0x194e",
+            "comp": 2389,
+            "uncomp": 55152,
+            "ibt_true_count": 19,
+            "ibt_true_names": [
+              ".Configuration.Applications[0]",
+              ".Configuration.Applications[1]",
+              ".Configuration.Applications[2]",
+              ".Configuration.Applications[4]",
+              ".Configuration.Applications[8]",
+              ".Configuration.Applications[9]",
+              ".Configuration.Applications[10]",
+              ".Configuration.Applications[12]",
+              ".Configuration.Applications[14]",
+              ".Configuration.Applications[21]",
+              ".Configuration.Applications[24]",
+              ".Configuration.Applications[25]",
+              ".Configuration.Applications[26]",
+              ".Configuration.Applications[35]",
+              ".Configuration.Applications[36]",
+              ".Configuration.Applications[37]",
+              ".Configuration.Applications[38]",
+              ".Configuration.Applications[39]",
+              ".Configuration.Applications[40]"
+            ],
+            "has_ibt_default_true": false,
+            "meta_keys": [
+              "Version",
+              "ApplicableEnvironment",
+              "MergeHint",
+              "Configuration"
+            ],
+            "head_200": "{\r\n    \"Version\": 2,\r\n    \"ApplicableEnvironment\": {\r\n        \"Version\": 2,\r\n        \"PlatformName\": \"ARL-R\",\r\n        \"PlatformSKU\": \"Desktop\",\r\n        \"PlatformCpuIds\": [\r\n            \"0xC066\",\r\n  ",
+            "sku_hits": [
+              "\"0x60285\"",
+              "\"0xAD03\"",
+              "\"0xC066\"",
+              "\"0xC06A\"",
+              "\"Intel(R) Core(TM) Ultra 7 270K Plus\"",
+              "\"Intel(R) Core(TM) Ultra 7 270KF Plus\"",
+              "\"Intel(R) Core(TM) Ultra 9 290K Plus\""
+            ],
+            "has_290k": true
+          },
+          {
+            "idx": 9,
+            "off": "0x3591",
+            "comp": 934,
+            "uncomp": 10036,
+            "ibt_true_count": 5,
+            "ibt_true_names": [
+              ".Configuration.Applications[5]",
+              ".Configuration.Applications[6]",
+              ".Configuration.Applications[7]",
+              ".Configuration.Applications[8]",
+              ".Configuration.Applications[9]"
+            ],
+            "has_ibt_default_true": false,
+            "meta_keys": [
+              "Version",
+              "ApplicableEnvironment",
+              "MergeHint",
+              "Configuration"
+            ],
+            "head_200": "{\r\n    \"Version\": 2,\r\n    \"ApplicableEnvironment\": {\r\n        \"Version\": 2,\r\n        \"PlatformName\": \"PTL-H\",\r\n        \"PlatformSKU\": \"Any\",\r\n        \"PlatformCpuIds\": [\r\n            \"0xC06C\",\r\n      ",
+            "sku_hits": [
+              "\"0xB01D\"",
+              "\"0xC06C\"",
+              "\"0xC06D\"",
+              "\"Intel(R) Core(TM) Ultra 7 356H\"",
+              "\"Intel(R) Core(TM) Ultra 9 386H\""
+            ],
+            "has_290k": false
+          }
+        ],
+        "ibtpgo_sku_string_hits": {
+          "290K": false,
+          "270K": false,
+          "250K": false,
+          "285K": false,
+          "386H": false,
+          "356H": false,
+          "Arrow Lake": false,
+          "Panther Lake": false,
+          "GenuineIntel": true
+        },
+        "cpuid_disasm_0x1fd8a8_0x1fd8f0": [
+          {
+            "rva": "0x1fd8a8",
+            "rva_dec": 2087080,
+            "bytes": "6d",
+            "size": 1,
+            "mnemonic": "insd",
+            "op_str": "dword ptr [rdi], dx"
+          },
+          {
+            "rva": "0x1fd8a9",
+            "rva_dec": 2087081,
+            "bytes": "05020031c0",
+            "size": 5,
+            "mnemonic": "add",
+            "op_str": "eax, 0xc0310002"
+          },
+          {
+            "rva": "0x1fd8ae",
+            "rva_dec": 2087086,
+            "bytes": "31c9",
+            "size": 2,
+            "mnemonic": "xor",
+            "op_str": "ecx, ecx"
+          },
+          {
+            "rva": "0x1fd8b0",
+            "rva_dec": 2087088,
+            "bytes": "4c87c3",
+            "size": 3,
+            "mnemonic": "xchg",
+            "op_str": "rbx, r8"
+          },
+          {
+            "rva": "0x1fd8b3",
+            "rva_dec": 2087091,
+            "bytes": "0fa2",
+            "size": 2,
+            "mnemonic": "cpuid",
+            "op_str": ""
+          },
+          {
+            "rva": "0x1fd8b5",
+            "rva_dec": 2087093,
+            "bytes": "4c87c3",
+            "size": 3,
+            "mnemonic": "xchg",
+            "op_str": "rbx, r8"
+          },
+          {
+            "rva": "0x1fd8b8",
+            "rva_dec": 2087096,
+            "bytes": "4181f847656e75",
+            "size": 7,
+            "mnemonic": "cmp",
+            "op_str": "r8d, 0x756e6547"
+          },
+          {
+            "rva": "0x1fd8bf",
+            "rva_dec": 2087103,
+            "bytes": "0f8500010000",
+            "size": 6,
+            "mnemonic": "jne",
+            "op_str": "0x1801fd9c5"
+          },
+          {
+            "rva": "0x1fd8c5",
+            "rva_dec": 2087109,
+            "bytes": "81fa696e6549",
+            "size": 6,
+            "mnemonic": "cmp",
+            "op_str": "edx, 0x49656e69"
+          },
+          {
+            "rva": "0x1fd8cb",
+            "rva_dec": 2087115,
+            "bytes": "0f85f4000000",
+            "size": 6,
+            "mnemonic": "jne",
+            "op_str": "0x1801fd9c5"
+          },
+          {
+            "rva": "0x1fd8d1",
+            "rva_dec": 2087121,
+            "bytes": "81f96e74656c",
+            "size": 6,
+            "mnemonic": "cmp",
+            "op_str": "ecx, 0x6c65746e"
+          },
+          {
+            "rva": "0x1fd8d7",
+            "rva_dec": 2087127,
+            "bytes": "0f85e8000000",
+            "size": 6,
+            "mnemonic": "jne",
+            "op_str": "0x1801fd9c5"
+          },
+          {
+            "rva": "0x1fd8dd",
+            "rva_dec": 2087133,
+            "bytes": "803d746d050200",
+            "size": 7,
+            "mnemonic": "cmp",
+            "op_str": "byte ptr [rip + 0x2056d74], 0"
+          },
+          {
+            "rva": "0x1fd8e4",
+            "rva_dec": 2087140,
+            "bytes": "0f84ed000000",
+            "size": 6,
+            "mnemonic": "je",
+            "op_str": "0x1801fd9d7"
+          }
+        ]
+      },
+      "scripts": [
+        "work/static_re/verify_a006_a008.py",
+        "work/static_re/deep_dive_1.py"
+      ]
+    },
+    {
+      "id": "A-007",
+      "category": "set_ibt_config_and_retail_lockout",
+      "verdict": "VERIFIED",
+      "summary": "SetIbtConfig (0x202ac0) jump table (0x1ecea2c) has exactly 103 cases (table-relative); cases 0x0d (0x2033b6), 0x21 (0x2030ca), 0x5b (0x202e78) verified. register_compiled_numeric_ids registers exactly 2 IDs: 0xfffffd89 (0x69434) and 0xfffffd8a (0x6944c). geekbench_avx2.exe appears as 1 string literal (0x1ed4feb) with 4 .text xrefs (0x13965b, 0x13988f, 0x18c7ac, 0x18c9f1) next to translation_log.txt / translation_log2.txt.",
+      "evidence": {
+        "jump_table_case_count": 103,
+        "jump_table_sample_cases": {
+          "case_0x0d": {
+            "case": 13,
+            "target_rva": "0x2033b6",
+            "mode": "table_rel"
+          },
+          "case_0x21": {
+            "case": 33,
+            "target_rva": "0x2030ca",
+            "mode": "table_rel"
+          },
+          "case_0x5b": {
+            "case": 91,
+            "target_rva": "0x202e78",
+            "mode": "table_rel"
+          }
+        },
+        "numeric_id_hits": [
+          {
+            "rva": "0x69434",
+            "bytes": "c785e801000089fdffff",
+            "mnemonic": "mov",
+            "op_str": "dword ptr [rbp + 0x1e8], 0xfffffd89"
+          },
+          {
+            "rva": "0x6944c",
+            "bytes": "c785f80100008afdffff",
+            "mnemonic": "mov",
+            "op_str": "dword ptr [rbp + 0x1f8], 0xfffffd8a"
+          }
+        ],
+        "geekbench_literal_rva": "0x1ed4feb",
+        "geekbench_xrefs": [
+          "0x13965b",
+          "0x13988f",
+          "0x18c7ac",
+          "0x18c9f1"
+        ],
+        "geekbench_utf16_found": false
+      },
+      "scripts": [
+        "work/static_re/verify_a006_a008.py",
+        "work/static_re/deep_dive_1.py",
+        "work/static_re/prove_lowering_final.py"
+      ]
+    },
+    {
+      "id": "A-008",
+      "category": "application_presets_57_stems",
+      "verdict": "PARTIAL/DIFF",
+      "summary": "All 57 stem presets, 22 rows with callback, and 15 distinct callbacks (0x87870..0x8e570) match ibtpgo64.dll directly (Returnal cb 0x8d9d0 at 0x1fcf55, KingdomCome str/cb at 0x1fcf78/0x1fcf84). Cyberpunk2077 (0x8c7e0) writes 0 to Settings::PinHotThreads at 0x8c98a. FarCry6 (0x89c00 == 564224) adds FC_m64d3d12.dll + nvwgf2umx.dll and writes 12 (0xc) to Settings::HotThreadThreshold at 0x8a28e. Zero callbacks reference DoVect/DoDeVector/DoReVectorizer/DoMispredictOpt. Geekbench absent from 57 stems.",
+      "evidence": {
+        "presets_verified_in_binary": "57/57 (55 inside 0x1fc4f0..0x1fcf52 + Returnal_cb@0x1fcf55 & KingdomCome@0x1fcf78/0x1fcf84)",
+        "distinct_callbacks_15": [
+          "0x87870",
+          "0x89680",
+          "0x89940",
+          "0x89c00",
+          "0x8ac70",
+          "0x8b520",
+          "0x8b7e0",
+          "0x8c1d0",
+          "0x8c7e0",
+          "0x8caa0",
+          "0x8cd60",
+          "0x8d2d0",
+          "0x8d9d0",
+          "0x8dfa0",
+          "0x8e570"
+        ],
+        "cyberpunk_0x8c7e0_proof": "0x8c800 lea 'Settings::PinHotThreads'; 0x8c98a mov byte ptr [rax+0x30], 0",
+        "farcry6_0x89c00_proof": "0x89c36 lea 'FC_m64d3d12.dll'; 0x89c4a lea 'nvwgf2umx.dll'; 0x8a0f0 lea 'Settings::HotThreadThreshold'; 0x8a28e mov dword ptr [rax+0x30], 0xc",
+        "vect_refs_in_all_15_callbacks": 0,
+        "nvwgf2umx_dll_rva": "0x1ed3e8f"
+      },
+      "discrepancies": [
+        "Minor hex typo in validation_matrix.json A-008: cites FarCry6 callback as '0x89be0 / 564224'. Decimal 564224 is 0x89c00, NOT 0x89be0 (0x89be0 is the tail epilogue of the preceding function)."
+      ],
+      "scripts": [
+        "work/static_re/verify_a006_a008.py",
+        "work/static_re/deep_dive_1.py",
+        "work/static_re/final_spotchecks.py",
+        "work/static_re/prove_add_zero_sete.py"
+      ]
+    },
+    {
+      "id": "A-009",
+      "category": "trace_catalog_and_responses_32_profiles",
+      "verdict": "VERIFIED",
+      "summary": "All 32 SKR BTF0 *.bin profiles parsed directly from work/extracted/ match package-trace-response.json 32/32 with 0 mismatches: 25 unique modules, 3,689,417 40B branch rows, 3,271,049 32B range rows, 252,255,656 .bin bytes + 32*72 GTR0 wrapper = 252,257,960 reply bytes. SOTTR.exe efa210c4: 95,571 branches, 90,292 ranges, 6,712,344 bin B, 6,712,416 reply B (6,712,184 records + 232 B overhead). 4x ffxiv_dx11.exe, 1x nvwgf2umx.dll, 0x Cyberpunk2077.exe, 1x mono-2.0-bdwgc.dll. MSI OLE streams !_StringData (10d80c5b...) and !_StringPool (60a27846...) verified.",
+      "evidence": {
+        "profiles_matched": "32/32",
+        "unique_modules": 25,
+        "total_branches_40B": 3689417,
+        "total_ranges_32B": 3271049,
+        "total_bin_bytes": 252255656,
+        "total_reply_bytes": 252257960,
+        "btf0_bin_overheads_bytes": [
+          160,
+          168,
+          176,
+          184,
+          224
+        ],
+        "sottr_parsed": {
+          "format": "flatbuffers_BTF0",
+          "root_off": 24,
+          "vt_len": 12,
+          "obj_len": 20,
+          "fields": [
+            {
+              "slot": 0,
+              "fpos": 4,
+              "u32": 1,
+              "target_off": 29,
+              "vec_len_if_vec": 2483027968
+            },
+            {
+              "slot": 1,
+              "fpos": 8,
+              "u32": 6712212,
+              "target_off": 6712244,
+              "vec_len_if_vec": 1
+            },
+            {
+              "slot": 2,
+              "fpos": 12,
+              "u32": 2889360,
+              "target_off": 2889396,
+              "vec_len_if_vec": 95571
+            },
+            {
+              "slot": 3,
+              "fpos": 16,
+              "u32": 4,
+              "target_off": 44,
+              "vec_len_if_vec": 90292
+            }
+          ]
+        },
+        "msi_string_data_sha256": "10d80c5b63ff8d3019f288f794efac29a854cfe72dbcd6f86f3b46bbef334207",
+        "msi_string_pool_sha256": "60a27846c78e4cc8ce7047fbbc4916fa74dfa58b732aeccdf64fd714619eff61"
+      },
+      "scripts": [
+        "work/static_re/verify_a009_a011.py",
+        "work/static_re/deep_dive_1.py",
+        "work/static_re/prove_add_zero_sete.py",
+        "work/static_re/check_ole_and_remaining.py"
+      ]
+    },
+    {
+      "id": "A-010",
+      "category": "skr_ipc_and_bt_protocol_schemas",
+      "verdict": "VERIFIED",
+      "summary": "\\\\.\\pipe\\bt_ipc (UTF-16LE RVA 0x1753760), sid_utils.cpp (0x1ed3657), GetSecurityInfo check (0x23ffd), SYSTEM/Admins RID checks (0x33c0b, 0x33efe), BtMessageHeader validator (0x34000), 9-entry BtMessageType table (0x1bf6fa8: Invalid + types 1..8), all 5 FlatBuffers fourccs (GTQ0/GTR0/UCQ0/UCR0/GBQ0) in both ibtpgo64.dll and trace-agent.exe (+ BTF0 in trace-agent.exe), https://traces.optimize.intel.com/v1, and response builders (0xa3e70, 0xa4110, 0xa71b0) all verified.",
+      "evidence": {
+        "pipe_utf16_rva": "0x1753760",
+        "sid_utils_cpp_rva": "0x1ed3657",
+        "bt_msg_header_0x34000_head": [
+          {
+            "rva": "0x34000",
+            "bytes": "56",
+            "mnemonic": "push",
+            "op_str": "rsi"
+          },
+          {
+            "rva": "0x34001",
+            "bytes": "4881ecb0000000",
+            "mnemonic": "sub",
+            "op_str": "rsp, 0xb0"
+          },
+          {
+            "rva": "0x34008",
+            "bytes": "80f902",
+            "mnemonic": "cmp",
+            "op_str": "cl, 2"
+          },
+          {
+            "rva": "0x3400b",
+            "bytes": "0f82a8000000",
+            "mnemonic": "jb",
+            "op_str": "0x1800340b9"
+          },
+          {
+            "rva": "0x34011",
+            "bytes": "488b0508febb01",
+            "mnemonic": "mov",
+            "op_str": "rax, qword ptr [rip + 0x1bbfe08]"
+          },
+          {
+            "rva": "0x34018",
+            "bytes": "833803",
+            "mnemonic": "cmp",
+            "op_str": "dword ptr [rax], 3"
+          },
+          {
+            "rva": "0x3401b",
+            "bytes": "0f82b5010000",
+            "mnemonic": "jb",
+            "op_str": "0x1800341d6"
+          },
+          {
+            "rva": "0x34021",
+            "bytes": "f6401001",
+            "mnemonic": "test",
+            "op_str": "byte ptr [rax + 0x10], 1"
+          },
+          {
+            "rva": "0x34025",
+            "bytes": "0f84ab010000",
+            "mnemonic": "je",
+            "op_str": "0x1800341d6"
+          },
+          {
+            "rva": "0x3402b",
+            "bytes": "4883781801",
+            "mnemonic": "cmp",
+            "op_str": "qword ptr [rax + 0x18], 1"
+          },
+          {
+            "rva": "0x34030",
+            "bytes": "0f87a0010000",
+            "mnemonic": "ja",
+            "op_str": "0x1800341d6"
+          },
+          {
+            "rva": "0x34036",
+            "bytes": "884c2434",
+            "mnemonic": "mov",
+            "op_str": "byte ptr [rsp + 0x34], cl"
+          }
+        ],
+        "bt_msg_type_table_0x1bf6fa8": [
+          "Invalid",
+          "GetTrace",
+          "GetTraceResponse",
+          "UploadCrashData",
+          "UploadCrashDataResponse",
+          "GetSetConsent",
+          "GetSetConsentResponse",
+          "GetVersionedBinary",
+          "GetVersionedBinaryResponse"
+        ],
+        "ibtpgo_fourccs": {
+          "GTQ0": [
+            "0x1ed7604"
+          ],
+          "GTR0": [
+            "0x1ed75fa"
+          ],
+          "UCQ0": [
+            "0x1ed7609"
+          ],
+          "UCR0": [
+            "0x1ed75ff"
+          ],
+          "GBQ0": [
+            "0x1ed760e"
+          ],
+          "BTF0": []
+        },
+        "trace_agent_fourccs": {
+          "GTQ0": [
+            "0x35d95f"
+          ],
+          "GTR0": [
+            "0x35d94b"
+          ],
+          "UCQ0": [
+            "0x35d969"
+          ],
+          "UCR0": [
+            "0x35d955"
+          ],
+          "GBQ0": [
+            "0x35d96e"
+          ],
+          "BTF0": [
+            "0x35d973"
+          ]
+        },
+        "trace_agent_intel_urls": [
+          "https://ingest.s.telemetry.intel.com/v2/policy",
+          "https://traces.optimize.intel.com/v1"
+        ],
+        "trace_agent_builders": [
+          "0xa3e70",
+          "0xa4110",
+          "0xa71b0"
+        ]
+      },
+      "scripts": [
+        "work/static_re/verify_a009_a011.py"
+      ]
+    },
+    {
+      "id": "A-011",
+      "category": "aglf_cache_and_wincompressor",
+      "verdict": "VERIFIED",
+      "summary": "AGLF magic appears at 6 RVAs in ibtpgo64.dll (0x97e0e, 0x98168, 0x985f8, 0xc1eb1, 0xc6420, 0x18769f); cache strings LOCALAPPDATA (0x1ed6bcb), _admin (0x1ed3d5f), .btmc (0x1ed6311), .omc (0x1ed6317), ::crashed (0x1ed610b), PersistentStorage (0x1ed41fb), WinCompressor (0x21ecf84, vt 0x1ec2a28 with slots 0x53800/0x53870/0x539e0/0x53ae0) and Cabinet.dll ordinals [30,31,33,35,40,43,45] verified. IbtWer.dll exports OutOfProcessExceptionEventCallback (0x67e40) and contains 'IbtWer: Set crashed status...' strings.",
+      "evidence": {
+        "ibtpgo_aglf_rvas": [
+          "0x97e0e",
+          "0x98168",
+          "0x985f8",
+          "0xc1eb1",
+          "0xc6420",
+          "0x18769f"
+        ],
+        "ibtpgo_cache_strings": {
+          "LOCALAPPDATA": "0x1ed6bcb",
+          "\\ibt\\": null,
+          "_admin": "0x1ed3d5f",
+          ".btmc": "0x1ed6311",
+          ".omc": "0x1ed6317",
+          "::crashed": "0x1ed610b",
+          "PersistentStorage": "0x1ed41fb",
+          "WinCompressor": "0x21ecf84"
+        },
+        "wincompressor_slots": {
+          "0x53800": [
+            {
+              "rva": "0x53800",
+              "bytes": "55",
+              "mnemonic": "push",
+              "op_str": "rbp"
+            },
+            {
+              "rva": "0x53801",
+              "bytes": "56",
+              "mnemonic": "push",
+              "op_str": "rsi"
+            },
+            {
+              "rva": "0x53802",
+              "bytes": "4883ec38",
+              "mnemonic": "sub",
+              "op_str": "rsp, 0x38"
+            },
+            {
+              "rva": "0x53806",
+              "bytes": "488d6c2430",
+              "mnemonic": "lea",
+              "op_str": "rbp, [rsp + 0x30]"
+            },
+            {
+              "rva": "0x5380b",
+              "bytes": "48c74500feffffff",
+              "mnemonic": "mov",
+              "op_str": "qword ptr [rbp], 0xfffffffffffffffe"
+            },
+            {
+              "rva": "0x53813",
+              "bytes": "8955fc",
+              "mnemonic": "mov",
+              "op_str": "dword ptr [rbp - 4], edx"
+            },
+            {
+              "rva": "0x53816",
+              "bytes": "48894df0",
+              "mnemonic": "mov",
+              "op_str": "qword ptr [rbp - 0x10], rcx"
+            },
+            {
+              "rva": "0x5381a",
+              "bytes": "837dfc00",
+              "mnemonic": "cmp",
+              "op_str": "dword ptr [rbp - 4], 0"
+            },
+            {
+              "rva": "0x5381e",
+              "bytes": "488b75f0",
+              "mnemonic": "mov",
+              "op_str": "rsi, qword ptr [rbp - 0x10]"
+            },
+            {
+              "rva": "0x53822",
+              "bytes": "740d",
+              "mnemonic": "je",
+              "op_str": "0x180053831"
+            },
+            {
+              "rva": "0x53824",
+              "bytes": "ba20000000",
+              "mnemonic": "mov",
+              "op_str": "edx, 0x20"
+            },
+            {
+              "rva": "0x53829",
+              "bytes": "4889f1",
+              "mnemonic": "mov",
+              "op_str": "rcx, rsi"
+            }
+          ],
+          "0x53870": [
+            {
+              "rva": "0x53870",
+              "bytes": "55",
+              "mnemonic": "push",
+              "op_str": "rbp"
+            },
+            {
+              "rva": "0x53871",
+              "bytes": "4156",
+              "mnemonic": "push",
+              "op_str": "r14"
+            },
+            {
+              "rva": "0x53873",
+              "bytes": "56",
+              "mnemonic": "push",
+              "op_str": "rsi"
+            },
+            {
+              "rva": "0x53874",
+              "bytes": "57",
+              "mnemonic": "push",
+              "op_str": "rdi"
+            },
+            {
+              "rva": "0x53875",
+              "bytes": "53",
+              "mnemonic": "push",
+              "op_str": "rbx"
+            },
+            {
+              "rva": "0x53876",
+              "bytes": "4883ec60",
+              "mnemonic": "sub",
+              "op_str": "rsp, 0x60"
+            },
+            {
+              "rva": "0x5387a",
+              "bytes": "488d6c2460",
+              "mnemonic": "lea",
+              "op_str": "rbp, [rsp + 0x60]"
+            },
+            {
+              "rva": "0x5387f",
+              "bytes": "48c745f8feffffff",
+              "mnemonic": "mov",
+              "op_str": "qword ptr [rbp - 8], 0xfffffffffffffffe"
+            },
+            {
+              "rva": "0x53887",
+              "bytes": "4c89ce",
+              "mnemonic": "mov",
+              "op_str": "rsi, r9"
+            },
+            {
+              "rva": "0x5388a",
+              "bytes": "4489c3",
+              "mnemonic": "mov",
+              "op_str": "ebx, r8d"
+            },
+            {
+              "rva": "0x5388d",
+              "bytes": "4889d7",
+              "mnemonic": "mov",
+              "op_str": "rdi, rdx"
+            },
+            {
+              "rva": "0x53890",
+              "bytes": "4989ce",
+              "mnemonic": "mov",
+              "op_str": "r14, rcx"
+            }
+          ],
+          "0x539e0": [
+            {
+              "rva": "0x539e0",
+              "bytes": "55",
+              "mnemonic": "push",
+              "op_str": "rbp"
+            },
+            {
+              "rva": "0x539e1",
+              "bytes": "4157",
+              "mnemonic": "push",
+              "op_str": "r15"
+            },
+            {
+              "rva": "0x539e3",
+              "bytes": "4156",
+              "mnemonic": "push",
+              "op_str": "r14"
+            },
+            {
+              "rva": "0x539e5",
+              "bytes": "56",
+              "mnemonic": "push",
+              "op_str": "rsi"
+            },
+            {
+              "rva": "0x539e6",
+              "bytes": "57",
+              "mnemonic": "push",
+              "op_str": "rdi"
+            },
+            {
+              "rva": "0x539e7",
+              "bytes": "53",
+              "mnemonic": "push",
+              "op_str": "rbx"
+            },
+            {
+              "rva": "0x539e8",
+              "bytes": "4883ec58",
+              "mnemonic": "sub",
+              "op_str": "rsp, 0x58"
+            },
+            {
+              "rva": "0x539ec",
+              "bytes": "488d6c2450",
+              "mnemonic": "lea",
+              "op_str": "rbp, [rsp + 0x50]"
+            },
+            {
+              "rva": "0x539f1",
+              "bytes": "48c74500feffffff",
+              "mnemonic": "mov",
+              "op_str": "qword ptr [rbp], 0xfffffffffffffffe"
+            },
+            {
+              "rva": "0x539f9",
+              "bytes": "4183f808",
+              "mnemonic": "cmp",
+              "op_str": "r8d, 8"
+            },
+            {
+              "rva": "0x539fd",
+              "bytes": "0f8280000000",
+              "mnemonic": "jb",
+              "op_str": "0x180053a83"
+            },
+            {
+              "rva": "0x53a03",
+              "bytes": "4489c0",
+              "mnemonic": "mov",
+              "op_str": "eax, r8d"
+            }
+          ],
+          "0x53ae0": [
+            {
+              "rva": "0x53ae0",
+              "bytes": "55",
+              "mnemonic": "push",
+              "op_str": "rbp"
+            },
+            {
+              "rva": "0x53ae1",
+              "bytes": "56",
+              "mnemonic": "push",
+              "op_str": "rsi"
+            },
+            {
+              "rva": "0x53ae2",
+              "bytes": "57",
+              "mnemonic": "push",
+              "op_str": "rdi"
+            },
+            {
+              "rva": "0x53ae3",
+              "bytes": "53",
+              "mnemonic": "push",
+              "op_str": "rbx"
+            },
+            {
+              "rva": "0x53ae4",
+              "bytes": "4881ecb8000000",
+              "mnemonic": "sub",
+              "op_str": "rsp, 0xb8"
+            },
+            {
+              "rva": "0x53aeb",
+              "bytes": "488dac2480000000",
+              "mnemonic": "lea",
+              "op_str": "rbp, [rsp + 0x80]"
+            },
+            {
+              "rva": "0x53af3",
+              "bytes": "48c74530feffffff",
+              "mnemonic": "mov",
+              "op_str": "qword ptr [rbp + 0x30], 0xfffffffffffffffe"
+            },
+            {
+              "rva": "0x53afb",
+              "bytes": "488d055e010000",
+              "mnemonic": "lea",
+              "op_str": "rax, [rip + 0x15e]"
+            },
+            {
+              "rva": "0x53b02",
+              "bytes": "48894520",
+              "mnemonic": "mov",
+              "op_str": "qword ptr [rbp + 0x20], rax"
+            },
+            {
+              "rva": "0x53b06",
+              "bytes": "48c7452800000000",
+              "mnemonic": "mov",
+              "op_str": "qword ptr [rbp + 0x28], 0"
+            },
+            {
+              "rva": "0x53b0e",
+              "bytes": "4c89ce",
+              "mnemonic": "mov",
+              "op_str": "rsi, r9"
+            },
+            {
+              "rva": "0x53b11",
+              "bytes": "4489c3",
+              "mnemonic": "mov",
+              "op_str": "ebx, r8d"
+            }
+          ]
+        },
+        "ibtwer_crashed_hits": [
+          {
+            "off": "0xefba3",
+            "text": "IbtWer: Set crashed status for all moni"
+          },
+          {
+            "off": "0xf0a0a",
+            "text": "er: Sucessfully set crashed status for image: %"
+          },
+          {
+            "off": "0xf0a3f",
+            "text": "tWer: Failed to set crashed status for image: %"
+          },
+          {
+            "off": "0xf0ba1",
+            "text": "tWer: Failed to set crashed status for image: %"
+          },
+          {
+            "off": "0xf0d28",
+            "text": "tWer: Failed to set crashed status: Unknown exc"
+          }
+        ],
+        "ibtwer_aglf_off": "0x47fc7",
+        "ibtwer_callback_0x67e40": [
+          {
+            "rva": "0x67e40",
+            "bytes": "55",
+            "mnemonic": "push",
+            "op_str": "rbp"
+          },
+          {
+            "rva": "0x67e41",
+            "bytes": "4157",
+            "mnemonic": "push",
+            "op_str": "r15"
+          },
+          {
+            "rva": "0x67e43",
+            "bytes": "4156",
+            "mnemonic": "push",
+            "op_str": "r14"
+          },
+          {
+            "rva": "0x67e45",
+            "bytes": "4155",
+            "mnemonic": "push",
+            "op_str": "r13"
+          },
+          {
+            "rva": "0x67e47",
+            "bytes": "4154",
+            "mnemonic": "push",
+            "op_str": "r12"
+          },
+          {
+            "rva": "0x67e49",
+            "bytes": "56",
+            "mnemonic": "push",
+            "op_str": "rsi"
+          },
+          {
+            "rva": "0x67e4a",
+            "bytes": "57",
+            "mnemonic": "push",
+            "op_str": "rdi"
+          },
+          {
+            "rva": "0x67e4b",
+            "bytes": "53",
+            "mnemonic": "push",
+            "op_str": "rbx"
+          },
+          {
+            "rva": "0x67e4c",
+            "bytes": "b868420000",
+            "mnemonic": "mov",
+            "op_str": "eax, 0x4268"
+          },
+          {
+            "rva": "0x67e51",
+            "bytes": "e85aa20100",
+            "mnemonic": "call",
+            "op_str": "0x1800820b0"
+          },
+          {
+            "rva": "0x67e56",
+            "bytes": "4829c4",
+            "mnemonic": "sub",
+            "op_str": "rsp, rax"
+          },
+          {
+            "rva": "0x67e59",
+            "bytes": "488dac2480000000",
+            "mnemonic": "lea",
+            "op_str": "rbp, [rsp + 0x80]"
+          },
+          {
+            "rva": "0x67e61",
+            "bytes": "0f29b5d0410000",
+            "mnemonic": "movaps",
+            "op_str": "xmmword ptr [rbp + 0x41d0], xmm6"
+          },
+          {
+            "rva": "0x67e68",
+            "bytes": "48c785c8410000feffffff",
+            "mnemonic": "mov",
+            "op_str": "qword ptr [rbp + 0x41c8], 0xfffffffffffffffe"
+          },
+          {
+            "rva": "0x67e73",
+            "bytes": "4c898578400000",
+            "mnemonic": "mov",
+            "op_str": "qword ptr [rbp + 0x4078], r8"
+          }
+        ]
+      },
+      "scripts": [
+        "work/static_re/verify_a009_a011.py"
+      ]
+    },
+    {
+      "id": "A-012",
+      "category": "pass_dispatcher_23_sites",
+      "verdict": "VERIFIED",
+      "summary": "Pass dispatcher 0x175ef0..0x1773ea has exact SHA-256 a24ccd80c5bc2b5873175ad0911377a531f058910c17595e4b3773af8b1fe7c0, 1,309 instructions, and all 23 vtable loads/RTTI pass classes matching pass-sequence.json in exact order (NormalizeCFG twice; AngelFireVect 0x346f40 slot 400; IBTMispredictOpt 0x369720 slot 384; AngelFireMAPAdder & ReorderData sharing slot 608 / 0x260; AngelFireSerialize 1-byte check at slot 864 / 0x360).",
+      "evidence": {
+        "dispatcher_range": [
+          "0x175ef0",
+          "0x1773ea"
+        ],
+        "dispatcher_sha256": "a24ccd80c5bc2b5873175ad0911377a531f058910c17595e4b3773af8b1fe7c0",
+        "dispatcher_insn_count": 1309,
+        "pass_sites_23": [
+          {
+            "lea_rva": "0x176312",
+            "vtable_rva": "0x1ec7898",
+            "rtti_name": ".?AVIBTDebugDumpPass@bolt@llvm@@",
+            "run_rva": "0x3333e0",
+            "call_after": "0x17632b: call 0x1803333e0",
+            "ctx_before": [
+              "0x1762f0: mov rbx, qword ptr [rbp - 0x40]",
+              "0x1762f4: je 0x18017635b",
+              "0x1762f6: mov ecx, 0x10",
+              "0x1762fb: call 0x1803ba2ac",
+              "0x176300: mov qword ptr [rbp + 0x28], rax",
+              "0x176304: movzx eax, byte ptr [rip + 0x20dda65]",
+              "0x17630b: mov rcx, qword ptr [rbp + 0x28]",
+              "0x17630f: mov byte ptr [rcx + 8], al"
+            ]
+          },
+          {
+            "lea_rva": "0x176384",
+            "vtable_rva": "0x1ec7968",
+            "rtti_name": ".?AVRemoveNops@bolt@llvm@@",
+            "run_rva": "0x331560",
+            "call_after": "0x1763a4: call 0x180331560",
+            "ctx_before": [
+              "0x176362: cmp dword ptr [rcx + 0x30], 0",
+              "0x176366: je 0x1801763d4",
+              "0x176368: mov ecx, 0x18",
+              "0x17636d: call 0x1803ba2ac",
+              "0x176372: mov qword ptr [rbp + 0x28], rax",
+              "0x176376: movzx eax, byte ptr [rip + 0x20dd753]",
+              "0x17637d: mov rcx, qword ptr [rbp + 0x28]",
+              "0x176381: mov byte ptr [rcx + 8], al"
+            ]
+          },
+          {
+            "lea_rva": "0x1763fd",
+            "vtable_rva": "0x1ec79f8",
+            "rtti_name": ".?AVAngelFireRemovePrefetch@bolt@llvm@@",
+            "run_rva": "0x336cb0",
+            "call_after": "0x17641e: call 0x180336cb0",
+            "ctx_before": [
+              "0x1763db: cmp dword ptr [rcx + 0x30], 0",
+              "0x1763df: je 0x18017644e",
+              "0x1763e1: mov ecx, 0x18",
+              "0x1763e6: call 0x1803ba2ac",
+              "0x1763eb: mov qword ptr [rbp + 0x28], rax",
+              "0x1763ef: movzx eax, byte ptr [rip + 0x20dd6da]",
+              "0x1763f6: mov rcx, qword ptr [rbp + 0x28]",
+              "0x1763fa: mov byte ptr [rcx + 8], al"
+            ]
+          },
+          {
+            "lea_rva": "0x17647b",
+            "vtable_rva": "0x1ec7a88",
+            "rtti_name": ".?AVAngelFireNtStoreOptimizer@bolt@llvm@@",
+            "run_rva": "0x3378b0",
+            "call_after": null,
+            "ctx_before": [
+              "0x176455: cmp dword ptr [rcx + 0x30], 0",
+              "0x176459: je 0x1801764e5",
+              "0x17645f: mov ecx, 0x30",
+              "0x176464: call 0x1803ba2ac",
+              "0x176469: mov qword ptr [rbp + 0x28], rax",
+              "0x17646d: movzx eax, byte ptr [rip + 0x20dd81c]",
+              "0x176474: mov rcx, qword ptr [rbp + 0x28]",
+              "0x176478: mov byte ptr [rcx + 8], al"
+            ]
+          },
+          {
+            "lea_rva": "0x176512",
+            "vtable_rva": "0x1ec7b18",
+            "rtti_name": ".?AVAngelFireVect@bolt@llvm@@",
+            "run_rva": "0x346f40",
+            "call_after": "0x176528: call 0x1803ba2ac",
+            "ctx_before": [
+              "0x1764ec: cmp dword ptr [rcx + 0x30], 0",
+              "0x1764f0: je 0x1801765c8",
+              "0x1764f6: mov ecx, 0x40",
+              "0x1764fb: call 0x1803ba2ac",
+              "0x176500: mov qword ptr [rbp + 0x28], rax",
+              "0x176504: movzx eax, byte ptr [rip + 0x20dd5c5]",
+              "0x17650b: mov rcx, qword ptr [rbp + 0x28]",
+              "0x17650f: mov byte ptr [rcx + 8], al"
+            ]
+          },
+          {
+            "lea_rva": "0x1765f1",
+            "vtable_rva": "0x1ec7ba8",
+            "rtti_name": ".?AVNormalizeCFG@bolt@llvm@@",
+            "run_rva": "0x330050",
+            "call_after": "0x176611: call 0x180330050",
+            "ctx_before": [
+              "0x1765cf: cmp dword ptr [rcx + 0x30], 0",
+              "0x1765d3: je 0x180176641",
+              "0x1765d5: mov ecx, 0x20",
+              "0x1765da: call 0x1803ba2ac",
+              "0x1765df: mov qword ptr [rbp + 0x28], rax",
+              "0x1765e3: movzx eax, byte ptr [rip + 0x20dd406]",
+              "0x1765ea: mov rcx, qword ptr [rbp + 0x28]",
+              "0x1765ee: mov byte ptr [rcx + 8], al"
+            ]
+          },
+          {
+            "lea_rva": "0x17666a",
+            "vtable_rva": "0x1ec7c38",
+            "rtti_name": ".?AVIBTPeekCmpxchg@bolt@llvm@@",
+            "run_rva": "0x34d0b0",
+            "call_after": "0x176683: call 0x18034d0b0",
+            "ctx_before": [
+              "0x176648: cmp dword ptr [rcx + 0x30], 0",
+              "0x17664c: je 0x1801766b3",
+              "0x17664e: mov ecx, 0x10",
+              "0x176653: call 0x1803ba2ac",
+              "0x176658: mov qword ptr [rbp + 0x28], rax",
+              "0x17665c: movzx eax, byte ptr [rip + 0x20dd7ed]",
+              "0x176663: mov rcx, qword ptr [rbp + 0x28]",
+              "0x176667: mov byte ptr [rcx + 8], al"
+            ]
+          },
+          {
+            "lea_rva": "0x17670b",
+            "vtable_rva": "0x1ec7cc8",
+            "rtti_name": ".?AVIndirectCallPromotion@bolt@llvm@@",
+            "run_rva": "0x359b60",
+            "call_after": "0x176728: call 0x1803ba2ac",
+            "ctx_before": [
+              "0x1766e9: mov rax, qword ptr [rcx]",
+              "0x1766ec: call qword ptr [rax + 0x10]",
+              "0x1766ef: mov ecx, 0xe0",
+              "0x1766f4: call 0x1803ba2ac",
+              "0x1766f9: mov qword ptr [rbp + 0x28], rax",
+              "0x1766fd: movzx eax, byte ptr [rip + 0x20dd3cc]",
+              "0x176704: mov rcx, qword ptr [rbp + 0x28]",
+              "0x176708: mov byte ptr [rcx + 8], al"
+            ]
+          },
+          {
+            "lea_rva": "0x1768bf",
+            "vtable_rva": "0x1ec7d58",
+            "rtti_name": ".?AVAngelFireInliner@bolt@llvm@@",
+            "run_rva": "0x3657c0",
+            "call_after": "0x1768d8: call 0x1803657c0",
+            "ctx_before": [
+              "0x17689d: cmp dword ptr [rcx + 0x30], 0",
+              "0x1768a1: je 0x180176908",
+              "0x1768a3: mov ecx, 0x10",
+              "0x1768a8: call 0x1803ba2ac",
+              "0x1768ad: mov qword ptr [rbp + 0x28], rax",
+              "0x1768b1: movzx eax, byte ptr [rip + 0x20dcdb8]",
+              "0x1768b8: mov rcx, qword ptr [rbp + 0x28]",
+              "0x1768bc: mov byte ptr [rcx + 8], al"
+            ]
+          },
+          {
+            "lea_rva": "0x176931",
+            "vtable_rva": "0x1ec7de8",
+            "rtti_name": ".?AVIBTMispredictOpt@mispopt@bolt@llvm@@",
+            "run_rva": "0x369720",
+            "call_after": "0x17694a: call 0x180369720",
+            "ctx_before": [
+              "0x17690f: cmp dword ptr [rcx + 0x30], 0",
+              "0x176913: je 0x18017697a",
+              "0x176915: mov ecx, 0x10",
+              "0x17691a: call 0x1803ba2ac",
+              "0x17691f: mov qword ptr [rbp + 0x28], rax",
+              "0x176923: movzx eax, byte ptr [rip + 0x20dce26]",
+              "0x17692a: mov rcx, qword ptr [rbp + 0x28]",
+              "0x17692e: mov byte ptr [rcx + 8], al"
+            ]
+          },
+          {
+            "lea_rva": "0x1769a3",
+            "vtable_rva": "0x1ec7e78",
+            "rtti_name": ".?AVReorderBasicBlocks@bolt@llvm@@",
+            "run_rva": "0x3307c0",
+            "call_after": "0x1769bc: call 0x1803307c0",
+            "ctx_before": [
+              "0x176981: cmp dword ptr [rcx + 0x30], 0",
+              "0x176985: je 0x1801769ec",
+              "0x176987: mov ecx, 0x10",
+              "0x17698c: call 0x1803ba2ac",
+              "0x176991: mov qword ptr [rbp + 0x28], rax",
+              "0x176995: movzx eax, byte ptr [rip + 0x20dd134]",
+              "0x17699c: mov rcx, qword ptr [rbp + 0x28]",
+              "0x1769a0: mov byte ptr [rcx + 8], al"
+            ]
+          },
+          {
+            "lea_rva": "0x176a15",
+            "vtable_rva": "0x1ec7f08",
+            "rtti_name": ".?AVAngelFireFalseDepBreaker@bolt@llvm@@",
+            "run_rva": "0x36a890",
+            "call_after": "0x176a2e: call 0x18036a890",
+            "ctx_before": [
+              "0x1769f3: cmp dword ptr [rcx + 0x30], 0",
+              "0x1769f7: je 0x180176a5e",
+              "0x1769f9: mov ecx, 0x10",
+              "0x1769fe: call 0x1803ba2ac",
+              "0x176a03: mov qword ptr [rbp + 0x28], rax",
+              "0x176a07: movzx eax, byte ptr [rip + 0x20dce22]",
+              "0x176a0e: mov rcx, qword ptr [rbp + 0x28]",
+              "0x176a12: mov byte ptr [rcx + 8], al"
+            ]
+          },
+          {
+            "lea_rva": "0x176a8b",
+            "vtable_rva": "0x1ec7f98",
+            "rtti_name": ".?AVSplitFunctions@bolt@llvm@@",
+            "run_rva": "0x37b730",
+            "call_after": "0x176aab: call 0x18037b730",
+            "ctx_before": [
+              "0x176a65: cmp dword ptr [rcx + 0x30], 0",
+              "0x176a69: je 0x180176af0",
+              "0x176a6f: mov ecx, 0x20",
+              "0x176a74: call 0x1803ba2ac",
+              "0x176a79: mov qword ptr [rbp + 0x28], rax",
+              "0x176a7d: movzx eax, byte ptr [rip + 0x20dd04c]",
+              "0x176a84: mov rcx, qword ptr [rbp + 0x28]",
+              "0x176a88: mov byte ptr [rcx + 8], al"
+            ]
+          },
+          {
+            "lea_rva": "0x176b1d",
+            "vtable_rva": "0x1ec8028",
+            "rtti_name": ".?AVReorderFunctions@bolt@llvm@@",
+            "run_rva": "0x3824b0",
+            "call_after": "0x176b52: call 0x1803ba2ac",
+            "ctx_before": [
+              "0x176af7: cmp dword ptr [rax + 0x30], 0",
+              "0x176afb: je 0x180176de4",
+              "0x176b01: mov ecx, 0xc0",
+              "0x176b06: call 0x1803ba2ac",
+              "0x176b0b: mov qword ptr [rbp + 0x28], rax",
+              "0x176b0f: movzx eax, byte ptr [rip + 0x20dcfba]",
+              "0x176b16: mov rcx, qword ptr [rbp + 0x28]",
+              "0x176b1a: mov byte ptr [rcx + 8], al"
+            ]
+          },
+          {
+            "lea_rva": "0x176e00",
+            "vtable_rva": "0x1ec80b8",
+            "rtti_name": ".?AVFixupBranches@bolt@llvm@@",
+            "run_rva": "0x331480",
+            "call_after": "0x176e19: call 0x180331480",
+            "ctx_before": [
+              "0x176ddc: mov edx, 1",
+              "0x176de1: call qword ptr [rax + 8]",
+              "0x176de4: mov ecx, 0x10",
+              "0x176de9: call 0x1803ba2ac",
+              "0x176dee: mov qword ptr [rbp + 0x28], rax",
+              "0x176df2: movzx eax, byte ptr [rip + 0x20dd137]",
+              "0x176df9: mov rcx, qword ptr [rbp + 0x28]",
+              "0x176dfd: mov byte ptr [rcx + 8], al"
+            ]
+          },
+          {
+            "lea_rva": "0x176e63",
+            "vtable_rva": "0x1ec7ba8",
+            "rtti_name": ".?AVNormalizeCFG@bolt@llvm@@",
+            "run_rva": "0x330050",
+            "call_after": "0x176e83: call 0x180330050",
+            "ctx_before": [
+              "0x176e41: cmp dword ptr [rcx + 0x30], 0",
+              "0x176e45: je 0x180176eb3",
+              "0x176e47: mov ecx, 0x20",
+              "0x176e4c: call 0x1803ba2ac",
+              "0x176e51: mov qword ptr [rbp + 0x20], rax",
+              "0x176e55: movzx eax, byte ptr [rip + 0x20dcb94]",
+              "0x176e5c: mov rcx, qword ptr [rbp + 0x20]",
+              "0x176e60: mov byte ptr [rcx + 8], al"
+            ]
+          },
+          {
+            "lea_rva": "0x176ee0",
+            "vtable_rva": "0x1ec8148",
+            "rtti_name": ".?AVAngelFireMAPAdder@bolt@llvm@@",
+            "run_rva": "0x388b80",
+            "call_after": "0x176f00: call 0x180388b80",
+            "ctx_before": [
+              "0x176eba: cmp dword ptr [rcx + 0x30], 0",
+              "0x176ebe: je 0x180177097",
+              "0x176ec4: mov ecx, 0x18",
+              "0x176ec9: call 0x1803ba2ac",
+              "0x176ece: mov qword ptr [rbp + 0x18], rax",
+              "0x176ed2: movzx eax, byte ptr [rip + 0x20dca37]",
+              "0x176ed9: mov rcx, qword ptr [rbp + 0x18]",
+              "0x176edd: mov byte ptr [rcx + 8], al"
+            ]
+          },
+          {
+            "lea_rva": "0x176f36",
+            "vtable_rva": "0x1ec81d8",
+            "rtti_name": ".?AVReorderData@bolt@llvm@@",
+            "run_rva": "0x38c130",
+            "call_after": "0x176f53: call 0x1803ba2ac",
+            "ctx_before": [
+              "0x176f13: mov edx, 1",
+              "0x176f18: call qword ptr [rax]",
+              "0x176f1a: mov ecx, 0x50",
+              "0x176f1f: call 0x1803ba2ac",
+              "0x176f24: mov qword ptr [rbp + 0x20], rax",
+              "0x176f28: movzx eax, byte ptr [rip + 0x20dc9e1]",
+              "0x176f2f: mov rcx, qword ptr [rbp + 0x20]",
+              "0x176f33: mov byte ptr [rcx + 8], al"
+            ]
+          },
+          {
+            "lea_rva": "0x1770c4",
+            "vtable_rva": "0x1ec8268",
+            "rtti_name": ".?AVAngelFireDeVector@bolt@llvm@@",
+            "run_rva": "0x3929b0",
+            "call_after": null,
+            "ctx_before": [
+              "0x17709e: cmp dword ptr [rcx + 0x30], 0",
+              "0x1770a2: je 0x180177147",
+              "0x1770a8: mov ecx, 0x48",
+              "0x1770ad: call 0x1803ba2ac",
+              "0x1770b2: mov qword ptr [rbp + 0x20], rax",
+              "0x1770b6: movzx eax, byte ptr [rip + 0x20dca13]",
+              "0x1770bd: mov rcx, qword ptr [rbp + 0x20]",
+              "0x1770c1: mov byte ptr [rcx + 8], al"
+            ]
+          },
+          {
+            "lea_rva": "0x177170",
+            "vtable_rva": "0x1ec82f8",
+            "rtti_name": ".?AVAngelFireReVectorizer@bolt@llvm@@",
+            "run_rva": "0x395400",
+            "call_after": "0x177194: call 0x180395400",
+            "ctx_before": [
+              "0x17714e: cmp dword ptr [rcx + 0x30], 0",
+              "0x177152: je 0x1801771c4",
+              "0x177154: mov ecx, 0x30",
+              "0x177159: call 0x1803ba2ac",
+              "0x17715e: mov qword ptr [rbp + 0x20], rax",
+              "0x177162: movzx eax, byte ptr [rip + 0x20dc967]",
+              "0x177169: mov rcx, qword ptr [rbp + 0x20]",
+              "0x17716d: mov byte ptr [rcx + 8], al"
+            ]
+          },
+          {
+            "lea_rva": "0x1771ed",
+            "vtable_rva": "0x1ec8388",
+            "rtti_name": ".?AVAngelFireTPause@bolt@llvm@@",
+            "run_rva": "0x3975c0",
+            "call_after": "0x17720d: call 0x1803975c0",
+            "ctx_before": [
+              "0x1771cb: cmp dword ptr [rcx + 0x30], 0",
+              "0x1771cf: je 0x18017723d",
+              "0x1771d1: mov ecx, 0x18",
+              "0x1771d6: call 0x1803ba2ac",
+              "0x1771db: mov qword ptr [rbp + 0x20], rax",
+              "0x1771df: movzx eax, byte ptr [rip + 0x20dc8ea]",
+              "0x1771e6: mov rcx, qword ptr [rbp + 0x20]",
+              "0x1771ea: mov byte ptr [rcx + 8], al"
+            ]
+          },
+          {
+            "lea_rva": "0x177266",
+            "vtable_rva": "0x1ec8418",
+            "rtti_name": ".?AVAngelFireSerialize@bolt@llvm@@",
+            "run_rva": "0x397930",
+            "call_after": "0x177286: call 0x180397930",
+            "ctx_before": [
+              "0x177244: cmp byte ptr [rcx + 0x30], 0",
+              "0x177248: je 0x1801772b6",
+              "0x17724a: mov ecx, 0x18",
+              "0x17724f: call 0x1803ba2ac",
+              "0x177254: mov qword ptr [rbp + 0x20], rax",
+              "0x177258: movzx eax, byte ptr [rip + 0x20dc871]",
+              "0x17725f: mov rcx, qword ptr [rbp + 0x20]",
+              "0x177263: mov byte ptr [rcx + 8], al"
+            ]
+          },
+          {
+            "lea_rva": "0x1772e3",
+            "vtable_rva": "0x1ec84a8",
+            "rtti_name": ".?AVAlignerPass@bolt@llvm@@",
+            "run_rva": "0x398790",
+            "call_after": null,
+            "ctx_before": [
+              "0x1772bd: cmp dword ptr [rax + 0x30], 0",
+              "0x1772c1: je 0x18017735c",
+              "0x1772c7: mov ecx, 0x48",
+              "0x1772cc: call 0x1803ba2ac",
+              "0x1772d1: mov qword ptr [rbp + 0x20], rax",
+              "0x1772d5: movzx eax, byte ptr [rip + 0x20dc8d4]",
+              "0x1772dc: mov rcx, qword ptr [rbp + 0x20]",
+              "0x1772e0: mov byte ptr [rcx + 8], al"
+            ]
+          }
+        ]
+      },
+      "scripts": [
+        "work/static_re/verify_a012_a013_a018.py",
+        "work/static_re/deep_dive_misp.py"
+      ]
+    },
+    {
+      "id": "A-013",
+      "category": "mispredict_algorithm_and_thresholds",
+      "verdict": "VERIFIED",
+      "summary": "All IBTMispredictOpt CLI defaults verified directly from static initializers (0x212310..0x212759, 0x232e70..0x233640), including bonus 10th/11th options (debug-verbose=0, use-reg-liveness-for-temps=1). Admission gate 0x85c5e6..0x85c972 matches mispredict.py line-for-line (incl. 32-bit add eax,[r8] edge sum, UINT64_MAX check, 100.0 at 0x1753f88, comisd+ja so total==0 passes). All 9 stage names verified in Zone 11 (0x856070..0x862380). Exact smoking-gun proof for `setb; add byte ptr [rsp+9], 0; sete` found in lower_predicate_formula (0x1161890) -> X86MCPlusBuilder vt 0x1ba4d90 slots +0x538 (0x3a1050=RSP), +0x898 (0x3ab1d0=ADD8mi opcode 0x27f, imm=0), +0x938 (0x39d4d0=COND_E=4), +0x8c0 (0x3ab910=SETCCm opcode 0x103e).",
+      "evidence": {
+        "cli_defaults_verified": {
+          "ibt-mispredict-func-threshold (0x212310)": 0,
+          "ibt-mispredict-opt-debug-verbose (0x212430)": 0,
+          "ibt-mispredict-opt-dry-run (0x212540)": 0,
+          "ibt-mispredict-opt-exec-regions-range-start (0x212650)": 0,
+          "ibt-mispredict-stack-inst-count-threshold (0x232e70)": 5,
+          "ibt-mispredict-opt-use-reg-liveness-for-temps (0x232f90)": 1,
+          "ibt-mispredict-opt-min-exec-count (0x2330a0 -> [0x222a208])": 1000,
+          "ibt-mispredict-opt-min-known-rate (0x2331c0 -> [0x2229f68])": 5,
+          "ibt-mispredict-opt-max-instr-count (0x2332e0 -> [0x2229e88])": 10,
+          "ibt-mispredict-opt-min-known-misp-count (0x233400 -> [0x222a128])": 10000,
+          "ibt-mispredict-opt-max-region-block-count (0x233520 -> [0x222a048])": 2
+        },
+        "gate_bounds": [
+          "0x85c5e6",
+          "0x85c972"
+        ],
+        "const_0x1753f88": 100.0,
+        "stage_xrefs_9": [
+          {
+            "at": "0x856070",
+            "tgt": "0x1f6ab60",
+            "stage": "AddComputeEFLAGS",
+            "text": "AddComputeEFLAGS"
+          },
+          {
+            "at": "0x856410",
+            "tgt": "0x1f6ab78",
+            "stage": "SpillAndRestoreEFLAGS",
+            "text": "SpillAndRestoreEFLAGS"
+          },
+          {
+            "at": "0x85e090",
+            "tgt": "0x1f484b0",
+            "stage": "SanitizeLoadStore",
+            "text": "SanitizeLoadStore"
+          },
+          {
+            "at": "0x85ec80",
+            "tgt": "0x1f019d0",
+            "stage": "RestoreRegisters",
+            "text": "RestoreRegisters"
+          },
+          {
+            "at": "0x860670",
+            "tgt": "0x1f40fa8",
+            "stage": "OffsetStackRef",
+            "text": "OffsetStackRef"
+          },
+          {
+            "at": "0x860bb0",
+            "tgt": "0x1f10260",
+            "stage": "MoveStackPointer",
+            "text": "MoveStackPointer"
+          },
+          {
+            "at": "0x8622d0",
+            "tgt": "0x1f33f30",
+            "stage": "LegalityCheck",
+            "text": "LegalityCheck"
+          },
+          {
+            "at": "0x862340",
+            "tgt": "0x1f69570",
+            "stage": "ConvertSimpleMOV",
+            "text": "ConvertSimpleMOV"
+          },
+          {
+            "at": "0x862380",
+            "tgt": "0x1f22cd0",
+            "stage": "LinearizeRegion",
+            "text": "LinearizeRegion"
+          }
+        ],
+        "flag_lowering_smoking_gun": {
+          "function": "0x1161890 (lower_predicate_formula, called from 0x1161390)",
+          "x86_mc_plus_builder_vtable": "0x1ba4d90",
+          "branch_predicate_check": "0x11618bb: cmp byte ptr [rdx+8], 2 (NOT); 0x11618cc: is_and==0; 0x11618e2: child kind==0 (jcc capture)",
+          "get_rsp_slot_0x538": "0x3a1050: mov eax, 0x3d; ret (X86::RSP)",
+          "emit_add8mi_slot_0x898": "0x3ab1d0 (width=1 -> LLVM opcode 0x27f ADD8mi, r9d=0 immediate -> add byte ptr [rsp+slot], 0)",
+          "get_cond_e_slot_0x938": "0x39d4d0: mov eax, 4; ret (X86::COND_E = 4 -> SETE)",
+          "emit_setccm_slot_0x8c0": "0x3ab910 (LLVM opcode 0x103e SETCCm -> sete byte ptr [rsp+dst_slot])"
+        }
+      },
+      "scripts": [
+        "work/static_re/verify_a012_a013_a018.py",
+        "work/static_re/deep_dive_misp.py",
+        "work/static_re/prove_add_zero_sete.py",
+        "work/static_re/prove_lowering_final.py"
+      ]
+    },
+    {
+      "id": "A-014",
+      "category": "performance_controller_and_pci_scan",
+      "verdict": "PARTIAL/DIFF",
+      "summary": "Verified: PCI\\VEN_10DE + SYSTEM\\CurrentControlSet\\Enum\\PCI + nvwgf2umx.dll strings in ibtpgo64.dll; mt19937 seed 5489 (0x1571) at 0x26f26b (call 0x2707e0); kpe_apo.sys \\BaseNamedObjects\\APOParameters (UTF-16 off 0x126a0), 0x268-byte immediate references, PollingInterval/ThreadPinningMask/PinAlgorithm ETW logs; DptfPolicyApplicationOptimizer.dll has Prefetch (44), CAT (235), RDT (68), L3 (18), Clos (16) hits. PARTIAL: 'HookMask' was not found as a literal ASCII/UTF-16 string in APO_PROCS64.dll or kpe_apo_win.inf (nor literal '0x1a4'/'0xc90' strings in DptfPolicy), and full dynamic polling constant extraction of PerformanceController was not decompiled.",
+      "evidence": {
+        "ibtpgo_strings": {
+          "VEN_10DE": "0x1ed6a8d",
+          "SYSTEM\\CurrentControlSet\\Enum\\PCI": "0x1ed68de",
+          "nvwgf2umx.dll": "0x1ed3e8f",
+          "VEN_10DE_utf16": null,
+          "SYSTEM\\CurrentControlSet\\Enum\\PCI_utf16": null,
+          "nvwgf2umx.dll_utf16": null
+        },
+        "mt19937_seed_5489_rva": "0x26f26a",
+        "kpe_apo_sys": {
+          "APOParameters_ascii_off": null,
+          "APOParameters_utf16_off": "0x126c4",
+          "BaseNamedObjects_APOParameters_utf16_off": "0x126a0",
+          "imm_0x268_rvas": [
+            "0x199b",
+            "0x19a1",
+            "0x28b6",
+            "0x3dc9",
+            "0x3e7c",
+            "0x4ad8",
+            "0x52f5",
+            "0x53b8",
+            "0x5440",
+            "0x5660"
+          ]
+        },
+        "kpe_apo_sys_wstrs_sample": [
+          ", PollingInterval=%us, ThreadPinningMask=0x%llX, PinAlgorithm=%u",
+          "APO_PROCS64.dll",
+          "Intel(R) Dynamic Tuning KPE APO driver",
+          "KpeApoEtwProvider",
+          "[KPE_APO][%S@%S#%d]:   Rank %u: Core %u (Performance=%llu)"
+        ],
+        "apo_procs64_dll": {
+          "HookMask_ascii_off": null,
+          "HookMask_utf16_off": null,
+          "sample_strings": [
+            "APO_Hooks",
+            "APO_PROCS64"
+          ]
+        },
+        "dptf_keyword_counts": {
+          "Prefetch": 44,
+          "CAT": 235,
+          "RDT": 68,
+          "L3": 18,
+          "MSR": 6,
+          "0x1a4": 0,
+          "0xc8f": 0,
+          "0xc90": 0,
+          "Clos": 16,
+          "CLOS": 16
+        }
+      },
+      "scripts": [
+        "work/static_re/verify_a014_a017_a019.py",
+        "work/static_re/deep_dive_1.py"
+      ]
+    },
+    {
+      "id": "A-015",
+      "category": "eh_gswriter_relocator_staticbt",
+      "verdict": "PARTIAL/DIFF",
+      "summary": "Core RVAs confirmed in real ibtpgo64.dll: GSWriter entrypoints (0x11f180, 0x11d7e0), apply_runtime_relocations (0xe1ba0) called from live (0xc3947 -> fail branch 0xc3ed9) and StaticBT (0xc370a -> fail branch 0xc3e45), thunk overlap filter log string at 0x183ee7 (' marked no-thunk by thunk overlap filter'), and .modified.exe (0x1ed4fdd) / .modified.dll (0x1ed3f35). Note 'fixups_rejected' is an audit/model label, not a literal string inside ibtpgo64.dll; full switch/UNWIND_INFO 0x21 emission requires Lane B/decompilation.",
+      "evidence": {
+        "gswriter_0x11f180": [
+          "0x11f180: 55                   push rbp",
+          "0x11f181: 56                   push rsi",
+          "0x11f182: 57                   push rdi",
+          "0x11f183: 4883ec40             sub rsp, 0x40",
+          "0x11f187: 488d6c2440           lea rbp, [rsp + 0x40]",
+          "0x11f18c: 48c745f8feffffff     mov qword ptr [rbp - 8], 0xfffffffffffffffe",
+          "0x11f194: 498b39               mov rdi, qword ptr [r9]",
+          "0x11f197: 498b4108             mov rax, qword ptr [r9 + 8]",
+          "0x11f19b: 4885c0               test rax, rax",
+          "0x11f19e: 740e                 je 0x18011f1ae",
+          "0x11f1a0: f0ff4008             lock inc dword ptr [rax + 8]",
+          "0x11f1a4: 498b4108             mov rax, qword ptr [r9 + 8]",
+          "0x11f1a8: 488945f0             mov qword ptr [rbp - 0x10], rax",
+          "0x11f1ac: eb08                 jmp 0x18011f1b6",
+          "0x11f1ae: 48c745f000000000     mov qword ptr [rbp - 0x10], 0",
+          "0x11f1b6: 0f57c0               xorps xmm0, xmm0",
+          "0x11f1b9: 0f1102               movups xmmword ptr [rdx], xmm0",
+          "0x11f1bc: 488955e8             mov qword ptr [rbp - 0x18], rdx",
+          "0x11f1c0: 48c7421000000000     mov qword ptr [rdx + 0x10], 0",
+          "0x11f1c8: 90                   nop "
+        ],
+        "reloc_0xe1ba0": [
+          "0xe1ba0: 55                   push rbp",
+          "0xe1ba1: 4157                 push r15",
+          "0xe1ba3: 4156                 push r14",
+          "0xe1ba5: 4155                 push r13",
+          "0xe1ba7: 4154                 push r12",
+          "0xe1ba9: 56                   push rsi",
+          "0xe1baa: 57                   push rdi",
+          "0xe1bab: 53                   push rbx",
+          "0xe1bac: 4881ec88000000       sub rsp, 0x88",
+          "0xe1bb3: 488dac2480000000     lea rbp, [rsp + 0x80]",
+          "0xe1bbb: 48c74500feffffff     mov qword ptr [rbp], 0xfffffffffffffffe",
+          "0xe1bc3: 4c8945f0             mov qword ptr [rbp - 0x10], r8",
+          "0xe1bc7: 90                   nop ",
+          "0xe1bc8: 488955f8             mov qword ptr [rbp - 8], rdx",
+          "0xe1bcc: 488b05dde61602       mov rax, qword ptr [rip + 0x216e6dd]",
+          "0xe1bd3: 4c8b8060030000       mov r8, qword ptr [rax + 0x360]",
+          "0xe1bda: 4180783000           cmp byte ptr [r8 + 0x30], 0",
+          "0xe1bdf: 0f840d020000         je 0x1800e1df2",
+          "0xe1be5: 488b8058030000       mov rax, qword ptr [rax + 0x358]",
+          "0xe1bec: 83783000             cmp dword ptr [rax + 0x30], 0"
+        ],
+        "kind0_live_0xc3938": [
+          "0xc3938: 8d9012000048         lea edx, [rax + 0x48000012]",
+          "0xc393e: 89fa                 mov edx, edi",
+          "0xc3940: 4c8b8580120000       mov r8, qword ptr [rbp + 0x1280]",
+          "0xc3947: e854e20100           call 0x1800e1ba0",
+          "0xc394c: 84c0                 test al, al",
+          "0xc394e: 0f8485050000         je 0x1800c3ed9",
+          "0xc3954: 90                   nop ",
+          "0xc3955: 488b8d90120000       mov rcx, qword ptr [rbp + 0x1290]",
+          "0xc395c: 4889fa               mov rdx, rdi",
+          "0xc395f: 4c8b8580120000       mov r8, qword ptr [rbp + 0x1280]",
+          "0xc3966: e8d5730100           call 0x1800dad40",
+          "0xc396b: 84c0                 test al, al"
+        ],
+        "kind0_sbt_0xc36f8": [
+          "0xc36f8: 0000                 add byte ptr [rax], al",
+          "0xc36fa: 488bb590120000       mov rsi, qword ptr [rbp + 0x1290]",
+          "0xc3701: 4889f1               mov rcx, rsi",
+          "0xc3704: 4889da               mov rdx, rbx",
+          "0xc3707: 4531c0               xor r8d, r8d",
+          "0xc370a: e891e40100           call 0x1800e1ba0",
+          "0xc370f: 84c0                 test al, al",
+          "0xc3711: 0f842e070000         je 0x1800c3e45",
+          "0xc3717: 488d7e20             lea rdi, [rsi + 0x20]",
+          "0xc371b: 488d4df0             lea rcx, [rbp - 0x10]",
+          "0xc371f: 4889fa               mov rdx, rdi",
+          "0xc3722: e879500100           call 0x1800d87a0",
+          "0xc3727: 488b0582cb1802       mov rax, qword ptr [rip + 0x218cb82]"
+        ],
+        "thunk_0x183ed8": [
+          "0x183ed8: bd29060000           mov ebp, 0x629",
+          "0x183edd: 00741348             add byte ptr [rbx + rdx + 0x48], dh",
+          "0x183ee1: 8b8d30060000         mov ecx, dword ptr [rbp + 0x630]",
+          "0x183ee7: 488d15e6f3d401       lea rdx, [rip + 0x1d4f3e6] ; \" marked no-thunk by thunk overlap filter\"",
+          "0x183eee: e85d53ebff           call 0x180039250",
+          "0x183ef3: 488d8d00060000       lea rcx, [rbp + 0x600]",
+          "0x183efa: e8c102f1ff           call 0x1800941c0",
+          "0x183eff: 488d8d28020000       lea rcx, [rbp + 0x228]",
+          "0x183f06: 488b31               mov rsi, qword ptr [rcx]",
+          "0x183f09: 4c8b4608             mov r8, qword ptr [rsi + 8]",
+          "0x183f0d: 4889ca               mov rdx, rcx",
+          "0x183f10: e80ba9feff           call 0x18016e820",
+          "0x183f15: 48897608             mov qword ptr [rsi + 8], rsi",
+          "0x183f19: 488936               mov qword ptr [rsi], rsi",
+          "0x183f1c: 48897610             mov qword ptr [rsi + 0x10], rsi"
+        ]
+      },
+      "scripts": [
+        "work/static_re/verify_a014_a017_a019.py",
+        "work/static_re/final_spotchecks.py"
+      ]
+    },
+    {
+      "id": "A-016",
+      "category": "reference_models_inventory",
+      "verdict": "PARTIAL/DIFF",
+      "summary": "115 .py files in ibot/reference/, 65 historical chapter .md files + index.json, and retained-checkpoints.json confirmed. Note 111 .pyc bytecode files also exist under ibot/reference/ (generated by Python imports during test execution).",
+      "evidence": {
+        "total_files": 226,
+        "by_ext": {
+          ".py": 115,
+          ".pyc": 111
+        },
+        "top_dirs": {
+          "<root>": 115,
+          "__pycache__": 111
+        },
+        "retained_provenance": "Retained iBOT task summaries and November 25 recovery audit",
+        "retained_inputs": {
+          "intel_dll": {
+            "name": "ibtpgo64.dll",
+            "size_bytes": 36277824,
+            "sha256": "450c09e3a7268dd6ccffdb0afed69c36af42ad650daee8777e8adfca9182a454"
+          },
+          "windows_kernel": {
+            "version": "10.0.26100.9711",
+            "size_bytes": 13131136,
+            "sha256": "4a6af9a3dbbeb440c4a9fbe8a4d6832eae751ac3a85860d860b8313a737a2e3a",
+            "selected_range": {
+              "rva": "0x3fdb90",
+              "size_bytes": 521,
+              "sha256": "064b13672c5506c5ef4efcbdb32ce922e384994831748aa3f5633231aad9ffc0"
+            }
+          }
+        }
+      },
+      "scripts": [
+        "work/static_re/verify_a014_a017_a019.py",
+        "work/static_re/deep_dive_1.py"
+      ]
+    },
+    {
+      "id": "A-017",
+      "category": "doc_integrity_and_discrepancies",
+      "verdict": "VERIFIED",
+      "summary": "All audited repository discrepancies (DISC-01..DISC-10) independently reproduced on disk: 5 missing evidence receipts; package-mono-miss-promotion.json SHA-256 mismatch (0ea88bcd raw / c31eb6b9 LF vs doc af1391d6); UPSTREAM-BUNDLE-MANIFEST.md has 0 exact matches, 12 LF-only matches, 3 content mismatches (test_binary_anatomy.py, test_translated_handler_unwind.py, PGO-CYBERPUNK2077-GEEKBENCH6.md), 1 missing file (apply_to_ibotstuf.py), and 2 relocated docs/article/ asset paths; OPTIMIZATION-PARITY.md skips 801/802 (804 headings); docs/ARCHITECTURE.md line 55 stale src/ibotstuf/binary_anatomy.py path; REVERSE-ENGINEERING.md claims 256 tests vs 266 test_* methods present.",
+      "evidence": {
+        "a017_checks": {
+          "missing_5_receipts_exist": {
+            "ibtpgo-full-binary-anatomy.json": false,
+            "wine-translated-handler-unwind.json": false,
+            "cleanroom-translated-handler-unwind.json": false,
+            "ibtpgo-pdata-symbol-index.json": false,
+            "apo-config-policy-summary.json": false
+          },
+          "mono_miss_promotion_hashes": {
+            "raw_sha256": "0ea88bcda13779b3fb549ad2a2f41cedf02b4f878f1d67512f2d0b1740dab13e",
+            "lf_sha256": "c31eb6b9acb3b450830e026a414b512fae69cfb55be60914e9e55a0bdea6d65a",
+            "doc_cited": "af1391d62f05ae8376a105170764845b47aba1b8536da407f2b90feedd1b8558"
+          },
+          "optimization_parity_headings_count": 804,
+          "optimization_parity_missing_nums": [
+            801,
+            802
+          ],
+          "architecture_md_line_55": "- **5 FlatBuffers Codecs** (`src/ibotstuf/binary_anatomy.py`):",
+          "binary_anatomy_py_actual_exists": true,
+          "test_files_count": 65,
+          "test_methods_count": 266,
+          "re_md_claims_256": true
+        },
+        "manifest_non_lf_match": [
+          {
+            "path": "ibot/tests/test_binary_anatomy.py",
+            "status": "MISMATCH",
+            "expected": "bf77cf88fbe0",
+            "raw": "f379034da9dd",
+            "lf": "2fa29612ffc9"
+          },
+          {
+            "path": "ibot/tests/test_translated_handler_unwind.py",
+            "status": "MISMATCH",
+            "expected": "c499320accc2",
+            "raw": "15f6ac4c4e0e",
+            "lf": "28c584e798a3"
+          },
+          {
+            "path": "ibot/docs/PGO-CYBERPUNK2077-GEEKBENCH6.md",
+            "status": "MISMATCH",
+            "expected": "a4722f9c5b46",
+            "raw": "51195a3a8a85",
+            "lf": "83a87a70701e"
+          },
+          {
+            "path": "docs/intel-ibot-pgo-cyberpunk2077-geekbench.pdf",
+            "status": "MISSING",
+            "expected": "92e1adee55ae9e6f40ecc7dfc71dc8d806367d49d7c3725c3d0f8586581ece04"
+          },
+          {
+            "path": "docs/figures/ibot_benchmarks_chart.png",
+            "status": "MISSING",
+            "expected": "6d2b0158fa5f4705d343a4728996072d7defbee005770ea6384f8256613a4a63"
+          },
+          {
+            "path": "apply_to_ibotstuf.py",
+            "status": "MISSING",
+            "expected": "2fa3eccf6813e97bf70524ee37b9e99e92689304f17bafba03df547ad7b6042c"
+          }
+        ]
+      },
+      "scripts": [
+        "work/static_re/verify_a014_a017_a019.py",
+        "work/static_re/final_spotchecks.py"
+      ]
+    },
+    {
+      "id": "A-018",
+      "category": "zlib_43byte_and_46byte_codegen_static",
+      "verdict": "VERIFIED",
+      "summary": "All 3 x86-64 sequences decoded and byte-length verified via Capstone: 11,910 misses = 6 B jae (0f831d000000); 11,911 misses = 43 B 9-insn sequence (lea/setb/add/sete/mov/shr/cmp/cmovne/lea); RVA 0x121ad = 46 B 10-insn sequence (lea/setge/add/sete/mov/add/cmp/cmove/cmovne/lea). Threshold math verified exact: 216,832 + 21,376 = 238,208; 5% = 11,910.4; 11,910/238,208 = 4.99983%; 11,911/238,208 = 5.00025%.",
+      "evidence": {
+        "decoded_sequences": {
+          "zlib_11910_jae_6B": {
+            "byte_len": 6,
+            "insn_count": 1,
+            "hex": "0f831d000000",
+            "disasm": [
+              "0x2a0d: 0f831d000000     jae 0x2a30"
+            ]
+          },
+          "zlib_11911_intel_43B": {
+            "byte_len": 43,
+            "insn_count": 9,
+            "hex": "488d6424f00f9244240980442409000f944424084c89042441c1e802807c2408014c0f450424488d642410",
+            "disasm": [
+              "0x2a0d: 488d6424f0       lea rsp, [rsp - 0x10]",
+              "0x2a12: 0f92442409       setb byte ptr [rsp + 9]",
+              "0x2a17: 8044240900       add byte ptr [rsp + 9], 0",
+              "0x2a1c: 0f94442408       sete byte ptr [rsp + 8]",
+              "0x2a21: 4c890424         mov qword ptr [rsp], r8",
+              "0x2a25: 41c1e802         shr r8d, 2",
+              "0x2a29: 807c240801       cmp byte ptr [rsp + 8], 1",
+              "0x2a2e: 4c0f450424       cmovne r8, qword ptr [rsp]",
+              "0x2a33: 488d642410       lea rsp, [rsp + 0x10]"
+            ]
+          },
+          "zlib_121ad_intel_46B": {
+            "byte_len": 46,
+            "insn_count": 10,
+            "hex": "488d6424f00f9d44240980442409000f944424084c891c244183c301807c2408010f44c24c0f451c24488d642410",
+            "disasm": [
+              "0x121ad: 488d6424f0       lea rsp, [rsp - 0x10]",
+              "0x121b2: 0f9d442409       setge byte ptr [rsp + 9]",
+              "0x121b7: 8044240900       add byte ptr [rsp + 9], 0",
+              "0x121bc: 0f94442408       sete byte ptr [rsp + 8]",
+              "0x121c1: 4c891c24         mov qword ptr [rsp], r11",
+              "0x121c5: 4183c301         add r11d, 1",
+              "0x121c9: 807c240801       cmp byte ptr [rsp + 8], 1",
+              "0x121ce: 0f44c2           cmove eax, edx",
+              "0x121d1: 4c0f451c24       cmovne r11, qword ptr [rsp]",
+              "0x121d6: 488d642410       lea rsp, [rsp + 0x10]"
+            ]
+          }
+        },
+        "math": {
+          "taken_samples": 216832,
+          "fallthrough_samples": 21376,
+          "edge_sum": 238208,
+          "five_percent_exact": 11910.400000000001,
+          "rate_at_11910": 4.9998320795271365,
+          "rate_at_11911": 5.000251880709296,
+          "u32_edge_sum_wrap_check": true
+        },
+        "repo_zlib_branch_rate_11910_x64": "0f831d000000",
+        "repo_zlib_branch_rate_11911_x64": "488d6424f00f9244240980442409000f944424084c89042441c1e802807c2408014c0f450424488d642410",
+        "repo_zlib_branch_rate_keys": [
+          "dll_sha256",
+          "module_sha256",
+          "llvm_version",
+          "profile",
+          "load_addresses",
+          "profile_sha256",
+          "results"
+        ],
+        "repo_zlib_branch_conv_keys": [
+          "dll_sha256",
+          "module_sha256",
+          "llvm_version",
+          "profile",
+          "load_addresses",
+          "profile_sha256",
+          "results"
+        ]
+      },
+      "scripts": [
+        "work/static_re/verify_a012_a013_a018.py"
+      ]
+    },
+    {
+      "id": "A-019",
+      "category": "patch_and_mono_intake",
+      "verdict": "VERIFIED",
+      "summary": "patches/audit_package_mono_compiler_intake.patch is already applied verbatim at lines 425-427 of ibot/tools/audit_package_mono_compiler_intake.py (filtering skipdata_keys while asserting 8 core XED scan keys).",
+      "evidence": {
+        "patch_text": "--- a/ibot/tools/audit_package_mono_compiler_intake.py\n+++ b/ibot/tools/audit_package_mono_compiler_intake.py\n@@ -1,1 +1,4 @@\n-    assert json.loads(json.dumps(scan)) == previous['scan'] and workers == previous['workers'] and filters == previous['filters']\n+    skipdata_keys = ('independent_instruction_starts', 'intel_only', 'independent_only')\n+    xed_scan = {k: v for k, v in json.loads(json.dumps(scan)).items() if k not in skipdata_keys}\n+    prior_xed_scan = {k: v for k, v in previous['scan'].items() if k not in skipdata_keys}\n+    assert len(xed_scan) == 8 and xed_scan == prior_xed_scan and workers == previous['workers'] and filters == previous['filters']\n",
+        "intake_lines_420_435": [
+          "420:     vct, root, outgoing, incoming, _ = p.prepare_discovery(module, profile, first, first+section.Misc_VirtualSize)",
+          "421:     outgoing = {a-loaded: {b-loaded: n for b, n in group.items()} for a, group in outgoing.items()}",
+          "422:     windows, failures, scan = p.scan(module, section, outgoing, {a-loaded for a in incoming}, decoded)",
+          "423:     _, workers = p.decode(windows, failures)",
+          "424:     filters = p.select(root)",
+          "425:     skipdata_keys = ('independent_instruction_starts', 'intel_only', 'independent_only')",
+          "426:     xed_scan = {k: v for k, v in json.loads(json.dumps(scan)).items() if k not in skipdata_keys}",
+          "427:     prior_xed_scan = {k: v for k, v in previous['scan'].items() if k not in skipdata_keys}",
+          "428:     assert len(xed_scan) == 8 and xed_scan == prior_xed_scan and workers == previous['workers'] and filters == previous['filters']",
+          "429:     p.run(FILTERED, MARKED)",
+          "430:     retained = p.functions()",
+          "431:     assert fingerprint(retained) == previous['compiler']['boundary_retained']",
+          "432:     p.handoff(vct, module)",
+          "433:     readers = ExceptionReaders(p, image, module, dict(exception_function_extents(module, section)))",
+          "434:     p.run(MARKED, DONE)",
+          "435:     unwind = readers.finish(retained)"
+        ]
+      },
+      "scripts": [
+        "work/static_re/verify_a014_a017_a019.py"
+      ]
+    }
+  ]
+}

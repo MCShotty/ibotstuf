@@ -1,0 +1,104 @@
+{
+  "dll": "APO_PROCS64.dll",
+  "sha256": "97fef0e3ad94fc8c7497a1905c32936a93ffd308549932e60de804c76cf43aff",
+  "apo_init_rva": "0x1ff0",
+  "hook_mask_zero_behavior": "Hooks all 4 topology APIs when HookEnabled is true",
+  "bitmask": [
+    {
+      "bit": 0,
+      "mask": 1,
+      "check_rva": "0x2123",
+      "iat_load_rva": "0x2128",
+      "api": "KERNEL32.dll!GetSystemInfo"
+    },
+    {
+      "bit": 1,
+      "mask": 2,
+      "check_rva": "0x2153",
+      "iat_load_rva": "0x2159",
+      "api": "KERNEL32.dll!GetNativeSystemInfo"
+    },
+    {
+      "bit": 2,
+      "mask": 4,
+      "check_rva": "0x2184",
+      "iat_load_rva": "0x2190",
+      "api": "KERNEL32.dll!GetLogicalProcessorInformation"
+    },
+    {
+      "bit": 3,
+      "mask": 8,
+      "check_rva": "0x21b8",
+      "iat_load_rva": "0x21c5",
+      "api": "KERNEL32.dll!GetLogicalProcessorInformationEx"
+    }
+  ],
+  "apo_config_hook_enabled_entries": [
+    {
+      "segment_file": "segment_04.json",
+      "platform": "ARL-R",
+      "sku": "Mobile",
+      "file_name": "Borderlands3.exe",
+      "hook_enabled": true,
+      "hook_mask": 8,
+      "ibt_supported": true,
+      "e_cores_enabled": false,
+      "lpe_cores_enabled": false
+    },
+    {
+      "segment_file": "segment_04.json",
+      "platform": "ARL-R",
+      "sku": "Mobile",
+      "file_name": "Hollow Knight Silksong.exe",
+      "hook_enabled": true,
+      "hook_mask": 8,
+      "ibt_supported": true,
+      "e_cores_enabled": false,
+      "lpe_cores_enabled": false
+    },
+    {
+      "segment_file": "segment_05.json",
+      "platform": "ARL-R",
+      "sku": "Desktop",
+      "file_name": "Hollow Knight Silksong.exe",
+      "hook_enabled": true,
+      "hook_mask": 8,
+      "ibt_supported": true,
+      "e_cores_enabled": false,
+      "lpe_cores_enabled": false
+    },
+    {
+      "segment_file": "segment_06.json",
+      "platform": "ARL-R",
+      "sku": "Desktop",
+      "file_name": "Borderlands3.exe",
+      "hook_enabled": true,
+      "hook_mask": 8,
+      "ibt_supported": true,
+      "e_cores_enabled": false,
+      "lpe_cores_enabled": false
+    },
+    {
+      "segment_file": "segment_06.json",
+      "platform": "ARL-R",
+      "sku": "Desktop",
+      "file_name": "Hollow Knight Silksong.exe",
+      "hook_enabled": true,
+      "hook_mask": 8,
+      "ibt_supported": true,
+      "e_cores_enabled": false,
+      "lpe_cores_enabled": false
+    },
+    {
+      "segment_file": "segment_10.json",
+      "platform": "PTL-H",
+      "sku": "Any",
+      "file_name": "Cyberpunk2077.exe",
+      "hook_enabled": true,
+      "hook_mask": 8,
+      "ibt_supported": false,
+      "e_cores_enabled": true,
+      "lpe_cores_enabled": false
+    }
+  ]
+}

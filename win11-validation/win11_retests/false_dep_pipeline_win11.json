@@ -1,0 +1,50 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "optimize_false_dependency_region": {
+      "start_rva": 3590880,
+      "end_rva": 3592454,
+      "sha256": "e848db0911737a35d1277ffab76b61556bf6259f6ff3a0db9b2a0b3ff03239e6",
+      "instructions": 374
+    },
+    "release_stack_analysis": {
+      "start_rva": 3590688,
+      "end_rva": 3590880,
+      "sha256": "caee95848d72c300e8039841aaf0b98f527dfa82fc48dbf64e46593c2a1c0874",
+      "instructions": 59
+    },
+    "destroy_instruction_states": {
+      "start_rva": 3614000,
+      "end_rva": 3614208,
+      "sha256": "ba0654c2f566cae1a7411985df0aaee8e05ad06d5fd9114eb5bbbfc83382d417",
+      "instructions": 64
+    },
+    "release_dependency_analysis": {
+      "start_rva": 3614208,
+      "end_rva": 3614320,
+      "sha256": "329304aecde9774afd9c094c0cab6fdc2857cfd0681a5eaf5d70c7590d26f23b",
+      "instructions": 28
+    },
+    "release_resource_reads": {
+      "start_rva": 3621312,
+      "end_rva": 3621442,
+      "sha256": "c0d48e4e5f6e8b07ca23d22e5b730773dcdce6bb74d73975b647f5bdeda71c78",
+      "instructions": 39
+    }
+  },
+  "synthetic_inputs": [
+    "decoded and admitted x86 CFG",
+    "profile counts and eligible block markers",
+    "runtime allocation and byte copy"
+  ],
+  "comparison": {
+    "cases": 84,
+    "changed": 12,
+    "inserted": 6,
+    "moved_vectors": 3,
+    "baseline_paths": 12,
+    "trials": 12,
+    "disabled_recovery": 6,
+    "result_sha256": "052d344441ae95f83200b6b81ff4b1bd124ac3babb4cfbee06f58d343dd231ef"
+  }
+}

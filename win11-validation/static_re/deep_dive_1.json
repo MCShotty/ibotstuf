@@ -1,0 +1,3436 @@
+{
+  "A-001_acq": {
+    "acq_keys": [
+      "installer",
+      "burn_containers",
+      "attached_cabinet_sha512",
+      "attached_cabinet_matches_burn_manifest",
+      "kpe_installer",
+      "kpe_artifacts_cabinet_sha256",
+      "reference_dll",
+      "executable_code_run"
+    ],
+    "acq_full": {
+      "installer": {
+        "size_bytes": 103793648,
+        "sha256": "33a77d76cde1923e153098cbe56d85504741c5430ec6449ae7dbd41be599b786",
+        "matches_intel_published_sha256": true,
+        "version": "26.08.100.3",
+        "name": "PlatformPerformancePackageInstaller.exe",
+        "published_at": "https://www.intel.com/content/www/us/en/download/869519/intel-platform-performance-package.html"
+      },
+      "burn_containers": [
+        {
+          "name": "ux.cab",
+          "offset": "0x1a0c00",
+          "size_bytes": 215282,
+          "sha256": "10212b7feb2984c6c0dae42d78efbb8d2ffaacd82dd6f1952a6da6a4c85b13ad"
+        },
+        {
+          "name": "attached.cab",
+          "offset": "0x1d8378",
+          "size_bytes": 101847544,
+          "sha256": "1e10f2d305a116d9713e086dda61ec06d476e0edf0d15addf7981bc7fc5b9701"
+        }
+      ],
+      "attached_cabinet_sha512": "13f331efa38f50c8b99cd05ad7e4d4e9ebda8658bef5a0defb81bdcd34a7588ae9a1ccce42788b76128adde6a7c2c047727c31ffa0218a6e5e19e2897695a551",
+      "attached_cabinet_matches_burn_manifest": true,
+      "kpe_installer": {
+        "payload_id": "APOKPEDriver",
+        "cabinet_member": "a7",
+        "name": "KPEInstallerPackage.msi",
+        "size_bytes": 55812096,
+        "sha256": "5a51948d8675bd890a8852ee2d349919b98ef957ae10abca5e284309b699a53a",
+        "sha512": "f178b0fd83978a8e50bd75c11bb395a5168638ee142a1c48213b99fab897dcac6b2ce2bb988fabfb35656d8145dba807829ac52eec288e9dca4087c05d7986dc",
+        "verified_manifest_sha512": true
+      },
+      "kpe_artifacts_cabinet_sha256": "571eddebd61ed67128174f824030f52ece7caa04baac989d55c87d4c998d4c04",
+      "reference_dll": {
+        "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+        "size_bytes": 36988664,
+        "file_version": "1.0.10072.1125",
+        "fixed_file_version": "1.1.0.0",
+        "msi_file_key": "flsNzemJErRMisGAAgI8B2G2xMe2oQ",
+        "msi_sequence": 4,
+        "path_relative_to_ibot": "inputs/vendor/a76bf4c8f8bdce1c/ibtpgo64.dll",
+        "checkpoint_380_sha256": "450c09e3a7268dd6ccffdb0afed69c36af42ad650daee8777e8adfca9182a454",
+        "matches_checkpoint_380_sha256": false
+      },
+      "executable_code_run": false
+    }
+  },
+  "A-003_debug": {
+    "pe_ts_hex": "0x6a54c69b",
+    "pe_ts_utc": "2026-07-13T11:06:03+00:00",
+    "export_ts_hex": null,
+    "debug_dirs": [
+      {
+        "type": 2,
+        "ts_hex": "0x6a54c69b",
+        "ts_utc": "2026-07-13T11:06:03+00:00"
+      }
+    ]
+  },
+  "A-005_rtti": {
+    "tds_count": 592,
+    "long_names_gt_256": 19,
+    "cols_count": 207,
+    "vtables_count": 207,
+    "total_slots": 791,
+    "sample_long_names": [
+      ".?AV?$_Func_impl_no_alloc@V<lambda_0>@?0??SerializeFuncDiscovery@BTResource@@AEA... (len=503)",
+      ".?AV<lambda_0>@?0??SerializeFuncDiscovery@BTResource@@AEAA?AV?$unique_ptr@UISeri... (len=409)",
+      ".?AV?$_Func_impl_no_alloc@V<lambda_1>@?0??SerializeTranslationImageInformation@T... (len=297)",
+      ".?AV?$_Func_impl_no_alloc@V<lambda_2>@?0??SerializeTranslationImageInformation@T... (len=277)",
+      ".?AV?$_Func_impl_no_alloc@V<lambda_3>@?0??SerializeTranslationImageInformation@T... (len=277)"
+    ]
+  },
+  "A-006_apo": {
+    "segments_count": 21,
+    "segments": [
+      {
+        "idx": 0,
+        "off": "0x10",
+        "comp": 969,
+        "uncomp": 12683,
+        "ibt_true_count": 0,
+        "ibt_true_names": [],
+        "has_ibt_default_true": false,
+        "meta_keys": [
+          "Version",
+          "ApplicableEnvironment",
+          "MergeHint",
+          "Configuration"
+        ],
+        "head_200": "{\r\n    \"Version\": 2,\r\n    \"ApplicableEnvironment\": {\r\n        \"Version\": 2,\r\n        \"PlatformName\": \"ARL\",\r\n        \"PlatformSKU\": \"Mobile\",\r\n        \"PlatformCpuIds\": [\r\n            \"0xC066\",\r\n     ",
+        "sku_hits": [
+          "\"0xAD03\"",
+          "\"0xC066\"",
+          "\"0xC06A\""
+        ],
+        "has_290k": false
+      },
+      {
+        "idx": 1,
+        "off": "0x3e9",
+        "comp": 1045,
+        "uncomp": 14762,
+        "ibt_true_count": 0,
+        "ibt_true_names": [],
+        "has_ibt_default_true": false,
+        "meta_keys": [
+          "Version",
+          "ApplicableEnvironment",
+          "MergeHint",
+          "Configuration"
+        ],
+        "head_200": "{\r\n    \"Version\": 2,\r\n    \"ApplicableEnvironment\": {\r\n        \"Version\": 2,\r\n        \"PlatformName\": \"ARL\",\r\n        \"PlatformSKU\": \"Mobile\",\r\n        \"PlatformCpuIds\": [\r\n            \"0xC066\",\r\n     ",
+        "sku_hits": [
+          "\"0xAD03\"",
+          "\"0xC066\"",
+          "\"0xC06A\""
+        ],
+        "has_290k": false
+      },
+      {
+        "idx": 2,
+        "off": "0x80e",
+        "comp": 1031,
+        "uncomp": 14709,
+        "ibt_true_count": 0,
+        "ibt_true_names": [],
+        "has_ibt_default_true": false,
+        "meta_keys": [
+          "Version",
+          "ApplicableEnvironment",
+          "MergeHint",
+          "Configuration"
+        ],
+        "head_200": "{\r\n    \"Version\": 2,\r\n    \"ApplicableEnvironment\": {\r\n        \"Version\": 2,\r\n        \"PlatformName\": \"ARL\",\r\n        \"PlatformSKU\": \"Mobile\",\r\n        \"PlatformCpuIds\": [\r\n            \"0xC066\",\r\n     ",
+        "sku_hits": [
+          "\"0xAD03\"",
+          "\"0xC066\"",
+          "\"0xC06A\"",
+          "\"Intel(R) Core(TM) Ultra 9 285HX\""
+        ],
+        "has_290k": false
+      },
+      {
+        "idx": 3,
+        "off": "0xc25",
+        "comp": 1641,
+        "uncomp": 27714,
+        "ibt_true_count": 19,
+        "ibt_true_names": [
+          ".Configuration.Applications[0]",
+          ".Configuration.Applications[1]",
+          ".Configuration.Applications[2]",
+          ".Configuration.Applications[3]",
+          ".Configuration.Applications[6]",
+          ".Configuration.Applications[9]",
+          ".Configuration.Applications[10]",
+          ".Configuration.Applications[11]",
+          ".Configuration.Applications[12]",
+          ".Configuration.Applications[13]",
+          ".Configuration.Applications[15]",
+          ".Configuration.Applications[16]",
+          ".Configuration.Applications[17]",
+          ".Configuration.Applications[18]",
+          ".Configuration.Applications[19]",
+          ".Configuration.Applications[20]",
+          ".Configuration.Applications[21]",
+          ".Configuration.Applications[22]",
+          ".Configuration.Applications[23]"
+        ],
+        "has_ibt_default_true": false,
+        "meta_keys": [
+          "Version",
+          "x-ignored-validation-rules",
+          "ApplicableEnvironment",
+          "MergeHint",
+          "Configuration"
+        ],
+        "head_200": "{\r\n    \"Version\": 2,\r\n    \"x-ignored-validation-rules\": [\r\n        \"apo_default_settings_warning\"\r\n    ],\r\n    \"ApplicableEnvironment\": {\r\n        \"Version\": 2,\r\n        \"PlatformName\": \"ARL-R\",\r\n    ",
+        "sku_hits": [
+          "\"0xAD03\"",
+          "\"0xC066\"",
+          "\"0xC06A\"",
+          "\"Intel(R) Core(TM) Ultra 7 270HX Plus\"",
+          "\"Intel(R) Core(TM) Ultra 9 290HX Plus\""
+        ],
+        "has_290k": true
+      },
+      {
+        "idx": 4,
+        "off": "0x129e",
+        "comp": 1696,
+        "uncomp": 28508,
+        "ibt_true_count": 19,
+        "ibt_true_names": [
+          ".Configuration.Applications[0]",
+          ".Configuration.Applications[2]",
+          ".Configuration.Applications[4]",
+          ".Configuration.Applications[8]",
+          ".Configuration.Applications[10]",
+          ".Configuration.Applications[11]",
+          ".Configuration.Applications[12]",
+          ".Configuration.Applications[13]",
+          ".Configuration.Applications[14]",
+          ".Configuration.Applications[15]",
+          ".Configuration.Applications[16]",
+          ".Configuration.Applications[17]",
+          ".Configuration.Applications[18]",
+          ".Configuration.Applications[19]",
+          ".Configuration.Applications[20]",
+          ".Configuration.Applications[21]",
+          ".Configuration.Applications[22]",
+          ".Configuration.Applications[23]",
+          ".Configuration.Applications[24]"
+        ],
+        "has_ibt_default_true": false,
+        "meta_keys": [
+          "Version",
+          "ApplicableEnvironment",
+          "MergeHint",
+          "Configuration"
+        ],
+        "head_200": "{\r\n    \"Version\": 2,\r\n    \"ApplicableEnvironment\": {\r\n        \"Version\": 2,\r\n        \"PlatformName\": \"ARL-R\",\r\n        \"PlatformSKU\": \"Desktop\",\r\n        \"PlatformCpuIds\": [\r\n            \"0xC066\",\r\n  ",
+        "sku_hits": [
+          "\"0xAD03\"",
+          "\"0xC066\"",
+          "\"0xC06A\"",
+          "\"Intel(R) Core(TM) Ultra 5 250K Plus\"",
+          "\"Intel(R) Core(TM) Ultra 5 250KF Plus\""
+        ],
+        "has_290k": false
+      },
+      {
+        "idx": 5,
+        "off": "0x194e",
+        "comp": 2389,
+        "uncomp": 55152,
+        "ibt_true_count": 19,
+        "ibt_true_names": [
+          ".Configuration.Applications[0]",
+          ".Configuration.Applications[1]",
+          ".Configuration.Applications[2]",
+          ".Configuration.Applications[4]",
+          ".Configuration.Applications[8]",
+          ".Configuration.Applications[9]",
+          ".Configuration.Applications[10]",
+          ".Configuration.Applications[12]",
+          ".Configuration.Applications[14]",
+          ".Configuration.Applications[21]",
+          ".Configuration.Applications[24]",
+          ".Configuration.Applications[25]",
+          ".Configuration.Applications[26]",
+          ".Configuration.Applications[35]",
+          ".Configuration.Applications[36]",
+          ".Configuration.Applications[37]",
+          ".Configuration.Applications[38]",
+          ".Configuration.Applications[39]",
+          ".Configuration.Applications[40]"
+        ],
+        "has_ibt_default_true": false,
+        "meta_keys": [
+          "Version",
+          "ApplicableEnvironment",
+          "MergeHint",
+          "Configuration"
+        ],
+        "head_200": "{\r\n    \"Version\": 2,\r\n    \"ApplicableEnvironment\": {\r\n        \"Version\": 2,\r\n        \"PlatformName\": \"ARL-R\",\r\n        \"PlatformSKU\": \"Desktop\",\r\n        \"PlatformCpuIds\": [\r\n            \"0xC066\",\r\n  ",
+        "sku_hits": [
+          "\"0x60285\"",
+          "\"0xAD03\"",
+          "\"0xC066\"",
+          "\"0xC06A\"",
+          "\"Intel(R) Core(TM) Ultra 7 270K Plus\"",
+          "\"Intel(R) Core(TM) Ultra 7 270KF Plus\"",
+          "\"Intel(R) Core(TM) Ultra 9 290K Plus\""
+        ],
+        "has_290k": true
+      },
+      {
+        "idx": 6,
+        "off": "0x22b3",
+        "comp": 1183,
+        "uncomp": 19548,
+        "ibt_true_count": 0,
+        "ibt_true_names": [],
+        "has_ibt_default_true": false,
+        "meta_keys": [
+          "Version",
+          "ApplicableEnvironment",
+          "MergeHint",
+          "Configuration"
+        ],
+        "head_200": "{\r\n    \"Version\": 2,\r\n    \"ApplicableEnvironment\": {\r\n        \"Version\": 2,\r\n        \"PlatformName\": \"ARL\",\r\n        \"PlatformSKU\": \"Desktop\",\r\n        \"PlatformCpuIds\": [\r\n            \"0xC066\",\r\n    ",
+        "sku_hits": [
+          "\"0xAD03\"",
+          "\"0xC066\"",
+          "\"0xC06A\""
+        ],
+        "has_290k": false
+      },
+      {
+        "idx": 7,
+        "off": "0x2762",
+        "comp": 1783,
+        "uncomp": 39895,
+        "ibt_true_count": 0,
+        "ibt_true_names": [],
+        "has_ibt_default_true": false,
+        "meta_keys": [
+          "Version",
+          "ApplicableEnvironment",
+          "MergeHint",
+          "Configuration"
+        ],
+        "head_200": "{\r\n    \"Version\": 2,\r\n    \"ApplicableEnvironment\": {\r\n        \"Version\": 2,\r\n        \"PlatformName\": \"ARL\",\r\n        \"PlatformSKU\": \"Desktop\",\r\n        \"PlatformCpuIds\": [\r\n            \"0xC066\",\r\n    ",
+        "sku_hits": [
+          "\"0xAD03\"",
+          "\"0xC066\"",
+          "\"0xC06A\""
+        ],
+        "has_290k": false
+      },
+      {
+        "idx": 8,
+        "off": "0x2e69",
+        "comp": 1816,
+        "uncomp": 40806,
+        "ibt_true_count": 0,
+        "ibt_true_names": [],
+        "has_ibt_default_true": false,
+        "meta_keys": [
+          "Version",
+          "ApplicableEnvironment",
+          "MergeHint",
+          "Configuration"
+        ],
+        "head_200": "{\r\n    \"Version\": 2,\r\n    \"ApplicableEnvironment\": {\r\n        \"Version\": 2,\r\n        \"PlatformName\": \"ARL\",\r\n        \"PlatformSKU\": \"Desktop\",\r\n        \"PlatformCpuIds\": [\r\n            \"0xC066\",\r\n    ",
+        "sku_hits": [
+          "\"0xAD03\"",
+          "\"0xC066\"",
+          "\"0xC06A\"",
+          "\"Intel(R) Core(TM) Ultra 9 285K\"",
+          "\"{F11BB11E-CD01-4939-BEBA-51695DC06C7C}\""
+        ],
+        "has_290k": false
+      },
+      {
+        "idx": 9,
+        "off": "0x3591",
+        "comp": 934,
+        "uncomp": 10036,
+        "ibt_true_count": 5,
+        "ibt_true_names": [
+          ".Configuration.Applications[5]",
+          ".Configuration.Applications[6]",
+          ".Configuration.Applications[7]",
+          ".Configuration.Applications[8]",
+          ".Configuration.Applications[9]"
+        ],
+        "has_ibt_default_true": false,
+        "meta_keys": [
+          "Version",
+          "ApplicableEnvironment",
+          "MergeHint",
+          "Configuration"
+        ],
+        "head_200": "{\r\n    \"Version\": 2,\r\n    \"ApplicableEnvironment\": {\r\n        \"Version\": 2,\r\n        \"PlatformName\": \"PTL-H\",\r\n        \"PlatformSKU\": \"Any\",\r\n        \"PlatformCpuIds\": [\r\n            \"0xC06C\",\r\n      ",
+        "sku_hits": [
+          "\"0xB01D\"",
+          "\"0xC06C\"",
+          "\"0xC06D\"",
+          "\"Intel(R) Core(TM) Ultra 7 356H\"",
+          "\"Intel(R) Core(TM) Ultra 9 386H\""
+        ],
+        "has_290k": false
+      },
+      {
+        "idx": 10,
+        "off": "0x3947",
+        "comp": 999,
+        "uncomp": 13417,
+        "ibt_true_count": 0,
+        "ibt_true_names": [],
+        "has_ibt_default_true": false,
+        "meta_keys": [
+          "Version",
+          "ApplicableEnvironment",
+          "MergeHint",
+          "Configuration"
+        ],
+        "head_200": "{\r\n    \"Version\": 2,\r\n    \"ApplicableEnvironment\": {\r\n        \"Version\": 2,\r\n        \"PlatformName\": \"RPL\",\r\n        \"PlatformSKU\": \"Mobile\",\r\n        \"PlatformCpuIds\": [\r\n            \"0xB06A\"\r\n      ",
+        "sku_hits": [
+          "\"Intel(R) Core(TM) 7 250H\"",
+          "\"Intel(R) Core(TM) 9 270H\""
+        ],
+        "has_290k": false
+      },
+      {
+        "idx": 11,
+        "off": "0x3d3e",
+        "comp": 784,
+        "uncomp": 7079,
+        "ibt_true_count": 0,
+        "ibt_true_names": [],
+        "has_ibt_default_true": false,
+        "meta_keys": [
+          "Version",
+          "ApplicableEnvironment",
+          "MergeHint",
+          "Configuration"
+        ],
+        "head_200": "{\r\n    \"Version\": 2,\r\n    \"ApplicableEnvironment\": {\r\n        \"Version\": 2,\r\n        \"PlatformName\": \"RPL\",\r\n        \"PlatformSKU\": \"Desktop\",\r\n        \"PlatformCpuIds\": [\r\n            \"0xB067\"\r\n     ",
+        "sku_hits": [],
+        "has_290k": false
+      },
+      {
+        "idx": 12,
+        "off": "0x405e",
+        "comp": 1006,
+        "uncomp": 13958,
+        "ibt_true_count": 0,
+        "ibt_true_names": [],
+        "has_ibt_default_true": false,
+        "meta_keys": [
+          "Version",
+          "ApplicableEnvironment",
+          "MergeHint",
+          "Configuration"
+        ],
+        "head_200": "{\r\n    \"Version\": 2,\r\n    \"ApplicableEnvironment\": {\r\n        \"Version\": 2,\r\n        \"PlatformName\": \"RPL\",\r\n        \"PlatformSKU\": \"Desktop\",\r\n        \"PlatformCpuIds\": [\r\n            \"0xB067\"\r\n     ",
+        "sku_hits": [
+          "\"{BC3B407C-2052-4250-A0AA-84F856E868A5}\""
+        ],
+        "has_290k": false
+      },
+      {
+        "idx": 13,
+        "off": "0x445c",
+        "comp": 1000,
+        "uncomp": 14044,
+        "ibt_true_count": 0,
+        "ibt_true_names": [],
+        "has_ibt_default_true": false,
+        "meta_keys": [
+          "Version",
+          "ApplicableEnvironment",
+          "MergeHint",
+          "Configuration"
+        ],
+        "head_200": "{\r\n    \"Version\": 2,\r\n    \"ApplicableEnvironment\": {\r\n        \"Version\": 2,\r\n        \"PlatformName\": \"RPL\",\r\n        \"PlatformSKU\": \"Mobile\",\r\n        \"PlatformCpuIds\": [\r\n            \"0xB067\"\r\n      ",
+        "sku_hits": [],
+        "has_290k": false
+      },
+      {
+        "idx": 14,
+        "off": "0x4854",
+        "comp": 1026,
+        "uncomp": 14176,
+        "ibt_true_count": 0,
+        "ibt_true_names": [],
+        "has_ibt_default_true": false,
+        "meta_keys": [
+          "Version",
+          "ApplicableEnvironment",
+          "MergeHint",
+          "Configuration"
+        ],
+        "head_200": "{\r\n    \"Version\": 2,\r\n    \"ApplicableEnvironment\": {\r\n        \"Version\": 2,\r\n        \"PlatformName\": \"RPL\",\r\n        \"PlatformSKU\": \"Desktop\",\r\n        \"PlatformCpuIds\": [\r\n            \"0xB067\"\r\n     ",
+        "sku_hits": [],
+        "has_290k": false
+      },
+      {
+        "idx": 15,
+        "off": "0x4c66",
+        "comp": 1024,
+        "uncomp": 14180,
+        "ibt_true_count": 0,
+        "ibt_true_names": [],
+        "has_ibt_default_true": false,
+        "meta_keys": [
+          "Version",
+          "ApplicableEnvironment",
+          "MergeHint",
+          "Configuration"
+        ],
+        "head_200": "{\r\n    \"Version\": 2,\r\n    \"ApplicableEnvironment\": {\r\n        \"Version\": 2,\r\n        \"PlatformName\": \"RPL\",\r\n        \"PlatformSKU\": \"Desktop\",\r\n        \"PlatformCpuIds\": [\r\n            \"0xB067\"\r\n     ",
+        "sku_hits": [],
+        "has_290k": false
+      },
+      {
+        "idx": 16,
+        "off": "0x5076",
+        "comp": 1009,
+        "uncomp": 14138,
+        "ibt_true_count": 0,
+        "ibt_true_names": [],
+        "has_ibt_default_true": false,
+        "meta_keys": [
+          "Version",
+          "ApplicableEnvironment",
+          "MergeHint",
+          "Configuration"
+        ],
+        "head_200": "{\r\n    \"Version\": 2,\r\n    \"ApplicableEnvironment\": {\r\n        \"Version\": 2,\r\n        \"PlatformName\": \"RPL\",\r\n        \"PlatformSKU\": \"Desktop\",\r\n        \"PlatformCpuIds\": [\r\n            \"0xB067\"\r\n     ",
+        "sku_hits": [
+          "\"{FA3E4CCF-A755-42E7-A313-AC0666606995}\""
+        ],
+        "has_290k": false
+      },
+      {
+        "idx": 17,
+        "off": "0x5477",
+        "comp": 1001,
+        "uncomp": 14045,
+        "ibt_true_count": 0,
+        "ibt_true_names": [],
+        "has_ibt_default_true": false,
+        "meta_keys": [
+          "Version",
+          "ApplicableEnvironment",
+          "MergeHint",
+          "Configuration"
+        ],
+        "head_200": "{\r\n    \"Version\": 2,\r\n    \"ApplicableEnvironment\": {\r\n        \"Version\": 2,\r\n        \"PlatformName\": \"RPL\",\r\n        \"PlatformSKU\": \"Mobile\",\r\n        \"PlatformCpuIds\": [\r\n            \"0xB067\"\r\n      ",
+        "sku_hits": [],
+        "has_290k": false
+      },
+      {
+        "idx": 18,
+        "off": "0x5870",
+        "comp": 1026,
+        "uncomp": 14176,
+        "ibt_true_count": 0,
+        "ibt_true_names": [],
+        "has_ibt_default_true": false,
+        "meta_keys": [
+          "Version",
+          "ApplicableEnvironment",
+          "MergeHint",
+          "Configuration"
+        ],
+        "head_200": "{\r\n    \"Version\": 2,\r\n    \"ApplicableEnvironment\": {\r\n        \"Version\": 2,\r\n        \"PlatformName\": \"RPL\",\r\n        \"PlatformSKU\": \"Desktop\",\r\n        \"PlatformCpuIds\": [\r\n            \"0xB067\"\r\n     ",
+        "sku_hits": [],
+        "has_290k": false
+      },
+      {
+        "idx": 19,
+        "off": "0x5c82",
+        "comp": 1026,
+        "uncomp": 14180,
+        "ibt_true_count": 0,
+        "ibt_true_names": [],
+        "has_ibt_default_true": false,
+        "meta_keys": [
+          "Version",
+          "ApplicableEnvironment",
+          "MergeHint",
+          "Configuration"
+        ],
+        "head_200": "{\r\n    \"Version\": 2,\r\n    \"ApplicableEnvironment\": {\r\n        \"Version\": 2,\r\n        \"PlatformName\": \"RPL\",\r\n        \"PlatformSKU\": \"Desktop\",\r\n        \"PlatformCpuIds\": [\r\n            \"0xB067\"\r\n     ",
+        "sku_hits": [],
+        "has_290k": false
+      },
+      {
+        "idx": 20,
+        "off": "0x6094",
+        "comp": 1011,
+        "uncomp": 14138,
+        "ibt_true_count": 0,
+        "ibt_true_names": [],
+        "has_ibt_default_true": false,
+        "meta_keys": [
+          "Version",
+          "ApplicableEnvironment",
+          "MergeHint",
+          "Configuration"
+        ],
+        "head_200": "{\r\n    \"Version\": 2,\r\n    \"ApplicableEnvironment\": {\r\n        \"Version\": 2,\r\n        \"PlatformName\": \"RPL\",\r\n        \"PlatformSKU\": \"Desktop\",\r\n        \"PlatformCpuIds\": [\r\n            \"0xB067\"\r\n     ",
+        "sku_hits": [],
+        "has_290k": false
+      }
+    ],
+    "cpuid_disasm": [
+      {
+        "rva": "0x1fd8a8",
+        "rva_dec": 2087080,
+        "bytes": "6d",
+        "size": 1,
+        "mnemonic": "insd",
+        "op_str": "dword ptr [rdi], dx"
+      },
+      {
+        "rva": "0x1fd8a9",
+        "rva_dec": 2087081,
+        "bytes": "05020031c0",
+        "size": 5,
+        "mnemonic": "add",
+        "op_str": "eax, 0xc0310002"
+      },
+      {
+        "rva": "0x1fd8ae",
+        "rva_dec": 2087086,
+        "bytes": "31c9",
+        "size": 2,
+        "mnemonic": "xor",
+        "op_str": "ecx, ecx"
+      },
+      {
+        "rva": "0x1fd8b0",
+        "rva_dec": 2087088,
+        "bytes": "4c87c3",
+        "size": 3,
+        "mnemonic": "xchg",
+        "op_str": "rbx, r8"
+      },
+      {
+        "rva": "0x1fd8b3",
+        "rva_dec": 2087091,
+        "bytes": "0fa2",
+        "size": 2,
+        "mnemonic": "cpuid",
+        "op_str": ""
+      },
+      {
+        "rva": "0x1fd8b5",
+        "rva_dec": 2087093,
+        "bytes": "4c87c3",
+        "size": 3,
+        "mnemonic": "xchg",
+        "op_str": "rbx, r8"
+      },
+      {
+        "rva": "0x1fd8b8",
+        "rva_dec": 2087096,
+        "bytes": "4181f847656e75",
+        "size": 7,
+        "mnemonic": "cmp",
+        "op_str": "r8d, 0x756e6547"
+      },
+      {
+        "rva": "0x1fd8bf",
+        "rva_dec": 2087103,
+        "bytes": "0f8500010000",
+        "size": 6,
+        "mnemonic": "jne",
+        "op_str": "0x1801fd9c5"
+      },
+      {
+        "rva": "0x1fd8c5",
+        "rva_dec": 2087109,
+        "bytes": "81fa696e6549",
+        "size": 6,
+        "mnemonic": "cmp",
+        "op_str": "edx, 0x49656e69"
+      },
+      {
+        "rva": "0x1fd8cb",
+        "rva_dec": 2087115,
+        "bytes": "0f85f4000000",
+        "size": 6,
+        "mnemonic": "jne",
+        "op_str": "0x1801fd9c5"
+      },
+      {
+        "rva": "0x1fd8d1",
+        "rva_dec": 2087121,
+        "bytes": "81f96e74656c",
+        "size": 6,
+        "mnemonic": "cmp",
+        "op_str": "ecx, 0x6c65746e"
+      },
+      {
+        "rva": "0x1fd8d7",
+        "rva_dec": 2087127,
+        "bytes": "0f85e8000000",
+        "size": 6,
+        "mnemonic": "jne",
+        "op_str": "0x1801fd9c5"
+      },
+      {
+        "rva": "0x1fd8dd",
+        "rva_dec": 2087133,
+        "bytes": "803d746d050200",
+        "size": 7,
+        "mnemonic": "cmp",
+        "op_str": "byte ptr [rip + 0x2056d74], 0"
+      },
+      {
+        "rva": "0x1fd8e4",
+        "rva_dec": 2087140,
+        "bytes": "0f84ed000000",
+        "size": 6,
+        "mnemonic": "je",
+        "op_str": "0x1801fd9d7"
+      }
+    ]
+  },
+  "A-007_a008": {
+    "gb_rva": "0x1ed4feb",
+    "gb_xrefs": [
+      "0x13965b",
+      "0x13988f",
+      "0x18c7ac",
+      "0x18c9f1"
+    ],
+    "gb_utf16_found": false,
+    "init_all_cb_leas_count": 20,
+    "init_distinct_cbs": [
+      "0x87870",
+      "0x89680",
+      "0x89940",
+      "0x89c00",
+      "0x8ac70",
+      "0x8b520",
+      "0x8b7e0",
+      "0x8c1d0",
+      "0x8c7e0",
+      "0x8caa0",
+      "0x8cd60",
+      "0x8d2d0",
+      "0x8e570"
+    ],
+    "repo_presets_keys": [
+      "sha256",
+      "ranges",
+      "applications",
+      "comparison",
+      "fixtures"
+    ],
+    "repo_presets_count": 0,
+    "verified_rows": 0,
+    "bad_rows": [],
+    "distinct_cbs_in_repo_count": 0,
+    "distinct_cbs_in_repo": [],
+    "cb_summaries": {},
+    "cb_diff_vs_init": [
+      "0x87870",
+      "0x89680",
+      "0x89940",
+      "0x89c00",
+      "0x8ac70",
+      "0x8b520",
+      "0x8b7e0",
+      "0x8c1d0",
+      "0x8c7e0",
+      "0x8caa0",
+      "0x8cd60",
+      "0x8d2d0",
+      "0x8e570"
+    ],
+    "cyberpunk_0x8c7e0": [
+      {
+        "rva": "0x8c7e0",
+        "rva_dec": 575456,
+        "bytes": "55",
+        "size": 1,
+        "mnemonic": "push",
+        "op_str": "rbp"
+      },
+      {
+        "rva": "0x8c7e1",
+        "rva_dec": 575457,
+        "bytes": "4157",
+        "size": 2,
+        "mnemonic": "push",
+        "op_str": "r15"
+      },
+      {
+        "rva": "0x8c7e3",
+        "rva_dec": 575459,
+        "bytes": "4156",
+        "size": 2,
+        "mnemonic": "push",
+        "op_str": "r14"
+      },
+      {
+        "rva": "0x8c7e5",
+        "rva_dec": 575461,
+        "bytes": "4155",
+        "size": 2,
+        "mnemonic": "push",
+        "op_str": "r13"
+      },
+      {
+        "rva": "0x8c7e7",
+        "rva_dec": 575463,
+        "bytes": "4154",
+        "size": 2,
+        "mnemonic": "push",
+        "op_str": "r12"
+      },
+      {
+        "rva": "0x8c7e9",
+        "rva_dec": 575465,
+        "bytes": "56",
+        "size": 1,
+        "mnemonic": "push",
+        "op_str": "rsi"
+      },
+      {
+        "rva": "0x8c7ea",
+        "rva_dec": 575466,
+        "bytes": "57",
+        "size": 1,
+        "mnemonic": "push",
+        "op_str": "rdi"
+      },
+      {
+        "rva": "0x8c7eb",
+        "rva_dec": 575467,
+        "bytes": "53",
+        "size": 1,
+        "mnemonic": "push",
+        "op_str": "rbx"
+      },
+      {
+        "rva": "0x8c7ec",
+        "rva_dec": 575468,
+        "bytes": "4883ec58",
+        "size": 4,
+        "mnemonic": "sub",
+        "op_str": "rsp, 0x58"
+      },
+      {
+        "rva": "0x8c7f0",
+        "rva_dec": 575472,
+        "bytes": "488d6c2450",
+        "size": 5,
+        "mnemonic": "lea",
+        "op_str": "rbp, [rsp + 0x50]"
+      },
+      {
+        "rva": "0x8c7f5",
+        "rva_dec": 575477,
+        "bytes": "48c74500feffffff",
+        "size": 8,
+        "mnemonic": "mov",
+        "op_str": "qword ptr [rbp], 0xfffffffffffffffe"
+      },
+      {
+        "rva": "0x8c7fd",
+        "rva_dec": 575485,
+        "bytes": "4889d7",
+        "size": 3,
+        "mnemonic": "mov",
+        "op_str": "rdi, rdx"
+      },
+      {
+        "rva": "0x8c800",
+        "rva_dec": 575488,
+        "bytes": "488d15e366e401",
+        "size": 7,
+        "mnemonic": "lea",
+        "op_str": "rdx, [rip + 0x1e466e3]"
+      },
+      {
+        "rva": "0x8c807",
+        "rva_dec": 575495,
+        "bytes": "488d5de0",
+        "size": 4,
+        "mnemonic": "lea",
+        "op_str": "rbx, [rbp - 0x20]"
+      },
+      {
+        "rva": "0x8c80b",
+        "rva_dec": 575499,
+        "bytes": "4889d9",
+        "size": 3,
+        "mnemonic": "mov",
+        "op_str": "rcx, rbx"
+      },
+      {
+        "rva": "0x8c80e",
+        "rva_dec": 575502,
+        "bytes": "e89d97faff",
+        "size": 5,
+        "mnemonic": "call",
+        "op_str": "0x180035fb0"
+      },
+      {
+        "rva": "0x8c813",
+        "rva_dec": 575507,
+        "bytes": "488b4f48",
+        "size": 4,
+        "mnemonic": "mov",
+        "op_str": "rcx, qword ptr [rdi + 0x48]"
+      },
+      {
+        "rva": "0x8c817",
+        "rva_dec": 575511,
+        "bytes": "488b4758",
+        "size": 4,
+        "mnemonic": "mov",
+        "op_str": "rax, qword ptr [rdi + 0x58]"
+      },
+      {
+        "rva": "0x8c81b",
+        "rva_dec": 575515,
+        "bytes": "488b5770",
+        "size": 4,
+        "mnemonic": "mov",
+        "op_str": "rdx, qword ptr [rdi + 0x70]"
+      },
+      {
+        "rva": "0x8c81f",
+        "rva_dec": 575519,
+        "bytes": "488b75e0",
+        "size": 4,
+        "mnemonic": "mov",
+        "op_str": "rsi, qword ptr [rbp - 0x20]"
+      },
+      {
+        "rva": "0x8c823",
+        "rva_dec": 575523,
+        "bytes": "4c8b75f0",
+        "size": 4,
+        "mnemonic": "mov",
+        "op_str": "r14, qword ptr [rbp - 0x10]"
+      },
+      {
+        "rva": "0x8c827",
+        "rva_dec": 575527,
+        "bytes": "4c8b7df8",
+        "size": 4,
+        "mnemonic": "mov",
+        "op_str": "r15, qword ptr [rbp - 8]"
+      },
+      {
+        "rva": "0x8c82b",
+        "rva_dec": 575531,
+        "bytes": "4983ff10",
+        "size": 4,
+        "mnemonic": "cmp",
+        "op_str": "r15, 0x10"
+      },
+      {
+        "rva": "0x8c82f",
+        "rva_dec": 575535,
+        "bytes": "480f43de",
+        "size": 4,
+        "mnemonic": "cmovae",
+        "op_str": "rbx, rsi"
+      },
+      {
+        "rva": "0x8c833",
+        "rva_dec": 575539,
+        "bytes": "4d85f6",
+        "size": 3,
+        "mnemonic": "test",
+        "op_str": "r14, r14"
+      },
+      {
+        "rva": "0x8c836",
+        "rva_dec": 575542,
+        "bytes": "741f",
+        "size": 2,
+        "mnemonic": "je",
+        "op_str": "0x18008c857"
+      },
+      {
+        "rva": "0x8c838",
+        "rva_dec": 575544,
+        "bytes": "4983fe08",
+        "size": 4,
+        "mnemonic": "cmp",
+        "op_str": "r14, 8"
+      },
+      {
+        "rva": "0x8c83c",
+        "rva_dec": 575548,
+        "bytes": "49b8b301000000010000",
+        "size": 10,
+        "mnemonic": "movabs",
+        "op_str": "r8, 0x100000001b3"
+      },
+      {
+        "rva": "0x8c846",
+        "rva_dec": 575558,
+        "bytes": "731e",
+        "size": 2,
+        "mnemonic": "jae",
+        "op_str": "0x18008c866"
+      },
+      {
+        "rva": "0x8c848",
+        "rva_dec": 575560,
+        "bytes": "49bb25232284e49cf2cb",
+        "size": 10,
+        "mnemonic": "movabs",
+        "op_str": "r11, 0xcbf29ce484222325"
+      },
+      {
+        "rva": "0x8c852",
+        "rva_dec": 575570,
+        "bytes": "e998000000",
+        "size": 5,
+        "mnemonic": "jmp",
+        "op_str": "0x18008c8ef"
+      },
+      {
+        "rva": "0x8c857",
+        "rva_dec": 575575,
+        "bytes": "49b925232284e49cf2cb",
+        "size": 10,
+        "mnemonic": "movabs",
+        "op_str": "r9, 0xcbf29ce484222325"
+      },
+      {
+        "rva": "0x8c861",
+        "rva_dec": 575585,
+        "bytes": "e9b1000000",
+        "size": 5,
+        "mnemonic": "jmp",
+        "op_str": "0x18008c917"
+      },
+      {
+        "rva": "0x8c866",
+        "rva_dec": 575590,
+        "bytes": "4d89f1",
+        "size": 3,
+        "mnemonic": "mov",
+        "op_str": "r9, r14"
+      },
+      {
+        "rva": "0x8c869",
+        "rva_dec": 575593,
+        "bytes": "49c1e903",
+        "size": 4,
+        "mnemonic": "shr",
+        "op_str": "r9, 3"
+      },
+      {
+        "rva": "0x8c86d",
+        "rva_dec": 575597,
+        "bytes": "49bb25232284e49cf2cb",
+        "size": 10,
+        "mnemonic": "movabs",
+        "op_str": "r11, 0xcbf29ce484222325"
+      },
+      {
+        "rva": "0x8c877",
+        "rva_dec": 575607,
+        "bytes": "4531d2",
+        "size": 3,
+        "mnemonic": "xor",
+        "op_str": "r10d, r10d"
+      },
+      {
+        "rva": "0x8c87a",
+        "rva_dec": 575610,
+        "bytes": "660f1f440000",
+        "size": 6,
+        "mnemonic": "nop",
+        "op_str": "word ptr [rax + rax]"
+      },
+      {
+        "rva": "0x8c880",
+        "rva_dec": 575616,
+        "bytes": "460fb624d3",
+        "size": 5,
+        "mnemonic": "movzx",
+        "op_str": "r12d, byte ptr [rbx + r10*8]"
+      },
+      {
+        "rva": "0x8c885",
+        "rva_dec": 575621,
+        "bytes": "4d31dc",
+        "size": 3,
+        "mnemonic": "xor",
+        "op_str": "r12, r11"
+      },
+      {
+        "rva": "0x8c888",
+        "rva_dec": 575624,
+        "bytes": "4d0fafe0",
+        "size": 4,
+        "mnemonic": "imul",
+        "op_str": "r12, r8"
+      },
+      {
+        "rva": "0x8c88c",
+        "rva_dec": 575628,
+        "bytes": "460fb65cd301",
+        "size": 6,
+        "mnemonic": "movzx",
+        "op_str": "r11d, byte ptr [rbx + r10*8 + 1]"
+      },
+      {
+        "rva": "0x8c892",
+        "rva_dec": 575634,
+        "bytes": "4d31e3",
+        "size": 3,
+        "mnemonic": "xor",
+        "op_str": "r11, r12"
+      },
+      {
+        "rva": "0x8c895",
+        "rva_dec": 575637,
+        "bytes": "4d0fafd8",
+        "size": 4,
+        "mnemonic": "imul",
+        "op_str": "r11, r8"
+      },
+      {
+        "rva": "0x8c899",
+        "rva_dec": 575641,
+        "bytes": "460fb664d302",
+        "size": 6,
+        "mnemonic": "movzx",
+        "op_str": "r12d, byte ptr [rbx + r10*8 + 2]"
+      },
+      {
+        "rva": "0x8c89f",
+        "rva_dec": 575647,
+        "bytes": "4d31dc",
+        "size": 3,
+        "mnemonic": "xor",
+        "op_str": "r12, r11"
+      },
+      {
+        "rva": "0x8c8a2",
+        "rva_dec": 575650,
+        "bytes": "4d0fafe0",
+        "size": 4,
+        "mnemonic": "imul",
+        "op_str": "r12, r8"
+      },
+      {
+        "rva": "0x8c8a6",
+        "rva_dec": 575654,
+        "bytes": "460fb65cd303",
+        "size": 6,
+        "mnemonic": "movzx",
+        "op_str": "r11d, byte ptr [rbx + r10*8 + 3]"
+      },
+      {
+        "rva": "0x8c8ac",
+        "rva_dec": 575660,
+        "bytes": "4d31e3",
+        "size": 3,
+        "mnemonic": "xor",
+        "op_str": "r11, r12"
+      },
+      {
+        "rva": "0x8c8af",
+        "rva_dec": 575663,
+        "bytes": "4d0fafd8",
+        "size": 4,
+        "mnemonic": "imul",
+        "op_str": "r11, r8"
+      },
+      {
+        "rva": "0x8c8b3",
+        "rva_dec": 575667,
+        "bytes": "460fb664d304",
+        "size": 6,
+        "mnemonic": "movzx",
+        "op_str": "r12d, byte ptr [rbx + r10*8 + 4]"
+      },
+      {
+        "rva": "0x8c8b9",
+        "rva_dec": 575673,
+        "bytes": "4d31dc",
+        "size": 3,
+        "mnemonic": "xor",
+        "op_str": "r12, r11"
+      },
+      {
+        "rva": "0x8c8bc",
+        "rva_dec": 575676,
+        "bytes": "4d0fafe0",
+        "size": 4,
+        "mnemonic": "imul",
+        "op_str": "r12, r8"
+      },
+      {
+        "rva": "0x8c8c0",
+        "rva_dec": 575680,
+        "bytes": "460fb65cd305",
+        "size": 6,
+        "mnemonic": "movzx",
+        "op_str": "r11d, byte ptr [rbx + r10*8 + 5]"
+      },
+      {
+        "rva": "0x8c8c6",
+        "rva_dec": 575686,
+        "bytes": "4d31e3",
+        "size": 3,
+        "mnemonic": "xor",
+        "op_str": "r11, r12"
+      },
+      {
+        "rva": "0x8c8c9",
+        "rva_dec": 575689,
+        "bytes": "4d0fafd8",
+        "size": 4,
+        "mnemonic": "imul",
+        "op_str": "r11, r8"
+      },
+      {
+        "rva": "0x8c8cd",
+        "rva_dec": 575693,
+        "bytes": "460fb664d306",
+        "size": 6,
+        "mnemonic": "movzx",
+        "op_str": "r12d, byte ptr [rbx + r10*8 + 6]"
+      },
+      {
+        "rva": "0x8c8d3",
+        "rva_dec": 575699,
+        "bytes": "4d31dc",
+        "size": 3,
+        "mnemonic": "xor",
+        "op_str": "r12, r11"
+      },
+      {
+        "rva": "0x8c8d6",
+        "rva_dec": 575702,
+        "bytes": "4d0fafe0",
+        "size": 4,
+        "mnemonic": "imul",
+        "op_str": "r12, r8"
+      },
+      {
+        "rva": "0x8c8da",
+        "rva_dec": 575706,
+        "bytes": "460fb65cd307",
+        "size": 6,
+        "mnemonic": "movzx",
+        "op_str": "r11d, byte ptr [rbx + r10*8 + 7]"
+      },
+      {
+        "rva": "0x8c8e0",
+        "rva_dec": 575712,
+        "bytes": "4d31e3",
+        "size": 3,
+        "mnemonic": "xor",
+        "op_str": "r11, r12"
+      },
+      {
+        "rva": "0x8c8e3",
+        "rva_dec": 575715,
+        "bytes": "4d0fafd8",
+        "size": 4,
+        "mnemonic": "imul",
+        "op_str": "r11, r8"
+      },
+      {
+        "rva": "0x8c8e7",
+        "rva_dec": 575719,
+        "bytes": "49ffc2",
+        "size": 3,
+        "mnemonic": "inc",
+        "op_str": "r10"
+      },
+      {
+        "rva": "0x8c8ea",
+        "rva_dec": 575722,
+        "bytes": "4d39d1",
+        "size": 3,
+        "mnemonic": "cmp",
+        "op_str": "r9, r10"
+      },
+      {
+        "rva": "0x8c8ed",
+        "rva_dec": 575725,
+        "bytes": "7591",
+        "size": 2,
+        "mnemonic": "jne",
+        "op_str": "0x18008c880"
+      },
+      {
+        "rva": "0x8c8ef",
+        "rva_dec": 575727,
+        "bytes": "4d89f2",
+        "size": 3,
+        "mnemonic": "mov",
+        "op_str": "r10, r14"
+      },
+      {
+        "rva": "0x8c8f2",
+        "rva_dec": 575730,
+        "bytes": "4983e2f8",
+        "size": 4,
+        "mnemonic": "and",
+        "op_str": "r10, 0xfffffffffffffff8"
+      },
+      {
+        "rva": "0x8c8f6",
+        "rva_dec": 575734,
+        "bytes": "4d39f2",
+        "size": 3,
+        "mnemonic": "cmp",
+        "op_str": "r10, r14"
+      },
+      {
+        "rva": "0x8c8f9",
+        "rva_dec": 575737,
+        "bytes": "7505",
+        "size": 2,
+        "mnemonic": "jne",
+        "op_str": "0x18008c900"
+      },
+      {
+        "rva": "0x8c8fb",
+        "rva_dec": 575739,
+        "bytes": "4d89d9",
+        "size": 3,
+        "mnemonic": "mov",
+        "op_str": "r9, r11"
+      },
+      {
+        "rva": "0x8c8fe",
+        "rva_dec": 575742,
+        "bytes": "eb17",
+        "size": 2,
+        "mnemonic": "jmp",
+        "op_str": "0x18008c917"
+      },
+      {
+        "rva": "0x8c900",
+        "rva_dec": 575744,
+        "bytes": "460fb60c13",
+        "size": 5,
+        "mnemonic": "movzx",
+        "op_str": "r9d, byte ptr [rbx + r10]"
+      },
+      {
+        "rva": "0x8c905",
+        "rva_dec": 575749,
+        "bytes": "4d31d9",
+        "size": 3,
+        "mnemonic": "xor",
+        "op_str": "r9, r11"
+      },
+      {
+        "rva": "0x8c908",
+        "rva_dec": 575752,
+        "bytes": "4d0fafc8",
+        "size": 4,
+        "mnemonic": "imul",
+        "op_str": "r9, r8"
+      },
+      {
+        "rva": "0x8c90c",
+        "rva_dec": 575756,
+        "bytes": "49ffc2",
+        "size": 3,
+        "mnemonic": "inc",
+        "op_str": "r10"
+      },
+      {
+        "rva": "0x8c90f",
+        "rva_dec": 575759,
+        "bytes": "4d39d6",
+        "size": 3,
+        "mnemonic": "cmp",
+        "op_str": "r14, r10"
+      },
+      {
+        "rva": "0x8c912",
+        "rva_dec": 575762,
+        "bytes": "4d89cb",
+        "size": 3,
+        "mnemonic": "mov",
+        "op_str": "r11, r9"
+      },
+      {
+        "rva": "0x8c915",
+        "rva_dec": 575765,
+        "bytes": "75e9",
+        "size": 2,
+        "mnemonic": "jne",
+        "op_str": "0x18008c900"
+      },
+      {
+        "rva": "0x8c917",
+        "rva_dec": 575767,
+        "bytes": "4921d1",
+        "size": 3,
+        "mnemonic": "and",
+        "op_str": "r9, rdx"
+      },
+      {
+        "rva": "0x8c91a",
+        "rva_dec": 575770,
+        "bytes": "4c89ca",
+        "size": 3,
+        "mnemonic": "mov",
+        "op_str": "rdx, r9"
+      },
+      {
+        "rva": "0x8c91d",
+        "rva_dec": 575773,
+        "bytes": "48c1e204",
+        "size": 4,
+        "mnemonic": "shl",
+        "op_str": "rdx, 4"
+      },
+      {
+        "rva": "0x8c921",
+        "rva_dec": 575777,
+        "bytes": "4c8b641008",
+        "size": 5,
+        "mnemonic": "mov",
+        "op_str": "r12, qword ptr [rax + rdx + 8]"
+      },
+      {
+        "rva": "0x8c926",
+        "rva_dec": 575782,
+        "bytes": "4939cc",
+        "size": 3,
+        "mnemonic": "cmp",
+        "op_str": "r12, rcx"
+      },
+      {
+        "rva": "0x8c929",
+        "rva_dec": 575785,
+        "bytes": "0f84a8000000",
+        "size": 6,
+        "mnemonic": "je",
+        "op_str": "0x18008c9d7"
+      },
+      {
+        "rva": "0x8c92f",
+        "rva_dec": 575791,
+        "bytes": "4d01c9",
+        "size": 3,
+        "mnemonic": "add",
+        "op_str": "r9, r9"
+      },
+      {
+        "rva": "0x8c932",
+        "rva_dec": 575794,
+        "bytes": "4e8b2cc8",
+        "size": 4,
+        "mnemonic": "mov",
+        "op_str": "r13, qword ptr [rax + r9*8]"
+      },
+      {
+        "rva": "0x8c936",
+        "rva_dec": 575798,
+        "bytes": "662e0f1f840000000000",
+        "size": 10,
+        "mnemonic": "nop",
+        "op_str": "word ptr cs:[rax + rax]"
+      },
+      {
+        "rva": "0x8c940",
+        "rva_dec": 575808,
+        "bytes": "49837c242810",
+        "size": 6,
+        "mnemonic": "cmp",
+        "op_str": "qword ptr [r12 + 0x28], 0x10"
+      },
+      {
+        "rva": "0x8c946",
+        "rva_dec": 575814,
+        "bytes": "7208",
+        "size": 2,
+        "mnemonic": "jb",
+        "op_str": "0x18008c950"
+      },
+      {
+        "rva": "0x8c948",
+        "rva_dec": 575816,
+        "bytes": "498b542410",
+        "size": 5,
+        "mnemonic": "mov",
+        "op_str": "rdx, qword ptr [r12 + 0x10]"
+      },
+      {
+        "rva": "0x8c94d",
+        "rva_dec": 575821,
+        "bytes": "eb06",
+        "size": 2,
+        "mnemonic": "jmp",
+        "op_str": "0x18008c955"
+      },
+      {
+        "rva": "0x8c94f",
+        "rva_dec": 575823,
+        "bytes": "90",
+        "size": 1,
+        "mnemonic": "nop",
+        "op_str": ""
+      },
+      {
+        "rva": "0x8c950",
+        "rva_dec": 575824,
+        "bytes": "498d542410",
+        "size": 5,
+        "mnemonic": "lea",
+        "op_str": "rdx, [r12 + 0x10]"
+      },
+      {
+        "rva": "0x8c955",
+        "rva_dec": 575829,
+        "bytes": "4d3b742420",
+        "size": 5,
+        "mnemonic": "cmp",
+        "op_str": "r14, qword ptr [r12 + 0x20]"
+      },
+      {
+        "rva": "0x8c95a",
+        "rva_dec": 575834,
+        "bytes": "7514",
+        "size": 2,
+        "mnemonic": "jne",
+        "op_str": "0x18008c970"
+      },
+      {
+        "rva": "0x8c95c",
+        "rva_dec": 575836,
+        "bytes": "4d85f6",
+        "size": 3,
+        "mnemonic": "test",
+        "op_str": "r14, r14"
+      },
+      {
+        "rva": "0x8c95f",
+        "rva_dec": 575839,
+        "bytes": "741c",
+        "size": 2,
+        "mnemonic": "je",
+        "op_str": "0x18008c97d"
+      },
+      {
+        "rva": "0x8c961",
+        "rva_dec": 575841,
+        "bytes": "4889d9",
+        "size": 3,
+        "mnemonic": "mov",
+        "op_str": "rcx, rbx"
+      },
+      {
+        "rva": "0x8c964",
+        "rva_dec": 575844,
+        "bytes": "4d89f0",
+        "size": 3,
+        "mnemonic": "mov",
+        "op_str": "r8, r14"
+      },
+      {
+        "rva": "0x8c967",
+        "rva_dec": 575847,
+        "bytes": "e8f4fc6901",
+        "size": 5,
+        "mnemonic": "call",
+        "op_str": "0x18172c660"
+      },
+      {
+        "rva": "0x8c96c",
+        "rva_dec": 575852,
+        "bytes": "85c0",
+        "size": 2,
+        "mnemonic": "test",
+        "op_str": "eax, eax"
+      },
+      {
+        "rva": "0x8c96e",
+        "rva_dec": 575854,
+        "bytes": "740d",
+        "size": 2,
+        "mnemonic": "je",
+        "op_str": "0x18008c97d"
+      },
+      {
+        "rva": "0x8c970",
+        "rva_dec": 575856,
+        "bytes": "4d39ec",
+        "size": 3,
+        "mnemonic": "cmp",
+        "op_str": "r12, r13"
+      },
+      {
+        "rva": "0x8c973",
+        "rva_dec": 575859,
+        "bytes": "7462",
+        "size": 2,
+        "mnemonic": "je",
+        "op_str": "0x18008c9d7"
+      },
+      {
+        "rva": "0x8c975",
+        "rva_dec": 575861,
+        "bytes": "90",
+        "size": 1,
+        "mnemonic": "nop",
+        "op_str": ""
+      },
+      {
+        "rva": "0x8c976",
+        "rva_dec": 575862,
+        "bytes": "4d8b642408",
+        "size": 5,
+        "mnemonic": "mov",
+        "op_str": "r12, qword ptr [r12 + 8]"
+      },
+      {
+        "rva": "0x8c97b",
+        "rva_dec": 575867,
+        "bytes": "ebc3",
+        "size": 2,
+        "mnemonic": "jmp",
+        "op_str": "0x18008c940"
+      },
+      {
+        "rva": "0x8c97d",
+        "rva_dec": 575869,
+        "bytes": "4963442430",
+        "size": 5,
+        "mnemonic": "movsxd",
+        "op_str": "rax, dword ptr [r12 + 0x30]"
+      },
+      {
+        "rva": "0x8c982",
+        "rva_dec": 575874,
+        "bytes": "488b84c780000000",
+        "size": 8,
+        "mnemonic": "mov",
+        "op_str": "rax, qword ptr [rdi + rax*8 + 0x80]"
+      },
+      {
+        "rva": "0x8c98a",
+        "rva_dec": 575882,
+        "bytes": "c6403000",
+        "size": 4,
+        "mnemonic": "mov",
+        "op_str": "byte ptr [rax + 0x30], 0"
+      },
+      {
+        "rva": "0x8c98e",
+        "rva_dec": 575886,
+        "bytes": "4983ff10",
+        "size": 4,
+        "mnemonic": "cmp",
+        "op_str": "r15, 0x10"
+      },
+      {
+        "rva": "0x8c992",
+        "rva_dec": 575890,
+        "bytes": "7231",
+        "size": 2,
+        "mnemonic": "jb",
+        "op_str": "0x18008c9c5"
+      },
+      {
+        "rva": "0x8c994",
+        "rva_dec": 575892,
+        "bytes": "498d5701",
+        "size": 4,
+        "mnemonic": "lea",
+        "op_str": "rdx, [r15 + 1]"
+      },
+      {
+        "rva": "0x8c998",
+        "rva_dec": 575896,
+        "bytes": "4881fa00100000",
+        "size": 7,
+        "mnemonic": "cmp",
+        "op_str": "rdx, 0x1000"
+      },
+      {
+        "rva": "0x8c99f",
+        "rva_dec": 575903,
+        "bytes": "721c",
+        "size": 2,
+        "mnemonic": "jb",
+        "op_str": "0x18008c9bd"
+      },
+      {
+        "rva": "0x8c9a1",
+        "rva_dec": 575905,
+        "bytes": "90",
+        "size": 1,
+        "mnemonic": "nop",
+        "op_str": ""
+      },
+      {
+        "rva": "0x8c9a2",
+        "rva_dec": 575906,
+        "bytes": "488b46f8",
+        "size": 4,
+        "mnemonic": "mov",
+        "op_str": "rax, qword ptr [rsi - 8]"
+      },
+      {
+        "rva": "0x8c9a6",
+        "rva_dec": 575910,
+        "bytes": "4883c6f8",
+        "size": 4,
+        "mnemonic": "add",
+        "op_str": "rsi, -8"
+      },
+      {
+        "rva": "0x8c9aa",
+        "rva_dec": 575914,
+        "bytes": "4829c6",
+        "size": 3,
+        "mnemonic": "sub",
+        "op_str": "rsi, rax"
+      },
+      {
+        "rva": "0x8c9ad",
+        "rva_dec": 575917,
+        "bytes": "4883fe20",
+        "size": 4,
+        "mnemonic": "cmp",
+        "op_str": "rsi, 0x20"
+      },
+      {
+        "rva": "0x8c9b1",
+        "rva_dec": 575921,
+        "bytes": "7330",
+        "size": 2,
+        "mnemonic": "jae",
+        "op_str": "0x18008c9e3"
+      },
+      {
+        "rva": "0x8c9b3",
+        "rva_dec": 575923,
+        "bytes": "4983c728",
+        "size": 4,
+        "mnemonic": "add",
+        "op_str": "r15, 0x28"
+      },
+      {
+        "rva": "0x8c9b7",
+        "rva_dec": 575927,
+        "bytes": "4c89fa",
+        "size": 3,
+        "mnemonic": "mov",
+        "op_str": "rdx, r15"
+      },
+      {
+        "rva": "0x8c9ba",
+        "rva_dec": 575930,
+        "bytes": "4889c6",
+        "size": 3,
+        "mnemonic": "mov",
+        "op_str": "rsi, rax"
+      },
+      {
+        "rva": "0x8c9bd",
+        "rva_dec": 575933,
+        "bytes": "4889f1",
+        "size": 3,
+        "mnemonic": "mov",
+        "op_str": "rcx, rsi"
+      },
+      {
+        "rva": "0x8c9c0",
+        "rva_dec": 575936,
+        "bytes": "e83fd93200",
+        "size": 5,
+        "mnemonic": "call",
+        "op_str": "0x1803ba304"
+      },
+      {
+        "rva": "0x8c9c5",
+        "rva_dec": 575941,
+        "bytes": "90",
+        "size": 1,
+        "mnemonic": "nop",
+        "op_str": ""
+      },
+      {
+        "rva": "0x8c9c6",
+        "rva_dec": 575942,
+        "bytes": "4883c458",
+        "size": 4,
+        "mnemonic": "add",
+        "op_str": "rsp, 0x58"
+      },
+      {
+        "rva": "0x8c9ca",
+        "rva_dec": 575946,
+        "bytes": "5b",
+        "size": 1,
+        "mnemonic": "pop",
+        "op_str": "rbx"
+      },
+      {
+        "rva": "0x8c9cb",
+        "rva_dec": 575947,
+        "bytes": "5f",
+        "size": 1,
+        "mnemonic": "pop",
+        "op_str": "rdi"
+      },
+      {
+        "rva": "0x8c9cc",
+        "rva_dec": 575948,
+        "bytes": "5e",
+        "size": 1,
+        "mnemonic": "pop",
+        "op_str": "rsi"
+      },
+      {
+        "rva": "0x8c9cd",
+        "rva_dec": 575949,
+        "bytes": "415c",
+        "size": 2,
+        "mnemonic": "pop",
+        "op_str": "r12"
+      },
+      {
+        "rva": "0x8c9cf",
+        "rva_dec": 575951,
+        "bytes": "415d",
+        "size": 2,
+        "mnemonic": "pop",
+        "op_str": "r13"
+      },
+      {
+        "rva": "0x8c9d1",
+        "rva_dec": 575953,
+        "bytes": "415e",
+        "size": 2,
+        "mnemonic": "pop",
+        "op_str": "r14"
+      },
+      {
+        "rva": "0x8c9d3",
+        "rva_dec": 575955,
+        "bytes": "415f",
+        "size": 2,
+        "mnemonic": "pop",
+        "op_str": "r15"
+      },
+      {
+        "rva": "0x8c9d5",
+        "rva_dec": 575957,
+        "bytes": "5d",
+        "size": 1,
+        "mnemonic": "pop",
+        "op_str": "rbp"
+      },
+      {
+        "rva": "0x8c9d6",
+        "rva_dec": 575958,
+        "bytes": "c3",
+        "size": 1,
+        "mnemonic": "ret",
+        "op_str": ""
+      },
+      {
+        "rva": "0x8c9d7",
+        "rva_dec": 575959,
+        "bytes": "488d0d9d51e401",
+        "size": 7,
+        "mnemonic": "lea",
+        "op_str": "rcx, [rip + 0x1e4519d]"
+      },
+      {
+        "rva": "0x8c9de",
+        "rva_dec": 575966,
+        "bytes": "e8e57f3200",
+        "size": 5,
+        "mnemonic": "call",
+        "op_str": "0x1803b49c8"
+      },
+      {
+        "rva": "0x8c9e3",
+        "rva_dec": 575971,
+        "bytes": "90",
+        "size": 1,
+        "mnemonic": "nop",
+        "op_str": ""
+      },
+      {
+        "rva": "0x8c9e4",
+        "rva_dec": 575972,
+        "bytes": "48c744242000000000",
+        "size": 9,
+        "mnemonic": "mov",
+        "op_str": "qword ptr [rsp + 0x20], 0"
+      },
+      {
+        "rva": "0x8c9ed",
+        "rva_dec": 575981,
+        "bytes": "31c9",
+        "size": 2,
+        "mnemonic": "xor",
+        "op_str": "ecx, ecx"
+      },
+      {
+        "rva": "0x8c9ef",
+        "rva_dec": 575983,
+        "bytes": "31d2",
+        "size": 2,
+        "mnemonic": "xor",
+        "op_str": "edx, edx"
+      },
+      {
+        "rva": "0x8c9f1",
+        "rva_dec": 575985,
+        "bytes": "4531c0",
+        "size": 3,
+        "mnemonic": "xor",
+        "op_str": "r8d, r8d"
+      },
+      {
+        "rva": "0x8c9f4",
+        "rva_dec": 575988,
+        "bytes": "4531c9",
+        "size": 3,
+        "mnemonic": "xor",
+        "op_str": "r9d, r9d"
+      },
+      {
+        "rva": "0x8c9f7",
+        "rva_dec": 575991,
+        "bytes": "e830536701",
+        "size": 5,
+        "mnemonic": "call",
+        "op_str": "0x181701d2c"
+      },
+      {
+        "rva": "0x8c9fc",
+        "rva_dec": 575996,
+        "bytes": "cc",
+        "size": 1,
+        "mnemonic": "int3",
+        "op_str": ""
+      }
+    ],
+    "farcry6_0x89be0": [
+      {
+        "rva": "0x89bc0",
+        "rva_dec": 564160,
+        "bytes": "4889542410",
+        "size": 5,
+        "mnemonic": "mov",
+        "op_str": "qword ptr [rsp + 0x10], rdx"
+      },
+      {
+        "rva": "0x89bc5",
+        "rva_dec": 564165,
+        "bytes": "55",
+        "size": 1,
+        "mnemonic": "push",
+        "op_str": "rbp"
+      },
+      {
+        "rva": "0x89bc6",
+        "rva_dec": 564166,
+        "bytes": "4157",
+        "size": 2,
+        "mnemonic": "push",
+        "op_str": "r15"
+      },
+      {
+        "rva": "0x89bc8",
+        "rva_dec": 564168,
+        "bytes": "4156",
+        "size": 2,
+        "mnemonic": "push",
+        "op_str": "r14"
+      },
+      {
+        "rva": "0x89bca",
+        "rva_dec": 564170,
+        "bytes": "4155",
+        "size": 2,
+        "mnemonic": "push",
+        "op_str": "r13"
+      },
+      {
+        "rva": "0x89bcc",
+        "rva_dec": 564172,
+        "bytes": "4154",
+        "size": 2,
+        "mnemonic": "push",
+        "op_str": "r12"
+      },
+      {
+        "rva": "0x89bce",
+        "rva_dec": 564174,
+        "bytes": "56",
+        "size": 1,
+        "mnemonic": "push",
+        "op_str": "rsi"
+      },
+      {
+        "rva": "0x89bcf",
+        "rva_dec": 564175,
+        "bytes": "57",
+        "size": 1,
+        "mnemonic": "push",
+        "op_str": "rdi"
+      },
+      {
+        "rva": "0x89bd0",
+        "rva_dec": 564176,
+        "bytes": "53",
+        "size": 1,
+        "mnemonic": "push",
+        "op_str": "rbx"
+      },
+      {
+        "rva": "0x89bd1",
+        "rva_dec": 564177,
+        "bytes": "4883ec28",
+        "size": 4,
+        "mnemonic": "sub",
+        "op_str": "rsp, 0x28"
+      },
+      {
+        "rva": "0x89bd5",
+        "rva_dec": 564181,
+        "bytes": "488d6a50",
+        "size": 4,
+        "mnemonic": "lea",
+        "op_str": "rbp, [rdx + 0x50]"
+      },
+      {
+        "rva": "0x89bd9",
+        "rva_dec": 564185,
+        "bytes": "488d4de0",
+        "size": 4,
+        "mnemonic": "lea",
+        "op_str": "rcx, [rbp - 0x20]"
+      },
+      {
+        "rva": "0x89bdd",
+        "rva_dec": 564189,
+        "bytes": "e8deacfaff",
+        "size": 5,
+        "mnemonic": "call",
+        "op_str": "0x1800348c0"
+      },
+      {
+        "rva": "0x89be2",
+        "rva_dec": 564194,
+        "bytes": "90",
+        "size": 1,
+        "mnemonic": "nop",
+        "op_str": ""
+      },
+      {
+        "rva": "0x89be3",
+        "rva_dec": 564195,
+        "bytes": "4883c428",
+        "size": 4,
+        "mnemonic": "add",
+        "op_str": "rsp, 0x28"
+      },
+      {
+        "rva": "0x89be7",
+        "rva_dec": 564199,
+        "bytes": "5b",
+        "size": 1,
+        "mnemonic": "pop",
+        "op_str": "rbx"
+      },
+      {
+        "rva": "0x89be8",
+        "rva_dec": 564200,
+        "bytes": "5f",
+        "size": 1,
+        "mnemonic": "pop",
+        "op_str": "rdi"
+      },
+      {
+        "rva": "0x89be9",
+        "rva_dec": 564201,
+        "bytes": "5e",
+        "size": 1,
+        "mnemonic": "pop",
+        "op_str": "rsi"
+      },
+      {
+        "rva": "0x89bea",
+        "rva_dec": 564202,
+        "bytes": "415c",
+        "size": 2,
+        "mnemonic": "pop",
+        "op_str": "r12"
+      },
+      {
+        "rva": "0x89bec",
+        "rva_dec": 564204,
+        "bytes": "415d",
+        "size": 2,
+        "mnemonic": "pop",
+        "op_str": "r13"
+      },
+      {
+        "rva": "0x89bee",
+        "rva_dec": 564206,
+        "bytes": "415e",
+        "size": 2,
+        "mnemonic": "pop",
+        "op_str": "r14"
+      },
+      {
+        "rva": "0x89bf0",
+        "rva_dec": 564208,
+        "bytes": "415f",
+        "size": 2,
+        "mnemonic": "pop",
+        "op_str": "r15"
+      },
+      {
+        "rva": "0x89bf2",
+        "rva_dec": 564210,
+        "bytes": "5d",
+        "size": 1,
+        "mnemonic": "pop",
+        "op_str": "rbp"
+      },
+      {
+        "rva": "0x89bf3",
+        "rva_dec": 564211,
+        "bytes": "c3",
+        "size": 1,
+        "mnemonic": "ret",
+        "op_str": ""
+      }
+    ],
+    "set_ibt_case_0x0d_dis": [
+      {
+        "rva": "0x2033b6",
+        "rva_dec": 2110390,
+        "bytes": "498b8fe8000000",
+        "size": 7,
+        "mnemonic": "mov",
+        "op_str": "rcx, qword ptr [r15 + 0xe8]"
+      },
+      {
+        "rva": "0x2033bd",
+        "rva_dec": 2110397,
+        "bytes": "488b01",
+        "size": 3,
+        "mnemonic": "mov",
+        "op_str": "rax, qword ptr [rcx]"
+      },
+      {
+        "rva": "0x2033c0",
+        "rva_dec": 2110400,
+        "bytes": "488d55e0",
+        "size": 4,
+        "mnemonic": "lea",
+        "op_str": "rdx, [rbp - 0x20]"
+      },
+      {
+        "rva": "0x2033c4",
+        "rva_dec": 2110404,
+        "bytes": "ff5008",
+        "size": 3,
+        "mnemonic": "call",
+        "op_str": "qword ptr [rax + 8]"
+      },
+      {
+        "rva": "0x2033c7",
+        "rva_dec": 2110407,
+        "bytes": "e92d030000",
+        "size": 5,
+        "mnemonic": "jmp",
+        "op_str": "0x1802036f9"
+      },
+      {
+        "rva": "0x2033cc",
+        "rva_dec": 2110412,
+        "bytes": "498b8fb0000000",
+        "size": 7,
+        "mnemonic": "mov",
+        "op_str": "rcx, qword ptr [r15 + 0xb0]"
+      },
+      {
+        "rva": "0x2033d3",
+        "rva_dec": 2110419,
+        "bytes": "488b01",
+        "size": 3,
+        "mnemonic": "mov",
+        "op_str": "rax, qword ptr [rcx]"
+      },
+      {
+        "rva": "0x2033d6",
+        "rva_dec": 2110422,
+        "bytes": "488d55e0",
+        "size": 4,
+        "mnemonic": "lea",
+        "op_str": "rdx, [rbp - 0x20]"
+      },
+      {
+        "rva": "0x2033da",
+        "rva_dec": 2110426,
+        "bytes": "ff5008",
+        "size": 3,
+        "mnemonic": "call",
+        "op_str": "qword ptr [rax + 8]"
+      }
+    ],
+    "set_ibt_case_0x21_dis": [
+      {
+        "rva": "0x2030ca",
+        "rva_dec": 2109642,
+        "bytes": "498b8f88010000",
+        "size": 7,
+        "mnemonic": "mov",
+        "op_str": "rcx, qword ptr [r15 + 0x188]"
+      },
+      {
+        "rva": "0x2030d1",
+        "rva_dec": 2109649,
+        "bytes": "488b01",
+        "size": 3,
+        "mnemonic": "mov",
+        "op_str": "rax, qword ptr [rcx]"
+      },
+      {
+        "rva": "0x2030d4",
+        "rva_dec": 2109652,
+        "bytes": "488d55e0",
+        "size": 4,
+        "mnemonic": "lea",
+        "op_str": "rdx, [rbp - 0x20]"
+      },
+      {
+        "rva": "0x2030d8",
+        "rva_dec": 2109656,
+        "bytes": "ff5008",
+        "size": 3,
+        "mnemonic": "call",
+        "op_str": "qword ptr [rax + 8]"
+      },
+      {
+        "rva": "0x2030db",
+        "rva_dec": 2109659,
+        "bytes": "e919060000",
+        "size": 5,
+        "mnemonic": "jmp",
+        "op_str": "0x1802036f9"
+      },
+      {
+        "rva": "0x2030e0",
+        "rva_dec": 2109664,
+        "bytes": "498b8f00020000",
+        "size": 7,
+        "mnemonic": "mov",
+        "op_str": "rcx, qword ptr [r15 + 0x200]"
+      },
+      {
+        "rva": "0x2030e7",
+        "rva_dec": 2109671,
+        "bytes": "488b01",
+        "size": 3,
+        "mnemonic": "mov",
+        "op_str": "rax, qword ptr [rcx]"
+      },
+      {
+        "rva": "0x2030ea",
+        "rva_dec": 2109674,
+        "bytes": "488d55e0",
+        "size": 4,
+        "mnemonic": "lea",
+        "op_str": "rdx, [rbp - 0x20]"
+      },
+      {
+        "rva": "0x2030ee",
+        "rva_dec": 2109678,
+        "bytes": "ff5008",
+        "size": 3,
+        "mnemonic": "call",
+        "op_str": "qword ptr [rax + 8]"
+      }
+    ],
+    "set_ibt_case_0x5b_dis": [
+      {
+        "rva": "0x202e78",
+        "rva_dec": 2109048,
+        "bytes": "498b8f58030000",
+        "size": 7,
+        "mnemonic": "mov",
+        "op_str": "rcx, qword ptr [r15 + 0x358]"
+      },
+      {
+        "rva": "0x202e7f",
+        "rva_dec": 2109055,
+        "bytes": "488b01",
+        "size": 3,
+        "mnemonic": "mov",
+        "op_str": "rax, qword ptr [rcx]"
+      },
+      {
+        "rva": "0x202e82",
+        "rva_dec": 2109058,
+        "bytes": "488d55e0",
+        "size": 4,
+        "mnemonic": "lea",
+        "op_str": "rdx, [rbp - 0x20]"
+      },
+      {
+        "rva": "0x202e86",
+        "rva_dec": 2109062,
+        "bytes": "ff5008",
+        "size": 3,
+        "mnemonic": "call",
+        "op_str": "qword ptr [rax + 8]"
+      },
+      {
+        "rva": "0x202e89",
+        "rva_dec": 2109065,
+        "bytes": "e96b080000",
+        "size": 5,
+        "mnemonic": "jmp",
+        "op_str": "0x1802036f9"
+      },
+      {
+        "rva": "0x202e8e",
+        "rva_dec": 2109070,
+        "bytes": "498b8ff8020000",
+        "size": 7,
+        "mnemonic": "mov",
+        "op_str": "rcx, qword ptr [r15 + 0x2f8]"
+      },
+      {
+        "rva": "0x202e95",
+        "rva_dec": 2109077,
+        "bytes": "488b01",
+        "size": 3,
+        "mnemonic": "mov",
+        "op_str": "rax, qword ptr [rcx]"
+      },
+      {
+        "rva": "0x202e98",
+        "rva_dec": 2109080,
+        "bytes": "488d55e0",
+        "size": 4,
+        "mnemonic": "lea",
+        "op_str": "rdx, [rbp - 0x20]"
+      },
+      {
+        "rva": "0x202e9c",
+        "rva_dec": 2109084,
+        "bytes": "ff5008",
+        "size": 3,
+        "mnemonic": "call",
+        "op_str": "qword ptr [rax + 8]"
+      }
+    ]
+  },
+  "A-009_btf0": {
+    "sottr_json": {
+      "version": 1,
+      "published": 1782289872801611761,
+      "expiration": 86400,
+      "main_image": {
+        "name": "SOTTR.exe",
+        "rsds_info": {
+          "guid": "efa210c4-5b63-4543-920a-de1d24548b52",
+          "age": 10
+        }
+      },
+      "traces": [
+        {
+          "id": "5a32250a-a46c-48d4-b885-19402d92d119",
+          "rank": 1,
+          "version": 1,
+          "images": [
+            {
+              "name": "SOTTR.exe",
+              "rsds_info": {
+                "guid": "efa210c4-5b63-4543-920a-de1d24548b52",
+                "age": 10
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "sottr_hdr_hex": "1800000042544630000000000c001400040008000c0010000c00000001000000946b660090162c0004000000b4600100000000000000000050d237000000000053d2370000000000a3362000000000000000000000000000a0d2370000000000",
+    "sottr_parsed": {
+      "format": "flatbuffers_BTF0",
+      "root_off": 24,
+      "vt_len": 12,
+      "obj_len": 20,
+      "fields": [
+        {
+          "slot": 0,
+          "fpos": 4,
+          "u32": 1,
+          "target_off": 29,
+          "vec_len_if_vec": 2483027968
+        },
+        {
+          "slot": 1,
+          "fpos": 8,
+          "u32": 6712212,
+          "target_off": 6712244,
+          "vec_len_if_vec": 1
+        },
+        {
+          "slot": 2,
+          "fpos": 12,
+          "u32": 2889360,
+          "target_off": 2889396,
+          "vec_len_if_vec": 95571
+        },
+        {
+          "slot": 3,
+          "fpos": 16,
+          "u32": 4,
+          "target_off": 44,
+          "vec_len_if_vec": 90292
+        }
+      ]
+    },
+    "profile_count": 32,
+    "unique_modules_count": 25,
+    "unique_modules": [
+      "ACMirage.exe",
+      "Borderlands3.exe",
+      "FC_m64d3d12.dll",
+      "GameAssembly.dll",
+      "HITMAN3.exe",
+      "HogwartsLegacy.exe",
+      "Homeworld3.exe",
+      "LittleNightmaresIII.exe",
+      "MetroExodus.exe",
+      "OblivionRemastered-Win64-Shipping.exe",
+      "Remnant2-Win64-Shipping.exe",
+      "Returnal-Engine-Win64-Shipping.dll",
+      "Returnal-Renderer-Win64-Shipping.dll",
+      "SOTTR.exe",
+      "Spider-Man.exe",
+      "TheCallistoProtocol-Win64-Shipping.exe",
+      "UnityPlayer.dll",
+      "UnityPlayer_LVB.dll",
+      "WHGame.dll",
+      "Warframe.x64.exe",
+      "Wonderlands.exe",
+      "ffxiv_dx11.exe",
+      "mono-2.0-bdwgc.dll",
+      "nvwgf2umx.dll",
+      "tlou-ii.exe"
+    ],
+    "total_branches": 3689417,
+    "total_ranges": 3271049,
+    "total_bin_bytes": 252255656,
+    "expected_reply_bytes_if_plus_72_each": 252257960,
+    "overhead_values_in_bin": [
+      160,
+      168,
+      176,
+      184,
+      224
+    ],
+    "repo_resp_keys": [
+      "dll_sha256",
+      "agent_sha256",
+      "ranges",
+      "responses",
+      "comparison",
+      "fixtures"
+    ],
+    "repo_cat_keys": [
+      "agent_sha256",
+      "dll_sha256",
+      "msi_table_sha256",
+      "native_ranges",
+      "manifests",
+      "query_sha256_by_image_count",
+      "controls",
+      "delivered_response_sha256",
+      "totals",
+      "scope"
+    ],
+    "repo_resp_sample": {
+      "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+      "agent_sha256": "c810ff30323b00896b6693918006889c7b40be9dc08ca98cfdef8ca976e29441",
+      "ranges": {
+        "agent": {
+          "construct_gettrace_response": {
+            "start_rva": 671344,
+            "end_rva": 671939,
+            "sha256": "beb6aba3e2b851b04dbb43578bbae6fda76cdc56e18dba0b84637e90fb88be8f",
+            "instructions": 144
+          },
+          "copy_profile_to_response": {
+            "start_rva": 672016,
+            "end_rva": 676154,
+            "sha256": "a6c434e2a0f62f0b27ca1cdfda7fe433a0d2e5d99339d5113c9961ed04c39a14",
+            "instructions": 1127
+          },
+          "finish_response_buffer": {
+            "start_rva": 684464,
+            "end_rva": 684927,
+            "sha256": "290f82a6fa1f860a672a3c92660d3eb2b6dde75e7e7c61df3d291d92c1351a50",
+            "instructions": 141
+          }
+        },
+        "client": {
+          "extract_gettrace_response_from_message": {
+            "start_rva": 135344,
+            "end_rva": 136108,
+            "sha256": "5afdae03b7aa3168544db3a1b0ec023c9b392f86ed8307e1b3c207e91bc128ef",
+            "instructions": 188
+          },
+          "verify_gettrace_response": {
+            "start_rva": 23552,
+            "end_rva": 24191,
+            "sha256": "5f731fc208c40d318d5de92c2d8d895d98ae6380ad0a472d524503af87ec10c0",
+            "instructions": 185
+          },
+          "verify_nested_profile": {
+            "start_rva": 24304,
+            "end_rva": 25185,
+            "sha256": "e582f8dfbd0e079e9fe797f28f58c393757672184da248a384e61460cb9ecd3a",
+            "instructions": 261
+          },
+          "verify_module_in_nested_profile": {
+            "start_rva": 25408,
+            "end_rva": 25824,
+            "sha256": "c1ee91c0e202b67b6305ddd6cd394cd3e18a459da6ba962c44843d243690d97f",
+            "instructions": 130
+          }
+        }
+      },
+      "responses": {
+        "005128fe-06a5-400f-8cda-c481add2a651.bin": {
+          "input_sha256": "1079653a414d01bc0644e3a140b617623dd598f9a4d8a7e686e64d5926746b0f",
+          "size_bytes": 4357544,
+          "sha256": "aaaad195cdad65130b73a56737a742ebc13c719443a8e76a172f6013ae18a718",
+          "root": 24,
+          "profile_root": 96,
+          "rows": {
+            "40": 62408,
+            "32": 58156
+          },
+          "rows_sha256": {
+            "40": "e591f4d63cfa58b592025984f27c59db0909ef776f0a57c54d00c897bbcc044a",
+            "32": "c19dbbfce9b55a4aae7f63aa4ee7ec96f1d29a2d52e68771ef69e53361bcfa3a"
+          }
+        },
+        "10aabafd-97d8-4e05-aada-696f24a2371c.bin": {
+          "input_sha256": "1d339c4c5a4afe86f00d437ad809749573620198c5a388f086fc1bd48f946f77",
+          "size_bytes": 16563712,
+          "sha256": "4260b85c5bf9ecdb6a239a7b10b7fa3c8589099c7ffe22ea0b1f2285bb2f53b1",
+          "root": 24,
+          "profile_root": 96,
+          "rows": {
+            "40": 250287,
+            "32": 204750
+          },
+          "rows_sha256": {
+            "40": "54576dbea38708dfbd7c50562d521c9552dff54cb87fba072b116adf5fb0c063",
+            "32": "e1db86e5b4860c9af7904bad06099eb737226f0e1d17ad91ca6ff75de18a676c"
+          }
+        },
+        "1710e6a6-e018-4905-8411-79a9e23fc420.bin": {
+          "input_sha256": "f3cc38c9294aca885276b90a236cb9bfde296ed872bf95d609fabe3e15e8c62a",
+          "size_bytes": 20170040,
+          "sha256": "12dac2f56b07e0c018dc3889345756f4891740f4c29f5e2089da896b2f5d3c19",
+          "root": 24,
+          "profile_root": 96,
+          "rows": {
+            "40": 302722,
+            "32": 251904
+          },
+          "rows_sha256": {
+            "40": "f8c213a40860b3db09e2a305dd6e623ea3327450994c33bb1a9fb0aea94e59e4",
+            "32": "c40235e22c2e567d39cebc349d349005bdbe107d6ad77ada3a2b5e378bf56bca"
+          }
+        },
+        "1dc82a0c-6133-412b-8e72-bd63ef090186.bin": {
+          "input_sha256": "372b0725a0ea65419caac1fd81806a4227fb3599f5d121d9e6db6d1e2cde1f62",
+          "size_bytes": 19684456,
+          "sha256": "f420bffbb46d094d6931761e9be295fe354d9a91e61ef88ff09c9cf59c3b7c40",
+          "root": 24,
+          "profile_root": 96,
+          "rows": {
+            "40": 295668,
+            "32": 245547
+          },
+          "rows_sha256": {
+            "40": "d54b93be05890690ec1bb3aa550d2cdc3ad62a8517a65c61734d4522849e6870",
+            "32": "c75a259bc880c25c48371c5583d5974db0ea5011d68b1f96e5b0aedf289a99d4"
+          }
+        },
+        "2978004a-3499-4a36-91b2-c4011d9c1a10.bin": {
+          "input_sha256": "a1c40f307d128f3d7ad8f37c200988305eeaeb81d5eb923f1c3fd70d911a2d75",
+          "size_bytes": 10243376,
+          "sha256": "e41a2d753db12c286f74d81066945e8aa1cf7f8a1f891e7159d960688afc4c26",
+          "root": 24,
+          "profile_root": 96,
+          "rows": {
+            "40": 150857,
+            "32": 131527
+          },
+          "rows_sha256": {
+            "40": "b6007c2456fb68bb9582ac9d8d499bc6ff6f5fdd0cc4d7a01727c211810f793b",
+            "32": "c1d458243c0d50ec7cb6a7eac714ef4ae8987c0a2414043d81b0ca7674052e93"
+          }
+        },
+        "2d47c61f-974b-4a3e-8537-328e3940a945.bin": {
+          "input_sha256": "9a60d7b8aafd09e1094ba5441c8f1407d9064c7a91cccc7be164e1b23faf0c04",
+          "size_bytes": 12734744,
+          "sha256": "edf225d32efb41118063417b69484ae248b32d837e58b975319eb95e0d0bbfd9",
+          "root": 24,
+          "profile_root": 96,
+          "rows": {
+            "40": 190170,
+            "32": 160241
+          },
+          "rows_sha256": {
+            "40": "13246d28c3e07b4d17e10ef71258b0e0ad887f83dead8611031b907f42550a03",
+            "32": "213590017e0157fa7c80fec28a0f6b0ee4d35faa78baf1ef4a94e6d1b0d9bef9"
+          }
+        },
+        "2f1a30e6-35d5-4b5e-bdd4-e3be119db54a.bin": {
+          "input_sha256": "9b9ef6268c46bdf51565d52904abae3e1464d35723ac4173d4225851859589a8",
+          "size_bytes": 1194760,
+          "sha256": "0380f307858f6ed36751831c722a661c797e6b6f1247610f3e24eef0b4a8dd82",
+          "root": 24,
+          "profile_root": 96,
+          "rows": {
+            "40": 17135,
+            "32": 15910
+          },
+          "rows_sha256": {
+            "40": "768af55c2d8105947526bdae0262c1c690062c3ced4e893fe1eeafdf18c07b5e",
+            "32": "e6a93a8c21736403302f3572d9e8eeaa7a0043670c79e7b68606691655434965"
+          }
+        },
+        "30fa9ba0-d776-4473-8bc6-a149a9619af2.bin": {
+          "input_sha256": "5ea9db09d993d915780fde1abd79f722803231917b1ee1439b2907bb9d7e5a17",
+          "size_bytes": 2196920,
+          "sha256": "48edee69b789679445484b51b235fda76b2bccd2b9f93b7ba843b54d011674db",
+          "root": 24,
+          "profile_root": 96,
+          "rows": {
+            "40": 27863,
+            "32": 33817
+          },
+          "rows_sha256": {
+            "40": "c867851cc3c40ae52bc308ec7c95d33b3e82331eb3e91b744397da7663de18d2",
+            "32": "f0c1c8bf2e18eafab61e18cbf880b9a3bed5589560223727c7b46a03740ce6ec"
+          }
+        },
+        "3f3df77f-8a58-4e54-aa28-858774e93039.bin": {
+          "input_sha256": "091cfe782ab70ef1c9cb803d71c78af9e4de2cd019c3b12eb868ac8731326b1c",
+          "size_bytes": 5372904,
+          "sha256": "4f519d804259aeb5457fb193a41be37b1bc44623d028f8ccf2d291ddf065438c",
+          "root": 24,
+          "profile_root": 96,
+          "rows": {
+            "40": 77108,
+            "32": 71511
+          },
+          "rows_sha256": {
+            "40": "8e04517f1eee0be5ae9e1329a92dd2eb8931672ce3ce839f7e3d36e0884d36e5",
+            "32": "a6f50a973145931d3b47a3a052e17eb38e1a6242eccabd29b58f74eacc09787c"
+          }
+        },
+        "42f84e7a-a8d3-45dc-982a-6378fc35db2d.bin": {
+          "input_sha256": "03abbef85bfe17f80b341568bb626c593abdd69e1c38da2c4e4c32c0bc1c635c",
+          "size_bytes": 4813328,
+          "sha256": "842edfab8b72c546025ee9ed4ee33e95fda639f041b466872493d87592865e2b",
+          "root": 24,
+          "profile_root": 96,
+          "rows": {
+            "40": 67889,
+            "32": 65548
+          },
+          "rows_sha256": {
+            "40": "69392b2d74d708b44539c4f4afdb05b27f2d4f4e5a4a6d75dfbfe8c16eeea6cb",
+            "32": "e5f3e5df613128ca5dd06ade0e6196e2acdc101cee4e3c424baca6b1d6ab1a5e"
+          }
+        },
+        "586092c7-eaaf-4f0d-bd48-77da423a9586.bin": {
+          "input_sha256": "2a6be506f99b6eb5d353751a33bee2226362be4c9ddf7b8ae1e04b8cc60a8087",
+          "size_bytes": 3837944,
+          "sha256": "1c0a9547dcf670d244b5164eeb651c78b2c63d5289ca1a9ca89ccd02ab651914",
+          "root": 24,
+          "profile_root": 96,
+          "rows": {
+            "40": 57489,
+            "32": 48067
+          },
+          "rows_sha256": {
+            "40": "de6ae1ec23815cc1206a8bde1265da8d4b7fa7f7a60ea7ecebaa2eb0c16c2b36",
+            "32": "893788db10077861e23c4386391893ca8c1650645d4129adaf5caf972393ea38"
+          }
+        },
+        "5a32250a-a46c-48d4-b885-19402d92d119.bin": {
+          "input_sha256": "60261b1d95df6d984093f351495ce487554541024462f81cab229df643edad80",
+          "size_bytes": 6712416,
+          "sha256": "9f7e82019e2ddda8c0000fd67c3ead2fb96fad08580d12cf1e0207d892568631",
+          "root": 24,
+          "profile_root": 96,
+          "rows": {
+            "40": 95571,
+            "32": 90292
+          },
+          "rows_sha256": {
+            "40": "2133649436b77acbf38261882ff8a77a9268600587ab80d651a1b242870336d0",
+            "32": "9ba13a4bd686dd82962c23ac429819a2fbef8875dec19de23a18efa60ecd9389"
+          }
+        },
+        "7ea09e57-28fb-4d43-8797-9eda83721777.bin": {
+          "input_sha256": "233f132525f5aaebdb1c2600586110227e0dbb77c00ea1a792f9c00f15314e36",
+          "size_bytes": 5858336,
+          "sha256": "a28a185188beb7537475ddaf51c0544cb7f1b54216e78ae9d6aebb76e89f9d6d",
+          "root": 24,
+          "profile_root": 96,
+          "rows": {
+            "40": 88626,
+            "32": 72283
+          },
+          "rows_sha256": {
+            "40": "850d4fbf430af40f3165c70bfae3aff1d83fce224541ed44a2294bf4bbd9e948",
+            "32": "26cbd0f3093b76019abbe1f1ab5c2a67fb878f51058d8fe5842533ebb8734230"
+          }
+        },
+        "80eb0d34-17d7-4ff6-ae9a-ec8e625c7c59.bin": {
+          "input_sha256": "c88663b078c1520109d5c9d25c66056713e89b7d4aa192486dc64968afa1aff3",
+          "size_bytes": 4512824,
+          "sha256": "39869acaacc8a14a359b2dd29afca7aeae2f5cbf8f9bc65eda2246333f79cd31",
+          "root": 24,
+          "profile_root": 96,
+          "rows": {
+            "40": 61858,
+            "32": 63694
+          },
+          "rows_sha256": {
+            "40": "e205b9b0d37972a63affbf465158e2ff443d85c56d4599f5f243a3632ef0f18c",
+            "32": "50ae94c0f1f6565d4527b2994c883721b72aa3f8a70b7ebe651d23bf65ec4c68"
+          }
+        },
+        "9385fb2b-c245-43bb-a2ed-1e7572249655.bin": {
+          "input_sha256": "76f645a73b121dd45cb545c4ab71a01b1bccaa8541eed4053693d3628b4e7fd6",
+          "size_bytes": 5372504,
+          "sha256": "819bd0fdd9428b228c74d45f23ef8536bb70ee75c6843b7d44692ec4a179a654",
+          "root": 24,
+          "profile_root": 96,
+          "rows": {
+            "40": 77490,
+            "32": 71021
+          },
+          "rows_sha256": {
+            "40": "d920c4943b5bf648802660942bb59daf98e52370094a1e9d88c70145769eb775",
+            "32": "9201e289f263662620559fd1f133b9426683aea9c8c6aaccbb9ee22f7406055b"
+          }
+        },
+        "93a8f7fa-0637-4e24-adaf-21353b756037.bin": {
+          "input_sha256": "3124bf7e64a1a7bf0642f73d78f0925fa2578517829b941cb42289319636d19e",
+          "size_bytes": 4386888,
+          "sha256": "c8ac40827cf1f422745b65aee1729ea6e2632d69bdf402ed275c0073021ea880",
+          "root": 24,
+          "profile_root": 96,
+          "rows": {
+            "40": 62312,
+            "32": 59193
+          },
+          "rows_sha256": {
+            "40": "c68e3e2fad0a4094479c15f3a7ecaa2c36faabe8ec60647420a6de9b479f1735",
+            "32": "6fe2e42166d1f16130813f2c6947853d55df21eadb8d4ca8c580c596bae58c79"
+          }
+        },
+        "a7b2a922-c2a7-4762-9db3-f05d26aa1c8a.bin": {
+          "input_sha256": "6aa3cc5295e022fcf9d9a7bda818ef6a37765b9f5d545658ec2679806fb76b2d",
+          "size_bytes": 2798312,
+          "sha256": "f3449431c2baafd738c477c1e173cd9816b50d9a900059fa6ab2e747aa121114",
+          "root": 24,
+          "profile_root": 96,
+          "rows": {
+            "40": 39964,
+            "32": 37485
+          },
+          "rows_sha256": {
+            "40": "b7aded44ccf0ae2eddf31147bc556645a57a63171d887ba725afabde007639c3",
+            "32": "950f255bcf70e10de7bb7d5da71ff95af0e34399f7639f23f65126fe0c4fdba6"
+          }
+        },
+        "b86e9f2b-53bc-4b7c-8e05-21865acbe7fb.bin": {
+          "input_sha256": "7181990945bf891741630720e49e11e3f292fe597073c2831286f244e801f502",
+          "size_bytes": 8501256,
+          "sha256": "005c677f0632d1b3414cb0668837f345efcb95420e1a282643e2657cc3141d18",
+          "root": 24,
+          "profile_root": 96,
+          "rows": {
+            "40": 123725,
+            "32": 111000
+          },
+          "rows_sha256": {
+            "40": "264a80e093bebef0fd01071c0699893a91b932564d2f932719887597848a76d7",
+            "32": "4b537e0a1800708cd7200073a10fc28390f946a6be6011d951030f29a493f7e0"
+          }
+        },
+        "b8bbeea6-7cc1-42f3-af75-0e660d798240.bin": {
+          "input_sha256": "2c322662175a61c99c9c56a22c1196bad6bbecb970ccaecbda509dd5256aa136",
+          "size_bytes": 15539312,
+          "sha256": "11f7afe989db25e7317407d19f46cc82e597e3667e93a08555667ee690ea968d",
+          "root": 24,
+          "profile_root": 96,
+          "rows": {
+            "40": 227872,
+            "32": 200756
+          },
+          "rows_sha256": {
+            "40": "b8b0704fe646d4b7e9ebbae93bc7481006ad8778878856b6a5acac7860d6b62d",
+            "32": "35921727d1acab5db68b67cf7b005dd6911344d07a6bb6116294b628695806f9"
+          }
+        },
+        "c8d6f4cc-f373-413a-bde8-12f237121cde.bin": {
+          "input_sha256": "e1c72f641b819fdcf02a3540e7b5fe2e722ae18b7092d30fc5a3eb0491d24f53",
+          "size_bytes": 10510808,
+          "sha256": "f710bd239bd478c55b3139baadb4a75e1d65ba3c0cb50b59ef95db91fa603b1d",
+          "root": 24,
+          "profile_root": 96,
+          "rows": {
+            "40": 153449,
+            "32": 136644
+          },
+          "rows_sha256": {
+            "40": "b944060d85cd7041b72e4c7f0d06bf731f986c7878c564fc854f37048f692a75",
+            "32": "e94b76981196b2e7e4e293e55efba0477c54f228215cd4d596ef9a9d1d20b886"
+          }
+        },
+        "ca71066f-3753-4252-ad28-c866f9f9e96b.bin": {
+          "input_sha256": "dc1fdf2f7f00e6b111187ee981bed3191171280c2bf7aa72089f097aa4f02ebd",
+          "size_bytes": 6395392,
+          "sha256": "e08964eb661964676d4e60cfba14cedf4a3210f8d1dad3f752faabd7a3f847ab",
+          "root": 24,
+          "profile_root": 96,
+          "rows": {
+            "40": 90111,
+            "32": 87210
+          },
+          "rows_sha256": {
+            "40": "f89852bacb87747ea37fa792e010e62e69ab34ec1ad0a036ed2797be4fe1e85a",
+            "32": "053cc7ec839b71f0de53f895e8df32513382da9de4c122b84599d69cf1b32740"
+          }
+        },
+        "cbd7dcc2-270f-4b4c-911e-31cffe2227aa.bin": {
+          "input_sha256": "4f1b49a559b8eb7a3956c84f0014b93a4cc7868277ca57fff8b2e9cae8ea00c5",
+          "size_bytes": 3229200,
+          "sha256": "1489b213d73c3306c91a426054b7b375fd5e940a33ff06839972810da0309e5f",
+          "root": 24,
+          "profile_root": 96,
+          "rows": {
+            "40": 46201,
+            "32": 43154
+          },
+          "rows_sha256": {
+            "40": "f76d973ffdcf692768b6d7c224dbf455d00a88b843118582a619120de8c3eeca",
+            "32": "50b3ae9c9d32d3ea830af3b5c6f656afc8d58d5060a0809f60e9f342e63897b7"
+          }
+        },
+        "cc8a3289-b037-4a4d-a613-ff4c7b31e274.bin": {
+          "input_sha256": "0873678ca723a7e2c8238a3efb82040efe0713c25a39f99645dc106e5d49f270",
+          "size_bytes": 10581192,
+          "sha256": "03ed0df8cef8b4d3d6fa30336a8011e98cea11ae268709367f3b814fe5af2d4b",
+          "root": 24,
+          "profile_root": 96,
+          "rows": {
+            "40": 153482,
+            "32": 138802
+          },
+          "rows_sha256": {
+            "40": "d0f8317fe2994eaa615284d9242b7a0f0ae5a890f8d7fab7ebc74a90dfa475b4",
+            "32": "ebf9d2f4ad32e4e4c5a8286d4bd06b5db888c6358605f36b8d0aebe8d55a7821"
+          }
+        },
+        "ce1fc526-0925-417b-b47c-112d65940655.bin": {
+          "input_sha256": "69b58973702e417aceb3c40d071e32d75c6169d47cf05f04f5c6000aaa9ff11c",
+          "size_bytes": 8516928,
+          "sha256": "5f7015f800d145d8003ee3cfdc0fd39c1edbc815946894931010fd9719471a61",
+          "root": 24,
+          "profile_root": 96,
+          "rows": {
+            "40": 122094,
+            "32": 113529
+          },
+          "rows_sha256": {
+            "40": "2c3db2cdfec80cd6a59ae602a8e9254dc2f104d5a7f52ce0d8fac57c015145c0",
+            "32": "57817d574367d9d19479d2d925e0e47b592c0be8f49acc6ebaaa78f2faf1c593"
+          }
+        },
+        "d9c5bdd4-2291-47f3-965a-b693dec29488.bin": {
+          "input_sha256": "56c83d9bf2c265aa4430656c3362b48c0d2a0bd2e2f1139acb097bddfb509a61",
+          "size_bytes": 8261032,
+          "sha256": "bddae436a277747d7db977603749fc5ad5b4c751d5fec23485a57de472849089",
+          "root": 24,
+          "profile_root": 96,
+          "rows": {
+            "40": 119820,
+            "32": 108375
+          },
+          "rows_sha256": {
+            "40": "02ac72cd58e7b075c27ddeac4028ca9b1b162125c5667e68ff8eac7255d386e0",
+            "32": "58c24336afcd3d81fd5b8c1895df273bf2db4285a71a54f2ba1ec608ee6cab1d"
+          }
+        },
+        "e3aee33d-ba43-44c0-967e-c65b11578881.bin": {
+          "input_sha256": "da3ffd4e37752579d9614009aa0a309d0a98592edddb002e1c16b3c035c2cec9",
+          "size_bytes": 5230744,
+          "sha256": "c2ee4d46c606914cc1abae5fcbcc2a56ece096e3da293d7cf5828c043e2ca6da",
+          "root": 24,
+          "profile_root": 96,
+          "rows": {
+            "40": 74446,
+            "32": 70394
+          },
+          "rows_sha256": {
+            "40": "d58eb5bcce757c609dc3e293671f924bba5104b86ff701ffed48d02208976446",
+            "32": "de50b518c7cd7ab0012725ee9888e410dd1c952a0aec7989928fb28083b307dd"
+          }
+        },
+        "ea6394aa-fa77-402c-bdf1-59dbc7bca52d.bin": {
+          "input_sha256": "b3e37b3b5573084cb202b120d3deac29234846a5b01b8a5ec55601cf7fda6d31",
+          "size_bytes": 4631496,
+          "sha256": "2d683564a0fb65be9354d4c77f1ec38c84b5a323ae8bab1234e6d48bd5f8bcbd",
+          "root": 24,
+          "profile_root": 96,
+          "rows": {
+            "40": 66536,
+            "32": 61557
+          },
+          "rows_sha256": {
+            "40": "c6174b04de607288e86711d860859d3db5083f4e9b7ba84b93570cce31f42559",
+            "32": "66fce043163475f46e9f7b09ba4a60f8c9bfc6ee2169b4ba18efba7308a2b5f6"
+          }
+        },
+        "f1d65d50-9413-4aae-b83e-5e71cc56241b.bin": {
+          "input_sha256": "1909fd15c2e5c4965e2016437445da334d973cb757c692cdbd54aa455bed99b8",
+          "size_bytes": 1358624,
+          "sha256": "c7ef222db26899b3714fd89b059e5c615d4aeb109b9082d48e3b56f1144f202c",
+          "root": 24,
+          "profile_root": 96,
+          "rows": {
+            "40": 17572,
+            "32": 20484
+          },
+          "rows_sha256": {
+            "40": "ed6a8021cf47016bfbbc240977c2f17b46463b4231464a72bffcd12fd618326a",
+            "32": "3c5ad89e1fcf14ca01f77cf7dc9598f7210f54b30cbc6b33b4d485c7b073a295"
+          }
+        },
+        "f48edb60-d041-4610-9661-d9264cd0c1b9.bin": {
+          "input_sha256": "cba6a49e720b38d52fd213c131b08c644a3ef988c31e45b28a18bd5abdd3e1a9",
+          "size_bytes": 10035968,
+          "sha256": "38a53e50fe701ce9151e6e6c3f09de107a4f0a6f6fff03b50b62bd58763be5f9",
+          "root": 24,
+          "profile_root": 96,
+          "rows": {
+            "40": 145731,
+            "32": 131453
+          },
+          "rows_sha256": {
+            "40": "b3bac0167b350c23572821a26c0e120d366433eece53ccd9d9ef3f5c2fa0dec2",
+            "32": "3f8fb4509cd3d1ce98724ee42cb82a0377b1e1a8234108b28d0375fb8055ad43"
+          }
+        },
+        "f4b06e35-cea6-4550-9944-257e515c2e12.bin": {
+          "input_sha256": "b73a473c16b93e1feea263f4dbda005883120febf917bd161c9fb196be7a31c5",
+          "size_bytes": 8021432,
+          "sha256": "432019626a3838104cf8487329f90f0ceb844e78a24dbc6ab9d9e746973040c5",
+          "root": 24,
+          "profile_root": 96,
+          "rows": {
+            "40": 118207,
+            "32": 102903
+          },
+          "rows_sha256": {
+            "40": "f3aaafedaaaa90f1748c2e60fbb52f7a56510c47659c1b13448d2e948dcb687a",
+            "32": "b903ae712167f939e43c4b2d889f7db6649e2f18ab88dccfc9f4502d0314354a"
+          }
+        },
+        "f98d558b-2c7b-4aca-beaf-3abfb08ec582.bin": {
+          "input_sha256": "6e7adb757ba5809bd03d1763af689d343c0adda7b5256bf45c352884b82307de",
+          "size_bytes": 4330640,
+          "sha256": "5a7ae5d451bcde426813cf94c1bc96d6ee3488239dbcbe58a57fe49c89c5bdf4",
+          "root": 24,
+          "profile_root": 96,
+          "rows": {
+            "40": 62017,
+            "32": 57804
+          },
+          "rows_sha256": {
+            "40": "4c9ea7084ef02910b7e883630c4a3218a1ad4f03be040440d7d13b1263203486",
+            "32": "586ec7f3ba06279cd957ed145cc2581b7558b361b22b8c744f8612d31b64cc91"
+          }
+        },
+        "fba415b5-d181-43e0-b373-df7afc14dc6c.bin": {
+          "input_sha256": "4fb00a660100f6c5e8d21051c7a09e232d646cdc1ee49c53ab020295fde12330",
+          "size_bytes": 16302928,
+          "sha256": "8401eaad582effb9c8912065722694b9520a9b5d237cea740a32b78b95820465",
+          "root": 24,
+          "profile_root": 96,
+          "rows": {
+            "40": 242737,
+            "32": 206038
+          },
+          "rows_sha256": {
+            "40": "8883254397a6fc43a30cad35fb5a8f6911477f664d287208d2be0dd86da4d7fe",
+            "32": "0d4a7e6b14fe6f400cb3c86c9d3291d7c78edc6e5ef44f5815b4398bef374b8f"
+          }
+        }
+      },
+      "comparison": {
+        "responses": 32,
+        "rows_preserved": 6960466
+      },
+      "fixtures": "<list len=4>"
+    },
+    "profiles": [
+      {
+        "json": "rsds_050edc7e-3453-4797-8fdc-f6a12ecec175_62.json",
+        "bin": "d9c5bdd4-2291-47f3-965a-b693dec29488.bin",
+        "mod": "Spider-Man.exe",
+        "bin_size": 8260960,
+        "branches": 119820,
+        "ranges": 108375,
+        "bin_overhead": 160
+      },
+      {
+        "json": "rsds_0eed5c10-66d7-4c90-918c-15d360e9b0a5_1.json",
+        "bin": "cbd7dcc2-270f-4b4c-911e-31cffe2227aa.bin",
+        "mod": "UnityPlayer.dll",
+        "bin_size": 3229128,
+        "branches": 46201,
+        "ranges": 43154,
+        "bin_overhead": 160
+      },
+      {
+        "json": "rsds_13eef054-b963-4906-921e-378692e07969_1.json",
+        "bin": "005128fe-06a5-400f-8cda-c481add2a651.bin",
+        "mod": "MetroExodus.exe",
+        "bin_size": 4357472,
+        "branches": 62408,
+        "ranges": 58156,
+        "bin_overhead": 160
+      },
+      {
+        "json": "rsds_14427261-f681-4c66-a9f7-5b91f27f0052_1.json",
+        "bin": "42f84e7a-a8d3-45dc-982a-6378fc35db2d.bin",
+        "mod": "nvwgf2umx.dll",
+        "bin_size": 4813256,
+        "branches": 67889,
+        "ranges": 65548,
+        "bin_overhead": 160
+      },
+      {
+        "json": "rsds_15aaaa95-55b4-4213-9abd-9eee2120adda_3.json",
+        "bin": "10aabafd-97d8-4e05-aada-696f24a2371c.bin",
+        "mod": "FC_m64d3d12.dll",
+        "bin_size": 16563640,
+        "branches": 250287,
+        "ranges": 204750,
+        "bin_overhead": 160
+      },
+      {
+        "json": "rsds_17e2e5b4-c554-43ad-a498-9f81123c6914_1.json",
+        "bin": "586092c7-eaaf-4f0d-bd48-77da423a9586.bin",
+        "mod": "GameAssembly.dll",
+        "bin_size": 3837872,
+        "branches": 57489,
+        "ranges": 48067,
+        "bin_overhead": 168
+      },
+      {
+        "json": "rsds_1ac8b2fe-0be0-43e6-af5a-5d51027cfad5_1.json",
+        "bin": "2d47c61f-974b-4a3e-8537-328e3940a945.bin",
+        "mod": "tlou-ii.exe",
+        "bin_size": 12734672,
+        "branches": 190170,
+        "ranges": 160241,
+        "bin_overhead": 160
+      },
+      {
+        "json": "rsds_2c38ac59-1900-4dba-9e8c-52a43cc1de98_1.json",
+        "bin": "3f3df77f-8a58-4e54-aa28-858774e93039.bin",
+        "mod": "ffxiv_dx11.exe",
+        "bin_size": 5372832,
+        "branches": 77108,
+        "ranges": 71511,
+        "bin_overhead": 160
+      },
+      {
+        "json": "rsds_300825fe-3fd0-461e-950b-62804f883fcc_18.json",
+        "bin": "fba415b5-d181-43e0-b373-df7afc14dc6c.bin",
+        "mod": "WHGame.dll",
+        "bin_size": 16302856,
+        "branches": 242737,
+        "ranges": 206038,
+        "bin_overhead": 160
+      },
+      {
+        "json": "rsds_35d34730-b7b0-45f2-a275-1777cd71ff76_1.json",
+        "bin": "cc8a3289-b037-4a4d-a613-ff4c7b31e274.bin",
+        "mod": "Remnant2-Win64-Shipping.exe",
+        "bin_size": 10581120,
+        "branches": 153482,
+        "ranges": 138802,
+        "bin_overhead": 176
+      },
+      {
+        "json": "rsds_38e88e5b-b72d-4a9e-8791-8ef8b5fc226c_1.json",
+        "bin": "93a8f7fa-0637-4e24-adaf-21353b756037.bin",
+        "mod": "ffxiv_dx11.exe",
+        "bin_size": 4386816,
+        "branches": 62312,
+        "ranges": 59193,
+        "bin_overhead": 160
+      },
+      {
+        "json": "rsds_3c339fcf-bd02-4900-9aca-357c3ba40971_1.json",
+        "bin": "30fa9ba0-d776-4473-8bc6-a149a9619af2.bin",
+        "mod": "Returnal-Engine-Win64-Shipping.dll",
+        "bin_size": 2196848,
+        "branches": 27863,
+        "ranges": 33817,
+        "bin_overhead": 184
+      },
+      {
+        "json": "rsds_59e4cb50-218b-41fa-bab5-fd6be08a52b3_1.json",
+        "bin": "a7b2a922-c2a7-4762-9db3-f05d26aa1c8a.bin",
+        "mod": "UnityPlayer.dll",
+        "bin_size": 2798240,
+        "branches": 39964,
+        "ranges": 37485,
+        "bin_overhead": 160
+      },
+      {
+        "json": "rsds_5e907f04-bcbd-48dd-8b7d-04dcc889d10f_2.json",
+        "bin": "b8bbeea6-7cc1-42f3-af75-0e660d798240.bin",
+        "mod": "HogwartsLegacy.exe",
+        "bin_size": 15539240,
+        "branches": 227872,
+        "ranges": 200756,
+        "bin_overhead": 168
+      },
+      {
+        "json": "rsds_5f61a3a1-f554-4d26-a2f3-78ff8a6f6923_3.json",
+        "bin": "1710e6a6-e018-4905-8411-79a9e23fc420.bin",
+        "mod": "ACMirage.exe",
+        "bin_size": 20169968,
+        "branches": 302722,
+        "ranges": 251904,
+        "bin_overhead": 160
+      },
+      {
+        "json": "rsds_6ca524df-d340-4fd6-a916-6e0af0b1550e_1.json",
+        "bin": "2f1a30e6-35d5-4b5e-bdd4-e3be119db54a.bin",
+        "mod": "mono-2.0-bdwgc.dll",
+        "bin_size": 1194688,
+        "branches": 17135,
+        "ranges": 15910,
+        "bin_overhead": 168
+      },
+      {
+        "json": "rsds_84db6758-d055-4532-873e-7a689d64b46f_1.json",
+        "bin": "b86e9f2b-53bc-4b7c-8e05-21865acbe7fb.bin",
+        "mod": "TheCallistoProtocol-Win64-Shipping.exe",
+        "bin_size": 8501184,
+        "branches": 123725,
+        "ranges": 111000,
+        "bin_overhead": 184
+      },
+      {
+        "json": "rsds_85288180-9fd2-d35f-4349-c83eaad3cbb0_2.json",
+        "bin": "f4b06e35-cea6-4550-9944-257e515c2e12.bin",
+        "mod": "OblivionRemastered-Win64-Shipping.exe",
+        "bin_size": 8021360,
+        "branches": 118207,
+        "ranges": 102903,
+        "bin_overhead": 184
+      },
+      {
+        "json": "rsds_897c60ac-6ccc-4d1e-93f7-fd952c3d31ed_1.json",
+        "bin": "f98d558b-2c7b-4aca-beaf-3abfb08ec582.bin",
+        "mod": "MetroExodus.exe",
+        "bin_size": 4330568,
+        "branches": 62017,
+        "ranges": 57804,
+        "bin_overhead": 160
+      },
+      {
+        "json": "rsds_a2c6e341-2954-4557-baaa-5969d736b5f2_1.json",
+        "bin": "f48edb60-d041-4610-9661-d9264cd0c1b9.bin",
+        "mod": "Wonderlands.exe",
+        "bin_size": 10035896,
+        "branches": 145731,
+        "ranges": 131453,
+        "bin_overhead": 160
+      },
+      {
+        "json": "rsds_a995de62-74bf-49d8-a0b6-6d1d63ff41b0_1.json",
+        "bin": "ea6394aa-fa77-402c-bdf1-59dbc7bca52d.bin",
+        "mod": "ffxiv_dx11.exe",
+        "bin_size": 4631424,
+        "branches": 66536,
+        "ranges": 61557,
+        "bin_overhead": 160
+      },
+      {
+        "json": "rsds_b0385946-e0c4-4bac-bebc-afab8fa12f51_1.json",
+        "bin": "c8d6f4cc-f373-413a-bde8-12f237121cde.bin",
+        "mod": "Borderlands3.exe",
+        "bin_size": 10510736,
+        "branches": 153449,
+        "ranges": 136644,
+        "bin_overhead": 168
+      },
+      {
+        "json": "rsds_cabd3fa6-4e04-4222-b764-108d6753e234_1.json",
+        "bin": "f1d65d50-9413-4aae-b83e-5e71cc56241b.bin",
+        "mod": "Returnal-Renderer-Win64-Shipping.dll",
+        "bin_size": 1358552,
+        "branches": 17572,
+        "ranges": 20484,
+        "bin_overhead": 184
+      },
+      {
+        "json": "rsds_dfdefe2e-bdab-4481-b903-93626c80a2e7_5.json",
+        "bin": "7ea09e57-28fb-4d43-8797-9eda83721777.bin",
+        "mod": "Warframe.x64.exe",
+        "bin_size": 5858264,
+        "branches": 88626,
+        "ranges": 72283,
+        "bin_overhead": 168
+      },
+      {
+        "json": "rsds_e1a7d0d5-c6da-4948-b788-ecfdaa4a7aef_1.json",
+        "bin": "ce1fc526-0925-417b-b47c-112d65940655.bin",
+        "mod": "LittleNightmaresIII.exe",
+        "bin_size": 8516856,
+        "branches": 122094,
+        "ranges": 113529,
+        "bin_overhead": 168
+      },
+      {
+        "json": "rsds_e5511a07-7a41-4c6a-a0de-ae297103edd7_2.json",
+        "bin": "ca71066f-3753-4252-ad28-c866f9f9e96b.bin",
+        "mod": "HITMAN3.exe",
+        "bin_size": 6395320,
+        "branches": 90111,
+        "ranges": 87210,
+        "bin_overhead": 160
+      },
+      {
+        "json": "rsds_e6709b9e-14fd-49ff-adac-3d19b3ebd946_1.json",
+        "bin": "2978004a-3499-4a36-91b2-c4011d9c1a10.bin",
+        "mod": "Homeworld3.exe",
+        "bin_size": 10243304,
+        "branches": 150857,
+        "ranges": 131527,
+        "bin_overhead": 160
+      },
+      {
+        "json": "rsds_ecbf7617-1a06-43e9-8f88-29d0e56a9cfe_1.json",
+        "bin": "9385fb2b-c245-43bb-a2ed-1e7572249655.bin",
+        "mod": "ffxiv_dx11.exe",
+        "bin_size": 5372432,
+        "branches": 77490,
+        "ranges": 71021,
+        "bin_overhead": 160
+      },
+      {
+        "json": "rsds_efa210c4-5b63-4543-920a-de1d24548b52_10.json",
+        "bin": "5a32250a-a46c-48d4-b885-19402d92d119.bin",
+        "mod": "SOTTR.exe",
+        "bin_size": 6712344,
+        "branches": 95571,
+        "ranges": 90292,
+        "bin_overhead": 160
+      },
+      {
+        "json": "rsds_f40641ba-724b-47ca-b935-ebc62a45ff40_3.json",
+        "bin": "1dc82a0c-6133-412b-8e72-bd63ef090186.bin",
+        "mod": "ACMirage.exe",
+        "bin_size": 19684384,
+        "branches": 295668,
+        "ranges": 245547,
+        "bin_overhead": 160
+      },
+      {
+        "json": "SHA512_File_0d14ebcd-b705-87c3-90b7-b827a441733f.json",
+        "bin": "e3aee33d-ba43-44c0-967e-c65b11578881.bin",
+        "mod": "UnityPlayer.dll",
+        "bin_size": 5230672,
+        "branches": 74446,
+        "ranges": 70394,
+        "bin_overhead": 224
+      },
+      {
+        "json": "SHA512_File_c0d02f98-78da-837c-a4cd-2e29dcf813b7.json",
+        "bin": "80eb0d34-17d7-4ff6-ae9a-ec8e625c7c59.bin",
+        "mod": "UnityPlayer_LVB.dll",
+        "bin_size": 4512752,
+        "branches": 61858,
+        "ranges": 63694,
+        "bin_overhead": 224
+      }
+    ]
+  },
+  "A-014_extra": {
+    "pc_fn_bounds": [
+      "0x109c10",
+      "0x10c09e"
+    ],
+    "mt19937_5489_in_clang_text": [],
+    "dptf_sample_strs": [
+      "BtImageToCatalogFilename",
+      "BtMessageBaseCloseChannel",
+      "IpcClientChannelClose",
+      "IpcServerChannelClose",
+      "KERNEL32",
+      "RdtCatApoCoreClass",
+      "RdtCatCriticalThreads",
+      "RdtCatEnabled",
+      "RdtCatExclusiveL3Allocation",
+      "RdtCatMode",
+      "RdtCatNonCriticalL3Constriction",
+      "RdtCatTuningParameters",
+      "applyPrefetcherTuning",
+      "applyRdtCatConfiguration",
+      "buildRdtCatCriticalCoreMask",
+      "buildRdtCatCriticalModuleMask",
+      "buildRdtCatPCoreMask",
+      "initializePrefetcherTuning",
+      "isIpfRdtCatTuningSupported",
+      "isRdtCatTuningSupported",
+      "isValidRdtCatConfiguration",
+      "rdtCatApoCoreClass",
+      "rdtCatEnabled",
+      "rdtCatMode",
+      "resetPrefetcherTuning",
+      "resetRdtCatConfiguration",
+      "storeOriginalPrefetcherTuningParameters",
+      "updateRdtCatApplicationsCriticalCoreModuleMasks"
+    ],
+    "apo_procs64_interesting_strs": [
+      ".detourc",
+      ".detourd",
+      "@.detourc",
+      "@.detourd",
+      "APO_PROCS64.dll",
+      "ApoInit",
+      "C:\\jenkins\\workspace\\dptf\\Src\\DPTF\\Windows\\Drivers\\APO_Hooks\\projects\\Build\\x64\\",
+      "CryptMsgGetParam",
+      "GetCurrentProcess",
+      "GetCurrentProcessId",
+      "GetLogicalProcessorInformation",
+      "GetLogicalProcessorInformationEx",
+      "GetProcAddress",
+      "IbtInit",
+      "IsProcessorFeaturePresent",
+      "KERNEL32.dll",
+      "LdrGetProcedureAddress",
+      "ProBuildRelease\\APO_PROCS64.pdb",
+      "SetIbtConfig",
+      "TerminateProcess"
+    ],
+    "kpe_apo_sys_interesting_wstrs": [
+      ", PollingInterval=%us, ThreadPinningMask=0x%llX, PinAlgorithm=%u",
+      "APO_PROCS64.dll",
+      "Intel(R) Dynamic Tuning KPE APO driver",
+      "KpeApoEtwProvider",
+      "[KPE_APO][%S@%S#%d]:   Rank %u: Core %u (Performance=%llu)",
+      "[KPE_APO][%S@%S#%d]:   Thread %p already has correct affinity 0x%llx, skipping",
+      "[KPE_APO][%S@%S#%d]:   Thread %p is pinned to HWP core, skipping restriction",
+      "[KPE_APO][%S@%S#%d]:   [%u] Thread %p: Priority=%d, Util=%llu",
+      "[KPE_APO][%S@%S#%d]:  Added candidate: ThreadId=%p Priority=%d DeltaUtil=%llu",
+      "[KPE_APO][%S@%S#%d]:  Assigned %u threads to HWP cores for process %p",
+      "[KPE_APO][%S@%S#%d]:  Assigned thread %p (deltaUtil=%llu, priority=%d) to mask 0",
+      "[KPE_APO][%S@%S#%d]:  Assigned thread %p dropped to rank %u (outside stability w",
+      "[KPE_APO][%S@%S#%d]:  Assignment poll %u",
+      "[KPE_APO][%S@%S#%d]:  Candidate %p (pri=%d) has priority delta %d over slot %u (",
+      "[KPE_APO][%S@%S#%d]:  Candidate %p (util=%llu) exceeds threshold for slot %u (cu",
+      "[KPE_APO][%S@%S#%d]:  Candidate %p (util=%llu, pri=%d) better than slot %u (%p, ",
+      "[KPE_APO][%S@%S#%d]:  Candidate %p (util=%llu, pri=%d) insufficient to replace s",
+      "[KPE_APO][%S@%S#%d]:  Clearing slot %u (pending thread %p didn't return)",
+      "[KPE_APO][%S@%S#%d]:  Deferred restore for thread %p (was on core %u) - will che",
+      "[KPE_APO][%S@%S#%d]:  Found %u candidate threads for process %p (skipped %u)",
+      "[KPE_APO][%S@%S#%d]:  Pending restore list full, cannot defer thread %p",
+      "[KPE_APO][%S@%S#%d]:  Pending thread %p no longer exists, skipping restore",
+      "[KPE_APO][%S@%S#%d]:  Pending thread %p returned in top %u - will be reassigned ",
+      "[KPE_APO][%S@%S#%d]:  Restored evicted thread %p -> affinity 0x%llx",
+      "[KPE_APO][%S@%S#%d]:  Restricted %u non-pinned threads from %u reserved HWP core",
+      "[KPE_APO][%S@%S#%d]:  Skipping candidate %p for slot %u - already tracked in slo",
+      "[KPE_APO][%S@%S#%d]:  Skipping thread %p (deltaUtil=%llu < threshold=%llu, %u%%)",
+      "[KPE_APO][%S@%S#%d]:  Sorted %u threads by utilization, then priority",
+      "[KPE_APO][%S@%S#%d]:  Stability window - keeping thread %p in slot %u (rank %u/%",
+      "[KPE_APO][%S@%S#%d]:  Thread %p already assigned with mask 0x%llx (rank %u, delt"
+    ]
+  },
+  "A-016_ref": {
+    "total_files": 226,
+    "by_ext": {
+      ".py": 115,
+      ".pyc": 111
+    },
+    "top_dirs": {
+      "<root>": 115,
+      "__pycache__": 111
+    },
+    "retained_provenance": "Retained iBOT task summaries and November 25 recovery audit",
+    "retained_inputs": {
+      "intel_dll": {
+        "name": "ibtpgo64.dll",
+        "size_bytes": 36277824,
+        "sha256": "450c09e3a7268dd6ccffdb0afed69c36af42ad650daee8777e8adfca9182a454"
+      },
+      "windows_kernel": {
+        "version": "10.0.26100.9711",
+        "size_bytes": 13131136,
+        "sha256": "4a6af9a3dbbeb440c4a9fbe8a4d6832eae751ac3a85860d860b8313a737a2e3a",
+        "selected_range": {
+          "rva": "0x3fdb90",
+          "size_bytes": 521,
+          "sha256": "064b13672c5506c5ef4efcbdb32ce922e384994831748aa3f5633231aad9ffc0"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,332 @@
+{
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "agent_sha256": "c810ff30323b00896b6693918006889c7b40be9dc08ca98cfdef8ca976e29441",
+  "zlib_sha256": "c17c73cb781ed3b14f7a9b5b28bf59a7ff45af2b8f3f869bd40ef219c2f57688",
+  "profile_identity": {
+    "sha512": "b3a57ee925ef77281d54f1615f4343b699e4009b56a1ab3003967963c88072f751360a8d165b93751b2d90309b6179934d9850a443aeeb81eeff219e03741126",
+    "agent_verified": true,
+    "translator_matched": true,
+    "changed_digest_rejected": true,
+    "branch_rows": 602,
+    "branch_executions": 282502,
+    "interval_rows": 803,
+    "interval_executions": 282748
+  },
+  "branch_rate_results": {
+    "11910": {
+      "loaded_base": "0x140000000",
+      "output_rva": 196608,
+      "output_va": "0x140030000",
+      "image_bytes_len": 43804,
+      "unlinked_sha256": "1d2da8c09a927a53cbac087b1658fd1a3da1f679f4e5aff006436d31a130429c",
+      "linked_sha256": "f9872d928096ec77a1dc70173bd08745e90fff3f0ac0f5d3858ecc0e7d426361",
+      "native_pass": {
+        "default_options": {
+          "min_execution_count": 1000,
+          "min_known_rate_percent": 5,
+          "min_mispredict_count": 10000,
+          "max_region_instructions": 10,
+          "max_region_blocks": 2,
+          "max_stack_instructions": 5,
+          "function_limit": 0,
+          "region_start": 0,
+          "dry_run": 0
+        },
+        "stages": [],
+        "rewrites": 0,
+        "head_count": 216832,
+        "taken_samples": 216832,
+        "taken_misses": 11910,
+        "fallthrough_samples": 21376,
+        "blocks_before": 32,
+        "blocks_after": 32,
+        "compared_functions": 23
+      },
+      "functions_count": 23,
+      "passes": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "hot_span": [
+        1488,
+        2016
+      ],
+      "region_offset": 1613,
+      "region_join_offset": 1619,
+      "region_len": 6,
+      "region_x64": "0f831d000000",
+      "region_insns": [
+        "jae 0x670"
+      ],
+      "expected_linked_sha256": "f9872d928096ec77a1dc70173bd08745e90fff3f0ac0f5d3858ecc0e7d426361",
+      "expected_image_bytes_len": 43804,
+      "expected_region_x64": "0f831d000000",
+      "linked_sha256_match": true,
+      "image_bytes_len_match": true,
+      "region_x64_match": true,
+      "blocks_match": true,
+      "compression_check": [
+        {
+          "calls": 1861,
+          "outcomes": {
+            "skip": 1694,
+            "execute": 167
+          },
+          "outcome_sequence_sha256": "9e1d7f2081b4822441e4de56df9604a217c5345a963eefe2d9045b423d227362",
+          "streams": [
+            [
+              "text",
+              0,
+              "61a6c1e2151b468bc45ea37c1b5dd2a3e2e4792d110853af878fd77266e3ba8e"
+            ],
+            [
+              "text",
+              1,
+              "12dfdb0d954d878186c5025bc877070c83bad78694b1efd86fb741fb53421e2d"
+            ],
+            [
+              "text",
+              6,
+              "c778c6f065a705fa517f1c758ca146bc7ba88c5f5bd86f865be6b1d89a22f938"
+            ],
+            [
+              "text",
+              9,
+              "744a939c7c188ed4ffc48afc45dac6afc0ee4b18163924d325202f3ce9e54ca8"
+            ],
+            [
+              "high_entropy",
+              0,
+              "997b231c3261687fe92f615d1e2f5e87a107c7b7a4f904076dc7a3d6bfbb924d"
+            ],
+            [
+              "high_entropy",
+              1,
+              "997b231c3261687fe92f615d1e2f5e87a107c7b7a4f904076dc7a3d6bfbb924d"
+            ],
+            [
+              "high_entropy",
+              6,
+              "7d88d72cc74f6f07ea4da91f459d92a625b7e917ecc3dda2d735ec85cfd84272"
+            ],
+            [
+              "high_entropy",
+              9,
+              "119840cc7545f4cf550f2843d7d33f0f0029fc3d324fe3f689c9a425e70e244b"
+            ],
+            [
+              "mixed",
+              0,
+              "2eeb3578e4472e3f124f4c284bb9e72cf8aa316dabbf6e3c63badce703c0dc79"
+            ],
+            [
+              "mixed",
+              1,
+              "bf0458a365d0e18bfd77885776c5464de0ae527d4a2344bbb7d9074cdc70232b"
+            ],
+            [
+              "mixed",
+              6,
+              "6f91c5f1be9947715673452a422fe3d428e0a83fa7880d2cb9de6126b0e8570e"
+            ],
+            [
+              "mixed",
+              9,
+              "4a9a470b6cc03fbaac6a0e1bac8b2b48e521dd67a845a9dd4b01bbde68f32300"
+            ]
+          ]
+        },
+        {
+          "offset": 1613,
+          "join_offset": 1619,
+          "x64": "0f831d000000",
+          "instructions": [
+            "jae"
+          ]
+        }
+      ]
+    },
+    "11911": {
+      "loaded_base": "0x140000000",
+      "output_rva": 196608,
+      "output_va": "0x140030000",
+      "image_bytes_len": 43820,
+      "unlinked_sha256": "c589b568d41ded596a5ae4a49e0f94b7249925721878e8381cee9c58eeebb14c",
+      "linked_sha256": "be812e077a4741338ac7507c0ef7ba609c00b13219acb83eb2af32b04297e9bf",
+      "native_pass": {
+        "default_options": {
+          "min_execution_count": 1000,
+          "min_known_rate_percent": 5,
+          "min_mispredict_count": 10000,
+          "max_region_instructions": 10,
+          "max_region_blocks": 2,
+          "max_stack_instructions": 5,
+          "function_limit": 0,
+          "region_start": 0,
+          "dry_run": 0
+        },
+        "stages": [
+          31060296,
+          31060344,
+          31060320,
+          31060136,
+          31060160,
+          31059880,
+          31059904,
+          31060184,
+          31060208
+        ],
+        "rewrites": 1,
+        "head_count": 216832,
+        "taken_samples": 216832,
+        "taken_misses": 11911,
+        "fallthrough_samples": 21376,
+        "blocks_before": 32,
+        "blocks_after": 31,
+        "compared_functions": 23
+      },
+      "functions_count": 23,
+      "passes": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "hot_span": [
+        1488,
+        2032
+      ],
+      "region_offset": 1613,
+      "region_join_offset": 1656,
+      "region_len": 43,
+      "region_x64": "488d6424f00f9244240980442409000f944424084c89042441c1e802807c2408014c0f450424488d642410",
+      "region_insns": [
+        "lea rsp, [rsp - 0x10]",
+        "setb byte ptr [rsp + 9]",
+        "add byte ptr [rsp + 9], 0",
+        "sete byte ptr [rsp + 8]",
+        "mov qword ptr [rsp], r8",
+        "shr r8d, 2",
+        "cmp byte ptr [rsp + 8], 1",
+        "cmovne r8, qword ptr [rsp]",
+        "lea rsp, [rsp + 0x10]"
+      ],
+      "expected_linked_sha256": "be812e077a4741338ac7507c0ef7ba609c00b13219acb83eb2af32b04297e9bf",
+      "expected_image_bytes_len": 43820,
+      "expected_region_x64": "488d6424f00f9244240980442409000f944424084c89042441c1e802807c2408014c0f450424488d642410",
+      "linked_sha256_match": true,
+      "image_bytes_len_match": true,
+      "region_x64_match": true,
+      "blocks_match": true,
+      "compression_check": [
+        {
+          "calls": 1861,
+          "outcomes": {
+            "skip": 1694,
+            "execute": 167
+          },
+          "outcome_sequence_sha256": "9e1d7f2081b4822441e4de56df9604a217c5345a963eefe2d9045b423d227362",
+          "streams": [
+            [
+              "text",
+              0,
+              "61a6c1e2151b468bc45ea37c1b5dd2a3e2e4792d110853af878fd77266e3ba8e"
+            ],
+            [
+              "text",
+              1,
+              "12dfdb0d954d878186c5025bc877070c83bad78694b1efd86fb741fb53421e2d"
+            ],
+            [
+              "text",
+              6,
+              "c778c6f065a705fa517f1c758ca146bc7ba88c5f5bd86f865be6b1d89a22f938"
+            ],
+            [
+              "text",
+              9,
+              "744a939c7c188ed4ffc48afc45dac6afc0ee4b18163924d325202f3ce9e54ca8"
+            ],
+            [
+              "high_entropy",
+              0,
+              "997b231c3261687fe92f615d1e2f5e87a107c7b7a4f904076dc7a3d6bfbb924d"
+            ],
+            [
+              "high_entropy",
+              1,
+              "997b231c3261687fe92f615d1e2f5e87a107c7b7a4f904076dc7a3d6bfbb924d"
+            ],
+            [
+              "high_entropy",
+              6,
+              "7d88d72cc74f6f07ea4da91f459d92a625b7e917ecc3dda2d735ec85cfd84272"
+            ],
+            [
+              "high_entropy",
+              9,
+              "119840cc7545f4cf550f2843d7d33f0f0029fc3d324fe3f689c9a425e70e244b"
+            ],
+            [
+              "mixed",
+              0,
+              "2eeb3578e4472e3f124f4c284bb9e72cf8aa316dabbf6e3c63badce703c0dc79"
+            ],
+            [
+              "mixed",
+              1,
+              "bf0458a365d0e18bfd77885776c5464de0ae527d4a2344bbb7d9074cdc70232b"
+            ],
+            [
+              "mixed",
+              6,
+              "6f91c5f1be9947715673452a422fe3d428e0a83fa7880d2cb9de6126b0e8570e"
+            ],
+            [
+              "mixed",
+              9,
+              "4a9a470b6cc03fbaac6a0e1bac8b2b48e521dd67a845a9dd4b01bbde68f32300"
+            ]
+          ]
+        },
+        {
+          "offset": 1613,
+          "join_offset": 1656,
+          "x64": "488d6424f00f9244240980442409000f944424084c89042441c1e802807c2408014c0f450424488d642410",
+          "instructions": [
+            "lea",
+            "setb",
+            "add",
+            "sete",
+            "mov",
+            "shr",
+            "cmp",
+            "cmovne",
+            "lea"
+          ]
+        }
+      ]
+    }
+  },
+  "all_exact_match": true
+}

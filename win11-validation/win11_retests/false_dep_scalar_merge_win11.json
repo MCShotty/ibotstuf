@@ -1,0 +1,77 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "ranges": {
+    "find_scalar_merge_source": {
+      "start_rva": 3814432,
+      "end_rva": 3814534,
+      "sha256": "26ca19b97363b397b6f45e22ddbfa9a42c7a334bf36cf1f7d9f436fd7407d412",
+      "instructions": 22
+    },
+    "replace_scalar_merge_source": {
+      "start_rva": 3814576,
+      "end_rva": 3814694,
+      "sha256": "75905b2e1d730a29929b079f8b0f2374a75343ec968cea9ee0d85972ea3c85cd",
+      "instructions": 31
+    },
+    "build_scalar_merge_restore_instruction": {
+      "start_rva": 3814736,
+      "end_rva": 3815131,
+      "sha256": "8a0cea21b2c7fcaa5749b26c21c72187297be55cd18fc1575c65a183c8d0c0ec",
+      "instructions": 100
+    },
+    "append_register_operand": {
+      "start_rva": 3028912,
+      "end_rva": 3029012,
+      "sha256": "6127b233d50e58fdda80129b2e51444f5d2b4eb3bc181ab0d6ffc58a21ceacfd",
+      "instructions": 27
+    },
+    "copy_optional_restore_instruction": {
+      "start_rva": 3876464,
+      "end_rva": 3876535,
+      "sha256": "da48f9b8c3bc04580957713c8e7fcfdba958f9642206e180e7cb8c74f485ccf7",
+      "instructions": 23
+    }
+  },
+  "legacy_xmm_class": {
+    "class_rva": 24483968,
+    "bitmap_rva": 25184912,
+    "bits": "0000000000000000000000000000000080ff7f",
+    "members": [
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150
+    ]
+  },
+  "jump_table_sha256": {
+    "0x3a3488": "b4a05d179e6dc89796b5bfbc2043240a84a60fcb56a4f0f81d792f2bbf2293cf",
+    "0x3a3528": "6cd6198c927a0754b779e2be1be5bdb8ccd0f9f180e0107388d0bdfed0e2aca5"
+  },
+  "synthetic_inputs": [
+    "opcode IDs and decoded operands",
+    "requested register lane ranges and runtime allocation"
+  ],
+  "comparison": {
+    "catalog_opcodes": 19817,
+    "recognized_opcodes": 8,
+    "operand_replacements": 136,
+    "rejected_replacements": 20193,
+    "restore_requests": 2645,
+    "emitted_restores": 512,
+    "rejected_restores": 2133,
+    "aliased_restore_registers": 32,
+    "result_sha256": "b6e59a0d22cc61d7813492db1b8372d78a749a6d48fb9c27c33b11573860f033"
+  }
+}

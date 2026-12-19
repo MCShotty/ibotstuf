@@ -1,0 +1,62 @@
+{
+  "register_abi_count": 20,
+  "registers": [
+    "RSP",
+    "RIP",
+    "RBX",
+    "RBP",
+    "RSI",
+    "RDI",
+    "R12",
+    "R13",
+    "R14",
+    "R15",
+    "XMM6",
+    "XMM7",
+    "XMM8",
+    "XMM9",
+    "XMM10",
+    "XMM11",
+    "XMM12",
+    "XMM13",
+    "XMM14",
+    "XMM15"
+  ],
+  "pe_seh_inspection": {
+    "pe_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+    "pdata_records": 91464,
+    "chained_cold_fragments": 28683,
+    "ehandler_protected_functions": 7930,
+    "distinct_in_module_handlers": 8,
+    "sample_handler_rvas": [
+      "0x44fb68",
+      "0x879954",
+      "0x16ed140",
+      "0x16ede70",
+      "0x16edef8",
+      "0x171a248",
+      "0x171a724",
+      "0x1722f28"
+    ]
+  },
+  "cleanroom_matrix": {
+    "profiles": [
+      "mixed",
+      "even",
+      "odd"
+    ],
+    "modes": [
+      "runtime",
+      "staticbt"
+    ],
+    "load_bases": [
+      25165824,
+      41943040
+    ],
+    "dispatches_verified": 96,
+    "entry_thunk_checks": 48,
+    "boundary_checks": 432,
+    "registers_checked_per_boundary": 20,
+    "differences": 0
+  }
+}

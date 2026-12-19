@@ -1,0 +1,47 @@
+{
+  "os": "Windows-11-10.0.26300-SP0",
+  "ntdll_path": "C:\\Windows\\System32\\ntdll.dll",
+  "ntdll_sha256": "7506e16aad8457c41b51983d98eb7fedf58b3f9a0cf006bc4702d83637adf0e6",
+  "real_intel_zlib_11910": {
+    "image": "zlib_intel_11910",
+    "runtime_functions_registered": 34,
+    "hot_functions": 20,
+    "chained_cold_fragments": 14,
+    "prologue_boundary_checks": 155,
+    "hot_body_boundary_checks": 6296,
+    "cold_fragment_boundary_checks": 3801,
+    "total_boundary_checks": 10252,
+    "registers_per_check": 20,
+    "differences": 0,
+    "diff_samples": []
+  },
+  "real_intel_zlib_11911": {
+    "image": "zlib_intel_11911",
+    "runtime_functions_registered": 34,
+    "hot_functions": 20,
+    "chained_cold_fragments": 14,
+    "prologue_boundary_checks": 155,
+    "hot_body_boundary_checks": 6300,
+    "cold_fragment_boundary_checks": 3801,
+    "total_boundary_checks": 10256,
+    "registers_per_check": 20,
+    "differences": 0,
+    "diff_samples": []
+  },
+  "gswriter_seh_handler_matrix": {
+    "configs": 12,
+    "bases_used": [
+      "0x14982820000",
+      "0x14982930000"
+    ],
+    "ehandler_direct_dispatches_verified": 12,
+    "entry_thunk_checks": 48,
+    "hot_body_checks": 784,
+    "cold_fragment_checks": 576,
+    "total_boundary_checks": 1408,
+    "registers_per_check": 20,
+    "differences": 0
+  },
+  "grand_total_boundary_checks": 21916,
+  "grand_total_differences": 0
+}

@@ -1,0 +1,773 @@
+{
+  "A-001": {
+    "installer_size": 103793648,
+    "installer_sha256": "33a77d76cde1923e153098cbe56d85504741c5430ec6449ae7dbd41be599b786",
+    "installer_sha512": "07e7408bddd6838549df5e74b0671e316c156dfdcb1aed493c836a19c628c4cde7684386c1b6a84a774924d349ad0160ea5900547dd9692aefa0cf72f0797cd8",
+    "installer_version": {
+      "fixed_file_version": "26.8.100.3",
+      "fixed_product_version": "26.8.100.3",
+      "strings": {
+        "CompanyName": "Intel Corporation",
+        "FileDescription": "Intel(R) Platform Performance Package Installer (26.08.100.3)",
+        "FileVersion": "26.08.100.3",
+        "InternalName": "burn",
+        "OriginalFilename": "PlatformPerformancePackageInstaller.exe",
+        "ProductName": "Intel(R) Platform Performance Package Installer (26.08.100.3)",
+        "ProductVersion": "26.08.100.3",
+        "LegalCopyright": "Copyright 2026 Intel Corporation. All rights reserved."
+      }
+    },
+    "mscf_containers": [
+      {
+        "offset_hex": "0x1a0c00",
+        "size": 215282,
+        "sha256": "10212b7feb2984c6c0dae42d78efbb8d2ffaacd82dd6f1952a6da6a4c85b13ad",
+        "sha512": "fea0858f2165c7cd65e9f95f26e4ba4e4084b79e2aff0edf40dc2ff4f460508f63bb63791fdc3f3048fa5e2af9d715f9a8b45394d6b3d1fad0269e534abe44f0"
+      },
+      {
+        "offset_hex": "0x1d8378",
+        "size": 101847544,
+        "sha256": "1e10f2d305a116d9713e086dda61ec06d476e0edf0d15addf7981bc7fc5b9701",
+        "sha512": "13f331efa38f50c8b99cd05ad7e4d4e9ebda8658bef5a0defb81bdcd34a7588ae9a1ccce42788b76128adde6a7c2c047727c31ffa0218a6e5e19e2897695a551"
+      },
+      {
+        "offset_hex": "0x1cae9bc",
+        "size": 296898,
+        "sha256": "395118ca6da0a97ad132944415ce1102a5230a44e4c6823bf3ce3335d5776dac",
+        "sha512": "bd7b7cac5af41e232ad12f535509d2445716cecbb8d8ee86ae262f0594bb25a0e4fd382b35dae4dd4af1d1593d77fd31d9cd6433ed66284b2eaf95c59c944316"
+      }
+    ],
+    "kpe_msi_size": 55812096,
+    "kpe_msi_sha256": "5a51948d8675bd890a8852ee2d349919b98ef957ae10abca5e284309b699a53a",
+    "kpe_msi_sha512": "f178b0fd83978a8e50bd75c11bb395a5168638ee142a1c48213b99fab897dcac6b2ce2bb988fabfb35656d8145dba807829ac52eec288e9dca4087c05d7986dc",
+    "kpe_msi_embedded_cabs": [
+      {
+        "offset_hex": "0xa5000",
+        "size": 54977193,
+        "sha256": "62b64fd256c26d038d1415fe25d9c0b2b9f3f65b6f35b9162f3ed9ae2dca69ba"
+      }
+    ],
+    "extracted_kpe_cabs": [],
+    "repo_acquisition_summary": {
+      "installer": {
+        "size_bytes": 103793648,
+        "sha256": "33a77d76cde1923e153098cbe56d85504741c5430ec6449ae7dbd41be599b786",
+        "matches_intel_published_sha256": true,
+        "version": "26.08.100.3",
+        "name": "PlatformPerformancePackageInstaller.exe",
+        "published_at": "https://www.intel.com/content/www/us/en/download/869519/intel-platform-performance-package.html"
+      },
+      "burn_containers": [
+        {
+          "name": "ux.cab",
+          "offset": "0x1a0c00",
+          "size_bytes": 215282,
+          "sha256": "10212b7feb2984c6c0dae42d78efbb8d2ffaacd82dd6f1952a6da6a4c85b13ad"
+        },
+        {
+          "name": "attached.cab",
+          "offset": "0x1d8378",
+          "size_bytes": 101847544,
+          "sha256": "1e10f2d305a116d9713e086dda61ec06d476e0edf0d15addf7981bc7fc5b9701"
+        }
+      ],
+      "attached_cabinet_sha512": "13f331efa38f50c8b99cd05ad7e4d4e9ebda8658bef5a0defb81bdcd34a7588ae9a1ccce42788b76128adde6a7c2c047727c31ffa0218a6e5e19e2897695a551",
+      "attached_cabinet_matches_burn_manifest": true,
+      "kpe_installer": {
+        "payload_id": "APOKPEDriver",
+        "cabinet_member": "a7",
+        "name": "KPEInstallerPackage.msi",
+        "size_bytes": 55812096,
+        "sha256": "5a51948d8675bd890a8852ee2d349919b98ef957ae10abca5e284309b699a53a",
+        "sha512": "f178b0fd83978a8e50bd75c11bb395a5168638ee142a1c48213b99fab897dcac6b2ce2bb988fabfb35656d8145dba807829ac52eec288e9dca4087c05d7986dc",
+        "verified_manifest_sha512": true
+      },
+      "kpe_artifacts_cabinet_sha256": "571eddebd61ed67128174f824030f52ece7caa04baac989d55c87d4c998d4c04",
+      "reference_dll": {
+        "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+        "size_bytes": 36988664,
+        "file_version": "1.0.10072.1125",
+        "fixed_file_version": "1.1.0.0",
+        "msi_file_key": "flsNzemJErRMisGAAgI8B2G2xMe2oQ",
+        "msi_sequence": 4,
+        "path_relative_to_ibot": "inputs/vendor/a76bf4c8f8bdce1c/ibtpgo64.dll",
+        "checkpoint_380_sha256": "450c09e3a7268dd6ccffdb0afed69c36af42ad650daee8777e8adfca9182a454",
+        "matches_checkpoint_380_sha256": false
+      },
+      "executable_code_run": false
+    }
+  },
+  "A-002": {
+    "ibtpgo64.dll": {
+      "path": "packages\\KPEInstallerPackage\\files\\PFiles64\\Intel Corporation\\Intel(R) KPE Driver\\ibtpgo64.dll",
+      "size": 36988664,
+      "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+      "pe_timestamp_hex": "0x6a54c69b",
+      "pe_timestamp_utc": "2026-07-13T11:06:03+00:00",
+      "version_info": {
+        "fixed_file_version": "1.1.0.0",
+        "fixed_product_version": "1.1.0.0",
+        "strings": {
+          "CompanyName": "Intel Corporation",
+          "FileDescription": "Intel (R) Application Optimization extension",
+          "FileVersion": "1.0.10072.1125",
+          "InternalName": "ibtpgo64.dll",
+          "LegalCopyright": "Copyright (C) 2025 Intel Corporation",
+          "OriginalFilename": "ibtpgo64.dll",
+          "ProductName": "Intel (R) Application Optimization",
+          "ProductVersion": "1.0.10072.1125"
+        }
+      },
+      "has_authenticode_dir": true,
+      "authenticode_dir_offset": "0x2341200",
+      "authenticode_dir_size": 21752,
+      "manifest_sig": null
+    },
+    "kpe_apo.sys": {
+      "path": "packages\\KPEInstallerPackage\\files\\PFiles64\\Intel Corporation\\Intel(R) KPE Driver\\kpe_apo.sys",
+      "size": 133880,
+      "sha256": "c9dd2db9c3d776b77b95bbd1ac4fc74c98c8c9abb47c8fcbe6e0d8c56bd02ac6",
+      "pe_timestamp_hex": "0x6a60e40c",
+      "pe_timestamp_utc": "2026-07-22T15:38:52+00:00",
+      "version_info": {
+        "fixed_file_version": "9.1.10011.2963",
+        "fixed_product_version": "9.1.10011.2963",
+        "strings": {
+          "CompanyName": "Intel Corporation",
+          "FileDescription": "Intel(R) Dynamic Tuning KPE APO driver",
+          "FileVersion": "9.1.10011.2963",
+          "InternalName": "kpe_apo.sys",
+          "LegalCopyright": "Copyright (c) 2013-2026 Intel Corporation All Rights Reserved ",
+          "OriginalFilename": "kpe_apo.sys",
+          "ProductName": "Intel(R) Dynamic Tuning",
+          "ProductVersion": "9.1.10011.2963"
+        }
+      },
+      "has_authenticode_dir": true,
+      "authenticode_dir_offset": "0x1b600",
+      "authenticode_dir_size": 21752,
+      "manifest_sig": null
+    },
+    "APO_PROCS64.dll": {
+      "path": "packages\\KPEInstallerPackage\\files\\PFiles64\\Intel Corporation\\Intel(R) KPE Driver\\APO_PROCS64.dll",
+      "size": 59640,
+      "sha256": "97fef0e3ad94fc8c7497a1905c32936a93ffd308549932e60de804c76cf43aff",
+      "pe_timestamp_hex": "0x6a60e413",
+      "pe_timestamp_utc": "2026-07-22T15:38:59+00:00",
+      "version_info": {
+        "fixed_file_version": "9.1.10011.2963",
+        "fixed_product_version": "9.1.10011.2963",
+        "strings": {
+          "CompanyName": "Intel Corporation",
+          "FileDescription": "Intel(R) Application Optimization DLL",
+          "FileVersion": "9.1.10011.2963",
+          "InternalName": "APO_PROCS64.dll",
+          "LegalCopyright": "Copyright (c) 2013-2026 Intel Corporation All Rights Reserved ",
+          "OriginalFilename": "APO_PROCS64.dll",
+          "ProductName": "Intel(R) Dynamic Tuning",
+          "ProductVersion": "9.1.10011.2963"
+        }
+      },
+      "has_authenticode_dir": true,
+      "authenticode_dir_offset": "0x9400",
+      "authenticode_dir_size": 21752,
+      "manifest_sig": null
+    },
+    "apo.config": {
+      "path": "packages\\DTTInstallerPackage\\files\\PFiles64\\Intel Corporation\\Intel(R) Dynamic Tuning Technology Drivers\\x64\\configuration\\apo.config",
+      "size": 25735,
+      "sha256": "5775fc9e150983e812bfd895d1efba3a6363bef49ab80ce63a14fe43bf268757"
+    },
+    "DptfPolicyApplicationOptimizer.dll": {
+      "path": "packages\\DTTInstallerPackage\\files\\PFiles64\\Intel Corporation\\Intel(R) Dynamic Tuning Technology Drivers\\x64\\DptfPolicyApplicationOptimizer.dll",
+      "size": 2087160,
+      "sha256": "b023241f699e86fac1e006b05da911932578aeae7e9f050f2ac9249a2b6b19df",
+      "pe_timestamp_hex": "0x6a60e3b1",
+      "pe_timestamp_utc": "2026-07-22T15:37:21+00:00",
+      "version_info": {
+        "fixed_file_version": "9.1.10011.2963",
+        "fixed_product_version": "9.1.10011.2963",
+        "strings": {
+          "CompanyName": "Intel Corporation",
+          "FileDescription": "Intel(R) Dynamic Tuning Application Optimization Policy DLL",
+          "FileVersion": "9.1.10011.2963",
+          "InternalName": "DptfPolicyApplicationOptimization.dll",
+          "LegalCopyright": "Copyright (c) 2013-2026 Intel Corporation All Rights Reserved ",
+          "OriginalFilename": "DptfPolicyApplicationOptimization.dll",
+          "ProductName": "Intel(R) Dynamic Tuning",
+          "ProductVersion": "9.1.10011.2963"
+        }
+      },
+      "has_authenticode_dir": true,
+      "authenticode_dir_offset": "0x1f8400",
+      "authenticode_dir_size": 21752,
+      "manifest_sig": null
+    },
+    "trace-agent.exe": {
+      "path": "packages\\KPEInstallerPackage\\files\\PFiles64\\Intel Corporation\\Intel(R) KPE Driver\\SKR\\trace-agent.exe",
+      "size": 4155480,
+      "sha256": "c810ff30323b00896b6693918006889c7b40be9dc08ca98cfdef8ca976e29441",
+      "pe_timestamp_hex": "0x8a344577",
+      "pe_timestamp_utc": "2043-06-23T14:11:03+00:00",
+      "version_info": {
+        "fixed_file_version": "1.9.78.5",
+        "fixed_product_version": "1.9.78.5",
+        "strings": {
+          "FileDescription": "Trace Agent Service",
+          "CompanyName": "Intel Corporation",
+          "ProductName": "Intel(R) Trace Agent",
+          "InternalName": "Skylight Ridge",
+          "OriginalFilename": "trace-agent.exe",
+          "FileVersion": "1.9.78.5",
+          "ProductVersion": "1.9.78.5",
+          "LegalCopyright": "Copyright (C) 2024-2025 Intel Corporation",
+          "Comments b5b98c1613b15778b28110fc09a439e19dd71fc8": "D"
+        }
+      },
+      "has_authenticode_dir": true,
+      "authenticode_dir_offset": "0x3f1200",
+      "authenticode_dir_size": 22104,
+      "manifest_sig": null
+    },
+    "IbtWer.dll": {
+      "path": "packages\\KPEInstallerPackage\\files\\PFiles64\\Intel Corporation\\Intel(R) KPE Driver\\SKR\\IbtWer.dll",
+      "size": 1168120,
+      "sha256": "9c78746f197949e6af184fe0fe2617234a944f1a72699663fa8a944d92f59477",
+      "pe_timestamp_hex": "0x6a54c6a1",
+      "pe_timestamp_utc": "2026-07-13T11:06:09+00:00",
+      "version_info": {
+        "fixed_file_version": "1.1.0.0",
+        "fixed_product_version": "1.1.0.0",
+        "strings": {
+          "CompanyName": "Intel Corporation",
+          "FileDescription": "Intel (R) Application Optimization extension",
+          "FileVersion": "1.0.10072.1125",
+          "InternalName": "IbtWer.dll",
+          "LegalCopyright": "Copyright (C) 2025 Intel Corporation",
+          "OriginalFilename": "IbtWer.dll",
+          "ProductName": "Intel (R) Application Optimization",
+          "ProductVersion": "1.0.10072.1125"
+        }
+      },
+      "has_authenticode_dir": true,
+      "authenticode_dir_offset": "0x117e00",
+      "authenticode_dir_size": 21752,
+      "manifest_sig": null
+    }
+  },
+  "A-003": {
+    "image_base": "0x180000000",
+    "timestamp_hex": "0x6a54c69b",
+    "timestamp_utc": "2026-07-13T11:06:03+00:00",
+    "timestamp_ist_utc_plus_530": "2026-07-13T16:36:03+05:30",
+    "entry_point_rva": "0x16ecda0",
+    "section_count": 14,
+    "sections": [
+      {
+        "name": ".text",
+        "rva": "0x1000",
+        "vsize": 24450326,
+        "vsize_hex": "0x1751516",
+        "raw_offset": "0x400",
+        "raw_size": 24450560,
+        "chars": "0x60000020"
+      },
+      {
+        "name": ".rdata",
+        "rva": "0x1753000",
+        "vsize": 10516108,
+        "vsize_hex": "0xa0768c",
+        "raw_offset": "0x1751a00",
+        "raw_size": 10516480,
+        "chars": "0x40000040"
+      },
+      {
+        "name": ".data",
+        "rva": "0x215b000",
+        "vsize": 1024976,
+        "vsize_hex": "0xfa3d0",
+        "raw_offset": "0x2159200",
+        "raw_size": 664064,
+        "chars": "0xc0000040"
+      },
+      {
+        "name": ".pdata",
+        "rva": "0x2256000",
+        "vsize": 1097568,
+        "vsize_hex": "0x10bf60",
+        "raw_offset": "0x21fb400",
+        "raw_size": 1097728,
+        "chars": "0x40000040"
+      },
+      {
+        "name": ".detourc",
+        "rva": "0x2362000",
+        "vsize": 8752,
+        "vsize_hex": "0x2230",
+        "raw_offset": "0x2307400",
+        "raw_size": 9216,
+        "chars": "0x40000040"
+      },
+      {
+        "name": ".detourd",
+        "rva": "0x2365000",
+        "vsize": 24,
+        "vsize_hex": "0x18",
+        "raw_offset": "0x2309800",
+        "raw_size": 512,
+        "chars": "0xc0000040"
+      },
+      {
+        "name": ".fptable",
+        "rva": "0x2366000",
+        "vsize": 256,
+        "vsize_hex": "0x100",
+        "raw_offset": "0x2309a00",
+        "raw_size": 512,
+        "chars": "0xc0000040"
+      },
+      {
+        "name": ".retplne",
+        "rva": "0x2367000",
+        "vsize": 200,
+        "vsize_hex": "0xc8",
+        "raw_offset": "0x2309c00",
+        "raw_size": 512,
+        "chars": "0x0"
+      },
+      {
+        "name": ".tls",
+        "rva": "0x2368000",
+        "vsize": 81,
+        "vsize_hex": "0x51",
+        "raw_offset": "0x2309e00",
+        "raw_size": 512,
+        "chars": "0xc0000040"
+      },
+      {
+        "name": "_RDATA",
+        "rva": "0x2369000",
+        "vsize": 5120,
+        "vsize_hex": "0x1400",
+        "raw_offset": "0x230a000",
+        "raw_size": 5120,
+        "chars": "0x40000040"
+      },
+      {
+        "name": "data",
+        "rva": "0x236b000",
+        "vsize": 240,
+        "vsize_hex": "0xf0",
+        "raw_offset": "0x230b400",
+        "raw_size": 512,
+        "chars": "0x60000020"
+      },
+      {
+        "name": "text",
+        "rva": "0x236c000",
+        "vsize": 233,
+        "vsize_hex": "0xe9",
+        "raw_offset": "0x230b600",
+        "raw_size": 512,
+        "chars": "0x60000020"
+      },
+      {
+        "name": ".rsrc",
+        "rva": "0x236d000",
+        "vsize": 1192,
+        "vsize_hex": "0x4a8",
+        "raw_offset": "0x230b800",
+        "raw_size": 1536,
+        "chars": "0x40000040"
+      },
+      {
+        "name": ".reloc",
+        "rva": "0x236e000",
+        "vsize": 217872,
+        "vsize_hex": "0x35310",
+        "raw_offset": "0x230be00",
+        "raw_size": 218112,
+        "chars": "0x42000040"
+      }
+    ],
+    "total_imports": 270,
+    "imports_by_dll": {
+      "KERNEL32.dll": 228,
+      "ADVAPI32.dll": 21,
+      "VERSION.dll": 1,
+      "dbghelp.dll": 13,
+      "Cabinet.dll": 7
+    },
+    "cabinet_ordinals": [
+      30,
+      31,
+      33,
+      35,
+      40,
+      43,
+      45
+    ],
+    "dllmain_0x569d0": [
+      "0x569d0: b801000000           mov eax, 1",
+      "0x569d5: c3                   ret ",
+      "0x569d6: cc                   int3 ",
+      "0x569d7: cc                   int3 ",
+      "0x569d8: cc                   int3 ",
+      "0x569d9: cc                   int3 ",
+      "0x569da: cc                   int3 ",
+      "0x569db: cc                   int3 ",
+      "0x569dc: cc                   int3 ",
+      "0x569dd: cc                   int3 ",
+      "0x569de: cc                   int3 ",
+      "0x569df: cc                   int3 "
+    ]
+  },
+  "A-004": {
+    "pdata_records": 91464,
+    "roots": 62781,
+    "chained": 28683,
+    "unmapped": 0,
+    "first_chained_rva": "0x208c13",
+    "zones_1_5_totals": {
+      "roots": 11709,
+      "chained": 0
+    },
+    "zones_6_13_totals": {
+      "roots": 51072,
+      "chained": 28683
+    },
+    "zones": {
+      "skr_ipc_and_bt_messages": {
+        "start": "0x1000",
+        "end": "0x537f0",
+        "roots": 1128,
+        "chained": 0
+      },
+      "ibtpgo_core_config_and_cache": {
+        "start": "0x537f0",
+        "end": "0x9fd40",
+        "roots": 2105,
+        "chained": 0
+      },
+      "ibtpgo_translator_sdk_staticbt": {
+        "start": "0x9fd40",
+        "end": "0xe8230",
+        "roots": 2005,
+        "chained": 0
+      },
+      "ibtpgo_eh_engine_and_writers": {
+        "start": "0xe8230",
+        "end": "0x1730c0",
+        "roots": 3357,
+        "chained": 0
+      },
+      "ibtpgo_dispatch_fd_xed_exports": {
+        "start": "0x1730c0",
+        "end": "0x2089f0",
+        "roots": 3114,
+        "chained": 0
+      },
+      "crt_xcu_static_initializers": {
+        "start": "0x2089f0",
+        "end": "0x26a130",
+        "roots": 1279,
+        "chained": 96
+      },
+      "apc_detours_and_dbghelp": {
+        "start": "0x26a130",
+        "end": "0x275000",
+        "roots": 157,
+        "chained": 32
+      },
+      "llvm_bolt_and_angelfire_passes": {
+        "start": "0x275000",
+        "end": "0x3b4000",
+        "roots": 2584,
+        "chained": 2436
+      },
+      "msvc_cxx_eh_and_rtti_runtime": {
+        "start": "0x3b4000",
+        "end": "0x3be000",
+        "roots": 150,
+        "chained": 16
+      },
+      "llvm19_mc_and_target_core": {
+        "start": "0x3be000",
+        "end": "0x820000",
+        "roots": 8917,
+        "chained": 7122
+      },
+      "angelfire_ir_vect_misp_helpers": {
+        "start": "0x820000",
+        "end": "0x879000",
+        "roots": 498,
+        "chained": 641
+      },
+      "llvm19_codegen_and_analysis": {
+        "start": "0x879000",
+        "end": "0x16ecc00",
+        "roots": 35329,
+        "chained": 18232
+      },
+      "ucrt_vcruntime_and_iat_thunks": {
+        "start": "0x16ecc00",
+        "end": "0x1753000",
+        "roots": 2158,
+        "chained": 108
+      }
+    },
+    "string_hits": {
+      "C:\\skr\\build\\ninja-clang-release": {
+        "found": true,
+        "samples": [
+          {
+            "file_off": "0x1ed2dbf",
+            "text": "C:\\skr\\build\\ninja-clang-release\\vcpkg_installed\\x64-windows-static\\include\\wil\\"
+          },
+          {
+            "file_off": "0x1ed2e1f",
+            "text": "C:\\skr\\build\\ninja-clang-release\\vcpkg_installed\\x64-windows-static\\include\\wil/"
+          }
+        ]
+      },
+      "19.1.7": {
+        "found": false,
+        "samples": []
+      },
+      "AngelFire": {
+        "found": true,
+        "samples": [
+          {
+            "file_off": "0x1f0c173",
+            "text": "IBOT-INFO: AngelFireDeVector"
+          },
+          {
+            "file_off": "0x1f0c188",
+            "text": "AngelFireDeVector"
+          },
+          {
+            "file_off": "0x1f0d813",
+            "text": "IBOT-INFO: AngelFireReVectorizer"
+          },
+          {
+            "file_off": "0x1f0d830",
+            "text": "AngelFireReVectorizer"
+          },
+          {
+            "file_off": "0x1f0d893",
+            "text": "IBOT-INFO: AngelFireNtStoreOptimizer"
+          }
+        ]
+      },
+      "x86_64-pc-linux-gnu": {
+        "found": true,
+        "samples": [
+          {
+            "file_off": "0x1ed0862",
+            "text": "x86_64-pc-linux-gnu"
+          }
+        ]
+      },
+      "XED": {
+        "found": true,
+        "samples": [
+          {
+            "file_off": "0x18ac542",
+            "text": "G_INDEXED_SEXTLOAD"
+          },
+          {
+            "file_off": "0x18ac560",
+            "text": "G_INDEXED_ZEXTLOAD"
+          },
+          {
+            "file_off": "0x18ac57e",
+            "text": "G_INDEXED_LOAD"
+          },
+          {
+            "file_off": "0x18ae99f",
+            "text": "G_INDEXED_STORE"
+          },
+          {
+            "file_off": "0x1ed501a",
+            "text": "Unknown rw XED_OPERAND_ACTION_LAST"
+          }
+        ]
+      },
+      "2025.06.08": {
+        "found": false,
+        "samples": []
+      },
+      "v2025.06.08": {
+        "found": false,
+        "samples": []
+      },
+      "v202": {
+        "found": false,
+        "samples": []
+      },
+      "clang-cl": {
+        "found": false,
+        "samples": []
+      }
+    },
+    "date_version_strings": []
+  },
+  "A-005": {
+    "exports": [
+      {
+        "ordinal": 2,
+        "name": "?findme@@YAXPEBX@Z",
+        "rva": "0x202aa0",
+        "rva_dec": 2108064
+      },
+      {
+        "ordinal": 3,
+        "name": "IbtInit",
+        "rva": "0x1f6610",
+        "rva_dec": 2057744
+      },
+      {
+        "ordinal": 4,
+        "name": "SetIbtConfig",
+        "rva": "0x202ac0",
+        "rva_dec": 2108096
+      },
+      {
+        "ordinal": 5,
+        "name": "SetIbtConfigProxy",
+        "rva": "0x203a00",
+        "rva_dec": 2112000
+      },
+      {
+        "ordinal": 1,
+        "name": null,
+        "rva": "0x26a260",
+        "rva_dec": 2531936
+      }
+    ],
+    "ibt_init_pdata_bounds": [
+      "0x1f6610",
+      "0x1f8806"
+    ],
+    "findme_disasm": [
+      "0x202aa0: f30f6f0500e7fe01     movdqu xmm0, xmmword ptr [rip + 0x1fee700]",
+      "0x202aa8: f30f6f09             movdqu xmm1, xmmword ptr [rcx]",
+      "0x202aac: 660f74c8             pcmpeqb xmm1, xmm0",
+      "0x202ab0: 660fd7c1             pmovmskb eax, xmm1",
+      "0x202ab4: 3dffff0000           cmp eax, 0xffff",
+      "0x202ab9: 7401                 je 0x180202abc",
+      "0x202abb: c3                   ret ",
+      "0x202abc: cc                   int3 ",
+      "0x202abd: c3                   ret ",
+      "0x202abe: cc                   int3 ",
+      "0x202abf: cc                   int3 "
+    ],
+    "findme_tag_raw_off": "0x21ef3a8",
+    "findme_tag_str_off": null,
+    "findme_tag_rva": "0x21f11a8",
+    "rtti_type_descriptors_count": 573,
+    "rtti_cols_count": 202,
+    "rtti_vtables_count": 202,
+    "rtti_total_slots": 761,
+    "named_vtables": {
+      "IpcClientChannel": [
+        {
+          "vt_rva": "0x1753808",
+          "col_rva": "0x1753830",
+          "name": ".?AV?$_Ref_count_obj2@VIpcClientChannel@ipc@skr@@@std@@",
+          "offset": 0,
+          "slots": [
+            "0x72a0",
+            "0x72c0",
+            "0x72e0",
+            "0x3a130"
+          ]
+        },
+        {
+          "vt_rva": "0x1bf7048",
+          "col_rva": "0x1bf7100",
+          "name": ".?AVIpcClientChannel@ipc@skr@@",
+          "offset": 0,
+          "slots": [
+            "0x24ad0",
+            "0x22a60",
+            "0x22bb0",
+            "0x23530",
+            "0x235d0",
+            "0x23d10",
+            "0x24780",
+            "0x248c0",
+            "0x240b0",
+            "0x24440"
+          ]
+        }
+      ],
+      "WinCompressor": [
+        {
+          "vt_rva": "0x1ec2a28",
+          "col_rva": "0x1ec2a50",
+          "name": ".?AVWinCompressor@@",
+          "offset": 0,
+          "slots": [
+            "0x53800",
+            "0x53870",
+            "0x539e0",
+            "0x53ae0"
+          ]
+        }
+      ],
+      "PerformanceController": [
+        {
+          "vt_rva": "0x1ec2b20",
+          "col_rva": "0x1ec2b30",
+          "name": ".?AVPerformanceController@@",
+          "offset": 0,
+          "slots": [
+            "0x53e30"
+          ]
+        },
+        {
+          "vt_rva": "0x1ec39b8",
+          "col_rva": "0x1ec5a50",
+          "name": ".?AVPerformanceControllerObserver@@",
+          "offset": 0,
+          "slots": [
+            "0x9ff00",
+            "0x9ff70",
+            "0xa0010"
+          ]
+        }
+      ],
+      "AngelFireVect": [
+        {
+          "vt_rva": "0x1ec7b18",
+          "col_rva": "0x1ec7b40",
+          "name": ".?AVAngelFireVect@bolt@llvm@@",
+          "offset": 0,
+          "slots": [
+            "0x32fe40",
+            "0x17a140",
+            "0x17a270",
+            "0x32fe60",
+            "0x346f40"
+          ]
+        }
+      ],
+      "IBTMispredictOpt": [
+        {
+          "vt_rva": "0x1ec7de8",
+          "col_rva": "0x1ec7e10",
+          "name": ".?AVIBTMispredictOpt@mispopt@bolt@llvm@@",
+          "offset": 0,
+          "slots": [
+            "0x32fe40",
+            "0x370e0",
+            "0x179cc0",
+            "0x32fe60",
+            "0x369720"
+          ]
+        }
+      ]
+    }
+  }
+}

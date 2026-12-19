@@ -1,0 +1,63 @@
+{
+  "vendor": "GenuineIntel",
+  "brand": "Intel(R) Core(TM) Ultra 7 258V",
+  "cpuid_signature_hex": "0x000B06D1",
+  "family": 6,
+  "model": 189,
+  "model_hex": "0xBD",
+  "stepping": 1,
+  "max_cpuid_leaf": "0x23",
+  "is_hybrid": true,
+  "features": {
+    "bmi1": true,
+    "bmi2": true,
+    "movbe": true,
+    "avx2": true,
+    "avx512f": false,
+    "tsc": true,
+    "invariant_tsc": true
+  },
+  "cpuid_0x15": { "denominator": 2, "numerator": 172, "crystal_hz": 38400000, "computed_tsc_hz": 3302400000 },
+  "cpuid_0x16": { "base_mhz": 0, "max_mhz": 0, "bus_mhz": 0 },
+  "qpc_freq_hz": 10000000,
+  "os": { "major": 10, "minor": 0, "build": 26300 },
+  "ram_bytes": 33804349440,
+  "ram_gib": 31.48,
+  "active_logical_processors": 8,
+  "physical_core_count": 8,
+  "max_efficiency_class": 1,
+  "cores": [
+    { "index": 0, "group": 0, "mask_hex": "0x1", "efficiency_class": 1, "smt": false, "cpuid_1a_core_type_hex": "0x40", "cpuid_1a_core_type_name": "Intel Core (P-core)", "native_model_id_hex": "0x000003" },
+    { "index": 1, "group": 0, "mask_hex": "0x2", "efficiency_class": 1, "smt": false, "cpuid_1a_core_type_hex": "0x40", "cpuid_1a_core_type_name": "Intel Core (P-core)", "native_model_id_hex": "0x000003" },
+    { "index": 2, "group": 0, "mask_hex": "0x4", "efficiency_class": 1, "smt": false, "cpuid_1a_core_type_hex": "0x40", "cpuid_1a_core_type_name": "Intel Core (P-core)", "native_model_id_hex": "0x000003" },
+    { "index": 3, "group": 0, "mask_hex": "0x8", "efficiency_class": 1, "smt": false, "cpuid_1a_core_type_hex": "0x40", "cpuid_1a_core_type_name": "Intel Core (P-core)", "native_model_id_hex": "0x000003" },
+    { "index": 4, "group": 0, "mask_hex": "0x10", "efficiency_class": 0, "smt": false, "cpuid_1a_core_type_hex": "0x20", "cpuid_1a_core_type_name": "Intel Atom (E-core)", "native_model_id_hex": "0x000003" },
+    { "index": 5, "group": 0, "mask_hex": "0x20", "efficiency_class": 0, "smt": false, "cpuid_1a_core_type_hex": "0x20", "cpuid_1a_core_type_name": "Intel Atom (E-core)", "native_model_id_hex": "0x000003" },
+    { "index": 6, "group": 0, "mask_hex": "0x40", "efficiency_class": 0, "smt": false, "cpuid_1a_core_type_hex": "0x20", "cpuid_1a_core_type_name": "Intel Atom (E-core)", "native_model_id_hex": "0x000003" },
+    { "index": 7, "group": 0, "mask_hex": "0x80", "efficiency_class": 0, "smt": false, "cpuid_1a_core_type_hex": "0x20", "cpuid_1a_core_type_name": "Intel Atom (E-core)", "native_model_id_hex": "0x000003" }
+  ],
+  "logical_processors": [
+    { "lp": 0, "mask_hex": "0x1", "initial_apic_id": 0, "cpuid_1a_core_type_hex": "0x40", "cpuid_1a_core_type_name": "Intel Core (P-core)", "native_model_id_hex": "0x000003" },
+    { "lp": 1, "mask_hex": "0x2", "initial_apic_id": 8, "cpuid_1a_core_type_hex": "0x40", "cpuid_1a_core_type_name": "Intel Core (P-core)", "native_model_id_hex": "0x000003" },
+    { "lp": 2, "mask_hex": "0x4", "initial_apic_id": 16, "cpuid_1a_core_type_hex": "0x40", "cpuid_1a_core_type_name": "Intel Core (P-core)", "native_model_id_hex": "0x000003" },
+    { "lp": 3, "mask_hex": "0x8", "initial_apic_id": 24, "cpuid_1a_core_type_hex": "0x40", "cpuid_1a_core_type_name": "Intel Core (P-core)", "native_model_id_hex": "0x000003" },
+    { "lp": 4, "mask_hex": "0x10", "initial_apic_id": 64, "cpuid_1a_core_type_hex": "0x20", "cpuid_1a_core_type_name": "Intel Atom (E-core)", "native_model_id_hex": "0x000003" },
+    { "lp": 5, "mask_hex": "0x20", "initial_apic_id": 66, "cpuid_1a_core_type_hex": "0x20", "cpuid_1a_core_type_name": "Intel Atom (E-core)", "native_model_id_hex": "0x000003" },
+    { "lp": 6, "mask_hex": "0x40", "initial_apic_id": 68, "cpuid_1a_core_type_hex": "0x20", "cpuid_1a_core_type_name": "Intel Atom (E-core)", "native_model_id_hex": "0x000003" },
+    { "lp": 7, "mask_hex": "0x80", "initial_apic_id": 70, "cpuid_1a_core_type_hex": "0x20", "cpuid_1a_core_type_name": "Intel Atom (E-core)", "native_model_id_hex": "0x000003" }
+  ],
+  "lp0_caches": [
+    { "level": 1, "type": "D", "size_bytes": 49152, "line_size": 64, "associativity": 12, "group_mask_hex": "0x1" },
+    { "level": 1, "type": "I", "size_bytes": 65536, "line_size": 64, "associativity": 16, "group_mask_hex": "0x1" },
+    { "level": 2, "type": "U", "size_bytes": 2621440, "line_size": 64, "associativity": 10, "group_mask_hex": "0x1" },
+    { "level": 3, "type": "U", "size_bytes": 12582912, "line_size": 64, "associativity": 12, "group_mask_hex": "0xF" }
+  ],
+  "lp0_summary": {
+    "affinity_mask": "0x1",
+    "core_mask_hex": "0x1",
+    "efficiency_class": 1,
+    "cpuid_1a_core_type_hex": "0x40",
+    "cpuid_1a_core_type_name": "Intel Core (P-core)",
+    "is_pcore": true
+  }
+}

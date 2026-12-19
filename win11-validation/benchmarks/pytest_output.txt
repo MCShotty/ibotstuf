@@ -1,0 +1,55 @@
+﻿.........................FF...................................................................................................................... [ 54%]
+............................................................. [ 77%]
+............................................................                         [100%]
+================================== FAILURES ===================================
+_ DecodeApoConfigTests.test_cli_execution_writes_summary_json_and_dumped_segments _
+
+self = <test_decode_apo_config.DecodeApoConfigTests testMethod=test_cli_execution_writes_summary_json_and_dumped_segments>
+
+    def test_cli_execution_writes_summary_json_and_dumped_segments(self) -> None:
+        container = _build_synthetic_apo_container()
+        repo_root = Path(__file__).resolve().parents[2]
+        with tempfile.TemporaryDirectory(prefix="apo_cfg_test_") as tmp_str:
+            tmp = Path(tmp_str)
+            cfg_path = tmp / "apo.config"
+            out_json = tmp / "summary.json"
+            dump_dir = tmp / "segments"
+            cfg_path.write_bytes(container)
+    
+            subprocess.run(
+                [
+                    sys.executable,
+                    "-m",
+                    "ibot.tools.decode_apo_config",
+                    str(cfg_path),
+                    "--out",
+                    str(out_json),
+                    "--dump-dir",
+                    str(dump_dir),
+                ],
+                cwd=repo_root,
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            self.assertTrue(out_json.is_file())
+            parsed = json.loads(out_json.read_text(encoding="utf-8"))
+>           self.assertEqual(parsed["segment_count"], 3)
+E           AssertionError: 1 != 3
+
+ibot\tests\test_decode_apo_config.py:148: AssertionError
+_ DecodeApoConfigTests.test_scan_and_summarize_synthetic_esif_lzma_alone_container _
+
+self = <test_decode_apo_config.DecodeApoConfigTests testMethod=test_scan_and_summarize_synthetic_esif_lzma_alone_container>
+
+    def test_scan_and_summarize_synthetic_esif_lzma_alone_container(self) -> None:
+        container = _build_synthetic_apo_container()
+        segments = scan_apo_config_segments(container)
+>       self.assertEqual(len(segments), 3)
+E       AssertionError: 1 != 3
+
+ibot\tests\test_decode_apo_config.py:91: AssertionError
+=========================== short test summary info ===========================
+FAILED ibot/tests/test_decode_apo_config.py::DecodeApoConfigTests::test_cli_execution_writes_summary_json_and_dumped_segments
+FAILED ibot/tests/test_decode_apo_config.py::DecodeApoConfigTests::test_scan_and_summarize_synthetic_esif_lzma_alone_container
+2 failed, 264 passed, 286 subtests passed in 1.88s

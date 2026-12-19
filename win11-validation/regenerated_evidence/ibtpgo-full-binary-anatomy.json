@@ -1,0 +1,278 @@
+{
+  "dll_size_bytes": 36988664,
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "image_base": 6442450944,
+  "text_split_boundary_rva": 2132464,
+  "section_count": 14,
+  "sections": [
+    {
+      "name": ".text",
+      "virtual_address": 4096,
+      "virtual_size": 24450326,
+      "raw_size": 24450560
+    },
+    {
+      "name": ".rdata",
+      "virtual_address": 24457216,
+      "virtual_size": 10516108,
+      "raw_size": 10516480
+    },
+    {
+      "name": ".data",
+      "virtual_address": 34975744,
+      "virtual_size": 1024976,
+      "raw_size": 664064
+    },
+    {
+      "name": ".pdata",
+      "virtual_address": 36003840,
+      "virtual_size": 1097568,
+      "raw_size": 1097728
+    },
+    {
+      "name": ".detourc",
+      "virtual_address": 37101568,
+      "virtual_size": 8752,
+      "raw_size": 9216
+    },
+    {
+      "name": ".detourd",
+      "virtual_address": 37113856,
+      "virtual_size": 24,
+      "raw_size": 512
+    },
+    {
+      "name": ".fptable",
+      "virtual_address": 37117952,
+      "virtual_size": 256,
+      "raw_size": 512
+    },
+    {
+      "name": ".retplne",
+      "virtual_address": 37122048,
+      "virtual_size": 200,
+      "raw_size": 512
+    },
+    {
+      "name": ".tls",
+      "virtual_address": 37126144,
+      "virtual_size": 81,
+      "raw_size": 512
+    },
+    {
+      "name": "_RDATA",
+      "virtual_address": 37130240,
+      "virtual_size": 5120,
+      "raw_size": 5120
+    },
+    {
+      "name": "data",
+      "virtual_address": 37138432,
+      "virtual_size": 240,
+      "raw_size": 512
+    },
+    {
+      "name": "text",
+      "virtual_address": 37142528,
+      "virtual_size": 233,
+      "raw_size": 512
+    },
+    {
+      "name": ".rsrc",
+      "virtual_address": 37146624,
+      "virtual_size": 1192,
+      "raw_size": 1536
+    },
+    {
+      "name": ".reloc",
+      "virtual_address": 37150720,
+      "virtual_size": 217872,
+      "raw_size": 218112
+    }
+  ],
+  "export_count": 5,
+  "exports": [
+    {
+      "ordinal": 2,
+      "rva": 2108064,
+      "name": "?findme@@YAXPEBX@Z"
+    },
+    {
+      "ordinal": 3,
+      "rva": 2057744,
+      "name": "IbtInit"
+    },
+    {
+      "ordinal": 4,
+      "rva": 2108096,
+      "name": "SetIbtConfig"
+    },
+    {
+      "ordinal": 5,
+      "rva": 2112000,
+      "name": "SetIbtConfigProxy"
+    },
+    {
+      "ordinal": 1,
+      "rva": 2531936,
+      "name": "ord_1"
+    }
+  ],
+  "import_count": 270,
+  "imports_by_dll": {
+    "KERNEL32.dll": 228,
+    "ADVAPI32.dll": 21,
+    "VERSION.dll": 1,
+    "dbghelp.dll": 13,
+    "Cabinet.dll": 7
+  },
+  "pdata": {
+    "total_entries": 91464,
+    "root_functions": 62781,
+    "chained_fragments": 28683,
+    "unsplit_prefix_roots": 11709,
+    "unsplit_prefix_chained": 0,
+    "split_suffix_roots": 51072,
+    "split_suffix_chained": 28683,
+    "symbol_index_records": 91464,
+    "symbol_index_sha256": "e24123dc3636cc12e90e57e763f58679ccde23a5216887fe9a97d55a4234d78d",
+    "zones": [
+      {
+        "name": "skr_ipc_and_bt_messages",
+        "start_rva": 4096,
+        "end_rva": 342000,
+        "total_entries": 1128,
+        "root_functions": 1128,
+        "chained_fragments": 0
+      },
+      {
+        "name": "ibtpgo_core_config_and_cache",
+        "start_rva": 342000,
+        "end_rva": 654656,
+        "total_entries": 2105,
+        "root_functions": 2105,
+        "chained_fragments": 0
+      },
+      {
+        "name": "ibtpgo_translator_sdk_staticbt",
+        "start_rva": 654656,
+        "end_rva": 950832,
+        "total_entries": 2005,
+        "root_functions": 2005,
+        "chained_fragments": 0
+      },
+      {
+        "name": "ibtpgo_eh_engine_and_writers",
+        "start_rva": 950832,
+        "end_rva": 1519808,
+        "total_entries": 3357,
+        "root_functions": 3357,
+        "chained_fragments": 0
+      },
+      {
+        "name": "ibtpgo_dispatch_fd_xed_exports",
+        "start_rva": 1519808,
+        "end_rva": 2132464,
+        "total_entries": 3114,
+        "root_functions": 3114,
+        "chained_fragments": 0
+      },
+      {
+        "name": "crt_xcu_static_initializers",
+        "start_rva": 2132464,
+        "end_rva": 2531632,
+        "total_entries": 1375,
+        "root_functions": 1279,
+        "chained_fragments": 96
+      },
+      {
+        "name": "apc_detours_and_dbghelp",
+        "start_rva": 2531632,
+        "end_rva": 2576384,
+        "total_entries": 189,
+        "root_functions": 157,
+        "chained_fragments": 32
+      },
+      {
+        "name": "llvm_bolt_and_angelfire_passes",
+        "start_rva": 2576384,
+        "end_rva": 3883008,
+        "total_entries": 5020,
+        "root_functions": 2584,
+        "chained_fragments": 2436
+      },
+      {
+        "name": "msvc_cxx_eh_and_rtti_runtime",
+        "start_rva": 3883008,
+        "end_rva": 3923968,
+        "total_entries": 166,
+        "root_functions": 150,
+        "chained_fragments": 16
+      },
+      {
+        "name": "llvm19_mc_and_target_core",
+        "start_rva": 3923968,
+        "end_rva": 8519680,
+        "total_entries": 16039,
+        "root_functions": 8917,
+        "chained_fragments": 7122
+      },
+      {
+        "name": "angelfire_ir_vect_misp_helpers",
+        "start_rva": 8519680,
+        "end_rva": 8884224,
+        "total_entries": 1139,
+        "root_functions": 498,
+        "chained_fragments": 641
+      },
+      {
+        "name": "llvm19_codegen_and_analysis",
+        "start_rva": 8884224,
+        "end_rva": 24038400,
+        "total_entries": 53561,
+        "root_functions": 35329,
+        "chained_fragments": 18232
+      },
+      {
+        "name": "ucrt_vcruntime_and_iat_thunks",
+        "start_rva": 24038400,
+        "end_rva": 24457216,
+        "total_entries": 2266,
+        "root_functions": 2158,
+        "chained_fragments": 108
+      }
+    ]
+  },
+  "rtti": {
+    "type_descriptor_count": 592,
+    "complete_object_locator_count": 207,
+    "vtable_count": 207,
+    "total_virtual_slots": 791,
+    "type_descriptors_sha256": "83ba8ab4a7492b1152f2936474909e78274404bdf322b48d8d82ddb020371835",
+    "vtables_sha256": "e3e90fb21a7fa4a38b0799100b1deae61e2c613e92254b44bc330383589b5bf4"
+  },
+  "landmarks": {
+    "dllmain_rva": 354768,
+    "dllmain_mov_eax_1_ret": true,
+    "cpuid_genuine_intel_span": [
+      2087086,
+      2087133
+    ],
+    "cpuid_immediates_present": true,
+    "validate_message_header_rva": 212992,
+    "header_vectors_total": 57,
+    "header_vectors_accepted": 48,
+    "header_vectors_rejected": 9,
+    "clean_room_header_vectors_verified": true,
+    "unicorn_header_verification": {
+      "unicorn_available": false,
+      "executed_vectors": 0
+    }
+  },
+  "canonical_flatbuffers_digests": {
+    "GTQ0_empty_sha256": "30beed3f22a0f8a759f16b6d8afea84a59c12344f2aff1ba64f04e95aaa149da",
+    "UCQ0_sample_sha256": "cf6ac6ef09fdffdc9a5a68a361cdd535e688fdf688bcb270efb10975a57dad38",
+    "UCR0_default3_sha256": "60917a547f6a59c63613178449dab19e5dce6653303bdf3959e2636a42a80736",
+    "GBQ0_sample_sha256": "9d719522c341fb285dc00f2c8b32377188328d9dba4cce68a797d6c4519d7cbe"
+  }
+}

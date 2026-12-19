@@ -1,0 +1,351 @@
+{
+  "agent_sha256": "c810ff30323b00896b6693918006889c7b40be9dc08ca98cfdef8ca976e29441",
+  "dll_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "msi_table_sha256": {
+    "!File": "ee720034e49faa64a141065ba2768fc0379435d241f3ae6cc8709dee6ceec1fe",
+    "!_StringPool": "60a27846c78e4cc8ce7047fbbc4916fa74dfa58b732aeccdf64fd714619eff61",
+    "!_StringData": "10d80c5b63ff8d3019f288f794efac29a854cfe72dbcd6f86f3b46bbef334207"
+  },
+  "native_ranges": {
+    "schema_use": {
+      "start_rva": 300446,
+      "end_rva": 300489,
+      "sha256": "bc177aa066374276ebec04b55b5caa565cdf3591c9f7c140b4965f74b66fa37e",
+      "instructions": 9
+    },
+    "upsert_use": {
+      "start_rva": 302907,
+      "end_rva": 302929,
+      "sha256": "1167837ccf114897b88ed9a815fcbafe5d4e67ca7fffbc55e2cb842ef3fceac5",
+      "instructions": 4
+    },
+    "query_and_return": {
+      "start_rva": 308144,
+      "end_rva": 310318,
+      "sha256": "6b06fdffd8ae0150886ffc4ab4ca6c2cbd1e525773d89cbe011c1eefd610b9c6",
+      "instructions": 488
+    }
+  },
+  "manifests": {
+    "SHA512_File_0d14ebcd-b705-87c3-90b7-b827a441733f.json": {
+      "member": "flsjThiXCvyj0AIcMMnaMZc4uI0kvc",
+      "sha256": "2febc8c3b4bbe6a25bfb189c3262bc881b71429525bc73c8ac99de9edbc9744a",
+      "profile": "e3aee33d-ba43-44c0-967e-c65b11578881.bin",
+      "module": "UnityPlayer.dll",
+      "identity": "SHA512_File_0d14ebcdb70527c310b7b827a441733fbf17b5c13499b1548085d2f8a80cc8ce5753f344ffa1e93d52b90e0f77b46bf74d96ed1334f0b08babb8ede25c562044",
+      "rank": 1
+    },
+    "SHA512_File_c0d02f98-78da-837c-a4cd-2e29dcf813b7.json": {
+      "member": "flszF7AcBis_K6FNxmlvk8rg3LJVdg",
+      "sha256": "0f44cfef3264991899280b3bbc5e578bd29055b5d8ba933fbe415bace399079d",
+      "profile": "80eb0d34-17d7-4ff6-ae9a-ec8e625c7c59.bin",
+      "module": "UnityPlayer_LVB.dll",
+      "identity": "SHA512_File_c0d02f9878dab37ca4cd2e29dcf813b7b81b39275ec2076f114bd8b813912aae8385de86c5d2c56490f1be6fabfb97ad6691313dc409217e7c64ec7c2aacdf0a",
+      "rank": 1
+    },
+    "rsds_050edc7e-3453-4797-8fdc-f6a12ecec175_62.json": {
+      "member": "flsibkHXEpwSMiheo3FKjHCYtOoDoM",
+      "sha256": "6da67f155791168791408c6d495200085bc9b184e428fe6fc880c747060f9766",
+      "profile": "d9c5bdd4-2291-47f3-965a-b693dec29488.bin",
+      "module": "Spider-Man.exe",
+      "identity": "rsds_050edc7e-3453-4797-8fdc-f6a12ecec175_62",
+      "rank": 1
+    },
+    "rsds_0eed5c10-66d7-4c90-918c-15d360e9b0a5_1.json": {
+      "member": "flsgz6kWJHAmc._pucnM_0HjWCbGGI",
+      "sha256": "8e338889cb8f36e4d282ad47abebb9b47e1ae47805c549ce97e8be402271eee0",
+      "profile": "cbd7dcc2-270f-4b4c-911e-31cffe2227aa.bin",
+      "module": "UnityPlayer.dll",
+      "identity": "rsds_0eed5c10-66d7-4c90-918c-15d360e9b0a5_1",
+      "rank": 1
+    },
+    "rsds_13eef054-b963-4906-921e-378692e07969_1.json": {
+      "member": "flsYaQuRsCje8Mnz.BQ.2Hj_.G2aHM",
+      "sha256": "a7df639d89a568d55aff6bcdbcaa762aaec3109cda121d8f5fb00c55a49e33b6",
+      "profile": "005128fe-06a5-400f-8cda-c481add2a651.bin",
+      "module": "MetroExodus.exe",
+      "identity": "rsds_13eef054-b963-4906-921e-378692e07969_1",
+      "rank": 1
+    },
+    "rsds_14427261-f681-4c66-a9f7-5b91f27f0052_1.json": {
+      "member": "flspU7I1DarnE5EgBJCXTixQprEBsY",
+      "sha256": "cf3ea58d2a96deb2a2c8435044bc3e04df0d3c11bfc387423b8c1bf98e0c724f",
+      "profile": "42f84e7a-a8d3-45dc-982a-6378fc35db2d.bin",
+      "module": "nvwgf2umx.dll",
+      "identity": "rsds_14427261-f681-4c66-a9f7-5b91f27f0052_1",
+      "rank": 1
+    },
+    "rsds_15aaaa95-55b4-4213-9abd-9eee2120adda_3.json": {
+      "member": "flstzmPWL1tLSOpubmiIfkYb7BsVA4",
+      "sha256": "c0282e1234e2ee11873c750c0e6da9c97b4f5e89634ddb0b4606a364d32418d0",
+      "profile": "10aabafd-97d8-4e05-aada-696f24a2371c.bin",
+      "module": "FC_m64d3d12.dll",
+      "identity": "rsds_15aaaa95-55b4-4213-9abd-9eee2120adda_3",
+      "rank": 1
+    },
+    "rsds_17e2e5b4-c554-43ad-a498-9f81123c6914_1.json": {
+      "member": "flsxL1TVNAP5I3cQWTsIauZAyn7ynk",
+      "sha256": "f6e96811dc445d5b2c9e54dc226c03d8c495ff0589f7735631896ec842fad4b0",
+      "profile": "586092c7-eaaf-4f0d-bd48-77da423a9586.bin",
+      "module": "GameAssembly.dll",
+      "identity": "rsds_17e2e5b4-c554-43ad-a498-9f81123c6914_1",
+      "rank": 1
+    },
+    "rsds_1ac8b2fe-0be0-43e6-af5a-5d51027cfad5_1.json": {
+      "member": "flsRz0vQIya7goYgUxvHlyIzigvtq0",
+      "sha256": "db1cc27a1efc76df3a337974398ee378ea5e6243d18044139ec7e30ec5752b36",
+      "profile": "2d47c61f-974b-4a3e-8537-328e3940a945.bin",
+      "module": "tlou-ii.exe",
+      "identity": "rsds_1ac8b2fe-0be0-43e6-af5a-5d51027cfad5_1",
+      "rank": 1
+    },
+    "rsds_2c38ac59-1900-4dba-9e8c-52a43cc1de98_1.json": {
+      "member": "flsT60miwsgv1gLxkbMtVyD_Lzox28",
+      "sha256": "ed7d92760afd8bcd182a7fad9ab809ca7c2c595c5ad12cc53d99a0d73194c248",
+      "profile": "3f3df77f-8a58-4e54-aa28-858774e93039.bin",
+      "module": "ffxiv_dx11.exe",
+      "identity": "rsds_2c38ac59-1900-4dba-9e8c-52a43cc1de98_1",
+      "rank": 1
+    },
+    "rsds_300825fe-3fd0-461e-950b-62804f883fcc_18.json": {
+      "member": "flsAmLn9b5k.zczQBEr9nxrjC42UeM",
+      "sha256": "f62a8080c47f86cbbba6917a8c4473063757cc4118fc68078fe338da208e4a46",
+      "profile": "fba415b5-d181-43e0-b373-df7afc14dc6c.bin",
+      "module": "WHGame.dll",
+      "identity": "rsds_300825fe-3fd0-461e-950b-62804f883fcc_18",
+      "rank": 1
+    },
+    "rsds_35d34730-b7b0-45f2-a275-1777cd71ff76_1.json": {
+      "member": "fls_vaWevU6gVO98W82QjPeQYIqmxc",
+      "sha256": "ed1573cd65621b77c5b94ebee8a2010c0aef227902c76225cedac01b1b159cde",
+      "profile": "cc8a3289-b037-4a4d-a613-ff4c7b31e274.bin",
+      "module": "Remnant2-Win64-Shipping.exe",
+      "identity": "rsds_35d34730-b7b0-45f2-a275-1777cd71ff76_1",
+      "rank": 1
+    },
+    "rsds_38e88e5b-b72d-4a9e-8791-8ef8b5fc226c_1.json": {
+      "member": "flsui5H72LWmehWmi_4PRCu7zLxpx0",
+      "sha256": "1de552d28f051dd9ddf6ee94ba84a5fe9b1c92551962160c08ee4927a65540f1",
+      "profile": "93a8f7fa-0637-4e24-adaf-21353b756037.bin",
+      "module": "ffxiv_dx11.exe",
+      "identity": "rsds_38e88e5b-b72d-4a9e-8791-8ef8b5fc226c_1",
+      "rank": 1
+    },
+    "rsds_3c339fcf-bd02-4900-9aca-357c3ba40971_1.json": {
+      "member": "flsI.A_VTsbpx0etSRGPg8tRf1fRho",
+      "sha256": "d46c039b8d1157d1ec9e5b9a2c6bebb15fa07741e466abbcd7d085cf797b52c4",
+      "profile": "30fa9ba0-d776-4473-8bc6-a149a9619af2.bin",
+      "module": "Returnal-Engine-Win64-Shipping.dll",
+      "identity": "rsds_3c339fcf-bd02-4900-9aca-357c3ba40971_1",
+      "rank": 1
+    },
+    "rsds_59e4cb50-218b-41fa-bab5-fd6be08a52b3_1.json": {
+      "member": "flsoFIFj2AXVD2QzDM4mMFH686A1Es",
+      "sha256": "2355ad35567356121d22478f968f68667319142ca95972fbc116e9c4912b4df2",
+      "profile": "a7b2a922-c2a7-4762-9db3-f05d26aa1c8a.bin",
+      "module": "UnityPlayer.dll",
+      "identity": "rsds_59e4cb50-218b-41fa-bab5-fd6be08a52b3_1",
+      "rank": 1
+    },
+    "rsds_5e907f04-bcbd-48dd-8b7d-04dcc889d10f_2.json": {
+      "member": "flsJZG8Ju4slbjkqW1R4NBZVhhdzu8",
+      "sha256": "70040e9b8213c702826155b24711e2654c930df0487add9b079d2f5d3d78fb32",
+      "profile": "b8bbeea6-7cc1-42f3-af75-0e660d798240.bin",
+      "module": "HogwartsLegacy.exe",
+      "identity": "rsds_5e907f04-bcbd-48dd-8b7d-04dcc889d10f_2",
+      "rank": 1
+    },
+    "rsds_5f61a3a1-f554-4d26-a2f3-78ff8a6f6923_3.json": {
+      "member": "flsJO9mljPlk6HtTohqsewG_EFs6Gw",
+      "sha256": "a996a9f0ab69cf57a3b279e395f7147ef2fc6653a37bbccb063127d5be508744",
+      "profile": "1710e6a6-e018-4905-8411-79a9e23fc420.bin",
+      "module": "ACMirage.exe",
+      "identity": "rsds_5f61a3a1-f554-4d26-a2f3-78ff8a6f6923_3",
+      "rank": 1
+    },
+    "rsds_6ca524df-d340-4fd6-a916-6e0af0b1550e_1.json": {
+      "member": "flskbmjX6L1KXVE5kIqPbuYuZMFk4s",
+      "sha256": "ac5166846f7b244be34a0c0cdd05d743a5f2a93ee76b3572da487fb0d4088c86",
+      "profile": "2f1a30e6-35d5-4b5e-bdd4-e3be119db54a.bin",
+      "module": "mono-2.0-bdwgc.dll",
+      "identity": "rsds_6ca524df-d340-4fd6-a916-6e0af0b1550e_1",
+      "rank": 1
+    },
+    "rsds_84db6758-d055-4532-873e-7a689d64b46f_1.json": {
+      "member": "flsG5P9s3bERNzGJ3ehqXfVyD7_pHU",
+      "sha256": "7997e8c00c81d33b184b2d4caa6c820d07769a8301cb8f0dc206563baacc3993",
+      "profile": "b86e9f2b-53bc-4b7c-8e05-21865acbe7fb.bin",
+      "module": "TheCallistoProtocol-Win64-Shipping.exe",
+      "identity": "rsds_84db6758-d055-4532-873e-7a689d64b46f_1",
+      "rank": 1
+    },
+    "rsds_85288180-9fd2-d35f-4349-c83eaad3cbb0_2.json": {
+      "member": "flsur7nXTN0cgC0MBjYKarzebzXYRg",
+      "sha256": "a9324d8daf694c385aa9b2e55fe13d45d6cb693578c5732809c1169ba5f7502b",
+      "profile": "f4b06e35-cea6-4550-9944-257e515c2e12.bin",
+      "module": "OblivionRemastered-Win64-Shipping.exe",
+      "identity": "rsds_85288180-9fd2-d35f-4349-c83eaad3cbb0_2",
+      "rank": 1
+    },
+    "rsds_897c60ac-6ccc-4d1e-93f7-fd952c3d31ed_1.json": {
+      "member": "flsRzUv6UYuDQoSWbY_fZR8zEGBf_Q",
+      "sha256": "b5b8780aba120adcf9436c777ba0e845cd47f3f8d0ca99c96c3d6337ceabb85d",
+      "profile": "f98d558b-2c7b-4aca-beaf-3abfb08ec582.bin",
+      "module": "MetroExodus.exe",
+      "identity": "rsds_897c60ac-6ccc-4d1e-93f7-fd952c3d31ed_1",
+      "rank": 1
+    },
+    "rsds_a2c6e341-2954-4557-baaa-5969d736b5f2_1.json": {
+      "member": "fls1dTNfmlwaT2pYMwSE0_nwuMUwV0",
+      "sha256": "15b73cb2a4f6cc8dc86808c5772b1ec0ecf70c6596e254f102bd049bf977994e",
+      "profile": "f48edb60-d041-4610-9661-d9264cd0c1b9.bin",
+      "module": "Wonderlands.exe",
+      "identity": "rsds_a2c6e341-2954-4557-baaa-5969d736b5f2_1",
+      "rank": 1
+    },
+    "rsds_a995de62-74bf-49d8-a0b6-6d1d63ff41b0_1.json": {
+      "member": "flsECQ4zOhIJs6KY8GHWOYqbfC6yc4",
+      "sha256": "54adbe448567137a42422602e77f9f023f577d84d54e70a78661320edefc783d",
+      "profile": "ea6394aa-fa77-402c-bdf1-59dbc7bca52d.bin",
+      "module": "ffxiv_dx11.exe",
+      "identity": "rsds_a995de62-74bf-49d8-a0b6-6d1d63ff41b0_1",
+      "rank": 1
+    },
+    "rsds_b0385946-e0c4-4bac-bebc-afab8fa12f51_1.json": {
+      "member": "flswNDKelcCDS75viQdJizGYKbsWFA",
+      "sha256": "494fc41aab0a0eec8b0bfe16a58aea439626f19d8db60295871abc1674468e0f",
+      "profile": "c8d6f4cc-f373-413a-bde8-12f237121cde.bin",
+      "module": "Borderlands3.exe",
+      "identity": "rsds_b0385946-e0c4-4bac-bebc-afab8fa12f51_1",
+      "rank": 1
+    },
+    "rsds_cabd3fa6-4e04-4222-b764-108d6753e234_1.json": {
+      "member": "flsEH_HC8SV2CJoBA3hZ5PE71FPWc4",
+      "sha256": "9205b0f9abf0f3e779af038bcf67e9a4436845b20f37e2a76e58dca1e19ec0f6",
+      "profile": "f1d65d50-9413-4aae-b83e-5e71cc56241b.bin",
+      "module": "Returnal-Renderer-Win64-Shipping.dll",
+      "identity": "rsds_cabd3fa6-4e04-4222-b764-108d6753e234_1",
+      "rank": 1
+    },
+    "rsds_dfdefe2e-bdab-4481-b903-93626c80a2e7_5.json": {
+      "member": "fls8E8Y099OkF27mkYiAuwazFqBwEg",
+      "sha256": "0d4be3bbc7d4dda8e98eba454b2d09808dbe015e6a0ff5bf0255a0c2b2a05495",
+      "profile": "7ea09e57-28fb-4d43-8797-9eda83721777.bin",
+      "module": "Warframe.x64.exe",
+      "identity": "rsds_dfdefe2e-bdab-4481-b903-93626c80a2e7_5",
+      "rank": 1
+    },
+    "rsds_e1a7d0d5-c6da-4948-b788-ecfdaa4a7aef_1.json": {
+      "member": "flstSfgZ8ckEexU_ed3QtLoxDOe4jc",
+      "sha256": "d0738b1fe380ff8ef76bb153efbc73745a656ef5f7d48d30e14b7c2c7c65dbb0",
+      "profile": "ce1fc526-0925-417b-b47c-112d65940655.bin",
+      "module": "LittleNightmaresIII.exe",
+      "identity": "rsds_e1a7d0d5-c6da-4948-b788-ecfdaa4a7aef_1",
+      "rank": 1
+    },
+    "rsds_e5511a07-7a41-4c6a-a0de-ae297103edd7_2.json": {
+      "member": "flsdnIN4lmyMC174YxvdmTCDk8F27o",
+      "sha256": "cce35a0d484133ab933fa0f7cb028b6125cb319125a11ca7d06488b8d282d938",
+      "profile": "ca71066f-3753-4252-ad28-c866f9f9e96b.bin",
+      "module": "HITMAN3.exe",
+      "identity": "rsds_e5511a07-7a41-4c6a-a0de-ae297103edd7_2",
+      "rank": 1
+    },
+    "rsds_e6709b9e-14fd-49ff-adac-3d19b3ebd946_1.json": {
+      "member": "flsUCNLNOVZo1hLmhTOI9MUZkHwCVU",
+      "sha256": "81656c28b53802c74e73f6e6fcd69750cac6993ea87d98a20ccf757c3cab2007",
+      "profile": "2978004a-3499-4a36-91b2-c4011d9c1a10.bin",
+      "module": "Homeworld3.exe",
+      "identity": "rsds_e6709b9e-14fd-49ff-adac-3d19b3ebd946_1",
+      "rank": 1
+    },
+    "rsds_ecbf7617-1a06-43e9-8f88-29d0e56a9cfe_1.json": {
+      "member": "flsm2bW5I6MI6E8LgpW6G_BTampuW0",
+      "sha256": "e1b2b9b602dcf51cfcd78b7bb87a86d01ba70ac3321cae60703f95f4a924df3e",
+      "profile": "9385fb2b-c245-43bb-a2ed-1e7572249655.bin",
+      "module": "ffxiv_dx11.exe",
+      "identity": "rsds_ecbf7617-1a06-43e9-8f88-29d0e56a9cfe_1",
+      "rank": 1
+    },
+    "rsds_efa210c4-5b63-4543-920a-de1d24548b52_10.json": {
+      "member": "flsNfum16eSZJgwhStbSmCdhfE2Blc",
+      "sha256": "ed7dd5a84b1b5970e31a2831adf1d9b056e398faf545e2e24d3cb23c4fbca792",
+      "profile": "5a32250a-a46c-48d4-b885-19402d92d119.bin",
+      "module": "SOTTR.exe",
+      "identity": "rsds_efa210c4-5b63-4543-920a-de1d24548b52_10",
+      "rank": 1
+    },
+    "rsds_f40641ba-724b-47ca-b935-ebc62a45ff40_3.json": {
+      "member": "fls5NRJ1ZbfP2fHMsYRMUtp7n1fmmI",
+      "sha256": "32f1d2c66f1119b115f143032b280391fcd943b6df1858f48fe89f32928a6fee",
+      "profile": "1dc82a0c-6133-412b-8e72-bd63ef090186.bin",
+      "module": "ACMirage.exe",
+      "identity": "rsds_f40641ba-724b-47ca-b935-ebc62a45ff40_3",
+      "rank": 1
+    }
+  },
+  "query_sha256_by_image_count": {
+    "1": "086431307fc88a6a4eed64cbc65ec9a2eb5ee24f18acc68781db9e1bd5e2fddc",
+    "2": "c4775835e9ddd3280fd7a42bb7428b832f0919f4a9f95593c8d8261cbc4fecc7",
+    "3": "add662819604bfdc6a6c1cec29ba4fac1bc5951a8c15f1d81d20987ded9a6419",
+    "32": "c43483ffb18888bd7669913332b2a98a3fbdaad240e98c7282fb4f48bee24244"
+  },
+  "controls": {
+    "partial": "one-high",
+    "rank_after_row_count": "two-high",
+    "row_count_before_rank": "three-low",
+    "repeated_loaded_image": "two-high",
+    "extra_loaded_image": "one-high",
+    "incomplete": null,
+    "two_stored_versions_one_image": "two-versions",
+    "matched_empty_id": ""
+  },
+  "delivered_response_sha256": {
+    "e3aee33d-ba43-44c0-967e-c65b11578881.bin": "c2ee4d46c606914cc1abae5fcbcc2a56ece096e3da293d7cf5828c043e2ca6da",
+    "80eb0d34-17d7-4ff6-ae9a-ec8e625c7c59.bin": "39869acaacc8a14a359b2dd29afca7aeae2f5cbf8f9bc65eda2246333f79cd31",
+    "d9c5bdd4-2291-47f3-965a-b693dec29488.bin": "bddae436a277747d7db977603749fc5ad5b4c751d5fec23485a57de472849089",
+    "cbd7dcc2-270f-4b4c-911e-31cffe2227aa.bin": "1489b213d73c3306c91a426054b7b375fd5e940a33ff06839972810da0309e5f",
+    "005128fe-06a5-400f-8cda-c481add2a651.bin": "aaaad195cdad65130b73a56737a742ebc13c719443a8e76a172f6013ae18a718",
+    "42f84e7a-a8d3-45dc-982a-6378fc35db2d.bin": "842edfab8b72c546025ee9ed4ee33e95fda639f041b466872493d87592865e2b",
+    "10aabafd-97d8-4e05-aada-696f24a2371c.bin": "4260b85c5bf9ecdb6a239a7b10b7fa3c8589099c7ffe22ea0b1f2285bb2f53b1",
+    "586092c7-eaaf-4f0d-bd48-77da423a9586.bin": "1c0a9547dcf670d244b5164eeb651c78b2c63d5289ca1a9ca89ccd02ab651914",
+    "2d47c61f-974b-4a3e-8537-328e3940a945.bin": "edf225d32efb41118063417b69484ae248b32d837e58b975319eb95e0d0bbfd9",
+    "3f3df77f-8a58-4e54-aa28-858774e93039.bin": "4f519d804259aeb5457fb193a41be37b1bc44623d028f8ccf2d291ddf065438c",
+    "fba415b5-d181-43e0-b373-df7afc14dc6c.bin": "8401eaad582effb9c8912065722694b9520a9b5d237cea740a32b78b95820465",
+    "cc8a3289-b037-4a4d-a613-ff4c7b31e274.bin": "03ed0df8cef8b4d3d6fa30336a8011e98cea11ae268709367f3b814fe5af2d4b",
+    "93a8f7fa-0637-4e24-adaf-21353b756037.bin": "c8ac40827cf1f422745b65aee1729ea6e2632d69bdf402ed275c0073021ea880",
+    "30fa9ba0-d776-4473-8bc6-a149a9619af2.bin": "48edee69b789679445484b51b235fda76b2bccd2b9f93b7ba843b54d011674db",
+    "a7b2a922-c2a7-4762-9db3-f05d26aa1c8a.bin": "f3449431c2baafd738c477c1e173cd9816b50d9a900059fa6ab2e747aa121114",
+    "b8bbeea6-7cc1-42f3-af75-0e660d798240.bin": "11f7afe989db25e7317407d19f46cc82e597e3667e93a08555667ee690ea968d",
+    "1710e6a6-e018-4905-8411-79a9e23fc420.bin": "12dac2f56b07e0c018dc3889345756f4891740f4c29f5e2089da896b2f5d3c19",
+    "2f1a30e6-35d5-4b5e-bdd4-e3be119db54a.bin": "0380f307858f6ed36751831c722a661c797e6b6f1247610f3e24eef0b4a8dd82",
+    "b86e9f2b-53bc-4b7c-8e05-21865acbe7fb.bin": "005c677f0632d1b3414cb0668837f345efcb95420e1a282643e2657cc3141d18",
+    "f4b06e35-cea6-4550-9944-257e515c2e12.bin": "432019626a3838104cf8487329f90f0ceb844e78a24dbc6ab9d9e746973040c5",
+    "f98d558b-2c7b-4aca-beaf-3abfb08ec582.bin": "5a7ae5d451bcde426813cf94c1bc96d6ee3488239dbcbe58a57fe49c89c5bdf4",
+    "f48edb60-d041-4610-9661-d9264cd0c1b9.bin": "38a53e50fe701ce9151e6e6c3f09de107a4f0a6f6fff03b50b62bd58763be5f9",
+    "ea6394aa-fa77-402c-bdf1-59dbc7bca52d.bin": "2d683564a0fb65be9354d4c77f1ec38c84b5a323ae8bab1234e6d48bd5f8bcbd",
+    "c8d6f4cc-f373-413a-bde8-12f237121cde.bin": "f710bd239bd478c55b3139baadb4a75e1d65ba3c0cb50b59ef95db91fa603b1d",
+    "f1d65d50-9413-4aae-b83e-5e71cc56241b.bin": "c7ef222db26899b3714fd89b059e5c615d4aeb109b9082d48e3b56f1144f202c",
+    "7ea09e57-28fb-4d43-8797-9eda83721777.bin": "a28a185188beb7537475ddaf51c0544cb7f1b54216e78ae9d6aebb76e89f9d6d",
+    "ce1fc526-0925-417b-b47c-112d65940655.bin": "5f7015f800d145d8003ee3cfdc0fd39c1edbc815946894931010fd9719471a61",
+    "ca71066f-3753-4252-ad28-c866f9f9e96b.bin": "e08964eb661964676d4e60cfba14cedf4a3210f8d1dad3f752faabd7a3f847ab",
+    "2978004a-3499-4a36-91b2-c4011d9c1a10.bin": "e41a2d753db12c286f74d81066945e8aa1cf7f8a1f891e7159d960688afc4c26",
+    "9385fb2b-c245-43bb-a2ed-1e7572249655.bin": "819bd0fdd9428b228c74d45f23ef8536bb70ee75c6843b7d44692ec4a179a654",
+    "5a32250a-a46c-48d4-b885-19402d92d119.bin": "9f7e82019e2ddda8c0000fd67c3ead2fb96fad08580d12cf1e0207d892568631",
+    "1dc82a0c-6133-412b-8e72-bd63ef090186.bin": "f420bffbb46d094d6931761e9be295fe354d9a91e61ef88ff09c9cf59c3b7c40"
+  },
+  "totals": {
+    "single_image": 32,
+    "image_bindings": 2100,
+    "branch_rows_delivered": 3689417,
+    "interval_rows_delivered": 3271049,
+    "two_image_orderings": 992,
+    "all_images": 2,
+    "unseen_identity": 1,
+    "same_identity_new_name": 1,
+    "changed_age": 1,
+    "changed_hash_tail": 2,
+    "constructed_catalogs": 8
+  },
+  "scope": "Original query construction, identity formatting, binds and return. Host SQLite executes the emitted SQL in memory. The no-match callback returns false in the fixture. Each single-image result selects a cabinet member for the original response writer and decoder."
+}

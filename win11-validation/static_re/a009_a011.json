@@ -1,0 +1,3074 @@
+{
+  "A-009": {
+    "json_count": 32,
+    "bin_count": 32,
+    "total_bin_bytes": 0,
+    "sottr_meta": {
+      "version": 1,
+      "published": 1782289872801611761,
+      "expiration": 86400,
+      "main_image": {
+        "name": "SOTTR.exe",
+        "rsds_info": {
+          "guid": "efa210c4-5b63-4543-920a-de1d24548b52",
+          "age": 10
+        }
+      },
+      "traces": [
+        {
+          "id": "5a32250a-a46c-48d4-b885-19402d92d119",
+          "rank": 1,
+          "version": 1,
+          "images": [
+            {
+              "name": "SOTTR.exe",
+              "rsds_info": {
+                "guid": "efa210c4-5b63-4543-920a-de1d24548b52",
+                "age": 10
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "sottr_hdr": {},
+    "sottr_hits_95571_head": [],
+    "sottr_hits_90292_head": [],
+    "sottr_hits_95571_all": [],
+    "sottr_hits_90292_all": [],
+    "repo_cat_keys": [
+      "agent_sha256",
+      "dll_sha256",
+      "msi_table_sha256",
+      "native_ranges",
+      "manifests",
+      "query_sha256_by_image_count",
+      "controls",
+      "delivered_response_sha256",
+      "totals",
+      "scope"
+    ],
+    "repo_resp_keys": [
+      "dll_sha256",
+      "agent_sha256",
+      "ranges",
+      "responses",
+      "comparison",
+      "fixtures"
+    ],
+    "profiles_first3": [
+      {
+        "json": "rsds_050edc7e-3453-4797-8fdc-f6a12ecec175_62.json",
+        "meta_keys": [
+          "version",
+          "published",
+          "expiration",
+          "main_image",
+          "traces"
+        ],
+        "meta_sample": {
+          "version": 1,
+          "published": 1782289872801611761,
+          "expiration": 86400,
+          "main_image": {
+            "name": "Spider-Man.exe",
+            "rsds_info": {
+              "guid": "050edc7e-3453-4797-8fdc-f6a12ecec175",
+              "age": 62
+            }
+          },
+          "traces": [
+            {
+              "id": "d9c5bdd4-2291-47f3-965a-b693dec29488",
+              "rank": 1,
+              "version": 1,
+              "images": [
+                {
+                  "name": "Spider-Man.exe",
+                  "rsds_info": {
+                    "guid": "050edc7e-3453-4797-8fdc-f6a12ecec175",
+                    "age": 62
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "bin": "None.bin",
+        "bin_size": 0,
+        "bin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "hdr_u32": [],
+        "hdr_u64": []
+      },
+      {
+        "json": "rsds_0eed5c10-66d7-4c90-918c-15d360e9b0a5_1.json",
+        "meta_keys": [
+          "version",
+          "published",
+          "expiration",
+          "main_image",
+          "traces"
+        ],
+        "meta_sample": {
+          "version": 1,
+          "published": 1782289872801611761,
+          "expiration": 86400,
+          "main_image": {
+            "name": "UnityPlayer.dll",
+            "rsds_info": {
+              "guid": "0eed5c10-66d7-4c90-918c-15d360e9b0a5",
+              "age": 1
+            }
+          },
+          "traces": [
+            {
+              "id": "cbd7dcc2-270f-4b4c-911e-31cffe2227aa",
+              "rank": 1,
+              "version": 1,
+              "images": [
+                {
+                  "name": "UnityPlayer.dll",
+                  "rsds_info": {
+                    "guid": "0eed5c10-66d7-4c90-918c-15d360e9b0a5",
+                    "age": 1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "bin": "None.bin",
+        "bin_size": 0,
+        "bin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "hdr_u32": [],
+        "hdr_u64": []
+      },
+      {
+        "json": "rsds_13eef054-b963-4906-921e-378692e07969_1.json",
+        "meta_keys": [
+          "version",
+          "published",
+          "expiration",
+          "main_image",
+          "traces"
+        ],
+        "meta_sample": {
+          "version": 1,
+          "published": 1782289872801611761,
+          "expiration": 86400,
+          "main_image": {
+            "name": "MetroExodus.exe",
+            "rsds_info": {
+              "guid": "13eef054-b963-4906-921e-378692e07969",
+              "age": 1
+            }
+          },
+          "traces": [
+            {
+              "id": "005128fe-06a5-400f-8cda-c481add2a651",
+              "rank": 1,
+              "version": 1,
+              "images": [
+                {
+                  "name": "MetroExodus.exe",
+                  "rsds_info": {
+                    "guid": "13eef054-b963-4906-921e-378692e07969",
+                    "age": 1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "bin": "None.bin",
+        "bin_size": 0,
+        "bin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "hdr_u32": [],
+        "hdr_u64": []
+      }
+    ],
+    "all_profiles_raw": [
+      {
+        "json": "rsds_050edc7e-3453-4797-8fdc-f6a12ecec175_62.json",
+        "meta_keys": [
+          "version",
+          "published",
+          "expiration",
+          "main_image",
+          "traces"
+        ],
+        "meta_sample": {
+          "version": 1,
+          "published": 1782289872801611761,
+          "expiration": 86400,
+          "main_image": {
+            "name": "Spider-Man.exe",
+            "rsds_info": {
+              "guid": "050edc7e-3453-4797-8fdc-f6a12ecec175",
+              "age": 62
+            }
+          },
+          "traces": [
+            {
+              "id": "d9c5bdd4-2291-47f3-965a-b693dec29488",
+              "rank": 1,
+              "version": 1,
+              "images": [
+                {
+                  "name": "Spider-Man.exe",
+                  "rsds_info": {
+                    "guid": "050edc7e-3453-4797-8fdc-f6a12ecec175",
+                    "age": 62
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "bin": "None.bin",
+        "bin_size": 0,
+        "bin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "hdr_u32": [],
+        "hdr_u64": []
+      },
+      {
+        "json": "rsds_0eed5c10-66d7-4c90-918c-15d360e9b0a5_1.json",
+        "meta_keys": [
+          "version",
+          "published",
+          "expiration",
+          "main_image",
+          "traces"
+        ],
+        "meta_sample": {
+          "version": 1,
+          "published": 1782289872801611761,
+          "expiration": 86400,
+          "main_image": {
+            "name": "UnityPlayer.dll",
+            "rsds_info": {
+              "guid": "0eed5c10-66d7-4c90-918c-15d360e9b0a5",
+              "age": 1
+            }
+          },
+          "traces": [
+            {
+              "id": "cbd7dcc2-270f-4b4c-911e-31cffe2227aa",
+              "rank": 1,
+              "version": 1,
+              "images": [
+                {
+                  "name": "UnityPlayer.dll",
+                  "rsds_info": {
+                    "guid": "0eed5c10-66d7-4c90-918c-15d360e9b0a5",
+                    "age": 1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "bin": "None.bin",
+        "bin_size": 0,
+        "bin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "hdr_u32": [],
+        "hdr_u64": []
+      },
+      {
+        "json": "rsds_13eef054-b963-4906-921e-378692e07969_1.json",
+        "meta_keys": [
+          "version",
+          "published",
+          "expiration",
+          "main_image",
+          "traces"
+        ],
+        "meta_sample": {
+          "version": 1,
+          "published": 1782289872801611761,
+          "expiration": 86400,
+          "main_image": {
+            "name": "MetroExodus.exe",
+            "rsds_info": {
+              "guid": "13eef054-b963-4906-921e-378692e07969",
+              "age": 1
+            }
+          },
+          "traces": [
+            {
+              "id": "005128fe-06a5-400f-8cda-c481add2a651",
+              "rank": 1,
+              "version": 1,
+              "images": [
+                {
+                  "name": "MetroExodus.exe",
+                  "rsds_info": {
+                    "guid": "13eef054-b963-4906-921e-378692e07969",
+                    "age": 1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "bin": "None.bin",
+        "bin_size": 0,
+        "bin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "hdr_u32": [],
+        "hdr_u64": []
+      },
+      {
+        "json": "rsds_14427261-f681-4c66-a9f7-5b91f27f0052_1.json",
+        "meta_keys": [
+          "version",
+          "published",
+          "expiration",
+          "main_image",
+          "traces"
+        ],
+        "meta_sample": {
+          "version": 1,
+          "published": 1782289872801611761,
+          "expiration": 86400,
+          "main_image": {
+            "name": "nvwgf2umx.dll",
+            "rsds_info": {
+              "guid": "14427261-f681-4c66-a9f7-5b91f27f0052",
+              "age": 1
+            }
+          },
+          "traces": [
+            {
+              "id": "42f84e7a-a8d3-45dc-982a-6378fc35db2d",
+              "rank": 1,
+              "version": 1,
+              "images": [
+                {
+                  "name": "nvwgf2umx.dll",
+                  "rsds_info": {
+                    "guid": "14427261-f681-4c66-a9f7-5b91f27f0052",
+                    "age": 1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "bin": "None.bin",
+        "bin_size": 0,
+        "bin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "hdr_u32": [],
+        "hdr_u64": []
+      },
+      {
+        "json": "rsds_15aaaa95-55b4-4213-9abd-9eee2120adda_3.json",
+        "meta_keys": [
+          "version",
+          "published",
+          "expiration",
+          "main_image",
+          "traces"
+        ],
+        "meta_sample": {
+          "version": 1,
+          "published": 1782289872801611761,
+          "expiration": 86400,
+          "main_image": {
+            "name": "FC_m64d3d12.dll",
+            "rsds_info": {
+              "guid": "15aaaa95-55b4-4213-9abd-9eee2120adda",
+              "age": 3
+            }
+          },
+          "traces": [
+            {
+              "id": "10aabafd-97d8-4e05-aada-696f24a2371c",
+              "rank": 1,
+              "version": 1,
+              "images": [
+                {
+                  "name": "FC_m64d3d12.dll",
+                  "rsds_info": {
+                    "guid": "15aaaa95-55b4-4213-9abd-9eee2120adda",
+                    "age": 3
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "bin": "None.bin",
+        "bin_size": 0,
+        "bin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "hdr_u32": [],
+        "hdr_u64": []
+      },
+      {
+        "json": "rsds_17e2e5b4-c554-43ad-a498-9f81123c6914_1.json",
+        "meta_keys": [
+          "version",
+          "published",
+          "expiration",
+          "main_image",
+          "traces"
+        ],
+        "meta_sample": {
+          "version": 1,
+          "published": 1782289872801611761,
+          "expiration": 86400,
+          "main_image": {
+            "name": "GameAssembly.dll",
+            "rsds_info": {
+              "guid": "17e2e5b4-c554-43ad-a498-9f81123c6914",
+              "age": 1
+            }
+          },
+          "traces": [
+            {
+              "id": "586092c7-eaaf-4f0d-bd48-77da423a9586",
+              "rank": 1,
+              "version": 1,
+              "images": [
+                {
+                  "name": "GameAssembly.dll",
+                  "rsds_info": {
+                    "guid": "17e2e5b4-c554-43ad-a498-9f81123c6914",
+                    "age": 1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "bin": "None.bin",
+        "bin_size": 0,
+        "bin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "hdr_u32": [],
+        "hdr_u64": []
+      },
+      {
+        "json": "rsds_1ac8b2fe-0be0-43e6-af5a-5d51027cfad5_1.json",
+        "meta_keys": [
+          "version",
+          "published",
+          "expiration",
+          "main_image",
+          "traces"
+        ],
+        "meta_sample": {
+          "version": 1,
+          "published": 1782289872801611761,
+          "expiration": 86400,
+          "main_image": {
+            "name": "tlou-ii.exe",
+            "rsds_info": {
+              "guid": "1ac8b2fe-0be0-43e6-af5a-5d51027cfad5",
+              "age": 1
+            }
+          },
+          "traces": [
+            {
+              "id": "2d47c61f-974b-4a3e-8537-328e3940a945",
+              "rank": 1,
+              "version": 1,
+              "images": [
+                {
+                  "name": "tlou-ii.exe",
+                  "rsds_info": {
+                    "guid": "1ac8b2fe-0be0-43e6-af5a-5d51027cfad5",
+                    "age": 1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "bin": "None.bin",
+        "bin_size": 0,
+        "bin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "hdr_u32": [],
+        "hdr_u64": []
+      },
+      {
+        "json": "rsds_2c38ac59-1900-4dba-9e8c-52a43cc1de98_1.json",
+        "meta_keys": [
+          "version",
+          "published",
+          "expiration",
+          "main_image",
+          "traces"
+        ],
+        "meta_sample": {
+          "version": 1,
+          "published": 1782289872801611761,
+          "expiration": 86400,
+          "main_image": {
+            "name": "ffxiv_dx11.exe",
+            "rsds_info": {
+              "guid": "2c38ac59-1900-4dba-9e8c-52a43cc1de98",
+              "age": 1
+            }
+          },
+          "traces": [
+            {
+              "id": "3f3df77f-8a58-4e54-aa28-858774e93039",
+              "rank": 1,
+              "version": 1,
+              "images": [
+                {
+                  "name": "ffxiv_dx11.exe",
+                  "rsds_info": {
+                    "guid": "2c38ac59-1900-4dba-9e8c-52a43cc1de98",
+                    "age": 1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "bin": "None.bin",
+        "bin_size": 0,
+        "bin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "hdr_u32": [],
+        "hdr_u64": []
+      },
+      {
+        "json": "rsds_300825fe-3fd0-461e-950b-62804f883fcc_18.json",
+        "meta_keys": [
+          "version",
+          "published",
+          "expiration",
+          "main_image",
+          "traces"
+        ],
+        "meta_sample": {
+          "version": 1,
+          "published": 1782289872801611761,
+          "expiration": 86400,
+          "main_image": {
+            "name": "WHGame.dll",
+            "rsds_info": {
+              "guid": "300825fe-3fd0-461e-950b-62804f883fcc",
+              "age": 18
+            }
+          },
+          "traces": [
+            {
+              "id": "fba415b5-d181-43e0-b373-df7afc14dc6c",
+              "rank": 1,
+              "version": 1,
+              "images": [
+                {
+                  "name": "WHGame.dll",
+                  "rsds_info": {
+                    "guid": "300825fe-3fd0-461e-950b-62804f883fcc",
+                    "age": 18
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "bin": "None.bin",
+        "bin_size": 0,
+        "bin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "hdr_u32": [],
+        "hdr_u64": []
+      },
+      {
+        "json": "rsds_35d34730-b7b0-45f2-a275-1777cd71ff76_1.json",
+        "meta_keys": [
+          "version",
+          "published",
+          "expiration",
+          "main_image",
+          "traces"
+        ],
+        "meta_sample": {
+          "version": 1,
+          "published": 1782289872801611761,
+          "expiration": 86400,
+          "main_image": {
+            "name": "Remnant2-Win64-Shipping.exe",
+            "rsds_info": {
+              "guid": "35d34730-b7b0-45f2-a275-1777cd71ff76",
+              "age": 1
+            }
+          },
+          "traces": [
+            {
+              "id": "cc8a3289-b037-4a4d-a613-ff4c7b31e274",
+              "rank": 1,
+              "version": 1,
+              "images": [
+                {
+                  "name": "Remnant2-Win64-Shipping.exe",
+                  "rsds_info": {
+                    "guid": "35d34730-b7b0-45f2-a275-1777cd71ff76",
+                    "age": 1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "bin": "None.bin",
+        "bin_size": 0,
+        "bin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "hdr_u32": [],
+        "hdr_u64": []
+      },
+      {
+        "json": "rsds_38e88e5b-b72d-4a9e-8791-8ef8b5fc226c_1.json",
+        "meta_keys": [
+          "version",
+          "published",
+          "expiration",
+          "main_image",
+          "traces"
+        ],
+        "meta_sample": {
+          "version": 1,
+          "published": 1782289872801611761,
+          "expiration": 86400,
+          "main_image": {
+            "name": "ffxiv_dx11.exe",
+            "rsds_info": {
+              "guid": "38e88e5b-b72d-4a9e-8791-8ef8b5fc226c",
+              "age": 1
+            }
+          },
+          "traces": [
+            {
+              "id": "93a8f7fa-0637-4e24-adaf-21353b756037",
+              "rank": 1,
+              "version": 1,
+              "images": [
+                {
+                  "name": "ffxiv_dx11.exe",
+                  "rsds_info": {
+                    "guid": "38e88e5b-b72d-4a9e-8791-8ef8b5fc226c",
+                    "age": 1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "bin": "None.bin",
+        "bin_size": 0,
+        "bin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "hdr_u32": [],
+        "hdr_u64": []
+      },
+      {
+        "json": "rsds_3c339fcf-bd02-4900-9aca-357c3ba40971_1.json",
+        "meta_keys": [
+          "version",
+          "published",
+          "expiration",
+          "main_image",
+          "traces"
+        ],
+        "meta_sample": {
+          "version": 1,
+          "published": 1782289872801611761,
+          "expiration": 86400,
+          "main_image": {
+            "name": "Returnal-Engine-Win64-Shipping.dll",
+            "rsds_info": {
+              "guid": "3c339fcf-bd02-4900-9aca-357c3ba40971",
+              "age": 1
+            }
+          },
+          "traces": [
+            {
+              "id": "30fa9ba0-d776-4473-8bc6-a149a9619af2",
+              "rank": 1,
+              "version": 1,
+              "images": [
+                {
+                  "name": "Returnal-Engine-Win64-Shipping.dll",
+                  "rsds_info": {
+                    "guid": "3c339fcf-bd02-4900-9aca-357c3ba40971",
+                    "age": 1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "bin": "None.bin",
+        "bin_size": 0,
+        "bin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "hdr_u32": [],
+        "hdr_u64": []
+      },
+      {
+        "json": "rsds_59e4cb50-218b-41fa-bab5-fd6be08a52b3_1.json",
+        "meta_keys": [
+          "version",
+          "published",
+          "expiration",
+          "main_image",
+          "traces"
+        ],
+        "meta_sample": {
+          "version": 1,
+          "published": 1782289872801611761,
+          "expiration": 86400,
+          "main_image": {
+            "name": "UnityPlayer.dll",
+            "rsds_info": {
+              "guid": "59e4cb50-218b-41fa-bab5-fd6be08a52b3",
+              "age": 1
+            }
+          },
+          "traces": [
+            {
+              "id": "a7b2a922-c2a7-4762-9db3-f05d26aa1c8a",
+              "rank": 1,
+              "version": 1,
+              "images": [
+                {
+                  "name": "UnityPlayer.dll",
+                  "rsds_info": {
+                    "guid": "59e4cb50-218b-41fa-bab5-fd6be08a52b3",
+                    "age": 1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "bin": "None.bin",
+        "bin_size": 0,
+        "bin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "hdr_u32": [],
+        "hdr_u64": []
+      },
+      {
+        "json": "rsds_5e907f04-bcbd-48dd-8b7d-04dcc889d10f_2.json",
+        "meta_keys": [
+          "version",
+          "published",
+          "expiration",
+          "main_image",
+          "traces"
+        ],
+        "meta_sample": {
+          "version": 1,
+          "published": 1782289872801611761,
+          "expiration": 86400,
+          "main_image": {
+            "name": "HogwartsLegacy.exe",
+            "rsds_info": {
+              "guid": "5e907f04-bcbd-48dd-8b7d-04dcc889d10f",
+              "age": 2
+            }
+          },
+          "traces": [
+            {
+              "id": "b8bbeea6-7cc1-42f3-af75-0e660d798240",
+              "rank": 1,
+              "version": 1,
+              "images": [
+                {
+                  "name": "HogwartsLegacy.exe",
+                  "rsds_info": {
+                    "guid": "5e907f04-bcbd-48dd-8b7d-04dcc889d10f",
+                    "age": 2
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "bin": "None.bin",
+        "bin_size": 0,
+        "bin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "hdr_u32": [],
+        "hdr_u64": []
+      },
+      {
+        "json": "rsds_5f61a3a1-f554-4d26-a2f3-78ff8a6f6923_3.json",
+        "meta_keys": [
+          "version",
+          "published",
+          "expiration",
+          "main_image",
+          "traces"
+        ],
+        "meta_sample": {
+          "version": 1,
+          "published": 1782289872801611761,
+          "expiration": 86400,
+          "main_image": {
+            "name": "ACMirage.exe",
+            "rsds_info": {
+              "guid": "5f61a3a1-f554-4d26-a2f3-78ff8a6f6923",
+              "age": 3
+            }
+          },
+          "traces": [
+            {
+              "id": "1710e6a6-e018-4905-8411-79a9e23fc420",
+              "rank": 1,
+              "version": 1,
+              "images": [
+                {
+                  "name": "ACMirage.exe",
+                  "rsds_info": {
+                    "guid": "5f61a3a1-f554-4d26-a2f3-78ff8a6f6923",
+                    "age": 3
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "bin": "None.bin",
+        "bin_size": 0,
+        "bin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "hdr_u32": [],
+        "hdr_u64": []
+      },
+      {
+        "json": "rsds_6ca524df-d340-4fd6-a916-6e0af0b1550e_1.json",
+        "meta_keys": [
+          "version",
+          "published",
+          "expiration",
+          "main_image",
+          "traces"
+        ],
+        "meta_sample": {
+          "version": 1,
+          "published": 1782289872801611761,
+          "expiration": 86400,
+          "main_image": {
+            "name": "mono-2.0-bdwgc.dll",
+            "rsds_info": {
+              "guid": "6ca524df-d340-4fd6-a916-6e0af0b1550e",
+              "age": 1
+            }
+          },
+          "traces": [
+            {
+              "id": "2f1a30e6-35d5-4b5e-bdd4-e3be119db54a",
+              "rank": 1,
+              "version": 1,
+              "images": [
+                {
+                  "name": "mono-2.0-bdwgc.dll",
+                  "rsds_info": {
+                    "guid": "6ca524df-d340-4fd6-a916-6e0af0b1550e",
+                    "age": 1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "bin": "None.bin",
+        "bin_size": 0,
+        "bin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "hdr_u32": [],
+        "hdr_u64": []
+      },
+      {
+        "json": "rsds_84db6758-d055-4532-873e-7a689d64b46f_1.json",
+        "meta_keys": [
+          "version",
+          "published",
+          "expiration",
+          "main_image",
+          "traces"
+        ],
+        "meta_sample": {
+          "version": 1,
+          "published": 1782289872801611761,
+          "expiration": 86400,
+          "main_image": {
+            "name": "TheCallistoProtocol-Win64-Shipping.exe",
+            "rsds_info": {
+              "guid": "84db6758-d055-4532-873e-7a689d64b46f",
+              "age": 1
+            }
+          },
+          "traces": [
+            {
+              "id": "b86e9f2b-53bc-4b7c-8e05-21865acbe7fb",
+              "rank": 1,
+              "version": 1,
+              "images": [
+                {
+                  "name": "TheCallistoProtocol-Win64-Shipping.exe",
+                  "rsds_info": {
+                    "guid": "84db6758-d055-4532-873e-7a689d64b46f",
+                    "age": 1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "bin": "None.bin",
+        "bin_size": 0,
+        "bin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "hdr_u32": [],
+        "hdr_u64": []
+      },
+      {
+        "json": "rsds_85288180-9fd2-d35f-4349-c83eaad3cbb0_2.json",
+        "meta_keys": [
+          "version",
+          "published",
+          "expiration",
+          "main_image",
+          "traces"
+        ],
+        "meta_sample": {
+          "version": 1,
+          "published": 1782289872801611761,
+          "expiration": 86400,
+          "main_image": {
+            "name": "OblivionRemastered-Win64-Shipping.exe",
+            "rsds_info": {
+              "guid": "85288180-9fd2-d35f-4349-c83eaad3cbb0",
+              "age": 2
+            }
+          },
+          "traces": [
+            {
+              "id": "f4b06e35-cea6-4550-9944-257e515c2e12",
+              "rank": 1,
+              "version": 1,
+              "images": [
+                {
+                  "name": "OblivionRemastered-Win64-Shipping.exe",
+                  "rsds_info": {
+                    "guid": "85288180-9fd2-d35f-4349-c83eaad3cbb0",
+                    "age": 2
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "bin": "None.bin",
+        "bin_size": 0,
+        "bin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "hdr_u32": [],
+        "hdr_u64": []
+      },
+      {
+        "json": "rsds_897c60ac-6ccc-4d1e-93f7-fd952c3d31ed_1.json",
+        "meta_keys": [
+          "version",
+          "published",
+          "expiration",
+          "main_image",
+          "traces"
+        ],
+        "meta_sample": {
+          "version": 1,
+          "published": 1782289872801611761,
+          "expiration": 86400,
+          "main_image": {
+            "name": "MetroExodus.exe",
+            "rsds_info": {
+              "guid": "897c60ac-6ccc-4d1e-93f7-fd952c3d31ed",
+              "age": 1
+            }
+          },
+          "traces": [
+            {
+              "id": "f98d558b-2c7b-4aca-beaf-3abfb08ec582",
+              "rank": 1,
+              "version": 1,
+              "images": [
+                {
+                  "name": "MetroExodus.exe",
+                  "rsds_info": {
+                    "guid": "897c60ac-6ccc-4d1e-93f7-fd952c3d31ed",
+                    "age": 1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "bin": "None.bin",
+        "bin_size": 0,
+        "bin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "hdr_u32": [],
+        "hdr_u64": []
+      },
+      {
+        "json": "rsds_a2c6e341-2954-4557-baaa-5969d736b5f2_1.json",
+        "meta_keys": [
+          "version",
+          "published",
+          "expiration",
+          "main_image",
+          "traces"
+        ],
+        "meta_sample": {
+          "version": 1,
+          "published": 1782289872801611761,
+          "expiration": 86400,
+          "main_image": {
+            "name": "Wonderlands.exe",
+            "rsds_info": {
+              "guid": "a2c6e341-2954-4557-baaa-5969d736b5f2",
+              "age": 1
+            }
+          },
+          "traces": [
+            {
+              "id": "f48edb60-d041-4610-9661-d9264cd0c1b9",
+              "rank": 1,
+              "version": 1,
+              "images": [
+                {
+                  "name": "Wonderlands.exe",
+                  "rsds_info": {
+                    "guid": "a2c6e341-2954-4557-baaa-5969d736b5f2",
+                    "age": 1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "bin": "None.bin",
+        "bin_size": 0,
+        "bin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "hdr_u32": [],
+        "hdr_u64": []
+      },
+      {
+        "json": "rsds_a995de62-74bf-49d8-a0b6-6d1d63ff41b0_1.json",
+        "meta_keys": [
+          "version",
+          "published",
+          "expiration",
+          "main_image",
+          "traces"
+        ],
+        "meta_sample": {
+          "version": 1,
+          "published": 1782289872801611761,
+          "expiration": 86400,
+          "main_image": {
+            "name": "ffxiv_dx11.exe",
+            "rsds_info": {
+              "guid": "a995de62-74bf-49d8-a0b6-6d1d63ff41b0",
+              "age": 1
+            }
+          },
+          "traces": [
+            {
+              "id": "ea6394aa-fa77-402c-bdf1-59dbc7bca52d",
+              "rank": 1,
+              "version": 1,
+              "images": [
+                {
+                  "name": "ffxiv_dx11.exe",
+                  "rsds_info": {
+                    "guid": "a995de62-74bf-49d8-a0b6-6d1d63ff41b0",
+                    "age": 1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "bin": "None.bin",
+        "bin_size": 0,
+        "bin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "hdr_u32": [],
+        "hdr_u64": []
+      },
+      {
+        "json": "rsds_b0385946-e0c4-4bac-bebc-afab8fa12f51_1.json",
+        "meta_keys": [
+          "version",
+          "published",
+          "expiration",
+          "main_image",
+          "traces"
+        ],
+        "meta_sample": {
+          "version": 1,
+          "published": 1782289872801611761,
+          "expiration": 86400,
+          "main_image": {
+            "name": "Borderlands3.exe",
+            "rsds_info": {
+              "guid": "b0385946-e0c4-4bac-bebc-afab8fa12f51",
+              "age": 1
+            }
+          },
+          "traces": [
+            {
+              "id": "c8d6f4cc-f373-413a-bde8-12f237121cde",
+              "rank": 1,
+              "version": 1,
+              "images": [
+                {
+                  "name": "Borderlands3.exe",
+                  "rsds_info": {
+                    "guid": "b0385946-e0c4-4bac-bebc-afab8fa12f51",
+                    "age": 1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "bin": "None.bin",
+        "bin_size": 0,
+        "bin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "hdr_u32": [],
+        "hdr_u64": []
+      },
+      {
+        "json": "rsds_cabd3fa6-4e04-4222-b764-108d6753e234_1.json",
+        "meta_keys": [
+          "version",
+          "published",
+          "expiration",
+          "main_image",
+          "traces"
+        ],
+        "meta_sample": {
+          "version": 1,
+          "published": 1782289872801611761,
+          "expiration": 86400,
+          "main_image": {
+            "name": "Returnal-Renderer-Win64-Shipping.dll",
+            "rsds_info": {
+              "guid": "cabd3fa6-4e04-4222-b764-108d6753e234",
+              "age": 1
+            }
+          },
+          "traces": [
+            {
+              "id": "f1d65d50-9413-4aae-b83e-5e71cc56241b",
+              "rank": 1,
+              "version": 1,
+              "images": [
+                {
+                  "name": "Returnal-Renderer-Win64-Shipping.dll",
+                  "rsds_info": {
+                    "guid": "cabd3fa6-4e04-4222-b764-108d6753e234",
+                    "age": 1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "bin": "None.bin",
+        "bin_size": 0,
+        "bin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "hdr_u32": [],
+        "hdr_u64": []
+      },
+      {
+        "json": "rsds_dfdefe2e-bdab-4481-b903-93626c80a2e7_5.json",
+        "meta_keys": [
+          "version",
+          "published",
+          "expiration",
+          "main_image",
+          "traces"
+        ],
+        "meta_sample": {
+          "version": 1,
+          "published": 1782289872801611761,
+          "expiration": 86400,
+          "main_image": {
+            "name": "Warframe.x64.exe",
+            "rsds_info": {
+              "guid": "dfdefe2e-bdab-4481-b903-93626c80a2e7",
+              "age": 5
+            }
+          },
+          "traces": [
+            {
+              "id": "7ea09e57-28fb-4d43-8797-9eda83721777",
+              "rank": 1,
+              "version": 1,
+              "images": [
+                {
+                  "name": "Warframe.x64.exe",
+                  "rsds_info": {
+                    "guid": "dfdefe2e-bdab-4481-b903-93626c80a2e7",
+                    "age": 5
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "bin": "None.bin",
+        "bin_size": 0,
+        "bin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "hdr_u32": [],
+        "hdr_u64": []
+      },
+      {
+        "json": "rsds_e1a7d0d5-c6da-4948-b788-ecfdaa4a7aef_1.json",
+        "meta_keys": [
+          "version",
+          "published",
+          "expiration",
+          "main_image",
+          "traces"
+        ],
+        "meta_sample": {
+          "version": 1,
+          "published": 1782289872801611761,
+          "expiration": 86400,
+          "main_image": {
+            "name": "LittleNightmaresIII.exe",
+            "rsds_info": {
+              "guid": "e1a7d0d5-c6da-4948-b788-ecfdaa4a7aef",
+              "age": 1
+            }
+          },
+          "traces": [
+            {
+              "id": "ce1fc526-0925-417b-b47c-112d65940655",
+              "rank": 1,
+              "version": 1,
+              "images": [
+                {
+                  "name": "LittleNightmaresIII.exe",
+                  "rsds_info": {
+                    "guid": "e1a7d0d5-c6da-4948-b788-ecfdaa4a7aef",
+                    "age": 1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "bin": "None.bin",
+        "bin_size": 0,
+        "bin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "hdr_u32": [],
+        "hdr_u64": []
+      },
+      {
+        "json": "rsds_e5511a07-7a41-4c6a-a0de-ae297103edd7_2.json",
+        "meta_keys": [
+          "version",
+          "published",
+          "expiration",
+          "main_image",
+          "traces"
+        ],
+        "meta_sample": {
+          "version": 1,
+          "published": 1782289872801611761,
+          "expiration": 86400,
+          "main_image": {
+            "name": "HITMAN3.exe",
+            "rsds_info": {
+              "guid": "e5511a07-7a41-4c6a-a0de-ae297103edd7",
+              "age": 2
+            }
+          },
+          "traces": [
+            {
+              "id": "ca71066f-3753-4252-ad28-c866f9f9e96b",
+              "rank": 1,
+              "version": 1,
+              "images": [
+                {
+                  "name": "HITMAN3.exe",
+                  "rsds_info": {
+                    "guid": "e5511a07-7a41-4c6a-a0de-ae297103edd7",
+                    "age": 2
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "bin": "None.bin",
+        "bin_size": 0,
+        "bin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "hdr_u32": [],
+        "hdr_u64": []
+      },
+      {
+        "json": "rsds_e6709b9e-14fd-49ff-adac-3d19b3ebd946_1.json",
+        "meta_keys": [
+          "version",
+          "published",
+          "expiration",
+          "main_image",
+          "traces"
+        ],
+        "meta_sample": {
+          "version": 1,
+          "published": 1782289872801611761,
+          "expiration": 86400,
+          "main_image": {
+            "name": "Homeworld3.exe",
+            "rsds_info": {
+              "guid": "e6709b9e-14fd-49ff-adac-3d19b3ebd946",
+              "age": 1
+            }
+          },
+          "traces": [
+            {
+              "id": "2978004a-3499-4a36-91b2-c4011d9c1a10",
+              "rank": 1,
+              "version": 1,
+              "images": [
+                {
+                  "name": "Homeworld3.exe",
+                  "rsds_info": {
+                    "guid": "e6709b9e-14fd-49ff-adac-3d19b3ebd946",
+                    "age": 1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "bin": "None.bin",
+        "bin_size": 0,
+        "bin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "hdr_u32": [],
+        "hdr_u64": []
+      },
+      {
+        "json": "rsds_ecbf7617-1a06-43e9-8f88-29d0e56a9cfe_1.json",
+        "meta_keys": [
+          "version",
+          "published",
+          "expiration",
+          "main_image",
+          "traces"
+        ],
+        "meta_sample": {
+          "version": 1,
+          "published": 1782289872801611761,
+          "expiration": 86400,
+          "main_image": {
+            "name": "ffxiv_dx11.exe",
+            "rsds_info": {
+              "guid": "ecbf7617-1a06-43e9-8f88-29d0e56a9cfe",
+              "age": 1
+            }
+          },
+          "traces": [
+            {
+              "id": "9385fb2b-c245-43bb-a2ed-1e7572249655",
+              "rank": 1,
+              "version": 1,
+              "images": [
+                {
+                  "name": "ffxiv_dx11.exe",
+                  "rsds_info": {
+                    "guid": "ecbf7617-1a06-43e9-8f88-29d0e56a9cfe",
+                    "age": 1
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "bin": "None.bin",
+        "bin_size": 0,
+        "bin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "hdr_u32": [],
+        "hdr_u64": []
+      },
+      {
+        "json": "rsds_efa210c4-5b63-4543-920a-de1d24548b52_10.json",
+        "meta_keys": [
+          "version",
+          "published",
+          "expiration",
+          "main_image",
+          "traces"
+        ],
+        "meta_sample": {
+          "version": 1,
+          "published": 1782289872801611761,
+          "expiration": 86400,
+          "main_image": {
+            "name": "SOTTR.exe",
+            "rsds_info": {
+              "guid": "efa210c4-5b63-4543-920a-de1d24548b52",
+              "age": 10
+            }
+          },
+          "traces": [
+            {
+              "id": "5a32250a-a46c-48d4-b885-19402d92d119",
+              "rank": 1,
+              "version": 1,
+              "images": [
+                {
+                  "name": "SOTTR.exe",
+                  "rsds_info": {
+                    "guid": "efa210c4-5b63-4543-920a-de1d24548b52",
+                    "age": 10
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "bin": "None.bin",
+        "bin_size": 0,
+        "bin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "hdr_u32": [],
+        "hdr_u64": []
+      },
+      {
+        "json": "rsds_f40641ba-724b-47ca-b935-ebc62a45ff40_3.json",
+        "meta_keys": [
+          "version",
+          "published",
+          "expiration",
+          "main_image",
+          "traces"
+        ],
+        "meta_sample": {
+          "version": 1,
+          "published": 1782289872801611761,
+          "expiration": 86400,
+          "main_image": {
+            "name": "ACMirage.exe",
+            "rsds_info": {
+              "guid": "f40641ba-724b-47ca-b935-ebc62a45ff40",
+              "age": 3
+            }
+          },
+          "traces": [
+            {
+              "id": "1dc82a0c-6133-412b-8e72-bd63ef090186",
+              "rank": 1,
+              "version": 1,
+              "images": [
+                {
+                  "name": "ACMirage.exe",
+                  "rsds_info": {
+                    "guid": "f40641ba-724b-47ca-b935-ebc62a45ff40",
+                    "age": 3
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "bin": "None.bin",
+        "bin_size": 0,
+        "bin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "hdr_u32": [],
+        "hdr_u64": []
+      },
+      {
+        "json": "SHA512_File_0d14ebcd-b705-87c3-90b7-b827a441733f.json",
+        "meta_keys": [
+          "version",
+          "published",
+          "expiration",
+          "main_image",
+          "traces"
+        ],
+        "meta_sample": {
+          "version": 1,
+          "published": 1782289872801611761,
+          "expiration": 86400,
+          "main_image": {
+            "name": "UnityPlayer.dll",
+            "hash_info": {
+              "value": "0d14ebcdb70527c310b7b827a441733fbf17b5c13499b1548085d2f8a80cc8ce5753f344ffa1e93d52b90e0f77b46bf74d96ed1334f0b08babb8ede25c562044",
+              "content": "File",
+              "method": "SHA512"
+            }
+          },
+          "traces": [
+            {
+              "id": "e3aee33d-ba43-44c0-967e-c65b11578881",
+              "rank": 1,
+              "version": 1,
+              "images": [
+                {
+                  "name": "UnityPlayer.dll",
+                  "hash_info": {
+                    "value": "0d14ebcdb70527c310b7b827a441733fbf17b5c13499b1548085d2f8a80cc8ce5753f344ffa1e93d52b90e0f77b46bf74d96ed1334f0b08babb8ede25c562044",
+                    "content": "File",
+                    "method": "SHA512"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "bin": "None.bin",
+        "bin_size": 0,
+        "bin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "hdr_u32": [],
+        "hdr_u64": []
+      },
+      {
+        "json": "SHA512_File_c0d02f98-78da-837c-a4cd-2e29dcf813b7.json",
+        "meta_keys": [
+          "version",
+          "published",
+          "expiration",
+          "main_image",
+          "traces"
+        ],
+        "meta_sample": {
+          "version": 1,
+          "published": 1782289872801611761,
+          "expiration": 86400,
+          "main_image": {
+            "name": "UnityPlayer_LVB.dll",
+            "hash_info": {
+              "value": "c0d02f9878dab37ca4cd2e29dcf813b7b81b39275ec2076f114bd8b813912aae8385de86c5d2c56490f1be6fabfb97ad6691313dc409217e7c64ec7c2aacdf0a",
+              "content": "File",
+              "method": "SHA512"
+            }
+          },
+          "traces": [
+            {
+              "id": "80eb0d34-17d7-4ff6-ae9a-ec8e625c7c59",
+              "rank": 1,
+              "version": 1,
+              "images": [
+                {
+                  "name": "UnityPlayer_LVB.dll",
+                  "hash_info": {
+                    "value": "c0d02f9878dab37ca4cd2e29dcf813b7b81b39275ec2076f114bd8b813912aae8385de86c5d2c56490f1be6fabfb97ad6691313dc409217e7c64ec7c2aacdf0a",
+                    "content": "File",
+                    "method": "SHA512"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "bin": "None.bin",
+        "bin_size": 0,
+        "bin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "hdr_u32": [],
+        "hdr_u64": []
+      }
+    ]
+  },
+  "A-010": {
+    "pipe_ascii_rva": null,
+    "pipe_utf16_rva": "0x1753760",
+    "sid_utils_cpp_rva": "0x1ed3657",
+    "get_security_info_0x23fe0": [
+      {
+        "rva": "0x23fe0",
+        "bytes": "89442448",
+        "mnemonic": "mov",
+        "op_str": "dword ptr [rsp + 0x48], eax"
+      },
+      {
+        "rva": "0x23fe4",
+        "bytes": "488d442448",
+        "mnemonic": "lea",
+        "op_str": "rax, [rsp + 0x48]"
+      },
+      {
+        "rva": "0x23fe9",
+        "bytes": "4889842490000000",
+        "mnemonic": "mov",
+        "op_str": "qword ptr [rsp + 0x90], rax"
+      },
+      {
+        "rva": "0x23ff1",
+        "bytes": "48c784249800000004000000",
+        "mnemonic": "mov",
+        "op_str": "qword ptr [rsp + 0x98], 4"
+      },
+      {
+        "rva": "0x23ffd",
+        "bytes": "488d0583f8ea01",
+        "mnemonic": "lea",
+        "op_str": "rax, [rip + 0x1eaf883]"
+      },
+      {
+        "rva": "0x24004",
+        "bytes": "4889842480000000",
+        "mnemonic": "mov",
+        "op_str": "qword ptr [rsp + 0x80], rax"
+      },
+      {
+        "rva": "0x2400c",
+        "bytes": "48c784248800000010000000",
+        "mnemonic": "mov",
+        "op_str": "qword ptr [rsp + 0x88], 0x10"
+      }
+    ],
+    "local_system_rid_0x33bf0": [
+      {
+        "rva": "0x33bf0",
+        "bytes": "2468",
+        "mnemonic": "and",
+        "op_str": "al, 0x68"
+      },
+      {
+        "rva": "0x33bf2",
+        "bytes": "488d442468",
+        "mnemonic": "lea",
+        "op_str": "rax, [rsp + 0x68]"
+      },
+      {
+        "rva": "0x33bf7",
+        "bytes": "48898424c0000000",
+        "mnemonic": "mov",
+        "op_str": "qword ptr [rsp + 0xc0], rax"
+      },
+      {
+        "rva": "0x33bff",
+        "bytes": "48c78424c800000004000000",
+        "mnemonic": "mov",
+        "op_str": "qword ptr [rsp + 0xc8], 4"
+      },
+      {
+        "rva": "0x33c0b",
+        "bytes": "488d05e32eea01",
+        "mnemonic": "lea",
+        "op_str": "rax, [rip + 0x1ea2ee3]"
+      },
+      {
+        "rva": "0x33c12",
+        "bytes": "48898424b0000000",
+        "mnemonic": "mov",
+        "op_str": "qword ptr [rsp + 0xb0], rax"
+      }
+    ],
+    "admins_rid_0x33ee0": [
+      {
+        "rva": "0x33ee0",
+        "bytes": "018944246848",
+        "mnemonic": "add",
+        "op_str": "dword ptr [rcx + 0x48682444], ecx"
+      },
+      {
+        "rva": "0x33ee6",
+        "bytes": "8d442468",
+        "mnemonic": "lea",
+        "op_str": "eax, [rsp + 0x68]"
+      },
+      {
+        "rva": "0x33eea",
+        "bytes": "48898424d0000000",
+        "mnemonic": "mov",
+        "op_str": "qword ptr [rsp + 0xd0], rax"
+      },
+      {
+        "rva": "0x33ef2",
+        "bytes": "48c78424d800000004000000",
+        "mnemonic": "mov",
+        "op_str": "qword ptr [rsp + 0xd8], 4"
+      },
+      {
+        "rva": "0x33efe",
+        "bytes": "488d05b927ea01",
+        "mnemonic": "lea",
+        "op_str": "rax, [rip + 0x1ea27b9]"
+      },
+      {
+        "rva": "0x33f05",
+        "bytes": "48898424c0000000",
+        "mnemonic": "mov",
+        "op_str": "qword ptr [rsp + 0xc0], rax"
+      }
+    ],
+    "bt_msg_header_validator_0x34000": [
+      {
+        "rva": "0x34000",
+        "bytes": "56",
+        "mnemonic": "push",
+        "op_str": "rsi"
+      },
+      {
+        "rva": "0x34001",
+        "bytes": "4881ecb0000000",
+        "mnemonic": "sub",
+        "op_str": "rsp, 0xb0"
+      },
+      {
+        "rva": "0x34008",
+        "bytes": "80f902",
+        "mnemonic": "cmp",
+        "op_str": "cl, 2"
+      },
+      {
+        "rva": "0x3400b",
+        "bytes": "0f82a8000000",
+        "mnemonic": "jb",
+        "op_str": "0x1800340b9"
+      },
+      {
+        "rva": "0x34011",
+        "bytes": "488b0508febb01",
+        "mnemonic": "mov",
+        "op_str": "rax, qword ptr [rip + 0x1bbfe08]"
+      },
+      {
+        "rva": "0x34018",
+        "bytes": "833803",
+        "mnemonic": "cmp",
+        "op_str": "dword ptr [rax], 3"
+      },
+      {
+        "rva": "0x3401b",
+        "bytes": "0f82b5010000",
+        "mnemonic": "jb",
+        "op_str": "0x1800341d6"
+      },
+      {
+        "rva": "0x34021",
+        "bytes": "f6401001",
+        "mnemonic": "test",
+        "op_str": "byte ptr [rax + 0x10], 1"
+      },
+      {
+        "rva": "0x34025",
+        "bytes": "0f84ab010000",
+        "mnemonic": "je",
+        "op_str": "0x1800341d6"
+      },
+      {
+        "rva": "0x3402b",
+        "bytes": "4883781801",
+        "mnemonic": "cmp",
+        "op_str": "qword ptr [rax + 0x18], 1"
+      },
+      {
+        "rva": "0x34030",
+        "bytes": "0f87a0010000",
+        "mnemonic": "ja",
+        "op_str": "0x1800341d6"
+      },
+      {
+        "rva": "0x34036",
+        "bytes": "884c2434",
+        "mnemonic": "mov",
+        "op_str": "byte ptr [rsp + 0x34], cl"
+      },
+      {
+        "rva": "0x3403a",
+        "bytes": "488d4c2434",
+        "mnemonic": "lea",
+        "op_str": "rcx, [rsp + 0x34]"
+      },
+      {
+        "rva": "0x3403f",
+        "bytes": "48898c2490000000",
+        "mnemonic": "mov",
+        "op_str": "qword ptr [rsp + 0x90], rcx"
+      },
+      {
+        "rva": "0x34047",
+        "bytes": "48c784249800000001000000",
+        "mnemonic": "mov",
+        "op_str": "qword ptr [rsp + 0x98], 1"
+      },
+      {
+        "rva": "0x34053",
+        "bytes": "488d0dddfce901",
+        "mnemonic": "lea",
+        "op_str": "rcx, [rip + 0x1e9fcdd]"
+      },
+      {
+        "rva": "0x3405a",
+        "bytes": "48898c2480000000",
+        "mnemonic": "mov",
+        "op_str": "qword ptr [rsp + 0x80], rcx"
+      },
+      {
+        "rva": "0x34062",
+        "bytes": "48c784248800000018000000",
+        "mnemonic": "mov",
+        "op_str": "qword ptr [rsp + 0x88], 0x18"
+      },
+      {
+        "rva": "0x3406e",
+        "bytes": "48b90000000b02000000",
+        "mnemonic": "movabs",
+        "op_str": "rcx, 0x20b000000"
+      },
+      {
+        "rva": "0x34078",
+        "bytes": "48894c2440",
+        "mnemonic": "mov",
+        "op_str": "qword ptr [rsp + 0x40], rcx"
+      },
+      {
+        "rva": "0x3407d",
+        "bytes": "48c744244801000000",
+        "mnemonic": "mov",
+        "op_str": "qword ptr [rsp + 0x48], 1"
+      },
+      {
+        "rva": "0x34086",
+        "bytes": "488b4808",
+        "mnemonic": "mov",
+        "op_str": "rcx, qword ptr [rax + 8]"
+      },
+      {
+        "rva": "0x3408a",
+        "bytes": "48894c2460",
+        "mnemonic": "mov",
+        "op_str": "qword ptr [rsp + 0x60], rcx"
+      }
+    ],
+    "table_0x1bf6fa8_hex": "2e5bed8101000000f958ed81010000008c51ed81010000002664ed8101000000ac51ed81010000009627ed81010000004851ed8101000000cc1aed8101000000",
+    "ibtpgo_fourccs": {
+      "GTQ0": [
+        "0x1ed7604"
+      ],
+      "GTR0": [
+        "0x1ed75fa"
+      ],
+      "UCQ0": [
+        "0x1ed7609"
+      ],
+      "UCR0": [
+        "0x1ed75ff"
+      ],
+      "GBQ0": [
+        "0x1ed760e"
+      ],
+      "BTF0": []
+    },
+    "codecs": {
+      "GTQ0_a": {
+        "rva": "0x20a20",
+        "head": [
+          {
+            "rva": "0x20a20",
+            "bytes": "55",
+            "mnemonic": "push",
+            "op_str": "rbp"
+          },
+          {
+            "rva": "0x20a21",
+            "bytes": "4157",
+            "mnemonic": "push",
+            "op_str": "r15"
+          },
+          {
+            "rva": "0x20a23",
+            "bytes": "4156",
+            "mnemonic": "push",
+            "op_str": "r14"
+          },
+          {
+            "rva": "0x20a25",
+            "bytes": "56",
+            "mnemonic": "push",
+            "op_str": "rsi"
+          },
+          {
+            "rva": "0x20a26",
+            "bytes": "57",
+            "mnemonic": "push",
+            "op_str": "rdi"
+          },
+          {
+            "rva": "0x20a27",
+            "bytes": "53",
+            "mnemonic": "push",
+            "op_str": "rbx"
+          },
+          {
+            "rva": "0x20a28",
+            "bytes": "4883ec38",
+            "mnemonic": "sub",
+            "op_str": "rsp, 0x38"
+          },
+          {
+            "rva": "0x20a2c",
+            "bytes": "488d6c2430",
+            "mnemonic": "lea",
+            "op_str": "rbp, [rsp + 0x30]"
+          },
+          {
+            "rva": "0x20a31",
+            "bytes": "48c74500feffffff",
+            "mnemonic": "mov",
+            "op_str": "qword ptr [rbp], 0xfffffffffffffffe"
+          },
+          {
+            "rva": "0x20a39",
+            "bytes": "4c89cb",
+            "mnemonic": "mov",
+            "op_str": "rbx, r9"
+          }
+        ]
+      },
+      "GTQ0_b": {
+        "rva": "0x21ab0",
+        "head": [
+          {
+            "rva": "0x21ab0",
+            "bytes": "55",
+            "mnemonic": "push",
+            "op_str": "rbp"
+          },
+          {
+            "rva": "0x21ab1",
+            "bytes": "4157",
+            "mnemonic": "push",
+            "op_str": "r15"
+          },
+          {
+            "rva": "0x21ab3",
+            "bytes": "4156",
+            "mnemonic": "push",
+            "op_str": "r14"
+          },
+          {
+            "rva": "0x21ab5",
+            "bytes": "4155",
+            "mnemonic": "push",
+            "op_str": "r13"
+          },
+          {
+            "rva": "0x21ab7",
+            "bytes": "4154",
+            "mnemonic": "push",
+            "op_str": "r12"
+          },
+          {
+            "rva": "0x21ab9",
+            "bytes": "56",
+            "mnemonic": "push",
+            "op_str": "rsi"
+          },
+          {
+            "rva": "0x21aba",
+            "bytes": "57",
+            "mnemonic": "push",
+            "op_str": "rdi"
+          },
+          {
+            "rva": "0x21abb",
+            "bytes": "53",
+            "mnemonic": "push",
+            "op_str": "rbx"
+          },
+          {
+            "rva": "0x21abc",
+            "bytes": "4883ec68",
+            "mnemonic": "sub",
+            "op_str": "rsp, 0x68"
+          },
+          {
+            "rva": "0x21ac0",
+            "bytes": "488d6c2460",
+            "mnemonic": "lea",
+            "op_str": "rbp, [rsp + 0x60]"
+          }
+        ]
+      },
+      "GTR0_a": {
+        "rva": "0x210b0",
+        "head": [
+          {
+            "rva": "0x210b0",
+            "bytes": "55",
+            "mnemonic": "push",
+            "op_str": "rbp"
+          },
+          {
+            "rva": "0x210b1",
+            "bytes": "4157",
+            "mnemonic": "push",
+            "op_str": "r15"
+          },
+          {
+            "rva": "0x210b3",
+            "bytes": "4156",
+            "mnemonic": "push",
+            "op_str": "r14"
+          },
+          {
+            "rva": "0x210b5",
+            "bytes": "56",
+            "mnemonic": "push",
+            "op_str": "rsi"
+          },
+          {
+            "rva": "0x210b6",
+            "bytes": "57",
+            "mnemonic": "push",
+            "op_str": "rdi"
+          },
+          {
+            "rva": "0x210b7",
+            "bytes": "53",
+            "mnemonic": "push",
+            "op_str": "rbx"
+          },
+          {
+            "rva": "0x210b8",
+            "bytes": "4881ecd8000000",
+            "mnemonic": "sub",
+            "op_str": "rsp, 0xd8"
+          },
+          {
+            "rva": "0x210bf",
+            "bytes": "488dac2480000000",
+            "mnemonic": "lea",
+            "op_str": "rbp, [rsp + 0x80]"
+          },
+          {
+            "rva": "0x210c7",
+            "bytes": "48c74550feffffff",
+            "mnemonic": "mov",
+            "op_str": "qword ptr [rbp + 0x50], 0xfffffffffffffffe"
+          },
+          {
+            "rva": "0x210cf",
+            "bytes": "48894d00",
+            "mnemonic": "mov",
+            "op_str": "qword ptr [rbp], rcx"
+          }
+        ]
+      },
+      "GTR0_b1": {
+        "rva": "0x5c00",
+        "head": [
+          {
+            "rva": "0x5c00",
+            "bytes": "4156",
+            "mnemonic": "push",
+            "op_str": "r14"
+          },
+          {
+            "rva": "0x5c02",
+            "bytes": "56",
+            "mnemonic": "push",
+            "op_str": "rsi"
+          },
+          {
+            "rva": "0x5c03",
+            "bytes": "57",
+            "mnemonic": "push",
+            "op_str": "rdi"
+          },
+          {
+            "rva": "0x5c04",
+            "bytes": "55",
+            "mnemonic": "push",
+            "op_str": "rbp"
+          },
+          {
+            "rva": "0x5c05",
+            "bytes": "53",
+            "mnemonic": "push",
+            "op_str": "rbx"
+          },
+          {
+            "rva": "0x5c06",
+            "bytes": "4883ec20",
+            "mnemonic": "sub",
+            "op_str": "rsp, 0x20"
+          },
+          {
+            "rva": "0x5c0a",
+            "bytes": "4c8b0a",
+            "mnemonic": "mov",
+            "op_str": "r9, qword ptr [rdx]"
+          },
+          {
+            "rva": "0x5c0d",
+            "bytes": "4989c8",
+            "mnemonic": "mov",
+            "op_str": "r8, rcx"
+          },
+          {
+            "rva": "0x5c10",
+            "bytes": "4d29c8",
+            "mnemonic": "sub",
+            "op_str": "r8, r9"
+          },
+          {
+            "rva": "0x5c13",
+            "bytes": "440fb65a18",
+            "mnemonic": "movzx",
+            "op_str": "r11d, byte ptr [rdx + 0x18]"
+          }
+        ]
+      },
+      "GTR0_b2": {
+        "rva": "0x5ef0",
+        "head": [
+          {
+            "rva": "0x5ef0",
+            "bytes": "4157",
+            "mnemonic": "push",
+            "op_str": "r15"
+          },
+          {
+            "rva": "0x5ef2",
+            "bytes": "4156",
+            "mnemonic": "push",
+            "op_str": "r14"
+          },
+          {
+            "rva": "0x5ef4",
+            "bytes": "4154",
+            "mnemonic": "push",
+            "op_str": "r12"
+          },
+          {
+            "rva": "0x5ef6",
+            "bytes": "56",
+            "mnemonic": "push",
+            "op_str": "rsi"
+          },
+          {
+            "rva": "0x5ef7",
+            "bytes": "57",
+            "mnemonic": "push",
+            "op_str": "rdi"
+          },
+          {
+            "rva": "0x5ef8",
+            "bytes": "55",
+            "mnemonic": "push",
+            "op_str": "rbp"
+          },
+          {
+            "rva": "0x5ef9",
+            "bytes": "53",
+            "mnemonic": "push",
+            "op_str": "rbx"
+          },
+          {
+            "rva": "0x5efa",
+            "bytes": "4883ec20",
+            "mnemonic": "sub",
+            "op_str": "rsp, 0x20"
+          },
+          {
+            "rva": "0x5efe",
+            "bytes": "4c8b0a",
+            "mnemonic": "mov",
+            "op_str": "r9, qword ptr [rdx]"
+          },
+          {
+            "rva": "0x5f01",
+            "bytes": "4989ca",
+            "mnemonic": "mov",
+            "op_str": "r10, rcx"
+          }
+        ]
+      },
+      "GTR0_b3": {
+        "rva": "0x6340",
+        "head": [
+          {
+            "rva": "0x6340",
+            "bytes": "4157",
+            "mnemonic": "push",
+            "op_str": "r15"
+          },
+          {
+            "rva": "0x6342",
+            "bytes": "4156",
+            "mnemonic": "push",
+            "op_str": "r14"
+          },
+          {
+            "rva": "0x6344",
+            "bytes": "4154",
+            "mnemonic": "push",
+            "op_str": "r12"
+          },
+          {
+            "rva": "0x6346",
+            "bytes": "56",
+            "mnemonic": "push",
+            "op_str": "rsi"
+          },
+          {
+            "rva": "0x6347",
+            "bytes": "57",
+            "mnemonic": "push",
+            "op_str": "rdi"
+          },
+          {
+            "rva": "0x6348",
+            "bytes": "55",
+            "mnemonic": "push",
+            "op_str": "rbp"
+          },
+          {
+            "rva": "0x6349",
+            "bytes": "53",
+            "mnemonic": "push",
+            "op_str": "rbx"
+          },
+          {
+            "rva": "0x634a",
+            "bytes": "4883ec20",
+            "mnemonic": "sub",
+            "op_str": "rsp, 0x20"
+          },
+          {
+            "rva": "0x634e",
+            "bytes": "4c8b0a",
+            "mnemonic": "mov",
+            "op_str": "r9, qword ptr [rdx]"
+          },
+          {
+            "rva": "0x6351",
+            "bytes": "4989c8",
+            "mnemonic": "mov",
+            "op_str": "r8, rcx"
+          }
+        ]
+      },
+      "UCQ0": {
+        "rva": "0x21510",
+        "head": [
+          {
+            "rva": "0x21510",
+            "bytes": "55",
+            "mnemonic": "push",
+            "op_str": "rbp"
+          },
+          {
+            "rva": "0x21511",
+            "bytes": "4157",
+            "mnemonic": "push",
+            "op_str": "r15"
+          },
+          {
+            "rva": "0x21513",
+            "bytes": "4156",
+            "mnemonic": "push",
+            "op_str": "r14"
+          },
+          {
+            "rva": "0x21515",
+            "bytes": "56",
+            "mnemonic": "push",
+            "op_str": "rsi"
+          },
+          {
+            "rva": "0x21516",
+            "bytes": "57",
+            "mnemonic": "push",
+            "op_str": "rdi"
+          },
+          {
+            "rva": "0x21517",
+            "bytes": "53",
+            "mnemonic": "push",
+            "op_str": "rbx"
+          },
+          {
+            "rva": "0x21518",
+            "bytes": "4883ec38",
+            "mnemonic": "sub",
+            "op_str": "rsp, 0x38"
+          },
+          {
+            "rva": "0x2151c",
+            "bytes": "488d6c2430",
+            "mnemonic": "lea",
+            "op_str": "rbp, [rsp + 0x30]"
+          },
+          {
+            "rva": "0x21521",
+            "bytes": "48c74500feffffff",
+            "mnemonic": "mov",
+            "op_str": "qword ptr [rbp], 0xfffffffffffffffe"
+          },
+          {
+            "rva": "0x21529",
+            "bytes": "4c89cb",
+            "mnemonic": "mov",
+            "op_str": "rbx, r9"
+          }
+        ]
+      },
+      "UCR0": {
+        "rva": "0x21650",
+        "head": [
+          {
+            "rva": "0x21650",
+            "bytes": "55",
+            "mnemonic": "push",
+            "op_str": "rbp"
+          },
+          {
+            "rva": "0x21651",
+            "bytes": "4156",
+            "mnemonic": "push",
+            "op_str": "r14"
+          },
+          {
+            "rva": "0x21653",
+            "bytes": "56",
+            "mnemonic": "push",
+            "op_str": "rsi"
+          },
+          {
+            "rva": "0x21654",
+            "bytes": "57",
+            "mnemonic": "push",
+            "op_str": "rdi"
+          },
+          {
+            "rva": "0x21655",
+            "bytes": "53",
+            "mnemonic": "push",
+            "op_str": "rbx"
+          },
+          {
+            "rva": "0x21656",
+            "bytes": "4881ecb0000000",
+            "mnemonic": "sub",
+            "op_str": "rsp, 0xb0"
+          },
+          {
+            "rva": "0x2165d",
+            "bytes": "488dac2480000000",
+            "mnemonic": "lea",
+            "op_str": "rbp, [rsp + 0x80]"
+          },
+          {
+            "rva": "0x21665",
+            "bytes": "48c74528feffffff",
+            "mnemonic": "mov",
+            "op_str": "qword ptr [rbp + 0x28], 0xfffffffffffffffe"
+          },
+          {
+            "rva": "0x2166d",
+            "bytes": "4c89c7",
+            "mnemonic": "mov",
+            "op_str": "rdi, r8"
+          },
+          {
+            "rva": "0x21670",
+            "bytes": "4889d6",
+            "mnemonic": "mov",
+            "op_str": "rsi, rdx"
+          }
+        ]
+      },
+      "GBQ0": {
+        "rva": "0x21780",
+        "head": [
+          {
+            "rva": "0x21780",
+            "bytes": "55",
+            "mnemonic": "push",
+            "op_str": "rbp"
+          },
+          {
+            "rva": "0x21781",
+            "bytes": "4157",
+            "mnemonic": "push",
+            "op_str": "r15"
+          },
+          {
+            "rva": "0x21783",
+            "bytes": "4156",
+            "mnemonic": "push",
+            "op_str": "r14"
+          },
+          {
+            "rva": "0x21785",
+            "bytes": "4155",
+            "mnemonic": "push",
+            "op_str": "r13"
+          },
+          {
+            "rva": "0x21787",
+            "bytes": "4154",
+            "mnemonic": "push",
+            "op_str": "r12"
+          },
+          {
+            "rva": "0x21789",
+            "bytes": "56",
+            "mnemonic": "push",
+            "op_str": "rsi"
+          },
+          {
+            "rva": "0x2178a",
+            "bytes": "57",
+            "mnemonic": "push",
+            "op_str": "rdi"
+          },
+          {
+            "rva": "0x2178b",
+            "bytes": "53",
+            "mnemonic": "push",
+            "op_str": "rbx"
+          },
+          {
+            "rva": "0x2178c",
+            "bytes": "4881ece8000000",
+            "mnemonic": "sub",
+            "op_str": "rsp, 0xe8"
+          },
+          {
+            "rva": "0x21793",
+            "bytes": "488dac2480000000",
+            "mnemonic": "lea",
+            "op_str": "rbp, [rsp + 0x80]"
+          }
+        ]
+      }
+    },
+    "trace_agent_fourccs": {
+      "GTQ0": [
+        "0x35d95f"
+      ],
+      "GTR0": [
+        "0x35d94b"
+      ],
+      "UCQ0": [
+        "0x35d969"
+      ],
+      "UCR0": [
+        "0x35d955"
+      ],
+      "GBQ0": [
+        "0x35d96e"
+      ],
+      "BTF0": [
+        "0x35d973"
+      ]
+    },
+    "trace_agent_urls": [
+      "http://crl.comodoca.com/AAACertificateServices.crl04",
+      "http://crl.microsoft.com/pki/crl/products/MicRooCerAut_2010-06-23.crl0Z",
+      "http://crl.sectigo.com/SectigoPublicCodeSigningCAR36.crl0y",
+      "http://crl.sectigo.com/SectigoPublicCodeSigningRootR46.crl0",
+      "http://crl.sectigo.com/SectigoPublicTimeStampingCAR41.crl0z",
+      "http://crl.sectigo.com/SectigoPublicTimeStampingRootR46.crl0",
+      "http://crl.usertrust.com/USERTrustRSACertificationAuthority.crl05",
+      "http://crt.sectigo.com/SectigoPublicCodeSigningCAR36.crt0",
+      "http://crt.sectigo.com/SectigoPublicCodeSigningRootR46.p7c0",
+      "http://crt.sectigo.com/SectigoPublicTimeStampingCAR41.crt0",
+      "http://crt.sectigo.com/SectigoPublicTimeStampingRootR46.p7c0",
+      "http://ocsp.comodoca.com0",
+      "http://ocsp.sectigo.com0",
+      "http://ocsp.usertrust.com0",
+      "http://www.microsoft.com/pki/certs/MicRooCerAut_2010-06-23.crt0",
+      "http://www.microsoft.com/pkiops/Docs/Repository.htm0",
+      "http://www.microsoft.com/pkiops/certs/Microsoft",
+      "http://www.microsoft.com/pkiops/crl/Microsoft",
+      "https://ingest.s.telemetry.intel.com/v2/policy",
+      "https://sectigo.com/CPS0",
+      "https://sectigo.com/CPS0J",
+      "https://traces.optimize.intel.com/v1",
+      "https://www.microsoft.com/en-us/windows"
+    ],
+    "trace_agent_builders": {
+      "0xa3e70": [
+        {
+          "rva": "0xa3e70",
+          "bytes": "55",
+          "mnemonic": "push",
+          "op_str": "rbp"
+        },
+        {
+          "rva": "0xa3e71",
+          "bytes": "4157",
+          "mnemonic": "push",
+          "op_str": "r15"
+        },
+        {
+          "rva": "0xa3e73",
+          "bytes": "4156",
+          "mnemonic": "push",
+          "op_str": "r14"
+        },
+        {
+          "rva": "0xa3e75",
+          "bytes": "4154",
+          "mnemonic": "push",
+          "op_str": "r12"
+        },
+        {
+          "rva": "0xa3e77",
+          "bytes": "56",
+          "mnemonic": "push",
+          "op_str": "rsi"
+        },
+        {
+          "rva": "0xa3e78",
+          "bytes": "57",
+          "mnemonic": "push",
+          "op_str": "rdi"
+        },
+        {
+          "rva": "0xa3e79",
+          "bytes": "53",
+          "mnemonic": "push",
+          "op_str": "rbx"
+        },
+        {
+          "rva": "0xa3e7a",
+          "bytes": "4881ecc0000000",
+          "mnemonic": "sub",
+          "op_str": "rsp, 0xc0"
+        }
+      ],
+      "0xa4110": [
+        {
+          "rva": "0xa4110",
+          "bytes": "55",
+          "mnemonic": "push",
+          "op_str": "rbp"
+        },
+        {
+          "rva": "0xa4111",
+          "bytes": "4157",
+          "mnemonic": "push",
+          "op_str": "r15"
+        },
+        {
+          "rva": "0xa4113",
+          "bytes": "4156",
+          "mnemonic": "push",
+          "op_str": "r14"
+        },
+        {
+          "rva": "0xa4115",
+          "bytes": "4155",
+          "mnemonic": "push",
+          "op_str": "r13"
+        },
+        {
+          "rva": "0xa4117",
+          "bytes": "4154",
+          "mnemonic": "push",
+          "op_str": "r12"
+        },
+        {
+          "rva": "0xa4119",
+          "bytes": "56",
+          "mnemonic": "push",
+          "op_str": "rsi"
+        },
+        {
+          "rva": "0xa411a",
+          "bytes": "57",
+          "mnemonic": "push",
+          "op_str": "rdi"
+        },
+        {
+          "rva": "0xa411b",
+          "bytes": "53",
+          "mnemonic": "push",
+          "op_str": "rbx"
+        }
+      ],
+      "0xa71b0": [
+        {
+          "rva": "0xa71b0",
+          "bytes": "4157",
+          "mnemonic": "push",
+          "op_str": "r15"
+        },
+        {
+          "rva": "0xa71b2",
+          "bytes": "4156",
+          "mnemonic": "push",
+          "op_str": "r14"
+        },
+        {
+          "rva": "0xa71b4",
+          "bytes": "56",
+          "mnemonic": "push",
+          "op_str": "rsi"
+        },
+        {
+          "rva": "0xa71b5",
+          "bytes": "57",
+          "mnemonic": "push",
+          "op_str": "rdi"
+        },
+        {
+          "rva": "0xa71b6",
+          "bytes": "53",
+          "mnemonic": "push",
+          "op_str": "rbx"
+        },
+        {
+          "rva": "0xa71b7",
+          "bytes": "4883ec20",
+          "mnemonic": "sub",
+          "op_str": "rsp, 0x20"
+        },
+        {
+          "rva": "0xa71bb",
+          "bytes": "4489cb",
+          "mnemonic": "mov",
+          "op_str": "ebx, r9d"
+        },
+        {
+          "rva": "0xa71be",
+          "bytes": "4d89c6",
+          "mnemonic": "mov",
+          "op_str": "r14, r8"
+        }
+      ]
+    }
+  },
+  "A-011": {
+    "ibtpgo_aglf_rvas": [
+      "0x97e0e",
+      "0x98168",
+      "0x985f8",
+      "0xc1eb1",
+      "0xc6420",
+      "0x18769f"
+    ],
+    "ibtpgo_cache_strings": {
+      "LOCALAPPDATA": "0x1ed6bcb",
+      "\\ibt\\": null,
+      "_admin": "0x1ed3d5f",
+      ".btmc": "0x1ed6311",
+      ".omc": "0x1ed6317",
+      "::crashed": "0x1ed610b",
+      "PersistentStorage": "0x1ed41fb",
+      "WinCompressor": "0x21ecf84"
+    },
+    "wincompressor_slots": {
+      "0x53800": [
+        {
+          "rva": "0x53800",
+          "bytes": "55",
+          "mnemonic": "push",
+          "op_str": "rbp"
+        },
+        {
+          "rva": "0x53801",
+          "bytes": "56",
+          "mnemonic": "push",
+          "op_str": "rsi"
+        },
+        {
+          "rva": "0x53802",
+          "bytes": "4883ec38",
+          "mnemonic": "sub",
+          "op_str": "rsp, 0x38"
+        },
+        {
+          "rva": "0x53806",
+          "bytes": "488d6c2430",
+          "mnemonic": "lea",
+          "op_str": "rbp, [rsp + 0x30]"
+        },
+        {
+          "rva": "0x5380b",
+          "bytes": "48c74500feffffff",
+          "mnemonic": "mov",
+          "op_str": "qword ptr [rbp], 0xfffffffffffffffe"
+        },
+        {
+          "rva": "0x53813",
+          "bytes": "8955fc",
+          "mnemonic": "mov",
+          "op_str": "dword ptr [rbp - 4], edx"
+        },
+        {
+          "rva": "0x53816",
+          "bytes": "48894df0",
+          "mnemonic": "mov",
+          "op_str": "qword ptr [rbp - 0x10], rcx"
+        },
+        {
+          "rva": "0x5381a",
+          "bytes": "837dfc00",
+          "mnemonic": "cmp",
+          "op_str": "dword ptr [rbp - 4], 0"
+        },
+        {
+          "rva": "0x5381e",
+          "bytes": "488b75f0",
+          "mnemonic": "mov",
+          "op_str": "rsi, qword ptr [rbp - 0x10]"
+        },
+        {
+          "rva": "0x53822",
+          "bytes": "740d",
+          "mnemonic": "je",
+          "op_str": "0x180053831"
+        },
+        {
+          "rva": "0x53824",
+          "bytes": "ba20000000",
+          "mnemonic": "mov",
+          "op_str": "edx, 0x20"
+        },
+        {
+          "rva": "0x53829",
+          "bytes": "4889f1",
+          "mnemonic": "mov",
+          "op_str": "rcx, rsi"
+        }
+      ],
+      "0x53870": [
+        {
+          "rva": "0x53870",
+          "bytes": "55",
+          "mnemonic": "push",
+          "op_str": "rbp"
+        },
+        {
+          "rva": "0x53871",
+          "bytes": "4156",
+          "mnemonic": "push",
+          "op_str": "r14"
+        },
+        {
+          "rva": "0x53873",
+          "bytes": "56",
+          "mnemonic": "push",
+          "op_str": "rsi"
+        },
+        {
+          "rva": "0x53874",
+          "bytes": "57",
+          "mnemonic": "push",
+          "op_str": "rdi"
+        },
+        {
+          "rva": "0x53875",
+          "bytes": "53",
+          "mnemonic": "push",
+          "op_str": "rbx"
+        },
+        {
+          "rva": "0x53876",
+          "bytes": "4883ec60",
+          "mnemonic": "sub",
+          "op_str": "rsp, 0x60"
+        },
+        {
+          "rva": "0x5387a",
+          "bytes": "488d6c2460",
+          "mnemonic": "lea",
+          "op_str": "rbp, [rsp + 0x60]"
+        },
+        {
+          "rva": "0x5387f",
+          "bytes": "48c745f8feffffff",
+          "mnemonic": "mov",
+          "op_str": "qword ptr [rbp - 8], 0xfffffffffffffffe"
+        },
+        {
+          "rva": "0x53887",
+          "bytes": "4c89ce",
+          "mnemonic": "mov",
+          "op_str": "rsi, r9"
+        },
+        {
+          "rva": "0x5388a",
+          "bytes": "4489c3",
+          "mnemonic": "mov",
+          "op_str": "ebx, r8d"
+        },
+        {
+          "rva": "0x5388d",
+          "bytes": "4889d7",
+          "mnemonic": "mov",
+          "op_str": "rdi, rdx"
+        },
+        {
+          "rva": "0x53890",
+          "bytes": "4989ce",
+          "mnemonic": "mov",
+          "op_str": "r14, rcx"
+        }
+      ],
+      "0x539e0": [
+        {
+          "rva": "0x539e0",
+          "bytes": "55",
+          "mnemonic": "push",
+          "op_str": "rbp"
+        },
+        {
+          "rva": "0x539e1",
+          "bytes": "4157",
+          "mnemonic": "push",
+          "op_str": "r15"
+        },
+        {
+          "rva": "0x539e3",
+          "bytes": "4156",
+          "mnemonic": "push",
+          "op_str": "r14"
+        },
+        {
+          "rva": "0x539e5",
+          "bytes": "56",
+          "mnemonic": "push",
+          "op_str": "rsi"
+        },
+        {
+          "rva": "0x539e6",
+          "bytes": "57",
+          "mnemonic": "push",
+          "op_str": "rdi"
+        },
+        {
+          "rva": "0x539e7",
+          "bytes": "53",
+          "mnemonic": "push",
+          "op_str": "rbx"
+        },
+        {
+          "rva": "0x539e8",
+          "bytes": "4883ec58",
+          "mnemonic": "sub",
+          "op_str": "rsp, 0x58"
+        },
+        {
+          "rva": "0x539ec",
+          "bytes": "488d6c2450",
+          "mnemonic": "lea",
+          "op_str": "rbp, [rsp + 0x50]"
+        },
+        {
+          "rva": "0x539f1",
+          "bytes": "48c74500feffffff",
+          "mnemonic": "mov",
+          "op_str": "qword ptr [rbp], 0xfffffffffffffffe"
+        },
+        {
+          "rva": "0x539f9",
+          "bytes": "4183f808",
+          "mnemonic": "cmp",
+          "op_str": "r8d, 8"
+        },
+        {
+          "rva": "0x539fd",
+          "bytes": "0f8280000000",
+          "mnemonic": "jb",
+          "op_str": "0x180053a83"
+        },
+        {
+          "rva": "0x53a03",
+          "bytes": "4489c0",
+          "mnemonic": "mov",
+          "op_str": "eax, r8d"
+        }
+      ],
+      "0x53ae0": [
+        {
+          "rva": "0x53ae0",
+          "bytes": "55",
+          "mnemonic": "push",
+          "op_str": "rbp"
+        },
+        {
+          "rva": "0x53ae1",
+          "bytes": "56",
+          "mnemonic": "push",
+          "op_str": "rsi"
+        },
+        {
+          "rva": "0x53ae2",
+          "bytes": "57",
+          "mnemonic": "push",
+          "op_str": "rdi"
+        },
+        {
+          "rva": "0x53ae3",
+          "bytes": "53",
+          "mnemonic": "push",
+          "op_str": "rbx"
+        },
+        {
+          "rva": "0x53ae4",
+          "bytes": "4881ecb8000000",
+          "mnemonic": "sub",
+          "op_str": "rsp, 0xb8"
+        },
+        {
+          "rva": "0x53aeb",
+          "bytes": "488dac2480000000",
+          "mnemonic": "lea",
+          "op_str": "rbp, [rsp + 0x80]"
+        },
+        {
+          "rva": "0x53af3",
+          "bytes": "48c74530feffffff",
+          "mnemonic": "mov",
+          "op_str": "qword ptr [rbp + 0x30], 0xfffffffffffffffe"
+        },
+        {
+          "rva": "0x53afb",
+          "bytes": "488d055e010000",
+          "mnemonic": "lea",
+          "op_str": "rax, [rip + 0x15e]"
+        },
+        {
+          "rva": "0x53b02",
+          "bytes": "48894520",
+          "mnemonic": "mov",
+          "op_str": "qword ptr [rbp + 0x20], rax"
+        },
+        {
+          "rva": "0x53b06",
+          "bytes": "48c7452800000000",
+          "mnemonic": "mov",
+          "op_str": "qword ptr [rbp + 0x28], 0"
+        },
+        {
+          "rva": "0x53b0e",
+          "bytes": "4c89ce",
+          "mnemonic": "mov",
+          "op_str": "rsi, r9"
+        },
+        {
+          "rva": "0x53b11",
+          "bytes": "4489c3",
+          "mnemonic": "mov",
+          "op_str": "ebx, r8d"
+        }
+      ]
+    },
+    "ibtwer_crashed_hits": [
+      {
+        "off": "0xefba3",
+        "text": "IbtWer: Set crashed status for all moni"
+      },
+      {
+        "off": "0xf0a0a",
+        "text": "er: Sucessfully set crashed status for image: %"
+      },
+      {
+        "off": "0xf0a3f",
+        "text": "tWer: Failed to set crashed status for image: %"
+      },
+      {
+        "off": "0xf0ba1",
+        "text": "tWer: Failed to set crashed status for image: %"
+      },
+      {
+        "off": "0xf0d28",
+        "text": "tWer: Failed to set crashed status: Unknown exc"
+      }
+    ],
+    "ibtwer_aglf_off": "0x47fc7",
+    "ibtwer_callback_0x67e40": [
+      {
+        "rva": "0x67e40",
+        "bytes": "55",
+        "mnemonic": "push",
+        "op_str": "rbp"
+      },
+      {
+        "rva": "0x67e41",
+        "bytes": "4157",
+        "mnemonic": "push",
+        "op_str": "r15"
+      },
+      {
+        "rva": "0x67e43",
+        "bytes": "4156",
+        "mnemonic": "push",
+        "op_str": "r14"
+      },
+      {
+        "rva": "0x67e45",
+        "bytes": "4155",
+        "mnemonic": "push",
+        "op_str": "r13"
+      },
+      {
+        "rva": "0x67e47",
+        "bytes": "4154",
+        "mnemonic": "push",
+        "op_str": "r12"
+      },
+      {
+        "rva": "0x67e49",
+        "bytes": "56",
+        "mnemonic": "push",
+        "op_str": "rsi"
+      },
+      {
+        "rva": "0x67e4a",
+        "bytes": "57",
+        "mnemonic": "push",
+        "op_str": "rdi"
+      },
+      {
+        "rva": "0x67e4b",
+        "bytes": "53",
+        "mnemonic": "push",
+        "op_str": "rbx"
+      },
+      {
+        "rva": "0x67e4c",
+        "bytes": "b868420000",
+        "mnemonic": "mov",
+        "op_str": "eax, 0x4268"
+      },
+      {
+        "rva": "0x67e51",
+        "bytes": "e85aa20100",
+        "mnemonic": "call",
+        "op_str": "0x1800820b0"
+      },
+      {
+        "rva": "0x67e56",
+        "bytes": "4829c4",
+        "mnemonic": "sub",
+        "op_str": "rsp, rax"
+      },
+      {
+        "rva": "0x67e59",
+        "bytes": "488dac2480000000",
+        "mnemonic": "lea",
+        "op_str": "rbp, [rsp + 0x80]"
+      },
+      {
+        "rva": "0x67e61",
+        "bytes": "0f29b5d0410000",
+        "mnemonic": "movaps",
+        "op_str": "xmmword ptr [rbp + 0x41d0], xmm6"
+      },
+      {
+        "rva": "0x67e68",
+        "bytes": "48c785c8410000feffffff",
+        "mnemonic": "mov",
+        "op_str": "qword ptr [rbp + 0x41c8], 0xfffffffffffffffe"
+      },
+      {
+        "rva": "0x67e73",
+        "bytes": "4c898578400000",
+        "mnemonic": "mov",
+        "op_str": "qword ptr [rbp + 0x4078], r8"
+      }
+    ]
+  }
+}

@@ -1,0 +1,643 @@
+{
+  "sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "fixtures": [
+    "original dispatcher and pass constructors",
+    "pass bodies return a supplied result and optionally write a setting at their own invocation",
+    "original error consumption, failure messages, cleanup and relativizer callback"
+  ],
+  "totals": {
+    "configurations": 1028,
+    "calls": 20940,
+    "observed_writes": 903,
+    "consumed_errors": 20666,
+    "failure_messages": 2703
+  },
+  "timeline_sha256": "17fd5c7363b14ad8af5fd6826fdbe44fe8bfe48586b37b468c199c27d54710b5",
+  "witnesses": {
+    "constructor defaults": {
+      "passes": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "label": "constructor defaults",
+      "calls": [
+        [
+          1532836,
+          153
+        ],
+        [
+          1533457,
+          153
+        ],
+        [
+          1534056,
+          0
+        ],
+        [
+          1534168,
+          0
+        ],
+        [
+          1534282,
+          0
+        ],
+        [
+          1534396,
+          0
+        ],
+        [
+          1534510,
+          0
+        ],
+        [
+          1534635,
+          0
+        ],
+        [
+          1535400,
+          0
+        ],
+        [
+          1535513,
+          0
+        ],
+        [
+          1535619,
+          0
+        ],
+        [
+          1536525,
+          0
+        ],
+        [
+          1536798,
+          0
+        ]
+      ],
+      "writes": [],
+      "errors": [],
+      "messages": [],
+      "final_relativizer": 0
+    },
+    "all settings enabled": {
+      "passes": [
+        "IBTDebugDumpPass",
+        "RemoveNops",
+        "AngelFireRemovePrefetch",
+        "AngelFireNtStoreOptimizer",
+        "AngelFireVect",
+        "NormalizeCFG",
+        "IBTPeekCmpxchg",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireMAPAdder",
+        "ReorderData",
+        "AngelFireDeVector",
+        "AngelFireReVectorizer",
+        "AngelFireTPause",
+        "AngelFireSerialize",
+        "AlignerPass"
+      ],
+      "label": "all settings enabled",
+      "calls": [
+        [
+          1532715,
+          153
+        ],
+        [
+          1532836,
+          153
+        ],
+        [
+          1532958,
+          153
+        ],
+        [
+          1533109,
+          153
+        ],
+        [
+          1533338,
+          153
+        ],
+        [
+          1533457,
+          153
+        ],
+        [
+          1533571,
+          153
+        ],
+        [
+          1534056,
+          1
+        ],
+        [
+          1534168,
+          1
+        ],
+        [
+          1534282,
+          1
+        ],
+        [
+          1534396,
+          1
+        ],
+        [
+          1534510,
+          1
+        ],
+        [
+          1534635,
+          1
+        ],
+        [
+          1535400,
+          1
+        ],
+        [
+          1535513,
+          1
+        ],
+        [
+          1535619,
+          1
+        ],
+        [
+          1535744,
+          1
+        ],
+        [
+          1536090,
+          1
+        ],
+        [
+          1536279,
+          1
+        ],
+        [
+          1536404,
+          1
+        ],
+        [
+          1536525,
+          1
+        ],
+        [
+          1536646,
+          1
+        ],
+        [
+          1536798,
+          1
+        ]
+      ],
+      "writes": [],
+      "errors": [],
+      "messages": [],
+      "final_relativizer": 1
+    },
+    "all settings disabled": {
+      "passes": [
+        "FixupBranches"
+      ],
+      "label": "all settings disabled",
+      "calls": [
+        [
+          1535513,
+          153
+        ]
+      ],
+      "writes": [],
+      "errors": [],
+      "messages": [],
+      "final_relativizer": 153
+    },
+    "enable late normalization at branch fixup": {
+      "passes": [
+        "FixupBranches",
+        "NormalizeCFG"
+      ],
+      "label": "enable late normalization at branch fixup",
+      "calls": [
+        [
+          1535513,
+          153
+        ],
+        [
+          1535619,
+          153
+        ]
+      ],
+      "writes": [
+        [
+          1535513,
+          "DoNormalizeCFG",
+          1
+        ]
+      ],
+      "errors": [],
+      "messages": [],
+      "final_relativizer": 153
+    },
+    "disable late normalization at early normalization": {
+      "passes": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "label": "disable late normalization at early normalization",
+      "calls": [
+        [
+          1532836,
+          153
+        ],
+        [
+          1533457,
+          153
+        ],
+        [
+          1534056,
+          0
+        ],
+        [
+          1534168,
+          0
+        ],
+        [
+          1534282,
+          0
+        ],
+        [
+          1534396,
+          0
+        ],
+        [
+          1534510,
+          0
+        ],
+        [
+          1534635,
+          0
+        ],
+        [
+          1535400,
+          0
+        ],
+        [
+          1535513,
+          0
+        ],
+        [
+          1536525,
+          0
+        ],
+        [
+          1536798,
+          0
+        ]
+      ],
+      "writes": [
+        [
+          1533457,
+          "DoNormalizeCFG",
+          0
+        ]
+      ],
+      "errors": [],
+      "messages": [],
+      "final_relativizer": 0
+    },
+    "disable data ordering in a failing MAPAdder": {
+      "passes": [
+        "IBTDebugDumpPass",
+        "RemoveNops",
+        "AngelFireRemovePrefetch",
+        "AngelFireNtStoreOptimizer",
+        "AngelFireVect",
+        "NormalizeCFG",
+        "IBTPeekCmpxchg",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireMAPAdder",
+        "ReorderData",
+        "AngelFireDeVector",
+        "AngelFireReVectorizer",
+        "AngelFireTPause",
+        "AngelFireSerialize",
+        "AlignerPass"
+      ],
+      "label": "disable data ordering in a failing MAPAdder",
+      "calls": [
+        [
+          1532715,
+          153
+        ],
+        [
+          1532836,
+          153
+        ],
+        [
+          1532958,
+          153
+        ],
+        [
+          1533109,
+          153
+        ],
+        [
+          1533338,
+          153
+        ],
+        [
+          1533457,
+          153
+        ],
+        [
+          1533571,
+          153
+        ],
+        [
+          1534056,
+          1
+        ],
+        [
+          1534168,
+          1
+        ],
+        [
+          1534282,
+          1
+        ],
+        [
+          1534396,
+          1
+        ],
+        [
+          1534510,
+          1
+        ],
+        [
+          1534635,
+          1
+        ],
+        [
+          1535400,
+          1
+        ],
+        [
+          1535513,
+          1
+        ],
+        [
+          1535619,
+          1
+        ],
+        [
+          1535744,
+          1
+        ],
+        [
+          1536090,
+          1
+        ],
+        [
+          1536279,
+          1
+        ],
+        [
+          1536404,
+          1
+        ],
+        [
+          1536525,
+          1
+        ],
+        [
+          1536646,
+          1
+        ],
+        [
+          1536798,
+          1
+        ]
+      ],
+      "writes": [
+        [
+          1535744,
+          "DoReorderData",
+          0
+        ]
+      ],
+      "errors": [
+        1535744
+      ],
+      "messages": [],
+      "final_relativizer": 1
+    },
+    "change StaticBT from 0 to 258 inside ICP": {
+      "passes": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireTPause",
+        "AngelFireSerialize",
+        "AlignerPass"
+      ],
+      "label": "change StaticBT from 0 to 258 inside ICP",
+      "calls": [
+        [
+          1532836,
+          153
+        ],
+        [
+          1533457,
+          153
+        ],
+        [
+          1534056,
+          0
+        ],
+        [
+          1534168,
+          0
+        ],
+        [
+          1534282,
+          0
+        ],
+        [
+          1534396,
+          0
+        ],
+        [
+          1534510,
+          0
+        ],
+        [
+          1534635,
+          0
+        ],
+        [
+          1535400,
+          0
+        ],
+        [
+          1535513,
+          0
+        ],
+        [
+          1535619,
+          0
+        ],
+        [
+          1536525,
+          0
+        ],
+        [
+          1536646,
+          0
+        ],
+        [
+          1536798,
+          0
+        ]
+      ],
+      "writes": [
+        [
+          1534056,
+          "StaticBT",
+          258
+        ]
+      ],
+      "errors": [],
+      "messages": [],
+      "final_relativizer": 0
+    },
+    "change StaticBT from 2 to 256 inside ICP": {
+      "passes": [
+        "RemoveNops",
+        "NormalizeCFG",
+        "IndirectCallPromotion",
+        "AngelFireInliner",
+        "IBTMispredictOpt",
+        "ReorderBasicBlocks",
+        "AngelFireFalseDepBreaker",
+        "SplitFunctions",
+        "ReorderFunctions",
+        "FixupBranches",
+        "NormalizeCFG",
+        "AngelFireTPause",
+        "AlignerPass"
+      ],
+      "label": "change StaticBT from 2 to 256 inside ICP",
+      "calls": [
+        [
+          1532836,
+          153
+        ],
+        [
+          1533457,
+          153
+        ],
+        [
+          1534056,
+          2
+        ],
+        [
+          1534168,
+          2
+        ],
+        [
+          1534282,
+          2
+        ],
+        [
+          1534396,
+          2
+        ],
+        [
+          1534510,
+          2
+        ],
+        [
+          1534635,
+          2
+        ],
+        [
+          1535400,
+          2
+        ],
+        [
+          1535513,
+          2
+        ],
+        [
+          1535619,
+          2
+        ],
+        [
+          1536525,
+          2
+        ],
+        [
+          1536798,
+          2
+        ]
+      ],
+      "writes": [
+        [
+          1534056,
+          "StaticBT",
+          256
+        ]
+      ],
+      "errors": [],
+      "messages": [],
+      "final_relativizer": 2
+    }
+  }
+}

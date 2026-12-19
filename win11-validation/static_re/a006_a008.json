@@ -1,0 +1,4917 @@
+{
+  "A-006": {
+    "kpe_apo_ext_pci_ids": [
+      "PCI\\VEN_8086&DEV_AD03",
+      "PCI\\VEN_8086&DEV_B01D"
+    ],
+    "apo_config_size": 25735,
+    "apo_config_sha256": "5775fc9e150983e812bfd895d1efba3a6363bef49ab80ce63a14fe43bf268757",
+    "apo_config_header_hex": "7fd000000100100058d040aec90300005d000000018b31000000000000003d833d41edffcccffc75cdf8fe0a37b82616d4f6009246a4620e032a5878d10ab2a9",
+    "lzma_segments_count": 21,
+    "lzma_segments": [
+      {
+        "index": 0,
+        "offset_hex": "0x10",
+        "comp_size": 969,
+        "uncomp_size": 12683,
+        "sha256": "43934856d2bce578585368da396c7e7759fd3956d1998dd8d648eacb4c4b8c24",
+        "summary": {
+          "is_json": true,
+          "text_preview": "{\r\n    \"Version\": 2,\r\n    \"ApplicableEnvironment\": {\r\n        \"Version\": 2,\r\n        \"PlatformName\": \"ARL\",\r\n        \"PlatformSKU\": \"Mobile\",\r\n        \"PlatformCpuIds\": [\r\n            \"0xC066\",\r\n            \"0xC06A\"\r\n        ],\r\n        \"Ph",
+          "top_keys": [
+            "Version",
+            "ApplicableEnvironment",
+            "MergeHint",
+            "Configuration"
+          ],
+          "has_290k": false,
+          "has_ibt": true,
+          "ibt_supported_hits": [
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false"
+          ],
+          "ibt_default_hits": [
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false"
+          ],
+          "cpuid_hits": [
+            "0xAD03",
+            "0xC066",
+            "0xC06A"
+          ],
+          "sku_hits": []
+        }
+      },
+      {
+        "index": 1,
+        "offset_hex": "0x3e9",
+        "comp_size": 1045,
+        "uncomp_size": 14762,
+        "sha256": "6700216ef46b21207b6426aeee5810dc131b9d068fe8ccc1f9c062e49ff01bbd",
+        "summary": {
+          "is_json": true,
+          "text_preview": "{\r\n    \"Version\": 2,\r\n    \"ApplicableEnvironment\": {\r\n        \"Version\": 2,\r\n        \"PlatformName\": \"ARL\",\r\n        \"PlatformSKU\": \"Mobile\",\r\n        \"PlatformCpuIds\": [\r\n            \"0xC066\",\r\n            \"0xC06A\"\r\n        ],\r\n        \"Ph",
+          "top_keys": [
+            "Version",
+            "ApplicableEnvironment",
+            "MergeHint",
+            "Configuration"
+          ],
+          "has_290k": false,
+          "has_ibt": true,
+          "ibt_supported_hits": [
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false"
+          ],
+          "ibt_default_hits": [
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false"
+          ],
+          "cpuid_hits": [
+            "0xAD03",
+            "0xC066",
+            "0xC06A"
+          ],
+          "sku_hits": []
+        }
+      },
+      {
+        "index": 2,
+        "offset_hex": "0x80e",
+        "comp_size": 1031,
+        "uncomp_size": 14709,
+        "sha256": "fc87d1a71a77dec63b61cdb587fb7b5b37ed48603aca5da043ff3b5a256251aa",
+        "summary": {
+          "is_json": true,
+          "text_preview": "{\r\n    \"Version\": 2,\r\n    \"ApplicableEnvironment\": {\r\n        \"Version\": 2,\r\n        \"PlatformName\": \"ARL\",\r\n        \"PlatformSKU\": \"Mobile\",\r\n        \"PlatformCpuIds\": [\r\n            \"0xC066\",\r\n            \"0xC06A\"\r\n        ],\r\n        \"Ph",
+          "top_keys": [
+            "Version",
+            "ApplicableEnvironment",
+            "MergeHint",
+            "Configuration"
+          ],
+          "has_290k": false,
+          "has_ibt": true,
+          "ibt_supported_hits": [
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false"
+          ],
+          "ibt_default_hits": [
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false"
+          ],
+          "cpuid_hits": [
+            "0xAD03",
+            "0xC066",
+            "0xC06A"
+          ],
+          "sku_hits": []
+        }
+      },
+      {
+        "index": 3,
+        "offset_hex": "0xc25",
+        "comp_size": 1641,
+        "uncomp_size": 27714,
+        "sha256": "936fd861ff6066894a3042a8aefb644fd2d8b938dd80f5c6817a1633d25e0c68",
+        "summary": {
+          "is_json": true,
+          "text_preview": "{\r\n    \"Version\": 2,\r\n    \"x-ignored-validation-rules\": [\r\n        \"apo_default_settings_warning\"\r\n    ],\r\n    \"ApplicableEnvironment\": {\r\n        \"Version\": 2,\r\n        \"PlatformName\": \"ARL-R\",\r\n        \"PlatformSKU\": \"Mobile\",\r\n        \"P",
+          "top_keys": [
+            "Version",
+            "x-ignored-validation-rules",
+            "ApplicableEnvironment",
+            "MergeHint",
+            "Configuration"
+          ],
+          "has_290k": false,
+          "has_ibt": true,
+          "ibt_supported_hits": [
+            "\"IBTSupported\": true",
+            "\"IBTSupported\": true",
+            "\"IBTSupported\": true",
+            "\"IBTSupported\": true",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": true",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": true",
+            "\"IBTSupported\": true",
+            "\"IBTSupported\": true",
+            "\"IBTSupported\": true",
+            "\"IBTSupported\": true",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": true",
+            "\"IBTSupported\": true",
+            "\"IBTSupported\": true",
+            "\"IBTSupported\": true",
+            "\"IBTSupported\": true",
+            "\"IBTSupported\": true",
+            "\"IBTSupported\": true",
+            "\"IBTSupported\": true",
+            "\"IBTSupported\": true"
+          ],
+          "ibt_default_hits": [
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false"
+          ],
+          "cpuid_hits": [
+            "0x000000",
+            "0x187084",
+            "0x1d02ba",
+            "0x20f12",
+            "0x300000",
+            "0x400421",
+            "0x402000",
+            "0x42f783",
+            "0x6030e",
+            "0x789c00",
+            "0x82b674",
+            "0x82d20f",
+            "0x884000",
+            "0xAD03",
+            "0xC066",
+            "0xC06A",
+            "0xac8c0c"
+          ],
+          "sku_hits": []
+        }
+      },
+      {
+        "index": 4,
+        "offset_hex": "0x129e",
+        "comp_size": 1696,
+        "uncomp_size": 28508,
+        "sha256": "ab16ea966eb24d8e6fdca300b52f696ebc11d02ad4186d5026e375495773a5ae",
+        "summary": {
+          "is_json": true,
+          "text_preview": "{\r\n    \"Version\": 2,\r\n    \"ApplicableEnvironment\": {\r\n        \"Version\": 2,\r\n        \"PlatformName\": \"ARL-R\",\r\n        \"PlatformSKU\": \"Desktop\",\r\n        \"PlatformCpuIds\": [\r\n            \"0xC066\",\r\n            \"0xC06A\"\r\n        ],\r\n        ",
+          "top_keys": [
+            "Version",
+            "ApplicableEnvironment",
+            "MergeHint",
+            "Configuration"
+          ],
+          "has_290k": false,
+          "has_ibt": true,
+          "ibt_supported_hits": [
+            "\"IBTSupported\": true",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": true",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": true",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": true",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": true",
+            "\"IBTSupported\": true",
+            "\"IBTSupported\": true",
+            "\"IBTSupported\": true",
+            "\"IBTSupported\": true",
+            "\"IBTSupported\": true",
+            "\"IBTSupported\": true",
+            "\"IBTSupported\": true",
+            "\"IBTSupported\": true",
+            "\"IBTSupported\": true",
+            "\"IBTSupported\": true",
+            "\"IBTSupported\": true",
+            "\"IBTSupported\": true",
+            "\"IBTSupported\": true",
+            "\"IBTSupported\": true"
+          ],
+          "ibt_default_hits": [
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false"
+          ],
+          "cpuid_hits": [
+            "0x000000",
+            "0x187084",
+            "0x1d02ba",
+            "0x20f12",
+            "0x300000",
+            "0x400421",
+            "0x402000",
+            "0x42f783",
+            "0x6030e",
+            "0x789c00",
+            "0x82b674",
+            "0x82d20f",
+            "0x884000",
+            "0xAD03",
+            "0xC066",
+            "0xC06A",
+            "0xac8c0c"
+          ],
+          "sku_hits": [
+            "250K Plus"
+          ]
+        }
+      },
+      {
+        "index": 5,
+        "offset_hex": "0x194e",
+        "comp_size": 2389,
+        "uncomp_size": 55152,
+        "sha256": "11903cdea9c15f5805401f918180c2f15aa6206747514be5d85cf0c7460136af",
+        "summary": {
+          "is_json": true,
+          "text_preview": "{\r\n    \"Version\": 2,\r\n    \"ApplicableEnvironment\": {\r\n        \"Version\": 2,\r\n        \"PlatformName\": \"ARL-R\",\r\n        \"PlatformSKU\": \"Desktop\",\r\n        \"PlatformCpuIds\": [\r\n            \"0xC066\",\r\n            \"0xC06A\"\r\n        ],\r\n        ",
+          "top_keys": [
+            "Version",
+            "ApplicableEnvironment",
+            "MergeHint",
+            "Configuration"
+          ],
+          "has_290k": true,
+          "has_ibt": true,
+          "ibt_supported_hits": [
+            "\"IBTSupported\": true",
+            "\"IBTSupported\": true",
+            "\"IBTSupported\": true",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": true",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": true",
+            "\"IBTSupported\": true",
+            "\"IBTSupported\": true",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": true",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": true",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": true",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": true",
+            "\"IBTSupported\": true",
+            "\"IBTSupported\": true",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": true",
+            "\"IBTSupported\": true",
+            "\"IBTSupported\": true",
+            "\"IBTSupported\": true",
+            "\"IBTSupported\": true",
+            "\"IBTSupported\": true"
+          ],
+          "ibt_default_hits": [
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false"
+          ],
+          "cpuid_hits": [
+            "0x000000",
+            "0x187084",
+            "0x1b0362",
+            "0x1d02ba",
+            "0x200000",
+            "0x20f12",
+            "0x21312",
+            "0x300000",
+            "0x383202",
+            "0x400421",
+            "0x4004a1",
+            "0x402000",
+            "0x42c0a3",
+            "0x42f783",
+            "0x60285",
+            "0x6030e",
+            "0x63f5be",
+            "0x789c00",
+            "0x81f871",
+            "0x82b674",
+            "0x82d20f",
+            "0x845c00",
+            "0x884000",
+            "0x888501",
+            "0xAD03",
+            "0xC066",
+            "0xC06A",
+            "0xac8c0c",
+            "0xcdb8a6"
+          ],
+          "sku_hits": [
+            "270K Plus",
+            "290K Plus"
+          ]
+        }
+      },
+      {
+        "index": 6,
+        "offset_hex": "0x22b3",
+        "comp_size": 1183,
+        "uncomp_size": 19548,
+        "sha256": "8cac6e277595dc2f34966d4474988cde44f599a6e16a111d3eee903d9cf11e30",
+        "summary": {
+          "is_json": true,
+          "text_preview": "{\r\n    \"Version\": 2,\r\n    \"ApplicableEnvironment\": {\r\n        \"Version\": 2,\r\n        \"PlatformName\": \"ARL\",\r\n        \"PlatformSKU\": \"Desktop\",\r\n        \"PlatformCpuIds\": [\r\n            \"0xC066\",\r\n            \"0xC06A\"\r\n        ],\r\n        \"P",
+          "top_keys": [
+            "Version",
+            "ApplicableEnvironment",
+            "MergeHint",
+            "Configuration"
+          ],
+          "has_290k": false,
+          "has_ibt": true,
+          "ibt_supported_hits": [
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false"
+          ],
+          "ibt_default_hits": [
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false"
+          ],
+          "cpuid_hits": [
+            "0xAD03",
+            "0xC066",
+            "0xC06A"
+          ],
+          "sku_hits": [
+            "245K"
+          ]
+        }
+      },
+      {
+        "index": 7,
+        "offset_hex": "0x2762",
+        "comp_size": 1783,
+        "uncomp_size": 39895,
+        "sha256": "9389eea01ff3010c54b7858ad26a22fc96380013a487c11aa4fe7ae1d3dd14de",
+        "summary": {
+          "is_json": true,
+          "text_preview": "{\r\n    \"Version\": 2,\r\n    \"ApplicableEnvironment\": {\r\n        \"Version\": 2,\r\n        \"PlatformName\": \"ARL\",\r\n        \"PlatformSKU\": \"Desktop\",\r\n        \"PlatformCpuIds\": [\r\n            \"0xC066\",\r\n            \"0xC06A\"\r\n        ],\r\n        \"P",
+          "top_keys": [
+            "Version",
+            "ApplicableEnvironment",
+            "MergeHint",
+            "Configuration"
+          ],
+          "has_290k": false,
+          "has_ibt": true,
+          "ibt_supported_hits": [
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false"
+          ],
+          "ibt_default_hits": [
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false"
+          ],
+          "cpuid_hits": [
+            "0xAD03",
+            "0xC066",
+            "0xC06A"
+          ],
+          "sku_hits": [
+            "265K"
+          ]
+        }
+      },
+      {
+        "index": 8,
+        "offset_hex": "0x2e69",
+        "comp_size": 1816,
+        "uncomp_size": 40806,
+        "sha256": "d9827c57ab8d98cbafe5b883f592724a157aad9aba986d29ee4dcfcaa165c0a8",
+        "summary": {
+          "is_json": true,
+          "text_preview": "{\r\n    \"Version\": 2,\r\n    \"ApplicableEnvironment\": {\r\n        \"Version\": 2,\r\n        \"PlatformName\": \"ARL\",\r\n        \"PlatformSKU\": \"Desktop\",\r\n        \"PlatformCpuIds\": [\r\n            \"0xC066\",\r\n            \"0xC06A\"\r\n        ],\r\n        \"P",
+          "top_keys": [
+            "Version",
+            "ApplicableEnvironment",
+            "MergeHint",
+            "Configuration"
+          ],
+          "has_290k": false,
+          "has_ibt": true,
+          "ibt_supported_hits": [
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false"
+          ],
+          "ibt_default_hits": [
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false"
+          ],
+          "cpuid_hits": [
+            "0xAD03",
+            "0xC066",
+            "0xC06A"
+          ],
+          "sku_hits": [
+            "285K"
+          ]
+        }
+      },
+      {
+        "index": 9,
+        "offset_hex": "0x3591",
+        "comp_size": 934,
+        "uncomp_size": 10036,
+        "sha256": "0d15d485b6b61f51b75346784b7a7e1c8ee0a80901c0a82091ada0e5ce45dd91",
+        "summary": {
+          "is_json": true,
+          "text_preview": "{\r\n    \"Version\": 2,\r\n    \"ApplicableEnvironment\": {\r\n        \"Version\": 2,\r\n        \"PlatformName\": \"PTL-H\",\r\n        \"PlatformSKU\": \"Any\",\r\n        \"PlatformCpuIds\": [\r\n            \"0xC06C\",\r\n            \"0xC06D\"\r\n        ],\r\n        \"Phy",
+          "top_keys": [
+            "Version",
+            "ApplicableEnvironment",
+            "MergeHint",
+            "Configuration"
+          ],
+          "has_290k": false,
+          "has_ibt": true,
+          "ibt_supported_hits": [
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": true",
+            "\"IBTSupported\": true",
+            "\"IBTSupported\": true",
+            "\"IBTSupported\": true",
+            "\"IBTSupported\": true"
+          ],
+          "ibt_default_hits": [
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false"
+          ],
+          "cpuid_hits": [
+            "0xB01D",
+            "0xC06C",
+            "0xC06D"
+          ],
+          "sku_hits": [
+            "356H",
+            "386H"
+          ]
+        }
+      },
+      {
+        "index": 10,
+        "offset_hex": "0x3947",
+        "comp_size": 999,
+        "uncomp_size": 13417,
+        "sha256": "fee9dd51e1284cdafb4069c564492d7ad02dd7afed54a3a3237b8a30601eeec0",
+        "summary": {
+          "is_json": true,
+          "text_preview": "{\r\n    \"Version\": 2,\r\n    \"ApplicableEnvironment\": {\r\n        \"Version\": 2,\r\n        \"PlatformName\": \"RPL\",\r\n        \"PlatformSKU\": \"Mobile\",\r\n        \"PlatformCpuIds\": [\r\n            \"0xB06A\"\r\n        ],\r\n        \"PhysicalCoreCount\": [\r\n  ",
+          "top_keys": [
+            "Version",
+            "ApplicableEnvironment",
+            "MergeHint",
+            "Configuration"
+          ],
+          "has_290k": false,
+          "has_ibt": true,
+          "ibt_supported_hits": [
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false"
+          ],
+          "ibt_default_hits": [
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false"
+          ],
+          "cpuid_hits": [
+            "0xA71D",
+            "0xB06A"
+          ],
+          "sku_hits": []
+        }
+      },
+      {
+        "index": 11,
+        "offset_hex": "0x3d3e",
+        "comp_size": 784,
+        "uncomp_size": 7079,
+        "sha256": "a7461279da8689c1b790a2296eb0d062a85fcbef539bd7670217e5227eac5145",
+        "summary": {
+          "is_json": true,
+          "text_preview": "{\r\n    \"Version\": 2,\r\n    \"ApplicableEnvironment\": {\r\n        \"Version\": 2,\r\n        \"PlatformName\": \"RPL\",\r\n        \"PlatformSKU\": \"Desktop\",\r\n        \"PlatformCpuIds\": [\r\n            \"0xB067\"\r\n        ],\r\n        \"PhysicalCoreCount\": [\r\n ",
+          "top_keys": [
+            "Version",
+            "ApplicableEnvironment",
+            "MergeHint",
+            "Configuration"
+          ],
+          "has_290k": false,
+          "has_ibt": true,
+          "ibt_supported_hits": [
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false"
+          ],
+          "ibt_default_hits": [
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false"
+          ],
+          "cpuid_hits": [
+            "0xA71D",
+            "0xB067"
+          ],
+          "sku_hits": []
+        }
+      },
+      {
+        "index": 12,
+        "offset_hex": "0x405e",
+        "comp_size": 1006,
+        "uncomp_size": 13958,
+        "sha256": "379b5a2bac83fc04467328430e617b6af31dafc49ca11c6a86f7f8b82fb0f3d3",
+        "summary": {
+          "is_json": true,
+          "text_preview": "{\r\n    \"Version\": 2,\r\n    \"ApplicableEnvironment\": {\r\n        \"Version\": 2,\r\n        \"PlatformName\": \"RPL\",\r\n        \"PlatformSKU\": \"Desktop\",\r\n        \"PlatformCpuIds\": [\r\n            \"0xB067\"\r\n        ],\r\n        \"PhysicalCoreCount\": [\r\n ",
+          "top_keys": [
+            "Version",
+            "ApplicableEnvironment",
+            "MergeHint",
+            "Configuration"
+          ],
+          "has_290k": false,
+          "has_ibt": true,
+          "ibt_supported_hits": [
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false"
+          ],
+          "ibt_default_hits": [
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false"
+          ],
+          "cpuid_hits": [
+            "0xA71D",
+            "0xB067"
+          ],
+          "sku_hits": []
+        }
+      },
+      {
+        "index": 13,
+        "offset_hex": "0x445c",
+        "comp_size": 1000,
+        "uncomp_size": 14044,
+        "sha256": "9565cb31655d783903196025f9d0ecddb14f420a82573c8b9ec11f111efec782",
+        "summary": {
+          "is_json": true,
+          "text_preview": "{\r\n    \"Version\": 2,\r\n    \"ApplicableEnvironment\": {\r\n        \"Version\": 2,\r\n        \"PlatformName\": \"RPL\",\r\n        \"PlatformSKU\": \"Mobile\",\r\n        \"PlatformCpuIds\": [\r\n            \"0xB067\"\r\n        ],\r\n        \"PhysicalCoreCount\": [\r\n  ",
+          "top_keys": [
+            "Version",
+            "ApplicableEnvironment",
+            "MergeHint",
+            "Configuration"
+          ],
+          "has_290k": false,
+          "has_ibt": true,
+          "ibt_supported_hits": [
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false"
+          ],
+          "ibt_default_hits": [
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false"
+          ],
+          "cpuid_hits": [
+            "0xA71D",
+            "0xB067"
+          ],
+          "sku_hits": []
+        }
+      },
+      {
+        "index": 14,
+        "offset_hex": "0x4854",
+        "comp_size": 1026,
+        "uncomp_size": 14176,
+        "sha256": "35e43fe5d44fefc8cd6001301ab26c65205232db6820fdcb1696842229c423b3",
+        "summary": {
+          "is_json": true,
+          "text_preview": "{\r\n    \"Version\": 2,\r\n    \"ApplicableEnvironment\": {\r\n        \"Version\": 2,\r\n        \"PlatformName\": \"RPL\",\r\n        \"PlatformSKU\": \"Desktop\",\r\n        \"PlatformCpuIds\": [\r\n            \"0xB067\"\r\n        ],\r\n        \"PhysicalCoreCount\": [\r\n ",
+          "top_keys": [
+            "Version",
+            "ApplicableEnvironment",
+            "MergeHint",
+            "Configuration"
+          ],
+          "has_290k": false,
+          "has_ibt": true,
+          "ibt_supported_hits": [
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false"
+          ],
+          "ibt_default_hits": [
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false"
+          ],
+          "cpuid_hits": [
+            "0xA71D",
+            "0xB067"
+          ],
+          "sku_hits": []
+        }
+      },
+      {
+        "index": 15,
+        "offset_hex": "0x4c66",
+        "comp_size": 1024,
+        "uncomp_size": 14180,
+        "sha256": "71088981fd8446a0a05f4118f20e0d8d14c5af7503306963aa7b766023fe77a3",
+        "summary": {
+          "is_json": true,
+          "text_preview": "{\r\n    \"Version\": 2,\r\n    \"ApplicableEnvironment\": {\r\n        \"Version\": 2,\r\n        \"PlatformName\": \"RPL\",\r\n        \"PlatformSKU\": \"Desktop\",\r\n        \"PlatformCpuIds\": [\r\n            \"0xB067\"\r\n        ],\r\n        \"PhysicalCoreCount\": [\r\n ",
+          "top_keys": [
+            "Version",
+            "ApplicableEnvironment",
+            "MergeHint",
+            "Configuration"
+          ],
+          "has_290k": false,
+          "has_ibt": true,
+          "ibt_supported_hits": [
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false"
+          ],
+          "ibt_default_hits": [
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false"
+          ],
+          "cpuid_hits": [
+            "0xA71D",
+            "0xB067"
+          ],
+          "sku_hits": []
+        }
+      },
+      {
+        "index": 16,
+        "offset_hex": "0x5076",
+        "comp_size": 1009,
+        "uncomp_size": 14138,
+        "sha256": "7108c84e883ca4e16aba229d139729243c6459756ca3241cc7c45371c3027f2d",
+        "summary": {
+          "is_json": true,
+          "text_preview": "{\r\n    \"Version\": 2,\r\n    \"ApplicableEnvironment\": {\r\n        \"Version\": 2,\r\n        \"PlatformName\": \"RPL\",\r\n        \"PlatformSKU\": \"Desktop\",\r\n        \"PlatformCpuIds\": [\r\n            \"0xB067\"\r\n        ],\r\n        \"PhysicalCoreCount\": [\r\n ",
+          "top_keys": [
+            "Version",
+            "ApplicableEnvironment",
+            "MergeHint",
+            "Configuration"
+          ],
+          "has_290k": false,
+          "has_ibt": true,
+          "ibt_supported_hits": [
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false"
+          ],
+          "ibt_default_hits": [
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false"
+          ],
+          "cpuid_hits": [
+            "0xA71D",
+            "0xB067"
+          ],
+          "sku_hits": []
+        }
+      },
+      {
+        "index": 17,
+        "offset_hex": "0x5477",
+        "comp_size": 1001,
+        "uncomp_size": 14045,
+        "sha256": "2dddb2c2521c88849fd574e302c53c0440b0efe5b9eb14b508a7aba808e0c445",
+        "summary": {
+          "is_json": true,
+          "text_preview": "{\r\n    \"Version\": 2,\r\n    \"ApplicableEnvironment\": {\r\n        \"Version\": 2,\r\n        \"PlatformName\": \"RPL\",\r\n        \"PlatformSKU\": \"Mobile\",\r\n        \"PlatformCpuIds\": [\r\n            \"0xB067\"\r\n        ],\r\n        \"PhysicalCoreCount\": [\r\n  ",
+          "top_keys": [
+            "Version",
+            "ApplicableEnvironment",
+            "MergeHint",
+            "Configuration"
+          ],
+          "has_290k": false,
+          "has_ibt": true,
+          "ibt_supported_hits": [
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false"
+          ],
+          "ibt_default_hits": [
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false"
+          ],
+          "cpuid_hits": [
+            "0xA71D",
+            "0xB067"
+          ],
+          "sku_hits": []
+        }
+      },
+      {
+        "index": 18,
+        "offset_hex": "0x5870",
+        "comp_size": 1026,
+        "uncomp_size": 14176,
+        "sha256": "7ac03df5a4f6b6d9a5630b5f2b03d2ac2edfd4c362b743f42ef386b62d3e3baa",
+        "summary": {
+          "is_json": true,
+          "text_preview": "{\r\n    \"Version\": 2,\r\n    \"ApplicableEnvironment\": {\r\n        \"Version\": 2,\r\n        \"PlatformName\": \"RPL\",\r\n        \"PlatformSKU\": \"Desktop\",\r\n        \"PlatformCpuIds\": [\r\n            \"0xB067\"\r\n        ],\r\n        \"PhysicalCoreCount\": [\r\n ",
+          "top_keys": [
+            "Version",
+            "ApplicableEnvironment",
+            "MergeHint",
+            "Configuration"
+          ],
+          "has_290k": false,
+          "has_ibt": true,
+          "ibt_supported_hits": [
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false"
+          ],
+          "ibt_default_hits": [
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false"
+          ],
+          "cpuid_hits": [
+            "0xA71D",
+            "0xB067"
+          ],
+          "sku_hits": []
+        }
+      },
+      {
+        "index": 19,
+        "offset_hex": "0x5c82",
+        "comp_size": 1026,
+        "uncomp_size": 14180,
+        "sha256": "d1761a90f86054848636bbb38c4991993ad93ff56d26f041b9203e47ed31af72",
+        "summary": {
+          "is_json": true,
+          "text_preview": "{\r\n    \"Version\": 2,\r\n    \"ApplicableEnvironment\": {\r\n        \"Version\": 2,\r\n        \"PlatformName\": \"RPL\",\r\n        \"PlatformSKU\": \"Desktop\",\r\n        \"PlatformCpuIds\": [\r\n            \"0xB067\"\r\n        ],\r\n        \"PhysicalCoreCount\": [\r\n ",
+          "top_keys": [
+            "Version",
+            "ApplicableEnvironment",
+            "MergeHint",
+            "Configuration"
+          ],
+          "has_290k": false,
+          "has_ibt": true,
+          "ibt_supported_hits": [
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false"
+          ],
+          "ibt_default_hits": [
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false"
+          ],
+          "cpuid_hits": [
+            "0xA71D",
+            "0xB067"
+          ],
+          "sku_hits": []
+        }
+      },
+      {
+        "index": 20,
+        "offset_hex": "0x6094",
+        "comp_size": 1011,
+        "uncomp_size": 14138,
+        "sha256": "abf86504b73c6ba2e476d03a867a232a49dd9290819f59b130b2007680c9b3c6",
+        "summary": {
+          "is_json": true,
+          "text_preview": "{\r\n    \"Version\": 2,\r\n    \"ApplicableEnvironment\": {\r\n        \"Version\": 2,\r\n        \"PlatformName\": \"RPL\",\r\n        \"PlatformSKU\": \"Desktop\",\r\n        \"PlatformCpuIds\": [\r\n            \"0xB067\"\r\n        ],\r\n        \"PhysicalCoreCount\": [\r\n ",
+          "top_keys": [
+            "Version",
+            "ApplicableEnvironment",
+            "MergeHint",
+            "Configuration"
+          ],
+          "has_290k": false,
+          "has_ibt": true,
+          "ibt_supported_hits": [
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false",
+            "\"IBTSupported\": false"
+          ],
+          "ibt_default_hits": [
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false",
+            "\"IBTDefaultEnabled\": false"
+          ],
+          "cpuid_hits": [
+            "0xA71D",
+            "0xB067"
+          ],
+          "sku_hits": []
+        }
+      }
+    ],
+    "ibtpgo_cpuid_0x1fd8a0_0x1fd900": [
+      {
+        "rva": "0x1fd8a0",
+        "bytes": "0000",
+        "mnemonic": "add",
+        "op_str": "byte ptr [rax], al"
+      },
+      {
+        "rva": "0x1fd8a2",
+        "bytes": "0000",
+        "mnemonic": "add",
+        "op_str": "byte ptr [rax], al"
+      },
+      {
+        "rva": "0x1fd8a4",
+        "bytes": "90",
+        "mnemonic": "nop",
+        "op_str": ""
+      },
+      {
+        "rva": "0x1fd8a5",
+        "bytes": "c605c46d050200",
+        "mnemonic": "mov",
+        "op_str": "byte ptr [rip + 0x2056dc4], 0"
+      },
+      {
+        "rva": "0x1fd8ac",
+        "bytes": "31c0",
+        "mnemonic": "xor",
+        "op_str": "eax, eax"
+      },
+      {
+        "rva": "0x1fd8ae",
+        "bytes": "31c9",
+        "mnemonic": "xor",
+        "op_str": "ecx, ecx"
+      },
+      {
+        "rva": "0x1fd8b0",
+        "bytes": "4c87c3",
+        "mnemonic": "xchg",
+        "op_str": "rbx, r8"
+      },
+      {
+        "rva": "0x1fd8b3",
+        "bytes": "0fa2",
+        "mnemonic": "cpuid",
+        "op_str": ""
+      },
+      {
+        "rva": "0x1fd8b5",
+        "bytes": "4c87c3",
+        "mnemonic": "xchg",
+        "op_str": "rbx, r8"
+      },
+      {
+        "rva": "0x1fd8b8",
+        "bytes": "4181f847656e75",
+        "mnemonic": "cmp",
+        "op_str": "r8d, 0x756e6547"
+      },
+      {
+        "rva": "0x1fd8bf",
+        "bytes": "0f8500010000",
+        "mnemonic": "jne",
+        "op_str": "0x1801fd9c5"
+      },
+      {
+        "rva": "0x1fd8c5",
+        "bytes": "81fa696e6549",
+        "mnemonic": "cmp",
+        "op_str": "edx, 0x49656e69"
+      },
+      {
+        "rva": "0x1fd8cb",
+        "bytes": "0f85f4000000",
+        "mnemonic": "jne",
+        "op_str": "0x1801fd9c5"
+      },
+      {
+        "rva": "0x1fd8d1",
+        "bytes": "81f96e74656c",
+        "mnemonic": "cmp",
+        "op_str": "ecx, 0x6c65746e"
+      },
+      {
+        "rva": "0x1fd8d7",
+        "bytes": "0f85e8000000",
+        "mnemonic": "jne",
+        "op_str": "0x1801fd9c5"
+      },
+      {
+        "rva": "0x1fd8dd",
+        "bytes": "803d746d050200",
+        "mnemonic": "cmp",
+        "op_str": "byte ptr [rip + 0x2056d74], 0"
+      },
+      {
+        "rva": "0x1fd8e4",
+        "bytes": "0f84ed000000",
+        "mnemonic": "je",
+        "op_str": "0x1801fd9d7"
+      },
+      {
+        "rva": "0x1fd8ea",
+        "bytes": "488d05a45dcd01",
+        "mnemonic": "lea",
+        "op_str": "rax, [rip + 0x1cd5da4]"
+      },
+      {
+        "rva": "0x1fd8f1",
+        "bytes": "488985a0080000",
+        "mnemonic": "mov",
+        "op_str": "qword ptr [rbp + 0x8a0], rax"
+      }
+    ],
+    "ibtpgo_sku_string_hits": {
+      "290K": false,
+      "270K": false,
+      "250K": false,
+      "285K": false,
+      "386H": false,
+      "356H": false,
+      "Arrow Lake": false,
+      "Panther Lake": false,
+      "GenuineIntel": true
+    }
+  },
+  "A-007": {
+    "set_ibt_config_head": [
+      {
+        "rva": "0x202ac0",
+        "bytes": "55",
+        "mnemonic": "push",
+        "op_str": "rbp"
+      },
+      {
+        "rva": "0x202ac1",
+        "bytes": "4157",
+        "mnemonic": "push",
+        "op_str": "r15"
+      },
+      {
+        "rva": "0x202ac3",
+        "bytes": "4156",
+        "mnemonic": "push",
+        "op_str": "r14"
+      },
+      {
+        "rva": "0x202ac5",
+        "bytes": "4155",
+        "mnemonic": "push",
+        "op_str": "r13"
+      },
+      {
+        "rva": "0x202ac7",
+        "bytes": "4154",
+        "mnemonic": "push",
+        "op_str": "r12"
+      },
+      {
+        "rva": "0x202ac9",
+        "bytes": "56",
+        "mnemonic": "push",
+        "op_str": "rsi"
+      },
+      {
+        "rva": "0x202aca",
+        "bytes": "57",
+        "mnemonic": "push",
+        "op_str": "rdi"
+      },
+      {
+        "rva": "0x202acb",
+        "bytes": "53",
+        "mnemonic": "push",
+        "op_str": "rbx"
+      },
+      {
+        "rva": "0x202acc",
+        "bytes": "4883ec58",
+        "mnemonic": "sub",
+        "op_str": "rsp, 0x58"
+      },
+      {
+        "rva": "0x202ad0",
+        "bytes": "488d6c2450",
+        "mnemonic": "lea",
+        "op_str": "rbp, [rsp + 0x50]"
+      },
+      {
+        "rva": "0x202ad5",
+        "bytes": "48c74500feffffff",
+        "mnemonic": "mov",
+        "op_str": "qword ptr [rbp], 0xfffffffffffffffe"
+      },
+      {
+        "rva": "0x202add",
+        "bytes": "4889d6",
+        "mnemonic": "mov",
+        "op_str": "rsi, rdx"
+      },
+      {
+        "rva": "0x202ae0",
+        "bytes": "89cb",
+        "mnemonic": "mov",
+        "op_str": "ebx, ecx"
+      },
+      {
+        "rva": "0x202ae2",
+        "bytes": "90",
+        "mnemonic": "nop",
+        "op_str": ""
+      },
+      {
+        "rva": "0x202ae3",
+        "bytes": "8b058f1b0502",
+        "mnemonic": "mov",
+        "op_str": "eax, dword ptr [rip + 0x2051b8f]"
+      },
+      {
+        "rva": "0x202ae9",
+        "bytes": "8b0d01670102",
+        "mnemonic": "mov",
+        "op_str": "ecx, dword ptr [rip + 0x2016701]"
+      },
+      {
+        "rva": "0x202aef",
+        "bytes": "65488b142558000000",
+        "mnemonic": "mov",
+        "op_str": "rdx, qword ptr gs:[0x58]"
+      },
+      {
+        "rva": "0x202af8",
+        "bytes": "488b0cca",
+        "mnemonic": "mov",
+        "op_str": "rcx, qword ptr [rdx + rcx*8]"
+      },
+      {
+        "rva": "0x202afc",
+        "bytes": "3b8104000000",
+        "mnemonic": "cmp",
+        "op_str": "eax, dword ptr [rcx + 4]"
+      },
+      {
+        "rva": "0x202b02",
+        "bytes": "0f8f510c0000",
+        "mnemonic": "jg",
+        "op_str": "0x180203759"
+      },
+      {
+        "rva": "0x202b08",
+        "bytes": "803d491b050200",
+        "mnemonic": "cmp",
+        "op_str": "byte ptr [rip + 0x2051b49], 0"
+      },
+      {
+        "rva": "0x202b0f",
+        "bytes": "0f8496000000",
+        "mnemonic": "je",
+        "op_str": "0x180202bab"
+      },
+      {
+        "rva": "0x202b15",
+        "bytes": "90",
+        "mnemonic": "nop",
+        "op_str": ""
+      },
+      {
+        "rva": "0x202b16",
+        "bytes": "8b055c1b0502",
+        "mnemonic": "mov",
+        "op_str": "eax, dword ptr [rip + 0x2051b5c]"
+      },
+      {
+        "rva": "0x202b1c",
+        "bytes": "8b0dce660102",
+        "mnemonic": "mov",
+        "op_str": "ecx, dword ptr [rip + 0x20166ce]"
+      },
+      {
+        "rva": "0x202b22",
+        "bytes": "65488b142558000000",
+        "mnemonic": "mov",
+        "op_str": "rdx, qword ptr gs:[0x58]"
+      },
+      {
+        "rva": "0x202b2b",
+        "bytes": "488b0cca",
+        "mnemonic": "mov",
+        "op_str": "rcx, qword ptr [rdx + rcx*8]"
+      }
+    ],
+    "jump_table_rva": "0x1ecea2c",
+    "jump_table_case_count": 103,
+    "jump_table_sample_cases": {
+      "case_0x0d": {
+        "case": 13,
+        "target_rva": "0x2033b6",
+        "mode": "table_rel"
+      },
+      "case_0x21": {
+        "case": 33,
+        "target_rva": "0x2030ca",
+        "mode": "table_rel"
+      },
+      "case_0x5b": {
+        "case": 91,
+        "target_rva": "0x202e78",
+        "mode": "table_rel"
+      }
+    },
+    "register_numeric_ids_hits": [
+      {
+        "rva": "0x69434",
+        "bytes": "c785e801000089fdffff",
+        "mnemonic": "mov",
+        "op_str": "dword ptr [rbp + 0x1e8], 0xfffffd89"
+      },
+      {
+        "rva": "0x6944c",
+        "bytes": "c785f80100008afdffff",
+        "mnemonic": "mov",
+        "op_str": "dword ptr [rbp + 0x1f8], 0xfffffd8a"
+      }
+    ],
+    "register_numeric_ids_strings": [],
+    "register_numeric_ids_call_count": 4,
+    "geekbench_hits_count": 1,
+    "geekbench_hits": [
+      {
+        "file_off": "0x1ed39eb",
+        "rva": "0x1ed4feb",
+        "text": "geekbench_avx2.exe"
+      }
+    ]
+  },
+  "A-008": {
+    "init_insn_count": 436,
+    "distinct_callbacks_found_in_init": [
+      "0x87870",
+      "0x89680",
+      "0x89940",
+      "0x89c00",
+      "0x8ac70",
+      "0x8b520",
+      "0x8b7e0",
+      "0x8c1d0",
+      "0x8c7e0",
+      "0x8caa0",
+      "0x8cd60",
+      "0x8d2d0",
+      "0x8e570"
+    ],
+    "distinct_callbacks_count": 13,
+    "string_refs_count": 56,
+    "sample_string_refs": [
+      {
+        "at": "0x1fc594",
+        "tgt": "0x1ed241a",
+        "str": "ibtpgo_test"
+      },
+      {
+        "at": "0x1fc5bd",
+        "tgt": "0x1ed552b",
+        "str": "CitySample"
+      },
+      {
+        "at": "0x1fc5e4",
+        "tgt": "0x1ed347a",
+        "str": "blender"
+      },
+      {
+        "at": "0x1fc60b",
+        "tgt": "0x1ed471b",
+        "str": "b1-Win64-Shipping"
+      },
+      {
+        "at": "0x1fc632",
+        "tgt": "0x1ed7256",
+        "str": "Cyberpunk2077"
+      },
+      {
+        "at": "0x1fc65b",
+        "tgt": "0x1ed3407",
+        "str": "cpLauncher"
+      },
+      {
+        "at": "0x1fc688",
+        "tgt": "0x1ed675f",
+        "str": "SOTTR"
+      },
+      {
+        "at": "0x1fc6b7",
+        "tgt": "0x1ed2751",
+        "str": "NarakaBladepoint"
+      },
+      {
+        "at": "0x1fc6e6",
+        "tgt": "0x1ed7366",
+        "str": "Borderlands3"
+      },
+      {
+        "at": "0x1fc713",
+        "tgt": "0x1ed2ec1",
+        "str": "Wonderlands"
+      },
+      {
+        "at": "0x1fc740",
+        "tgt": "0x1ed752c",
+        "str": "bg3_dx11"
+      },
+      {
+        "at": "0x1fc76d",
+        "tgt": "0x1ed7377",
+        "str": "bg3"
+      },
+      {
+        "at": "0x1fc79a",
+        "tgt": "0x1ed7521",
+        "str": "ffxiv_dx11"
+      },
+      {
+        "at": "0x1fc7c9",
+        "tgt": "0x1ed40fb",
+        "str": "DOOMEternalx64vk"
+      },
+      {
+        "at": "0x1fc7f6",
+        "tgt": "0x1ed740f",
+        "str": "RDR2"
+      },
+      {
+        "at": "0x1fc823",
+        "tgt": "0x1ed469b",
+        "str": "Avowed-Win64-Shipping"
+      },
+      {
+        "at": "0x1fc850",
+        "tgt": "0x1ed24c1",
+        "str": "Avowed-Win64-Test"
+      },
+      {
+        "at": "0x1fc87d",
+        "tgt": "0x1ed51e8",
+        "str": "Civ7_Win64_DX12_FinalRelease"
+      },
+      {
+        "at": "0x1fc8aa",
+        "tgt": "0x1ed4622",
+        "str": "FortniteClient-Win64-Shipping"
+      },
+      {
+        "at": "0x1fc8d7",
+        "tgt": "0x1ed2491",
+        "str": "FortniteClient-Win64-Test"
+      },
+      {
+        "at": "0x1fc904",
+        "tgt": "0x1ed73c5",
+        "str": "RelicCoH3"
+      },
+      {
+        "at": "0x1fc933",
+        "tgt": "0x1ed3109",
+        "str": "FlightSimulator"
+      },
+      {
+        "at": "0x1fc960",
+        "tgt": "0x1ed5232",
+        "str": "mcf_r_base"
+      },
+      {
+        "at": "0x1fc98d",
+        "tgt": "0x1ed5214",
+        "str": "omnetpp_r_base"
+      },
+      {
+        "at": "0x1fc9ba",
+        "tgt": "0x1ed5205",
+        "str": "blender_r_base"
+      },
+      {
+        "at": "0x1fc9e7",
+        "tgt": "0x1ed5223",
+        "str": "imagick_r_base"
+      },
+      {
+        "at": "0x1fca14",
+        "tgt": "0x1ed7304",
+        "str": "blender_r.asm-align4"
+      },
+      {
+        "at": "0x1fca41",
+        "tgt": "0x1ed73ee",
+        "str": "cs2"
+      },
+      {
+        "at": "0x1fca6e",
+        "tgt": "0x1ed24ab",
+        "str": "CitySample-Win64-Test"
+      },
+      {
+        "at": "0x1fca9b",
+        "tgt": "0x1ed3f9c",
+        "str": "eFootball"
+      }
+    ],
+    "callbacks": {
+      "0x87870": {
+        "bounds": [
+          "0x87870",
+          "0x887e8"
+        ],
+        "insn_count": 980,
+        "strings": [
+          "TestSection::bool_config",
+          "TestSection::int_config",
+          "TestSection::ulong_config",
+          "Override",
+          "TestSection::str_config",
+          "Settings::EnableAllPersistentStorage",
+          "Settings::TargetImageList",
+          "Settings::ExcludeExe",
+          "Settings::PinHotThreads",
+          "invalid unordered_map<K, T> key",
+          "invalid unordered_map<K, T> key",
+          "invalid unordered_map<K, T> key",
+          "invalid unordered_map<K, T> key",
+          "invalid unordered_map<K, T> key",
+          "invalid unordered_map<K, T> key",
+          "invalid unordered_map<K, T> key"
+        ],
+        "disasm": [
+          {
+            "rva": "0x87870",
+            "bytes": "55",
+            "mnemonic": "push",
+            "op_str": "rbp"
+          },
+          {
+            "rva": "0x87871",
+            "bytes": "4157",
+            "mnemonic": "push",
+            "op_str": "r15"
+          },
+          {
+            "rva": "0x87873",
+            "bytes": "4156",
+            "mnemonic": "push",
+            "op_str": "r14"
+          },
+          {
+            "rva": "0x87875",
+            "bytes": "4155",
+            "mnemonic": "push",
+            "op_str": "r13"
+          },
+          {
+            "rva": "0x87877",
+            "bytes": "4154",
+            "mnemonic": "push",
+            "op_str": "r12"
+          },
+          {
+            "rva": "0x87879",
+            "bytes": "56",
+            "mnemonic": "push",
+            "op_str": "rsi"
+          },
+          {
+            "rva": "0x8787a",
+            "bytes": "57",
+            "mnemonic": "push",
+            "op_str": "rdi"
+          },
+          {
+            "rva": "0x8787b",
+            "bytes": "53",
+            "mnemonic": "push",
+            "op_str": "rbx"
+          },
+          {
+            "rva": "0x8787c",
+            "bytes": "4881eca8000000",
+            "mnemonic": "sub",
+            "op_str": "rsp, 0xa8"
+          },
+          {
+            "rva": "0x87883",
+            "bytes": "488dac2480000000",
+            "mnemonic": "lea",
+            "op_str": "rbp, [rsp + 0x80]"
+          },
+          {
+            "rva": "0x8788b",
+            "bytes": "48c74520feffffff",
+            "mnemonic": "mov",
+            "op_str": "qword ptr [rbp + 0x20], 0xfffffffffffffffe"
+          },
+          {
+            "rva": "0x87893",
+            "bytes": "4889d6",
+            "mnemonic": "mov",
+            "op_str": "rsi, rdx"
+          },
+          {
+            "rva": "0x87896",
+            "bytes": "488d151fd0e401",
+            "mnemonic": "lea",
+            "op_str": "rdx, [rip + 0x1e4d01f]"
+          },
+          {
+            "rva": "0x8789d",
+            "bytes": "488d5df8",
+            "mnemonic": "lea",
+            "op_str": "rbx, [rbp - 8]"
+          },
+          {
+            "rva": "0x878a1",
+            "bytes": "4889d9",
+            "mnemonic": "mov",
+            "op_str": "rcx, rbx"
+          },
+          {
+            "rva": "0x878a4",
+            "bytes": "e807e7faff",
+            "mnemonic": "call",
+            "op_str": "0x180035fb0"
+          },
+          {
+            "rva": "0x878a9",
+            "bytes": "488b4e48",
+            "mnemonic": "mov",
+            "op_str": "rcx, qword ptr [rsi + 0x48]"
+          },
+          {
+            "rva": "0x878ad",
+            "bytes": "488b4658",
+            "mnemonic": "mov",
+            "op_str": "rax, qword ptr [rsi + 0x58]"
+          },
+          {
+            "rva": "0x878b1",
+            "bytes": "488b5670",
+            "mnemonic": "mov",
+            "op_str": "rdx, qword ptr [rsi + 0x70]"
+          },
+          {
+            "rva": "0x878b5",
+            "bytes": "488b7df8",
+            "mnemonic": "mov",
+            "op_str": "rdi, qword ptr [rbp - 8]"
+          },
+          {
+            "rva": "0x878b9",
+            "bytes": "4c8b7508",
+            "mnemonic": "mov",
+            "op_str": "r14, qword ptr [rbp + 8]"
+          },
+          {
+            "rva": "0x878bd",
+            "bytes": "4c8b7d10",
+            "mnemonic": "mov",
+            "op_str": "r15, qword ptr [rbp + 0x10]"
+          },
+          {
+            "rva": "0x878c1",
+            "bytes": "4983ff10",
+            "mnemonic": "cmp",
+            "op_str": "r15, 0x10"
+          },
+          {
+            "rva": "0x878c5",
+            "bytes": "480f43df",
+            "mnemonic": "cmovae",
+            "op_str": "rbx, rdi"
+          },
+          {
+            "rva": "0x878c9",
+            "bytes": "4d85f6",
+            "mnemonic": "test",
+            "op_str": "r14, r14"
+          }
+        ]
+      },
+      "0x89680": {
+        "bounds": [
+          "0x89680",
+          "0x898a0"
+        ],
+        "insn_count": 147,
+        "strings": [
+          "Settings::DoFilterIncompleteFunc",
+          "invalid unordered_map<K, T> key"
+        ],
+        "disasm": [
+          {
+            "rva": "0x89680",
+            "bytes": "55",
+            "mnemonic": "push",
+            "op_str": "rbp"
+          },
+          {
+            "rva": "0x89681",
+            "bytes": "4157",
+            "mnemonic": "push",
+            "op_str": "r15"
+          },
+          {
+            "rva": "0x89683",
+            "bytes": "4156",
+            "mnemonic": "push",
+            "op_str": "r14"
+          },
+          {
+            "rva": "0x89685",
+            "bytes": "4155",
+            "mnemonic": "push",
+            "op_str": "r13"
+          },
+          {
+            "rva": "0x89687",
+            "bytes": "4154",
+            "mnemonic": "push",
+            "op_str": "r12"
+          },
+          {
+            "rva": "0x89689",
+            "bytes": "56",
+            "mnemonic": "push",
+            "op_str": "rsi"
+          },
+          {
+            "rva": "0x8968a",
+            "bytes": "57",
+            "mnemonic": "push",
+            "op_str": "rdi"
+          },
+          {
+            "rva": "0x8968b",
+            "bytes": "53",
+            "mnemonic": "push",
+            "op_str": "rbx"
+          },
+          {
+            "rva": "0x8968c",
+            "bytes": "4883ec58",
+            "mnemonic": "sub",
+            "op_str": "rsp, 0x58"
+          },
+          {
+            "rva": "0x89690",
+            "bytes": "488d6c2450",
+            "mnemonic": "lea",
+            "op_str": "rbp, [rsp + 0x50]"
+          },
+          {
+            "rva": "0x89695",
+            "bytes": "48c74500feffffff",
+            "mnemonic": "mov",
+            "op_str": "qword ptr [rbp], 0xfffffffffffffffe"
+          },
+          {
+            "rva": "0x8969d",
+            "bytes": "4889d7",
+            "mnemonic": "mov",
+            "op_str": "rdi, rdx"
+          },
+          {
+            "rva": "0x896a0",
+            "bytes": "488d1549cce401",
+            "mnemonic": "lea",
+            "op_str": "rdx, [rip + 0x1e4cc49]"
+          },
+          {
+            "rva": "0x896a7",
+            "bytes": "488d5de0",
+            "mnemonic": "lea",
+            "op_str": "rbx, [rbp - 0x20]"
+          },
+          {
+            "rva": "0x896ab",
+            "bytes": "4889d9",
+            "mnemonic": "mov",
+            "op_str": "rcx, rbx"
+          },
+          {
+            "rva": "0x896ae",
+            "bytes": "e8fdc8faff",
+            "mnemonic": "call",
+            "op_str": "0x180035fb0"
+          },
+          {
+            "rva": "0x896b3",
+            "bytes": "488b4f48",
+            "mnemonic": "mov",
+            "op_str": "rcx, qword ptr [rdi + 0x48]"
+          },
+          {
+            "rva": "0x896b7",
+            "bytes": "488b4758",
+            "mnemonic": "mov",
+            "op_str": "rax, qword ptr [rdi + 0x58]"
+          },
+          {
+            "rva": "0x896bb",
+            "bytes": "488b5770",
+            "mnemonic": "mov",
+            "op_str": "rdx, qword ptr [rdi + 0x70]"
+          },
+          {
+            "rva": "0x896bf",
+            "bytes": "488b75e0",
+            "mnemonic": "mov",
+            "op_str": "rsi, qword ptr [rbp - 0x20]"
+          },
+          {
+            "rva": "0x896c3",
+            "bytes": "4c8b75f0",
+            "mnemonic": "mov",
+            "op_str": "r14, qword ptr [rbp - 0x10]"
+          },
+          {
+            "rva": "0x896c7",
+            "bytes": "4c8b7df8",
+            "mnemonic": "mov",
+            "op_str": "r15, qword ptr [rbp - 8]"
+          },
+          {
+            "rva": "0x896cb",
+            "bytes": "4983ff10",
+            "mnemonic": "cmp",
+            "op_str": "r15, 0x10"
+          },
+          {
+            "rva": "0x896cf",
+            "bytes": "480f43de",
+            "mnemonic": "cmovae",
+            "op_str": "rbx, rsi"
+          },
+          {
+            "rva": "0x896d3",
+            "bytes": "4d85f6",
+            "mnemonic": "test",
+            "op_str": "r14, r14"
+          }
+        ]
+      },
+      "0x89940": {
+        "bounds": [
+          "0x89940",
+          "0x89b5d"
+        ],
+        "insn_count": 147,
+        "strings": [
+          "Settings::PinnedThreadExclusiveCores",
+          "invalid unordered_map<K, T> key"
+        ],
+        "disasm": [
+          {
+            "rva": "0x89940",
+            "bytes": "55",
+            "mnemonic": "push",
+            "op_str": "rbp"
+          },
+          {
+            "rva": "0x89941",
+            "bytes": "4157",
+            "mnemonic": "push",
+            "op_str": "r15"
+          },
+          {
+            "rva": "0x89943",
+            "bytes": "4156",
+            "mnemonic": "push",
+            "op_str": "r14"
+          },
+          {
+            "rva": "0x89945",
+            "bytes": "4155",
+            "mnemonic": "push",
+            "op_str": "r13"
+          },
+          {
+            "rva": "0x89947",
+            "bytes": "4154",
+            "mnemonic": "push",
+            "op_str": "r12"
+          },
+          {
+            "rva": "0x89949",
+            "bytes": "56",
+            "mnemonic": "push",
+            "op_str": "rsi"
+          },
+          {
+            "rva": "0x8994a",
+            "bytes": "57",
+            "mnemonic": "push",
+            "op_str": "rdi"
+          },
+          {
+            "rva": "0x8994b",
+            "bytes": "53",
+            "mnemonic": "push",
+            "op_str": "rbx"
+          },
+          {
+            "rva": "0x8994c",
+            "bytes": "4883ec58",
+            "mnemonic": "sub",
+            "op_str": "rsp, 0x58"
+          },
+          {
+            "rva": "0x89950",
+            "bytes": "488d6c2450",
+            "mnemonic": "lea",
+            "op_str": "rbp, [rsp + 0x50]"
+          },
+          {
+            "rva": "0x89955",
+            "bytes": "48c74500feffffff",
+            "mnemonic": "mov",
+            "op_str": "qword ptr [rbp], 0xfffffffffffffffe"
+          },
+          {
+            "rva": "0x8995d",
+            "bytes": "4889d7",
+            "mnemonic": "mov",
+            "op_str": "rdi, rdx"
+          },
+          {
+            "rva": "0x89960",
+            "bytes": "488d154494e401",
+            "mnemonic": "lea",
+            "op_str": "rdx, [rip + 0x1e49444]"
+          },
+          {
+            "rva": "0x89967",
+            "bytes": "488d5de0",
+            "mnemonic": "lea",
+            "op_str": "rbx, [rbp - 0x20]"
+          },
+          {
+            "rva": "0x8996b",
+            "bytes": "4889d9",
+            "mnemonic": "mov",
+            "op_str": "rcx, rbx"
+          },
+          {
+            "rva": "0x8996e",
+            "bytes": "e83dc6faff",
+            "mnemonic": "call",
+            "op_str": "0x180035fb0"
+          },
+          {
+            "rva": "0x89973",
+            "bytes": "488b4f48",
+            "mnemonic": "mov",
+            "op_str": "rcx, qword ptr [rdi + 0x48]"
+          },
+          {
+            "rva": "0x89977",
+            "bytes": "488b4758",
+            "mnemonic": "mov",
+            "op_str": "rax, qword ptr [rdi + 0x58]"
+          },
+          {
+            "rva": "0x8997b",
+            "bytes": "488b5770",
+            "mnemonic": "mov",
+            "op_str": "rdx, qword ptr [rdi + 0x70]"
+          },
+          {
+            "rva": "0x8997f",
+            "bytes": "488b75e0",
+            "mnemonic": "mov",
+            "op_str": "rsi, qword ptr [rbp - 0x20]"
+          },
+          {
+            "rva": "0x89983",
+            "bytes": "4c8b75f0",
+            "mnemonic": "mov",
+            "op_str": "r14, qword ptr [rbp - 0x10]"
+          },
+          {
+            "rva": "0x89987",
+            "bytes": "4c8b7df8",
+            "mnemonic": "mov",
+            "op_str": "r15, qword ptr [rbp - 8]"
+          },
+          {
+            "rva": "0x8998b",
+            "bytes": "4983ff10",
+            "mnemonic": "cmp",
+            "op_str": "r15, 0x10"
+          },
+          {
+            "rva": "0x8998f",
+            "bytes": "480f43de",
+            "mnemonic": "cmovae",
+            "op_str": "rbx, rsi"
+          },
+          {
+            "rva": "0x89993",
+            "bytes": "4d85f6",
+            "mnemonic": "test",
+            "op_str": "r14, r14"
+          }
+        ]
+      },
+      "0x89c00": {
+        "bounds": [
+          "0x89c00",
+          "0x8a775"
+        ],
+        "insn_count": 721,
+        "strings": [
+          "FC_m64d3d12.dll",
+          "nvwgf2umx.dll",
+          "Settings::TargetImageList",
+          "Settings::ExcludeExe",
+          "Settings::DoSpecFilter",
+          "Settings::HotThreadThreshold",
+          "Settings::PinnedThreadIdentityMap",
+          "Settings::PinnedThreadExclusiveCores",
+          "invalid unordered_map<K, T> key",
+          "invalid unordered_map<K, T> key",
+          "invalid unordered_map<K, T> key",
+          "invalid unordered_map<K, T> key",
+          "invalid unordered_map<K, T> key"
+        ],
+        "disasm": [
+          {
+            "rva": "0x89c00",
+            "bytes": "55",
+            "mnemonic": "push",
+            "op_str": "rbp"
+          },
+          {
+            "rva": "0x89c01",
+            "bytes": "4157",
+            "mnemonic": "push",
+            "op_str": "r15"
+          },
+          {
+            "rva": "0x89c03",
+            "bytes": "4156",
+            "mnemonic": "push",
+            "op_str": "r14"
+          },
+          {
+            "rva": "0x89c05",
+            "bytes": "4155",
+            "mnemonic": "push",
+            "op_str": "r13"
+          },
+          {
+            "rva": "0x89c07",
+            "bytes": "4154",
+            "mnemonic": "push",
+            "op_str": "r12"
+          },
+          {
+            "rva": "0x89c09",
+            "bytes": "56",
+            "mnemonic": "push",
+            "op_str": "rsi"
+          },
+          {
+            "rva": "0x89c0a",
+            "bytes": "57",
+            "mnemonic": "push",
+            "op_str": "rdi"
+          },
+          {
+            "rva": "0x89c0b",
+            "bytes": "53",
+            "mnemonic": "push",
+            "op_str": "rbx"
+          },
+          {
+            "rva": "0x89c0c",
+            "bytes": "4881ecd8000000",
+            "mnemonic": "sub",
+            "op_str": "rsp, 0xd8"
+          },
+          {
+            "rva": "0x89c13",
+            "bytes": "488dac2480000000",
+            "mnemonic": "lea",
+            "op_str": "rbp, [rsp + 0x80]"
+          },
+          {
+            "rva": "0x89c1b",
+            "bytes": "48c74550feffffff",
+            "mnemonic": "mov",
+            "op_str": "qword ptr [rbp + 0x50], 0xfffffffffffffffe"
+          },
+          {
+            "rva": "0x89c23",
+            "bytes": "488d45f8",
+            "mnemonic": "lea",
+            "op_str": "rax, [rbp - 8]"
+          },
+          {
+            "rva": "0x89c27",
+            "bytes": "48894540",
+            "mnemonic": "mov",
+            "op_str": "qword ptr [rbp + 0x40], rax"
+          },
+          {
+            "rva": "0x89c2b",
+            "bytes": "4889d6",
+            "mnemonic": "mov",
+            "op_str": "rsi, rdx"
+          },
+          {
+            "rva": "0x89c2e",
+            "bytes": "488d4df8",
+            "mnemonic": "lea",
+            "op_str": "rcx, [rbp - 8]"
+          },
+          {
+            "rva": "0x89c32",
+            "bytes": "48894d40",
+            "mnemonic": "mov",
+            "op_str": "qword ptr [rbp + 0x40], rcx"
+          },
+          {
+            "rva": "0x89c36",
+            "bytes": "488d1534a3e401",
+            "mnemonic": "lea",
+            "op_str": "rdx, [rip + 0x1e4a334]"
+          },
+          {
+            "rva": "0x89c3d",
+            "bytes": "e86ec3faff",
+            "mnemonic": "call",
+            "op_str": "0x180035fb0"
+          },
+          {
+            "rva": "0x89c42",
+            "bytes": "488d7d18",
+            "mnemonic": "lea",
+            "op_str": "rdi, [rbp + 0x18]"
+          },
+          {
+            "rva": "0x89c46",
+            "bytes": "48897d40",
+            "mnemonic": "mov",
+            "op_str": "qword ptr [rbp + 0x40], rdi"
+          },
+          {
+            "rva": "0x89c4a",
+            "bytes": "488d153ea2e401",
+            "mnemonic": "lea",
+            "op_str": "rdx, [rip + 0x1e4a23e]"
+          },
+          {
+            "rva": "0x89c51",
+            "bytes": "4889f9",
+            "mnemonic": "mov",
+            "op_str": "rcx, rdi"
+          },
+          {
+            "rva": "0x89c54",
+            "bytes": "e857c3faff",
+            "mnemonic": "call",
+            "op_str": "0x180035fb0"
+          },
+          {
+            "rva": "0x89c59",
+            "bytes": "90",
+            "mnemonic": "nop",
+            "op_str": ""
+          },
+          {
+            "rva": "0x89c5a",
+            "bytes": "48897d40",
+            "mnemonic": "mov",
+            "op_str": "qword ptr [rbp + 0x40], rdi"
+          }
+        ]
+      },
+      "0x8ac70": {
+        "bounds": [
+          "0x8ac70",
+          "0x8b1fe"
+        ],
+        "insn_count": 357,
+        "strings": [
+          "UnityPlayer.dll",
+          "UnityPlayer_LVB.dll",
+          "nvwgf2umx.dll",
+          "Settings::TargetImageList",
+          "Settings::DoSpecFilter",
+          "Settings::ExcludeExe",
+          "invalid unordered_map<K, T> key",
+          "invalid unordered_map<K, T> key"
+        ],
+        "disasm": [
+          {
+            "rva": "0x8ac70",
+            "bytes": "55",
+            "mnemonic": "push",
+            "op_str": "rbp"
+          },
+          {
+            "rva": "0x8ac71",
+            "bytes": "4157",
+            "mnemonic": "push",
+            "op_str": "r15"
+          },
+          {
+            "rva": "0x8ac73",
+            "bytes": "4156",
+            "mnemonic": "push",
+            "op_str": "r14"
+          },
+          {
+            "rva": "0x8ac75",
+            "bytes": "4155",
+            "mnemonic": "push",
+            "op_str": "r13"
+          },
+          {
+            "rva": "0x8ac77",
+            "bytes": "4154",
+            "mnemonic": "push",
+            "op_str": "r12"
+          },
+          {
+            "rva": "0x8ac79",
+            "bytes": "56",
+            "mnemonic": "push",
+            "op_str": "rsi"
+          },
+          {
+            "rva": "0x8ac7a",
+            "bytes": "57",
+            "mnemonic": "push",
+            "op_str": "rdi"
+          },
+          {
+            "rva": "0x8ac7b",
+            "bytes": "53",
+            "mnemonic": "push",
+            "op_str": "rbx"
+          },
+          {
+            "rva": "0x8ac7c",
+            "bytes": "4881ecf8000000",
+            "mnemonic": "sub",
+            "op_str": "rsp, 0xf8"
+          },
+          {
+            "rva": "0x8ac83",
+            "bytes": "488dac2480000000",
+            "mnemonic": "lea",
+            "op_str": "rbp, [rsp + 0x80]"
+          },
+          {
+            "rva": "0x8ac8b",
+            "bytes": "48c74570feffffff",
+            "mnemonic": "mov",
+            "op_str": "qword ptr [rbp + 0x70], 0xfffffffffffffffe"
+          },
+          {
+            "rva": "0x8ac93",
+            "bytes": "488d45f8",
+            "mnemonic": "lea",
+            "op_str": "rax, [rbp - 8]"
+          },
+          {
+            "rva": "0x8ac97",
+            "bytes": "48894558",
+            "mnemonic": "mov",
+            "op_str": "qword ptr [rbp + 0x58], rax"
+          },
+          {
+            "rva": "0x8ac9b",
+            "bytes": "4889d6",
+            "mnemonic": "mov",
+            "op_str": "rsi, rdx"
+          },
+          {
+            "rva": "0x8ac9e",
+            "bytes": "488d4df8",
+            "mnemonic": "lea",
+            "op_str": "rcx, [rbp - 8]"
+          },
+          {
+            "rva": "0x8aca2",
+            "bytes": "48894d58",
+            "mnemonic": "mov",
+            "op_str": "qword ptr [rbp + 0x58], rcx"
+          },
+          {
+            "rva": "0x8aca6",
+            "bytes": "488d15f091e401",
+            "mnemonic": "lea",
+            "op_str": "rdx, [rip + 0x1e491f0]"
+          },
+          {
+            "rva": "0x8acad",
+            "bytes": "e8feb2faff",
+            "mnemonic": "call",
+            "op_str": "0x180035fb0"
+          },
+          {
+            "rva": "0x8acb2",
+            "bytes": "488d4d18",
+            "mnemonic": "lea",
+            "op_str": "rcx, [rbp + 0x18]"
+          },
+          {
+            "rva": "0x8acb6",
+            "bytes": "48894d58",
+            "mnemonic": "mov",
+            "op_str": "qword ptr [rbp + 0x58], rcx"
+          },
+          {
+            "rva": "0x8acba",
+            "bytes": "488d158292e401",
+            "mnemonic": "lea",
+            "op_str": "rdx, [rip + 0x1e49282]"
+          },
+          {
+            "rva": "0x8acc1",
+            "bytes": "e8eab2faff",
+            "mnemonic": "call",
+            "op_str": "0x180035fb0"
+          },
+          {
+            "rva": "0x8acc6",
+            "bytes": "488d7d38",
+            "mnemonic": "lea",
+            "op_str": "rdi, [rbp + 0x38]"
+          },
+          {
+            "rva": "0x8acca",
+            "bytes": "48897d58",
+            "mnemonic": "mov",
+            "op_str": "qword ptr [rbp + 0x58], rdi"
+          },
+          {
+            "rva": "0x8acce",
+            "bytes": "488d15ba91e401",
+            "mnemonic": "lea",
+            "op_str": "rdx, [rip + 0x1e491ba]"
+          }
+        ]
+      },
+      "0x8b520": {
+        "bounds": [
+          "0x8b520",
+          "0x8b740"
+        ],
+        "insn_count": 147,
+        "strings": [
+          "Settings::ParallelRun",
+          "invalid unordered_map<K, T> key"
+        ],
+        "disasm": [
+          {
+            "rva": "0x8b520",
+            "bytes": "55",
+            "mnemonic": "push",
+            "op_str": "rbp"
+          },
+          {
+            "rva": "0x8b521",
+            "bytes": "4157",
+            "mnemonic": "push",
+            "op_str": "r15"
+          },
+          {
+            "rva": "0x8b523",
+            "bytes": "4156",
+            "mnemonic": "push",
+            "op_str": "r14"
+          },
+          {
+            "rva": "0x8b525",
+            "bytes": "4155",
+            "mnemonic": "push",
+            "op_str": "r13"
+          },
+          {
+            "rva": "0x8b527",
+            "bytes": "4154",
+            "mnemonic": "push",
+            "op_str": "r12"
+          },
+          {
+            "rva": "0x8b529",
+            "bytes": "56",
+            "mnemonic": "push",
+            "op_str": "rsi"
+          },
+          {
+            "rva": "0x8b52a",
+            "bytes": "57",
+            "mnemonic": "push",
+            "op_str": "rdi"
+          },
+          {
+            "rva": "0x8b52b",
+            "bytes": "53",
+            "mnemonic": "push",
+            "op_str": "rbx"
+          },
+          {
+            "rva": "0x8b52c",
+            "bytes": "4883ec58",
+            "mnemonic": "sub",
+            "op_str": "rsp, 0x58"
+          },
+          {
+            "rva": "0x8b530",
+            "bytes": "488d6c2450",
+            "mnemonic": "lea",
+            "op_str": "rbp, [rsp + 0x50]"
+          },
+          {
+            "rva": "0x8b535",
+            "bytes": "48c74500feffffff",
+            "mnemonic": "mov",
+            "op_str": "qword ptr [rbp], 0xfffffffffffffffe"
+          },
+          {
+            "rva": "0x8b53d",
+            "bytes": "4889d7",
+            "mnemonic": "mov",
+            "op_str": "rdi, rdx"
+          },
+          {
+            "rva": "0x8b540",
+            "bytes": "488d15a183e401",
+            "mnemonic": "lea",
+            "op_str": "rdx, [rip + 0x1e483a1]"
+          },
+          {
+            "rva": "0x8b547",
+            "bytes": "488d5de0",
+            "mnemonic": "lea",
+            "op_str": "rbx, [rbp - 0x20]"
+          },
+          {
+            "rva": "0x8b54b",
+            "bytes": "4889d9",
+            "mnemonic": "mov",
+            "op_str": "rcx, rbx"
+          },
+          {
+            "rva": "0x8b54e",
+            "bytes": "e85daafaff",
+            "mnemonic": "call",
+            "op_str": "0x180035fb0"
+          },
+          {
+            "rva": "0x8b553",
+            "bytes": "488b4f48",
+            "mnemonic": "mov",
+            "op_str": "rcx, qword ptr [rdi + 0x48]"
+          },
+          {
+            "rva": "0x8b557",
+            "bytes": "488b4758",
+            "mnemonic": "mov",
+            "op_str": "rax, qword ptr [rdi + 0x58]"
+          },
+          {
+            "rva": "0x8b55b",
+            "bytes": "488b5770",
+            "mnemonic": "mov",
+            "op_str": "rdx, qword ptr [rdi + 0x70]"
+          },
+          {
+            "rva": "0x8b55f",
+            "bytes": "488b75e0",
+            "mnemonic": "mov",
+            "op_str": "rsi, qword ptr [rbp - 0x20]"
+          },
+          {
+            "rva": "0x8b563",
+            "bytes": "4c8b75f0",
+            "mnemonic": "mov",
+            "op_str": "r14, qword ptr [rbp - 0x10]"
+          },
+          {
+            "rva": "0x8b567",
+            "bytes": "4c8b7df8",
+            "mnemonic": "mov",
+            "op_str": "r15, qword ptr [rbp - 8]"
+          },
+          {
+            "rva": "0x8b56b",
+            "bytes": "4983ff10",
+            "mnemonic": "cmp",
+            "op_str": "r15, 0x10"
+          },
+          {
+            "rva": "0x8b56f",
+            "bytes": "480f43de",
+            "mnemonic": "cmovae",
+            "op_str": "rbx, rsi"
+          },
+          {
+            "rva": "0x8b573",
+            "bytes": "4d85f6",
+            "mnemonic": "test",
+            "op_str": "r14, r14"
+          }
+        ]
+      },
+      "0x8b7e0": {
+        "bounds": [
+          "0x8b7e0",
+          "0x8bdcb"
+        ],
+        "insn_count": 385,
+        "strings": [
+          "UnityPlayer.dll",
+          "nvwgf2umx.dll",
+          "Settings::TargetImageList",
+          "0x1414a7980",
+          "Settings::DebugNoOptimizeFuncAddresses",
+          "Settings::ExcludeExe",
+          "invalid unordered_map<K, T> key",
+          "invalid unordered_map<K, T> key"
+        ],
+        "disasm": [
+          {
+            "rva": "0x8b7e0",
+            "bytes": "55",
+            "mnemonic": "push",
+            "op_str": "rbp"
+          },
+          {
+            "rva": "0x8b7e1",
+            "bytes": "4157",
+            "mnemonic": "push",
+            "op_str": "r15"
+          },
+          {
+            "rva": "0x8b7e3",
+            "bytes": "4156",
+            "mnemonic": "push",
+            "op_str": "r14"
+          },
+          {
+            "rva": "0x8b7e5",
+            "bytes": "4155",
+            "mnemonic": "push",
+            "op_str": "r13"
+          },
+          {
+            "rva": "0x8b7e7",
+            "bytes": "4154",
+            "mnemonic": "push",
+            "op_str": "r12"
+          },
+          {
+            "rva": "0x8b7e9",
+            "bytes": "56",
+            "mnemonic": "push",
+            "op_str": "rsi"
+          },
+          {
+            "rva": "0x8b7ea",
+            "bytes": "57",
+            "mnemonic": "push",
+            "op_str": "rdi"
+          },
+          {
+            "rva": "0x8b7eb",
+            "bytes": "53",
+            "mnemonic": "push",
+            "op_str": "rbx"
+          },
+          {
+            "rva": "0x8b7ec",
+            "bytes": "4881ecf8000000",
+            "mnemonic": "sub",
+            "op_str": "rsp, 0xf8"
+          },
+          {
+            "rva": "0x8b7f3",
+            "bytes": "488dac2480000000",
+            "mnemonic": "lea",
+            "op_str": "rbp, [rsp + 0x80]"
+          },
+          {
+            "rva": "0x8b7fb",
+            "bytes": "48c74570feffffff",
+            "mnemonic": "mov",
+            "op_str": "qword ptr [rbp + 0x70], 0xfffffffffffffffe"
+          },
+          {
+            "rva": "0x8b803",
+            "bytes": "488d4518",
+            "mnemonic": "lea",
+            "op_str": "rax, [rbp + 0x18]"
+          },
+          {
+            "rva": "0x8b807",
+            "bytes": "48894560",
+            "mnemonic": "mov",
+            "op_str": "qword ptr [rbp + 0x60], rax"
+          },
+          {
+            "rva": "0x8b80b",
+            "bytes": "4889d6",
+            "mnemonic": "mov",
+            "op_str": "rsi, rdx"
+          },
+          {
+            "rva": "0x8b80e",
+            "bytes": "488d4d18",
+            "mnemonic": "lea",
+            "op_str": "rcx, [rbp + 0x18]"
+          },
+          {
+            "rva": "0x8b812",
+            "bytes": "48894d60",
+            "mnemonic": "mov",
+            "op_str": "qword ptr [rbp + 0x60], rcx"
+          },
+          {
+            "rva": "0x8b816",
+            "bytes": "488d158086e401",
+            "mnemonic": "lea",
+            "op_str": "rdx, [rip + 0x1e48680]"
+          },
+          {
+            "rva": "0x8b81d",
+            "bytes": "e88ea7faff",
+            "mnemonic": "call",
+            "op_str": "0x180035fb0"
+          },
+          {
+            "rva": "0x8b822",
+            "bytes": "488d7d38",
+            "mnemonic": "lea",
+            "op_str": "rdi, [rbp + 0x38]"
+          },
+          {
+            "rva": "0x8b826",
+            "bytes": "48897d60",
+            "mnemonic": "mov",
+            "op_str": "qword ptr [rbp + 0x60], rdi"
+          },
+          {
+            "rva": "0x8b82a",
+            "bytes": "488d155e86e401",
+            "mnemonic": "lea",
+            "op_str": "rdx, [rip + 0x1e4865e]"
+          },
+          {
+            "rva": "0x8b831",
+            "bytes": "4889f9",
+            "mnemonic": "mov",
+            "op_str": "rcx, rdi"
+          },
+          {
+            "rva": "0x8b834",
+            "bytes": "e877a7faff",
+            "mnemonic": "call",
+            "op_str": "0x180035fb0"
+          },
+          {
+            "rva": "0x8b839",
+            "bytes": "90",
+            "mnemonic": "nop",
+            "op_str": ""
+          },
+          {
+            "rva": "0x8b83a",
+            "bytes": "48897d60",
+            "mnemonic": "mov",
+            "op_str": "qword ptr [rbp + 0x60], rdi"
+          }
+        ]
+      },
+      "0x8c1d0": {
+        "bounds": [
+          "0x8c1d0",
+          "0x8c559"
+        ],
+        "insn_count": 232,
+        "strings": [
+          "UnityPlayer.dll",
+          "GameAssembly.dll",
+          "nvwgf2umx.dll",
+          "Settings::TargetImageList",
+          "Settings::ExcludeExe",
+          "invalid unordered_map<K, T> key"
+        ],
+        "disasm": [
+          {
+            "rva": "0x8c1d0",
+            "bytes": "55",
+            "mnemonic": "push",
+            "op_str": "rbp"
+          },
+          {
+            "rva": "0x8c1d1",
+            "bytes": "4157",
+            "mnemonic": "push",
+            "op_str": "r15"
+          },
+          {
+            "rva": "0x8c1d3",
+            "bytes": "4156",
+            "mnemonic": "push",
+            "op_str": "r14"
+          },
+          {
+            "rva": "0x8c1d5",
+            "bytes": "4155",
+            "mnemonic": "push",
+            "op_str": "r13"
+          },
+          {
+            "rva": "0x8c1d7",
+            "bytes": "4154",
+            "mnemonic": "push",
+            "op_str": "r12"
+          },
+          {
+            "rva": "0x8c1d9",
+            "bytes": "56",
+            "mnemonic": "push",
+            "op_str": "rsi"
+          },
+          {
+            "rva": "0x8c1da",
+            "bytes": "57",
+            "mnemonic": "push",
+            "op_str": "rdi"
+          },
+          {
+            "rva": "0x8c1db",
+            "bytes": "53",
+            "mnemonic": "push",
+            "op_str": "rbx"
+          },
+          {
+            "rva": "0x8c1dc",
+            "bytes": "4881ecf8000000",
+            "mnemonic": "sub",
+            "op_str": "rsp, 0xf8"
+          },
+          {
+            "rva": "0x8c1e3",
+            "bytes": "488dac2480000000",
+            "mnemonic": "lea",
+            "op_str": "rbp, [rsp + 0x80]"
+          },
+          {
+            "rva": "0x8c1eb",
+            "bytes": "48c74570feffffff",
+            "mnemonic": "mov",
+            "op_str": "qword ptr [rbp + 0x70], 0xfffffffffffffffe"
+          },
+          {
+            "rva": "0x8c1f3",
+            "bytes": "488d45f8",
+            "mnemonic": "lea",
+            "op_str": "rax, [rbp - 8]"
+          },
+          {
+            "rva": "0x8c1f7",
+            "bytes": "48894558",
+            "mnemonic": "mov",
+            "op_str": "qword ptr [rbp + 0x58], rax"
+          },
+          {
+            "rva": "0x8c1fb",
+            "bytes": "4889d6",
+            "mnemonic": "mov",
+            "op_str": "rsi, rdx"
+          },
+          {
+            "rva": "0x8c1fe",
+            "bytes": "488d4df8",
+            "mnemonic": "lea",
+            "op_str": "rcx, [rbp - 8]"
+          },
+          {
+            "rva": "0x8c202",
+            "bytes": "48894d58",
+            "mnemonic": "mov",
+            "op_str": "qword ptr [rbp + 0x58], rcx"
+          },
+          {
+            "rva": "0x8c206",
+            "bytes": "488d15907ce401",
+            "mnemonic": "lea",
+            "op_str": "rdx, [rip + 0x1e47c90]"
+          },
+          {
+            "rva": "0x8c20d",
+            "bytes": "e89e9dfaff",
+            "mnemonic": "call",
+            "op_str": "0x180035fb0"
+          },
+          {
+            "rva": "0x8c212",
+            "bytes": "488d4d18",
+            "mnemonic": "lea",
+            "op_str": "rcx, [rbp + 0x18]"
+          },
+          {
+            "rva": "0x8c216",
+            "bytes": "48894d58",
+            "mnemonic": "mov",
+            "op_str": "qword ptr [rbp + 0x58], rcx"
+          },
+          {
+            "rva": "0x8c21a",
+            "bytes": "488d155d7ce401",
+            "mnemonic": "lea",
+            "op_str": "rdx, [rip + 0x1e47c5d]"
+          },
+          {
+            "rva": "0x8c221",
+            "bytes": "e88a9dfaff",
+            "mnemonic": "call",
+            "op_str": "0x180035fb0"
+          },
+          {
+            "rva": "0x8c226",
+            "bytes": "488d7d38",
+            "mnemonic": "lea",
+            "op_str": "rdi, [rbp + 0x38]"
+          },
+          {
+            "rva": "0x8c22a",
+            "bytes": "48897d58",
+            "mnemonic": "mov",
+            "op_str": "qword ptr [rbp + 0x58], rdi"
+          },
+          {
+            "rva": "0x8c22e",
+            "bytes": "488d155a7ce401",
+            "mnemonic": "lea",
+            "op_str": "rdx, [rip + 0x1e47c5a]"
+          }
+        ]
+      },
+      "0x8c7e0": {
+        "bounds": [
+          "0x8c7e0",
+          "0x8c9fd"
+        ],
+        "insn_count": 147,
+        "strings": [
+          "Settings::PinHotThreads",
+          "invalid unordered_map<K, T> key"
+        ],
+        "disasm": [
+          {
+            "rva": "0x8c7e0",
+            "bytes": "55",
+            "mnemonic": "push",
+            "op_str": "rbp"
+          },
+          {
+            "rva": "0x8c7e1",
+            "bytes": "4157",
+            "mnemonic": "push",
+            "op_str": "r15"
+          },
+          {
+            "rva": "0x8c7e3",
+            "bytes": "4156",
+            "mnemonic": "push",
+            "op_str": "r14"
+          },
+          {
+            "rva": "0x8c7e5",
+            "bytes": "4155",
+            "mnemonic": "push",
+            "op_str": "r13"
+          },
+          {
+            "rva": "0x8c7e7",
+            "bytes": "4154",
+            "mnemonic": "push",
+            "op_str": "r12"
+          },
+          {
+            "rva": "0x8c7e9",
+            "bytes": "56",
+            "mnemonic": "push",
+            "op_str": "rsi"
+          },
+          {
+            "rva": "0x8c7ea",
+            "bytes": "57",
+            "mnemonic": "push",
+            "op_str": "rdi"
+          },
+          {
+            "rva": "0x8c7eb",
+            "bytes": "53",
+            "mnemonic": "push",
+            "op_str": "rbx"
+          },
+          {
+            "rva": "0x8c7ec",
+            "bytes": "4883ec58",
+            "mnemonic": "sub",
+            "op_str": "rsp, 0x58"
+          },
+          {
+            "rva": "0x8c7f0",
+            "bytes": "488d6c2450",
+            "mnemonic": "lea",
+            "op_str": "rbp, [rsp + 0x50]"
+          },
+          {
+            "rva": "0x8c7f5",
+            "bytes": "48c74500feffffff",
+            "mnemonic": "mov",
+            "op_str": "qword ptr [rbp], 0xfffffffffffffffe"
+          },
+          {
+            "rva": "0x8c7fd",
+            "bytes": "4889d7",
+            "mnemonic": "mov",
+            "op_str": "rdi, rdx"
+          },
+          {
+            "rva": "0x8c800",
+            "bytes": "488d15e366e401",
+            "mnemonic": "lea",
+            "op_str": "rdx, [rip + 0x1e466e3]"
+          },
+          {
+            "rva": "0x8c807",
+            "bytes": "488d5de0",
+            "mnemonic": "lea",
+            "op_str": "rbx, [rbp - 0x20]"
+          },
+          {
+            "rva": "0x8c80b",
+            "bytes": "4889d9",
+            "mnemonic": "mov",
+            "op_str": "rcx, rbx"
+          },
+          {
+            "rva": "0x8c80e",
+            "bytes": "e89d97faff",
+            "mnemonic": "call",
+            "op_str": "0x180035fb0"
+          },
+          {
+            "rva": "0x8c813",
+            "bytes": "488b4f48",
+            "mnemonic": "mov",
+            "op_str": "rcx, qword ptr [rdi + 0x48]"
+          },
+          {
+            "rva": "0x8c817",
+            "bytes": "488b4758",
+            "mnemonic": "mov",
+            "op_str": "rax, qword ptr [rdi + 0x58]"
+          },
+          {
+            "rva": "0x8c81b",
+            "bytes": "488b5770",
+            "mnemonic": "mov",
+            "op_str": "rdx, qword ptr [rdi + 0x70]"
+          },
+          {
+            "rva": "0x8c81f",
+            "bytes": "488b75e0",
+            "mnemonic": "mov",
+            "op_str": "rsi, qword ptr [rbp - 0x20]"
+          },
+          {
+            "rva": "0x8c823",
+            "bytes": "4c8b75f0",
+            "mnemonic": "mov",
+            "op_str": "r14, qword ptr [rbp - 0x10]"
+          },
+          {
+            "rva": "0x8c827",
+            "bytes": "4c8b7df8",
+            "mnemonic": "mov",
+            "op_str": "r15, qword ptr [rbp - 8]"
+          },
+          {
+            "rva": "0x8c82b",
+            "bytes": "4983ff10",
+            "mnemonic": "cmp",
+            "op_str": "r15, 0x10"
+          },
+          {
+            "rva": "0x8c82f",
+            "bytes": "480f43de",
+            "mnemonic": "cmovae",
+            "op_str": "rbx, rsi"
+          },
+          {
+            "rva": "0x8c833",
+            "bytes": "4d85f6",
+            "mnemonic": "test",
+            "op_str": "r14, r14"
+          },
+          {
+            "rva": "0x8c836",
+            "bytes": "741f",
+            "mnemonic": "je",
+            "op_str": "0x18008c857"
+          },
+          {
+            "rva": "0x8c838",
+            "bytes": "4983fe08",
+            "mnemonic": "cmp",
+            "op_str": "r14, 8"
+          },
+          {
+            "rva": "0x8c83c",
+            "bytes": "49b8b301000000010000",
+            "mnemonic": "movabs",
+            "op_str": "r8, 0x100000001b3"
+          },
+          {
+            "rva": "0x8c846",
+            "bytes": "731e",
+            "mnemonic": "jae",
+            "op_str": "0x18008c866"
+          },
+          {
+            "rva": "0x8c848",
+            "bytes": "49bb25232284e49cf2cb",
+            "mnemonic": "movabs",
+            "op_str": "r11, 0xcbf29ce484222325"
+          },
+          {
+            "rva": "0x8c852",
+            "bytes": "e998000000",
+            "mnemonic": "jmp",
+            "op_str": "0x18008c8ef"
+          },
+          {
+            "rva": "0x8c857",
+            "bytes": "49b925232284e49cf2cb",
+            "mnemonic": "movabs",
+            "op_str": "r9, 0xcbf29ce484222325"
+          },
+          {
+            "rva": "0x8c861",
+            "bytes": "e9b1000000",
+            "mnemonic": "jmp",
+            "op_str": "0x18008c917"
+          },
+          {
+            "rva": "0x8c866",
+            "bytes": "4d89f1",
+            "mnemonic": "mov",
+            "op_str": "r9, r14"
+          },
+          {
+            "rva": "0x8c869",
+            "bytes": "49c1e903",
+            "mnemonic": "shr",
+            "op_str": "r9, 3"
+          },
+          {
+            "rva": "0x8c86d",
+            "bytes": "49bb25232284e49cf2cb",
+            "mnemonic": "movabs",
+            "op_str": "r11, 0xcbf29ce484222325"
+          },
+          {
+            "rva": "0x8c877",
+            "bytes": "4531d2",
+            "mnemonic": "xor",
+            "op_str": "r10d, r10d"
+          },
+          {
+            "rva": "0x8c87a",
+            "bytes": "660f1f440000",
+            "mnemonic": "nop",
+            "op_str": "word ptr [rax + rax]"
+          },
+          {
+            "rva": "0x8c880",
+            "bytes": "460fb624d3",
+            "mnemonic": "movzx",
+            "op_str": "r12d, byte ptr [rbx + r10*8]"
+          },
+          {
+            "rva": "0x8c885",
+            "bytes": "4d31dc",
+            "mnemonic": "xor",
+            "op_str": "r12, r11"
+          },
+          {
+            "rva": "0x8c888",
+            "bytes": "4d0fafe0",
+            "mnemonic": "imul",
+            "op_str": "r12, r8"
+          },
+          {
+            "rva": "0x8c88c",
+            "bytes": "460fb65cd301",
+            "mnemonic": "movzx",
+            "op_str": "r11d, byte ptr [rbx + r10*8 + 1]"
+          },
+          {
+            "rva": "0x8c892",
+            "bytes": "4d31e3",
+            "mnemonic": "xor",
+            "op_str": "r11, r12"
+          },
+          {
+            "rva": "0x8c895",
+            "bytes": "4d0fafd8",
+            "mnemonic": "imul",
+            "op_str": "r11, r8"
+          },
+          {
+            "rva": "0x8c899",
+            "bytes": "460fb664d302",
+            "mnemonic": "movzx",
+            "op_str": "r12d, byte ptr [rbx + r10*8 + 2]"
+          },
+          {
+            "rva": "0x8c89f",
+            "bytes": "4d31dc",
+            "mnemonic": "xor",
+            "op_str": "r12, r11"
+          },
+          {
+            "rva": "0x8c8a2",
+            "bytes": "4d0fafe0",
+            "mnemonic": "imul",
+            "op_str": "r12, r8"
+          },
+          {
+            "rva": "0x8c8a6",
+            "bytes": "460fb65cd303",
+            "mnemonic": "movzx",
+            "op_str": "r11d, byte ptr [rbx + r10*8 + 3]"
+          },
+          {
+            "rva": "0x8c8ac",
+            "bytes": "4d31e3",
+            "mnemonic": "xor",
+            "op_str": "r11, r12"
+          },
+          {
+            "rva": "0x8c8af",
+            "bytes": "4d0fafd8",
+            "mnemonic": "imul",
+            "op_str": "r11, r8"
+          },
+          {
+            "rva": "0x8c8b3",
+            "bytes": "460fb664d304",
+            "mnemonic": "movzx",
+            "op_str": "r12d, byte ptr [rbx + r10*8 + 4]"
+          },
+          {
+            "rva": "0x8c8b9",
+            "bytes": "4d31dc",
+            "mnemonic": "xor",
+            "op_str": "r12, r11"
+          },
+          {
+            "rva": "0x8c8bc",
+            "bytes": "4d0fafe0",
+            "mnemonic": "imul",
+            "op_str": "r12, r8"
+          },
+          {
+            "rva": "0x8c8c0",
+            "bytes": "460fb65cd305",
+            "mnemonic": "movzx",
+            "op_str": "r11d, byte ptr [rbx + r10*8 + 5]"
+          },
+          {
+            "rva": "0x8c8c6",
+            "bytes": "4d31e3",
+            "mnemonic": "xor",
+            "op_str": "r11, r12"
+          },
+          {
+            "rva": "0x8c8c9",
+            "bytes": "4d0fafd8",
+            "mnemonic": "imul",
+            "op_str": "r11, r8"
+          },
+          {
+            "rva": "0x8c8cd",
+            "bytes": "460fb664d306",
+            "mnemonic": "movzx",
+            "op_str": "r12d, byte ptr [rbx + r10*8 + 6]"
+          },
+          {
+            "rva": "0x8c8d3",
+            "bytes": "4d31dc",
+            "mnemonic": "xor",
+            "op_str": "r12, r11"
+          },
+          {
+            "rva": "0x8c8d6",
+            "bytes": "4d0fafe0",
+            "mnemonic": "imul",
+            "op_str": "r12, r8"
+          },
+          {
+            "rva": "0x8c8da",
+            "bytes": "460fb65cd307",
+            "mnemonic": "movzx",
+            "op_str": "r11d, byte ptr [rbx + r10*8 + 7]"
+          },
+          {
+            "rva": "0x8c8e0",
+            "bytes": "4d31e3",
+            "mnemonic": "xor",
+            "op_str": "r11, r12"
+          },
+          {
+            "rva": "0x8c8e3",
+            "bytes": "4d0fafd8",
+            "mnemonic": "imul",
+            "op_str": "r11, r8"
+          },
+          {
+            "rva": "0x8c8e7",
+            "bytes": "49ffc2",
+            "mnemonic": "inc",
+            "op_str": "r10"
+          },
+          {
+            "rva": "0x8c8ea",
+            "bytes": "4d39d1",
+            "mnemonic": "cmp",
+            "op_str": "r9, r10"
+          },
+          {
+            "rva": "0x8c8ed",
+            "bytes": "7591",
+            "mnemonic": "jne",
+            "op_str": "0x18008c880"
+          },
+          {
+            "rva": "0x8c8ef",
+            "bytes": "4d89f2",
+            "mnemonic": "mov",
+            "op_str": "r10, r14"
+          },
+          {
+            "rva": "0x8c8f2",
+            "bytes": "4983e2f8",
+            "mnemonic": "and",
+            "op_str": "r10, 0xfffffffffffffff8"
+          },
+          {
+            "rva": "0x8c8f6",
+            "bytes": "4d39f2",
+            "mnemonic": "cmp",
+            "op_str": "r10, r14"
+          },
+          {
+            "rva": "0x8c8f9",
+            "bytes": "7505",
+            "mnemonic": "jne",
+            "op_str": "0x18008c900"
+          },
+          {
+            "rva": "0x8c8fb",
+            "bytes": "4d89d9",
+            "mnemonic": "mov",
+            "op_str": "r9, r11"
+          },
+          {
+            "rva": "0x8c8fe",
+            "bytes": "eb17",
+            "mnemonic": "jmp",
+            "op_str": "0x18008c917"
+          },
+          {
+            "rva": "0x8c900",
+            "bytes": "460fb60c13",
+            "mnemonic": "movzx",
+            "op_str": "r9d, byte ptr [rbx + r10]"
+          },
+          {
+            "rva": "0x8c905",
+            "bytes": "4d31d9",
+            "mnemonic": "xor",
+            "op_str": "r9, r11"
+          },
+          {
+            "rva": "0x8c908",
+            "bytes": "4d0fafc8",
+            "mnemonic": "imul",
+            "op_str": "r9, r8"
+          },
+          {
+            "rva": "0x8c90c",
+            "bytes": "49ffc2",
+            "mnemonic": "inc",
+            "op_str": "r10"
+          },
+          {
+            "rva": "0x8c90f",
+            "bytes": "4d39d6",
+            "mnemonic": "cmp",
+            "op_str": "r14, r10"
+          },
+          {
+            "rva": "0x8c912",
+            "bytes": "4d89cb",
+            "mnemonic": "mov",
+            "op_str": "r11, r9"
+          },
+          {
+            "rva": "0x8c915",
+            "bytes": "75e9",
+            "mnemonic": "jne",
+            "op_str": "0x18008c900"
+          },
+          {
+            "rva": "0x8c917",
+            "bytes": "4921d1",
+            "mnemonic": "and",
+            "op_str": "r9, rdx"
+          },
+          {
+            "rva": "0x8c91a",
+            "bytes": "4c89ca",
+            "mnemonic": "mov",
+            "op_str": "rdx, r9"
+          },
+          {
+            "rva": "0x8c91d",
+            "bytes": "48c1e204",
+            "mnemonic": "shl",
+            "op_str": "rdx, 4"
+          },
+          {
+            "rva": "0x8c921",
+            "bytes": "4c8b641008",
+            "mnemonic": "mov",
+            "op_str": "r12, qword ptr [rax + rdx + 8]"
+          },
+          {
+            "rva": "0x8c926",
+            "bytes": "4939cc",
+            "mnemonic": "cmp",
+            "op_str": "r12, rcx"
+          },
+          {
+            "rva": "0x8c929",
+            "bytes": "0f84a8000000",
+            "mnemonic": "je",
+            "op_str": "0x18008c9d7"
+          },
+          {
+            "rva": "0x8c92f",
+            "bytes": "4d01c9",
+            "mnemonic": "add",
+            "op_str": "r9, r9"
+          },
+          {
+            "rva": "0x8c932",
+            "bytes": "4e8b2cc8",
+            "mnemonic": "mov",
+            "op_str": "r13, qword ptr [rax + r9*8]"
+          },
+          {
+            "rva": "0x8c936",
+            "bytes": "662e0f1f840000000000",
+            "mnemonic": "nop",
+            "op_str": "word ptr cs:[rax + rax]"
+          },
+          {
+            "rva": "0x8c940",
+            "bytes": "49837c242810",
+            "mnemonic": "cmp",
+            "op_str": "qword ptr [r12 + 0x28], 0x10"
+          },
+          {
+            "rva": "0x8c946",
+            "bytes": "7208",
+            "mnemonic": "jb",
+            "op_str": "0x18008c950"
+          },
+          {
+            "rva": "0x8c948",
+            "bytes": "498b542410",
+            "mnemonic": "mov",
+            "op_str": "rdx, qword ptr [r12 + 0x10]"
+          },
+          {
+            "rva": "0x8c94d",
+            "bytes": "eb06",
+            "mnemonic": "jmp",
+            "op_str": "0x18008c955"
+          },
+          {
+            "rva": "0x8c94f",
+            "bytes": "90",
+            "mnemonic": "nop",
+            "op_str": ""
+          },
+          {
+            "rva": "0x8c950",
+            "bytes": "498d542410",
+            "mnemonic": "lea",
+            "op_str": "rdx, [r12 + 0x10]"
+          },
+          {
+            "rva": "0x8c955",
+            "bytes": "4d3b742420",
+            "mnemonic": "cmp",
+            "op_str": "r14, qword ptr [r12 + 0x20]"
+          },
+          {
+            "rva": "0x8c95a",
+            "bytes": "7514",
+            "mnemonic": "jne",
+            "op_str": "0x18008c970"
+          },
+          {
+            "rva": "0x8c95c",
+            "bytes": "4d85f6",
+            "mnemonic": "test",
+            "op_str": "r14, r14"
+          },
+          {
+            "rva": "0x8c95f",
+            "bytes": "741c",
+            "mnemonic": "je",
+            "op_str": "0x18008c97d"
+          },
+          {
+            "rva": "0x8c961",
+            "bytes": "4889d9",
+            "mnemonic": "mov",
+            "op_str": "rcx, rbx"
+          },
+          {
+            "rva": "0x8c964",
+            "bytes": "4d89f0",
+            "mnemonic": "mov",
+            "op_str": "r8, r14"
+          },
+          {
+            "rva": "0x8c967",
+            "bytes": "e8f4fc6901",
+            "mnemonic": "call",
+            "op_str": "0x18172c660"
+          },
+          {
+            "rva": "0x8c96c",
+            "bytes": "85c0",
+            "mnemonic": "test",
+            "op_str": "eax, eax"
+          },
+          {
+            "rva": "0x8c96e",
+            "bytes": "740d",
+            "mnemonic": "je",
+            "op_str": "0x18008c97d"
+          },
+          {
+            "rva": "0x8c970",
+            "bytes": "4d39ec",
+            "mnemonic": "cmp",
+            "op_str": "r12, r13"
+          },
+          {
+            "rva": "0x8c973",
+            "bytes": "7462",
+            "mnemonic": "je",
+            "op_str": "0x18008c9d7"
+          },
+          {
+            "rva": "0x8c975",
+            "bytes": "90",
+            "mnemonic": "nop",
+            "op_str": ""
+          },
+          {
+            "rva": "0x8c976",
+            "bytes": "4d8b642408",
+            "mnemonic": "mov",
+            "op_str": "r12, qword ptr [r12 + 8]"
+          },
+          {
+            "rva": "0x8c97b",
+            "bytes": "ebc3",
+            "mnemonic": "jmp",
+            "op_str": "0x18008c940"
+          },
+          {
+            "rva": "0x8c97d",
+            "bytes": "4963442430",
+            "mnemonic": "movsxd",
+            "op_str": "rax, dword ptr [r12 + 0x30]"
+          },
+          {
+            "rva": "0x8c982",
+            "bytes": "488b84c780000000",
+            "mnemonic": "mov",
+            "op_str": "rax, qword ptr [rdi + rax*8 + 0x80]"
+          },
+          {
+            "rva": "0x8c98a",
+            "bytes": "c6403000",
+            "mnemonic": "mov",
+            "op_str": "byte ptr [rax + 0x30], 0"
+          },
+          {
+            "rva": "0x8c98e",
+            "bytes": "4983ff10",
+            "mnemonic": "cmp",
+            "op_str": "r15, 0x10"
+          },
+          {
+            "rva": "0x8c992",
+            "bytes": "7231",
+            "mnemonic": "jb",
+            "op_str": "0x18008c9c5"
+          },
+          {
+            "rva": "0x8c994",
+            "bytes": "498d5701",
+            "mnemonic": "lea",
+            "op_str": "rdx, [r15 + 1]"
+          },
+          {
+            "rva": "0x8c998",
+            "bytes": "4881fa00100000",
+            "mnemonic": "cmp",
+            "op_str": "rdx, 0x1000"
+          },
+          {
+            "rva": "0x8c99f",
+            "bytes": "721c",
+            "mnemonic": "jb",
+            "op_str": "0x18008c9bd"
+          },
+          {
+            "rva": "0x8c9a1",
+            "bytes": "90",
+            "mnemonic": "nop",
+            "op_str": ""
+          },
+          {
+            "rva": "0x8c9a2",
+            "bytes": "488b46f8",
+            "mnemonic": "mov",
+            "op_str": "rax, qword ptr [rsi - 8]"
+          },
+          {
+            "rva": "0x8c9a6",
+            "bytes": "4883c6f8",
+            "mnemonic": "add",
+            "op_str": "rsi, -8"
+          },
+          {
+            "rva": "0x8c9aa",
+            "bytes": "4829c6",
+            "mnemonic": "sub",
+            "op_str": "rsi, rax"
+          },
+          {
+            "rva": "0x8c9ad",
+            "bytes": "4883fe20",
+            "mnemonic": "cmp",
+            "op_str": "rsi, 0x20"
+          },
+          {
+            "rva": "0x8c9b1",
+            "bytes": "7330",
+            "mnemonic": "jae",
+            "op_str": "0x18008c9e3"
+          },
+          {
+            "rva": "0x8c9b3",
+            "bytes": "4983c728",
+            "mnemonic": "add",
+            "op_str": "r15, 0x28"
+          },
+          {
+            "rva": "0x8c9b7",
+            "bytes": "4c89fa",
+            "mnemonic": "mov",
+            "op_str": "rdx, r15"
+          },
+          {
+            "rva": "0x8c9ba",
+            "bytes": "4889c6",
+            "mnemonic": "mov",
+            "op_str": "rsi, rax"
+          },
+          {
+            "rva": "0x8c9bd",
+            "bytes": "4889f1",
+            "mnemonic": "mov",
+            "op_str": "rcx, rsi"
+          },
+          {
+            "rva": "0x8c9c0",
+            "bytes": "e83fd93200",
+            "mnemonic": "call",
+            "op_str": "0x1803ba304"
+          },
+          {
+            "rva": "0x8c9c5",
+            "bytes": "90",
+            "mnemonic": "nop",
+            "op_str": ""
+          },
+          {
+            "rva": "0x8c9c6",
+            "bytes": "4883c458",
+            "mnemonic": "add",
+            "op_str": "rsp, 0x58"
+          },
+          {
+            "rva": "0x8c9ca",
+            "bytes": "5b",
+            "mnemonic": "pop",
+            "op_str": "rbx"
+          },
+          {
+            "rva": "0x8c9cb",
+            "bytes": "5f",
+            "mnemonic": "pop",
+            "op_str": "rdi"
+          },
+          {
+            "rva": "0x8c9cc",
+            "bytes": "5e",
+            "mnemonic": "pop",
+            "op_str": "rsi"
+          },
+          {
+            "rva": "0x8c9cd",
+            "bytes": "415c",
+            "mnemonic": "pop",
+            "op_str": "r12"
+          },
+          {
+            "rva": "0x8c9cf",
+            "bytes": "415d",
+            "mnemonic": "pop",
+            "op_str": "r13"
+          },
+          {
+            "rva": "0x8c9d1",
+            "bytes": "415e",
+            "mnemonic": "pop",
+            "op_str": "r14"
+          },
+          {
+            "rva": "0x8c9d3",
+            "bytes": "415f",
+            "mnemonic": "pop",
+            "op_str": "r15"
+          },
+          {
+            "rva": "0x8c9d5",
+            "bytes": "5d",
+            "mnemonic": "pop",
+            "op_str": "rbp"
+          },
+          {
+            "rva": "0x8c9d6",
+            "bytes": "c3",
+            "mnemonic": "ret",
+            "op_str": ""
+          },
+          {
+            "rva": "0x8c9d7",
+            "bytes": "488d0d9d51e401",
+            "mnemonic": "lea",
+            "op_str": "rcx, [rip + 0x1e4519d]"
+          },
+          {
+            "rva": "0x8c9de",
+            "bytes": "e8e57f3200",
+            "mnemonic": "call",
+            "op_str": "0x1803b49c8"
+          },
+          {
+            "rva": "0x8c9e3",
+            "bytes": "90",
+            "mnemonic": "nop",
+            "op_str": ""
+          },
+          {
+            "rva": "0x8c9e4",
+            "bytes": "48c744242000000000",
+            "mnemonic": "mov",
+            "op_str": "qword ptr [rsp + 0x20], 0"
+          },
+          {
+            "rva": "0x8c9ed",
+            "bytes": "31c9",
+            "mnemonic": "xor",
+            "op_str": "ecx, ecx"
+          },
+          {
+            "rva": "0x8c9ef",
+            "bytes": "31d2",
+            "mnemonic": "xor",
+            "op_str": "edx, edx"
+          },
+          {
+            "rva": "0x8c9f1",
+            "bytes": "4531c0",
+            "mnemonic": "xor",
+            "op_str": "r8d, r8d"
+          },
+          {
+            "rva": "0x8c9f4",
+            "bytes": "4531c9",
+            "mnemonic": "xor",
+            "op_str": "r9d, r9d"
+          },
+          {
+            "rva": "0x8c9f7",
+            "bytes": "e830536701",
+            "mnemonic": "call",
+            "op_str": "0x181701d2c"
+          },
+          {
+            "rva": "0x8c9fc",
+            "bytes": "cc",
+            "mnemonic": "int3",
+            "op_str": ""
+          }
+        ]
+      },
+      "0x8caa0": {
+        "bounds": [
+          "0x8caa0",
+          "0x8ccbd"
+        ],
+        "insn_count": 147,
+        "strings": [
+          "Settings::PinnedThreadIdentityMap",
+          "invalid unordered_map<K, T> key"
+        ],
+        "disasm": [
+          {
+            "rva": "0x8caa0",
+            "bytes": "55",
+            "mnemonic": "push",
+            "op_str": "rbp"
+          },
+          {
+            "rva": "0x8caa1",
+            "bytes": "4157",
+            "mnemonic": "push",
+            "op_str": "r15"
+          },
+          {
+            "rva": "0x8caa3",
+            "bytes": "4156",
+            "mnemonic": "push",
+            "op_str": "r14"
+          },
+          {
+            "rva": "0x8caa5",
+            "bytes": "4155",
+            "mnemonic": "push",
+            "op_str": "r13"
+          },
+          {
+            "rva": "0x8caa7",
+            "bytes": "4154",
+            "mnemonic": "push",
+            "op_str": "r12"
+          },
+          {
+            "rva": "0x8caa9",
+            "bytes": "56",
+            "mnemonic": "push",
+            "op_str": "rsi"
+          },
+          {
+            "rva": "0x8caaa",
+            "bytes": "57",
+            "mnemonic": "push",
+            "op_str": "rdi"
+          },
+          {
+            "rva": "0x8caab",
+            "bytes": "53",
+            "mnemonic": "push",
+            "op_str": "rbx"
+          },
+          {
+            "rva": "0x8caac",
+            "bytes": "4883ec58",
+            "mnemonic": "sub",
+            "op_str": "rsp, 0x58"
+          },
+          {
+            "rva": "0x8cab0",
+            "bytes": "488d6c2450",
+            "mnemonic": "lea",
+            "op_str": "rbp, [rsp + 0x50]"
+          },
+          {
+            "rva": "0x8cab5",
+            "bytes": "48c74500feffffff",
+            "mnemonic": "mov",
+            "op_str": "qword ptr [rbp], 0xfffffffffffffffe"
+          },
+          {
+            "rva": "0x8cabd",
+            "bytes": "4889d7",
+            "mnemonic": "mov",
+            "op_str": "rdi, rdx"
+          },
+          {
+            "rva": "0x8cac0",
+            "bytes": "488d15fe6ce401",
+            "mnemonic": "lea",
+            "op_str": "rdx, [rip + 0x1e46cfe]"
+          },
+          {
+            "rva": "0x8cac7",
+            "bytes": "488d5de0",
+            "mnemonic": "lea",
+            "op_str": "rbx, [rbp - 0x20]"
+          },
+          {
+            "rva": "0x8cacb",
+            "bytes": "4889d9",
+            "mnemonic": "mov",
+            "op_str": "rcx, rbx"
+          },
+          {
+            "rva": "0x8cace",
+            "bytes": "e8dd94faff",
+            "mnemonic": "call",
+            "op_str": "0x180035fb0"
+          },
+          {
+            "rva": "0x8cad3",
+            "bytes": "488b4f48",
+            "mnemonic": "mov",
+            "op_str": "rcx, qword ptr [rdi + 0x48]"
+          },
+          {
+            "rva": "0x8cad7",
+            "bytes": "488b4758",
+            "mnemonic": "mov",
+            "op_str": "rax, qword ptr [rdi + 0x58]"
+          },
+          {
+            "rva": "0x8cadb",
+            "bytes": "488b5770",
+            "mnemonic": "mov",
+            "op_str": "rdx, qword ptr [rdi + 0x70]"
+          },
+          {
+            "rva": "0x8cadf",
+            "bytes": "488b75e0",
+            "mnemonic": "mov",
+            "op_str": "rsi, qword ptr [rbp - 0x20]"
+          },
+          {
+            "rva": "0x8cae3",
+            "bytes": "4c8b75f0",
+            "mnemonic": "mov",
+            "op_str": "r14, qword ptr [rbp - 0x10]"
+          },
+          {
+            "rva": "0x8cae7",
+            "bytes": "4c8b7df8",
+            "mnemonic": "mov",
+            "op_str": "r15, qword ptr [rbp - 8]"
+          },
+          {
+            "rva": "0x8caeb",
+            "bytes": "4983ff10",
+            "mnemonic": "cmp",
+            "op_str": "r15, 0x10"
+          },
+          {
+            "rva": "0x8caef",
+            "bytes": "480f43de",
+            "mnemonic": "cmovae",
+            "op_str": "rbx, rsi"
+          },
+          {
+            "rva": "0x8caf3",
+            "bytes": "4d85f6",
+            "mnemonic": "test",
+            "op_str": "r14, r14"
+          }
+        ]
+      },
+      "0x8cd60": {
+        "bounds": [
+          "0x8cd60",
+          "0x8d182"
+        ],
+        "insn_count": 272,
+        "strings": [
+          "Settings::PinnedThreadIdentityMap",
+          "Settings::PinnedThreadExclusiveCores",
+          "invalid unordered_map<K, T> key",
+          "invalid unordered_map<K, T> key"
+        ],
+        "disasm": [
+          {
+            "rva": "0x8cd60",
+            "bytes": "55",
+            "mnemonic": "push",
+            "op_str": "rbp"
+          },
+          {
+            "rva": "0x8cd61",
+            "bytes": "4157",
+            "mnemonic": "push",
+            "op_str": "r15"
+          },
+          {
+            "rva": "0x8cd63",
+            "bytes": "4156",
+            "mnemonic": "push",
+            "op_str": "r14"
+          },
+          {
+            "rva": "0x8cd65",
+            "bytes": "4155",
+            "mnemonic": "push",
+            "op_str": "r13"
+          },
+          {
+            "rva": "0x8cd67",
+            "bytes": "4154",
+            "mnemonic": "push",
+            "op_str": "r12"
+          },
+          {
+            "rva": "0x8cd69",
+            "bytes": "56",
+            "mnemonic": "push",
+            "op_str": "rsi"
+          },
+          {
+            "rva": "0x8cd6a",
+            "bytes": "57",
+            "mnemonic": "push",
+            "op_str": "rdi"
+          },
+          {
+            "rva": "0x8cd6b",
+            "bytes": "53",
+            "mnemonic": "push",
+            "op_str": "rbx"
+          },
+          {
+            "rva": "0x8cd6c",
+            "bytes": "4883ec58",
+            "mnemonic": "sub",
+            "op_str": "rsp, 0x58"
+          },
+          {
+            "rva": "0x8cd70",
+            "bytes": "488d6c2450",
+            "mnemonic": "lea",
+            "op_str": "rbp, [rsp + 0x50]"
+          },
+          {
+            "rva": "0x8cd75",
+            "bytes": "48c74500feffffff",
+            "mnemonic": "mov",
+            "op_str": "qword ptr [rbp], 0xfffffffffffffffe"
+          },
+          {
+            "rva": "0x8cd7d",
+            "bytes": "4889d6",
+            "mnemonic": "mov",
+            "op_str": "rsi, rdx"
+          },
+          {
+            "rva": "0x8cd80",
+            "bytes": "488d153e6ae401",
+            "mnemonic": "lea",
+            "op_str": "rdx, [rip + 0x1e46a3e]"
+          },
+          {
+            "rva": "0x8cd87",
+            "bytes": "488d5de0",
+            "mnemonic": "lea",
+            "op_str": "rbx, [rbp - 0x20]"
+          },
+          {
+            "rva": "0x8cd8b",
+            "bytes": "4889d9",
+            "mnemonic": "mov",
+            "op_str": "rcx, rbx"
+          },
+          {
+            "rva": "0x8cd8e",
+            "bytes": "e81d92faff",
+            "mnemonic": "call",
+            "op_str": "0x180035fb0"
+          },
+          {
+            "rva": "0x8cd93",
+            "bytes": "488b4e48",
+            "mnemonic": "mov",
+            "op_str": "rcx, qword ptr [rsi + 0x48]"
+          },
+          {
+            "rva": "0x8cd97",
+            "bytes": "488b4658",
+            "mnemonic": "mov",
+            "op_str": "rax, qword ptr [rsi + 0x58]"
+          },
+          {
+            "rva": "0x8cd9b",
+            "bytes": "488b5670",
+            "mnemonic": "mov",
+            "op_str": "rdx, qword ptr [rsi + 0x70]"
+          },
+          {
+            "rva": "0x8cd9f",
+            "bytes": "488b7de0",
+            "mnemonic": "mov",
+            "op_str": "rdi, qword ptr [rbp - 0x20]"
+          },
+          {
+            "rva": "0x8cda3",
+            "bytes": "4c8b75f0",
+            "mnemonic": "mov",
+            "op_str": "r14, qword ptr [rbp - 0x10]"
+          },
+          {
+            "rva": "0x8cda7",
+            "bytes": "4c8b7df8",
+            "mnemonic": "mov",
+            "op_str": "r15, qword ptr [rbp - 8]"
+          },
+          {
+            "rva": "0x8cdab",
+            "bytes": "4983ff10",
+            "mnemonic": "cmp",
+            "op_str": "r15, 0x10"
+          },
+          {
+            "rva": "0x8cdaf",
+            "bytes": "480f43df",
+            "mnemonic": "cmovae",
+            "op_str": "rbx, rdi"
+          },
+          {
+            "rva": "0x8cdb3",
+            "bytes": "4d85f6",
+            "mnemonic": "test",
+            "op_str": "r14, r14"
+          }
+        ]
+      },
+      "0x8d2d0": {
+        "bounds": [
+          "0x8d2d0",
+          "0x8d79e"
+        ],
+        "insn_count": 317,
+        "strings": [
+          "Settings::TargetImageList",
+          "Settings::ExcludeExe",
+          "Settings::PinHotThreads",
+          "invalid unordered_map<K, T> key",
+          "invalid unordered_map<K, T> key"
+        ],
+        "disasm": [
+          {
+            "rva": "0x8d2d0",
+            "bytes": "55",
+            "mnemonic": "push",
+            "op_str": "rbp"
+          },
+          {
+            "rva": "0x8d2d1",
+            "bytes": "4157",
+            "mnemonic": "push",
+            "op_str": "r15"
+          },
+          {
+            "rva": "0x8d2d3",
+            "bytes": "4156",
+            "mnemonic": "push",
+            "op_str": "r14"
+          },
+          {
+            "rva": "0x8d2d5",
+            "bytes": "4155",
+            "mnemonic": "push",
+            "op_str": "r13"
+          },
+          {
+            "rva": "0x8d2d7",
+            "bytes": "4154",
+            "mnemonic": "push",
+            "op_str": "r12"
+          },
+          {
+            "rva": "0x8d2d9",
+            "bytes": "56",
+            "mnemonic": "push",
+            "op_str": "rsi"
+          },
+          {
+            "rva": "0x8d2da",
+            "bytes": "57",
+            "mnemonic": "push",
+            "op_str": "rdi"
+          },
+          {
+            "rva": "0x8d2db",
+            "bytes": "53",
+            "mnemonic": "push",
+            "op_str": "rbx"
+          },
+          {
+            "rva": "0x8d2dc",
+            "bytes": "4881ec88000000",
+            "mnemonic": "sub",
+            "op_str": "rsp, 0x88"
+          },
+          {
+            "rva": "0x8d2e3",
+            "bytes": "488dac2480000000",
+            "mnemonic": "lea",
+            "op_str": "rbp, [rsp + 0x80]"
+          },
+          {
+            "rva": "0x8d2eb",
+            "bytes": "48c74500feffffff",
+            "mnemonic": "mov",
+            "op_str": "qword ptr [rbp], 0xfffffffffffffffe"
+          },
+          {
+            "rva": "0x8d2f3",
+            "bytes": "4889d6",
+            "mnemonic": "mov",
+            "op_str": "rsi, rdx"
+          },
+          {
+            "rva": "0x8d2f6",
+            "bytes": "0f57c0",
+            "mnemonic": "xorps",
+            "op_str": "xmm0, xmm0"
+          },
+          {
+            "rva": "0x8d2f9",
+            "bytes": "0f2945c0",
+            "mnemonic": "movaps",
+            "op_str": "xmmword ptr [rbp - 0x40], xmm0"
+          },
+          {
+            "rva": "0x8d2fd",
+            "bytes": "488d4da8",
+            "mnemonic": "lea",
+            "op_str": "rcx, [rbp - 0x58]"
+          },
+          {
+            "rva": "0x8d301",
+            "bytes": "488d55c0",
+            "mnemonic": "lea",
+            "op_str": "rdx, [rbp - 0x40]"
+          },
+          {
+            "rva": "0x8d305",
+            "bytes": "e8a6b4feff",
+            "mnemonic": "call",
+            "op_str": "0x1800787b0"
+          },
+          {
+            "rva": "0x8d30a",
+            "bytes": "90",
+            "mnemonic": "nop",
+            "op_str": ""
+          },
+          {
+            "rva": "0x8d30b",
+            "bytes": "c645ff01",
+            "mnemonic": "mov",
+            "op_str": "byte ptr [rbp - 1], 1"
+          },
+          {
+            "rva": "0x8d30f",
+            "bytes": "488d15ea50e401",
+            "mnemonic": "lea",
+            "op_str": "rdx, [rip + 0x1e450ea]"
+          },
+          {
+            "rva": "0x8d316",
+            "bytes": "488d4dd8",
+            "mnemonic": "lea",
+            "op_str": "rcx, [rbp - 0x28]"
+          },
+          {
+            "rva": "0x8d31a",
+            "bytes": "e8918cfaff",
+            "mnemonic": "call",
+            "op_str": "0x180035fb0"
+          },
+          {
+            "rva": "0x8d31f",
+            "bytes": "90",
+            "mnemonic": "nop",
+            "op_str": ""
+          },
+          {
+            "rva": "0x8d320",
+            "bytes": "c645fe01",
+            "mnemonic": "mov",
+            "op_str": "byte ptr [rbp - 2], 1"
+          },
+          {
+            "rva": "0x8d324",
+            "bytes": "90",
+            "mnemonic": "nop",
+            "op_str": ""
+          }
+        ]
+      },
+      "0x8e570": {
+        "bounds": [
+          "0x8e570",
+          "0x8e81c"
+        ],
+        "insn_count": 181,
+        "strings": [
+          "0x143a2f840,0x145bced20,0x14392bf20,0x143913430",
+          "Settings::DebugNoOptimizeFuncAddresses",
+          "invalid unordered_map<K, T> key"
+        ],
+        "disasm": [
+          {
+            "rva": "0x8e570",
+            "bytes": "55",
+            "mnemonic": "push",
+            "op_str": "rbp"
+          },
+          {
+            "rva": "0x8e571",
+            "bytes": "4157",
+            "mnemonic": "push",
+            "op_str": "r15"
+          },
+          {
+            "rva": "0x8e573",
+            "bytes": "4156",
+            "mnemonic": "push",
+            "op_str": "r14"
+          },
+          {
+            "rva": "0x8e575",
+            "bytes": "56",
+            "mnemonic": "push",
+            "op_str": "rsi"
+          },
+          {
+            "rva": "0x8e576",
+            "bytes": "57",
+            "mnemonic": "push",
+            "op_str": "rdi"
+          },
+          {
+            "rva": "0x8e577",
+            "bytes": "53",
+            "mnemonic": "push",
+            "op_str": "rbx"
+          },
+          {
+            "rva": "0x8e578",
+            "bytes": "4883ec78",
+            "mnemonic": "sub",
+            "op_str": "rsp, 0x78"
+          },
+          {
+            "rva": "0x8e57c",
+            "bytes": "488d6c2470",
+            "mnemonic": "lea",
+            "op_str": "rbp, [rsp + 0x70]"
+          },
+          {
+            "rva": "0x8e581",
+            "bytes": "48c74500feffffff",
+            "mnemonic": "mov",
+            "op_str": "qword ptr [rbp], 0xfffffffffffffffe"
+          },
+          {
+            "rva": "0x8e589",
+            "bytes": "4889d6",
+            "mnemonic": "mov",
+            "op_str": "rsi, rdx"
+          },
+          {
+            "rva": "0x8e58c",
+            "bytes": "488d15bc90e401",
+            "mnemonic": "lea",
+            "op_str": "rdx, [rip + 0x1e490bc]"
+          },
+          {
+            "rva": "0x8e593",
+            "bytes": "488d4dd8",
+            "mnemonic": "lea",
+            "op_str": "rcx, [rbp - 0x28]"
+          },
+          {
+            "rva": "0x8e597",
+            "bytes": "e8147afaff",
+            "mnemonic": "call",
+            "op_str": "0x180035fb0"
+          },
+          {
+            "rva": "0x8e59c",
+            "bytes": "90",
+            "mnemonic": "nop",
+            "op_str": ""
+          },
+          {
+            "rva": "0x8e59d",
+            "bytes": "c645ff01",
+            "mnemonic": "mov",
+            "op_str": "byte ptr [rbp - 1], 1"
+          },
+          {
+            "rva": "0x8e5a1",
+            "bytes": "488d15be47e401",
+            "mnemonic": "lea",
+            "op_str": "rdx, [rip + 0x1e447be]"
+          },
+          {
+            "rva": "0x8e5a8",
+            "bytes": "488d7db8",
+            "mnemonic": "lea",
+            "op_str": "rdi, [rbp - 0x48]"
+          },
+          {
+            "rva": "0x8e5ac",
+            "bytes": "4889f9",
+            "mnemonic": "mov",
+            "op_str": "rcx, rdi"
+          },
+          {
+            "rva": "0x8e5af",
+            "bytes": "e8fc79faff",
+            "mnemonic": "call",
+            "op_str": "0x180035fb0"
+          },
+          {
+            "rva": "0x8e5b4",
+            "bytes": "90",
+            "mnemonic": "nop",
+            "op_str": ""
+          },
+          {
+            "rva": "0x8e5b5",
+            "bytes": "c645fe01",
+            "mnemonic": "mov",
+            "op_str": "byte ptr [rbp - 2], 1"
+          },
+          {
+            "rva": "0x8e5b9",
+            "bytes": "488b5dc8",
+            "mnemonic": "mov",
+            "op_str": "rbx, qword ptr [rbp - 0x38]"
+          },
+          {
+            "rva": "0x8e5bd",
+            "bytes": "48837dd010",
+            "mnemonic": "cmp",
+            "op_str": "qword ptr [rbp - 0x30], 0x10"
+          },
+          {
+            "rva": "0x8e5c2",
+            "bytes": "7204",
+            "mnemonic": "jb",
+            "op_str": "0x18008e5c8"
+          },
+          {
+            "rva": "0x8e5c4",
+            "bytes": "488b7db8",
+            "mnemonic": "mov",
+            "op_str": "rdi, qword ptr [rbp - 0x48]"
+          }
+        ]
+      }
+    },
+    "vect_hits_in_callbacks": {},
+    "nvwgf2umx_dll_rva": "0x1ed3e8f",
+    "geekbench_in_init_strings": [],
+    "repo_presets_keys": [
+      "sha256",
+      "ranges",
+      "applications",
+      "comparison",
+      "fixtures"
+    ]
+  }
+}

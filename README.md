@@ -25,6 +25,7 @@ Intel's **Binary Optimization Tool (iBOT)** is a post-link, profile-guided binar
 | `ibot/evidence/` | Historical evidence JSON receipts, assembly/C fixtures, and scrubbed historical chapters |
 | `docs/ARCHITECTURE.md` | Architectural map of IPPP `v26.08.100.3` (7 binaries), 13 `.text` zones, `apo.config`, `skr-ipc`/`AGLF` wire protocols, 23 pass sites, `PerformanceController`, and SEH/switch-table gates |
 | `docs/reference/` | Indexed reverse-engineering reference docs (`INDEX.md`, `REVERSE-ENGINEERING.md`, `OPTIMIZATION-PARITY-reconstructions-803-806.md`, `UPSTREAM-BUNDLE-MANIFEST.md`) |
+| `win11-validation/` | Windows 11 & Core 0 Lion Cove validation update (`IPPP 26.08.100.3`): native `ntdll.dll` unwind checks, AngelFire pass re-tests, static RE scripts, Core 0 benchmarks/CSVs, regenerated evidence JSONs, and verification reports |
 | `patches/` | Archived upstream diff `audit_package_mono_compiler_intake.patch` (already applied to `ibot/tools/audit_package_mono_compiler_intake.py`) |
 
 ---

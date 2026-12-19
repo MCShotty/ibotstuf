@@ -1,0 +1,88 @@
+{
+  "ibtpgo64_sha256": "a76bf4c8f8bdce1cf114e2fcbe969cbad22f8f61abfd4eb13971bea1b737d8d1",
+  "gcc_version": "14.2.0",
+  "variants": [
+    {
+      "helper_loads": 0,
+      "omit_divide": false,
+      "gcc_o3_autovect": false,
+      "traced_instructions_native_win11": 789,
+      "vect_pass_ran": true,
+      "vect_returned_error": false,
+      "memory_bases_gate_hits": [],
+      "changed_functions": [],
+      "saxpy_changed": false,
+      "three_calls_changed": false,
+      "signature_control_entered_filter": false
+    },
+    {
+      "helper_loads": 15,
+      "omit_divide": false,
+      "gcc_o3_autovect": false,
+      "traced_instructions_native_win11": 3670,
+      "vect_pass_ran": true,
+      "vect_returned_error": false,
+      "memory_bases_gate_hits": [],
+      "changed_functions": [],
+      "saxpy_changed": false,
+      "three_calls_changed": false,
+      "signature_control_entered_filter": false
+    },
+    {
+      "helper_loads": 16,
+      "omit_divide": false,
+      "gcc_o3_autovect": false,
+      "traced_instructions_native_win11": 3861,
+      "vect_pass_ran": true,
+      "vect_returned_error": false,
+      "memory_bases_gate_hits": [
+        0
+      ],
+      "changed_functions": [],
+      "saxpy_changed": false,
+      "three_calls_changed": false,
+      "signature_control_entered_filter": true
+    },
+    {
+      "helper_loads": 17,
+      "omit_divide": false,
+      "gcc_o3_autovect": false,
+      "traced_instructions_native_win11": 4054,
+      "vect_pass_ran": true,
+      "vect_returned_error": false,
+      "memory_bases_gate_hits": [],
+      "changed_functions": [],
+      "saxpy_changed": false,
+      "three_calls_changed": false,
+      "signature_control_entered_filter": false
+    },
+    {
+      "helper_loads": 16,
+      "omit_divide": true,
+      "gcc_o3_autovect": false,
+      "traced_instructions_native_win11": 3861,
+      "vect_pass_ran": true,
+      "vect_returned_error": false,
+      "memory_bases_gate_hits": [],
+      "changed_functions": [],
+      "saxpy_changed": false,
+      "three_calls_changed": false,
+      "signature_control_entered_filter": false
+    },
+    {
+      "helper_loads": 16,
+      "omit_divide": false,
+      "gcc_o3_autovect": true,
+      "traced_instructions_native_win11": 3787,
+      "vect_pass_ran": true,
+      "vect_returned_error": false,
+      "memory_bases_gate_hits": [
+        0
+      ],
+      "changed_functions": [],
+      "saxpy_changed": false,
+      "three_calls_changed": false,
+      "signature_control_entered_filter": true
+    }
+  ]
+}
