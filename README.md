@@ -21,10 +21,9 @@ Intel's **Binary Optimization Tool (iBOT)** is a post-link, profile-guided binar
 | `ibot/reference/` | Core clean-room Python library for Reconstructions 1–806, including `binary_anatomy.py`, `branch_profile_writer.py`, `pdata_unwind_index.py`, `profile_records.py`, `seh_handler_unwind.py`, `translation_metadata.py`, and all compiler/pass parity modules |
 | `ibot/tools/` | Standalone CLI auditors & verification harnesses, including `decode_apo_config.py`, `audit_ibtpgo_binary_anatomy.py`, `audit_package_mono_miss_writer.py`, `check_translated_handler_unwind.py`, and `audit_package_mono_compiler_intake.py` (with the `skipdata_keys` invariance patch already applied) |
 | `ibot/tests/` | Full `unittest` suite covering Reconstructions 1–806 (`test_binary_anatomy.py`, `test_decode_apo_config.py`, `test_mono_miss_writer_and_pdata_index.py`, `test_translated_handler_unwind.py`, plus all upstream compiler-parity tests) |
-| `ibot/docs/` | Upstream technical records: `OPTIMIZATION-PARITY.md` (Reconstructions 1–806), `HISTORICAL-REVIEW.md`, `REVERSE-ENGINEERING.md`, and `PGO-CYBERPUNK2077-GEEKBENCH6.md` |
+| `ibot/docs/` | Upstream technical records: `OPTIMIZATION-PARITY.md` (Reconstructions 1–806), `HISTORICAL-REVIEW.md`, and `REVERSE-ENGINEERING.md` |
 | `ibot/evidence/` | Historical evidence JSON receipts, assembly/C fixtures, and scrubbed historical chapters |
 | `docs/ARCHITECTURE.md` | Architectural map of IPPP `v26.08.100.3` (7 binaries), 13 `.text` zones, `apo.config`, `skr-ipc`/`AGLF` wire protocols, 23 pass sites, `PerformanceController`, and SEH/switch-table gates |
-| `docs/article/` | 3-chapter technical article (`PGO-CYBERPUNK2077-GEEKBENCH6.md`, `intel-ibot-pgo-cyberpunk2077-geekbench.pdf`, and `figures/ibot_benchmarks_chart.png`) |
 | `docs/reference/` | Indexed reverse-engineering reference docs (`INDEX.md`, `REVERSE-ENGINEERING.md`, `OPTIMIZATION-PARITY-reconstructions-803-806.md`, `UPSTREAM-BUNDLE-MANIFEST.md`) |
 | `patches/` | Archived upstream diff `audit_package_mono_compiler_intake.patch` (already applied to `ibot/tools/audit_package_mono_compiler_intake.py`) |
 
